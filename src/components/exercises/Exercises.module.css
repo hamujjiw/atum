@@ -1303,10 +1303,12 @@
 }
 
 .wordCard {
+  --word-flip-duration: 460ms;
+
   display: grid;
   width: min(100%, 300px);
   transform-style: preserve-3d;
-  transition: transform 460ms var(--ease-spring);
+  transition: transform var(--word-flip-duration) ease-in-out;
 }
 
 .wordFlipped {
@@ -1328,6 +1330,12 @@
   box-shadow: 0 5px 0 var(--color-border);
   text-align: center;
   backface-visibility: hidden;
+  transition: visibility 0s calc(var(--word-flip-duration) / 2);
+}
+
+/* WebKit bisa menggambar sisi terbalik; ganti muka saat kartu terlihat dari samping. */
+.wordFront[aria-hidden='true'] {
+  visibility: hidden;
 }
 
 .wordBack {
@@ -1397,7 +1405,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wordCard {
+  .wordCard,
+  .wordFront {
     transition: none;
   }
 }
