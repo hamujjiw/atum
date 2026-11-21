@@ -1,55 +1,28 @@
 import { expect, test, type Page } from './base.ts'
-import { freshStart } from './helpers'
+import { expectLetterAccount, LETTER_ACCOUNTS, prepareLetterAccount } from './letterAccount'
 import { checkRuby } from './rubyCheck'
+import letterContent from '../../content/letters.json' with { type: 'json' }
 
 /** Setiap lembar kelima belas surat Tegami: furigana tepat di atas kanjinya (laporan iPhone, 20 November 2026). */
-const IDS = [
-  'h3',
-  'h4',
-  'h5',
-  'h6',
-  'h7',
-  'h8',
-  'h9',
-  'o1',
-  'o2',
-  'o3',
-  'o4',
-  'o5',
-  'o6',
-  'o7',
-  'o8',
-].map((id) => `surat-${id}`)
 const SIZES = [
   { width: 360, height: 640 },
   { width: 375, height: 660 },
   { width: 1280, height: 800 },
 ]
 
-async function prepare(page: Page) {
-  await freshStart(page)
-  await page.getByRole('button', { name: 'Coba mode demo' }).click()
-  await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
-    for (let n = 1; n <= 40; n += 1)
-      state.progress.units[`tahap-${n}-ujian`] = { status: 'completed' }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
-}
+const LETTER_TEXT = '[class*="text"][lang="ja"]'
 
-/** Setiap furigana surat benar-benar terlihat: punya ukuran, tidak transparan, dan tidak terpotong overflow. */
-async function hiddenRt(page: Page): Promise<string[]> {
-  return page.evaluate(() => {
+/** Bacaan terlihat dan duduk di baris yang sama dengan teks tanpa furigana. */
+async function checkLetterPaper(page: Page): Promise<string[]> {
+  return page.locator(LETTER_TEXT).evaluate((root) => {
     const out: string[] = []
     const offsets: number[] = []
     const labels: string[] = []
-    const root = document.querySelector('[class*="text"][lang="ja"]')
-    if (!root) return ['teks surat tidak ditemukan']
     for (const rt of root.querySelectorAll<HTMLElement>('ruby rt')) {
       const read = (rt.textContent ?? '').replace(/\u200b/g, '')
       if (!read) continue
       const box = rt.getBoundingClientRect()
+      if (getComputedStyle(rt).fontSize !== '11px') out.push(`「${read}」 bukan 11 px`)
       if (box.width <= 0 || box.height <= 0) {
         out.push(`「${read}」 tidak berukuran`)
         continue
@@ -76,7 +49,34 @@ async function hiddenRt(page: Page): Promise<string[]> {
     // pertama (titik ukur data-probe), jadi jaraknya dari baris pertama kelipatan tinggi baris.
     const lh = parseFloat(getComputedStyle(root).lineHeight)
     const probe = root.querySelector('[data-probe]')?.getBoundingClientRect().bottom
-    if (probe !== undefined)
+    const textTop = root.getBoundingClientRect().top
+    const shift = parseFloat(getComputedStyle(root).getPropertyValue('--rule-shift'))
+    const ruleGap = probe === undefined ? NaN : textTop + shift + (34 - 1.5) - probe
+    if (!(ruleGap >= 0 && ruleGap <= 3)) out.push('garis tidak menempel di bawah huruf')
+    const paragraphs = [...root.querySelectorAll('p')].map((p) => p.getBoundingClientRect())
+    if (
+      lh !== 34 ||
+      paragraphs.some(({ height }) => Math.abs(height - Math.round(height / 34) * 34) > 0.1)
+    )
+      out.push('tinggi baris bukan 34 px')
+    if (probe !== undefined) {
+      const rowOffset = (rect: DOMRect) => {
+        const center = (rect.top + rect.bottom) / 2 - probe
+        return center - Math.round(center / lh) * lh
+      }
+      const kana = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+      while (kana.nextNode()) {
+        const node = kana.currentNode
+        const match = node.textContent?.match(/\p{Script=Hiragana}/u)
+        if (match?.index === undefined || !node.parentElement?.closest('p:not([class])')) continue
+        if (node.parentElement.closest('ruby')) continue
+        const range = document.createRange()
+        range.setStart(node, match.index)
+        range.setEnd(node, match.index + 1)
+        offsets.push(rowOffset(range.getBoundingClientRect()))
+        labels.push(match[0])
+        break
+      }
       for (const ruby of root.querySelectorAll<HTMLElement>('ruby')) {
         const base = ruby.firstChild
         if (!base) continue
@@ -84,14 +84,13 @@ async function hiddenRt(page: Page): Promise<string[]> {
         range.selectNodeContents(base)
         const rect = [...range.getClientRects()].find((r) => r.width > 0)
         if (!rect) continue
-        const top = (rect.top + rect.bottom) / 2 - probe
-        const off = top - Math.round(top / lh) * lh
-        offsets.push(off)
+        offsets.push(rowOffset(rect))
         labels.push(ruby.textContent ?? '')
       }
+    }
     // Baris terakhir tetap di dalam kertas.
     const paper = root.closest('[class*="paper"]')?.getBoundingClientRect()
-    const last = [...root.querySelectorAll('p')].at(-1)?.getBoundingClientRect()
+    const last = paragraphs.at(-1)
     if (paper && last && last.bottom > paper.bottom + 1)
       out.push(`baris terakhir terpotong kertas (${(last.bottom - paper.bottom).toFixed(1)} px)`)
     if (offsets.length) {
@@ -105,46 +104,55 @@ async function hiddenRt(page: Page): Promise<string[]> {
   })
 }
 
-async function openLetter(page: Page, id: string) {
-  await page.goto(`/surat/${id}`)
-}
-
 for (const size of SIZES)
-  for (const dark of [false, true])
-    test(`furigana surat sejajar, ${size.width}x${size.height} ${dark ? 'gelap' : 'terang'}`, async ({
-      page,
-    }) => {
-      test.setTimeout(600_000)
-      await page.setViewportSize(size)
-      await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: dark ? 'dark' : 'light' })
-      await prepare(page)
-      let rubies = 0
-      const failures: string[] = []
-      for (const id of IDS) {
-        await openLetter(page, id)
-        const dialog = page.getByRole('dialog').first()
-        await dialog.waitFor({ timeout: 8000 })
-        const dots = await dialog.getByRole('button', { name: /^Ke lembar/ }).count()
-        for (let sheet = 0; sheet < Math.max(dots, 1); sheet += 1) {
-          if (dots) await dialog.getByRole('button', { name: `Ke lembar ${sheet + 1}` }).click()
-          await page.evaluate(() => document.fonts.ready)
-          await page.waitForTimeout(60)
-          const report = await checkRuby(page, '[class*="text"][lang="ja"]', '[class*="paper"]')
-          rubies += report.rubies
-          for (const failure of await hiddenRt(page))
-            failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
-          for (const failure of report.failures)
-            failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
-          if (process.env.SHOT && id === 'surat-h3' && sheet === 0)
-            await page.screenshot({
-              path: `${process.env.SHOT}/surat-${size.width}-${dark ? 'g' : 't'}.png`,
-            })
-        }
-      }
-      console.log(
-        `surat ${size.width}x${size.height} ${dark ? 'gelap' : 'terang'}: ${rubies} furigana, ${failures.length} pelanggaran`,
-      )
-      console.log(failures.slice(0, 8).join('\n'))
-      expect(rubies).toBeGreaterThan(50)
-      expect(failures).toEqual([])
+  test.describe(`${size.width}x${size.height}`, () => {
+    const mobile = size.width < 1024
+    test.use({
+      viewport: size,
+      isMobile: mobile,
+      hasTouch: mobile,
+      deviceScaleFactor: mobile ? 3 : 1,
     })
+    for (const account of LETTER_ACCOUNTS)
+      for (const dark of [false, true])
+        test(`furigana surat sejajar, akun ${account} ${dark ? 'gelap' : 'terang'}`, async ({
+          page,
+          browserName,
+        }) => {
+          await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: dark ? 'dark' : 'light' })
+          await prepareLetterAccount(page, account)
+          let rubies = 0
+          const failures: string[] = []
+          for (const [index, { id, sheets }] of letterContent.letters.entries()) {
+            await page.goto(`/surat/${id}`)
+            const dialog = page.getByRole('dialog').first()
+            await expect(dialog).toBeVisible({ timeout: 8000 })
+            if (index === 0) await expectLetterAccount(page, account)
+            for (let sheet = 0; sheet < sheets.length; sheet += 1) {
+              if (sheets.length > 1) {
+                const dot = dialog.getByRole('button', { name: `Ke lembar ${sheet + 1}` })
+                if (sheet > 0) await dot.click()
+                await expect(dot).toHaveAttribute('aria-current', 'true')
+              }
+              await page.evaluate(() => document.fonts.ready)
+              const report = await checkRuby(page, LETTER_TEXT, '[class*="paper"]')
+              rubies += report.rubies
+              const readings = page.locator(LETTER_TEXT).locator('ruby rt')
+              if (id === 'surat-h3' && sheet === 0)
+                await expect(readings).toHaveText(['わたし', 'にちようび', 'い', 'た'])
+              const annotations = await readings.count()
+              expect(report.rubies, `${id} lembar ${sheet + 1}: semua furigana terukur`).toBe(
+                annotations,
+              )
+              for (const failure of [...(await checkLetterPaper(page)), ...report.failures])
+                failures.push(`${id} lembar ${sheet + 1}: ${failure}`)
+              if (process.env.SHOT && id === 'surat-h3' && sheet === 0)
+                await page.screenshot({
+                  path: `${process.env.SHOT}/surat-${browserName}-${account}-${size.width}-${dark ? 'g' : 't'}.png`,
+                })
+            }
+          }
+          expect(rubies).toBeGreaterThan(50)
+          expect(failures).toEqual([])
+        })
+  })
