@@ -18,7 +18,7 @@ import { useKanaInput } from '@/hooks/useKanaInput'
 import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { localeService } from '@/services/local/localeService'
-import { finishPawStep } from '@/services/local/paw01Progress'
+import { finishPawStep } from '@/services/local/progressService'
 import { t } from '@/strings'
 import styles from './Paw01.module.css'
 

@@ -37,6 +37,7 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
+import { gradePawWrite, pawEvidence, pawReviewReady, pawStepId, type PawStep } from '@/domain/paw01'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -179,6 +180,57 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     kobanBefore: kobanToday(closetNow, today),
   }
   return { nextState, outcome }
+}
+
+export function finishPawStep(step: PawStep, answers: readonly (string | number)[]) {
+  const correct = step.exercises.map((question, index) => {
+    const answer = answers[index]
+    return question.kind === 'write'
+      ? typeof answer === 'string' && gradePawWrite(question, answer).status === 'correct'
+      : answer === question.answer
+  })
+  const review = step.key === 'review'
+  const proof = step.key === 'palm' || review
+  const passed = proof
+    ? step.exercises.every((question, index) => question.kind !== 'write' || correct[index])
+    : correct.every(Boolean)
+  const now = Date.now()
+  const state = store.getState()
+  const { progress } = state
+  if (review && !pawReviewReady(progress)) return false
+  if (!passed || pawEvidence(progress, step.key)) return passed
+
+  const lessonId = pawStepId(step.key)
+  const totalCorrect = correct.filter(Boolean).length
+  const { nextState, outcome } = applyActivity(
+    state,
+    {
+      xp: review ? reviewXp(totalCorrect) : lessonXp(correct.every(Boolean)),
+      lessons: !review || correct.length >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
+      reviews: review ? correct.length : 0,
+      newItemIds: [],
+      extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
+      koban: review ? [] : [{ key: `sesi:${lessonId}:1`, amount: KOBAN.sesi, daily: true }],
+    },
+    now,
+  )
+  store.replace({
+    ...nextState,
+    progress: {
+      ...nextState.progress,
+      lessons: {
+        ...nextState.progress.lessons,
+        [lessonId]: {
+          sessionsDone: 1,
+          timesCompleted: 1,
+          completedAt: now,
+          bestAccuracy: totalCorrect / correct.length,
+          xpEarned: outcome.xpGained,
+        },
+      },
+    },
+  })
+  return true
 }
 
 export const progressService: ProgressService = {

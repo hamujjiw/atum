@@ -2,6 +2,7 @@ import { expect, test, type Page } from './base.ts'
 import { accountState, type Account } from './accounts.ts'
 import { fakeSupabase } from './fakeSupabase.ts'
 import { gradePawWrite, paw01, type Write } from '../../src/domain/paw01.ts'
+import { localDate } from '../../src/domain/dates.ts'
 import { checkPaw01 } from '../../scripts/check-paw01.mjs'
 
 const path = '/pelajaran/paw-01'
@@ -86,6 +87,12 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await choose(page, 'Saya adalah mahasiswa.')
   await choose(page, 'Saya adalah guru.')
   await expect(heading(page, 'Sangkal sebuah peran')).toBeVisible()
+  await expect
+    .poll(() => server.tables.profiles.get(profile.id))
+    .toMatchObject({
+      stats: { lessonsCompleted: 1, streakCurrent: 1, lastGoalDate: localDate(today) },
+      history: { [localDate(today)]: { lessons: 1, reviews: 0 } },
+    })
   await forward(page)
   await choose(page, 'Saya bukan guru.')
   await choose(page, 'Saya bukan guru.')
@@ -149,6 +156,12 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({
       'paw-01:review': { sessionsDone: 1 },
+    })
+  await expect
+    .poll(() => server.tables.profiles.get(profile.id))
+    .toMatchObject({
+      stats: { streakCurrent: 2 },
+      history: { [localDate(tomorrow)]: { lessons: 0, reviews: 3 } },
     })
 })
 
