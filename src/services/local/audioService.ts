@@ -278,6 +278,10 @@ function clipFor(
   return text ? { text, slow } : 'device'
 }
 
+export function hasRecordedVoice(text: string): boolean {
+  return typeof clipFor(text, false) === 'object'
+}
+
 export const audioService: AudioService = {
   supported: Boolean(synth) || (webAudio && voiceSpeaker !== null),
   hapticsSupported,

@@ -36,17 +36,53 @@ async function startKanjiLearn(page: Page, first: string) {
   await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
 }
 
-test('a standalone kanji meaning drill plays the same reading it shows', async ({ page }) => {
-  await startKanjiLearn(page, 'kanji:日')
+async function recordKanjiAudio(page: Page) {
   await page.evaluate(async () => {
     const path = '/src/services/index.ts'
     const { audioService } = await import(/* @vite-ignore */ path)
-    audioService.play = (text: string) => sessionStorage.setItem('test-spoken', text)
+    const play = audioService.play
+    audioService.play = (text: string) => {
+      sessionStorage.setItem('test-spoken', text)
+      play(text)
+    }
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer) sessionStorage.setItem('test-decoded-clip', 'yes')
+      return start.apply(this, args)
+    }
   })
-  await playUntil(page, /^Apa arti kanji ini\?$/)
-  await expect(page.locator('rt').filter({ hasText: /^にち$/ })).toBeVisible()
+}
+
+async function expectKanjiAudio(page: Page, kana: string) {
   await page.getByRole('button', { name: 'Dengarkan', exact: true }).click()
-  expect(await page.evaluate(() => sessionStorage.getItem('test-spoken'))).toBe('にち')
+  expect(await page.evaluate(() => sessionStorage.getItem('test-spoken'))).toBe(kana)
+  await expect
+    .poll(() => page.evaluate(() => sessionStorage.getItem('test-decoded-clip')))
+    .toBe('yes')
+}
+
+for (const [kanji, audio] of [
+  ['日', 'きょう'],
+  ['月', 'げつようび'],
+] as const) {
+  test(`standalone ${kanji} uses its example recording without misleading ruby`, async ({
+    page,
+  }) => {
+    await startKanjiLearn(page, `kanji:${kanji}`)
+    await playUntil(page, /^Apa arti kanji ini\?$/)
+    await expect(page.locator('[data-word]').filter({ hasText: kanji }).first()).toBeVisible()
+    await expect(page.locator('rt')).toHaveCount(0)
+    await recordKanjiAudio(page)
+    await expectKanjiAudio(page, audio)
+  })
+}
+
+test('one-character vocabulary uses its word reading and recording', async ({ page }) => {
+  await startKanjiLearn(page, 'kanji:女')
+  await playUntil(page, /^Apa arti kata ini\?$/)
+  await expect(page.locator('rt')).toHaveText('おんな')
+  await recordKanjiAudio(page)
+  await expectKanjiAudio(page, 'おんな')
 })
 
 test('a Learn Kanji sign question shows the sign without ruby', async ({ page }) => {

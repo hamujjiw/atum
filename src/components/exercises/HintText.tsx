@@ -21,6 +21,8 @@ import styles from './Hint.module.css'
 
 interface HintTextProps {
   text: string
+  /** Bacaan kata dalam konteks ini; null untuk teks yang sengaja tampil tanpa bacaan. */
+  kana?: string | null
   newIds?: string[]
   openIds?: string[]
   hints?: boolean
@@ -126,6 +128,7 @@ export function ReadingWord({
 /** Teks Jepang dengan romaji per kata, furigana per kanji, dan arti ketuk. */
 export function HintText({
   text,
+  kana,
   newIds = [],
   openIds = [],
   hints: hintsProp = true,
@@ -141,7 +144,12 @@ export function HintText({
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
   const isKanjiLearned = useKanjiLearned()
-  const words = useMemo(() => readingLetters(text, displayGlossary, kanjiReadings), [text])
+  const words = useMemo(() => {
+    if (kana === undefined) return readingLetters(text, displayGlossary, kanjiReadings)
+    const gloss = displayGlossary.get(text) ?? { romaji: '', meaning: '' }
+    const dictionary = new Map([[text, { ...gloss, kana: kana ?? undefined }]])
+    return readingLetters(text, dictionary, kanjiReadings)
+  }, [text, kana])
   const hasKanjiReading = words.some(({ segment }) =>
     unreadKanjiParts(segment, isKanjiLearned).some((part) => part.reading),
   )
