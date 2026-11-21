@@ -121,6 +121,21 @@ test('one-character vocabulary uses its word reading and recording', async ({ pa
   await expectKanjiAudio(page, 'おんな')
 })
 
+test('a kanji vocabulary prompt without a whole glossary entry keeps its part hints', async ({
+  page,
+}) => {
+  await startKanjiLearn(page, 'kanji:飲')
+  await playUntil(page, /^Apa arti kata ini\?$/)
+  await page.getByRole('button', { name: 'minum', exact: true }).click()
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'minuman', exact: true })).toBeVisible()
+  const wordPart = page.locator('[data-word] button').filter({ hasText: '飲' })
+  await expect(wordPart.locator('rt')).toHaveText('の')
+  await wordPart.click()
+  await expect(page.getByRole('tooltip')).toHaveText('minum')
+})
+
 test('a Learn Kanji sign question shows the sign without ruby', async ({ page }) => {
   await startKanjiLearn(page, 'kanji:中')
   await playUntil(page, /^Papan ini artinya apa\?$/)

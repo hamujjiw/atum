@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { WordRuby } from '@/components/ui/KanjiRuby'
-import { hasKanji, type Gloss } from '@/domain/hints'
+import { furiganaParts, hasKanji, type Gloss } from '@/domain/hints'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import {
   readingLetters,
@@ -82,6 +82,44 @@ function Letters({
 const displayedUnits = (word: WordLetters, romaji: boolean) =>
   romaji && !word.units.some((unit) => unit.kind === 'kanji') ? romajiUnits(word) : word.units
 
+function contextualWords(text: string, kana: string | null | undefined): WordLetters[] {
+  const gloss = displayGlossary.get(text)
+  if (kana !== undefined && gloss?.meaning) {
+    const dictionary = new Map([[text, { ...gloss, kana: kana ?? undefined }]])
+    return readingLetters(text, dictionary, kanjiReadings)
+  }
+  const words = readingLetters(text, displayGlossary, kanjiReadings)
+  if (!kana) return words
+
+  let partEnd = 0
+  const parts = furiganaParts(text, kana).map((part) => {
+    const start = partEnd
+    partEnd += part.text.length
+    return { ...part, start, end: partEnd }
+  })
+  let wordEnd = 0
+  return words.map((word) => {
+    const start = wordEnd
+    const { text, gloss } = word.segment
+    wordEnd += text.length
+    if (!gloss || !hasKanji(text)) return word
+    const overlaps = parts.filter((part) => part.start < wordEnd && part.end > start)
+    const missing = overlaps.some(
+      (part) => part.reading && (part.start < start || part.end > wordEnd),
+    )
+    const reading = missing
+      ? undefined
+      : overlaps
+          .map(
+            (part) =>
+              part.reading ??
+              part.text.slice(Math.max(0, start - part.start), wordEnd - part.start),
+          )
+          .join('')
+    return { ...word, segment: { text, gloss: { ...gloss, kana: reading } } }
+  })
+}
+
 /** Furigana di atas kanji dan romaji opsional di atas kana. */
 export function ReadingWord({
   text,
@@ -144,12 +182,7 @@ export function HintText({
   const shownReading = useReading()
   const reading = readingOverride ?? shownReading
   const isKanjiLearned = useKanjiLearned()
-  const words = useMemo(() => {
-    if (kana === undefined) return readingLetters(text, displayGlossary, kanjiReadings)
-    const gloss = displayGlossary.get(text) ?? { romaji: '', meaning: '' }
-    const dictionary = new Map([[text, { ...gloss, kana: kana ?? undefined }]])
-    return readingLetters(text, dictionary, kanjiReadings)
-  }, [text, kana])
+  const words = useMemo(() => contextualWords(text, kana), [text, kana])
   const hasKanjiReading = words.some(({ segment }) =>
     unreadKanjiParts(segment, isKanjiLearned).some((part) => part.reading),
   )
