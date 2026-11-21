@@ -21,7 +21,7 @@ export const t: Strings = {
     tryAgain: 'Try again',
     sectionRetry: 'Repeat this part',
     productionRetry: 'Try both typing tasks again.',
-    wait: 'Come back tomorrow to review.',
+    wait: 'Review tomorrow.',
     mastered: 'Paw 01 complete!',
     reasons: {
       particle: 'Write は, not わ.',

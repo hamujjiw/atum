@@ -170,14 +170,15 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
   }[item.type]
   const glyph = item.type === 'kana' || item.type === 'kanji'
   const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
+  const Chip = compact ? 'h1' : 'span'
 
   return (
     <>
       <div className={cx(styles.body, compact && styles.compact)}>
-        <span className={styles.chip}>
+        <Chip className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}
-        </span>
+        </Chip>
         <section className={styles.card}>
           {item.emoji && (
             <span className={styles.emoji} aria-hidden="true">

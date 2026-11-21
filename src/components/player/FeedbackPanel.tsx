@@ -6,7 +6,7 @@ import styles from './Player.module.css'
 
 interface FeedbackPanelProps {
   correct: boolean
-  title: string
+  title?: string
   detail?: ReactNode
   /** Lembar turun karena soal sedang berganti. */
   leaving?: boolean
@@ -53,7 +53,7 @@ export function FeedbackPanel({
           <Icon name={note ? 'bulb' : correct ? 'check' : 'close'} size={26} strokeWidth={3.2} />
         </span>
         <div className={styles.fbText}>
-          <span className={styles.fbTitle}>{title}</span>
+          {title && <span className={styles.fbTitle}>{title}</span>}
           {detail && (
             <div className={styles.fbDetail} data-fit-box>
               {detail}

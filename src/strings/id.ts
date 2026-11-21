@@ -39,7 +39,7 @@ export const t = {
     tryAgain: 'Coba lagi',
     sectionRetry: 'Ulang bagian ini',
     productionRetry: 'Coba lagi dua tugas ketik.',
-    wait: 'Kembali besok untuk ulangan.',
+    wait: 'Besok kita ulang.',
     mastered: 'Paw 01 selesai!',
     reasons: {
       particle: 'Tulis は, bukan わ.',

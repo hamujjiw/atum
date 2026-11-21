@@ -12,12 +12,13 @@ import styles from './Exercises.module.css'
 
 interface MatchExerciseProps {
   question: MatchQuestion
+  showHint?: boolean
   onDone: (hadMistake: boolean) => void
 }
 
 type Side = 'left' | 'right'
 
-export function MatchExercise({ question, onDone }: MatchExerciseProps) {
+export function MatchExercise({ question, showHint = true, onDone }: MatchExerciseProps) {
   const { audio } = useAid()
   const left = useMemo(
     () => shuffle(question.pairs.map((pair, index) => ({ text: pair[0], index }))),
@@ -126,7 +127,7 @@ export function MatchExercise({ question, onDone }: MatchExerciseProps) {
     <>
       <div className={styles.headText}>
         <h1 className={styles.title}>{t.questions.L05}</h1>
-        <p className={styles.muted}>{t.questions.L05Hint}</p>
+        {showHint && <p className={styles.muted}>{t.questions.L05Hint}</p>}
       </div>
       <div className={styles.matchGrid}>
         {left.flatMap((entry, row) => {

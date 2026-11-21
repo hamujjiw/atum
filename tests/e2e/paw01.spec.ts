@@ -128,16 +128,17 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   const server = await signIn(page, 'new')
   const capture = async (name: string) => {
     if (testInfo.project.name === 'webkit') {
+      await page.evaluate(() => document.fonts.ready)
       expect(
         await page.evaluate(() => [
           document.documentElement.scrollWidth,
           document.documentElement.scrollHeight,
         ]),
       ).toEqual([375, 660])
-      await page.screenshot({ path: testInfo.outputPath(`${name}.png`) })
+      await page.screenshot({ animations: 'disabled', path: testInfo.outputPath(`${name}.png`) })
     }
   }
-  await expect(heading(page, 'Sebutkan peranmu')).toBeVisible()
+  await expect(heading(page, 'Kata baru')).toBeVisible()
   await capture('vocabulary')
   await teachWords(page, 'one')
   await expect(heading(page, '〜は〜です')).toBeVisible()
@@ -146,17 +147,39 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(button(page, 'Dengarkan わたしはせんせいです')).toBeVisible()
   await capture('pattern')
   await forward(page)
+  await expect(page.getByRole('heading')).toHaveText('Apa artinya?')
   await expect(page.getByText('わたしはがくせいです')).toBeVisible()
   await capture('read')
   await expect(page.locator('ruby, [lang="ja-Latn"]')).toHaveCount(0)
   await button(page, 'Saya adalah guru.').click()
   await check(page)
   await expect(page.getByRole('status')).not.toHaveText('Benar!')
+  await capture('read-wrong')
   await button(page, 'Coba lagi').click()
   await choose(page, 'Saya adalah mahasiswa.')
+  await expect(page.getByRole('heading')).toHaveText('Apa yang kamu dengar?')
   await capture('listen')
   await choose(page, 'Saya adalah guru.')
   await expect(heading(page, '〜じゃないです')).toBeVisible()
+  const negativeExample = page.getByText('わたしはせんせいじゃないです', { exact: true })
+  const negativeAudio = button(page, 'Dengarkan わたしはせんせいじゃないです')
+  await expect(negativeExample).toBeVisible()
+  await expect(negativeAudio).toBeVisible()
+  await capture('negative-pattern')
+  expect(
+    await negativeExample.evaluate((element) => {
+      const text = document.createRange()
+      text.selectNodeContents(element)
+      const tops = Array.from(text.getClientRects(), (rect) => rect.top)
+      return Math.max(...tops) - Math.min(...tops)
+    }),
+  ).toBeLessThan(16)
+  const exampleBox = (await negativeExample.boundingBox())!
+  const audioBox = (await negativeAudio.boundingBox())!
+  expect(exampleBox.x + exampleBox.width).toBeLessThan(audioBox.x)
+  expect(
+    Math.abs(exampleBox.y + exampleBox.height / 2 - (audioBox.y + audioBox.height / 2)),
+  ).toBeLessThan(audioBox.height / 2)
   await expect
     .poll(() => server.tables.profiles.get(profile.id))
     .toMatchObject({
@@ -168,24 +191,41 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
       },
       history: { [localDate(today.getTime())]: { lessons: 1, reviews: 0 } },
     })
-  await capture('negative-pattern')
   await forward(page)
+  await capture('negative-read')
   await choose(page, 'Saya bukan guru.')
+  await capture('negative-listen')
   await choose(page, 'Saya bukan guru.')
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({ 'paw-01:two': { xpEarned: XP.lesson + XP.perfectBonus } })
+  await expect(page.getByRole('heading')).toHaveText('Kenalkan dirimu dengan です.')
   await capture('write')
-  await input(page).fill('わたしはがくせいです。わたしはがくせいじゃないです。')
+  await input(page).fill('あなたはせんせいです')
   await check(page)
   await expect(page.getByRole('status')).toContainText('Coba satu kalimat: nama atau peran saja.')
+  await capture('clarify')
   await button(page, 'Coba lagi').click()
   await expect(input(page)).toBeEditable()
   await write(page, 'リナです')
+  await capture('write-denial')
   await write(page, '私は先生じゃないです。')
   await teachWords(page, 'four', true)
+  await expect(page.getByRole('heading')).toHaveText('Pasangkan yang cocok')
+  await expect(page.getByText(/Ketuk satu di kiri/)).toHaveCount(0)
+  const foreignStudent = button(page, 'pelajar asing')
+  await expect(foreignStudent).toBeVisible()
+  expect(
+    await foreignStudent.evaluate((element) => {
+      const text = document.createRange()
+      text.selectNodeContents(element)
+      return new Set(Array.from(text.getClientRects(), (rect) => rect.top)).size
+    }),
+  ).toBe(1)
   await capture('match')
   await matchWords(page, 'four')
+  await expect(page.getByRole('heading')).toHaveText('Balas: “Saya mahasiswa.”')
+  await capture('npc-reply')
   await input(page).fill('私 は 先 生 です。')
   await check(page)
   const wrongRole = page.locator('mark')
@@ -209,9 +249,11 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(input(page)).toHaveValue('わたしはがくせいです')
   await check(page)
   await expect(page.getByRole('status')).toHaveText('Benar!')
+  await capture('write-correct')
   await forward(page)
 
-  await expect(heading(page, 'Bukti kenalan')).toBeVisible()
+  await expect(heading(page, 'Bilang “Saya guru.”')).toBeVisible()
+  await capture('palm-write')
   await expect(input(page)).not.toHaveAccessibleName(/は|です/)
   await input(page).fill('リナです')
   await check(page)
@@ -223,6 +265,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await forward(page)
   await choose(page, 'Saya adalah mahasiswa. / Saya bukan guru.')
   await expect(page.getByRole('status')).toContainText('dua tugas ketik')
+  await capture('palm-retry')
   expect(server.tables.progress.get(profile.id)?.lessons).not.toHaveProperty('paw-01:palm')
 
   await button(page, 'Ulang bagian ini').click()
@@ -235,7 +278,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await check(page)
   await expect(page.getByRole('status')).toHaveText('Belum tepat.')
   await forward(page)
-  await expect(page.getByText('Kembali besok untuk ulangan.')).toBeVisible()
+  await expect(heading(page, 'Besok kita ulang.')).toBeVisible()
+  await capture('wait')
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({
@@ -243,17 +287,19 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
       'paw-01:four': { xpEarned: XP.lesson },
     })
   await page.reload()
-  await expect(page.getByText('Kembali besok untuk ulangan.')).toBeVisible()
+  await expect(heading(page, 'Besok kita ulang.')).toBeVisible()
   const tomorrow = new Date(today)
   tomorrow.setDate(today.getDate() + 1)
   await page.clock.setFixedTime(tomorrow)
   await page.reload()
-  await expect(heading(page, 'Ulang kenalan')).toBeVisible()
+  await expect(heading(page, 'Di kelas: “Saya mahasiswa.”')).toBeVisible()
+  await capture('review')
   await write(page, 'わたしはがくせいです')
   await write(page, '先生じゃないです')
   await choose(page, 'Saya bukan guru. / Saya adalah guru.')
   await matchWords(page, 'review')
   await expect(page.getByText('Paw 01 selesai!')).toBeVisible()
+  await capture('complete')
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({
@@ -271,7 +317,7 @@ test('Paw 01: an older account keeps mapped lessons and earns new evidence separ
   page,
 }) => {
   const server = await signIn(page, 'migrated')
-  await expect(heading(page, 'Sebutkan peranmu')).toBeVisible()
+  await expect(heading(page, 'Kata baru')).toBeVisible()
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(before.progress.lessons['f-u1-l1']).toMatchObject({ fromLegacy: true })
   expect(before.user.stats.xpTotal).toBe(250)

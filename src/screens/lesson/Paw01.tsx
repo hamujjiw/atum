@@ -182,6 +182,7 @@ function Writing({
         } else if (grade) advance()
       }}
     >
+      <h1 className={styles.prompt}>{wrongRole ? prompt : <label htmlFor={id}>{prompt}</label>}</h1>
       {question.npc && (
         <div className={styles.npc}>
           <Cat mood="happy" size={64} label="" />
@@ -189,35 +190,28 @@ function Writing({
         </div>
       )}
       {wrongRole ? (
-        <>
-          <p className={styles.prompt}>{prompt}</p>
-          <MarkedRole value={value} fragment={wrongRole} />
-        </>
+        <MarkedRole value={value} fragment={wrongRole} />
       ) : (
-        <>
-          <label className={styles.prompt} htmlFor={id}>
-            {prompt}
-          </label>
-          <input
-            id={id}
-            className={styles.input}
-            lang="ja"
-            value={value}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            enterKeyHint="done"
-            readOnly={grade !== null}
-            {...kanaInput}
-          />
-        </>
+        <input
+          id={id}
+          className={styles.input}
+          lang="ja"
+          value={value}
+          autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="done"
+          readOnly={grade !== null}
+          {...kanaInput}
+        />
       )}
       {grade ? (
         <div className={styles.feedbackDock}>
           <FeedbackPanel
             correct={grade.status === 'correct'}
-            title={grade.status === 'correct' ? copy.correct : copy.wrong}
+            title={grade.status === 'correct' ? copy.correct : undefined}
+            peek={false}
             detail={
               grade.status !== 'correct' && (
                 <>
@@ -270,7 +264,7 @@ function Understanding({
   }
   return (
     <div className={styles.exercise}>
-      <h2 className={styles.prompt}>{copy[question.kind]}</h2>
+      <h1 className={styles.prompt}>{copy[question.kind]}</h1>
       {question.kind === 'listen' ? (
         <div className={styles.audio}>
           {question.lines.map((line, index) => (
@@ -350,7 +344,7 @@ function Vocabulary({
   return (
     <div className={styles.exercise}>
       <AidContext.Provider value={NO_AID}>
-        <MatchExercise question={question} onDone={setHadMistake} />
+        <MatchExercise question={question} showHint={false} onDone={setHadMistake} />
       </AidContext.Provider>
       <Button block disabled={hadMistake === null} onClick={() => onNext(!hadMistake)}>
         {t.common.continue}
@@ -413,15 +407,10 @@ export function Paw01() {
           />
         </header>
         <div className={styles.body}>
-          {(!card || 'type' in card) && (
-            <h1 className={styles.title}>
-              {current && !waiting ? local(current.title) : copy.title}
-            </h1>
-          )}
           {waiting || !current ? (
             <>
               <Cat mood="cheer" size={120} label="" />
-              <p>{waiting ? copy.wait : copy.mastered}</p>
+              <h1 className={styles.title}>{waiting ? copy.wait : copy.mastered}</h1>
               <Button block onClick={back}>
                 {t.common.continue}
               </Button>

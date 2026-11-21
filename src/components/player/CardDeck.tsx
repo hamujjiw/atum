@@ -171,7 +171,11 @@ export function PatternExample({
       gloss ? [[text, gloss] as const] : [],
     ),
   )
-  const fit = fitSentence([groupsOfText(example.jp).flat()], NO_READING, column - 52)
+  const fit = fitSentence(
+    [groupsOfText(example.jp).flat()],
+    NO_READING,
+    column - (allowAid ? 52 : 64),
+  )
   const aid = !allowAid
     ? ''
     : reading.romaji
@@ -179,7 +183,7 @@ export function PatternExample({
       : reading.furigana
         ? kanaOf(example.jp)
         : ''
-  const sentence = (
+  const sentence = allowAid ? (
     <HintText
       text={example.jp}
       size={fit.size}
@@ -188,6 +192,15 @@ export function PatternExample({
       reading={NO_READING}
       hints={false}
     />
+  ) : (
+    <Jp
+      style={{
+        fontSize: `var(${JP_TOKEN[fit.size]})`,
+        whiteSpace: fit.lines === 1 ? 'nowrap' : undefined,
+      }}
+    >
+      {example.jp}
+    </Jp>
   )
   return (
     <div className={styles.patternExample}>
@@ -210,28 +223,34 @@ export function PatternExample({
         <ListenButton text={example.audioText} label={`${t.common.listen} ${example.jp}`} />
       </div>
       <p className={styles.patternMeaning}>{example.meaning}</p>
-      <BottomSheet open={showMeanings} onClose={() => setShowMeanings(false)} title={t.teach.hint}>
-        <div className={styles.patternAid}>
-          <p className={styles.patternAidSentence} lang="ja">
-            {example.jp}
-          </p>
-          {aid && (
-            <p className={styles.patternReading} lang={reading.romaji ? 'ja-Latn' : 'ja'}>
-              {aid}
+      {allowAid && (
+        <BottomSheet
+          open={showMeanings}
+          onClose={() => setShowMeanings(false)}
+          title={t.teach.hint}
+        >
+          <div className={styles.patternAid}>
+            <p className={styles.patternAidSentence} lang="ja">
+              {example.jp}
             </p>
+            {aid && (
+              <p className={styles.patternReading} lang={reading.romaji ? 'ja-Latn' : 'ja'}>
+                {aid}
+              </p>
+            )}
+          </div>
+          {taps && (
+            <dl className={styles.patternGlosses}>
+              {[...glosses].map(([word, gloss]) => (
+                <div key={word}>
+                  <dt lang="ja">{word}</dt>
+                  <dd>{gloss.meaning}</dd>
+                </div>
+              ))}
+            </dl>
           )}
-        </div>
-        {taps && (
-          <dl className={styles.patternGlosses}>
-            {[...glosses].map(([word, gloss]) => (
-              <div key={word}>
-                <dt lang="ja">{word}</dt>
-                <dd>{gloss.meaning}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-      </BottomSheet>
+        </BottomSheet>
+      )}
     </div>
   )
 }
