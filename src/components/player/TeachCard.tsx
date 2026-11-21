@@ -4,14 +4,13 @@ import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { katakanaToHiragana } from '@/domain/romaji'
-import { readingLetters } from '@/domain/readingLetters'
 import { JP_TOKEN } from '@/domain/layoutScale'
+import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { useChoiceSize } from '@/hooks/useLayoutScale'
-import { useLearnedKanji } from '@/hooks/useExerciseDisplay'
-import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { cx } from '@/lib/cx'
-import { kanjiReadings, romajiOf } from '@/services/local/contentService'
+import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Teach.module.css'
 import player from './Player.module.css'
@@ -115,22 +114,8 @@ function Relation({ item }: { item: Item }) {
 
 const KANJI_CARD_WORDS = 3
 
-function kanjiText(text: string, kana: string, learned: ReadonlySet<string>) {
-  return readingLetters(text, new Map([[text, { kana, meaning: '', romaji: '' }]]), kanjiReadings)
-    .flatMap((word) => word.units)
-    .map((unit, index) =>
-      unit.kind === 'kanji' &&
-      ![...unit.text].every((char) => char === '々' || learned.has(char)) ? (
-        <ReadingWord key={index} text={unit.text} kana={unit.kana ?? kana} />
-      ) : (
-        unit.text
-      ),
-    )
-}
-
 /** Arti, bacaan on dan kun, serta kata-kata yang memakai kanji baru ini (tugas 19). */
 function KanjiFacts({ item }: { item: Item }) {
-  const learned = useLearnedKanji()
   const words = (item.words ?? []).slice(0, KANJI_CARD_WORDS)
   return (
     <>
@@ -156,7 +141,7 @@ function KanjiFacts({ item }: { item: Item }) {
             {words.map((word) => (
               <li key={word.jp} className={styles.kanjiWord}>
                 <Jp className={cx(styles.exampleWord, words.length > 1 && styles.exampleWordSmall)}>
-                  {kanjiText(word.jp, word.kana, learned)}
+                  <ReadingWord text={word.jp} kana={word.kana} />
                 </Jp>
                 <span className={styles.exampleMeaning}>{word.meaning}</span>
               </li>
@@ -175,7 +160,7 @@ const play = (item: Item) =>
     : audioService.play(item.audioText)
 
 export function TeachCard({ item, autoAudio, compact = false, onContinue, showRomaji = true }: TeachCardProps) {
-  const learned = useLearnedKanji()
+  const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
   const button = useRef<HTMLButtonElement>(null)
 
@@ -225,7 +210,18 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
           >
             {item.type === 'kanji' || carrier ? (
               <AidContext value={PLACEMENT_AID}>
-                {kanjiText(item.jp, item.kana ?? item.audioText, learned)}
+                {item.type === 'kanji' && isKanjiLearned(item.jp) ? (
+                  item.jp
+                ) : (
+                  <ReadingWord
+                    text={item.jp}
+                    kana={
+                      item.type === 'kanji'
+                        ? kanjiGlyphReading(item)
+                        : (item.kana ?? item.audioText)
+                    }
+                  />
+                )}
               </AidContext>
             ) : (
               item.jp

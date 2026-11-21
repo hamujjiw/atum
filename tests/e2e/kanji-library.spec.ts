@@ -257,6 +257,7 @@ async function sessionScreens(page: Page, info: TestInfo, mode: string, captured
     }
     const next = page.getByRole('button', { name: 'Lanjut', exact: true })
     if (await next.isVisible()) {
+      await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
       await take(`${mode}-feedback`)
       await next.click()
       continue

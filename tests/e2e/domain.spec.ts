@@ -4,6 +4,30 @@ import { exerciseSpelling, learnedKanjiOf } from '../../src/domain/exerciseDispl
 import { buildPractice, practiceSize } from '../../src/domain/practice.ts'
 import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
 import { buildFlashDeck } from '../../src/domain/flash.ts'
+import { kanjiGlyphReading } from '../../src/domain/kanjiGlyph.ts'
+
+test('bacaan glyph kanji: bacaan huruf, bukan seluruh kata pembawa, dan data tanpa bacaan', () => {
+  const item: Item = {
+    id: 'kanji:人',
+    type: 'kanji',
+    jp: '人',
+    on: 'ジン、ニン',
+    kun: 'ひと',
+    audioText: 'ひと',
+  }
+  expect(kanjiGlyphReading(item)).toBe('ひと')
+  expect(
+    kanjiGlyphReading({
+      ...item,
+      jp: '習',
+      on: 'シュウ',
+      kun: 'なら（う）',
+      audioText: 'れんしゅうします',
+    }),
+  ).toBe('しゅう')
+  expect(kanjiGlyphReading({ ...item, on: undefined, kun: undefined })).toBe('ひと')
+  expect(kanjiGlyphReading({ ...item, on: undefined, kun: undefined, audioText: '' })).toBe('')
+})
 
 test('pilihan dan pasangan: homofon tetap berbeda sesudah ejaan mengikuti kanji yang dipelajari', () => {
   const words: Item[] = [

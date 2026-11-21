@@ -24,7 +24,6 @@ import { ListenButton } from './ListenButton'
 import { Utterance } from './Utterance'
 import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
-import player from '../player/Player.module.css'
 
 interface ChoiceExerciseProps {
   question: ChoiceQuestion
@@ -269,11 +268,9 @@ export function ChoiceExercise({
   }
 
   const wordPrompt = question.type === 'L01' && !kanaTexts.has(question.prompt.jp)
-  const PromptGroup = question.items.some((id) => /^(kanji:|kanjiword:|kanjicarrier:)/.test(id)) ? 'div' : Fragment
 
   return (
     <>
-      <PromptGroup {...(PromptGroup === 'div' ? {className: player.patternIntro} : {})}>
       {utterance ?? <h1 className={styles.title}>{title}</h1>}
 
       {question.type === 'L01' && (
@@ -360,7 +357,6 @@ export function ChoiceExercise({
       )}
 
       {intro}
-      </PromptGroup>
 
       {picture ? (
         <div

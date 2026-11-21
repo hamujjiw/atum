@@ -15,7 +15,6 @@ import {
 import type { ChoiceQuestion } from '@/domain/content'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
-import { ExerciseContext } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
@@ -199,17 +198,15 @@ export function FlashChallenge() {
         </span>
         {run.combo >= 2 && <span className={styles.combo}>{t.lesson.comboLabel(run.combo)}</span>}
       </div>
-      <ExerciseContext value="regular">
-        <div key={run.index} className={cx(player.body, styles.fast)}>
-          <ChoiceExercise
-            question={question}
-            checked={picked !== null}
-            selected={picked}
-            onSelect={answer}
-            autoAudio={question.type === 'L02'}
-          />
-        </div>
-      </ExerciseContext>
+      <div key={run.index} className={cx(player.body, styles.fast)}>
+        <ChoiceExercise
+          question={question}
+          checked={picked !== null}
+          selected={picked}
+          onSelect={answer}
+          autoAudio={question.type === 'L02'}
+        />
+      </div>
     </div>
   )
 }

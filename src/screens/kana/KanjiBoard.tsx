@@ -1,5 +1,5 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { Fragment, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Jp, ProgressBar } from '@/components/ui'
@@ -8,16 +8,15 @@ import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
+import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { availableKanji } from '@/domain/kanjiAvailability'
-import { readingLetters } from '@/domain/readingLetters'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { cx } from '@/lib/cx'
-import { useLearnedKanji } from '@/hooks/useExerciseDisplay'
 import { useCourseView } from '@/hooks/useCourseView'
-import { AidContext, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
-import { citySigns, course, itemsById, kanjiReadings } from '@/services/local/contentService'
+import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './KanaTable.module.css'
 
@@ -30,34 +29,16 @@ function levelText(level: number) {
 }
 
 function WithReading({ word }: { word: KanjiWord }) {
-  const learned = useLearnedKanji()
-  const parts = readingLetters(
-    word.jp,
-    new Map([[word.jp, { kana: word.kana, meaning: word.meaning, romaji: '' }]]),
-    kanjiReadings,
-  ).flatMap((word) => word.units)
   return (
     <Jp className={styles.exampleJp}>
-      {parts.map((part, index) => (
-        <Fragment key={index}>
-          {part.kind === 'kanji' &&
-          ![...part.text].every((char) => char === '々' || learned.has(char)) ? (
-            <ReadingWord
-              text={part.text}
-              kana={part.kana ?? word.kana}
-              rtClassName={styles.exampleRt}
-            />
-          ) : (
-            part.text
-          )}
-        </Fragment>
-      ))}
+      <ReadingWord text={word.jp} kana={word.kana} rtClassName={styles.exampleRt} />
     </Jp>
   )
 }
 
 /** Tab Huruf bagian Kanji: kanji dari Tahap 2 dan seterusnya, dilatih di dalam kata, belajar 2 per sesi. */
 export function KanjiBoard({ host }: { host: ReactNode }) {
+  const isKanjiLearned = useKanjiLearned()
   const navigate = useNavigate()
   const { srs, progress } = useAppState()
   const view = useCourseView()
@@ -162,10 +143,10 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                         onClick={() => tap(item)}
                       >
                         <Jp glyph className={styles.kana}>
-                          {level(item.id) > 0 ? (
+                          {isKanjiLearned(item.jp) ? (
                             item.jp
                           ) : (
-                            <ReadingWord text={item.jp} kana={item.audioText} />
+                            <ReadingWord text={item.jp} kana={kanjiGlyphReading(item)} />
                           )}
                         </Jp>
                         {state === 'stamped' && (
@@ -187,7 +168,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
             <div className={styles.sheetHero}>
               <div className={styles.sheetPlay}>
                 <Jp glyph className={styles.sheetKana}>
-                  {openLevel > 0 ? open.jp : <ReadingWord text={open.jp} kana={open.audioText} />}
+                  {isKanjiLearned(open.jp) ? (
+                    open.jp
+                  ) : (
+                    <ReadingWord text={open.jp} kana={kanjiGlyphReading(open)} />
+                  )}
                 </Jp>
               </div>
               <ListenButton text={open.audioText} label={`${t.common.listen} ${open.jp}`} />

@@ -116,10 +116,8 @@ for (const learned of [false, true]) {
         if (await help.count()) {
           if ((await help.getAttribute('aria-expanded')) !== 'true') await help.click()
           await expect(page.getByRole('tooltip')).toBeVisible()
-          if (learned)
-            await expect(page.getByRole('tooltip').locator('[lang="ja"]')).toContainText(
-              /いきます|かえります/,
-            )
+          await expect(page.getByRole('tooltip')).toContainText(/pergi|pulang/)
+          await expect(page.getByRole('tooltip').locator('[lang="ja-Latn"]')).toHaveCount(0)
           await help.click()
         }
       }

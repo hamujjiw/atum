@@ -9,9 +9,9 @@ import {
 } from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
+import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
-import { HintBox } from '@/components/exercises/HintBox'
 import { capitalFirst } from '@/domain/layoutScale'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
@@ -186,18 +186,11 @@ export function LessonPlayer({
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
-  const kanjiQuestion = question?.items.some(
-    (id) =>
-      id.startsWith('kanji:') || id.startsWith('kanjiword:') || id.startsWith('kanjicarrier:'),
-  )
-  const QuestionBody = kanjiQuestion ? 'div' : Fragment
   const questionKey = `${entry?.index ?? 'x'}-${run.position}`
   const unfamiliar = (id: string) => teaches && !known.has(id) && id in items
   const isKana = (id: string) => items[id]?.type === 'kana'
   // Di tab Huruf, kanji baru dikenalkan lewat kartu seperti huruf kana.
-  const hasCard = (id: string) =>
-    isKana(id) ||
-    (mode === 'learn' && (items[id]?.type === 'kanji' || id.startsWith('kanjicarrier:')))
+  const hasCard = (id: string) => isKana(id) || (mode === 'learn' && items[id]?.type === 'kanji')
   const newItems = (limit: number) =>
     question
       ? question.items.filter((id) => unfamiliar(id) && (exposures.get(id) ?? 0) < limit)
@@ -360,15 +353,14 @@ export function LessonPlayer({
       if (!question || phase !== 'answering') return
       // Pasangan (L05) sudah berbunyi per pasangan; menulis huruf (L08) berbunyi sekali di akhir.
       if (question.type === 'L08' && !skipped) audioService.cue(hadMistake ? 'wrong' : 'correct')
-      const correct = !hadMistake && !skipped
       answers.current.push({
         questionId: question.id,
         itemIds: question.items,
-        correct,
+        correct: !hadMistake,
         ...(itemResults && { itemResults }),
       })
-      setLastCorrect(correct)
-      setCombo((value) => (correct ? value + 1 : 0))
+      setLastCorrect(!hadMistake)
+      setCombo((value) => (hadMistake ? 0 : value + 1))
       setPhase('checked')
     },
     [question, phase],
@@ -409,12 +401,6 @@ export function LessonPlayer({
 
   const feedbackDetail = () => {
     if (!question || lastCorrect === null) return undefined
-    const kanjiSession = question.items.some(
-      (id) =>
-        id.startsWith('kanji:') || id.startsWith('kanjicarrier:') || id.startsWith('kanjiword:'),
-    )
-    if (kanjiSession && (lastCorrect || question.type === 'L08' || question.type === 'L05'))
-      return undefined
     if (question.type === 'L05') return lastCorrect ? t.feedback.matchDone : undefined
     if (question.type === 'L08') return lastCorrect ? t.feedback.traceDone : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
@@ -426,31 +412,30 @@ export function LessonPlayer({
         : (question.accept[0] ?? '')
     const single = question.items.length === 1 ? items[question.items[0] ?? ''] : undefined
     const glossLine =
-      single && !silent && (question.type === 'L01' || question.type === 'L03')
-        ? single.type === 'kana'
-          ? `${single.romaji ?? ''}`
-          : `= ${single.meaning ?? ''}`
+      single?.type !== 'kana' &&
+      single?.meaning &&
+      !silent &&
+      (question.type === 'L01' || question.type === 'L03')
+        ? `= ${single.meaning}`
         : null
     return (
       <>
-        {!kanjiSession && <span>{t.feedback.correctAnswer}</span>}
+        <span>{t.feedback.correctAnswer}</span>
         <div className={styles.fbAnswer}>
           {isJapanese(answer) ? (
-            <AidContext value={aid}>
-              <FeedbackAnswer text={answer} />
-            </AidContext>
+            <FeedbackAnswer text={answer} />
           ) : question.type === 'L06' ? (
             capitalFirst(answer)
           ) : (
             answer
           )}
         </div>
-        {!kanjiSession && glossLine && single && (
+        {glossLine && single && (
           <span>
             <Jp>{single.jp}</Jp> {glossLine}
           </span>
         )}
-        {!kanjiSession && question.explanation && <span>{question.explanation}</span>}
+        {question.explanation && <span>{question.explanation}</span>}
       </>
     )
   }
@@ -471,53 +456,65 @@ export function LessonPlayer({
               tone={hot ? 'gold' : 'success'}
               flash={silent ? 0 : combo}
             />
-            <div className={styles.barWrap}>
-              <ProgressBar
-                value={progress}
-                label={t.lesson.progressLabel}
-                tone={hot ? 'gold' : 'success'}
-                flash={silent ? 0 : combo}
-              />
-              {!silent && combo >= COMBO_SHOWN && (
-                <span
-                  key={combo}
-                  className={cx(styles.combo, hot && styles.comboHot)}
-                  style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
-                  aria-label={t.lesson.combo(combo)}
-                >
-                  {t.lesson.comboLabel(combo)}
-                </span>
-              )}
-            </div>
-            {label && <span className={styles.topLabel}>{label}</span>}
-            {question && !silent && (phase === 'answering' || phase === 'checked') && (
-              <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
-            )}
-            {burst > 0 && (
-              <span key={burst} className={styles.burst} role="status">
-                <span className={styles.burstSparks} aria-hidden="true">
-                  {Array.from({ length: 8 }, (_, index) => (
-                    <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
-                  ))}
-                </span>
-                <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
+            {!silent && combo >= COMBO_SHOWN && (
+              <span
+                key={combo}
+                className={cx(styles.combo, hot && styles.comboHot)}
+                style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
+                aria-label={t.lesson.combo(combo)}
+              >
+                {t.lesson.comboLabel(combo)}
               </span>
             )}
           </div>
-
-          {phase === 'cards' && (
-            <CardDeck
-              cards={cards}
-              index={cardIndex}
-              romajiMode={romajiMode}
-              items={items}
-              onNext={() =>
-                cardIndex + 1 < cards.length
-                  ? setCardIndex((value) => value + 1)
-                  : setPhase('answering')
-              }
-            />
+          {label && <span className={styles.topLabel}>{label}</span>}
+          {question && !silent && (phase === 'answering' || phase === 'checked') && (
+            <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
           )}
+          {burst > 0 && (
+            <span key={burst} className={styles.burst} role="status">
+              <span className={styles.burstSparks} aria-hidden="true">
+                {Array.from({ length: 8 }, (_, index) => (
+                  <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
+                ))}
+              </span>
+              <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
+            </span>
+          )}
+        </div>
+
+        {phase === 'cards' && (
+          <CardDeck
+            cards={cards}
+            index={cardIndex}
+            romajiMode={romajiMode}
+            items={items}
+            onNext={() =>
+              cardIndex + 1 < cards.length
+                ? setCardIndex((value) => value + 1)
+                : setPhase('answering')
+            }
+          />
+        )}
+
+        {/* Layar penanda menunggu pop kombo selesai, supaya tidak ada dua kucing sekaligus. */}
+        {phase === 'marker' && !pop && (
+          <MarkerScene
+            key={run.position}
+            kind={question?.bare && !entry?.retry ? 'bare' : 'retry'}
+            retries={retryCount(run)}
+            onContinue={() => setPhase('answering')}
+          />
+        )}
+
+        {question && toTeach && items[toTeach] && !pop && (
+          <TeachCard
+            key={toTeach}
+            item={items[toTeach]}
+            autoAudio={autoAudio}
+            onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
+          />
+        )}
 
         {question &&
           !toTeach &&
@@ -639,66 +636,56 @@ export function LessonPlayer({
                       className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
                       aria-hidden={phase === 'checked' || undefined}
                     >
-                      <Button block variant="ghost" onClick={() => onMatchDone(false, true)}>
-                        {t.questions.traceSkip}
+                      <Button block disabled={!canCheck} onClick={check}>
+                        {silent ? t.common.continue : t.common.check}
                       </Button>
-                    </div>
-                  ) : (
-                    question.type !== 'L05' && (
-                      <div
-                        className={cx(styles.foot, phase === 'checked' && styles.footHeld)}
-                        aria-hidden={phase === 'checked' || undefined}
-                      >
-                        <Button block disabled={!canCheck} onClick={check}>
-                          {silent ? t.common.continue : t.common.check}
+                      {silent && (
+                        <Button block variant="ghost" onClick={() => grade(false)}>
+                          {t.placement.dontKnow}
                         </Button>
-                        {silent && (
-                          <Button block variant="ghost" onClick={() => grade(false)}>
-                            {t.placement.dontKnow}
-                          </Button>
-                        )}
-                      </div>
-                    )
-                  )}
-                </div>
-              </>
-            )}
-
-          {pop && <ComboPop page={pop} onDone={closePop} />}
-
-          {question && (
-            <ReportSheet
-              open={reportOpen}
-              onClose={() => setReportOpen(false)}
-              report={{
-                questionId: question.id,
-                questionText: describeQuestion(question),
-                context: `${location.pathname}${location.search}`,
-              }}
-            />
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
+            </AidContext>
           )}
 
-          <Modal
-            open={exitOpen}
-            onClose={() => setExitOpen(false)}
-            showClose={false}
-            role="alertdialog"
-            title={t.lesson.exitTitle}
-            illustration={<Cat mood="sad" size={120} label="" />}
-            actions={
-              <>
-                <Button block onClick={() => setExitOpen(false)}>
-                  {t.lesson.exitStay}
-                </Button>
-                <Button block variant="ghost" onClick={onExit}>
-                  {t.lesson.exitLeave}
-                </Button>
-              </>
-            }
-          >
-            <p>{t.lesson.exitBody}</p>
-          </Modal>
-        </div>
-      </AidContext>
+        {pop && <ComboPop page={pop} onDone={closePop} />}
+
+        {question && (
+          <ReportSheet
+            open={reportOpen}
+            onClose={() => setReportOpen(false)}
+            report={{
+              questionId: question.id,
+              questionText: describeQuestion(question),
+              context: `${location.pathname}${location.search}`,
+            }}
+          />
+        )}
+
+        <Modal
+          open={exitOpen}
+          onClose={() => setExitOpen(false)}
+          showClose={false}
+          role="alertdialog"
+          title={t.lesson.exitTitle}
+          illustration={<Cat mood="sad" size={120} label="" />}
+          actions={
+            <>
+              <Button block onClick={() => setExitOpen(false)}>
+                {t.lesson.exitStay}
+              </Button>
+              <Button block variant="ghost" onClick={onExit}>
+                {t.lesson.exitLeave}
+              </Button>
+            </>
+          }
+        >
+          <p>{t.lesson.exitBody}</p>
+        </Modal>
+      </div>
+    </AidContext>
   )
 }
