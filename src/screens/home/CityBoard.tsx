@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { ROUTE_KANA, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
 import { cx } from '@/lib/cx'
@@ -179,7 +180,7 @@ function Skyline({ city }: { city: string }) {
   )
 }
 
-/** Papan nama stasiun (ekimeihyō): kanji besar, kana, romaji, dan stasiun sebelum dan sesudahnya. */
+/** Papan nama stasiun (ekimeihyō): kanji besar, romaji, dan stasiun sebelum dan sesudahnya. */
 export function StationSign({
   city,
   compact = false,
@@ -197,11 +198,8 @@ export function StationSign({
       aria-label={t.city.sign(city.kanji, city.name)}
     >
       <Skyline city={city.id} />
-      <span className={styles.signKana} lang="ja">
-        {city.kana}
-      </span>
       <span className={styles.signKanji} lang="ja">
-        {city.kanji}
+        <KanjiRuby text={city.kanji} kana={city.kana} />
       </span>
       <span className={styles.signRomaji}>{city.name}</span>
       <span className={styles.signRail}>

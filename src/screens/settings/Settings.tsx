@@ -146,18 +146,6 @@ export function Settings() {
               />
             )}
           </div>
-          <div className={page.row}>
-            <span className={page.grow}>
-              <span>{t.settings.furigana}</span>
-            </span>
-            <Switch
-              checked={aidOn(settings?.furigana)}
-              label={t.settings.furigana}
-              onChange={(value) =>
-                void progressService.updateSettings({ furigana: value ? 'always' : 'never' })
-              }
-            />
-          </div>
         </div>
 
         <h2 className={page.section}>{t.settings.appearance}</h2>

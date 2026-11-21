@@ -6,6 +6,7 @@ import type { PlayerAnswer, PlayerResult } from '@/components/player/LessonPlaye
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import playerStyles from '@/components/player/Player.module.css'
 import { Button, Cat, ChoiceButton, Icon, Modal, type ChoiceState } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatMood } from '@/domain/mascot'
 import type { ChatTurn } from '@/domain/chat'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
@@ -16,7 +17,7 @@ import type { SceneId } from '@/domain/scene'
 import { shuffle } from '@/domain/shuffle'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
-import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
+import { AidContext, EXERCISE_AID } from '@/hooks/useReadingAid'
 import { useSpeaking } from '@/hooks/useSpeaking'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -224,7 +225,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
           <span lang="ja" className={styles.typedMarks}>
             {grade.marks.map((mark, position) => (
               <span key={position} className={mark.ok ? undefined : styles.miss}>
-                {mark.char}
+                <KanjiRuby text={mark.char} />
               </span>
             ))}
           </span>
@@ -238,7 +239,7 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
   }
 
   return (
-    <AidContext value={FULL_AID}>
+    <AidContext value={EXERCISE_AID}>
       <div className={styles.screen}>
         <ChatStage
           scene={turn.scene}

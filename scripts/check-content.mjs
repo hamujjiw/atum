@@ -449,7 +449,7 @@ for (const gap of readingGaps())
     `${gap.where}: 「${gap.piece}」 di 「${gap.text}」 tanpa bacaan (tambahkan ke kamus generator)`,
   )
 
-// Bacaan per huruf: setiap huruf kana dan kanji di semua teks Jepang punya bacaan saat romaji menyala.
+// Data bacaan tetap lengkap untuk materi belajar dan audio, meski soal tidak menampilkan bacaan.
 const sweep = sweepReadings()
 for (const failure of sweep.failures)
   problems.push(

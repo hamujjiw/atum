@@ -14,7 +14,7 @@
  * Bacaan tepat di tengah atas tiap huruf (keputusan bagian 1, bacaan per huruf). Ruby dibuat kolom flex supaya
  * romaji selalu berpusat di atas hurufnya di semua browser; hurufnya hanya direnggangkan sebanyak kelebihan romajinya.
  */
-.text ruby {
+.text:not(.compactRuby) ruby {
   display: inline-flex;
   flex-direction: column-reverse;
   align-items: center;
@@ -51,7 +51,7 @@
   text-wrap: balance;
 }
 
-.text rt {
+.text:not(.compactRuby) rt {
   display: block;
   /* Romaji tidak menjorok: lebar satuan = yang lebih besar antara hurufnya dan romaji + 2 px (Pedoman bagian 3). */
   margin: 0 1px 2px;
@@ -215,13 +215,6 @@
   flex-wrap: wrap;
   column-gap: 8px;
   min-width: 0;
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
-.introReading {
-  color: var(--color-done-text);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);

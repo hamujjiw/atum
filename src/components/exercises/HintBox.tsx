@@ -26,16 +26,7 @@ export function HintBox({ ids, items, fresh }: HintBoxProps) {
             {item.emoji && <span aria-hidden="true">{item.emoji} </span>}
             {item.jp}
           </Jp>
-          <span className={styles.introText}>
-            {item.meaning ? (
-              <>
-                <span>{item.meaning}</span>
-                {item.romaji && <span className={styles.introReading}>{item.romaji}</span>}
-              </>
-            ) : (
-              <span>{t.questions.soundsLike(item.romaji ?? '')}</span>
-            )}
-          </span>
+          {item.meaning && <span className={styles.introText}>{item.meaning}</span>}
           {item.type !== 'kana' && (
             <button
               type="button"

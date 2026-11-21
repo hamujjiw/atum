@@ -5,7 +5,6 @@ import type { TraceQuestion } from '@/domain/content'
 import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
 import { contentService } from '@/services'
-import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Exercises.module.css'
 
@@ -154,7 +153,7 @@ export function TraceExercise({ question, onDone }: TraceExerciseProps) {
         <Jp glyph className={styles.traceKana}>
           {question.kana}
         </Jp>
-        <span className={styles.traceRomaji}>{question.label ?? romajiOf(question.kana)}</span>
+        {question.label && <span className={styles.traceLabel}>{question.label}</span>}
       </div>
       <p className={styles.traceHelp}>
         {question.guided ? t.questions.traceGuided : t.questions.traceFree}

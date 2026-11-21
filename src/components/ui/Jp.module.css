@@ -1,3 +1,27 @@
+.annotation rt {
+  font-size: var(--type-caption);
+}
+
+.rubyWidth {
+  position: relative;
+  display: inline-block;
+}
+
+.rubyWidth::before {
+  content: attr(data-ruby-base);
+  visibility: hidden;
+}
+
+.rubyOverlay {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .kana {
   font-size: var(--jp-hero);
   line-height: 1.2;

@@ -116,18 +116,27 @@ export function plainOf(text: string): string {
   )
 }
 
-/**
- * Kamus untuk teks yang ditampilkan: kanji tunggal ikut masuk (dengan bacaan untuk suaranya sebagai furigana)
- * supaya soal seperti "Apa artinya? 六" juga berfurigana. Tidak dipakai untuk suara.
- */
+/** Bacaan on dan kun tiap kanji, untuk membagi furigana kelompok kanji per huruf. */
+export const kanjiReadings = kanjiReadingMap(itemList)
+
+/** Kamus tampilan juga memuat bacaan kanji tunggal, bukan bacaan kata contohnya. */
 export const displayGlossary = new Map<string, Gloss>([
   ...itemList
-    .filter((item) => item.type === 'kanji' && item.audioText)
+    .filter((item) => item.type === 'kanji' && kanjiReadings.get(item.jp)?.length)
     .map((item): [string, Gloss] => [
       item.jp,
-      { romaji: '', meaning: item.meaning ?? '', id: item.id, kana: item.audioText },
+      {
+        romaji: '',
+        meaning: item.meaning ?? '',
+        id: item.id,
+        kana: kanjiReadings.get(item.jp)?.[0],
+      },
     ]),
   ...glossary,
+  ...(course.cities ?? []).map((city): [string, Gloss] => [
+    city.kanji,
+    { romaji: '', meaning: city.name, kana: city.kana },
+  ]),
 ])
 
 /**
@@ -140,9 +149,6 @@ export const speechGlossary = new Map<string, Gloss>([
   ),
   ...glossary,
 ])
-
-/** Bacaan on dan kun tiap kanji, untuk membagi furigana dan romaji kelompok kanji per huruf. */
-export const kanjiReadings = kanjiReadingMap(itemList)
 
 /** Kanji yang diajarkan, dari huruf ke id butir SRS-nya. */
 export const kanjiChars = new Map(

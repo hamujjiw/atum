@@ -8,6 +8,29 @@ const kobeHidden = HIDDEN_CITIES.includes('kobe')
 const button = (page: import('@playwright/test').Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
 
+test('kota: the station sign shows only the conditional kana reading', async ({ page }) => {
+  await applyPreset(page, /^Siap tes tiket/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    delete state.srs.items['kanji:福']
+    delete state.srs.items['kanji:岡']
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/kota')
+  const sign = page.getByRole('img', { name: /Papan stasiun Fukuoka/ })
+  await expect(sign.locator('rt')).toHaveText('ふくおか')
+  await expect(sign).not.toContainText(/ふくおか.*ふくおか/s)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    for (const char of ['福', '岡'])
+      state.srs.items[`kanji:${char}`] = { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.reload()
+  await expect(sign).toContainText('福岡')
+  await expect(sign).not.toContainText('ふくおか')
+})
+
 test('kota: gerbang Shinkansen membuka tes tiket ke Hiroshima', async ({ page }) => {
   await applyPreset(page, /^Siap tes tiket/)
   await expect(page.getByRole('img', { name: /Papan stasiun Fukuoka/ })).toBeVisible()

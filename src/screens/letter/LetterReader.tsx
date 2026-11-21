@@ -8,11 +8,12 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
-import { furiganaParts, hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
+import { hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { letterSpeaker, spokenSentence, type LetterPara, type LetterScript } from '@/domain/letters'
 import { useAppState } from '@/hooks/useAppState'
+import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
-import { useFurigana } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
 import { course, displayGlossary, itemsById } from '@/services/local/contentService'
@@ -49,12 +50,13 @@ function originOf(itemId: string): string | null {
 }
 
 /** Kata berkanji dengan furigana di atasnya; yang tidak berkanji tampil biasa. */
-function Word({ segment, furigana }: { segment: Segment; furigana: boolean }) {
+function Word({ segment }: { segment: Segment }) {
+  const isKanjiLearned = useKanjiLearned()
   const reading = segment.gloss?.kana
-  if (!furigana || !reading || !hasKanji(segment.text)) return <>{segment.text}</>
+  if (!reading || !hasKanji(segment.text)) return <KanjiRuby text={segment.text} />
   return (
     <>
-      {furiganaParts(segment.text, reading).map((part, index) =>
+      {unreadKanjiParts(segment, isKanjiLearned).map((part, index) =>
         part.reading ? (
           <span key={index} className={styles.rubyUnit}>
             <ruby>
@@ -160,7 +162,6 @@ export function LetterReader({
 }: LetterReaderProps) {
   const catName = useCatName()
   const { srs } = useAppState()
-  const needsFurigana = useFurigana()
   const [sheetIndex, setSheetIndex] = useState(() =>
     Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
   )
@@ -240,7 +241,7 @@ export function LetterReader({
 
   useLayoutEffect(() => {
     if (text.current) spaceAdjacentReadings(text.current)
-  }, [needsFurigana, tokens])
+  }, [tokens])
 
   useEffect(() => {
     if (!pop) return
@@ -465,7 +466,7 @@ export function LetterReader({
                           openWord(key, segment, event.currentTarget)
                         }}
                       >
-                        <Word segment={segment} furigana={needsFurigana(segment.text)} />
+                        <Word segment={segment} />
                       </span>
                     )
                   })}
@@ -497,7 +498,7 @@ export function LetterReader({
           >
             <div className={styles.popHead}>
               <span lang="ja" className={styles.popJp}>
-                {pop.segment.text}
+                <Word segment={pop.segment} />
               </span>
               {popGloss.kana && hasKanji(pop.segment.text) && (
                 <span lang="ja" className={styles.popReading}>

@@ -5,6 +5,7 @@ import clipTrain from '@/assets/kota/tiba-kereta.png'
 import hiroshimaArt from '@/assets/kota/hiroshima.svg'
 import okayamaArt from '@/assets/kota/okayama.jpg'
 import { Button, Cat } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CityMeta } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -89,7 +90,7 @@ export function CityArrival({ city, next }: { city: CityMeta; next: string }) {
                 aria-label={`${t.cityArrival.stamp}: ${city.name}`}
               >
                 <span className={styles.stampKanji} lang="ja">
-                  {city.kanji}
+                  <KanjiRuby text={city.kanji} kana={city.kana} />
                 </span>
                 <span className={styles.stampLine}>{city.name.toUpperCase()}</span>
                 <span className={styles.stampDate} lang="ja">
