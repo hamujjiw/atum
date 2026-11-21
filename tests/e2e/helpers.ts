@@ -71,6 +71,8 @@ export async function playUntil(
   done: RegExp,
   answer?: Answerer,
   labels: Labels = LABELS.id,
+  /** Jawaban soal mengetik; tanpa ini kolom diisi "a". */
+  typed?: Answerer,
 ) {
   for (let step = 0; step < 250; step += 1) {
     await settled(page)
@@ -89,7 +91,8 @@ export async function playUntil(
     }
     const input = page.locator('input[lang="ja"]')
     if (await input.count()) {
-      await input.fill('a')
+      await freshQuestion(page)
+      await input.fill((typed && (await typed(page))) || 'a')
       await button(page, labels.check).click()
       continue
     }
