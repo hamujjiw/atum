@@ -1,0 +1,118 @@
+import { expect, test } from './base.ts'
+import { applyPreset } from './helpers.ts'
+import { accountState } from './accounts.ts'
+import stagesJson from '../../content/stages.json' with { type: 'json' }
+import letters from '../../content/letters.json' with { type: 'json' }
+import type { Course } from '../../src/domain/content.ts'
+import { HIDDEN_CITIES, tahapOf, stageNumber } from '../../src/domain/city.ts'
+
+const course = stagesJson as unknown as Course
+
+for (const account of ['new', 'migrated'] as const) {
+  test(`kontras contoh popover semua kota dan tahap — ${account}`, async ({ page }, info) => {
+    if (info.project.name === 'chromium') await page.setViewportSize({ width: 1280, height: 800 })
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'light' })
+    await applyPreset(page, /^Pelajar aktif/)
+    const state = accountState(account)
+    state.user!.settings.arrivals = ['fukuoka', 'hiroshima', 'okayama']
+    state.user!.settings.romaji = 'always'
+    for (const letter of letters.letters)
+      state.progress.lessons[letter.id] = {
+        openedAt: Date.now(),
+        completedAt: null,
+        bestAccuracy: 0,
+        timesCompleted: 0,
+        sessionsDone: 0,
+      }
+    for (const stage of course.stages) {
+      if (stage.kanaGate) state.progress.units[stage.kanaGate] = { status: 'completed' }
+      for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
+    }
+    await page.addInitScript((state) => {
+      state.user!.settings.city = new URLSearchParams(location.search).get('kota') ?? 'hiroshima'
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    }, state)
+    for (const city of ['hiroshima', 'fukuoka', 'okayama'].filter(
+      (id) => !HIDDEN_CITIES.includes(id),
+    )) {
+      await page.goto(`/belajar?kota=${city}`)
+      await page.keyboard.press('Escape')
+      const saved = await page.evaluate(async () => {
+        const path = '/src/services/local/store.ts'
+        const { store } = await import(/* @vite-ignore */ path)
+        return store.getState()
+      })
+      if (account === 'migrated') {
+        expect(saved.progress.lessons['k1-u1-l1']).toBeUndefined()
+        expect(
+          Object.values(saved.progress.lessons).some(
+            (lesson) => (lesson as { fromLegacy?: boolean }).fromLegacy,
+          ),
+        ).toBe(true)
+      }
+      for (const stage of course.stages.filter((entry) => entry.city === city)) {
+        const lessons = stage.units.flatMap((unit) =>
+          unit.lessons.map((lesson) => ({ unit, lesson })),
+        )
+        const chosen =
+          lessons.find(({ lesson }) => lesson.title === 'Bilang pagi atau sore') ??
+          lessons.find(({ lesson }) => lesson.examples?.length)
+        expect(chosen).toBeTruthy()
+        const { unit, lesson } = chosen!
+        await page
+          .locator(`[data-unit="${unit.id}"] [data-toe]`)
+          .nth(unit.lessons.indexOf(lesson))
+          .click()
+        const panel = page.getByRole('dialog', { name: lesson.title, exact: true })
+        await expect(panel).toBeVisible()
+        await panel.evaluate(async (element) => {
+          await Promise.all(element.getAnimations().map((animation) => animation.finished))
+        })
+        await expect(panel).toHaveCSS('opacity', '1')
+        await expect(panel.locator('[lang="ja"]')).not.toHaveCount(0)
+        await expect(panel.locator('rt[lang="ja-Latn"]')).not.toHaveCount(0)
+        if (
+          process.env.SHOTS &&
+          account === 'new' &&
+          city === 'hiroshima' &&
+          [1, 2].includes(stageNumber(stage))
+        ) {
+          await page.screenshot({
+            path: `${process.env.SHOTS}/${process.env.SHOT_PHASE ?? 'after'}-${info.project.name}-${city}-${stage.number}.png`,
+          })
+        }
+        const rows = await panel.evaluate((panel) => {
+          const rgb = (value: string) =>
+            value
+              .match(/[\d.]+/g)!
+              .slice(0, 3)
+              .map(Number)
+          const luminance = (color: number[]) =>
+            color
+              .map((v) => {
+                const s = v / 255
+                return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+              })
+              .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i]!, 0)
+          const bg = luminance(rgb(getComputedStyle(panel).backgroundColor))
+          return [...panel.querySelectorAll('[lang="ja"], ruby, rt')]
+            .filter((el) => el.textContent?.trim())
+            .map((el) => {
+              const fg = luminance(rgb(getComputedStyle(el).color))
+              return {
+                text: el.textContent,
+                color: getComputedStyle(el).color,
+                ratio: (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05),
+              }
+            })
+        })
+        for (const row of rows)
+          expect(
+            row.ratio,
+            `${city} tahap ${tahapOf(stage)} ${row.text} ${row.color}`,
+          ).toBeGreaterThanOrEqual(4.5)
+        await page.keyboard.press('Escape')
+      }
+    }
+  })
+}
