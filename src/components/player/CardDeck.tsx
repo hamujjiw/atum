@@ -147,7 +147,7 @@ function PatternCard({
       <BottomSheet
         open={showExplanation}
         onClose={() => setShowExplanation(false)}
-        title={card.title}
+        title={isJapanese(card.title) ? <Jp>{card.title}</Jp> : card.title}
       >
         <p className={styles.patternExplanation}>{card.body}</p>
       </BottomSheet>

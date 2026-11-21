@@ -40,6 +40,9 @@ for (const account of ['new', 'migrated'] as const) {
         if (browserName === 'webkit') await pattern.tap()
         else await pattern.click()
         const explanation = page.getByRole('dialog', { name: 'N1からN2まで', exact: true })
+        await expect(explanation.getByRole('heading').locator('[lang="ja"]')).toHaveText(
+          'N1からN2まで',
+        )
         await expect(explanation).toContainText('から artinya')
         await explanation.getByRole('button', { name: 'Tutup', exact: true }).click()
         await expect(explanation).not.toBeVisible()
