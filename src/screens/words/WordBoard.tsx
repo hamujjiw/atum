@@ -168,7 +168,7 @@ export function WordBoard() {
               {openLevel > 0 && <Level level={openLevel} />}
               {levelText(openLevel)}
             </span>
-            <ListenButton text={open.audioText} display="label" />
+            <ListenButton text={open.audioText} display="stacked-label" />
           </div>
         )}
       </BottomSheet>

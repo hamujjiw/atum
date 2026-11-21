@@ -45,4 +45,19 @@ test('lesson and Review audio controls are flat and remain tappable', async ({ p
 
   await page.goto('/ulangan')
   await expectFlat(page.getByRole('button', { name: /^Dengar / }).first())
+
+  await page.goto('/kata')
+  await page
+    .getByRole('button', { name: /Indonesia/ })
+    .first()
+    .click()
+  const wordAudio = page.getByRole('dialog').getByRole('button', { name: 'Dengarkan', exact: true })
+  await expectFlat(wordAudio)
+  const glyph = (await wordAudio.locator('svg').boundingBox())!
+  const labelTop = await wordAudio.evaluate((element) => {
+    const range = document.createRange()
+    range.selectNode(element.firstElementChild!.lastChild!)
+    return range.getBoundingClientRect().top
+  })
+  expect(labelTop).toBeGreaterThanOrEqual(glyph.y + glyph.height)
 })

@@ -16,30 +16,32 @@ export function ListenButton({
   label?: string
   options?: Parameters<typeof audioService.play>[1]
   required?: boolean
-  display?: 'icon' | 'label' | 'wide' | 'prompt'
+  display?: 'icon' | 'label' | 'stacked-label' | 'wide' | 'prompt'
 }) {
   const { audio } = useAid()
   if (!audio && !required) return null
   const slow = options?.slow
-  const icon = slow ? 'turtle' : 'volume'
+  const stacked = display === 'stacked-label'
   const prompt = display === 'prompt'
+  const icon = (
+    <Icon
+      name={slow ? 'turtle' : 'volume'}
+      size={prompt ? (slow ? 32 : 48) : display === 'icon' ? 24 : 20}
+      strokeWidth={prompt && !slow ? 2.2 : undefined}
+    />
+  )
   return (
     <Button
       variant={display === 'icon' || (prompt && !slow) ? 'primary' : 'secondary'}
       size={display === 'icon' || prompt ? 'icon' : 'default'}
       className={cx(styles.flat, prompt && (slow ? styles.slow : styles.prompt))}
-      icon={
-        <Icon
-          name={icon}
-          size={prompt ? (slow ? 32 : 48) : display === 'icon' ? 24 : 20}
-          strokeWidth={prompt && !slow ? 2.2 : undefined}
-        />
-      }
+      icon={stacked ? undefined : icon}
       aria-label={label}
       title={label}
       onClick={() => audioService.play(text, options)}
     >
-      {display === 'label' ? label : undefined}
+      {stacked && icon}
+      {(display === 'label' || stacked) && label}
     </Button>
   )
 }
