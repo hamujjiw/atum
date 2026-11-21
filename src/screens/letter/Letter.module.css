@@ -282,7 +282,10 @@
 }
 
 .text ruby rt {
-  display: block;
+  display: flex;
+  justify-content: center;
+  /* Lebar kanji menentukan jarak huruf, bukan lebar bacaannya. */
+  inline-size: 0;
   /* Ruang atas dari tinggi baris yang tersisa, tanpa mendorong garis kertas. */
   margin-block-start: calc(var(--ruby-inset) - var(--reading-size));
   font-size: var(--reading-size);
@@ -290,6 +293,12 @@
   line-height: 1;
   letter-spacing: 0;
   color: var(--letter-muted);
+}
+
+.rubyUnit[data-ruby-gap]::after {
+  content: '';
+  display: inline-block;
+  width: var(--ruby-gap);
 }
 
 .w {

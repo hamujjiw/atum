@@ -12,6 +12,34 @@ const SIZES = [
 
 const LETTER_TEXT = '[class*="text"][lang="ja"]'
 
+async function expectEvenKanaSpacing(page: Page) {
+  const paragraph = page.locator(LETTER_TEXT).locator('p').filter({ hasText: 'まいにち' }).first()
+  const gaps = await paragraph.evaluate((p) => {
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+    const range = document.createRange()
+    const chars: { char: string; rect: DOMRect }[] = []
+    while (walker.nextNode() && chars.length < 3) {
+      const node = walker.currentNode
+      if (node.parentElement?.closest('rt')) continue
+      let offset = 0
+      for (const char of node.textContent ?? '') {
+        if (chars.length === 3) break
+        range.setStart(node, offset)
+        offset += char.length
+        range.setEnd(node, offset)
+        chars.push({ char, rect: range.getBoundingClientRect() })
+      }
+    }
+    if (chars.map(({ char }) => char).join('') !== '私はま') return null
+    const [kanji, kana, next] = chars.map(({ rect }) => rect)
+    return kanji && kana && next
+      ? Math.abs(kana.left - kanji.right - (next.left - kana.right))
+      : null
+  })
+  expect(gaps, 'teks dasar diawali 「私はま」').not.toBeNull()
+  expect(gaps, 'jarak huruf 「私はま」 merata').toBeLessThanOrEqual(1)
+}
+
 /** Bacaan terlihat dan duduk di baris yang sama dengan teks tanpa furigana. */
 async function checkLetterPaper(page: Page): Promise<string[]> {
   return page.locator(LETTER_TEXT).evaluate((root) => {
@@ -21,7 +49,9 @@ async function checkLetterPaper(page: Page): Promise<string[]> {
     for (const rt of root.querySelectorAll<HTMLElement>('ruby rt')) {
       const read = (rt.textContent ?? '').replace(/\u200b/g, '')
       if (!read) continue
-      const box = rt.getBoundingClientRect()
+      const range = document.createRange()
+      range.selectNodeContents(rt)
+      const box = range.getBoundingClientRect()
       if (getComputedStyle(rt).fontSize !== '11px') out.push(`「${read}」 bukan 11 px`)
       if (box.width <= 0 || box.height <= 0) {
         out.push(`「${read}」 tidak berukuran`)
@@ -138,8 +168,10 @@ for (const size of SIZES)
               const report = await checkRuby(page, LETTER_TEXT, '[class*="paper"]')
               rubies += report.rubies
               const readings = page.locator(LETTER_TEXT).locator('ruby rt')
-              if (id === 'surat-h3' && sheet === 0)
+              if (id === 'surat-h3' && sheet === 0) {
                 await expect(readings).toHaveText(['わたし', 'にちようび', 'い', 'た'])
+                await expectEvenKanaSpacing(page)
+              }
               const annotations = await readings.count()
               expect(report.rubies, `${id} lembar ${sheet + 1}: semua furigana terukur`).toBe(
                 annotations,
