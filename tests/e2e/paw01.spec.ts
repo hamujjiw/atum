@@ -224,7 +224,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   ).toBe(1)
   await capture('match')
   await matchWords(page, 'four')
-  await expect(page.getByRole('heading')).toHaveText('Balas: “Saya mahasiswa.”')
+  await expect(page.getByRole('heading')).toHaveText('Balas: “Saya adalah mahasiswa.”')
   await capture('npc-reply')
   await input(page).fill('私 は 先 生 です。')
   await check(page)
@@ -252,7 +252,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('write-correct')
   await forward(page)
 
-  await expect(heading(page, 'Bilang “Saya guru.”')).toBeVisible()
+  await expect(heading(page, 'Bilang “Saya adalah guru.”')).toBeVisible()
   await capture('palm-write')
   await expect(input(page)).not.toHaveAccessibleName(/は|です/)
   await input(page).fill('リナです')
@@ -292,7 +292,15 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   tomorrow.setDate(today.getDate() + 1)
   await page.clock.setFixedTime(tomorrow)
   await page.reload()
-  await expect(heading(page, 'Di kelas: “Saya mahasiswa.”')).toBeVisible()
+  const reviewPrompt = heading(page, 'Ketik “Saya adalah mahasiswa.”')
+  await expect(reviewPrompt).toBeVisible()
+  expect(
+    await reviewPrompt.evaluate((element) => {
+      const text = document.createRange()
+      text.selectNodeContents(element)
+      return new Set(Array.from(text.getClientRects(), (rect) => rect.top)).size
+    }),
+  ).toBe(1)
   await capture('review')
   await write(page, 'わたしはがくせいです')
   await write(page, '先生じゃないです')
