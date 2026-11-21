@@ -319,7 +319,9 @@ export function Wardrobe() {
             <div className={styles.barText}>
               <span className={styles.barName}>{t.sets[preview].name}</span>
               <span className={styles.barPrice}>
-                {!owned[preview] && !canAfford ? (
+                {owned[preview] ? (
+                  t.wardrobe.owned
+                ) : !canAfford ? (
                   t.wardrobe.short(price - koban)
                 ) : (
                   <KobanAmount size={14}>{price}</KobanAmount>
@@ -338,7 +340,7 @@ export function Wardrobe() {
             ) : (
               <Button
                 className={styles.barButton}
-                aria-label={`${t.wardrobe.wear(t.sets[preview].name)}, ${t.koban.amount(price)}`}
+                aria-label={t.wardrobe.wear(t.sets[preview].name)}
                 disabled={worn === preview}
                 onClick={() => void progressService.setWear(preview)}
               >
