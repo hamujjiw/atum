@@ -54,7 +54,7 @@ export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
 
       <div className={styles.body}>
         <h1 className={cx(styles.title, styles.step)} style={delay(950)}>
-          {t.skipCelebration.title(unit?.code ?? '')}
+          {t.skipCelebration.title(unit?.code.padStart(2, '0') ?? '01')}
         </h1>
 
         <div className={cx(styles.rare, styles.step)} style={delay(1300)}>

@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { use, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion } from '@/domain/content'
+import { hasKanji } from '@/domain/hints'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
 import { isOneMora } from '@/domain/voice'
 import { useChoiceSize, useChoiceSizes, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
-import { useAid } from '@/hooks/useReadingAid'
+import { LearnedKanji, useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
@@ -17,7 +18,7 @@ import {
   readingOf,
 } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { HintText } from './HintText'
+import { HintText, ReadingWord } from './HintText'
 import { Utterance } from './Utterance'
 import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
@@ -81,10 +82,10 @@ export function ChoiceExercise({
   intro,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
+  const learnedKanji = use(LearnedKanji)
   const sound = autoAudio && audio
   const choices = useMemo(() => shuffle(question.choices), [question])
   const picture = question.type === 'L04' && question.layout === 'picture'
-  // Soal kanji di tab Huruf: cara baca harus diingat, jadi furigana tidak ditampilkan.
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   // Soal huruf: hurufnya tidak dibacakan saat soal tampil, supaya tidak membocorkan jawaban. Bunyinya terdengar
   // saat pilihan diketuk, dan tidak diulang setelah Periksa.
@@ -269,7 +270,11 @@ export function ChoiceExercise({
               : undefined
           }
         >
-          {question.prompt.jp}
+          {learnedKanji && hasKanji(question.prompt.jp) ? (
+            <HintText text={question.prompt.jp} hints={false} />
+          ) : (
+            question.prompt.jp
+          )}
         </Jp>
       )}
 
@@ -300,7 +305,13 @@ export function ChoiceExercise({
       {question.type === 'L03' && question.sign && (
         <figure className={styles.sign}>
           <figcaption className={styles.signPlace}>{question.sign}</figcaption>
-          <Jp className={styles.signText}>{question.prompt.jp}</Jp>
+          <Jp className={styles.signText}>
+            {learnedKanji && question.prompt.audioText ? (
+              <ReadingWord text={question.prompt.jp} kana={question.prompt.audioText} />
+            ) : (
+              question.prompt.jp
+            )}
+          </Jp>
         </figure>
       )}
 

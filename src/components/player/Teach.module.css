@@ -154,6 +154,11 @@
   line-height: 1.5;
 }
 
+.kana ruby:has(.kanjiRt) {
+  ruby-align: center;
+}
+
+.kanjiRt,
 .exampleWord rt {
   color: var(--color-primary-ink);
   font-size: var(--type-label);
@@ -256,6 +261,16 @@
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
   text-align: center;
+}
+
+@media (max-height: 680px) {
+  .card:has(.kanjiRt) {
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  .kana:has(.kanjiRt) {
+    --glyph-size: calc(var(--jp-hero) + var(--space-8));
+  }
 }
 
 /*

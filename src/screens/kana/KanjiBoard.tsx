@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
-import { ReadingWord } from '@/components/exercises/HintText'
+import { HintText, KanjiGlyph, ReadingWord } from '@/components/exercises/HintText'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
 import { kanjiShelves } from '@/domain/kanjiShelves'
 import { useAppState } from '@/hooks/useAppState'
@@ -12,7 +12,6 @@ import { audioService } from '@/services'
 import { kanaToRomaji } from '@/domain/romaji'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
-import { HintText } from '@/components/exercises/HintText'
 import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
@@ -118,7 +117,9 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
                       )}
                       onClick={() => tap(item)}
                     >
-                      <Jp className={styles.tileGlyph}>{item.jp}</Jp>
+                      <Jp className={styles.tileGlyph}>
+                        <KanjiGlyph text={item.jp} rtClassName={styles.exampleRt} />
+                      </Jp>
                       {state === 'stamped' && (
                         <Mastery level={level(item.id)} size={22} className={styles.tilePaw} />
                       )}
@@ -137,7 +138,9 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         {open && (
           <div className={styles.sheet}>
             <div className={styles.sheetHero}>
-              <Jp className={styles.sheetKana}>{open.jp}</Jp>
+              <Jp glyph className={styles.sheetKana}>
+                <KanjiGlyph text={open.jp} rtClassName={styles.exampleRt} />
+              </Jp>
               <span className={styles.sheetText}>
                 <span className={styles.sheetMeaning}>{open.meaning}</span>
                 <span className={styles.sheetLevel}>

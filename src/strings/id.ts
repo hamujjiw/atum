@@ -182,11 +182,15 @@ export const t = {
 
   kanaGate: {
     title: 'Kana dulu',
+    unlockDetail: 'Baca dan ketik kana untuk buka Paw.',
     learn: 'Belajar kana',
     test: 'Tes kana',
+    testDetail: (count: number) => `${count} soal baca dan ketik kana`,
     tryAgain: 'Tes ulang bagian ini',
     passed: 'Kana lulus',
     notYet: 'Latih bagian ini lagi',
+    retryScore: (correct: number, total: number) => `${correct} dari ${total} soal benar`,
+    mastered: (count: number) => `${count} dari ${count} bagian dikuasai`,
     basics: 'Mulai dari dasar N5',
     findLevel: 'Cari levelmu',
     resume: 'Lanjutkan pelajaran',
@@ -196,6 +200,7 @@ export const t = {
     hear: 'Putar audio',
     playOption: (letter: string) => `Putar pilihan ${letter}`,
     checkGroup: 'Cek bagian ini',
+    wordDrill: 'Latihan kata',
     doneGroup: 'Lulus',
     progress: (n: number, total: number) => `${n} dari ${total}`,
     script: { hira: 'Hiragana', kata: 'Katakana' },
@@ -225,6 +230,7 @@ export const t = {
     dontKnow: 'Aku belum tahu',
     note: 'Jawaban tidak dinilai satu per satu supaya cepat. Hasilnya muncul di akhir.',
     bridgeTitle: 'Cek kosakata',
+    bridgeDetail: 'Hasilnya menentukan saran Paw awalmu.',
     cityStagePart: (city: string, stage: number) => `${city} · Kosakata ${stage}`,
     offerTitle: (city: string) => `Cek kosakata ${city}?`,
     offerYes: (city: string) => `Coba ${city}`,
@@ -241,6 +247,8 @@ export const t = {
       `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
     skipVocab: 'Lewati, mulai dari Unit 1',
     resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
+    resultDetail: (correct: number, total: number, suggested: boolean) =>
+      `${suggested ? 'Saran mulai · ' : ''}${correct} dari ${total} benar`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} dari ${total} benar`,
     kanaFromStart:
@@ -253,7 +261,7 @@ export const t = {
   },
 
   skipCelebration: {
-    title: (code: string) => `Langsung ke Unit ${code}!`,
+    title: (code: string) => `Langsung ke Paw ${code}!`,
     rare: 'Aksesori langka',
     wear: (name: string) => `Pakai ${name} dan mulai`,
     start: 'Mulai tanpa aksesori',
@@ -1464,6 +1472,7 @@ export const t = {
       ],
     } satisfies Record<MascotId, string[]>,
     streak: (days: number) => `Sudah ${days} hari berturut\u2011turut. Lanjutkan!`,
+    kana: (count: number) => `${count} huruf hiragana dan katakana sudah kamu kenal. Teliti terus.`,
     due: (count: number) => `${count} kata nunggu diulang. Gas!`,
     reviewGreeting: 'Ulang sebentar, aku temani.',
     nothingDue: 'Belum ada yang perlu diulang. Coba latihan pilihan?',

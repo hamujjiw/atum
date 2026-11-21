@@ -1,13 +1,15 @@
 import { Mastery } from '@/components/ui/Mastery'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanaCell, KanaScript, KanaSection } from '@/domain/content'
 import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
+import { KANA_STAGE_PATH, kanaPassed } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
+import { LearnedKanji, useLearnedKanji } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
@@ -41,6 +43,13 @@ export function KanaTable() {
   const location = useLocation()
   const back = location.state as { script?: unknown } | null
   const [script, setScript] = useState<Script>(scriptOf(back?.script) ?? 'hira')
+  const { srs } = useAppState()
+  const learnedKanji = useLearnedKanji(script === 'kanji')
+  const known = Object.entries(srs.items).filter(
+    ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
+  ).length
+  // Miko menyapa di bawah tombol belajar dan latihan, bukan di atas, supaya isi tab tampil lebih dulu.
+  const host = <TabHost tab="huruf" lines={known > 0 ? [t.hosts.kana(known)] : []} />
 
   return (
     <main className={page.page}>
@@ -55,17 +64,19 @@ export function KanaTable() {
         onChange={setScript}
       />
       {script === 'kanji' ? (
-        <KanjiBoard host={<TabHost tab="huruf" lines={[]} />} />
+        <LearnedKanji value={learnedKanji}>
+          <KanjiBoard host={host} />
+        </LearnedKanji>
       ) : (
-        <KanaBoard key={script} script={script} />
+        <KanaBoard key={script} script={script} host={host} />
       )}
     </main>
   )
 }
 
-function KanaBoard({ script }: { script: KanaScript }) {
+function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const navigate = useNavigate()
-  const { srs } = useAppState()
+  const { progress, srs } = useAppState()
   const [open, setOpen] = useState<KanaCell | null>(null)
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
@@ -116,7 +127,17 @@ function KanaBoard({ script }: { script: KanaScript }) {
             {t.kana.practiceTitle}
           </Button>
         )}
+        {!kanaPassed(progress.kana) && (
+          <Button
+            block
+            variant="ghost"
+            onClick={() => navigate(`${KANA_STAGE_PATH}/tes`, { state: { script } })}
+          >
+            {t.kanaGate.test}
+          </Button>
+        )}
       </section>
+      {host}
 
       {SECTIONS.map((section) => (
         <section key={section} className={styles.section}>

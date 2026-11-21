@@ -53,6 +53,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
         questions={plan.questions}
         items={itemsById}
         mode={mode === 'learn' ? 'learn' : 'review'}
+        adaptiveFurigana={kanaScript === 'kanji'}
         label={mode === 'learn' ? t.kana.learnLabel(name) : t.kana.practiceLabel(name)}
         onExit={back}
         onFinish={finish}

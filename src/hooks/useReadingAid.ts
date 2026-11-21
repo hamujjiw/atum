@@ -1,4 +1,4 @@
-import { createContext, use, useCallback } from 'react'
+import { createContext, use, useCallback, useMemo } from 'react'
 import { hasKanji } from '@/domain/hints'
 import { aidOn } from '@/domain/readingLetters'
 import { useAppState } from './useAppState'
@@ -16,6 +16,22 @@ export const PLACEMENT_AID: Aid = { romaji: false, taps: false, audio: true }
 export const NO_AID: Aid = { romaji: false, taps: false, audio: false }
 
 export const AidContext = createContext<Aid>(FULL_AID)
+export const LearnedKanji = createContext<ReadonlySet<string> | null>(null)
+
+export function useLearnedKanji(enabled = true): ReadonlySet<string> | null {
+  const { srs } = useAppState()
+  return useMemo(
+    () =>
+      enabled
+        ? new Set(
+            Object.entries(srs.items)
+              .filter(([id, item]) => id.startsWith('kanji:') && item.lvl > 0)
+              .map(([id]) => id.slice('kanji:'.length)),
+          )
+        : null,
+    [enabled, srs.items],
+  )
+}
 
 export function useAid(): Aid {
   return use(AidContext)
@@ -30,10 +46,14 @@ export interface Reading {
   furigana: boolean
 }
 
+export const FURIGANA_READING: Reading = { romaji: false, furigana: true }
+
 /** Bantuan baca yang berlaku di tampilan ini, dari pengaturan Romaji dan Furigana serta konteks bantuan. */
 export function useReading(): Reading {
   const { user } = useAppState()
   const { romaji } = useAid()
+  const learnedKanji = use(LearnedKanji)
+  if (learnedKanji) return FURIGANA_READING
   const romajiShown = romaji && aidOn(user?.settings.romaji)
   return { romaji: romajiShown, furigana: !romajiShown && aidOn(user?.settings.furigana) }
 }

@@ -27,7 +27,14 @@ import {
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import { AidContext, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import {
+  AidContext,
+  FULL_AID,
+  NO_AID,
+  PLACEMENT_AID,
+  LearnedKanji,
+  useLearnedKanji,
+} from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -71,6 +78,7 @@ interface LessonPlayerProps {
   progressRange?: [number, number]
   /** Tes penempatan: jumlah benar yang dibutuhkan. Kalau sudah mustahil tercapai, putaran berhenti dini. */
   passMark?: number
+  adaptiveFurigana?: boolean
 }
 
 type Phase = 'cards' | 'answering' | 'checked' | 'marker'
@@ -94,7 +102,18 @@ function textsOf(value: unknown, out: string[] = []): string[] {
   return out
 }
 
-export function LessonPlayer({
+export function LessonPlayer(props: LessonPlayerProps) {
+  const learnedKanji = useLearnedKanji(
+    props.mode === 'placement' || props.adaptiveFurigana === true,
+  )
+  return (
+    <LearnedKanji value={learnedKanji}>
+      <Player {...props} />
+    </LearnedKanji>
+  )
+}
+
+function Player({
   questions,
   cards = NO_CARDS,
   introduced,

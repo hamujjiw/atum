@@ -1,4 +1,12 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  use,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from 'react'
 import type { Gloss } from '@/domain/hints'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import {
@@ -7,7 +15,7 @@ import {
   type LetterUnit,
   type WordLetters,
 } from '@/domain/readingLetters'
-import { useAid, useReading, type Reading } from '@/hooks/useReadingAid'
+import { LearnedKanji, useAid, useReading, type Reading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import styles from './Hint.module.css'
@@ -75,14 +83,22 @@ function Letters({
   reading,
   hideKanji,
   ruby,
+  learnedKanji,
 }: {
   units: LetterUnit[]
   reading: Reading
   hideKanji: boolean
   ruby: boolean
+  learnedKanji?: ReadonlySet<string> | null
 }) {
   return units.map((unit, index) => (
-    <Letter key={index} unit={unit} reading={reading} hideKanji={hideKanji} ruby={ruby} />
+    <Letter
+      key={index}
+      unit={unit}
+      reading={reading}
+      hideKanji={hideKanji}
+      ruby={ruby && !(unit.kind === 'kanji' && learnedKanji?.has(unit.text))}
+    />
   ))
 }
 
@@ -99,6 +115,7 @@ export function ReadingWord({
   rtClassName?: string
 }) {
   const shown = useReading()
+  const learnedKanji = use(LearnedKanji)
   const reading: Reading = shown.romaji ? shown : { romaji: false, furigana: true }
   const units = useMemo(() => {
     const dictionary = new Map<string, Gloss>([[text, { romaji: romaji ?? '', meaning: '', kana }]])
@@ -107,7 +124,8 @@ export function ReadingWord({
     )
   }, [text, kana, romaji, reading.romaji])
   return units.map((unit, index) =>
-    unit.kind === 'kanji' || (reading.romaji && unit.kind === 'kana') ? (
+    (unit.kind === 'kanji' && !learnedKanji?.has(unit.text)) ||
+    (reading.romaji && unit.kind === 'kana') ? (
       <ruby key={index}>
         {unit.text}
         <rt
@@ -120,6 +138,17 @@ export function ReadingWord({
     ) : (
       <span key={index}>{unit.text}</span>
     ),
+  )
+}
+
+export function KanjiGlyph({ text, rtClassName }: { text: string; rtClassName?: string }) {
+  const learnedKanji = use(LearnedKanji)
+  if (learnedKanji?.has(text)) return text
+  const kana = kanjiReadings.get(text)?.[0]
+  return kana ? (
+    <ReadingWord text={text} kana={kana} rtClassName={rtClassName} />
+  ) : (
+    <HintText text={text} hints={false} />
   )
 }
 
@@ -139,11 +168,14 @@ export function HintText({
   const { taps } = useAid()
   const hints = hintsProp && taps
   const shownReading = useReading()
-  const reading = readingOverride ?? shownReading
+  const learnedKanji = use(LearnedKanji)
+  const reading = learnedKanji ? shownReading : (readingOverride ?? shownReading)
   const words = useMemo(() => readingLetters(text, displayGlossary, kanjiReadings), [text])
-  const hasKanjiReading = words.some((word) => word.units.some((unit) => unit.kind === 'kanji'))
-  const showRuby = reading.romaji || (reading.furigana && furigana && hasKanjiReading)
-  const hideKanji = !furigana
+  const hasKanjiReading = words.some((word) =>
+    word.units.some((unit) => unit.kind === 'kanji' && !learnedKanji?.has(unit.text)),
+  )
+  const hideKanji = !learnedKanji && !furigana
+  const showRuby = reading.romaji || (reading.furigana && !hideKanji && hasKanjiReading)
   const [open, setOpen] = useState<number | null>(() => {
     if (!hints) return null
     const index = words.findIndex((word) => openIds.includes(word.segment.gloss?.id ?? ''))
@@ -193,6 +225,7 @@ export function HintText({
       reading={showRuby ? reading : NO_READING}
       hideKanji={hideKanji}
       ruby={showRuby}
+      learnedKanji={learnedKanji}
     />
   )
 
@@ -250,11 +283,14 @@ export function HintText({
                 >
                   {gloss.meaning}
                   {/* Cara baca hanya untuk kata berkanji yang sedang tampil tanpa bacaan. */}
-                  {gloss.kana && !showRuby && word.units.some((unit) => unit.kind === 'kanji') && (
-                    <span className={styles.reading} lang="ja">
-                      {gloss.kana}
-                    </span>
-                  )}
+                  {gloss.kana &&
+                    !showRuby &&
+                    !learnedKanji &&
+                    word.units.some((unit) => unit.kind === 'kanji') && (
+                      <span className={styles.reading} lang="ja">
+                        {gloss.kana}
+                      </span>
+                    )}
                 </span>
               )}
             </button>

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
 import placement from '../../content/placement.json' with { type: 'json' }
 import stages from '../../content/stages.json' with { type: 'json' }
-import { seedVerifiedKana } from './accounts.ts'
+import { accountState, seedAccount, seedVerifiedKana } from './accounts.ts'
 import {
   applyPreset,
   DONT_KNOW,
@@ -187,10 +187,30 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   page,
 }) => {
   await recordSpeech(page)
-  await beginPlacement(page)
+  const state = accountState('new')
+  Object.assign(state.user!.settings, { romaji: 'always', furigana: 'never' })
+  state.srs.items['kanji:月'] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+  await seedAccount(page, state)
+  await page.goto('/tes')
   await button(page, 'Lanjut').click()
   const checkpoints = new Set<string>()
+  let furiganaSeen = false
   const answer: Answerer = async (current) => {
+    const readings = await current.locator('rt').allTextContents()
+    const visibleReadings = readings.filter(Boolean)
+    furiganaSeen ||= visibleReadings.length > 0
+    const annotatedChars = await current.locator('ruby').evaluateAll((nodes) =>
+      nodes.map((node) =>
+        Array.from(node.childNodes)
+          .filter((child) => child.nodeType === Node.TEXT_NODE)
+          .map((child) => child.textContent)
+          .join(''),
+      ),
+    )
+    expect(annotatedChars).not.toContain('月')
+    expect(
+      visibleReadings.every((text) => /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(text)),
+    ).toBe(true)
     for (const label of await current
       .getByText(/^(Fukuoka|Hiroshima) · Kosakata \d$/)
       .allTextContents())
@@ -207,14 +227,15 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
   expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Hiroshima · Kosakata ${stage}`))
   await expect(page.getByRole('heading', { name: 'Hiroshima · Paw 09' })).toBeVisible()
-  await expect(page.locator('main p')).toHaveCount(0)
+  expect(furiganaSeen).toBe(true)
+  await expect(page.getByText(/^Saran mulai · \d+ dari \d+ benar$/)).toBeVisible()
   await expectNoHorizontalScroll(page)
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
     page.viewportSize()!.height,
   )
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
-  await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 09!' })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
   await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*h-u9-l1/)
   await button(page, 'Lewati').click()
@@ -238,6 +259,8 @@ test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async
   await playUntil(page, /Cek kosakata Hiroshima/, placementAnswers())
   await button(page, 'Mulai dari Fukuoka').click()
   await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 01' })).toBeVisible()
+  await expect(page.getByText('18 dari 18 benar', { exact: true })).toBeVisible()
+  await expect(page.getByText('Saran mulai', { exact: false })).toHaveCount(0)
   await button(page, 'Mulai').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
   expect(
@@ -353,12 +376,89 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByRole('progressbar', { name: /^2 \/ \d+ tercap$/ })).toBeVisible()
+  const shelf = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Angka dan harga' }) })
+  const tiles = shelf.getByRole('button')
+  await expect(
+    tiles
+      .filter({ has: page.locator('[class*="tileGlyph"]').getByText('三', { exact: true }) })
+      .locator('rt'),
+  ).toHaveCount(0)
+  await expect(
+    tiles
+      .filter({ has: page.locator('[class*="tileGlyph"]').getByText('十', { exact: true }) })
+      .locator('rt'),
+  ).toHaveCount(0)
+  await expect(tiles.locator('rt')).toHaveCount(9)
   // Seperti kana, semua rak kanji langsung terbuka tanpa menunggu unit di peta.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
   const srs = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
   expect(Object.keys(srs.kanji ?? {}).some((id) => id.startsWith('kanjiword:'))).toBe(true)
   expect(Object.keys(srs.items).some((id) => id.startsWith('kanjiword:'))).toBe(false)
+})
+
+test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const state = accountState('new')
+  Object.assign(state.user!.settings, { romaji: 'always', furigana: 'never' })
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  const tiles = page.getByRole('button').filter({ has: page.locator('[class*="tileGlyph"]') })
+  await expect(tiles.first().locator('rt')).toBeVisible()
+  const clipped = await tiles.evaluateAll((nodes) =>
+    nodes.flatMap((node) => {
+      const reading = node.querySelector('rt')
+      const tileBox = node.getBoundingClientRect()
+      const box = reading?.getBoundingClientRect()
+      return !reading?.textContent?.trim() ||
+        !box ||
+        box.left < tileBox.left - 1 ||
+        box.right > tileBox.right + 1
+        ? [node.getAttribute('aria-label')]
+        : []
+    }),
+  )
+  expect(clipped).toEqual([])
+  await expect(
+    tiles.filter({ has: page.locator('ruby').filter({ hasText: '月' }) }).locator('rt'),
+  ).toHaveText('げつ')
+  await tiles.first().click()
+  const sheet = page.getByRole('dialog')
+  await expect(sheet.locator('rt').first()).toBeVisible()
+  await expect(sheet.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
+  await button(page, 'Tutup').click()
+  await button(page, /^Pelajari 2 kanji/).click()
+  const listen = button(page, 'Dengarkan')
+  const continueButton = button(page, 'Oke, sudah kenal')
+  const glyphReading = page
+    .locator('section')
+    .filter({ has: listen })
+    .locator('ruby')
+    .first()
+    .locator('rt')
+  await expect(glyphReading).toHaveText('さん')
+  const sizes = await glyphReading.evaluate((rt) => ({
+    reading: parseFloat(getComputedStyle(rt).fontSize),
+    glyph: parseFloat(getComputedStyle(rt.closest('ruby')!).fontSize),
+  }))
+  expect(sizes.reading).toBeLessThan(sizes.glyph / 3)
+  for (const [width, height] of [
+    [375, 660],
+    [360, 640],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await expect(listen).toBeInViewport({ ratio: 1 })
+    await expect(continueButton).toBeInViewport({ ratio: 1 })
+    const listenBounds = (await listen.boundingBox())!
+    const dockBounds = (await continueButton.locator('..').boundingBox())!
+    expect(listenBounds.y + listenBounds.height).toBeLessThan(dockBounds.y)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      height,
+    )
+  }
 })
 
 test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {

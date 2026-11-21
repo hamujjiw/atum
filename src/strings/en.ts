@@ -165,11 +165,15 @@ export const t: Strings = {
 
   kanaGate: {
     title: 'Kana first',
+    unlockDetail: 'Read and type kana to unlock Paw.',
     learn: 'Learn kana',
     test: 'Kana test',
+    testDetail: (count: number) => `${count} kana reading and typing questions`,
     tryAgain: 'Retest this section',
     passed: 'Kana passed',
     notYet: 'Practice these sections again',
+    retryScore: (correct: number, total: number) => `${correct} of ${total} questions correct`,
+    mastered: (count: number) => `${count} of ${count} sections mastered`,
     basics: 'Start with N5 basics',
     findLevel: 'Find your level',
     resume: 'Resume lessons',
@@ -179,6 +183,7 @@ export const t: Strings = {
     hear: 'Play audio',
     playOption: (letter: string) => `Play option ${letter}`,
     checkGroup: 'Check this section',
+    wordDrill: 'Word practice',
     doneGroup: 'Passed',
     progress: (n: number, total: number) => `${n} of ${total}`,
     script: { hira: 'Hiragana', kata: 'Katakana' },
@@ -208,6 +213,7 @@ export const t: Strings = {
     dontKnow: "I don't know yet",
     note: 'Answers aren’t graded one by one so this goes fast. You’ll see the results at the end.',
     bridgeTitle: 'Vocabulary check',
+    bridgeDetail: 'Your results suggest a starting Paw.',
     cityStagePart: (city: string, stage: number) => `${city} · Vocab ${stage}`,
     offerTitle: (city: string) => `Check ${city} vocabulary?`,
     offerYes: (city: string) => `Try ${city}`,
@@ -224,6 +230,8 @@ export const t: Strings = {
       `${script}: ${passed.join(', ')} marked as learned. Pick up from ${next} in the Characters tab.`,
     skipVocab: 'Skip, start from Unit 1',
     resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
+    resultDetail: (correct: number, total: number, suggested: boolean) =>
+      `${suggested ? 'Suggested start · ' : ''}${correct} of ${total} correct`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} of ${total} correct`,
     kanaFromStart:
@@ -236,7 +244,7 @@ export const t: Strings = {
   },
 
   skipCelebration: {
-    title: (code: string) => `Straight to Unit ${code}!`,
+    title: (code: string) => `Straight to Paw ${code}!`,
     rare: 'Rare accessory',
     wear: (name: string) => `Wear ${name} and start`,
     start: 'Start without an accessory',
@@ -1433,6 +1441,7 @@ export const t: Strings = {
       ],
     },
     streak: (days: number) => `${days} days in a row. Keep going!`,
+    kana: (count: number) => `You know ${count} hiragana and katakana. Stay sharp.`,
     due: (count: number) => `${count} words are waiting for review. Let’s go!`,
     reviewGreeting: 'A quick review? I’m here with you.',
     nothingDue: 'Nothing to review yet. Try a practice mode?',

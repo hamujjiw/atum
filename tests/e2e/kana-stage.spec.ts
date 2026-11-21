@@ -27,6 +27,7 @@ test('kana evidence requires correct reading and spelling in every family', () =
     }
   }
   for (const q of questions) {
+    expect(q.answer).toMatch(/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u)
     expect(clips[q.answer]).toBeDefined()
     if (q.kind === 'read') {
       expect(new Set(q.options).size).toBe(3)
@@ -73,22 +74,34 @@ test('new learner studies a section, then completes the independent kana test', 
   await page.goto('/belajar')
   await expect(heading(page, 'Kana dulu')).toBeVisible()
   await tap(page, 'Belajar kana').click()
-  await page.getByRole('link', { name: 'Huruf dasar', exact: true }).first().click()
-  await expect(tap(page, 'あ')).toBeVisible()
-  await expect(tap(page, 'お')).toBeVisible()
-  await expect(tap(page, 'ん')).toBeVisible()
+  await expect(page).toHaveURL(/\/kana$/)
+  const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
+  await expect(progress).toHaveAttribute('aria-valuenow', '0')
+  await expect(page.getByRole('button', { name: /^あ,? a/ })).toBeVisible()
+  await page.getByRole('radio', { name: 'Katakana' }).click()
+  await tap(page, 'Tes kana').click()
+  await tap(page, 'Kembali').click()
+  await expect(page.getByRole('radio', { name: 'Katakana' })).toBeChecked()
+  const group = KANA_GROUPS[0]
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto(`/persiapan-kana/belajar/${group.id}`)
+  await expect(heading(page, 'Latihan kata')).toBeVisible()
+  await expect(tap(page, `Putar audio ${group.banks[0]![0]![0]}`)).toBeVisible()
+  const wordList = await page.getByRole('list').boundingBox()
+  expect(wordList!.y).toBeGreaterThan(130)
+  await expect(tap(page, 'Cek bagian ini')).toBeInViewport({ ratio: 1 })
   await tap(page, 'Cek bagian ini').click()
   await tap(page, 'Lanjut').click()
-  const group = KANA_GROUPS[0]
   await answerQuestions(page, [group], undefined, 1)
   await expect(heading(page, 'Latih bagian ini lagi')).toBeVisible()
+  await expect(page.getByText(/^\d+ dari \d+ soal benar$/)).toBeVisible()
   await expect(page.locator('strong', { hasText: 'か' })).toBeVisible()
   await tap(page, 'Tes ulang bagian ini').click()
   const first = (await saved(page)).progress.kana
   await answerQuestions(page, [group], first)
   await expect(heading(page, 'Lulus')).toBeVisible()
   await tap(page, 'Lanjut').click()
-  await expect(page.getByRole('link', { name: 'Huruf dasar Lulus' })).toBeVisible()
+  await expect(page).toHaveURL(/\/kana$/)
   await page.goto('/tes')
   await expect(page).toHaveURL(/\/persiapan-kana$/)
   await tap(page, 'Tes kana').click()
@@ -101,6 +114,7 @@ test('new learner studies a section, then completes the independent kana test', 
     evidence,
   )
   await expect(heading(page, 'Kana lulus')).toBeVisible()
+  await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
   const completed = await saved(page)
   expect(completed.srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
   expect(completed.srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
@@ -110,9 +124,10 @@ test('new learner studies a section, then completes the independent kana test', 
     claims: { 'kana:hira': 1, 'kana:kata': 1 },
   })
   await page.goto('/kana')
-  const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
   await expect(tap(page, 'Latihan')).toBeVisible()
+  await expect(page.getByText(/huruf hiragana dan katakana sudah kamu kenal/)).toBeVisible()
+  await expect(tap(page, 'Tes kana')).toHaveCount(0)
   await page.getByRole('radio', { name: 'Katakana' }).click()
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
   await expect(tap(page, 'Latihan')).toBeVisible()
@@ -192,6 +207,9 @@ for (const [viewportWidth, viewportHeight] of [
       expect(height).toBeLessThanOrEqual(viewportHeight + 1)
     }
     await page.goto('/persiapan-kana/tes')
+    await expect(
+      page.getByText(`${kanaQuestions(KANA_GROUPS).length} soal baca dan ketik kana`),
+    ).toBeVisible()
     await fits()
     await tap(page, 'Lanjut').click()
     const first = kanaQuestions(KANA_GROUPS)[0]!
@@ -209,14 +227,38 @@ for (const [viewportWidth, viewportHeight] of [
     await expect(report).toBeHidden()
     await expect(choice).toHaveAttribute('aria-pressed', 'true')
     await fits()
+    const readingTitle = await heading(page, 'Pilih audio yang cocok').boundingBox()
+    const readingChoices = await choices.last().boundingBox()
+    const prompt = await page.locator('[lang="ja"]').filter({ hasText: first.answer }).boundingBox()
+    const firstChoice = await choices.first().boundingBox()
+    expect(firstChoice!.y - (prompt!.y + prompt!.height)).toBeGreaterThanOrEqual(28)
+    expect(readingTitle!.y).toBeGreaterThan(viewportHeight / 10)
+    const header = await page.getByRole('banner').boundingBox()
+    const dock = await tap(page, 'Lanjut').boundingBox()
+    const readingMidpoint = (readingTitle!.y + readingChoices!.y + readingChoices!.height) / 2
+    const availableMidpoint = (header!.y + header!.height + dock!.y) / 2
+    expect(Math.abs(readingMidpoint - availableMidpoint)).toBeLessThan(20)
     await tap(page, 'Lanjut').click()
-    await tap(page, 'Putar audio').click()
+    const audio = tap(page, 'Putar audio')
+    await expect(audio).toBeInViewport({ ratio: 1 })
+    const dictation = kanaQuestions(KANA_GROUPS)[1]!
+    if (dictation.kind !== 'type') throw new Error('Expected typing second')
+    await expect(page.getByText(`Hiragana · ${dictation.meaning[0]}`)).toBeInViewport({ ratio: 1 })
     const input = page.getByRole('textbox')
+    await expect(input).toBeEnabled()
+    await input.pressSequentially('SAKA')
+    await expect(input).toHaveValue('さか')
+    await audio.click()
+    await expect(input).toHaveValue('さか')
     await input.dispatchEvent('compositionstart')
     await input.fill('さか')
     await input.dispatchEvent('compositionend', { data: 'さか' })
     await expect(input).toHaveValue('さか')
     await fits()
+    const titleBounds = await heading(page, 'Dengar, lalu ketik').boundingBox()
+    const inputBounds = await input.boundingBox()
+    expect(titleBounds!.y).toBeGreaterThan(viewportHeight / 5)
+    expect(inputBounds!.y + inputBounds!.height).toBeLessThan((viewportHeight * 4) / 5)
   })
 }
 

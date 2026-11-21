@@ -124,6 +124,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   /** Pengguna memilih tetap mulai dari Fukuoka walau ditawari Hiroshima. */
   const [stayFirst, setStayFirst] = useState(false)
   const [answered, setAnswered] = useState(0)
+  const [resultScore, setResultScore] = useState({ correct: 0, total: 0 })
   const [busy, setBusy] = useState(false)
 
   const leave = () => navigate(KANA_STAGE_PATH, { replace: true })
@@ -190,6 +191,10 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         onFinish={(result) => {
           setAnswered(answered + step.questions.length)
           const correct = correctCount(result)
+          setResultScore((score) => ({
+            correct: score.correct + correct,
+            total: score.total + result.answers.length,
+          }))
           const round = step.round + 1
           const base = step.city === 1 && second ? second : scores
           if (step.part === 'unit') {
@@ -218,7 +223,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
 
   if (step.part === 'bridge') {
     return (
-      <LearningHandoff title={t.placement.bridgeTitle}>
+      <LearningHandoff title={t.placement.bridgeTitle} detail={t.placement.bridgeDetail}>
         <Button
           block
           autoFocus
@@ -244,6 +249,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   const skipped = units.slice(0, startIndex)
   const startCity = unitCity(startUnitId)
   const cityName = CITIES.find((city) => city.id === startCity)?.name ?? ''
+  const { correct, total } = resultScore
   const takeSecond = () => {
     const next: PlacementScores = {
       kanaVerified: true,
@@ -289,6 +295,13 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         offer
           ? t.placement.offerTitle(cityAt(1).name)
           : t.placement.resultStartPaw(cityName, startUnit?.code.padStart(2, '0') ?? '01')
+      }
+      detail={
+        total > 0
+          ? offer
+            ? t.placement.score(cityAt(0).name, correct, total)
+            : t.placement.resultDetail(correct, total, !stayFirst)
+          : undefined
       }
     >
       {offer ? (

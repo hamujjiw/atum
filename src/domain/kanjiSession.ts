@@ -9,6 +9,7 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
+import { hasKanji } from './hints'
 import { SHELF_THEMES } from './kanjiShelves'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -215,7 +216,10 @@ export function planKanjiSession(
       return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
     })[0]
   const all = kanjiOrder(dictionary)
-  const learned = all.filter((item) => srs[item.id])
+  const learned = all.filter((item) => (srs[item.id]?.lvl ?? 0) > 0)
+  const learnedChars = new Set(learned.map((item) => item.jp))
+  const canTestReading = (word: KanjiWord) =>
+    [...word.jp].every((char) => !hasKanji(char) || learnedChars.has(char))
   // Kalau kanji yang dikenal belum cukup, pengecoh diambil dari kanji terdekat di urutan belajar.
   const poolOf = (list: Item[]) =>
     list.length >= 4 ? list : [...list, ...all.filter((item) => !list.includes(item))].slice(0, 6)
@@ -236,7 +240,7 @@ export function planKanjiSession(
     for (const kanji of fresh) {
       const [first, second] = wordsOf(kanji)
       questions.push(meaning(kanji, pool, 2), trace(kanji, true))
-      if (first) questions.push(reading(kanji, first, words))
+      if (first) questions.push(wordMeaning(kanji, first, words))
       if (second) questions.push(wordMeaning(kanji, second, words))
       questions.push(pickKanji(kanji, pool, 2))
     }
@@ -275,7 +279,16 @@ export function planKanjiSession(
     if (index % 3 === 0)
       questions.push(word ? wordMeaning(kanji, word, words) : meaning(kanji, pool, 3))
     else if (index % 3 === 1) questions.push(pickKanji(kanji, pool, 3))
-    else questions.push(word ? reading(kanji, word, words) : meaning(kanji, pool, 3))
+    else {
+      const readableWord = word && canTestReading(word) ? word : wordsOf(kanji).find(canTestReading)
+      questions.push(
+        readableWord
+          ? reading(kanji, readableWord, words)
+          : word
+            ? wordMeaning(kanji, word, words)
+            : meaning(kanji, pool, 3),
+      )
+    }
   })
   if (weakest.length >= 3) questions.splice(3, 0, match(sample(weakest, 4)))
   const built = shuffle(weakest.flatMap(wordsOf))
