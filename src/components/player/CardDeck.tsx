@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
-import { useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
+import { groupsOfText, useViewport } from '@/hooks/useLayoutScale'
+import { useAid, useReading } from '@/hooks/useReadingAid'
+import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
+import { tokenize } from '@/domain/hints'
+import { displayGlossary, kanaOf, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
-import { Button, Cat, Jp } from '@/components/ui'
+import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -35,7 +39,12 @@ function CardView({
   romajiMode,
   items,
   position,
-}: Omit<CardDeckProps, 'cards' | 'index' | 'onNext'> & { card: Card; position: string }) {
+  exampleIndex,
+}: Omit<CardDeckProps, 'cards' | 'index' | 'onNext'> & {
+  card: Card
+  position: string
+  exampleIndex: number
+}) {
   const [showRomaji, setShowRomaji] = useState(false)
 
   if (card.kind === 'kana') {
@@ -82,28 +91,7 @@ function CardView({
           {t.lesson.newPattern}
           {position && ` · ${position}`}
         </span>
-        <section className={styles.card}>
-          <div className={styles.patternCard}>
-            <h1 className={styles.patternTitle} lang={isJapanese(card.title) ? 'ja' : undefined}>
-              {card.title}
-            </h1>
-            <p className={styles.muted}>{card.body}</p>
-            <ul className={styles.examples}>
-              {card.examples.map((example) => (
-                <li key={example.jp}>
-                  <ListenButton
-                    text={example.audioText}
-                    label={`${t.common.listen} ${example.jp}`}
-                  />
-                  <span className={styles.cardRowText}>
-                    <ExampleSentence text={example.jp} />
-                    <span className={styles.muted}>{example.meaning}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <PatternCard card={card} items={items} exampleIndex={exampleIndex} />
       </>
     )
   }
@@ -119,14 +107,129 @@ function CardView({
   )
 }
 
-/** Contoh kalimat di kartu pola: satu baris kalau muat (Pedoman bagian 4a), ruangnya kolom dikurangi isi kartu dan tombol suara. */
-function ExampleSentence({ text }: { text: string }) {
+const NO_READING = { romaji: false, furigana: false }
+
+function PatternCard({
+  card,
+  items,
+  exampleIndex,
+}: {
+  card: Extract<Card, { kind: 'pattern' }>
+  items: Record<string, Item>
+  exampleIndex: number
+}) {
+  const [showExplanation, setShowExplanation] = useState(false)
   const { column } = useViewport()
-  const fit = useSentenceFit(text, column - 98)
-  return <HintText text={text} size={fit.size} balance={fit.lines > 1} lines={fit.lines} />
+  const titleFit = fitSentence(groupsOfText(card.title), NO_READING, column, [40, 28, 22, 20])
+  const normalize = (text: string) => text.replace(/\s/g, '')
+  const summary = Object.values(items)
+    .find((item) => item.type === 'pattern' && normalize(item.jp) === normalize(card.title))
+    ?.meaning?.replace(/\bN\d*\b/g, '…')
+  const example = card.examples[exampleIndex]
+  return (
+    <section className={styles.patternCard}>
+      <header className={styles.patternIntro}>
+        <h1>
+          <button
+            type="button"
+            className={styles.patternTitle}
+            lang={isJapanese(card.title) ? 'ja' : undefined}
+            style={{ fontSize: `var(${JP_TOKEN[titleFit.size]})` }}
+            aria-haspopup="dialog"
+            onClick={() => setShowExplanation(true)}
+          >
+            {card.title}
+          </button>
+        </h1>
+        {summary && <p className={styles.patternSummary}>{summary}</p>}
+      </header>
+      {example && <PatternExample example={example} />}
+      <BottomSheet
+        open={showExplanation}
+        onClose={() => setShowExplanation(false)}
+        title={isJapanese(card.title) ? <Jp>{card.title}</Jp> : card.title}
+      >
+        <p className={styles.patternExplanation}>{card.body}</p>
+      </BottomSheet>
+    </section>
+  )
+}
+
+function PatternExample({
+  example,
+}: {
+  example: { jp: string; meaning: string; audioText: string }
+}) {
+  const { column } = useViewport()
+  const reading = useReading()
+  const { taps } = useAid()
+  const [showMeanings, setShowMeanings] = useState(false)
+  const glosses = new Map(
+    tokenize(example.jp, displayGlossary).flatMap(({ text, gloss }) =>
+      gloss ? [[text, gloss] as const] : [],
+    ),
+  )
+  const fit = fitSentence([groupsOfText(example.jp).flat()], NO_READING, column - 52)
+  const aid = reading.romaji ? readingOf(example.jp) : reading.furigana ? kanaOf(example.jp) : ''
+  const sentence = (
+    <HintText
+      text={example.jp}
+      size={fit.size}
+      balance={fit.lines > 1}
+      lines={fit.lines}
+      reading={NO_READING}
+      hints={false}
+    />
+  )
+  return (
+    <div className={styles.patternExample}>
+      <div className={styles.patternRow}>
+        <div className={styles.patternSentence}>
+          {aid || (taps && glosses.size > 0) ? (
+            <button
+              type="button"
+              className={styles.patternHint}
+              aria-label={`${t.teach.hint}: ${example.jp}`}
+              aria-haspopup="dialog"
+              onClick={() => setShowMeanings(true)}
+            >
+              {sentence}
+            </button>
+          ) : (
+            sentence
+          )}
+        </div>
+        <ListenButton text={example.audioText} label={`${t.common.listen} ${example.jp}`} />
+      </div>
+      <p className={styles.patternMeaning}>{example.meaning}</p>
+      <BottomSheet open={showMeanings} onClose={() => setShowMeanings(false)} title={t.teach.hint}>
+        <div className={styles.patternAid}>
+          <p className={styles.patternAidSentence} lang="ja">
+            {example.jp}
+          </p>
+          {aid && (
+            <p className={styles.patternReading} lang={reading.romaji ? 'ja-Latn' : 'ja'}>
+              {aid}
+            </p>
+          )}
+        </div>
+        {taps && (
+          <dl className={styles.patternGlosses}>
+            {[...glosses].map(([word, gloss]) => (
+              <div key={word}>
+                <dt lang="ja">{word}</dt>
+                <dd>{gloss.meaning}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </BottomSheet>
+    </div>
+  )
 }
 
 function CardDots({ total, index }: { total: number; index: number }) {
+  if (total < 2) return null
   return (
     <div className={styles.dots} role="img" aria-label={t.lesson.cardProgress(index + 1, total)}>
       {Array.from({ length: total }, (_, dot) => (
@@ -140,26 +243,36 @@ function CardDots({ total, index }: { total: number; index: number }) {
 }
 
 export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckProps) {
+  const [exampleIndex, setExampleIndex] = useState(0)
   const card = cards[index]
   if (!card) return null
+  const steps = (entry: Card) => (entry.kind === 'pattern' ? Math.max(1, entry.examples.length) : 1)
+  const total = cards.reduce((count, entry) => count + steps(entry), 0)
+  const position =
+    cards.slice(0, index).reduce((count, entry) => count + steps(entry), 0) + exampleIndex
+  const next = () => {
+    if (card.kind === 'pattern' && exampleIndex + 1 < card.examples.length) {
+      setExampleIndex((value) => value + 1)
+    } else {
+      setExampleIndex(0)
+      onNext()
+    }
+  }
   return (
     <>
-      <div className={styles.body}>
+      <div className={cx(styles.body, card.kind === 'pattern' && styles.patternBody)}>
         <CardView
-          key={index}
+          key={`${index}:${exampleIndex}`}
           card={card}
           romajiMode={romajiMode}
           items={items}
-          position={
-            cards.length > 1
-              ? t.lesson.cardProgress(index + 1, cards.length).replace('Kartu ', '')
-              : ''
-          }
+          exampleIndex={exampleIndex}
+          position={total > 1 ? `${position + 1} / ${total}` : ''}
         />
-        <CardDots total={cards.length} index={index} />
+        {card.kind !== 'pattern' && <CardDots total={cards.length} index={index} />}
       </div>
       <div className={styles.foot}>
-        <Button block onClick={onNext}>
+        <Button block onClick={next}>
           {t.common.continue}
         </Button>
       </div>

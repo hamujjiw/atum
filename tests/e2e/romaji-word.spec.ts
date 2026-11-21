@@ -106,7 +106,7 @@ test('romaji mengikuti kata, bukan kana atau bagian kanji', () => {
 })
 
 for (const legacy of [false, true])
-  test(`Kata dan pelajaran menampilkan romaji utuh (${legacy ? 'migrasi' : 'demo baru'})`, async ({
+  test(`Kata dan kartu pola menampilkan romaji utuh (${legacy ? 'migrasi' : 'demo baru'})`, async ({
     page,
   }) => {
     await applyPreset(page, /^Pelajar aktif/)
@@ -120,11 +120,14 @@ for (const legacy of [false, true])
     await page.goto('/kata')
     await expect(page.locator('rt').filter({ hasText: /^indoneshia$/ })).toBeVisible()
     await page.goto('/pelajaran/k2-u1-l2')
-    await expect(page.locator('rt').filter({ hasText: /^hajimete$/ })).toBeVisible()
-    await expect(
-      page
-        .locator('rt')
-        .filter({ hasText: /^desu$/ })
-        .first(),
-    ).toBeVisible()
+    // Satu contoh per langkah; bacaan lengkap baru dibuka saat kalimat diketuk.
+    for (const reading of ['dokohe iku ndesuka.', 'hai, hajimete nandesu.']) {
+      await expect(page.locator('p[lang="ja-Latn"]:visible')).toHaveCount(0)
+      await page.getByRole('button', { name: /^Petunjuk:/ }).click()
+      const sheet = page.getByRole('dialog', { name: 'Petunjuk', exact: true })
+      await expect(sheet.locator('p[lang="ja-Latn"]')).toHaveText(reading)
+      await sheet.getByRole('button', { name: 'Tutup', exact: true }).click()
+      await expect(sheet).not.toBeVisible()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
   })

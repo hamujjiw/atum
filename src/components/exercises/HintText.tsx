@@ -25,6 +25,8 @@ interface HintTextProps {
   balance?: boolean
   /** Jumlah baris terhitung (src/domain/layoutScale.ts), dibaca tes tata letak. */
   lines?: number
+  /** Kartu pola menampilkan bacaan terpisah. */
+  reading?: Reading
   className?: string
 }
 
@@ -131,11 +133,13 @@ export function HintText({
   size,
   balance = false,
   lines,
+  reading: readingOverride,
   className,
 }: HintTextProps) {
   const { taps } = useAid()
   const hints = hintsProp && taps
-  const reading = useReading()
+  const shownReading = useReading()
+  const reading = readingOverride ?? shownReading
   const words = useMemo(() => readingLetters(text, displayGlossary, kanjiReadings), [text])
   const hasKanjiReading = words.some((word) => word.units.some((unit) => unit.kind === 'kanji'))
   const showRuby = reading.romaji || (reading.furigana && furigana && hasKanjiReading)
