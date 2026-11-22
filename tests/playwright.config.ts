@@ -16,6 +16,15 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
+      name: 'webkit-furigana',
+      testMatch: 'furigana-mapping.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-kana-stage',
       testMatch: 'kana-stage.spec.ts',
       use: {

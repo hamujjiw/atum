@@ -34,7 +34,6 @@ interface HintTextProps {
   lines?: number
   /** Kartu pola menampilkan bacaan terpisah. */
   reading?: Reading
-  rubyOverhang?: boolean
   className?: string
 }
 
@@ -174,7 +173,6 @@ export function HintText({
   balance = false,
   lines,
   reading: readingOverride,
-  rubyOverhang,
   className,
 }: HintTextProps) {
   const { taps } = useAid()
@@ -233,7 +231,7 @@ export function HintText({
 
   const body = (word: WordLetters) =>
     hasKanji(word.segment.text) ? (
-      <WordRuby segment={word.segment} overhang={rubyOverhang} />
+      <WordRuby segment={word.segment} />
     ) : (
       <Letters
         units={displayedUnits(word, reading.romaji)}

@@ -40,7 +40,6 @@ export function unreadKanjiParts(
     const known = (char: string, index: number) =>
       !hasKanji(char) || isKanjiLearned(char === '々' ? (chars[index - 1] ?? char) : char)
     if (chars.every(known)) return [{ text: part.text, reading: undefined }]
-    if (!chars.some(known)) return [{ text: part.text, reading: part.reading }]
     return splitKanjiRun(part.text, part.reading, kanjiReadings).map(({ text, kana }, index) => ({
       text,
       reading: text.length === 1 && known(text, index) ? undefined : kana,

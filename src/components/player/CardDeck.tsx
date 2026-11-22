@@ -212,7 +212,6 @@ export function PatternExample({
       lines={fit.lines}
       reading={KANA_RUBY}
       hints={false}
-      rubyOverhang
     />
   ) : (
     <Jp

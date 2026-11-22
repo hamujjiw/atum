@@ -15,6 +15,7 @@ import { useAppState } from '@/hooks/useAppState'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
+import { fitFurigana } from '@/lib/fitFurigana'
 import { audioService, progressService } from '@/services'
 import { course, displayGlossary, itemsById } from '@/services/local/contentService'
 import { allUnits } from '@/domain/courseView'
@@ -72,36 +73,6 @@ function Word({ segment }: { segment: Segment }) {
       )}
     </>
   )
-}
-
-/** Bacaan boleh melebar di atas kana. Sisakan jarak hanya bila dua bacaan berdampingan. */
-function spaceAdjacentReadings(text: HTMLElement) {
-  const rubies = [...text.querySelectorAll('ruby')]
-  const between = document.createRange()
-  const overhang = (ruby: HTMLElement) => {
-    const reading = ruby.querySelector<HTMLElement>('rt span')
-    if (!reading) return 0
-    return (reading.offsetWidth - ruby.offsetWidth) / 2
-  }
-
-  const clearances = rubies.map((ruby, index) => {
-    const next = rubies[index + 1]
-    if (!next || ruby.closest('p') !== next.closest('p')) return 0
-    between.setStartAfter(ruby)
-    between.setEndBefore(next)
-    if (between.toString()) return 0
-    // offsetWidth membulatkan ke piksel penuh.
-    const overlap = overhang(ruby) + overhang(next)
-    return overlap >= 0 ? overlap + 1 : 0
-  })
-  rubies.forEach((ruby, index) => {
-    const clearance = clearances[index] ?? 0
-    const unit = ruby.parentElement
-    if (!unit) return
-    unit.toggleAttribute('data-ruby-gap', clearance > 0)
-    if (clearance > 0) unit.style.setProperty('--ruby-gap', `${clearance}px`)
-    else unit.style.removeProperty('--ruby-gap')
-  })
 }
 
 /**
@@ -240,7 +211,14 @@ export function LetterReader({
   }, [sheetIndex, catName])
 
   useLayoutEffect(() => {
-    if (text.current) spaceAdjacentReadings(text.current)
+    const node = text.current
+    if (!node) return
+    const fit = () => fitFurigana(node)
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(node)
+    void document.fonts.ready.then(fit)
+    return () => observer.disconnect()
   }, [tokens])
 
   useEffect(() => {
