@@ -6,6 +6,10 @@ def form(key, jp, id, en, *spellings):
     return {**word(key, jp, id, en, *spellings), 'form': True}
 
 
+def itu(*rests):
+    return [f'{{{d}}}は{rest}' for rest in rests for d in ('that', 'over')]
+
+
 WORDS = [
     word('red-a', 'あかい', 'merah', 'red', '赤い'),
     word('blue-a', 'あおい', 'biru', 'blue', '青い'),
@@ -32,6 +36,7 @@ WORDS = [
     word('blue-n', 'あお', 'biru (warna)', 'blue (color)', '青'),
     word('green', 'みどり', 'hijau', 'green', '緑'),
     word('brown', 'ちゃいろ', 'cokelat', 'brown', '茶色'),
+    form('naniiro', 'なにいろ', 'warna apa', 'what color', '何色'),
 ]
 
 P = Paw(13, text('Pilih barang dari cirinya', 'Pick things by their look'), WORDS, [], {
@@ -82,6 +87,7 @@ GROUPS = {
     'size': ['ookina', 'chiisana', 'long'],
     'color-n': ['color', 'red-n', 'yellow-n', 'black-n'],
     'color-n2': ['white-n', 'blue-n', 'green', 'brown'],
+    'ask-color': ['naniiro', 'yellow-n', 'green'],
 }
 
 PAW13 = P.build([
@@ -109,7 +115,7 @@ PAW13 = P.build([
         match('size-words', GROUPS['size']),
     ]),
     step('three', 'Nama warna', 'Color names', [
-        {'words': [*GROUPS['color-n'], *GROUPS['color-n2']]},
+        {'words': [*GROUPS['color-n'], *GROUPS['color-n2'], 'naniiro']},
         P.pattern('iro', 'Nama warna + の + N.', 'Color noun + の + N.', COLOR_RED, GREEN_SHIRT),
     ], [
         understand('iro-listen', 'listen', [ASK_COLOR, SAY_BLUE], [ASK_COLOR, SAY_BLACK], [ASK_WHICH, SAY_BLUE]),
@@ -117,27 +123,28 @@ PAW13 = P.build([
         P.write('iro-guided', 'iro', '[{this}は]{green}の{shirt}です', 'Bilang ini kemeja hijau.', "Say it's a green shirt."),
         match('color-n-words', GROUPS['color-n']),
         match('color-n2-words', GROUPS['color-n2']),
+        match('ask-color-words', GROUPS['ask-color']),
     ]),
     step('four', 'Pilih yang mana?', 'Which one?', [], [
         understand('mix-listen', 'listen', [ASK_WHICH, SAY_RED], [ASK_WHICH, SAY_WHITE], [ASK_COLOR, SAY_BLACK]),
         understand('mix-read', 'read', [BIG_BLACK_BAG], [BIG_BAG], [BLACK_SHOES]),
-        P.write('i-n-transfer', 'i-n', '{over}は{ookina}{bag}です', 'Bilang itu tas besar.', "Say that's a big bag."),
-        P.write('na-n-transfer', 'na-n', '{that}は{convenient}な{bag}です', 'Bilang itu tas praktis.',
+        P.write('i-n-transfer', 'i-n', itu('{ookina}{bag}です', '{big}{bag}です'), 'Bilang itu tas besar.', "Say that's a big bag."),
+        P.write('na-n-transfer', 'na-n', itu('{convenient}な{bag}です'), 'Bilang itu tas praktis.',
                 "Say that's a handy bag."),
         P.write('iro-transfer', 'iro', '{this}は{brown}の{shoes}です', 'Bilang ini sepatu cokelat.',
                 'Say these are brown shoes.'),
     ]),
     step('palm', 'Pilih barang dari cirinya', 'Pick things by their look', [], [
-        P.write('palm-i-n', 'i-n', '{that}は{long}{skirt}です', 'Bilang itu rok panjang.', "Say that's a long skirt."),
-        P.write('palm-na-n', 'na-n', '{pretty}な{color}です', 'Bilang warnanya cantik.', "Say it's a pretty color."),
-        P.write('palm-iro', 'iro', '{color}は{what}ですか', 'Tanya warnanya apa.', 'Ask what color it is.'),
+        P.write('palm-i-n', 'i-n', itu('{long}{skirt}です'), 'Bilang itu rok panjang.', "Say that's a long skirt."),
+        P.write('palm-na-n', 'na-n', ['{pretty}な{color}です', '{color}は{pretty}です'], 'Bilang warnanya cantik.', "Say it's a pretty color."),
+        P.write('palm-iro', 'iro', ['{color}は{what}ですか', '{naniiro}ですか'], 'Tanya warnanya apa.', 'Ask what color it is.'),
         understand('palm-listen', 'listen', [ASK_WHICH, SAY_WHITE], [ASK_WHICH, SAY_RED], [ASK_COLOR, SAY_BLUE]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-i-n', 'i-n', '{this}は{white-a}{hat}です', 'Bilang ini topi putih.', "Say it's a white hat."),
         P.write('review-na-n', 'na-n', '{this}は{sturdy}な{shoes}です', 'Bilang ini sepatu kuat.',
                 'Say these are sturdy shoes.'),
-        P.write('review-iro', 'iro', '{that}は{green}の{skirt}です', 'Bilang itu rok hijau.', "Say that's a green skirt."),
+        P.write('review-iro', 'iro', itu('{green}の{skirt}です'), 'Bilang itu rok hijau.', "Say that's a green skirt."),
         understand('review-listen', 'listen', [ASK_COLOR, SAY_BLACK], [ASK_COLOR, SAY_BLUE], [ASK_WHICH, SAY_BLACK]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),

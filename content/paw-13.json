@@ -229,6 +229,16 @@
         "en": "brown"
       },
       "spellings": ["茶色"]
+    },
+    {
+      "key": "naniiro",
+      "jp": "なにいろ",
+      "meaning": {
+        "id": "warna apa",
+        "en": "what color"
+      },
+      "spellings": ["何色"],
+      "form": true
     }
   ],
   "carriers": [],
@@ -657,7 +667,17 @@
       },
       "cards": [
         {
-          "words": ["color", "red-n", "yellow-n", "black-n", "white-n", "blue-n", "green", "brown"]
+          "words": [
+            "color",
+            "red-n",
+            "yellow-n",
+            "black-n",
+            "white-n",
+            "blue-n",
+            "green",
+            "brown",
+            "naniiro"
+          ]
         },
         {
           "pattern": "iro",
@@ -846,6 +866,11 @@
           "key": "color-n2-words",
           "kind": "match",
           "words": ["white-n", "blue-n", "green", "brown"]
+        },
+        {
+          "key": "ask-color-words",
+          "kind": "match",
+          "words": ["naniiro", "yellow-n", "green"]
         }
       ]
     },
@@ -1001,9 +1026,14 @@
             "id": "Bilang itu tas besar.",
             "en": "Say that's a big bag."
           },
-          "accept": ["^(?:あれ)は(?:おおきな|大きな)(?:かばん|鞄)です$"],
-          "example": "あれはおおきなかばんです",
-          "words": ["over", "ookina", "bag"]
+          "accept": [
+            "^(?:それ)は(?:おおきな|大きな)(?:かばん|鞄)です$",
+            "^(?:あれ)は(?:おおきな|大きな)(?:かばん|鞄)です$",
+            "^(?:それ)は(?:おおきい|大きい)(?:かばん|鞄)です$",
+            "^(?:あれ)は(?:おおきい|大きい)(?:かばん|鞄)です$"
+          ],
+          "example": "それはおおきなかばんです",
+          "words": ["that", "ookina", "bag", "over", "big"]
         },
         {
           "key": "na-n-transfer",
@@ -1013,9 +1043,12 @@
             "id": "Bilang itu tas praktis.",
             "en": "Say that's a handy bag."
           },
-          "accept": ["^(?:それ)は(?:べんり|便利)な(?:かばん|鞄)です$"],
+          "accept": [
+            "^(?:それ)は(?:べんり|便利)な(?:かばん|鞄)です$",
+            "^(?:あれ)は(?:べんり|便利)な(?:かばん|鞄)です$"
+          ],
           "example": "それはべんりなかばんです",
-          "words": ["that", "convenient", "bag"]
+          "words": ["that", "convenient", "bag", "over"]
         },
         {
           "key": "iro-transfer",
@@ -1047,9 +1080,12 @@
             "id": "Bilang itu rok panjang.",
             "en": "Say that's a long skirt."
           },
-          "accept": ["^(?:それ)は(?:ながい|長い)(?:すかーと)です$"],
+          "accept": [
+            "^(?:それ)は(?:ながい|長い)(?:すかーと)です$",
+            "^(?:あれ)は(?:ながい|長い)(?:すかーと)です$"
+          ],
           "example": "それはながいスカートです",
-          "words": ["that", "long", "skirt"]
+          "words": ["that", "long", "skirt", "over"]
         },
         {
           "key": "palm-na-n",
@@ -1059,7 +1095,7 @@
             "id": "Bilang warnanya cantik.",
             "en": "Say it's a pretty color."
           },
-          "accept": ["^(?:きれい|綺麗)な(?:いろ|色)です$"],
+          "accept": ["^(?:きれい|綺麗)な(?:いろ|色)です$", "^(?:いろ|色)は(?:きれい|綺麗)です$"],
           "example": "きれいないろです",
           "words": ["pretty", "color"]
         },
@@ -1071,9 +1107,9 @@
             "id": "Tanya warnanya apa.",
             "en": "Ask what color it is."
           },
-          "accept": ["^(?:いろ|色)は(?:なに|なん|何)ですか$"],
+          "accept": ["^(?:いろ|色)は(?:なん|なに|何)ですか$", "^(?:なにいろ|何色)ですか$"],
           "example": "いろはなんですか",
-          "words": ["color", "what"]
+          "words": ["color", "what", "naniiro"]
         },
         {
           "key": "palm-listen",
@@ -1203,9 +1239,12 @@
             "id": "Bilang itu rok hijau.",
             "en": "Say that's a green skirt."
           },
-          "accept": ["^(?:それ)は(?:みどり|緑)の(?:すかーと)です$"],
+          "accept": [
+            "^(?:それ)は(?:みどり|緑)の(?:すかーと)です$",
+            "^(?:あれ)は(?:みどり|緑)の(?:すかーと)です$"
+          ],
           "example": "それはみどりのスカートです",
-          "words": ["that", "green", "skirt"]
+          "words": ["that", "green", "skirt", "over"]
         },
         {
           "key": "review-listen",
@@ -1327,6 +1366,11 @@
           "key": "review-words-color-n2",
           "kind": "match",
           "words": ["white-n", "blue-n", "green", "brown"]
+        },
+        {
+          "key": "review-words-ask-color",
+          "kind": "match",
+          "words": ["naniiro", "yellow-n", "green"]
         }
       ]
     }
