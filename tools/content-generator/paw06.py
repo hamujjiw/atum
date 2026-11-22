@@ -128,7 +128,7 @@ PAW06 = P.build([
         match('table-words', GROUPS['table']),
         match('meat-words', GROUPS['meats']),
         P.write('masu-transfer', 'masu', '{teacher}は{drink-masu}',
-                'Gurumu sedang minum. Bilang itu.', 'Your teacher drinks. Say so.'),
+                'Bilang gurumu minum.', 'Say your teacher drinks.'),
         P.write('object-transfer', 'object', OBJECT % ('milk', 'drink-masu'),
                 'Bilang kamu minum susu.', 'Say you drink milk.'),
         P.write('ask-transfer', 'ask', ASK % ('coffee', 'drink-masu'),
@@ -143,7 +143,7 @@ PAW06 = P.build([
         understand('palm-listen', 'listen', [ASK_CURRY, YES_EAT], [ASK_RAMEN, YES_EAT], [ASK_CURRY, YES_DRINK]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-masu', 'masu', '{friend}は{eat-masu}', 'Temanmu sedang makan. Bilang itu.', 'Your friend eats. Say so.'),
+        P.write('review-masu', 'masu', '{friend}は{eat-masu}', 'Bilang temanmu makan.', 'Say your friend eats.'),
         P.write('review-object', 'object', OBJECT % ('meal', 'eat-masu'),
                 'Bilang kamu makan nasi.', 'Say you eat rice.'),
         P.write('review-ask', 'ask', ASK % ('juice', 'drink-masu'),
