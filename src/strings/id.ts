@@ -56,6 +56,8 @@ export const t = {
     mastered: (n: number) => `Paw ${String(n).padStart(2, '0')} selesai!`,
     productionRetry: 'Coba lagi tugas ketiknya.',
     clarify: 'Tulis satu kalimat pendek.',
+    particle: ({ right, wrong }: { right: string; wrong: string }) =>
+      `Tulis ${right}, bukan ${wrong}.`,
   },
   paw02: {
     listenFirst: 'Apa kata pembicara pertama?',

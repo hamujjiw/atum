@@ -1,5 +1,6 @@
 import paw03 from '../../content/paw-03.json' with { type: 'json' }
 import paw04 from '../../content/paw-04.json' with { type: 'json' }
+import paw05 from '../../content/paw-05.json' with { type: 'json' }
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
@@ -51,7 +52,7 @@ export type CoursePaw = {
   steps: CoursePawStep[]
 }
 
-export const pawCourse = [paw03, paw04] as CoursePaw[]
+export const pawCourse = [paw03, paw04, paw05] as CoursePaw[]
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -89,11 +90,21 @@ export function gradeCoursePawWrite(
     .split(/[。.!！？?]+/u)
     .filter(Boolean)
   if (!clause || extra.length || !japanese.test(clause)) return 'clarify'
-  const fits = (text: string) =>
-    question.accept.some((source) => new RegExp(source, 'u').test(text))
-  if (fits(clause)) return 'correct'
-  const particle = [...clause].some(
-    (char, at) => char === 'わ' && fits(`${clause.slice(0, at)}は${clause.slice(at + 1)}`),
-  )
-  return particle ? 'particle' : 'pattern'
+  if (fits(question, clause)) return 'correct'
+  return particleSlip(question, value) ? 'particle' : 'pattern'
+}
+
+const fits = (question: CoursePawWrite, text: string) =>
+  question.accept.some((source) => new RegExp(source, 'u').test(text))
+const SOUNDS: Record<string, string> = { わ: 'は', お: 'を', え: 'へ' }
+
+/** Partikel yang ditulis sesuai bunyinya (わ untuk は): jawaban benar kalau satu huruf itu diganti. */
+export function particleSlip(question: CoursePawWrite, value: string) {
+  const clause = normalizePawAnswer(value).replace(/[。.!！？?]+$/u, '')
+  for (const [at, char] of [...clause].entries()) {
+    const right = SOUNDS[char]
+    if (right && fits(question, `${clause.slice(0, at)}${right}${clause.slice(at + 1)}`))
+      return { wrong: char, right }
+  }
+  return undefined
 }
