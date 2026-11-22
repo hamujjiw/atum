@@ -431,49 +431,113 @@
       "char": "一",
       "word": "one",
       "jp": "一",
-      "reading": "いち"
+      "reading": "いち",
+      "example": {
+        "jp": "一つ",
+        "kana": "ひとつ",
+        "meaning": {
+          "id": "satu (buah)",
+          "en": "one (thing)"
+        }
+      }
     },
     {
       "char": "二",
       "word": "two",
       "jp": "二",
-      "reading": "に"
+      "reading": "に",
+      "example": {
+        "jp": "二人",
+        "kana": "ふたり",
+        "meaning": {
+          "id": "dua orang",
+          "en": "two people"
+        }
+      }
     },
     {
       "char": "三",
       "word": "three",
       "jp": "三",
-      "reading": "さん"
+      "reading": "さん",
+      "example": {
+        "jp": "三本",
+        "kana": "さんぼん",
+        "meaning": {
+          "id": "tiga batang",
+          "en": "three long things"
+        }
+      }
     },
     {
       "char": "四",
       "word": "four",
       "jp": "四",
-      "reading": "よん"
+      "reading": "よん",
+      "example": {
+        "jp": "四つ",
+        "kana": "よっつ",
+        "meaning": {
+          "id": "empat (buah)",
+          "en": "four (things)"
+        }
+      }
     },
     {
       "char": "五",
       "word": "five",
       "jp": "五",
-      "reading": "ご"
+      "reading": "ご",
+      "example": {
+        "jp": "五つ",
+        "kana": "いつつ",
+        "meaning": {
+          "id": "lima (buah)",
+          "en": "five (things)"
+        }
+      }
     },
     {
       "char": "六",
       "word": "six",
       "jp": "六",
-      "reading": "ろく"
+      "reading": "ろく",
+      "example": {
+        "jp": "六つ",
+        "kana": "むっつ",
+        "meaning": {
+          "id": "enam (buah)",
+          "en": "six (things)"
+        }
+      }
     },
     {
       "char": "七",
       "word": "seven",
       "jp": "七",
-      "reading": "なな"
+      "reading": "なな",
+      "example": {
+        "jp": "七つ",
+        "kana": "ななつ",
+        "meaning": {
+          "id": "tujuh (buah)",
+          "en": "seven (things)"
+        }
+      }
     },
     {
       "char": "八",
       "word": "eight",
       "jp": "八",
-      "reading": "はち"
+      "reading": "はち",
+      "example": {
+        "jp": "八つ",
+        "kana": "やっつ",
+        "meaning": {
+          "id": "delapan (buah)",
+          "en": "eight (things)"
+        }
+      }
     }
   ],
   "patterns": {
@@ -521,30 +585,6 @@
             "nine",
             "ten"
           ]
-        },
-        {
-          "carrier": "一"
-        },
-        {
-          "carrier": "二"
-        },
-        {
-          "carrier": "三"
-        },
-        {
-          "carrier": "四"
-        },
-        {
-          "carrier": "五"
-        },
-        {
-          "carrier": "六"
-        },
-        {
-          "carrier": "七"
-        },
-        {
-          "carrier": "八"
         }
       ],
       "exercises": [
@@ -557,34 +597,6 @@
           "key": "numbers-high",
           "kind": "match",
           "words": ["six", "seven", "eight", "nine", "ten"]
-        },
-        {
-          "key": "carrier-three",
-          "kind": "carrier",
-          "target": "three",
-          "chars": ["三"],
-          "choices": ["one", "three", "five"]
-        },
-        {
-          "key": "carrier-four",
-          "kind": "carrier",
-          "target": "four",
-          "chars": ["四"],
-          "choices": ["two", "four", "eight"]
-        },
-        {
-          "key": "carrier-seven",
-          "kind": "carrier",
-          "target": "seven",
-          "chars": ["七"],
-          "choices": ["six", "seven", "eight"]
-        },
-        {
-          "key": "carrier-one",
-          "kind": "carrier",
-          "target": "one",
-          "chars": ["一"],
-          "choices": ["one", "three", "five"]
         }
       ]
     },
@@ -787,7 +799,7 @@
             "id": "Ada tiga kotak. Bilang kotaknya tiga.",
             "en": "There are three boxes. Say there are three."
           },
-          "accept": ["^(?:はこ|箱)は(?:みっつ|三つ|3つ)です$"],
+          "accept": ["^(?:はこ|箱)は(?:みっつ|3つ|三つ)です$"],
           "example": "はこはみっつです",
           "words": ["box", "mittsu"]
         },
@@ -1077,9 +1089,61 @@
         },
         {
           "words": ["ko", "dai", "hiki", "hai-counter", "satsu"]
+        },
+        {
+          "carrier": "一"
+        },
+        {
+          "carrier": "二"
+        },
+        {
+          "carrier": "三"
+        },
+        {
+          "carrier": "四"
+        },
+        {
+          "carrier": "五"
+        },
+        {
+          "carrier": "六"
+        },
+        {
+          "carrier": "七"
+        },
+        {
+          "carrier": "八"
         }
       ],
       "exercises": [
+        {
+          "key": "carrier-three",
+          "kind": "carrier",
+          "target": "three",
+          "chars": ["三"],
+          "choices": ["one", "three", "five"]
+        },
+        {
+          "key": "carrier-four",
+          "kind": "carrier",
+          "target": "four",
+          "chars": ["四"],
+          "choices": ["two", "four", "eight"]
+        },
+        {
+          "key": "carrier-seven",
+          "kind": "carrier",
+          "target": "seven",
+          "chars": ["七"],
+          "choices": ["six", "seven", "eight"]
+        },
+        {
+          "key": "carrier-one",
+          "kind": "carrier",
+          "target": "one",
+          "chars": ["一"],
+          "choices": ["one", "three", "five"]
+        },
         {
           "key": "amount-big",
           "kind": "match",
@@ -1103,7 +1167,7 @@
             "id": "Ada empat gelas. Bilang jumlahnya.",
             "en": "There are four glasses. Say how many."
           },
-          "accept": ["^(?:こっぷ)は(?:よっつ|四つ|4つ)です$"],
+          "accept": ["^(?:こっぷ)は(?:よっつ|4つ|四つ)です$"],
           "example": "コップはよっつです",
           "words": ["cup", "yottsu"]
         },
@@ -1149,7 +1213,7 @@
             "id": "Ada dua piring. Sebut jumlahnya.",
             "en": "There are two plates. Say how many."
           },
-          "accept": ["^(?:おさら|お皿|さら|皿)は(?:ふたつ|二つ|2つ)です$"],
+          "accept": ["^(?:おさら|さら|お皿|皿)は(?:ふたつ|2つ|二つ)です$"],
           "example": "さらはふたつです",
           "words": ["plate", "futatsu"]
         },
@@ -1161,7 +1225,7 @@
             "id": "Ada tiga pensil. Sebut jumlahnya.",
             "en": "There are three pencils. Say how many."
           },
-          "accept": ["^(?:えんぴつ|鉛筆)は(?:さんぼん|3本|三本)です$"],
+          "accept": ["^(?:えんぴつ|鉛筆)は(?:さんぼん|三本|3本)です$"],
           "example": "えんぴつはさんぼんです",
           "words": ["pencil", "sanbon"]
         },
@@ -1281,7 +1345,7 @@
             "id": "Ada lima kotak. Sebut jumlahnya.",
             "en": "There are five boxes. Say how many."
           },
-          "accept": ["^(?:はこ|箱)は(?:いつつ|五つ|5つ)です$"],
+          "accept": ["^(?:はこ|箱)は(?:いつつ|5つ|五つ)です$"],
           "example": "はこはいつつです",
           "words": ["box", "itsutsu"]
         },

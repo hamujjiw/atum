@@ -28,7 +28,7 @@ const titleOf = (id: string) => local((coursePaw(id) ?? paw02).title)
 
 function itemsFor(paw: CoursePaw) {
   const items: Record<string, Item> = { ...itemsById }
-  for (const { char, reading } of paw.carriers) {
+  for (const { char, reading, example } of paw.carriers) {
     const id = `kanji:${char}`
     const item = itemsById[id]!
     const carrier = item.carrier!
@@ -38,7 +38,12 @@ function itemsFor(paw: CoursePaw) {
       kana: reading,
       on: undefined,
       kun: undefined,
-      words: carrier.jp === char ? [] : [carrier],
+      words:
+        carrier.jp !== char
+          ? [carrier]
+          : example
+            ? [{ jp: example.jp, kana: example.kana, meaning: local(example.meaning) }]
+            : [],
     }
   }
   return items

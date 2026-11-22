@@ -1,5 +1,5 @@
 import paw03  # noqa: F401  kata Paw 03 terdaftar lebih dulu
-from pawkit import Paw, match, step, text, understand, word
+from pawkit import Paw, carrier, match, step, text, understand, word
 
 
 def form(key, jp, id, en, *spellings, extension=False):
@@ -63,14 +63,8 @@ AMOUNTS = [
     word('gram', 'グラム', 'gram', 'gram'),
 ]
 
-CARRIERS = [
-    {'char': c, 'word': k, 'jp': c, 'reading': r}
-    for c, k, r in [('一', 'one', 'いち'), ('二', 'two', 'に'), ('三', 'three', 'さん'), ('四', 'four', 'よん'),
-                    ('五', 'five', 'ご'), ('六', 'six', 'ろく'), ('七', 'seven', 'なな'), ('八', 'eight', 'はち')]
-]
-
 P = Paw(4, text('Hitung barang', 'Count things'),
-        [*NUMBERS, *THINGS, *AMOUNTS, *TSU, *COUNTERS, *EXTRA_COUNTERS], CARRIERS, {
+        [*NUMBERS, *THINGS, *AMOUNTS, *TSU, *COUNTERS, *EXTRA_COUNTERS], [], {
     'tsu': {'title': 'いくつ・～つ',
             'reason': text('Hitung benda dengan bentuk ～つ.', 'Count things with the ～つ forms.')},
     'counter': {'title': '～まい・～ほん',
@@ -79,6 +73,13 @@ P = Paw(4, text('Hitung barang', 'Count things'),
                'reason': text('Hitung orang dengan ひとり, ふたり, atau ～にん.', 'Count people with ひとり, ふたり or ～にん.')},
 }, prev='paw-03')
 L = P.line
+CARRIERS = P.carriers
+CARRIERS += [
+    carrier(c, k, r, ex) for c, k, r, ex in [
+        ('一', 'one', 'いち', 'hitotsu'), ('二', 'two', 'に', 'futari'), ('三', 'three', 'さん', 'sanbon'),
+        ('四', 'four', 'よん', 'yottsu'), ('五', 'five', 'ご', 'itsutsu'), ('六', 'six', 'ろく', 'muttsu'),
+        ('七', 'seven', 'なな', 'nanatsu'), ('八', 'eight', 'はち', 'yattsu')]
+]
 
 CUP_HOW = L('{cup}は{how-many}ですか', 'Gelasnya berapa?', 'How many glasses?', 'tsu')
 CUP_TWO = L('{cup}は{futatsu}です', 'Gelasnya dua.', 'There are two glasses.', 'tsu')
@@ -121,14 +122,9 @@ NUMBER_CHOICES = [['one', 'three', 'five'], ['two', 'four', 'eight'], ['six', 's
 PAW04 = P.build([
     step('one', 'Angka', 'Numbers', [
         {'words': [*GROUPS['n1'], *GROUPS['n2']]},
-        *({'carrier': c['char']} for c in CARRIERS),
     ], [
         match('numbers-low', GROUPS['n1']),
         match('numbers-high', GROUPS['n2']),
-        P.carrier('carrier-three', 'three', NUMBER_CHOICES[0]),
-        P.carrier('carrier-four', 'four', NUMBER_CHOICES[1]),
-        P.carrier('carrier-seven', 'seven', NUMBER_CHOICES[2]),
-        P.carrier('carrier-one', 'one', NUMBER_CHOICES[0]),
     ]),
     step('two', 'Hitung dengan ～つ', 'Count with ～つ', [
         {'words': [*GROUPS['things'], *GROUPS['t1'], *GROUPS['t2']]},
@@ -164,7 +160,12 @@ PAW04 = P.build([
     step('four', 'Jumlah besar dan kecil', 'Big and small amounts', [
         {'words': [*GROUPS['a1'], *GROUPS['a2']]},
         {'words': GROUPS['extra']},
+        *({'carrier': c['char']} for c in CARRIERS),
     ], [
+        P.carrier('carrier-three', 'three', NUMBER_CHOICES[0]),
+        P.carrier('carrier-four', 'four', NUMBER_CHOICES[1]),
+        P.carrier('carrier-seven', 'seven', NUMBER_CHOICES[2]),
+        P.carrier('carrier-one', 'one', NUMBER_CHOICES[0]),
         match('amount-big', GROUPS['a1']),
         match('amount-small', GROUPS['a2']),
         match('extra-counters', GROUPS['extra']),

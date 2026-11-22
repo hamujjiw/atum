@@ -140,8 +140,8 @@ for (const paw of only) {
             feedbackShown = true
             await input.fill(q.example.replace(/は/u, 'わ'))
             await check()
-            await expect(page.getByRole('status')).toContainText('Tulis は, bukan わ.')
-            await expect(page.getByRole('status')).toContainText(q.example)
+            await expect(page.getByRole('status').last()).toContainText('Tulis は, bukan わ.')
+            await expect(page.getByRole('status').last()).toContainText(q.example)
             await capture('05-write-feedback')
             await button(page, 'Coba lagi').click()
           }
@@ -152,7 +152,7 @@ for (const paw of only) {
           await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
         }
         await check()
-        await expect(page.getByRole('status')).not.toContainText('Belum tepat.')
+        await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
         await next()
       }
       await expect(page.getByText('Total XP', { exact: true })).toBeVisible()

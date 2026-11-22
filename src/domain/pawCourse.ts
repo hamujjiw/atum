@@ -40,7 +40,13 @@ export type CoursePaw = {
   prev: string
   title: Text
   words: CoursePawWord[]
-  carriers: { char: string; word: string; jp: string; reading: string }[]
+  carriers: {
+    char: string
+    word: string
+    jp: string
+    reading: string
+    example?: { jp: string; kana: string; meaning: Text }
+  }[]
   patterns: Record<string, { title: string; reason: Text }>
   steps: CoursePawStep[]
 }
