@@ -183,6 +183,9 @@ export function PawMap({
                   (levelExam?.stageId === stage.meta.id
                     ? levelExam.status !== 'locked'
                     : stage.exam.status === 'done') && styles.examDone,
+                  levelExam?.stageId === stage.meta.id &&
+                    levelExam.status !== 'locked' &&
+                    styles.levelExamNode,
                   levelExam?.stageId !== stage.meta.id &&
                     stage.exam.status === 'current' &&
                     styles.examCurrent,

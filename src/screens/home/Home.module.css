@@ -1,8 +1,20 @@
 .levelExamAction {
-  --btn-top: var(--color-done-light);
-  --btn-bg: var(--color-done);
-  --btn-fg: var(--color-done-ink);
-  --btn-edge: var(--color-done-edge);
+  --btn-bg: var(--jlpt-glass-background);
+  --btn-fg: var(--color-done-strong);
+  --btn-edge: var(--jlpt-glass-border);
+  --btn-border: var(--jlpt-glass-border);
+
+  -webkit-backdrop-filter: blur(var(--jlpt-glass-blur));
+  backdrop-filter: blur(var(--jlpt-glass-blur));
+  font-weight: var(--font-weight-heavy);
+}
+
+.levelExamAction:not(:disabled) {
+  box-shadow: var(--shadow-jlpt-glass-raised);
+}
+
+.levelExamAction:active:not(:disabled) {
+  box-shadow: var(--shadow-jlpt-glass);
 }
 
 .cafeCheck {
