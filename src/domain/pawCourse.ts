@@ -1,0 +1,92 @@
+import paw03 from '../../content/paw-03.json' with { type: 'json' }
+import { paw01, pawEvidence, pawWordId } from './paw01'
+import { paw02, paw02WordId } from './paw02'
+import type { ProgressDoc } from './progressModel'
+import { katakanaToHiragana } from './romaji'
+
+type Text = { id: string; en: string }
+export type CoursePawWord = { key: string; jp: string; meaning: Text; extension?: boolean }
+export type CoursePawLine = { pattern: string; words: string[]; jp: string; meaning: Text }
+type Card =
+  | { words: string[] }
+  | { carrier: string }
+  | { pattern: string; title: string; body: Text; examples: CoursePawLine[] }
+export type CoursePawWrite = {
+  key: string
+  kind: 'write'
+  target: string
+  prompt: Text
+  accept: string[]
+  example: string
+  words: string[]
+  cue?: Text
+  context?: CoursePawLine
+}
+type Exercise =
+  | CoursePawWrite
+  | { key: string; kind: 'match'; words: string[] }
+  | { key: string; kind: 'carrier'; target: string; chars: string[]; choices: string[] }
+  | {
+      key: string
+      kind: 'read' | 'listen'
+      lines: CoursePawLine[]
+      choices: CoursePawLine[][]
+      focus?: 'first'
+    }
+export type CoursePawStep = { key: string; title: Text; cards: Card[]; exercises: Exercise[] }
+export type CoursePaw = {
+  id: string
+  prev: string
+  title: Text
+  words: CoursePawWord[]
+  carriers: { char: string; word: string; jp: string; reading: string }[]
+  patterns: Record<string, { title: string; reason: Text }>
+  steps: CoursePawStep[]
+}
+
+export const pawCourse = [paw03] as CoursePaw[]
+
+const wordIds = new Map<string, string>()
+for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
+for (const paw of pawCourse)
+  for (const { key } of paw.words) wordIds.set(key, `vocab:${paw.id}:${key}`)
+
+export const coursePawWords: Record<string, CoursePawWord> = Object.fromEntries(
+  [...paw01.words, ...paw02.words, ...pawCourse.flatMap(({ words }) => words)].map((word) => [
+    word.key,
+    word,
+  ]),
+)
+export const coursePawWordId = (key: string) => wordIds.get(key) ?? pawWordId(key)
+export const coursePaw = (id: string) => pawCourse.find((paw) => paw.id === id)
+export const nextPaw = (id: string) =>
+  id === paw02.id ? pawCourse[0] : pawCourse[pawCourse.findIndex((paw) => paw.id === id) + 1]
+export const coursePawReady = (paw: CoursePaw, progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', paw.prev))
+export const coursePawStepItemIds = (step: CoursePawStep) =>
+  step.cards.flatMap((card) => {
+    if ('words' in card) return card.words.map(coursePawWordId)
+    if ('carrier' in card) return [`kanji:${card.carrier}`]
+    return []
+  })
+
+const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・]+$/u
+export const normalizePawAnswer = (text: string) =>
+  katakanaToHiragana(text.normalize('NFKC')).replace(/[\s、,]/g, '')
+
+export function gradeCoursePawWrite(
+  question: CoursePawWrite,
+  value: string,
+): 'correct' | 'particle' | 'pattern' | 'clarify' {
+  const [clause, ...extra] = normalizePawAnswer(value)
+    .split(/[。.!！？?]+/u)
+    .filter(Boolean)
+  if (!clause || extra.length || !japanese.test(clause)) return 'clarify'
+  const fits = (text: string) =>
+    question.accept.some((source) => new RegExp(source, 'u').test(text))
+  if (fits(clause)) return 'correct'
+  const particle = [...clause].some(
+    (char, at) => char === 'わ' && fits(`${clause.slice(0, at)}は${clause.slice(at + 1)}`),
+  )
+  return particle ? 'particle' : 'pattern'
+}

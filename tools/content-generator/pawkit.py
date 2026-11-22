@@ -1,0 +1,148 @@
+"""Penyusun paw Fukuoka 03 ke atas: kata, kalimat, dan pola jawaban yang dinilai dari pola, bukan string.
+
+Templat kalimat memakai kunci kata dalam kurung kurawal: `{this}は{book|pen}です`. `[...]` menandai bagian
+yang boleh dilewati di jawaban. Kalimat contoh memakai pilihan pertama dan melewati bagian opsional.
+"""
+import re
+
+from paw01 import PAW01
+from paw02 import PAW02
+
+
+def text(id, en):
+    return {'id': id, 'en': en}
+
+
+def word(key, jp, id, en, *spellings, extension=False):
+    entry = {'key': key, 'jp': jp, 'meaning': text(id, en)}
+    if spellings:
+        entry['spellings'] = list(spellings)
+    if extension:
+        entry['extension'] = True
+    return entry
+
+
+def hira(value):
+    return ''.join(chr(ord(c) - 0x60) if 'ァ' <= c <= 'ヶ' else c for c in value)
+
+
+KNOWN = {w['key']: w for w in [*PAW01['words'], *PAW02['words']]}
+# Ejaan kanji yang sudah sah di Paw 01–02 (jawaban IME).
+KNOWN_SPELLINGS = {
+    'self': ['私', '僕', 'ぼく'],
+    'student': ['学生', '大学生'],
+    'teacher': ['先生'],
+    'friend': ['友達', '友だち'],
+    'person': ['人'],
+    'name': ['名前'],
+    'country': ['国'],
+}
+_TOKEN = re.compile(r'\{([^}]+)\}|\[|\]|[^{}\[\]]+')
+
+
+class Paw:
+    def __init__(self, number, title, words, carriers, patterns, prev):
+        self.id = f'paw-{number:02d}'
+        self.number = number
+        self.title = title
+        self.words = words
+        self.carriers = carriers
+        self.patterns = patterns
+        self.prev = prev
+        for entry in words:
+            assert entry['key'] not in KNOWN, f'kunci kata kembar: {entry["key"]}'
+            KNOWN[entry['key']] = entry
+
+    def _parts(self, template):
+        for match in _TOKEN.finditer(template):
+            token = match.group(0)
+            if match.group(1):
+                yield 'slot', match.group(1).split('|')
+            elif token in '[]':
+                yield token, None
+            else:
+                yield 'text', token
+
+    def _keys(self, template):
+        return [key for kind, keys in self._parts(template) if kind == 'slot' for key in keys]
+
+    def render(self, template):
+        out, depth = '', 0
+        for kind, value in self._parts(template):
+            if kind == '[':
+                depth += 1
+            elif kind == ']':
+                depth -= 1
+            elif depth == 0:
+                out += KNOWN[value[0]]['jp'] if kind == 'slot' else value
+        return out
+
+    def regex(self, template):
+        out = ''
+        for kind, value in self._parts(template):
+            if kind == '[':
+                out += '(?:'
+            elif kind == ']':
+                out += ')?'
+            elif kind == 'text':
+                out += re.escape(hira(value))
+            else:
+                forms = []
+                for key in value:
+                    entry = KNOWN[key]
+                    forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
+                forms = sorted({hira(f) for f in forms}, key=len, reverse=True)
+                out += '(?:' + '|'.join(re.escape(f) for f in forms) + ')'
+        return f'^{out}$'
+
+    def line(self, template, id, en, pattern):
+        first = re.sub(r'\[[^\]]*\]', '', template)
+        return {'pattern': pattern, 'words': list(dict.fromkeys(self._keys(first))),
+                'jp': self.render(template), 'meaning': text(id, en)}
+
+    def pattern(self, key, id, en, *examples):
+        return {'pattern': key, 'title': self.patterns[key]['title'], 'body': text(id, en),
+                'examples': list(examples)}
+
+    def write(self, key, target, accept, id, en, cue=None, context=None):
+        accept = [accept] if isinstance(accept, str) else accept
+        entry = {'key': key, 'kind': 'write', 'target': target, 'prompt': text(id, en),
+                 'accept': [self.regex(a) for a in accept], 'example': self.render(accept[0]),
+                 'words': list(dict.fromkeys(k for a in accept for k in self._keys(a)))}
+        if cue:
+            entry['cue'] = text(*cue)
+        if context:
+            entry['context'] = context
+        return entry
+
+    def carrier(self, key, target, choices):
+        chars = [c['char'] for c in self.carriers if c['word'] == target]
+        return {'key': key, 'kind': 'carrier', 'target': target, 'chars': chars, 'choices': choices}
+
+    def build(self, steps):
+        return {
+            'id': self.id,
+            'prev': self.prev,
+            'title': self.title,
+            'words': self.words,
+            'carriers': self.carriers,
+            'patterns': {k: {'title': v['title'], 'reason': v['reason']} for k, v in self.patterns.items()},
+            'steps': steps,
+        }
+
+
+def understand(key, kind, lines, *distractors):
+    return {'key': key, 'kind': kind, 'lines': lines, 'choices': [lines, *distractors]}
+
+
+def first_utterance(key, lines, *distractors):
+    return {'key': key, 'kind': 'listen', 'lines': lines, 'focus': 'first',
+            'choices': [[line] for line in [lines[0], *distractors]]}
+
+
+def match(key, words):
+    return {'key': key, 'kind': 'match', 'words': words}
+
+
+def step(key, id, en, cards, exercises):
+    return {'key': key, 'title': text(id, en), 'cards': cards, 'exercises': exercises}

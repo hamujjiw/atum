@@ -5,6 +5,8 @@ import type { SetId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
 import { kanaOrder } from '@/domain/kanaSession'
+import { pawCourse } from '@/domain/pawCourse'
+import { pawTeaching } from '@/domain/pawSteps'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import { course, kanaTable } from '@/services/local/contentService'
@@ -18,6 +20,7 @@ import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { ty
 export const PRESETS = [
   'baru',
   'kana',
+  'siapPaw',
   'tamu',
   'aktif',
   'ulanganKosong',
@@ -358,6 +361,19 @@ function presetBase(preset: Preset, now: number): AppState {
           },
         },
       }
+    }
+    case 'siapPaw': {
+      const state = presetBase('kana', now)
+      const latest = pawCourse.at(-1)!.id
+      for (const { id, key } of pawTeaching)
+        if (id !== latest)
+          state.progress.lessons[`${id}:${key}`] = {
+            completedAt: now - DAY,
+            sessionsDone: 1,
+            timesCompleted: 1,
+            bestAccuracy: 1,
+          }
+      return state
     }
     case 'tamu':
       return guestAfterFirstSession(now)

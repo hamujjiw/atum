@@ -1,0 +1,168 @@
+import { expect, test, type Page } from './base'
+import { accountState } from './accounts'
+import {
+  coursePawWords,
+  gradeCoursePawWrite,
+  pawCourse,
+  type CoursePaw,
+} from '../../src/domain/pawCourse'
+
+test.use({ viewport: { width: 375, height: 660 } })
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const only = process.env.PAW ? pawCourse.filter(({ id }) => id === process.env.PAW) : pawCourse
+
+function fixture(paw: CoursePaw, now: number) {
+  const state = accountState('new', now)
+  for (const key of ['one', 'two', 'three', 'four', 'palm'])
+    state.progress.lessons[`${paw.prev}:${key}`] = {
+      completedAt: now,
+      sessionsDone: 1,
+      timesCompleted: 1,
+      bestAccuracy: 1,
+    }
+  return state
+}
+
+for (const paw of only) {
+  const path = `/pelajaran/${paw.id}`
+  const writes = paw.steps.flatMap((step) => step.exercises).filter((q) => q.kind === 'write')
+
+  test(`${paw.id} is locked until the previous palm`, async ({ page }) => {
+    const state = accountState('new')
+    await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
+    await page.goto(path)
+    await expect(page.getByRole('heading', { name: /^Selesaikan telapak/ })).toBeVisible()
+  })
+
+  test(`${paw.id} grades the pattern, not the exact string`, () => {
+    for (const q of writes) {
+      expect(gradeCoursePawWrite(q, q.example), q.key).toBe('correct')
+      expect(gradeCoursePawWrite(q, `${q.example}。`), q.key).toBe('correct')
+      expect(gradeCoursePawWrite(q, `${q.example}。${q.example}`), q.key).toBe('clarify')
+      if (q.example.includes('は'))
+        expect(gradeCoursePawWrite(q, q.example.replace(/は/u, 'わ')), q.key).toBe('particle')
+    }
+  })
+
+  test(`${paw.id} accepts a possessive without repeating the noun`, () => {
+    if (paw.id !== 'paw-03') return
+    const review = writes.find(({ key }) => key === 'review-kono')!
+    expect(gradeCoursePawWrite(review, 'そのえんぴつはわたしのです')).toBe('correct')
+    expect(gradeCoursePawWrite(review, 'その鉛筆は私の鉛筆です。')).toBe('correct')
+  })
+
+  test(`${paw.id}: teach, practice, produce, and recall the next day`, async ({ page }, info) => {
+    test.setTimeout(240_000)
+    const today = new Date()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.clock.setFixedTime(today)
+    await page.addInitScript(
+      (data) => {
+        if (!sessionStorage.getItem('paw-fixture')) {
+          localStorage.setItem('atum:v1', JSON.stringify(data))
+          sessionStorage.setItem('paw-fixture', '1')
+        }
+      },
+      fixture(paw, today.getTime()),
+    )
+    await page.goto(path)
+    const next = () => button(page, 'Lanjut').click()
+    const check = () => button(page, 'Periksa').click()
+    const shots = new Set<string>()
+    const capture = async (name: string) => {
+      if (shots.has(name)) return
+      shots.add(name)
+      await page.evaluate(() => document.fonts.ready)
+      expect(
+        await page.evaluate(() => [
+          document.documentElement.scrollWidth,
+          document.documentElement.scrollHeight,
+        ]),
+      ).toEqual([375, 660])
+      await page.screenshot({ animations: 'disabled', path: info.outputPath(`${name}.png`) })
+    }
+    let feedbackShown = false
+    for (const step of paw.steps) {
+      if (step.key === 'review') {
+        await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
+        const tomorrow = new Date(today)
+        tomorrow.setDate(tomorrow.getDate() + 1)
+        await page.clock.setFixedTime(tomorrow)
+        await page.goto(path)
+      }
+      for (const card of step.cards) {
+        if ('words' in card) {
+          for (const key of card.words) {
+            await expect(page.getByText(coursePawWords[key]!.jp, { exact: true })).toBeVisible()
+            await capture('01-word')
+            await next()
+          }
+        } else if ('pattern' in card) {
+          await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
+          await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
+          await capture(`02-pattern-${card.pattern}`)
+          await next()
+        } else {
+          await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
+          await capture('03-kanji')
+          await next()
+        }
+      }
+      for (const q of step.exercises) {
+        await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+        const answers = page.locator(
+          '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
+        )
+        if (await answers.count()) {
+          const gap = await answers.evaluate(
+            (el) =>
+              el.getBoundingClientRect().top -
+              el.previousElementSibling!.getBoundingClientRect().bottom,
+          )
+          expect(gap).toBeGreaterThanOrEqual(28)
+        }
+        await capture(`04-${q.kind}${'focus' in q && q.focus ? '-first' : ''}`)
+        if (q.kind === 'match') {
+          for (const key of q.words) {
+            const word = coursePawWords[key]!
+            await page
+              .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
+              .click()
+            await button(page, word.meaning.id).click()
+          }
+          await next()
+          continue
+        }
+        if (q.kind === 'write') {
+          const input = page.getByRole('textbox')
+          if (!feedbackShown && step.key !== 'palm' && step.key !== 'review') {
+            feedbackShown = true
+            await input.fill(q.example.replace(/は/u, 'わ'))
+            await check()
+            await expect(page.getByRole('status')).toContainText('Tulis は, bukan わ.')
+            await expect(page.getByRole('status')).toContainText(q.example)
+            await capture('05-write-feedback')
+            await button(page, 'Coba lagi').click()
+          }
+          await input.fill(q.example)
+        } else if (q.kind === 'carrier') {
+          await button(page, coursePawWords[q.target]!.meaning.id).click()
+        } else {
+          await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+        }
+        await check()
+        await expect(page.getByRole('status')).not.toContainText('Belum tepat.')
+        await next()
+      }
+      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+      await capture('06-summary')
+      await next()
+      await next()
+    }
+    await expect(
+      page.getByRole('heading', { name: `Paw ${paw.id.slice(4)} selesai!` }),
+    ).toBeVisible()
+    await capture('07-complete')
+  })
+}

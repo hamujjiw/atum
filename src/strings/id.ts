@@ -51,6 +51,12 @@ export const t = {
       clarify: 'Satu kalimat: nama atau peran.',
     },
   },
+  pawCourse: {
+    locked: (title: string) => `Selesaikan telapak ${title} dulu.`,
+    mastered: (n: number) => `Paw ${String(n).padStart(2, '0')} selesai!`,
+    productionRetry: 'Coba lagi tugas ketiknya.',
+    clarify: 'Tulis satu kalimat pendek.',
+  },
   paw02: {
     listenFirst: 'Apa kata pembicara pertama?',
     locked: 'Selesaikan telapak Kenalkan diri dulu.',
@@ -1188,6 +1194,10 @@ export const t = {
       mulaiHiroshima: {
         name: 'Mulai Hiroshima',
         detail: 'Semua unit Fukuoka selesai, kucingmu baru tiba di Hiroshima',
+      },
+      siapPaw: {
+        name: 'Siap Paw terbaru',
+        detail: 'Kana lulus, semua Paw sebelum yang terbaru selesai',
       },
       mulaiKobe: {
         name: 'Mulai Kobe',

@@ -311,9 +311,10 @@ export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckPr
   }
   const steps = (entry: Card) =>
     entry.kind === 'pattern' && !entry.inline ? Math.max(1, entry.examples.length) : 1
-  const total = cards.reduce((count, entry) => count + steps(entry), 0)
-  const position =
-    cards.slice(0, index).reduce((count, entry) => count + steps(entry), 0) + exampleIndex
+  const patternSteps = (list: Card[]) =>
+    list.reduce((count, entry) => count + (entry.kind === 'pattern' ? steps(entry) : 0), 0)
+  const total = patternSteps(cards)
+  const position = patternSteps(cards.slice(0, index)) + exampleIndex
   const next = () => {
     if (card.kind === 'pattern' && !card.inline && exampleIndex + 1 < card.examples.length) {
       setExampleIndex((value) => value + 1)
