@@ -1,34 +1,45 @@
+import { useLayoutEffect, useRef } from 'react'
 import { hasKanji, pieces, tokenize, type Segment } from '@/domain/hints'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { displayGlossary } from '@/services/local/contentService'
+import { fitFurigana } from '@/lib/fitFurigana'
 import styles from './Jp.module.css'
 
 export function WordRuby({
   segment: { text, gloss },
   rtClassName,
-  overhang = false,
 }: {
   segment: Segment
   rtClassName?: string
-  overhang?: boolean
 }) {
   const isKanjiLearned = useKanjiLearned()
-  return unreadKanjiParts({ text, gloss }, isKanjiLearned).map((part, index) => {
-    if (!part.reading) return part.text
-    const ruby = (
-      <ruby key={index} className={styles.annotation}>
-        {part.text}
-        <rt className={rtClassName}>{part.reading}</rt>
-      </ruby>
-    )
-    return overhang ? (
-      <span key={index} className={styles.rubyWidth} data-ruby-base={part.text}>
-        <span className={styles.rubyOverlay}>{ruby}</span>
-      </span>
-    ) : (
-      ruby
-    )
-  })
+  const root = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const node = root.current
+    if (!node) return
+    const fit = () => fitFurigana(node.closest<HTMLElement>('[lang="ja"]') ?? node, false)
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(node)
+    void document.fonts.ready.then(fit)
+    return () => observer.disconnect()
+  }, [text, gloss?.kana, isKanjiLearned])
+  return (
+    <span ref={root} className={styles.rubyWord}>
+      {unreadKanjiParts({ text, gloss }, isKanjiLearned).map((part, index) =>
+        part.reading ? (
+          <ruby key={index} className={styles.annotation} data-furigana>
+            {part.text}
+            <rt className={rtClassName}>
+              <span>{part.reading}</span>
+            </rt>
+          </ruby>
+        ) : (
+          part.text
+        ),
+      )}
+    </span>
+  )
 }
 
 export function KanjiRuby({ text, kana }: { text: string; kana?: string }) {

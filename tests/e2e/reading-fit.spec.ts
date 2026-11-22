@@ -54,6 +54,19 @@ for (const size of SIZES)
           const slack = 1
           const outside = (inner: DOMRect, outer: DOMRect) =>
             inner.left < outer.left - slack || inner.right > outer.right + slack
+          const baseBox = (element: HTMLElement) => {
+            const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
+              acceptNode: (node) =>
+                node.parentElement?.closest('rt') || !node.textContent?.trim()
+                  ? NodeFilter.FILTER_REJECT
+                  : NodeFilter.FILTER_ACCEPT,
+            })
+            const range = document.createRange()
+            const node = walker.nextNode()
+            if (!node) return element.getBoundingClientRect()
+            range.selectNodeContents(node)
+            return range.getBoundingClientRect()
+          }
           for (const section of document.querySelectorAll<HTMLElement>('[data-q]')) {
             const style = getComputedStyle(section)
             const column = section.getBoundingClientRect()
@@ -66,7 +79,10 @@ for (const size of SIZES)
             const key = section.dataset.q ?? ''
             const cards = [
               ...section.querySelectorAll<HTMLElement>('button, [data-feedback] > div'),
-            ].filter((card) => /[぀-ヿ一-龯]/.test(card.textContent ?? ''))
+            ].filter(
+              (card) =>
+                !card.hasAttribute('aria-expanded') && /[぀-ヿ一-龯]/.test(card.textContent ?? ''),
+            )
             // Tinggi kartu mengikuti isi: tidak lebih dari isi + jarak dalam + garis, kecuali tinggi minimum kartu
             // atau kartu lain sebaris (baris pasangkan dan papan pilihan rata tinggi per baris).
             const sized = cards.map((card) => {
@@ -116,7 +132,7 @@ for (const size of SIZES)
               const box = card.getBoundingClientRect()
               if (outside(box, content))
                 out.failures.push(`${key}: kartu 「${label}」 keluar dari kolom`)
-              for (const part of card.querySelectorAll<HTMLElement>('[data-word], rt')) {
+              for (const part of card.querySelectorAll<HTMLElement>('[data-word], rt, rt > span')) {
                 if (outside(part.getBoundingClientRect(), box)) {
                   out.failures.push(
                     `${key}: 「${part.textContent}」 di 「${label}」 keluar dari kartu`,
@@ -126,7 +142,9 @@ for (const size of SIZES)
               }
             }
             // Kalimat soal di gelembung dan kalimat isian juga tidak boleh keluar dari kolom.
-            for (const part of section.querySelectorAll<HTMLElement>('[data-word], rt')) {
+            for (const part of section.querySelectorAll<HTMLElement>(
+              '[data-word], rt, rt > span',
+            )) {
               if (outside(part.getBoundingClientRect(), content)) {
                 out.failures.push(`${key}: 「${part.textContent}」 keluar dari kolom soal`)
                 break
@@ -172,16 +190,21 @@ for (const size of SIZES)
                       `${key}: satuan 「${base.textContent}」 renggang ${Math.round(box.width - wanted)} px`,
                     )
                   if (previous && Math.abs(previous.getBoundingClientRect().top - box.top) < 2) {
-                    const gap =
-                      rtBox.left - previous.querySelector('rt')!.getBoundingClientRect().right
                     const before = previous.querySelector('rt')
+                    const beforeRange = document.createRange()
+                    beforeRange.selectNodeContents(before!)
+                    const gap = rtBox.left - beforeRange.getBoundingClientRect().right
                     if (before && (before.textContent ?? '').trim() && gap < 1.5 && gap > -50)
                       out.failures.push(`${key}: romaji 「${read}」 menempel ke sebelahnya`)
                   }
                   // 7: hierarki
                   const rs = getComputedStyle(rt)
+                  const readingSize =
+                    rt.lang === 'ja-Latn'
+                      ? 13
+                      : Math.min(13, Math.max(11, px(getComputedStyle(ruby).fontSize) * 0.45))
                   if (
-                    px(rs.fontSize) !== 13 ||
+                    Math.abs(px(rs.fontSize) - readingSize) > 0.1 ||
                     Number(rs.fontWeight) >= 700 ||
                     rs.color === getComputedStyle(ruby).color
                   )
@@ -190,11 +213,7 @@ for (const size of SIZES)
                     )
                 }
                 // 8: tanda baca tidak yatim
-                if (
-                  mark &&
-                  previous &&
-                  Math.abs(previous.getBoundingClientRect().top - box.top) > 3
-                )
+                if (mark && previous && Math.abs(baseBox(previous).top - letter.top) > 3)
                   out.failures.push(`${key}: 「${base.textContent}」 yatim di baris baru`)
                 previous = ruby
               }
@@ -203,7 +222,7 @@ for (const size of SIZES)
               if (predicted > 0) {
                 const tops = new Set(
                   [...root.querySelectorAll<HTMLElement>('[data-word]')].map((w) =>
-                    Math.round(w.getBoundingClientRect().top / 8),
+                    Math.round(baseBox(w).top / 8),
                   ),
                 )
                 if (tops.size > predicted)

@@ -1,25 +1,31 @@
-.annotation rt {
-  font-size: var(--type-caption);
-}
-
-.rubyWidth {
-  position: relative;
+.rubyWord {
   display: inline-block;
 }
 
-.rubyWidth::before {
-  content: attr(data-ruby-base);
-  visibility: hidden;
+.annotation {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  baseline-source: last;
+  white-space: nowrap;
 }
 
-.rubyOverlay {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  text-align: center;
+.annotation rt {
+  display: flex;
+  justify-content: center;
+  inline-size: 0;
+  font-family: var(--font-jp);
+  font-size: var(--furigana-size);
+  font-weight: var(--font-weight);
+  color: var(--color-text-muted);
+  line-height: 1;
   white-space: nowrap;
+}
+
+.annotation rt > span {
+  flex-shrink: 0;
+  width: max-content;
+  transform: scaleX(var(--furigana-scale, 1));
 }
 
 .kana {
