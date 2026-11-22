@@ -89,11 +89,11 @@ DAY = ['am', 'pm', 'sun']
 PAW12 = P.build([
     step('one', 'Dari jam berapa?', 'From what time?', [
         {'words': ['am', 'pm', *GROUPS['week-a'], *GROUPS['week-b']]},
-        P.pattern('kara', 'Mulai + から, akhir + まで.', 'Start + から, end + まで.', SHOP_HOURS, MON_FRI),
+        P.pattern('kara', 'Mulai + から, akhir + まで.', 'Start + から, end + まで.', SAT_SUN, MON_FRI),
         *({'carrier': c['char']} for c in DAY_CARRIERS),
     ], [
         understand('kara-listen', 'listen', [TUE_THU], [MON_FRI], [SAT_SUN]),
-        understand('kara-read', 'read', [SAT_SUN], [TUE_THU], [MON_FRI]),
+        understand('kara-read', 'read', [SHOP_HOURS], [TUE_THU], [MON_FRI]),
         P.carrier('carrier-go', 'am', DAY),
         P.carrier('carrier-zen', 'am', DAY),
         P.carrier('carrier-gogo', 'pm', DAY),
