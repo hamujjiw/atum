@@ -43,7 +43,7 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await page.getByRole('radio', { name: 'None yet', exact: true }).click()
   await button(page, 'Continue').click()
 
-  await expect(page.getByRole('heading', { name: 'Kana first' })).toBeVisible()
+  await expect(page).toHaveURL(/\/kana$/)
   await seedVerifiedKana(page)
   await button(page, 'Start with N5 basics').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)

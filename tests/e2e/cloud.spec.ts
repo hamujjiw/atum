@@ -185,7 +185,7 @@ test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi'
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/persiapan-kana$/)
+  await expect(page).toHaveURL(/\/kana$/)
 
   const ids = KANA_GROUPS.map(({ id }) => id)
   const answers = kanaQuestions(KANA_GROUPS).map(({ answer }) => answer)
@@ -197,6 +197,7 @@ test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi'
     },
     { ids, answers },
   )
+  await page.goto('/persiapan-kana')
   await expect(page.getByRole('heading', { name: 'Kana lulus' })).toBeVisible()
   await expect
     .poll(() => server.tables.progress.get(RINA.id)?.placement)

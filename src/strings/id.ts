@@ -219,6 +219,7 @@ export const t = {
 
   kanaGate: {
     title: 'Kana dulu',
+    lockedDetail: 'Kuasai kana dulu, baru Paw dan Kanji terbuka.',
     unlockDetail: 'Baca dan ketik kana untuk buka Paw.',
     learn: 'Belajar kana',
     test: 'Tes kana',
@@ -1151,6 +1152,7 @@ export const t = {
     privacyTitle: 'Privasi dan data',
     presets: {
       baru: { name: 'Pengguna baru', detail: 'Belum onboarding, mulai dari layar sambutan' },
+      kana: { name: 'Belajar kana', detail: 'Paw dan Kanji masih terkunci' },
       tamu: {
         name: 'Tamu setelah sesi pertama',
         detail: 'Sesi pertama Unit 1 selesai, belum login',

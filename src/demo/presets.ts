@@ -17,6 +17,7 @@ import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { ty
 
 export const PRESETS = [
   'baru',
+  'kana',
   'tamu',
   'aktif',
   'ulanganKosong',
@@ -322,7 +323,8 @@ const withLegacyBalance = (state: AppState): AppState => {
 }
 
 export function presetState(preset: Preset, now = Date.now()): AppState {
-  return withLegacyBalance(withKanaEvidence(presetBase(preset, now)))
+  const state = withLegacyBalance(presetBase(preset, now))
+  return preset === 'kana' ? state : withKanaEvidence(state)
 }
 
 function withKanaEvidence(state: AppState): AppState {
@@ -339,6 +341,24 @@ function presetBase(preset: Preset, now: number): AppState {
   switch (preset) {
     case 'baru':
       return initialState()
+    case 'kana': {
+      const user = newUser(now)
+      return {
+        ...initialState(),
+        auth: { status: 'guest', provider: null },
+        user: {
+          ...user,
+          mascot: 'miko',
+          onboarding: {
+            reason: 'budaya',
+            dailyGoal: 2,
+            kana: 'none',
+            startUnit: FIRST_UNIT,
+            completedAt: now,
+          },
+        },
+      }
+    }
     case 'tamu':
       return guestAfterFirstSession(now)
     case 'aktif':

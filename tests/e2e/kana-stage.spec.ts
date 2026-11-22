@@ -73,8 +73,6 @@ test('new learner studies a section, then completes the independent kana test', 
   delete state.user!.settings.arrivals
   await seedAccount(page, state)
   await page.goto('/belajar')
-  await expect(heading(page, 'Kana dulu')).toBeVisible()
-  await tap(page, 'Belajar kana').click()
   await expect(page).toHaveURL(/\/kana$/)
   const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
   await expect(progress).toHaveAttribute('aria-valuenow', '0')
@@ -104,8 +102,8 @@ test('new learner studies a section, then completes the independent kana test', 
   await tap(page, 'Lanjut').click()
   await expect(page).toHaveURL(/\/kana$/)
   await page.goto('/tes')
-  await expect(page).toHaveURL(/\/persiapan-kana$/)
-  await tap(page, 'Tes kana').click()
+  await expect(page).toHaveURL(/\/kana$/)
+  await page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }).click()
   await tap(page, 'Lanjut').click()
   const evidence = (await saved(page)).progress.kana!
   expect((await saved(page)).user?.badges['penakluk-kana']).toBeUndefined()
@@ -166,7 +164,7 @@ test('migrated learner keeps prior progress but old kana SRS and placement canno
     '/tes',
   ]) {
     await page.goto(path)
-    await expect(page).toHaveURL(/\/persiapan-kana$/)
+    await expect(page).toHaveURL(/\/kana$/)
   }
   const migrated: AppState = await page.evaluate(async () => {
     const module = '/src/services/local/store.ts'
@@ -180,7 +178,7 @@ test('migrated learner keeps prior progress but old kana SRS and placement canno
   })
   expect(migrated.srs.items['kana:hira:a']).toEqual(sample)
 
-  await tap(page, 'Tes kana').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }).click()
   await tap(page, 'Lanjut').click()
   await answerQuestions(page, KANA_GROUPS)
   await expect(heading(page, 'Kana lulus')).toBeVisible()

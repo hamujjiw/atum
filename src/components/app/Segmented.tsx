@@ -1,10 +1,11 @@
 import { cx } from '@/lib/cx'
+import { Icon } from '@/components/ui'
 import styles from './App.module.css'
 
 interface SegmentedProps<T extends string | number> {
   label: string
   value: T
-  options: { value: T; label: string }[]
+  options: { value: T; label: string; locked?: boolean }[]
   onChange: (value: T) => void
 }
 
@@ -22,10 +23,19 @@ export function Segmented<T extends string | number>({
           type="button"
           role="radio"
           aria-checked={option.value === value}
+          aria-disabled={option.locked || undefined}
+          aria-haspopup={option.locked ? 'dialog' : undefined}
           className={cx(option.value === value && styles.segOn)}
           onClick={() => onChange(option.value)}
         >
-          {option.label}
+          {option.locked ? (
+            <span className={styles.segLock}>
+              <Icon name="lock" size={16} />
+              {option.label}
+            </span>
+          ) : (
+            option.label
+          )}
         </button>
       ))}
     </div>

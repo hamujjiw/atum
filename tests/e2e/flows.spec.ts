@@ -128,7 +128,7 @@ function placementAnswers(failFrom?: number): Answerer {
 
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
   await onboard(page, /Belum sama sekali/)
-  await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
+  await expect(page).toHaveURL(/\/kana$/)
   await seedVerifiedKana(page)
   await button(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
@@ -287,10 +287,12 @@ test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({
 
 test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {
   await onboard(page, /^Hiragana$/)
-  await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
+  await expect(page).toHaveURL(/\/kana$/)
   await page.goto('/pelajaran/paw-01')
-  await expect(page).toHaveURL(/\/persiapan-kana$/)
-  await expect(button(page, 'Tes kana')).toBeVisible()
+  await expect(page).toHaveURL(/\/kana$/)
+  await expect(
+    page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }),
+  ).toBeVisible()
 })
 
 test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di peta', async ({
