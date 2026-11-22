@@ -6,6 +6,59 @@ async function expectNoRomaji(page: Page) {
   await expect(page.locator('[class*="Romaji"], [class*="_romaji_"]')).toHaveCount(0)
 }
 
+async function mountKanaTeaching(page: Page, kana: string, showRomaji = false) {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/_soal?say=今日&romaji=0')
+  await page.evaluate(
+    async ({ kana, showRomaji }) => {
+      const reactPath = '/node_modules/.vite/deps/react.js'
+      const domPath = '/node_modules/.vite/deps/react-dom_client.js'
+      const cardPath = '/src/components/player/TeachCard.tsx'
+      const contentPath = '/src/services/local/contentService.ts'
+      const react = await import(/* @vite-ignore */ reactPath)
+      const dom = await import(/* @vite-ignore */ domPath)
+      const { TeachCard } = await import(/* @vite-ignore */ cardPath)
+      const { itemsById } = await import(/* @vite-ignore */ contentPath)
+      const { createElement } = react.default ?? react
+      const { createRoot } = dom.default ?? dom
+      const item = Object.values(itemsById).find(
+        (item) =>
+          (item as { type: string; jp: string }).type === 'kana' &&
+          (item as { jp: string }).jp === kana,
+      )
+      if (!item) throw new Error(`Missing kana item: ${kana}`)
+      const root = document.createElement('div')
+      root.id = 'teaching-regression'
+      document.body.append(root)
+      createRoot(root).render(
+        createElement(TeachCard, { item, autoAudio: false, showRomaji, onContinue: () => {} }),
+      )
+    },
+    { kana, showRomaji },
+  )
+  return page.locator('#teaching-regression')
+}
+
+for (const { kana, formation } of [
+  { kana: 'が', formation: ['か', '゛', 'が'] },
+  { kana: 'ぱ', formation: ['は', '゜', 'ぱ'] },
+  { kana: 'きゃ', formation: ['き', 'ゃ', 'きゃ'] },
+  { kana: 'マ', formation: ['ま', 'マ'] },
+]) {
+  test(`kana teaching preserves ${kana} formation without romaji`, async ({ page }) => {
+    const card = await mountKanaTeaching(page, kana)
+    await expect(card.locator('[class*="_partKana_"]')).toHaveText(formation)
+    await expect(card.locator('[class*="_relationNote_"]')).toBeVisible()
+    await expect(card.locator('[class*="Romaji"], [class*="_romaji_"]')).toHaveCount(0)
+    await expect(card.getByText('Dibaca', { exact: true })).toHaveCount(0)
+  })
+}
+
+test('kana-stage formation can still show its romaji labels', async ({ page }) => {
+  const card = await mountKanaTeaching(page, 'が', true)
+  await expect(card.locator('[class*="_partRomaji_"]')).toHaveText(['ka', 'ga'])
+})
+
 for (const romaji of ['always', 'auto'] as const) {
   test(`Paw story ignores ${romaji} romaji and respects learned kanji`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 660 })

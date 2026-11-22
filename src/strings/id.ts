@@ -411,8 +411,8 @@ export const t = {
     gotIt: 'Oke, sudah kenal',
     hint: 'Petunjuk',
     dakutenNote: 'Dua garis kecil (dakuten) membuat bunyinya lebih berat.',
-    handakutenNote: 'Lingkaran kecil (handakuten) mengubah bunyi h jadi p.',
-    yoonNote: 'Huruf ya, yu, yo yang ditulis kecil melebur jadi satu bunyi.',
+    handakutenNote: 'Lingkaran kecil (handakuten) mengubah bunyi hurufnya.',
+    yoonNote: 'Huruf kecil digabung supaya terbaca sebagai satu bunyi.',
     katakanaNote: 'Bunyinya sama dengan huruf hiragana ini.',
   },
 

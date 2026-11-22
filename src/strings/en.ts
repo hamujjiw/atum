@@ -393,8 +393,8 @@ export const t: Strings = {
     gotIt: 'Got it',
     hint: 'Hint',
     dakutenNote: 'Two small marks (dakuten) make the sound heavier.',
-    handakutenNote: 'A small circle (handakuten) turns the h sound into p.',
-    yoonNote: 'A small ya, yu, or yo blends into one sound.',
+    handakutenNote: "A small circle (handakuten) changes the letter's sound.",
+    yoonNote: 'A small kana blends with the previous letter into one sound.',
     katakanaNote: 'Sounds the same as this hiragana.',
   },
 

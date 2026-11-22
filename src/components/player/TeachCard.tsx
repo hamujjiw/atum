@@ -75,7 +75,7 @@ function relationOf(item: Item): { tiles: TileData[]; note: string } | null {
 }
 
 /** Hubungan huruf baru dengan huruf yang sudah dikenal: dakuten, yōon, atau pasangan hiragana. */
-function Relation({ item }: { item: Item }) {
+function Relation({ item, showRomaji }: { item: Item; showRomaji: boolean }) {
   const relation = relationOf(item)
   if (!relation) return null
   return (
@@ -84,12 +84,12 @@ function Relation({ item }: { item: Item }) {
         {relation.tiles.map((tile, index) => (
           <span key={index} className={styles.relationStep}>
             {index > 0 && <span aria-hidden="true">+</span>}
-            <Tile kana={tile.kana} romaji={tile.romaji} />
+            <Tile kana={tile.kana} romaji={showRomaji ? tile.romaji : undefined} />
           </span>
         ))}
         <span className={styles.relationStep}>
           <span aria-hidden="true">=</span>
-          <Tile kana={item.jp} romaji={item.romaji} />
+          <Tile kana={item.jp} romaji={showRomaji ? item.romaji : undefined} />
         </span>
       </div>
       <span className={styles.relationNote}>{relation.note}</span>
@@ -233,14 +233,12 @@ export function TeachCard({
           ) : item.type === 'kana' ? (
             <>
               {showRomaji && (
-                <>
-                  <span className={styles.reading}>
-                    <span className={styles.readingLabel}>{t.teach.readAs}</span>
-                    {item.romaji}
-                  </span>
-                  <Relation item={item} />
-                </>
+                <span className={styles.reading}>
+                  <span className={styles.readingLabel}>{t.teach.readAs}</span>
+                  {item.romaji}
+                </span>
               )}
+              <Relation item={item} showRomaji={showRomaji} />
             </>
           ) : (
             <>
