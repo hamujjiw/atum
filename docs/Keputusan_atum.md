@@ -161,7 +161,7 @@ Suara surat: tombol Dengarkan di pembaca memutar kalimat isi di lembar itu satu 
 
 ### Papan stasiun
 
-Papan stasiun (`StationSign` di `CityBoard.tsx`) punya siluet kota samar di belakang tulisan (`SKYLINES`: Fukuoka Tower dan PayPay Dome, Kubah Genbaku dan torii Miyajima), berwarna khas lewat token `--skyline-*` dengan opacity `--skyline-opacity`.
+Papan stasiun (`StationSign` di `CityBoard.tsx`) punya siluet kota yang mengapit nama (`SKYLINES`: Fukuoka Tower dan PayPay Dome, Kubah Genbaku dan torii Miyajima, kastel Okayama dan taman Kōrakuen), berwarna khas lewat token `--skyline-*` dengan opacity `--skyline-opacity`. Lapisan jauh lebih pudar, area nama tetap bersih, dan lajur biru memisahkan arah kota tetangga. Di peta, siluet muncul sekali selama token lambat 250 ms saat kota berubah (termasuk peta pertama dibuka), lalu diam; kembali dari pelajaran, tab, atau pemilih kota yang sama tidak mengulang gerak. Nama dan lajur langsung terbaca dan tidak bergerak. `prefers-reduced-motion` langsung menampilkan keadaan akhir tanpa jeda JavaScript. Di pemilih kota plang selalu diam; chip status berada di baris tersendiri agar tidak menutupi nama atau furigana.
 
 Daftar kota (`/kota`, `CityPicker`): tampilan awal tiap kota hanya plang stasiun dengan chip status (Kamu di sini, Terkunci, atau Selesai) di pojoknya. Plangnya tombol buka-tutup (`aria-expanded`); isinya (satu baris progres, paling banyak 3 tujuan kota, tombol Masuk, atau syarat buka dan tes tiket) terbuka di tempat lewat tinggi baris grid 200 ms, satu kota terbuka sekaligus, dan kota sekarang terbuka saat halaman dibuka.
 

@@ -13,15 +13,15 @@
   color: var(--color-text);
 }
 
-/* Siluet kota: samar, menempel di atas lajur stasiun, di belakang tulisan. */
+/* Landmark mengapit nama yang tetap bersih; lapisan jauh lebih tenang daripada lapisan dekat. */
 .skyline {
   position: absolute;
   right: 0;
-  bottom: 26px;
+  bottom: calc(var(--space-5) + var(--space-2));
   left: 0;
   display: flex;
   align-items: flex-end;
-  height: 54px;
+  height: calc(var(--space-6) * 2);
   opacity: var(--skyline-opacity);
   pointer-events: none;
 }
@@ -32,7 +32,7 @@
   position: absolute;
   inset: -40% 0 0;
   background: linear-gradient(to top, var(--skyline-glow), transparent);
-  opacity: 0.35;
+  opacity: 0.12;
 }
 
 .skyline svg {
@@ -57,7 +57,7 @@
 
 .skyBack {
   color: var(--skyline-back);
-  opacity: 0.55;
+  opacity: 0.4;
 }
 
 .skySun {
@@ -95,20 +95,26 @@
   aspect-ratio: 96 / 64;
 }
 
-.skyMiddle {
+.skyline .skyMiddle {
   flex: 1;
   min-width: 0;
-  height: 60%;
+  height: var(--space-1);
 }
 
 .signCompact .skyline {
-  height: 40px;
+  height: calc(var(--space-5) * 2);
 }
 
-.signKanji,
-.signRomaji,
+.signName,
 .signRail {
   position: relative;
+}
+
+.signName {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-1) var(--space-5);
 }
 
 .signKanji {
@@ -116,24 +122,27 @@
   font-size: var(--jp-xl);
   font-weight: var(--font-weight-heavy);
   line-height: 1.15;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
 }
 
 .signRomaji {
-  padding-bottom: var(--space-2);
+  color: var(--color-text-2);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
   text-transform: uppercase;
 }
 
 .signRail {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 26px;
-  padding: 3px var(--space-3);
+  min-height: calc(var(--space-5) + var(--space-2));
+  padding: var(--space-1) var(--space-3);
   background: var(--color-primary);
   color: var(--color-on-color);
   font-family: var(--font-jp);
@@ -144,6 +153,31 @@
 
 .signCompact .signKanji {
   font-size: var(--jp-lg);
+}
+
+.signCompact .signName {
+  padding: var(--space-1) var(--space-4);
+}
+
+.header[data-arriving] .skyline {
+  animation: skyline-arrive var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes skyline-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-1));
+  }
+  to {
+    opacity: var(--skyline-opacity);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header[data-arriving] .skyline {
+    animation: none;
+  }
 }
 
 .header {

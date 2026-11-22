@@ -24,10 +24,12 @@
   box-shadow: 0 4px 0 var(--color-primary-border);
 }
 
-/* Kepala kartu: hanya plang stasiun; penanda status menempel di pojoknya. Seluruhnya tombol buka-tutup. */
+/* Status punya baris sendiri agar tidak menutupi nama. Seluruh kepala kartu tombol buka-tutup. */
 .header {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-2);
   width: 100%;
   padding: var(--space-3);
   border: 0;
@@ -38,11 +40,13 @@
 }
 
 .badges {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
   display: flex;
+  align-self: flex-end;
   gap: var(--space-1);
+}
+
+.badges:empty {
+  display: none;
 }
 
 .progress {

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Button, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { ROUTE_KANA, ticketWait } from '@/domain/city'
@@ -6,6 +6,9 @@ import type { CityView } from '@/domain/courseView'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './CityBoard.module.css'
+
+// Bertahan saat peta ditinggalkan, supaya kembali dari pelajaran tidak memutar reveal lagi.
+let lastMapCity: string | undefined
 
 /**
  * Siluet kota yang samar di belakang papan: bangunan khas di kiri dan kanan, deret gedung atau bukit di tengah.
@@ -180,7 +183,7 @@ function Skyline({ city }: { city: string }) {
   )
 }
 
-/** Papan nama stasiun (ekimeihyō): kanji besar, romaji, dan stasiun sebelum dan sesudahnya. */
+/** Papan nama stasiun (ekimeihyō): nama kota dan stasiun sebelum dan sesudahnya. */
 export function StationSign({
   city,
   compact = false,
@@ -198,10 +201,12 @@ export function StationSign({
       aria-label={t.city.sign(city.kanji, city.name)}
     >
       <Skyline city={city.id} />
-      <span className={styles.signKanji} lang="ja">
-        <KanjiRuby text={city.kanji} kana={city.kana} />
+      <span className={styles.signName}>
+        <span className={styles.signKanji} lang="ja">
+          <KanjiRuby text={city.kanji} kana={city.kana} />
+        </span>
+        <span className={styles.signRomaji}>{city.name}</span>
       </span>
-      <span className={styles.signRomaji}>{city.name}</span>
       <span className={styles.signRail}>
         <span lang="ja">{previous ? `← ${previous}` : ''}</span>
         <span lang="ja">{next ? `${next} →` : ''}</span>
@@ -222,8 +227,13 @@ export function CityHeader({
   total: number
   onChange: () => void
 }) {
+  const [arriving] = useState(() => lastMapCity !== city.meta.id)
+  useEffect(() => {
+    lastMapCity = city.meta.id
+  }, [city.meta.id])
+
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-arriving={arriving || undefined}>
       <StationSign city={city.meta} />
       <div className={styles.headerRow}>
         <span className={styles.headerSub}>

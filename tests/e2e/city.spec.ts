@@ -8,6 +8,54 @@ const kobeHidden = HIDDEN_CITIES.includes('kobe')
 const button = (page: import('@playwright/test').Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
 
+for (const reduced of [false, true]) {
+  test(`kota: skyline reveals only on city change${reduced ? ', reduced motion' : ''}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' })
+    await page.addInitScript(() => {
+      document.addEventListener('animationstart', (event) => {
+        const sign = (event.target as Element).closest('[role="img"]')
+        if (!sign?.getAttribute('aria-label')?.startsWith('Papan stasiun')) return
+        const root = document.documentElement
+        root.dataset.stationReveals = String(Number(root.dataset.stationReveals ?? 0) + 1)
+      })
+    })
+    await applyPreset(page, /^Mulai Hiroshima/)
+    const sign = page.getByRole('img', { name: /Papan stasiun Hiroshima/ })
+    const skyline = sign.locator(':scope > [aria-hidden="true"]')
+    await expect(sign).toBeVisible()
+    await expect(skyline).toHaveCSS(
+      reduced ? 'animation-name' : 'animation-duration',
+      reduced ? 'none' : '0.25s',
+    )
+    const reveals = () =>
+      page.evaluate(() => Number(document.documentElement.dataset.stationReveals ?? 0))
+    await expect.poll(reveals).toBe(reduced ? 0 : 1)
+    const later = button(page, 'Lain kali')
+    if (await later.isVisible()) await later.click()
+
+    await button(page, 'Ganti kota').click()
+    await button(page, 'Kembali').click()
+    await expect(skyline).toHaveCSS('animation-name', 'none')
+    const nav = page.getByRole('navigation', { name: 'Navigasi utama' })
+    await nav.getByRole('link', { name: /^Ulangan/ }).click()
+    await nav.getByRole('link', { name: 'Belajar', exact: true }).click()
+    await expect(skyline).toHaveCSS('animation-name', 'none')
+
+    await button(page, 'Ganti kota').click()
+    await button(page, /Papan stasiun Fukuoka/).click()
+    await button(page, 'Masuk ke Fukuoka').click()
+    const changed = page.getByRole('img', { name: /Papan stasiun Fukuoka/ })
+    await expect(changed).toBeVisible()
+    await expect(changed.locator(':scope > [aria-hidden="true"]')).toHaveCSS(
+      reduced ? 'animation-name' : 'animation-duration',
+      reduced ? 'none' : '0.25s',
+    )
+    await expect.poll(reveals).toBe(reduced ? 0 : 2)
+  })
+}
+
 test('kota: the station sign shows only the conditional kana reading', async ({ page }) => {
   await applyPreset(page, /^Siap tes tiket/)
   await page.evaluate(() => {
