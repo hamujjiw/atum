@@ -237,7 +237,7 @@ Setiap langkah ditutup dengan `typecheck`, `lint`, `format:check`, `check:conten
 2. **Data koban dan koleksi** (Bagian 6 dan 10). `closet.ts`, kolom Supabase, sinkron, migrasi dari kepemilikan lama (Bagian 8), `KobanIcon`, koban di `FingerDone`, ringkasan, Profil, dan panel desktop. Tes domain untuk saldo, beli, dan migrasi.
 3. **Hapus puzzle** (Bagian 10.1). Kostum lama tetap tampil dengan gambar lama sampai langkah 6.
 4. **Lemari dan Toko** (Bagian 7) memakai gambar lama sebagai pengganti sementara, termasuk kartu pemberitahuan migrasi dan preset demo baru.
-5. **Desain kostum** per batch (Bagian 9.4), dikerjakan Opus (O1 di `docs/Prompt_Opus_atum.md`). Hasilnya berkas SVG final di `src/assets/costume/` yang sudah disetujui pemilik proyek.
+5. **Desain kostum** per batch (Bagian 9.4), dikerjakan Opus (O1 di `docs/arsip/Prompt_Opus_atum.md`). Hasilnya berkas SVG final di `src/assets/costume/` yang sudah disetujui pemilik proyek.
 6. **Pipeline aset** (Bagian 9.3), batch demi batch, memakai berkas SVG dari langkah 5 tanpa menggambar ulang; `costumeArt.ts` dihapus setelah semua kostum katalog punya aset.
 7. **Tes dan dokumen.** `costume.spec.ts` baru (beli dengan saldo cukup, saldo kurang, pakai, lepas, migrasi pengguna lama), `cloud.spec.ts` untuk kolom `closet`, `desktop.spec.ts` untuk Lemari. Perbarui `CLAUDE.md`: hapus bagian kucing tumbuh, keping puzzle, popup keping, dan kostum per tahap; tambahkan koban, Toko, katalog, dan alur desain kostum. Terbitkan ulang artifact pratinjau atum.
 

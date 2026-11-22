@@ -299,8 +299,7 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  // Akun dengan Hiroshima terbuka bisa langsung dialihkan ke animasi tiba.
-  await expect(page).toHaveURL(/\/(belajar|tiba)/)
+  await expect(page).toHaveURL(/\/belajar/)
 
   const local = (await localState(page)).user
   expect(local.closet.migrated).toBe(4)
@@ -352,7 +351,7 @@ test('akun: lemari versi 2 (aksesori) diubah jadi satu set, dikembalikan penuh, 
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/(belajar|tiba)/)
+  await expect(page).toHaveURL(/\/belajar/)
 
   const local = (await localState(page)).user
   expect(local.closet.migrated).toBe(4)
@@ -387,8 +386,7 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  // Akun dengan Hiroshima terbuka bisa langsung dialihkan ke animasi tiba.
-  await expect(page).toHaveURL(/\/(belajar|tiba)/)
+  await expect(page).toHaveURL(/\/belajar/)
 
   // Lemari versi 3 naik ke versi 4: saldo XP dibekukan jadi legacy, bonus dan belanja tetap.
   const local = (await localState(page)).user

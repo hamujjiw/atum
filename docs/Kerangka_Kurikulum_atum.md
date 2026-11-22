@@ -93,7 +93,7 @@ Paruh kedua tiap unit yang dipecah memakai id baru (`u3b`, `u4b`, `u6b`, `u8b`).
 
 ## Kota 3 · Okayama: Dasar lanjut
 
-Rancangan Kota 2 lama (`docs/Kurikulum_Kota2_atum.md`, tahap id 9 sampai 16, unit `k2-u*`) pindah ke kota `okayama` dan dikerjakan tahap demi tahap. Warna Hiroshima di dalamnya (okonomiyaki, rusa, trem) disesuaikan dengan Okayama saat tahapnya ditulis.
+Rancangan Kota 2 lama (`docs/arsip/Kurikulum_Kota2_atum.md`, tahap id 9 sampai 16, unit `k2-u*`) pindah ke kota `okayama` dan dikerjakan tahap demi tahap. Warna Hiroshima di dalamnya (okonomiyaki, rusa, trem) disesuaikan dengan Okayama saat tahapnya ditulis.
 
 ## Tes awal: dibagi per kota, tidak gampang
 

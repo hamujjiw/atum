@@ -1,6 +1,6 @@
 # Kurikulum Kota 4 (Kobe) atum
 
-Status: **rancangan pilot (14 November 2026), belum dibangun.** Ringkasan untuk pemilik: https://claude.ai/artifact/Tyq4KswRvATzJ3Q2jP3Q6p. Keputusan yang diambil pilot boleh dibatalkan pemilik proyek; yang ditandai **[Pemilik]** perlu jawaban sebelum langkah eksekusinya dimulai (daftar lengkap di bagian 11). Dokumen ini mengikuti `docs/Landasan_Kurikulum_atum.md` (P1 sampai P8, aturan per sesi, pelajaran, unit, dan kota) dan `docs/Kerangka_Kurikulum_atum.md` (satu kota, satu tingkat). Rencana langkah ada di `docs/Rencana_Eksekusi_atum.md` bagian Kobe.
+Status: **rancangan pilot (14 November 2026), belum dibangun.** Ringkasan untuk pemilik: https://claude.ai/artifact/Tyq4KswRvATzJ3Q2jP3Q6p. Keputusan yang diambil pilot boleh dibatalkan pemilik proyek; yang ditandai **[Pemilik]** perlu jawaban sebelum langkah eksekusinya dimulai (daftar lengkap di bagian 11). Dokumen ini mengikuti `docs/Landasan_Kurikulum_atum.md` (P1 sampai P8, aturan per sesi, pelajaran, unit, dan kota) dan `docs/Kerangka_Kurikulum_atum.md` (satu kota, satu tingkat). Rencana langkah ada di `docs/arsip/Rencana_Eksekusi_atum.md` bagian Kobe.
 
 ## 1. Posisi Kobe di tangga
 
@@ -416,4 +416,4 @@ Goresan: `scripts/kanji/build-strokes.mjs` dijalankan ulang setelah generator (b
 
 ## 12. Langkah
 
-Lihat `docs/Rencana_Eksekusi_atum.md` bagian "Kobe, Kata, dan Kanji" (B0 sampai B14).
+Lihat `docs/arsip/Rencana_Eksekusi_atum.md` bagian "Kobe, Kata, dan Kanji" (B0 sampai B14).

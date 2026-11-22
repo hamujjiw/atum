@@ -1,6 +1,6 @@
 # Restrukturisasi Kurikulum atum
 
-Status: **selesai** (Fukuoka 16 unit terpasang dan siap rilis per 20 November 2026), **disetujui pemilik** (14 November 2026; R0 selesai, keputusan 1 sampai 11 di bagian 4), **disesuaikan dengan `docs/Pedoman_Kurikulum_atum.md`** (bagian 2.0 mencatat apa yang berubah). Kalau dokumen ini dan Pedoman berbeda, Pedoman yang berlaku. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.
+Status: **selesai** (Fukuoka 16 unit terpasang dan siap rilis per 20 November 2026), **disetujui pemilik** (14 November 2026; R0 selesai, keputusan 1 sampai 11 di bagian 4), **disesuaikan dengan `docs/Pedoman_Kurikulum_atum.md`** (bagian 2.0 mencatat apa yang berubah). Kalau dokumen ini dan Pedoman berbeda, Pedoman yang berlaku. Prinsip barunya dicatat di `docs/Landasan_Kurikulum_atum.md` bagian 11, langkah kerjanya di `docs/arsip/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum". Ringkasan untuk pemilik (HP): artifact "Kurikulum baru atum" https://claude.ai/artifact/Ac8EVYFx2k76zHmnmYgavN.
 
 Pemicu: masukan pemilik dari analisisnya terhadap pengguna Duolingo. Pengguna berhenti karena (1) terlalu banyak pengulangan dan (2) isi awal tidak relevan (sushi dan air, bukan salam dan perkenalan). Di atum, isi tiap paw terasa campur aduk dan tidak punya topik yang jelas. Contoh dari Fukuoka Unit 1: "Bukan, ini air." dengan jawaban 「いいえ、みずです。」 (これ hilang), "Air." dengan jawaban 「みずです。」 padahal 「みず」 juga masuk akal, dan pasangkan sushi, ikan, daging, nasi, air di sesi awal.
 
@@ -324,7 +324,7 @@ Fukuoka sekarang punya 372 klip (2.125 karakter). Fukuoka baru diperkirakan 900 
 
 ### 3.6 Langkah kerja
 
-Prompt siap tempel ada di `docs/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum".
+Prompt siap tempel ada di `docs/arsip/Rencana_Eksekusi_atum.md` bagian "Restrukturisasi kurikulum".
 
 | Langkah | Model | Ukuran | Isi |
 | --- | --- | --- | --- |

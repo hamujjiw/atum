@@ -6,7 +6,6 @@ import { useToast } from '@/components/app/Toast'
 import { Button, Cat, Icon, Skeleton } from '@/components/ui'
 import { nextChat } from '@/domain/chat'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
-import { arrivalPath, FIRST_CITY } from '@/domain/city'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
@@ -16,12 +15,12 @@ import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useMascot } from '@/hooks/useMascot'
 import { useSplashDone } from '@/hooks/useSplashDone'
-import { useArrivalSeen } from '@/hooks/useArrival'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
+import { progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -52,11 +51,9 @@ export function Home() {
   const navigate = useNavigate()
   const location = useLocation()
   const [toast, showToast] = useToast()
-  const arrivalSeen = useArrivalSeen(FIRST_CITY)
   const signedUp = state.user?.onboarding != null
   const { city, select } = useCity(view)
-  const arrivals = state.user?.settings.arrivals
-  const cityArrived = city.meta.id === FIRST_CITY ? arrivalSeen : arrivals?.includes(city.meta.id)
+  const cityArrived = state.user?.settings.arrivals?.includes(city.meta.id) ?? false
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards
@@ -79,10 +76,7 @@ export function Home() {
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
   useEffect(() => {
-    if (signedUp && !cityArrived) {
-      navigate(arrivalPath(undefined, city.meta.id), { replace: true, state: location.state })
-      return
-    }
+    if (signedUp && !cityArrived) void progressService.markArrival(city.meta.id)
     if (!(location.state as { rewards?: Reward[] } | null)?.rewards) return
     offerLetterAgain()
     navigate(location.pathname, { replace: true, state: null })
