@@ -408,6 +408,7 @@ export const t: Strings = {
   },
 
   feedback: {
+    replayMascot: 'Replay cat reaction',
     praise: ['Correct!', 'Nice!', 'Great!', 'Awesome!', 'Yes!', 'Spot on!', 'Sugoi!'],
     sweep: 'Clean sweep!',
     wrong: 'Not quite.',

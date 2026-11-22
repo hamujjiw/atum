@@ -81,7 +81,7 @@ export function ComboPop({ page, wear: shown, onDone }: ComboPopProps) {
         </span>
         <span className={styles.cat}>
           <span className={styles.jump}>
-            <Cat wear={wear} mood="cheer" size="100%" headband={!wear} label="" />
+            <Cat wear={wear} mood="cheer" reaction="combo" size="100%" headband={!wear} label="" />
           </span>
         </span>
       </div>

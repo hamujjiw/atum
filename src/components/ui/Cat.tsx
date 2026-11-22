@@ -1,4 +1,4 @@
-import type { CatMood } from '@/domain/mascot'
+import type { CatMood, CatReaction } from '@/domain/mascot'
 import type { SetId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
 import type { WearableOutfit } from '@/domain/outfit'
@@ -11,6 +11,7 @@ import styles from './Cat.module.css'
 
 interface CatProps {
   mood?: CatMood
+  reaction?: CatReaction
   /** Kucing tertentu. Tanpa ini, dipakai kucing yang diadopsi pengguna beserta kostumnya. */
   mascot?: MascotId
   /** Set kostum tertentu, atau null tanpa kostum. Tanpa ini, kucing pengguna memakai set pilihannya. */
@@ -34,6 +35,7 @@ interface CatProps {
 
 export function Cat({
   mood = 'idle',
+  reaction,
   mascot,
   wear,
   outfit,
@@ -57,6 +59,7 @@ export function Cat({
       <CatRig
         mascot={mascot ?? adopted}
         mood={mood}
+        reaction={reaction}
         look={applied}
         alt={label ?? t.cat.mood[mood]}
         face={face}

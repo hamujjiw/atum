@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Button, Cat, Icon } from '@/components/ui'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -29,6 +29,7 @@ export function FeedbackPanel({
   onContinue,
 }: FeedbackPanelProps) {
   const button = useRef<HTMLButtonElement>(null)
+  const [replay, setReplay] = useState(0)
   useEffect(() => {
     button.current?.focus({ preventScroll: true })
   }, [])
@@ -42,17 +43,36 @@ export function FeedbackPanel({
       )}
       inert={leaving}
     >
-      {/* Kucing berdiri di balik lembar: kepala, kostum, dan tangannya terlihat di atas tepi. */}
-      {peek && (
+      {peek && note && (
         <span className={styles.fbPeek} aria-hidden="true">
-          <Cat mood={correct ? 'happy' : 'sad'} size="var(--peek-size)" label="" />
+          <Cat mood="idle" size="var(--peek-size)" label="" animated={false} />
         </span>
       )}
-      <div className={styles.fbHead} role="status">
-        <span className={styles.fbIcon} aria-hidden="true">
-          <Icon name={note ? 'bulb' : correct ? 'check' : 'close'} size={26} strokeWidth={3.2} />
-        </span>
-        <div className={styles.fbText}>
+      <div className={cx(styles.fbHead, !correct && !note && styles.fbCorrection)}>
+        {peek && !note ? (
+          <button
+            type="button"
+            className={styles.fbMascot}
+            aria-label={t.feedback.replayMascot}
+            onClick={() => setReplay((value) => value + 1)}
+          >
+            <Cat
+              key={`${correct}-${replay}`}
+              mood={correct ? 'happy' : 'sad'}
+              reaction={correct ? 'correct' : 'wrong'}
+              size="100%"
+              label=""
+            />
+            <span className={styles.fbIcon} aria-hidden="true">
+              <Icon name={correct ? 'check' : 'close'} size={18} strokeWidth={3.2} />
+            </span>
+          </button>
+        ) : (
+          <span className={styles.fbIcon} aria-hidden="true">
+            <Icon name={note ? 'bulb' : correct ? 'check' : 'close'} size={26} strokeWidth={3.2} />
+          </span>
+        )}
+        <div className={styles.fbText} role="status">
           {title && <span className={styles.fbTitle}>{title}</span>}
           {detail && (
             <div className={styles.fbDetail} data-fit-box>

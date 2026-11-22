@@ -1319,8 +1319,179 @@
   }
 }
 
+/* Reaksi jawaban: antisipasi, aksi, lalu pose tenang untuk membaca. */
+.rig[data-reaction][data-mood] :global(*) {
+  animation: none;
+  transition: none;
+}
+
+.rig[data-reaction='correct'] :global(.whole) {
+  animation: answer-hop var(--duration-cat-answer) ease-in-out both;
+}
+
+.rig[data-reaction='correct'] :global(.head) {
+  animation: answer-nod var(--duration-cat-answer) ease-in-out both;
+}
+
+.rig[data-reaction='correct'] :global(.arm-r) {
+  transform: var(--arm-wave-r);
+}
+
+.rig[data-reaction='correct'] :global(.arm-r-move),
+.rig[data-reaction='wrong'] :global(.arm-r-move) {
+  animation: answer-wave var(--duration-cat-answer) ease-in-out both;
+}
+
+/* Salah: tetap menyemangati, bukan menangis berulang. */
+.rig[data-reaction='wrong'] :global(.face-sad),
+.rig[data-reaction='wrong'] :global(.tear),
+.rig[data-reaction='wrong'] :global(.streams) {
+  opacity: 0;
+}
+
+.rig[data-reaction='wrong'] :global(.face-idle) {
+  opacity: 1;
+}
+
+.rig[data-reaction='wrong'] :global(.head) {
+  transform: rotate(5deg);
+  animation: answer-tilt var(--duration-cat-answer) ease-in-out both;
+}
+
+.rig[data-reaction='wrong'] :global(.ear-l) {
+  transform: rotate(-12deg);
+}
+
+.rig[data-reaction='wrong'] :global(.ear-r) {
+  transform: rotate(12deg);
+}
+
+.rig[data-reaction='wrong'] :global(.tail) {
+  transform: rotate(12deg);
+}
+
+.rig[data-reaction='wrong'] :global(.arm-r) {
+  transform: var(--arm-wave-r);
+}
+
+.rig[data-reaction='combo'] :global(.whole) {
+  animation: answer-celebrate var(--duration-cat-combo) ease-in-out both;
+}
+
+.rig[data-reaction='combo'] :global(.arm-l-move) {
+  animation: answer-wave var(--duration-cat-combo) ease-in-out both;
+}
+
+.rig[data-reaction='combo'] :global(.arm-r-move) {
+  animation: answer-wave var(--duration-cat-combo) ease-in-out reverse both;
+}
+
+.rig[data-reaction='combo'] :global(.spark) {
+  animation: answer-spark var(--duration-cat-combo) ease-out both;
+}
+
+@keyframes answer-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  16% {
+    transform: scale(1.06, 0.92);
+  }
+  42% {
+    transform: translateY(-10%) scale(0.97, 1.04);
+  }
+  66% {
+    transform: scale(1.04, 0.96);
+  }
+  83% {
+    transform: translateY(-2%);
+  }
+}
+
+@keyframes answer-nod {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  30% {
+    transform: rotate(5deg) translateY(3px);
+  }
+  65% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes answer-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  32% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes answer-tilt {
+  0% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: translateY(3px) rotate(-5deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+  100% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes answer-celebrate {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.08, 0.88);
+  }
+  33% {
+    transform: translateY(calc(-1 * var(--cat-reaction-height, 18%))) scale(0.96, 1.06)
+      rotate(-4deg);
+  }
+  52% {
+    transform: scale(1.07, 0.92);
+  }
+  72% {
+    transform: translateY(-8%) rotate(4deg);
+  }
+  88% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+@keyframes answer-spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  40%,
+  65% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rig :global(*) {
     animation: none !important;
+    transition: none !important;
   }
 }

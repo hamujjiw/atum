@@ -426,6 +426,7 @@ export const t = {
   },
 
   feedback: {
+    replayMascot: 'Ulangi reaksi kucing',
     praise: ['Betul!', 'Mantap!', 'Keren!', 'Hebat!', 'Sip!', 'Pas!', 'Sugoi!'],
     /** Pasangkan tanpa salah sekali pun. */
     sweep: 'Sapu bersih!',

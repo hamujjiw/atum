@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react'
-import type { CatMood } from '@/domain/mascot'
+import type { CatMood, CatReaction } from '@/domain/mascot'
 import { isDefaultLook, type CatLook } from '@/domain/catLook'
 import type { SetId } from '@/domain/costume'
 import type { MascotId } from '@/domain/mascot'
@@ -13,6 +13,7 @@ import styles from './CatRig.module.css'
 interface CatRigProps {
   mascot: MascotId
   mood: CatMood
+  reaction?: CatReaction
   alt: string
   face: boolean
   still: boolean
@@ -36,6 +37,7 @@ interface CatRigProps {
 export function CatRig({
   mascot,
   mood,
+  reaction,
   alt,
   face,
   still,
@@ -74,6 +76,7 @@ export function CatRig({
       className={styles.rig}
       data-cat={mascot}
       data-mood={mood}
+      data-reaction={reaction}
       data-face={face || undefined}
       data-still={still || undefined}
       data-talking={talking || undefined}

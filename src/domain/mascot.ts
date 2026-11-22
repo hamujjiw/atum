@@ -9,3 +9,6 @@ export const isMascot = (value: unknown): value is MascotId =>
 
 export const CAT_MOODS = ['idle', 'happy', 'sad', 'sleep', 'cheer', 'walk', 'wave'] as const
 export type CatMood = (typeof CAT_MOODS)[number]
+
+/** Reaksi sekali jalan; suasana hati lain tetap memakai gerak bawaannya. */
+export type CatReaction = 'correct' | 'wrong' | 'combo'

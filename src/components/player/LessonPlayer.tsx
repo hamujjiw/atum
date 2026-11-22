@@ -197,6 +197,7 @@ export function LessonPlayer({
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
+  const reviewingCorrection = phase === 'checked' && lastCorrect === false
   const kanjiQuestion = question?.items.some(
     (id) =>
       id.startsWith('kanji:') || id.startsWith('kanjiword:') || id.startsWith('kanjicarrier:'),
@@ -436,7 +437,8 @@ export function LessonPlayer({
       single?.type !== 'kana' &&
       single?.meaning &&
       !silent &&
-      (question.type === 'L01' || question.type === 'L03')
+      (question.type === 'L01' || question.type === 'L03') &&
+      !(question.type === 'L03' && question.prompt.jp === single.jp && answer === single.meaning)
         ? `= ${single.meaning}`
         : null
     return (
@@ -463,7 +465,12 @@ export function LessonPlayer({
 
   return (
     <AidContext value={silent ? PLACEMENT_AID : aid}>
-      <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
+      <div
+        className={cx(
+          styles.screen,
+          (centerExercises || reviewingCorrection) && styles.centerExercises,
+        )}
+      >
         <div className={styles.top}>
           <IconButton
             icon="close"
@@ -581,6 +588,7 @@ export function LessonPlayer({
                       <ChoiceExercise
                         question={question}
                         checked={phase === 'checked'}
+                        reviewingCorrection={reviewingCorrection}
                         selected={choice}
                         onSelect={(value) => phase === 'answering' && setChoice(value)}
                         autoAudio={autoAudio}
