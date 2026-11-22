@@ -53,7 +53,7 @@ export interface Settings {
   music?: boolean
   /** Furigana kana di atas kanji saat romaji mati. Dulu boolean atau 'auto'; dibaca lewat `aidOn`. */
   furigana?: LegacyAid
-  /** Id kota yang animasi tibanya sudah diputar. Ada di pengaturan supaya ikut tersinkron tanpa migrasi. */
+  /** Id kota yang sudah dikunjungi, untuk cap stasiun. Ada di pengaturan supaya ikut tersinkron tanpa migrasi. */
   arrivals?: string[]
   /** Kota yang sedang dibuka di peta Belajar. */
   city?: string
@@ -342,7 +342,7 @@ export interface ReportService {
 export interface ProgressService {
   recordKanaAttempt(groups: readonly KanaGroupId[], answers: readonly string[]): KanaGroupId[]
   chooseKanaStart(): void
-  /** Mencatat bahwa animasi tiba di kota ini sudah diputar. */
+  /** Mencatat bahwa kota ini sudah dikunjungi. */
   markArrival(city: string): Promise<void>
   completeOnboarding(data: {
     reason: Reason
@@ -394,9 +394,6 @@ export interface ProgressService {
 
 export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'
 
-/** Efek dan tempat di layar tiba di kota, untuk suara latarnya. */
-export type ArrivalPlace = 'peron' | 'plaza' | 'yatai' | 'momochi'
-
 export interface AudioService {
   readonly supported: boolean
   /** Getaran hanya tersedia di browser yang mendukung Vibration API (Android, bukan iPhone). */
@@ -418,7 +415,7 @@ export interface AudioService {
   stop(): void
   cue(kind: CueKind): void
   /**
-   * Musik jazz pelan di obrolan kucing dan layar tiba di kota, kecuali dimatikan di pengaturan. Mengecil saat
+   * Musik jazz pelan di obrolan kucing, kecuali dimatikan di pengaturan. Mengecil saat
    * suara dibacakan.
    */
   startMusic(): void

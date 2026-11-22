@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { arrivalPath, citiesOf, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
+import { citiesOf, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
@@ -82,15 +82,9 @@ const firstCityCap = (scores: PlacementScores) =>
       : cityAt(0).stages.length - 1,
   )
 const startsAtPaw = (unitId: string) => unitId === (unitOrder[0] ?? FIRST_UNIT)
-/** Layar tiba kota tempat pengguna mulai, lalu pelajaran pertamanya. */
-const arriveAt = (unitId: string) => {
-  if (startsAtPaw(unitId)) return BEGINNER_PAW_PATH
-  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
-  return arrivalPath(
-    `/pelajaran/${firstLessonOf(unitId)}`,
-    stage ? cityOfStage(course, stage) : FIRST_CITY,
-  )
-}
+/** Pelajaran pertama di unit tempat pengguna mulai. */
+const arriveAt = (unitId: string) =>
+  startsAtPaw(unitId) ? BEGINNER_PAW_PATH : `/pelajaran/${firstLessonOf(unitId)}`
 const unitCode = (unitId: string) => units.find((unit) => unit.id === unitId)?.code ?? ''
 const firstLessonOf = (unitId: string) =>
   units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? `${FIRST_UNIT}-l1`

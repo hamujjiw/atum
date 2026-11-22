@@ -58,5 +58,5 @@ ikimasenka keluar dari kartu.
 
 ## Tangkapan layar
 
-`docs/img/bacaan-per-huruf/`: `pasangkan`, `bergambar`, `bank-kata`, `situasi`, dan `umpan-balik`, masing-masing
+`docs/arsip/img/bacaan-per-huruf/`: `pasangkan`, `bergambar`, `bank-kata`, `situasi`, dan `umpan-balik`, masing-masing
 `-light` dan `-dark`, 375 x 660.

@@ -281,7 +281,7 @@ const BEFORE_KOBE =
   course.stages[course.stages.findIndex((stage) => cityOfStage(course, stage) === 'kobe') - 1]
     ?.id ?? KOTA1_LAST
 
-/** Belum pernah tiba di `city`, supaya layar tibanya diputar. */
+/** Belum pernah mengunjungi `city`, jadi capnya baru didapat saat peta kota itu dibuka. */
 function arriving(state: AppState, city: string): AppState {
   if (!state.user) return state
   const arrivals = (state.user.settings.arrivals ?? []).filter((id) => id !== city)

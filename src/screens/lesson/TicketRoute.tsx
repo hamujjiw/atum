@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
-import { arrivalPath, cityStages, ticketWait, TICKET_PASS } from '@/domain/city'
+import { cityStages, ticketWait, TICKET_PASS } from '@/domain/city'
 import { varyTest } from '@/domain/sessionVariety'
 import { ticketQuestions } from '@/domain/ticket'
 import { useAppState } from '@/hooks/useAppState'
@@ -78,7 +78,7 @@ export function TicketRoute() {
     setPhase('result')
   }
 
-  const board = () => navigate(arrivalPath(undefined, to.meta.id), { replace: true })
+  const board = () => navigate('/belajar', { replace: true })
 
   if (phase === 'play') {
     return (

@@ -1,6 +1,6 @@
 # Prompt untuk Opus
 
-Pekerjaan yang butuh penilaian, gambar, atau tulisan, dan selalu berhenti untuk persetujuan pemilik proyek. Tempel satu prompt ke **satu sesi Opus baru**. Langkah kode ada di `docs/Prompt_Sonnet_atum.md`; urutan keseluruhan di `docs/Rencana_Eksekusi_atum.md`.
+Pekerjaan yang butuh penilaian, gambar, atau tulisan, dan selalu berhenti untuk persetujuan pemilik proyek. Tempel satu prompt ke **satu sesi Opus baru**. Langkah kode ada di `docs/arsip/Prompt_Sonnet_atum.md`; urutan keseluruhan di `docs/arsip/Rencana_Eksekusi_atum.md`.
 
 Hasil Opus selalu berupa bahan yang siap dipakai Sonnet (berkas aset atau naskah data), bukan kode aplikasi.
 
@@ -31,5 +31,5 @@ Tulis 8 cerita untuk unit kedua tiap tahap Okayama: k2-u2, k2-u4, k2-u6, k2-u8, 
 2. Ceritanya menyambung: kucingmu tinggal di Okayama, dan isi tiap cerita memakai pola tahap itu (lihat judul dan pola unit di content/stages.json). Cerita boleh menyinggung surat di tahap yang sama (docs/Naskah_Surat_atum.md). Kucing tidak saling menyebut nama dalam bahasa Jepang; nama hanya di narasi; baris kucingmu berlabel Kamu. 4 sampai 6 panel, 2 sampai 3 soal paham berbahasa Indonesia dengan satu jawaban benar.
 3. Setiap baris Jepang harus kalimat yang sudah ada di pelajaran sampai unit cerita itu (persis, supaya said() menemukannya dan rekamannya ada). Buat pemeriksa kecil tools/content-generator/tegami/check_cerita.py dengan pola check_naskah.py yang memastikan ini, dan jalankan sampai 0 masalah.
 4. Simpan naskah sebagai data di tools/content-generator/tegami/cerita_okayama.py (narasi Indonesia dan Inggris, latar dari 11 latar obrolan, kucing dan suasana hatinya, pakaian, baris, soal), lalu tulis tampilan bacanya di docs/Naskah_Cerita_Okayama_atum.md.
-5. Tunjukkan naskah ke pemilik proyek dan tunggu. Revisi sampai disetujui. Setelah disetujui, commit berkas data, pemeriksa, dan dokumen itu saja, push, lalu sebutkan bahwa langkah T9 di docs/Prompt_Sonnet_atum.md siap dijalankan.
+5. Tunjukkan naskah ke pemilik proyek dan tunggu. Revisi sampai disetujui. Setelah disetujui, commit berkas data, pemeriksa, dan dokumen itu saja, push, lalu sebutkan bahwa langkah T9 di docs/arsip/Prompt_Sonnet_atum.md siap dijalankan.
 ```

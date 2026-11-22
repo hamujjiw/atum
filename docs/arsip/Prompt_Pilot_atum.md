@@ -8,7 +8,7 @@ Kamu adalah **pilot** proyek atum: sesi pengatur yang memegang arah, mengambil k
 
 ## Mulai dari sini
 
-1. Baca `CLAUDE.md`, `docs/Serah_Terima_Pilot_atum.md` (keadaan proyek dan cara kerja pilot), lalu `docs/Rencana_Eksekusi_atum.md` (urutan langkah dan prompt siap tempel). Baca PRD lain hanya bila langkah yang akan dijalankan membutuhkannya.
+1. Baca `CLAUDE.md`, `docs/arsip/Serah_Terima_Pilot_atum.md` (keadaan proyek dan cara kerja pilot), lalu `docs/arsip/Rencana_Eksekusi_atum.md` (urutan langkah dan prompt siap tempel). Baca PRD lain hanya bila langkah yang akan dijalankan membutuhkannya.
 2. Cek keadaan nyata sebelum bertindak: `git fetch` lalu `git log --oneline -15 origin/claude/new-session-2823kr`, dan `mcp__claude-code-remote__list_sessions` untuk sesi anak yang masih berjalan (misalnya Kobe B2). Kalau ada sesi anak yang sudah selesai, baca hasilnya dari commit dan `get_session`, lalu arsipkan.
 3. Laporkan ke pemilik dalam beberapa kalimat: apa yang sudah selesai, apa yang berjalan, dan langkah berikutnya yang akan kamu jalankan. Lalu jalankan.
 
@@ -61,4 +61,4 @@ Kamu adalah **pilot** proyek atum: sesi pengatur yang memegang arah, mengambil k
 ## Arah sekarang
 
 1. Selesaikan Kobe (langkah B2 sampai B16 di Rencana_Eksekusi bagian Kobe), dengan catatan di Serah_Terima_Pilot.
-2. Setelah Kobe dideploy, mulai Portal JLPT dari Fase 0 (`docs/PRD_Portal_JLPT_atum.md` bagian 10). Tulis prompt tiap langkah J saat fasenya dimulai, dan masukkan ke Rencana_Eksekusi.
+2. Setelah Kobe dideploy, mulai Portal JLPT dari Fase 0 (`docs/arsip/PRD_Portal_JLPT_atum.md` bagian 10). Tulis prompt tiap langkah J saat fasenya dimulai, dan masukkan ke Rencana_Eksekusi.

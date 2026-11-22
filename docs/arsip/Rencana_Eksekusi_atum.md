@@ -6,10 +6,10 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 
 | Dokumen | Isi |
 | --- | --- |
-| `docs/Prompt_Sonnet_atum.md` | Prompt siap tempel untuk langkah kode (Sonnet) |
-| `docs/Prompt_Opus_atum.md` | Prompt untuk desain kostum dan naskah cerita (Opus) |
-| `docs/Perbaikan_Suara_Partikel_atum.md` | Kata satu suku kata (partikel, angka) diam di pelajaran |
-| `docs/Perbaikan_Konten_atum.md` | お待ち tertulis お町 di Okayama |
+| `docs/arsip/Prompt_Sonnet_atum.md` | Prompt siap tempel untuk langkah kode (Sonnet) |
+| `docs/arsip/Prompt_Opus_atum.md` | Prompt untuk desain kostum dan naskah cerita (Opus) |
+| `docs/arsip/Perbaikan_Suara_Partikel_atum.md` | Kata satu suku kata (partikel, angka) diam di pelajaran |
+| `docs/arsip/Perbaikan_Konten_atum.md` | お待ち tertulis お町 di Okayama |
 | `docs/PRD_Kostum_atum.md` | Kucing tanpa tumbuh, koban, Toko, migrasi |
 | `docs/PRD_Kostum_Aksesori_atum.md` | Tangan di samping, aksesori tiga tempat, katalog 25 barang (menggantikan bagian gambar kostum di PRD Kostum)  Bagian 3 sampai 5 diganti PRD Kostum Set |
 | `docs/PRD_Kostum_Set_atum.md` | Kostum satu set (kepala dan badan), tanpa tempat tangan, katalog 16 tema, ikon Toko di bar statistik, migrasi versi 3, aturan gambar; lembar gaya https://claude.ai/artifact/AtcPHaSMv3LNABhQaZHxT8 |
@@ -17,17 +17,17 @@ Indeks untuk menjalankan semua rencana yang sudah dikunci (12 November 2026). La
 | `docs/PRD_Tata_Letak_atum.md` | Perataan tengah, skala tipografi enam peran, bar tab berwarna lembut, layar satu langkah dan adegan di desktop, daftar kota buka-tutup; pratinjau https://claude.ai/artifact/X1WpB1vwsnPJsYYikwhks8 |
 | `docs/Naskah_Surat_atum.md`, `tools/content-generator/tegami/naskah.py` | Naskah final 15 surat (sudah diperiksa) |
 | `docs/Kurikulum_Kota4_atum.md` | Rancangan Kota 4 Kobe, perluasan tab Kata dan kanji, aset dan suara; langkah B0 sampai B16 di bagian Kobe, Kata, dan Kanji |
-| `docs/PRD_Portal_JLPT_atum.md` | Portal JLPT berbayar (N5 sampai N3) di menu Lainnya, fase J0 sampai J25, dikerjakan setelah Kobe |
+| `docs/arsip/PRD_Portal_JLPT_atum.md` | Portal JLPT berbayar (N5 sampai N3) di menu Lainnya, fase J0 sampai J25, dikerjakan setelah Kobe |
 | `docs/Restrukturisasi_Kurikulum_atum.md` | Audit kurikulum (pengulangan, relevansi, soal rancu), Fukuoka baru 16 unit dengan satu topik per paw, aturan pengulangan dan anti-rancu, migrasi, disesuaikan dengan Pedoman; langkah R0 sampai R10 di bagian Restrukturisasi kurikulum |
 | `docs/Pedoman_Kurikulum_atum.md` | Pedoman kurikulum berbasis riset (aturan G1 sampai G43: kurikulum G1 sampai G23, huruf dan kanji G24 sampai G38, tab Kata G39 sampai G43; daftar periksa unit); acuan tertinggi untuk semua spesifikasi konten, langkah R, dan langkah H |
 | `docs/Ekonomi_Koban_atum.md` | Koban dari pencapaian bermakna dengan batas harian, tercatat terpisah dari XP; langkah K1 sampai K3 di bagian Ekonomi koban |
-| `docs/Serah_Terima_Pilot_atum.md` | Peran pilot, cara mengatur sesi, keadaan proyek sekarang |
-| `docs/Prompt_Pilot_atum.md` | Prompt pembuka untuk sesi pilot baru |
+| `docs/arsip/Serah_Terima_Pilot_atum.md` | Peran pilot, cara mengatur sesi, keadaan proyek sekarang |
+| `docs/arsip/Prompt_Pilot_atum.md` | Prompt pembuka untuk sesi pilot baru |
 
 ## Cara menjalankan
 
 1. **Sesi baru mulai dari branch default `claude/new-session-2823kr`.** Repo ini tidak punya `main`. Setiap sesi yang selesai harus digabung kembali ke branch default supaya sesi berikutnya membaca dokumen dan kode terbaru.
-2. **Satu sesi untuk satu langkah atau satu paket langkah.** Langkah yang berurutan boleh digabung, dan jalur Kostum serta Tegami boleh jalan bersamaan di dua sesi (lihat "Menjalankan beberapa langkah dalam satu sesi" di `docs/Prompt_Sonnet_atum.md`). Jangan menumpuk banyak paket di satu sesi: konteks yang menumpuk membuat setiap putaran lebih mahal.
+2. **Satu sesi untuk satu langkah atau satu paket langkah.** Langkah yang berurutan boleh digabung, dan jalur Kostum serta Tegami boleh jalan bersamaan di dua sesi (lihat "Menjalankan beberapa langkah dalam satu sesi" di `docs/arsip/Prompt_Sonnet_atum.md`). Jangan menumpuk banyak paket di satu sesi: konteks yang menumpuk membuat setiap putaran lebih mahal.
 3. **Pilih model sesuai kolom Model** di tabel di bawah.
 
 ## Urutan
@@ -103,12 +103,12 @@ Jalur bersamaan: B15 (Opus, aset) boleh jalan di sesi lain kapan saja setelah B3
 
 ### Prompt Kobe, Kata, dan Kanji
 
-Setiap prompt dimulai dengan pembuka yang sama dengan prompt di `docs/Prompt_Sonnet_atum.md` (paragraf pertama prompt V0: aturan kerja, tes, commit, push ke branch default tanpa force push). Prompt di bawah sudah memuat rujukannya, jadi bisa ditempel apa adanya ke sesi baru.
+Setiap prompt dimulai dengan pembuka yang sama dengan prompt di `docs/arsip/Prompt_Sonnet_atum.md` (paragraf pertama prompt V0: aturan kerja, tes, commit, push ke branch default tanpa force push). Prompt di bawah sudah memuat rujukannya, jadi bisa ditempel apa adanya ke sesi baru.
 
 **B0 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B0 di docs/Rencana_Eksekusi_atum.md (bagian Kobe, Kata, dan Kanji). Rancangannya docs/Kurikulum_Kota4_atum.md bagian 4, 8, 9, dan 11.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B0 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Kobe, Kata, dan Kanji). Rancangannya docs/Kurikulum_Kota4_atum.md bagian 4, 8, 9, dan 11.
 1. Buat tools/content-generator/audit.py yang menjalankan spesifikasi (build.run_specs(), tanpa menulis content/) lalu mencetak: kanji di soal yang belum punya kartu kanji (beserta jumlah dan unit pertama), kata yang masih ditulis kana padahal semua kanjinya sudah berkartu (contoh: でんき, てんちょう), jumlah kata tab Kata, kosakata, dan kanji per kota dan per unit. Tambahkan perintahnya ke CLAUDE.md bagian Perintah.
 2. Cek frekuensi kosakata Kobe di Kurikulum Kota 4 bagian 4 terhadap daftar frekuensi (BCCWJ NINJAL atau daftar Honda, Landasan P6). Kalau unduhan tidak bisa dari jaringan sesi ini, jangan memaksa: tulis di Kurikulum Kota 4 bagian 4 bahwa cek frekuensi belum dilakukan dan alasannya. Kalau bisa, tandai kata di luar 3.000 teratas dan usulkan penggantinya di dokumen itu (jangan ubah spesifikasi).
 3. Kalau keputusan pemilik no. 6 di Kurikulum Kota 4 bagian 11 masih "perbaiki segmentasi": ubah segment() di core.py supaya のに sesudah bentuk biasa dikenali sebagai satu token (sambungan "padahal"), tanpa mengubah の + に yang lain. Bangun ulang konten; diff content/ harus kosong. Kalau tidak kosong, berhenti dan laporkan.
@@ -119,7 +119,7 @@ Tes: tidak perlu e2e. Di ringkasan, tempel keluaran audit.py.
 **B1 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B1 di docs/Rencana_Eksekusi_atum.md: paket kanji di docs/Kurikulum_Kota4_atum.md bagian 9 (Hiroshima 回 度 外 国 億, dan tabel "Paket kanji Okayama"). Kerjakan V0 dulu kalau cache suara sesi ini kosong.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B1 di docs/arsip/Rencana_Eksekusi_atum.md: paket kanji di docs/Kurikulum_Kota4_atum.md bagian 9 (Hiroshima 回 度 外 国 億, dan tabel "Paket kanji Okayama"). Kerjakan V0 dulu kalau cache suara sesi ini kosong.
 1. Untuk tiap kanji, panggil kanji() di spesifikasi unit tempat kata contohnya pertama dipakai (mnn1/t*.py untuk Hiroshima, kota2/k1.py sampai k8.py untuk Okayama), dan kanji_form() untuk kata kana yang mulai ditulis dengan kanji (termasuk でんき → 電気 dan てんちょう → 店長). Arti Indonesia dan Inggris, on dan kun mengikuti format butir kanji yang ada. Jangan mengubah id butir.
 2. python3 tools/content-generator/build.py, npm run format, npm run check:content. Jalankan node scripts/kanji/build-strokes.mjs (NODE_USE_ENV_PROXY=1 kalau perlu) supaya content/strokes-kanji.json memuat semua kanji baru.
 3. python3 tools/content-generator/audit.py harus melapor 0 kanji tanpa kartu.
@@ -131,7 +131,7 @@ Tes: npx playwright test tests/e2e/kana.spec.ts --trace off (atau berkas tes tab
 **B2a dan B2b (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B2a (Okayama Tahap 1 sampai 4, kota2/k1.py sampai k4.py) [ganti dengan B2b: Tahap 5 sampai 8, k5.py sampai k8.py] di docs/Rencana_Eksekusi_atum.md: paket kata Okayama di docs/Kurikulum_Kota4_atum.md bagian 8.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B2a (Okayama Tahap 1 sampai 4, kota2/k1.py sampai k4.py) [ganti dengan B2b: Tahap 5 sampai 8, k5.py sampai k8.py] di docs/arsip/Rencana_Eksekusi_atum.md: paket kata Okayama di docs/Kurikulum_Kota4_atum.md bagian 8.
 1. Tambahkan dua kata benda bergambar per unit dari tabel itu dengan word(..., emoji=...), dikenalkan di sesi yang kata barunya kurang dari 3, dan dipakai lagi di kalimat pelajaran 3 dan 4 unit itu (aturan pertemuan kata, Landasan bagian 7). Kalimat baru hanya memakai pola unit itu dan kata yang sudah dikenal; terjemahannya mengikuti aturan bahasa di CLAUDE.md. Kalau satu kata tidak bisa dipakai wajar di unitnya, ganti dengan kata bergambar lain yang cocok dan catat di dokumen.
 2. build.py, npm run format, check:content (tanpa peringatan pertemuan kata untuk kata baru), kamus content/i18n/en.json ikut terisi.
 3. B2b saja: VOICE_ALLOW_MANY=1 npm run voice untuk kalimat B2a dan B2b.
@@ -141,7 +141,7 @@ Tes: npx playwright test tests/e2e/words.spec.ts --trace off (atau berkas tes ta
 **B3 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B3 di docs/Rencana_Eksekusi_atum.md: kerangka kota Kobe sesuai docs/Kurikulum_Kota4_atum.md bagian 1, 2, 7, dan 10 (keputusan pemilik di bagian 11).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B3 di docs/arsip/Rencana_Eksekusi_atum.md: kerangka kota Kobe sesuai docs/Kurikulum_Kota4_atum.md bagian 1, 2, 7, dan 10 (keputusan pemilik di bagian 11).
 1. Generator: folder tools/content-generator/kota4/, daftar KOTA4 di build.py yang diimpor sesudah Okayama (kosong dulu atau hanya entri kota), entri kota kobe di cities (神戸, こうべ, nama tingkat, ringkasan, 5 can-do) dengan stages 22 sampai 29. Lihat bagaimana Okayama dibangun bertahap dulu (git log -- tools/content-generator/kota2) dan pakai cara yang sama untuk tahap yang belum ditulis.
 2. Aplikasi: CITY_IDS memuat kobe, teks kota di src/strings/id.ts dan en.ts (places, cityArrival.facts.kobe dengan 3 fakta di bagian 10), 8 lencana Kobe di BADGE_IDS dan teksnya. ART.kobe di CityArrival boleh sementara memakai kartu Okayama sampai B15; SKYLINES.kobe boleh belum ada.
 3. Kobe tampil di daftar kota terkunci dengan tes tiket (tiket-kobe, 40 soal dari Okayama). Tambahkan Kobe ke preset demo kalau preset lain memuat semua kota.
@@ -151,7 +151,7 @@ Tes: berkas e2e yang menguji daftar kota dan tes tiket (cari dengan grep tiket d
 **B4 sampai B11 (Opus, satu tahap per sesi)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B<4+N-1>: spesifikasi Kobe Tahap <N> (stage <21+N>, unit k4-u<2N-1> dan k4-u<2N>) di tools/content-generator/kota4/b<N>.py, sesuai docs/Kurikulum_Kota4_atum.md bagian 3 sampai 5 dan 9, mengikuti docs/Landasan_Kurikulum_atum.md (aturan sesi, pelajaran, unit, pertemuan kata). Contoh gaya dan bentuk: tools/content-generator/kota2/k7.py dan k8.py (baca per bagian, jangan sekaligus).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B<4+N-1>: spesifikasi Kobe Tahap <N> (stage <21+N>, unit k4-u<2N-1> dan k4-u<2N>) di tools/content-generator/kota4/b<N>.py, sesuai docs/Kurikulum_Kota4_atum.md bagian 3 sampai 5 dan 9, mengikuti docs/Landasan_Kurikulum_atum.md (aturan sesi, pelajaran, unit, pertemuan kata). Contoh gaya dan bentuk: tools/content-generator/kota2/k7.py dan k8.py (baca per bagian, jangan sekaligus).
 1. Tulis pola (pattern), kartu penjelasan (kontras dengan pola lama yang mirip, misalnya ことにする lawan つもり, はず lawan でしょう), kosakata dari daftar unit (14 sampai 18 kata baru, ⭐ diberi emoji), kanji unit dengan kanji() dan kanji_form(), kalimat pelajaran 1 sampai 4, dan ungkapan alami di bagian 5. Kalimat harus alami dan hanya memakai kata dan pola yang sudah dikenalkan; terjemahan mengikuti aturan bahasa di CLAUDE.md. Situasi hidup sehari-hari sebagai warga, warna Kobe secukupnya.
 2. Papan kota (sign()) yang dipakai tahap ini, kalau ada di bagian 10.
 3. Kata atau kanji di dokumen yang ternyata tidak cocok boleh diganti; catat penggantinya di Kurikulum Kota 4 bagian 4 dan 9.
@@ -163,42 +163,42 @@ Jangan menjalankan npm run voice (dikerjakan B16). Tes: npx playwright test test
 **B12a dan B12b (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B12a (Kobe Tahap 1 sampai 4) [atau B12b: Tahap 5 sampai 8] di docs/Rencana_Eksekusi_atum.md. Tulis naskah obrolan unit ganjil (k4-u1, u3, u5, u7) di tools/content-generator/kota4/chats4.py dan cerita unit genap (k4-u2, u4, u6, u8) di tools/content-generator/tegami/cerita_kobe.py, mengikuti ritme di docs/Kurikulum_Kota4_atum.md bagian 6 dan aturan di docs/PRD_Tegami_atum.md 5.3. Contoh bentuk: kota2/chats2.py dan tegami/cerita_okayama.py. Cerita besar Kobe di Kurikulum Kota 4 bagian 4 (kucingmu pindah ke apartemen dekat pelabuhan, tetangga nenek Sato). Kalimat diambil dari pelajaran unit itu atau sebelumnya. Jalankan tegami/check_cerita.py sampai 0 masalah. Belum dipasang ke generator (B14). Tulis ringkasan naskah untuk disetujui pemilik di docs/Naskah_Cerita_Kobe_atum.md, seperti Naskah_Cerita_Okayama_atum.md.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B12a (Kobe Tahap 1 sampai 4) [atau B12b: Tahap 5 sampai 8] di docs/arsip/Rencana_Eksekusi_atum.md. Tulis naskah obrolan unit ganjil (k4-u1, u3, u5, u7) di tools/content-generator/kota4/chats4.py dan cerita unit genap (k4-u2, u4, u6, u8) di tools/content-generator/tegami/cerita_kobe.py, mengikuti ritme di docs/Kurikulum_Kota4_atum.md bagian 6 dan aturan di docs/PRD_Tegami_atum.md 5.3. Contoh bentuk: kota2/chats2.py dan tegami/cerita_okayama.py. Cerita besar Kobe di Kurikulum Kota 4 bagian 4 (kucingmu pindah ke apartemen dekat pelabuhan, tetangga nenek Sato). Kalimat diambil dari pelajaran unit itu atau sebelumnya. Jalankan tegami/check_cerita.py sampai 0 masalah. Belum dipasang ke generator (B14). Tulis ringkasan naskah untuk disetujui pemilik di docs/Naskah_Cerita_Kobe_atum.md, seperti Naskah_Cerita_Okayama_atum.md.
 ```
 
 **B13 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B13 di docs/Rencana_Eksekusi_atum.md: naskah 8 surat Kobe (surat-k1 sampai surat-k8, setelah ujian stage 22 sampai 29) di tools/content-generator/tegami/naskah.py, dengan pengirim, bentuk, takaran kata, gaya, lembar, soal paham, dan balasan sesuai docs/Kurikulum_Kota4_atum.md bagian 6 dan docs/PRD_Tegami_atum.md bagian 6. Pengirim tinggal di Hiroshima dan Okayama dan bertanya tentang hidupmu di Kobe; surat boleh menyinggung cerita di tahap yang sama. Jalankan tegami/check_naskah.py sampai 0 masalah, lalu tambahkan naskahnya ke docs/Naskah_Surat_atum.md untuk disetujui pemilik. Belum dipasang ke generator (B14).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B13 di docs/arsip/Rencana_Eksekusi_atum.md: naskah 8 surat Kobe (surat-k1 sampai surat-k8, setelah ujian stage 22 sampai 29) di tools/content-generator/tegami/naskah.py, dengan pengirim, bentuk, takaran kata, gaya, lembar, soal paham, dan balasan sesuai docs/Kurikulum_Kota4_atum.md bagian 6 dan docs/PRD_Tegami_atum.md bagian 6. Pengirim tinggal di Hiroshima dan Okayama dan bertanya tentang hidupmu di Kobe; surat boleh menyinggung cerita di tahap yang sama. Jalankan tegami/check_naskah.py sampai 0 masalah, lalu tambahkan naskahnya ke docs/Naskah_Surat_atum.md untuk disetujui pemilik. Belum dipasang ke generator (B14).
 ```
 
 **B14 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B14 di docs/Rencana_Eksekusi_atum.md: pasang naskah Kobe yang sudah disetujui. Obrolan: impor kota4/chats4.py di build.py. Cerita: kota4/stories4.py yang memasang tegami/cerita_kobe.py seperti kota2/stories2.py. Surat: letters.py dan content/letters.json memuat surat-k1 sampai k8, letterSpeaker dan scripts/voice/texts.mjs mengikuti pengirimnya, kertas per pengirim tetap (PRD Tegami 6.6). Perbarui pemeriksaan ritme di scripts/check-content.mjs supaya Kobe ikut aturan PRD Tegami 5.3. build.py, format, check:content. Jangan menjalankan npm run voice. Tes: npx playwright test tests/e2e/letters.spec.ts --trace off dan tes obrolan dan cerita yang ada.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B14 di docs/arsip/Rencana_Eksekusi_atum.md: pasang naskah Kobe yang sudah disetujui. Obrolan: impor kota4/chats4.py di build.py. Cerita: kota4/stories4.py yang memasang tegami/cerita_kobe.py seperti kota2/stories2.py. Surat: letters.py dan content/letters.json memuat surat-k1 sampai k8, letterSpeaker dan scripts/voice/texts.mjs mengikuti pengirimnya, kertas per pengirim tetap (PRD Tegami 6.6). Perbarui pemeriksaan ritme di scripts/check-content.mjs supaya Kobe ikut aturan PRD Tegami 5.3. build.py, format, check:content. Jangan menjalankan npm run voice. Tes: npx playwright test tests/e2e/letters.spec.ts --trace off dan tes obrolan dan cerita yang ada.
 ```
 
 **B15 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B15 di docs/Rencana_Eksekusi_atum.md: aset Kobe di docs/Kurikulum_Kota4_atum.md bagian 10. (1) Kartu kota Kobe di tools/scene-generator/kartu_kota.py dengan gaya kartu Hiroshima dan Okayama (pelabuhan senja, Port Tower merah, atap layar Museum Maritim, kapal, lampu di lereng Rokko), keluaran src/assets/kota/kobe.svg atau .jpg lewat raster.mjs kalau berat, dipasang di ART.kobe. (2) Siluet plang SKYLINES.kobe di src/screens/home/CityBoard.tsx (kiri Gunung Rokko, tengah Port Tower dan Museum Maritim, kanan rumah Kitano dengan ayam penunjuk angin), token --skyline-kobe di tokens.css termasuk mode gelap, gaya dan opacity sama dengan kota lain. Jangan meniru logo atau gambar resmi. (3) Papan kota Kobe yang belum dibuat B4 sampai B11. Kirim tangkapan layar plang dan kartu kota (terang dan gelap, 375 px dan desktop). Tes: npx playwright test tests/e2e/screens.spec.ts --trace off.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B15 di docs/arsip/Rencana_Eksekusi_atum.md: aset Kobe di docs/Kurikulum_Kota4_atum.md bagian 10. (1) Kartu kota Kobe di tools/scene-generator/kartu_kota.py dengan gaya kartu Hiroshima dan Okayama (pelabuhan senja, Port Tower merah, atap layar Museum Maritim, kapal, lampu di lereng Rokko), keluaran src/assets/kota/kobe.svg atau .jpg lewat raster.mjs kalau berat, dipasang di ART.kobe. (2) Siluet plang SKYLINES.kobe di src/screens/home/CityBoard.tsx (kiri Gunung Rokko, tengah Port Tower dan Museum Maritim, kanan rumah Kitano dengan ayam penunjuk angin), token --skyline-kobe di tokens.css termasuk mode gelap, gaya dan opacity sama dengan kota lain. Jangan meniru logo atau gambar resmi. (3) Papan kota Kobe yang belum dibuat B4 sampai B11. Kirim tangkapan layar plang dan kartu kota (terang dan gelap, 375 px dan desktop). Tes: npx playwright test tests/e2e/screens.spec.ts --trace off.
 ```
 
 **B16 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B16 di docs/Rencana_Eksekusi_atum.md. Kerjakan V0 dulu kalau cache suara kosong, lalu VOICE_ALLOW_MANY=1 npm run voice dan laporkan jumlah klip dan karakter (perkiraan di Kurikulum Kota 4 bagian 10: sekitar 4.000 klip). Pastikan Kobe terbuka penuh (semua tahap tersedia), jalankan seluruh npm run test:e2e, perbarui docs/Keputusan_atum.md (bagian 2, 3, dan 4: kota Kobe, jumlah kata dan kanji), struktur folder di CLAUDE.md (kota4/, aset Kobe), Roadmap (Kota 4 selesai), dan status di Kurikulum Kota 4. Terbitkan ulang pratinjau (npm run build:artifact) ke artifact yang sama.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah B16 di docs/arsip/Rencana_Eksekusi_atum.md. Kerjakan V0 dulu kalau cache suara kosong, lalu VOICE_ALLOW_MANY=1 npm run voice dan laporkan jumlah klip dan karakter (perkiraan di Kurikulum Kota 4 bagian 10: sekitar 4.000 klip). Pastikan Kobe terbuka penuh (semua tahap tersedia), jalankan seluruh npm run test:e2e, perbarui docs/Keputusan_atum.md (bagian 2, 3, dan 4: kota Kobe, jumlah kata dan kanji), struktur folder di CLAUDE.md (kota4/, aset Kobe), Roadmap (Kota 4 selesai), dan status di Kurikulum Kota 4. Terbitkan ulang pratinjau (npm run build:artifact) ke artifact yang sama.
 ```
 
 ## Portal JLPT (rencana 14 November 2026)
 
-Dikerjakan setelah Kobe selesai (B16). Acuan: `docs/PRD_Portal_JLPT_atum.md` (apa yang diputuskan) dan `docs/Gambaran_Portal_JLPT_atum.md` (peta layar P1 sampai P16, isi per level, arsitektur, keputusan D1 sampai D12). Maket: https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber `docs/maket/portal-jlpt.html`). Roadmap cetak: `docs/Roadmap_Portal_JLPT_atum.pdf` (sumber `docs/maket/roadmap-jlpt.html`). Belum ada langkah kode yang dijalankan.
+Dikerjakan setelah Kobe selesai (B16). Acuan: `docs/arsip/PRD_Portal_JLPT_atum.md` (apa yang diputuskan) dan `docs/arsip/Gambaran_Portal_JLPT_atum.md` (peta layar P1 sampai P16, isi per level, arsitektur, keputusan D1 sampai D12). Maket: https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber `docs/arsip/maket/portal-jlpt.html`). Roadmap cetak: `docs/arsip/Roadmap_Portal_JLPT_atum.pdf` (sumber `docs/arsip/maket/roadmap-jlpt.html`). Belum ada langkah kode yang dijalankan.
 
 Gerbang: J1 butuh persetujuan maket (D4) dan pengecualian aturan 3 (D1). Fase 2 (J4 dan seterusnya) baru mulai setelah target daftar tunggu (D2) tercapai, kecuali J9 (D11). Tindakan produksi (migrasi Supabase, deploy, kunci gateway) hanya dengan izin pemilik di chat.
 
 | Langkah | Model | Isi | Berkas utama | Cara memeriksa | Butuh dulu |
 | --- | --- | --- | --- | --- | --- |
-| J0 ✅ | **Opus** | Gambaran, maket, roadmap. **Selesai, menunggu persetujuan pemilik (14 November 2026)** | `docs/Gambaran_Portal_JLPT_atum.md`, `docs/maket/` | pemilik menyetujui maket dan D1 sampai D4 | |
+| J0 ✅ | **Opus** | Gambaran, maket, roadmap. **Selesai, menunggu persetujuan pemilik (14 November 2026)** | `docs/arsip/Gambaran_Portal_JLPT_atum.md`, `docs/arsip/maket/` | pemilik menyetujui maket dan D1 sampai D4 | |
 | J1 | Sonnet | Bar bawah lima tempat (Belajar, Latihan, Huruf, Profil, Lainnya), lembar Lainnya, menu desktop, pengecualian aturan 3 | `src/app/TabLayout.tsx`, `src/components/app/TabIcons.tsx`, `src/screens/review/`, `src/strings/`, `CLAUDE.md` | `tests/e2e/screens.spec.ts`, `flows.spec.ts` | J0, D1, D4, D12 |
 | J2 | Sonnet | Kartu portal, `/jlpt` segera hadir, kenal ujian N5, tabel `waitlist` dengan RLS, penghitung admin | `src/screens/jlpt/`, `supabase/migrations/`, `src/services/` | e2e baru `jlpt.spec.ts`, `cloud.spec.ts` | J1, D2 |
 | J3 | **Opus** | Mini tes N5 (20 soal orisinal, satu dialog dengar), generator `jlpt/`, mode `drill` sederhana | `tools/content-generator/jlpt/`, `content/jlpt/`, `scripts/check-content.mjs`, pemutar | `check:content`; mini tes selesai di `jlpt.spec.ts` | J2, D10, V0 |
@@ -220,12 +220,12 @@ Jalur bersamaan: jalur konten (J9, J10, J11, Opus) dan jalur mesin (J4 sampai J8
 
 ### Prompt Portal JLPT
 
-Setiap prompt dimulai dengan pembuka yang sama seperti di bagian Kobe (paragraf pertama prompt V0 di `docs/Prompt_Sonnet_atum.md`), jadi bisa ditempel apa adanya.
+Setiap prompt dimulai dengan pembuka yang sama seperti di bagian Kobe (paragraf pertama prompt V0 di `docs/arsip/Prompt_Sonnet_atum.md`), jadi bisa ditempel apa adanya.
 
 **J1 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J1 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: docs/PRD_Portal_JLPT_atum.md bagian 4, docs/Gambaran_Portal_JLPT_atum.md bagian 2 dan 3 (P1), maket https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber docs/maket/portal-jlpt.html, layar P1). Pastikan keputusan D1, D4, dan D12 di Gambaran bagian 10 sudah disetujui pemilik (tertulis di dokumen atau di chat); kalau belum, berhenti dan tanyakan.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J1 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: docs/arsip/PRD_Portal_JLPT_atum.md bagian 4, docs/arsip/Gambaran_Portal_JLPT_atum.md bagian 2 dan 3 (P1), maket https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3 (sumber docs/arsip/maket/portal-jlpt.html, layar P1). Pastikan keputusan D1, D4, dan D12 di Gambaran bagian 10 sudah disetujui pemilik (tertulis di dokumen atau di chat); kalau belum, berhenti dan tanyakan.
 1. Bar bawah jalur kota jadi lima tempat: Belajar, Latihan, Huruf, Profil, Lainnya. Latihan menggabungkan tab Ulangan dan Kata dengan segmen di atas (rute lama /ulangan dan /kata tetap bekerja dan membuka segmen yang sesuai). Ikon mengikuti gaya TabIcons.tsx (rata, satu bentuk utama); Lainnya ikon tiga titik.
 2. Lainnya membuka BottomSheet berisi kartu Portal JLPT (sementara menuju /jlpt yang belum ada: tampilkan kartu "Segera hadir" tanpa tautan aktif), Toko, Lemari, Pengaturan. Ikon Toko di bar statistik tetap.
 3. Desktop: DesktopNav ikut lima tempat; Lainnya membuka menu yang sama.
@@ -237,7 +237,7 @@ Tes: npx playwright test tests/e2e/screens.spec.ts tests/e2e/flows.spec.ts --tra
 **J2 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J2 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD Portal JLPT bagian 5.5 dan 10 (Fase 1), Gambaran bagian 3 (P1, P2, P11) dan 4 (waktu dan batas lulus), maket layar P2.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J2 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD Portal JLPT bagian 5.5 dan 10 (Fase 1), Gambaran bagian 3 (P1, P2, P11) dan 4 (waktu dan batas lulus), maket layar P2.
 1. Rute /jlpt (layar segera hadir P2) dan /jlpt/kenal (kenal ujian N5 P11). Sebelum menulis waktu, skor, dan batas lulus, cek ulang dari situs resmi JLPT (jlpt.jp) kalau jaringan sesi bisa; kalau tidak, pakai angka di Gambaran dan tulis di ringkasan bahwa belum dicek. Simpan angka di satu berkas konten (content/jlpt/exam-info.json) supaya mudah diperbarui.
 2. Daftar tunggu: migrasi supabase/migrations/<waktu>_daftar_tunggu.sql (tabel waitlist: user_id, email, created_at, source; RLS: pengguna hanya bisa menyisipkan dan membaca baris miliknya). Layanan lewat src/services (waitlistService) dengan implementasi lokal (akun simulasi) dan Supabase. Tamu diminta masuk dulu. Jangan menerapkan migrasi ke produksi tanpa izin pemilik.
 3. Kartu portal di lembar Lainnya menuju /jlpt; status "Sudah terdaftar" setelah daftar.
@@ -249,7 +249,7 @@ Tes: buat tests/e2e/jlpt.spec.ts (buka dari Lainnya, kenal ujian, daftar tunggu 
 **J3 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J3 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: Gambaran bagian 4 (bentuk soal per bagian), bagian 7 (konten), maket P6 dan P13. Kerjakan V0 dulu kalau cache suara sesi ini kosong.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J3 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: Gambaran bagian 4 (bentuk soal per bagian), bagian 7 (konten), maket P6 dan P13. Kerjakan V0 dulu kalau cache suara sesi ini kosong.
 1. Buat tools/content-generator/jlpt/ (minitest_n5.py dan pembangun) yang menulis content/jlpt/n5-minitest.json lewat build.py. Skema soal ujian: id, bagian (moji, bunpou, dokkai, choukai), bentuk, teks, bagian bergaris bawah, empat pilihan, kunci, pembahasan id dan en, audioText kana untuk dengar.
 2. Tulis 20 soal orisinal (8 文字・語彙, 7 文法, 3 読解, 2 聴解 dengan satu dialog dua pembicara). Kosakata dan pola hanya dari cakupan N5; utamakan butir yang sudah ada di items.json. Jangan menyalin soal resmi.
 3. scripts/check-content.mjs: periksa skema soal ujian, empat pilihan unik, satu kunci, pembahasan terisi.
@@ -261,7 +261,7 @@ Tes: tambah kasus mini tes selesai di tests/e2e/jlpt.spec.ts. Di ringkasan, temp
 **J4 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J4 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD bagian 4, Gambaran bagian 3 (P3, P4, desktop), maket bagian 1 dan 6. Pastikan gerbang D2 sudah dinyatakan lolos oleh pemilik; kalau belum, berhenti dan tanyakan.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J4 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD bagian 4, Gambaran bagian 3 (P3, P4, desktop), maket bagian 1 dan 6. Pastikan gerbang D2 sudah dinyatakan lolos oleh pemilik; kalau belum, berhenti dan tanyakan.
 1. Rute /jlpt/mulai (P3, pilih level dengan saran dari kota terakhir) dan /jlpt/:level dengan sub-rute belajar, ulangan, huruf, kata, ujian (isi sementara: keadaan kosong yang dirancang). /jlpt menuju level aktif atau /jlpt/mulai.
 2. Header portal "Portal JLPT · N5" dengan pemilih level dan tombol "Kembali ke kota"; bar bawah portal lima tempat; tombol kembali sistem dari akar portal ke kota.
 3. Token --portal-* di tokens.css (terang dan gelap, kontras teks putih memenuhi AA), dipakai lewat atribut data-portal di cangkang.
@@ -273,7 +273,7 @@ Tes: perluas tests/e2e/jlpt.spec.ts (masuk, ganti level, kembali ke kota) dan ta
 **J5 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J5 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD bagian 8, Gambaran bagian 7.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J5 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD bagian 8, Gambaran bagian 7.
 1. Tambah bagian jlpt di dokumen progres (src/domain/progressModel.ts dan src/services/types.ts): level, units, attempts (paling banyak 50 terakhir), grammar (SRS kalimat rumpang, rumus srs.ts), starred. Bentuk mengikuti gaya dokumen Firestore di Catatan Fase 2 bagian 5. CURRICULUM_VERSION tidak naik (hanya menambah); migrasi di store.ts mengisi bawaan kosong.
 2. Supabase: migrasi kolom jlpt jsonb di profiles dan sinkron di src/services/supabase/. Tambah ke fakeSupabase.ts. Jangan menerapkan ke produksi tanpa izin pemilik.
 3. content/jlpt/levels.json (id butir ke level, sementara dari mini tes) dan fungsi murni di src/domain/jlpt.ts: butir per level, butir dikuasai per level (memakai srs.items, srs.words, kanji yang ada), saringan antrean ulangan per level.
@@ -284,7 +284,7 @@ Tes: npx playwright test tests/e2e/cloud.spec.ts tests/e2e/jlpt.spec.ts --trace 
 **J6 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J6 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.3 dan 5.4, Gambaran P8 dan P9, maket bagian 2.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J6 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.3 dan 5.4, Gambaran P8 dan P9, maket bagian 2.
 1. /jlpt/:level/huruf: kisi kanji level dengan tanda dikuasai (pakai komponen KanjiBoard yang ada bila bisa), kartu kanji dengan goresan, tombol Latih memakai sesi kanji yang ada.
 2. /jlpt/:level/kata: segmen per topik, baris kata dengan suara (audioService) dan bintang (jlpt.starred), saringan belum dikuasai, Latih 10 kata.
 3. Gerbang gratis sementara lewat fungsi isFree(rute) di src/domain/jlpt.ts (selalu true sampai J13b) supaya J13b cukup mengganti satu tempat.
@@ -294,7 +294,7 @@ Tes: perluas tests/e2e/jlpt.spec.ts.
 **J7 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J7 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.2, Gambaran P7.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J7 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.2, Gambaran P7.
 1. /jlpt/:level/ulangan: antrean SRS yang sama dengan Ulangan kota, disaring ke level aktif dan di bawahnya, batas harian (bawaan 30, diatur di Pengaturan) dengan butir terlemah dulu; kata berbintang lebih sering.
 2. Tata bahasa harian: satu kalimat rumpang per kartu, jawaban diketik, bentuk lain yang benar diterima (pakai normalisasi di src/domain), SRS di jlpt.grammar. Sumber kalimat sementara dari contoh pola yang ada di items.json.
 3. Logika antrean di src/domain (murni, dengan tes unit kalau sudah ada pola tesnya).
@@ -304,7 +304,7 @@ Tes: perluas tests/e2e/jlpt.spec.ts.
 **J8a (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J8a di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.5 dan 8, Gambaran P10 dan P12, maket bagian 3.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J8a di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.5 dan 8, Gambaran P10 dan P12, maket bagian 3.
 1. Pemutar mode exam: timer per bagian (bagian ditutup otomatis saat habis), kisi nomor (terjawab, ditandai, kosong), lompat dan tandai soal, tanpa umpan balik, tanpa kucing, tanpa bunyi benar atau salah. Konfirmasi selesai bagian di dalam halaman.
 2. Jenis soal baru: susun kalimat dengan posisi ★ (pilih nomor yang masuk ★) dan cari informasi (gambar atau tabel sederhana dari data konten, bukan gambar raster).
 3. Halaman /jlpt/:level/ujian (P10) dengan simulasi contoh dari mini tes. Gerak timer mengikuti aturan 7 dan prefers-reduced-motion.
@@ -315,7 +315,7 @@ Tes: buat tests/e2e/jlpt-exam.spec.ts (selesaikan simulasi contoh, tandai dan lo
 **J8b (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J8b di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.5 (rapor, kesiapan), Gambaran bagian 7 (kesiapan, skor), maket P4 dan P13.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J8b di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 5.5 (rapor, kesiapan), Gambaran bagian 7 (kesiapan, skor), maket P4 dan P13.
 1. src/domain/jlptReadiness.ts (murni): kesiapan per bagian dan total sesuai Gambaran bagian 7; skor perkiraan dari persen benar ke skala level (dari content/jlpt/exam-info.json).
 2. Rapor /jlpt/:level/ujian/rapor/:id: skor per bagian dengan garis batas, lewat atau belum dengan teks dan ikon, soal salah dengan pembahasan, butir salah masuk Ulangan. Label "skor perkiraan" wajib.
 3. Kartu kesiapan di beranda portal, DesktopRail, dan kartu portal di Lainnya.
@@ -325,7 +325,7 @@ Tes: perluas tests/e2e/jlpt-exam.spec.ts.
 **J9 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J9 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 8 dan 9, Gambaran bagian 4 dan keputusan D8.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J9 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 8 dan 9, Gambaran bagian 4 dan keputusan D8.
 1. Pastikan lisensi sumber daftar level (usulan D8: daftar JLPT Jonathan Waller, JMdict dan KANJIDIC). Kalau lisensi tidak jelas atau unduhan tidak bisa dari jaringan sesi, berhenti dan laporkan. Catat sumber dan lisensi di tools/content-generator/jlpt/SUMBER.md dan siapkan teks untuk halaman Sumber.
 2. Susun daftar N5 (kata, kanji, pola) di tools/content-generator/jlpt/n5_list.py dengan arti Indonesia dan Inggris yang ditulis sendiri.
 3. Petakan ke butir kota: id yang sudah ada dipakai ulang; butir baru diberi id biasa di items.json. Tulis content/jlpt/levels.json lewat build.py.
@@ -337,7 +337,7 @@ Tes: check:content; tidak perlu e2e.
 **J10 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J10 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: Gambaran bagian 4 (bentuk soal), skema soal dari J3, daftar dan unit dari J9.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J10 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: Gambaran bagian 4 (bentuk soal), skema soal dari J3, daftar dan unit dari J9.
 1. Tulis bank soal N5 文字・語彙 (sekitar 140) dan 文法 (sekitar 120) di tools/content-generator/jlpt/n5_moji.py dan n5_bunpou.py, dengan pembahasan id dan en. Semua orisinal, satu jawaban benar, pengecoh masuk akal tapi jelas salah.
 2. Tiap soal ditandai unit topik dan butir yang diuji, supaya jawaban salah masuk Ulangan.
 3. Perluas check:content: cakupan (setiap butir N5 diuji minimal sekali), pengecoh tidak sama dengan kunci dalam bentuk lain.
@@ -348,7 +348,7 @@ Tes: check:content. Kalau satu sesi tidak cukup, selesaikan 文字・語彙 dulu
 **J11 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J11 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Kerjakan V0 dulu kalau cache suara sesi ini kosong.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J11 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Kerjakan V0 dulu kalau cache suara sesi ini kosong.
 1. Tulis bacaan N5 (sekitar 60 soal: teks pendek, sedang, cari informasi) dan naskah dengar (sekitar 80 soal: memahami tugas, poin, ungkapan, tanggapan cepat) di tools/content-generator/jlpt/n5_dokkai.py dan n5_choukai.py.
 2. Dengar memakai beberapa suara Azure dan jeda gaya ujian; perluas scripts/voice agar mendukung pembicara per baris kalau belum.
 3. VOICE_ALLOW_MANY=1 npm run voice; laporkan jumlah klip dan karakter.
@@ -359,7 +359,7 @@ Tes: check:content.
 **J12 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J12 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J12 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT).
 1. Rakit tiga simulasi N5 dari bank soal (tanpa soal yang sama antar simulasi, komposisi per bagian mengikuti ujian) di generator jlpt.
 2. Jalur Belajar N5 (P4, P5): 12 unit, 4 sesi per unit (kenal, latih, gaya ujian, baca atau dengar), tanda dikuasai dari kota, tes lewati unit.
 3. Ganti mini tes dengan versi final dari bank soal (id lama dipertahankan kalau soalnya sama).
@@ -369,7 +369,7 @@ Tes: npx playwright test tests/e2e/jlpt.spec.ts tests/e2e/jlpt-exam.spec.ts --tr
 **J13a (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J13a di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 7, Gambaran 6, keputusan D5 dan D6. Pastikan pemilik sudah memilih gateway; kalau belum, berhenti dan tanyakan. Hanya mode sandbox; kunci gateway disimpan sebagai rahasia Supabase oleh pemilik, tidak pernah di repo atau klien.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J13a di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 7, Gambaran 6, keputusan D5 dan D6. Pastikan pemilik sudah memilih gateway; kalau belum, berhenti dan tanyakan. Hanya mode sandbox; kunci gateway disimpan sebagai rahasia Supabase oleh pemilik, tidak pernah di repo atau klien.
 1. Migrasi tabel entitlements (user_id, product, valid_until, source, transaction_id unik, created_at; RLS baca milik sendiri, tulis hanya service role).
 2. Edge Function create-checkout (membuat tagihan gateway untuk pengguna masuk) dan payment-webhook (verifikasi tanda tangan, idempoten per transaction_id, menulis atau memperpanjang entitlements).
 3. entitlementService di src/services dengan implementasi lokal (hak akses simulasi, tombol di halaman pengembangan) dan Supabase; hook useEntitlement.
@@ -380,7 +380,7 @@ Tes: tes webhook dengan muatan contoh bertanda tangan sandbox; tests/e2e/cloud.s
 **J13b (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J13b di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 6 dan 7, Gambaran P14, P15, P16, keputusan D3 dan D7, maket bagian 4.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J13b di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT). Acuan: PRD 6 dan 7, Gambaran P14, P15, P16, keputusan D3 dan D7, maket bagian 4.
 1. /jlpt/paket (P14), lembar kunci (P15), /jlpt/paket/selesai (P16, termasuk "Menunggu pembayaran" dengan cek ulang). Tamu diminta masuk dulu.
 2. Gerbang gratis dan berbayar: ganti isFree di src/domain/jlpt.ts sesuai tabel PRD 6, memakai useEntitlement.
 3. Ganti teks "Gratis sepenuhnya, tanpa langganan" di Sambutan dan "Semua materi gratis" di Tentang sesuai D3; perbarui Privasi (data pembayaran) dan tambah halaman Syarat (pengembalian dana sesuai gateway, penafian tidak resmi dan tidak menjamin lulus).
@@ -391,7 +391,7 @@ Tes: buat tests/e2e/jlpt-paywall.spec.ts (gratis terkunci, hak akses simulasi me
 **J14 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J14 di docs/Rencana_Eksekusi_atum.md (bagian Portal JLPT).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah J14 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Portal JLPT).
 1. Jalankan npm run test:e2e penuh dan perbaiki kegagalan yang disebabkan portal.
 2. Uji pembayaran sandbox ujung ke ujung bersama pemilik (pemilik membayar di sandbox, kamu memeriksa entitlements).
 3. Perbarui docs/Keputusan_atum.md (bagian baru Portal JLPT), CLAUDE.md (struktur folder dan perintah), halaman Tentang (isi versi), dan catatan rilis.
@@ -427,7 +427,7 @@ Urutan: R1, R2, lalu R3 dan R5 bersamaan, R4, R6, R9, R10. R7 dan R8 boleh jalan
 **R1 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R1 di docs/Rencana_Eksekusi_atum.md (bagian Restrukturisasi kurikulum). Acuannya docs/Pedoman_Kurikulum_atum.md (G4, G16, G19, G20, G21; kalau berbeda dari dokumen lain, Pedoman yang berlaku), rancangannya docs/Restrukturisasi_Kurikulum_atum.md bagian 2.0, 2.3, dan 2.4.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R1 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Restrukturisasi kurikulum). Acuannya docs/Pedoman_Kurikulum_atum.md (G4, G16, G19, G20, G21; kalau berbeda dari dokumen lain, Pedoman yang berlaku), rancangannya docs/Restrukturisasi_Kurikulum_atum.md bagian 2.0, 2.3, dan 2.4.
 1. Di tools/content-generator/core.py tambahkan pemeriksaan G20 (kata tunjuk setia, tingkat sopan setia untuk ありがとう/ありがとうございます dan sejenisnya, prompt satu frasa benda untuk 〜です, pengecoh yang hanya beda です/はい、/tanda baca/urutan, satu teks Indonesia satu kalimat Jepang per kota, pengecoh arti yang juga benar, pengecoh yang belum dikenal pengguna) dan G16 (paling banyak 4 soal per kata dan pola lama per sesi; pola baru di sesi perkenalannya paling banyak 6 dengan minimal 4 kalimat berbeda; kalimat sama paling banyak 2 kali per sesi, minimal 3 soal di antaranya, dan 4 kali per unit; soal huruf paling banyak 3 per sesi; sesi kedua paw minimal 50% kalimat baru; tidak ada sesi tanpa butir baru di paw 1 sampai 3). Tambahkan juga G19 (proporsi pengenalan, pemahaman, produksi, dan tugas per sesi sesuai tabel Pedoman; L06 paling banyak 3 per sesi dan bukan soal pertama pola baru; L05 paling banyak 1), G4 (minimal 2 soal situasi atau balasan di sesi terakhir tiap paw), dan G21 (soal partikel, ubah bentuk, sopan/santai, dan kata tunjuk wajib punya explanation). Golongan tiap jenis soal ada di tabel G18. Pemeriksaan menolak build hanya untuk kota yang dipanggil dengan city(..., strict=True); kota lain mendapat peringatan yang dikumpulkan dan dicetak ringkas di akhir build.
 2. Tambahkan parameter S(..., alt_jp=[...], context=('id','en')) dan topic_itu=True (untuk "itu" penanda topik). Belum dipakai spesifikasi mana pun; keluaran JSON-nya alternatives_jp dan context hanya ditulis kalau diisi.
 3. scripts/check-content.mjs: peringatan (bukan galat) untuk aturan kata tunjuk, prompt satu frasa, dan satu teks satu kalimat.
@@ -439,7 +439,7 @@ Tes: tidak perlu e2e. Di ringkasan, tempel keluaran audit.py bagian baru.
 **R2 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R2 di docs/Rencana_Eksekusi_atum.md. Acuan: docs/Pedoman_Kurikulum_atum.md (seluruhnya; setiap unit harus lolos daftar periksa bagian 11). Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2 (terutama 2.0, 2.5, dan 2.6) dan keputusan pemilik di bagian 4. Sesi lain mungkin sedang mengubah src/; jangan sentuh src/ di langkah ini.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R2 di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: docs/Pedoman_Kurikulum_atum.md (seluruhnya; setiap unit harus lolos daftar periksa bagian 11). Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2 (terutama 2.0, 2.5, dan 2.6) dan keputusan pemilik di bagian 4. Sesi lain mungkin sedang mengubah src/; jangan sentuh src/ di langkah ini.
 1. Tulis spesifikasi Fukuoka baru di tools/content-generator/kota1/g1.py sampai g8.py (satu berkas per tahap, 2 unit per tahap), id unit f-u1 sampai f-u16, pelajaran 4 paw per unit, paw Fukuoka 2 sesi (kecuali keputusan pemilik no. 3 berkata lain), city('fukuoka', ..., strict=True). Judul paw adalah can-do berbentuk kata kerja dari tabel 2.5 (Unit 11 sampai 14 versi baru: Tempat di kota, Di mana?, Di konbini, Di toko; tidak ada unit katakana). Tulis ulang canDo kota Fukuoka sesuai tabel Pedoman G1. Tahap memakai id 1, 18, 17, 19 untuk Hari Pertama, Kenalan, Angka dan Belanja, Di Kota, dan 30 sampai 33 untuk tahap baru, dengan ujian dan lencana (nama lencana baru ditulis sendiri, Indonesia dan Inggris).
 2. Pakai ulang semua id butir Fukuoka lama (vocab:*, pattern:*). Pindahkan vocab:mouichido, vocab:yukkuri, vocab:chigaimasu, vocab:sukoshi, vocab:densha, vocab:raamen ke Fukuoka dengan id yang sama dan cabut intro-nya di kota asal (mnn1/, kota2/, kota4/), diganti word() seperti kata lama lain. Butir baru (kaishain, wakarimasen sebagai ungkapan, ane/ani bila dipakai, dll.) mendapat id baru yang belum pernah ada di content/items.json.
 3. Lepaskan huruf dari pemilihan kata: di core.py, kota beginner boleh menampilkan ungkapan yang hurufnya belum dikenalkan (romaji dan suara tetap), teach_letters tetap paling banyak 4 huruf baru per sesi dari kata paw itu dan paling banyak 3 soal huruf, check_letters hanya memeriksa soal baca huruf. Pastikan semua kana tetap tamat di Fukuoka (LETTER_UNITS dan LETTER_QUEUE disesuaikan).
@@ -454,7 +454,7 @@ Jangan merekam suara di langkah ini (R9). Jalankan npm run typecheck dan npm run
 **R3 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R3 di docs/Rencana_Eksekusi_atum.md. Fukuoka sekarang 16 unit dalam 8 tahap (docs/Restrukturisasi_Kurikulum_atum.md 2.5, spesifikasi kota1/g1.py sampai g8.py). Acuan isi: docs/Pedoman_Kurikulum_atum.md G5 (obrolan sebagai versi terbuka tugas paw 4) dan G8 (setiap tahap punya teks utuh yang dipahami, hanya butir yang sudah diajarkan).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R3 di docs/arsip/Rencana_Eksekusi_atum.md. Fukuoka sekarang 16 unit dalam 8 tahap (docs/Restrukturisasi_Kurikulum_atum.md 2.5, spesifikasi kota1/g1.py sampai g8.py). Acuan isi: docs/Pedoman_Kurikulum_atum.md G5 (obrolan sebagai versi terbuka tugas paw 4) dan G8 (setiap tahap punya teks utuh yang dipahami, hanya butir yang sudah diajarkan).
 1. Tulis ulang obrolan kucing Fukuoka (kota1/chats1.py) jadi satu obrolan per tahap (8), mengikuti ritme di docs/Keputusan_atum.md bagian 4, hanya memakai butir yang sudah diajarkan sampai unit pemicunya.
 2. Tulis ulang cerita bergambar Fukuoka (kota1/stories1.py) jadi 8 cerita, satu situasi per tahap (salam di penginapan, kenalan, kafe, pasar, barang ketinggalan, menu, tersesat, naik taksi).
 3. Papan kota Fukuoka (mnn1/signs.py) dan surat Tegami yang terikat ke tahap Fukuoka (tegami/naskah.py): pindahkan pemicunya ke unit atau tahap baru yang isinya cocok; ubah kalimat hanya kalau memakai butir yang belum diajarkan di pemicu barunya.
@@ -466,7 +466,7 @@ Tidak perlu e2e.
 **R4 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R4 di docs/Rencana_Eksekusi_atum.md. Rancangan migrasi: docs/Restrukturisasi_Kurikulum_atum.md bagian 3.1.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R4 di docs/arsip/Rencana_Eksekusi_atum.md. Rancangan migrasi: docs/Restrukturisasi_Kurikulum_atum.md bagian 3.1.
 1. CURRICULUM_VERSION 10 di src/domain/progressModel.ts (sama dengan contentVersion). Tambahkan remapFukuoka di src/services/local/store.ts sesudah splitUnits: (a) pengguna dengan progres di kota sesudah Fukuoka atau lulus tes tiket Fukuoka: semua unit, pelajaran, dan ujian tahap f-u* ditandai selesai; (b) pengguna di tengah Fukuoka: unit f-u* selesai kalau semua butirnya (content/migrations/fukuoka-v10.json) sudah diajarkan di pelajaran k1-u* yang ia selesaikan; (c) SRS, XP, streak, koban, kostum, lencana, surat, riwayat tidak disentuh; (d) kunci k1-u* dibuang setelah dipetakan. Unit hasil pemetaan diberi penanda fromLegacy (kalau keputusan pemilik no. 6 setuju).
 2. sync.ts: akun Supabase versi lama dimigrasi saat ditarik lalu dikirim lagi, seperti versi 9. Jangan mengubah skema atau database.
 3. FIRST_UNIT di src/domain/city.ts jadi f-u1; perbarui src/demo/presets.ts, tes penempatan (pos per tahap Fukuoka baru, 8 pos), dan teks tahap baru di id.ts dan en.ts bila ada.
@@ -478,7 +478,7 @@ Tes: npx playwright test tests/e2e/flows.spec.ts tests/e2e/cloud.spec.ts --trace
 **R5 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R5 di docs/Rencana_Eksekusi_atum.md. Pastikan dulu sesi tampilan bacaan dan komponen soal sudah digabung ke branch default; kalau belum, berhenti dan laporkan. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2.7 dan 3.4, contoh layar di artifact Kurikulum baru atum.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R5 di docs/arsip/Rencana_Eksekusi_atum.md. Pastikan dulu sesi tampilan bacaan dan komponen soal sudah digabung ke branch default; kalau belum, berhenti dan laporkan. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2.7 dan 3.4, contoh layar di artifact Kurikulum baru atum.
 1. Peta (src/screens/home/PawMap.tsx): label topik di samping paw yang sedang aktif ("Paw 2 · Bilang tidak paham"), muat di 360 px tanpa gulir ke samping, token warna dan tipografi saja.
 2. Header unit dan UnitSheet: can-do unit, lalu empat judul paw sebagai daftar can-do dengan centang untuk yang selesai. LessonPopover: judul paw sebagai judul, satu baris contoh dari meta pelajaran (generator menulis examples di stages.json; tambahkan di core.py kalau belum ada).
 3. Pemutar soal: baris context kecil di atas prompt bila soal punya context; L06 menerima alternatives_jp.
@@ -489,7 +489,7 @@ Tes: npx playwright test tests/e2e/screens.spec.ts --trace off, plus tangkapan l
 **R6 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R6 di docs/Rencana_Eksekusi_atum.md. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2.3 (baris sisipan dan batas per butir).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R6 di docs/arsip/Rencana_Eksekusi_atum.md. Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 2.3 (baris sisipan dan batas per butir).
 1. src/domain/sessionMix.ts: sisipan kata lama paling banyak 3 dan hanya butir yang jatuh tempo; kalau akurasi sesi terakhir di bawah 70%, jangan menambah soal, tapi ringkasan sesi menyarankan tab Ulangan (teks baru di id.ts dan en.ts).
 2. src/domain/sessionVariety.ts dan diversifyLesson: setelah penggantian bentuk dan sisipan, satu kata atau pola lama paling banyak 4 soal per sesi (pola baru 6), satu kalimat paling banyak 2 kali dengan minimal 3 soal di antaranya, dan kata yang sudah level 4 ke atas tidak disisipkan (docs/Pedoman_Kurikulum_atum.md G16, G17); buang sisipan yang melanggar. Penggantian bentuk tidak boleh menggeser proporsi G19 lebih dari satu soal.
 3. Perbarui docs/Keputusan_atum.md bagian 1 (Penyusun sesi, Variasi sesi).
@@ -499,7 +499,7 @@ Tes: tes unit domain yang ada, lalu npx playwright test tests/e2e/flows.spec.ts 
 **R7 dan R8 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R7 (Hiroshima, mnn1/t*.py) atau R8 (Okayama kota2/k*.py lalu Kobe kota4/b*.py) di docs/Rencana_Eksekusi_atum.md. Acuan: docs/Pedoman_Kurikulum_atum.md (daftar periksa bagian 11, can-do kota G1). Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 1.6 dan 2.0 sampai 2.4.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R7 (Hiroshima, mnn1/t*.py) atau R8 (Okayama kota2/k*.py lalu Kobe kota4/b*.py) di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: docs/Pedoman_Kurikulum_atum.md (daftar periksa bagian 11, can-do kota G1). Rancangan: docs/Restrukturisasi_Kurikulum_atum.md bagian 1.6 dan 2.0 sampai 2.4.
 1. Tulis ulang judul paw jadi can-do berbentuk kata kerja yang menyebut situasinya, bukan polanya (Indonesia dan Inggris). Id pelajaran tidak berubah.
 2. Paw yang hanya latihan ulang (jenis campur tanpa butir baru): beri situasi baru dengan kalimat baru dari butir yang sudah dikenal, atau kurangi sesinya kalau keputusan pemilik no. 3 juga berlaku untuk kota ini. Jangan memindahkan butir antarunit.
 3. Nyalakan strict=True untuk kota ini dan bereskan semua pelanggaran G16, G19, G20, G4, dan G21 (terjemahan kata tunjuk dan sopan, prompt satu frasa, kalimat yang terlalu sering, proporsi soal, soal bukti per paw, explanation). Tulis ulang canDo kota sesuai tabel Pedoman G1 dan jadikan ulangan unit kumulatif (G22).
@@ -511,7 +511,7 @@ Tes: npx playwright test tests/e2e/flows.spec.ts --trace off.
 **R9 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R9 di docs/Rencana_Eksekusi_atum.md.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R9 di docs/arsip/Rencana_Eksekusi_atum.md.
 1. V0 kalau cache suara kosong, lalu VOICE_ALLOW_MANY=1 npm run voice untuk Fukuoka baru; laporkan jumlah klip dan karakter.
 2. npm run test:e2e penuh; perbaiki kegagalan yang disebabkan kurikulum baru (id unit, jumlah sesi, teks).
 3. Dokumen: docs/Pedoman_Kurikulum_atum.md dari usulan jadi berlaku, docs/Landasan_Kurikulum_atum.md bagian 11 dari usulan jadi berlaku (sesuaikan bagian 6, 7, 9 no. 2 dengan Pedoman), docs/Keputusan_atum.md bagian 1 dan 2, CLAUDE.md (struktur folder kota1/g*.py dan Pedoman di daftar dokumen acuan), docs/Restrukturisasi_Kurikulum_atum.md status selesai.
@@ -521,7 +521,7 @@ Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md da
 **R10 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R10 di docs/Rencana_Eksekusi_atum.md. Acuan: docs/Pedoman_Kurikulum_atum.md G22. Jalankan hanya kalau keputusan pemilik no. 10 di docs/Restrukturisasi_Kurikulum_atum.md bagian 4 disetujui dan R5 sudah digabung.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah R10 di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: docs/Pedoman_Kurikulum_atum.md G22. Jalankan hanya kalau keputusan pemilik no. 10 di docs/Restrukturisasi_Kurikulum_atum.md bagian 4 disetujui dan R5 sudah digabung.
 1. src/domain/: fungsi murni rememberedCount(srs) = butir kata dan pola yang level 4 ke atas (sudah diingat setelah jeda 7 hari), dan canDoReached(course, progress) = daftar judul paw dan goal unit yang sudah selesai. Tes unit untuk keduanya.
 2. Profil: kartu "Kata yang kamu ingat setelah seminggu" (angka besar, bukan XP) dan "Sekarang kamu bisa" (3 can-do terakhir). Lembar unit: centang per can-do paw (sudah dari R5) ditambah cek diri opsional "Aku bisa ini" atau "Belum yakin", disimpan di progress.units[id].selfCheck (jsonb, tanpa migrasi skema; tamu lokal saja).
 3. Teks di src/strings/id.ts dan en.ts sesuai CLAUDE.md aturan 3. Token desain saja.
@@ -548,7 +548,7 @@ Urutan: H1 sebelum R2, lalu H4, H3; H2 kapan saja setelah sesi romaji per huruf;
 **H1 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H1 di docs/Rencana_Eksekusi_atum.md (bagian Huruf, kanji, dan Kata). Acuan: docs/Pedoman_Kurikulum_atum.md G24, G27, G33, G34, G39.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H1 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Huruf, kanji, dan Kata). Acuan: docs/Pedoman_Kurikulum_atum.md G24, G27, G33, G34, G39.
 1. core.py: collect('kana', emoji, arti_id, arti_en) mendaftarkan kata koleksi untuk unit yang sedang ditulis: butir vocab biasa (id tetap aturan lama), ikut words unit itu di stages.json lewat unit_meta, tetapi tidak dipakai soal pelajaran dan tidak dihitung "kenalkan dulu". Paling banyak 4 per unit (galat kalau lebih).
 2. Tulis content/migrations/words-baseline.json: semua id di words semua unit saat ini. check:content gagal kalau ada id baseline yang tidak ada lagi di words mana pun.
 3. Pemeriksa huruf: galat kalau dua huruf dari kelompok yang sama di src/domain/confusable.ts dikenalkan di satu sesi (teach_letters); daftar kelompoknya dibaca dari satu sumber (ekspor ke JSON atau salin dengan tes kesamaan).
@@ -560,7 +560,7 @@ Tes: tidak perlu e2e.
 **H2 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H2 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G29 dan G30. Mulai hanya kalau tampilan romaji per huruf (Nyala/Mati) sudah tergabung ke branch default; baca dulu kodenya dan Keputusan bagian 1 (Bantuan romaji).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H2 di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: Pedoman G29 dan G30. Mulai hanya kalau tampilan romaji per huruf (Nyala/Mati) sudah tergabung ke branch default; baca dulu kodenya dan Keputusan bagian 1 (Bantuan romaji).
 1. Jangan mengubah tampilan romaji: keputusan pemilik, saat Nyala setiap huruf selalu punya romaji, tanpa penyusutan menurut level hafalan. Pastikan saja soal huruf dan tes penempatan tetap tanpa romaji.
 2. kanaFluency(srs, stats) di src/domain: lancar = level 4 ke atas dan rata-rata waktu jawab soal baca huruf (L01) di Latihan terakhir di bawah 3 detik. Simpan waktu yang dibutuhkan lewat progressService tanpa mengubah bentuk data kalau bisa; kalau harus berubah, ikuti aturan CURRICULUM_VERSION dan migrasi di CLAUDE.md.
 3. Kartu saran sekali per aksara saat semua huruf aksara itu lancar atau ujian gerbang kana lulus: "Kamu sudah lancar baca hiragana. Coba matikan romaji?" dengan tombol Matikan dan Nanti saja; pengguna sendiri yang mematikan; penanda di settings tanpa migrasi. Teks di id.ts dan en.ts (CLAUDE.md aturan 3).
@@ -571,7 +571,7 @@ Tes: tes domain di tests/e2e/domain.spec.ts; npx playwright test tests/e2e/domai
 **H3 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H3 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G26, G27, G31 sampai G38. Butuh H4 (hint kana dan kanji di content/).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H3 di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: Pedoman G26, G27, G31 sampai G38. Butuh H4 (hint kana dan kanji di content/).
 1. Kana: sesi sesudah anggota kedua pasangan mirip dikenalkan memuat satu kartu kontras dan dua soal pembeda (pengecoh pasangannya); petunjuk bentuk tampil sebagai baris yang bisa diketuk di kartu huruf baru, tidak dibacakan dan tidak diuji. Yang melewati menulis mendapat satu soal susun huruf atau pembeda.
 2. Kanji (src/domain/kanjiSession.ts dan kartu kenalan): kartu dimulai dari kata yang sudah dikenal (bacaan kana lalu bentuk kanjinya), lalu kanji dengan arti, bacaan yang dipakai kata itu, dan hint komponen; bacaan lain kecil. Di Pelajari dan Latihan kanji, kanji tampil tanpa furigana dan bacaan muncul di lembar umpan balik. kanjiOrder memakai frekuensi sebagai pemecah seri (tabel frekuensi di content, dibuat generator; kalau belum ada sumber yang bisa diunduh, pakai urutan sekarang dan catat).
 3. Menggores kanji opsional: satu soal L08 dipandu di Pelajari kanji untuk kanji paling banyak 8 goresan, hanya kalau pengaturan "Latihan menulis kanji" Nyala (bawaan Mati), bisa dilewati, tidak dihitung kemajuan.
@@ -583,7 +583,7 @@ Tes: tes unit domain; npx playwright test tests/e2e/domain.spec.ts tests/e2e/flo
 **H4 (Opus)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H4 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G25, G34, G39. Butuh H1.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H4 di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: Pedoman G25, G34, G39. Butuh H1.
 1. Petunjuk bentuk (Indonesia dan Inggris, paling banyak 8 kata) untuk tiap huruf di kelompok src/domain/confusable.ts, menekankan beda dengan pasangannya ("ツ: dua titik di atas, goresan turun dari atas"). Simpan di tools/content-generator/kana_hints.py, ditulis generator ke content/kana.json.
 2. Pengait komponen untuk 253 kanji lewat kanji(..., hint=): satu komponen yang muncul di minimal 3 kanji atum (hitung dengan audit.py), satu kalimat pengait yang jujur tentang bentuknya; kanji tanpa komponen yang berguna cukup gambaran bentuk atau dikosongkan. Jangan mengarang asal-usul huruf.
 3. Opsional: kata koleksi Hiroshima, Okayama, dan Kobe (paling banyak 4 per unit, kata benda bergambar sesuai topik unit, frekuensi tinggi).
@@ -594,7 +594,7 @@ Jangan merekam suara (petunjuk tidak dibacakan).
 **H5 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H5 di docs/Rencana_Eksekusi_atum.md. Acuan: Pedoman G40 sampai G43. Butuh R4.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah H5 di docs/arsip/Rencana_Eksekusi_atum.md. Acuan: Pedoman G40 sampai G43. Butuh R4.
 1. Papan tab Kata: judul topik unit (title unit dari stages.json) di atas tiap kelompok; kepala papan "N kata kamu ingat" (level 4 ke atas di srs.words atau srs.items, sekali per id; pakai rememberedCount yang sama dengan R10, buat kalau R10 belum jalan).
 2. wordSession.ts: Pelajari kata tidak memilih tiga kata dengan kategori sempit yang sama kalau ada pilihan lain (pakai kategori emoji atau kolom kategori dari generator); tambah soal dengar lalu pilih (tanpa gambar) dan, untuk kata level 2 ke atas di Latihan, soal susun huruf; proporsi mengikuti tabel G41.
 3. Satu jadwal (G42): jawaban benar atas kata di pelajaran, Ulangan, atau tab Kata juga dicatat ke jadwal lain kalau jatuh tempo di sana; kata yang sudah benar hari ini tidak diambil jalur lain hari itu (sessionMix, practice, wordSession). Tanpa migrasi skema.
@@ -618,7 +618,7 @@ Rancangan: **`docs/Ekonomi_Koban_atum.md`** (sumber dan jumlah koban, batas hari
 **K1 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K1 di docs/Rencana_Eksekusi_atum.md (bagian Ekonomi koban). Rancangan: docs/Ekonomi_Koban_atum.md bagian 3 dan 5, dengan keputusan pemilik di bagian 6. Jangan mengubah skema Supabase atau database; kolom closet sudah jsonb.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K1 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Ekonomi koban). Rancangan: docs/Ekonomi_Koban_atum.md bagian 3 dan 5, dengan keputusan pemilik di bagian 6. Jangan mengubah skema Supabase atau database; kolom closet sudah jsonb.
 1. src/domain/closet.ts: tambahkan legacy, earned, today ({ d, n }), dan claims (Record<string, 1>) ke Closet dan normalizeCloset (nilai rusak jadi 0 atau {}). Ganti balance jadi legacy + earned + bonus - spent (tidak pernah negatif); canBuy dan buy memakai balance baru dan tidak lagi butuh stats.xpTotal (sesuaikan pemanggilnya, misalnya useCloset). Hapus kobanFromXp (pemakainya diperbaiki di K2; untuk sementara Summary dan LessonRoute boleh menampilkan 0).
 2. Tabel KOBAN (jumlah per sumber persis bagian 3.1 dan 3.2) dan DAILY_CAP = 15. Fungsi murni awardKoban(closet, awards, today) dengan awards berupa { key?: string; amount: number; daily: boolean }[]: lewati award yang key-nya sudah di claims, potong yang daily supaya today.n tidak melewati DAILY_CAP (today dengan tanggal lain dianggap 0), catat key yang diberikan (termasuk yang terpotong jadi 0 karena batas, supaya tidak bisa diklaim lagi besoknya), kembalikan { closet, gained, capped }.
 3. CLOSET_VERSION 4. Migrasi di src/services/local/store.ts sesudah migrasi lemari yang ada: legacy = stats.xpTotal, earned = 0, claims berisi kunci untuk semua yang sudah selesai (pelajaran dan sesi selesai, unit lulus, ujian lulus, surat, cerita, obrolan, kana, kota) sesuai bagian 5.2, seen dihapus supaya kartu pemberitahuan tampil sekali. Saldo yang terlihat harus sama persis sebelum dan sesudah migrasi.
@@ -630,7 +630,7 @@ Tes: tes unit domain yang ada, lalu npx playwright test tests/e2e/cloud.spec.ts 
 **K2 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K2 di docs/Rencana_Eksekusi_atum.md (bagian Ekonomi koban). Rancangan: docs/Ekonomi_Koban_atum.md bagian 3 dan 5.3. K1 harus sudah digabung.
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K2 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Ekonomi koban). Rancangan: docs/Ekonomi_Koban_atum.md bagian 3 dan 5.3. K1 harus sudah digabung.
 1. src/services/local/progressService.ts: setiap complete* (pelajaran, ulangan unit, lompat unit, ujian tahap, lompat tahap, latihan Ulangan, sesi huruf dan kanji, sesi kata, obrolan, cerita, surat, tes tiket) memanggil awardKoban dengan sumber yang cocok dan kunci klaim sesuai bagian 5.1 (sesi:<lessonId>:<n>, paw:<lessonId>, unit:<id>, tahap:<id>, surat:<id>, cerita:<id>, obrolan:<id>, kana:hira, kana:kata, tiket:<kota>, minggu:<tahun-Wminggu>, ulangan:<tanggal>, target:<tanggal>). Mengulang yang sudah selesai, sesi kata, bonus sempurna, dan kombo memberi 0 koban; XP tidak berubah. Unit dan tahap yang ditandai selesai lewat tes penempatan atau Lompat tahap tidak memberi koban per unit. Target harian: saat applyGoalMet pertama kali di hari itu, tambahkan target:<tanggal> dan periksa minggu aktif (target tercapai minimal 5 hari di minggu Senin sampai Minggu, zona waktu lokal, dari history). Latihan Ulangan memberi ulangan:<tanggal> kalau minimal 5 butirnya jatuh tempo.
 2. Hasil sesi di src/services/types.ts mendapat kobanGained dan kobanCapped. Summary.tsx dan LessonRoute.tsx memakai kobanGained (baris koban tidak tampil kalau 0); kalau kobanCapped, satu kalimat "Koban harian sudah penuh. Besok dapat lagi, ulangan unit dan ujian tetap memberi koban." Layar lulus ulangan unit dan ujian tahap menyebut can-do bersama koban-nya.
 3. RewardFly dan ShopButton memakai koban yang benar-benar didapat; titik merah Toko tetap dari balance.
@@ -642,7 +642,7 @@ Tes: tes unit progressService untuk tiap sumber (pertama kali, ulang, batas hari
 **K3 (Sonnet)**
 
 ```
-Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K3 di docs/Rencana_Eksekusi_atum.md (bagian Ekonomi koban).
+Baca CLAUDE.md, lalu paragraf pertama prompt V0 di docs/arsip/Prompt_Sonnet_atum.md dan ikuti aturannya untuk sesi ini. Kerjakan langkah K3 di docs/arsip/Rencana_Eksekusi_atum.md (bagian Ekonomi koban).
 1. docs/Keputusan_atum.md bagian 5 (aksesori dan toko): aturan koban baru (sumber, batas harian 15, saldo lama sebagai legacy, CLOSET_VERSION 4). docs/PRD_Kostum_Set_atum.md dan docs/PRD_Kostum_atum.md: tandai "1 XP = 1 koban" sebagai digantikan docs/Ekonomi_Koban_atum.md. docs/Ekonomi_Koban_atum.md status jadi berlaku.
 2. Halaman Tentang atau bantuan Toko, kalau ada teks yang menjelaskan koban dari XP, diperbarui di id.ts dan en.ts.
 3. npm run build:artifact dan terbitkan ulang artifact pratinjau. Deploy hanya setelah pemilik menyetujui di chat.
