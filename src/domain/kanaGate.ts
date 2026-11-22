@@ -1,0 +1,144 @@
+import { isTypedCorrect } from './answers'
+import type { KanaScript } from './content'
+import wordBanks from '../../content/kana-stage.json' with { type: 'json' }
+
+type Family = 'basic' | 'marks' | 'small' | 'double' | 'long' | 'loan'
+type Word = readonly [kana: string, id: string, en: string]
+interface Group {
+  id: KanaGroupId
+  script: KanaScript
+  family: Family
+  banks: readonly (readonly Word[])[]
+}
+
+export const KANA_STAGE_VERSION = 1
+export const KANA_STAGE_PATH = '/persiapan-kana'
+export const BEGINNER_PAW_PATH = '/pelajaran/paw-01'
+
+export type KanaGroupId = keyof typeof wordBanks
+
+export const KANA_GROUPS: readonly Group[] = (Object.keys(wordBanks) as KanaGroupId[]).map((id) => {
+  const [script, family] = id.split('-') as [KanaScript, Family]
+  return {
+    id,
+    script,
+    family,
+    banks: wordBanks[id].map((bank) => bank.map(([kana, id, en]) => [kana!, id!, en!])),
+  }
+})
+
+export type KanaGroup = Group
+
+export interface KanaProgress {
+  version: typeof KANA_STAGE_VERSION
+  passed: Partial<Record<KanaGroupId, true>>
+  attempts?: Partial<Record<KanaGroupId, number>>
+  choseStart?: true
+}
+
+export function kanaProgress(progress?: KanaProgress): KanaProgress {
+  return progress?.version === KANA_STAGE_VERSION
+    ? progress
+    : { version: KANA_STAGE_VERSION, passed: {} }
+}
+
+export function kanaPassed(progress?: KanaProgress): boolean {
+  const { passed } = kanaProgress(progress)
+  return KANA_GROUPS.every(({ id }) => passed?.[id] === true)
+}
+
+export function mergeKanaProgress(
+  account: KanaProgress | undefined,
+  guest: KanaProgress | undefined,
+): KanaProgress | undefined {
+  if (guest?.version !== KANA_STAGE_VERSION) return account
+  if (account?.version !== KANA_STAGE_VERSION) return guest
+  const attempts = { ...account.attempts }
+  for (const { id } of KANA_GROUPS) {
+    if (guest.attempts?.[id]) attempts[id] = Math.max(attempts[id] ?? 0, guest.attempts[id])
+  }
+  return {
+    ...account,
+    passed: { ...account.passed, ...guest.passed },
+    attempts,
+    choseStart: account.choseStart || guest.choseStart,
+  }
+}
+
+export type KanaQuestion =
+  | { group: KanaGroupId; kind: 'read'; answer: string; options: string[] }
+  | {
+      group: KanaGroupId
+      kind: 'type'
+      answer: string
+      script: KanaScript
+      meaning: readonly [string, string]
+    }
+
+export function kanaQuestions(
+  groups: readonly KanaGroup[],
+  progress?: KanaProgress,
+): KanaQuestion[] {
+  return groups.flatMap((group) => {
+    const attempt = kanaProgress(progress).attempts?.[group.id] ?? 0
+    const result: KanaQuestion[] = []
+    for (const [slot, bank] of group.banks.entries()) {
+      const read = bank[attempt % bank.length]![0]
+      const [type, id, en] = bank[(attempt + 1) % bank.length]!
+      const options = Array.from({ length: 2 }, (_, i) => bank[(attempt + 1 + i) % bank.length]![0])
+      const position =
+        (KANA_GROUPS.findIndex((entry) => entry.id === group.id) + attempt + slot + 1) % 3
+      options.splice(position, 0, read)
+      result.push({ group: group.id, kind: 'read', answer: read, options })
+      result.push({
+        group: group.id,
+        kind: 'type',
+        answer: type,
+        script: group.script,
+        meaning: [id, en],
+      })
+    }
+    return result
+  })
+}
+
+export function kanaAnswerCorrect(question: KanaQuestion, answer: string): boolean {
+  if (question.kind === 'read') return answer === question.answer
+  return isTypedCorrect(
+    {
+      id: question.group,
+      type: 'L07',
+      prompt: { id: '' },
+      script: question.script,
+      accept: [question.answer],
+      items: [],
+    },
+    answer,
+    { preserveKana: true },
+  )
+}
+
+export function gradeKanaAttempt(
+  current: KanaProgress | undefined,
+  groups: readonly KanaGroup[],
+  answers: readonly string[],
+): { progress: KanaProgress; missed: KanaGroupId[] } {
+  const progress = kanaProgress(current)
+  const questions = kanaQuestions(groups, progress)
+  if (!questions.length || questions.length !== answers.length)
+    return { progress, missed: groups.map((group) => group.id) }
+  const missed = Array.from(
+    new Set(
+      questions.flatMap((question, i) =>
+        kanaAnswerCorrect(question, answers[i] ?? '') ? [] : [question.group],
+      ),
+    ),
+  )
+  const passed = { ...progress.passed }
+  const attempts = { ...progress.attempts }
+  for (const group of groups) {
+    attempts[group.id] = (attempts[group.id] ?? 0) + 1
+    if (!missed.includes(group.id)) passed[group.id] = true
+  }
+  return { progress: { ...progress, passed, attempts }, missed }
+}

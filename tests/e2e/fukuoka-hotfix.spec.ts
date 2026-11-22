@@ -19,7 +19,13 @@ async function seed(page: Page, plan: Seed) {
   await page.evaluate(
     ({ plan, oldLessons, allItems }) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-      state.progress = { lessons: {}, units: {}, placement: null, guestLessonUsed: false }
+      state.progress = {
+        kana: state.progress.kana,
+        lessons: {},
+        units: {},
+        placement: null,
+        guestLessonUsed: false,
+      }
       state.srs = { ...state.srs, items: {} }
       const ago = Date.now() - 1000
       const srsItem = { lvl: 2, due: 1, ok: 3, ng: 0, last: ago }
@@ -138,7 +144,7 @@ for (const kind of ['baru', 'srsPenuh'] as const) {
       await seed(page, kind === 'baru' ? { kind } : { kind, played })
       await page.goto(`/pelajaran/f-u${unit}-l1`)
       const intro = page
-        .getByText(/^(Kata baru|Pola baru)$/i)
+        .getByText(/^(?:(?:Kata|Huruf) baru|Pola baru(?: · \d+ \/ \d+)?)$/i)
         .or(page.getByRole('button', { name: 'Oke, sudah kenal' }))
       await expect(intro.first(), `f-u${unit}-l1`).toBeVisible({ timeout: 8000 })
     }

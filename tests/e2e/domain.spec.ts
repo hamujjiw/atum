@@ -25,6 +25,12 @@ test('bacaan glyph kanji: bacaan huruf, bukan seluruh kata pembawa, dan data tan
       audioText: 'れんしゅうします',
     }),
   ).toBe('しゅう')
+  expect(
+    kanjiGlyphReading({ ...item, jp: '万', on: 'マン・バン', kun: '', audioText: 'まん' }),
+  ).toBe('まん')
+  expect(
+    kanjiGlyphReading({ ...item, jp: '青', on: '', kun: 'あお.い', audioText: 'あおい' }),
+  ).toBe('あお')
   expect(kanjiGlyphReading({ ...item, on: undefined, kun: undefined })).toBe('ひと')
   expect(kanjiGlyphReading({ ...item, on: undefined, kun: undefined, audioText: '' })).toBe('')
 })

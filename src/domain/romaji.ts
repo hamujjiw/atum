@@ -28,6 +28,7 @@ const BASE: Record<string, string> = {
   zo: 'ぞ',
   ta: 'た',
   ti: 'ち',
+  thi: 'てぃ',
   chi: 'ち',
   tu: 'つ',
   tsu: 'つ',
@@ -153,9 +154,11 @@ export function katakanaToHiragana(text: string): string {
 
 export function toKana(
   input: string,
-  options: { final?: boolean; katakana?: boolean } = {},
+  options: { final?: boolean; katakana?: boolean; preserveKana?: boolean } = {},
 ): string {
   const text = input.toLowerCase()
+  const generated = (kana: string) =>
+    options.katakana && options.preserveKana ? hiraganaToKatakana(kana) : kana
   let out = ''
   let i = 0
   while (i < text.length) {
@@ -180,22 +183,22 @@ export function toKana(
       next !== 'y' &&
       !'aiueo'.includes(next)
     ) {
-      out += 'ん'
+      out += generated('ん')
       i += 1
       continue
     }
     if (char === 'n' && next === 'n' && 'aiueoy'.includes(text[i + 2] ?? '-')) {
-      out += 'ん'
+      out += generated('ん')
       i += 1
       continue
     }
     if (char === 'n' && next === undefined) {
-      out += options.final ? 'ん' : 'n'
+      out += options.final ? generated('ん') : 'n'
       i += 1
       continue
     }
     if (CONSONANTS.has(char) && char === next && char !== 'n') {
-      out += 'っ'
+      out += generated('っ')
       i += 1
       continue
     }
@@ -204,7 +207,7 @@ export function toKana(
     for (let size = Math.min(MAX_KEY, text.length - i); size > 0; size -= 1) {
       const kana = TABLE[text.slice(i, i + size)]
       if (kana) {
-        out += kana
+        out += generated(kana)
         i += size
         matched = true
         break
@@ -215,7 +218,7 @@ export function toKana(
       i += 1
     }
   }
-  return options.katakana ? hiraganaToKatakana(out) : out
+  return options.katakana && !options.preserveKana ? hiraganaToKatakana(out) : out
 }
 
 const CANONICAL = [

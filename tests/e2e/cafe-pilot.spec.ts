@@ -43,6 +43,7 @@ async function seed(page: Page, migrated: boolean) {
       }
       state.user.onboarding.startUnit = migrated ? 'k1-u1' : 'f-u1'
       state.progress = {
+        kana: state.progress.kana,
         lessons: migrated
           ? {}
           : {

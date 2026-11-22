@@ -14,6 +14,7 @@ import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
+import { gradeKanaAttempt, kanaPassed, KANA_GROUPS } from '@/domain/kanaGate'
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
 import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
@@ -77,6 +78,38 @@ function knownItem(level: number, now: number, index: number, spread = 12): SrsI
 
 /** Paling banyak sekitar 25 butir lama jatuh tempo per hari. */
 const MAX_DUE_PER_DAY = 25
+
+function seedKanaReview(items: Record<string, SrsItem>, now: number) {
+  const missing = ALL_KANA_IDS.filter((id) => !items[id])
+  if (!missing.length) return items
+  const next = { ...items }
+  const spread = Math.max(12, Math.ceil(missing.length / MAX_DUE_PER_DAY))
+  missing.forEach((id, index) => (next[id] = knownItem(3, now, index, spread)))
+  return next
+}
+
+const KANA_AWARDS: readonly KobanAward[] = [
+  { key: 'kana:hira', amount: KOBAN.kana, daily: false },
+  { key: 'kana:kata', amount: KOBAN.kana, daily: false },
+]
+
+export function completeKanaPreparation(state: AppState, now: number): AppState {
+  const items = seedKanaReview(state.srs.items, now)
+  const user = state.user ?? newUser(now)
+  const badge = 'penakluk-kana'
+  const badges = user.badges[badge] === undefined ? { ...user.badges, [badge]: now } : user.badges
+  const { closet } = awardKoban(
+    user.closet ?? emptyCloset(CLOSET_VERSION),
+    KANA_AWARDS,
+    localDate(now),
+  )
+  if (items === state.srs.items && badges === user.badges && closet === user.closet) return state
+  return {
+    ...state,
+    user: { ...user, badges, closet },
+    srs: { ...state.srs, items },
+  }
+}
 
 /** Latihan Ulangan memberi koban kalau minimal sebanyak ini butirnya benar-benar jatuh tempo. */
 const REVIEW_DUE_FOR_KOBAN = 5
@@ -148,10 +181,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     if (active.length >= 5)
       awards.push({ key: `minggu:${weekKey(today)}`, amount: KOBAN.minggu, daily: false })
   }
-  if (newBadges.includes('penakluk-kana')) {
-    awards.push({ key: 'kana:hira', amount: KOBAN.kana, daily: false })
-    awards.push({ key: 'kana:kata', amount: KOBAN.kana, daily: false })
-  }
+  if (newBadges.includes('penakluk-kana')) awards.push(...KANA_AWARDS)
   const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
   const given = awardKoban(closetNow, awards, today)
 
@@ -259,6 +289,26 @@ export function finishPawStep(
 }
 
 export const progressService: ProgressService = {
+  recordKanaAttempt(ids, answers) {
+    const groups = KANA_GROUPS.filter((group) => ids.includes(group.id))
+    const state = store.getState()
+    const result = gradeKanaAttempt(state.progress.kana, groups, answers)
+    const next = { ...state, progress: { ...state.progress, kana: result.progress } }
+    store.replace(kanaPassed(result.progress) ? completeKanaPreparation(next, Date.now()) : next)
+    return result.missed
+  },
+
+  chooseKanaStart() {
+    store.setState((state) => {
+      const kana = state.progress.kana
+      if (!kana || !kanaPassed(kana) || kana.choseStart) return state
+      return {
+        ...state,
+        progress: { ...state.progress, kana: { ...kana, choseStart: true } },
+      }
+    })
+  },
+
   async markArrival(city) {
     store.setState((state) => {
       if (!state.user || state.user.settings.arrivals?.includes(city)) return state

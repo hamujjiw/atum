@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './base.ts'
+import { seedVerifiedKana } from './accounts.ts'
 import {
   applyPreset,
   expectNoHorizontalScroll,
@@ -39,13 +40,14 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Continue').click()
   await page.getByRole('radio', { name: /Regular/ }).click()
   await button(page, 'Continue').click()
-  await page.getByRole('radio', { name: /Not at all/ }).click()
+  await page.getByRole('radio', { name: 'None yet', exact: true }).click()
   await button(page, 'Continue').click()
 
-  // Layar tiba di kota ikut berbahasa Inggris.
-  await expect(page.getByRole('heading', { name: 'You made it!' })).toBeVisible()
-  await button(page, 'Skip').click()
-  await button(page, 'Start learning').click()
+  await expect(page.getByRole('heading', { name: 'Kana first' })).toBeVisible()
+  await seedVerifiedKana(page)
+  await button(page, 'Start with N5 basics').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await page.goto('/pelajaran/f-u1-l1')
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan soal huruf baru yang ikut berbahasa Inggris.
   await expect(page.getByText(NEW_WORD).first()).toBeVisible()
@@ -89,6 +91,8 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   await page.goto('/belajar')
   await expect(page.getByRole('button', { name: 'Stage 1 exam, locked' })).toBeVisible()
   await expect(page.getByText('My Days', { exact: true })).toBeVisible()
+  const englishUnit = page.getByRole('region', { name: '1 · What Time Is It?' })
+  await expect(englishUnit.getByRole('button', { name: /Lesson 1,.*done/ })).toBeVisible()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
     progress,
   )
@@ -98,6 +102,8 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
   await expect(page.getByText('Hari-hariku', { exact: true })).toBeVisible()
+  const indonesianUnit = page.getByRole('region', { name: '1 · Jam Berapa?' })
+  await expect(indonesianUnit.getByRole('button', { name: /Pelajaran 1,.*selesai/ })).toBeVisible()
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
     progress,
   )

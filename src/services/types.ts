@@ -13,6 +13,7 @@ import type { Reason } from '@/domain/focus'
 import type { DailyGoal, DayHistory, Stats } from '@/domain/goals'
 import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
+import type { KanaGroupId } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
@@ -339,6 +340,8 @@ export interface ReportService {
 }
 
 export interface ProgressService {
+  recordKanaAttempt(groups: readonly KanaGroupId[], answers: readonly string[]): KanaGroupId[]
+  chooseKanaStart(): void
   /** Mencatat bahwa animasi tiba di kota ini sudah diputar. */
   markArrival(city: string): Promise<void>
   completeOnboarding(data: {

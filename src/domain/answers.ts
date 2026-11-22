@@ -13,16 +13,18 @@ function normalizeTyped(text: string): string {
     .replace(/[。、？！?!.,]+$/u, '')
 }
 
-function convertTyped(question: TypeQuestion, typed: string): string {
-  return toKana(typed, { final: true, katakana: question.script === 'kata' })
-}
-
-export function isTypedCorrect(question: TypeQuestion, typed: string): boolean {
+export function isTypedCorrect(
+  question: TypeQuestion,
+  typed: string,
+  options: { preserveKana?: boolean } = {},
+): boolean {
   const fold = (text: string) => {
     const normal = normalizeTyped(text)
     return question.scriptInsensitive ? katakanaToHiragana(normal) : normal
   }
-  const answer = fold(convertTyped(question, typed))
+  const answer = fold(
+    toKana(typed, { ...options, final: true, katakana: question.script === 'kata' }),
+  )
   return question.accept.some((accepted) => fold(accepted) === answer)
 }
 

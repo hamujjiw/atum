@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import clipBackdrop from '@/assets/kota/tiba-latar.jpg'
 import clipTrain from '@/assets/kota/tiba-kereta.png'
 import hiroshimaArt from '@/assets/kota/hiroshima.svg'
@@ -28,6 +28,7 @@ type Step = 'rush' | 'sign' | 'stamp' | 'done'
  */
 export function CityArrival({ city, next }: { city: CityMeta; next: string }) {
   const navigate = useNavigate()
+  const { state } = useLocation()
   const [calm] = useState(reducedMotion)
   const [step, setStep] = useState<Step>(calm ? 'done' : 'rush')
   const [fact, setFact] = useState(0)
@@ -61,7 +62,7 @@ export function CityArrival({ city, next }: { city: CityMeta; next: string }) {
 
   const start = async () => {
     await progressService.markArrival(city.id)
-    navigate(next, { replace: true })
+    navigate(next, { replace: true, state })
   }
 
   const signed = step !== 'rush'
