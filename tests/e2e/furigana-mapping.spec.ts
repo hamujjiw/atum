@@ -67,6 +67,26 @@ for (const wordClass of ['word', 'sheetWord', 'exampleWord'] as const)
     for (const reading of await readings.all()) await expect(reading).toHaveCSS('font-size', '13px')
   })
 
+test('Japanese café replies preserve spaces between words', async ({ page }) => {
+  await mountReading(page, 'Jp', '私 は 学生 です')
+  const spaces = await page.locator('#reading-regression').evaluate((root) => {
+    const widths: number[] = []
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.parentElement?.closest('rt')) continue
+      for (const match of (node.textContent ?? '').matchAll(/ /g)) {
+        const range = document.createRange()
+        range.setStart(node, match.index)
+        range.setEnd(node, match.index + 1)
+        widths.push(range.getBoundingClientRect().width)
+      }
+    }
+    return widths
+  })
+  expect(spaces).toHaveLength(3)
+  for (const width of spaces) expect(width).toBeGreaterThan(1)
+})
+
 for (const account of ['new', 'migrated'] as const)
   for (const romaji of ['always', 'never'] as const)
     for (const width of [360, 375])

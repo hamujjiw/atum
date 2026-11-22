@@ -24,6 +24,7 @@ export function WordRuby({
     void document.fonts.ready.then(fit)
     return () => observer.disconnect()
   }, [text, gloss?.kana, isKanjiLearned])
+  if (!hasKanji(text)) return text
   return (
     <span ref={root} className={styles.rubyWord}>
       {unreadKanjiParts({ text, gloss }, isKanjiLearned).map((part, index) =>
