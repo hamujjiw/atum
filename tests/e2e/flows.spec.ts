@@ -369,21 +369,65 @@ test('huruf: kanji menu signs use their own reading without changing lesson voca
   expect(lessonWord).toMatchObject({ id: 'vocab:naka', kana: 'なか', meaning: 'dalam' })
 })
 
-test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', async ({ page }) => {
+test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /^Mulai kanji/)
   await tab(page, 'Huruf').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByRole('heading', { name: 'Kanji', exact: true })).toBeVisible()
   await expect(page.getByText('BETA', { exact: true })).toHaveCount(0)
+  await expect(page.getByText('0/54', { exact: true })).toBeVisible()
+  await page.screenshot({
+    path: testInfo.outputPath('kanji-library-375x660.png'),
+    animations: 'disabled',
+  })
+  await page.getByRole('button', { name: /^人,/ }).click()
+  await expect(page.getByRole('dialog').locator('[lang="ja-Latn"]')).toHaveCount(0)
+  await expect(page.getByRole('dialog').locator('[class*="sheetKana"] rt')).toHaveText('ひと')
+  await expect(
+    page
+      .getByRole('dialog')
+      .locator('[class*="exampleJp"]')
+      .filter({ hasText: /^人/ })
+      .first()
+      .locator('rt'),
+  ).toHaveText('ひと')
+  await page.keyboard.press('Escape')
   await button(page, /^Pelajari 2 kanji/).click()
+  await expect(page.getByText('Kata baru').first()).toBeVisible()
+  await expect(page.getByText('ひと', { exact: true })).toBeVisible()
+  await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+  await button(page, 'Oke, sudah kenal').click()
+  await settled(page)
+  await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+  await expect(page.getByRole('group', { name: 'Jawabanmu' })).toBeVisible()
+  await page.screenshot({
+    path: testInfo.outputPath('kanji-learn-375x660.png'),
+    animations: 'disabled',
+  })
+  await page
+    .locator('button')
+    .filter({ hasText: /^orang$/ })
+    .click()
+  await button(page, 'Periksa').click()
+  await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+  await button(page, 'Lanjut').click()
   await expect(page.getByText('Kanji baru').first()).toBeVisible()
-  await expect(page.getByText('Bacaan on')).toBeVisible()
+  await expect(page.getByText('Bacaan on', { exact: true })).toBeVisible()
+  await expect(page.getByText('Bacaan kun', { exact: true })).toBeVisible()
+  await expect(page.getByText('Dipakai di', { exact: true })).toBeVisible()
+  await expect(page.getByText('ひと').first()).toBeVisible()
   await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
   await summaryNext(page)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByRole('progressbar', { name: /^2 \/ \d+ tercap$/ })).toBeVisible()
-  // Seperti kana, semua rak kanji langsung terbuka tanpa menunggu unit di peta.
+  await expect(page.getByRole('heading', { name: 'Fukuoka 2/54', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Hiroshima 0/46', exact: true })).toBeAttached()
+  await expect(page.getByText('2/54', { exact: true })).toBeVisible()
+  // Paw yang belum dikirim tetap tersedia dari tab Kanji.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
   const srs = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
@@ -720,7 +764,7 @@ test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
 })
 
 /** Menggores satu goresan: ikuti jalurnya, atau jalan terbalik kalau `reverse`. */
-async function drawStroke(page: Page, index: number, reverse = false) {
+async function drawStroke(page: Page, index: number, reverse = false, sameFrame = false) {
   const points = await page.evaluate(
     ([strokeIndex, backwards]) => {
       const svg = document.querySelector<SVGSVGElement>('svg[aria-label^="Area menulis"]')
@@ -741,7 +785,30 @@ async function drawStroke(page: Page, index: number, reverse = false) {
   if (!first) throw new Error('Area menulis tidak ada')
   await page.mouse.move(first.x, first.y)
   await page.mouse.down()
-  for (const point of rest) await page.mouse.move(point.x, point.y, { steps: 2 })
+  if (sameFrame) {
+    await page.evaluate((points) => {
+      const svg = document.querySelector('svg[aria-label^="Area menulis"]')!
+      for (const point of points)
+        svg.dispatchEvent(
+          new PointerEvent('pointermove', {
+            bubbles: true,
+            pointerId: 1,
+            pointerType: 'mouse',
+            buttons: 1,
+            clientX: point.x,
+            clientY: point.y,
+          }),
+        )
+      svg.dispatchEvent(
+        new PointerEvent('pointerup', {
+          bubbles: true,
+          pointerId: 1,
+          pointerType: 'mouse',
+          buttons: 0,
+        }),
+      )
+    }, rest)
+  } else for (const point of rest) await page.mouse.move(point.x, point.y, { steps: 2 })
   await page.mouse.up()
 }
 
@@ -803,14 +870,74 @@ test('kanji: menulis kanji mengikuti urutan goresan dan memperlihatkan artinya',
       await button(page, 'Periksa').click()
     } else await page.waitForTimeout(200)
   }
-  // Kanji pertama adalah 一 (satu goresan); artinya tampil di bawah hurufnya.
+  // 人 dikenalkan di paw pertama; kedua goresannya dipandu.
   await expect(page.getByRole('heading', { name: 'Tulis huruf ini' })).toBeVisible()
-  await expect(page.getByText('Goresan 1 dari 1')).toBeVisible()
-  await expect(page.getByText('satu', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Goresan 1 dari 2')).toBeVisible()
+  await expect(page.getByText('orang', { exact: true }).first()).toBeVisible()
   await page.waitForTimeout(600) // soal masuk dengan gerak; menggores sebelum selesai meleset dari jalurnya
   await drawStroke(page, 0)
+  await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
+  await drawStroke(page, 1)
   await expect(page.getByText('Rapi!')).toBeVisible()
 })
+
+test('kanji: titik goresan dalam satu frame tidak hilang', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await applyPreset(page, /^Mulai kanji/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/latihan-kana/kanji')
+  await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+  await page.locator('svg[aria-label^="Area menulis"]').hover()
+  await drawStroke(page, 0, false, true)
+  await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
+  await drawStroke(page, 1, false, true)
+  await expect(button(page, 'Lanjut')).toBeVisible()
+})
+
+for (const mistake of [false, true]) {
+  test(`kanji: produksi mandiri ${mistake ? 'dengan kesalahan tidak' : 'tanpa kesalahan'} menguasai huruf`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 660 })
+    await applyPreset(page, /^Mulai kanji/)
+    await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+      state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    })
+    await page.goto('/latihan-kana/kanji')
+    await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+    const canvas = page.locator('svg[aria-label^="Area menulis"]')
+    await expect(canvas).toBeVisible()
+    await expect(canvas).toHaveAttribute('aria-label', /orang/)
+    await expect(page.locator('[class*="traceKana"]')).toHaveCount(0)
+    await expect(canvas.locator('[class*="traceBase"]:visible')).toHaveCount(0)
+    await expect(canvas.locator('[class*="traceGuide"]')).toHaveCount(0)
+    await page.waitForTimeout(600)
+    if (mistake) await drawStroke(page, 0, true)
+    await drawStroke(page, 0)
+    await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
+    const nativeDragAllowed = await canvas.evaluate((svg) =>
+      [svg, svg.querySelector('[class*="traceDone"]')!].map((target) =>
+        target.dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true })),
+      ),
+    )
+    expect(nativeDragAllowed).toEqual([false, false])
+    await drawStroke(page, 1)
+    await expect(button(page, 'Lanjut')).toBeVisible()
+    await expect(page.getByText(/Hurufnya jadi, tapi/)).toHaveCount(0)
+    await playUntil(page, /Latihan selesai|Nilai sempurna/)
+    const item = await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs.items['kanji:人'],
+    )
+    expect(item.lvl).toBe(mistake ? 3 : 6)
+    expect(item.ng).toBe(mistake ? 1 : 0)
+  })
+}
 
 test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ page }) => {
   await page.clock.install()

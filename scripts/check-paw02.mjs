@@ -1,4 +1,4 @@
-export function checkPaw02(paw, prior, clips) {
+export function checkPaw02(paw, prior, clips, items) {
   const problems = []
   const need = (ok, message) => {
     if (!ok) problems.push(`paw-02: ${message}`)
@@ -32,6 +32,18 @@ export function checkPaw02(paw, prior, clips) {
       .join('|') === '人:person:人:ひと|名:name:名前:な|国:country:国:くに',
     'tiga karakter harus memakai kata pembawanya',
   )
+  for (const [index, { char, word, jp }] of paw.carriers.entries()) {
+    const item = items.get(`kanji:${char}`)
+    const kana = prior.words.find(({ key }) => key === word)?.jp
+    need(
+      item?.paw === 2 &&
+        item.coverageOrder === index &&
+        item.carrier?.jp === jp &&
+        item.carrier.kana === kana &&
+        item.audioText === kana,
+      `pembawa ${char} harus cocok dengan urutan dan bacaan kanji N5`,
+    )
+  }
   need(paw.steps.map(({ key }) => key).join(',') === 'one,two,three,four,palm,review', 'urutan paw')
   for (const step of paw.steps) {
     for (const card of step.cards) {

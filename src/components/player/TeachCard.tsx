@@ -1,23 +1,27 @@
 import { useEffect, useRef } from 'react'
 import { Button, Card, Icon, Jp } from '@/components/ui'
-import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { Item } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { katakanaToHiragana } from '@/domain/romaji'
 import { JP_TOKEN } from '@/domain/layoutScale'
+import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { useChoiceSize } from '@/hooks/useLayoutScale'
+import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { audioService } from '@/services'
 import { cx } from '@/lib/cx'
 import { romajiOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import styles from './Teach.module.css'
+import player from './Player.module.css'
+import page from '@/components/app/Page.module.css'
 
 interface TeachCardProps {
   item: Item
   autoAudio: boolean
   compact?: boolean
   onContinue: () => void
+  showRomaji?: boolean
 }
 
 function Breakdown({ word }: { word: string }) {
@@ -115,17 +119,17 @@ function KanjiFacts({ item }: { item: Item }) {
   const words = (item.words ?? []).slice(0, KANJI_CARD_WORDS)
   return (
     <>
-      <span className={styles.meaning}>= {item.meaning}</span>
+      <span className={styles.meaning}>{item.meaning}</span>
       <dl className={styles.readings}>
         {item.on && (
-          <div className={styles.readingRow}>
-            <dt>{t.teach.onyomi}</dt>
+          <div className={page.between}>
+            <dt className={styles.readingLabel}>{t.teach.onyomi}</dt>
             <dd lang="ja">{item.on}</dd>
           </div>
         )}
         {item.kun && (
-          <div className={styles.readingRow}>
-            <dt>{t.teach.kunyomi}</dt>
+          <div className={page.between}>
+            <dt className={styles.readingLabel}>{t.teach.kunyomi}</dt>
             <dd lang="ja">{item.kun}</dd>
           </div>
         )}
@@ -155,7 +159,16 @@ const play = (item: Item) =>
     ? audioService.play(item.jp, { speaker: 'kana' })
     : audioService.play(item.audioText)
 
-export function TeachCard({ item, autoAudio, compact = false, onContinue }: TeachCardProps) {
+export function TeachCard({
+  item,
+  autoAudio,
+  compact = false,
+  onContinue,
+  showRomaji = true,
+}: TeachCardProps) {
+  const isKanjiLearned = useKanjiLearned()
+  const carrier = item.id.startsWith('kanjicarrier:')
+  const kanjiCard = carrier || item.type === 'kanji'
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -173,33 +186,62 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
   const glyph = item.type === 'kana' || item.type === 'kanji'
   const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
   const Chip = compact ? 'h1' : 'span'
+  const Surface = kanjiCard ? 'section' : Card
 
   return (
     <>
-      <div className={cx(styles.body, compact && styles.compact)}>
+      <div
+        className={
+          carrier || item.type === 'kanji'
+            ? cx(player.body, player.patternBody)
+            : cx(styles.body, compact && styles.compact)
+        }
+      >
         <Chip className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}
         </Chip>
-        <Card as="section" className={styles.card}>
+        <Surface
+          as={kanjiCard ? undefined : 'section'}
+          className={cx(styles.card, kanjiCard && styles.kanjiCard)}
+          style={
+            item.type === 'kanji' ? { gap: 'var(--space-2)', padding: 'var(--space-4)' } : undefined
+          }
+        >
           {item.emoji && (
             <span className={styles.emoji} aria-hidden="true">
               {item.emoji}
             </span>
           )}
           <Jp
-            glyph={glyph}
+            glyph={glyph && item.type !== 'kanji'}
+            size={item.type === 'kanji' ? 'kana' : 'inherit'}
             className={glyph ? styles.kana : styles.word}
             style={glyph ? undefined : { fontSize: `var(${JP_TOKEN[wordSize]})` }}
           >
-            {item.type === 'kanji' && item.kana ? (
-              <KanjiRuby text={item.jp} kana={item.kana} />
+            {item.type === 'kanji' || carrier ? (
+              <AidContext value={PLACEMENT_AID}>
+                {item.type === 'kanji' && isKanjiLearned(item.jp) ? (
+                  item.jp
+                ) : (
+                  <ReadingWord
+                    text={item.jp}
+                    kana={
+                      item.type === 'kanji'
+                        ? (item.kana ?? kanjiGlyphReading(item))
+                        : (item.kana ?? item.audioText)
+                    }
+                  />
+                )}
+              </AidContext>
             ) : (
               item.jp
             )}
           </Jp>
           {item.type === 'kanji' ? (
-            <KanjiFacts item={item} />
+            <AidContext value={PLACEMENT_AID}>
+              <KanjiFacts item={item} />
+            </AidContext>
           ) : item.type === 'kana' ? (
             <>
               <span className={styles.reading}>
@@ -210,25 +252,54 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue }: Teac
             </>
           ) : (
             <>
-              {!compact && <Breakdown word={item.jp} />}
-              {!compact && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
-              {item.meaning && <span className={styles.meaning}>= {item.meaning}</span>}
+              {!compact && showRomaji && <Breakdown word={item.jp} />}
+              {!compact && showRomaji && item.romaji && (
+                <span className={styles.romaji}>{item.romaji}</span>
+              )}
+              {item.meaning && (
+                <span className={carrier ? styles.reading : styles.meaning}>
+                  {carrier ? item.meaning : `= ${item.meaning}`}
+                </span>
+              )}
             </>
           )}
           <div className={styles.listen}>
-            <ListenButton
-              text={item.type === 'kana' ? item.jp : item.audioText}
-              options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
-            />
-            {item.type !== 'kana' && !compact && (
-              <ListenButton
-                text={item.audioText}
-                label={t.common.listenSlow}
-                options={{ slow: true }}
-              />
+            {kanjiCard ? (
+              <>
+                <Button
+                  variant="secondary"
+                  icon={<Icon name="volume" size={20} />}
+                  aria-label={t.common.listen}
+                  onClick={() => play(item)}
+                >
+                  {t.common.listen}
+                </Button>
+                {item.type !== 'kana' && (
+                  <Button
+                    variant="secondary"
+                    icon={<Icon name="turtle" size={20} />}
+                    aria-label={t.common.listenSlow}
+                    onClick={() => audioService.play(item.audioText, { slow: true })}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <ListenButton
+                  text={item.type === 'kana' ? item.jp : item.audioText}
+                  options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
+                />
+                {item.type !== 'kana' && !compact && (
+                  <ListenButton
+                    text={item.audioText}
+                    label={t.common.listenSlow}
+                    options={{ slow: true }}
+                  />
+                )}
+              </>
             )}
           </div>
-        </Card>
+        </Surface>
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />

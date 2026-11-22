@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
@@ -24,6 +24,7 @@ import { ListenButton } from './ListenButton'
 import { Utterance } from './Utterance'
 import { WordCard } from './WordCard'
 import styles from './Exercises.module.css'
+import player from '../player/Player.module.css'
 
 interface ChoiceExerciseProps {
   question: ChoiceQuestion
@@ -268,95 +269,100 @@ export function ChoiceExercise({
   }
 
   const wordPrompt = question.type === 'L01' && !kanaTexts.has(question.prompt.jp)
+  const PromptGroup = question.items.some((id) => /^(kanji:|kanjiword:|kanjicarrier:)/.test(id))
+    ? 'div'
+    : Fragment
 
   return (
     <>
-      {utterance ?? <h1 className={styles.title}>{title}</h1>}
+      <PromptGroup {...(PromptGroup === 'div' ? { className: player.patternIntro } : {})}>
+        {utterance ?? <h1 className={styles.title}>{title}</h1>}
 
-      {question.type === 'L01' && (
-        <Jp
-          as="div"
-          glyph
-          className={cx(styles.kanaCard, introducing && styles.kanaCardSmall)}
-          style={
-            wordPrompt
-              ? ({ '--glyph-size': `var(${JP_TOKEN[promptSize]})` } as CSSProperties)
-              : undefined
-          }
-        >
-          {question.prompt.jp}
-        </Jp>
-      )}
+        {question.type === 'L01' && (
+          <Jp
+            as="div"
+            glyph
+            className={cx(styles.kanaCard, introducing && styles.kanaCardSmall)}
+            style={
+              wordPrompt
+                ? ({ '--glyph-size': `var(${JP_TOKEN[promptSize]})` } as CSSProperties)
+                : undefined
+            }
+          >
+            {question.prompt.jp}
+          </Jp>
+        )}
 
-      {question.type === 'L02' && (
-        <div className={styles.audioRow}>
-          <SpeakerCat />
-          {question.audioParts ? (
-            question.audioParts.map(({ text, label }) => (
-              <ListenButton key={label} text={text} label={label} />
-            ))
-          ) : (
-            <>
-              <ListenButton
-                text={question.audioText}
-                label={t.questions.playAudio}
-                options={letterAudio ? { speaker: 'kana' } : undefined}
-                required
-              />
-              {!letterAudio && (
+        {question.type === 'L02' && (
+          <div className={styles.audioRow}>
+            <SpeakerCat />
+            {question.audioParts ? (
+              question.audioParts.map(({ text, label }) => (
+                <ListenButton key={label} text={text} label={label} />
+              ))
+            ) : (
+              <>
                 <ListenButton
                   text={question.audioText}
-                  label={t.common.listenSlow}
-                  options={{ slow: true }}
+                  label={t.questions.playAudio}
+                  options={letterAudio ? { speaker: 'kana' } : undefined}
                   required
                 />
-              )}
-            </>
-          )}
-        </div>
-      )}
-
-      {question.type === 'L03' && question.sign && (
-        <figure className={styles.sign}>
-          <figcaption className={styles.signPlace}>{question.sign}</figcaption>
-          <span className={styles.signText} lang="ja">
-            {question.prompt.jp}
-          </span>
-        </figure>
-      )}
-
-      {kanaPick && question.type === 'L04' && (
-        <div className={cx(styles.kanaCard, styles.kanaCardLatin)}>{question.prompt.id}</div>
-      )}
-
-      {question.type === 'L10' && word && (
-        <WordCard
-          key={question.id}
-          item={word}
-          face={question.face}
-          fresh={question.fresh === true}
-          revealed={checked}
-        />
-      )}
-
-      {question.type === 'L09' && (
-        <p className={styles.fillSentence}>
-          <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
-          <span
-            className={cx(
-              styles.blank,
-              selected && styles.blankFilled,
-              checked && (selected === question.answer ? styles.blankRight : styles.blankWrong),
+                {!letterAudio && (
+                  <ListenButton
+                    text={question.audioText}
+                    label={t.common.listenSlow}
+                    options={{ slow: true }}
+                    required
+                  />
+                )}
+              </>
             )}
-            aria-label={selected ?? t.questions.blank}
-          >
-            {selected && <HintText text={selected} hints={false} size={fillSize} />}
-          </span>
-          <HintText text={question.prompt.after} newIds={newIds} size={fillSize} />
-        </p>
-      )}
+          </div>
+        )}
 
-      {intro}
+        {question.type === 'L03' && question.sign && (
+          <figure className={styles.sign}>
+            <figcaption className={styles.signPlace}>{question.sign}</figcaption>
+            <span className={styles.signText} lang="ja">
+              {question.prompt.jp}
+            </span>
+          </figure>
+        )}
+
+        {kanaPick && question.type === 'L04' && (
+          <div className={cx(styles.kanaCard, styles.kanaCardLatin)}>{question.prompt.id}</div>
+        )}
+
+        {question.type === 'L10' && word && (
+          <WordCard
+            key={question.id}
+            item={word}
+            face={question.face}
+            fresh={question.fresh === true}
+            revealed={checked}
+          />
+        )}
+
+        {question.type === 'L09' && (
+          <p className={styles.fillSentence}>
+            <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
+            <span
+              className={cx(
+                styles.blank,
+                selected && styles.blankFilled,
+                checked && (selected === question.answer ? styles.blankRight : styles.blankWrong),
+              )}
+              aria-label={selected ?? t.questions.blank}
+            >
+              {selected && <HintText text={selected} hints={false} size={fillSize} />}
+            </span>
+            <HintText text={question.prompt.after} newIds={newIds} size={fillSize} />
+          </p>
+        )}
+
+        {intro}
+      </PromptGroup>
 
       {picture ? (
         <div

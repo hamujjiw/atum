@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
-import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
+import type { Card, Question, TypeQuestion } from '@/domain/content'
 import {
   gradePaw02Write,
   paw02,
@@ -25,19 +25,18 @@ const word = (key: string) => paw02Words[key]!
 const carrierId = (key: string) => `kanji:${paw02Carriers[key]!.char}`
 
 const items = { ...itemsById }
-for (const { char, word: key, jp, reading } of paw02.carriers) {
+for (const { char, word: key, reading } of paw02.carriers) {
   const id = carrierId(key)
-  const { jp: kana, meaning } = word(key)
+  const item = itemsById[id]!
+  const carrier = item.carrier!
   items[id] = {
-    id,
-    type: 'kanji',
-    jp: char,
-    meaning: local(meaning),
+    ...item,
+    meaning: carrier.meaning,
     kana: reading,
-    example: jp,
-    audioText: kana,
-    words: jp === char ? [] : [{ jp, kana, meaning: local(meaning) }],
-  } satisfies Item
+    on: undefined,
+    kun: undefined,
+    words: carrier.jp === char ? [] : [carrier],
+  }
 }
 
 function cardsFor(step: Paw02Step): Card[] {

@@ -4,6 +4,7 @@ import { distractors } from './reviewQuestions'
 import { shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 import { isOneMora } from './voice'
+import { exerciseSpelling, learnedKanjiOf } from './exerciseDisplay'
 
 /** Tantangan kilat di tab Ulangan (tugas 23): 60 detik, soal datang terus, skor = jawaban benar. */
 export const FLASH_SECONDS = 60
@@ -51,13 +52,24 @@ export function buildFlashDeck(
   if (words.length < FLASH_MIN_WORDS) return []
   const all = Object.values(dictionary)
   const learned = new Set(Object.keys(srs))
+  const kanji = learnedKanjiOf(srs)
   const deck: ChoiceQuestion[] = []
   let round = 0
   while (deck.length < 40) {
     for (const item of shuffle(words)) {
       const kind = (deck.length + round) % 3
       const id = `kilat-${deck.length}`
-      const jp = () => shuffle([item.jp, ...distractors(all, item, learned, (other) => other.jp)])
+      const jp = () =>
+        shuffle([
+          item.jp,
+          ...distractors(
+            all,
+            item,
+            learned,
+            (other) => other.jp,
+            (other) => exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji),
+          ),
+        ])
       const listen = kind === 2 && voiced?.(item.audioText) && !isOneMora(item.audioText)
       if (listen) {
         deck.push({

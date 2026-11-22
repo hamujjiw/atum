@@ -49,8 +49,35 @@ export async function checkRuby(page: Page, scope = 'body', clip?: string): Prom
         )
         const dx = Math.abs(cx - (near.left + near.width / 2))
         if (dx > 2) out.failures.push(`${label} bergeser ${dx.toFixed(1)} px dari kanjinya`)
-        if (rtBox.bottom > near.top + 4 || rtBox.bottom < near.top - 8)
-          out.failures.push(`${label} tidak tepat di atas barisnya`)
+        let overlap = rtBox.bottom - near.top
+        const font = getComputedStyle(ruby)
+        const large = parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue('--jp-xl'),
+        )
+        if (parseFloat(font.fontSize) > large) {
+          const control = document.createElement('ruby')
+          control.lang = ruby.closest('[lang]')?.getAttribute('lang') ?? 'ja'
+          Object.assign(control.style, {
+            font: font.font,
+            position: 'fixed',
+            visibility: 'hidden',
+            whiteSpace: 'nowrap',
+          })
+          control.append(document.createTextNode(ruby.textContent?.replace(read, '') ?? ''))
+          const controlRt = document.createElement('rt')
+          controlRt.style.font = getComputedStyle(rt).font
+          controlRt.textContent = read
+          control.append(controlRt)
+          document.body.append(control)
+          const baseRange = document.createRange()
+          baseRange.selectNodeContents(control.firstChild!)
+          const readingRange = document.createRange()
+          readingRange.selectNodeContents(controlRt)
+          overlap -=
+            readingRange.getBoundingClientRect().bottom - baseRange.getBoundingClientRect().top
+          control.remove()
+        }
+        if (overlap > 4 || overlap < -8) out.failures.push(`${label} tidak tepat di atas barisnya`)
         if (rtBox.left < 0 || rtBox.right > innerWidth)
           out.failures.push(`${label} keluar dari layar`)
         if (clipBox && (rtBox.left < clipBox.left - 1 || rtBox.right > clipBox.right + 1))

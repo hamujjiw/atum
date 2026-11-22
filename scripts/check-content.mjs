@@ -5,6 +5,7 @@ import { readingGaps } from './reading-audit.mjs'
 import { sweepReadings } from './reading-sweep.mjs'
 import { checkPaw01 } from './check-paw01.mjs'
 import { checkPaw02 } from './check-paw02.mjs'
+import { checkN5 } from './kanji/check-n5.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -16,7 +17,7 @@ const problems = checkPaw01(paw)
 const pilotClips = JSON.parse(
   readFileSync(new URL('../src/assets/voice/index.json', import.meta.url), 'utf8'),
 ).clips
-problems.push(...checkPaw02(read('paw-02.json'), paw, pilotClips))
+problems.push(...checkPaw02(read('paw-02.json'), paw, pilotClips, byId))
 const pawWords = new Map(paw.words.map(({ key, jp }) => [key, jp]))
 for (const step of paw.steps) {
   const lines = [
@@ -32,6 +33,7 @@ for (const step of paw.steps) {
 
 // Setiap kanji di items.json harus punya urutan goresan (content/strokes-kanji.json, dibuat scripts/kanji/build-strokes.mjs).
 const kanjiStrokes = read('strokes-kanji.json').strokes
+problems.push(...checkN5(itemList, kanjiStrokes))
 for (const item of itemList.filter((entry) => entry.type === 'kanji'))
   if (!Array.isArray(kanjiStrokes[item.jp]) || kanjiStrokes[item.jp].length === 0)
     problems.push(`kanji ${item.jp} (${item.id}): tidak ada data goresan di strokes-kanji.json`)

@@ -127,6 +127,8 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         const example = page.getByText('Dipakai di', { exact: true })
         if (carrier.char === carrier.jp) {
           await expect(example).toHaveCount(0)
+          if (carrier.word === 'person') await expect(page.locator('ruby rt')).toHaveText('ひと')
+          if (carrier.word === 'country') await expect(page.locator('ruby rt')).toHaveCount(0)
         } else {
           await expect(example).toBeVisible()
           await expect(page.locator('ruby rt').first()).toHaveText('な')

@@ -124,12 +124,17 @@ test('one-character vocabulary uses its word reading and recording', async ({ pa
 test('a kanji vocabulary prompt without a whole glossary entry keeps its part hints', async ({
   page,
 }) => {
-  await startKanjiLearn(page, 'kanji:飲')
-  await playUntil(page, /^Apa arti kata ini\?$/)
-  await page.getByRole('button', { name: 'minum', exact: true }).click()
-  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
-  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'minuman', exact: true })).toBeVisible()
+  await applyPreset(page, /^Mulai kanji/)
+  await page.goto(
+    `/_soal?${new URLSearchParams({ say: '飲み物', kana: 'のみもの', item: 'kanjiword:飲:飲み物', romaji: '0' })}`,
+  )
+  await expect(page.getByRole('heading', { name: 'Apa arti kata ini?', exact: true })).toBeVisible()
+  expect(
+    await page.evaluate(async () => {
+      const path = '/src/services/local/contentService.ts'
+      return (await import(/* @vite-ignore */ path)).displayGlossary.has('飲み物')
+    }),
+  ).toBe(false)
   const wordPart = page.locator('[data-word] button').filter({ hasText: '飲' })
   await expect(wordPart.locator('rt')).toHaveText('の')
   await wordPart.click()
