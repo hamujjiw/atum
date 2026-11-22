@@ -152,7 +152,7 @@ PAW15 = P.build([
                 'Say you eat with your family.'),
     ]),
     step('palm', 'Pilih perjalanan dan teman', 'Pick your ride and company', [], [
-        P.write('palm-tool', 'de-tool', ['なにで{go-masu}か', '何で{go-masu}か'], 'Tanya pergi naik apa.', 'Ask how someone is going.'),
+        P.write('palm-tool', 'de-tool', ['なにで{go-masu}か', '何で{go-masu}か', 'なんで{go-masu}か'], 'Tanya pergi naik apa.', 'Ask how someone is going.'),
         P.write('palm-place', 'de-place', '[{self}は]{park}で{walk-masu}', 'Bilang kamu berjalan kaki di taman.',
                 'Say you walk in the park.'),
         P.write('palm-to', 'to', '{who}と{go-masu}か', 'Tanya pergi dengan siapa.', 'Ask who someone is going with.'),
