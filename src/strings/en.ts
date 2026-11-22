@@ -34,6 +34,19 @@ export const t: Strings = {
       clarify: 'One sentence: name or role.',
     },
   },
+  paw02: {
+    listenFirst: 'What did the first speaker say?',
+    locked: 'Finish the Introduce yourself challenge first.',
+    mastered: 'Paw 02 complete!',
+    productionRetry: 'Try the typing tasks again.',
+    reasons: {
+      ask: 'End with a polite question.',
+      relation: 'Link the two nouns.',
+      also: 'Show who else has that role.',
+      role: 'Use the role in the prompt.',
+      clarify: 'Write one short sentence.',
+    },
+  },
   maintenance: {
     title: "Atum's getting fixed...",
     body: "We're doing some fixes and updates, hang tight, atum will be back soon :>",

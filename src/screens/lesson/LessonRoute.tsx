@@ -20,6 +20,7 @@ import { FingerDone } from './FingerDone'
 import { Loading, NotReady } from './NotReady'
 import { RomajiNotice } from './RomajiNotice'
 import { PawLesson } from './PawLesson'
+import { Paw02Lesson } from './Paw02Lesson'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 import { freshIntroItems } from '@/domain/freshIntro'
@@ -30,7 +31,9 @@ type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
 
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
-  return lessonId === 'paw-01' ? <PawLesson /> : <CourseLesson lessonId={lessonId} />
+  if (lessonId === 'paw-01') return <PawLesson />
+  if (lessonId === 'paw-02') return <Paw02Lesson />
+  return <CourseLesson lessonId={lessonId} />
 }
 
 function CourseLesson({ lessonId }: { lessonId: string }) {

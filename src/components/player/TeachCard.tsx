@@ -115,7 +115,7 @@ function Relation({ item }: { item: Item }) {
 const KANJI_CARD_WORDS = 3
 
 /** Arti, bacaan on dan kun, serta kata-kata yang memakai kanji baru ini (tugas 19). */
-function KanjiFacts({ item }: { item: Item }) {
+function KanjiFacts({ item, compact }: { item: Item; compact: boolean }) {
   const words = (item.words ?? []).slice(0, KANJI_CARD_WORDS)
   return (
     <>
@@ -143,7 +143,9 @@ function KanjiFacts({ item }: { item: Item }) {
                 <Jp className={cx(styles.exampleWord, words.length > 1 && styles.exampleWordSmall)}>
                   <ReadingWord text={word.jp} kana={word.kana} />
                 </Jp>
-                <span className={styles.exampleMeaning}>{word.meaning}</span>
+                {(!compact || word.meaning !== item.meaning) && (
+                  <span className={styles.exampleMeaning}>{word.meaning}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -229,7 +231,7 @@ export function TeachCard({
                     text={item.jp}
                     kana={
                       item.type === 'kanji'
-                        ? kanjiGlyphReading(item)
+                        ? (item.kana ?? kanjiGlyphReading(item))
                         : (item.kana ?? item.audioText)
                     }
                   />
@@ -241,7 +243,7 @@ export function TeachCard({
           </Jp>
           {item.type === 'kanji' ? (
             <AidContext value={PLACEMENT_AID}>
-              <KanjiFacts item={item} />
+              <KanjiFacts item={item} compact={compact} />
             </AidContext>
           ) : item.type === 'kana' ? (
             <>
@@ -265,7 +267,7 @@ export function TeachCard({
             </>
           )}
           <div className={styles.listen}>
-            {raisedCard ? (
+            {raisedCard && !compact ? (
               <>
                 <Button
                   variant="secondary"

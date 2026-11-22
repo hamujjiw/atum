@@ -51,6 +51,19 @@ export const t = {
       clarify: 'Satu kalimat: nama atau peran.',
     },
   },
+  paw02: {
+    listenFirst: 'Apa kata pembicara pertama?',
+    locked: 'Selesaikan telapak Kenalkan diri dulu.',
+    mastered: 'Paw 02 selesai!',
+    productionRetry: 'Coba lagi tugas ketiknya.',
+    reasons: {
+      ask: 'Akhiri dengan pertanyaan sopan.',
+      relation: 'Hubungkan kedua kata benda.',
+      also: 'Tunjukkan siapa yang juga punya peran itu.',
+      role: 'Pakai peran yang diminta.',
+      clarify: 'Tulis satu kalimat pendek.',
+    },
+  },
   maintenance: {
     title: 'Atum lagi di perbaiki...',
     body: 'Ada perbaikan dan pembaruan nih, sabar sebentar yaa, atum akan kembali secepatnya :>',

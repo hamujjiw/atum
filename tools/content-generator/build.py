@@ -24,6 +24,7 @@ import core  # noqa: E402
 from kana_stage import WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 from paw01 import PAW01  # noqa: E402
+from paw02 import PAW02  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
@@ -256,6 +257,7 @@ def rendered():
 
 def write(root):
     dump(f'{root}/paw-01.json', PAW01)
+    dump(f'{root}/paw-02.json', PAW02)
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)

@@ -128,6 +128,7 @@ for (const file of files('content/exams')) {
 for (const chat of read('content/chats.json').chats)
   walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1, false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
+for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
   const pack = unitPack.get(chat.unit) ?? 1

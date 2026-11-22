@@ -10,7 +10,8 @@ import {
 } from '@/domain/closet'
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { FIRST_UNIT } from '@/domain/city'
-import { paw01, pawEvidence, pawStepWordIds } from '@/domain/paw01'
+import { pawEvidence } from '@/domain/paw01'
+import { pawTeaching } from '@/domain/pawSteps'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import { newSrsItem } from '@/domain/srs'
 import type { AppState } from '../types'
@@ -326,10 +327,10 @@ export function migrate(input: AppState, now = Date.now()): AppState {
   )
   const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)
   let items = base.srs.items
-  for (const step of paw01.steps) {
-    const completedAt = pawEvidence(progress, step.key)?.completedAt
+  for (const { id, key, items: taughtItems } of pawTeaching) {
+    const completedAt = pawEvidence(progress, key, id)?.completedAt
     if (completedAt == null) continue
-    for (const id of pawStepWordIds(step)) {
+    for (const id of taughtItems) {
       if (items[id]) continue
       if (items === base.srs.items) items = { ...items }
       items[id] = newSrsItem(completedAt)
