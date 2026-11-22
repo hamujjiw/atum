@@ -1,5 +1,113 @@
 import { expect, test } from './base.ts'
 import { toKana } from '../../src/domain/romaji.ts'
+import { exerciseSpelling, learnedKanjiOf } from '../../src/domain/exerciseDisplay.ts'
+import { buildPractice, practiceSize } from '../../src/domain/practice.ts'
+import { buildReviewQuestions } from '../../src/domain/reviewQuestions.ts'
+import { buildFlashDeck } from '../../src/domain/flash.ts'
+import { kanjiGlyphReading } from '../../src/domain/kanjiGlyph.ts'
+
+test('bacaan glyph kanji: bacaan huruf, bukan seluruh kata pembawa, dan data tanpa bacaan', () => {
+  const item: Item = {
+    id: 'kanji:人',
+    type: 'kanji',
+    jp: '人',
+    on: 'ジン、ニン',
+    kun: 'ひと',
+    audioText: 'ひと',
+  }
+  expect(kanjiGlyphReading(item)).toBe('ひと')
+  expect(
+    kanjiGlyphReading({
+      ...item,
+      jp: '習',
+      on: 'シュウ',
+      kun: 'なら（う）',
+      audioText: 'れんしゅうします',
+    }),
+  ).toBe('しゅう')
+  expect(kanjiGlyphReading({ ...item, on: undefined, kun: undefined })).toBe('ひと')
+  expect(kanjiGlyphReading({ ...item, on: undefined, kun: undefined, audioText: '' })).toBe('')
+})
+
+test('pilihan dan pasangan: homofon tetap berbeda sesudah ejaan mengikuti kanji yang dipelajari', () => {
+  const words: Item[] = [
+    ['来ます', 'きます', 'datang'],
+    ['着ます', 'きます', 'memakai'],
+    ['行きます', 'いきます', 'pergi'],
+    ['見ます', 'みます', 'melihat'],
+    ['飲みます', 'のみます', 'minum'],
+    ['食べます', 'たべます', 'makan'],
+  ].map(([jp, kana, meaning], index) => ({
+    id: `word-${index}`,
+    type: 'vocab',
+    jp: jp!,
+    kana: kana!,
+    audioText: kana!,
+    meaning: meaning!,
+  }))
+  const dictionary = Object.fromEntries(words.map((item) => [item.id, item]))
+  const srs = Object.fromEntries(
+    words.map((item) => [item.id, { lvl: 2, due: 0, ok: 0, ng: 0, last: 0 }]),
+  )
+  const key = (text: string) => {
+    const word = words.find((item) => item.jp === text)
+    return exerciseSpelling(text, word?.kana, new Set())
+  }
+  const pairs = buildPractice('pairs', srs, dictionary, 1)
+  expect(pairs).toHaveLength(1)
+  for (const question of pairs) {
+    if (question.type !== 'L05') throw new Error('Expected match question')
+    const spellings = question.pairs.map(([jp]) => key(jp))
+    expect(spellings).toHaveLength(5)
+    expect(new Set(spellings).size).toBe(spellings.length)
+  }
+  for (const questions of [
+    buildPractice('bare', srs, dictionary, 1),
+    buildPractice('listen', srs, dictionary, 1),
+    buildReviewQuestions(Object.keys(srs), srs, dictionary, () => true),
+    buildFlashDeck(srs, dictionary, 'all', () => true),
+  ]) {
+    expect(questions.length).toBeGreaterThan(0)
+    for (const question of questions) {
+      if (!('choices' in question)) continue
+      const displayed = question.choices.map(key)
+      expect(displayed).toHaveLength(4)
+      expect(new Set(displayed).size).toBe(4)
+      expect(question.choices).toContain(question.answer)
+    }
+  }
+  const few = Object.fromEntries(words.slice(0, 5).map((word) => [word.id, word]))
+  expect(practiceSize('pairs', srs, few, 1)).toBe(0)
+  expect(buildPractice('pairs', {}, {}, 1)).toEqual([])
+  expect(buildFlashDeck({}, {}, 'all')).toEqual([])
+  const kanji = learnedKanjiOf({
+    'kanji:来': { lvl: 1 },
+    'kanji:着': { lvl: 0 },
+    'word-0': { lvl: 6 },
+  })
+  expect([...kanji]).toEqual(['来'])
+  expect(exerciseSpelling('来ます', 'きます', kanji)).toBe('来ます')
+  expect(exerciseSpelling('着ます', 'きます', kanji)).toBe('きます')
+})
+
+test('kunci pengecoh: homofon dan kata berkanji yang sudah dipelajari', () => {
+  expect(exerciseSpelling('学校', 'がっこう', new Set())).toBe('がっこう')
+  expect(exerciseSpelling('学校', 'がっこう', new Set(['学']))).toBe('がっこう')
+  expect(exerciseSpelling('学校', 'がっこう', new Set(['学', '校']))).toBe('学校')
+  expect(exerciseSpelling('行きます', 'いきます', new Set())).toBe('いきます')
+  expect(exerciseSpelling('行きます', 'いきます', new Set(['行']))).toBe('行きます')
+  expect(exerciseSpelling('人々', 'ひとびと', new Set(['人']))).toBe('人々')
+  expect(exerciseSpelling('𠮷田', 'よしだ', new Set(['田']))).toBe('よしだ')
+})
+
+test('kunci pengecoh: kana, tanda baca, kosong, dan bacaan yang hilang', () => {
+  expect(exerciseSpelling('', undefined, new Set())).toBe('')
+  expect(exerciseSpelling('カフェ。', undefined, new Set())).toBe('カフェ。')
+  expect(() => exerciseSpelling('未知', undefined, new Set())).toThrow(
+    'Missing exercise reading: 未知',
+  )
+  expect(() => exerciseSpelling('未知', '', new Set())).toThrow('Missing exercise reading: 未知')
+})
 
 import { initialState, migrate } from '../../src/services/local/store.ts'
 import {
@@ -81,7 +189,19 @@ import {
   unlockedLetters,
   type LetterScript,
 } from '../../src/domain/letters.ts'
-import { markDue } from '../../src/domain/srs.ts'
+import {
+  applyAnswers,
+  KANJI_RECOGNITION_CAP,
+  MASTERED_LEVEL,
+  markDue,
+} from '../../src/domain/srs.ts'
+import { availableKanji } from '../../src/domain/kanjiAvailability.ts'
+import {
+  kanjiOrder,
+  kanjiSessionDictionary,
+  planKanjiSession,
+} from '../../src/domain/kanjiSession.ts'
+import { kanjiLibrary } from '../../src/domain/kanjiShelves.ts'
 import lettersJson from '../../content/letters.json' with { type: 'json' }
 import { pickInvite } from '../../src/domain/hosts.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
@@ -890,7 +1010,7 @@ test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', asyn
   if (reading?.type === 'L04')
     expect(reading.choices.every((choice) => !/[一-龯]/.test(choice))).toBe(true)
   // Kenalan 学 dan 生: soal susun kata dari ubin kanji 学 + 生.
-  // Urutan belajar mengikuti rak konteks, jadi kanji sebelum 学 diambil dari kanjiOrder.
+  // Kanji sebelum 学 diambil dari urutan cakupan.
   const ordered = kanjiOrder(dictionary)
   const before = Object.fromEntries(
     ordered
@@ -922,6 +1042,138 @@ test('kanji di jalan: kata kana ditulis kanji hanya mulai unit bentuk kanjinya',
     kanji: '一',
     kanjiFrom: 'h-u1',
   })
+})
+
+test('pustaka kanji: cakupan per paw, lalu kanji lama, dengan hitungan kota', () => {
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const ordered = kanjiOrder(dictionary)
+  expect(ordered.slice(0, 7).map((item) => item.jp)).toEqual([
+    '人',
+    '名',
+    '国',
+    '学',
+    '生',
+    '何',
+    '本',
+  ])
+  expect(ordered.slice(0, 100).every((item) => item.jlpt === 'N5')).toBe(true)
+  expect(ordered.slice(100).every((item) => item.jlpt !== 'N5')).toBe(true)
+  for (let index = 1; index < 100; index++)
+    expect(ordered[index]!.paw!).toBeGreaterThanOrEqual(ordered[index - 1]!.paw!)
+  expect(ordered.filter((item) => item.paw === 27).map((item) => item.jp)).toEqual([
+    '多',
+    '少',
+    '赤',
+    '安',
+  ])
+  const later = Object.fromEntries(
+    Object.entries(dictionary).filter(([, item]) => item.jlpt !== 'N5'),
+  )
+  expect(ordered.slice(100)).toEqual(kanjiOrder(later))
+  expect(kanjiLibrary(ordered).map((group) => [group.id, group.kanji.length])).toEqual([
+    ['fukuoka', 54],
+    ['hiroshima', 46],
+    ['later', ordered.length - 100],
+  ])
+  expect(kanjiOrder({})).toEqual([])
+  expect(kanjiLibrary([])).toEqual([])
+})
+
+test('kanji tersedia: paw belum dikirim, selesai, berikutnya aktif, dan masih terkunci', () => {
+  const characters = [2, 3, 4].map((paw): Item => ({
+    id: `kanji:${paw}`,
+    type: 'kanji',
+    jp: String(paw),
+    audioText: '',
+    jlpt: 'N5',
+    paw,
+  }))
+  const later: Item = { id: 'kanji:後', type: 'kanji', jp: '後', audioText: '' }
+  const course = {
+    stages: [{ units: [{ id: 'paw-02', lessons: [{ id: 'paw-03' }] }] }],
+  } as unknown as Course
+  const progress = emptyProgress()
+  expect([...availableKanji(characters, course, progress, [null])]).toEqual(['kanji:4'])
+  expect([...availableKanji(characters, course, progress, ['paw-02'])]).toEqual(['kanji:4'])
+  expect([...availableKanji(characters, course, progress, ['paw-03'])]).toEqual([
+    'kanji:2',
+    'kanji:4',
+  ])
+  progress.units['paw-02'] = { status: 'completed' }
+  progress.lessons['paw-03'] = {
+    completedAt: 1,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  }
+  expect([...availableKanji(characters, course, progress, [])]).toEqual(
+    characters.map((item) => item.id),
+  )
+  expect([...availableKanji([later], course, progress, [])]).toEqual([later.id])
+  expect([...availableKanji([], course, progress, [])]).toEqual([])
+  expect([
+    ...availableKanji(characters, { contentVersion: 11, stages: [] }, emptyProgress(), []),
+  ]).toEqual(characters.map((item) => item.id))
+})
+
+test('sesi kanji: kata pembawa dahulu, latihan dipandu, lalu produksi mandiri', () => {
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const available = new Set(['kanji:学', 'kanji:生'])
+  const plan = planKanjiSession('learn', {}, dictionary, [], {}, available)
+  expect(plan.freshIds).toEqual(['kanji:学', 'kanji:生'])
+  const teaching = kanjiSessionDictionary(dictionary)
+  for (const id of plan.freshIds) {
+    const item = dictionary[id]!
+    const carrierId = `kanjicarrier:${item.jp}`
+    const carrierIndex = plan.questions.findIndex((question) => question.items.includes(carrierId))
+    const kanjiIndex = plan.questions.findIndex((question) => question.items.includes(id))
+    expect(carrierIndex).toBeLessThan(kanjiIndex)
+    expect(teaching[carrierId]).toMatchObject({
+      jp: item.carrier!.jp,
+      meaning: item.carrier!.meaning,
+    })
+    expect(teaching[carrierId]!.romaji).toBeUndefined()
+    expect(
+      plan.questions.some(
+        (question) => question.type === 'L08' && question.guided && question.items.includes(id),
+      ),
+    ).toBe(true)
+  }
+  expect(
+    plan.questions.slice(-2).map((question) => question.type === 'L08' && !question.guided),
+  ).toEqual([true, true])
+  expect(planKanjiSession('learn', {}, dictionary, [], {}, new Set()).questions).toEqual([])
+})
+
+test('kanji: pengenalan tidak menguasai, hanya produksi mandiri yang bisa melewati batas', () => {
+  const now = 1_800_000_000_000
+  const base = { lvl: KANJI_RECOGNITION_CAP, due: 0, ok: 4, ng: 0, last: 0 }
+  const before = { 'kanji:人': base, 'vocab:hito': base }
+  for (const type of ['L03', 'L04', 'L05', 'L06', 'reading', 'guided L08']) {
+    const answer = { itemIds: ['kanji:人', 'vocab:hito'], correct: true }
+    const result = applyAnswers(before, [answer], now)
+    expect(result.items['kanji:人']!.lvl, type).toBe(KANJI_RECOGNITION_CAP)
+    expect(result.items['vocab:hito']!.lvl).toBe(MASTERED_LEVEL)
+  }
+  const production = { itemIds: ['kanji:人'], correct: true, production: true }
+  expect(applyAnswers(before, [production], now).items['kanji:人']!.lvl).toBe(MASTERED_LEVEL)
+  expect(
+    applyAnswers(before, [{ ...production, production: false }, production], now).items['kanji:人']!
+      .lvl,
+  ).toBe(MASTERED_LEVEL)
+  expect(
+    applyAnswers(before, [{ ...production, correct: false }, production], now).items['kanji:人']!
+      .lvl,
+  ).toBeLessThan(KANJI_RECOGNITION_CAP)
+  expect(applyAnswers(before, [{ ...production, correct: false }], now).items['kanji:人']!.ng).toBe(
+    1,
+  )
+  expect(
+    applyAnswers({ 'kanji:人': { ...base, due: now + 1 } }, [production], now).items['kanji:人']!
+      .lvl,
+  ).toBe(KANJI_RECOGNITION_CAP)
+  expect(applyAnswers({}, [production], now).items).toEqual({})
+  expect(applyAnswers(before, [], now).items).toEqual(before)
 })
 
 test('tantangan kilat: deret soal dari kata yang dipelajari dan bonus waktu tiap kombo 5', async () => {

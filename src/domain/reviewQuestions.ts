@@ -5,6 +5,7 @@ import { isSentence } from './sessionVariety'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 import { isOneMora } from './voice'
+import { exerciseSpelling, learnedKanjiOf } from './exerciseDisplay'
 
 function scriptOf(item: Item): 'hira' | 'kata' {
   return item.id.startsWith('kana:kata:') ? 'kata' : 'hira'
@@ -28,6 +29,7 @@ export function distractors(
   target: Item,
   learned: Set<string>,
   pick: (item: Item) => string,
+  key: (item: Item) => string = pick,
 ) {
   const confusable = confusablesOf(target.jp)
     .map((jp) => items.find((item) => item.jp === jp && item.type === 'kana'))
@@ -35,9 +37,16 @@ export function distractors(
   const known = confusable.filter((item) => learned.has(item.id))
   const rest = pool(items, target, learned).filter((item) => !known.includes(item))
   const chosen = [...sample(known, 2), ...shuffle([...known, ...rest])]
-  return Array.from(new Set(chosen.map(pick)))
-    .filter((value) => value && value !== pick(target))
+  const seen = new Set([key(target)])
+  return chosen
+    .filter((item) => {
+      const spelling = key(item)
+      if (!pick(item) || seen.has(spelling)) return false
+      seen.add(spelling)
+      return true
+    })
     .slice(0, 3)
+    .map(pick)
 }
 
 type WordFormat = 'meaning' | 'pick' | 'listen' | 'type'
@@ -106,6 +115,7 @@ export function buildReviewQuestions(
   const learned = new Set([...Object.keys(srs), ...fallbackIds])
   const items = Object.values(dictionary).filter((item) => learned.has(item.id))
   const used = new Set<Question>()
+  const kanji = learnedKanjiOf(srs)
 
   const questions = itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
@@ -113,8 +123,14 @@ export function buildReviewQuestions(
     if (item.type === 'pattern') return patternQuestion(id, srs, pool, used, voiced)
     const level = srs[id]?.lvl ?? 1
     const qid = `r-${id}`
-    const enough = (pick: (other: Item) => string) =>
-      distractors(items, item, learned, pick).length === 3
+    const choices = (pick: (other: Item) => string) =>
+      distractors(items, item, learned, pick, (other) => {
+        const value = pick(other)
+        return other.type === 'vocab' && value === other.jp
+          ? exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji)
+          : value
+      })
+    const enough = (pick: (other: Item) => string) => choices(pick).length === 3
 
     if (item.type === 'kana') {
       const romaji = item.romaji ?? ''
@@ -128,10 +144,7 @@ export function buildReviewQuestions(
             id: qid,
             type: 'L01',
             prompt: { jp: item.jp },
-            choices: shuffle([
-              romaji,
-              ...distractors(items, item, learned, (other) => other.romaji ?? ''),
-            ]),
+            choices: shuffle([romaji, ...choices((other) => other.romaji ?? '')]),
             answer: romaji,
             items: [id],
           },
@@ -142,7 +155,7 @@ export function buildReviewQuestions(
           id: qid,
           type: 'L04',
           prompt: { id: romaji },
-          choices: shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)]),
+          choices: shuffle([item.jp, ...choices((other) => other.jp)]),
           answer: item.jp,
           items: [id],
         },
@@ -161,7 +174,7 @@ export function buildReviewQuestions(
           id: qid,
           type: 'L04',
           prompt: { id: meaning },
-          choices: shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)]),
+          choices: shuffle([item.jp, ...choices((other) => other.jp)]),
           answer: item.jp,
           items: [id],
         },
@@ -181,14 +194,14 @@ export function buildReviewQuestions(
         : 'meaning'
     if (!format) return []
     if (format === 'pick' || format === 'listen') {
-      const choices = shuffle([item.jp, ...distractors(items, item, learned, (other) => other.jp)])
+      const options = shuffle([item.jp, ...choices((other) => other.jp)])
       return [
         format === 'pick'
           ? {
               id: qid,
               type: 'L04',
               prompt: { id: meaning },
-              choices,
+              choices: options,
               answer: item.jp,
               items: [id],
             }
@@ -196,7 +209,7 @@ export function buildReviewQuestions(
               id: qid,
               type: 'L02',
               audioText: item.audioText,
-              choices,
+              choices: options,
               answer: item.jp,
               items: [id],
             },
@@ -221,10 +234,7 @@ export function buildReviewQuestions(
         id: qid,
         type: 'L03',
         prompt: { jp: item.jp, audioText: item.audioText },
-        choices: shuffle([
-          meaning,
-          ...distractors(items, item, learned, (other) => other.meaning ?? ''),
-        ]),
+        choices: shuffle([meaning, ...choices((other) => other.meaning ?? '')]),
         answer: meaning,
         items: [id],
       },

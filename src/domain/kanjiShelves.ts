@@ -43,3 +43,26 @@ export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
   }
   return [...shelves.values()].sort((a, b) => order(a.id) - order(b.id))
 }
+
+export function kanjiLibrary(kanji: Item[]) {
+  return (['fukuoka', 'hiroshima', 'later'] as const)
+    .map((id) => {
+      const items = kanji.filter((item) =>
+        item.jlpt === 'N5'
+          ? (item.paw ?? 0) <= 18
+            ? id === 'fukuoka'
+            : id === 'hiroshima'
+          : id === 'later',
+      )
+      const paws = [...new Set(items.map((item) => (item.jlpt === 'N5' ? item.paw : undefined)))]
+      return {
+        id,
+        kanji: items,
+        paws: paws.map((paw) => ({
+          paw,
+          kanji: items.filter((item) => (item.jlpt === 'N5' ? item.paw : undefined) === paw),
+        })),
+      }
+    })
+    .filter((group) => group.kanji.length > 0)
+}

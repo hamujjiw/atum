@@ -20,7 +20,7 @@ export const LABELS = {
   id: {
     gotIt: 'Oke, sudah kenal',
     continue: 'Lanjut',
-    traceSkip: 'Lewati, tidak bisa menulis sekarang',
+    traceSkip: 'Lewati',
     check: 'Periksa',
     dontKnow: 'Aku belum tahu',
     answers: 'Jawabanmu',
@@ -29,7 +29,7 @@ export const LABELS = {
   en: {
     gotIt: 'Got it',
     continue: 'Continue',
-    traceSkip: 'Skip, I can’t write right now',
+    traceSkip: 'Skip',
     check: 'Check',
     dontKnow: "I don't know yet",
     answers: 'Your answer',

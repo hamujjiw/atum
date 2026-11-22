@@ -1,6 +1,7 @@
 // Membuat content/strokes-kanji.json: urutan goresan semua kanji di items.json dari KanjiVG
 // (CC BY-SA 3.0, http://kanjivg.tagaini.net, karya Ulrich Apel dan kontributor), sama bentuknya dengan strokes.json.
 //   node scripts/kanji/build-strokes.mjs
+// Argumen opsional: berkas goresan awal; data lama tetap disimpan untuk progres pengguna lama.
 // Di jaringan yang memakai proxy, jalankan dengan NODE_USE_ENV_PROXY=1.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -30,7 +31,10 @@ function strokesOf(svg) {
   return found.sort((a, b) => Number(a[1]) - Number(b[1])).map((match) => match[2])
 }
 
-const strokes = {}
+const previous = JSON.parse(
+  readFileSync(process.argv[2] ?? join(ROOT, 'content/strokes-kanji.json'), 'utf8'),
+)
+const strokes = { ...previous.strokes }
 for (const char of kanji) {
   const list = strokesOf(await svgOf(char))
   if (list.length === 0) throw new Error(`${char}: tidak ada goresan di berkas KanjiVG`)

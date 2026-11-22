@@ -1,4 +1,5 @@
 import {
+  Fragment,
   useCallback,
   useEffect,
   useMemo,
@@ -186,11 +187,18 @@ export function LessonPlayer({
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
+  const kanjiQuestion = question?.items.some(
+    (id) =>
+      id.startsWith('kanji:') || id.startsWith('kanjiword:') || id.startsWith('kanjicarrier:'),
+  )
+  const QuestionBody = kanjiQuestion ? 'div' : Fragment
   const questionKey = `${entry?.index ?? 'x'}-${run.position}`
   const unfamiliar = (id: string) => teaches && !known.has(id) && id in items
   const isKana = (id: string) => items[id]?.type === 'kana'
   // Di tab Huruf, kanji baru dikenalkan lewat kartu seperti huruf kana.
-  const hasCard = (id: string) => isKana(id) || (mode === 'learn' && items[id]?.type === 'kanji')
+  const hasCard = (id: string) =>
+    isKana(id) ||
+    (mode === 'learn' && (items[id]?.type === 'kanji' || id.startsWith('kanjicarrier:')))
   const newItems = (limit: number) =>
     question
       ? question.items.filter((id) => unfamiliar(id) && (exposures.get(id) ?? 0) < limit)
@@ -353,14 +361,15 @@ export function LessonPlayer({
       if (!question || phase !== 'answering') return
       // Pasangan (L05) sudah berbunyi per pasangan; menulis huruf (L08) berbunyi sekali di akhir.
       if (question.type === 'L08' && !skipped) audioService.cue(hadMistake ? 'wrong' : 'correct')
+      const correct = !hadMistake && !skipped
       answers.current.push({
         questionId: question.id,
         itemIds: question.items,
-        correct: !hadMistake,
+        correct,
         ...(itemResults && { itemResults }),
       })
-      setLastCorrect(!hadMistake)
-      setCombo((value) => (hadMistake ? 0 : value + 1))
+      setLastCorrect(correct)
+      setCombo((value) => (correct ? value + 1 : 0))
       setPhase('checked')
     },
     [question, phase],
@@ -401,6 +410,8 @@ export function LessonPlayer({
 
   const feedbackDetail = () => {
     if (!question || lastCorrect === null) return undefined
+    if (kanjiQuestion && (lastCorrect || question.type === 'L08' || question.type === 'L05'))
+      return undefined
     if (question.type === 'L05') return lastCorrect ? t.feedback.matchDone : undefined
     if (question.type === 'L08') return lastCorrect ? t.feedback.traceDone : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
@@ -420,7 +431,7 @@ export function LessonPlayer({
         : null
     return (
       <>
-        <span>{t.feedback.correctAnswer}</span>
+        {!kanjiQuestion && <span>{t.feedback.correctAnswer}</span>}
         <div className={styles.fbAnswer}>
           {isJapanese(answer) ? (
             <FeedbackAnswer text={answer} />
@@ -430,12 +441,12 @@ export function LessonPlayer({
             answer
           )}
         </div>
-        {glossLine && single && (
+        {!kanjiQuestion && glossLine && single && (
           <span>
             <Jp>{single.jp}</Jp> {glossLine}
           </span>
         )}
-        {question.explanation && <span>{question.explanation}</span>}
+        {!kanjiQuestion && question.explanation && <span>{question.explanation}</span>}
       </>
     )
   }
@@ -508,12 +519,15 @@ export function LessonPlayer({
         )}
 
         {question && toTeach && items[toTeach] && !pop && (
-          <TeachCard
-            key={toTeach}
-            item={items[toTeach]}
-            autoAudio={autoAudio}
-            onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
-          />
+          <AidContext value={FULL_AID}>
+            <TeachCard
+              showRomaji={romajiMode !== 'never'}
+              key={toTeach}
+              item={items[toTeach]}
+              autoAudio={autoAudio}
+              onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
+            />
+          </AidContext>
         )}
 
         {question &&
@@ -523,84 +537,90 @@ export function LessonPlayer({
             <AidContext value={question.bare ? NO_AID : silent ? PLACEMENT_AID : aid}>
               <SpeakerMood value={speakerMood}>
                 <div
-                  className={cx(styles.body, leaving && styles.leave)}
+                  className={cx(
+                    styles.body,
+                    kanjiQuestion && styles.patternBody,
+                    leaving && styles.leave,
+                  )}
                   key={questionKey}
                   inert={leaving}
                   onAnimationEnd={(event) => {
                     if (leaving && event.animationName.includes('q-leave')) finishLeave()
                   }}
                 >
-                  {entry?.retry && !silent && (
-                    <span className={cx(styles.newChip, styles.retryChip)}>
-                      <Icon name="review" size={16} strokeWidth={2.6} />
-                      {t.lesson.retryChip}
-                    </span>
-                  )}
-                  {question.bare && (
-                    <span className={styles.newChip}>
-                      <Icon name="bulb" size={16} strokeWidth={2.6} />
-                      {t.lesson.bareChip}
-                    </span>
-                  )}
-                  {freshWordIds.length > 0 && (
-                    <span className={styles.newChip}>
-                      <Icon name="star" size={16} strokeWidth={2.6} />
-                      {t.questions.newWord}
-                    </span>
-                  )}
-                  {isChoiceQuestion(question) && (
-                    <ChoiceExercise
-                      question={question}
-                      checked={phase === 'checked'}
-                      selected={choice}
-                      onSelect={(value) => phase === 'answering' && setChoice(value)}
-                      autoAudio={autoAudio}
-                      hintIds={hintIds}
-                      newIds={newWordIds}
-                      openIds={freshWordIds}
-                      intro={intro}
-                    />
-                  )}
-                  {question.type === 'L05' && (
-                    <MatchExercise
-                      question={question}
-                      showHint={!fixedTeaching}
-                      onDone={(hadMistake, itemResults) =>
-                        onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
-                      }
-                    />
-                  )}
-                  {question.type === 'L08' && (
-                    <TraceExercise question={question} onDone={onMatchDone} />
-                  )}
-                  {question.type === 'L06' && (
-                    <OrderExercise
-                      question={question}
-                      checked={phase === 'checked'}
-                      correct={phase === 'checked' && lastCorrect === true}
-                      picked={picked}
-                      onChange={(nextPicked, nextWords) => {
-                        setPicked(nextPicked)
-                        setWords(nextWords)
-                      }}
-                      autoAudio={autoAudio}
-                      newIds={newWordIds}
-                      openIds={freshWordIds}
-                      intro={intro}
-                    />
-                  )}
-                  {question.type === 'L07' && (
-                    <TypeExercise
-                      question={question}
-                      checked={phase === 'checked'}
-                      correct={lastCorrect}
-                      value={typed}
-                      onChange={setTyped}
-                      fragment={typedGrade?.fragment}
-                      annotateSubmitted={fixedTeaching}
-                      intro={intro}
-                    />
-                  )}
+                  <QuestionBody {...(kanjiQuestion ? { className: styles.patternCard } : {})}>
+                    {entry?.retry && !silent && (
+                      <span className={cx(styles.newChip, styles.retryChip)}>
+                        <Icon name="review" size={16} strokeWidth={2.6} />
+                        {t.lesson.retryChip}
+                      </span>
+                    )}
+                    {question.bare && (
+                      <span className={styles.newChip}>
+                        <Icon name="bulb" size={16} strokeWidth={2.6} />
+                        {t.lesson.bareChip}
+                      </span>
+                    )}
+                    {freshWordIds.length > 0 && (
+                      <span className={styles.newChip}>
+                        <Icon name="star" size={16} strokeWidth={2.6} />
+                        {t.questions.newWord}
+                      </span>
+                    )}
+                    {isChoiceQuestion(question) && (
+                      <ChoiceExercise
+                        question={question}
+                        checked={phase === 'checked'}
+                        selected={choice}
+                        onSelect={(value) => phase === 'answering' && setChoice(value)}
+                        autoAudio={autoAudio}
+                        hintIds={hintIds}
+                        newIds={newWordIds}
+                        openIds={freshWordIds}
+                        intro={intro}
+                      />
+                    )}
+                    {question.type === 'L05' && (
+                      <MatchExercise
+                        question={question}
+                        showHint={!fixedTeaching}
+                        onDone={(hadMistake, itemResults) =>
+                          onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
+                        }
+                      />
+                    )}
+                    {question.type === 'L08' && (
+                      <TraceExercise question={question} onDone={onMatchDone} />
+                    )}
+                    {question.type === 'L06' && (
+                      <OrderExercise
+                        question={question}
+                        checked={phase === 'checked'}
+                        correct={phase === 'checked' && lastCorrect === true}
+                        picked={picked}
+                        onChange={(nextPicked, nextWords) => {
+                          setPicked(nextPicked)
+                          setWords(nextWords)
+                        }}
+                        autoAudio={autoAudio}
+                        newIds={newWordIds}
+                        openIds={freshWordIds}
+                        intro={intro}
+                      />
+                    )}
+                    {question.type === 'L07' && (
+                      <TypeExercise
+                        question={question}
+                        checked={phase === 'checked'}
+                        correct={lastCorrect}
+                        value={typed}
+                        onChange={setTyped}
+                        fragment={typedGrade?.fragment}
+                        annotateSubmitted={fixedTeaching}
+                        intro={intro}
+                      />
+                    )}
+                  </QuestionBody>
                 </div>
               </SpeakerMood>
               <div className={styles.dock}>
