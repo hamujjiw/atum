@@ -131,6 +131,17 @@ class Paw:
         }
 
 
+def carrier(char, key, reading, example=None):
+    """Kanji dengan kata pembawanya; `example` (kunci kata) dipakai sebagai contoh kalau kata pembawa = kanjinya."""
+    entry = {'char': char, 'word': key, 'jp': KNOWN[key].get('spellings', [char])[0] if KNOWN[key]['jp'] != char else char,
+             'reading': reading}
+    if example:
+        ex = KNOWN[example]
+        spelled = next(s for s in ex.get('spellings', []) if char in s)
+        entry['example'] = {'jp': spelled, 'kana': ex['jp'], 'meaning': ex['meaning']}
+    return entry
+
+
 def understand(key, kind, lines, *distractors):
     return {'key': key, 'kind': kind, 'lines': lines, 'choices': [lines, *distractors]}
 
