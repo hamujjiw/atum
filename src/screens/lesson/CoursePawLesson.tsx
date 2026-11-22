@@ -9,6 +9,7 @@ import {
   coursePawWordId,
   coursePawWords,
   gradeCoursePawWrite,
+  particleSlip,
   nextPaw,
   type CoursePaw,
   type CoursePawStep,
@@ -164,7 +165,7 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
           {grade === 'clarify'
             ? copy.clarify
             : grade === 'particle'
-              ? t.paw01.reasons.particle
+              ? copy.particle(particleSlip(entry, value)!)
               : local(paw.patterns[entry.target]!.reason)}
           {grade !== 'clarify' && <FeedbackAnswer text={entry.example} />}
         </>

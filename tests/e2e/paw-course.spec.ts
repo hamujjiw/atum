@@ -27,6 +27,13 @@ function fixture(paw: CoursePaw, now: number) {
 for (const paw of only) {
   const path = `/pelajaran/${paw.id}`
   const writes = paw.steps.flatMap((step) => step.exercises).filter((q) => q.kind === 'write')
+  const SOUND = { は: 'わ', を: 'お', へ: 'え' } as Record<string, string>
+  const particleAt = (text: string) =>
+    Math.max(...Object.keys(SOUND).map((p) => text.lastIndexOf(p)))
+  const wrongParticle = (text: string) => {
+    const at = particleAt(text)
+    return `${text.slice(0, at)}${SOUND[text[at]!]}${text.slice(at + 1)}`
+  }
 
   test(`${paw.id} is locked until the previous palm`, async ({ page }) => {
     const state = accountState('new')
@@ -40,8 +47,8 @@ for (const paw of only) {
       expect(gradeCoursePawWrite(q, q.example), q.key).toBe('correct')
       expect(gradeCoursePawWrite(q, `${q.example}。`), q.key).toBe('correct')
       expect(gradeCoursePawWrite(q, `${q.example}。${q.example}`), q.key).toBe('clarify')
-      if (q.example.includes('は'))
-        expect(gradeCoursePawWrite(q, q.example.replace(/は/u, 'わ')), q.key).toBe('particle')
+      if (particleAt(q.example) >= 0)
+        expect(gradeCoursePawWrite(q, wrongParticle(q.example)), q.key).toBe('particle')
     }
   })
 
@@ -136,11 +143,18 @@ for (const paw of only) {
         }
         if (q.kind === 'write') {
           const input = page.getByRole('textbox')
-          if (!feedbackShown && step.key !== 'palm' && step.key !== 'review') {
+          if (
+            !feedbackShown &&
+            particleAt(q.example) >= 0 &&
+            step.key !== 'palm' &&
+            step.key !== 'review'
+          ) {
             feedbackShown = true
-            await input.fill(q.example.replace(/は/u, 'わ'))
+            await input.fill(wrongParticle(q.example))
             await check()
-            await expect(page.getByRole('status').last()).toContainText('Tulis は, bukan わ.')
+            await expect(page.getByRole('status').last()).toContainText(
+              `Tulis ${q.example[particleAt(q.example)]}, bukan ${SOUND[q.example[particleAt(q.example)]!]}.`,
+            )
             await expect(page.getByRole('status').last()).toContainText(q.example)
             await capture('05-write-feedback')
             await button(page, 'Coba lagi').click()

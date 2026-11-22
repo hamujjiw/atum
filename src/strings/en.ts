@@ -39,6 +39,8 @@ export const t: Strings = {
     mastered: (n: number) => `Paw ${String(n).padStart(2, '0')} complete!`,
     productionRetry: 'Try the typing tasks again.',
     clarify: 'Write one short sentence.',
+    particle: ({ right, wrong }: { right: string; wrong: string }) =>
+      `Write ${right}, not ${wrong}.`,
   },
   paw02: {
     listenFirst: 'What did the first speaker say?',
