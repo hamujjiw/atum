@@ -71,7 +71,7 @@ BIKE_PARK = L('{bicycle}で{park}に{go-masu}', 'Saya pergi ke taman naik sepeda
 TAXI_HOME = L('{taxi}で{house}に{return-masu}', 'Saya pulang naik taksi.', 'I go home by taxi.', 'de-tool')
 SUBWAY_GO = L('{subway}で{station}に{go-masu}', 'Saya pergi ke stasiun naik kereta bawah tanah.',
               'I go to the station by subway.', 'de-tool')
-ASK_HOW = L('{what}で{go-masu}か', 'Pergi naik apa?', 'How are you going?', 'de-tool')
+ASK_HOW = L('なにで{go-masu}か', 'Pergi naik apa?', 'How are you going?', 'de-tool')
 SAY_BUS = L('{bus}で{go-masu}', 'Saya naik bus.', "I'm going by bus.", 'de-tool')
 SAY_CAR = L('{car}で{go-masu}', 'Saya naik mobil.', "I'm going by car.", 'de-tool')
 SAY_SHINKANSEN = L('{shinkansen}で{go-masu}', 'Saya naik shinkansen.', "I'm going by bullet train.", 'de-tool')
@@ -152,7 +152,7 @@ PAW15 = P.build([
                 'Say you eat with your family.'),
     ]),
     step('palm', 'Pilih perjalanan dan teman', 'Pick your ride and company', [], [
-        P.write('palm-tool', 'de-tool', '{what}で{go-masu}か', 'Tanya pergi naik apa.', 'Ask how someone is going.'),
+        P.write('palm-tool', 'de-tool', ['なにで{go-masu}か', '何で{go-masu}か'], 'Tanya pergi naik apa.', 'Ask how someone is going.'),
         P.write('palm-place', 'de-place', '[{self}は]{park}で{walk-masu}', 'Bilang kamu berjalan kaki di taman.',
                 'Say you walk in the park.'),
         P.write('palm-to', 'to', '{who}と{go-masu}か', 'Tanya pergi dengan siapa.', 'Ask who someone is going with.'),

@@ -82,7 +82,7 @@ STROLL_LETS = L('{park}で{stroll-mashou}', 'Ayo jalan-jalan di taman.', "Let's 
 
 MEET_SHALL = L('{station}で{meet-mashouka}', 'Bagaimana kalau bertemu di stasiun?', 'Shall we meet at the station?', 'mashouka')
 ASK_TIME = L('{nanji}に{meet-mashouka}', 'Kita bertemu jam berapa?', 'What time shall we meet?', 'mashouka')
-ASK_EAT = L('{what}を{eat-mashouka}', 'Kita makan apa?', 'What shall we eat?', 'mashouka')
+ASK_EAT = L('なにを{eat-mashouka}', 'Kita makan apa?', 'What shall we eat?', 'mashouka')
 BUY_SHALL = L('{dochira}を{buy-mashouka}', 'Kita beli yang mana?', 'Which one shall we buy?', 'mashouka')
 
 COFFEE_OR = L('{coffee}か{juice}を{drink-masu}', 'Saya minum kopi atau jus.', 'I drink coffee or juice.', 'ka')
@@ -95,7 +95,7 @@ BREAD_EGG = L('{bread}と{egg}を{eat-masu}', 'Saya makan roti dan telur.', 'I e
 SWEETS_YA = L('{sweets}や{juice}を{buy-masu}', 'Saya beli kue, jus, dan lain-lain.', 'I buy sweets, juice and so on.', 'to-ya')
 CINEMA_YA = L('{cinema}や{restaurant}に{go-masu}', 'Saya pergi ke bioskop, restoran, dan lain-lain.',
               'I go to cinemas, restaurants and so on.', 'to-ya')
-ASK_OTHER = L('{other}に{what}を{buy-masu}か', 'Beli apa lagi?', 'What else are you buying?', 'to-ya')
+ASK_OTHER = L('{other}になにを{buy-masu}か', 'Beli apa lagi?', 'What else are you buying?', 'to-ya')
 SAY_TO = L('{sweets}と{juice}です', 'Kue dan jus.', 'Sweets and juice.', 'to-ya')
 SAY_YA = L('{bread}や{egg}です', 'Roti, telur, dan lain-lain.', 'Bread, eggs and so on.', 'to-ya')
 
@@ -190,7 +190,7 @@ PAW16 = P.build([
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-masenka', 'masenka', '{pool}で{swim-masenka}', 'Ajak teman berenang di kolam renang.',
                 'Invite a friend to swim at the pool.'),
-        P.write('review-mashouka', 'mashouka', '{what}を{eat-mashouka}', 'Tanya mau makan apa.', 'Ask what to eat.'),
+        P.write('review-mashouka', 'mashouka', ['なにを{eat-mashouka}', '何を{eat-mashouka}'], 'Tanya mau makan apa.', 'Ask what to eat.'),
         P.write('review-ya', 'to-ya', dest('[{self}は]{cinema}や', 'restaurant', '{go-masu}'),
                 'Bilang kamu pergi ke bioskop, restoran, dan lain-lain.', 'Say you go to cinemas, restaurants and so on.'),
         P.write('review-mashou', 'mashou', '{together}に{eat-mashou}', 'Bilang ayo makan bersama.',
