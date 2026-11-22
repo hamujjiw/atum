@@ -65,11 +65,11 @@ L = P.line
 CARRIERS = P.carriers
 CARRIERS += [carrier('見', 'watch-v', 'み')]
 
-MOVIE_INVITE = L('{together}に{movie}を{watch-masenka}', 'Mau nonton film bersama?', 'Want to watch a movie together?', 'masenka')
-TENNIS_INVITE = L('{tomorrow}{tennis}を{do-masenka}', 'Besok mau main tenis?', 'Want to play tennis tomorrow?', 'masenka')
-COFFEE_INVITE = L('{kissaten}で{coffee}を{drink-masenka}', 'Mau minum kopi di kafe?', 'Want to have coffee at a café?', 'masenka')
-POOL_INVITE = L('{pool}で{swim-masenka}', 'Mau berenang di kolam renang?', 'Want to swim at the pool?', 'masenka')
-PLAY_INVITE = L('{together}に{play-masenka}', 'Mau main bareng?', 'Want to hang out?', 'masenka')
+MOVIE_INVITE = L('{together}に{movie}を{watch-masenka}', 'Apakah kamu mau nonton film bersama?', 'Want to watch a movie together?', 'masenka')
+TENNIS_INVITE = L('{tomorrow}{tennis}を{do-masenka}', 'Apakah besok kamu mau main tenis?', 'Want to play tennis tomorrow?', 'masenka')
+COFFEE_INVITE = L('{kissaten}で{coffee}を{drink-masenka}', 'Apakah kamu mau minum kopi di kafe?', 'Want to have coffee at a café?', 'masenka')
+POOL_INVITE = L('{pool}で{swim-masenka}', 'Apakah kamu mau berenang di kolam renang?', 'Want to swim at the pool?', 'masenka')
+PLAY_INVITE = L('{together}に{play-masenka}', 'Apakah kamu mau main bareng?', 'Want to hang out?', 'masenka')
 
 GO_LETS = L('{go-mashou}', 'Ayo pergi.', "Let's go.", 'mashou')
 WATCH_LETS = L('{movie}を{watch-mashou}', 'Ayo nonton film.', "Let's watch a movie.", 'mashou')
