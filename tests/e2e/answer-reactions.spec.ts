@@ -173,3 +173,32 @@ test('English feedback uses the same language as the question and Continue', asy
   await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible()
   await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
 })
+
+for (const result of ['right', 'wrong'] as const) {
+  test(`speaker cats play one ${result} reaction before settling`, async ({ page }) => {
+    await page.goto(`/_soal?type=L02&state=${result}&romaji=0`)
+    const speaker = page.locator('[data-shot] > [class*="body"] [data-reaction]')
+    await expect(speaker).toHaveCount(1)
+    const motions = await speaker.evaluate((el) =>
+      el.getAnimations({ subtree: true }).map((animation) => ({
+        name: (animation as CSSAnimation).animationName,
+        iterations: animation.effect?.getTiming().iterations,
+      })),
+    )
+    expect(
+      motions.some(({ name }) => name.includes(result === 'right' ? 'answer-hop' : 'answer-tilt')),
+    ).toBe(true)
+    expect(motions.every(({ iterations }) => iterations === 1)).toBe(true)
+    await expect
+      .poll(() =>
+        speaker.evaluate(
+          (el) =>
+            el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
+        ),
+      )
+      .toBe(0)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.reload()
+    expect(await speaker.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0)
+  })
+}
