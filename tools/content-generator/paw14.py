@@ -129,6 +129,7 @@ PAW14 = P.build([
         P.carrier('carrier-kuru', 'come-v', GO),
         P.write('kara-guided', 'kara-kuru', '[{self}は]{indonesia}から{come-masu}', 'Bilang kamu datang dari Indonesia.',
                 'Say you come from Indonesia.'),
+        match('go-come-words', GROUPS['go']),
         match('move-words', GROUPS['move']),
         match('street-words', ['road', 'corner', 'police-box']),
         match('thing-words', GROUPS['things']),
