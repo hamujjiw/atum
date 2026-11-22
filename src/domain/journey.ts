@@ -1,4 +1,4 @@
-import { citiesOf, cityOfStage, cityStages, stageNumber } from './city'
+import { citiesOf, cityOfStage, cityStages, HIDDEN_CITIES, stageNumber } from './city'
 import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
@@ -48,6 +48,23 @@ interface LearningCounts {
   kana: number
   kanji: number
   accuracy: number | null
+}
+
+/** Progres unit pada jalur yang tersedia, bukan perkiraan peluang lulus JLPT. */
+export function levelProgressOf(course: Course, progress: ProgressDoc) {
+  const levels = new Map<string, { level: string; done: number; total: number }>()
+  for (const stage of course.stages) {
+    if (!stage.level || HIDDEN_CITIES.includes(cityOfStage(course, stage))) continue
+    const entry = levels.get(stage.level) ?? { level: stage.level, done: 0, total: 0 }
+    entry.total += stage.units.length
+    entry.done += stage.units.filter(
+      (unit) => progress.units[unit.id]?.status === 'completed',
+    ).length
+    levels.set(stage.level, entry)
+  }
+  return [...levels.values()]
+    .filter(({ total }) => total > 0)
+    .map((entry) => ({ ...entry, percent: Math.round((entry.done / entry.total) * 100) }))
 }
 
 export function learningCounts(

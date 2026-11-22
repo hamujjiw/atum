@@ -176,6 +176,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
+    jlpt: 'Following JLPT levels N5 to N2',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -471,7 +472,8 @@ export const t: Strings = {
   },
 
   city: {
-    sign: (kanji: string, name: string) => `${name} station sign (${kanji})`,
+    sign: (kanji: string, name: string, level?: string) =>
+      `${name} station sign (${kanji})${level ? ` · ${level}` : ''}`,
     change: 'Change city',
     pickerTitle: 'Cities',
     number: (n: number, total: number) => `City ${n} of ${total}`,
@@ -895,6 +897,9 @@ export const t: Strings = {
     journeyTitle: 'Learning path',
     journeyStage: (city: string, id: number, count: number) => `${city} · Stage ${id} of ${count}`,
     journeyUnits: (done: number, total: number) => `${done} of ${total} units`,
+    levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
+    levelUnits: (level: string, done: number, total: number) =>
+      `${level}: ${done} of ${total} units completed`,
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
     seeMonth: 'See your monthly progress',

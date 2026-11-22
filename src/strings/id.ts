@@ -192,6 +192,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
+    jlpt: 'Disusun mengikuti JLPT N5 sampai N2',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -494,7 +495,8 @@ export const t = {
   },
 
   city: {
-    sign: (kanji: string, name: string) => `Papan stasiun ${name} (${kanji})`,
+    sign: (kanji: string, name: string, level?: string) =>
+      `Papan stasiun ${name} (${kanji})${level ? ` · ${level}` : ''}`,
     change: 'Ganti kota',
     pickerTitle: 'Kota',
     number: (n: number, total: number) => `Kota ${n} dari ${total}`,
@@ -924,6 +926,9 @@ export const t = {
     journeyStage: (city: string, id: number, count: number) =>
       `${city} · Tahap ${id} dari ${count}`,
     journeyUnits: (done: number, total: number) => `${done} dari ${total} unit`,
+    levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
+    levelUnits: (level: string, done: number, total: number) =>
+      `${level}: ${done} dari ${total} unit selesai`,
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
     seeMonth: 'Lihat progres bulananmu',

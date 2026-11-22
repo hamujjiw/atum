@@ -104,6 +104,7 @@ export function Onboarding() {
             <h1 id="judul-langkah" className={styles.title}>
               {t.onboarding.reasonTitle}
             </h1>
+            <p className={styles.hint}>{t.onboarding.jlpt}</p>
             {reasons.map((item) => (
               <Option
                 key={item.value}

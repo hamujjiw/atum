@@ -53,7 +53,8 @@ for (const account of ['new', 'migrated'] as const) {
       await page.clock.install({ time: new Date('2026-11-21T12:00:00') })
       await page.goto('/profil')
       const main = page.getByRole('main')
-      for (const text of ['こんにちは！', 'konnichiwa', 'とうきょう']) {
+      await expect(main.getByText('konnichiwa', { exact: true })).toHaveCount(0)
+      for (const text of ['こんにちは！', 'とうきょう']) {
         const line = main.getByText(text, { exact: true })
         await expect(line).toBeVisible()
         const boxes = await line.evaluate((element) => {
@@ -82,8 +83,13 @@ for (const account of ['new', 'migrated'] as const) {
         1,
       )
       const journey = main.getByRole('region', { name: 'Perjalanan belajar' })
-      await expect(journey.getByRole('progressbar', { name: /^\d+ dari \d+ unit$/ })).toBeVisible()
-      await expect(journey.getByText(/^\d+ \/ \d+$/)).toBeVisible()
+      await expect(
+        journey.getByRole('progressbar', { name: /^N5: \d+ dari \d+ unit selesai$/ }),
+      ).toBeVisible()
+      await expect(
+        journey.getByRole('progressbar', { name: /^N4: \d+ dari \d+ unit selesai$/ }),
+      ).toBeVisible()
+      await expect(journey.getByText(/^N5 · \d+%$/)).toBeVisible()
       await expect(main.getByRole('button', { name: 'Buat akun', exact: true })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
