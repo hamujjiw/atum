@@ -13,6 +13,7 @@ import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
+import { LevelExamRoute } from '@/screens/lesson/LevelExamRoute'
 import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
 import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
@@ -97,6 +98,7 @@ const routes: RouteObject[] = [
               { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
               { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
               { path: 'ujian-tahap/:stageId', element: <StageExamRoute /> },
+              { path: 'ujian-jlpt/:level', element: <LevelExamRoute /> },
               { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
               { path: 'tiket/:city', element: <TicketRoute /> },
             ],

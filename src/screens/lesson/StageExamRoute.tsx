@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
+import { cityOfStage, cityStages } from '@/domain/city'
 import { varyTest } from '@/domain/sessionVariety'
 import { useAsync } from '@/hooks/useAsync'
 import { audioService, contentService, progressService } from '@/services'
@@ -42,6 +43,7 @@ export function StageExamRoute() {
   if (!exam.data) return <NotReady />
   const content = exam.data
   const badge = stage.exam.badge
+  const cityFinal = cityStages(course, cityOfStage(course, stage)).at(-1)?.id === stage.id
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeStageExam({
@@ -78,7 +80,7 @@ export function StageExamRoute() {
   if (outcome.passed) {
     return (
       <UnitPassed
-        label={t.unitPassed.examLabel}
+        label={cityFinal ? stage.exam.title : t.unitPassed.examLabel}
         title={t.unitPassed.examTitle(stage.id)}
         count={{ label: t.unitPassed.units, value: stage.units.length }}
         next={null}

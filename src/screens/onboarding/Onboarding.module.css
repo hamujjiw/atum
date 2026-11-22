@@ -137,6 +137,18 @@
   text-align: center;
 }
 
+.jlpt {
+  composes: glass from '../../styles/Jlpt.module.css';
+
+  align-self: center;
+  justify-self: center;
+  width: fit-content;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-done-strong);
+  font-weight: var(--font-weight-heavy);
+}
+
 .foot {
   position: sticky;
   bottom: 0;
@@ -257,7 +269,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .body[data-grid] .title {
+  .body[data-grid] .title,
+  .body[data-grid] .hint {
     grid-column: 1 / -1;
   }
 

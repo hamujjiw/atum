@@ -75,6 +75,10 @@ Tamu yang membuka pelajaran kedua melihat modal S09 tanpa tombol "Nanti saja". T
 
 ## 2. Kurikulum dan konten
 
+### Informasi JLPT
+
+Jalur kota mengikuti tingkat JLPT: Fukuoka dan Hiroshima N5, Okayama dan Kobe N4, lalu N3 dan jembatan pra-N2. Informasi ini boleh tampil kepada pengguna, menggantikan larangan lama menyebut JLPT di antarmuka. Onboarding memakai satu baris "Disusun mengikuti JLPT N5 sampai N2". Badge stasiun dan progres tingkat di Profil memakai kuning yama. Persentasenya menghitung unit selesai di kota yang tersedia, bukan peluang lulus JLPT. Ujian akhir kota tetap memakai nama kota. "Ujian N5" terpisah: latihan ulang materi Fukuoka dan Hiroshima, dua soal tiap tahap, terbuka setelah 34 unitnya selesai. Satu node di akhir Hiroshima membuka pilihan latihan N5 atau ujian kota; baris N5 di Profil langsung membuka latihan. Percobaan ulang menyimpan nilai terbaik tanpa hadiah XP kelulusan berulang. Pola N4 mengikuti akhir Kobe ketika kotanya tersedia; Kobe tetap tersembunyi sekarang. Tidak ada janji lulus atau klaim meniru format ujian resmi JLPT.
+
 ### Tiga jalur belajar
 
 Tiga jalur belajar. **Belajar** (peta) hanya berisi kata dan kalimat beserta pemakaiannya; tidak ada Tahap 0 di peta. **Huruf** (tab, rute `/kana`) berisi hiragana, katakana, dan kanji. **Kata** (tab, rute `/kata`) berisi koleksi kata benda bergambar dengan progres sendiri (lihat Tab Kata). Peta berisi 8 tahap dan 16 unit (2 unit per tahap) sekitar 440 kata, 110 pola, dan 75 kanji. Tiap tahap diakhiri ujian tahap (`content/exams/tahap-{1..8}-ujian.json`): 1 Langkah Pertama, 2 Waktu dan Kegiatan, 3 Barang dan Perasaan, 4 Di Sekitar Kita, 5 Ingin dan Minta Tolong, 6 Bentuk Kata Kerja, 7 Pendapat dan Cerita, 8 Saling Membantu. Tiap tahap punya ringkasan (`summary`) di `stages.json`. Kota berikutnya ditambah sebagai bagian peta kota (lihat Roadmap).

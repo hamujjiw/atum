@@ -3,6 +3,80 @@ import { accountState, seedAccount } from './accounts'
 import { checkRuby } from './rubyCheck'
 import type { Page } from '@playwright/test'
 
+for (const theme of ['light', 'dark'] as const)
+  test(`choice furigana stays above kanji on the surrounding kana baseline: ${theme}`, async ({
+    page,
+  }) => {
+    test.setTimeout(30_000)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 375, height: 660 })
+    const state = accountState('new')
+    state.user!.settings.romaji = 'never'
+    state.srs.items = {}
+    await seedAccount(page, state)
+    await page.goto('/_soal?say=何を食べますか&romaji=0')
+    await expect(page.locator('ruby').first()).toBeVisible()
+    await page.evaluate(async (theme) => {
+      await document.fonts.ready
+      document.documentElement.dataset.theme = theme
+      const reactPath = '/node_modules/.vite/deps/react.js'
+      const domPath = '/node_modules/.vite/deps/react-dom_client.js'
+      const componentPath = '/src/components/exercises/ChoiceExercise.tsx'
+      const examPath = '/content/exams/tahap-3-ujian.json'
+      const react = await import(/* @vite-ignore */ reactPath)
+      const dom = await import(/* @vite-ignore */ domPath)
+      const { ChoiceExercise } = await import(/* @vite-ignore */ componentPath)
+      const { default: exam } = await import(/* @vite-ignore */ examPath)
+      const root = document.createElement('div')
+      root.id = 'choice-reading-regression'
+      Object.assign(root.style, {
+        position: 'fixed',
+        inset: '0',
+        padding: '16px',
+        background: 'var(--color-bg)',
+        zIndex: '10000',
+      })
+      document.body.append(root)
+      ;(dom.default ?? dom).createRoot(root).render(
+        (react.default ?? react).createElement(ChoiceExercise, {
+          question: exam.questions.find((question: { id: string }) => question.id === 'e15'),
+          checked: false,
+          selected: null,
+          onSelect: () => {},
+          autoAudio: false,
+        }),
+      )
+    }, theme)
+    const answers = page.locator('#choice-reading-regression [role="group"]')
+    await expect(answers.locator('button')).toHaveCount(3)
+    await expect(answers.locator('ruby')).toHaveCount(4)
+    await page.waitForFunction(() =>
+      document
+        .getElementById('choice-reading-regression')!
+        .getAnimations({ subtree: true })
+        .every((animation) => animation.playState === 'finished'),
+    )
+    expect((await checkRuby(page, '#choice-reading-regression')).failures).toEqual([])
+    const misaligned = await answers.locator('ruby[data-furigana]').evaluateAll((rubies) =>
+      rubies.flatMap((ruby) => {
+        const word = ruby.parentElement!
+        const kana = [...word.childNodes].find(
+          (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+        )
+        if (!kana) return []
+        const rect = (node: Node) => {
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          return range.getBoundingClientRect()
+        }
+        const difference = Math.abs(rect(ruby.firstChild!).top - rect(kana).top)
+        return difference > 1 ? [`${ruby.textContent}: ${difference.toFixed(1)}px`] : []
+      }),
+    )
+    expect(misaligned).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
+
 async function mountReading(
   page: Page,
   component: 'HintText' | 'ReadingWord' | 'Jp',

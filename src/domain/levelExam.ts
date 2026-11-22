@@ -1,0 +1,51 @@
+import { cityOfStage, HIDDEN_CITIES } from './city'
+import type { Course, ExamContent, Question } from './content'
+import type { ProgressDoc } from './progressModel'
+import { sample, shuffle } from './shuffle'
+
+export const LEVEL_EXAM_PASS = 0.8
+
+/** Batas tingkat mengikuti kota terakhirnya, termasuk kota yang belum dirilis. */
+export function levelExamOf(course: Course, progress: ProgressDoc, level: string) {
+  const stages = course.stages.filter((stage) => stage.level === level)
+  const last = stages.at(-1)
+  if (!last) return null
+  const city = cityOfStage(course, last)
+  if (HIDDEN_CITIES.includes(city)) return null
+  const units = stages.flatMap((stage) => stage.units)
+  const id = `jlpt-${level.toLowerCase()}`
+  const saved = progress.units[id]
+  return {
+    id,
+    level,
+    city,
+    stageId: last.id,
+    examIds: stages.flatMap((stage) => (stage.exam ? [stage.exam.id] : [])),
+    unlocked:
+      Boolean(saved) ||
+      (units.length > 0 && units.every((unit) => progress.units[unit.id]?.status === 'completed')),
+    passed: saved?.status === 'completed',
+  }
+}
+
+/** Dua soal tiap tahap: satu dengan bantuan dan satu tanpa bantuan, bukan format ujian resmi JLPT. */
+export function levelExamQuestions(exams: ExamContent[]): Question[] {
+  const aided: Question[] = []
+  const bare: Question[] = []
+  for (const exam of exams) {
+    const tag = (question: Question): Question => ({ ...question, id: `${exam.id}:${question.id}` })
+    aided.push(
+      ...sample(
+        exam.questions.filter((question) => !question.bare),
+        1,
+      ).map(tag),
+    )
+    bare.push(
+      ...sample(
+        exam.questions.filter((question) => question.bare),
+        1,
+      ).map(tag),
+    )
+  }
+  return [...shuffle(aided), ...shuffle(bare)]
+}

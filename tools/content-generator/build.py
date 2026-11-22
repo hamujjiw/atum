@@ -12,6 +12,8 @@ import re
 import subprocess
 import sys
 
+JLPT_LEVELS = {'fukuoka': 'N5', 'hiroshima': 'N5', 'okayama': 'N4', 'kobe': 'N4'}
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'mnn1'))
@@ -341,16 +343,20 @@ def write(root):
     for sid in [sid for cid in core.CITIES for sid in core.CITY_STAGES[cid]]:
         cid, number = core.STAGE_CITY[sid], core.stage_number(sid)
         title, summary, badge = core.STAGE_META[sid]
-        entry = {'id': sid, 'city': cid, 'number': number, 'level': 'N5', 'title': title}
+        level = JLPT_LEVELS[cid]
+        entry = {'id': sid, 'city': cid, 'number': number, 'level': level, 'title': title}
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
-            entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': f'Ujian Tahap {number}', 'badge': badge}
+            city_final = sid == core.CITY_STAGES[cid][-1]
+            exam_title = f'Ujian {core.CITIES[cid]["name"]}' if city_final else f'Ujian Tahap {number}'
+            core.en(exam_title, f'{core.CITIES[cid]["name"]} exam' if city_final else f'Stage {number} exam')
+            entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': exam_title, 'badge': badge}
         entry['summary'] = summary
         if core.KANJI_START in core.STAGES.get(sid, []) and stages and 'exam' in stages[-1]:
             # Gerbang kana: tahap tempat kanji dimulai baru terbuka setelah ujian tahap sebelumnya lulus.
             entry['kanaGate'] = stages[-1]['exam']['id']
         entry['units'] = [unit_meta(uid, i + 1) for i, uid in enumerate(core.STAGES.get(sid, []))]
         stages.append(entry)
-    cities = [{**meta, 'stages': core.CITY_STAGES[cid]} for cid, meta in core.CITIES.items()]
+    cities = [{**meta, 'jlptLevel': JLPT_LEVELS[cid], 'stages': core.CITY_STAGES[cid]} for cid, meta in core.CITIES.items()]
     dump(f'{root}/stages.json', {'contentVersion': CONTENT_VERSION, 'cities': cities, 'stages': stages,
                                  'focus': [meta for _, meta in core.OUT['focus']]})
 

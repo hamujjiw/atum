@@ -265,6 +265,8 @@ export interface CityMeta {
   summary: string
   /** Nama tingkat kota, misalnya "Mulai dari nol". */
   level?: string
+  /** Tingkat JLPT yang diikuti materi kota, terpisah dari nama tingkat deskriptif. */
+  jlptLevel?: string
   /** 3 sampai 5 kemampuan "setelah kota ini kamu bisa ...". */
   canDo?: string[]
   /** Id tahap kota ini, berurutan. */

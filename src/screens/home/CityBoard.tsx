@@ -198,14 +198,17 @@ export function StationSign({
     <div
       className={cx(styles.sign, compact && styles.signCompact)}
       role="img"
-      aria-label={t.city.sign(city.kanji, city.name)}
+      aria-label={t.city.sign(city.kanji, city.name, city.jlptLevel)}
     >
       <Skyline city={city.id} />
       <span className={styles.signName}>
         <span className={styles.signKanji} lang="ja">
           <KanjiRuby text={city.kanji} kana={city.kana} />
         </span>
-        <span className={styles.signRomaji}>{city.name}</span>
+        <span className={styles.signLabel}>
+          <span className={styles.signRomaji}>{city.name}</span>
+          {city.jlptLevel && <span className={styles.levelBadge}>{city.jlptLevel}</span>}
+        </span>
       </span>
       <span className={styles.signRail}>
         <span lang="ja">{previous ? `← ${previous}` : ''}</span>

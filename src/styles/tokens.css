@@ -254,6 +254,23 @@
   /* Bayangan kontak di bawah kaki kucing di atas latar bergambar; latarnya sama di mode gelap. */
   --shadow-ground: rgb(31 36 48 / 34%);
 
+  --jlpt-glass-blur: 12px;
+  --jlpt-glass-border-width: 1px;
+  --jlpt-glass-border: color-mix(in srgb, var(--color-done) 65%, transparent);
+  --jlpt-glass-background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-on-color) 8%, transparent),
+      transparent 48%,
+      color-mix(in srgb, var(--color-done) 12%, transparent)
+    ),
+    color-mix(in srgb, var(--color-done) 24%, transparent);
+  --shadow-jlpt-glass:
+    inset 0 1px 0 color-mix(in srgb, var(--color-on-color) 60%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-done) 18%, transparent);
+  --shadow-jlpt-glass-raised:
+    var(--shadow-jlpt-glass), 0 var(--button-depth) 0 var(--jlpt-glass-border);
+
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 250ms;

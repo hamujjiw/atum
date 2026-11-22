@@ -55,7 +55,7 @@ export default defineConfig({
     },
     {
       name: 'webkit-copy-layout',
-      testMatch: 'copy-layout.spec.ts',
+      testMatch: /(?:copy-layout|jlpt-levels)\.spec\.ts/,
       use: { ...devices['iPhone 13 Mini'], browserName: 'webkit' },
     },
     {

@@ -3,7 +3,8 @@ import { useLocation, useNavigate } from 'react-router'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
-import { Button, Cat, Icon, Skeleton } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon, Skeleton } from '@/components/ui'
+import { levelExamOf } from '@/domain/levelExam'
 import { nextChat } from '@/domain/chat'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
@@ -65,6 +66,9 @@ export function Home() {
   const [streakOpen, setStreakOpen] = useState(false)
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
+  const [examSheet, setExamSheet] = useState(false)
+  const levelExam = levelExamOf(course, state.progress, city.meta.jlptLevel ?? '')
+  const cityLevelExam = levelExam?.city === city.meta.id ? levelExam : null
   const splashDone = useSplashDone()
   const [status, setStatus] = useState<Status>(
     state.demo.homeStatus === 'test' ? 'loading' : 'ready',
@@ -154,6 +158,10 @@ export function Home() {
   }
 
   const onExam = (stage: StageView) => {
+    if (cityLevelExam?.stageId === stage.meta.id) {
+      setExamSheet(true)
+      return
+    }
     if (!stage.exam || (stage.exam.status === 'locked' && !admin)) {
       showToast(t.home.examLocked)
       return
@@ -288,6 +296,19 @@ export function Home() {
         </div>
         <PawMap
           stages={cityStages}
+          levelExam={
+            cityLevelExam
+              ? {
+                  stageId: cityLevelExam.stageId,
+                  title: t.jlpt.exam(cityLevelExam.level),
+                  status: cityLevelExam.passed
+                    ? 'done'
+                    : cityLevelExam.unlocked
+                      ? 'current'
+                      : 'locked',
+                }
+              : undefined
+          }
           slots={slots}
           openLessonId={open?.lesson.meta.id ?? null}
           currentRef={currentRef}
@@ -364,6 +385,36 @@ export function Home() {
           else navigate(path)
         }}
       />
+      {cityLevelExam && (
+        <BottomSheet open={examSheet} onClose={() => setExamSheet(false)} title={t.jlpt.choose}>
+          <Button
+            block
+            className={styles.levelExamAction}
+            disabled={!cityLevelExam.unlocked}
+            onClick={() => {
+              setExamSheet(false)
+              const path = `/ujian-jlpt/${cityLevelExam.level}`
+              if (guestBlocked) setLoginFor(path)
+              else navigate(path)
+            }}
+          >
+            {t.jlpt.exam(cityLevelExam.level)}
+          </Button>
+          <Button
+            block
+            variant="ghost"
+            disabled={cityStages.at(-1)?.exam?.status === 'locked'}
+            onClick={() => {
+              setExamSheet(false)
+              const path = `/ujian-tahap/${cityLevelExam.stageId}`
+              if (guestBlocked) setLoginFor(path)
+              else navigate(path)
+            }}
+          >
+            {cityStages.at(-1)?.exam?.title}
+          </Button>
+        </BottomSheet>
+      )}
       <LoginPrompt
         open={loginFor !== null}
         required

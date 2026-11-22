@@ -1,3 +1,10 @@
+.levelExamLabel {
+  composes: glass from '../../styles/Jlpt.module.css';
+
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+}
+
 .map {
   container-type: inline-size;
   display: flex;
@@ -647,6 +654,21 @@
   background: radial-gradient(circle at 50% 30%, var(--color-done-light), var(--color-done) 72%);
   box-shadow: 0 6px 0 var(--color-done-edge);
   color: var(--color-done-ink);
+}
+
+.levelExamNode {
+  composes: glass from '../../styles/Jlpt.module.css';
+}
+
+.examNode.levelExamNode {
+  background: var(--jlpt-glass-background);
+  box-shadow: var(--shadow-jlpt-glass-raised);
+  color: var(--color-done-strong);
+}
+
+.examNode.levelExamNode:active {
+  box-shadow: var(--shadow-jlpt-glass);
+  transform: translateY(var(--button-depth));
 }
 
 .examCurrent {
