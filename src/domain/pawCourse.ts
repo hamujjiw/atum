@@ -2,6 +2,7 @@ import paw03 from '../../content/paw-03.json' with { type: 'json' }
 import paw04 from '../../content/paw-04.json' with { type: 'json' }
 import paw05 from '../../content/paw-05.json' with { type: 'json' }
 import paw06 from '../../content/paw-06.json' with { type: 'json' }
+import paw07 from '../../content/paw-07.json' with { type: 'json' }
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
@@ -53,7 +54,7 @@ export type CoursePaw = {
   steps: CoursePawStep[]
 }
 
-export const pawCourse = [paw03, paw04, paw05, paw06] as CoursePaw[]
+export const pawCourse = [paw03, paw04, paw05, paw06, paw07] as CoursePaw[]
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
