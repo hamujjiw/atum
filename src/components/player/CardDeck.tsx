@@ -299,7 +299,14 @@ export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckPr
   if (card.kind === 'word') {
     const item = items[card.itemId]
     return item ? (
-      <TeachCard key={item.id} item={item} autoAudio={false} compact onContinue={onNext} />
+      <TeachCard
+        key={item.id}
+        item={item}
+        autoAudio={false}
+        compact
+        showRomaji={romajiMode !== 'never'}
+        onContinue={onNext}
+      />
     ) : null
   }
   const steps = (entry: Card) =>

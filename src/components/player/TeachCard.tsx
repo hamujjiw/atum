@@ -24,21 +24,6 @@ interface TeachCardProps {
   showRomaji?: boolean
 }
 
-function Breakdown({ word }: { word: string }) {
-  const parts = [...word].map((char) => ({ char, romaji: romajiOf(char) }))
-  if (parts.length < 2 || parts.some((part) => !part.romaji)) return null
-  return (
-    <div className={styles.breakdown} aria-label={t.teach.breakdown}>
-      {parts.map((part, index) => (
-        <span key={index} className={styles.part}>
-          <Jp className={styles.partKana}>{part.char}</Jp>
-          <span className={styles.partRomaji}>{part.romaji}</span>
-        </span>
-      ))}
-    </div>
-  )
-}
-
 const SMALL_Y: Record<string, string> = {
   ゃ: 'ya',
   ゅ: 'yu',
@@ -90,7 +75,7 @@ function relationOf(item: Item): { tiles: TileData[]; note: string } | null {
 }
 
 /** Hubungan huruf baru dengan huruf yang sudah dikenal: dakuten, yōon, atau pasangan hiragana. */
-function Relation({ item }: { item: Item }) {
+function Relation({ item, showRomaji }: { item: Item; showRomaji: boolean }) {
   const relation = relationOf(item)
   if (!relation) return null
   return (
@@ -99,12 +84,12 @@ function Relation({ item }: { item: Item }) {
         {relation.tiles.map((tile, index) => (
           <span key={index} className={styles.relationStep}>
             {index > 0 && <span aria-hidden="true">+</span>}
-            <Tile kana={tile.kana} romaji={tile.romaji} />
+            <Tile kana={tile.kana} romaji={showRomaji ? tile.romaji : undefined} />
           </span>
         ))}
         <span className={styles.relationStep}>
           <span aria-hidden="true">=</span>
-          <Tile kana={item.jp} romaji={item.romaji} />
+          <Tile kana={item.jp} romaji={showRomaji ? item.romaji : undefined} />
         </span>
       </div>
       <span className={styles.relationNote}>{relation.note}</span>
@@ -166,7 +151,7 @@ export function TeachCard({
   autoAudio,
   compact = false,
   onContinue,
-  showRomaji = true,
+  showRomaji = false,
 }: TeachCardProps) {
   const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
@@ -238,7 +223,7 @@ export function TeachCard({
                 )}
               </AidContext>
             ) : (
-              item.jp
+              <ReadingWord text={item.jp} kana={item.kana ?? item.audioText} />
             )}
           </Jp>
           {item.type === 'kanji' ? (
@@ -247,18 +232,16 @@ export function TeachCard({
             </AidContext>
           ) : item.type === 'kana' ? (
             <>
-              <span className={styles.reading}>
-                <span className={styles.readingLabel}>{t.teach.readAs}</span>
-                {item.romaji}
-              </span>
-              <Relation item={item} />
+              {showRomaji && (
+                <span className={styles.reading}>
+                  <span className={styles.readingLabel}>{t.teach.readAs}</span>
+                  {item.romaji}
+                </span>
+              )}
+              <Relation item={item} showRomaji={showRomaji} />
             </>
           ) : (
             <>
-              {!compact && showRomaji && <Breakdown word={item.jp} />}
-              {!compact && showRomaji && item.romaji && (
-                <span className={styles.romaji}>{item.romaji}</span>
-              )}
               {item.meaning && (
                 <span className={carrier ? styles.reading : styles.meaning}>
                   {carrier ? item.meaning : `= ${item.meaning}`}

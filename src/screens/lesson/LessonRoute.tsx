@@ -18,7 +18,6 @@ import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { FingerDone } from './FingerDone'
 import { Loading, NotReady } from './NotReady'
-import { RomajiNotice } from './RomajiNotice'
 import { PawLesson } from './PawLesson'
 import { Paw02Lesson } from './Paw02Lesson'
 import { newItemsText, resultStats } from './format'
@@ -27,7 +26,7 @@ import { freshIntroItems } from '@/domain/freshIntro'
 import { activeSrs, taughtBefore } from '@/domain/taught'
 import { CAFE_PATH, cafeReplaySession } from '@/domain/cafe'
 
-type Phase = 'notice' | 'play' | 'summary' | 'finger' | 'login'
+type Phase = 'play' | 'summary' | 'finger' | 'login'
 
 export function LessonRoute() {
   const { lessonId = '' } = useParams()
@@ -38,7 +37,7 @@ export function LessonRoute() {
 
 function CourseLesson({ lessonId }: { lessonId: string }) {
   const navigate = useNavigate()
-  const { progress, srs, user } = useAppState()
+  const { progress, srs } = useAppState()
   const found = findLesson(course, lessonId)
   const unitId = found?.unit.id ?? ''
   const unit = useAsync(() => contentService.getUnit(unitId), [unitId])
@@ -58,14 +57,7 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
     if (admin && Number.isInteger(picked) && picked >= 1 && picked <= total) return picked - 1
     return done < total ? done : cafeReplaySession(lessonId, total)
   })
-  // Pertama kali masuk unit tanpa romaji (kana sudah tamat): beri tahu dulu, dengan pilihan tetap memakai romaji.
-  const [phase, setPhase] = useState<Phase>(() =>
-    found?.unit.romajiMode === 'never' &&
-    !user?.settings.romajiNotice &&
-    user?.settings.romaji !== 'always'
-      ? 'notice'
-      : 'play',
-  )
+  const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null)
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [start] = useState(() => ({
@@ -174,21 +166,6 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
   }
   const openCafe = () => navigate(CAFE_PATH)
 
-  if (phase === 'notice') {
-    return (
-      <RomajiNotice
-        onReady={() => {
-          void progressService.updateSettings({ romajiNotice: true, romaji: 'never' })
-          setPhase('play')
-        }}
-        onKeepRomaji={() => {
-          void progressService.updateSettings({ romajiNotice: true, romaji: 'always' })
-          setPhase('play')
-        }}
-      />
-    )
-  }
-
   if (phase === 'play') {
     return (
       <LessonPlayer
@@ -197,7 +174,6 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
         cards={session.cards}
         introduced={introduced}
         items={itemsById}
-        romajiMode={found.unit.romajiMode}
         onExit={() => navigate('/belajar')}
         onFinish={finish}
       />

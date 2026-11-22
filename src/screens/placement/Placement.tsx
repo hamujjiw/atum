@@ -174,6 +174,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
         : t.placement.unitPart(unitCode(step.unit))
     return (
       <LessonPlayer
+        kanaStage
         key={`${step.part}-${step.round}`}
         questions={step.questions}
         items={itemsById}

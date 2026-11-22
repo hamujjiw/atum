@@ -9,6 +9,7 @@ import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
 import { KANA_STAGE_PATH, kanaPassed } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
+import { aidOn } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
@@ -72,7 +73,8 @@ export function KanaTable() {
 
 function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const navigate = useNavigate()
-  const { progress, srs } = useAppState()
+  const { progress, srs, user } = useAppState()
+  const showRomaji = aidOn(user?.settings.romaji)
   const [open, setOpen] = useState<KanaCell | null>(null)
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
@@ -149,13 +151,17 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                     level(cell.id) === 0 && styles.cellNew,
                     level(cell.id) >= MASTERED_LEVEL && styles.cellMastered,
                   )}
-                  aria-label={t.kana.cellLabel(cell.kana, cell.romaji, levelText(level(cell.id)))}
+                  aria-label={t.kana.cellLabel(
+                    cell.kana,
+                    showRomaji ? cell.romaji : '',
+                    levelText(level(cell.id)),
+                  )}
                   onClick={() => tap(cell)}
                 >
                   <Jp glyph className={styles.kana}>
                     {cell.kana}
                   </Jp>
-                  <span className={styles.romaji}>{cell.romaji}</span>
+                  {showRomaji && <span className={styles.romaji}>{cell.romaji}</span>}
                   {level(cell.id) > 0 && (
                     <Mastery level={level(cell.id)} size={18} className={styles.cellPaw} />
                   )}
@@ -183,7 +189,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                 </Jp>
               </button>
               <span className={styles.sheetText}>
-                <span className={styles.sheetRomaji}>{open.romaji}</span>
+                {showRomaji && <span className={styles.sheetRomaji}>{open.romaji}</span>}
                 <span className={styles.sheetLevel}>
                   {openLevel > 0 && (
                     <Mastery level={openLevel} size={20} className={styles.cellPaw} />
@@ -203,7 +209,7 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
                   <HintText text={example.jp} hints={false} className={styles.exampleJp} />
                   <span className={page.grow}>
                     <span>{example.meaning}</span>
-                    <span className={page.micro}>{example.romaji}</span>
+                    {showRomaji && <span className={page.micro}>{example.romaji}</span>}
                   </span>
                   <Icon name="volume" size={20} className={styles.exampleIcon} />
                 </button>

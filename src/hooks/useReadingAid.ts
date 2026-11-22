@@ -16,7 +16,7 @@ export const EXERCISE_AID: Aid = { ...FULL_AID, romaji: false }
 export const PLACEMENT_AID: Aid = { ...EXERCISE_AID, taps: false }
 export const NO_AID: Aid = { ...PLACEMENT_AID, audio: false }
 
-export const AidContext = createContext<Aid>(FULL_AID)
+export const AidContext = createContext<Aid>(EXERCISE_AID)
 
 export function useAid(): Aid {
   return use(AidContext)

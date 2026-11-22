@@ -14,6 +14,7 @@ import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
 import { capitalFirst } from '@/domain/layoutScale'
+import { kanaListeningQuestion } from '@/domain/exerciseDisplay'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
@@ -36,7 +37,7 @@ import {
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import { AidContext, EXERCISE_AID, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -86,6 +87,7 @@ interface LessonPlayerProps {
   }
   label?: string
   romajiMode?: RomajiMode
+  kanaStage?: boolean
   onExit: () => void
   onFinish: (result: PlayerResult) => void
   /** Rentang bilah kemajuan untuk rangkaian yang dibagi beberapa sesi, misalnya tes penempatan. */
@@ -116,7 +118,7 @@ function textsOf(value: unknown, out: string[] = []): string[] {
 }
 
 export function LessonPlayer({
-  questions,
+  questions: sourceQuestions,
   cards = NO_CARDS,
   introduced,
   items,
@@ -127,12 +129,20 @@ export function LessonPlayer({
   centerExercises = false,
   gradeTyped,
   label,
-  romajiMode = 'always',
+  romajiMode = 'never',
+  kanaStage = false,
   onExit,
   onFinish,
   progressRange,
   passMark,
 }: LessonPlayerProps) {
+  const questions = useMemo(
+    () =>
+      kanaStage
+        ? sourceQuestions
+        : sourceQuestions.map((question) => kanaListeningQuestion(question, items)),
+    [sourceQuestions, items, kanaStage],
+  )
   const { user, srs } = useAppState()
   const active = useActiveSrs()
   const autoAudio = !fixedTeaching && (user?.settings.autoAudio ?? true)
@@ -452,7 +462,7 @@ export function LessonPlayer({
   }
 
   return (
-    <AidContext value={silent ? PLACEMENT_AID : fixedTeaching ? aid : FULL_AID}>
+    <AidContext value={silent ? PLACEMENT_AID : aid}>
       <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
         <div className={styles.top}>
           <IconButton
@@ -519,7 +529,7 @@ export function LessonPlayer({
         )}
 
         {question && toTeach && items[toTeach] && !pop && (
-          <AidContext value={FULL_AID}>
+          <AidContext value={aid}>
             <TeachCard
               showRomaji={romajiMode !== 'never'}
               key={toTeach}

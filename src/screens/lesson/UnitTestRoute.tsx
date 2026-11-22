@@ -65,7 +65,6 @@ export function UnitTestRoute() {
         items={itemsById}
         mode="test"
         label={skip ? t.summary.skipLabel(meta.code) : meta.test.title}
-        romajiMode={meta.romajiMode}
         onExit={() => navigate('/belajar')}
         onFinish={finish}
       />
