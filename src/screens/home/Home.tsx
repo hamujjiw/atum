@@ -269,6 +269,7 @@ export function Home() {
         <DemoReturn className={styles.demoReturn} />
         <div className={styles.cityHead}>
           <CityHeader
+            key={city.meta.id}
             city={city}
             index={cityIndex}
             total={view.cities.length}
