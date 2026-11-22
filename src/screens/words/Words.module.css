@@ -80,9 +80,14 @@
 .word rt,
 .sheetWord rt {
   color: inherit;
-  font-size: var(--furigana-size);
+  font-size: var(--type-label);
   font-weight: var(--font-weight);
   line-height: var(--type-label-leading);
+}
+
+.word rt:not([lang='ja-Latn']),
+.sheetWord rt:not([lang='ja-Latn']) {
+  font-size: var(--furigana-size);
 }
 
 .dots {

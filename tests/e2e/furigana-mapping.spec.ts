@@ -7,7 +7,7 @@ async function mountReading(
   page: Page,
   component: 'HintText' | 'ReadingWord' | 'Jp',
   text: string,
-  wordClass?: 'word' | 'sheetWord',
+  wordClass?: 'word' | 'sheetWord' | 'exampleWord',
 ) {
   const state = accountState('new')
   state.user!.settings.romaji = 'always'
@@ -30,7 +30,10 @@ async function mountReading(
       root.lang = 'ja'
       Object.assign(root.style, { width: '320px', fontSize: '20px' })
       if (wordClass) {
-        const stylePath = '/src/screens/words/Words.module.css'
+        const stylePath =
+          wordClass === 'exampleWord'
+            ? '/src/components/player/Teach.module.css'
+            : '/src/screens/words/Words.module.css'
         const { default: styles } = await import(/* @vite-ignore */ stylePath)
         root.className = styles[wordClass]
       }
@@ -55,6 +58,14 @@ test('furigana stays clear of neighboring romaji in story text', async ({ page }
   const report = await checkRuby(page, '#reading-regression')
   expect(report.failures.filter((failure) => failure.includes('menumpuk'))).toEqual([])
 })
+
+for (const wordClass of ['word', 'sheetWord', 'exampleWord'] as const)
+  test(`kana-only romaji retains 13px in ${wordClass}`, async ({ page }) => {
+    await mountReading(page, 'ReadingWord', 'すし', wordClass)
+    const readings = page.locator('#reading-regression rt[lang="ja-Latn"]')
+    expect(await readings.count()).toBeGreaterThan(0)
+    for (const reading of await readings.all()) await expect(reading).toHaveCSS('font-size', '13px')
+  })
 
 for (const account of ['new', 'migrated'] as const)
   for (const romaji of ['always', 'never'] as const)
