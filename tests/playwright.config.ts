@@ -17,7 +17,7 @@ export default defineConfig({
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
       name: 'webkit-furigana',
-      testMatch: 'furigana-mapping.spec.ts',
+      testMatch: /(?:furigana-mapping|paw-reading)\.spec\.ts/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',

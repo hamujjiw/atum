@@ -36,7 +36,7 @@ import {
 } from '@/domain/lessonQueue'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
-import { AidContext, EXERCISE_AID, FULL_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -127,7 +127,7 @@ export function LessonPlayer({
   centerExercises = false,
   gradeTyped,
   label,
-  romajiMode = 'always',
+  romajiMode = 'never',
   onExit,
   onFinish,
   progressRange,
@@ -452,7 +452,7 @@ export function LessonPlayer({
   }
 
   return (
-    <AidContext value={silent ? PLACEMENT_AID : fixedTeaching ? aid : FULL_AID}>
+    <AidContext value={silent ? PLACEMENT_AID : aid}>
       <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
         <div className={styles.top}>
           <IconButton
@@ -519,7 +519,7 @@ export function LessonPlayer({
         )}
 
         {question && toTeach && items[toTeach] && !pop && (
-          <AidContext value={FULL_AID}>
+          <AidContext value={aid}>
             <TeachCard
               showRomaji={romajiMode !== 'never'}
               key={toTeach}

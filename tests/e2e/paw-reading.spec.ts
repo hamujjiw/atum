@@ -1,0 +1,84 @@
+import { expect, test, type Page } from './base'
+import { accountState, seedAccount } from './accounts'
+
+async function expectNoRomaji(page: Page) {
+  await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+  await expect(page.locator('[class*="Romaji"], [class*="_romaji_"]')).toHaveCount(0)
+}
+
+for (const romaji of ['always', 'auto'] as const) {
+  test(`Paw story ignores ${romaji} romaji and respects learned kanji`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 660 })
+    const state = accountState('new')
+    state.user!.settings.romaji = romaji
+    state.progress.units['k2-u12'] = { status: 'completed' }
+    state.srs.items = {}
+    await seedAccount(page, state)
+    await page.goto('/cerita/k2-u12')
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page.locator('ruby[data-furigana] rt')).toHaveText('わたし')
+    await expectNoRomaji(page)
+    const reading = page.locator('ruby[data-furigana] rt > span')
+    await expect(reading).toBeVisible()
+    expect(
+      await reading.evaluate((node) => {
+        const transform = getComputedStyle(node).transform
+        return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a
+      }),
+    ).toBeGreaterThanOrEqual(0.95)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+
+    await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('atum:v1')!)
+      state.srs.items['kanji:私'] = { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    })
+    await page.reload()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page.locator('ruby[data-furigana]')).toHaveCount(0)
+    await expectNoRomaji(page)
+  })
+}
+
+test('Words list, detail and both card faces contain no romaji', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.settings.romaji = 'always'
+  await seedAccount(page, state)
+  await page.goto('/kata')
+  const word = page.getByRole('button', { name: /アメリカ/ }).first()
+  await expect(word).toBeVisible()
+  await expectNoRomaji(page)
+  await word.click()
+  await expect(page.locator('dialog[open]')).toBeVisible()
+  await expectNoRomaji(page)
+  await page.goto('/pelajari-kata')
+  await expect(page.getByText('Kata baru', { exact: true })).toBeVisible()
+  await expectNoRomaji(page)
+  await page.getByRole('button', { name: 'Balik kartu', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Lihat depan', exact: true })).toBeVisible()
+  await expectNoRomaji(page)
+})
+
+test('Paw teaching cards and profile do not restore romaji', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.settings.romaji = 'always'
+  state.user!.settings.romajiNotice = false
+  await seedAccount(page, state)
+  await page.goto('/pelajaran/k2-u1-l1')
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+  await expectNoRomaji(page)
+  await page.goto('/profil')
+  await expect(page.getByRole('button', { name: 'Pengaturan', exact: true }).first()).toBeVisible()
+  await expectNoRomaji(page)
+})
+
+test('kana introduction retains its romaji', async ({ page }) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/kana')
+  const letter = page.getByRole('button', { name: /^あ[,、]/ })
+  await expect(letter).toBeVisible()
+  await expect(letter).toContainText('a')
+  await page.goto('/pelajari-kana/hira')
+  await expect(page.getByText('Huruf baru', { exact: true })).toBeVisible()
+  await expect(page.getByText('Dibaca', { exact: true }).locator('..')).toContainText('a')
+})

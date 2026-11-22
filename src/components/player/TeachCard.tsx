@@ -24,21 +24,6 @@ interface TeachCardProps {
   showRomaji?: boolean
 }
 
-function Breakdown({ word }: { word: string }) {
-  const parts = [...word].map((char) => ({ char, romaji: romajiOf(char) }))
-  if (parts.length < 2 || parts.some((part) => !part.romaji)) return null
-  return (
-    <div className={styles.breakdown} aria-label={t.teach.breakdown}>
-      {parts.map((part, index) => (
-        <span key={index} className={styles.part}>
-          <Jp className={styles.partKana}>{part.char}</Jp>
-          <span className={styles.partRomaji}>{part.romaji}</span>
-        </span>
-      ))}
-    </div>
-  )
-}
-
 const SMALL_Y: Record<string, string> = {
   ゃ: 'ya',
   ゅ: 'yu',
@@ -166,7 +151,7 @@ export function TeachCard({
   autoAudio,
   compact = false,
   onContinue,
-  showRomaji = true,
+  showRomaji = false,
 }: TeachCardProps) {
   const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
@@ -238,7 +223,7 @@ export function TeachCard({
                 )}
               </AidContext>
             ) : (
-              item.jp
+              <ReadingWord text={item.jp} kana={item.kana ?? item.audioText} />
             )}
           </Jp>
           {item.type === 'kanji' ? (
@@ -247,18 +232,18 @@ export function TeachCard({
             </AidContext>
           ) : item.type === 'kana' ? (
             <>
-              <span className={styles.reading}>
-                <span className={styles.readingLabel}>{t.teach.readAs}</span>
-                {item.romaji}
-              </span>
-              <Relation item={item} />
+              {showRomaji && (
+                <>
+                  <span className={styles.reading}>
+                    <span className={styles.readingLabel}>{t.teach.readAs}</span>
+                    {item.romaji}
+                  </span>
+                  <Relation item={item} />
+                </>
+              )}
             </>
           ) : (
             <>
-              {!compact && showRomaji && <Breakdown word={item.jp} />}
-              {!compact && showRomaji && item.romaji && (
-                <span className={styles.romaji}>{item.romaji}</span>
-              )}
               {item.meaning && (
                 <span className={carrier ? styles.reading : styles.meaning}>
                   {carrier ? item.meaning : `= ${item.meaning}`}

@@ -48,23 +48,22 @@ async function mountReading(
     },
     { component, text, wordClass },
   )
-  await expect(page.locator('#reading-regression ruby')).not.toHaveCount(0)
+  await expect(page.locator('#reading-regression')).toBeVisible()
 }
 
-test('furigana stays clear of neighboring romaji in story text', async ({ page }) => {
+test('story text keeps kanji furigana but never adds romaji', async ({ page }) => {
   await mountReading(page, 'HintText', 'ここは私にはらわせてください。')
   await expect(page.locator('#reading-regression ruby[data-furigana] rt')).toHaveText('わたし')
-  expect(await page.locator('#reading-regression rt[lang="ja-Latn"]').count()).toBeGreaterThan(0)
+  await expect(page.locator('#reading-regression rt[lang="ja-Latn"]')).toHaveCount(0)
   const report = await checkRuby(page, '#reading-regression')
   expect(report.failures.filter((failure) => failure.includes('menumpuk'))).toEqual([])
 })
 
 for (const wordClass of ['word', 'sheetWord', 'exampleWord'] as const)
-  test(`kana-only romaji retains 13px in ${wordClass}`, async ({ page }) => {
+  test(`kana-only words have no romaji in ${wordClass}`, async ({ page }) => {
     await mountReading(page, 'ReadingWord', 'すし', wordClass)
-    const readings = page.locator('#reading-regression rt[lang="ja-Latn"]')
-    expect(await readings.count()).toBeGreaterThan(0)
-    for (const reading of await readings.all()) await expect(reading).toHaveCSS('font-size', '13px')
+    await expect(page.locator('#reading-regression')).toHaveText('すし')
+    await expect(page.locator('#reading-regression rt')).toHaveCount(0)
   })
 
 test('Japanese café replies preserve spaces between words', async ({ page }) => {

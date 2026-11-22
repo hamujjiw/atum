@@ -23,7 +23,7 @@ function levelText(level: number) {
   return level === 0 ? t.words.notLearned : t.words.level(level)
 }
 
-/** Kata berkanji diberi romaji kata utuh atau furigana, sesuai bantuan bacaan. */
+/** Furigana hanya untuk kanji yang belum dipelajari. */
 function Word({ item, className }: { item: Item; className?: string }) {
   return (
     <Jp className={className}>

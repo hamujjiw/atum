@@ -131,7 +131,6 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
         <span key={line.jp + line.id} className={styles.bubble}>
           <span className={styles.bubbleTop}>
             <Jp className={styles.bubbleJp}>{line.jp}</Jp>
-            <span className={styles.bubbleRomaji}>{line.romaji}</span>
           </span>
           <span className={styles.bubbleId}>{line.id}</span>
         </span>
