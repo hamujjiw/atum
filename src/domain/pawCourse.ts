@@ -13,6 +13,7 @@ import paw14 from '../../content/paw-14.json' with { type: 'json' }
 import paw15 from '../../content/paw-15.json' with { type: 'json' }
 import paw16 from '../../content/paw-16.json' with { type: 'json' }
 import paw17 from '../../content/paw-17.json' with { type: 'json' }
+import paw18 from '../../content/paw-18.json' with { type: 'json' }
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
@@ -80,6 +81,7 @@ export const pawCourse = [
   paw15,
   paw16,
   paw17,
+  paw18,
 ] as CoursePaw[]
 
 const wordIds = new Map<string, string>()
