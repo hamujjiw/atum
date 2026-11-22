@@ -203,6 +203,7 @@ export const t: Strings = {
 
   kanaGate: {
     title: 'Kana first',
+    lockedDetail: 'Master kana to unlock Paw and Kanji.',
     unlockDetail: 'Read and type kana to unlock Paw.',
     learn: 'Learn kana',
     test: 'Kana test',
