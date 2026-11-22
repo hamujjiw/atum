@@ -1,0 +1,169 @@
+import paw10  # noqa: F401  kata Paw 10 terdaftar lebih dulu
+from pawkit import Paw, carrier, match, step, text, understand, word
+
+
+def form(key, jp, id, en, *spellings):
+    return {**word(key, jp, id, en, *spellings), 'form': True}
+
+
+WORDS = [
+    word('morning-t', 'あさ', 'pagi', 'morning', '朝'),
+    word('noon', 'ひる', 'siang', 'noon', '昼'),
+    word('night', 'よる', 'malam', 'night', '夜'),
+    word('every-day', 'まいにち', 'setiap hari', 'every day', '毎日'),
+    word('every-morning', 'まいあさ', 'setiap pagi', 'every morning', '毎朝'),
+    word('every-night', 'まいばん', 'setiap malam', 'every night', '毎晩'),
+    word('wake-v', 'おきる', 'bangun', 'to get up', '起きる'),
+    word('sleep-v', 'ねる', 'tidur', 'to sleep', '寝る'),
+    word('good-night', 'おやすみなさい', 'selamat tidur', 'good night', 'お休みなさい'),
+    form('wake-masu', 'おきます', 'bangun (sopan)', 'get up (polite)', '起きます'),
+    form('sleep-masu', 'ねます', 'tidur (sopan)', 'sleep (polite)', '寝ます'),
+    word('rest-v', 'やすむ', 'istirahat', 'to rest', '休む'),
+    word('study-v', 'べんきょうする', 'belajar', 'to study', '勉強する'),
+    word('read-v', 'よむ', 'membaca', 'to read', '読む'),
+    word('write-v', 'かく', 'menulis', 'to write', '書く'),
+    word('listen-v', 'きく', 'mendengar', 'to listen', '聞く'),
+    word('watch-v', 'みる', 'menonton', 'to watch', '見る'),
+    word('do-v', 'する', 'melakukan', 'to do'),
+    form('rest-masu', 'やすみます', 'istirahat (sopan)', 'rest (polite)', '休みます'),
+    form('study-masu', 'べんきょうします', 'belajar (sopan)', 'study (polite)', '勉強します'),
+    form('read-masu', 'よみます', 'membaca (sopan)', 'read (polite)', '読みます'),
+    form('write-masu', 'かきます', 'menulis (sopan)', 'write (polite)', '書きます'),
+    form('watch-masu', 'みます', 'menonton (sopan)', 'watch (polite)', '見ます'),
+    form('eat-masen', 'たべません', 'tidak makan', "don't eat", '食べません'),
+    form('drink-masen', 'のみません', 'tidak minum', "don't drink", '飲みません'),
+    form('watch-masen', 'みません', 'tidak menonton', "don't watch", '見ません'),
+    form('read-masen', 'よみません', 'tidak membaca', "don't read", '読みません'),
+    word('always', 'いつも', 'selalu', 'always'),
+    word('often', 'よく', 'sering', 'often'),
+    word('sometimes', 'ときどき', 'kadang-kadang', 'sometimes', '時々'),
+    word('not-much', 'あまり', 'jarang (+ません)', 'not much (+ません)'),
+    word('wear-v', 'きる', 'memakai (baju)', 'to wear', '着る'),
+    word('take-off-v', 'ぬぐ', 'melepas (baju)', 'to take off', '脱ぐ'),
+    word('wash-v', 'あらう', 'mencuci', 'to wash', '洗う'),
+]
+
+P = Paw(11, text('Ceritakan rutinitas', 'Tell your routine'), WORDS, [], {
+    'freq': {'title': 'まいにち・よく＋Vます',
+             'reason': text('まいにち, よく, ときどき, いつも pakai ます.', 'まいにち, よく, ときどき, いつも take ます.')},
+    'masen': {'title': 'Vません',
+              'reason': text('Tidak melakukan: ます jadi ません.', "Don't do it: ます becomes ません.")},
+    'amari': {'title': 'あまりVません',
+              'reason': text('あまり selalu dengan ません.', 'あまり always takes ません.')},
+}, prev='paw-10')
+L = P.line
+CARRIERS = P.carriers
+CARRIERS += [carrier('毎', 'every-day', 'まい'), carrier('朝', 'morning-t', 'あさ'), carrier('夜', 'night', 'よる')]
+
+NIGHT_TEN = L('{every-night}{ten}{hour-o}に{sleep-masu}', 'Setiap malam saya tidur jam sepuluh.',
+              'I go to bed at ten every night.', 'freq')
+MORNING_COFFEE = L('{every-morning}{coffee}を{drink-masu}', 'Setiap pagi saya minum kopi.',
+                   'I drink coffee every morning.', 'freq')
+ALWAYS_SIX = L('{always}{six}{hour-o}に{wake-masu}', 'Saya selalu bangun jam enam.', 'I always get up at six.', 'freq')
+EVERYDAY_STUDY = L('{every-day}{study-masu}', 'Saya belajar setiap hari.', 'I study every day.', 'freq')
+OFTEN_READ = L('{often}{book}を{read-masu}', 'Saya sering membaca buku.', 'I often read books.', 'freq')
+SOMETIMES_TV = L('{sometimes}{tv}を{watch-masu}', 'Kadang-kadang saya menonton TV.', 'I sometimes watch TV.', 'freq')
+WAKE_SIX = L('{every-morning}{six}{hour-o}に{wake-masu}', 'Setiap pagi saya bangun jam enam.',
+             'I get up at six every morning.', 'freq')
+NOON_COFFEE = L('{noon}{coffee}を{drink-masu}', 'Siang saya minum kopi.', 'I drink coffee at noon.', 'freq')
+NOON_REST = L('{noon}{rest-masu}', 'Siang saya istirahat.', 'I rest at noon.', 'freq')
+
+NO_COFFEE = L('{coffee}を{drink-masen}', 'Saya tidak minum kopi.', "I don't drink coffee.", 'masen')
+NO_TV = L('{tv}を{watch-masen}', 'Saya tidak menonton TV.', "I don't watch TV.", 'masen')
+NO_BREAKFAST = L('{breakfast}を{eat-masen}', 'Saya tidak sarapan.', "I don't eat breakfast.", 'masen')
+NO_BOOK = L('{book}を{read-masen}', 'Saya tidak membaca buku.', "I don't read books.", 'masen')
+
+RARE_TV = L('{not-much}{tv}を{watch-masen}', 'Saya jarang menonton TV.', "I don't watch much TV.", 'amari')
+RARE_COFFEE = L('{not-much}{coffee}を{drink-masen}', 'Saya jarang minum kopi.', "I don't drink much coffee.", 'amari')
+RARE_BOOK = L('{not-much}{book}を{read-masen}', 'Saya jarang membaca buku.', "I don't read much.", 'amari')
+
+GROUPS = {
+    'times': ['morning-t', 'noon', 'night'],
+    'every': ['every-day', 'every-morning', 'every-night'],
+    'sleep': ['wake-v', 'sleep-v', 'good-night'],
+    'sleep-polite': ['wake-masu', 'sleep-masu', 'every-day'],
+    'study': ['study-v', 'read-v', 'write-v'],
+    'senses': ['listen-v', 'watch-v', 'do-v', 'rest-v'],
+    'polite': ['study-masu', 'read-masu', 'watch-masu', 'write-masu', 'rest-masu'],
+    'neg': ['eat-masen', 'drink-masen', 'watch-masen', 'read-masen'],
+    'freq': ['always', 'often', 'sometimes', 'not-much'],
+    'clothes': ['wear-v', 'take-off-v', 'wash-v'],
+}
+TIME = ['every-day', 'morning-t', 'night']
+
+PAW11 = P.build([
+    step('one', 'Pagi dan malam', 'Morning and night', [
+        {'words': [*GROUPS['times'], *GROUPS['every'], *GROUPS['sleep'], 'wake-masu', 'sleep-masu']},
+        P.pattern('freq', 'Kata waktu dulu, lalu Vます.', 'Time word first, then Vます.', NIGHT_TEN, MORNING_COFFEE),
+        {'carrier': '毎'}, {'carrier': '朝'}, {'carrier': '夜'},
+    ], [
+        understand('freq-listen', 'listen', [WAKE_SIX], [NIGHT_TEN], [MORNING_COFFEE]),
+        understand('freq-read', 'read', [NOON_COFFEE], [MORNING_COFFEE], [WAKE_SIX]),
+        P.carrier('carrier-every', 'every-day', TIME),
+        P.carrier('carrier-morning', 'morning-t', TIME),
+        P.carrier('carrier-night', 'night', TIME),
+        P.write('freq-guided', 'freq', '[{self}は]{every-night}{ten}{hour-o}に{sleep-masu}',
+                'Bilang setiap malam kamu tidur jam sepuluh.', 'Say you go to bed at ten every night.'),
+        match('time-words', GROUPS['times']),
+        match('every-words', GROUPS['every']),
+        match('sleep-words', GROUPS['sleep']),
+        match('sleep-polite-words', GROUPS['sleep-polite']),
+    ]),
+    step('two', 'Tidak melakukan', "Don't do it", [
+        {'words': [*GROUPS['study'], *GROUPS['senses'], *GROUPS['polite'], *GROUPS['neg']]},
+        P.pattern('masen', 'ます jadi ません.', 'ます becomes ません.', NO_COFFEE, NO_TV),
+    ], [
+        understand('masen-listen', 'listen', [NO_BREAKFAST], [NO_COFFEE], [MORNING_COFFEE]),
+        understand('masen-read', 'read', [NO_BOOK], [NO_TV], [NO_BREAKFAST]),
+        P.write('masen-guided', 'masen', '[{self}は]{coffee}を{drink-masen}', 'Bilang kamu tidak minum kopi.',
+                "Say you don't drink coffee."),
+        match('study-words', GROUPS['study']),
+        match('sense-words', GROUPS['senses']),
+        match('polite-words', GROUPS['polite']),
+        match('neg-words', GROUPS['neg']),
+    ]),
+    step('three', 'Seberapa sering?', 'How often?', [
+        {'words': [*GROUPS['freq'], *GROUPS['clothes']]},
+        P.pattern('amari', 'あまり + ません.', 'あまり + ません.', RARE_TV, RARE_COFFEE),
+    ], [
+        understand('amari-listen', 'listen', [RARE_BOOK], [OFTEN_READ], [NO_BOOK]),
+        understand('freq-adverb-read', 'read', [SOMETIMES_TV], [RARE_TV], [NO_TV]),
+        P.write('amari-guided', 'amari', '[{self}は]{not-much}{tv}を{watch-masen}', 'Bilang kamu jarang menonton TV.',
+                "Say you don't watch much TV."),
+        P.write('often-guided', 'freq', '[{self}は]{often}{book}を{read-masu}', 'Bilang kamu sering membaca buku.',
+                'Say you often read books.'),
+        match('freq-words', GROUPS['freq']),
+        match('clothes-words', GROUPS['clothes']),
+    ]),
+    step('four', 'Hari-hariku', 'My days', [], [
+        understand('mix-listen', 'listen', [EVERYDAY_STUDY], [NOON_REST], [SOMETIMES_TV]),
+        understand('mix-read', 'read', [RARE_BOOK], [NO_BOOK], [OFTEN_READ]),
+        P.write('masen-transfer', 'masen', '[{self}は]{breakfast}を{eat-masen}', 'Bilang kamu tidak sarapan.',
+                "Say you don't eat breakfast."),
+        P.write('freq-transfer', 'freq', '[{self}は]{every-day}{study-masu}', 'Bilang kamu belajar setiap hari.',
+                'Say you study every day.'),
+        P.write('amari-transfer', 'amari', '[{self}は]{not-much}{book}を{read-masen}', 'Bilang kamu jarang membaca buku.',
+                "Say you don't read much."),
+    ]),
+    step('palm', 'Ceritakan rutinitas', 'Tell your routine', [], [
+        P.write('palm-freq', 'freq', '[{self}は]{always}{six}{hour-o}に{wake-masu}', 'Bilang kamu selalu bangun jam enam.',
+                'Say you always get up at six.'),
+        P.write('palm-masen', 'masen', '[{self}は]{tv}を{watch-masen}', 'Bilang kamu tidak menonton TV.',
+                "Say you don't watch TV."),
+        P.write('palm-amari', 'amari', '[{self}は]{not-much}{coffee}を{drink-masen}', 'Bilang kamu jarang minum kopi.',
+                "Say you don't drink much coffee."),
+        understand('palm-listen', 'listen', [MORNING_COFFEE, NO_BREAKFAST], [NO_COFFEE, NO_BREAKFAST],
+                   [MORNING_COFFEE, RARE_TV]),
+    ]),
+    step('review', 'Ingat lagi', 'Recall it', [], [
+        P.write('review-freq', 'freq', '[{self}は]{sometimes}{tv}を{watch-masu}', 'Bilang kadang-kadang kamu menonton TV.',
+                'Say you sometimes watch TV.'),
+        P.write('review-masen', 'masen', '[{self}は]{book}を{read-masen}', 'Bilang kamu tidak membaca buku.',
+                "Say you don't read books."),
+        P.write('review-amari', 'amari', '[{self}は]{not-much}{tv}を{watch-masen}', 'Bilang kamu jarang menonton TV.',
+                "Say you don't watch much TV."),
+        understand('review-listen', 'listen', [ALWAYS_SIX, NIGHT_TEN], [EVERYDAY_STUDY, NIGHT_TEN],
+                   [ALWAYS_SIX, NO_TV]),
+        *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
+    ]),
+])

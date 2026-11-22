@@ -1,0 +1,155 @@
+import paw17  # noqa: F401  kata Paw 17 terdaftar lebih dulu
+from pawkit import Paw, carrier, match, step, text, understand, word
+
+
+def neg(pre):
+    return [f'{pre}{end}' for end in ('じゃなかったです', 'ではなかったです', 'じゃありませんでした', 'ではありませんでした')]
+
+
+WORDS = [
+    word('tenki', 'てんき', 'cuaca', 'weather', '天気'),
+    word('rain', 'あめ', 'hujan', 'rain', '雨'),
+    word('snow', 'ゆき', 'salju', 'snow', '雪'),
+    word('wind', 'かぜ', 'angin', 'wind', '風'),
+    word('cloudy', 'くもり', 'mendung', 'cloudy', '曇り'),
+    word('sunny', 'はれ', 'cerah', 'sunny', '晴れ'),
+    word('sky', 'そら', 'langit', 'sky', '空'),
+    word('spring', 'はる', 'musim semi', 'spring', '春'),
+    word('summer', 'なつ', 'musim panas', 'summer', '夏'),
+    word('autumn', 'あき', 'musim gugur', 'autumn', '秋'),
+    word('winter', 'ふゆ', 'musim dingin', 'winter', '冬'),
+    word('season', 'きせつ', 'musim', 'season', '季節'),
+    word('hot-weather', 'あつい', 'panas (cuaca)', 'hot (weather)', '暑い'),
+    word('cold-weather', 'さむい', 'dingin (cuaca)', 'cold (weather)', '寒い'),
+    word('cool', 'すずしい', 'sejuk', 'cool', '涼しい'),
+    word('warm', 'あたたかい', 'hangat', 'warm', '暖かい'),
+    word('fun-a', 'たのしい', 'menyenangkan', 'fun', '楽しい'),
+    word('interesting', 'おもしろい', 'menarik', 'interesting', '面白い'),
+    word('boring', 'つまらない', 'membosankan', 'boring'),
+    word('umbrella', 'かさ', 'payung', 'umbrella', '傘'),
+    word('sasu-v', 'さす', 'memakai (payung)', 'to open (an umbrella)', '差す'),
+]
+
+P = Paw(18, text('Jelaskan keadaan yang lalu', 'Describe how things were'), WORDS, [], {
+    'deshita': {'title': 'Nでした',
+                'reason': text('Sudah lalu: です jadi でした.', 'In the past: です becomes でした.')},
+    'janakatta': {'title': 'Nじゃなかったです',
+                  'reason': text('Bukan, dulu: じゃないです jadi じゃなかったです.',
+                                  'Was not: じゃないです becomes じゃなかったです.')},
+}, prev='paw-17')
+L = P.line
+CARRIERS = P.carriers
+CARRIERS += [
+    carrier('天', 'tenki', 'てん'),
+    carrier('気', 'tenki', 'き'),
+    carrier('雨', 'rain', 'あめ'),
+]
+
+YEST_RAIN = L('{yesterday}は{rain}でした', 'Kemarin hujan.', 'It rained yesterday.', 'deshita')
+TENKI_RAIN = L('{yesterday}の{tenki}は{rain}でした', 'Cuaca kemarin hujan.', "Yesterday's weather was rain.", 'deshita')
+YEST_SNOW = L('{yesterday}は{snow}でした', 'Kemarin turun salju.', 'It snowed yesterday.', 'deshita')
+YEST_SUNNY = L('{yesterday}は{sunny}でした', 'Kemarin cerah.', 'It was sunny yesterday.', 'deshita')
+MORNING_CLOUDY = L('{morning-t}は{cloudy}でした', 'Tadi pagi mendung.', 'It was cloudy this morning.', 'deshita')
+DAYOFF = L('{yesterday}は{day-off}でした', 'Kemarin hari libur.', 'Yesterday was a day off.', 'deshita')
+FATHER_TEACHER = L('{father}は{teacher}でした', 'Dulu ayah saya guru.', 'My father was a teacher.', 'deshita')
+ASK_RAIN = L('{yesterday}は{rain}でしたか', 'Apakah kemarin hujan?', 'Did it rain yesterday?', 'deshita')
+YES_RAIN = L('{yes}、{rain}でした', 'Ya, hujan.', 'Yes, it rained.', 'deshita')
+HOW_TENKI = L('{tenki}は{dou}でしたか', 'Bagaimana cuacanya?', 'How was the weather?', 'deshita')
+COLD_WINTER = L('{cold-weather}{winter}でした', 'Musim dinginnya dingin.', 'It was a cold winter.', 'deshita')
+WARM_SPRING = L('{warm}{spring}でした', 'Musim seminya hangat.', 'It was a warm spring.', 'deshita')
+COOL_AUTUMN = L('{cool}{autumn}でした', 'Musim gugurnya sejuk.', 'It was a cool autumn.', 'deshita')
+HOT_SUMMER = L('{hot-weather}{summer}でした', 'Musim panasnya panas.', 'It was a hot summer.', 'deshita')
+FUN_TRIP = L('{fun-a}{travel}でした', 'Perjalanannya menyenangkan.', 'It was a fun trip.', 'deshita')
+GOOD_MOVIE = L('{interesting}{movie}でした', 'Filmnya menarik.', 'It was an interesting movie.', 'deshita')
+
+NO_RAIN = L('{no}、{rain}じゃなかったです', 'Tidak, tidak hujan.', "No, it didn't rain.", 'janakatta')
+NOT_RAIN = L('{yesterday}は{rain}じゃなかったです', 'Kemarin tidak hujan.', "It didn't rain yesterday.", 'janakatta')
+NOT_DAYOFF = L('{yesterday}は{day-off}じゃなかったです', 'Kemarin bukan hari libur.', "Yesterday wasn't a day off.",
+               'janakatta')
+NOT_STUDENT = L('{last-year}は{student}じゃなかったです', 'Tahun lalu saya bukan pelajar.',
+                "I wasn't a student last year.", 'janakatta')
+NOT_SUNNY = L('{tenki}は{sunny}じゃなかったです', 'Cuacanya tidak cerah.', "The weather wasn't sunny.", 'janakatta')
+NOT_BORING = L('{boring}{movie}じゃなかったです', 'Filmnya tidak membosankan.', "It wasn't a boring movie.",
+               'janakatta')
+
+GROUPS = {
+    'weather': ['rain', 'snow', 'wind', 'cloudy'],
+    'sky': ['tenki', 'sky', 'sunny'],
+    'seasons': ['spring', 'summer', 'autumn', 'winter'],
+    'temp': ['hot-weather', 'cold-weather', 'cool', 'warm', 'season'],
+    'feel': ['fun-a', 'interesting', 'boring', 'umbrella', 'sasu-v'],
+}
+
+PAW18 = P.build([
+    step('one', 'Cuaca kemarin', "Yesterday's weather", [
+        {'words': [*GROUPS['weather'], *GROUPS['sky']]},
+        P.pattern('deshita', 'です jadi でした.', 'です becomes でした.', YEST_RAIN, DAYOFF),
+        {'carrier': '天'},
+        {'carrier': '気'},
+        {'carrier': '雨'},
+    ], [
+        understand('weather-listen', 'listen', [YEST_SNOW], [YEST_SUNNY], [MORNING_CLOUDY]),
+        understand('weather-read', 'read', [TENKI_RAIN], [YEST_SUNNY], [FATHER_TEACHER]),
+        understand('ask-listen', 'listen', [ASK_RAIN, YES_RAIN], [HOW_TENKI, YES_RAIN], [DAYOFF]),
+        P.carrier('carrier-tenki', 'tenki', ['tenki', 'sky', 'rain']),
+        P.carrier('carrier-ame', 'rain', ['rain', 'snow', 'wind']),
+        P.write('deshita-guided', 'deshita', '{yesterday}は{rain}でした', 'Bilang kemarin hujan.',
+                'Say it rained yesterday.'),
+        P.write('deshita-snow', 'deshita', '{yesterday}は{snow}でした', 'Bilang kemarin turun salju.',
+                'Say it snowed yesterday.'),
+        match('weather-words', GROUPS['weather']),
+        match('sky-words', GROUPS['sky']),
+    ]),
+    step('two', 'Bukan begitu', "It wasn't", [
+        {'words': [*GROUPS['seasons'], *GROUPS['temp']]},
+        P.pattern('janakatta', 'じゃないです jadi じゃなかったです.', 'じゃないです becomes じゃなかったです.', NOT_RAIN,
+                  NOT_STUDENT),
+    ], [
+        understand('neg-listen', 'listen', [ASK_RAIN, NO_RAIN], [ASK_RAIN, YES_RAIN], [NOT_DAYOFF]),
+        understand('neg-read', 'read', [NOT_SUNNY], [NOT_DAYOFF], [YEST_SUNNY]),
+        understand('season-read', 'read', [COLD_WINTER], [WARM_SPRING], [COOL_AUTUMN]),
+        understand('season-listen', 'listen', [HOT_SUMMER], [COLD_WINTER], [WARM_SPRING]),
+        P.write('neg-guided', 'janakatta', neg('{yesterday}は{rain}'), 'Bilang kemarin tidak hujan.',
+                "Say it didn't rain yesterday."),
+        P.write('season-write', 'deshita', '{cold-weather}{winter}でした', 'Bilang musim dinginnya dingin.',
+                'Say it was a cold winter.'),
+        match('season-words', GROUPS['seasons']),
+        match('temp-words', GROUPS['temp']),
+    ]),
+    step('three', 'Kesan', 'How it felt', [
+        {'words': GROUPS['feel']},
+    ], [
+        understand('feel-read', 'read', [FUN_TRIP], [GOOD_MOVIE], [NOT_BORING]),
+        understand('feel-listen', 'listen', [HOW_TENKI, YEST_SUNNY], [HOW_TENKI, NO_RAIN], [FUN_TRIP]),
+        P.write('fun-guided', 'deshita', '{fun-a}{travel}でした', 'Bilang perjalanannya menyenangkan.',
+                'Say it was a fun trip.'),
+        P.write('boring-guided', 'janakatta', neg('{boring}{movie}'), 'Bilang filmnya tidak membosankan.',
+                "Say it wasn't a boring movie."),
+        match('feel-words', GROUPS['feel']),
+    ]),
+    step('four', 'Cerita cuaca', 'Talk about the weather', [], [
+        understand('mix-listen', 'listen', [ASK_RAIN, NO_RAIN], [HOW_TENKI, YES_RAIN], [NOT_STUDENT]),
+        understand('mix-read', 'read', [HOT_SUMMER], [NOT_SUNNY], [GOOD_MOVIE]),
+        P.write('deshita-transfer', 'deshita', '{morning-t}は{cloudy}でした', 'Bilang tadi pagi mendung.',
+                'Say it was cloudy this morning.'),
+        P.write('neg-transfer', 'janakatta', neg('{last-year}は{student}'), 'Bilang tahun lalu kamu bukan pelajar.',
+                "Say you weren't a student last year."),
+        P.write('ask-transfer', 'deshita', '{yesterday}は{rain}でしたか', 'Tanya apakah kemarin hujan.',
+                'Ask if it rained yesterday.'),
+    ]),
+    step('palm', 'Jelaskan keadaan yang lalu', 'Describe how things were', [], [
+        P.write('palm-deshita', 'deshita', ['{yesterday}の{tenki}は{sunny}でした', '{yesterday}は{sunny}でした'],
+                'Bilang cuaca kemarin cerah.', 'Say the weather was sunny yesterday.'),
+        P.write('palm-neg', 'janakatta', neg('{yesterday}は{day-off}'), 'Bilang kemarin bukan hari libur.',
+                "Say yesterday wasn't a day off."),
+        understand('palm-listen', 'listen', [ASK_RAIN, NO_RAIN], [ASK_RAIN, YES_RAIN], [HOW_TENKI, YEST_SUNNY]),
+    ]),
+    step('review', 'Ingat lagi', 'Recall it', [], [
+        P.write('review-deshita', 'deshita', '{interesting}{movie}でした', 'Bilang filmnya menarik.',
+                'Say it was an interesting movie.'),
+        P.write('review-neg', 'janakatta', neg('{yesterday}は{snow}'), 'Bilang kemarin tidak turun salju.',
+                "Say it didn't snow yesterday."),
+        understand('review-listen', 'listen', [HOW_TENKI, YES_RAIN], [ASK_RAIN, NO_RAIN], [HOW_TENKI, YEST_SUNNY]),
+        *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
+    ]),
+])
