@@ -48,7 +48,7 @@ export function FeedbackPanel({
           <Cat mood="idle" size="var(--peek-size)" label="" animated={false} />
         </span>
       )}
-      <div className={styles.fbHead}>
+      <div className={cx(styles.fbHead, !correct && !note && styles.fbCorrection)}>
         {peek && !note ? (
           <button
             type="button"

@@ -36,6 +36,8 @@ interface ChoiceExerciseProps {
   newIds?: string[]
   openIds?: string[]
   intro?: ReactNode
+  /** Jawaban benar sudah ditampilkan di lembar koreksi; cukup pertahankan pilihan yang dikirim. */
+  reviewingCorrection?: boolean
 }
 
 const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
@@ -99,10 +101,15 @@ export function ChoiceExercise({
   newIds = [],
   openIds = [],
   intro,
+  reviewingCorrection = false,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
   const sound = autoAudio && audio
   const choices = useMemo(() => shuffle(question.choices), [question])
+  const shownChoices =
+    reviewingCorrection && checked && selected !== null && selected !== question.answer
+      ? choices.filter((choice) => choice === selected)
+      : choices
   const picture = question.type === 'L04' && question.layout === 'picture'
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   const { audio: meaningAudio, kana: meaningKana } =
@@ -370,13 +377,17 @@ export function ChoiceExercise({
           role="group"
           aria-label={t.questions.yourAnswer}
         >
-          {choices.map((choice, index) => (
+          {shownChoices.map((choice, index) => (
             <ChoiceButton
               key={choice}
               align="center"
               shortcut={index + 1}
               state={stateOf(choice)}
-              className={cx(styles.pictureCard, won(choice) && styles.win)}
+              className={cx(
+                styles.pictureCard,
+                reviewingCorrection && styles.reviewChoice,
+                won(choice) && styles.win,
+              )}
               onClick={() => choose(choice)}
             >
               <span className={styles.pictureInner}>
@@ -401,7 +412,7 @@ export function ChoiceExercise({
           role="group"
           aria-label={t.questions.yourAnswer}
         >
-          {choices.map((choice, index) => {
+          {shownChoices.map((choice, index) => {
             const jp = isJapanese(choice)
             return (
               <ChoiceButton
@@ -410,7 +421,11 @@ export function ChoiceExercise({
                 shortcut={index + 1}
                 state={stateOf(choice)}
                 lang={jp ? 'ja' : undefined}
-                className={cx(!grid && styles.rowChoice, won(choice) && styles.win)}
+                className={cx(
+                  !grid && styles.rowChoice,
+                  reviewingCorrection && styles.reviewChoice,
+                  won(choice) && styles.win,
+                )}
                 onClick={() => choose(choice)}
               >
                 <span

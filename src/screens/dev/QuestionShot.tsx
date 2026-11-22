@@ -14,6 +14,7 @@ import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/cont
 import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { collect } from './sweepData'
+import { t } from '@/strings'
 
 /**
  * Halaman uji (hanya `npm run dev`): satu soal dari konten di bingkai layar belajar (bilah atas, isi, tombol atau
@@ -80,11 +81,14 @@ export function QuestionShot() {
   return (
     <AidContext value={{ ...FULL_AID, romaji }}>
       <SpeakerMood value={state === 'right' ? 'happy' : state === 'wrong' ? 'sad' : 'idle'}>
-        <div className={playerStyles.screen} data-shot={entry.key}>
+        <div
+          className={cx(playerStyles.screen, state === 'wrong' && playerStyles.centerExercises)}
+          data-shot={entry.key}
+        >
           <div className={playerStyles.top}>
-            <IconButton icon="close" label="Keluar" />
+            <IconButton icon="close" label={t.lesson.exitLabel} />
             <div className={playerStyles.barWrap}>
-              <ProgressBar value={0.4} label="Kemajuan" tone="success" flash={0} />
+              <ProgressBar value={0.4} label={t.lesson.progressLabel} tone="success" flash={0} />
             </div>
           </div>
           <div className={playerStyles.body}>
@@ -92,6 +96,7 @@ export function QuestionShot() {
               <ChoiceExercise
                 question={choice}
                 checked={checked}
+                reviewingCorrection={state === 'wrong'}
                 selected={selected ?? null}
                 onSelect={noop}
                 autoAudio={false}
@@ -113,11 +118,11 @@ export function QuestionShot() {
             {checked && (
               <FeedbackPanel
                 correct={state === 'right'}
-                title={state === 'right' ? 'Betul!' : 'Belum tepat.'}
+                title={state === 'right' ? t.feedback.praise[0] : t.feedback.wrong}
                 detail={
                   state === 'wrong' ? (
                     <>
-                      <span>Jawaban yang benar:</span>
+                      <span>{t.feedback.correctAnswer}</span>
                       <div className={playerStyles.fbAnswer}>
                         {/[぀-ヿ一-龯]/.test(answer) ? (
                           <FeedbackAnswer text={answer} />
@@ -139,7 +144,7 @@ export function QuestionShot() {
                 aria-hidden={checked || undefined}
               >
                 <Button block disabled={state === 'idle'}>
-                  Periksa
+                  {t.common.check}
                 </Button>
               </div>
             )}

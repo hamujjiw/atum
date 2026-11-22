@@ -82,3 +82,94 @@ test('reduced motion retains result poses without animation, including replay', 
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
   }
 })
+
+const longCorrections = [
+  {
+    name: 'Japanese',
+    key: 'units/k4-u2.json.lessons/3.sessions/2.questions/6 q7',
+    answer: 'かいらんばんは、読んだらとなりの家に持って行くことになっています。',
+  },
+  {
+    name: 'Indonesian',
+    key: 'units/k4-u5.json.lessons/2.sessions/2.questions/8 q9',
+    answer: 'Saya ingin tidur nyenyak, jadi saya membiasakan tidak minum kopi di malam hari.',
+  },
+]
+
+for (const viewport of [
+  { width: 375, height: 660 },
+  { width: 360, height: 640 },
+  { width: 1280, height: 800 },
+]) {
+  for (const sample of longCorrections) {
+    test(`${sample.name} long correction appears once without clipping the submitted choice at ${viewport.width}x${viewport.height}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(`/_soal?k=${encodeURIComponent(sample.key)}&state=wrong&romaji=0`)
+      const answers = page.getByRole('group', { name: 'Jawabanmu', exact: true })
+      await expect(answers.getByRole('button')).toHaveCount(1)
+      await expect(answers.getByRole('button')).toBeDisabled()
+      await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
+      await page.evaluate(() => document.fonts.ready)
+      const metrics = await page.evaluate(() => {
+        const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
+        const sheet = correction.closest('section')!.getBoundingClientRect()
+        const box = correction.getBoundingClientRect()
+        const choiceEl = document.querySelector('[role="group"][aria-label="Jawabanmu"] button')!
+        const choice = choiceEl.getBoundingClientRect()
+        const icon = choiceEl.querySelector('[class*="statusIcon"]')!.getBoundingClientRect()
+        const submittedText = document.createRange()
+        submittedText.selectNodeContents(choiceEl.firstElementChild!)
+        const choiceTextClear = [...submittedText.getClientRects()].every(
+          (rect) =>
+            rect.left >= choice.left &&
+            rect.right <= choice.right &&
+            rect.top >= choice.top &&
+            rect.bottom <= choice.bottom &&
+            (rect.right <= icon.left ||
+              rect.left >= icon.right ||
+              rect.bottom <= icon.top ||
+              rect.top >= icon.bottom),
+        )
+        const range = document.createRange()
+        range.selectNodeContents(correction)
+        const textInside = [...range.getClientRects()].every(
+          (rect) =>
+            rect.left >= box.left - 1 &&
+            rect.right <= box.right + 1 &&
+            rect.top >= box.top - 1 &&
+            rect.bottom <= box.bottom + 1,
+        )
+        const copy = correction.cloneNode(true) as HTMLElement
+        copy.querySelectorAll('rt, .sr-only').forEach((el) => el.remove())
+        return {
+          answer: copy.textContent?.trim(),
+          textInside,
+          choiceTextClear,
+          choiceAboveSheet: choice.bottom <= sheet.top && choice.top >= 0,
+          correctionInsideViewport: box.top >= 0 && box.bottom <= innerHeight,
+          noScroll:
+            document.documentElement.scrollWidth <= innerWidth &&
+            document.documentElement.scrollHeight <= innerHeight,
+        }
+      })
+      expect(metrics.answer).toBe(sample.answer)
+      expect(metrics.textInside, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.choiceTextClear, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.choiceAboveSheet, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.correctionInsideViewport, JSON.stringify(metrics)).toBe(true)
+      expect(metrics.noScroll, JSON.stringify(metrics)).toBe(true)
+    })
+  }
+}
+
+test('English feedback uses the same language as the question and Continue', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('atum:lang', 'en'))
+  await page.goto('/_soal?type=L02&state=wrong&romaji=0')
+  await expect(page.getByText('Not quite.', { exact: true })).toBeVisible()
+  await expect(page.getByText('Correct answer:', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible()
+  await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
+})
