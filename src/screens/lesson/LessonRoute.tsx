@@ -20,6 +20,8 @@ import { FingerDone } from './FingerDone'
 import { Loading, NotReady } from './NotReady'
 import { PawLesson } from './PawLesson'
 import { Paw02Lesson } from './Paw02Lesson'
+import { CoursePawLesson } from './CoursePawLesson'
+import { coursePaw } from '@/domain/pawCourse'
 import { newItemsText, resultStats } from './format'
 import { Summary, SummaryButton } from './Summary'
 import { freshIntroItems } from '@/domain/freshIntro'
@@ -32,6 +34,8 @@ export function LessonRoute() {
   const { lessonId = '' } = useParams()
   if (lessonId === 'paw-01') return <PawLesson />
   if (lessonId === 'paw-02') return <Paw02Lesson />
+  const paw = coursePaw(lessonId)
+  if (paw) return <CoursePawLesson paw={paw} />
   return <CourseLesson lessonId={lessonId} />
 }
 

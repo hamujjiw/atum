@@ -5,6 +5,7 @@ import { readingGaps } from './reading-audit.mjs'
 import { sweepReadings } from './reading-sweep.mjs'
 import { checkPaw01 } from './check-paw01.mjs'
 import { checkPaw02 } from './check-paw02.mjs'
+import { checkPawCourse } from './check-paw-course.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
 
 const read = (path) =>
@@ -18,6 +19,15 @@ const pilotClips = JSON.parse(
   readFileSync(new URL('../src/assets/voice/index.json', import.meta.url), 'utf8'),
 ).clips
 problems.push(...checkPaw02(read('paw-02.json'), paw, pilotClips, byId))
+const pawKeys = new Set([...paw.words, ...read('paw-02.json').words].map(({ key }) => key))
+pawKeys.add('rina')
+for (const file of readdirSync(new URL('../content/', import.meta.url))
+  .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
+  .sort()) {
+  const course = read(file)
+  problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId))
+  for (const { key } of course.words) pawKeys.add(key)
+}
 const pawWords = new Map(paw.words.map(({ key, jp }) => [key, jp]))
 for (const step of paw.steps) {
   const lines = [

@@ -14,6 +14,7 @@ import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
 import { paw01, pawWordId } from '@/domain/paw01'
 import { paw02, paw02WordId } from '@/domain/paw02'
+import { coursePawWordId, pawCourse } from '@/domain/pawCourse'
 import { kanjiReadingMap } from '@/domain/readingLetters'
 import glossaryJson from '../../../content/glossary.json'
 import courseJson from '../../../content/stages.json'
@@ -48,6 +49,9 @@ export const itemList = (itemsJson as unknown as Item[]).map((item) =>
 const pawItems = [
   ...paw01.words.map((word) => ({ word, id: pawWordId(word.key) })),
   ...paw02.words.map((word) => ({ word, id: paw02WordId(word.key) })),
+  ...pawCourse.flatMap(({ words }) =>
+    words.map((word) => ({ word, id: coursePawWordId(word.key) })),
+  ),
 ].map(({ word, id }): Item => ({
   id,
   type: 'vocab',

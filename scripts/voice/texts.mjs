@@ -129,6 +129,18 @@ for (const chat of read('content/chats.json').chats)
   walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1, false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
+// Paw 03 ke atas: kata, contoh kartu, dan kalimat simakan (beserta versi pelannya).
+for (const file of readdirSync('content').filter((name) =>
+  /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name),
+)) {
+  const paw = read(join('content', file))
+  const line = (jp) => [false, true].forEach((slow) => add(jp, slow, 1, false, 'fukuoka'))
+  for (const { jp } of paw.words) add(jp, false, 1, false, 'fukuoka')
+  for (const step of paw.steps) {
+    for (const card of step.cards) for (const { jp } of card.examples ?? []) line(jp)
+    for (const q of step.exercises) if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
+  }
+}
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
   const pack = unitPack.get(chat.unit) ?? 1

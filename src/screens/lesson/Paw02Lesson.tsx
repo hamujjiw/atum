@@ -12,6 +12,7 @@ import {
   paw02Words,
   type Paw02Step,
 } from '@/domain/paw02'
+import { nextPaw } from '@/domain/pawCourse'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
@@ -22,6 +23,7 @@ import { PawFlow } from './PawFlow'
 const copy = t.paw02
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 const word = (key: string) => paw02Words[key]!
+const following = nextPaw(paw02.id)
 const carrierId = (key: string) => `kanji:${paw02Carriers[key]!.char}`
 
 const items = { ...itemsById }
@@ -163,6 +165,12 @@ export function Paw02Lesson() {
       title={local(paw02.title)}
       mastered={copy.mastered}
       productionRetry={copy.productionRetry}
+      next={
+        following && {
+          label: local(following.title),
+          onClick: () => navigate(`/pelajaran/${following.id}`),
+        }
+      }
       steps={paw02.steps}
       sessions={sessions}
       items={items}

@@ -34,6 +34,12 @@ export const t: Strings = {
       clarify: 'One sentence: name or role.',
     },
   },
+  pawCourse: {
+    locked: (title: string) => `Finish the ${title} challenge first.`,
+    mastered: (n: number) => `Paw ${String(n).padStart(2, '0')} complete!`,
+    productionRetry: 'Try the typing tasks again.',
+    clarify: 'Write one short sentence.',
+  },
   paw02: {
     listenFirst: 'What did the first speaker say?',
     locked: 'Finish the Introduce yourself challenge first.',
@@ -1162,6 +1168,10 @@ export const t: Strings = {
       mulaiHiroshima: {
         name: 'Start Hiroshima',
         detail: 'Every Fukuoka unit done, your cat just arrived in Hiroshima',
+      },
+      siapPaw: {
+        name: 'Newest Paw ready',
+        detail: 'Kana passed, every Paw before the newest one done',
       },
       mulaiKobe: {
         name: 'Start Kobe',
