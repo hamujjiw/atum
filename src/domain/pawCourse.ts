@@ -1,4 +1,5 @@
 import paw03 from '../../content/paw-03.json' with { type: 'json' }
+import paw04 from '../../content/paw-04.json' with { type: 'json' }
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
 import type { ProgressDoc } from './progressModel'
@@ -44,7 +45,7 @@ export type CoursePaw = {
   steps: CoursePawStep[]
 }
 
-export const pawCourse = [paw03] as CoursePaw[]
+export const pawCourse = [paw03, paw04] as CoursePaw[]
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -70,7 +71,7 @@ export const coursePawStepItemIds = (step: CoursePawStep) =>
     return []
   })
 
-const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・]+$/u
+const japanese = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}々ー・0-9]+$/u
 export const normalizePawAnswer = (text: string) =>
   katakanaToHiragana(text.normalize('NFKC')).replace(/[\s、,]/g, '')
 

@@ -1,6 +1,9 @@
 // Pemeriksa paw Fukuoka 03 ke atas (content/paw-NN.json dari tools/content-generator/pawkit.py).
 const kana = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
+// Satu suku kata (に, ご) tidak dibuatkan klip, sama seperti isSilent di src/domain/voice.ts.
+const oneMora = (text) =>
+  [...(text ?? '').replace(/[ゃゅょぁぃぅぇぉャュョァィゥェォ]/g, '')].length <= 1
 const hira = (text) =>
   text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
 
@@ -29,7 +32,7 @@ export function checkPawCourse(paw, priorWords, clips, items) {
   for (const { key, jp } of paw.words) {
     need(!priorWords.has(key), `kata sudah ada di paw lain: ${key}`)
     need(kana.test(jp), `kosakata dikenalkan dalam kana: ${jp}`)
-    need(clips[jp], `klip kata tidak ada: ${jp}`)
+    need(oneMora(jp) || clips[jp], `klip kata tidak ada: ${jp}`)
   }
   for (const { char, jp } of paw.carriers) {
     const item = items.get(`kanji:${char}`)
@@ -37,7 +40,7 @@ export function checkPawCourse(paw, priorWords, clips, items) {
       item?.paw === number && item.carrier?.jp === jp,
       `pembawa ${char} tidak cocok dengan kanji N5`,
     )
-    need(clips[item?.audioText], `klip pembawa ${char}`)
+    need(oneMora(item?.audioText) || clips[item?.audioText], `klip pembawa ${char}`)
   }
   need(paw.steps.map(({ key }) => key).join(',') === 'one,two,three,four,palm,review', 'urutan paw')
   for (const step of paw.steps) {
