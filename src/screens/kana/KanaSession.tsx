@@ -68,6 +68,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
     const name = t.kana.tabs[kanaScript]
     return (
       <LessonPlayer
+        kanaStage={kanaScript !== 'kanji'}
         questions={plan.questions}
         items={kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById}
         romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}

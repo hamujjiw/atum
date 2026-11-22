@@ -47,7 +47,7 @@ Lompat tahap (`src/domain/stageSkip.ts`, `StageSkipRoute`): spanduk tahap yang u
 
 ### Bantuan romaji
 
-Pengaturan **Romaji kana** hanya mengatur bacaan Latin pada papan Hiragana/Katakana, lembar detailnya, dan pengenalan huruf kana. Pengaturan ini tidak berlaku pada Paw dan fitur pendampingnya; soal yang memang menguji bunyi huruf tetap memakai pilihan bacaannya.
+Pengaturan **Romaji kana** hanya mengatur bacaan Latin pada papan Hiragana/Katakana, lembar detailnya, dan pengenalan huruf kana. Soal bunyi dengan romaji hanya ada pada tahap kana dan tes awal sebelum Paw. Di pelajaran, tes, dan Ulangan, soal kana berprompt atau berjawaban romaji diubah menjadi dengar klip huruf lalu pilih huruf Jepangnya; pelacakan butir dan nilai tetap sama. Pilihan yang berbunyi sama tidak dipakai sebagai pengecoh.
 
 **Batas romaji (menggantikan uraian romaji lama di bawah):** romaji hanya untuk pengenalan kana di tahap kana, papan Hiragana/Katakana, dan sesi huruf kana. Semua fitur yang berjalan bersama Paw tidak boleh menampilkan romaji: pelajaran termasuk kartu penjelasan dan umpan balik, cerita, obrolan/kafe, surat, Ulangan/Kilat, Kata, dan Kanji. Nilai pengaturan lama (`always`, `auto`, atau `never`) tidak boleh menyalakan romaji di fitur-fitur itu. Furigana kana tetap muncul hanya pada kanji yang belum dipelajari, termasuk di kartu kenalan kata; kanji yang sudah dipelajari tanpa furigana. `AidContext` bawaan tanpa romaji, dan pemutar tidak lagi membuka bantuan romaji untuk kartu atau umpan balik. Pilihan lama untuk tetap memakai romaji setelah kana (`RomajiNotice`) tidak lagi ditawarkan.
 

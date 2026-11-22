@@ -6,6 +6,24 @@ async function expectNoRomaji(page: Page) {
   await expect(page.locator('[class*="Romaji"], [class*="_romaji_"]')).toHaveCount(0)
 }
 
+for (const level of [1, 4]) {
+  test(`Review kana uses Japanese listening choices at level ${level}`, async ({ page }) => {
+    const state = accountState('new')
+    state.user!.settings.romaji = 'always'
+    state.srs.items = Object.fromEntries(
+      ['shi', 'so', 'tsu', 'nu'].map((letter) => [
+        `kana:kata:${letter}`,
+        { lvl: level, due: letter === 'shi' ? 1 : Date.now() + 1e10, last: 1, ok: 1, ng: 0 },
+      ]),
+    )
+    await seedAccount(page, state)
+    await page.goto('/ulangan/sesi')
+    await expect(page.getByRole('button', { name: /[シソツヌ]/ })).toHaveCount(4)
+    await expect(page.getByRole('button', { name: /\b(shi|so|tsu|nu)\b/i })).toHaveCount(0)
+    await expectNoRomaji(page)
+  })
+}
+
 async function mountKanaTeaching(page: Page, kana: string, showRomaji = false) {
   await seedAccount(page, accountState('new'))
   await page.goto('/_soal?say=今日&romaji=0')

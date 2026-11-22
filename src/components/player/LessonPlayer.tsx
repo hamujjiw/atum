@@ -14,6 +14,7 @@ import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
 import { capitalFirst } from '@/domain/layoutScale'
+import { kanaListeningQuestion } from '@/domain/exerciseDisplay'
 import { FeedbackAnswer } from './FeedbackAnswer'
 import { TraceExercise } from '@/components/exercises/TraceExercise'
 import { TypeExercise } from '@/components/exercises/TypeExercise'
@@ -86,6 +87,7 @@ interface LessonPlayerProps {
   }
   label?: string
   romajiMode?: RomajiMode
+  kanaStage?: boolean
   onExit: () => void
   onFinish: (result: PlayerResult) => void
   /** Rentang bilah kemajuan untuk rangkaian yang dibagi beberapa sesi, misalnya tes penempatan. */
@@ -116,7 +118,7 @@ function textsOf(value: unknown, out: string[] = []): string[] {
 }
 
 export function LessonPlayer({
-  questions,
+  questions: sourceQuestions,
   cards = NO_CARDS,
   introduced,
   items,
@@ -128,11 +130,19 @@ export function LessonPlayer({
   gradeTyped,
   label,
   romajiMode = 'never',
+  kanaStage = false,
   onExit,
   onFinish,
   progressRange,
   passMark,
 }: LessonPlayerProps) {
+  const questions = useMemo(
+    () =>
+      kanaStage
+        ? sourceQuestions
+        : sourceQuestions.map((question) => kanaListeningQuestion(question, items)),
+    [sourceQuestions, items, kanaStage],
+  )
   const { user, srs } = useAppState()
   const active = useActiveSrs()
   const autoAudio = !fixedTeaching && (user?.settings.autoAudio ?? true)
