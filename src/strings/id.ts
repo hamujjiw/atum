@@ -219,6 +219,7 @@ export const t = {
 
   kanaGate: {
     title: 'Kana dulu',
+    lockedDetail: 'Kuasai kana dulu, baru Paw dan Kanji terbuka.',
     unlockDetail: 'Baca dan ketik kana untuk buka Paw.',
     learn: 'Belajar kana',
     test: 'Tes kana',

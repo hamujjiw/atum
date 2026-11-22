@@ -6,12 +6,14 @@ import { kanaPassed, KANA_STAGE_PATH } from '@/domain/kanaGate'
 
 export function RequireKana({ children }: { children?: ReactNode }) {
   const { progress } = useAppState()
-  if (!kanaPassed(progress.kana)) return <Navigate to={KANA_STAGE_PATH} replace />
+  if (!kanaPassed(progress.kana))
+    return <Navigate to="/kana" replace state={{ kanaLocked: true }} />
   return children ?? <Outlet />
 }
 
 export function KanaLearningEntry({ children }: { children: ReactNode }) {
   const { progress } = useAppState()
+  if (!kanaPassed(progress.kana)) return <Navigate to="/kana" replace />
   if (!progress.kana?.choseStart) return <Navigate to={KANA_STAGE_PATH} replace />
   return <RequireKana>{children}</RequireKana>
 }

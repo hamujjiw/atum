@@ -94,16 +94,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
       </LearningHandoff>
     )
 
-  return (
-    <LearningHandoff title={copy.title} detail={copy.unlockDetail} mood="idle">
-      <Button block onClick={() => navigate('/kana')}>
-        {copy.learn}
-      </Button>
-      <Button block variant="secondary" onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
-        {copy.test}
-      </Button>
-    </LearningHandoff>
-  )
+  return <Navigate to="/kana" replace />
 }
 
 function GroupLink({ group }: { group: KanaGroup }) {

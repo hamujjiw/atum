@@ -9,6 +9,7 @@ import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
 import { KANA_STAGE_PATH, kanaPassed } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
+import { useKanaLock } from '@/hooks/useKanaLock'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { itemList, kanaTable } from '@/services/local/contentService'
@@ -40,9 +41,14 @@ function exampleFor(kana: string, srs: Record<string, SrsItem>): Item | undefine
 
 export function KanaTable() {
   const location = useLocation()
+  const { srs, progress } = useAppState()
+  const locked = !kanaPassed(progress.kana)
+  const showKanaLock = useKanaLock()
   const back = location.state as { script?: unknown } | null
-  const [script, setScript] = useState<Script>(scriptOf(back?.script) ?? 'hira')
-  const { srs } = useAppState()
+  const [script, setScript] = useState<Script>(() => {
+    const requested = scriptOf(back?.script) ?? 'hira'
+    return requested === 'kanji' && locked ? 'hira' : requested
+  })
   const known = Object.entries(srs.items).filter(
     ([id, item]) => id.startsWith('kana:') && item.lvl > 0,
   ).length
@@ -57,9 +63,12 @@ export function KanaTable() {
         options={[
           { value: 'hira', label: t.kana.tabs.hira },
           { value: 'kata', label: t.kana.tabs.kata },
-          { value: 'kanji', label: t.kana.tabs.kanji },
+          { value: 'kanji', label: t.kana.tabs.kanji, locked },
         ]}
-        onChange={setScript}
+        onChange={(next) => {
+          if (next === 'kanji' && locked) showKanaLock()
+          else setScript(next)
+        }}
       />
       {script === 'kanji' ? (
         <KanjiBoard host={host} />

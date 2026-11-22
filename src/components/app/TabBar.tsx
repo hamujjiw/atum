@@ -1,5 +1,8 @@
 import { type AnimationEvent, type MouseEvent, type ReactNode } from 'react'
 import { NavLink, useLocation } from 'react-router'
+import { Icon } from '@/components/ui'
+import { kanaPassed } from '@/domain/kanaGate'
+import { useKanaLock } from '@/hooks/useKanaLock'
 import { useAppState } from '@/hooks/useAppState'
 import { useLetters } from '@/hooks/useLetters'
 import { useStats } from '@/hooks/useStats'
@@ -29,7 +32,9 @@ export function NavItems({
   beforeProfile?: ReactNode
 }) {
   const { due } = useStats()
-  const { srs } = useAppState()
+  const { srs, progress } = useAppState()
+  const showKanaLock = useKanaLock()
+  const locked = !kanaPassed(progress.kana)
   const { pathname, search } = useLocation()
   const inShop = shopItem && search.includes('tab=toko')
   const hasNewLetter = useLetters().fresh.length > 0
@@ -49,9 +54,19 @@ export function NavItems({
         aria-current={pathname.startsWith('/kota') ? 'page' : undefined}
         className={({ isActive }) => link({ isActive: isActive || pathname.startsWith('/kota') })}
         {...jellyProps}
+        aria-disabled={locked || undefined}
+        aria-haspopup={locked ? 'dialog' : undefined}
+        onClick={(event) => {
+          jellyProps.onClick(event)
+          if (locked) {
+            event.preventDefault()
+            showKanaLock()
+          }
+        }}
       >
         <span className={styles.iconWrap}>
           <LearnIcon />
+          {locked && <Icon name="lock" size={16} className={styles.navLock} />}
         </span>
         <span className={labelClass}>{t.nav.learn}</span>
       </NavLink>
