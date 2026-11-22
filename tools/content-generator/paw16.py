@@ -137,7 +137,7 @@ PAW16 = P.build([
     step('two', 'Tawarkan pilihan', 'Offer a choice', [
         {'words': [*GROUPS['verbs'], *GROUPS['lets2'], *GROUPS['shall'], 'dochira', 'soredewa', 'jaa']},
         P.pattern('mashouka', 'ます jadi ましょうか.', 'ます becomes ましょうか.', MEET_SHALL, ASK_EAT),
-        P.pattern('ka', 'N + か + N.', 'N + か + N.', COFFEE_OR, MEET_OR),
+        P.pattern('ka', 'N + か + N.', 'N + か + N.', COFFEE_OR, TEA_OR),
     ], [
         understand('shall-listen', 'listen', [ASK_TIME], [MEET_SHALL], [ASK_EAT]),
         understand('shall-read', 'read', [BUY_SHALL], [ASK_EAT], [MEET_SHALL]),
