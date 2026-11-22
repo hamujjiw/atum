@@ -227,7 +227,6 @@ export function Profile() {
                       onClick={() => navigate(`/ujian-jlpt/${level}`)}
                     >
                       {t.jlpt.exam(level)}
-                      <Icon name="chevronRight" size={18} />
                     </Button>
                   )}
                 </div>
