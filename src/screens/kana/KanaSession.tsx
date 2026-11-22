@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planKanaSession } from '@/domain/kanaSession'
-import { planKanjiSession } from '@/domain/kanjiSession'
+import { kanjiOrder, kanjiSessionDictionary, planKanjiSession } from '@/domain/kanjiSession'
+import { availableKanji } from '@/domain/kanjiAvailability'
+import { useCourseView } from '@/hooks/useCourseView'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService, progressService } from '@/services'
-import { citySigns, itemsById, kanaTable } from '@/services/local/contentService'
+import { citySigns, course, itemsById, kanaTable } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { newItemsText, resultStats } from '../lesson/format'
@@ -17,11 +19,22 @@ type Mode = 'learn' | 'practice'
 export function KanaSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
   const { script } = useParams()
-  const { srs } = useAppState()
+  const { srs, progress } = useAppState()
+  const view = useCourseView()
   const kanaScript = scriptOf(script)
   const [plan] = useState(() => {
     if (kanaScript === 'kanji')
-      return planKanjiSession(mode, srs.items, itemsById, citySigns, srs.kanji)
+      return planKanjiSession(
+        mode,
+        srs.items,
+        itemsById,
+        citySigns,
+        srs.kanji,
+        availableKanji(kanjiOrder(itemsById), course, progress, [
+          view.currentUnitId,
+          view.currentLessonId,
+        ]),
+      )
     return kanaScript
       ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById, audioService.hasLetter)
       : null
@@ -40,6 +53,10 @@ export function KanaSession({ mode }: { mode: Mode }) {
       answers: result.answers.map((answer) => ({
         itemIds: answer.itemIds,
         correct: answer.correct,
+        production: plan.questions.some(
+          (question) =>
+            question.id === answer.questionId && question.type === 'L08' && !question.guided,
+        ),
       })),
       perfect: result.perfect,
     })
@@ -51,7 +68,8 @@ export function KanaSession({ mode }: { mode: Mode }) {
     return (
       <LessonPlayer
         questions={plan.questions}
-        items={itemsById}
+        items={kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById}
+        romajiMode={kanaScript === 'kanji' ? 'never' : 'always'}
         mode={mode === 'learn' ? 'learn' : 'review'}
         label={mode === 'learn' ? t.kana.learnLabel(name) : t.kana.practiceLabel(name)}
         onExit={back}

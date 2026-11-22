@@ -140,6 +140,9 @@ export function contentTranslator(dictionary: Dictionary) {
         ...(source.words
           ? { words: source.words.map((word) => ({ ...word, meaning: tr(word.meaning) })) }
           : {}),
+        ...(source.carrier
+          ? { carrier: { ...source.carrier, meaning: tr(source.carrier.meaning) } }
+          : {}),
         // Nama pola yang ditulis dengan huruf Latin (misalnya "bentuk te kelompok 1").
         ...(source.type === 'pattern' && /[a-z]/i.test(source.jp) ? { jp: tr(source.jp) } : {}),
       }

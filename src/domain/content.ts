@@ -23,6 +23,10 @@ export interface Item {
   letter?: string
   /** Kanji: kata-kata yang memakainya, urut sesuai waktu muncul (paling banyak 6). */
   words?: KanjiWord[]
+  jlpt?: string
+  paw?: number
+  carrier?: KanjiWord
+  coverageOrder?: number
 }
 
 export interface KanjiWord {

@@ -24,6 +24,7 @@ import core  # noqa: E402
 from kana_stage import WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 from paw01 import PAW01  # noqa: E402
+from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
@@ -37,6 +38,9 @@ CONTENT_VERSION = 11
 
 
 def run_specs():
+    # Kartu mandiri N5 tidak ikut penemuan otomatis kanji kurikulum lama saat build berikutnya.
+    for char in N5_NEW_ITEMS:
+        core.OLD_ITEMS.pop(f'kanji:{char}', None)
     importlib.import_module('base')
     # Kota 1 (Fukuoka) untuk pemula: huruf dikenalkan di dalam pelajaran. Kota 2 (Hiroshima, mnn1/t2 sampai t8)
     # memakai kata dan pola Kota 1.
@@ -254,6 +258,7 @@ def write(root):
     dump(f'{root}/paw-01.json', PAW01)
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
+    apply_n5_kanji(core.ITEMS, core.en)
     letters_data = letters.compile_letters(units)
     if core.KANJI_CARRY:
         last = core.UNITS[-1]
@@ -281,6 +286,13 @@ def write(root):
         if e.get('kanji_form'):
             entry['form'] = True
         glossary.append(entry)
+    known_words = {i.get('kanji') or i['jp'] for i in core.ITEMS.values()} | {entry['jp'] for entry in glossary}
+    for entry in N5_KANJI:
+        carrier = entry['carrier']
+        if carrier['jp'] not in known_words:
+            kana = carrier['kana'].split('・')[0]
+            glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
+            known_words.add(carrier['jp'])
     dump(f'{root}/glossary.json', glossary)
 
     units_dir = f'{root}/units'

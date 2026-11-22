@@ -79,6 +79,30 @@ function report(name: string, tally: Tally) {
   if (tally.failures.length) console.log(tally.failures.slice(0, 10).join('\n'))
 }
 
+test('furigana glyph besar: posisi native valid, pergeseran bacaan ditolak', async ({ page }) => {
+  await setup(page, CONFIGS[1]!)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('button', { name: /^人[,、]/ }).click()
+  await page.getByRole('dialog').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  expect((await checkRuby(page, 'dialog[open]')).failures).toEqual([])
+  await page
+    .locator('dialog [class*="sheetKana"] rt')
+    .first()
+    .evaluate((rt) => {
+      rt.style.display = 'inline-block'
+      rt.style.transform = 'translateY(24px)'
+    })
+  expect(
+    (await checkRuby(page, 'dialog[open]')).failures.some((failure) =>
+      failure.includes('tidak tepat di atas barisnya'),
+    ),
+  ).toBe(true)
+  await page.setContent('<main></main>')
+  expect(await checkRuby(page, 'main')).toEqual({ rubies: 0, failures: [] })
+})
+
 for (const config of CONFIGS) {
   test(`furigana cerita, ${config.name}`, async ({ page }) => {
     test.setTimeout(600_000)
@@ -119,7 +143,7 @@ for (const config of CONFIGS) {
       .getByRole('radio', { name: 'Kanji' })
       .or(page.getByRole('tab', { name: 'Kanji' }))
     await kanjiTab.first().click()
-    const kanji = page.locator('button').filter({ has: page.locator('[class*="tileGlyph"]') })
+    const kanji = page.getByRole('button', { name: /^\p{Script=Han}[,、]/u })
     await expect(kanji.first()).toBeVisible()
     await sweep(page, tally, 'huruf kanji')
     for (let index = 0; index < Math.min(await kanji.count(), 4); index += 1) {
