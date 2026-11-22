@@ -241,4 +241,19 @@ test('learned kanji have no ruby in Review and only untaught Kanji tiles have ru
   await page.getByRole('radio', { name: 'Kanji' }).click()
   await expect(page.getByRole('button', { name: /^一[,、]/ }).locator('rt')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^五[,、]/ }).locator('rt > span')).toBeVisible()
+  expect(
+    await page
+      .getByRole('button', { name: /^五[,、]/ })
+      .locator('ruby')
+      .evaluate((ruby) => {
+        const probe = document.createElement('span')
+        probe.style.color = 'var(--color-text)'
+        document.body.append(probe)
+        const ink = getComputedStyle(probe).color
+        probe.remove()
+        return [ruby, ruby.querySelector('rt')!].every(
+          (node) => getComputedStyle(node).color === ink,
+        )
+      }),
+  ).toBe(true)
 })

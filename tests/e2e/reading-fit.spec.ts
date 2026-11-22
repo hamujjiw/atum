@@ -199,6 +199,9 @@ for (const size of SIZES)
                   }
                   // 7: hierarki
                   const rs = getComputedStyle(rt)
+                  const baseColor = getComputedStyle(ruby).color
+                  const wrongColor =
+                    rt.lang === 'ja-Latn' ? rs.color === baseColor : rs.color !== baseColor
                   const readingSize =
                     rt.lang === 'ja-Latn'
                       ? 13
@@ -206,7 +209,7 @@ for (const size of SIZES)
                   if (
                     Math.abs(px(rs.fontSize) - readingSize) > 0.1 ||
                     Number(rs.fontWeight) >= 700 ||
-                    rs.color === getComputedStyle(ruby).color
+                    wrongColor
                   )
                     out.failures.push(
                       `${key}: gaya romaji 「${read}」 salah (${rs.fontSize} ${rs.fontWeight} ${rs.color})`,

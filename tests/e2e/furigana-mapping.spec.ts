@@ -22,8 +22,11 @@ for (const account of ['new', 'migrated'] as const)
           const size = await rt.evaluate((node) => ({
             reading: parseFloat(getComputedStyle(node).fontSize),
             base: parseFloat(getComputedStyle(node.parentElement!).fontSize),
+            readingColor: getComputedStyle(node).color,
+            baseColor: getComputedStyle(node.parentElement!).color,
           }))
           expect(size.reading).toBeCloseTo(Math.min(13, Math.max(11, size.base * 0.45)), 1)
+          expect(size.readingColor).toBe(size.baseColor)
         }
         expect((await checkRuby(page)).failures).toEqual([])
         const spacing = await page
