@@ -70,6 +70,7 @@ test('new learner studies a section, then completes the independent kana test', 
 }) => {
   const state = accountState('new')
   delete state.progress.kana
+  delete state.user!.settings.arrivals
   await seedAccount(page, state)
   await page.goto('/belajar')
   await expect(heading(page, 'Kana dulu')).toBeVisible()
@@ -142,6 +143,11 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(heading(page, 'Kata baru')).toBeVisible()
   await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   expect((await saved(page)).user?.closet).toEqual(completed.user?.closet)
+  await page.goto('/belajar')
+  await expect(page).toHaveURL(/\/tiba$/)
+  await tap(page, 'Lewati').click()
+  await tap(page, 'Mulai belajar').click()
+  await expect(page).toHaveURL(/\/belajar$/)
 })
 
 test('migrated learner keeps prior progress but old kana SRS and placement cannot open paws', async ({

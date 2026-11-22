@@ -56,15 +56,7 @@ export function Home() {
   const signedUp = state.user?.onboarding != null
   const { city, select } = useCity(view)
   const arrivals = state.user?.settings.arrivals
-  const cityArrived = city.meta.id === FIRST_CITY || (arrivals?.includes(city.meta.id) ?? false)
-  // Tiap kota menyambut sekali saat pertama dibuka: Fukuoka dengan animasi kereta, kota berikutnya dengan
-  // sambutannya sendiri. Yang mulai langsung di Hiroshima tidak dipaksa menonton animasi Fukuoka.
-  useEffect(() => {
-    if (!signedUp) return
-    if (city.meta.id === FIRST_CITY) {
-      if (!arrivalSeen) navigate(arrivalPath(), { replace: true })
-    } else if (!cityArrived) navigate(arrivalPath(undefined, city.meta.id), { replace: true })
-  }, [signedUp, arrivalSeen, cityArrived, city.meta.id, navigate])
+  const cityArrived = city.meta.id === FIRST_CITY ? arrivalSeen : arrivals?.includes(city.meta.id)
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards
@@ -87,10 +79,14 @@ export function Home() {
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
   useEffect(() => {
+    if (signedUp && !cityArrived) {
+      navigate(arrivalPath(undefined, city.meta.id), { replace: true, state: location.state })
+      return
+    }
     if (!(location.state as { rewards?: Reward[] } | null)?.rewards) return
     offerLetterAgain()
     navigate(location.pathname, { replace: true, state: null })
-  }, [location, navigate])
+  }, [signedUp, cityArrived, city.meta.id, location, navigate])
 
   useEffect(() => {
     if (status !== 'loading') return

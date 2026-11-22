@@ -17,7 +17,7 @@ import { isKanjiWordId } from '@/domain/kanjiSession'
 import { gradeKanaAttempt, kanaPassed, KANA_GROUPS } from '@/domain/kanaGate'
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
 import { storyKey } from '@/domain/story'
-import { FIRST_CITY, FIRST_UNIT, ticketId } from '@/domain/city'
+import { FIRST_UNIT, ticketId } from '@/domain/city'
 import { localDate } from '@/domain/dates'
 import {
   awardKoban,
@@ -302,14 +302,8 @@ export const progressService: ProgressService = {
     store.setState((state) => {
       const kana = state.progress.kana
       if (!kana || !kanaPassed(kana) || kana.choseStart) return state
-      const user = state.user
-      const arrivals = user?.settings.arrivals ?? []
       return {
         ...state,
-        user:
-          user && !arrivals.includes(FIRST_CITY)
-            ? { ...user, settings: { ...user.settings, arrivals: [...arrivals, FIRST_CITY] } }
-            : user,
         progress: { ...state.progress, kana: { ...kana, choseStart: true } },
       }
     })
