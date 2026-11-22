@@ -6,6 +6,7 @@ import { kanjiOrder, kanjiSessionDictionary, planKanjiSession } from '@/domain/k
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAppState } from '@/hooks/useAppState'
+import { aidOn } from '@/hooks/useReadingAid'
 import { audioService, progressService } from '@/services'
 import { citySigns, course, itemsById, kanaTable } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
@@ -19,7 +20,7 @@ type Mode = 'learn' | 'practice'
 export function KanaSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
   const { script } = useParams()
-  const { srs, progress } = useAppState()
+  const { srs, progress, user } = useAppState()
   const view = useCourseView()
   const kanaScript = scriptOf(script)
   const [plan] = useState(() => {
@@ -69,7 +70,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
       <LessonPlayer
         questions={plan.questions}
         items={kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById}
-        romajiMode={kanaScript === 'kanji' ? 'never' : 'always'}
+        romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}
         mode={mode === 'learn' ? 'learn' : 'review'}
         label={mode === 'learn' ? t.kana.learnLabel(name) : t.kana.practiceLabel(name)}
         onExit={back}

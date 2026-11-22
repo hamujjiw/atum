@@ -1017,7 +1017,8 @@ export const t: Strings = {
     },
     notLearned: 'Not learned yet',
     level: (level: number) => (level >= 6 ? 'Mastered' : `Level ${level} of 6`),
-    cellLabel: (kana: string, romaji: string, status: string) => `${kana}, ${romaji}, ${status}`,
+    cellLabel: (kana: string, romaji: string, status: string) =>
+      [kana, romaji, status].filter(Boolean).join(', '),
     example: 'Example word',
     noExample: 'Example words show up once you’ve learned their characters.',
     heading: (script: string) => `Let’s learn ${script.toLowerCase()}!`,
@@ -1058,7 +1059,7 @@ export const t: Strings = {
     goal: 'Daily goal',
     goalNames: { 1: 'Chill', 2: 'Regular', 4: 'Serious' },
     learning: 'Learning',
-    romaji: 'Romaji in study material',
+    romaji: 'Kana romaji',
     appearance: 'Appearance',
     theme: 'Dark mode',
     themeModes: { system: 'Match phone', light: 'Light', dark: 'Dark' },

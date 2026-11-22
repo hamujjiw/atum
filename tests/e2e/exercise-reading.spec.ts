@@ -204,7 +204,7 @@ for (const romaji of ['always', 'never'] as const) {
     if (shots) await page.screenshot({ path: `${process.env.ATUM_SHOTS}/noromaji-lesson.png` })
 
     await page.goto('/pengaturan')
-    const setting = page.getByRole('switch', { name: 'Romaji di materi belajar' })
+    const setting = page.getByRole('switch', { name: 'Romaji kana' })
     await expect(setting).toHaveAttribute('aria-checked', String(romaji === 'always'))
     await expect(page.getByRole('switch', { name: 'Furigana' })).toHaveCount(0)
     if (shots) {
