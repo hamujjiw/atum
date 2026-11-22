@@ -28,7 +28,13 @@ for (const account of ['new', 'migrated'] as const) {
         const ago = Date.now() - 1000
         state.user.contentVersion = 9
         state.user.onboarding.startUnit = 'k1-u1'
-        state.progress = { lessons: {}, units: {}, placement: null, guestLessonUsed: false }
+        state.progress = {
+          kana: state.progress.kana,
+          lessons: {},
+          units: {},
+          placement: null,
+          guestLessonUsed: false,
+        }
         for (let u = 1; u <= 4; u++) {
           state.progress.units[`k1-u${u}`] = { status: 'completed' }
           for (let l = 1; l <= 4; l++)

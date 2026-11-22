@@ -186,14 +186,11 @@ export const t = {
       4: { name: 'Serius', detail: '4 pelajaran · ±20 menit' },
     },
     recommended: 'Disarankan',
-    kanaTitle: 'Seberapa kenal kamu dengan huruf Jepang?',
+    kanaTitle: 'Kana apa yang sudah kamu bisa?',
     kana: {
-      none: { name: 'Belum sama sekali', detail: 'Mulai dari kata sehari-hari, dibantu romaji' },
-      hiragana: { name: 'Sudah bisa hiragana', detail: 'Tes huruf, lalu tes kosakata dasar' },
-      both: {
-        name: 'Sudah bisa hiragana dan katakana',
-        detail: 'Tes huruf, lalu tes kosakata dasar',
-      },
+      none: 'Belum sama sekali',
+      hiragana: 'Hiragana',
+      both: 'Hiragana dan katakana',
     },
   },
 
@@ -208,31 +205,61 @@ export const t = {
     settingTitle: 'Tujuan belajar',
   },
 
+  kanaGate: {
+    title: 'Kana dulu',
+    unlockDetail: 'Baca dan ketik kana untuk buka Paw.',
+    learn: 'Belajar kana',
+    test: 'Tes kana',
+    testDetail: (count: number) => `${count} soal baca dan ketik kana`,
+    tryAgain: 'Tes ulang bagian ini',
+    passed: 'Kana lulus',
+    notYet: 'Latih bagian ini lagi',
+    retryScore: (correct: number, total: number) => `${correct} dari ${total} soal benar`,
+    mastered: (count: number) => `${count} dari ${count} bagian dikuasai`,
+    basics: 'Mulai dari dasar N5',
+    findLevel: 'Cari levelmu',
+    resume: 'Lanjutkan pelajaran',
+    back: 'Kembali',
+    read: 'Pilih audio yang cocok',
+    type: 'Dengar, lalu ketik',
+    hear: 'Putar audio',
+    playOption: (letter: string) => `Putar pilihan ${letter}`,
+    checkGroup: 'Cek bagian ini',
+    wordDrill: 'Latihan kata',
+    doneGroup: 'Lulus',
+    progress: (n: number, total: number) => `${n} dari ${total}`,
+    script: { hira: 'Hiragana', kata: 'Katakana' },
+    groups: {
+      basic: 'Huruf dasar',
+      marks: 'Tanda ゛ dan ゜',
+      small: 'Gabungan kecil',
+      double: 'Konsonan ganda',
+      long: 'Vokal panjang',
+      loan: 'Bunyi serapan',
+    },
+    examples: {
+      'hira-marks': 'か → が · は → ば → ぱ',
+      'kata-marks': 'カ → ガ · ハ → バ → パ',
+      'hira-small': 'sha → しゃ',
+      'kata-small': 'sha → シャ',
+      'hira-double': 'kitte → きって',
+      'kata-double': 'kappu → カップ',
+      'hira-long': 'えい・おう・おお',
+      'kata-long': 'ko-hi- → コーヒー',
+      'kata-loan': 'fe → フェ · thi → ティ · we → ウェ',
+    },
+  },
   placement: {
-    label: 'Tes penempatan',
+    label: 'Cek kosakata',
     parts: { hiragana: 'Hiragana', katakana: 'Katakana', kosakata: 'Kosakata dasar' },
     dontKnow: 'Aku belum tahu',
     note: 'Jawaban tidak dinilai satu per satu supaya cepat. Hasilnya muncul di akhir.',
-    bridgeChip: 'Hurufmu sudah lancar',
-    bridgeTitle: 'Sekarang tes kosakata dasar',
-    bridgeBody:
-      'Empat soal per tahap, mulai dari Tahap 1. Kalau lulus, langsung lompat ke tahap yang lebih tinggi. Kalau belum, cukup sampai di situ.',
-    stagePart: (stage: number) => `Kosakata · Tahap ${stage}`,
-    cityStagePart: (city: string, stage: number) => `Kosakata · ${city} Tahap ${stage}`,
-    offerChip: (city: string) => `${city} beres!`,
-    offerTitle: (city: string) => `Mau coba tes untuk ${city}?`,
-    offerBody: (city: string) =>
-      `Hampir semua jawabanmu di ${city} benar. Tesnya singkat, dan hasilmu tadi tidak berkurang.`,
-    offerYes: (city: string) => `Coba tes ${city}`,
+    bridgeTitle: 'Cek kosakata',
+    bridgeDetail: 'Hasilnya menentukan saran Paw awalmu.',
+    cityStagePart: (city: string, stage: number) => `${city} · Kosakata ${stage}`,
+    offerTitle: (city: string) => `Cek kosakata ${city}?`,
+    offerYes: (city: string) => `Coba ${city}`,
     offerNo: (city: string) => `Mulai dari ${city}`,
-    resultStartCity: (city: string, code: string, title: string) =>
-      `Kamu mulai di ${city}, Unit ${code}: ${title}`,
-    skippedCity: (first: string, city: string, code: string) =>
-      code === ''
-        ? `Semua unit ${first} ditandai selesai di peta.`
-        : code === '1'
-          ? `Semua unit ${first} dan ${city} Unit 1 ditandai selesai di peta.`
-          : `Semua unit ${first} dan ${city} Unit 1 sampai ${code} ditandai selesai di peta.`,
     unitPart: (code: string) => `Kalimat · Unit ${code}`,
     tierPart: (script: string, tier: string) => `${script} · ${tier}`,
     tiers: {
@@ -243,14 +270,10 @@ export const t = {
       `${script}: lulus ${passed} dari ${total} tingkat`,
     kanaTierNote: (script: string, passed: string[], next: string) =>
       `${script}: ${passed.join(', ')} ditandai sudah dipelajari. Lanjutkan dari ${next} di tab Huruf.`,
-    stageScore: (stage: number, title: string, correct: number, total: number) =>
-      `Tahap ${stage} ${title}: ${correct} dari ${total}`,
-    unitScore: (code: string, title: string, correct: number, total: number) =>
-      `Unit ${code} ${title}: ${correct} dari ${total}`,
     skipVocab: 'Lewati, mulai dari Unit 1',
-    resultTitle: 'Hasil tesmu',
-    resultStart: (code: string, title: string) => `Kamu mulai dari Unit ${code}: ${title}`,
-    resultBeginner: 'Kita mulai dari awal. Pelan-pelan saja.',
+    resultStartPaw: (city: string, code: string) => `${city} · Paw ${code}`,
+    resultDetail: (correct: number, total: number, suggested: boolean) =>
+      `${suggested ? 'Saran mulai · ' : ''}${correct} dari ${total} benar`,
     score: (label: string, correct: number, total: number) =>
       `${label}: ${correct} dari ${total} benar`,
     kanaFromStart:
@@ -258,20 +281,13 @@ export const t = {
     kanaFluent: (script: string) => `${script} ditandai sudah kamu kuasai di tab Huruf.`,
     kanaPartial: (count: number, script: string) =>
       `${count} huruf ${script} yang kamu jawab benar ditandai sudah dipelajari, sisanya pelajari di tab Huruf.`,
-    skipped: (code: string) =>
-      code === '1'
-        ? 'Unit 1 ditandai selesai di peta.'
-        : `Unit 1 sampai ${code} ditandai selesai di peta.`,
     fromStart: 'Mulai dari awal saja',
     exit: 'Tutup tes',
   },
 
   skipCelebration: {
-    chip: 'Lolos tes awal',
-    title: (code: string) => `Langsung ke Unit ${code}!`,
-    body: 'Dasar-dasarnya udah kamu kuasai. Ini hadiah khusus buat kamu.',
+    title: (code: string) => `Langsung ke Paw ${code}!`,
     rare: 'Aksesori langka',
-    rareNote: 'Cuma bisa didapat dari tes awal',
     wear: (name: string) => `Pakai ${name} dan mulai`,
     start: 'Mulai tanpa aksesori',
   },

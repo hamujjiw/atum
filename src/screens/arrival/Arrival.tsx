@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import clipBackdrop from '@/assets/kota/tiba-latar.jpg'
 import clipTrain from '@/assets/kota/tiba-kereta.png'
 import closeUp from '@/assets/kota/tiba-dekat.jpg'
@@ -57,6 +57,7 @@ export function Arrival() {
 
 function FukuokaArrival({ next }: { next: string }) {
   const navigate = useNavigate()
+  const { state } = useLocation()
   const { user } = useAppState()
   const [calm] = useState(reducedMotion)
   const lastPlace = PLACES.length - 1
@@ -181,7 +182,7 @@ function FukuokaArrival({ next }: { next: string }) {
 
   const start = async () => {
     await progressService.markArrival(FIRST_CITY)
-    navigate(next, { replace: true })
+    navigate(next, { replace: true, state })
   }
 
   useEffect(() => {

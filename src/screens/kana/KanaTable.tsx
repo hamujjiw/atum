@@ -6,6 +6,7 @@ import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanaCell, KanaScript, KanaSection } from '@/domain/content'
 import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
+import { KANA_STAGE_PATH, kanaPassed } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -71,7 +72,7 @@ export function KanaTable() {
 
 function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const navigate = useNavigate()
-  const { srs } = useAppState()
+  const { progress, srs } = useAppState()
   const [open, setOpen] = useState<KanaCell | null>(null)
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
@@ -120,6 +121,15 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
             onClick={() => navigate(`/latihan-kana/${script}`)}
           >
             {t.kana.practiceTitle}
+          </Button>
+        )}
+        {!kanaPassed(progress.kana) && (
+          <Button
+            block
+            variant="ghost"
+            onClick={() => navigate(`${KANA_STAGE_PATH}/tes`, { state: { script } })}
+          >
+            {t.kanaGate.test}
           </Button>
         )}
       </section>

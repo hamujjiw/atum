@@ -1,0 +1,314 @@
+import { expect, test, type Page } from './base.ts'
+import { accountState, seedAccount } from './accounts.ts'
+import {
+  gradeKanaAttempt,
+  kanaAnswerCorrect,
+  kanaPassed,
+  kanaQuestions,
+  KANA_GROUPS,
+} from '../../src/domain/kanaGate.ts'
+import kana from '../../content/kana.json' with { type: 'json' }
+import voice from '../../src/assets/voice/index.json' with { type: 'json' }
+import type { AppState } from '../../src/services/types.ts'
+
+const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
+const saved = (page: Page): Promise<AppState> =>
+  page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}'))
+
+test('kana evidence requires correct reading and spelling in every family', () => {
+  const questions = kanaQuestions(KANA_GROUPS)
+  const clips = voice.clips as Record<string, unknown>
+  for (const { banks } of KANA_GROUPS) {
+    for (const bank of banks) {
+      expect(bank.length).toBeGreaterThanOrEqual(3)
+      expect(new Set(bank.map(([word]) => word)).size).toBe(bank.length)
+      expect(bank.every(([word]) => clips[word] !== undefined)).toBe(true)
+    }
+  }
+  for (const q of questions) {
+    expect(q.answer).toMatch(/^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u)
+    expect(clips[q.answer]).toBeDefined()
+    if (q.kind === 'read') {
+      expect(new Set(q.options).size).toBe(3)
+      expect(q.options).toContain(q.answer)
+      expect(q.options.every((option) => clips[option] !== undefined)).toBe(true)
+    }
+  }
+  const answers = questions.map(({ answer }) => answer)
+  expect(kanaPassed(gradeKanaAttempt(undefined, KANA_GROUPS, answers.slice(0, -1)).progress)).toBe(
+    false,
+  )
+  const partial = gradeKanaAttempt(undefined, KANA_GROUPS, answers.with(1, 'sakka'))
+  expect(partial.missed).toEqual(['hira-basic'])
+  expect(kanaPassed(partial.progress)).toBe(false)
+  const groups = KANA_GROUPS.filter((group) => partial.missed.includes(group.id))
+  const retry = kanaQuestions(groups, partial.progress)
+  expect(retry[1]?.answer).not.toBe(questions[1]?.answer)
+  expect(
+    kanaPassed(
+      gradeKanaAttempt(
+        partial.progress,
+        groups,
+        retry.map(({ answer }) => answer),
+      ).progress,
+    ),
+  ).toBe(true)
+  const type = questions.find((entry) => entry.kind === 'type')!
+  expect(kanaAnswerCorrect(type, 'saka')).toBe(true)
+  expect(kanaAnswerCorrect({ ...type, answer: 'は' }, 'wa')).toBe(false)
+  expect(kanaAnswerCorrect({ ...type, answer: 'は' }, 'ha')).toBe(true)
+  expect(kanaAnswerCorrect({ ...type, script: 'kata', answer: 'ホテル' }, 'hoteru')).toBe(true)
+  expect(kanaAnswerCorrect({ ...type, script: 'kata', answer: 'ホテル' }, 'ほてる')).toBe(false)
+  const loan = questions.find((q) => q.group === 'kata-loan' && q.kind === 'type')!
+  expect(kanaAnswerCorrect(loan, 'pa-thi-')).toBe(true)
+  expect(kanaAnswerCorrect(loan, 'pa-chi-')).toBe(false)
+})
+
+test('new learner studies a section, then completes the independent kana test', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  delete state.progress.kana
+  delete state.user!.settings.arrivals
+  await seedAccount(page, state)
+  await page.goto('/belajar')
+  await expect(heading(page, 'Kana dulu')).toBeVisible()
+  await tap(page, 'Belajar kana').click()
+  await expect(page).toHaveURL(/\/kana$/)
+  const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
+  await expect(progress).toHaveAttribute('aria-valuenow', '0')
+  await expect(page.getByRole('button', { name: /^あ,? a/ })).toBeVisible()
+  await page.getByRole('radio', { name: 'Katakana' }).click()
+  await tap(page, 'Tes kana').click()
+  await tap(page, 'Kembali').click()
+  await expect(page.getByRole('radio', { name: 'Katakana' })).toBeChecked()
+  const group = KANA_GROUPS[0]
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto(`/persiapan-kana/belajar/${group.id}`)
+  await expect(heading(page, 'Latihan kata')).toBeVisible()
+  await expect(tap(page, `Putar audio ${group.banks[0]![0]![0]}`)).toBeVisible()
+  const wordList = await page.getByRole('list').boundingBox()
+  expect(wordList!.y).toBeGreaterThan(130)
+  await expect(tap(page, 'Cek bagian ini')).toBeInViewport({ ratio: 1 })
+  await tap(page, 'Cek bagian ini').click()
+  await tap(page, 'Lanjut').click()
+  await answerQuestions(page, [group], undefined, 1)
+  await expect(heading(page, 'Latih bagian ini lagi')).toBeVisible()
+  await expect(page.getByText(/^\d+ dari \d+ soal benar$/)).toBeVisible()
+  await expect(page.locator('strong', { hasText: 'か' })).toBeVisible()
+  await tap(page, 'Tes ulang bagian ini').click()
+  const first = (await saved(page)).progress.kana
+  await answerQuestions(page, [group], first)
+  await expect(heading(page, 'Lulus')).toBeVisible()
+  await tap(page, 'Lanjut').click()
+  await expect(page).toHaveURL(/\/kana$/)
+  await page.goto('/tes')
+  await expect(page).toHaveURL(/\/persiapan-kana$/)
+  await tap(page, 'Tes kana').click()
+  await tap(page, 'Lanjut').click()
+  const evidence = (await saved(page)).progress.kana!
+  expect((await saved(page)).user?.badges['penakluk-kana']).toBeUndefined()
+  await answerQuestions(
+    page,
+    KANA_GROUPS.filter(({ id }) => !evidence.passed[id]),
+    evidence,
+  )
+  await expect(heading(page, 'Kana lulus')).toBeVisible()
+  await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
+  const completed = await saved(page)
+  expect(completed.srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
+  expect(completed.srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
+  expect(completed.user?.badges['penakluk-kana']).toEqual(expect.any(Number))
+  expect(completed.user?.closet).toMatchObject({
+    earned: 50,
+    claims: { 'kana:hira': 1, 'kana:kata': 1 },
+  })
+  await page.goto('/kana')
+  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  await expect(tap(page, 'Latihan')).toBeVisible()
+  await expect(page.getByText(/huruf hiragana dan katakana sudah kamu kenal/)).toBeVisible()
+  await expect(tap(page, 'Tes kana')).toHaveCount(0)
+  await page.getByRole('radio', { name: 'Katakana' }).click()
+  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  await expect(tap(page, 'Latihan')).toBeVisible()
+  await page.goto('/persiapan-kana')
+  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
+  await tap(page, 'Cari levelmu').click()
+  await expect(page).toHaveURL(/\/tes$/)
+  await expect(heading(page, 'Cek kosakata')).toBeVisible()
+  await tap(page, 'Kembali').click()
+  await tap(page, 'Mulai dari dasar N5').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await expect(heading(page, 'Kata baru')).toBeVisible()
+  await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
+  expect((await saved(page)).user?.closet).toEqual(completed.user?.closet)
+  await page.goto('/belajar')
+  await expect(page).toHaveURL(/\/tiba$/)
+  await tap(page, 'Lewati').click()
+  await tap(page, 'Mulai belajar').click()
+  await expect(page).toHaveURL(/\/belajar$/)
+})
+
+test('migrated learner keeps prior progress but old kana SRS and placement cannot open paws', async ({
+  page,
+}) => {
+  const state = accountState('migrated')
+  delete state.progress.kana
+  state.progress.placement = { result: 'f-u2', takenAt: Date.now() - 1000 }
+  const sample = { lvl: 6, due: 1, ok: 9, ng: 0, last: 1 }
+  for (const script of Object.values(kana))
+    for (const cell of Object.values(script).flat(2)) if (cell) state.srs.items[cell.id] = sample
+  await seedAccount(page, state)
+  for (const path of [
+    '/pelajaran/paw-01',
+    '/pelajaran/f-u1-l1',
+    '/ulangan-unit/f-u1',
+    '/ujian-tahap/1',
+    '/lompat-tahap/1',
+    '/tes',
+  ]) {
+    await page.goto(path)
+    await expect(page).toHaveURL(/\/persiapan-kana$/)
+  }
+  const migrated: AppState = await page.evaluate(async () => {
+    const module = '/src/services/local/store.ts'
+    const { store } = await import(module)
+    return store.getState()
+  })
+  expect(migrated.progress.placement).toEqual(state.progress.placement)
+  expect(migrated.progress.lessons['f-u1-l2']).toMatchObject({
+    fromLegacy: true,
+    timesCompleted: 1,
+  })
+  expect(migrated.srs.items['kana:hira:a']).toEqual(sample)
+
+  await tap(page, 'Tes kana').click()
+  await tap(page, 'Lanjut').click()
+  await answerQuestions(page, KANA_GROUPS)
+  await expect(heading(page, 'Kana lulus')).toBeVisible()
+  await page.reload()
+  await tap(page, 'Lanjutkan pelajaran').click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  expect((await saved(page)).progress.lessons).toEqual(migrated.progress.lessons)
+  expect((await saved(page)).srs.items['kana:hira:a']).toEqual(sample)
+})
+
+for (const [viewportWidth, viewportHeight] of [
+  [360, 640],
+  [375, 660],
+]) {
+  test(`kana question fits a ${viewportWidth} × ${viewportHeight} viewport and accepts IME composition`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: viewportWidth, height: viewportHeight })
+    const state = accountState('new')
+    delete state.progress.kana
+    await seedAccount(page, state)
+    const fits = async () => {
+      await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
+      const { width, height } = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight,
+      }))
+      expect(width).toBe(viewportWidth)
+      expect(height).toBeLessThanOrEqual(viewportHeight + 1)
+    }
+    await page.goto('/persiapan-kana/tes')
+    await expect(
+      page.getByText(`${kanaQuestions(KANA_GROUPS).length} soal baca dan ketik kana`),
+    ).toBeVisible()
+    await fits()
+    await tap(page, 'Lanjut').click()
+    const first = kanaQuestions(KANA_GROUPS)[0]!
+    if (first.kind !== 'read') throw new Error('Expected reading first')
+    const choices = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
+    const choice = choices.nth(first.options.indexOf(first.answer))
+    await expect(tap(page, 'Lanjut')).toBeDisabled()
+    await expect(choices).toHaveCount(3)
+    await choice.click()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await tap(page, 'Laporkan soal').click()
+    const report = page.getByRole('dialog', { name: 'Ada yang salah di soal ini?' })
+    await expect(report).toBeVisible()
+    await report.getByRole('button', { name: 'Tutup', exact: true }).click()
+    await expect(report).toBeHidden()
+    await expect(choice).toHaveAttribute('aria-pressed', 'true')
+    await fits()
+    const readingTitle = await heading(page, 'Pilih audio yang cocok').boundingBox()
+    const readingChoices = await choices.last().boundingBox()
+    const prompt = await page.locator('[lang="ja"]').filter({ hasText: first.answer }).boundingBox()
+    const firstChoice = await choices.first().boundingBox()
+    expect(firstChoice!.y - (prompt!.y + prompt!.height)).toBeGreaterThanOrEqual(28)
+    expect(readingTitle!.y).toBeGreaterThan(viewportHeight / 10)
+    const header = await page.getByRole('banner').boundingBox()
+    const dock = await tap(page, 'Lanjut').boundingBox()
+    const readingMidpoint = (readingTitle!.y + readingChoices!.y + readingChoices!.height) / 2
+    const availableMidpoint = (header!.y + header!.height + dock!.y) / 2
+    expect(Math.abs(readingMidpoint - availableMidpoint)).toBeLessThan(20)
+    await tap(page, 'Lanjut').click()
+    const audio = tap(page, 'Putar audio')
+    await expect(audio).toBeInViewport({ ratio: 1 })
+    const dictation = kanaQuestions(KANA_GROUPS)[1]!
+    if (dictation.kind !== 'type') throw new Error('Expected typing second')
+    await expect(page.getByText(`Hiragana · ${dictation.meaning[0]}`)).toBeInViewport({ ratio: 1 })
+    const input = page.getByRole('textbox')
+    await expect(input).toBeEnabled()
+    await expectTypingLayout(page)
+    await input.pressSequentially('SAKA')
+    await expect(input).toHaveValue('さか')
+    await audio.click()
+    await expect(input).toHaveValue('さか')
+    await input.dispatchEvent('compositionstart')
+    await input.fill('さか')
+    await input.dispatchEvent('compositionend', { data: 'さか' })
+    await expect(input).toHaveValue('さか')
+    await fits()
+    const titleBounds = await heading(page, 'Dengar, lalu ketik').boundingBox()
+    const inputBounds = await input.boundingBox()
+    expect(titleBounds!.y).toBeGreaterThan(viewportHeight / 5)
+    expect(inputBounds!.y + inputBounds!.height).toBeLessThan((viewportHeight * 4) / 5)
+  })
+}
+
+async function answerQuestions(
+  page: Page,
+  groups: Parameters<typeof kanaQuestions>[0],
+  progress?: AppState['progress']['kana'],
+  failAt = -1,
+) {
+  for (const [index, q] of kanaQuestions(groups, progress).entries()) {
+    if (q.kind === 'read') {
+      const choice = 'ABC'[q.options.indexOf(q.answer)]
+      await expect(page.getByText(q.answer, { exact: true })).toBeVisible()
+      await tap(page, `Putar pilihan ${choice}`).click()
+    } else {
+      await expectTypingLayout(page)
+      await tap(page, 'Putar audio').click()
+      const answer = index === failAt ? 'satta' : q.answer === 'パーティー' ? 'pa-thi-' : q.answer
+      const input = page.getByRole('textbox')
+      await input.fill(answer)
+      if (answer === 'pa-thi-') await expect(input).toHaveValue('パーティー')
+    }
+    await tap(page, 'Lanjut').click()
+  }
+}
+
+async function expectTypingLayout(page: Page) {
+  const bubble = tap(page, 'Putar audio').locator('..')
+  const input = page.getByRole('textbox')
+  const title = heading(page, 'Dengar, lalu ketik')
+  const progress = page.getByRole('banner')
+  const action = tap(page, 'Lanjut')
+  await expect(input).toBeInViewport({ ratio: 1 })
+  const [promptBox, inputBox, titleBox, headerBox, actionBox] = await Promise.all(
+    [bubble, input, title, progress, action].map((element) => element.boundingBox()),
+  )
+  if (!promptBox || !inputBox || !titleBox || !headerBox || !actionBox)
+    throw new Error('The typing prompt, answer and controls must be visible')
+
+  expect(inputBox.y - (promptBox.y + promptBox.height)).toBeGreaterThanOrEqual(28)
+  const contentMiddle = (titleBox.y + inputBox.y + inputBox.height) / 2
+  const availableMiddle = (headerBox.y + headerBox.height + actionBox.y) / 2
+  expect(Math.abs(contentMiddle - availableMiddle)).toBeLessThan(24)
+}

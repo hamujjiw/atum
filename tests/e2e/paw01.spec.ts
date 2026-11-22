@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './base.ts'
-import { accountState, type Account } from './accounts.ts'
+import { accountState, passedKana, type Account } from './accounts.ts'
 import { fakeSupabase } from './fakeSupabase.ts'
 import {
   gradePawWrite,
@@ -66,7 +66,7 @@ async function signIn(page: Page, account: Account) {
       account === 'migrated'
         ? { ...state.progress.units, 'tiket-hiroshima': { status: 'completed' } }
         : state.progress.units,
-    placement: null,
+    placement: { kana: passedKana() },
     guest_lesson_used: false,
   })
   server.seed('srs', {

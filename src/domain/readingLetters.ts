@@ -266,7 +266,7 @@ export function missingReadings(words: WordLetters[]): LetterUnit[] {
   )
 }
 
-/** Peta bacaan kanji dari kolom `on` dan `kun` butir kanji (okurigana dalam kurung dibuang). */
+/** Peta bacaan kanji dari kolom `on` dan `kun` (okurigana dalam kurung atau setelah titik dibuang). */
 export function kanjiReadingMap(
   items: readonly { type: string; jp: string; on?: string; kun?: string }[],
 ): Map<string, string[]> {
@@ -274,8 +274,8 @@ export function kanjiReadingMap(
   for (const item of items) {
     if (item.type !== 'kanji') continue
     const list = [item.on ?? '', item.kun ?? '']
-      .flatMap((field) => field.split(/[、,]/))
-      .map((reading) => katakanaToHiragana(reading.replace(/[（(].*?[）)]/g, '').trim()))
+      .flatMap((field) => field.split(/[、,・]/))
+      .map((reading) => katakanaToHiragana(reading.replace(/[（(].*?[）)]|[.．].*$/g, '').trim()))
       .filter(Boolean)
     map.set(item.jp, [...new Set(list)])
   }

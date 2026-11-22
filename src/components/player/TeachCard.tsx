@@ -169,6 +169,7 @@ export function TeachCard({
   const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
   const kanjiCard = carrier || item.type === 'kanji'
+  const raisedCard = kanjiCard || (item.type === 'kana' && !compact)
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -186,7 +187,7 @@ export function TeachCard({
   const glyph = item.type === 'kana' || item.type === 'kanji'
   const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
   const Chip = compact ? 'h1' : 'span'
-  const Surface = kanjiCard ? 'section' : Card
+  const Surface = raisedCard ? 'section' : Card
 
   return (
     <>
@@ -202,8 +203,8 @@ export function TeachCard({
           {kind}
         </Chip>
         <Surface
-          as={kanjiCard ? undefined : 'section'}
-          className={cx(styles.card, kanjiCard && styles.kanjiCard)}
+          as={raisedCard ? undefined : 'section'}
+          className={cx(styles.card, raisedCard && styles.raisedCard)}
           style={
             item.type === 'kanji' ? { gap: 'var(--space-2)', padding: 'var(--space-4)' } : undefined
           }
@@ -264,7 +265,7 @@ export function TeachCard({
             </>
           )}
           <div className={styles.listen}>
-            {kanjiCard ? (
+            {raisedCard ? (
               <>
                 <Button
                   variant="secondary"

@@ -246,7 +246,14 @@ export function planKanjiSession(
       return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
     })[0]
   const all = kanjiOrder(dictionary)
-  const learned = all.filter((item) => srs[item.id])
+  const learned = all.filter((item) => isKanjiLearned(srs, item.jp))
+  const canTestReading = (word: KanjiWord) => {
+    const chars = [...word.jp]
+    return chars.every(
+      (char, index) =>
+        !hasKanji(char) || isKanjiLearned(srs, char === '々' ? (chars[index - 1] ?? char) : char),
+    )
+  }
   // Kalau kanji yang dikenal belum cukup, pengecoh diambil dari kanji terdekat di urutan belajar.
   const poolOf = (list: Item[]) =>
     list.length >= 4 ? list : [...list, ...all.filter((item) => !list.includes(item))].slice(0, 6)
@@ -327,10 +334,16 @@ export function planKanjiSession(
     if (index % 3 === 0)
       questions.push(word ? wordMeaning(kanji, word, words) : meaning(kanji, pool, 3))
     else if (index % 3 === 1) questions.push(pickKanji(kanji, pool, 3))
-    else if (!word) questions.push(meaning(kanji, pool, 3))
-    else if ([...word.jp].every((char) => !hasKanji(char) || isKanjiLearned(srs, char)))
-      questions.push(reading(kanji, word, words))
-    else questions.push(wordMeaning(kanji, word, words))
+    else {
+      const readableWord = word && canTestReading(word) ? word : wordsOf(kanji).find(canTestReading)
+      questions.push(
+        readableWord
+          ? reading(kanji, readableWord, words)
+          : word
+            ? wordMeaning(kanji, word, words)
+            : meaning(kanji, pool, 3),
+      )
+    }
   })
   if (weakest.length >= 3) questions.splice(3, 0, match(sample(weakest, 4)))
   const built = shuffle(weakest.flatMap(wordsOf))

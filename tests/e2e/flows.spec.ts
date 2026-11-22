@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
-import kana from '../../content/kana.json' with { type: 'json' }
+import items from '../../content/items.json' with { type: 'json' }
 import placement from '../../content/placement.json' with { type: 'json' }
 import stages from '../../content/stages.json' with { type: 'json' }
-import { kanaToRomaji } from '../../src/domain/romaji.ts'
+import { accountState, seedAccount, seedVerifiedKana } from './accounts.ts'
 import {
   applyPreset,
   DONT_KNOW,
@@ -38,12 +38,13 @@ async function onboard(page: Page, kana: RegExp) {
   await button(page, 'Lanjut').click()
 }
 
-const romajiOfKana = new Map(
-  Object.values(kana)
-    .flatMap((sections) => Object.values(sections))
-    .flat(2)
-    .flatMap((cell) => (cell ? [[cell.kana, cell.romaji] as const] : [])),
-)
+async function beginPlacement(page: Page) {
+  await onboard(page, /^Hiragana$/)
+  await seedVerifiedKana(page)
+  await button(page, 'Cari levelmu').click()
+  await expect(page).toHaveURL(/\/tes$/)
+  await expect(page.getByRole('heading', { name: 'Cek kosakata' })).toBeVisible()
+}
 
 const stagesById = new Map(stages.stages.map((stage) => [stage.id, stage.number]))
 const vocab = placement.kosakata.flatMap((group) =>
@@ -54,8 +55,14 @@ const vocab = placement.kosakata.flatMap((group) =>
 async function recordSpeech(page: Page) {
   await page.addInitScript(() => {
     const record = (text: string) => ((window as unknown as { spoken: string }).spoken = text)
-    const synth = window.speechSynthesis as SpeechSynthesis | undefined
-    if (synth) synth.speak = (utterance: SpeechSynthesisUtterance) => record(utterance.text)
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        speak: (utterance: SpeechSynthesisUtterance) => record(utterance.text),
+        getVoices: () => [],
+        cancel() {},
+      },
+    })
     // Tanpa Web Audio, klip rekaman tidak dipakai dan semua suara lewat speechSynthesis yang dicatat di atas.
     delete (window as { AudioContext?: unknown }).AudioContext
   })
@@ -64,21 +71,6 @@ async function recordSpeech(page: Page) {
 /** Menjawab benar semua soal, kecuali soal kosakata dari tahap `failFrom` ke atas. */
 function placementAnswers(failFrom?: number): Answerer {
   return async (page: Page) => {
-    const card = (await page.locator('[class*="kanaCard"]').allInnerTexts())[0]?.trim()
-    // Soal pilih huruf: kartunya berisi romaji, jawabannya huruf dengan bunyi itu.
-    if (card && /^[a-z]+$/.test(card)) {
-      const options = await page
-        .locator('[role="group"][aria-label="Jawabanmu"] button')
-        .evaluateAll((buttons) =>
-          buttons.map((button) => {
-            const copy = button.cloneNode(true) as HTMLElement
-            copy.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove())
-            return (copy.textContent ?? '').replace(/\s+/g, '')
-          }),
-        )
-      return options.find((option) => romajiOfKana.get(option) === card) ?? null
-    }
-    if (card) return romajiOfKana.get(card) ?? kanaToRomaji(card)
     const screen = page.locator('main, [class*="screen"]').first()
     const text = await screen.innerText()
     // Teks Jepang dibaca tanpa furigana supaya kata berkanji bisa dicocokkan.
@@ -87,8 +79,10 @@ function placementAnswers(failFrom?: number): Answerer {
       copy.querySelectorAll('rt').forEach((node) => node.remove())
       return copy.textContent ?? ''
     })
+    const playback = page.getByRole('button', { name: 'Putar suara', exact: true })
+    const listening = await playback.count()
+    if (listening > 0) await playback.first().click()
     const spoken = await page.evaluate(() => (window as unknown as { spoken?: string }).spoken)
-    const listening = await page.getByRole('button', { name: 'Putar suara' }).count()
     const promptOf = (question: (typeof vocab)[number]) =>
       ('prompt' in question ? question.prompt : undefined) as
         { jp?: string; id?: string; before?: string; after?: string } | undefined
@@ -134,10 +128,11 @@ function placementAnswers(failFrom?: number): Answerer {
 
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
   await onboard(page, /Belum sama sekali/)
-  // Sebelum pelajaran pertama, kucingmu tiba di Fukuoka; animasinya bisa dilewati.
-  await expect(page).toHaveURL(/\/tiba/)
-  await button(page, 'Lewati').click()
-  await button(page, 'Mulai belajar').click()
+  await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
+  await seedVerifiedKana(page)
+  await button(page, 'Mulai dari dasar N5').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await page.goto('/pelajaran/f-u1-l1')
   await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
   // Sesi pertama dibuka dengan kartu huruf baru (huruf selalu di awal sesi): Fukuoka mulai dari sapaan, dengan romaji.
   await expect(page.getByText(/(Kata|Huruf) baru/).first()).toBeVisible()
@@ -150,6 +145,9 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
+  await expect(page).toHaveURL(/\/tiba$/)
+  await button(page, 'Lewati').click()
+  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('button', { name: /^Pelajaran 1, Menyapa orang/ })).toBeVisible()
 })
@@ -193,30 +191,55 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   page,
 }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await expect(page).toHaveURL(/\/tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  const state = accountState('new')
+  Object.assign(state.user!.settings, { romaji: 'always', furigana: 'never' })
+  state.srs.items['kanji:月'] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+  await seedAccount(page, state)
+  await page.goto('/tes')
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
-  await expect(page.getByText(/Hiragana: lulus 2 dari 2 tingkat/)).toBeVisible()
-  // Katakana ikut diuji walau di onboarding hanya memilih hiragana.
-  await expect(page.getByText(/Katakana: lulus 2 dari 2 tingkat/)).toBeVisible()
+  const checkpoints = new Set<string>()
+  let furiganaSeen = false
+  const answer: Answerer = async (current) => {
+    const readings = await current.locator('rt').allTextContents()
+    const visibleReadings = readings.filter(Boolean)
+    furiganaSeen ||= visibleReadings.length > 0
+    const annotatedChars = await current.locator('ruby').evaluateAll((nodes) =>
+      nodes.map((node) =>
+        Array.from(node.childNodes)
+          .filter((child) => child.nodeType === Node.TEXT_NODE)
+          .map((child) => child.textContent)
+          .join(''),
+      ),
+    )
+    expect(annotatedChars).not.toContain('月')
+    expect(
+      visibleReadings.every((text) => /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(text)),
+    ).toBe(true)
+    for (const label of await current
+      .getByText(/^(Fukuoka|Hiroshima) · Kosakata \d$/)
+      .allTextContents())
+      checkpoints.add(label)
+    return placementAnswers()(current)
+  }
+  await playUntil(page, /Cek kosakata Hiroshima/, answer)
   // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
-  await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Makan dan Minum: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 4 Angka dan Belanja: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Kenalan/)).toHaveCount(0)
-  await button(page, 'Coba tes Hiroshima').click()
-  await playUntil(page, /Kamu mulai di Hiroshima/, placementAnswers())
+  expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Fukuoka · Kosakata ${stage}`))
+  await expect(page.getByRole('heading', { name: 'Cek kosakata Hiroshima?' })).toBeVisible()
+  checkpoints.clear()
+  await button(page, 'Coba Hiroshima').click()
+  await playUntil(page, /Hiroshima · Paw/, answer)
   // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
-  await expect(page.getByText(/Hiroshima · Tahap 1 Hari-hariku: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Hiroshima · Tahap 4 Yang Kusuka: [56] dari 6/)).toBeVisible()
-  await expect(page.getByText(/Hiroshima · Tahap 5 /)).toHaveCount(0)
-  await expect(page.getByRole('heading', { name: /Hiroshima, Unit 9:/ })).toBeVisible()
-  await expect(page.getByText(/Semua unit Fukuoka dan Hiroshima Unit 1 sampai 8/)).toBeVisible()
+  expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Hiroshima · Kosakata ${stage}`))
+  await expect(page.getByRole('heading', { name: 'Hiroshima · Paw 09' })).toBeVisible()
+  expect(furiganaSeen).toBe(true)
+  await expect(page.getByText(/^Saran mulai · \d+ dari \d+ benar$/)).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+    page.viewportSize()!.height,
+  )
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
-  await expect(page.getByRole('heading', { name: /^Langsung ke Unit/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 09!' })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
   await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*h-u9-l1/)
   await button(page, 'Lewati').click()
@@ -235,55 +258,56 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
 
 test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async ({ page }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Mau coba tes untuk Hiroshima/, placementAnswers())
+  await playUntil(page, /Cek kosakata Hiroshima/, placementAnswers())
   await button(page, 'Mulai dari Fukuoka').click()
-  await expect(page.getByRole('heading', { name: /Kamu mulai dari Unit 1:/ })).toBeVisible()
-  await expect(page.getByText(/ditandai selesai di peta/)).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 01' })).toBeVisible()
+  await expect(page.getByText('18 dari 18 benar', { exact: true })).toBeVisible()
+  await expect(page.getByText('Saran mulai', { exact: false })).toHaveCount(0)
+  await button(page, 'Mulai').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  expect(
+    await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.units),
+  ).toEqual({})
 })
 
 test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', async ({ page }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers(3))
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Kamu mulai dari Unit/, placementAnswers(3))
-  await expect(page.getByRole('heading', { name: /Unit 5:/ })).toBeVisible()
-  await expect(page.getByText(/Tahap 1 Hari Pertama: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 2 Kenalan: 6 dari 6/)).toBeVisible()
-  await expect(page.getByText(/Tahap 3 Makan dan Minum: 0 dari 6/)).toBeVisible()
+  await playUntil(page, /Fukuoka · Paw/, placementAnswers(3))
+  await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 05' })).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
   await recordSpeech(page)
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  await playUntil(page, /Sekarang tes kosakata dasar/, placementAnswers())
+  await beginPlacement(page)
   await button(page, 'Lanjut').click()
   // Tahap 1 benar semua, Tahap 2 hanya dua soal pertama yang benar, Tahap 3 tidak tahu.
   let stageTwo = 0
+  let probedUnitThree = false
   const base = placementAnswers(3)
-  await playUntil(page, /Kamu mulai dari Unit/, async (current) => {
-    const label = await current.getByText(/^Kosakata · Tahap 2$/).count()
+  await playUntil(page, /Fukuoka · Paw/, async (current) => {
+    if (await current.getByText('Kalimat · Unit 3', { exact: true }).count()) probedUnitThree = true
+    const label = await current.getByText('Fukuoka · Kosakata 2', { exact: true }).count()
     if (label > 0) {
       stageTwo += 1
       if (stageTwo > 2) return DONT_KNOW
     }
     return base(current)
   })
-  await expect(page.getByText(/Tahap 2 Kenalan: 2 dari 6/)).toBeVisible()
   // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
-  await expect(page.getByText(/^Unit 3 /)).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Unit (3|4):/ })).toBeVisible()
+  expect(probedUnitThree).toBe(true)
+  await expect(page.getByRole('heading', { name: /Fukuoka · Paw 0[34]$/ })).toBeVisible()
 })
 
-test('tes penempatan: huruf dasar belum lancar, langsung mulai dari awal', async ({ page }) => {
-  await onboard(page, /Sudah bisa hiragana Tes/)
-  // Dua salah sudah membuat 3 dari 4 mustahil, jadi putaran berhenti dini tanpa menunggu soal sisanya.
-  for (let i = 0; i < 2; i += 1) await button(page, 'Aku belum tahu').click()
-  await expect(page.getByRole('heading', { name: /Unit 1/ })).toBeVisible()
-  await expect(page.getByText(/Hiragana: lulus 0 dari 2 tingkat/)).toBeVisible()
+test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {
+  await onboard(page, /^Hiragana$/)
+  await expect(page.getByRole('heading', { name: 'Kana dulu' })).toBeVisible()
+  await page.goto('/pelajaran/paw-01')
+  await expect(page).toHaveURL(/\/persiapan-kana$/)
+  await expect(button(page, 'Tes kana')).toBeVisible()
 })
 
 test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di peta', async ({
@@ -427,6 +451,9 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await expect(page.getByRole('heading', { name: 'Fukuoka 2/54', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Hiroshima 0/46', exact: true })).toBeAttached()
   await expect(page.getByText('2/54', { exact: true })).toBeVisible()
+  for (const char of ['人', '名'])
+    await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(0)
+  await expect(button(page, /^国,/).locator('rt')).toHaveText('くに')
   // Paw yang belum dikirim tetap tersedia dari tab Kanji.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
@@ -434,6 +461,115 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   expect(Object.keys(srs.kanji ?? {}).some((id) => id.startsWith('kanjiword:'))).toBe(true)
   expect(Object.keys(srs.items).some((id) => id.startsWith('kanjiword:'))).toBe(false)
 })
+
+test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const state = accountState('new')
+  Object.assign(state.user!.settings, { romaji: 'always', furigana: 'never' })
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  const tiles = page.getByRole('button').filter({ has: page.locator('[lang="ja"] ruby') })
+  await expect(tiles.first().locator('rt')).toBeVisible()
+  const clipped = await tiles.evaluateAll((nodes) =>
+    nodes.flatMap((node) => {
+      const reading = node.querySelector('rt')
+      const tileBox = node.getBoundingClientRect()
+      const box = reading?.getBoundingClientRect()
+      return !reading?.textContent?.trim() ||
+        !box ||
+        box.left < tileBox.left - 1 ||
+        box.right > tileBox.right + 1
+        ? [node.getAttribute('aria-label')]
+        : []
+    }),
+  )
+  expect(clipped).toEqual([])
+  await expect(button(page, /^月,/).locator('rt')).toHaveText('げつ')
+  await button(page, /^人,/).click()
+  const sheet = page.getByRole('dialog')
+  await expect(sheet.locator('rt').first()).toBeVisible()
+  await expect(sheet.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
+  await button(page, 'Tutup').click()
+  await button(page, /^Pelajari 2 kanji/).click()
+  const listen = button(page, 'Dengarkan')
+  const continueButton = button(page, 'Oke, sudah kenal')
+  await expect(page.getByText('Kata baru', { exact: true })).toBeVisible()
+  await continueButton.click()
+  await page.getByRole('group', { name: 'Jawabanmu' }).getByText('orang', { exact: true }).click()
+  await button(page, 'Periksa').click()
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText('Kanji baru', { exact: true })).toBeVisible()
+  const glyphReading = page.locator('[class*="kana"][lang="ja"] ruby rt')
+  await expect(glyphReading).toHaveText('ひと')
+  const sizes = await glyphReading.evaluate((rt) => ({
+    reading: parseFloat(getComputedStyle(rt).fontSize),
+    glyph: parseFloat(getComputedStyle(rt.closest('ruby')!).fontSize),
+  }))
+  expect(sizes.reading).toBeLessThan(sizes.glyph / 3)
+  for (const [width, height] of [
+    [375, 660],
+    [360, 640],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await expect(listen).toBeInViewport({ ratio: 1 })
+    await expect(continueButton).toBeInViewport({ ratio: 1 })
+    const listenBounds = (await listen.boundingBox())!
+    const dockBounds = (await continueButton.locator('..').boundingBox())!
+    expect(listenBounds.y + listenBounds.height).toBeLessThan(dockBounds.y)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      height,
+    )
+  }
+})
+
+test('huruf: tes baca tidak memberi furigana pada gabungan kanji yang sudah dikenal', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.999
+  })
+  const state = accountState('new')
+  for (const [char, lvl] of [
+    ['人', 1],
+    ['今', 1],
+    ['日', 2],
+  ] as const)
+    state.srs.items[`kanji:${char}`] = { lvl, due: 0, ok: 1, ng: 0, last: 0 }
+  await seedAccount(page, state)
+  await page.goto('/latihan-kana/kanji')
+  await playUntil(page, /^Pilih cara bacanya$/)
+  const prompt = page.locator('[class*="bubbleStack"] [lang="ja"]')
+  await expect(prompt).toContainText('今日')
+  await expect(prompt.locator('rt')).toHaveCount(0)
+  await expect(page.getByRole('group', { name: 'Jawabanmu' }).getByText('きょう')).toBeVisible()
+})
+
+for (const [char, reading] of [
+  ['日', 'にち'],
+  ['大', 'だい'],
+]) {
+  test(`huruf: kanji tunggal ${char} memakai bacaannya sendiri`, async ({ page }) => {
+    const state = accountState('new')
+    for (const item of items)
+      if (item.type === 'kanji' && item.jp !== char)
+        state.srs.items[item.id] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
+    await seedAccount(page, state)
+    await page.goto('/pelajari-kana/kanji')
+    const next = button(page, 'Oke, sudah kenal')
+    await expect(next).toBeVisible()
+    if (await page.getByText('Kata baru', { exact: true }).isVisible()) {
+      await next.click()
+      await page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button').first().click()
+      await button(page, 'Periksa').click()
+      await button(page, 'Lanjut').click()
+    }
+    await expect(page.getByText('Kanji baru', { exact: true })).toBeVisible()
+    const glyph = page.locator('[class*="kana"][lang="ja"] ruby')
+    await expect(glyph).toContainText(char)
+    await expect(glyph.locator('rt')).toHaveText(reading)
+  })
+}
 
 test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {
   await applyPreset(page, /^Pelajar aktif/)

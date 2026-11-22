@@ -1,3 +1,5 @@
+import { KANA_GROUPS, KANA_STAGE_VERSION, type KanaProgress } from '@/domain/kanaGate'
+
 import { CLOSET_VERSION, emptyCloset } from '@/domain/closet'
 import type { SetId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
@@ -320,7 +322,17 @@ const withLegacyBalance = (state: AppState): AppState => {
 }
 
 export function presetState(preset: Preset, now = Date.now()): AppState {
-  return withLegacyBalance(presetBase(preset, now))
+  return withLegacyBalance(withKanaEvidence(presetBase(preset, now)))
+}
+
+function withKanaEvidence(state: AppState): AppState {
+  if (!state.user?.onboarding) return state
+  const kana: KanaProgress = {
+    version: KANA_STAGE_VERSION,
+    passed: Object.fromEntries(KANA_GROUPS.map(({ id }) => [id, true])),
+    choseStart: true,
+  }
+  return { ...state, progress: { ...state.progress, kana } }
 }
 
 function presetBase(preset: Preset, now: number): AppState {
@@ -356,5 +368,5 @@ function presetBase(preset: Preset, now: number): AppState {
 }
 
 export function existingAccount(provider: Provider, name: string): AppState {
-  return withLegacyBalance(activeLearner(Date.now(), true, name, provider))
+  return withLegacyBalance(withKanaEvidence(activeLearner(Date.now(), true, name, provider)))
 }

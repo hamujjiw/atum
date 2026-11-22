@@ -1,0 +1,476 @@
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router'
+import { LearningHandoff } from '@/components/app/LearningHandoff'
+import page from '@/components/app/Page.module.css'
+import exercise from '@/components/exercises/Exercises.module.css'
+import { ListenButton } from '@/components/exercises/ListenButton'
+import { Speech } from '@/components/exercises/Speech'
+import player from '@/components/player/Player.module.css'
+import { ReportSheet } from '@/components/player/ReportSheet'
+import { Button, ChoiceButton, Icon, IconButton, Jp, ProgressBar } from '@/components/ui'
+import {
+  kanaAnswerCorrect,
+  kanaPassed,
+  kanaProgress,
+  kanaQuestions,
+  BEGINNER_PAW_PATH,
+  KANA_GROUPS,
+  KANA_STAGE_PATH,
+  type KanaGroup,
+  type KanaGroupId,
+  type KanaQuestion,
+} from '@/domain/kanaGate'
+import { useAppState } from '@/hooks/useAppState'
+import { useKanaInput } from '@/hooks/useKanaInput'
+import { cx } from '@/lib/cx'
+import { audioService, localeService, progressService } from '@/services'
+import { t } from '@/strings'
+import styles from './KanaStage.module.css'
+import { scriptOf } from './script'
+
+const learnPath = `${KANA_STAGE_PATH}/belajar`
+const copy = t.kanaGate
+const examples: Partial<Record<KanaGroupId, string>> = copy.examples
+const groupPath = (group: KanaGroup) => `${learnPath}/${group.id}`
+const japanese = /([\p{sc=Hiragana}\p{sc=Katakana}ー゛゜・、]+)/u
+
+function MixedText({ text }: { text: string }) {
+  return text.split(japanese).map((part, index) =>
+    index % 2 ? (
+      <span key={index} lang="ja">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  )
+}
+
+export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' }) {
+  const { groupId } = useParams()
+  const location = useLocation()
+  const { progress } = useAppState()
+  const navigate = useNavigate()
+  const evidence = kanaProgress(progress.kana)
+  const ready = kanaPassed(evidence)
+  const remaining = KANA_GROUPS.filter((group) => !evidence.passed[group.id])
+  const group = KANA_GROUPS.find((group) => group.id === groupId)
+  const returning =
+    progress.placement !== null ||
+    Object.values(progress.lessons).some((lesson) => lesson.sessionsDone > 0)
+  const go = (path: string) => {
+    progressService.chooseKanaStart()
+    navigate(path)
+  }
+
+  if (mode === 'test') {
+    if (ready) return <Navigate to={KANA_STAGE_PATH} replace />
+    const script = scriptOf(location.state?.script)
+    return (
+      <KanaAttempt groups={remaining} back={script ? '/kana' : KANA_STAGE_PATH} script={script} />
+    )
+  }
+  if (mode === 'learn')
+    return group ? (
+      <KanaGroupLesson key={group.id} group={group} />
+    ) : (
+      <Navigate to="/kana" replace />
+    )
+
+  if (ready)
+    return (
+      <LearningHandoff title={copy.passed} detail={copy.mastered(KANA_GROUPS.length)}>
+        <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
+          {copy.basics}
+        </Button>
+        <Button block variant="secondary" onClick={() => go('/tes')}>
+          {copy.findLevel}
+        </Button>
+        {returning && (
+          <Button block variant="ghost" onClick={() => go('/belajar')}>
+            {copy.resume}
+          </Button>
+        )}
+      </LearningHandoff>
+    )
+
+  return (
+    <LearningHandoff title={copy.title} detail={copy.unlockDetail} mood="idle">
+      <Button block onClick={() => navigate('/kana')}>
+        {copy.learn}
+      </Button>
+      <Button block variant="secondary" onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
+        {copy.test}
+      </Button>
+    </LearningHandoff>
+  )
+}
+
+function GroupLink({ group }: { group: KanaGroup }) {
+  return (
+    <Link className={cx(page.row, page.rowButton)} to={groupPath(group)}>
+      <span className={styles.grow}>
+        {`${copy.script[group.script]} · `}
+        <span>
+          <MixedText text={copy.groups[group.family]} />
+        </span>
+      </span>
+      <Icon name="chevronRight" size={18} className={page.muted} />
+    </Link>
+  )
+}
+
+function Header({ onBack, title }: { onBack: () => void; title: string }) {
+  return (
+    <header className={page.topBar}>
+      <IconButton icon="chevronLeft" label={copy.back} onClick={onBack} />
+      <h1 className={page.topTitle}>
+        <MixedText text={title} />
+      </h1>
+    </header>
+  )
+}
+
+function KanaGroupLesson({ group }: { group: KanaGroup }) {
+  const navigate = useNavigate()
+  const [testing, setTesting] = useState(false)
+  useEffect(() => () => audioService.stop(), [])
+  if (testing) return <KanaAttempt groups={[group]} back="/kana" script={group.script} />
+
+  const example = examples[group.id]
+  return (
+    <main className={player.screen}>
+      <Header
+        onBack={() => navigate('/kana', { state: { script: group.script } })}
+        title={copy.wordDrill}
+      />
+      <div className={cx(player.body, styles.promptBody)}>
+        {example && (
+          <p className={cx(page.small, styles.center)}>
+            <MixedText text={example} />
+          </p>
+        )}
+        <ul className={page.list}>
+          {group.banks
+            .flatMap((bank) =>
+              bank.filter(
+                (_, index) => index === 0 || (bank.length > 3 && index === bank.length - 1),
+              ),
+            )
+            .map(([word, id, en]) => (
+              <li key={word}>
+                <Jp>{word}</Jp>
+                <span className={page.grow}>{localeService.locale === 'en' ? en : id}</span>
+                <ListenButton text={word} label={`${copy.hear} ${word}`} />
+              </li>
+            ))}
+        </ul>
+      </div>
+      <div className={player.dock}>
+        <div className={player.foot}>
+          <Button
+            block
+            onClick={() => {
+              audioService.stop()
+              setTesting(true)
+              window.scrollTo(0, 0)
+            }}
+          >
+            {copy.checkGroup}
+          </Button>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+function KanaAttempt({
+  groups,
+  back,
+  script,
+}: {
+  groups: readonly KanaGroup[]
+  back: string
+  script?: ReturnType<typeof scriptOf>
+}) {
+  const { progress } = useAppState()
+  const navigate = useNavigate()
+  const onBack = () => navigate(back, { state: { script } })
+  const [attempt, setAttempt] = useState(() => ({
+    ids: groups.map((group) => group.id),
+    questions: kanaQuestions(groups, progress.kana),
+  }))
+  const [started, setStarted] = useState(false)
+  const [answers, setAnswers] = useState<string[]>([])
+  const [result, setResult] = useState<ReturnType<typeof progressService.recordKanaAttempt> | null>(
+    null,
+  )
+  const { questions } = attempt
+  const question = questions[answers.length]
+  useEffect(() => () => audioService.stop(), [])
+
+  if (result) {
+    const canStart = kanaPassed(progress.kana)
+    if (!result.length)
+      return (
+        <LearningHandoff
+          title={canStart ? copy.passed : copy.doneGroup}
+          detail={
+            canStart
+              ? copy.mastered(KANA_GROUPS.length)
+              : copy.retryScore(questions.length, questions.length)
+          }
+        >
+          <Button
+            block
+            onClick={() =>
+              navigate(canStart ? KANA_STAGE_PATH : back, { replace: true, state: { script } })
+            }
+          >
+            {t.common.continue}
+          </Button>
+        </LearningHandoff>
+      )
+
+    const wrong = questions.flatMap((entry, i) =>
+      kanaAnswerCorrect(entry, answers[i] ?? '') ? [] : [{ entry, typed: answers[i] ?? '' }],
+    )
+    return (
+      <main className={player.screen}>
+        <Header onBack={onBack} title={copy.notYet} />
+        <div className={cx(player.body, styles.resultBody)}>
+          <p className={cx(page.small, styles.center)}>
+            {copy.retryScore(questions.length - wrong.length, questions.length)}
+          </p>
+          <div className={page.list}>
+            {KANA_GROUPS.filter((group) => result.includes(group.id)).map((group) => (
+              <GroupLink key={group.id} group={group} />
+            ))}
+          </div>
+          {wrong.length > 0 && (
+            <ul className={page.list}>
+              {wrong.map(({ entry, typed }, i) => (
+                <li key={i}>
+                  <span className={cx(page.grow, styles.correction)} lang="ja">
+                    <Correction actual={typed} expected={entry.answer} />
+                  </span>
+                  <IconButton
+                    icon="volume"
+                    label={copy.hear}
+                    onClick={() => audioService.play(entry.answer)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className={player.foot}>
+          <Button
+            block
+            onClick={() => {
+              const retry = KANA_GROUPS.filter((group) => result.includes(group.id))
+              audioService.stop()
+              setAttempt({
+                ids: retry.map((group) => group.id),
+                questions: kanaQuestions(retry, progress.kana),
+              })
+              setAnswers([])
+              setResult(null)
+              window.scrollTo(0, 0)
+            }}
+          >
+            {copy.tryAgain}
+          </Button>
+        </div>
+      </main>
+    )
+  }
+
+  if (!question) return <Navigate to={back} replace state={{ script }} />
+  if (!started)
+    return (
+      <LearningHandoff title={copy.test} detail={copy.testDetail(questions.length)} mood="idle">
+        <Button block onClick={() => setStarted(true)}>
+          {t.common.continue}
+        </Button>
+        <Button block variant="ghost" onClick={onBack}>
+          {copy.back}
+        </Button>
+      </LearningHandoff>
+    )
+
+  return (
+    <KanaPrompt
+      key={answers.length}
+      question={question}
+      position={answers.length + 1}
+      count={questions.length}
+      onBack={onBack}
+      onAnswer={(answer) => {
+        audioService.stop()
+        const next = [...answers, answer]
+        setAnswers(next)
+        if (next.length === questions.length)
+          setResult(progressService.recordKanaAttempt(attempt.ids, next))
+      }}
+    />
+  )
+}
+
+function Correction({ actual, expected }: { actual: string; expected: string }) {
+  const start = Array.from(expected).findIndex((char, index) => char !== actual[index])
+  const boundary = start < 0 ? expected.length : start
+  let end = expected.length
+  let actualEnd = actual.length
+  while (end > boundary && actualEnd > boundary && actual[actualEnd - 1] === expected[end - 1]) {
+    end -= 1
+    actualEnd -= 1
+  }
+  return (
+    <>
+      {actual && (
+        <>
+          {actual.slice(0, boundary)}
+          <strong>{actual.slice(boundary, actualEnd)}</strong>
+          {actual.slice(actualEnd)} →{' '}
+        </>
+      )}
+      {expected.slice(0, boundary)}
+      <strong>{expected.slice(boundary, end)}</strong>
+      {expected.slice(end)}
+    </>
+  )
+}
+
+function KanaPrompt({
+  question,
+  position,
+  count,
+  onBack,
+  onAnswer,
+}: {
+  question: KanaQuestion
+  position: number
+  count: number
+  onBack: () => void
+  onAnswer: (answer: string) => void
+}) {
+  const [value, setValue] = useState('')
+  const [reportOpen, setReportOpen] = useState(false)
+  const { pathname } = useLocation()
+  const input = useKanaInput(setValue, question.kind === 'type' && question.script === 'kata', {
+    preserveKana: true,
+  })
+
+  return (
+    <form
+      className={player.screen}
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (value.trim()) onAnswer(value)
+      }}
+    >
+      <header className={player.top}>
+        <IconButton icon="close" label={copy.back} onClick={onBack} />
+        <div className={player.barWrap}>
+          <ProgressBar value={(position - 1) / count} label={t.lesson.progressLabel} />
+        </div>
+        <span className={player.topLabel}>{copy.progress(position, count)}</span>
+        <IconButton
+          icon="flag"
+          label={t.report.open}
+          onClick={() => {
+            audioService.stop()
+            setReportOpen(true)
+          }}
+        />
+      </header>
+      <div className={cx(player.body, styles.promptBody)}>
+        <h1 id="kana-prompt" className={exercise.title}>
+          {question.kind === 'read' ? copy.read : copy.type}
+        </h1>
+        {question.kind === 'read' ? (
+          <>
+            <Jp as="div" glyph className={exercise.kanaCard}>
+              {question.answer}
+            </Jp>
+            <div
+              className={cx(exercise.list, styles.answer)}
+              role="group"
+              aria-label={t.questions.yourAnswer}
+            >
+              {question.options.map((option, index) => {
+                const letter = 'ABC'[index]!
+                return (
+                  <ChoiceButton
+                    key={option}
+                    align="center"
+                    aria-label={copy.playOption(letter)}
+                    className={exercise.rowChoice}
+                    state={value === option ? 'selected' : 'idle'}
+                    onClick={() => {
+                      audioService.play(option)
+                      setValue(option)
+                    }}
+                  >
+                    <span className={styles.audioChoice}>
+                      <Icon name="volume" />
+                      {letter}
+                    </span>
+                  </ChoiceButton>
+                )
+              })}
+            </div>
+          </>
+        ) : (
+          <>
+            <Speech>
+              <ListenButton text={question.answer} label={copy.hear} />
+              <span className={exercise.bubbleText}>
+                {copy.script[question.script]} ·{' '}
+                {question.meaning[localeService.locale === 'en' ? 1 : 0]}
+              </span>
+            </Speech>
+            <input
+              {...input}
+              className={cx(exercise.typeInput, styles.answer)}
+              lang="ja"
+              value={value}
+              aria-labelledby="kana-prompt"
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'Enter' &&
+                  (event.nativeEvent.isComposing || event.keyCode === 229)
+                )
+                  event.preventDefault()
+              }}
+            />
+          </>
+        )}
+      </div>
+      <div className={player.dock}>
+        <div className={player.foot}>
+          <Button block type="submit" disabled={!value.trim()}>
+            {t.common.continue}
+          </Button>
+          <Button block variant="ghost" onClick={() => onAnswer('')}>
+            {t.placement.dontKnow}
+          </Button>
+        </div>
+      </div>
+      <ReportSheet
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        report={{
+          questionId: `kana:${question.group}:${question.kind}:${question.answer}`,
+          questionText: question.answer,
+          context: pathname,
+        }}
+      />
+    </form>
+  )
+}

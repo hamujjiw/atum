@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './base.ts'
+import { seedVerifiedKana } from './accounts.ts'
 import { freshStart, settled } from './helpers'
 import { expectLetterAccount, LETTER_ACCOUNTS, prepareLetterAccount } from './letterAccount'
 
@@ -57,11 +58,16 @@ for (const [width, height] of SIZES) {
     await expectFits(page, 'huruf')
     await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
     await button(page, 'Lanjut').click()
-    await expect(page).toHaveURL(/\/tiba/)
-    await expectFits(page, 'tiba')
-    await button(page, 'Lewati').click()
-    await button(page, 'Mulai belajar').click()
-    await expect(page).toHaveURL(/\/pelajaran\//)
+    await expect(page).toHaveURL(/\/persiapan-kana$/)
+    await expectFits(page, 'persiapan kana')
+    await button(page, 'Tes kana').click()
+    await expectFits(page, 'pengantar tes kana')
+    await button(page, 'Lanjut').click()
+    await expectFits(page, 'soal baca kana')
+    await button(page, 'Kembali').click()
+    await seedVerifiedKana(page)
+    await expectFits(page, 'pilihan sesudah kana')
+    await page.goto('/pelajaran/f-u1-l1')
     await settled(page)
     // Pemula: sesi pertama langsung soal kata baru (sapaan dengan romaji), tanpa kartu huruf.
     await expectFits(page, 'soal pertama')
