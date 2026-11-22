@@ -53,6 +53,10 @@
   rotate: 4deg;
 }
 
+.overlay[data-page='10'] .cat {
+  --cat-reaction-height: 28%;
+}
+
 .word {
   font-size: var(--type-body);
   font-weight: var(--font-weight-strong);
@@ -83,15 +87,7 @@
 .jump {
   display: block;
   transform-origin: 50% 90%;
-  animation:
-    cat-in 460ms cubic-bezier(0.3, 1.4, 0.5, 1) both,
-    hop 380ms ease-in-out 640ms;
-}
-
-.overlay[data-page='10'] .jump {
-  animation:
-    cat-in 460ms cubic-bezier(0.3, 1.4, 0.5, 1) both,
-    double-hop 880ms linear 560ms;
+  animation: cat-in 460ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
 @keyframes veil-in {
@@ -150,49 +146,6 @@
   from {
     opacity: 0;
     transform: translateY(60%) scale(0.6);
-  }
-}
-
-@keyframes hop {
-  50% {
-    transform: translateY(-16%) scale(0.98, 1.03);
-  }
-}
-
-/* Kombo x10: jongkok, melesat tinggi, mendarat mantul, lalu satu lompat kecil lagi. */
-@keyframes double-hop {
-  0% {
-    transform: none;
-    animation-timing-function: ease-out;
-  }
-
-  12% {
-    transform: scale(1.08, 0.9);
-    animation-timing-function: ease-out;
-  }
-
-  38% {
-    transform: translateY(-30%) scale(0.95, 1.06);
-    animation-timing-function: ease-in;
-  }
-
-  58% {
-    transform: scale(1.1, 0.88);
-    animation-timing-function: ease-out;
-  }
-
-  76% {
-    transform: translateY(-11%) scale(0.98, 1.02);
-    animation-timing-function: ease-in;
-  }
-
-  90% {
-    transform: scale(1.04, 0.96);
-    animation-timing-function: ease-out;
-  }
-
-  100% {
-    transform: none;
   }
 }
 

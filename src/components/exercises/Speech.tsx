@@ -9,7 +9,14 @@ export function SpeakerCat() {
   const mood = use(SpeakerMood)
   const speaking = useSpeaking()
   return (
-    <Cat mood={mood} talking={speaking && mood === 'idle'} size="var(--speaker-cat)" label="" />
+    <Cat
+      mood={mood}
+      reaction={mood === 'happy' ? 'correct' : mood === 'sad' ? 'wrong' : undefined}
+      animated={mood === 'idle'}
+      talking={speaking && mood === 'idle'}
+      size="var(--speaker-cat)"
+      label=""
+    />
   )
 }
 
