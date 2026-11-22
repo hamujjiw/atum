@@ -36,6 +36,7 @@ KNOWN_SPELLINGS = {
     'person': ['人'],
     'name': ['名前'],
     'country': ['国'],
+    'child': ['子供', '子ども'],
 }
 _TOKEN = re.compile(r'\{([^}]+)\}|\[|\]|[^{}\[\]]+')
 

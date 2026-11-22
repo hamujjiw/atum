@@ -7,10 +7,12 @@ def form(key, jp, id, en, *spellings):
 
 WORDS = [
     word('hour-o', 'じ', 'jam (pukul)', "o'clock", '時'),
-    word('minute', 'ふん', 'menit', 'minute', '分', 'ぷん'),
+    word('minute', 'ふん', 'menit', 'minute', '分'),
     form('ichiji', 'いちじ', 'jam satu', "one o'clock", '一時', '1時'),
     form('ippun', 'いっぷん', 'satu menit', 'one minute', '一分', '1分'),
     form('ichijihan', 'いちじはん', 'jam setengah dua', 'half past one', '一時半', '1時半'),
+    form('nanji', 'なんじ', 'jam berapa', 'what time', '何時'),
+    form('gofun', 'ごふん', 'lima menit', 'five minutes', '五分', '5分'),
     word('clock', 'とけい', 'jam dinding', 'clock', '時計'),
     word('today', 'きょう', 'hari ini', 'today', '今日'),
     word('tomorrow', 'あした', 'besok', 'tomorrow', '明日'),
@@ -22,6 +24,7 @@ WORDS = [
     word('month-o', 'がつ', 'bulan ke-', 'month (name)', '月'),
     word('year-o', 'ねん', 'tahun', 'year', '年'),
     form('ichigatsu', 'いちがつ', 'Januari', 'January', '一月', '1月'),
+    form('nangatsu', 'なんがつ', 'bulan apa', 'which month', '何月'),
     form('ichinen', 'いちねん', 'satu tahun', 'one year', '一年', '1年'),
     word('this-week', 'こんしゅう', 'minggu ini', 'this week', '今週'),
     word('next-week', 'らいしゅう', 'minggu depan', 'next week', '来週'),
@@ -34,7 +37,8 @@ WORDS = [
     word('last-year', 'きょねん', 'tahun lalu', 'last year', '去年'),
     word('birthday', 'たんじょうび', 'ulang tahun', 'birthday', '誕生日'),
     word('age-o', 'さい', 'tahun (umur)', 'years old', '歳', '才'),
-    word('twenty-age', 'はたち', 'umur 20', 'twenty years old', '二十歳', '20歳'),
+    word('twenty-age', 'はたち', 'umur 20', 'twenty years old', '二十歳', '20歳', '二十才', '20才'),
+    form('nansai', 'なんさい', 'umur berapa', 'how old', '何歳', '何才'),
 ]
 
 P = Paw(10, text('Baca hari dan jam', 'Read days and times'), WORDS, [], {
@@ -55,10 +59,10 @@ TIME_CARRIERS = [carrier('時', 'ichiji', 'じ'), carrier('分', 'ippun', 'ふ�
 DATE_CARRIERS = [carrier('日', 'one-day', 'にち'), carrier('月', 'ichigatsu', 'がつ'), carrier('年', 'ichinen', 'ねん')]
 CARRIERS += [*TIME_CARRIERS, *DATE_CARRIERS]
 
-ASK_TIME = L('{what}{hour-o}ですか', 'Jam berapa?', 'What time is it?', 'ji')
+ASK_TIME = L('{nanji}ですか', 'Jam berapa?', 'What time is it?', 'ji')
 IT_ONE = L('{ichiji}です', 'Jam satu.', "It's one o'clock.", 'ji')
 IT_THREE_HALF = L('{three}{hour-o}{half}です', 'Jam setengah empat.', "It's half past three.", 'ji')
-IT_TEN_FIVE = L('{ten}{hour-o}{five}{minute}です', 'Jam sepuluh lewat lima.', "It's five past ten.", 'ji')
+IT_TEN_FIVE = L('{ten}{hour-o}{gofun}です', 'Jam sepuluh lewat lima.', "It's five past ten.", 'ji')
 IT_TWO = L('{two}{hour-o}です', 'Jam dua.', "It's two o'clock.", 'ji')
 IT_SIX_HALF = L('{six}{hour-o}{half}です', 'Jam setengah tujuh.', "It's half past six.", 'ji')
 
@@ -67,16 +71,16 @@ DINNER_EIGHT = L('{eight}{hour-o}に{dinner}を{eat-masu}', 'Saya makan malam ja
 TOMORROW_CURRY = L('{tomorrow}{curry}を{eat-masu}', 'Besok saya makan kari.', "I'll eat curry tomorrow.", 'when')
 TONIGHT_RAMEN = L('{tonight}{ramen}を{eat-masu}', 'Malam ini saya makan ramen.', "I'll eat ramen tonight.", 'when')
 TODAY_COFFEE = L('{today}{coffee}を{drink-masu}', 'Hari ini saya minum kopi.', "I'll drink coffee today.", 'when')
-ASK_WHEN = L('{what}{hour-o}に{eat-masu}か', 'Jam berapa kamu makan?', 'What time do you eat?', 'when')
+ASK_WHEN = L('{nanji}に{eat-masu}か', 'Jam berapa kamu makan?', 'What time do you eat?', 'when')
 
 BDAY_MARCH = L('{birthday}は{three}{month-o}です', 'Ulang tahunku bulan Maret.', 'My birthday is in March.', 'date')
 BDAY_MAY = L('{birthday}は{five}{month-o}です', 'Ulang tahunku bulan Mei.', 'My birthday is in May.', 'date')
 BDAY_OCT = L('{birthday}は{ten}{month-o}です', 'Ulang tahunku bulan Oktober.', 'My birthday is in October.', 'date')
-ASK_BDAY = L('{birthday}は{what}{month-o}ですか', 'Ulang tahunmu bulan apa?', 'Which month is your birthday?', 'date')
+ASK_BDAY = L('{birthday}は{nangatsu}ですか', 'Ulang tahunmu bulan apa?', 'Which month is your birthday?', 'date')
 SAY_JUNE = L('{six}{month-o}です', 'Bulan Juni.', "It's in June.", 'date')
 SAY_FEB = L('{two}{month-o}です', 'Bulan Februari.', "It's in February.", 'date')
 
-ASK_AGE = L('{what}{age-o}ですか', 'Umurnya berapa?', 'How old are you?', 'age')
+ASK_AGE = L('{nansai}ですか', 'Umurnya berapa?', 'How old are you?', 'age')
 SELF_TWENTY = L('{self}は{twenty-age}です', 'Umurku dua puluh tahun.', "I'm twenty.", 'age')
 CHILD_FIVE = L('{child}は{five}{age-o}です', 'Anak itu umur lima tahun.', 'The child is five.', 'age')
 SISTER_THREE = L('{younger-sister}は{three}{age-o}です', 'Adik perempuanku umur tiga tahun.', 'My little sister is three.', 'age')
@@ -86,21 +90,23 @@ SAY_SIX = L('{six}{age-o}です', 'Enam tahun.', "I'm six.", 'age')
 GROUPS = {
     'time': ['hour-o', 'minute', 'clock'],
     'one-time': ['ichiji', 'ippun', 'ichijihan'],
+    'ask-time': ['nanji', 'gofun', 'ichiji'],
     'days': ['today', 'tomorrow', 'yesterday', 'tonight'],
     'span': ['one-day', 'half-part', 'today'],
     'dates': ['day-o', 'month-o', 'year-o', 'birthday'],
     'one-date': ['one-day', 'ichigatsu', 'ichinen'],
+    'ask-date': ['nangatsu', 'ichigatsu', 'birthday'],
     'weeks': ['this-week', 'next-week', 'last-week'],
     'months': ['this-month', 'next-month', 'last-month'],
     'years': ['this-year', 'next-year', 'last-year'],
-    'age': ['age-o', 'twenty-age', 'birthday'],
+    'age': ['age-o', 'twenty-age', 'nansai'],
 }
 TIME = GROUPS['one-time']
 DATE = GROUPS['one-date']
 
 PAW10 = P.build([
     step('one', 'Jam berapa?', 'What time is it?', [
-        {'words': [*GROUPS['time'], *GROUPS['one-time']]},
+        {'words': [*GROUPS['time'], *GROUPS['one-time'], 'nanji', 'gofun']},
         P.pattern('ji', 'Angka + じ, lalu ふん atau はん.', 'Number + じ, then ふん or はん.', ASK_TIME, IT_ONE),
         *({'carrier': c['char']} for c in TIME_CARRIERS),
     ], [
@@ -113,6 +119,7 @@ PAW10 = P.build([
                 "Say it's half past three."),
         match('time-words', GROUPS['time']),
         match('one-time-words', GROUPS['one-time']),
+        match('ask-time-words', GROUPS['ask-time']),
     ]),
     step('two', 'Kapan?', 'When?', [
         {'words': [*GROUPS['days'], 'one-day', 'half-part']},
@@ -126,7 +133,7 @@ PAW10 = P.build([
         match('span-words', GROUPS['span']),
     ]),
     step('three', 'Bulan dan tahun', 'Months and years', [
-        {'words': [*GROUPS['dates'], 'ichigatsu', 'ichinen', *GROUPS['weeks'], *GROUPS['months'], *GROUPS['years']]},
+        {'words': [*GROUPS['dates'], 'ichigatsu', 'nangatsu', 'ichinen', *GROUPS['weeks'], *GROUPS['months'], *GROUPS['years']]},
         P.pattern('date', 'Angka + がつ untuk nama bulan.', 'Number + がつ names the month.', BDAY_MARCH, ASK_BDAY),
         *({'carrier': c['char']} for c in DATE_CARRIERS),
     ], [
@@ -139,12 +146,13 @@ PAW10 = P.build([
                 'Say your birthday is in May.'),
         match('date-words', GROUPS['dates']),
         match('one-date-words', GROUPS['one-date']),
+        match('ask-date-words', GROUPS['ask-date']),
         match('week-words', GROUPS['weeks']),
         match('month-words', GROUPS['months']),
         match('year-words', GROUPS['years']),
     ]),
     step('four', 'Umur', 'Age', [
-        {'words': ['age-o', 'twenty-age']},
+        {'words': ['age-o', 'twenty-age', 'nansai']},
         P.pattern('age', 'Angka + さい untuk umur.', 'Number + さい for age.', ASK_AGE, SELF_TWENTY),
     ], [
         understand('age-listen', 'listen', [ASK_AGE, SAY_SIX], [ASK_AGE, SAY_TWENTY], [ASK_TIME, SAY_SIX]),
@@ -156,17 +164,17 @@ PAW10 = P.build([
         match('age-words', GROUPS['age']),
     ]),
     step('palm', 'Baca hari dan jam', 'Read days and times', [], [
-        P.write('palm-ji', 'ji', '{ten}{hour-o}{five}{minute}です', 'Bilang sekarang jam sepuluh lewat lima.',
+        P.write('palm-ji', 'ji', '{ten}{hour-o}{gofun}です', 'Bilang sekarang jam sepuluh lewat lima.',
                 "Say it's five past ten."),
         P.write('palm-when', 'when', '[{self}は]{tomorrow}{curry}を{eat-masu}', 'Bilang besok kamu makan kari.',
                 "Say you'll eat curry tomorrow."),
-        P.write('palm-date', 'date', '{birthday}は{what}{month-o}ですか', 'Tanya ulang tahun temanmu bulan apa.',
+        P.write('palm-date', 'date', '{birthday}は{nangatsu}ですか', 'Tanya ulang tahun temanmu bulan apa.',
                 "Ask which month your friend's birthday is."),
-        P.write('palm-age', 'age', '{what}{age-o}ですか', 'Tanya umur temanmu.', "Ask your friend's age."),
+        P.write('palm-age', 'age', '{nansai}ですか', 'Tanya umur temanmu.', "Ask your friend's age."),
         understand('palm-listen', 'listen', [ASK_WHEN, EAT_SIX], [ASK_WHEN, DINNER_EIGHT], [ASK_TIME, IT_TWO]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-ji', 'ji', '{what}{hour-o}ですか', 'Tanya sekarang jam berapa.', 'Ask what time it is.'),
+        P.write('review-ji', 'ji', '{nanji}ですか', 'Tanya sekarang jam berapa.', 'Ask what time it is.'),
         P.write('review-when', 'when', '[{self}は]{tonight}{ramen}を{eat-masu}', 'Bilang malam ini kamu makan ramen.',
                 "Say you'll eat ramen tonight."),
         P.write('review-date', 'date', '[{birthday}は]{three}{month-o}です', 'Bilang ulang tahunmu bulan Maret.',
