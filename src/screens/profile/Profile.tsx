@@ -13,6 +13,7 @@ import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import { calendarDays, journeyOf, learningCounts, levelProgressOf } from '@/domain/journey'
+import { levelExamOf } from '@/domain/levelExam'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
@@ -211,16 +212,33 @@ export function Profile() {
               {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
             </span>
           </div>
-          {levels.map(({ level, done, total, percent }) => (
-            <div key={level} className={styles.levelProgress}>
-              <h3 className={page.small}>{t.profile.levelProgress(level, percent)}</h3>
-              <ProgressBar
-                value={done / total}
-                label={t.profile.levelUnits(level, done, total)}
-                tone="primary"
-              />
-            </div>
-          ))}
+          {levels.map(({ level, done, total, percent }) => {
+            const exam = levelExamOf(course, progress, level)
+            return (
+              <div key={level} className={styles.levelProgress}>
+                <div className={page.between}>
+                  <h3 className={cx(page.small, styles.levelLabel)}>
+                    {t.profile.levelProgress(level, percent)}
+                  </h3>
+                  {exam?.unlocked && (
+                    <Button
+                      variant="ghost"
+                      className={styles.examLink}
+                      onClick={() => navigate(`/ujian-jlpt/${level}`)}
+                    >
+                      {t.jlpt.exam(level)}
+                      <Icon name="chevronRight" size={18} />
+                    </Button>
+                  )}
+                </div>
+                <ProgressBar
+                  value={done / total}
+                  label={t.profile.levelUnits(level, done, total)}
+                  tone="gold"
+                />
+              </div>
+            )
+          })}
         </section>
 
         <section className={page.card} aria-labelledby="cap-stasiun">

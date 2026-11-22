@@ -346,8 +346,9 @@ def write(root):
         level = JLPT_LEVELS[cid]
         entry = {'id': sid, 'city': cid, 'number': number, 'level': level, 'title': title}
         if f'tahap-{sid}-ujian' in core.OUT['exams']:
-            exam_title = f'Ujian {level}' if sid == core.CITY_STAGES[cid][-1] else f'Ujian Tahap {number}'
-            core.en(exam_title, f'{level} exam' if sid == core.CITY_STAGES[cid][-1] else f'Stage {number} exam')
+            city_final = sid == core.CITY_STAGES[cid][-1]
+            exam_title = f'Ujian {core.CITIES[cid]["name"]}' if city_final else f'Ujian Tahap {number}'
+            core.en(exam_title, f'{core.CITIES[cid]["name"]} exam' if city_final else f'Stage {number} exam')
             entry['exam'] = {'id': f'tahap-{sid}-ujian', 'title': exam_title, 'badge': badge}
         entry['summary'] = summary
         if core.KANJI_START in core.STAGES.get(sid, []) and stages and 'exam' in stages[-1]:

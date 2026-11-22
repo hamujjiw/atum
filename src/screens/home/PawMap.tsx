@@ -44,6 +44,7 @@ interface MapHandlers {
 
 interface PawMapProps extends MapHandlers {
   stages: StageView[]
+  levelExam?: { stageId: number; title: string; status: 'locked' | 'current' | 'done' }
   openLessonId: string | null
   popover: ReactNode
   currentRef: Ref<HTMLButtonElement>
@@ -53,6 +54,7 @@ interface PawMapProps extends MapHandlers {
 
 export function PawMap({
   stages,
+  levelExam,
   openLessonId,
   popover,
   currentRef,
@@ -178,15 +180,28 @@ export function PawMap({
                 type="button"
                 className={cx(
                   styles.examNode,
-                  stage.exam.status === 'done' && styles.examDone,
-                  stage.exam.status === 'current' && styles.examCurrent,
+                  (levelExam?.stageId === stage.meta.id
+                    ? levelExam.status !== 'locked'
+                    : stage.exam.status === 'done') && styles.examDone,
+                  levelExam?.stageId !== stage.meta.id &&
+                    stage.exam.status === 'current' &&
+                    styles.examCurrent,
                 )}
-                aria-label={t.home.examLabel(stage.exam.title, t.home.status[stage.exam.status])}
+                aria-label={t.home.examLabel(
+                  levelExam?.stageId === stage.meta.id ? levelExam.title : stage.exam.title,
+                  t.home.status[
+                    levelExam?.stageId === stage.meta.id ? levelExam.status : stage.exam.status
+                  ],
+                )}
                 onClick={() => handlers.onExam(stage)}
               >
                 <Icon name="trophy" size={34} strokeWidth={2.2} />
               </button>
-              <span>{stage.exam.title}</span>
+              <span
+                className={levelExam?.stageId === stage.meta.id ? styles.levelExamLabel : undefined}
+              >
+                {levelExam?.stageId === stage.meta.id ? levelExam.title : stage.exam.title}
+              </span>
             </div>
           )}
         </section>

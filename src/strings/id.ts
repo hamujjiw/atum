@@ -215,6 +215,12 @@ export const t = {
     },
   },
 
+  jlpt: {
+    exam: (level: string) => `Ujian ${level}`,
+    complete: 'Latihan selesai',
+    choose: 'Pilih ujian',
+  },
+
   focus: {
     reasons: { budaya: 'Budaya', kerja: 'Kerja', studi: 'Studi', penasaran: 'Jalan-jalan' },
     chip: (reason: string) => `Paket fokus · ${reason}`,

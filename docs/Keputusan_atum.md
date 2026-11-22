@@ -77,7 +77,7 @@ Tamu yang membuka pelajaran kedua melihat modal S09 tanpa tombol "Nanti saja". T
 
 ### Informasi JLPT
 
-Jalur kota mengikuti tingkat JLPT: Fukuoka dan Hiroshima N5, Okayama dan Kobe N4, lalu N3 dan jembatan pra-N2. Informasi ini boleh tampil kepada pengguna, menggantikan larangan lama menyebut JLPT di antarmuka. Onboarding memakai satu baris "Disusun mengikuti JLPT N5 sampai N2". Papan stasiun menampilkan badge tingkat di samping nama kota. Profil merangkum persentase unit selesai per tingkat pada kota yang tersedia, bukan kesiapan ujian atau peluang lulus JLPT. Ujian terakhir tiap kota bernama "Ujian N5" atau "Ujian N4" sesuai tingkatnya. Tidak ada janji lulus JLPT atau perubahan pembukaan kota.
+Jalur kota mengikuti tingkat JLPT: Fukuoka dan Hiroshima N5, Okayama dan Kobe N4, lalu N3 dan jembatan pra-N2. Informasi ini boleh tampil kepada pengguna, menggantikan larangan lama menyebut JLPT di antarmuka. Onboarding memakai satu baris "Disusun mengikuti JLPT N5 sampai N2". Badge stasiun dan progres tingkat di Profil memakai kuning yama. Persentasenya menghitung unit selesai di kota yang tersedia, bukan peluang lulus JLPT. Ujian akhir kota tetap memakai nama kota. "Ujian N5" terpisah: latihan ulang materi Fukuoka dan Hiroshima, dua soal tiap tahap, terbuka setelah 34 unitnya selesai. Satu node di akhir Hiroshima membuka pilihan latihan N5 atau ujian kota; baris N5 di Profil langsung membuka latihan. Percobaan ulang menyimpan nilai terbaik tanpa hadiah XP kelulusan berulang. Pola N4 mengikuti akhir Kobe ketika kotanya tersedia; Kobe tetap tersembunyi sekarang. Tidak ada janji lulus atau klaim meniru format ujian resmi JLPT.
 
 ### Tiga jalur belajar
 

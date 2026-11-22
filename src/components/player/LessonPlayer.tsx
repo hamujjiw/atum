@@ -86,6 +86,7 @@ interface LessonPlayerProps {
     detail?: ReactNode
   }
   label?: string
+  labelTone?: 'gold'
   romajiMode?: RomajiMode
   kanaStage?: boolean
   onExit: () => void
@@ -129,6 +130,7 @@ export function LessonPlayer({
   centerExercises = false,
   gradeTyped,
   label,
+  labelTone,
   romajiMode = 'never',
   kanaStage = false,
   onExit,
@@ -488,7 +490,11 @@ export function LessonPlayer({
               </span>
             )}
           </div>
-          {label && <span className={styles.topLabel}>{label}</span>}
+          {label && (
+            <span className={cx(styles.topLabel, labelTone === 'gold' && styles.goldLabel)}>
+              {label}
+            </span>
+          )}
           {question && !silent && (phase === 'answering' || phase === 'checked') && (
             <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
           )}

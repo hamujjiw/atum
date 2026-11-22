@@ -199,6 +199,12 @@ export const t: Strings = {
     },
   },
 
+  jlpt: {
+    exam: (level: string) => `${level} exam`,
+    complete: 'Practice complete',
+    choose: 'Choose an exam',
+  },
+
   focus: {
     reasons: { budaya: 'Culture', kerja: 'Work', studi: 'Study', penasaran: 'Travel' },
     chip: (reason: string) => `Focus pack · ${reason}`,

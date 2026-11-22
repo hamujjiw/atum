@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test } from './base.ts'
-import type { Course } from '../../src/domain/content.ts'
+import type { Course, ExamContent } from '../../src/domain/content.ts'
 import { levelProgressOf } from '../../src/domain/journey.ts'
+import { levelExamOf, levelExamQuestions } from '../../src/domain/levelExam.ts'
 
 const course = JSON.parse(readFileSync('content/stages.json', 'utf8')) as Course
 const mapping: Record<string, string> = {
@@ -17,9 +18,97 @@ test('JLPT: city levels and final exam names follow the agreed route', () => {
     expect(city.jlptLevel, city.id).toBe(mapping[city.id])
     const stages = course.stages.filter((stage) => stage.city === city.id)
     expect(stages.every((stage) => stage.level === mapping[city.id])).toBe(true)
-    expect(stages.at(-1)!.exam!.title).toBe(`Ujian ${mapping[city.id]}`)
+    expect(stages.at(-1)!.exam!.title).toBe(`Ujian ${city.name}`)
     expect(stages[0]!.exam!.title).toBe('Ujian Tahap 1')
   }
+})
+
+test('JLPT: N5 unlocks after the entire route, covers both cities, and keeps city exams separate', () => {
+  const { progress } = accountState('new')
+  expect(levelExamOf(course, progress, 'N5')!.unlocked).toBe(false)
+  for (const stage of course.stages.filter((stage) => stage.city === 'fukuoka'))
+    for (const unit of stage.units) progress.units[unit.id] = { status: 'completed' }
+  expect(levelExamOf(course, progress, 'N5')!.unlocked).toBe(false)
+  for (const stage of course.stages.filter((stage) => stage.level === 'N5'))
+    for (const unit of stage.units) progress.units[unit.id] = { status: 'completed' }
+  const exam = levelExamOf(course, progress, 'N5')!
+  expect(exam).toMatchObject({ city: 'hiroshima', stageId: 21, unlocked: true, passed: false })
+  const banks = exam.examIds.map(
+    (id) => JSON.parse(readFileSync(`content/exams/${id}.json`, 'utf8')) as ExamContent,
+  )
+  const questions = levelExamQuestions(banks)
+  expect(questions).toHaveLength(34)
+  expect(new Set(questions.map((question) => question.id)).size).toBe(34)
+  for (const bank of banks)
+    expect(questions.filter((question) => question.id.startsWith(`${bank.id}:`))).toHaveLength(2)
+  expect(questions.filter((question) => question.bare)).toHaveLength(17)
+  progress.units['tahap-21-ujian'] = { status: 'completed' }
+  expect(levelExamOf(course, progress, 'N5')!.passed).toBe(false)
+  progress.units[exam.id] = { status: 'completed', testScore: 1 }
+  delete progress.units['f-u1']
+  expect(levelExamOf(course, progress, 'N5')).toMatchObject({ unlocked: true, passed: true })
+  expect(levelExamOf(course, progress, 'N4')).toBeNull()
+})
+
+test('JLPT: one Hiroshima node opens distinct exams and Profile reopens the unlocked N5 practice', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  for (const stage of course.stages.filter((stage) => stage.level === 'N5'))
+    for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
+  state.user!.settings.city = 'hiroshima'
+  state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
+  state.progress.units['jlpt-n5'] = { status: 'completed', testScore: 1 }
+  await seedAccount(page, state)
+  await page.goto('/belajar')
+  const node = page.getByRole('button', { name: /^Ujian N5,/ })
+  await expect(node).toHaveCount(1)
+  await expect(page.getByText('Ujian Hiroshima', { exact: true })).not.toBeVisible()
+  await node.click()
+  const sheet = page.getByRole('dialog', { name: 'Pilih ujian' })
+  await expect(sheet.getByRole('button', { name: 'Ujian Hiroshima', exact: true })).toBeEnabled()
+  await sheet.getByRole('button', { name: 'Ujian N5', exact: true }).click()
+  await expect(page).toHaveURL(/\/ujian-jlpt\/N5$/)
+  await expect(page.getByText('Ujian N5', { exact: true })).toBeVisible()
+  await page.goto('/profil')
+  await page.getByRole('button', { name: 'Ujian N5', exact: true }).click()
+  await expect(page).toHaveURL(/\/ujian-jlpt\/N5$/)
+  await expect(page.getByText('Ujian N5', { exact: true })).toBeVisible()
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(saved.progress.units['jlpt-n5'].testScore).toBe(1)
+})
+
+test('JLPT: locked levels have no shortcut and cannot be opened directly', async ({ page }) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/profil')
+  await expect(page.getByRole('button', { name: 'Ujian N5', exact: true })).toHaveCount(0)
+  for (const level of ['N5', 'N4']) {
+    await page.goto(`/ujian-jlpt/${level}`)
+    await expect(page.getByText(`Ujian ${level}`, { exact: true })).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Kembali ke peta', exact: true })).toBeVisible()
+  }
+})
+
+test('JLPT: retakes keep the best score and never award the passing XP twice', async ({ page }) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/profil')
+  const results = await page.evaluate(async () => {
+    const modulePath = '/src/services/local/progressService.ts'
+    const { progressService } = await import(modulePath)
+    const result = { examId: 'jlpt-n5', badge: null, score: 1, passScore: 0.8, answers: [] }
+    const first = await progressService.completeStageExam(result)
+    const failed = await progressService.completeStageExam({ ...result, score: 0.2 })
+    const repeat = await progressService.completeStageExam(result)
+    return { first, failed, repeat, saved: JSON.parse(localStorage.getItem('atum:v1')!) }
+  })
+  expect(results.first.xpGained).toBeGreaterThan(0)
+  expect(results.failed.xpGained).toBe(0)
+  expect(results.repeat.xpGained).toBe(0)
+  expect(results.saved.progress.units['jlpt-n5']).toMatchObject({
+    status: 'completed',
+    testScore: 1,
+  })
+  expect(results.saved.progress.units['tahap-21-ujian']).toBeUndefined()
 })
 
 test('JLPT: progress counts completed units across cities, not exam readiness or hidden content', () => {
