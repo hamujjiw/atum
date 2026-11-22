@@ -90,8 +90,9 @@ SAY_THERE = L('{there-p}です', 'Di situ.', "It's there.", 'doko')
 GROUPS = {
     'spots': ['top', 'under', 'inside'],
     'around': ['outside', 'front', 'behind'],
-    'sides': ['right', 'left', 'beside', 'next-door'],
-    'distance': ['by', 'near', 'far-side'],
+    'sides': ['right', 'left', 'next-door'],
+    'distance': ['beside', 'near', 'far-side'],
+    'by': ['by', 'left', 'far-side'],
     'places': ['here', 'there-p', 'yonder', 'where'],
     'building': ['way-in', 'way-out', 'first-floor', 'elevator', 'building'],
 }
@@ -115,7 +116,7 @@ PAW09 = P.build([
         match('around-words', GROUPS['around']),
     ]),
     step('two', 'Kanan dan kiri', 'Right and left', [
-        {'words': [*GROUPS['sides'], *GROUPS['distance']]},
+        {'words': [*GROUPS['sides'], *GROUPS['distance'], 'by']},
         P.pattern('wa-ni', 'Nは dulu, lalu tempat + に.', 'Nは first, then place + に.', CAT_ROOM, TOILET_LEFT),
         *({'carrier': c['char']} for c in SIDE_CARRIERS),
     ], [
@@ -127,6 +128,7 @@ PAW09 = P.build([
                 'Bilang temanmu ada di luar.', 'Say your friend is outside.'),
         match('side-words', GROUPS['sides']),
         match('distance-words', GROUPS['distance']),
+        match('by-words', GROUPS['by']),
     ]),
     step('three', 'Di mana?', 'Where is it?', [
         {'words': [*GROUPS['places'], *GROUPS['building']]},
@@ -134,7 +136,7 @@ PAW09 = P.build([
     ], [
         understand('doko-listen', 'listen', [ASK_EXIT, SAY_HERE], [ASK_EXIT, SAY_YONDER], [ASK_ELEV, SAY_HERE]),
         understand('building-read', 'read', [ELEV_NEAR], [SHOP_FLOOR], [TEACHER_BUILDING]),
-        P.write('doko-guided', 'doko', '{toilet}は{where}ですか', 'Tanya toiletnya di mana.', 'Ask where the toilet is.'),
+        P.write('doko-guided', 'doko', ['{toilet}は{where}ですか', '{toilet}は{where}に{aru-masu}か'], 'Tanya toiletnya di mana.', 'Ask where the toilet is.'),
         match('place-words', GROUPS['places']),
         match('building-words', GROUPS['building']),
     ]),
@@ -145,7 +147,7 @@ PAW09 = P.build([
                 "Say there's a dog in the garden."),
         P.write('wa-ni-transfer', 'wa-ni', '{shop}は{first-floor}に{aru-masu}', 'Bilang tokonya ada di lantai satu.',
                 'Say the shop is on the first floor.'),
-        P.write('doko-transfer', 'doko', '{way-out}は{where}ですか', 'Tanya pintu keluarnya di mana.',
+        P.write('doko-transfer', 'doko', ['{way-out}は{where}ですか', '{way-out}は{where}に{aru-masu}か'], 'Tanya pintu keluarnya di mana.',
                 'Ask where the exit is.'),
     ]),
     step('palm', 'Temukan barang dan ruangan', 'Find things and rooms', [], [
@@ -153,7 +155,7 @@ PAW09 = P.build([
                 "Say there's a book on the desk."),
         P.write('palm-wa-ni', 'wa-ni', '{cat}は{room}に{iru-masu}', 'Bilang kucingnya ada di kamar.',
                 'Say the cat is in the room.'),
-        P.write('palm-doko', 'doko', '{elevator}は{where}ですか', 'Tanya liftnya di mana.', 'Ask where the elevator is.'),
+        P.write('palm-doko', 'doko', ['{elevator}は{where}ですか', '{elevator}は{where}に{aru-masu}か'], 'Tanya liftnya di mana.', 'Ask where the elevator is.'),
         understand('palm-listen', 'listen', [ASK_TOILET, SAY_THERE], [ASK_TOILET, SAY_HERE], [ASK_EXIT, SAY_THERE]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
@@ -161,7 +163,7 @@ PAW09 = P.build([
                 "Say there's a cat under the chair."),
         P.write('review-wa-ni', 'wa-ni', '{kitchen}は{right}に{aru-masu}', 'Bilang dapurnya ada di kanan.',
                 'Say the kitchen is on the right.'),
-        P.write('review-doko', 'doko', '{toilet}は{where}ですか', 'Tanya toiletnya di mana.', 'Ask where the toilet is.'),
+        P.write('review-doko', 'doko', ['{toilet}は{where}ですか', '{toilet}は{where}に{aru-masu}か'], 'Tanya toiletnya di mana.', 'Ask where the toilet is.'),
         understand('review-listen', 'listen', [ASK_EXIT, SAY_YONDER], [ASK_ELEV, SAY_YONDER], [ASK_EXIT, SAY_HERE]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),
