@@ -45,6 +45,13 @@ for (const paw of only) {
     }
   })
 
+  test(`${paw.id} accepts a possessive without repeating the noun`, () => {
+    if (paw.id !== 'paw-03') return
+    const review = writes.find(({ key }) => key === 'review-kono')!
+    expect(gradeCoursePawWrite(review, 'そのえんぴつはわたしのです')).toBe('correct')
+    expect(gradeCoursePawWrite(review, 'その鉛筆は私の鉛筆です。')).toBe('correct')
+  })
+
   test(`${paw.id}: teach, practice, produce, and recall the next day`, async ({ page }, info) => {
     test.setTimeout(240_000)
     const today = new Date()
