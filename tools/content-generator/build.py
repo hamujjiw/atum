@@ -38,6 +38,7 @@ from paw12 import PAW12  # noqa: E402
 from paw13 import PAW13  # noqa: E402
 from paw14 import PAW14  # noqa: E402
 from paw15 import PAW15  # noqa: E402
+from paw16 import PAW16  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
@@ -271,7 +272,7 @@ def rendered():
 def write(root):
     dump(f'{root}/paw-01.json', PAW01)
     dump(f'{root}/paw-02.json', PAW02)
-    for paw in [PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14, PAW15]:
+    for paw in [PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14, PAW15, PAW16]:
         dump(f"{root}/{paw['id']}.json", paw)
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
