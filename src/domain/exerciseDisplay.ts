@@ -1,4 +1,8 @@
 import type { Item, Question } from './content'
+import { katakanaToHiragana } from './romaji'
+
+const kanaSound = (text: string) =>
+  katakanaToHiragana(text).replaceAll('を', 'お').replaceAll('ぢ', 'じ').replaceAll('づ', 'ず')
 
 /** Di luar tahap kana, uji bunyi lewat klip huruf, bukan tulisan romaji. */
 export function kanaListeningQuestion(
@@ -25,7 +29,8 @@ export function kanaListeningQuestion(
     (item) =>
       item.type === 'kana' &&
       item.id.startsWith('kana:kata:') === katakana &&
-      (item.id === target.id || item.romaji !== target.romaji),
+      (item.id === target.id ||
+        (item.romaji !== target.romaji && kanaSound(item.jp) !== kanaSound(target.jp))),
   )
   const mapped = question.choices.flatMap((choice) => {
     const item = letters.find((item) => item.jp === choice || item.romaji === choice)

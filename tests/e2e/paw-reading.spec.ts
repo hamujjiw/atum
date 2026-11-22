@@ -6,6 +6,52 @@ async function expectNoRomaji(page: Page) {
   await expect(page.locator('[class*="Romaji"], [class*="_romaji_"]')).toHaveCount(0)
 }
 
+test('kana listening excludes same-sound spelling alternatives', async ({ page }) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/_soal?say=今日&romaji=0')
+  const reports = await page.evaluate(async () => {
+    const policyPath = '/src/domain/exerciseDisplay.ts'
+    const contentPath = '/src/services/local/contentService.ts'
+    const { kanaListeningQuestion } = await import(/* @vite-ignore */ policyPath)
+    const { itemsById } = await import(/* @vite-ignore */ contentPath)
+    return [
+      ['お', 'を'],
+      ['オ', 'ヲ'],
+      ['じ', 'ぢ'],
+      ['ず', 'づ'],
+    ].map(([jp, homophone]) => {
+      const item = Object.values(itemsById).find((item) => (item as { jp: string }).jp === jp) as {
+        id: string
+        romaji: string
+      }
+      const question = kanaListeningQuestion(
+        {
+          id: 'homophones',
+          type: 'L01',
+          prompt: { jp },
+          choices: [item.romaji, 'wo', 'a', 'i'],
+          answer: item.romaji,
+          items: [item.id],
+        },
+        itemsById,
+      )
+      return {
+        type: question.type,
+        choices: question.choices,
+        answer: question.answer,
+        jp,
+        homophone,
+      }
+    })
+  })
+  for (const report of reports) {
+    expect(report.type).toBe('L02')
+    expect(report.answer).toBe(report.jp)
+    expect(report.choices).toHaveLength(4)
+    expect(report.choices).not.toContain(report.homophone)
+  }
+})
+
 for (const level of [1, 4]) {
   test(`Review kana uses Japanese listening choices at level ${level}`, async ({ page }) => {
     const state = accountState('new')
