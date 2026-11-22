@@ -53,6 +53,9 @@ CUP_500 = L('{cup-k}は{five}{hundred}{yen}です', 'Cangkirnya lima ratus yen.'
 MILK_HOW = L('{milk}は{how-much}ですか', 'Susunya berapa?', 'How much is the milk?', 'price')
 MILK_200 = L('{milk}は{two}{hundred}{yen}です', 'Susunya dua ratus yen.', 'The milk is two hundred yen.', 'price')
 MILK_300 = L('{milk}は{sanbyaku}{yen}です', 'Susunya tiga ratus yen.', 'The milk is three hundred yen.', 'price')
+PRICE_200 = L('{two}{hundred}{yen}です', 'Dua ratus yen.', 'Two hundred yen.', 'price')
+PRICE_300 = L('{sanbyaku}{yen}です', 'Tiga ratus yen.', 'Three hundred yen.', 'price')
+PRICE_1000 = L('{thousand}{yen}です', 'Seribu yen.', 'A thousand yen.', 'price')
 JUICE_HOW = L('{juice}は{how-much}ですか', 'Jusnya berapa?', 'How much is the juice?', 'price')
 
 BREAD_PLEASE = L('{bread}をください', 'Minta roti.', 'Bread, please.', 'order')
@@ -83,7 +86,7 @@ PAW05 = P.build([
         P.pattern('price', 'いくら artinya berapa. Harga: angka＋えん.',
                   'いくら means how much. Prices: number＋えん.', WALLET_HOW, WALLET_1000),
     ], [
-        understand('price-listen', 'listen', [WALLET_HOW, WALLET_1000], [WALLET_HOW, WALLET_300], [CUP_HOW, WALLET_1000]),
+        understand('price-listen', 'listen', [WALLET_1000], [WALLET_300], [CUP_100]),
         understand('price-read', 'read', [CUP_500], [CUP_100], [WALLET_300]),
         P.write('price-guided', 'price', ['[{this-n}]{wallet}は{how-much}ですか', '{this}は{how-much}ですか'],
                 'Tanya harga dompet ini.', 'Ask how much this wallet is.'),
@@ -92,8 +95,8 @@ PAW05 = P.build([
     ]),
     step('two', 'Pesan', 'Order', [
         {'words': [*GROUPS['food'], *GROUPS['drinks']]},
-        P.pattern('order', 'を dibaca o, ketik wo. Jumlah ditaruh sebelum ください.',
-                  'を sounds like o, type wo. Put the amount before ください.', BREAD_PLEASE, COFFEE_TWO),
+        P.pattern('order', 'を dibaca o, ketik wo.',
+                  'を sounds like o, type wo.', BREAD_PLEASE, COFFEE_TWO),
     ], [
         understand('order-listen', 'listen', [COFFEE_TWO], [COFFEE_PLEASE], [TEA_TWO]),
         understand('order-read', 'read', [JUICE_THREE], [JUICE_PLEASE], [MILK_PLEASE]),
@@ -132,7 +135,7 @@ PAW05 = P.build([
                 'Pesan tiga roti.', 'Order three breads.'),
         P.write('palm-only', 'only', '{water}だけ[を]ください',
                 'Kamu cuma mau air. Pesan.', 'You only want water. Order it.'),
-        understand('palm-listen', 'listen', [MILK_HOW, MILK_200], [MILK_HOW, MILK_300], [JUICE_HOW, MILK_200]),
+        understand('palm-listen', 'listen', [MILK_HOW, PRICE_200], [MILK_HOW, PRICE_300], [JUICE_HOW, PRICE_200]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-price', 'price', ['{juice}は{two}{hundred}{yen}です', '{juice}は200{yen}です'],
@@ -141,8 +144,8 @@ PAW05 = P.build([
                 'Pesan satu teh.', 'Order one tea.'),
         P.write('review-only', 'only', '{bread}だけ[を]ください',
                 'Kamu cuma mau roti. Pesan.', 'You only want bread. Order it.'),
-        understand('review-listen', 'listen', [COFFEE_TWO, WALLET_1000],
-                   [COFFEE_PLEASE, WALLET_1000], [COFFEE_TWO, WALLET_300]),
+        understand('review-listen', 'listen', [COFFEE_TWO, PRICE_1000],
+                   [COFFEE_PLEASE, PRICE_1000], [COFFEE_TWO, PRICE_300]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),
 ])
