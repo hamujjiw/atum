@@ -6,22 +6,42 @@ export function fitFurigana(root: HTMLElement, constrainEdges = true) {
   }
   const bounds = boundary?.getBoundingClientRect()
   const readings = [...root.querySelectorAll<HTMLElement>('ruby')].flatMap((ruby) => {
-    const reading = ruby.querySelector<HTMLElement>('rt > span')
-    if (!reading || !ruby.firstChild) return []
+    const rt = ruby.querySelector<HTMLElement>('rt')
+    if (
+      !rt?.textContent?.trim() ||
+      !ruby.firstChild ||
+      getComputedStyle(rt).visibility === 'hidden'
+    )
+      return []
+    const reading = rt.lang === 'ja-Latn' ? null : rt.querySelector<HTMLElement>('span')
+    const label = document.createRange()
+    label.selectNodeContents(rt)
+    const readingBox = label.getBoundingClientRect()
     const base = document.createRange()
     base.selectNode(ruby.firstChild)
     const box = base.getBoundingClientRect()
     // Animasi masuk mengecilkan koordinat layar, tetapi bukan lebar tata letak bacaan.
     const scale = ruby.getBoundingClientRect().width / ruby.offsetWidth || 1
-    return [{ reading, box, scale, center: box.left + box.width / 2 }]
+    return [{ reading, readingBox, box, scale, center: box.left + box.width / 2 }]
   })
   for (const current of readings) {
+    if (!current.reading) continue
     let half = bounds
       ? Math.min(current.center - bounds.left, bounds.right - current.center)
       : Infinity
     for (const other of readings) {
-      if (other === current || Math.abs(other.box.top - current.box.top) > 2) continue
-      half = Math.min(half, Math.abs(other.center - current.center) / 2 - current.scale)
+      if (
+        other === current ||
+        other.box.bottom <= current.box.top ||
+        other.box.top >= current.box.bottom
+      )
+        continue
+      const available = other.reading
+        ? Math.abs(other.center - current.center) / 2
+        : other.center < current.center
+          ? current.center - other.readingBox.right
+          : other.readingBox.left - current.center
+      half = Math.min(half, available - current.scale)
     }
     const width = current.reading.offsetWidth
     current.reading.style.setProperty(

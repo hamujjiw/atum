@@ -1,6 +1,60 @@
 import { expect, test } from './base'
 import { accountState, seedAccount } from './accounts'
 import { checkRuby } from './rubyCheck'
+import type { Page } from '@playwright/test'
+
+async function mountReading(
+  page: Page,
+  component: 'HintText' | 'ReadingWord' | 'Jp',
+  text: string,
+  wordClass?: 'word' | 'sheetWord',
+) {
+  const state = accountState('new')
+  state.user!.settings.romaji = 'always'
+  await seedAccount(page, state)
+  await page.goto('/_soal?say=今日&romaji=1')
+  await page.evaluate(
+    async ({ component, text, wordClass }) => {
+      await document.fonts.ready
+      const reactPath = '/node_modules/.vite/deps/react.js'
+      const domPath = '/node_modules/.vite/deps/react-dom_client.js'
+      const componentPath =
+        component === 'Jp' ? '/src/components/ui/Jp.tsx' : '/src/components/exercises/HintText.tsx'
+      const react = await import(/* @vite-ignore */ reactPath)
+      const dom = await import(/* @vite-ignore */ domPath)
+      const { createElement } = react.default ?? react
+      const { createRoot } = dom.default ?? dom
+      const module = await import(/* @vite-ignore */ componentPath)
+      const root = document.createElement('div')
+      root.id = 'reading-regression'
+      root.lang = 'ja'
+      Object.assign(root.style, { width: '320px', fontSize: '20px' })
+      if (wordClass) {
+        const stylePath = '/src/screens/words/Words.module.css'
+        const { default: styles } = await import(/* @vite-ignore */ stylePath)
+        root.className = styles[wordClass]
+      }
+      document.body.append(root)
+      const props =
+        component === 'Jp'
+          ? { children: text }
+          : component === 'ReadingWord'
+            ? { text, kana: text }
+            : { text }
+      createRoot(root).render(createElement(module[component], props))
+    },
+    { component, text, wordClass },
+  )
+  await expect(page.locator('#reading-regression ruby')).not.toHaveCount(0)
+}
+
+test('furigana stays clear of neighboring romaji in story text', async ({ page }) => {
+  await mountReading(page, 'HintText', 'ここは私にはらわせてください。')
+  await expect(page.locator('#reading-regression ruby[data-furigana] rt')).toHaveText('わたし')
+  expect(await page.locator('#reading-regression rt[lang="ja-Latn"]').count()).toBeGreaterThan(0)
+  const report = await checkRuby(page, '#reading-regression')
+  expect(report.failures.filter((failure) => failure.includes('menumpuk'))).toEqual([])
+})
 
 for (const account of ['new', 'migrated'] as const)
   for (const romaji of ['always', 'never'] as const)
