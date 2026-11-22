@@ -448,8 +448,9 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await expect(page.getByRole('heading', { name: 'Fukuoka 2/54', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Hiroshima 0/46', exact: true })).toBeAttached()
   await expect(page.getByText('2/54', { exact: true })).toBeVisible()
-  for (const char of ['三', '十'])
+  for (const char of ['人', '名'])
     await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(0)
+  await expect(button(page, /^国,/).locator('rt')).toHaveText('くに')
   // Paw yang belum dikirim tetap tersedia dari tab Kanji.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)
   // Kata berkanji yang dijawab punya hafalan sendiri, terpisah dari butir pelajaran.
@@ -482,7 +483,7 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
   )
   expect(clipped).toEqual([])
   await expect(button(page, /^月,/).locator('rt')).toHaveText('げつ')
-  await tiles.first().click()
+  await button(page, /^人,/).click()
   const sheet = page.getByRole('dialog')
   await expect(sheet.locator('rt').first()).toBeVisible()
   await expect(sheet.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
@@ -490,13 +491,14 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
   await button(page, /^Pelajari 2 kanji/).click()
   const listen = button(page, 'Dengarkan')
   const continueButton = button(page, 'Oke, sudah kenal')
-  const glyphReading = page
-    .locator('section')
-    .filter({ has: listen })
-    .locator('ruby')
-    .first()
-    .locator('rt')
-  await expect(glyphReading).toHaveText('さん')
+  await expect(page.getByText('Kata baru', { exact: true })).toBeVisible()
+  await continueButton.click()
+  await page.getByRole('group', { name: 'Jawabanmu' }).getByText('orang', { exact: true }).click()
+  await button(page, 'Periksa').click()
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText('Kanji baru', { exact: true })).toBeVisible()
+  const glyphReading = page.locator('[class*="kana"][lang="ja"] ruby rt')
+  await expect(glyphReading).toHaveText('ひと')
   const sizes = await glyphReading.evaluate((rt) => ({
     reading: parseFloat(getComputedStyle(rt).fontSize),
     glyph: parseFloat(getComputedStyle(rt.closest('ruby')!).fontSize),
@@ -551,7 +553,16 @@ for (const [char, reading] of [
         state.srs.items[item.id] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
     await seedAccount(page, state)
     await page.goto('/pelajari-kana/kanji')
-    const glyph = page.locator('section [class*="kana"][lang="ja"]').first()
+    const next = button(page, 'Oke, sudah kenal')
+    await expect(next).toBeVisible()
+    if (await page.getByText('Kata baru', { exact: true }).isVisible()) {
+      await next.click()
+      await page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button').first().click()
+      await button(page, 'Periksa').click()
+      await button(page, 'Lanjut').click()
+    }
+    await expect(page.getByText('Kanji baru', { exact: true })).toBeVisible()
+    const glyph = page.locator('[class*="kana"][lang="ja"] ruby')
     await expect(glyph).toContainText(char)
     await expect(glyph.locator('rt')).toHaveText(reading)
   })
