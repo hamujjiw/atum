@@ -91,7 +91,8 @@ export function practiceSize(
     case 'bare':
       return words >= MIN_WORDS ? Math.min(words, PRACTICE_SIZE) : 0
     case 'pairs':
-      return matchingWords(uniquePairs(learnedWords(srs, dictionary)), srs).length >= PAIRS_PER_ROUND
+      return matchingWords(uniquePairs(learnedWords(srs, dictionary)), srs).length >=
+        PAIRS_PER_ROUND
         ? PAIR_ROUNDS * PAIRS_PER_ROUND
         : 0
   }
@@ -148,7 +149,10 @@ export function buildPractice(
   }
 
   if (kind === 'pairs') {
-    return chunk(sample(matchingWords(uniquePairs(words), srs), PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
+    return chunk(
+      sample(matchingWords(uniquePairs(words), srs), PAIR_ROUNDS * PAIRS_PER_ROUND),
+      PAIRS_PER_ROUND,
+    )
       .filter((round) => round.length >= 3)
       .map((round, index): MatchQuestion => ({
         id: `p-${index}`,

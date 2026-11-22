@@ -159,9 +159,16 @@ const play = (item: Item) =>
     ? audioService.play(item.jp, { speaker: 'kana' })
     : audioService.play(item.audioText)
 
-export function TeachCard({ item, autoAudio, compact = false, onContinue, showRomaji = true }: TeachCardProps) {
+export function TeachCard({
+  item,
+  autoAudio,
+  compact = false,
+  onContinue,
+  showRomaji = true,
+}: TeachCardProps) {
   const isKanjiLearned = useKanjiLearned()
   const carrier = item.id.startsWith('kanjicarrier:')
+  const kanjiCard = carrier || item.type === 'kanji'
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
@@ -179,20 +186,24 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
   const glyph = item.type === 'kana' || item.type === 'kanji'
   const wordSize = useChoiceSize('learn', glyph ? [] : [item.jp])
   const Chip = compact ? 'h1' : 'span'
+  const Surface = kanjiCard ? 'section' : Card
 
   return (
     <>
       <div
         className={
-          carrier || item.type === 'kanji' ? cx(player.body, player.patternBody) : cx(styles.body, compact && styles.compact)
+          carrier || item.type === 'kanji'
+            ? cx(player.body, player.patternBody)
+            : cx(styles.body, compact && styles.compact)
         }
       >
         <Chip className={styles.chip}>
           <Icon name="star" size={14} strokeWidth={2.6} />
           {kind}
         </Chip>
-        <Card as="section"
-          className={styles.card}
+        <Surface
+          as={kanjiCard ? undefined : 'section'}
+          className={cx(styles.card, kanjiCard && styles.kanjiCard)}
           style={
             item.type === 'kanji' ? { gap: 'var(--space-2)', padding: 'var(--space-4)' } : undefined
           }
@@ -242,7 +253,9 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
           ) : (
             <>
               {!compact && showRomaji && <Breakdown word={item.jp} />}
-              {!compact && showRomaji && item.romaji && <span className={styles.romaji}>{item.romaji}</span>}
+              {!compact && showRomaji && item.romaji && (
+                <span className={styles.romaji}>{item.romaji}</span>
+              )}
               {item.meaning && (
                 <span className={carrier ? styles.reading : styles.meaning}>
                   {carrier ? item.meaning : `= ${item.meaning}`}
@@ -251,24 +264,42 @@ export function TeachCard({ item, autoAudio, compact = false, onContinue, showRo
             </>
           )}
           <div className={styles.listen}>
-            <Button
-              variant="secondary"
-              icon={<Icon name="volume" size={20} />}
-              aria-label={t.common.listen}
-              onClick={() => play(item)}
-            >
-              {t.common.listen}
-            </Button>
-            {item.type !== 'kana' && (
-              <Button
-                variant="secondary"
-                icon={<Icon name="turtle" size={20} />}
-                aria-label={t.common.listenSlow}
-                onClick={() => audioService.play(item.audioText, { slow: true })}
-              />
+            {kanjiCard ? (
+              <>
+                <Button
+                  variant="secondary"
+                  icon={<Icon name="volume" size={20} />}
+                  aria-label={t.common.listen}
+                  onClick={() => play(item)}
+                >
+                  {t.common.listen}
+                </Button>
+                {item.type !== 'kana' && (
+                  <Button
+                    variant="secondary"
+                    icon={<Icon name="turtle" size={20} />}
+                    aria-label={t.common.listenSlow}
+                    onClick={() => audioService.play(item.audioText, { slow: true })}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                <ListenButton
+                  text={item.type === 'kana' ? item.jp : item.audioText}
+                  options={item.type === 'kana' ? { speaker: 'kana' } : undefined}
+                />
+                {item.type !== 'kana' && !compact && (
+                  <ListenButton
+                    text={item.audioText}
+                    label={t.common.listenSlow}
+                    options={{ slow: true }}
+                  />
+                )}
+              </>
             )}
           </div>
-        </Card>
+        </Surface>
         {item.mnemonic && (
           <p className={styles.mnemonic}>
             <Icon name="bulb" size={22} className={styles.bulb} />
