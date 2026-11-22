@@ -29,6 +29,35 @@ test('Paw 02 gates access on Paw 01 production, not a legacy lesson', async ({ p
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
 })
 
+test('Paw 02 omits ruby on a carrier the learner already knows', async ({ page }) => {
+  const state = accountState('new')
+  for (const key of ['paw-01:palm', 'paw-02:one', 'paw-02:two', 'paw-02:three']) {
+    state.progress.lessons[key] = {
+      completedAt: Date.now(),
+      sessionsDone: 1,
+      timesCompleted: 1,
+      bestAccuracy: 1,
+    }
+  }
+  state.srs.items['kanji:国'] = newSrsItem(Date.now())
+  await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
+  await page.goto(path)
+  const step = paw02.steps.find(({ key }) => key === 'four')!
+  for (const card of step.cards) {
+    if (!('words' in card)) break
+    for (const key of card.words) {
+      await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
+      await button(page, 'Lanjut').click()
+    }
+  }
+  for (const reading of ['ひと', 'な']) {
+    await expect(page.locator('ruby rt').first()).toHaveText(reading)
+    await button(page, 'Lanjut').click()
+  }
+  await expect(page.getByText('国', { exact: true })).toBeVisible()
+  await expect(page.locator('ruby rt')).toHaveCount(0)
+})
+
 test('Paw 02: teach, understand, produce, and recall the next day', async ({ page }, info) => {
   test.setTimeout(150_000)
   const today = new Date()
@@ -42,7 +71,6 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
       bestAccuracy: 1,
     }
   }
-  state.srs.items['kanji:国'] = newSrsItem(today.getTime())
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.clock.setFixedTime(today)
   await page.addInitScript((data) => {
@@ -130,10 +158,11 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         if (carrier.char === carrier.jp) {
           await expect(example).toHaveCount(0)
           if (carrier.word === 'person') await expect(page.locator('ruby rt')).toHaveText('ひと')
-          if (carrier.word === 'country') await expect(page.locator('ruby rt')).toHaveCount(0)
+          if (carrier.word === 'country') await expect(page.locator('ruby rt')).toHaveText('くに')
         } else {
           await expect(example).toBeVisible()
           await expect(page.locator('ruby rt').first()).toHaveText('な')
+          await expect(page.getByText('nama', { exact: true })).toHaveCount(1)
         }
         await capture(`10-kanji-${card.carrier}`)
         await next()
@@ -222,7 +251,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
       } else if (q.kind === 'carrier') {
         const ruby = page.locator('ruby rt')
         const word = paw02Words[q.target]!
-        if (q.target === 'country') await expect(ruby).toHaveCount(0)
+        if (q.target === 'country') await expect(ruby).toHaveText('くに')
         if (q.target === 'person') await expect(ruby).toHaveText('ひと')
         await button(page, word.meaning.id).click()
       } else {
