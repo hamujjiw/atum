@@ -464,7 +464,7 @@ for (const file of contentFiles('')) {
 
 problems.push(...english.problems.map((problem) => `terjemahan Inggris: ${problem}`))
 
-// Setiap kata di teks yang tampil dengan bacaan harus punya bacaan (docs/Perbaikan_Bacaan_atum.md).
+// Setiap kata di teks yang tampil dengan bacaan harus punya bacaan (docs/arsip/Perbaikan_Bacaan_atum.md).
 for (const gap of readingGaps())
   problems.push(
     `${gap.where}: 「${gap.piece}」 di 「${gap.text}」 tanpa bacaan (tambahkan ke kamus generator)`,

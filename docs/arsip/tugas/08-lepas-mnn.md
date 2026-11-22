@@ -15,7 +15,7 @@ Tidak ada lagi nama atau rujukan Minna no Nihongo (MNN) di bagian yang dilihat p
    Ganti dengan penjelasan kurikulum atum: tangga tata bahasa yang rapi dengan kalimat alami sehari-hari. Tanpa klaim tingkat ujian (N5, JLPT, dan sejenisnya).
 2. **Kode:** komentar dan nama yang menyebut MNN (misalnya di `src/domain/progressModel.ts`). Nama folder generator `tools/content-generator/mnn1/` boleh diganti (misalnya `kota1/`) **hanya** kalau tidak mengubah id konten. Kalau ragu, biarkan nama folder dan ubah dokumentasinya saja.
 3. **Konten:** cari "Minna" dan "bab" di `content/` lewat generator (bukan edit JSON langsung).
-4. **Dokumen:** `CLAUDE.md` (aturan teks antarmuka soal MNN, bagian kurikulum, peta jejak), `docs/Pemetaan_MNN1_atum.md` (ganti nama dan isi jadi dokumen kurikulum Kota 1, atau pindahkan ke catatan internal), `docs/Roadmap_atum.md`.
+4. **Dokumen:** `CLAUDE.md` (aturan teks antarmuka soal MNN, bagian kurikulum, peta jejak), `docs/Pemetaan_MNN1_atum.md` (ganti nama dan isi jadi dokumen kurikulum Kota 1, atau pindahkan ke catatan internal), `docs/arsip/Roadmap_atum.md`.
 5. **Materi promosi:** `tools/promo-video/` kalau menyebut MNN.
 
 ## Catatan

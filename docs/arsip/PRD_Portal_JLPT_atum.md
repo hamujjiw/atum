@@ -1,6 +1,6 @@
 # PRD Portal JLPT
 
-Status: **disetujui sebagai arah, dikerjakan setelah Kobe selesai** (14 November 2026). Menggantikan `docs/Rencana_JLPT_atum.md` sebagai acuan utama; dokumen itu tetap jadi catatan diskusi.
+Status: **disetujui sebagai arah, dikerjakan setelah Kobe selesai** (14 November 2026). Menggantikan `docs/arsip/Rencana_JLPT_atum.md` sebagai acuan utama; dokumen itu tetap jadi catatan diskusi.
 
 ## 1. Ringkasan
 
@@ -122,13 +122,13 @@ Satu paket membuka semua level yang tersedia, termasuk yang ditambah kemudian. A
 
 ## 10. Fase dan urutan
 
-Setiap langkah satu sesi, sesuai cara kerja di `docs/Rencana_Eksekusi_atum.md` (mulai dari branch default, gabung kembali, satu sesi per langkah). Gambaran penuh, peta layar, ukuran, dan keputusan yang masih terbuka ada di `docs/Gambaran_Portal_JLPT_atum.md`; prompt siap tempel J1 sampai J14 ada di `docs/Rencana_Eksekusi_atum.md` bagian Portal JLPT.
+Setiap langkah satu sesi, sesuai cara kerja di `docs/arsip/Rencana_Eksekusi_atum.md` (mulai dari branch default, gabung kembali, satu sesi per langkah). Gambaran penuh, peta layar, ukuran, dan keputusan yang masih terbuka ada di `docs/arsip/Gambaran_Portal_JLPT_atum.md`; prompt siap tempel J1 sampai J14 ada di `docs/arsip/Rencana_Eksekusi_atum.md` bagian Portal JLPT.
 
 ### Fase 0: Persiapan (bisa disisipkan di akhir Kobe)
 
 | Langkah | Model | Isi | Selesai kalau |
 | --- | --- | --- | --- |
-| J0 | Opus | Maket layar kunci di HP dan desktop, terang dan gelap, gambaran penuh, dan roadmap. **Selesai, menunggu persetujuan (14 November 2026):** `docs/Gambaran_Portal_JLPT_atum.md`, `docs/maket/portal-jlpt.html` (https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3), `docs/Roadmap_Portal_JLPT_atum.pdf` | Pemilik menyetujui maket dan keputusan D1 sampai D4 di Gambaran bagian 10 |
+| J0 | Opus | Maket layar kunci di HP dan desktop, terang dan gelap, gambaran penuh, dan roadmap. **Selesai, menunggu persetujuan (14 November 2026):** `docs/arsip/Gambaran_Portal_JLPT_atum.md`, `docs/arsip/maket/portal-jlpt.html` (https://claude.ai/artifact/WauRrxKuSqonSWmDHG36Z3), `docs/arsip/Roadmap_Portal_JLPT_atum.pdf` | Pemilik menyetujui maket dan keputusan D1 sampai D4 di Gambaran bagian 10 |
 | J1 | Sonnet | Bar bawah baru: Latihan (Ulangan dan Kata), Lainnya dengan lembar menu | e2e lulus, maket J0 diikuti |
 
 ### Fase 1: Uji minat (rilis kecil)
@@ -211,4 +211,4 @@ Pembelian di dalam aplikasi untuk App Store dan Play Store bersama rilis aplikas
 6. Teks "Gratis sepenuhnya, tanpa langganan" di Sambutan dan "Semua materi gratis" di Tentang sebelum rilis berbayar.
 7. Paket sekali bayar tanpa perpanjangan otomatis ("Akses 30 hari" menggantikan Bulanan).
 
-Rekomendasi untuk tiap pertanyaan ada di `docs/Gambaran_Portal_JLPT_atum.md` bagian 10 (D1 sampai D12).
+Rekomendasi untuk tiap pertanyaan ada di `docs/arsip/Gambaran_Portal_JLPT_atum.md` bagian 10 (D1 sampai D12).

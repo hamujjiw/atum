@@ -204,14 +204,11 @@ test('surat: belum terbuka dialihkan ke peta', async ({ page }) => {
   await expect(page).not.toHaveURL(/\/surat\//)
 })
 
-/** Peta Belajar sesudah ujian Tahap 3 Hiroshima lulus: layar tiba dilewati supaya popup surat muncul. */
+/** Peta Belajar sesudah ujian Tahap 3 Hiroshima lulus, supaya popup surat muncul. */
 async function toMapWithLetter(page: Page) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await expect(page).toHaveURL(/\/tiba\?kota=hiroshima/)
-  await button(page, 'Lewati').click()
-  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar$/)
   await page.addInitScript(() => {
     if (sessionStorage.getItem('atum:test:letter-map')) return

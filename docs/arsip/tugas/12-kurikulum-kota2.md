@@ -4,7 +4,7 @@ Kerjakan setelah tugas 09 (gaya kurikulum Kota 1) dan 11 (struktur kota).
 
 ## Tahap 1: dokumen
 
-`docs/Kurikulum_Kota2_atum.md` dengan format yang sama seperti Kota 1: per unit ada can-do, pola, kosakata, situasi, aizuchi, perkiraan tingkat internal.
+`docs/arsip/Kurikulum_Kota2_atum.md` dengan format yang sama seperti Kota 1: per unit ada can-do, pola, kosakata, situasi, aizuchi, perkiraan tingkat internal.
 
 Isi pola lanjutan tingkat dasar, misalnya bentuk biasa (santai), 〜んです, bentuk ajakan, bentuk potensial, 〜たり〜たり, 〜と思います, pasif dan kausatif sederhana, serta ragam sopan untuk situasi umum (bertamu, minta tolong, menolak dengan halus). Urutannya disusun sendiri, mengikuti tangga yang wajar dari Kota 1.
 

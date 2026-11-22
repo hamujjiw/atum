@@ -144,9 +144,6 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(page.getByText('Kenalkan diri', { exact: true })).toBeVisible()
   expect((await saved(page)).user?.closet).toEqual(completed.user?.closet)
   await page.goto('/belajar')
-  await expect(page).toHaveURL(/\/tiba$/)
-  await tap(page, 'Lewati').click()
-  await tap(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar$/)
 })
 

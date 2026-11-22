@@ -12,7 +12,7 @@ Dokumen acuan (baca bila perlu detail):
 - `docs/Silabus_N5_atum.md`: silabus N5 lama (56 unit). Kurikulumnya sudah diganti, tapi ritme sesi dan algoritma soal di sana masih jadi latar.
 - `docs/Catatan_Sistem_Fase2_Manabi.md`: **hanya konteks**, supaya kode siap untuk Fase 2. Jangan dikerjakan.
 - `docs/Keputusan_atum.md`: semua keputusan produk dan teknis yang sudah diambil, per topik (lihat bagian Keputusan di bawah).
-- `docs/Rencana_Eksekusi_atum.md`: indeks rencana kerja yang sedang dieksekusi (PRD Tegami, PRD Kostum, dokumen perbaikan) beserta prompt per langkah untuk Sonnet dan Opus.
+- `docs/arsip/`: dokumen yang sudah tidak berlaku, disimpan hanya untuk konteks: portal JLPT yang dibatalkan, cara kerja lama dengan prompt (`Rencana_Eksekusi`, `Prompt_*`, `tugas/`), rencana perbaikan yang sudah selesai, dan rancangan Kota 2 lama.
 - Desain acuan (layar, eksplorasi, keputusan visual): kanvas claude.ai https://claude.ai/artifact/LERxh78aDdQutcgKFHvtDG
 
 ## Perintah
@@ -58,7 +58,7 @@ Vite 8, React 19, TypeScript 6 (strict), React Router 8 (`RouterProvider` diimpo
 6. **Aksesibilitas.** Area ketuk minimal 44 x 44 px. Tombol ikon wajib punya label bahasa Indonesia. Benar dan salah dibedakan lewat warna, ikon, dan teks. Hormati `prefers-reduced-motion`. Tidak ada teks di bawah 13 px (satu pengecualian: furigana kertas surat 11 px, lihat Keputusan bagian 6).
 7. **Ringan.** Tanpa library UI atau animasi. Animasi cukup CSS, 150 sampai 250 ms. Gerak yang lebih panjang hanya untuk pengecualian yang terdaftar di `docs/Keputusan_atum.md` (bagian Pengecualian gerak); gerak panjang yang baru harus didaftarkan di sana. Semuanya mati di `prefers-reduced-motion`.
 8. **Konten** berupa JSON di `content/` dan mengikuti skema PRD Bagian 10. `id` item tidak boleh diubah setelah dipakai. `audioText` ditulis dalam kana.
-9. **Tata letak** dirancang mulai dari lebar 360 px. Tidak boleh ada gulir ke samping. Layar yang isinya satu langkah (soal dan lembar umpan balik, ringkasan sesi, pemberitahuan romaji, kenalan, adopsi, onboarding, tes awal, masuk) harus muat tanpa gulir di 375 x 660 (iPhone mini di Safari); jangan memberi jarak atau tinggi minimum yang hanya mengisi ruang. Pemutar soal punya tingkat rapat `max-height: 720px` dan ringkasan `max-height: 760px`; kenalan, adopsi, onboarding, dan sambutan punya tingkat rapat `max-height: 680px` atau `700px` (HP Android 360 x 640, iPhone SE) dan `600px` (320 x 568), serta tingkat HP tinggi `min-height: 820px` yang memperbesar isi dan menaruhnya di tengah supaya tidak ada ruang kosong panjang di atas tombol. Ukuran yang diuji `tests/e2e/screens.spec.ts`: 360 x 640, 375 x 660, 375 x 667, 390 x 844, 412 x 915, dan 430 x 932 harus muat tanpa gulir; batas terkecil yang didukung 360 x 640, sedangkan 320 x 568 boleh bergulir sedikit. Di desktop (≥ 1024 px) layar satu langkah memakai satu blok di tengah layar: isi dan tombol utama menempel (tombol tepat di bawah pilihan, tanpa bar bawah), dan adegan penuh (Tiba) setinggi layar dengan panel di sampingnya. Halaman daftar (peta, tab, pengaturan, tentang) boleh digulir, tapi tetap tanpa ruang kosong yang tidak perlu. Di bawah 1024 px semua layar memakai kolom tengah maksimal 480 px. Mulai 1024 px semua layar memakai tata letak desktop (lihat Keputusan), kecuali halaman pengembangan.
+9. **Tata letak** dirancang mulai dari lebar 360 px. Tidak boleh ada gulir ke samping. Layar yang isinya satu langkah (soal dan lembar umpan balik, ringkasan sesi, pemberitahuan romaji, kenalan, adopsi, onboarding, tes awal, masuk) harus muat tanpa gulir di 375 x 660 (iPhone mini di Safari); jangan memberi jarak atau tinggi minimum yang hanya mengisi ruang. Pemutar soal punya tingkat rapat `max-height: 720px` dan ringkasan `max-height: 760px`; kenalan, adopsi, onboarding, dan sambutan punya tingkat rapat `max-height: 680px` atau `700px` (HP Android 360 x 640, iPhone SE) dan `600px` (320 x 568), serta tingkat HP tinggi `min-height: 820px` yang memperbesar isi dan menaruhnya di tengah supaya tidak ada ruang kosong panjang di atas tombol. Ukuran yang diuji `tests/e2e/screens.spec.ts`: 360 x 640, 375 x 660, 375 x 667, 390 x 844, 412 x 915, dan 430 x 932 harus muat tanpa gulir; batas terkecil yang didukung 360 x 640, sedangkan 320 x 568 boleh bergulir sedikit. Di desktop (≥ 1024 px) layar satu langkah memakai satu blok di tengah layar: isi dan tombol utama menempel (tombol tepat di bawah pilihan, tanpa bar bawah). Halaman daftar (peta, tab, pengaturan, tentang) boleh digulir, tapi tetap tanpa ruang kosong yang tidak perlu. Di bawah 1024 px semua layar memakai kolom tengah maksimal 480 px. Mulai 1024 px semua layar memakai tata letak desktop (lihat Keputusan), kecuali halaman pengembangan.
 10. **Komentar kode seperlunya.** Tulis komentar hanya untuk hal yang tidak jelas dari kodenya.
 
 ## Struktur folder
@@ -74,7 +74,7 @@ src/components/ui/    komponen dasar: Button, IconButton, Card, ChoiceButton, Pr
                       setArt.ts (applySet) dengan gambar di setArtData.ts, pakaian obrolan dan tuan rumah di costumeArt.ts
 src/assets/cat/rig/   maskot ber-rig: {atum,miko,ace,mochi}-remaja.svg (kucing tidak tumbuh, satu bentuk)
 src/assets/scene/     latar obrolan kucing (11 tempat) dan koper, dibuat tools/scene-generator/scenes.py
-src/assets/kota/      peron Hakata (kota.py), plaza, yatai, Momochi, dan kartu kota fukuoka, hiroshima, dan okayama.jpg (walk.py dan kartu_kota.py), serta render 3D klip tiba: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
+src/assets/kota/      peron Hakata (kota.py), plaza, yatai, Momochi, dan kartu kota fukuoka, hiroshima, dan okayama.jpg (walk.py dan kartu_kota.py), serta render 3D dari layar tiba lama yang disimpan untuk layar penggantinya: tiba-latar.jpg, tiba-kereta.png, tiba-jauh.jpg, tiba-dekat(-buka).jpg (shinkansen3d)
 src/components/exercises/  L01 sampai L09 (L08 menulis huruf)
 src/components/player/     pemutar pelajaran, kartu penjelasan, lembar umpan balik, pop kombo (ComboPop)
 src/components/app/        bar statistik, bar tab dan ikonnya (TabIcons), toast, hadiah terbang (RewardFly), Segmented/Switch, BarChart, Page.module.css,
@@ -91,7 +91,7 @@ tests/e2e/            Playwright; cloud.spec.ts memakai Supabase tiruan (fakeSup
 tools/content-generator/  generator konten: core.py (pembangun soal), build.py (menulis content/), merge-en.mjs,
                       spesifikasi Fukuoka di kota1/ (g1.py sampai g8.py, chats1.py, stories1.py, pemeriksa pedoman.py) dan kota lain per tahap di mnn1/ (t1.py sampai t8.py, focus.py, chats.py, signs.py, stories.py; nama folder lama, id konten tidak berubah),
                       letters.py (pembangun surat) dan tegami/ (naskah.py: naskah 15 surat; check_naskah.py dan check_cerita.py: pemeriksa naskah)
-tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; kota.py dan walk.py: gambar kota ke src/assets/kota; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi klip tiba
+tools/scene-generator/  scenes.py: latar obrolan kucing dan koper ke src/assets/scene; kota.py dan walk.py: gambar kota ke src/assets/kota; shinkansen3d/: model Shinkansen dan stasiun 3D (three.js) yang dirender jadi gambar tiba-*
 ```
 
 ## Cara kerja
@@ -108,7 +108,7 @@ Semua keputusan rinci ada di `docs/Keputusan_atum.md`. Baca bagian yang menyangk
 | 1. Belajar dan sesi           | pemutar pelajaran, penyusun sesi, SRS, XP, streak, lompat unit atau tahap, romaji, kombo, tanpa bantuan                            |
 | 2. Kurikulum dan konten       | kota dan tahap, generator konten, CURRICULUM_VERSION, kanji, kana, tes penempatan, check:content, tujuan belajar                   |
 | 3. Huruf, Kata, dan Ulangan   | tab Huruf, kana, menulis huruf, tab Kata, tab Ulangan, tantangan kilat                                                             |
-| 4. Ngobrol, cerita, dan kota  | obrolan kucing, cerita bergambar, animasi tiba, papan stasiun                                                                      |
+| 4. Ngobrol, cerita, dan kota  | obrolan kucing, cerita bergambar, cap kota, papan stasiun                                                                          |
 | 5. Maskot, kucing, dan kostum | maskot, rig kucing, buat kucing sendiri, aksesori dan toko, tuan rumah tab, CatPile                                                |
 | 6. Tampilan dan layar         | identitas, tombol, paw, mizutama, tampilan bersih, tata letak soal, peta, sambutan, Profil, grafik, tipografi, mode gelap, desktop |
 | 7. Bahasa                     | bahasa Indonesia dan Inggris, terjemahan konten                                                                                    |

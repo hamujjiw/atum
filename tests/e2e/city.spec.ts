@@ -74,32 +74,16 @@ test('kota: Kobe tampil terkunci di daftar kota dan membuka tes tiket dari Okaya
   await expect(page.getByText(/Tamatkan semua unit Okayama, atau lulus tes tiket/)).toBeVisible()
 })
 
-test('kota: tamat Fukuoka, kucing tiba di Hiroshima lalu peta Hiroshima terbuka', async ({
-  page,
-}) => {
+test('kota: tamat Fukuoka, peta Hiroshima langsung terbuka', async ({ page }) => {
   await applyPreset(page, /^Mulai Hiroshima/)
-  await expect(page).toHaveURL(/\/tiba\?kota=hiroshima/)
-  await button(page, 'Lewati').click()
-  await expect(page.getByRole('heading', { name: 'Selamat datang di Hiroshima!' })).toBeVisible()
-  await expect(page.getByRole('img', { name: /Cap stasiun didapat/ })).toBeVisible()
-  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Panduan unit 1', exact: true })).toBeVisible()
-  // Animasinya hanya sekali: membuka Belajar lagi tidak kembali ke layar tiba.
-  await page.goto('/belajar')
-  await expect(page).toHaveURL(/\/belajar/)
 })
 
-test('kota: tamat Okayama, kucing tiba di Kobe lalu peta Kobe sampai Tahap 8 terbuka', async ({
-  page,
-}) => {
+test('kota: tamat Okayama, peta Kobe sampai Tahap 8 terbuka', async ({ page }) => {
   test.skip(kobeHidden, 'Kobe disembunyikan sementara')
   await applyPreset(page, /^Mulai Kobe/)
-  await expect(page).toHaveURL(/\/tiba\?kota=kobe/)
-  await button(page, 'Lewati').click()
-  await expect(page.getByRole('heading', { name: 'Selamat datang di Kobe!' })).toBeVisible()
-  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Kobe/ })).toBeVisible()
   await expect(page.getByText('Sampai Jumpa, Kobe').first()).toBeAttached()

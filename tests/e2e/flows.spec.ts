@@ -145,34 +145,11 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
-  await expect(page).toHaveURL(/\/tiba$/)
-  await button(page, 'Lewati').click()
-  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('button', { name: /^Pelajaran 1, Menyapa orang/ })).toBeVisible()
 })
 
-test('tiba di Fukuoka: kucing tuan rumah bisa diketuk, lalu lanjut ke peta', async ({ page }) => {
-  await applyPreset(page, /^Pelajar aktif/)
-  await page.goto('/tiba')
-  // Selama animasi berjalan, tombol mulai belum bisa dipakai.
-  await expect(page.getByRole('heading', { name: 'Kamu sudah tiba!' })).toBeVisible()
-  await expect(button(page, 'Mulai belajar')).toBeDisabled()
-  await button(page, 'Lewati').click()
-  await expect(button(page, 'Mulai belajar')).toBeEnabled()
-  await expect(page.getByRole('img', { name: 'Kucing tuan rumah ketemu: 0 dari 4' })).toBeVisible()
-  await page.getByRole('button', { name: 'Mochi' }).click()
-  await expect(page.getByRole('status').getByText(/Anginnya adem/)).toBeVisible()
-  await expect(page.getByRole('img', { name: 'Kucing tuan rumah ketemu: 1 dari 4' })).toBeVisible()
-  await expectNoHorizontalScroll(page)
-  await button(page, 'Mulai belajar').click()
-  await expect(page).toHaveURL(/\/belajar/)
-  // Sudah tercatat: membuka peta lagi tidak mengulang animasinya.
-  await page.reload()
-  await expect(page).toHaveURL(/\/belajar/)
-})
-
-test('pengguna lama yang belum melihat animasi tiba diarahkan ke sana dari peta', async ({
+test('pengguna lama tanpa penanda kota langsung di peta, dan kotanya tercatat dikunjungi', async ({
   page,
 }) => {
   await applyPreset(page, /^Pelajar aktif/)
@@ -184,7 +161,16 @@ test('pengguna lama yang belum melihat animasi tiba diarahkan ke sana dari peta'
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
   await page.goto('/belajar')
-  await expect(page).toHaveURL(/\/tiba/)
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => JSON.parse(localStorage.getItem('atum:v1') ?? 'null')?.user?.settings?.arrivals,
+      ),
+    )
+    .toEqual(['hiroshima'])
+  await page.goto('/tiba')
+  await expect(page).not.toHaveURL(/\/tiba/)
 })
 
 test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap 4 Hiroshima', async ({
@@ -241,9 +227,6 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
   await expect(page.getByRole('heading', { name: 'Langsung ke Paw 09!' })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/tiba\?.*lanjut=.*h-u9-l1/)
-  await button(page, 'Lewati').click()
-  await button(page, 'Mulai belajar').click()
   await expect(page).toHaveURL(/\/pelajaran\/h-u9-l1/)
   const saved = await page.evaluate(
     () =>

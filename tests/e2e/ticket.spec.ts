@@ -162,8 +162,7 @@ for (const account of ['baru', 'migrasi'] as const) {
       animations: 'disabled',
     })
     await page.getByRole('button', { name: 'Naik Shinkansen', exact: true }).click()
-    await expect(page).toHaveURL(/\/tiba\?kota=hiroshima/)
-    await page.getByRole('button', { name: 'Lewati', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Selamat datang di Hiroshima!' })).toBeVisible()
+    await expect(page).toHaveURL(/\/belajar/)
+    await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
   })
 }

@@ -234,7 +234,7 @@ Pelajaran dari kurikulum lama: tanpa kerangka dari luar, konten jadi acak. Semua
 
 ## P2: Kota 2 (Hiroshima)
 
-- [ ] `docs/Kurikulum_Kota2_atum.md`: unit, *can-do*, pola baru per unit, batas kosakata dan kanji (tugas 12).
+- [ ] `docs/arsip/Kurikulum_Kota2_atum.md`: unit, *can-do*, pola baru per unit, batas kosakata dan kanji (tugas 12).
 - [ ] Spesifikasi generator Kota 2 di `tools/content-generator/` meniru Kota 1.
 - [ ] Konten tahap demi tahap: bentuk biasa, ～んです, potensial, ajakan (意向形), pasif, kausatif, keigo. Setiap tahap: obrolan kucing, terjemahan Inggris, suara, ujian tahap.
 - [ ] Kanji Kota 2 (total sampai sekitar 300).

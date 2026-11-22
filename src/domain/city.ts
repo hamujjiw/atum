@@ -32,20 +32,6 @@ const TICKET_COOLDOWN = 24 * 60 * 60 * 1000
 /** Id hasil tes tiket di `progress.units`, supaya tidak butuh kolom baru di Supabase. */
 export const ticketId = (city: string) => `tiket-${city}`
 
-/** Layar tiba kota, lalu lanjut ke `next` (bawaannya peta Belajar). */
-export const arrivalPath = (next?: string, city: string = FIRST_CITY) => {
-  const params = new URLSearchParams()
-  if (city !== FIRST_CITY) params.set('kota', city)
-  if (next) params.set('lanjut', next)
-  const query = params.toString()
-  return query ? `/tiba?${query}` : '/tiba'
-}
-
-/** Tujuan sesudah layar tiba hanya boleh rute di dalam aplikasi. */
-export function safeNext(value: string | null): string {
-  return value && value.startsWith('/') && !value.startsWith('//') ? value : '/belajar'
-}
-
 /** Kota dari content/stages.json. Konten lama tanpa daftar kota dianggap satu kota Fukuoka. */
 export function citiesOf(course: Course): CityMeta[] {
   if (course.cities?.length) return course.cities

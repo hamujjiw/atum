@@ -16,7 +16,6 @@ import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
 import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
 import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
-import { Arrival } from '@/screens/arrival/Arrival'
 import { AuthCallback } from '@/screens/login/AuthCallback'
 import { NewPassword } from '@/screens/login/NewPassword'
 import { Login } from '@/screens/login/Login'
@@ -94,7 +93,6 @@ const routes: RouteObject[] = [
           {
             element: <RequireKana />,
             children: [
-              { path: 'tiba', element: <Arrival /> },
               { path: 'tes', element: <Placement /> },
               { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
               { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },

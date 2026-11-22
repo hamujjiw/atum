@@ -2,7 +2,7 @@
 
 Folder ini berisi instruksi kerja per fitur. Setiap file bisa dibuka di sesi Claude yang berbeda. Buka sesi baru, lalu tulis misalnya:
 
-> Kerjakan `docs/tugas/01-retensi-admin.md`. Baca `docs/tugas/00-cara-pakai.md` dulu.
+> Kerjakan `docs/arsip/tugas/01-retensi-admin.md`. Baca `docs/arsip/tugas/00-cara-pakai.md` dulu.
 
 ## Aturan untuk setiap sesi
 

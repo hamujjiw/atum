@@ -59,5 +59,5 @@ di tampilan, jadi tidak dihitung per potongan.
 ## Tangkapan layar
 
 Galeri komponen (`/_komponen`, bagian "Bacaan kalimat") memuat keempat contoh dalam mode romaji dan furigana.
-Berkas di `docs/img/bacaan/`: `sebelum-*` dan `sesudah-*` untuk `romaji` dan `furigana`, lebar 390 dan 1280,
+Berkas di `docs/arsip/img/bacaan/`: `sebelum-*` dan `sesudah-*` untuk `romaji` dan `furigana`, lebar 390 dan 1280,
 serta `sesudah-surat-390.png`.

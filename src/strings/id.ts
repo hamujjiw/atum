@@ -6,7 +6,6 @@ import type { DayPart } from '@/domain/dates'
 import type { CoatId, ColorId, EarId, EyeId, PatternId, TailId } from '@/domain/catLook'
 import type { MascotId } from '@/domain/mascot'
 import type { BadgeId } from '@/domain/progressModel'
-import type { ArrivalPlace } from '@/services/types'
 
 const number = new Intl.NumberFormat('id-ID')
 export const formatNumber = (value: number) => number.format(value)
@@ -500,7 +499,6 @@ export const t = {
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
     ticketTake: 'Ambil tes tiket',
     ticketWait: (hours: number) => `Tes tiket bisa diambil lagi dalam ${hours} jam`,
-    replay: 'Putar lagi animasi tiba',
     gateTitle: (from: string, to: string) => `${from} → ${to}`,
     gateLabel: 'Shinkansen',
     gateOpen: (to: string) => `Lanjut ke ${to}`,
@@ -524,35 +522,6 @@ export const t = {
     board: 'Naik Shinkansen',
     failedBody: (score: number) =>
       `Skormu ${score}%, minimal 85%. Ulangi materi yang masih goyah, lalu coba lagi besok.`,
-  },
-  cityArrival: {
-    title: (name: string) => `Selamat datang di ${name}!`,
-    stamp: 'Cap stasiun didapat',
-    body: (name: string) => `Kucingmu sudah tiba di ${name}. Pelajaran baru menunggu.`,
-    start: 'Mulai belajar',
-    skip: 'Lewati',
-    waiting: (name: string) => `Kereta tiba di ${name}...`,
-    factLabel: 'Tahukah kamu?',
-    nextFact: 'Fakta lain',
-    facts: {
-      hiroshima: [
-        'Torii raksasa di Miyajima tidak ditanam ke dasar laut. Ia berdiri dengan beratnya sendiri, dan saat air pasang tampak mengapung.',
-        'Okonomiyaki Hiroshima dibuat bertumpuk: adonan tipis, kol, mi, lalu telur. Bahannya tidak diaduk jadi satu.',
-        'Kubah Genbaku dan Kuil Itsukushima sama-sama jadi Warisan Dunia UNESCO sejak 1996.',
-        'Momiji manju, kue berbentuk daun maple berisi pasta kacang merah, berasal dari Miyajima.',
-      ],
-      okayama: [
-        'Kastil Okayama dijuluki Kastil Gagak karena dindingnya hitam. Di atap tertingginya ada ikan shachi berlapis emas.',
-        'Korakuen di Okayama adalah salah satu dari tiga taman paling terkenal di Jepang. Burung bangau dipelihara di sana.',
-        'Okayama dijuluki negeri yang cerah karena hari hujannya termasuk yang paling sedikit di Jepang.',
-        'Dongeng Momotaro, anak yang lahir dari buah persik, berasal dari Okayama. Kibidango adalah bekalnya.',
-      ],
-      kobe: [
-        'Pelabuhan Kobe adalah salah satu pelabuhan tertua di Jepang. Ia dibuka untuk kapal asing pada 1868.',
-        'Dari Gunung Rokko, lampu kota Kobe tampak seperti hamparan permata. Orang menyebutnya pemandangan malam sepuluh juta dolar.',
-        'Nankinmachi, Chinatown di Kobe, penuh kios bakpao dan jajanan. Gerbang merahnya jadi tempat foto favorit.',
-      ],
-    } as Partial<Record<string, string[]>>,
   },
 
   letters: {
@@ -1389,35 +1358,6 @@ export const t = {
     loadFailed: 'Ada yang tidak beres. Coba lagi ya.',
   },
 
-  arrival: {
-    title: 'Kamu sudah tiba!',
-    waiting: 'Kereta tiba di Fukuoka...',
-    walking: 'Jalan-jalan dulu di Fukuoka. Ketuk kucing yang kamu temui.',
-    found: (found: number, total: number) => `Kucing tuan rumah ketemu: ${found} dari ${total}`,
-    allFound: 'Semua kucing tuan rumah sudah ketemu. Siap belajar?',
-    start: 'Mulai belajar',
-    walkOn: 'Lanjut jalan',
-    skip: 'Lewati',
-    soundOn: 'Nyalakan suara',
-    soundOff: 'Matikan suara',
-    factLabel: 'Tahukah kamu?',
-    facts: {
-      peron:
-        'Stasiun Hakata adalah ujung Sanyō Shinkansen. Dari sini ada kereta langsung ke Tokyo, sekitar 5 jam.',
-      plaza:
-        'Dulu Hakata kota pedagang dan Fukuoka kota kastel. Tahun 1889 keduanya digabung, tapi nama stasiunnya tetap Hakata.',
-      yatai:
-        'Fukuoka punya sekitar 100 yatai, terbanyak di Jepang. Warung tenda ini dipasang tiap sore dan dibongkar lagi sebelum pagi.',
-      momochi:
-        'Fukuoka Tower tingginya 234 meter dan berselimut 8.000 cermin. Ini menara tepi laut tertinggi di Jepang.',
-    } satisfies Record<ArrivalPlace, string>,
-    host: {
-      atum: 'Selamat datang di Fukuoka! Aku Atum, tuan rumahmu.',
-      miko: 'Hoam... capek, ya? Duduk dulu sini, jangan buru-buru.',
-      ace: 'Ramen Hakata paling juara! Kuahnya, slurp!',
-      mochi: 'Anginnya adem. Nanti gendong aku, ya? Capek jalan.',
-    } satisfies Record<MascotId, string>,
-  },
   look: {
     preview: 'Kucingmu',
     nameLabel: 'Nama kucingmu',
