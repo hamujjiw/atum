@@ -1126,6 +1126,7 @@ export const t: Strings = {
     privacyTitle: 'Privacy and data',
     presets: {
       baru: { name: 'New user', detail: 'Not onboarded yet, starts at the welcome screen' },
+      kana: { name: 'Learn kana', detail: 'Paw and Kanji are still locked' },
       tamu: {
         name: 'Guest after first session',
         detail: 'First session of Unit 1 done, not signed in',

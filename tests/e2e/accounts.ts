@@ -16,13 +16,13 @@ export function passedKana() {
 }
 
 export async function seedVerifiedKana(page: Page) {
-  await page.waitForURL('/persiapan-kana')
+  await page.waitForURL('/kana')
   await page.evaluate((kana) => {
     const state = JSON.parse(localStorage.getItem('atum:v1')!)
     state.progress.kana = { ...kana, choseStart: undefined }
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, passedKana())
-  await page.reload()
+  await page.goto('/persiapan-kana')
 }
 
 export function accountState(account: Account, now = Date.now()): AppState {

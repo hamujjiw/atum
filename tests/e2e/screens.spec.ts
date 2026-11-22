@@ -58,8 +58,14 @@ for (const [width, height] of SIZES) {
     await expectFits(page, 'huruf')
     await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
     await button(page, 'Lanjut').click()
-    await expect(page).toHaveURL(/\/persiapan-kana$/)
-    await expectFits(page, 'persiapan kana')
+    await expect(page).toHaveURL(/\/kana$/)
+    await page.getByRole('radio', { name: 'Kanji', exact: true }).click({ force: true })
+    const lockSheet = page.getByRole('dialog', { name: 'Kana dulu', exact: true })
+    await expect(lockSheet.getByRole('button', { name: 'Tes kana', exact: true })).toBeInViewport({
+      ratio: 1,
+    })
+    await lockSheet.getByRole('button', { name: 'Tutup', exact: true }).click()
+    await expect(lockSheet).toBeHidden()
     await button(page, 'Tes kana').click()
     await expectFits(page, 'pengantar tes kana')
     await button(page, 'Lanjut').click()

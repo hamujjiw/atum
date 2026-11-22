@@ -26,7 +26,7 @@ export default defineConfig({
     },
     {
       name: 'webkit-kana-stage',
-      testMatch: 'kana-stage.spec.ts',
+      testMatch: /kana-(stage|lock)\.spec\.ts/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',
