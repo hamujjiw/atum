@@ -190,6 +190,16 @@
       "spellings": ["八百屋"]
     },
     {
+      "key": "nihyaku",
+      "jp": "にひゃく",
+      "meaning": {
+        "id": "dua ratus",
+        "en": "two hundred"
+      },
+      "spellings": ["二百", "200"],
+      "form": true
+    },
+    {
       "key": "sanbyaku",
       "jp": "さんびゃく",
       "meaning": {
@@ -312,8 +322,9 @@
             "shop",
             "clerk",
             "change",
-            "sanbyaku",
-            "cup-k"
+            "cup-k",
+            "nihyaku",
+            "sanbyaku"
           ]
         },
         {
@@ -469,7 +480,12 @@
         {
           "key": "shop-words",
           "kind": "match",
-          "words": ["shop", "clerk", "change", "sanbyaku", "cup-k"]
+          "words": ["shop", "clerk", "change", "cup-k"]
+        },
+        {
+          "key": "hundred-words",
+          "kind": "match",
+          "words": ["hundred", "nihyaku", "sanbyaku"]
         }
       ]
     },
@@ -621,7 +637,7 @@
             "id": "Pesan satu roti.",
             "en": "Order one bread."
           },
-          "accept": ["^(?:ぱん)を(?:(?:ひとつ|1つ|一つ))?ください$"],
+          "accept": ["^(?:ぱん)を(?:(?:ひとつ|一つ|1つ))?ください$"],
           "example": "パンをください",
           "words": ["bread", "hitotsu"]
         },
@@ -735,7 +751,7 @@
             "id": "Kamu cuma mau teh. Pesan teh saja.",
             "en": "You only want tea. Order just tea."
           },
-          "accept": ["^(?:おちゃ|ちゃ|お茶|茶)だけ(?:を)?ください$"],
+          "accept": ["^(?:おちゃ|お茶|ちゃ|茶)だけ(?:を)?ください$"],
           "example": "おちゃだけください",
           "words": ["tea"]
         },
@@ -808,7 +824,7 @@
           },
           "accept": [
             "^(?:ぱん)は(?:さんびゃく|300|三百)(?:えん|円)です$",
-            "^(?:ぱん)は300(?:えん|円)です$"
+            "^(?:さんびゃく|300|三百)(?:えん|円)です$"
           ],
           "example": "パンはさんびゃくえんです",
           "words": ["bread", "sanbyaku", "yen"]
@@ -821,7 +837,7 @@
             "id": "Pesan dua jus.",
             "en": "Order two juices."
           },
-          "accept": ["^(?:じゅーす)を(?:ふたつ|二つ|2つ)ください$"],
+          "accept": ["^(?:じゅーす)を(?:ふたつ|2つ|二つ)ください$"],
           "example": "ジュースをふたつください",
           "words": ["juice", "futatsu"]
         },
@@ -867,7 +883,7 @@
             "id": "Pesan tiga roti.",
             "en": "Order three breads."
           },
-          "accept": ["^(?:ぱん)を(?:みっつ|3つ|三つ)ください$"],
+          "accept": ["^(?:ぱん)を(?:みっつ|三つ|3つ)ください$"],
           "example": "パンをみっつください",
           "words": ["bread", "mittsu"]
         },
@@ -898,7 +914,7 @@
             },
             {
               "pattern": "price",
-              "words": ["two", "hundred", "yen"],
+              "words": ["nihyaku", "yen"],
               "jp": "にひゃくえんです",
               "meaning": {
                 "id": "Dua ratus yen.",
@@ -919,7 +935,7 @@
               },
               {
                 "pattern": "price",
-                "words": ["two", "hundred", "yen"],
+                "words": ["nihyaku", "yen"],
                 "jp": "にひゃくえんです",
                 "meaning": {
                   "id": "Dua ratus yen.",
@@ -959,7 +975,7 @@
               },
               {
                 "pattern": "price",
-                "words": ["two", "hundred", "yen"],
+                "words": ["nihyaku", "yen"],
                 "jp": "にひゃくえんです",
                 "meaning": {
                   "id": "Dua ratus yen.",
@@ -988,11 +1004,11 @@
             "en": "The juice is two hundred yen. Say the price."
           },
           "accept": [
-            "^(?:じゅーす)は(?:二|2|に)(?:ひゃく|100|百)(?:えん|円)です$",
-            "^(?:じゅーす)は200(?:えん|円)です$"
+            "^(?:じゅーす)は(?:にひゃく|200|二百)(?:えん|円)です$",
+            "^(?:にひゃく|200|二百)(?:えん|円)です$"
           ],
           "example": "ジュースはにひゃくえんです",
-          "words": ["juice", "two", "hundred", "yen"]
+          "words": ["juice", "nihyaku", "yen"]
         },
         {
           "key": "review-order",
@@ -1002,7 +1018,7 @@
             "id": "Pesan satu teh.",
             "en": "Order one tea."
           },
-          "accept": ["^(?:おちゃ|ちゃ|お茶|茶)を(?:(?:ひとつ|1つ|一つ))?ください$"],
+          "accept": ["^(?:おちゃ|お茶|ちゃ|茶)を(?:(?:ひとつ|一つ|1つ))?ください$"],
           "example": "おちゃをください",
           "words": ["tea", "hitotsu"]
         },
@@ -1112,7 +1128,12 @@
         {
           "key": "review-words-shop",
           "kind": "match",
-          "words": ["shop", "clerk", "change", "sanbyaku", "cup-k"]
+          "words": ["shop", "clerk", "change", "cup-k"]
+        },
+        {
+          "key": "review-words-hundreds",
+          "kind": "match",
+          "words": ["hundred", "nihyaku", "sanbyaku"]
         },
         {
           "key": "review-words-food",

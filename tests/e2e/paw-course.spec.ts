@@ -59,6 +59,14 @@ for (const paw of only) {
     expect(gradeCoursePawWrite(review, 'その鉛筆は私の鉛筆です。')).toBe('correct')
   })
 
+  test(`${paw.id} prices: exact amount, item optional`, () => {
+    if (paw.id !== 'paw-05') return
+    const review = writes.find(({ key }) => key === 'review-price')!
+    expect(gradeCoursePawWrite(review, 'ジュースは2100円です')).toBe('pattern')
+    expect(gradeCoursePawWrite(review, 'にひゃくえんです')).toBe('correct')
+    expect(gradeCoursePawWrite(review, 'ジュースは200円です')).toBe('correct')
+  })
+
   test(`${paw.id}: teach, practice, produce, and recall the next day`, async ({ page }, info) => {
     test.setTimeout(240_000)
     const today = new Date()

@@ -23,6 +23,7 @@ WORDS = [
     word('tea', 'おちゃ', 'teh', 'tea', 'お茶', 'ちゃ', '茶'),
     word('juice', 'ジュース', 'jus', 'juice'),
     word('greengrocer', 'やおや', 'toko sayur', 'greengrocer', '八百屋'),
+    {**word('nihyaku', 'にひゃく', 'dua ratus', 'two hundred', '二百', '200'), 'form': True},
     {**word('sanbyaku', 'さんびゃく', 'tiga ratus', 'three hundred', '三百', '300'), 'form': True},
 ]
 
@@ -51,9 +52,9 @@ CUP_HOW = L('{cup-k}は{how-much}ですか', 'Cangkirnya berapa?', 'How much is 
 CUP_100 = L('{cup-k}は{hundred}{yen}です', 'Cangkirnya seratus yen.', 'The cup is a hundred yen.', 'price')
 CUP_500 = L('{cup-k}は{five}{hundred}{yen}です', 'Cangkirnya lima ratus yen.', 'The cup is five hundred yen.', 'price')
 MILK_HOW = L('{milk}は{how-much}ですか', 'Susunya berapa?', 'How much is the milk?', 'price')
-MILK_200 = L('{milk}は{two}{hundred}{yen}です', 'Susunya dua ratus yen.', 'The milk is two hundred yen.', 'price')
+MILK_200 = L('{milk}は{nihyaku}{yen}です', 'Susunya dua ratus yen.', 'The milk is two hundred yen.', 'price')
 MILK_300 = L('{milk}は{sanbyaku}{yen}です', 'Susunya tiga ratus yen.', 'The milk is three hundred yen.', 'price')
-PRICE_200 = L('{two}{hundred}{yen}です', 'Dua ratus yen.', 'Two hundred yen.', 'price')
+PRICE_200 = L('{nihyaku}{yen}です', 'Dua ratus yen.', 'Two hundred yen.', 'price')
 PRICE_300 = L('{sanbyaku}{yen}です', 'Tiga ratus yen.', 'Three hundred yen.', 'price')
 PRICE_1000 = L('{thousand}{yen}です', 'Seribu yen.', 'A thousand yen.', 'price')
 JUICE_HOW = L('{juice}は{how-much}ですか', 'Jusnya berapa?', 'How much is the juice?', 'price')
@@ -74,7 +75,8 @@ BREAD_ONLY = L('{bread}だけください', 'Minta roti saja.', 'Just bread, ple
 
 GROUPS = {
     'price': ['yen', 'how-much', 'money', 'wallet'],
-    'shop': ['shop', 'clerk', 'change', 'sanbyaku', 'cup-k'],
+    'shop': ['shop', 'clerk', 'change', 'cup-k'],
+    'hundreds': ['hundred', 'nihyaku', 'sanbyaku'],
     'food': ['food', 'drink', 'bread', 'water'],
     'drinks': ['milk', 'coffee', 'tea', 'juice'],
     'places': ['department', 'supermarket', 'greengrocer', 'sell', 'shopping'],
@@ -82,7 +84,7 @@ GROUPS = {
 
 PAW05 = P.build([
     step('one', 'Tanya harga', 'Ask the price', [
-        {'words': [*GROUPS['price'], *GROUPS['shop']]},
+        {'words': [*GROUPS['price'], *GROUPS['shop'], 'nihyaku', 'sanbyaku']},
         P.pattern('price', 'いくら artinya berapa. Harga: angka＋えん.',
                   'いくら means how much. Prices: number＋えん.', WALLET_HOW, WALLET_1000),
     ], [
@@ -92,6 +94,7 @@ PAW05 = P.build([
                 'Tanya harga dompet ini.', 'Ask how much this wallet is.'),
         match('price-words', GROUPS['price']),
         match('shop-words', GROUPS['shop']),
+        match('hundred-words', GROUPS['hundreds']),
     ]),
     step('two', 'Pesan', 'Order', [
         {'words': [*GROUPS['food'], *GROUPS['drinks']]},
@@ -121,7 +124,7 @@ PAW05 = P.build([
         P.carrier('carrier-hundred', 'hundred', ['hundred', 'thousand', 'yen']),
         P.carrier('carrier-thousand', 'thousand', ['ten', 'hundred', 'thousand']),
         P.carrier('carrier-yen', 'yen', ['yen', 'thousand', 'nine']),
-        P.write('price-transfer', 'price', ['{bread}は{sanbyaku}{yen}です', '{bread}は300{yen}です'],
+        P.write('price-transfer', 'price', ['{bread}は{sanbyaku}{yen}です', '{sanbyaku}{yen}です'],
                 'Rotinya tiga ratus yen. Sebut harganya.', 'The bread is three hundred yen. Say the price.'),
         P.write('order-transfer', 'order', '{juice}を{futatsu}ください',
                 'Pesan dua jus.', 'Order two juices.'),
@@ -138,7 +141,7 @@ PAW05 = P.build([
         understand('palm-listen', 'listen', [MILK_HOW, PRICE_200], [MILK_HOW, PRICE_300], [JUICE_HOW, PRICE_200]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
-        P.write('review-price', 'price', ['{juice}は{two}{hundred}{yen}です', '{juice}は200{yen}です'],
+        P.write('review-price', 'price', ['{juice}は{nihyaku}{yen}です', '{nihyaku}{yen}です'],
                 'Jusnya dua ratus yen. Sebut harganya.', 'The juice is two hundred yen. Say the price.'),
         P.write('review-order', 'order', '{tea}を[{hitotsu}]ください',
                 'Pesan satu teh.', 'Order one tea.'),
