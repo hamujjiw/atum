@@ -264,7 +264,7 @@ export function TeachCard({
             </>
           )}
           <div className={styles.listen}>
-            {kanjiCard ? (
+            {kanjiCard && !compact ? (
               <>
                 <Button
                   variant="secondary"

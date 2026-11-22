@@ -121,6 +121,8 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
       } else {
         const carrier = paw02.carriers.find(({ word }) => word === card.carrier)!
         await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
+        await expect(button(page, 'Dengarkan')).toHaveAttribute('title', 'Dengarkan')
+        await expect(button(page, 'Putar pelan')).toHaveCount(0)
         await expect(
           page.locator('[lang="ja"]').filter({ hasText: carrier.jp }).first(),
         ).toBeVisible()
