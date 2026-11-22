@@ -132,8 +132,8 @@ PAW04 = P.build([
     ]),
     step('two', 'Hitung dengan ～つ', 'Count with ～つ', [
         {'words': [*GROUPS['things'], *GROUPS['t1'], *GROUPS['t2']]},
-        P.pattern('tsu', 'Benda umum dihitung ひとつ sampai とお. いくつ menanyakan jumlahnya.',
-                  'Count everyday things from ひとつ to とお. いくつ asks how many.', BOX_HOW, BOX_THREE),
+        P.pattern('tsu', 'ひとつ sampai とお. いくつ artinya berapa.',
+                  'ひとつ to とお. いくつ means how many.', BOX_HOW, BOX_THREE),
     ], [
         understand('tsu-listen', 'listen', [CUP_HOW, CUP_TWO], [CUP_HOW, CUP_THREE], [BOX_HOW, CUP_TWO]),
         understand('tsu-read', 'read', [PLATE_FIVE], [PLATE_FOUR], [BOX_FIVE]),
@@ -145,11 +145,11 @@ PAW04 = P.build([
     ]),
     step('three', 'Pencacah', 'Counters', [
         {'words': ['mai', 'hon-counter', 'ippon', 'sanbon']},
-        P.pattern('counter', 'Angka＋まい untuk benda tipis, angka＋ほん untuk benda panjang. Ingat いっぽん dan さんぼん.',
-                  'Number＋まい for flat things, number＋ほん for long things. Note いっぽん and さんぼん.', PAPER_TWO, PEN_ONE),
+        P.pattern('counter', 'まい untuk benda tipis, ほん untuk benda panjang.',
+                  'まい for flat things, ほん for long things.', PAPER_TWO, PEN_ONE),
         {'words': ['nin', 'hitori', 'futari']},
-        P.pattern('people', 'Satu dan dua orang punya bentuk sendiri. Mulai tiga, pakai angka＋にん.',
-                  'One and two people have their own forms. From three, use number＋にん.', STUDENTS_TWO, FRIENDS_THREE),
+        P.pattern('people', 'ひとり, ふたり, lalu angka＋にん.',
+                  'ひとり, ふたり, then number＋にん.', STUDENTS_TWO, FRIENDS_THREE),
     ], [
         understand('counter-listen', 'listen', [PAPER_TWO], [PAPER_THREE], [PEN_TWO]),
         understand('counter-read', 'read', [PENCIL_THREE], [PENCIL_ONE], [PAPER_THREE]),
