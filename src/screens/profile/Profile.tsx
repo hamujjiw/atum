@@ -27,6 +27,7 @@ import { formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
 import { LettersCard } from './LettersCard'
 import { ProfileHero } from './ProfileHero'
+import { StreakSheet } from '../home/StreakSheet'
 
 /** Lencana yang tampil di kartu; sisanya di lembar "Lihat semua lencana". */
 const BADGE_PREVIEW = 3
@@ -89,7 +90,7 @@ export function Profile() {
   const navigate = useNavigate()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
-  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | null>(null)
+  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | null>(null)
   const { auth, user, progress } = useAppState()
   const activeItems = useActiveSrs()
   const stats = useStats()
@@ -171,10 +172,11 @@ export function Profile() {
         </section>
 
         <div className={styles.stats}>
-          <div
+          <button
+            type="button"
             className={styles.stat}
-            role="img"
             aria-label={`${stats.streak} ${t.profile.stats.streak}`}
+            onClick={() => setSheet('streak')}
           >
             <Icon
               name="flame"
@@ -182,7 +184,7 @@ export function Profile() {
               className={stats.streak > 0 ? styles.streakOn : styles.streakOff}
             />
             <span className={styles.statValue}>{stats.streak}</span>
-          </div>
+          </button>
           <div
             className={styles.stat}
             role="img"
@@ -442,6 +444,7 @@ export function Profile() {
         </ul>
       </BottomSheet>
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
+      <StreakSheet open={sheet === 'streak'} onClose={() => setSheet(null)} />
     </main>
   )
 }
