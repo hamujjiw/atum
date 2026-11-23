@@ -835,33 +835,41 @@ test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', a
   expect(saved?.settings?.catName).toBe('Bubu')
 })
 
-test('profil: pilihan kucing tetap bisa digulir di layar mendatar', async ({ page }) => {
-  await page.setViewportSize({ width: 667, height: 375 })
-  await applyPreset(page, /^Pelajar aktif/)
-  await tab(page, 'Profil').click()
-  await button(page, /^Ubah penampilan/).click()
-  const sheet = page.getByRole('dialog', { name: 'Buat kucingmu' })
-  const choice = sheet.getByRole('radio', { name: /^Manja/ })
-  const canScroll = await choice.evaluate((choice) => {
-    for (let parent = choice.parentElement; parent; parent = parent.parentElement) {
-      if (
-        /^(auto|scroll)$/.test(getComputedStyle(parent).overflowY) &&
-        parent.clientHeight >= 44 &&
-        parent.scrollHeight > parent.clientHeight
-      ) {
-        parent.scrollTop = parent.scrollHeight
-        return true
-      }
-    }
-    return false
+test.describe('cat creator landscape', () => {
+  // Mobile WebKit does not expose wheel input; exercise real scroll chaining in both desktop engines.
+  test.use({ isMobile: false, hasTouch: false })
+
+  test('profil: pilihan kucing tetap bisa digulir di layar mendatar', async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 })
+    await applyPreset(page, /^Pelajar aktif/)
+    await tab(page, 'Profil').click()
+    await button(page, /^Ubah penampilan/).click()
+    const sheet = page.getByRole('dialog', { name: 'Buat kucingmu' })
+    await sheet.evaluate(async (dialog) => {
+      await Promise.all(dialog.getAnimations().map((animation) => animation.finished))
+    })
+    const bounds = (await sheet.boundingBox())!
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await page.mouse.wheel(0, 600)
+    const choice = sheet.getByRole('radio', { name: /^Manja/ })
+    await expect(choice).toBeInViewport({ ratio: 1 })
+    await choice.hover()
+    // End the first wheel gesture so the next one hit-tests the choices, not the previous scroller.
+    await page.waitForTimeout(300)
+    await page.mouse.wheel(0, -600)
+    await expect(sheet.getByRole('tab', { name: 'Sifat' })).toBeInViewport({ ratio: 1 })
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await page.mouse.wheel(0, 600)
+    await expect(choice).toBeInViewport({ ratio: 1 })
+    await choice.click()
+    await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
+    await button(page, 'Simpan').click()
+    await button(page, /^Ubah penampilan/).click()
+    await expect(sheet.getByRole('radio', { name: /^Manja/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
   })
-  expect(canScroll, 'Off-screen choices need a user-scrollable container').toBe(true)
-  await expect(choice).toBeInViewport({ ratio: 1 })
-  await choice.click()
-  await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
-  await button(page, 'Simpan').click()
-  await button(page, /^Ubah penampilan/).click()
-  await expect(sheet.getByRole('radio', { name: /^Manja/ })).toHaveAttribute('aria-checked', 'true')
 })
 
 test('onboarding: pilihan alasan muat satu layar di HP kecil', async ({ page }) => {
