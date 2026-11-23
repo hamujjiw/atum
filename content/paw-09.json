@@ -475,7 +475,7 @@
             "en": "Say there's a wallet in the bag."
           },
           "accept": [
-            "^(?:かばん|鞄)の(?:なか|中)に(?:さいふ|財布)が(?:有ります|在ります|あります)$"
+            "^(?:かばん|鞄)の(?:なか|中)に(?:さいふ|財布)が(?:あります|有ります|在ります)$"
           ],
           "example": "かばんのなかにさいふがあります",
           "words": ["bag", "inside", "wallet", "aru-masu"]
@@ -489,6 +489,514 @@
           "key": "around-words",
           "kind": "match",
           "words": ["outside", "front", "behind"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["desk", "top", "book", "aru-masu"],
+          "jp": "つくえのうえにほんがあります",
+          "choices": [
+            {
+              "id": "Ada buku di atas meja.",
+              "en": "There's a book on the desk."
+            },
+            {
+              "id": "Ada anak laki-laki di depan pintu.",
+              "en": "There's a boy in front of the door."
+            },
+            {
+              "id": "Ada kucing di bawah kursi.",
+              "en": "There's a cat under the chair."
+            }
+          ],
+          "answer": 0,
+          "key": "one-02-l02"
+        },
+        {
+          "key": "one-03-l05",
+          "kind": "match",
+          "words": ["top", "under", "inside", "outside"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["top"],
+          "jp": "うえ",
+          "choices": [
+            {
+              "id": "atas",
+              "en": "on top"
+            },
+            {
+              "id": "depan",
+              "en": "in front"
+            },
+            {
+              "id": "burung",
+              "en": "bird"
+            }
+          ],
+          "answer": 0,
+          "key": "one-05-l02"
+        },
+        {
+          "key": "one-08-l05",
+          "kind": "match",
+          "words": ["under", "inside", "outside", "front"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["desk", "top", "book", "aru-masu"],
+          "jp": "つくえのうえにほんがあります",
+          "choices": [
+            {
+              "id": "Ada buku di atas meja.",
+              "en": "There's a book on the desk."
+            },
+            {
+              "id": "Ada anak laki-laki di depan pintu.",
+              "en": "There's a boy in front of the door."
+            },
+            {
+              "id": "Ada kucing di bawah kursi.",
+              "en": "There's a cat under the chair."
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "jp": "いすのしたにねこがいます",
+          "choices": [
+            {
+              "id": "Ada kucing di bawah kursi.",
+              "en": "There's a cat under the chair."
+            },
+            {
+              "id": "Ada anak laki-laki di depan pintu.",
+              "en": "There's a boy in front of the door."
+            },
+            {
+              "id": "Rumahku ada tamannya.",
+              "en": "My house has a garden."
+            }
+          ],
+          "answer": 0,
+          "key": "one-07-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["desk", "top", "book", "aru-masu"],
+          "meaning": {
+            "id": "Ada buku di atas meja.",
+            "en": "There's a book on the desk."
+          },
+          "choices": [
+            "つくえのうえにほんがあります",
+            "いえのうしろににわがあります",
+            "にわにいぬがいます"
+          ],
+          "answer": 0,
+          "key": "one-17-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["desk", "top", "book", "aru-masu"],
+          "meaning": {
+            "id": "Ada buku di atas meja.",
+            "en": "There's a book on the desk."
+          },
+          "tokens": ["つくえ", "の", "うえ", "に", "ほん", "が", "あります"],
+          "key": "one-18-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["desk", "top", "book", "aru-masu"],
+          "meaning": {
+            "id": "Ada buku di atas meja.",
+            "en": "There's a book on the desk."
+          },
+          "before": "つくえ",
+          "after": "うえにほんがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "one-19-l09"
+        },
+        {
+          "kind": "write",
+          "target": "ni-ga",
+          "prompt": {
+            "id": "Tulis: “Ada burung di luar.”",
+            "en": "Write: “There's a bird outside.”"
+          },
+          "accept": ["^(?:そと|外)に(?:とり|鳥)が(?:います|居ます)$"],
+          "example": "そとにとりがいます",
+          "words": ["outside", "bird", "iru-masu"],
+          "key": "one-20-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["top"],
+          "meaning": {
+            "id": "atas",
+            "en": "on top"
+          },
+          "choices": ["うえ", "うしろ", "した"],
+          "answer": 0,
+          "key": "one-21-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "meaning": {
+            "id": "Ada kucing di bawah kursi.",
+            "en": "There's a cat under the chair."
+          },
+          "tokens": ["いす", "の", "した", "に", "ねこ", "が", "います"],
+          "key": "one-23-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "meaning": {
+            "id": "Ada kucing di bawah kursi.",
+            "en": "There's a cat under the chair."
+          },
+          "before": "いす",
+          "after": "したにねこがいます",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "one-24-l09"
+        },
+        {
+          "kind": "write",
+          "target": "ni-ga",
+          "prompt": {
+            "id": "Tulis: “Ada anak laki-laki di depan pintu.”",
+            "en": "Write: “There's a boy in front of the door.”"
+          },
+          "accept": ["^(?:どあ)の(?:まえ|前)に(?:おとこのこ|男の子)が(?:います|居ます)$"],
+          "example": "ドアのまえにおとこのこがいます",
+          "words": ["door", "front", "boy", "iru-masu"],
+          "key": "one-25-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "meaning": {
+            "id": "Ada kucing di bawah kursi.",
+            "en": "There's a cat under the chair."
+          },
+          "choices": [
+            "いすのしたにねこがいます",
+            "いえのうしろににわがあります",
+            "つくえのうえにほんがあります"
+          ],
+          "answer": 0,
+          "key": "one-22-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["garden", "dog", "iru-masu"],
+          "meaning": {
+            "id": "Ada anjing di taman.",
+            "en": "There's a dog in the garden."
+          },
+          "tokens": ["にわ", "に", "いぬ", "が", "います"],
+          "key": "one-28-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dog", "iru-masu"],
+          "meaning": {
+            "id": "Ada anjing.",
+            "en": "There's a dog."
+          },
+          "tokens": ["いぬ", "が", "います"],
+          "key": "one-41-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["indonesia", "cooking", "what-kind"],
+          "jp": "インドネシアりょうりはどんなりょうりですか",
+          "choices": [
+            {
+              "id": "Masakan Indonesia seperti apa?",
+              "en": "What is Indonesian food like?"
+            },
+            {
+              "id": "Ada taman di belakang rumah.",
+              "en": "There's a garden behind the house."
+            },
+            {
+              "id": "Ada buku di atas meja.",
+              "en": "There's a book on the desk."
+            }
+          ],
+          "answer": 0,
+          "key": "one-42-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["juice", "mittsu"],
+          "meaning": {
+            "id": "Minta jus tiga.",
+            "en": "Three juices, please."
+          },
+          "choices": [
+            "ジュースをみっつください",
+            "いえのうしろににわがあります",
+            "そとにとりがいます"
+          ],
+          "answer": 0,
+          "key": "one-43-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["garden", "dog", "iru-masu"],
+          "meaning": {
+            "id": "Ada anjing di taman.",
+            "en": "There's a dog in the garden."
+          },
+          "before": "にわ",
+          "after": "いぬがいます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-44-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["milk"],
+          "jp": "ぎゅうにゅうをください",
+          "choices": [
+            {
+              "id": "Minta susu.",
+              "en": "Milk, please."
+            },
+            {
+              "id": "Ada taman di belakang rumah.",
+              "en": "There's a garden behind the house."
+            },
+            {
+              "id": "Ada kucing di bawah kursi.",
+              "en": "There's a cat under the chair."
+            }
+          ],
+          "answer": 0,
+          "key": "one-45-l03"
+        },
+        {
+          "kind": "write",
+          "target": "ni-ga",
+          "prompt": {
+            "id": "Tulis: “Ada taman di belakang rumah.”",
+            "en": "Write: “There's a garden behind the house.”"
+          },
+          "accept": ["^(?:いえ|家)の(?:うしろ|後ろ)に(?:にわ|庭)が(?:あります|有ります|在ります)$"],
+          "example": "いえのうしろににわがあります",
+          "words": ["house", "behind", "garden", "aru-masu"],
+          "key": "one-46-l07"
+        },
+        {
+          "key": "one-50-l05",
+          "kind": "match",
+          "words": ["inside", "outside", "front", "behind"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yeah"],
+          "jp": "ええ",
+          "choices": [
+            {
+              "id": "iya",
+              "en": "yeah"
+            },
+            {
+              "id": "belakang",
+              "en": "behind"
+            },
+            {
+              "id": "depan",
+              "en": "in front"
+            }
+          ],
+          "answer": 0,
+          "key": "one-47-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["under"],
+          "meaning": {
+            "id": "bawah",
+            "en": "under"
+          },
+          "choices": ["した", "うしろ", "うえ"],
+          "answer": 0,
+          "key": "one-48-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["over-n"],
+          "jp": "あの",
+          "choices": [
+            {
+              "id": "di sana itu (+ benda)",
+              "en": "that over there (+ noun)"
+            },
+            {
+              "id": "belakang",
+              "en": "behind"
+            },
+            {
+              "id": "dalam",
+              "en": "inside"
+            }
+          ],
+          "answer": 0,
+          "key": "one-49-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bird", "iru-masu"],
+          "meaning": {
+            "id": "Ada burung.",
+            "en": "There's a bird."
+          },
+          "tokens": ["とり", "が", "います"],
+          "key": "one-51-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["outside", "bird", "iru-masu"],
+          "meaning": {
+            "id": "Ada burung di luar.",
+            "en": "There's a bird outside."
+          },
+          "before": "そと",
+          "after": "とりがいます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-54-l09"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "words": ["top", "under", "inside", "outside", "front"]
+            },
+            {
+              "pattern": "ni-ga",
+              "title": "TempatにNがあります",
+              "body": {
+                "id": "Nの + posisi + に, lalu Nが.",
+                "en": "Nの + spot + に, then Nが."
+              },
+              "examples": [
+                {
+                  "pattern": "ni-ga",
+                  "words": ["desk", "top", "book", "aru-masu"],
+                  "jp": "つくえのうえにほんがあります",
+                  "meaning": {
+                    "id": "Ada buku di atas meja.",
+                    "en": "There's a book on the desk."
+                  }
+                },
+                {
+                  "pattern": "ni-ga",
+                  "words": ["chair", "under", "cat", "iru-masu"],
+                  "jp": "いすのしたにねこがいます",
+                  "meaning": {
+                    "id": "Ada kucing di bawah kursi.",
+                    "en": "There's a cat under the chair."
+                  }
+                }
+              ]
+            }
+          ],
+          "exercises": [
+            "ni-ga-listen",
+            "carrier-top",
+            "ni-ga-guided",
+            "spot-words",
+            "carrier-under",
+            "one-02-l02",
+            "one-03-l05",
+            "carrier-inside",
+            "one-05-l02",
+            "one-08-l05",
+            "one-01-l03",
+            "one-07-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["behind"]
+            },
+            {
+              "carrier": "上"
+            },
+            {
+              "carrier": "下"
+            },
+            {
+              "carrier": "中"
+            }
+          ],
+          "exercises": [
+            "ni-ga-read",
+            "around-words",
+            "one-17-l04",
+            "one-18-l06",
+            "one-19-l09",
+            "one-20-l07",
+            "one-21-l04",
+            "one-23-l06",
+            "one-24-l09",
+            "one-25-l07",
+            "one-22-l04",
+            "one-28-l06"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "one-41-l06",
+            "one-42-l02",
+            "one-43-l04",
+            "one-44-l09",
+            "one-45-l03",
+            "one-46-l07",
+            "one-50-l05",
+            "one-47-l03",
+            "one-48-l04",
+            "one-49-l02",
+            "one-51-l06",
+            "one-54-l09"
+          ]
         }
       ]
     },
@@ -678,6 +1186,518 @@
           "key": "by-words",
           "kind": "match",
           "words": ["by", "left", "far-side"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["cat", "room", "iru-masu"],
+          "jp": "ねこはへやにいます",
+          "choices": [
+            {
+              "id": "Kucingnya ada di kamar.",
+              "en": "The cat is in the room."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            },
+            {
+              "id": "Ada supermarket di sebelah toko.",
+              "en": "There's a supermarket next to the shop."
+            }
+          ],
+          "answer": 0,
+          "key": "two-70-l02"
+        },
+        {
+          "key": "two-71-l05",
+          "kind": "match",
+          "words": ["right", "left", "next-door", "beside"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["cat", "room", "iru-masu"],
+          "jp": "ねこはへやにいます",
+          "choices": [
+            {
+              "id": "Kucingnya ada di kamar.",
+              "en": "The cat is in the room."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            },
+            {
+              "id": "Ada supermarket di sebelah toko.",
+              "en": "There's a supermarket next to the shop."
+            }
+          ],
+          "answer": 0,
+          "key": "two-69-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["right"],
+          "jp": "みぎ",
+          "choices": [
+            {
+              "id": "kanan",
+              "en": "right"
+            },
+            {
+              "id": "dekat",
+              "en": "nearby"
+            },
+            {
+              "id": "sebelah",
+              "en": "next to"
+            }
+          ],
+          "answer": 0,
+          "key": "two-73-l02"
+        },
+        {
+          "key": "two-76-l05",
+          "kind": "match",
+          "words": ["left", "next-door", "beside", "near"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["right"],
+          "jp": "みぎ",
+          "choices": [
+            {
+              "id": "kanan",
+              "en": "right"
+            },
+            {
+              "id": "dekat",
+              "en": "nearby"
+            },
+            {
+              "id": "sebelah",
+              "en": "next to"
+            }
+          ],
+          "answer": 0,
+          "key": "two-72-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toilet", "left", "aru-masu"],
+          "jp": "トイレはひだりにあります",
+          "choices": [
+            {
+              "id": "Toiletnya ada di kiri.",
+              "en": "The toilet is on the left."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            },
+            {
+              "id": "Kucingnya ada di kamar.",
+              "en": "The cat is in the room."
+            }
+          ],
+          "answer": 0,
+          "key": "two-75-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cat", "room", "iru-masu"],
+          "meaning": {
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
+          },
+          "choices": [
+            "ねこはへやにいます",
+            "ともだちはそとにいます",
+            "まどのそばにベッドがあります"
+          ],
+          "answer": 0,
+          "key": "two-87-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cat", "room", "iru-masu"],
+          "meaning": {
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
+          },
+          "tokens": ["ねこ", "は", "へや", "に", "います"],
+          "key": "two-88-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["cat", "room", "iru-masu"],
+          "meaning": {
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
+          },
+          "before": "ねこ",
+          "after": "へやにいます",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "two-89-l09"
+        },
+        {
+          "kind": "write",
+          "target": "wa-ni",
+          "prompt": {
+            "id": "Tulis: “Toiletnya ada di kiri.”",
+            "en": "Write: “The toilet is on the left.”"
+          },
+          "accept": ["^(?:といれ)は(?:ひだり|左)に(?:あります|有ります|在ります)$"],
+          "example": "トイレはひだりにあります",
+          "words": ["toilet", "left", "aru-masu"],
+          "key": "two-90-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["right"],
+          "meaning": {
+            "id": "kanan",
+            "en": "right"
+          },
+          "choices": ["みぎ", "そば", "ちかく"],
+          "answer": 0,
+          "key": "two-91-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toilet", "left", "aru-masu"],
+          "meaning": {
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
+          },
+          "tokens": ["トイレ", "は", "ひだり", "に", "あります"],
+          "key": "two-93-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["toilet", "left", "aru-masu"],
+          "meaning": {
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
+          },
+          "before": "トイレ",
+          "after": "ひだりにあります",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "two-94-l09"
+        },
+        {
+          "kind": "write",
+          "target": "ni-ga",
+          "prompt": {
+            "id": "Tulis: “Ada meja di samping TV.”",
+            "en": "Write: “There's a table beside the TV.”"
+          },
+          "accept": ["^(?:てれび)の(?:よこ|横)に(?:てーぶる)が(?:あります|有ります|在ります)$"],
+          "example": "テレビのよこにテーブルがあります",
+          "words": ["tv", "beside", "table", "aru-masu"],
+          "key": "two-95-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toilet", "left", "aru-masu"],
+          "meaning": {
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
+          },
+          "choices": ["トイレはひだりにあります", "ともだちはそとにいます", "ねこはへやにいます"],
+          "answer": 0,
+          "key": "two-92-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "house", "garden", "aru-masu"],
+          "meaning": {
+            "id": "Rumahku ada tamannya.",
+            "en": "My house has a garden."
+          },
+          "tokens": ["わたし", "の", "いえ", "は", "にわ", "が", "あります"],
+          "key": "two-109-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["spicy"],
+          "jp": "からいです",
+          "choices": [
+            {
+              "id": "Pedas.",
+              "en": "It's spicy."
+            },
+            {
+              "id": "Ada kasur di sisi jendela.",
+              "en": "There's a bed by the window."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            }
+          ],
+          "answer": 0,
+          "key": "two-110-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["juice"],
+          "meaning": {
+            "id": "Minta jus.",
+            "en": "Juice, please."
+          },
+          "choices": [
+            "ジュースをください",
+            "まどのそばにベッドがあります",
+            "テレビのよこにテーブルがあります"
+          ],
+          "answer": 0,
+          "key": "two-111-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kitchen", "right", "aru-masu"],
+          "meaning": {
+            "id": "Dapurnya ada di kanan.",
+            "en": "The kitchen is on the right."
+          },
+          "before": "だいどころ",
+          "after": "みぎにあります",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "two-112-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["water"],
+          "jp": "みずをください",
+          "choices": [
+            {
+              "id": "Minta air.",
+              "en": "Water, please."
+            },
+            {
+              "id": "Ada kasur di sisi jendela.",
+              "en": "There's a bed by the window."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            }
+          ],
+          "answer": 0,
+          "key": "two-113-l03"
+        },
+        {
+          "kind": "write",
+          "target": "ni-ga",
+          "prompt": {
+            "id": "Tulis: “Ada supermarket di sebelah toko.”",
+            "en": "Write: “There's a supermarket next to the shop.”"
+          },
+          "accept": ["^(?:みせ|店)の(?:となり|隣)に(?:すーぱー)が(?:あります|有ります|在ります)$"],
+          "example": "みせのとなりにスーパーがあります",
+          "words": ["shop", "next-door", "supermarket", "aru-masu"],
+          "key": "two-114-l07"
+        },
+        {
+          "key": "two-118-l05",
+          "kind": "match",
+          "words": ["next-door", "beside", "near", "far-side"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pen"],
+          "jp": "ペン",
+          "choices": [
+            {
+              "id": "pena",
+              "en": "pen"
+            },
+            {
+              "id": "sisi",
+              "en": "by"
+            },
+            {
+              "id": "samping",
+              "en": "beside"
+            }
+          ],
+          "answer": 0,
+          "key": "two-115-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["left"],
+          "meaning": {
+            "id": "kiri",
+            "en": "left"
+          },
+          "choices": ["ひだり", "そば", "よこ"],
+          "answer": 0,
+          "key": "two-116-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["which-n"],
+          "jp": "どの",
+          "choices": [
+            {
+              "id": "yang mana (+ benda)",
+              "en": "which (+ noun)"
+            },
+            {
+              "id": "sisi",
+              "en": "by"
+            },
+            {
+              "id": "dekat",
+              "en": "nearby"
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["outside", "bird", "iru-masu"],
+          "meaning": {
+            "id": "Ada burung di luar.",
+            "en": "There's a bird outside."
+          },
+          "tokens": ["そと", "に", "とり", "が", "います"],
+          "key": "two-119-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["friend", "outside", "iru-masu"],
+          "meaning": {
+            "id": "Temanku ada di luar.",
+            "en": "My friend is outside."
+          },
+          "before": "ともだち",
+          "after": "そとにいます",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "two-122-l09"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "words": ["right", "left", "next-door", "beside", "near"]
+            },
+            {
+              "pattern": "wa-ni",
+              "title": "NはTempatにあります",
+              "body": {
+                "id": "Nは dulu, lalu tempat + に.",
+                "en": "Nは first, then place + に."
+              },
+              "examples": [
+                {
+                  "pattern": "wa-ni",
+                  "words": ["cat", "room", "iru-masu"],
+                  "jp": "ねこはへやにいます",
+                  "meaning": {
+                    "id": "Kucingnya ada di kamar.",
+                    "en": "The cat is in the room."
+                  }
+                },
+                {
+                  "pattern": "wa-ni",
+                  "words": ["toilet", "left", "aru-masu"],
+                  "jp": "トイレはひだりにあります",
+                  "meaning": {
+                    "id": "Toiletnya ada di kiri.",
+                    "en": "The toilet is on the left."
+                  }
+                }
+              ]
+            }
+          ],
+          "exercises": [
+            "wa-ni-listen",
+            "carrier-right",
+            "wa-ni-guided",
+            "side-words",
+            "carrier-left",
+            "two-70-l02",
+            "two-71-l05",
+            "two-69-l03",
+            "two-73-l02",
+            "two-76-l05",
+            "two-72-l03",
+            "two-75-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["far-side", "by"]
+            },
+            {
+              "carrier": "右"
+            },
+            {
+              "carrier": "左"
+            }
+          ],
+          "exercises": [
+            "side-read",
+            "distance-words",
+            "two-87-l04",
+            "two-88-l06",
+            "two-89-l09",
+            "two-90-l07",
+            "by-words",
+            "two-91-l04",
+            "two-93-l06",
+            "two-94-l09",
+            "two-95-l07",
+            "two-92-l04"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "two-109-l06",
+            "two-110-l02",
+            "two-111-l04",
+            "two-112-l09",
+            "two-113-l03",
+            "two-114-l07",
+            "two-118-l05",
+            "two-115-l03",
+            "two-116-l04",
+            "two-117-l02",
+            "two-119-l06",
+            "two-122-l09"
+          ]
         }
       ]
     },
@@ -877,7 +1897,7 @@
           },
           "accept": [
             "^(?:といれ)は(?:どこ)ですか$",
-            "^(?:といれ)は(?:どこ)に(?:有ります|在ります|あります)か$"
+            "^(?:といれ)は(?:どこ)に(?:あります|有ります|在ります)か$"
           ],
           "example": "トイレはどこですか",
           "words": ["toilet", "where", "aru-masu"]
@@ -891,6 +1911,563 @@
           "key": "building-words",
           "kind": "match",
           "words": ["way-in", "way-out", "first-floor", "elevator", "building"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["toilet", "where"],
+          "jp": "トイレはどこですか",
+          "choices": [
+            {
+              "id": "Toiletnya di mana?",
+              "en": "Where is the toilet?"
+            },
+            {
+              "id": "Di sini.",
+              "en": "It's here."
+            },
+            {
+              "id": "Ada meja di samping TV.",
+              "en": "There's a table beside the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "three-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toilet", "where"],
+          "jp": "トイレはどこですか",
+          "choices": [
+            {
+              "id": "Toiletnya di mana?",
+              "en": "Where is the toilet?"
+            },
+            {
+              "id": "Di sini.",
+              "en": "It's here."
+            },
+            {
+              "id": "Ada meja di samping TV.",
+              "en": "There's a table beside the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "three-138-l02"
+        },
+        {
+          "key": "three-139-l05",
+          "kind": "match",
+          "words": ["there-p", "yonder", "where", "way-in"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["here"],
+          "jp": "ここ",
+          "choices": [
+            {
+              "id": "sini",
+              "en": "here"
+            },
+            {
+              "id": "pintu masuk gedung",
+              "en": "entrance"
+            },
+            {
+              "id": "situ",
+              "en": "there"
+            }
+          ],
+          "answer": 0,
+          "key": "three-140-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here"],
+          "jp": "ここ",
+          "choices": [
+            {
+              "id": "sini",
+              "en": "here"
+            },
+            {
+              "id": "pintu masuk gedung",
+              "en": "entrance"
+            },
+            {
+              "id": "situ",
+              "en": "there"
+            }
+          ],
+          "answer": 0,
+          "key": "three-141-l02"
+        },
+        {
+          "key": "three-144-l05",
+          "kind": "match",
+          "words": ["yonder", "where", "way-in"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yonder"],
+          "jp": "あそこです",
+          "choices": [
+            {
+              "id": "Di sana.",
+              "en": "It's over there."
+            },
+            {
+              "id": "Di sini.",
+              "en": "It's here."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            }
+          ],
+          "answer": 0,
+          "key": "three-142-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yonder"],
+          "jp": "あそこです",
+          "choices": [
+            {
+              "id": "Di sana.",
+              "en": "It's over there."
+            },
+            {
+              "id": "Di sini.",
+              "en": "It's here."
+            },
+            {
+              "id": "Temanku ada di luar.",
+              "en": "My friend is outside."
+            }
+          ],
+          "answer": 0,
+          "key": "three-143-l02"
+        },
+        {
+          "key": "three-149-l05",
+          "kind": "match",
+          "words": ["outside", "front", "behind", "right"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["there-p"],
+          "jp": "そこ",
+          "choices": [
+            {
+              "id": "situ",
+              "en": "there"
+            },
+            {
+              "id": "pintu masuk gedung",
+              "en": "entrance"
+            },
+            {
+              "id": "sini",
+              "en": "here"
+            }
+          ],
+          "answer": 0,
+          "key": "three-145-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["toilet", "where"],
+          "meaning": {
+            "id": "Toiletnya di mana?",
+            "en": "Where is the toilet?"
+          },
+          "choices": ["トイレはどこですか", "エレベーターはどこですか", "みせはいっかいにあります"],
+          "answer": 0,
+          "key": "three-161-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["toilet", "where"],
+          "meaning": {
+            "id": "Toiletnya di mana?",
+            "en": "Where is the toilet?"
+          },
+          "tokens": ["トイレ", "は", "どこ", "ですか"],
+          "key": "three-162-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["toilet", "where"],
+          "meaning": {
+            "id": "Toiletnya di mana?",
+            "en": "Where is the toilet?"
+          },
+          "before": "トイレ",
+          "after": "どこですか",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "three-163-l09"
+        },
+        {
+          "kind": "write",
+          "target": "doko",
+          "prompt": {
+            "id": "Tulis: “Di sana.”",
+            "en": "Write: “It's over there.”"
+          },
+          "accept": ["^(?:あそこ)です$"],
+          "example": "あそこです",
+          "words": ["yonder"],
+          "key": "three-164-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["here"],
+          "meaning": {
+            "id": "sini",
+            "en": "here"
+          },
+          "choices": ["ここ", "たてもの", "でぐち"],
+          "answer": 0,
+          "key": "three-165-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["way-out", "where"],
+          "meaning": {
+            "id": "Pintu keluarnya di mana?",
+            "en": "Where is the exit?"
+          },
+          "tokens": ["でぐち", "は", "どこ", "ですか"],
+          "key": "three-167-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["way-out", "where"],
+          "meaning": {
+            "id": "Pintu keluarnya di mana?",
+            "en": "Where is the exit?"
+          },
+          "before": "でぐち",
+          "after": "どこですか",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "three-168-l09"
+        },
+        {
+          "kind": "write",
+          "target": "doko",
+          "prompt": {
+            "id": "Tulis: “Di sini.”",
+            "en": "Write: “It's here.”"
+          },
+          "accept": ["^(?:ここ)です$"],
+          "example": "ここです",
+          "words": ["here"],
+          "key": "three-169-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yonder"],
+          "meaning": {
+            "id": "Di sana.",
+            "en": "It's over there."
+          },
+          "choices": [
+            "あそこです",
+            "エレベーターはどこですか",
+            "エレベーターはいりぐちのちかくにあります"
+          ],
+          "answer": 0,
+          "key": "three-166-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["door", "front", "boy", "iru-masu"],
+          "meaning": {
+            "id": "Ada anak laki-laki di depan pintu.",
+            "en": "There's a boy in front of the door."
+          },
+          "tokens": ["ドア", "の", "まえ", "に", "おとこのこ", "が", "います"],
+          "key": "three-183-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here"],
+          "jp": "ここです",
+          "choices": [
+            {
+              "id": "Di sini.",
+              "en": "It's here."
+            },
+            {
+              "id": "Liftnya di mana?",
+              "en": "Where is the elevator?"
+            },
+            {
+              "id": "Pintu keluarnya di mana?",
+              "en": "Where is the exit?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-184-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["milk"],
+          "meaning": {
+            "id": "Minta susu.",
+            "en": "Milk, please."
+          },
+          "choices": [
+            "ぎゅうにゅうをください",
+            "せんせいはたてもののなかにいます",
+            "でぐちはどこですか"
+          ],
+          "answer": 0,
+          "key": "three-185-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["elevator", "where"],
+          "meaning": {
+            "id": "Liftnya di mana?",
+            "en": "Where is the elevator?"
+          },
+          "before": "エレベーター",
+          "after": "どこですか",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "three-186-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sanbyaku", "yen"],
+          "jp": "さんびゃくえんです",
+          "choices": [
+            {
+              "id": "Tiga ratus yen.",
+              "en": "Three hundred yen."
+            },
+            {
+              "id": "Gurunya ada di dalam gedung.",
+              "en": "The teacher is inside the building."
+            },
+            {
+              "id": "Tokonya ada di lantai satu.",
+              "en": "The shop is on the first floor."
+            }
+          ],
+          "answer": 0,
+          "key": "three-187-l03"
+        },
+        {
+          "kind": "write",
+          "target": "wa-ni",
+          "prompt": {
+            "id": "Tulis: “Liftnya ada di dekat pintu masuk gedung.”",
+            "en": "Write: “The elevator is near the entrance.”"
+          },
+          "accept": [
+            "^(?:えれべーたー)は(?:いりぐち|入り口|入口)の(?:ちかく|近く)に(?:あります|有ります|在ります)$"
+          ],
+          "example": "エレベーターはいりぐちのちかくにあります",
+          "words": ["elevator", "way-in", "near", "aru-masu"],
+          "key": "three-188-l07"
+        },
+        {
+          "key": "three-192-l05",
+          "kind": "match",
+          "words": ["yonder", "where", "way-in", "way-out"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pencil"],
+          "jp": "えんぴつ",
+          "choices": [
+            {
+              "id": "pensil",
+              "en": "pencil"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "pintu keluar",
+              "en": "exit"
+            }
+          ],
+          "answer": 0,
+          "key": "three-189-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["there-p"],
+          "meaning": {
+            "id": "situ",
+            "en": "there"
+          },
+          "choices": ["そこ", "たてもの", "でぐち"],
+          "answer": 0,
+          "key": "three-190-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["university"],
+          "jp": "だいがく",
+          "choices": [
+            {
+              "id": "universitas",
+              "en": "university"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "lantai satu",
+              "en": "first floor"
+            }
+          ],
+          "answer": 0,
+          "key": "three-191-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["house", "behind", "garden", "aru-masu"],
+          "meaning": {
+            "id": "Ada taman di belakang rumah.",
+            "en": "There's a garden behind the house."
+          },
+          "tokens": ["いえ", "の", "うしろ", "に", "にわ", "が", "あります"],
+          "key": "three-193-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["elevator", "way-in", "near", "aru-masu"],
+          "meaning": {
+            "id": "Liftnya ada di dekat pintu masuk gedung.",
+            "en": "The elevator is near the entrance."
+          },
+          "before": "エレベーター",
+          "after": "いりぐちのちかくにあります",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "three-196-l09"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "words": ["here", "there-p", "yonder", "where", "way-in"]
+            },
+            {
+              "pattern": "doko",
+              "title": "Nはどこですか",
+              "body": {
+                "id": "どこ untuk tanya tempat.",
+                "en": "どこ asks for a place."
+              },
+              "examples": [
+                {
+                  "pattern": "doko",
+                  "words": ["toilet", "where"],
+                  "jp": "トイレはどこですか",
+                  "meaning": {
+                    "id": "Toiletnya di mana?",
+                    "en": "Where is the toilet?"
+                  }
+                },
+                {
+                  "pattern": "doko",
+                  "words": ["yonder"],
+                  "jp": "あそこです",
+                  "meaning": {
+                    "id": "Di sana.",
+                    "en": "It's over there."
+                  }
+                }
+              ]
+            }
+          ],
+          "exercises": [
+            "doko-guided",
+            "place-words",
+            "three-137-l03",
+            "three-138-l02",
+            "three-139-l05",
+            "three-140-l03",
+            "three-141-l02",
+            "three-144-l05",
+            "three-142-l03",
+            "three-143-l02",
+            "three-149-l05",
+            "three-145-l03"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["way-out", "first-floor", "elevator", "building"]
+            }
+          ],
+          "exercises": [
+            "doko-listen",
+            "building-read",
+            "building-words",
+            "three-161-l04",
+            "three-162-l06",
+            "three-163-l09",
+            "three-164-l07",
+            "three-165-l04",
+            "three-167-l06",
+            "three-168-l09",
+            "three-169-l07",
+            "three-166-l04"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "three-183-l06",
+            "three-184-l02",
+            "three-185-l04",
+            "three-186-l09",
+            "three-187-l03",
+            "three-188-l07",
+            "three-192-l05",
+            "three-189-l03",
+            "three-190-l04",
+            "three-191-l02",
+            "three-193-l06",
+            "three-196-l09"
+          ]
         }
       ]
     },
@@ -1058,7 +2635,7 @@
             "id": "Bilang tokonya ada di lantai satu.",
             "en": "Say the shop is on the first floor."
           },
-          "accept": ["^(?:みせ|店)は(?:いっかい|1かい|1階|一階)に(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:みせ|店)は(?:いっかい|1かい|一階|1階)に(?:あります|有ります|在ります)$"],
           "example": "みせはいっかいにあります",
           "words": ["shop", "first-floor", "aru-masu"]
         },
@@ -1072,10 +2649,308 @@
           },
           "accept": [
             "^(?:でぐち|出口)は(?:どこ)ですか$",
-            "^(?:でぐち|出口)は(?:どこ)に(?:有ります|在ります|あります)か$"
+            "^(?:でぐち|出口)は(?:どこ)に(?:あります|有ります|在ります)か$"
           ],
           "example": "でぐちはどこですか",
           "words": ["way-out", "where", "aru-masu"]
+        },
+        {
+          "key": "four-213-l05",
+          "kind": "match",
+          "words": ["front", "behind", "right", "left"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["dictionary", "desk", "top", "aru-masu"],
+          "jp": "じしょはつくえのうえにあります",
+          "choices": [
+            {
+              "id": "Kamusnya ada di atas meja.",
+              "en": "The dictionary is on the desk."
+            },
+            {
+              "id": "Gurunya ada di dalam gedung.",
+              "en": "The teacher is inside the building."
+            },
+            {
+              "id": "Tokonya ada di lantai satu.",
+              "en": "The shop is on the first floor."
+            }
+          ],
+          "answer": 0,
+          "key": "four-211-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["there-p"],
+          "jp": "そこです",
+          "choices": [
+            {
+              "id": "Di situ.",
+              "en": "It's there."
+            },
+            {
+              "id": "Liftnya di mana?",
+              "en": "Where is the elevator?"
+            },
+            {
+              "id": "Kamusnya ada di atas meja.",
+              "en": "The dictionary is on the desk."
+            }
+          ],
+          "answer": 0,
+          "key": "four-212-l02"
+        },
+        {
+          "key": "four-218-l05",
+          "kind": "match",
+          "words": ["behind", "right", "left", "next-door"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["top"],
+          "jp": "うえ",
+          "choices": [
+            {
+              "id": "atas",
+              "en": "on top"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "pintu masuk gedung",
+              "en": "entrance"
+            }
+          ],
+          "answer": 0,
+          "key": "four-214-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["under"],
+          "jp": "した",
+          "choices": [
+            {
+              "id": "bawah",
+              "en": "under"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "pintu masuk gedung",
+              "en": "entrance"
+            }
+          ],
+          "answer": 0,
+          "key": "four-215-l02"
+        },
+        {
+          "key": "four-223-l05",
+          "kind": "match",
+          "words": ["beside", "near", "far-side", "by"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "meaning": {
+            "id": "Ada toilet di seberang lift.",
+            "en": "There's a toilet across from the elevator."
+          },
+          "choices": [
+            "エレベーターのむこうにトイレがあります",
+            "そこです",
+            "せんせいはたてもののなかにいます"
+          ],
+          "answer": 0,
+          "key": "four-229-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "meaning": {
+            "id": "Ada toilet di seberang lift.",
+            "en": "There's a toilet across from the elevator."
+          },
+          "tokens": ["エレベーター", "の", "むこう", "に", "トイレ", "が", "あります"],
+          "key": "four-230-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "meaning": {
+            "id": "Ada toilet di seberang lift.",
+            "en": "There's a toilet across from the elevator."
+          },
+          "before": "エレベーター",
+          "after": "むこうにトイレがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "four-231-l09"
+        },
+        {
+          "kind": "write",
+          "target": "ni-ga",
+          "prompt": {
+            "id": "Tulis: “Ada toilet di seberang lift.”",
+            "en": "Write: “There's a toilet across from the elevator.”"
+          },
+          "accept": [
+            "^(?:えれべーたー)の(?:むこう|向こう)に(?:といれ)が(?:あります|有ります|在ります)$"
+          ],
+          "example": "エレベーターのむこうにトイレがあります",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "key": "four-232-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["inside"],
+          "meaning": {
+            "id": "dalam",
+            "en": "inside"
+          },
+          "choices": ["なか", "たてもの", "でぐち"],
+          "answer": 0,
+          "key": "four-233-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dictionary", "desk", "top", "aru-masu"],
+          "meaning": {
+            "id": "Kamusnya ada di atas meja.",
+            "en": "The dictionary is on the desk."
+          },
+          "tokens": ["じしょ", "は", "つくえ", "の", "うえ", "に", "あります"],
+          "key": "four-235-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["dictionary", "desk", "top", "aru-masu"],
+          "meaning": {
+            "id": "Kamusnya ada di atas meja.",
+            "en": "The dictionary is on the desk."
+          },
+          "before": "じしょ",
+          "after": "つくえのうえにあります",
+          "choices": ["は", "の", "を"],
+          "answer": 0,
+          "key": "four-236-l09"
+        },
+        {
+          "kind": "write",
+          "target": "wa-ni",
+          "prompt": {
+            "id": "Tulis: “Kamusnya ada di atas meja.”",
+            "en": "Write: “The dictionary is on the desk.”"
+          },
+          "accept": [
+            "^(?:じしょ|辞書)は(?:つくえ|机)の(?:うえ|上)に(?:あります|有ります|在ります)$"
+          ],
+          "example": "じしょはつくえのうえにあります",
+          "words": ["dictionary", "desk", "top", "aru-masu"],
+          "key": "four-237-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dictionary", "desk", "top", "aru-masu"],
+          "meaning": {
+            "id": "Kamusnya ada di atas meja.",
+            "en": "The dictionary is on the desk."
+          },
+          "choices": [
+            "じしょはつくえのうえにあります",
+            "せんせいはたてもののなかにいます",
+            "みせはいっかいにあります"
+          ],
+          "answer": 0,
+          "key": "four-234-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kitchen", "right", "aru-masu"],
+          "meaning": {
+            "id": "Dapurnya ada di kanan.",
+            "en": "The kitchen is on the right."
+          },
+          "tokens": ["だいどころ", "は", "みぎ", "に", "あります"],
+          "key": "four-240-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["door", "front", "boy", "iru-masu"],
+          "meaning": {
+            "id": "Ada anak laki-laki di depan pintu.",
+            "en": "There's a boy in front of the door."
+          },
+          "before": "ドア",
+          "after": "まえにおとこのこがいます",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "four-241-l09"
+        },
+        {
+          "kind": "write",
+          "target": "doko",
+          "prompt": {
+            "id": "Tulis: “Di situ.”",
+            "en": "Write: “It's there.”"
+          },
+          "accept": ["^(?:そこ)です$"],
+          "example": "そこです",
+          "words": ["there-p"],
+          "key": "four-242-l07"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "mix-read",
+            "mix-listen",
+            "ni-ga-transfer",
+            "four-213-l05",
+            "four-211-l03",
+            "wa-ni-transfer",
+            "four-212-l02",
+            "four-218-l05",
+            "doko-transfer",
+            "four-214-l03",
+            "four-215-l02",
+            "four-223-l05"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "four-229-l04",
+            "four-230-l06",
+            "four-231-l09",
+            "four-232-l07",
+            "four-233-l04",
+            "four-235-l06",
+            "four-236-l09",
+            "four-237-l07",
+            "four-234-l04",
+            "four-240-l06",
+            "four-241-l09",
+            "four-242-l07"
+          ]
         }
       ]
     },
@@ -1095,7 +2970,7 @@
             "id": "Bilang ada buku di atas meja.",
             "en": "Say there's a book on the desk."
           },
-          "accept": ["^(?:つくえ|机)の(?:うえ|上)に(?:ほん|本)が(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:つくえ|机)の(?:うえ|上)に(?:ほん|本)が(?:あります|有ります|在ります)$"],
           "example": "つくえのうえにほんがあります",
           "words": ["desk", "top", "book", "aru-masu"]
         },
@@ -1107,7 +2982,7 @@
             "id": "Bilang kucingnya ada di kamar.",
             "en": "Say the cat is in the room."
           },
-          "accept": ["^(?:ねこ|猫)は(?:へや|部屋)に(?:います|居ます)$"],
+          "accept": ["^(?:ねこ|猫)は(?:部屋|へや)に(?:います|居ます)$"],
           "example": "ねこはへやにいます",
           "words": ["cat", "room", "iru-masu"]
         },
@@ -1121,7 +2996,7 @@
           },
           "accept": [
             "^(?:えれべーたー)は(?:どこ)ですか$",
-            "^(?:えれべーたー)は(?:どこ)に(?:有ります|在ります|あります)か$"
+            "^(?:えれべーたー)は(?:どこ)に(?:あります|有ります|在ります)か$"
           ],
           "example": "エレベーターはどこですか",
           "words": ["elevator", "where", "aru-masu"]
@@ -1211,6 +3086,174 @@
               }
             ]
           ]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "outside", "iru-masu"],
+          "meaning": {
+            "id": "Temanku ada di luar.",
+            "en": "My friend is outside."
+          },
+          "tokens": ["ともだち", "は", "そと", "に", "います"],
+          "key": "palm-257-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["house", "behind", "garden", "aru-masu"],
+          "meaning": {
+            "id": "Ada taman di belakang rumah.",
+            "en": "There's a garden behind the house."
+          },
+          "before": "いえ",
+          "after": "うしろににわがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "palm-259-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["garden", "dog", "iru-masu"],
+          "meaning": {
+            "id": "Ada anjing di taman.",
+            "en": "There's a dog in the garden."
+          },
+          "choices": [
+            "にわにいぬがいます",
+            "エレベーターのむこうにトイレがあります",
+            "エレベーターはいりぐちのちかくにあります"
+          ],
+          "answer": 0,
+          "key": "palm-260-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "jp": "いすのしたにねこがいます",
+          "choices": [
+            {
+              "id": "Ada kucing di bawah kursi.",
+              "en": "There's a cat under the chair."
+            },
+            {
+              "id": "Ada toilet di seberang lift.",
+              "en": "There's a toilet across from the elevator."
+            },
+            {
+              "id": "Tokonya ada di lantai satu.",
+              "en": "The shop is on the first floor."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-261-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["way-out", "where"],
+          "jp": "でぐちはどこですか",
+          "choices": [
+            {
+              "id": "Pintu keluarnya di mana?",
+              "en": "Where is the exit?"
+            },
+            {
+              "id": "Di situ.",
+              "en": "It's there."
+            },
+            {
+              "id": "Tokonya ada di lantai satu.",
+              "en": "The shop is on the first floor."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-258-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tv", "beside", "table", "aru-masu"],
+          "meaning": {
+            "id": "Ada meja di samping TV.",
+            "en": "There's a table beside the TV."
+          },
+          "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
+          "key": "palm-262-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tv", "beside", "table", "aru-masu"],
+          "meaning": {
+            "id": "Ada meja di samping TV.",
+            "en": "There's a table beside the TV."
+          },
+          "before": "テレビ",
+          "after": "よこにテーブルがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "palm-264-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["outside", "bird", "iru-masu"],
+          "meaning": {
+            "id": "Ada burung di luar.",
+            "en": "There's a bird outside."
+          },
+          "choices": [
+            "そとにとりがいます",
+            "エレベーターのむこうにトイレがあります",
+            "せんせいはたてもののなかにいます"
+          ],
+          "answer": 0,
+          "key": "palm-265-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["garden", "dog", "iru-masu"],
+          "jp": "にわにいぬがいます",
+          "choices": [
+            {
+              "id": "Ada anjing di taman.",
+              "en": "There's a dog in the garden."
+            },
+            {
+              "id": "Ada toilet di seberang lift.",
+              "en": "There's a toilet across from the elevator."
+            },
+            {
+              "id": "Liftnya ada di dekat pintu masuk gedung.",
+              "en": "The elevator is near the entrance."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-266-l03"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "palm-ni-ga",
+            "palm-listen",
+            "palm-257-l06",
+            "palm-259-l09",
+            "palm-260-l04",
+            "palm-261-l03",
+            "palm-wa-ni",
+            "palm-258-l02",
+            "palm-262-l06",
+            "palm-264-l09",
+            "palm-265-l04",
+            "palm-266-l03",
+            "palm-doko"
+          ]
         }
       ]
     },
@@ -1242,7 +3285,7 @@
             "id": "Bilang dapurnya ada di kanan.",
             "en": "Say the kitchen is on the right."
           },
-          "accept": ["^(?:だいどころ|台所)は(?:みぎ|右)に(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:だいどころ|台所)は(?:みぎ|右)に(?:あります|有ります|在ります)$"],
           "example": "だいどころはみぎにあります",
           "words": ["kitchen", "right", "aru-masu"]
         },
@@ -1256,7 +3299,7 @@
           },
           "accept": [
             "^(?:といれ)は(?:どこ)ですか$",
-            "^(?:といれ)は(?:どこ)に(?:有ります|在ります|あります)か$"
+            "^(?:といれ)は(?:どこ)に(?:あります|有ります|在ります)か$"
           ],
           "example": "トイレはどこですか",
           "words": ["toilet", "where", "aru-masu"]
@@ -1381,6 +3424,177 @@
           "key": "review-words-building",
           "kind": "match",
           "words": ["way-in", "way-out", "first-floor", "elevator", "building"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["door", "front", "boy", "iru-masu"],
+          "meaning": {
+            "id": "Ada anak laki-laki di depan pintu.",
+            "en": "There's a boy in front of the door."
+          },
+          "choices": [
+            "ドアのまえにおとこのこがいます",
+            "エレベーターのむこうにトイレがあります",
+            "じしょはつくえのうえにあります"
+          ],
+          "answer": 0,
+          "key": "review-277-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shop", "next-door", "supermarket", "aru-masu"],
+          "meaning": {
+            "id": "Ada supermarket di sebelah toko.",
+            "en": "There's a supermarket next to the shop."
+          },
+          "tokens": ["みせ", "の", "となり", "に", "スーパー", "が", "あります"],
+          "key": "review-279-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["outside", "bird", "iru-masu"],
+          "jp": "そとにとりがいます",
+          "choices": [
+            {
+              "id": "Ada burung di luar.",
+              "en": "There's a bird outside."
+            },
+            {
+              "id": "Ada toilet di seberang lift.",
+              "en": "There's a toilet across from the elevator."
+            },
+            {
+              "id": "Gurunya ada di dalam gedung.",
+              "en": "The teacher is inside the building."
+            }
+          ],
+          "answer": 0,
+          "key": "review-280-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["shop", "next-door", "supermarket", "aru-masu"],
+          "meaning": {
+            "id": "Ada supermarket di sebelah toko.",
+            "en": "There's a supermarket next to the shop."
+          },
+          "before": "みせ",
+          "after": "となりにスーパーがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "review-281-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["elevator", "where"],
+          "jp": "エレベーターはどこですか",
+          "choices": [
+            {
+              "id": "Liftnya di mana?",
+              "en": "Where is the elevator?"
+            },
+            {
+              "id": "Di situ.",
+              "en": "It's there."
+            },
+            {
+              "id": "Tokonya ada di lantai satu.",
+              "en": "The shop is on the first floor."
+            }
+          ],
+          "answer": 0,
+          "key": "review-278-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["outside"],
+          "meaning": {
+            "id": "luar",
+            "en": "outside"
+          },
+          "choices": ["そと", "たてもの", "いりぐち"],
+          "answer": 0,
+          "key": "review-283-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["under"],
+          "jp": "した",
+          "choices": [
+            {
+              "id": "bawah",
+              "en": "under"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "pintu masuk gedung",
+              "en": "entrance"
+            }
+          ],
+          "answer": 0,
+          "key": "review-284-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["window", "by", "bed", "aru-masu"],
+          "meaning": {
+            "id": "Ada kasur di sisi jendela.",
+            "en": "There's a bed by the window."
+          },
+          "tokens": ["まど", "の", "そば", "に", "ベッド", "が", "あります"],
+          "key": "review-288-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["window", "by", "bed", "aru-masu"],
+          "meaning": {
+            "id": "Ada kasur di sisi jendela.",
+            "en": "There's a bed by the window."
+          },
+          "before": "まど",
+          "after": "そばにベッドがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "review-290-l09"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [],
+          "exercises": [
+            "review-ni-ga",
+            "review-listen",
+            "review-words-spots",
+            "review-277-l04",
+            "review-279-l06",
+            "review-280-l03",
+            "review-281-l09",
+            "review-wa-ni",
+            "review-words-around",
+            "review-278-l02",
+            "review-283-l04",
+            "review-284-l03",
+            "review-288-l06",
+            "review-290-l09",
+            "review-doko",
+            "review-words-sides",
+            "review-words-distance",
+            "review-words-by",
+            "review-words-places",
+            "review-words-building"
+          ]
         }
       ]
     }
