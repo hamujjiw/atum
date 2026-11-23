@@ -54,28 +54,31 @@ for (const account of ['new', 'migrated'] as const) {
       await page.goto('/profil')
       const main = page.getByRole('main')
       await expect(main.getByText('konnichiwa', { exact: true })).toHaveCount(0)
-      for (const text of ['こんにちは！', 'とうきょう']) {
-        const line = main.getByText(text, { exact: true })
-        await expect(line).toBeVisible()
-        const boxes = await line.evaluate((element) => {
-          const range = document.createRange()
-          range.selectNodeContents(element)
-          const rects = [...range.getClientRects()]
-          const parent = element.parentElement!.getBoundingClientRect()
-          return {
-            lines: new Set(rects.map((rect) => Math.round(rect.y))).size,
-            contained: rects.every(
-              (rect) => rect.left >= parent.left - 1 && rect.right <= parent.right + 1,
-            ),
-          }
-        })
-        expect(boxes, text).toEqual({ lines: 1, contained: true })
-      }
-      for (const label of ['Hari streak', 'Total XP', 'Kata dipelajari']) {
-        await expect(
-          main.getByRole('img', { name: new RegExp(`^[\\d.]+ ${label}$`) }),
-        ).toBeVisible()
+      const greeting = main.getByText('Selamat siang!', { exact: true })
+      await expect(greeting).toBeVisible()
+      const boxes = await greeting.evaluate((element) => {
+        const range = document.createRange()
+        range.selectNodeContents(element)
+        const rects = [...range.getClientRects()]
+        const parent = element.parentElement!.getBoundingClientRect()
+        return {
+          lines: new Set(rects.map((rect) => Math.round(rect.y))).size,
+          contained: rects.every(
+            (rect) => rect.left >= parent.left - 1 && rect.right <= parent.right + 1,
+          ),
+        }
+      })
+      expect(boxes).toEqual({ lines: 1, contained: true })
+      await expect(main.getByRole('button', { name: /^[\d.]+ Hari streak$/ })).toBeVisible()
+      await expect(main.getByRole('img', { name: /^[\d.]+ Total XP$/ })).toBeVisible()
+      for (const label of ['Hari streak', 'Total XP']) {
         await expect(main.getByText(label, { exact: true })).toHaveCount(0)
+      }
+      const learned = main.locator('dl[aria-label="Sudah dipelajari"]')
+      for (const label of ['Paw selesai', 'Kata', 'Kanji']) {
+        const stat = learned.locator('div').filter({ has: page.getByText(label, { exact: true }) })
+        await expect(stat.getByText(label, { exact: true })).toBeVisible()
+        await expect(stat.locator('dd')).toHaveText(/^[\d.]+$/)
       }
       await expect(main.getByText(/^Paket fokus ·|^Target normal$/)).toHaveCount(0)
       await expect(main.getByText(/^Semua unit selesai sekitar/)).toHaveCount(0)
@@ -83,12 +86,8 @@ for (const account of ['new', 'migrated'] as const) {
         1,
       )
       const journey = main.getByRole('region', { name: 'Perjalanan belajar' })
-      await expect(
-        journey.getByRole('progressbar', { name: /^N5: \d+ dari \d+ unit selesai$/ }),
-      ).toBeVisible()
-      await expect(
-        journey.getByRole('progressbar', { name: /^N4: \d+ dari \d+ unit selesai$/ }),
-      ).toBeVisible()
+      await expect(journey.getByRole('progressbar')).toHaveCount(1)
+      await expect(journey.getByRole('progressbar', { name: /^N5 · \d+%$/ })).toBeVisible()
       await expect(journey.getByText(/^N5 · \d+%$/)).toBeVisible()
       await expect(main.getByRole('button', { name: 'Buat akun', exact: true })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
