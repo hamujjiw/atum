@@ -22,7 +22,7 @@ export interface SummaryStat {
 
 export interface LearningProgress {
   label: string
-  kind: 'steps' | 'sessions' | 'accuracy'
+  kind: 'steps' | 'sessions' | 'accuracy' | 'letters'
   before: number
   done: number
   total: number
@@ -33,6 +33,7 @@ interface SummaryProps {
   subtitle?: string
   outcome: Outcome
   stats: SummaryStat[]
+  scoreNote?: string
   items?: ReactNode
   learning?: LearningProgress
   /** Kartu tambahan setelah lencana, misalnya ajakan santai. */
@@ -254,9 +255,11 @@ function LearningGain({ progress }: { progress: LearningProgress }) {
   const metric =
     kind === 'accuracy'
       ? t.summary.bestAccuracy
-      : kind === 'steps'
-        ? t.summary.stepsDone
-        : t.summary.sessionsDone
+      : kind === 'letters'
+        ? t.letters.storedInProfile
+        : kind === 'steps'
+          ? t.summary.stepsDone
+          : t.summary.sessionsDone
   const value = (n: number) =>
     kind === 'accuracy' ? `${Math.round(n)}%` : formatNumber(Math.floor(n))
   const finalValue = kind === 'accuracy' ? value(done) : t.summary.progressOf(value(done), total)
@@ -305,6 +308,7 @@ export function Summary({
   subtitle,
   outcome,
   stats,
+  scoreNote,
   items,
   learning,
   extra,
@@ -485,6 +489,11 @@ export function Summary({
             />
           ))}
         </div>
+        {scoreNote && (
+          <p className={cx(styles.muted, styles.rise)} style={delay(timeAt)}>
+            {scoreNote}
+          </p>
+        )}
       </div>
       <div className={styles.footer}>{footer}</div>
     </div>

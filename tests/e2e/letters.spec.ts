@@ -1,5 +1,59 @@
 import { expect, test, type Page } from './base.ts'
 import { freshStart } from './helpers'
+import { letterAddressee } from '../../src/domain/letters'
+
+test('surat: nama di teks Jepang memakai kana atau sapaan, bukan huruf Latin', () => {
+  for (const [name, expected] of [
+    ['Atum', 'アトム'],
+    ['Ace', 'エース'],
+    ['Tama', 'タマ'],
+    ['はな', 'はな'],
+    ['XYZ', 'あなた'],
+    ['É', 'あなた'],
+    ['Łukasz', 'あなた'],
+  ])
+    expect(letterAddressee(name!)).toBe(expected)
+})
+
+test('surat: baca ulang dari soal kedua mempertahankan kemajuan kuis', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await openLetter(page, 'surat-h3')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+  await page.getByRole('group').last().getByRole('button').first().click()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  const progress = page.getByRole('progressbar', { name: 'Paham suratnya?' })
+  await expect(progress).toHaveAttribute('aria-valuetext', 'Soal 2 dari 3')
+  await page.getByRole('button', { name: 'Lihat surat lagi' }).click()
+  await page.getByRole('button', { name: 'Kembali ke soal', exact: true }).click()
+  await expect(progress).toHaveAttribute('aria-valuetext', 'Soal 2 dari 3')
+})
+
+for (const [width, height] of [
+  [1024, 640],
+  [1280, 600],
+]) {
+  test(`surat: koreksi tetap bisa dilanjutkan di desktop ${width} x ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: width!, height: height! })
+    await openLetter(page, 'surat-h3')
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+    await page
+      .getByRole('group')
+      .last()
+      .getByRole('button', { name: 'Sekolah', exact: true })
+      .click()
+    const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+    await expect(next).toBeInViewport({ ratio: 1 })
+    await next.click()
+    await expect(page.getByRole('progressbar', { name: 'Paham suratnya?' })).toHaveAttribute(
+      'aria-valuetext',
+      'Soal 2 dari 3',
+    )
+  })
+}
 
 /** Ucapan terakhir yang dikirim ke speechSynthesis; klip rekaman dimatikan supaya semua suara lewat sini. */
 async function recordSpeech(page: Page) {
@@ -13,16 +67,113 @@ async function recordSpeech(page: Page) {
   })
 }
 
-async function openLetter(page: Page, letterId: string) {
+async function openLetter(page: Page, letterId: string, stage = 4) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await page.evaluate(() => {
+  await page.evaluate((stage) => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
-    state.progress.units['tahap-4-ujian'] = { status: 'completed' }
+    state.progress.units[`tahap-${stage}-ujian`] = { status: 'completed' }
     localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
+  }, stage)
   await page.goto(`/surat/${letterId}`)
+}
+
+test('surat: penutup surat Hiroshima terakhir dapat dibaca di HP kecil', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await openLetter(page, 'surat-h9', 21)
+  const body = page.locator('[class*="sheetBody"]')
+  const ending = body.locator('p').last()
+  await expect(ending).toContainText(/また会.*いましょう。/)
+  await body.hover()
+  await page.mouse.wheel(0, 500)
+  await expect(ending.locator('span').last()).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(body).toHaveJSProperty('scrollTop', 0)
+})
+
+test('surat: arti kata dapat didengar dan disimpan lewat papan ketik di kertas panjang', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await openLetter(page, 'surat-h9', 21)
+  const word = page
+    .locator('[class*="sheetBody"]')
+    .getByRole('button', { name: 'ニュース', exact: true })
+    .first()
+  await word.focus()
+  await page.keyboard.press('Enter')
+  const glossary = page.getByRole('dialog', { name: 'ニュース', exact: true })
+  await expect(glossary.getByRole('button', { name: 'Dengar kata' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(glossary.getByRole('button', { name: 'Simpan', exact: true })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(glossary.getByRole('button', { name: 'Disimpan', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(glossary).toHaveCount(0)
+  await expect(word).toBeFocused()
+})
+
+test('surat: selesai pertama memberi 10 XP lewat empat langkah ringkasan pelajaran', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await openLetter(page, 'surat-h3')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+  for (let index = 0; index < 3; index += 1) {
+    await page.getByRole('group').last().getByRole('button').first().click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+  await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Total XP: +10', exact: true })).toBeVisible()
+  for (const step of ['progress', 'streak', 'rewards']) {
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page.locator(`[data-summary-step="${step}"]`)).toBeVisible()
+  }
+})
+
+for (const { best, note } of [
+  { best: 15_000, note: '10 detik lebih cepat dari sebelumnya!' },
+  { best: 2_000, note: 'Waktu terbaikmu 2 detik.' },
+]) {
+  test(`surat: baca ulang menunjukkan ${note}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    const start = new Date('2026-11-23T06:00:00Z')
+    await page.clock.setFixedTime(start)
+    await openLetter(page, 'surat-h3')
+    await page.evaluate((best) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+      state.progress.lessons['surat-h3'] = {
+        ...state.progress.lessons['surat-h3'],
+        completedAt: Date.now(),
+        readMsBest: best,
+      }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    }, best)
+    await page.reload()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await page.clock.setFixedTime(new Date(start.getTime() + 5_000))
+    await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+    for (let index = 0; index < 3; index += 1) {
+      await page.getByRole('group').last().getByRole('button').first().click()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
+    await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+    await expect(page.getByText(note, { exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('[data-summary-stat="xp"]')).toHaveCount(0)
+    await expect(page.getByRole('group', { name: /^(Waktu|Rekor baru!): 0:05$/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport({
+      ratio: 1,
+    })
+    expect(
+      await page.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+        return state.progress.lessons['surat-h3'].readMsBest
+      }),
+    ).toBe(Math.min(best, 5_000))
+  })
 }
 
 test('surat: tombol Dengarkan memutar kalimat satu per satu dengan sorotan, ketuk lagi berhenti', async ({

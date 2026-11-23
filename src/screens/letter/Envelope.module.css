@@ -19,7 +19,7 @@
 .float {
   animation:
     env-in 420ms var(--ease-spring) both,
-    env-bob 2.8s ease-in-out 600ms infinite;
+    env-wiggle 4.8s ease-in-out 800ms infinite;
 }
 
 .back,
@@ -96,7 +96,7 @@
 }
 
 .flapIn {
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 }
 
 .stamp {
@@ -171,14 +171,20 @@
   }
 }
 
-@keyframes env-bob {
+@keyframes env-wiggle {
   0%,
+  16%,
   100% {
     transform: translateY(0) rotate(0);
   }
 
-  50% {
-    transform: translateY(-4px) rotate(-1deg);
+  4%,
+  12% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+
+  8% {
+    transform: translateY(-2px) rotate(2deg);
   }
 }
 

@@ -120,8 +120,7 @@ export function LetterOffer({ ready }: { ready: boolean }) {
         </>
       }
     >
-      <p className={styles.letterKicker}>{t.letters.newLetter}</p>
-      <p>{t.letters.sentFrom(place)}</p>
+      <p className={styles.letterKicker}>{t.letters.sentFrom(place)}</p>
     </Modal>
   )
 }

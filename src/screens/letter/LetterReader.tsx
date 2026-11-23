@@ -8,9 +8,16 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import { hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { letterSpeaker, spokenSentence, type LetterPara, type LetterScript } from '@/domain/letters'
+import {
+  letterAddressee,
+  letterSpeaker,
+  spokenSentence,
+  type LetterPara,
+  type LetterScript,
+} from '@/domain/letters'
 import { useAppState } from '@/hooks/useAppState'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
@@ -131,7 +138,7 @@ export function LetterReader({
   doneLabel,
   entrance,
 }: LetterReaderProps) {
-  const catName = useCatName()
+  const catName = letterAddressee(useCatName())
   const { srs } = useAppState()
   const [sheetIndex, setSheetIndex] = useState(() =>
     Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
@@ -145,6 +152,7 @@ export function LetterReader({
   >(new Map())
   const wrap = useRef<HTMLDivElement>(null)
   const popover = useRef<HTMLDivElement>(null)
+  const wordTrigger = useRef<HTMLElement | null>(null)
   const text = useRef<HTMLDivElement>(null)
   const swipe = useRef<number | null>(null)
   const [ruleShift, setRuleShift] = useState<number | null>(null)
@@ -223,12 +231,17 @@ export function LetterReader({
 
   useEffect(() => {
     if (!pop) return
+    popover.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
     const close = (event: PointerEvent) => {
       const target = event.target as Element
       if (popover.current?.contains(target) || target.closest('[data-word]')) return
       setPop(null)
     }
-    const key = (event: KeyboardEvent) => event.key === 'Escape' && setPop(null)
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setPop(null)
+      wordTrigger.current?.focus({ preventScroll: true })
+    }
     document.addEventListener('pointerdown', close)
     document.addEventListener('keydown', key)
     return () => {
@@ -281,6 +294,7 @@ export function LetterReader({
   }
 
   const openWord = (key: string, segment: Segment, element: HTMLElement) => {
+    wordTrigger.current = element
     if (pop?.key === key) {
       setPop(null)
       return
@@ -340,19 +354,21 @@ export function LetterReader({
       aria-label={t.letters.from(name)}
     >
       <div className={styles.head}>
+        <IconButton icon="close" label={t.common.close} onClick={onClose} />
         <div className={styles.who}>
           <b>{t.letters.from(name)}</b>
           <span>{t.letters.sheet(sheetIndex + 1, total)}</span>
         </div>
         {sentences.length > 0 && (
-          <IconButton
-            icon="volume"
+          <ListenButton
+            text=""
             label={hear === null ? t.letters.listen : t.letters.stopListening}
-            aria-pressed={hear !== null}
-            onClick={toggleHear}
+            playing={hear !== null}
+            onPlay={toggleHear}
+            required
           />
         )}
-        <IconButton icon="close" label={t.common.close} onClick={onClose} />
+        {sentences.length === 0 && <span className={styles.headSpacer} />}
       </div>
 
       <div className={styles.paperWrap} ref={wrap}>
@@ -377,10 +393,9 @@ export function LetterReader({
             </span>
             <Paw size={22} className={styles.logo} />
           </div>
-          <div className={styles.sheetBody}>
+          <div key={sheetIndex} className={styles.sheetBody} onScroll={() => setPop(null)}>
             <Paw size={86} className={styles.trail} />
             <div
-              key={sheetIndex}
               ref={text}
               lang="ja"
               className={cx(styles.text, turned && styles.pageIn)}
@@ -493,16 +508,11 @@ export function LetterReader({
               ) : null}
             </div>
             <div className={styles.popActs}>
-              <button
-                type="button"
-                className={styles.mini}
-                onClick={() =>
-                  audioService.play(popItem?.audioText ?? popGloss.kana ?? pop.segment.text)
-                }
-              >
-                <Icon name="volume" size={18} />
-                {t.letters.listenWord}
-              </button>
+              <ListenButton
+                text={popItem?.audioText ?? popGloss.kana ?? pop.segment.text}
+                label={t.letters.listenWord}
+                required
+              />
               {popSaveable && popId && (
                 <button
                   type="button"

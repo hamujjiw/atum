@@ -9,7 +9,7 @@ interface EnvelopeProps {
   sender: LetterSender
   /** Urutan buka: segel lepas, tutup berbalik, kertas naik. */
   opening?: boolean
-  /** Amplop melayang pelan naik turun sampai diketuk. */
+  /** Goyangan kecil dengan jeda sampai amplop diketuk. */
   float?: boolean
   /** Sudah dibuka (di Profil): tanpa segel, tutup terbuka. */
   open?: boolean
@@ -69,6 +69,12 @@ export function Envelope({
           <path d="M246 16 L124 100 L246 164 Z" fill="var(--env)" />
           <path d="M2 164 L124 90 L246 164 Z" fill="var(--env-mid)" />
         </g>
+        <path
+          d="M22 130 H72 M22 140 H56"
+          stroke="var(--letter-edge)"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
         <rect
           x="2"
           y="2"
@@ -122,10 +128,10 @@ export function Envelope({
           cy="25"
           r="16"
           fill="none"
-          stroke="rgb(255 255 255 / 30%)"
+          stroke="var(--letter-seal-ring)"
           strokeWidth="1.5"
         />
-        <g transform="translate(13 13) scale(0.38)" fill="#fff">
+        <g transform="translate(13 13) scale(0.38)" fill="var(--letter-seal-ink)">
           {PAW_TOES.map((toe) => (
             <ellipse
               key={toe.cx}

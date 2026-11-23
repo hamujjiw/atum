@@ -359,6 +359,8 @@ Akun dan sinkron (`src/services/supabase/`): `authService` memilih Supabase kala
 
 ## 10. Pengecualian gerak
 
+Amplop Tegami yang belum dibuka bergoyang kecil dua kali (±2°) lalu diam, berulang setiap 4,8 detik. Segel lepas, tutup berbalik, dan kertas naik sebelum pembaca muncul. Seluruh gerak amplop dan pembuka pembaca mati di `prefers-reduced-motion`.
+
 Sambutan kota memakai rangkaian sekali jalan sekitar 1.700 ms: siluet membuka 600 ms, papan masuk 550 ms mulai 200 ms, kucing mendarat dan memantul 750 ms mulai 500 ms, koper berhenti 550 ms mulai 650 ms, lalu cap mengecil ke bentuk akhirnya 400 ms mulai 1.300 ms. Sesudahnya dekorasi diam; kucing tetap memakai napas dan kedip bawaan. Ketuk kucing memutar reaksi `correct` yang sudah ada, tanpa mengubah rig atau gambar kostum. Tombol selalu aktif dan gerak tidak menavigasi otomatis. Semua gerak langsung ke keadaan akhir di `prefers-reduced-motion`, tanpa timer JS.
 
 Lembar streak memakai api dan cincin target yang sama dengan ringkasan sesi. Api aktif melentur selama lembar terbuka; streak nol tetap abu-abu dan diam. Cincin mengisi ke jumlah pelajaran yang benar-benar tersimpan dalam 700 ms, tanpa mengaku target baru tercapai saat lembar dibuka. Target harian dan hari belajar ditampilkan terpisah: satu kegiatan menjaga streak, jumlah pelajaran memenuhi target. Gerak dikurangi langsung menampilkan keadaan akhir.
