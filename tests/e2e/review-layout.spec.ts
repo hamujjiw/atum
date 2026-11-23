@@ -93,10 +93,39 @@ for (const account of ['new', 'migrated'] as Account[]) {
     await seedAccount(page, state)
     await page.goto('/ulangan')
     const main = page.getByRole('main')
-    await expect(
-      main.getByText('Belum ada yang bisa diulang. Selesaikan satu pelajaran dulu.'),
-    ).toBeVisible()
+    await expect(main.getByRole('heading', { name: 'Belum ada ulangan' })).toBeVisible()
+    await expect(main.getByText('Selesaikan satu pelajaran dulu.')).toBeVisible()
     await expect(main.getByRole('button', { name: 'Ace, ketuk untuk sapaan lain' })).toBeVisible()
     await expect(main.getByRole('status')).toContainText('Ulang sebentar, aku temani.')
+    await main.getByRole('button', { name: 'Mulai belajar', exact: true }).click()
+    await expect(page).toHaveURL(/\/belajar$/)
+  })
+
+  test(`Ulangan offers learning when every learned item is scheduled later: ${account}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 660 })
+    const state = migrate(accountState(account))
+    state.srs.items = {}
+    state.srs.words = Object.fromEntries(
+      items
+        .filter((item) => item.type === 'vocab' && item.meaning)
+        .slice(0, 5)
+        .map((item) => [
+          item.id,
+          { lvl: 2, due: Date.now() + 86400000, last: Date.now() - 10000, ok: 3, ng: 1 },
+        ]),
+    )
+    await seedAccount(page, state)
+    await page.goto('/ulangan')
+    const main = page.getByRole('main')
+    await expect(main.getByRole('heading', { name: 'Semua beres' })).toBeVisible()
+    await expect(main.getByText(/^Ulangan berikutnya: 5 item/)).toBeVisible()
+    await expect(main.getByRole('button', { name: 'Mulai ulangan', exact: true })).toHaveCount(0)
+    const next = main.getByRole('button', { name: 'Lanjut belajar', exact: true })
+    await expect(next).toBeInViewport()
+    await expect(main.getByRole('heading', { name: 'Kosakatamu' })).toBeInViewport()
+    await next.click()
+    await expect(page).toHaveURL(/\/belajar$/)
   })
 }

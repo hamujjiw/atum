@@ -42,8 +42,9 @@ interface ProfileHeroProps {
   srs: Record<string, SrsItem>
 }
 
-/** Jarak puncak kepala kucing (ukuran 200) dari tepi bawah pita, untuk menaruh gelembung sapaan. */
-const CAT_HEAD = 151
+/** Jarak kepala dari tepi bawah pita, untuk menaruh gelembung sapaan. */
+const CAT_SIZE = 128
+const CAT_HEAD = 97
 
 export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
   const reactions = t.profile.reactions[useMascot()]
@@ -129,9 +130,6 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
       />
       <p className={styles.bubbleSlot}>
         <span key={line.jp + line.id} className={styles.bubble}>
-          <span className={styles.bubbleTop}>
-            <Jp className={styles.bubbleJp}>{line.jp}</Jp>
-          </span>
           <span className={styles.bubbleId}>{line.id}</span>
         </span>
       </p>
@@ -145,7 +143,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
         onClick={pet}
       >
         <span key={taps} className={cx(styles.catWrap, taps > 0 && styles.squish)}>
-          <Cat mood={mood} size={200} label="" />
+          <Cat mood={mood} size={CAT_SIZE} label="" />
         </span>
         {hearts.map((heart) => (
           <span

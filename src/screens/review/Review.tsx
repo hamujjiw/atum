@@ -43,10 +43,18 @@ export function Review() {
       <h1 className={page.title}>{t.review.title}</h1>
 
       {all.length === 0 ? (
-        <section className={styles.empty}>
-          <Cat mood="sleep" size={150} label="" />
-          <p className={page.muted}>{t.review.nothingYet}</p>
-          <Button onClick={() => navigate('/belajar')}>{t.review.startLearning}</Button>
+        <section className={styles.empty} aria-labelledby="empty-review-title">
+          <span className={styles.emptyScene}>
+            <Cat mascot="ace" mood="happy" size={112} label="" />
+            <Icon name="book" size={32} className={styles.sceneBadge} />
+          </span>
+          <h2 id="empty-review-title" className={styles.summaryCount}>
+            {t.review.emptyTitle}
+          </h2>
+          <p className={page.small}>{t.review.emptyHint}</p>
+          <Button block className={styles.startButton} onClick={() => navigate('/belajar')}>
+            {t.review.startLearning}
+          </Button>
         </section>
       ) : due.length > 0 ? (
         <section className={styles.summary} aria-label={t.review.readyNow}>
@@ -56,14 +64,23 @@ export function Review() {
           </Button>
         </section>
       ) : (
-        <section className={styles.summary} aria-label={t.review.doneTitle}>
-          <Icon name="check" className={styles.doneIcon} />
-          <span className={styles.summaryCount}>{t.review.doneTitle}</span>
+        <section className={styles.caughtUp} aria-labelledby="caught-up-title">
+          <div className={styles.caughtUpHead}>
+            <span className={styles.doneIcon}>
+              <Icon name="check" size={26} />
+            </span>
+            <h2 id="caught-up-title" className={styles.summaryCount}>
+              {t.review.doneTitle}
+            </h2>
+          </div>
           {upcoming && (
             <span className={page.small}>
               {t.review.next(upcoming.count, whenText(upcoming.at, now))}
             </span>
           )}
+          <Button block className={styles.startButton} onClick={() => navigate('/belajar')}>
+            {t.review.continueLearning}
+          </Button>
         </section>
       )}
 

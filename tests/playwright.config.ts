@@ -69,7 +69,7 @@ export default defineConfig({
     },
     {
       name: 'webkit-review-layout',
-      testMatch: 'review-layout.spec.ts',
+      testMatch: /(?:review-layout|profile-progress)\.spec\.ts/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',

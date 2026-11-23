@@ -21,16 +21,66 @@
 }
 
 .doneIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-pill);
+  background: var(--color-success-soft);
   color: var(--color-success-strong);
 }
 
 .empty {
+  composes: card from '../../components/app/Page.module.css';
+
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-6) var(--space-4);
   text-align: center;
+}
+
+.emptyScene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-8) * 5);
+  height: calc(var(--space-8) * 4);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-faint);
+}
+
+.sceneBadge {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  padding: var(--space-1);
+  box-sizing: content-box;
+  border: var(--jlpt-glass-border-width) solid var(--color-primary-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-primary-ink);
+}
+
+.caughtUp {
+  composes: card from '../../components/app/Page.module.css';
+
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.caughtUpHead {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.caughtUp .startButton,
+.empty .startButton {
+  margin-top: var(--space-2);
 }
 
 .words,

@@ -7,13 +7,16 @@ import page from '@/components/app/Page.module.css'
 import { SignOutModal } from '@/components/app/SignOutModal'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
-import { BottomSheet, Button, Cat, Icon, ProgressBar } from '@/components/ui'
+import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
 import { calendarDays, journeyOf, learningCounts, levelProgressOf } from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
+import { paw01, pawEvidence } from '@/domain/paw01'
+import { paw02 } from '@/domain/paw02'
+import { pawCourse } from '@/domain/pawCourse'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
@@ -120,6 +123,9 @@ export function Profile() {
   const levels = levelProgressOf(course, progress)
   const visited = user?.settings.arrivals ?? []
   const counts = learningCounts(activeItems.items, itemsById)
+  const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
+    pawEvidence(progress, 'palm', paw.id),
+  ).length
   const calendar = calendarDays(stats.today)
   const active = (day: string) =>
     (user?.history[day]?.lessons ?? 0) + (user?.history[day]?.reviews ?? 0) > 0
@@ -145,6 +151,55 @@ export function Profile() {
       </div>
 
       <div className={styles.body}>
+        <section className={styles.journeyCard} aria-labelledby="perjalanan">
+          <h2 id="perjalanan" className="sr-only">
+            {t.profile.journeyTitle}
+          </h2>
+          <span className={styles.journeyCity}>
+            {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
+          </span>
+          <div className={styles.levelGrid}>
+            {levels.map(({ level, done, total, percent }) => {
+              const exam = levelExamOf(course, progress, level)
+              return (
+                <div key={level} className={styles.levelProgress}>
+                  <h3 className={styles.levelLabel}>{t.profile.levelProgress(level, percent)}</h3>
+                  <ProgressBar
+                    value={done / total}
+                    label={t.profile.levelUnits(level, done, total)}
+                    tone="gold"
+                  />
+                  {exam?.unlocked && (
+                    <Button
+                      variant="ghost"
+                      className={styles.examLink}
+                      onClick={() => navigate(`/ujian-jlpt/${level}`)}
+                    >
+                      {t.jlpt.exam(level)}
+                    </Button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        <dl className={styles.learningStats} aria-label={t.profile.learnedTitle}>
+          {[
+            { label: t.profile.pawsDone, value: pawsDone, icon: <Paw size={22} /> },
+            { label: t.profile.words, value: counts.words, icon: <Icon name="cards" size={22} /> },
+            { label: t.profile.kanji, value: counts.kanji, icon: <Icon name="blocks" size={22} /> },
+          ].map(({ label, value, icon }) => (
+            <div className={styles.learningStat} key={label}>
+              <dt>{label}</dt>
+              <dd>
+                {icon}
+                <span>{formatNumber(value)}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
         {guest && (
           <section className={styles.guest}>
             <p className={page.small}>{t.profile.guestBody}</p>
@@ -191,54 +246,7 @@ export function Profile() {
             <XpIcon />
             <span className={styles.statValue}>{formatNumber(stats.xp)}</span>
           </div>
-          <div
-            className={styles.stat}
-            role="img"
-            aria-label={`${formatNumber(counts.words)} ${t.profile.stats.words}`}
-          >
-            <span className={styles.statIcon}>
-              <Icon name="cards" size={18} />
-            </span>
-            <span className={styles.statValue}>{formatNumber(counts.words)}</span>
-          </div>
         </div>
-
-        <section className={page.card} aria-labelledby="perjalanan">
-          <div className={page.cardHead}>
-            <h2 id="perjalanan" className={page.cardTitle}>
-              {t.profile.journeyTitle}
-            </h2>
-            <span className={styles.stageChip}>
-              {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
-            </span>
-          </div>
-          {levels.map(({ level, done, total, percent }) => {
-            const exam = levelExamOf(course, progress, level)
-            return (
-              <div key={level} className={styles.levelProgress}>
-                <div className={page.between}>
-                  <h3 className={cx(page.small, styles.levelLabel)}>
-                    {t.profile.levelProgress(level, percent)}
-                  </h3>
-                  {exam?.unlocked && (
-                    <Button
-                      variant="ghost"
-                      className={styles.examLink}
-                      onClick={() => navigate(`/ujian-jlpt/${level}`)}
-                    >
-                      {t.jlpt.exam(level)}
-                    </Button>
-                  )}
-                </div>
-                <ProgressBar
-                  value={done / total}
-                  label={t.profile.levelUnits(level, done, total)}
-                  tone="gold"
-                />
-              </div>
-            )
-          })}
-        </section>
 
         <section className={page.card} aria-labelledby="cap-stasiun">
           <div className={page.cardHead}>
