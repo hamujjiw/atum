@@ -180,6 +180,8 @@ export interface TestResult {
 export interface TestOutcome extends Outcome {
   passed: boolean
   score: number
+  /** Best recorded score before this attempt; absent on the first attempt. */
+  previousBest?: number
 }
 
 export interface ReviewResult {

@@ -16,6 +16,15 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
+      name: 'webkit-assessment',
+      testMatch: 'assessment-results.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-paw-map',
       testMatch: 'paw-map.spec.ts',
       use: {

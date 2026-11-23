@@ -498,7 +498,12 @@ export const progressService: ProgressService = {
         },
       },
     })
-    return { ...outcome, passed, score: result.score }
+    return {
+      ...outcome,
+      passed,
+      score: result.score,
+      previousBest: state.progress.units[result.unitId]?.testScore,
+    }
   },
 
   async completeReview(result) {
@@ -877,7 +882,12 @@ export const progressService: ProgressService = {
         },
       },
     })
-    return { ...outcome, passed, score: result.score }
+    return {
+      ...outcome,
+      passed,
+      score: result.score,
+      previousBest: state.progress.units[result.examId]?.testScore,
+    }
   },
 
   async completeStageSkip(result) {

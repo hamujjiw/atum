@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
-import { Button } from '@/components/ui'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { findUnit, nextUnit } from '@/domain/courseView'
 import { varyTest } from '@/domain/sessionVariety'
@@ -10,9 +9,7 @@ import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { Loading, NotReady } from './NotReady'
-import { formatDuration } from './format'
-import { Summary } from './Summary'
-import { UnitPassed } from './UnitPassed'
+import { AssessmentSummary } from './AssessmentSummary'
 
 type Phase = 'play' | 'result'
 
@@ -26,7 +23,7 @@ export function UnitTestRoute() {
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
-  const [duration, setDuration] = useState(0)
+  const [result, setResult] = useState<PlayerResult | null>(null)
   const source = unit.data?.test?.questions
   // Setiap percobaan mendapat urutan dan bentuk soal yang berbeda.
   const questions = useMemo(
@@ -53,7 +50,7 @@ export function UnitTestRoute() {
       skip,
     })
     setOutcome(next)
-    setDuration(result.durationMs)
+    setResult(result)
     setPhase('result')
   }
 
@@ -71,54 +68,25 @@ export function UnitTestRoute() {
     )
   }
 
-  if (!outcome) return <Loading />
-
-  if (outcome.passed) {
-    return (
-      <UnitPassed
-        label={t.unitPassed.label}
-        title={t.unitPassed.title(meta.code)}
-        canDo={meta.goal}
-        count={{ label: t.unitPassed.lessons, value: meta.lessons.length }}
-        nextLabel={nextUnit(course, unitId) ? t.unitPassed.nextUnit : t.common.continue}
-        next={nextUnit(course, unitId)}
-        outcome={outcome}
-        onNext={() => navigate('/belajar')}
-        onMap={() => navigate('/belajar')}
-      />
-    )
-  }
-
+  if (!outcome || !result) return <Loading />
+  const next = nextUnit(course, unitId)
   return (
-    <Summary
-      title={t.summary.testFailed}
-      subtitle={(skip ? t.summary.skipFailedBody : t.summary.testFailedBody)(
-        Math.round(outcome.score * 100),
-      )}
+    <AssessmentSummary
+      label={skip ? t.summary.skipLabel(meta.code) : meta.test.title}
+      title={t.unitPassed.title(meta.code)}
+      coverage={t.assessment.lessons(meta.lessons.length)}
+      canDo={meta.goal}
+      destination={next ? `${next.code} · ${next.title}` : undefined}
+      nextLabel={next ? t.unitPassed.nextUnit : t.common.continue}
       outcome={outcome}
-      mood="sad"
-      stats={[
-        { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },
-        { label: t.summary.score, value: `${Math.round(outcome.score * 100)}%`, tone: 'acc' },
-        { label: t.summary.time, value: formatDuration(duration), tone: 'time' },
-      ]}
-      actions={
-        <>
-          <Button
-            block
-            autoFocus
-            onClick={() => {
-              setAttempt((value) => value + 1)
-              setPhase('play')
-            }}
-          >
-            {t.summary.retryTest}
-          </Button>
-          <Button block variant="ghost" onClick={() => navigate('/belajar')}>
-            {t.summary.backToMap}
-          </Button>
-        </>
-      }
+      result={result}
+      questions={questions}
+      passScore={test.passScore}
+      onRetry={() => {
+        setAttempt((value) => value + 1)
+        setPhase('play')
+      }}
+      onMap={() => navigate('/belajar')}
     />
   )
 }
