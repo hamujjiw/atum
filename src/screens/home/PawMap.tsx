@@ -421,7 +421,9 @@ function UnitBlock({
             unit.test.status === 'locked' && styles.padLocked,
           )}
           aria-label={t.home.padLabel(meta.code, t.home.status[unit.test.status])}
-          data-current={(unit.test.status === 'current' && !current) || undefined}
+          data-current={
+            (unit.test.status === 'current' && unit.status !== 'completed' && !current) || undefined
+          }
           onClick={() => onPad(unit)}
         >
           <svg
