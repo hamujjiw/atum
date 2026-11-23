@@ -40,6 +40,68 @@ test('chat: satu petunjuk singkat tanpa paragraf pembuka, tujuan taksi tetap ada
   expect(chatTurns(scripts, 'f-u15', 'Ace')[0]!.prompt.id).toBe('Hotelmu di depan stasiun.')
 })
 
+test('landscape: café dan chat bisa digulir ke Lanjut setelah menjawab', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 360 })
+  const state = accountState('new')
+  state.user!.settings.city = 'fukuoka'
+  state.progress.lessons[CAFE_LESSON] = {
+    ...completed(),
+    sessionsDone: 3,
+    cafePrepared: true,
+  }
+  await seedAccount(page, state)
+  await page.goto('/ngobrol/kafe')
+  await page.getByRole('textbox').fill('コーヒーをください')
+  await page.getByRole('button', { name: 'Kirim pesanan', exact: true }).click()
+  await expect(page.getByText('Pesan teh, bukan kopi.', { exact: true })).toBeVisible()
+  const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+  await next.scrollIntoViewIfNeeded()
+  await expect(next).toBeInViewport()
+  await next.click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  await page.goto('/ngobrol')
+  await page
+    .getByRole('group', { name: 'Pilih balasanmu' })
+    .getByRole('button')
+    .filter({ hasText: 'メニュー' })
+    .click()
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await next.scrollIntoViewIfNeeded()
+  await expect(next).toBeInViewport()
+  await next.click()
+  await expect(page.getByText('Minuman ini belum kamu kenal.', { exact: true })).toBeVisible()
+})
+
+test('story audio preserves original text and character recording', async ({ page }) => {
+  const state = accountState('new')
+  state.progress.units[story.unit] = { status: 'completed' }
+  await seedAccount(page, state)
+  await page.goto(`/cerita/${story.unit}`)
+  const line = story.panels[0]!.lines[0]!
+  expect(line.jp).not.toBe(line.audioText)
+  const recorded = await page.evaluate(
+    async ({ text, speaker }) => {
+      const servicesPath = '/src/services/index.ts'
+      const voicesPath = '/src/services/local/voicePack.ts'
+      const { audioService } = await import(/* @vite-ignore */ servicesPath)
+      const { hasClip } = await import(/* @vite-ignore */ voicesPath)
+      const play = audioService.play
+      audioService.play = (text: string, options: { speaker?: string }) => {
+        sessionStorage.setItem('story-played', JSON.stringify({ text, speaker: options?.speaker }))
+        return play(text, options)
+      }
+      return hasClip(text, false, speaker)
+    },
+    { text: line.jp, speaker: line.who },
+  )
+  expect(recorded).toBe(true)
+  await page.getByRole('button', { name: 'Dengarkan', exact: true }).click()
+  expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem('story-played')!))).toEqual({
+    text: line.jp,
+    speaker: line.who,
+  })
+})
+
 for (const account of ['new', 'migrated'] as Account[]) {
   test(`${account}: peta membuka kafe dan semua dialog cerita, lalu menyimpan hasil`, async ({
     page,
