@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { Cat, Icon } from '@/components/ui'
+import { Cat, ChoiceButton, Icon } from '@/components/ui'
 import { colorLabel, patternLabel } from './catLookLabels'
 import {
   CAT_NAME_MAX,
@@ -46,6 +46,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
     ? ['trait', 'pattern', 'color', 'eyes', 'shape']
     : ['pattern', 'color', 'eyes', 'shape']
   const [tab, setTab] = useState<Tab>(tabs[0]!)
+  const [reaction, setReaction] = useState(0)
   // Corak asli hanya untuk pengguna lama yang sudah memakainya; kucing baru dibuat dari corak umum.
   const patterns = PATTERN_IDS.filter((pattern) => pattern !== 'asli' || look.pattern === 'asli')
   const colors = colorOptions(look.pattern)
@@ -55,15 +56,15 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
   const [preferred, setPreferred] = useState(look.color)
   const asPattern = (pattern: PatternId) => withPattern({ ...look, color: preferred }, pattern)
 
-  const face = (preview: CatLook, size = 64) => (
+  const face = (preview: CatLook, size = 48) => (
     <Cat mascot={mascot} face animated={false} size={size} look={preview} wear={null} label="" />
   )
-  const body = (preview: CatLook, who = mascot, animated = false) => (
+  const body = (preview: CatLook, who = mascot) => (
     <Cat
       mascot={who}
       mood="idle"
-      animated={animated}
-      size={96}
+      animated={false}
+      size="var(--look-tile-cat, 48px)"
       look={preview}
       wear={null}
       label=""
@@ -75,7 +76,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
       <div className={styles.root}>
         <div className={cx(styles.stage, 'mizutama')}>
           <span className={styles.floor} aria-hidden="true" />
-          <div className={styles.hero}>
+          <div key={reaction} className={cx(styles.hero, reaction > 0 && styles.react)}>
             <Cat
               mascot={mascot}
               mood="idle"
@@ -107,8 +108,14 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
             aria-label={t.look.parts}
             onKeyDown={(event) => {
               const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0
-              if (!step) return
-              const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]!
+              if (!step && event.key !== 'Home' && event.key !== 'End') return
+              event.preventDefault()
+              const next =
+                event.key === 'Home'
+                  ? tabs[0]!
+                  : event.key === 'End'
+                    ? tabs.at(-1)!
+                    : tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length]!
               setTab(next)
               document.getElementById(`${inputId}-${next}`)?.focus()
             }}
@@ -137,21 +144,31 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
             role="tabpanel"
             aria-labelledby={`${inputId}-${tab}`}
             className={styles.panel}
+            onClick={(event) => {
+              if ((event.target as HTMLElement).closest('[role="radio"]')) {
+                setReaction((value) => value + 1)
+              }
+            }}
           >
             {tab === 'trait' && onMascot && (
-              <Group label={t.look.trait} columns={2}>
-                {MASCOTS.map((value) => (
-                  <Tile
-                    key={value}
-                    on={mascot === value}
-                    label={t.mascots[value].trait}
-                    detail={t.look.traitBody[value]}
-                    onSelect={() => onMascot(value)}
-                  >
-                    {body(look, value, mascot === value)}
-                  </Tile>
-                ))}
-              </Group>
+              <>
+                <p className={styles.note} aria-live="polite">
+                  {t.look.traitBody[mascot]}
+                </p>
+                <Group label={t.look.trait} columns={2}>
+                  {MASCOTS.map((value) => (
+                    <Tile
+                      key={value}
+                      on={mascot === value}
+                      label={t.mascots[value].trait}
+                      detail={t.look.traitBody[value]}
+                      onSelect={() => onMascot(value)}
+                    >
+                      {body(look, value)}
+                    </Tile>
+                  ))}
+                </Group>
+              </>
             )}
 
             {tab === 'pattern' && (
@@ -163,7 +180,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                     label={patternLabel(mascot, pattern)}
                     onSelect={() => onLook(asPattern(pattern))}
                   >
-                    {face(look.pattern === pattern ? look : asPattern(pattern), 56)}
+                    {face(look.pattern === pattern ? look : asPattern(pattern))}
                   </Tile>
                 ))}
               </Group>
@@ -199,7 +216,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                     label={t.look.eyeName[eyes]}
                     onSelect={() => onLook({ ...look, eyes })}
                   >
-                    <span className={styles.eyeZoom}>{face({ ...look, eyes }, 96)}</span>
+                    {face({ ...look, eyes })}
                   </Tile>
                 ))}
               </Group>
@@ -207,7 +224,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
 
             {tab === 'shape' && (
               <>
-                <Group label={t.look.coat} columns={2}>
+                <Group label={t.look.coat} columns={2} compact>
                   {COAT_IDS.map((coat) => (
                     <Tile
                       key={coat}
@@ -219,7 +236,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                     </Tile>
                   ))}
                 </Group>
-                <Group label={t.look.ears} columns={2}>
+                <Group label={t.look.ears} columns={2} compact>
                   {EAR_IDS.map((ears) => (
                     <Tile
                       key={ears}
@@ -231,7 +248,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                     </Tile>
                   ))}
                 </Group>
-                <Group label={t.look.tail} columns={2}>
+                <Group label={t.look.tail} columns={2} compact>
                   {TAIL_IDS.map((tail) => (
                     <Tile
                       key={tail}
@@ -255,15 +272,17 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
 function Group({
   label,
   columns,
+  compact = false,
   children,
 }: {
   label: string
   columns: number
+  compact?: boolean
   children: ReactNode
 }) {
   return (
-    <section className={styles.group}>
-      <h3 className={styles.groupTitle}>{label}</h3>
+    <section className={cx(styles.group, compact && styles.compact)}>
+      <h3 className={compact ? styles.groupTitle : 'sr-only'}>{label}</h3>
       <div
         className={styles.tiles}
         role="radiogroup"
@@ -290,21 +309,24 @@ function Tile({
   children: ReactNode
 }) {
   return (
-    <button
-      type="button"
+    <ChoiceButton
       role="radio"
       aria-checked={on}
+      aria-pressed={undefined}
+      state={on ? 'selected' : 'idle'}
       className={cx(styles.tile, on && styles.on)}
       onClick={onSelect}
     >
-      <span className={styles.art}>{children}</span>
-      <span className={styles.tileLabel}>{label}</span>
-      {detail && <span className={styles.tileDetail}>{detail}</span>}
+      <span className={styles.tileContent}>
+        <span className={styles.art}>{children}</span>
+        <span className={styles.tileLabel}>{label}</span>
+        {detail && <span className="sr-only">{detail}</span>}
+      </span>
       {on && (
         <span className={styles.check} aria-hidden="true">
           <Icon name="check" size={14} strokeWidth={3} />
         </span>
       )}
-    </button>
+    </ChoiceButton>
   )
 }

@@ -385,16 +385,12 @@ export function Profile() {
           )}
         </div>
       </BottomSheet>
-      <BottomSheet open={sheet === 'look'} onClose={() => setSheet(null)} title={t.look.title}>
-        <div className={styles.sheet}>
-          <CatLooks
-            mascot={draftMascot}
-            look={draftLook}
-            name={draftName}
-            onLook={setDraftLook}
-            onName={setDraftName}
-            onMascot={setDraftMascot}
-          />
+      <BottomSheet
+        open={sheet === 'look'}
+        onClose={() => setSheet(null)}
+        title={t.look.title}
+        className={styles.lookSheet}
+        footer={
           <Button
             block
             onClick={async () => {
@@ -405,6 +401,17 @@ export function Profile() {
           >
             {t.look.save}
           </Button>
+        }
+      >
+        <div className={styles.lookEditor}>
+          <CatLooks
+            mascot={draftMascot}
+            look={draftLook}
+            name={draftName}
+            onLook={setDraftLook}
+            onName={setDraftName}
+            onMascot={setDraftMascot}
+          />
         </div>
       </BottomSheet>
       <BottomSheet

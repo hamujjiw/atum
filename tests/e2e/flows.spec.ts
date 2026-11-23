@@ -735,13 +735,38 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
+  for (const trait of ['Rajin', 'Mager', 'Lincah', 'Manja']) {
+    await expect(page.getByRole('radio', { name: new RegExp(`^${trait}`) })).toBeInViewport({
+      ratio: 1,
+    })
+  }
   await page.getByRole('tab', { name: 'Corak' }).click()
   await page.getByRole('radio', { name: 'Loreng', exact: true }).click()
   await page.getByRole('tab', { name: 'Warna' }).click()
   await page.getByRole('radio', { name: 'Krem' }).click()
   await page.getByRole('tab', { name: 'Mata' }).click()
+  for (const choice of await page.getByRole('tabpanel').getByRole('radio').all()) {
+    const thumbnailIsUnclipped = await choice.locator('svg[data-face-box]').evaluate((svg) => {
+      const face = svg.getBoundingClientRect()
+      for (let parent = svg.parentElement; parent; parent = parent.parentElement) {
+        const box = parent.getBoundingClientRect()
+        const style = getComputedStyle(parent)
+        if (/(hidden|clip|auto|scroll)/.test(style.overflowY)) {
+          if (face.top < box.top - 1 || face.bottom > box.bottom + 1) return false
+        }
+        if (/(hidden|clip|auto|scroll)/.test(style.overflowX)) {
+          if (face.left < box.left - 1 || face.right > box.right + 1) return false
+        }
+      }
+      return true
+    })
+    expect(thumbnailIsUnclipped, 'Eye color choices must show the complete face').toBe(true)
+  }
   await page.getByRole('radio', { name: 'Hijau' }).click()
   await page.getByRole('tab', { name: 'Bentuk' }).click()
+  for (const choice of await page.getByRole('tabpanel').getByRole('radio').all()) {
+    await expect(choice).toBeInViewport({ ratio: 1 })
+  }
   await page
     .getByRole('radiogroup', { name: 'Bulu' })
     .getByRole('radio', { name: 'Panjang' })
@@ -781,9 +806,16 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
 })
 
 test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /^Pelajar aktif/)
   await tab(page, 'Profil').click()
   await button(page, /^Ubah penampilan/).click()
+  await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
+  await page.getByRole('tab', { name: 'Sifat' }).focus()
+  await page.keyboard.press('End')
+  await expect(page.getByRole('tab', { name: 'Bentuk' })).toBeFocused()
+  await expect(page.getByRole('tab', { name: 'Bentuk' })).toHaveAttribute('aria-selected', 'true')
+  await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
   await page.getByRole('tab', { name: 'Corak' }).click()
   await page.getByRole('radio', { name: 'Loreng', exact: true }).click()
   await page.getByRole('tab', { name: 'Warna' }).click()
@@ -801,6 +833,43 @@ test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', a
   )
   expect(saved?.settings?.look).toMatchObject({ pattern: 'tabby', color: 'oranye', eyes: 'asli' })
   expect(saved?.settings?.catName).toBe('Bubu')
+})
+
+test.describe('cat creator landscape', () => {
+  // Mobile WebKit does not expose wheel input; exercise real scroll chaining in both desktop engines.
+  test.use({ isMobile: false, hasTouch: false })
+
+  test('profil: pilihan kucing tetap bisa digulir di layar mendatar', async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 })
+    await applyPreset(page, /^Pelajar aktif/)
+    await tab(page, 'Profil').click()
+    await button(page, /^Ubah penampilan/).click()
+    const sheet = page.getByRole('dialog', { name: 'Buat kucingmu' })
+    await sheet.evaluate(async (dialog) => {
+      await Promise.all(dialog.getAnimations().map((animation) => animation.finished))
+    })
+    const bounds = (await sheet.boundingBox())!
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await page.mouse.wheel(0, 600)
+    const choice = sheet.getByRole('radio', { name: /^Manja/ })
+    await expect(choice).toBeInViewport({ ratio: 1 })
+    await choice.hover()
+    // End the first wheel gesture so the next one hit-tests the choices, not the previous scroller.
+    await page.waitForTimeout(300)
+    await page.mouse.wheel(0, -600)
+    await expect(sheet.getByRole('tab', { name: 'Sifat' })).toBeInViewport({ ratio: 1 })
+    await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+    await page.mouse.wheel(0, 600)
+    await expect(choice).toBeInViewport({ ratio: 1 })
+    await choice.click()
+    await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
+    await button(page, 'Simpan').click()
+    await button(page, /^Ubah penampilan/).click()
+    await expect(sheet.getByRole('radio', { name: /^Manja/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+  })
 })
 
 test('onboarding: pilihan alasan muat satu layar di HP kecil', async ({ page }) => {
