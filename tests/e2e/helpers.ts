@@ -6,11 +6,21 @@ export async function freshStart(page: Page) {
   await page.goto('/')
 }
 
-export async function applyPreset(page: Page, name: RegExp) {
+export async function applyPreset(page: Page, name: RegExp, welcome = false) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name }).click()
-  await expect(page).toHaveURL(/\/belajar|\/mulai/)
+  await expect(page).toHaveURL(/\/(belajar|mulai|tiba|kana|persiapan-kana)/)
+  if (!welcome) {
+    const skip = page.getByRole('button', { name: 'Lewati', exact: true })
+    await expect(
+      skip.or(page.getByRole('button', { name: 'Ganti kota', exact: true })),
+    ).toBeVisible()
+    if (await skip.isVisible()) {
+      await skip.click()
+      await expect(page).toHaveURL(/\/belajar/)
+    }
+  }
 }
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })

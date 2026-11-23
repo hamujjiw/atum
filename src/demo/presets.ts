@@ -20,6 +20,7 @@ import hiroshimaMap from '../../content/migrations/hiroshima-v11.json' with { ty
 export const PRESETS = [
   'baru',
   'kana',
+  'tibaFukuoka',
   'siapPaw',
   'tamu',
   'aktif',
@@ -375,6 +376,8 @@ function presetBase(preset: Preset, now: number): AppState {
           }
       return state
     }
+    case 'tibaFukuoka':
+      return arriving(presetBase('kana', now), FIRST_CITY)
     case 'tamu':
       return guestAfterFirstSession(now)
     case 'aktif':

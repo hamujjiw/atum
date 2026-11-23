@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Navigate, useLocation, useNavigate } from 'react-router'
 import { RewardFly, type Reward } from '@/components/app/RewardFly'
 import { StatsBar } from '@/components/app/StatsBar'
 import { useToast } from '@/components/app/Toast'
@@ -21,7 +21,6 @@ import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
-import { progressService } from '@/services'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -42,6 +41,15 @@ import styles from './Home.module.css'
 type Status = 'ready' | 'loading' | 'failed'
 
 export function Home() {
+  const { user } = useAppState()
+  const { city } = useCity(useCourseView())
+  const location = useLocation()
+  if (user?.onboarding && !user.settings.arrivals?.includes(city.meta.id))
+    return <Navigate to="/tiba" replace state={location.state} />
+  return <HomeMap />
+}
+
+function HomeMap() {
   const state = useAppState()
   const mascot = useMascot()
   const chatOffer = nextChat(course, state.progress, mascot, chatUnitIds)
@@ -52,9 +60,7 @@ export function Home() {
   const navigate = useNavigate()
   const location = useLocation()
   const [toast, showToast] = useToast()
-  const signedUp = state.user?.onboarding != null
   const { city, select } = useCity(view)
-  const cityArrived = state.user?.settings.arrivals?.includes(city.meta.id) ?? false
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards
@@ -80,11 +86,10 @@ export function Home() {
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
   useEffect(() => {
-    if (signedUp && !cityArrived) void progressService.markArrival(city.meta.id)
     if (!(location.state as { rewards?: Reward[] } | null)?.rewards) return
     offerLetterAgain()
     navigate(location.pathname, { replace: true, state: null })
-  }, [signedUp, cityArrived, city.meta.id, location, navigate])
+  }, [location, navigate])
 
   useEffect(() => {
     if (status !== 'loading') return
