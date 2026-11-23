@@ -76,6 +76,7 @@ export function checkPaw01(paw) {
     for (const q of step.exercises) {
       need(!exerciseIds.has(q.key), `ID soal kembar: ${q.key}`)
       exerciseIds.add(q.key)
+      if (q.kind === 'drill') continue
       if (q.kind === 'write') {
         need(
           keysOnly(q, ['key', 'kind', 'target', 'prompt', 'role', 'npc']),

@@ -1,3 +1,4 @@
+import type { PawDrill, PawSession } from './pawDrill'
 import data from '../../content/paw-02.json' with { type: 'json' }
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import type { ProgressDoc } from './progressModel'
@@ -27,7 +28,14 @@ type Exercise =
   | { key: string; kind: 'match'; words: string[] }
   | { key: string; kind: 'carrier'; target: string }
   | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; focus?: 'first' }
-export type Paw02Step = { key: string; title: Text; cards: Card[]; exercises: Exercise[] }
+  | PawDrill
+export type Paw02Step = {
+  key: string
+  title: Text
+  cards: Card[]
+  exercises: Exercise[]
+  sessions?: PawSession<Card>[]
+}
 
 export const paw02 = data as {
   id: string

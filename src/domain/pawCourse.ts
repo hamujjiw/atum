@@ -1,3 +1,4 @@
+import type { PawDrill, PawSession } from './pawDrill'
 import paw03 from '../../content/paw-03.json' with { type: 'json' }
 import paw04 from '../../content/paw-04.json' with { type: 'json' }
 import paw05 from '../../content/paw-05.json' with { type: 'json' }
@@ -48,7 +49,14 @@ type Exercise =
       choices: CoursePawLine[][]
       focus?: 'first'
     }
-export type CoursePawStep = { key: string; title: Text; cards: Card[]; exercises: Exercise[] }
+  | PawDrill
+export type CoursePawStep = {
+  key: string
+  title: Text
+  cards: Card[]
+  exercises: Exercise[]
+  sessions?: PawSession<Card>[]
+}
 export type CoursePaw = {
   id: string
   prev: string

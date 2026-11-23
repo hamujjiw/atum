@@ -16,6 +16,7 @@ import {
 } from '@/domain/pawCourse'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
+import { drillQuestion, sessionQuestions, stepSessions } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { NotReady } from './NotReady'
@@ -74,6 +75,12 @@ function cardsFor(step: CoursePawStep): Card[] {
 function questionsFor(paw: CoursePaw, step: CoursePawStep): Question[] {
   return step.exercises.map((question): Question => {
     const id = question.key
+    if (question.kind === 'drill')
+      return drillQuestion(
+        question,
+        local,
+        question.words.filter((key) => coursePawWords[key]).map(coursePawWordId),
+      )
     if (question.kind === 'write') {
       const instruction = local(question.prompt)
       return {
@@ -149,10 +156,15 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
   }
   const following = nextPaw(paw.id)
   const items = itemsFor(paw)
-  const sessions = paw.steps.map((step) => ({
-    cards: cardsFor(step),
-    questions: questionsFor(paw, step),
-  }))
+  const sessions = paw.steps.map((step) => {
+    const questions = questionsFor(paw, step)
+    return stepSessions(step).map(({ cards, exercises }) => ({
+      cards: cardsFor({ ...step, cards }),
+      questions: sessionQuestions(questions, exercises),
+      exercises: exercises.map((key) => step.exercises.find((exercise) => exercise.key === key)!),
+      taught: coursePawStepItemIds({ ...step, cards }),
+    }))
+  })
   const gradeTyped = (index: number, question: TypeQuestion, value: string) => {
     const entry = paw.steps[index]?.exercises.find(({ key }) => key === question.id)
     if (entry?.kind !== 'write') return { correct: false }
@@ -188,7 +200,6 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
       steps={paw.steps}
       sessions={sessions}
       items={items}
-      taught={(index) => coursePawStepItemIds(paw.steps[index]!)}
       gradeTyped={gradeTyped}
     />
   )

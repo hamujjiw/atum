@@ -170,7 +170,7 @@ for (const paw of only) {
           await input.fill(q.example)
         } else if (q.kind === 'carrier') {
           await button(page, coursePawWords[q.target]!.meaning.id).click()
-        } else {
+        } else if (q.kind !== 'drill') {
           await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
         }
         await check()

@@ -254,7 +254,7 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
         if (q.target === 'country') await expect(ruby).toHaveText('くに')
         if (q.target === 'person') await expect(ruby).toHaveText('ひと')
         await button(page, word.meaning.id).click()
-      } else {
+      } else if (q.kind !== 'drill') {
         await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
       }
       await check()

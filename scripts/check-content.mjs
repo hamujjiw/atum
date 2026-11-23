@@ -6,6 +6,7 @@ import { sweepReadings } from './reading-sweep.mjs'
 import { checkPaw01 } from './check-paw01.mjs'
 import { checkPaw02 } from './check-paw02.mjs'
 import { checkPawCourse } from './check-paw-course.mjs'
+import { checkPawSessions } from './check-paw-sessions.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
 
 const read = (path) =>
@@ -27,6 +28,18 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
   const course = read(file)
   problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId))
   for (const { key } of course.words) pawKeys.add(key)
+}
+{
+  const files = readdirSync(new URL('../content/', import.meta.url))
+    .filter((name) => /^paw-\d\d\.json$/.test(name))
+    .sort()
+    .map(read)
+  const allKeys = new Set(files.flatMap(({ words }) => words.map(({ key }) => key)))
+  const prior = new Set()
+  for (const course of files) {
+    problems.push(...checkPawSessions(course, allKeys, prior, pilotClips))
+    for (const { key } of course.words) prior.add(key)
+  }
 }
 const pawWords = new Map(paw.words.map(({ key, jp }) => [key, jp]))
 for (const step of paw.steps) {

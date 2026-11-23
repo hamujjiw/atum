@@ -38,7 +38,7 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
-import { pawEvidence, pawReviewReady, pawStepId } from '@/domain/paw01'
+import { pawReviewReady, pawSessionsDone, pawStepId } from '@/domain/paw01'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -215,6 +215,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
 export function finishPawStep(
   pawId: string,
   step: { key: string; exercises: { key: string; kind: string; words?: string[] }[] },
+  session: { index: number; total: number },
   newItemIds: string[],
   result: {
     answers: { questionId: string; itemIds: string[]; correct: boolean; itemResults?: boolean[] }[]
@@ -237,11 +238,14 @@ export function finishPawStep(
   if (
     (review && !pawReviewReady(progress, undefined, pawId)) ||
     !passed ||
-    pawEvidence(progress, step.key, pawId)
+    pawSessionsDone(progress, step.key, pawId) > session.index
   )
     return null
 
   const lessonId = pawStepId(step.key, pawId)
+  const sessionsDone = session.index + 1
+  const last = sessionsDone >= session.total
+  const before = progress.lessons[lessonId]
   const weights = step.exercises.map((question) =>
     question.kind === 'match' ? (question.words?.length ?? 1) : 1,
   )
@@ -264,7 +268,9 @@ export function finishPawStep(
       reviews: review ? reviewed : 0,
       newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
-      koban: review ? [] : [{ key: `sesi:${lessonId}:1`, amount: KOBAN.sesi, daily: true }],
+      koban: review
+        ? []
+        : [{ key: `sesi:${lessonId}:${sessionsDone}`, amount: KOBAN.sesi, daily: true }],
     },
     now,
   )
@@ -276,11 +282,11 @@ export function finishPawStep(
       lessons: {
         ...nextState.progress.lessons,
         [lessonId]: {
-          sessionsDone: 1,
-          timesCompleted: 1,
-          completedAt: now,
-          bestAccuracy: result.accuracy,
-          xpEarned: outcome.xpGained,
+          sessionsDone,
+          timesCompleted: last ? 1 : 0,
+          completedAt: last ? now : null,
+          bestAccuracy: Math.max(before?.bestAccuracy ?? 0, result.accuracy),
+          xpEarned: (before?.xpEarned ?? 0) + outcome.xpGained,
         },
       },
     },

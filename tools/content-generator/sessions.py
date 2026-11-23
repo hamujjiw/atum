@@ -173,6 +173,14 @@ class Builder:
         groups = split_cards(step['cards'], BASE[key], toe)
         lines = lines_of(paw, step)
         authored = list(step['exercises'])
+        chunks = None
+        most = max([sum(player_type(e) == player_type(o) for o in authored) for e in authored], default=0)
+        if key in SIZE and (len(authored) > SIZE[key] + 2 or 2 * most - 1 > SIZE[key] + 2):
+            # Paw berat: telapak atau ulangan yang kepanjangan dibagi jadi beberapa sesi seukuran target.
+            parts = max(math.ceil(len(authored) / SIZE[key]), math.ceil((2 * most - 1) / SIZE[key]))
+            ordered = sorted(authored, key=player_type)
+            chunks = [ordered[n::parts] for n in range(parts)]
+            groups = [groups[0]] + [[] for _ in range(parts - 1)]
         sessions = []
         for index, cards in enumerate(groups):
             for card in cards:
@@ -187,7 +195,7 @@ class Builder:
                 if self.taught(line, pool, paw) and line['jp'] not in pool.lines:
                     pool.lines[line['jp']] = (line, 0)
             last = index == len(groups) - 1
-            ready = [e for e in authored if last or item_ids(e) <= set(pool.words)]
+            ready = chunks[index] if chunks else [e for e in authored if last or item_ids(e) <= set(pool.words)]
             authored = [e for e in authored if e not in ready]
             role = session_role(key, index, len(groups))
             same = max([sum(player_type(e) == player_type(o) for o in ready) for e in ready], default=0)
@@ -222,7 +230,11 @@ class Builder:
                     break
                 options = rest[:1]
             used = [player_type(e) for e in out]
-            options.sort(key=lambda e: (player_type(e) in prev, used.count(player_type(e)), e not in rest))
+            left = [player_type(e) for e in rest]
+            # Soal karangan yang jenisnya menumpuk didahulukan, supaya tidak tersisa berderet di akhir sesi.
+            urgent = {kind for kind in left if 2 * left.count(kind) + 1 >= size - len(out)}
+            options.sort(key=lambda e: (player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
+                                        urgent else 0, player_type(e) in prev, used.count(player_type(e)), e not in rest))
             pick = options[0]
             (rest if pick in rest else extra).remove(pick)
             out.append(pick)
