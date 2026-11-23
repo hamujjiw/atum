@@ -146,6 +146,7 @@ class Builder:
     def __init__(self, paws):
         self.paws = paws
         self.used = set()
+        self.local = set()
         self.failed = set()
 
     def build(self):
@@ -156,8 +157,10 @@ class Builder:
 
     def paw(self, paw, pool):
         self.current = paw
+        self.local = set()
         for exercise in (e for step in paw['steps'] for e in step['exercises']):
             self.used.add(signature(exercise))
+            self.local.add(signature(exercise))
         self.counter = 0
         for step in paw['steps']:
             pool.age(1)
@@ -165,11 +168,14 @@ class Builder:
         for step in paw['steps']:
             for exercise in step['exercises']:
                 exercise.pop('sig', None)
+                exercise.pop('variant', None)
 
     def step(self, paw, step, pool):
         key = step['key']
         toe = key not in SIZE
         groups = split_cards(step['cards'], BASE[key], toe)
+        for card in step['cards']:
+            card.pop('session', None)
         lines = lines_of(paw, step)
         authored = list(step['exercises'])
         chunks = None
@@ -238,7 +244,8 @@ class Builder:
             (rest if pick in rest else extra).remove(pick)
             out.append(pick)
         for drill in extra:
-            self.used.discard(drill.get('sig'))
+            self.used.discard(drill.get('variant'))
+            self.local.discard(drill.get('sig'))
         return out
 
     def taught(self, line, pool, paw):
@@ -278,11 +285,17 @@ class Builder:
                 if age != rank or item is None:
                     continue
                 quick = (base, 'w', item['jp']) if words else (base, item['jp'])
-                if quick in self.used or quick in self.failed:
+                if quick in self.local or quick in self.failed:
                     continue
-                drill = self.drill(base, item, words, pool, paw, step)
-                if drill and drill['sig'] not in self.used:
-                    self.used.add(drill['sig'])
+                # Satu soal sekali per Paw; Paw berikutnya boleh menanyakan materi lama dengan pengecoh lain.
+                for shift in range(3):
+                    drill = self.drill(base, item, words, pool, paw, step, shift)
+                    if not drill or drill['sig'] in self.local:
+                        break
+                    if drill['variant'] in self.used:
+                        continue
+                    self.used.add(drill['variant'])
+                    self.local.add(drill['sig'])
                     self.counter += 1
                     drill['key'] = f"{step['key']}-{self.counter:02d}-{base.lower()}"
                     return drill
@@ -305,12 +318,23 @@ class Builder:
                     return {'key': f"{step['key']}-{self.counter:02d}-l05", 'kind': 'match', 'words': group, 'sig': sig}
         return None
 
-    def drill(self, kind, item, is_word, pool, paw, step):
+    def drill(self, kind, item, is_word, pool, paw, step, shift=0):
+        made = self.question(kind, item, is_word, pool, paw, step, shift)
+        if made:
+            choices = frozenset(c if isinstance(c, str) else c['id'] for c in made.get('choices', []))
+            made['variant'] = (made['sig'], choices)
+        return made
+
+    def question(self, kind, item, is_word, pool, paw, step, shift):
         jp, meaning = item['jp'], item['meaning']
         words = [item['key']] if is_word else list(item['words'])
         sig = (kind, jp) if not is_word else (kind, 'w', jp)
         base = {'kind': 'drill', 'type': kind, 'words': words, 'sig': sig}
         others = self.others(item, is_word, pool)
+        if shift and kind in ('L03', 'L02', 'L02j', 'L04'):
+            if len(others) < 2 + shift:
+                return None
+            others = others[shift:]
         if kind in ('L03', 'L02'):
             if kind == 'L02' and not has_clip(jp):
                 return None
@@ -400,6 +424,12 @@ def split_cards(cards, base, toe):
     items = [(i, w) for i, card in enumerate(cards) for w in card.get('words', [])]
     items += [(i, None) for i, card in enumerate(cards) if 'carrier' in card]
     count = max(base, min(MAX_TOE_SESSIONS, math.ceil(len(items) / MAX_NEW))) if toe else base
+    if any('session' in card for card in cards):
+        # Kartu yang sudah menentukan sesinya sendiri (Paw 01) dipakai apa adanya.
+        groups = [[] for _ in range(count)]
+        for card in cards:
+            groups[card.get('session', 0)].append({k: v for k, v in card.items() if k != 'session'})
+        return groups
     if not items:
         return [list(cards)] + [[] for _ in range(count - 1)]
     per = max(math.ceil(len(items) / count), min(len(items), MAX_NEW))

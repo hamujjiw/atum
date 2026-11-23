@@ -32,6 +32,14 @@ STUDENT = line('identity', 'student')
 TEACHER = line('identity', 'teacher')
 NOT_TEACHER = line('deny', 'teacher')
 NOT_STUDENT = line('deny', 'student')
+PUPIL = line('identity', 'pupil')
+EXCHANGE = line('identity', 'exchange')
+JAPANESE = line('identity', 'japanese')
+INDONESIAN = line('identity', 'indonesian')
+NOT_PUPIL = line('deny', 'pupil')
+NOT_EXCHANGE = line('deny', 'exchange')
+NOT_JAPANESE = line('deny', 'japanese')
+NOT_INDONESIAN = line('deny', 'indonesian')
 CORE_WORDS = ['self', 'student', 'teacher']
 EXTENSION_WORDS = [
     ['pupil', 'exchange', 'japanese', 'indonesian'],
@@ -77,9 +85,16 @@ PAW01 = {
             {'pattern': 'identity',
              'body': text('は dibaca wa, ketik ha', 'Read は as wa, type ha'),
              'examples': [STUDENT, TEACHER]},
+            {'words': ['pupil', 'exchange'], 'session': 1},
+            {'words': ['japanese', 'indonesian'], 'session': 2},
         ], [
             understand('read-student', 'read', [STUDENT], [[TEACHER]], 1),
             understand('hear-teacher', 'listen', [TEACHER], [[STUDENT]]),
+            understand('read-pupil', 'read', [PUPIL], [[EXCHANGE], [TEACHER]]),
+            understand('hear-exchange', 'listen', [EXCHANGE], [[PUPIL], [STUDENT]], 1),
+            understand('read-japanese', 'read', [JAPANESE], [[INDONESIAN], [EXCHANGE]], 2),
+            understand('hear-indonesian', 'listen', [INDONESIAN], [[JAPANESE], [PUPIL]]),
+            match('practice-words-1', EXTENSION_WORDS[0]),
         ]),
         step('two', 'Sangkal sebuah peran', 'Say what you aren’t', [
             {'pattern': 'deny',
@@ -88,8 +103,16 @@ PAW01 = {
         ], [
             understand('read-denial', 'read', [NOT_TEACHER], [[TEACHER], [NOT_STUDENT]], 1),
             understand('hear-denial', 'listen', [NOT_TEACHER], [[TEACHER]]),
+            understand('read-not-pupil', 'read', [NOT_PUPIL], [[PUPIL], [NOT_EXCHANGE]], 2),
+            understand('hear-not-exchange', 'listen', [NOT_EXCHANGE], [[EXCHANGE], [NOT_PUPIL]]),
+            understand('read-not-japanese', 'read', [NOT_JAPANESE], [[NOT_INDONESIAN], [JAPANESE]], 1),
+            understand('hear-not-indonesian', 'listen', [NOT_INDONESIAN], [[INDONESIAN], [NOT_JAPANESE]], 2),
+            understand('read-not-student', 'read', [NOT_STUDENT], [[STUDENT], [NOT_TEACHER]]),
         ]),
-        step('three', 'Kenalkan dirimu', 'Introduce yourself', [], [
+        step('three', 'Kenalkan dirimu', 'Introduce yourself', [
+            {'words': EXTENSION_WORDS[1]},
+            {'words': EXTENSION_WORDS[2], 'session': 1},
+        ], [
             write('first-intro', 'introduce',
                   'Kenalkan dirimu dengan です.',
                   'Introduce yourself using です.'),
@@ -97,11 +120,15 @@ PAW01 = {
                   'Bilang kamu bukan guru.',
                   'Say you aren’t a teacher.',
                   role='teacher'),
+            match('practice-words-2', EXTENSION_WORDS[1]),
+            match('practice-words-3', EXTENSION_WORDS[2]),
         ]),
         step('four', 'Balas kenalan', 'Respond to an introduction', [
-            *({'words': words} for words in EXTENSION_WORDS),
+            {'words': EXTENSION_WORDS[3]},
+            {'words': EXTENSION_WORDS[4], 'session': 1},
         ], [
-            *(match(f'practice-words-{i}', words) for i, words in enumerate(EXTENSION_WORDS, 1)),
+            match('practice-words-4', EXTENSION_WORDS[3]),
+            match('practice-words-5', EXTENSION_WORDS[4]),
             write('respond', 'topic',
                   'Balas: “Saya adalah mahasiswa.”',
                   'Reply: “I am a college student.”',

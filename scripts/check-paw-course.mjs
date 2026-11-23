@@ -76,7 +76,9 @@ export function checkPawCourse(paw, priorWords, clips, items) {
             `prompt bocor: ${q.key}`,
           )
         need(
-          q.accept.some((source) => new RegExp(source, 'u').test(hira(q.example))),
+          q.accept.some((source) =>
+            new RegExp(source, 'u').test(hira(q.example).replace(/[\s、,]/g, '')),
+          ),
           `contoh tidak lolos penilaian: ${q.key}`,
         )
         if (q.context) line(q.context, false)

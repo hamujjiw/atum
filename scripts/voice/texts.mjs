@@ -141,6 +141,21 @@ for (const file of readdirSync('content').filter((name) =>
     for (const q of step.exercises) if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
   }
 }
+// Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
+{
+  const paw = read('content/paw-01.json')
+  const jp = Object.fromEntries(paw.words.map((word) => [word.key, word.jp]))
+  const say = ({ pattern, topic, predicate }) =>
+    jp[topic] + paw.patterns[pattern].topic + jp[predicate] + paw.patterns[pattern].ending
+  const line = (entry) =>
+    [false, true].forEach((slow) => add(say(entry), slow, 1, false, 'fukuoka'))
+  for (const word of paw.words) add(word.jp, false, 1, false, 'fukuoka')
+  for (const step of paw.steps) {
+    for (const card of step.cards) (card.examples ?? []).forEach(line)
+    for (const q of step.exercises)
+      if (q.kind === 'read' || q.kind === 'listen') [...q.lines, ...q.choices.flat()].forEach(line)
+  }
+}
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
   const pack = unitPack.get(chat.unit) ?? 1

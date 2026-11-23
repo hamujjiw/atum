@@ -6,6 +6,7 @@ import { focusFor, focusUnlocked } from '../../src/domain/focus.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
 import { buildPawMap, mapPaws } from '../../src/domain/pawMap.ts'
 import { initialState } from '../../src/services/local/store.ts'
+import { play01, teach01 } from './paw01Play.ts'
 
 const labels = { paw: () => '', step: () => '', stage: Array.from({ length: 9 }, () => '') }
 const toes = (page: Page) => page.locator('button[data-toe]')
@@ -47,20 +48,18 @@ test('akun baru: Paw 1 di peta membuka Kenalkan diri', async ({ page }) => {
   await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
-  const question = page.getByRole('heading', { name: 'Apa artinya?' })
-  while (!(await question.isVisible())) await next.click()
-  for (const answer of ['Saya adalah mahasiswa.', 'Saya adalah guru.']) {
-    await page.getByRole('button', { name: answer, exact: true }).click()
-    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
-    await next.click()
-  }
+  await teach01(page, 'one', 0)
+  await next.click()
+  await play01(page, 'one', 0)
   await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
   for (let i = 0; i < 5 && !page.url().endsWith('/belajar'); i++)
     await next.click({ timeout: 3000 }).catch(() => {})
   await expect(page).toHaveURL(/\/belajar$/)
   await expect(toes(page).and(page.locator('[data-current]'))).toHaveAccessibleName(
-    /Sangkal sebuah peran/,
+    /Sebutkan peranmu/,
   )
+  await toes(page).and(page.locator('[data-current]')).click()
+  await expect(page.getByText('Sesi 2 dari 3', { exact: true })).toBeVisible()
 })
 
 test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', async ({ page }) => {
@@ -87,13 +86,9 @@ test('jari selesai diputar ulang: langkahnya sendiri, bukti lulus tetap, lalu ke
   await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
   const next = page.getByRole('button', { name: 'Lanjut', exact: true })
-  const question = page.getByRole('heading', { name: 'Apa artinya?' })
-  while (!(await question.isVisible())) await next.click()
-  for (const answer of ['Saya adalah mahasiswa.', 'Saya adalah guru.']) {
-    await page.getByRole('button', { name: answer, exact: true }).click()
-    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
-    await next.click()
-  }
+  await teach01(page, 'one', 0)
+  await next.click()
+  await play01(page, 'one', 0)
   await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
   for (let i = 0; i < 5 && !page.url().endsWith('/belajar'); i++)
     await next.click({ timeout: 3000 }).catch(() => {})

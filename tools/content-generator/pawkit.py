@@ -88,7 +88,7 @@ class Paw:
             elif kind == ']':
                 out += ')?'
             elif kind == 'text':
-                out += re.escape(hira(value))
+                out += re.escape(hira(value).replace('、', ''))
             else:
                 forms = []
                 for key in value:

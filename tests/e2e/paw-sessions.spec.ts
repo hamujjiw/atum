@@ -20,9 +20,11 @@ const kindType: Record<string, string> = {
   listen: 'L02',
 }
 const typeOf = (q: Exercise) => (q.kind === 'drill' ? q.type! : kindType[q.kind]!)
-const paws = [paw02, ...pawCourse].map((paw) => paw as unknown as { id: string; steps: Step[] })
+const paws = [paw01, paw02, ...pawCourse].map(
+  (paw) => paw as unknown as { id: string; steps: Step[] },
+)
 
-test('Paw 02 sampai 18: jari 1 sampai 3 tiga sesi, jari 4 dua sesi, tiap sesi bervariasi', () => {
+test('Paw 01 sampai 18: jari 1 sampai 3 tiga sesi, jari 4 dua sesi, tiap sesi bervariasi', () => {
   for (const paw of paws) {
     const minimum: Record<string, number> = {
       one: 3,
@@ -50,10 +52,6 @@ test('Paw 02 sampai 18: jari 1 sampai 3 tiga sesi, jari 4 dua sesi, tiap sesi be
       }
     }
   }
-})
-
-test('Paw 01 tetap Paw perkenalan satu sesi per jari', () => {
-  for (const step of paw01.steps) expect(stepSessions(step)).toHaveLength(1)
 })
 
 test('sesi Paw: bukti lama selesai dihitung semua sesi, sesi tengah tidak menyelesaikan jari', () => {
