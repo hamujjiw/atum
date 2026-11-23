@@ -296,10 +296,9 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   ).toBeLessThan(audioBox.height / 2)
   await forward(page)
   await capture('negative-read')
-  await choose(page, 'Saya bukan guru.')
+  await play01(page, 'two', 0, 0, 1)
   await capture('negative-listen')
-  await choose(page, 'Saya bukan guru.')
-  await play01(page, 'two', 0, 2)
+  await play01(page, 'two', 0, 1)
   await leave01(page)
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)

@@ -537,6 +537,7 @@
             "en": "Yesterday was a day off."
           },
           "tokens": ["きのう", "は", "やすみ", "でした"],
+          "distractors": ["わたし"],
           "key": "one-09-l06"
         },
         {
@@ -665,15 +666,15 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["yesterday", "rain"],
           "meaning": {
             "id": "Kemarin hujan.",
             "en": "It rained yesterday."
           },
-          "choices": ["きのうはあめでした", "はい、あめでした", "きのうはあめでしたか"],
-          "answer": 0,
-          "key": "one-33-l04"
+          "tokens": ["きのう", "は", "あめ", "でした"],
+          "distractors": ["くもり"],
+          "key": "one-33-l06"
         },
         {
           "kind": "write",
@@ -685,65 +686,19 @@
           "accept": ["^(?:きのう|昨日)は(?:やすみ|休み)でした$"],
           "example": "きのうはやすみでした",
           "words": ["yesterday", "day-off"],
-          "key": "one-36-l07"
+          "key": "one-34-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "rain"],
+          "words": ["yesterday", "snow"],
           "meaning": {
-            "id": "Ya, hujan.",
-            "en": "Yes, it rained."
+            "id": "Kemarin turun salju.",
+            "en": "It snowed yesterday."
           },
-          "tokens": ["はい、", "あめ", "でした"],
-          "key": "one-48-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["snow"],
-          "meaning": {
-            "id": "salju",
-            "en": "snow"
-          },
-          "choices": ["ゆき", "はれ", "くもり"],
-          "answer": 0,
-          "key": "one-42-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wind"],
-          "meaning": {
-            "id": "angin",
-            "en": "wind"
-          },
-          "choices": ["かぜ", "はれ", "ゆき"],
-          "answer": 0,
-          "key": "one-46-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "rain"],
-          "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It rained yesterday."
-          },
-          "tokens": ["きのう", "は", "あめ", "でした"],
-          "key": "one-62-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "choices": ["わたしはがくせいです", "はい、あめでした", "きのうはやすみでした"],
-          "answer": 0,
-          "key": "one-64-l04"
+          "tokens": ["きのう", "は", "ゆき", "でした"],
+          "distractors": ["あめ"],
+          "key": "one-36-l06"
         },
         {
           "kind": "write",
@@ -755,29 +710,55 @@
           "accept": ["^(?:はい)(?:あめ|雨)でした$"],
           "example": "はい、あめでした",
           "words": ["yes", "rain"],
-          "key": "one-67-l07"
+          "key": "one-37-l07"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "cerah",
-              "en": "sunny"
-            },
-            {
-              "id": "salju",
-              "en": "snow"
-            }
-          ],
+          "type": "L06",
+          "words": ["yesterday", "rain"],
+          "meaning": {
+            "id": "Apakah kemarin hujan?",
+            "en": "Did it rain yesterday?"
+          },
+          "tokens": ["きのう", "は", "あめ", "でしたか"],
+          "distractors": ["はれ"],
+          "key": "one-39-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "tokens": ["わたし", "は", "がくせい", "です"],
+          "distractors": ["あめ"],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["snow"],
+          "meaning": {
+            "id": "salju",
+            "en": "snow"
+          },
+          "choices": ["ゆき", "はれ", "くもり"],
           "answer": 0,
-          "key": "one-68-l03"
+          "key": "one-52-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yes", "rain"],
+          "meaning": {
+            "id": "Ya, hujan.",
+            "en": "Yes, it rained."
+          },
+          "tokens": ["はい、", "あめ", "でした"],
+          "distractors": ["ゆき"],
+          "key": "one-72-l06"
         },
         {
           "kind": "drill",
@@ -799,26 +780,79 @@
             }
           ],
           "answer": 0,
-          "key": "one-63-l02"
-        },
-        {
-          "key": "one-71-l05",
-          "kind": "match",
-          "words": ["cloudy", "tenki", "sky", "sunny"]
+          "key": "one-85-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L06",
           "words": ["yesterday", "day-off"],
+          "jp": "きのうはやすみでした",
           "meaning": {
             "id": "Kemarin hari libur.",
             "en": "Yesterday was a day off."
           },
+          "decoys": [
+            {
+              "id": "langit",
+              "en": "sky"
+            }
+          ],
+          "key": "one-73-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "choices": ["わたしはがくせいです", "はい、あめでした", "きのうはやすみでした"],
+          "answer": 0,
+          "key": "one-86-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "です"],
+          "distractors": ["そら"],
+          "key": "one-74-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["yesterday", "rain"],
+          "meaning": {
+            "id": "Kemarin hujan.",
+            "en": "It rained yesterday."
+          },
           "before": "きのう",
-          "after": "やすみでした",
+          "after": "あめでした",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-75-l09"
+          "key": "one-87-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "snow"],
+          "jp": "きのうはゆきでした",
+          "meaning": {
+            "id": "Kemarin turun salju.",
+            "en": "It snowed yesterday."
+          },
+          "decoys": [
+            {
+              "id": "hujan",
+              "en": "rain"
+            }
+          ],
+          "key": "one-75-l06j"
         },
         {
           "kind": "drill",
@@ -840,52 +874,36 @@
             }
           ],
           "answer": 0,
-          "key": "one-66-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rain"],
-          "meaning": {
-            "id": "hujan",
-            "en": "rain"
-          },
-          "choices": ["あめ", "はれ", "てんき"],
-          "answer": 0,
-          "key": "one-69-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self"],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "cerah",
-              "en": "sunny"
-            },
-            {
-              "id": "salju",
-              "en": "snow"
-            }
-          ],
-          "answer": 0,
-          "key": "one-70-l02"
+          "key": "one-88-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "snow"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Kemarin turun salju.",
-            "en": "It snowed yesterday."
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
-          "tokens": ["きのう", "は", "ゆき", "でした"],
-          "key": "one-72-l06"
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["かぜ"],
+          "key": "one-76-l06"
+        },
+        {
+          "key": "one-92-l05",
+          "kind": "match",
+          "words": ["wind", "cloudy", "tenki", "sky"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["ゆき"],
+          "key": "one-78-l06"
         },
         {
           "kind": "drill",
@@ -907,7 +925,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-77-l03"
+          "key": "one-89-l03"
         }
       ],
       "sessions": [
@@ -963,35 +981,6 @@
         {
           "cards": [
             {
-              "pattern": "deshita",
-              "title": "Nでした",
-              "body": {
-                "id": "です jadi でした.",
-                "en": "です becomes でした."
-              },
-              "examples": [
-                {
-                  "pattern": "deshita",
-                  "words": ["yesterday", "rain"],
-                  "jp": "きのうはあめでした",
-                  "meaning": {
-                    "id": "Kemarin hujan.",
-                    "en": "It rained yesterday."
-                  }
-                },
-                {
-                  "pattern": "deshita",
-                  "words": ["yesterday", "day-off"],
-                  "jp": "きのうはやすみでした",
-                  "meaning": {
-                    "id": "Kemarin hari libur.",
-                    "en": "Yesterday was a day off."
-                  }
-                }
-              ],
-              "recap": true
-            },
-            {
               "words": ["sky", "sunny"]
             },
             {
@@ -1005,63 +994,35 @@
             }
           ],
           "exercises": [
-            "weather-listen",
+            "one-33-l06",
+            "one-34-l07",
+            "one-36-l06",
+            "one-37-l07",
+            "one-39-l06",
             "weather-read",
-            "sky-words",
-            "one-33-l04",
-            "one-36-l07",
-            "one-48-l06",
+            "one-42-l06",
             "carrier-tenki",
-            "one-42-l04",
+            "weather-listen",
+            "sky-words",
             "carrier-ame",
-            "one-46-l04"
+            "one-52-l04"
           ]
         },
         {
-          "cards": [
-            {
-              "pattern": "deshita",
-              "title": "Nでした",
-              "body": {
-                "id": "です jadi でした.",
-                "en": "です becomes でした."
-              },
-              "examples": [
-                {
-                  "pattern": "deshita",
-                  "words": ["yesterday", "rain"],
-                  "jp": "きのうはあめでした",
-                  "meaning": {
-                    "id": "Kemarin hujan.",
-                    "en": "It rained yesterday."
-                  }
-                },
-                {
-                  "pattern": "deshita",
-                  "words": ["yesterday", "day-off"],
-                  "jp": "きのうはやすみでした",
-                  "meaning": {
-                    "id": "Kemarin hari libur.",
-                    "en": "Yesterday was a day off."
-                  }
-                }
-              ],
-              "recap": true
-            }
-          ],
+          "cards": [],
           "exercises": [
-            "one-62-l06",
-            "one-64-l04",
-            "one-67-l07",
-            "one-68-l03",
-            "one-63-l02",
-            "one-71-l05",
-            "one-75-l09",
-            "one-66-l03",
-            "one-69-l04",
-            "one-70-l02",
             "one-72-l06",
-            "one-77-l03"
+            "one-85-l02",
+            "one-73-l06j",
+            "one-86-l04",
+            "one-74-l06",
+            "one-87-l09",
+            "one-75-l06j",
+            "one-88-l03",
+            "one-76-l06",
+            "one-92-l05",
+            "one-78-l06",
+            "one-89-l03"
           ]
         }
       ]
@@ -1391,21 +1352,22 @@
             "en": "I wasn't a student last year."
           },
           "tokens": ["きょねん", "は", "がくせい", "じゃなかったです"],
-          "key": "two-114-l06"
+          "distractors": ["あめ"],
+          "key": "two-136-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["yesterday", "rain"],
+          "words": ["yesterday", "day-off"],
           "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It rained yesterday."
+            "id": "Kemarin hari libur.",
+            "en": "Yesterday was a day off."
           },
           "before": "きのう",
-          "after": "あめでした",
+          "after": "やすみでした",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-123-l09"
+          "key": "two-145-l09"
         },
         {
           "kind": "drill",
@@ -1427,7 +1389,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-111-l03"
+          "key": "two-133-l03"
         },
         {
           "kind": "drill",
@@ -1449,7 +1411,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-119-l02"
+          "key": "two-141-l02"
         },
         {
           "kind": "drill",
@@ -1463,7 +1425,7 @@
           "after": "がくせいじゃなかったです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-116-l09"
+          "key": "two-138-l09"
         },
         {
           "kind": "drill",
@@ -1474,7 +1436,8 @@
             "en": "No, it didn't rain."
           },
           "tokens": ["いいえ、", "あめ", "じゃなかったです"],
-          "key": "two-121-l06"
+          "distractors": ["あき"],
+          "key": "two-143-l06"
         },
         {
           "kind": "drill",
@@ -1496,7 +1459,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-112-l02"
+          "key": "two-134-l02"
         },
         {
           "kind": "drill",
@@ -1518,23 +1481,31 @@
             }
           ],
           "answer": 0,
-          "key": "two-118-l03"
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["yesterday", "rain"],
           "meaning": {
             "id": "Kemarin tidak hujan.",
             "en": "It didn't rain yesterday."
           },
-          "choices": [
-            "きのうはあめじゃなかったです",
-            "いいえ、あめじゃなかったです",
-            "あついなつでした"
-          ],
-          "answer": 0,
-          "key": "two-138-l04"
+          "tokens": ["きのう", "は", "あめ", "じゃなかったです"],
+          "distractors": ["さむい"],
+          "key": "two-160-l06"
+        },
+        {
+          "kind": "write",
+          "target": "janakatta",
+          "prompt": {
+            "id": "Tulis: “Tidak, tidak hujan.”",
+            "en": "Write: “No, it didn't rain.”"
+          },
+          "accept": ["^(?:いいえ)(?:あめ|雨)じゃなかったです$"],
+          "example": "いいえ、あめじゃなかったです",
+          "words": ["no", "rain"],
+          "key": "two-161-l07"
         },
         {
           "kind": "drill",
@@ -1545,7 +1516,54 @@
             "en": "It was a hot summer."
           },
           "tokens": ["あつい", "なつ", "でした"],
-          "key": "two-144-l06"
+          "distractors": ["あたたかい"],
+          "key": "two-163-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "rain"],
+          "jp": "きのうはあめじゃなかったです",
+          "meaning": {
+            "id": "Kemarin tidak hujan.",
+            "en": "It didn't rain yesterday."
+          },
+          "decoys": [
+            {
+              "id": "hangat",
+              "en": "warm"
+            }
+          ],
+          "key": "two-162-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["last-year", "student"],
+          "jp": "きょねんはがくせいじゃなかったです",
+          "meaning": {
+            "id": "Tahun lalu saya bukan pelajar.",
+            "en": "I wasn't a student last year."
+          },
+          "decoys": [
+            {
+              "id": "hangat",
+              "en": "warm"
+            }
+          ],
+          "key": "two-165-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["spring"],
+          "meaning": {
+            "id": "musim semi",
+            "en": "spring"
+          },
+          "choices": ["はる", "きせつ", "すずしい"],
+          "answer": 0,
+          "key": "two-175-l04"
         },
         {
           "kind": "drill",
@@ -1559,91 +1577,60 @@
           "after": "あめでしたか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-145-l09"
+          "key": "two-178-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["ふゆ"],
+          "key": "two-166-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["さむい"],
+          "key": "two-198-l06"
         },
         {
           "kind": "write",
-          "target": "janakatta",
+          "target": "deshita",
           "prompt": {
-            "id": "Tulis: “Tidak, tidak hujan.”",
-            "en": "Write: “No, it didn't rain.”"
+            "id": "Tulis: “Musim panasnya panas.”",
+            "en": "Write: “It was a hot summer.”"
           },
-          "accept": ["^(?:いいえ)(?:あめ|雨)じゃなかったです$"],
-          "example": "いいえ、あめじゃなかったです",
-          "words": ["no", "rain"],
-          "key": "two-141-l07"
+          "accept": ["^(?:あつい|暑い)(?:なつ|夏)でした$"],
+          "example": "あついなつでした",
+          "words": ["hot-weather", "summer"],
+          "key": "two-199-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "rain"],
+          "words": ["no", "rain"],
+          "jp": "いいえ、あめじゃなかったです",
           "meaning": {
-            "id": "Kemarin tidak hujan.",
-            "en": "It didn't rain yesterday."
+            "id": "Tidak, tidak hujan.",
+            "en": "No, it didn't rain."
           },
-          "tokens": ["きのう", "は", "あめ", "じゃなかったです"],
-          "key": "two-139-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["spring"],
-          "meaning": {
-            "id": "musim semi",
-            "en": "spring"
-          },
-          "choices": ["はる", "きせつ", "すずしい"],
-          "answer": 0,
-          "key": "two-142-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["autumn"],
-          "jp": "あき",
-          "choices": [
+          "decoys": [
             {
               "id": "musim gugur",
               "en": "autumn"
-            },
-            {
-              "id": "musim",
-              "en": "season"
-            },
-            {
-              "id": "musim dingin",
-              "en": "winter"
             }
           ],
-          "answer": 0,
-          "key": "two-166-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["last-year", "student"],
-          "meaning": {
-            "id": "Tahun lalu saya bukan pelajar.",
-            "en": "I wasn't a student last year."
-          },
-          "choices": [
-            "きょねんはがくせいじゃなかったです",
-            "いいえ、あめじゃなかったです",
-            "きのうはあめじゃなかったです"
-          ],
-          "answer": 0,
-          "key": "two-143-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "rain"],
-          "meaning": {
-            "id": "Apakah kemarin hujan?",
-            "en": "Did it rain yesterday?"
-          },
-          "tokens": ["きのう", "は", "あめ", "でしたか"],
-          "key": "two-170-l06"
+          "key": "two-200-l06j"
         },
         {
           "kind": "drill",
@@ -1665,7 +1652,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-171-l02"
+          "key": "two-211-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["さむい"],
+          "key": "two-201-l06"
         },
         {
           "kind": "drill",
@@ -1677,41 +1676,24 @@
           },
           "choices": ["わたしはせんせいです", "あついなつでした", "いいえ、あめじゃなかったです"],
           "answer": 0,
-          "key": "two-172-l04"
-        },
-        {
-          "kind": "write",
-          "target": "deshita",
-          "prompt": {
-            "id": "Tulis: “Musim panasnya panas.”",
-            "en": "Write: “It was a hot summer.”"
-          },
-          "accept": ["^(?:あつい|暑い)(?:なつ|夏)でした$"],
-          "example": "あついなつでした",
-          "words": ["hot-weather", "summer"],
-          "key": "two-175-l07"
+          "key": "two-212-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["you"],
-          "jp": "あなた",
-          "choices": [
+          "type": "L06",
+          "words": ["hot-weather", "summer"],
+          "jp": "あついなつでした",
+          "meaning": {
+            "id": "Musim panasnya panas.",
+            "en": "It was a hot summer."
+          },
+          "decoys": [
             {
-              "id": "kamu",
-              "en": "you"
-            },
-            {
-              "id": "musim",
-              "en": "season"
-            },
-            {
-              "id": "sejuk",
-              "en": "cool"
+              "id": "hujan",
+              "en": "rain"
             }
           ],
-          "answer": 0,
-          "key": "two-176-l03"
+          "key": "two-202-l06j"
         },
         {
           "kind": "drill",
@@ -1725,12 +1707,19 @@
           "after": "あめじゃなかったです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-173-l09"
+          "key": "two-213-l09"
         },
         {
-          "key": "two-179-l05",
-          "kind": "match",
-          "words": ["winter", "hot-weather", "cold-weather", "cool"]
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["なつ"],
+          "key": "two-203-l06"
         },
         {
           "kind": "drill",
@@ -1752,79 +1741,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-174-l03"
+          "key": "two-214-l03"
+        },
+        {
+          "key": "two-218-l05",
+          "kind": "match",
+          "words": ["autumn", "winter", "hot-weather", "cold-weather"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["summer"],
+          "words": ["self"],
           "meaning": {
-            "id": "musim panas",
-            "en": "summer"
+            "id": "saya",
+            "en": "I"
           },
-          "choices": ["なつ", "きせつ", "さむい"],
+          "choices": ["わたし", "きせつ", "ふゆ"],
           "answer": 0,
-          "key": "two-177-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["you"],
-          "jp": "あなた",
-          "choices": [
-            {
-              "id": "kamu",
-              "en": "you"
-            },
-            {
-              "id": "musim",
-              "en": "season"
-            },
-            {
-              "id": "sejuk",
-              "en": "cool"
-            }
-          ],
-          "answer": 0,
-          "key": "two-178-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Musim panasnya panas.",
-              "en": "It was a hot summer."
-            },
-            {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-182-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["no", "rain"],
-          "meaning": {
-            "id": "Tidak, tidak hujan.",
-            "en": "No, it didn't rain."
-          },
-          "choices": [
-            "いいえ、あめじゃなかったです",
-            "きょねんはがくせいじゃなかったです",
-            "はい、あめでした"
-          ],
-          "answer": 0,
-          "key": "two-181-l04"
+          "key": "two-216-l04"
         }
       ],
       "sessions": [
@@ -1867,111 +1801,52 @@
             "neg-read",
             "neg-guided",
             "season-words",
-            "two-114-l06",
-            "two-123-l09",
-            "two-111-l03",
-            "two-119-l02",
-            "two-116-l09",
-            "two-121-l06",
-            "two-112-l02",
-            "two-118-l03"
+            "two-136-l06",
+            "two-145-l09",
+            "two-133-l03",
+            "two-141-l02",
+            "two-138-l09",
+            "two-143-l06",
+            "two-134-l02",
+            "two-140-l03"
           ]
         },
         {
           "cards": [
-            {
-              "pattern": "janakatta",
-              "title": "Nじゃなかったです",
-              "body": {
-                "id": "じゃないです jadi じゃなかったです.",
-                "en": "じゃないです becomes じゃなかったです."
-              },
-              "examples": [
-                {
-                  "pattern": "janakatta",
-                  "words": ["yesterday", "rain"],
-                  "jp": "きのうはあめじゃなかったです",
-                  "meaning": {
-                    "id": "Kemarin tidak hujan.",
-                    "en": "It didn't rain yesterday."
-                  }
-                },
-                {
-                  "pattern": "janakatta",
-                  "words": ["last-year", "student"],
-                  "jp": "きょねんはがくせいじゃなかったです",
-                  "meaning": {
-                    "id": "Tahun lalu saya bukan pelajar.",
-                    "en": "I wasn't a student last year."
-                  }
-                }
-              ],
-              "recap": true
-            },
             {
               "words": ["cold-weather", "cool", "warm", "season"]
             }
           ],
           "exercises": [
-            "season-read",
-            "season-listen",
-            "temp-words",
-            "two-138-l04",
             "season-write",
-            "two-144-l06",
-            "two-145-l09",
-            "two-141-l07",
-            "two-139-l06",
-            "two-142-l04",
-            "two-166-l03",
-            "two-143-l04"
+            "two-160-l06",
+            "two-161-l07",
+            "two-163-l06",
+            "season-read",
+            "two-162-l06j",
+            "temp-words",
+            "two-165-l06j",
+            "season-listen",
+            "two-175-l04",
+            "two-178-l09",
+            "two-166-l06"
           ]
         },
         {
-          "cards": [
-            {
-              "pattern": "janakatta",
-              "title": "Nじゃなかったです",
-              "body": {
-                "id": "じゃないです jadi じゃなかったです.",
-                "en": "じゃないです becomes じゃなかったです."
-              },
-              "examples": [
-                {
-                  "pattern": "janakatta",
-                  "words": ["yesterday", "rain"],
-                  "jp": "きのうはあめじゃなかったです",
-                  "meaning": {
-                    "id": "Kemarin tidak hujan.",
-                    "en": "It didn't rain yesterday."
-                  }
-                },
-                {
-                  "pattern": "janakatta",
-                  "words": ["last-year", "student"],
-                  "jp": "きょねんはがくせいじゃなかったです",
-                  "meaning": {
-                    "id": "Tahun lalu saya bukan pelajar.",
-                    "en": "I wasn't a student last year."
-                  }
-                }
-              ],
-              "recap": true
-            }
-          ],
+          "cards": [],
           "exercises": [
-            "two-170-l06",
-            "two-171-l02",
-            "two-172-l04",
-            "two-175-l07",
-            "two-176-l03",
-            "two-173-l09",
-            "two-179-l05",
-            "two-174-l03",
-            "two-177-l04",
-            "two-178-l02",
-            "two-182-l03",
-            "two-181-l04"
+            "two-198-l06",
+            "two-199-l07",
+            "two-200-l06j",
+            "two-211-l02",
+            "two-201-l06",
+            "two-212-l04",
+            "two-202-l06j",
+            "two-213-l09",
+            "two-203-l06",
+            "two-214-l03",
+            "two-218-l05",
+            "two-216-l04"
           ]
         }
       ]
@@ -2158,7 +2033,8 @@
             "en": "How was the weather?"
           },
           "tokens": ["てんき", "は", "どう", "でしたか"],
-          "key": "three-215-l06"
+          "distractors": ["たのしい"],
+          "key": "three-255-l06"
         },
         {
           "kind": "drill",
@@ -2172,7 +2048,7 @@
           "after": "はれでした",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-224-l09"
+          "key": "three-264-l09"
         },
         {
           "kind": "drill",
@@ -2194,7 +2070,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-226-l03"
+          "key": "three-266-l03"
         },
         {
           "kind": "drill",
@@ -2216,7 +2092,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-216-l02"
+          "key": "three-256-l02"
         },
         {
           "kind": "drill",
@@ -2227,7 +2103,8 @@
             "en": "It was sunny yesterday."
           },
           "tokens": ["きのう", "は", "はれ", "でした"],
-          "key": "three-222-l06"
+          "distractors": ["さす"],
+          "key": "three-262-l06"
         },
         {
           "kind": "drill",
@@ -2249,7 +2126,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-228-l03"
+          "key": "three-268-l03"
         },
         {
           "kind": "drill",
@@ -2271,19 +2148,48 @@
             }
           ],
           "answer": 0,
-          "key": "three-227-l02"
+          "key": "three-267-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tenki", "dou"],
+          "type": "L06",
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Bagaimana cuacanya?",
-            "en": "How was the weather?"
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "choices": ["てんきはどうでしたか", "きのうははれでした", "いいえ、あめじゃなかったです"],
-          "answer": 0,
-          "key": "three-243-l04"
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["さす"],
+          "key": "three-283-l06"
+        },
+        {
+          "kind": "write",
+          "target": "deshita",
+          "prompt": {
+            "id": "Tulis: “Bagaimana cuacanya?”",
+            "en": "Write: “How was the weather?”"
+          },
+          "accept": ["^(?:てんき|天気)は(?:どう)でしたか$"],
+          "example": "てんきはどうでしたか",
+          "words": ["tenki", "dou"],
+          "key": "three-284-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "rain"],
+          "jp": "きのうはあめでしたか",
+          "meaning": {
+            "id": "Apakah kemarin hujan?",
+            "en": "Did it rain yesterday?"
+          },
+          "decoys": [
+            {
+              "id": "angin",
+              "en": "wind"
+            }
+          ],
+          "key": "three-285-l06j"
         },
         {
           "kind": "write",
@@ -2295,48 +2201,115 @@
           "accept": ["^(?:きのう|昨日)は(?:はれ|晴れ)でした$"],
           "example": "きのうははれでした",
           "words": ["yesterday", "sunny"],
-          "key": "three-248-l07"
-        },
-        {
-          "key": "three-271-l05",
-          "kind": "match",
-          "words": ["sunny", "spring", "summer", "autumn"]
+          "key": "three-287-l07"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["fun-a"],
-          "jp": "たのしい",
-          "choices": [
-            {
-              "id": "menyenangkan",
-              "en": "fun"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "menarik",
-              "en": "interesting"
-            }
-          ],
-          "answer": 0,
-          "key": "three-273-l03"
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["あめ"],
+          "key": "three-286-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L04",
           "words": ["tenki", "dou"],
           "meaning": {
             "id": "Bagaimana cuacanya?",
             "en": "How was the weather?"
           },
-          "before": "てんき",
-          "after": "どうでしたか",
-          "choices": ["は", "の", "に"],
+          "choices": ["てんきはどうでしたか", "きのうははれでした", "いいえ、あめじゃなかったです"],
           "answer": 0,
-          "key": "three-244-l09"
+          "key": "three-295-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["たのしい"],
+          "key": "three-288-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fun-a"],
+          "meaning": {
+            "id": "menyenangkan",
+            "en": "fun"
+          },
+          "choices": ["たのしい", "さす", "おもしろい"],
+          "answer": 0,
+          "key": "three-298-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["おもしろい"],
+          "key": "three-289-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "sunny"],
+          "meaning": {
+            "id": "Kemarin cerah.",
+            "en": "It was sunny yesterday."
+          },
+          "choices": ["きのうははれでした", "てんきはどうでしたか", "はい、あめでした"],
+          "answer": 0,
+          "key": "three-299-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["つまらない"],
+          "key": "three-290-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["interesting"],
+          "meaning": {
+            "id": "menarik",
+            "en": "interesting"
+          },
+          "choices": ["おもしろい", "さす", "かさ"],
+          "answer": 0,
+          "key": "three-301-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["たのしい"],
+          "key": "three-329-l06"
         },
         {
           "kind": "drill",
@@ -2358,45 +2331,124 @@
             }
           ],
           "answer": 0,
-          "key": "three-270-l02"
+          "key": "three-342-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["つまらない"],
+          "key": "three-330-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["interesting"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "menarik",
-            "en": "interesting"
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
-          "choices": ["おもしろい", "さす", "かさ"],
+          "choices": ["あなたはがくせいです", "きのうははれでした", "きのうはあめじゃなかったです"],
           "answer": 0,
-          "key": "three-249-l04"
+          "key": "three-343-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["おもしろい"],
+          "key": "three-331-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tenki", "dou"],
+          "meaning": {
+            "id": "Bagaimana cuacanya?",
+            "en": "How was the weather?"
+          },
+          "before": "てんき",
+          "after": "どうでしたか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-344-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["つまらない"],
+          "key": "three-332-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["boring"],
-          "jp": "つまらない",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
           "choices": [
             {
-              "id": "membosankan",
-              "en": "boring"
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
             },
             {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
+              "id": "Kemarin cerah.",
+              "en": "It was sunny yesterday."
             },
             {
-              "id": "menyenangkan",
-              "en": "fun"
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
             }
           ],
           "answer": 0,
-          "key": "three-281-l03"
+          "key": "three-345-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
+          },
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["あめ"],
+          "key": "three-334-l06"
+        },
+        {
+          "key": "three-349-l05",
+          "kind": "match",
+          "words": ["sky", "sunny", "spring", "summer"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["さす"],
+          "key": "three-335-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["fun-a"],
           "jp": "たのしい",
           "choices": [
@@ -2414,254 +2466,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-275-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "day-off"],
-          "meaning": {
-            "id": "Kemarin hari libur.",
-            "en": "Yesterday was a day off."
-          },
-          "choices": ["きのうはやすみでした", "きのうははれでした", "あついなつでした"],
-          "answer": 0,
-          "key": "three-250-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["interesting"],
-          "jp": "おもしろい",
-          "choices": ["おもしろい", "さす", "かさ"],
-          "answer": 0,
-          "key": "three-284-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["boring"],
-          "meaning": {
-            "id": "membosankan",
-            "en": "boring"
-          },
-          "choices": ["つまらない", "さす", "たのしい"],
-          "answer": 0,
-          "key": "three-251-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
-          "choices": [
-            {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Bagaimana cuacanya?",
-              "en": "How was the weather?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-287-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "sunny"],
-          "meaning": {
-            "id": "Kemarin cerah.",
-            "en": "It was sunny yesterday."
-          },
-          "choices": ["きのうははれでした", "てんきはどうでしたか", "はい、あめでした"],
-          "answer": 0,
-          "key": "three-288-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            }
-          ],
-          "answer": 0,
-          "key": "three-289-l03"
-        },
-        {
-          "kind": "write",
-          "target": "deshita",
-          "prompt": {
-            "id": "Tulis: “Bagaimana cuacanya?”",
-            "en": "Write: “How was the weather?”"
-          },
-          "accept": ["^(?:てんき|天気)は(?:どう)でしたか$"],
-          "example": "てんきはどうでしたか",
-          "words": ["tenki", "dou"],
-          "key": "three-290-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fun-a"],
-          "meaning": {
-            "id": "menyenangkan",
-            "en": "fun"
-          },
-          "choices": ["たのしい", "さす", "おもしろい"],
-          "answer": 0,
-          "key": "three-292-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["student"],
-          "jp": "がくせい",
-          "choices": [
-            {
-              "id": "mahasiswa",
-              "en": "college student"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "membosankan",
-              "en": "boring"
-            }
-          ],
-          "answer": 0,
-          "key": "three-291-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yesterday", "day-off"],
-          "jp": "きのうはやすみでした",
-          "choices": [
-            {
-              "id": "Kemarin hari libur.",
-              "en": "Yesterday was a day off."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Musim panasnya panas.",
-              "en": "It was a hot summer."
-            }
-          ],
-          "answer": 0,
-          "key": "three-294-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "choices": ["あなたはがくせいです", "きのうははれでした", "きのうはあめじゃなかったです"],
-          "answer": 0,
-          "key": "three-295-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tenki", "dou"],
-          "jp": "てんきはどうでしたか",
-          "choices": [
-            {
-              "id": "Bagaimana cuacanya?",
-              "en": "How was the weather?"
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            }
-          ],
-          "answer": 0,
-          "key": "three-296-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["student"],
-          "jp": "がくせい",
-          "choices": [
-            {
-              "id": "mahasiswa",
-              "en": "college student"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "membosankan",
-              "en": "boring"
-            }
-          ],
-          "answer": 0,
-          "key": "three-293-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["umbrella"],
-          "meaning": {
-            "id": "payung",
-            "en": "umbrella"
-          },
-          "choices": ["かさ", "さす", "おもしろい"],
-          "answer": 0,
-          "key": "three-298-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["teacher"],
-          "jp": "せんせい",
-          "choices": [
-            {
-              "id": "guru",
-              "en": "teacher"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "musim",
-              "en": "season"
-            }
-          ],
-          "answer": 0,
-          "key": "three-297-l03"
+          "key": "three-346-l03"
         }
       ],
       "sessions": [
@@ -2676,48 +2481,48 @@
             "feel-listen",
             "boring-guided",
             "feel-words",
-            "three-215-l06",
-            "three-224-l09",
+            "three-255-l06",
+            "three-264-l09",
             "fun-guided",
-            "three-226-l03",
-            "three-216-l02",
-            "three-222-l06",
-            "three-228-l03",
-            "three-227-l02"
+            "three-266-l03",
+            "three-256-l02",
+            "three-262-l06",
+            "three-268-l03",
+            "three-267-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-243-l04",
-            "three-248-l07",
-            "three-271-l05",
-            "three-273-l03",
-            "three-244-l09",
-            "three-270-l02",
-            "three-249-l04",
-            "three-281-l03",
-            "three-275-l02",
-            "three-250-l04",
-            "three-284-l02j",
-            "three-251-l04"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "three-287-l02",
-            "three-288-l04",
-            "three-289-l03",
-            "three-290-l07",
-            "three-292-l04",
-            "three-291-l03",
-            "three-294-l02",
+            "three-283-l06",
+            "three-284-l07",
+            "three-285-l06j",
+            "three-287-l07",
+            "three-286-l06",
             "three-295-l04",
-            "three-296-l03",
-            "three-293-l02",
+            "three-288-l06",
             "three-298-l04",
-            "three-297-l03"
+            "three-289-l06",
+            "three-299-l04",
+            "three-290-l06",
+            "three-301-l04"
+          ]
+        },
+        {
+          "cards": [],
+          "exercises": [
+            "three-329-l06",
+            "three-342-l02",
+            "three-330-l06",
+            "three-343-l04",
+            "three-331-l06",
+            "three-344-l09",
+            "three-332-l06",
+            "three-345-l03",
+            "three-334-l06",
+            "three-349-l05",
+            "three-335-l06",
+            "three-346-l03"
           ]
         }
       ]
@@ -2899,7 +2704,19 @@
           "words": ["yesterday", "rain"]
         },
         {
-          "key": "four-333-l05",
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
+          },
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["くもり"],
+          "key": "four-386-l06"
+        },
+        {
+          "key": "four-388-l05",
           "kind": "match",
           "words": ["cool", "warm", "season", "fun-a"]
         },
@@ -2923,51 +2740,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-331-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yesterday", "rain"],
-          "jp": "きのうはあめでしたか",
-          "choices": [
-            {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tahun lalu saya bukan pelajar.",
-              "en": "I wasn't a student last year."
-            }
-          ],
-          "answer": 0,
-          "key": "four-332-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sky"],
-          "jp": "そら",
-          "choices": [
-            {
-              "id": "langit",
-              "en": "sky"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "membosankan",
-              "en": "boring"
-            }
-          ],
-          "answer": 0,
-          "key": "four-334-l03"
+          "key": "four-385-l03"
         },
         {
           "kind": "drill",
@@ -2989,17 +2762,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-335-l02"
+          "key": "four-390-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yesterday", "snow"],
-          "jp": "きのうはゆきでした",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["かぜ"],
+          "key": "four-392-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yesterday", "day-off"],
+          "jp": "きのうはやすみでした",
           "choices": [
             {
-              "id": "Kemarin turun salju.",
-              "en": "It snowed yesterday."
+              "id": "Kemarin hari libur.",
+              "en": "Yesterday was a day off."
             },
             {
               "id": "Kemarin cerah.",
@@ -3011,176 +2796,17 @@
             }
           ],
           "answer": 0,
-          "key": "four-336-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["snow"],
-          "jp": "ゆき",
-          "choices": [
-            {
-              "id": "salju",
-              "en": "snow"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "menarik",
-              "en": "interesting"
-            }
-          ],
-          "answer": 0,
-          "key": "four-340-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "snow"],
-          "meaning": {
-            "id": "Kemarin turun salju.",
-            "en": "It snowed yesterday."
-          },
-          "choices": ["きのうはゆきでした", "きのうははれでした", "あついなつでした"],
-          "answer": 0,
-          "key": "four-360-l04"
+          "key": "four-387-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yesterday", "rain"],
-          "jp": "きのうはあめでしたか",
+          "words": ["sky"],
+          "jp": "そら",
           "choices": [
             {
-              "id": "Apakah kemarin hujan?",
-              "en": "Did it rain yesterday?"
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tahun lalu saya bukan pelajar.",
-              "en": "I wasn't a student last year."
-            }
-          ],
-          "answer": 0,
-          "key": "four-382-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yes", "rain"],
-          "jp": "はい、あめでした",
-          "choices": [
-            {
-              "id": "Ya, hujan.",
-              "en": "Yes, it rained."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            }
-          ],
-          "answer": 0,
-          "key": "four-384-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cloudy"],
-          "meaning": {
-            "id": "mendung",
-            "en": "cloudy"
-          },
-          "choices": ["くもり", "さす", "つまらない"],
-          "answer": 0,
-          "key": "four-361-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sunny"],
-          "jp": "はれ",
-          "choices": [
-            {
-              "id": "cerah",
-              "en": "sunny"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "menarik",
-              "en": "interesting"
-            }
-          ],
-          "answer": 0,
-          "key": "four-386-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yesterday", "rain"],
-          "jp": "きのうはあめでした",
-          "choices": ["きのうはあめでした", "きのうははれでした", "てんきはどうでしたか"],
-          "answer": 0,
-          "key": "four-385-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "rain"],
-          "meaning": {
-            "id": "Apakah kemarin hujan?",
-            "en": "Did it rain yesterday?"
-          },
-          "choices": [
-            "きのうはあめでしたか",
-            "きのうははれでした",
-            "きょねんはがくせいじゃなかったです"
-          ],
-          "answer": 0,
-          "key": "four-362-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["winter"],
-          "jp": "ふゆ",
-          "choices": [
-            {
-              "id": "musim dingin",
-              "en": "winter"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "menarik",
-              "en": "interesting"
-            }
-          ],
-          "answer": 0,
-          "key": "four-394-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["cloudy"],
-          "jp": "くもり",
-          "choices": [
-            {
-              "id": "mendung",
-              "en": "cloudy"
+              "id": "langit",
+              "en": "sky"
             },
             {
               "id": "memakai (payung)",
@@ -3192,63 +2818,151 @@
             }
           ],
           "answer": 0,
-          "key": "four-388-l02"
+          "key": "four-389-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["てんき"],
+          "key": "four-414-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tenki"],
+          "words": ["yesterday", "rain"],
           "meaning": {
-            "id": "cuaca",
-            "en": "weather"
+            "id": "Kemarin hujan.",
+            "en": "It rained yesterday."
           },
-          "choices": ["てんき", "さす", "かさ"],
+          "choices": ["きのうはあめでした", "きのうははれでした", "てんきはどうでしたか"],
           "answer": 0,
-          "key": "four-363-l04"
+          "key": "four-426-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["hot-weather"],
-          "jp": "あつい",
-          "choices": [
-            {
-              "id": "panas (cuaca)",
-              "en": "hot (weather)"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "menyenangkan",
-              "en": "fun"
-            }
-          ],
-          "answer": 0,
-          "key": "four-402-l03"
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["くもり"],
+          "key": "four-415-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["last-year", "student"],
-          "jp": "きょねんはがくせいじゃなかったです",
-          "choices": [
-            {
-              "id": "Tahun lalu saya bukan pelajar.",
-              "en": "I wasn't a student last year."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            },
-            {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            }
-          ],
+          "type": "L04",
+          "words": ["rain"],
+          "meaning": {
+            "id": "hujan",
+            "en": "rain"
+          },
+          "choices": ["あめ", "さす", "つまらない"],
           "answer": 0,
-          "key": "four-392-l02"
+          "key": "four-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["てんき"],
+          "key": "four-416-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "day-off"],
+          "meaning": {
+            "id": "Kemarin hari libur.",
+            "en": "Yesterday was a day off."
+          },
+          "choices": ["きのうはやすみでした", "きのうははれでした", "あついなつでした"],
+          "answer": 0,
+          "key": "four-429-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["student", "yes"],
+          "meaning": {
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
+          },
+          "tokens": ["はい、", "がくせい", "です"],
+          "distractors": ["かぜ"],
+          "key": "four-417-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wind"],
+          "meaning": {
+            "id": "angin",
+            "en": "wind"
+          },
+          "choices": ["かぜ", "さす", "たのしい"],
+          "answer": 0,
+          "key": "four-431-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "friend", "rina"],
+          "meaning": {
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
+          },
+          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "distractors": ["くもり"],
+          "key": "four-418-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "snow"],
+          "meaning": {
+            "id": "Kemarin turun salju.",
+            "en": "It snowed yesterday."
+          },
+          "choices": ["きのうはゆきでした", "きのうははれでした", "あついなつでした"],
+          "answer": 0,
+          "key": "four-432-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rina", "friend"],
+          "meaning": {
+            "id": "Dia adalah teman Rina.",
+            "en": "They are Rina’s friend."
+          },
+          "tokens": ["リナさんの", "ともだち", "です"],
+          "distractors": ["そら"],
+          "key": "four-419-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cloudy"],
+          "meaning": {
+            "id": "mendung",
+            "en": "cloudy"
+          },
+          "choices": ["くもり", "さす", "つまらない"],
+          "answer": 0,
+          "key": "four-434-l04"
         }
       ],
       "sessions": [
@@ -3258,32 +2972,32 @@
             "mix-listen",
             "mix-read",
             "deshita-transfer",
-            "four-333-l05",
-            "four-331-l03",
+            "four-386-l06",
+            "four-388-l05",
             "neg-transfer",
-            "four-332-l02",
-            "four-334-l03",
-            "four-335-l02",
-            "four-336-l03",
+            "four-385-l03",
+            "four-390-l02",
+            "four-392-l06",
             "ask-transfer",
-            "four-340-l02"
+            "four-387-l02",
+            "four-389-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-360-l04",
-            "four-382-l03",
-            "four-384-l02",
-            "four-361-l04",
-            "four-386-l03",
-            "four-385-l02j",
-            "four-362-l04",
-            "four-394-l03",
-            "four-388-l02",
-            "four-363-l04",
-            "four-402-l03",
-            "four-392-l02"
+            "four-414-l06",
+            "four-426-l04",
+            "four-415-l06",
+            "four-428-l04",
+            "four-416-l06",
+            "four-429-l04",
+            "four-417-l06",
+            "four-431-l04",
+            "four-418-l06",
+            "four-432-l04",
+            "four-419-l06",
+            "four-434-l04"
           ]
         }
       ]
@@ -3416,41 +3130,107 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yes", "rain"],
+          "type": "L06",
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Ya, hujan.",
-            "en": "Yes, it rained."
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
           },
-          "choices": ["はい、あめでした", "きのうははれでした", "きのうはあめじゃなかったです"],
+          "tokens": ["わたし", "も", "がくせい", "です"],
+          "distractors": ["ゆき"],
+          "key": "palm-459-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "rain"],
+          "meaning": {
+            "id": "Apakah kemarin hujan?",
+            "en": "Did it rain yesterday?"
+          },
+          "choices": [
+            "きのうはあめでしたか",
+            "きのうははれでした",
+            "きょねんはがくせいじゃなかったです"
+          ],
           "answer": 0,
-          "key": "palm-405-l04"
+          "key": "palm-461-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yesterday", "rain"],
-          "jp": "きのうはあめじゃなかったです",
+          "words": ["yesterday", "snow"],
+          "jp": "きのうはゆきでした",
           "choices": [
             {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
+              "id": "Kemarin turun salju.",
+              "en": "It snowed yesterday."
             },
             {
               "id": "Kemarin cerah.",
               "en": "It was sunny yesterday."
+            },
+            {
+              "id": "Musim panasnya panas.",
+              "en": "It was a hot summer."
             }
           ],
           "answer": 0,
-          "key": "palm-409-l03"
+          "key": "palm-462-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "student"],
+          "meaning": {
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
+          },
+          "tokens": ["ともだち", "も", "がくせい", "です"],
+          "distractors": ["ゆき"],
+          "key": "palm-463-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["yes", "rain"],
+          "jp": "はい、あめでした",
+          "choices": [
+            {
+              "id": "Ya, hujan.",
+              "en": "Yes, it rained."
+            },
+            {
+              "id": "Kemarin cerah.",
+              "en": "It was sunny yesterday."
+            },
+            {
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-464-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["last-year", "student"],
+          "meaning": {
+            "id": "Tahun lalu saya bukan pelajar.",
+            "en": "I wasn't a student last year."
+          },
+          "choices": [
+            "きょねんはがくせいじゃなかったです",
+            "いいえ、あめじゃなかったです",
+            "きのうはあめじゃなかったです"
+          ],
+          "answer": 0,
+          "key": "palm-473-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["no", "rain"],
           "jp": "いいえ、あめじゃなかったです",
           "choices": [
@@ -3468,119 +3248,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-404-l02"
+          "key": "palm-482-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hot-weather", "summer"],
+          "type": "L06",
+          "words": ["this", "book"],
           "meaning": {
-            "id": "Musim panasnya panas.",
-            "en": "It was a hot summer."
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
           },
-          "choices": ["あついなつでした", "きのうははれでした", "きのうはあめじゃなかったです"],
-          "answer": 0,
-          "key": "palm-408-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["last-year", "student"],
-          "jp": "きょねんはがくせいじゃなかったです",
-          "choices": [
-            {
-              "id": "Tahun lalu saya bukan pelajar.",
-              "en": "I wasn't a student last year."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            },
-            {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-412-l03"
+          "tokens": ["これ", "は", "ほん", "です"],
+          "distractors": ["てんき"],
+          "key": "palm-467-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
               "id": "Kemarin cerah.",
               "en": "It was sunny yesterday."
             },
             {
-              "id": "Kemarin tidak hujan.",
-              "en": "It didn't rain yesterday."
+              "id": "Bagaimana cuacanya?",
+              "en": "How was the weather?"
             }
           ],
           "answer": 0,
-          "key": "palm-407-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "choices": ["あなたはせんせいです", "きのうははれでした", "いいえ、あめじゃなかったです"],
-          "answer": 0,
-          "key": "palm-411-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tahun lalu saya bukan pelajar.",
-              "en": "I wasn't a student last year."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-421-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-416-l02"
+          "key": "palm-476-l02"
         }
       ],
       "sessions": [
@@ -3589,16 +3291,16 @@
           "exercises": [
             "palm-deshita",
             "palm-listen",
-            "palm-405-l04",
-            "palm-409-l03",
+            "palm-459-l06",
+            "palm-461-l04",
+            "palm-462-l03",
             "palm-neg",
-            "palm-404-l02",
-            "palm-408-l04",
-            "palm-412-l03",
-            "palm-407-l02",
-            "palm-411-l04",
-            "palm-421-l03",
-            "palm-416-l02"
+            "palm-463-l06",
+            "palm-464-l02",
+            "palm-473-l04",
+            "palm-482-l03",
+            "palm-467-l06",
+            "palm-476-l02"
           ]
         }
       ]
@@ -3754,32 +3456,130 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "pupil"],
+          "words": ["yes", "rain"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Ya, hujan.",
+            "en": "Yes, it rained."
           },
-          "choices": [
-            "わたしはせいとです",
-            "きのうははれでした",
-            "きょねんはがくせいじゃなかったです"
-          ],
+          "choices": ["はい、あめでした", "きのうははれでした", "きのうはあめじゃなかったです"],
           "answer": 0,
-          "key": "review-439-l04"
+          "key": "review-494-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "pencil"],
+          "meaning": {
+            "id": "Itu adalah pensil.",
+            "en": "That is a pencil."
+          },
+          "tokens": ["それ", "は", "えんぴつ", "です"],
+          "distractors": ["そら"],
+          "key": "review-496-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yes", "rain"],
-          "jp": "はい、あめでした",
+          "words": ["yesterday", "rain"],
+          "jp": "きのうはあめでしたか",
           "choices": [
             {
-              "id": "Ya, hujan.",
-              "en": "Yes, it rained."
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
             },
             {
               "id": "Kemarin cerah.",
               "en": "It was sunny yesterday."
+            },
+            {
+              "id": "Tahun lalu saya bukan pelajar.",
+              "en": "I wasn't a student last year."
+            }
+          ],
+          "answer": 0,
+          "key": "review-497-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tenki"],
+          "meaning": {
+            "id": "cuaca",
+            "en": "weather"
+          },
+          "choices": ["てんき", "さす", "かさ"],
+          "answer": 0,
+          "key": "review-498-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sunny"],
+          "jp": "はれ",
+          "choices": [
+            {
+              "id": "cerah",
+              "en": "sunny"
+            },
+            {
+              "id": "memakai (payung)",
+              "en": "to open (an umbrella)"
+            },
+            {
+              "id": "menarik",
+              "en": "interesting"
+            }
+          ],
+          "answer": 0,
+          "key": "review-499-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["snow"],
+          "jp": "ゆき",
+          "choices": [
+            {
+              "id": "salju",
+              "en": "snow"
+            },
+            {
+              "id": "memakai (payung)",
+              "en": "to open (an umbrella)"
+            },
+            {
+              "id": "menarik",
+              "en": "interesting"
+            }
+          ],
+          "answer": 0,
+          "key": "review-500-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "what"],
+          "meaning": {
+            "id": "Itu apa?",
+            "en": "What is that?"
+          },
+          "tokens": ["それ", "は", "なん", "ですか"],
+          "distractors": ["あめ"],
+          "key": "review-503-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["last-year", "student"],
+          "jp": "きょねんはがくせいじゃなかったです",
+          "choices": [
+            {
+              "id": "Tahun lalu saya bukan pelajar.",
+              "en": "I wasn't a student last year."
+            },
+            {
+              "id": "Tidak, tidak hujan.",
+              "en": "No, it didn't rain."
             },
             {
               "id": "Kemarin tidak hujan.",
@@ -3787,123 +3587,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-441-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
-            },
-            {
-              "id": "Kemarin cerah.",
-              "en": "It was sunny yesterday."
-            },
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            }
-          ],
-          "answer": 0,
-          "key": "review-440-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sky"],
-          "meaning": {
-            "id": "langit",
-            "en": "sky"
-          },
-          "choices": ["そら", "さす", "つまらない"],
-          "answer": 0,
-          "key": "review-442-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["cold-weather"],
-          "jp": "さむい",
-          "choices": [
-            {
-              "id": "dingin (cuaca)",
-              "en": "cold (weather)"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "payung",
-              "en": "umbrella"
-            }
-          ],
-          "answer": 0,
-          "key": "review-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tenki"],
-          "jp": "てんき",
-          "choices": [
-            {
-              "id": "cuaca",
-              "en": "weather"
-            },
-            {
-              "id": "memakai (payung)",
-              "en": "to open (an umbrella)"
-            },
-            {
-              "id": "payung",
-              "en": "umbrella"
-            }
-          ],
-          "answer": 0,
-          "key": "review-444-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "choices": [
-            "わたしはりゅうがくせいです",
-            "きのうははれでした",
-            "いいえ、あめじゃなかったです"
-          ],
-          "answer": 0,
-          "key": "review-445-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["no", "rain"],
-          "jp": "いいえ、あめじゃなかったです",
-          "choices": [
-            {
-              "id": "Tidak, tidak hujan.",
-              "en": "No, it didn't rain."
-            },
-            {
-              "id": "Tahun lalu saya bukan pelajar.",
-              "en": "I wasn't a student last year."
-            },
-            {
-              "id": "Bagaimana cuacanya?",
-              "en": "How was the weather?"
-            }
-          ],
-          "answer": 0,
-          "key": "review-447-l03"
+          "key": "review-502-l02"
         }
       ],
       "sessions": [
@@ -3913,19 +3597,19 @@
             "review-deshita",
             "review-listen",
             "review-words-weather",
-            "review-439-l04",
-            "review-441-l03",
+            "review-494-l04",
+            "review-496-l06",
+            "review-497-l03",
             "review-neg",
             "review-words-sky",
-            "review-440-l02",
-            "review-442-l04",
+            "review-498-l04",
             "review-words-seasons",
-            "review-443-l03",
+            "review-499-l03",
             "review-words-temp",
-            "review-444-l02",
+            "review-500-l02",
             "review-words-feel",
-            "review-445-l04",
-            "review-447-l03"
+            "review-503-l06",
+            "review-502-l02"
           ]
         }
       ]

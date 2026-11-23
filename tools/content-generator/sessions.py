@@ -31,7 +31,9 @@ ROLES = {
     'palm': ['L06', 'L02', 'L09', 'L04', 'L03'],
     'any': ['L03', 'L04', 'L02', 'L06', 'L09', 'L07', 'L05', 'L02j', 'L03w', 'L04w', 'L02w', 'L02wj'],
     'review': ['L04', 'L02', 'L06', 'L03', 'L09', 'L07', 'L04w', 'L03w', 'L02w', 'L05'],
+    'build': ['L06', 'L07', 'L06j'],
 }
+BUILD = ('L06', 'L07')
 PLAYER = {'read': 'L03', 'carrier': 'L03', 'listen': 'L02', 'match': 'L05', 'write': 'L07'}
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 CLIPS = json.load(open(os.path.join(ROOT, 'src/assets/voice/index.json'), encoding='utf-8'))['clips']
@@ -208,6 +210,7 @@ class Builder:
             self.used.add(signature(exercise))
             self.local.add(signature(exercise))
         self.counter = 0
+        self.failed = set()
         for step in paw['steps']:
             pool.age(1)
             self.step(paw, step, pool)
@@ -220,13 +223,8 @@ class Builder:
     def step(self, paw, step, pool):
         key = step['key']
         toe = key not in SIZE
+        known = set(pool.words)
         groups = split_cards(step['cards'], BASE[key], toe)
-        seen = []
-        for group in groups:
-            # Pola jari ini diulang sebentar di awal tiap sesi berikutnya.
-            recap = [{**card, 'recap': True} for card in seen]
-            seen += [card for card in group if 'pattern' in card]
-            group[:0] = recap
         for card in step['cards']:
             card.pop('session', None)
         lines = lines_of(paw, step)
@@ -260,6 +258,11 @@ class Builder:
                 if self.taught(line, pool, paw) and has_clip(line['jp']) and line['jp'] not in pool.lines:
                     pool.lines[line['jp']] = (line, 0)
             last = index == len(groups) - 1
+            if (last and toe and not chunks and len(groups) < MAX_TOE_SESSIONS
+                    and sum(e['kind'] == 'match' for e in authored) > 1):
+                # G19: pasangan karangan yang masih menumpuk mendapat satu sesi latihan lagi tanpa kartu baru.
+                groups.append([])
+                last = False
             ready = chunks[index] if chunks else [e for e in authored if last or self.teachable(e, pool, paw)]
             if not chunks and not last:
                 # G19: satu L05 per sesi; pasangan karangan lainnya menunggu sesi berikutnya.
@@ -271,9 +274,12 @@ class Builder:
             size = max(SIZE.get(key, TOE_SIZE), len(ready), 2 * same - 1)
             skip = ('L05',) if key in SIZE else ()
             want = 3 * (size - len(ready)) + 8
-            drills = self.fill(role, pool, want, paw, step, skip)
+            # Sesi 2 dan 3 sebuah jari: paling tidak separuh soalnya menyusun atau mengetik.
+            build = math.ceil(size / 2) if toe and index > 0 else 0
+            drills = self.fill('build', pool, 2 * build, paw, step) if build else []
+            drills += self.fill(role, pool, want, paw, step, skip)
             drills += self.fill('any', pool, want - len(drills), paw, step, skip)
-            exercises = self.arrange(ready, drills, size)
+            exercises = self.arrange(ready, drills, size, build)
             sessions.append({'cards': cards, 'exercises': exercises})
         while len(sessions) > 1 and len(sessions[-1]['exercises']) < MIN_SESSION:
             tail = sessions.pop()
@@ -282,12 +288,46 @@ class Builder:
             sessions[-1]['exercises'] = self.arrange([e for e in merged if e['kind'] != 'drill' and e in step['exercises']],
                                                      [e for e in merged if not (e['kind'] != 'drill' and e in step['exercises'])],
                                                      len(merged))
+        self.spread_matches(sessions, known)
         for session in sessions:
             step['exercises'] += [e for e in session['exercises'] if e not in step['exercises']]
             session['exercises'] = [e['key'] for e in session['exercises']]
         step['sessions'] = sessions
 
-    def arrange(self, authored, drills, size):
+    def spread_matches(self, sessions, known):
+        """G19: pasangan karangan yang menumpuk di satu sesi pindah ke sesi lain jari ini yang belum punya L05."""
+        taught = []
+        for session in sessions:
+            known = known | {w for card in session['cards'] for w in card.get('words', [])}
+            taught.append(known)
+        for index, session in enumerate(sessions):
+            matches = [e for e in session['exercises'] if e['kind'] == 'match']
+            moved = False
+            for extra in [e for e in matches if 'sig' not in e][1 if all('sig' not in e for e in matches) else 0:]:
+                # Sesi lain tanpa L05, atau yang L05-nya buatan generator (diganti pasangan karangan ini).
+                def room(t):
+                    there = [e for e in sessions[t]['exercises'] if e['kind'] == 'match']
+                    return not there or len(there) == 1 and 'sig' in there[0]
+                target = next((t for t in range(len(sessions)) if t != index
+                               and set(extra['words']) <= taught[t] and room(t)), None)
+                if target is None:
+                    continue
+                session['exercises'].remove(extra)
+                there = sessions[target]['exercises']
+                made = next((n for n, e in enumerate(there) if e['kind'] == 'match'), None)
+                if made is None:
+                    there.insert(len(there) // 2, extra)
+                else:
+                    self.used.discard(there[made]['sig'])
+                    there[made] = extra
+                moved = True
+            if moved:
+                own = session['exercises']
+                build = sum(player_type(e) in BUILD for e in own)
+                session['exercises'] = self.arrange([e for e in own if e['kind'] != 'drill'],
+                                                    [e for e in own if e['kind'] == 'drill'], len(own), build)
+
+    def arrange(self, authored, drills, size, build=0):
         """Urutkan soal sesi: jenis soal tidak sama dua kali berturut-turut dan jenis yang jarang didahulukan."""
         out, rest, extra = [], list(authored), list(drills)
         while rest or (len(out) < size and extra):
@@ -303,7 +343,8 @@ class Builder:
             # Soal karangan yang jenisnya menumpuk didahulukan, supaya tidak tersisa berderet di akhir sesi.
             urgent = {kind for kind in left if 2 * left.count(kind) + 1 >= size - len(out)}
             near = {sentence(e) for e in out[-3:]} - {None}
-            options.sort(key=lambda e: (sentence(e) in near, player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
+            short = sum(player_type(e) in BUILD for e in out) < build
+            options.sort(key=lambda e: (sentence(e) in near, short and player_type(e) not in BUILD, player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
                                         urgent else 0, player_type(e) in prev, used.count(player_type(e)), e not in rest))
             pick = options[0]
             (rest if pick in rest else extra).remove(pick)
@@ -336,7 +377,7 @@ class Builder:
             return []
         types = [kind for kind in ROLES[role] if kind not in skip]
         ranks = (0, 1, 2) if role != 'mix' else (2, 1, 0)
-        cap = max(2, math.ceil(count / 4))
+        cap = count if role == 'build' else max(2, math.ceil(count / 4))
         chosen, made, last_len = [], {}, -1
         while len(chosen) < count and len(chosen) != last_len:
             last_len = len(chosen)
@@ -364,7 +405,7 @@ class Builder:
                 if quick in self.local or quick in self.failed:
                     continue
                 # Satu soal sekali per Paw; Paw berikutnya boleh menanyakan materi lama dengan pengecoh lain.
-                for shift in range(3):
+                for shift in range(6 if base in ('L06', 'L06j') else 3):
                     drill = self.drill(base, item, words, pool, paw, step, shift)
                     if not drill or drill['sig'] in self.local:
                         break
@@ -375,7 +416,7 @@ class Builder:
                     self.counter += 1
                     drill['key'] = f"{step['key']}-{self.counter:02d}-{base.lower()}"
                     return drill
-                if base in ('L06', 'L07') or (base.startswith('L02') and not has_clip(item['jp'])) or (base == 'L09' and not drill):
+                if base in ('L06', 'L07', 'L06j') or (base.startswith('L02') and not has_clip(item['jp'])) or (base == 'L09' and not drill):
                     self.failed.add(quick)
         return None
 
@@ -397,7 +438,8 @@ class Builder:
     def drill(self, kind, item, is_word, pool, paw, step, shift=0):
         made = self.question(kind, item, is_word, pool, paw, step, shift)
         if made:
-            choices = frozenset(c if isinstance(c, str) else c['id'] for c in made.get('choices', []))
+            choices = frozenset(c if isinstance(c, str) else c['id']
+                                for c in made.get('choices', []) + made.get('distractors', []))
             made['variant'] = (made['sig'], choices)
         return made
 
@@ -427,12 +469,24 @@ class Builder:
             return {**base, 'meaning': meaning, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
         if is_word:
             return None
+        if kind == 'L06j':
+            # Susun arti dari kalimat Jepang yang didengar dan dibaca; ubinnya kata bahasa Indonesia.
+            if not has_clip(jp) or len(meaning['id'].rstrip('.!?').split()) < 3:
+                return None
+            decoy = self.decoy_meaning(item, pool, shift)
+            if not decoy:
+                return None
+            return {**base, 'type': 'L06', 'jp': jp, 'meaning': meaning, 'decoys': [decoy]}
         tokens = tokens_of(item)
         if kind == 'L06':
             if len(tokens) < 3 or ''.join(tokens) != jp:
                 return None
             orders = reorders(tokens)
-            return {**base, 'meaning': meaning, 'tokens': tokens, **({'alternatives': orders} if orders else {})}
+            decoy = self.decoy(item, tokens, pool, shift)
+            if not decoy:
+                return None
+            return {**base, 'meaning': meaning, 'tokens': tokens, 'distractors': [decoy],
+                    **({'alternatives': orders} if orders else {})}
         if kind == 'L09':
             return self.blank(base, item, tokens, pool)
         if kind == 'L07':
@@ -446,6 +500,27 @@ class Builder:
                     'prompt': text(f'Tulis: “{meaning["id"]}”', f'Write: “{meaning["en"]}”'),
                     'accept': [maker.regex(template)], 'example': jp, 'words': words, 'sig': ('L07', jp)}
         return None
+
+    def decoy(self, item, tokens, pool, shift=0):
+        """Satu ubin pengecoh: kata lain yang sudah diajarkan, artinya beda dari semua kata di kalimat."""
+        meanings = {w['meaning']['id'] for k in item['words'] for w in [pool.words.get(k, (None,))[0]] if w}
+        found = [w['jp'] for w, age in sorted(pool.words.values(), key=lambda pair: pair[1])
+                 if w is not None and w['jp'] not in tokens and w['jp'] not in item['jp']
+                 and w['meaning']['id'] not in meanings and not any('a' <= c.lower() <= 'z' for c in w['jp'])]
+        if not found:
+            return None
+        recent = found[:6]
+        return recent[(sum(map(ord, item['jp'])) + shift) % len(recent)]
+
+    def decoy_meaning(self, item, pool, shift=0):
+        said = item['meaning']['id'].lower(), item['meaning']['en'].lower()
+        found = [w['meaning'] for w, age in sorted(pool.words.values(), key=lambda pair: pair[1])
+                 if w is not None and w['key'] not in item['words'] and '(' not in w['meaning']['id']
+                 and w['meaning']['id'].lower() not in said[0] and w['meaning']['en'].lower() not in said[1]]
+        if not found:
+            return None
+        recent = found[:6]
+        return recent[(sum(map(ord, item['jp'])) + shift) % len(recent)]
 
     def blank(self, base, item, tokens, pool):
         known = {line['jp'] for line, _ in pool.lines.values()}

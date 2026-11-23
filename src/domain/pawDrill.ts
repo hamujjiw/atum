@@ -13,6 +13,9 @@ export type PawDrill = {
   choices?: (string | Text)[]
   answer?: number
   tokens?: string[]
+  distractors?: string[]
+  /** Soal susun arti dari kalimat Jepang (`jp`): ubin pengecoh berbahasa Indonesia atau Inggris. */
+  decoys?: Text[]
   alternatives?: string[][]
   before?: string
   after?: string
@@ -36,6 +39,13 @@ export function sessionQuestions<T extends { id: string }>(questions: T[], keys:
   return keys.map((key) => byId.get(key)!)
 }
 
+/** Ubin soal susun arti: kata-kata arti kalimat tanpa tanda baca akhir. */
+export const meaningTiles = (meaning: string) =>
+  meaning
+    .replace(/[.!?]+$/, '')
+    .split(/\s+/)
+    .filter(Boolean)
+
 export function drillQuestion(
   drill: PawDrill,
   local: (text: Text) => string,
@@ -55,11 +65,20 @@ export function drillQuestion(
     case 'L04':
       return { ...base, type: 'L04', prompt: { id: meaning }, choices, answer }
     case 'L06':
+      if (drill.jp)
+        return {
+          ...base,
+          type: 'L06',
+          prompt: { jp: drill.jp, audioText: drill.jp },
+          tokens: meaningTiles(meaning),
+          ...(drill.decoys && { distractors: drill.decoys.map(local) }),
+        }
       return {
         ...base,
         type: 'L06',
         prompt: { id: meaning },
         tokens: drill.tokens!,
+        ...(drill.distractors && { distractors: drill.distractors }),
         ...(drill.alternatives && { alternatives: drill.alternatives }),
       }
     case 'L09':

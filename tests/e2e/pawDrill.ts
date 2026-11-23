@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import type { PawDrill } from '../../src/domain/pawDrill'
+import { meaningTiles, type PawDrill } from '../../src/domain/pawDrill'
 
 // Teks Jepang ditampilkan per kata, jadi nama tombolnya berspasi.
 const loose = (text: string) =>
@@ -7,14 +7,14 @@ const loose = (text: string) =>
     `^${[...text.replace(/\s+/g, '')]
       .map((char) => char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
       .join('\\s*')}$`,
-    'u',
+    'iu',
   )
 
 /** Jawab benar soal tambahan sesi Paw. */
 export async function answerDrill(page: Page, drill: PawDrill) {
   if (drill.type === 'L06') {
     const bank = page.getByRole('group', { name: 'Potongan kata' })
-    for (const token of drill.tokens!)
+    for (const token of drill.jp ? meaningTiles(drill.meaning!.id) : drill.tokens!)
       await bank
         .getByRole('button', { name: loose(token) })
         .first()

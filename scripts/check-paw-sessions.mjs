@@ -27,8 +27,7 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
         .sort()
         .join()
     need(
-      cardKeys(sessions.flatMap(({ cards }) => cards.filter((card) => !card.recap))) ===
-        cardKeys(step.cards),
+      cardKeys(sessions.flatMap(({ cards }) => cards)) === cardKeys(step.cards),
       `${step.key}: kartu sesi tidak sama dengan kartu langkah`,
     )
     if (!step.sessions) continue
@@ -79,8 +78,12 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
         if (q.jp) need(!latin.test(q.jp), `${at}: romaji di soal ${key}`)
         if (q.type === 'L02') need(clips[q.jp], `${at}: klip tidak ada: ${q.jp}`)
         if (q.type === 'L06') {
-          need(q.tokens?.length >= 2 && q.meaning, `${at}: susun kalimat ${key}`)
-          need(!q.tokens.some((token) => latin.test(token)), `${at}: romaji di soal ${key}`)
+          need((q.jp || q.tokens?.length >= 2) && q.meaning, `${at}: susun kalimat ${key}`)
+          need(!(q.tokens ?? []).some((token) => latin.test(token)), `${at}: romaji di soal ${key}`)
+          need(
+            (q.distractors ?? q.decoys)?.length === 1,
+            `${at}: susun kalimat tanpa satu pengecoh ${key}`,
+          )
         } else {
           const choices = (q.choices ?? []).map((choice) =>
             typeof choice === 'string' ? choice : choice.id,
