@@ -341,6 +341,7 @@ export const t = {
     cardProgress: (current: number, total: number) => `Kartu ${current} dari ${total}`,
     newKana: 'Huruf baru',
     newPattern: 'Pola baru',
+    recapPattern: 'Ingat pola',
     example: 'Contoh kata',
     showRomaji: 'Lihat romaji',
     notAvailable: 'Konten pelajaran ini sedang disiapkan',

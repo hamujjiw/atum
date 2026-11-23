@@ -324,6 +324,7 @@ export const t: Strings = {
     cardProgress: (current: number, total: number) => `Card ${current} of ${total}`,
     newKana: 'New character',
     newPattern: 'New pattern',
+    recapPattern: 'Pattern recap',
     example: 'Example word',
     showRomaji: 'Show romaji',
     notAvailable: 'This lesson is still being prepared',

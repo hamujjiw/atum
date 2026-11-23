@@ -26,7 +26,7 @@ export type CoursePawLine = { pattern: string; words: string[]; jp: string; mean
 type Card =
   | { words: string[] }
   | { carrier: string }
-  | { pattern: string; title: string; body: Text; examples: CoursePawLine[] }
+  | { pattern: string; title: string; body: Text; examples: CoursePawLine[]; recap?: boolean }
 export type CoursePawWrite = {
   key: string
   kind: 'write'

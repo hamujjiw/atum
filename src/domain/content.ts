@@ -170,6 +170,7 @@ export type Card =
   | { kind: 'kana'; itemId: string; example: { jp: string; meaning: string } }
   | {
       kind: 'pattern'
+      recap?: boolean
       title: string
       body: string
       inline?: boolean
