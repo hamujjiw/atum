@@ -2,7 +2,7 @@ import paw01Json from '../../content/paw-01.json' with { type: 'json' }
 import { cityOfStage } from './city'
 import type { Course } from './content'
 import type { LessonView, StageView, UnitView } from './courseView'
-import { paw01, pawEvidence, pawStepId } from './paw01'
+import { paw01, pawEvidence, pawReviewReady, pawStepId } from './paw01'
 import { paw02 } from './paw02'
 import { pawCourse } from './pawCourse'
 import type { ProgressDoc } from './progressModel'
@@ -22,6 +22,13 @@ export const mapPaws: MapPaw[] = [{ id: paw01.id, steps: paw01Json.steps }, paw0
 export function pawOfNode(id: string): string | null {
   const paw = id.split(':')[0]!
   return mapPaws.some((entry) => entry.id === paw) ? paw : null
+}
+
+/** Rute satu langkah Paw: jari, telapak, atau ulang membuka langkahnya sendiri. */
+export function pawStepPath(id: string): string | null {
+  const paw = pawOfNode(id)
+  const step = id.split(':')[1]
+  return paw ? `/pelajaran/${paw}${step ? `?langkah=${step}` : ''}` : null
 }
 
 export const pawMapDone = (progress: ProgressDoc) =>
@@ -75,7 +82,9 @@ export function buildPawMap(
       }
     })
     const lessonsDone = lessons.filter((lesson) => lesson.status === 'done').length
-    const palm = paw.steps.find((step) => step.key === 'palm')!
+    // Setelah telapak lulus, bantalan menjadi langkah ulang esok hari sampai ulangnya selesai.
+    const review = completed && !pawEvidence(progress, 'review', paw.id)
+    const pad = paw.steps.find((step) => step.key === (review ? 'review' : 'palm'))!
     return {
       meta: {
         id: paw.id,
@@ -87,17 +96,21 @@ export function buildPawMap(
         romajiMode: 'never',
         items: [],
         lessons: lessons.map((lesson) => lesson.meta),
-        test: { id: pawStepId('palm', paw.id), title: labels.step(palm.title), playable: true },
+        test: { id: pawStepId(pad.key, paw.id), title: labels.step(pad.title), playable: true },
       },
       status,
       lessons,
       lessonsDone,
       test: {
-        status: completed
-          ? 'done'
-          : status === 'current' && lessonsDone === lessons.length
+        status: review
+          ? pawReviewReady(progress, undefined, paw.id)
             ? 'current'
-            : 'locked',
+            : 'locked'
+          : completed
+            ? 'done'
+            : status === 'current' && lessonsDone === lessons.length
+              ? 'current'
+              : 'locked',
       },
       gated: false,
     }

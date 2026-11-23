@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
 import { pawEvidence, pawReviewReady } from '@/domain/paw01'
@@ -44,7 +44,16 @@ export function PawFlow({
 }: PawFlowProps) {
   const navigate = useNavigate()
   const { progress } = useAppState()
+  const [params] = useSearchParams()
+  // Dari peta, tiap jari membuka langkahnya sendiri (bila langkah sebelumnya sudah selesai) lalu kembali ke peta.
+  const [single] = useState(() => {
+    const index = steps.findIndex(({ key }) => key === params.get('langkah'))
+    return index !== -1 && steps.slice(0, index).every(({ key }) => pawEvidence(progress, key, id))
+      ? index
+      : null
+  })
   const [section, setSection] = useState(() => {
+    if (single !== null) return single
     const next = steps.findIndex(({ key }) => !pawEvidence(progress, key, id))
     return next === -1 ? steps.length : next
   })
@@ -92,6 +101,7 @@ export function PawFlow({
         actions={
           <SummaryButton
             onClick={() => {
+              if (single !== null) return exit()
               setSection(section + 1)
               setAttempt(0)
               setResult(undefined)

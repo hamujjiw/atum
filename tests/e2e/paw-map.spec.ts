@@ -23,7 +23,7 @@ async function start(page: Page, title: string) {
   await toes(page).and(page.locator('[data-current]')).click()
   await expect(page.locator('#judul-pelajaran')).toHaveText(title)
   await page.getByRole('button', { name: /Mulai|Ulangi/ }).click()
-  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=/)
 }
 
 test('peta Fukuoka: tiap unit adalah Paw kurikulum baru, terbuka berurutan', () => {
@@ -44,6 +44,7 @@ test('akun baru: Paw 1 di peta membuka Kenalkan diri', async ({ page }) => {
   await openMap(page, 'new')
   await expect(page.locator('[data-unit="paw-01"]')).toContainText('Kenalkan diri')
   await start(page, 'Sebutkan peranmu')
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
 })
 
@@ -53,6 +54,7 @@ test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', a
   await expect(toes(page).first()).toHaveAccessibleName(/Sebutkan peranmu.*selesai/i)
   await expect(page.locator('[data-toe-index="1"]')).toHaveText('Paw 1 · Sangkal sebuah peran')
   await start(page, 'Sangkal sebuah peran')
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=two$/)
   await expect(page.getByRole('heading', { name: '〜じゃないです', exact: true })).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(saved.progress.lessons['k1-u1-l1']).toMatchObject({ sessionsDone: 3 })
@@ -84,4 +86,25 @@ test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu u
   expect(levelExamOf(course, progress, 'N5')!.examIds.some((id) => fukuokaExams.includes(id))).toBe(
     false,
   )
+})
+
+test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {
+  const { progress } = initialState()
+  const done = (completedAt: number) => ({
+    completedAt,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  })
+  for (const key of ['one', 'two', 'three', 'four'])
+    progress.lessons[`paw-01:${key}`] = done(Date.now())
+  progress.lessons['paw-01:palm'] = done(Date.now())
+  const paw = () => buildPawMap(progress, labels)[0]!.units[0]!
+  expect(paw().meta.test.id).toBe('paw-01:review')
+  expect(paw().test.status).toBe('locked')
+  progress.lessons['paw-01:palm'] = done(Date.now() - 2 * 86_400_000)
+  expect(paw().test.status).toBe('current')
+  progress.lessons['paw-01:review'] = done(Date.now())
+  expect(paw().meta.test.id).toBe('paw-01:palm')
+  expect(paw().test.status).toBe('done')
 })
