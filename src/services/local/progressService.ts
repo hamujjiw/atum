@@ -201,7 +201,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     xpGained: activity.xp,
     xpTotal: stats.xpTotal,
     newItems: countNew(added),
-    goal: { done: nextDay.lessons, target, reachedNow },
+    goal: { before: day.lessons, done: nextDay.lessons, target, reachedNow },
     streak: { current: streakAfter, increased: streakAfter > streakBefore },
     badges: newBadges,
     kobanGained: given.gained,

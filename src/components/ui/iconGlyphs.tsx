@@ -31,6 +31,8 @@ const NOTE_STEMS = 'M9.2 17.4V6.4l10.4-2v11.2'
 const NOTE_HEADS =
   'M6.4 14.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zM16.8 12.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z'
 
+export const flamePath = 'M12 2q0 5 4 8c5 5 1 11-4 11S3 15 7 10q0 3 2 3t3-11zM10 14v4h4v-4l-2 1.5z'
+
 export const glyphs = {
   shop: (
     <>
@@ -39,7 +41,14 @@ export const glyphs = {
       {line('M4 21h16')}
     </>
   ),
-  flame: siluet('M12 2q0 5 4 8c5 5 1 11-4 11S3 15 7 10q0 3 2 3t3-11zM10 14v4h4v-4l-2 1.5z'),
+  flame: siluet(flamePath),
+  wallet: (
+    <>
+      <path d="M19 7H6a3 3 0 0 1 0-6h12v6M4 5v13a3 3 0 0 0 3 3h13V7" />
+      <path d="M20 11h-5v6h5" />
+      <circle cx="16.5" cy="14" r=".7" fill="currentColor" stroke="none" />
+    </>
+  ),
   spinner: (
     <>
       {line('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', true)}

@@ -11,13 +11,11 @@ export function newItemsText(count: NewItemCount) {
   const entries = (Object.entries(count) as [keyof NewItemCount, number][]).filter(
     ([, value]) => value > 0,
   )
-  if (entries.length === 0) return t.summary.noNewItems
+  if (entries.length === 0) return null
   return t.summary.newItems(
     entries.map(([type, value]) => t.summary.itemCount(value, t.summary.itemLabel[type])),
   )
 }
-
-const FAST_MS_PER_QUESTION = 7000
 
 export function resultStats(result: {
   xp: number
@@ -31,12 +29,11 @@ export function resultStats(result: {
       : result.accuracy >= 0.8
         ? t.summary.accuracyGood
         : t.summary.accuracy
-  const fast = result.durationMs <= FAST_MS_PER_QUESTION * Math.max(1, result.questions)
   return [
     { label: t.summary.xp, value: String(result.xp), tone: 'xp' },
     { label: accuracyLabel, value: `${Math.round(result.accuracy * 100)}%`, tone: 'acc' },
     {
-      label: fast ? t.summary.timeFast : t.summary.time,
+      label: t.summary.time,
       value: formatDuration(result.durationMs),
       tone: 'time',
     },

@@ -80,6 +80,13 @@ export function PawFlow({
         subtitle={copy.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
         perfect={play.perfect}
         outcome={outcome}
+        learning={{
+          label: title,
+          kind: 'steps',
+          before: section,
+          done: section + 1,
+          total: steps.length,
+        }}
         stats={resultStats({ ...play, xp: outcome.xpGained, questions: session.questions.length })}
         items={newItemsText(outcome.newItems)}
         actions={

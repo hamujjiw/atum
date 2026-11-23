@@ -12,6 +12,27 @@
   transition: stroke-dashoffset var(--duration-slow) var(--ease-out);
 }
 
+.reveal {
+  transition: none;
+  animation: reveal var(--ring-duration) var(--ease-count) var(--ring-delay) both;
+}
+
+@keyframes reveal {
+  0% {
+    stroke-dashoffset: var(--ring-length);
+    opacity: 0;
+  }
+  0.01% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
 .primary {
   stroke: var(--color-primary);
 }

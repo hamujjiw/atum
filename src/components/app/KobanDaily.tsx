@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DAILY_CAP } from '@/domain/closet'
+import { Icon } from '@/components/ui/Icon'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
@@ -24,6 +25,10 @@ interface KobanDailyProps {
   capped: boolean
   /** Ukuran kecil untuk layar ringkasan yang isinya lebih banyak. */
   compact?: boolean
+  /** Ringkasan hadiah: rincian bonus satu baris dengan jumlah, bukan kalimat tambahan. */
+  inline?: boolean
+  /** Perayaan di layar sendiri: koban tetap besar, berputar pelan, dan berkilau saat masuk dompet. */
+  alive?: boolean
   /** Baris diam tanpa koban besar dan tanpa gerak, kalau animasinya sudah tampil di layar sebelumnya. */
   still?: boolean
 }
@@ -39,6 +44,8 @@ export function KobanDaily({
   before,
   capped,
   compact = false,
+  inline = false,
+  alive = false,
   still: quiet = false,
 }: KobanDailyProps) {
   // `today` hanya menghitung koban harian; koban pencapaian (ujian, surat, cerita) tidak mengisi bilah.
@@ -49,6 +56,7 @@ export function KobanDaily({
   const [showFull, setShowFull] = useState(still)
   const coin = useRef<HTMLDivElement>(null)
   const icon = useRef<HTMLSpanElement>(null)
+  const glint = useRef<HTMLSpanElement>(null)
   const flyers = useRef<(HTMLSpanElement | null)[]>([])
   const flights = Math.min(daily, MAX_FLIGHTS)
 
@@ -94,6 +102,18 @@ export function KobanDaily({
                 },
               )
               animations.push(flight)
+              if (alive && el.firstElementChild) {
+                animations.push(
+                  el.firstElementChild.animate(
+                    [
+                      { transform: 'rotateY(0deg)', filter: 'brightness(1)' },
+                      { transform: 'rotateY(220deg)', filter: 'brightness(1.5)', offset: 0.65 },
+                      { transform: 'rotateY(360deg)', filter: 'brightness(1)' },
+                    ],
+                    { duration: FLIGHT, delay: i * STAGGER, easing: 'linear', fill: 'both' },
+                  ),
+                )
+              }
               flight.onfinish = () => {
                 el.style.visibility = 'hidden'
                 setCount(before + Math.round(((i + 1) / flights) * daily))
@@ -107,6 +127,17 @@ export function KobanDaily({
                     { duration: STEP, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)' },
                   ),
                 )
+                if (alive && glint.current)
+                  animations.push(
+                    glint.current.animate(
+                      [
+                        { opacity: 0, transform: 'scale(.4) rotate(-20deg)' },
+                        { opacity: 1, transform: 'scale(1.2) rotate(10deg)', offset: 0.3 },
+                        { opacity: 0, transform: 'scale(.7) rotate(25deg)' },
+                      ],
+                      { duration: 360, easing: 'ease-out' },
+                    ),
+                  )
                 if (i === flights - 1)
                   timers.push(window.setTimeout(() => setShowFull(true), 50 + STEP))
               }
@@ -131,6 +162,8 @@ export function KobanDaily({
         styles.root,
         full && styles.calm,
         compact && styles.compact,
+        inline && styles.inline,
+        alive && styles.alive,
         quiet && styles.quiet,
       )}
       data-state={full ? 'full' : 'gain'}
@@ -141,7 +174,7 @@ export function KobanDaily({
           <div className={styles.coinbox} aria-hidden="true">
             <div className={styles.coin} ref={coin}>
               <div className={styles.spin}>
-                <KobanIcon size={compact ? 80 : 150} />
+                <KobanIcon size={compact ? 80 : alive ? 100 : 150} shimmer={alive && !still} />
               </div>
             </div>
           </div>
@@ -151,7 +184,9 @@ export function KobanDaily({
             <p className={styles.gain}>{t.koban.gain(gained)}</p>
             {achievement > 0 && (
               <p className={cx(styles.text, styles.achievement)}>
-                {t.koban.achievement(achievement)}
+                <span aria-label={t.koban.achievement(achievement)}>
+                  {inline ? t.koban.bonus(achievement) : t.koban.achievement(achievement)}
+                </span>
               </p>
             )}
           </div>
@@ -159,7 +194,12 @@ export function KobanDaily({
       </div>
       <div className={styles.daily} data-koban-daily={still || daily === 0 ? 'still' : 'play'}>
         <span className={styles.icon} ref={icon} aria-hidden="true">
-          <KobanIcon size={25} />
+          {alive ? <Icon name="wallet" size={28} /> : <KobanIcon size={25} />}
+          {alive && (
+            <span className={styles.landingGlint} ref={glint}>
+              <Icon name="star" size={18} />
+            </span>
+          )}
         </span>
         <span className={styles.bar} aria-hidden="true">
           <i style={{ width: `${(count / DAILY_CAP) * 100}%` }} />
