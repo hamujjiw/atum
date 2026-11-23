@@ -180,7 +180,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
                 </span>
               </div>
               <div className={styles.bubble} data-side={line.who === 'me' ? 'me' : 'them'}>
-                <ListenButton text={line.audioText || line.jp} options={{ speaker: line.who }} />
+                <ListenButton text={line.jp} options={{ speaker: line.who }} />
                 <HintText text={line.jp} className={styles.jp} />
               </div>
               {showMeaning && <p className={styles.meaning}>{line.meaning}</p>}
