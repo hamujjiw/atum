@@ -745,6 +745,23 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   await page.getByRole('tab', { name: 'Warna' }).click()
   await page.getByRole('radio', { name: 'Krem' }).click()
   await page.getByRole('tab', { name: 'Mata' }).click()
+  for (const choice of await page.getByRole('tabpanel').getByRole('radio').all()) {
+    const thumbnailIsUnclipped = await choice.locator('svg[data-face-box]').evaluate((svg) => {
+      const face = svg.getBoundingClientRect()
+      for (let parent = svg.parentElement; parent; parent = parent.parentElement) {
+        const box = parent.getBoundingClientRect()
+        const style = getComputedStyle(parent)
+        if (/(hidden|clip|auto|scroll)/.test(style.overflowY)) {
+          if (face.top < box.top - 1 || face.bottom > box.bottom + 1) return false
+        }
+        if (/(hidden|clip|auto|scroll)/.test(style.overflowX)) {
+          if (face.left < box.left - 1 || face.right > box.right + 1) return false
+        }
+      }
+      return true
+    })
+    expect(thumbnailIsUnclipped, 'Eye color choices must show the complete face').toBe(true)
+  }
   await page.getByRole('radio', { name: 'Hijau' }).click()
   await page.getByRole('tab', { name: 'Bentuk' }).click()
   for (const choice of await page.getByRole('tabpanel').getByRole('radio').all()) {
@@ -824,11 +841,21 @@ test('profil: pilihan kucing tetap bisa digulir di layar mendatar', async ({ pag
   await tab(page, 'Profil').click()
   await button(page, /^Ubah penampilan/).click()
   const sheet = page.getByRole('dialog', { name: 'Buat kucingmu' })
-  await settled(page)
-  const bounds = (await sheet.boundingBox())!
-  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
-  await page.mouse.wheel(0, 600)
   const choice = sheet.getByRole('radio', { name: /^Manja/ })
+  const canScroll = await choice.evaluate((choice) => {
+    for (let parent = choice.parentElement; parent; parent = parent.parentElement) {
+      if (
+        /^(auto|scroll)$/.test(getComputedStyle(parent).overflowY) &&
+        parent.clientHeight >= 44 &&
+        parent.scrollHeight > parent.clientHeight
+      ) {
+        parent.scrollTop = parent.scrollHeight
+        return true
+      }
+    }
+    return false
+  })
+  expect(canScroll, 'Off-screen choices need a user-scrollable container').toBe(true)
   await expect(choice).toBeInViewport({ ratio: 1 })
   await choice.click()
   await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })

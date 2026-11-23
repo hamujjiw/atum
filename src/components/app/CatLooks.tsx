@@ -216,7 +216,7 @@ export function CatLooks({ mascot, look, name, onLook, onName, onMascot }: CatLo
                     label={t.look.eyeName[eyes]}
                     onSelect={() => onLook({ ...look, eyes })}
                   >
-                    <span className={styles.eyeZoom}>{face({ ...look, eyes }, 96)}</span>
+                    {face({ ...look, eyes })}
                   </Tile>
                 ))}
               </Group>
