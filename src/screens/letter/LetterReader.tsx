@@ -386,10 +386,9 @@ export function LetterReader({
             </span>
             <Paw size={22} className={styles.logo} />
           </div>
-          <div className={styles.sheetBody}>
+          <div key={sheetIndex} className={styles.sheetBody} onScroll={() => setPop(null)}>
             <Paw size={86} className={styles.trail} />
             <div
-              key={sheetIndex}
               ref={text}
               lang="ja"
               className={cx(styles.text, turned && styles.pageIn)}

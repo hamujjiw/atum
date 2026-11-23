@@ -67,17 +67,30 @@ async function recordSpeech(page: Page) {
   })
 }
 
-async function openLetter(page: Page, letterId: string) {
+async function openLetter(page: Page, letterId: string, stage = 4) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await page.evaluate(() => {
+  await page.evaluate((stage) => {
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
-    state.progress.units['tahap-4-ujian'] = { status: 'completed' }
+    state.progress.units[`tahap-${stage}-ujian`] = { status: 'completed' }
     localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
+  }, stage)
   await page.goto(`/surat/${letterId}`)
 }
+
+test('surat: penutup surat Hiroshima terakhir dapat dibaca di HP kecil', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await openLetter(page, 'surat-h9', 21)
+  const body = page.locator('[class*="sheetBody"]')
+  const ending = body.locator('p').last()
+  await expect(ending).toContainText(/また会.*いましょう。/)
+  await body.hover()
+  await page.mouse.wheel(0, 500)
+  await expect(ending.locator('span').last()).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(body).toHaveJSProperty('scrollTop', 0)
+})
 
 test('surat: tombol Dengarkan memutar kalimat satu per satu dengan sorotan, ketuk lagi berhenti', async ({
   page,
