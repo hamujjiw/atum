@@ -92,6 +92,47 @@ test('surat: penutup surat Hiroshima terakhir dapat dibaca di HP kecil', async (
   await expect(body).toHaveJSProperty('scrollTop', 0)
 })
 
+for (const { best, note } of [
+  { best: 15_000, note: '10 detik lebih cepat dari sebelumnya!' },
+  { best: 2_000, note: 'Waktu terbaikmu 2 detik.' },
+]) {
+  test(`surat: baca ulang menunjukkan ${note}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    const start = new Date('2026-11-23T06:00:00Z')
+    await page.clock.setFixedTime(start)
+    await openLetter(page, 'surat-h3')
+    await page.evaluate((best) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+      state.progress.lessons['surat-h3'] = {
+        ...state.progress.lessons['surat-h3'],
+        completedAt: Date.now(),
+        readMsBest: best,
+      }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    }, best)
+    await page.reload()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await page.clock.setFixedTime(new Date(start.getTime() + 5_000))
+    await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+    for (let index = 0; index < 3; index += 1) {
+      await page.getByRole('group').last().getByRole('button').first().click()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
+    await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+    await expect(page.getByText(note, { exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('group', { name: /^(Waktu|Rekor baru!): 0:05$/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport({
+      ratio: 1,
+    })
+    expect(
+      await page.evaluate(() => {
+        const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+        return state.progress.lessons['surat-h3'].readMsBest
+      }),
+    ).toBe(Math.min(best, 5_000))
+  })
+}
+
 test('surat: tombol Dengarkan memutar kalimat satu per satu dengan sorotan, ketuk lagi berhenti', async ({
   page,
 }) => {

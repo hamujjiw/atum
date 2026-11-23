@@ -33,6 +33,7 @@ interface SummaryProps {
   subtitle?: string
   outcome: Outcome
   stats: SummaryStat[]
+  scoreNote?: string
   items?: ReactNode
   learning?: LearningProgress
   /** Kartu tambahan setelah lencana, misalnya ajakan santai. */
@@ -307,6 +308,7 @@ export function Summary({
   subtitle,
   outcome,
   stats,
+  scoreNote,
   items,
   learning,
   extra,
@@ -487,6 +489,11 @@ export function Summary({
             />
           ))}
         </div>
+        {scoreNote && (
+          <p className={cx(styles.muted, styles.rise)} style={delay(timeAt)}>
+            {scoreNote}
+          </p>
+        )}
       </div>
       <div className={styles.footer}>{footer}</div>
     </div>

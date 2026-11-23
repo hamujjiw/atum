@@ -135,6 +135,13 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
         title={t.letters.finished}
         outcome={summary.outcome}
         perfect={summary.correct === summary.total && summary.total > 0}
+        scoreNote={
+          verdict.kind === 'faster'
+            ? t.letters.faster(t.letters.duration(verdict.by))
+            : verdict.kind === 'best'
+              ? t.letters.bestTime(t.letters.duration(verdict.best))
+              : undefined
+        }
         stats={resultStats({
           xp: summary.outcome.xpGained,
           accuracy: summary.correct / Math.max(1, summary.total),
