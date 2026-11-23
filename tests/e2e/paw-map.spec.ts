@@ -52,6 +52,21 @@ test('akun baru: Paw 1 di peta membuka Kenalkan diri', async ({ page }) => {
   await start(page, 'Sebutkan peranmu')
   await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
   await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
+  const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+  const question = page.getByRole('heading', { name: 'Apa artinya?' })
+  while (!(await question.isVisible())) await next.click()
+  for (const answer of ['Saya adalah mahasiswa.', 'Saya adalah guru.']) {
+    await page.getByRole('button', { name: answer, exact: true }).click()
+    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+    await next.click()
+  }
+  await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+  for (let i = 0; i < 5 && !page.url().endsWith('/belajar'); i++)
+    await next.click({ timeout: 3000 }).catch(() => {})
+  await expect(page).toHaveURL(/\/belajar$/)
+  await expect(toes(page).and(page.locator('[data-current]'))).toHaveAccessibleName(
+    /Sangkal sebuah peran/,
+  )
 })
 
 test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', async ({ page }) => {
@@ -117,6 +132,7 @@ async function expectPawQuestion(page: Page) {
 
 test('akun yang hanya menuntaskan Paw: ujian Fukuoka di peta menguji isi Paw', async ({ page }) => {
   await openMap(page, 'new', allPaws)
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
   await page.getByRole('button', { name: 'Ganti kota' }).click()
   await page.getByRole('button', { name: /Papan stasiun Fukuoka/ }).click()
   await page.getByRole('button', { name: 'Masuk ke Fukuoka' }).click()
@@ -193,4 +209,31 @@ test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () 
   progress.lessons['paw-01:review'] = done(Date.now())
   expect(paw().meta.test.id).toBe('paw-01:palm')
   expect(paw().test.status).toBe('done')
+})
+
+test('jari bersesi banyak: tetap jari sekarang sampai semua sesinya selesai, bukti lama tetap selesai', () => {
+  const step = mapPaws[0]!.steps[1]!
+  const original = step.sessions
+  step.sessions = [{}, {}, {}]
+  try {
+    const { progress } = initialState()
+    const toe = () => buildPawMap(progress, labels)[0]!.units[0]!.lessons[1]!
+    progress.lessons['paw-01:one'] = {
+      completedAt: Date.now(),
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 1,
+    }
+    expect(toe()).toMatchObject({ status: 'current', sessionsDone: 0, meta: { sessions: 3 } })
+    const partial = { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 }
+    progress.lessons['paw-01:two'] = partial
+    expect(toe()).toMatchObject({ status: 'current', sessionsDone: 1 })
+    progress.lessons['paw-01:two'] = { ...partial, sessionsDone: 3 }
+    expect(toe()).toMatchObject({ status: 'done', sessionsDone: 3 })
+    expect(buildPawMap(progress, labels)[0]!.units[0]!.lessons[2]!.status).toBe('current')
+    progress.lessons['paw-01:two'] = { ...partial, sessionsDone: 1, completedAt: Date.now() }
+    expect(toe()).toMatchObject({ status: 'done', sessionsDone: 3 })
+  } finally {
+    step.sessions = original
+  }
 })

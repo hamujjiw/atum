@@ -4,6 +4,7 @@ import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
 import { ChatRoute } from '@/screens/chat/ChatRoute'
 import { CafeRoute } from '@/screens/chat/CafeRoute'
 import { CityPicker } from '@/screens/city/CityPicker'
+import { CityArrival } from '@/screens/city/CityArrival'
 import { Home } from '@/screens/home/Home'
 import { Intro } from '@/screens/intro/Intro'
 import { KanaSession } from '@/screens/kana/KanaSession'
@@ -94,6 +95,7 @@ const routes: RouteObject[] = [
           {
             element: <RequireKana />,
             children: [
+              { path: 'tiba', element: <CityArrival /> },
               { path: 'tes', element: <Placement /> },
               { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
               { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },

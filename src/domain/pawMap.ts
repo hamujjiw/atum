@@ -8,7 +8,8 @@ import { pawCourse } from './pawCourse'
 import type { ProgressDoc } from './progressModel'
 
 type Text = { id: string; en: string }
-type MapPaw = { id: string; title?: Text; steps: { key: string; title: Text }[] }
+type MapStep = { key: string; title: Text; sessions?: unknown[] }
+type MapPaw = { id: string; title?: Text; steps: MapStep[] }
 
 /** Kota yang petanya memakai Paw kurikulum baru, bukan unit lama. */
 export const PAW_MAP_CITY = 'fukuoka'
@@ -44,6 +45,9 @@ export function pawStepPath(id: string): string | null {
   return paw ? `/pelajaran/${paw}${step ? `?langkah=${step}` : ''}` : null
 }
 
+/** Jumlah sesi satu langkah Paw; langkah tanpa daftar sesi berisi satu sesi. */
+export const pawStepSessions = (step: MapStep) => Math.max(1, step.sessions?.length ?? 0)
+
 /** Unit lama kota peta Paw tidak tampil lagi; yang menunggunya ikut terbuka begitu semua Paw lulus. */
 export function inPawMapCity(course: Course, unitId: string) {
   const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
@@ -76,7 +80,12 @@ export function buildPawMap(
     const status = completed ? 'completed' : unlocked ? 'current' : 'locked'
     let currentFound = false
     const lessons = TOES.map((key, toe): LessonView => {
-      const done = completed || Boolean(pawEvidence(progress, key, paw.id))
+      const step = paw.steps.find((entry) => entry.key === key)!
+      const sessions = pawStepSessions(step)
+      const evidence = progress.lessons[pawStepId(key, paw.id)]
+      // Bukti lama satu sesi punya completedAt, jadi jari yang sudah lulus tetap selesai walau sesinya bertambah.
+      const done =
+        completed || evidence?.completedAt != null || (evidence?.sessionsDone ?? 0) >= sessions
       let lessonStatus: LessonView['status'] = 'locked'
       if (done) lessonStatus = 'done'
       else if (status === 'current' && !currentFound) {
@@ -86,14 +95,14 @@ export function buildPawMap(
       return {
         meta: {
           id: pawStepId(key, paw.id),
-          title: labels.step(paw.steps.find((step) => step.key === key)!.title),
+          title: labels.step(step.title),
           kind: 'pola',
-          sessions: 1,
-          playableSessions: 1,
+          sessions,
+          playableSessions: sessions,
         },
         index: toe,
         status: lessonStatus,
-        sessionsDone: done ? 1 : 0,
+        sessionsDone: done ? sessions : Math.min(evidence?.sessionsDone ?? 0, sessions),
       }
     })
     const lessonsDone = lessons.filter((lesson) => lesson.status === 'done').length

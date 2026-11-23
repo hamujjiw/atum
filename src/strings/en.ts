@@ -487,6 +487,15 @@ export const t: Strings = {
       `You scored ${score}%. You need 80% to jump. Keep learning from your current stage and try again later.`,
   },
 
+  cityArrival: {
+    title: 'You made it!',
+    stamp: 'City stamp collected',
+    skip: 'Skip',
+    greet: 'Say hi to your cat',
+    start: (city: string) => `Explore ${city}`,
+    error: 'Not saved yet. Try again.',
+  },
+
   city: {
     sign: (kanji: string, name: string, level?: string) =>
       `${name} station sign (${kanji})${level ? ` · ${level}` : ''}`,
@@ -839,6 +848,9 @@ export const t: Strings = {
   },
 
   streak: {
+    heading: 'Streak',
+    studyToday: 'Light your flame with one activity.',
+    keepLearning: 'Keep learning',
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
     body: 'Finish one study activity every day so your paw prints don’t break.',
@@ -1168,6 +1180,7 @@ export const t: Strings = {
     presets: {
       baru: { name: 'New user', detail: 'Not onboarded yet, starts at the welcome screen' },
       kana: { name: 'Learn kana', detail: 'Paw and Kanji are still locked' },
+      tibaFukuoka: { name: 'Arrive in Fukuoka', detail: 'First city welcome after kana' },
       tamu: {
         name: 'Guest after first session',
         detail: 'First session of Unit 1 done, not signed in',
