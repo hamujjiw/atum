@@ -31,7 +31,6 @@ function cardsFor(step: PawStep): Card[] {
       : [
           {
             kind: 'pattern',
-            recap: card.recap,
             title: card.pattern === 'identity' ? '〜は〜です' : '〜じゃないです',
             body: local(card.body),
             inline: true,

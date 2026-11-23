@@ -59,7 +59,6 @@ function cardsFor(step: CoursePawStep): Card[] {
     return [
       {
         kind: 'pattern',
-        recap: card.recap,
         title: card.title,
         body: local(card.body),
         inline: true,

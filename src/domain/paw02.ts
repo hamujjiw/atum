@@ -12,7 +12,7 @@ type Carrier = { char: string; word: string; jp: string; reading: string }
 type Card =
   | { words: string[] }
   | { carrier: string }
-  | { pattern: Pattern; title: string; body: Text; examples: Line[]; recap?: boolean }
+  | { pattern: Pattern; title: string; body: Text; examples: Line[] }
 export type Paw02Write = {
   key: string
   kind: 'write'

@@ -50,7 +50,6 @@ function cardsFor(step: Paw02Step): Card[] {
     return [
       {
         kind: 'pattern',
-        recap: card.recap,
         title: card.title,
         body: local(card.body),
         inline: true,

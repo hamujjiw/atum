@@ -89,7 +89,7 @@ function CardView({
     return (
       <>
         <span className={styles.micro}>
-          {card.recap ? t.lesson.recapPattern : t.lesson.newPattern}
+          {t.lesson.newPattern}
           {position && ` · ${position}`}
         </span>
         <PatternCard card={card} items={items} exampleIndex={exampleIndex} />

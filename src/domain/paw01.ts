@@ -7,8 +7,7 @@ import { katakanaToHiragana, toKana } from './romaji'
 type Text = { id: string; en: string }
 type Pattern = 'identity' | 'deny'
 type Line = { pattern: Pattern; topic: string; predicate: string }
-type Card =
-  { words: string[] } | { pattern: Pattern; body: Text; examples: Line[]; recap?: boolean }
+type Card = { words: string[] } | { pattern: Pattern; body: Text; examples: Line[] }
 
 export type Write = {
   key: string
