@@ -53,14 +53,14 @@
 
 /*
  * Gelembung tepat di atas kepala kucing (tinggi kepala per bentuk lewat --cat-head), ekornya menunjuk ke kucing.
- * Tombol ikon ada di atas gelembung; sapaan memakai lebar pita supaya kata dan bacaannya tetap utuh.
+ * Sisakan ruang simetris untuk gambar dua tombol di kanan tanpa menggeser sapaan pendek.
  */
 .bubbleSlot {
   position: absolute;
   z-index: 1;
-  right: var(--space-4);
+  right: calc(var(--tap-min) * 2 + var(--space-1));
   bottom: calc(var(--cat-head) + 4px);
-  left: var(--space-4);
+  left: calc(var(--tap-min) * 2 + var(--space-1));
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -120,7 +120,11 @@
 }
 
 .bubbleId {
+  max-width: 100%;
+  overflow: hidden;
   color: var(--color-text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .petCat {
