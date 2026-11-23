@@ -70,11 +70,9 @@ export function WordSession({ mode }: { mode: Mode }) {
         questions: plan.questions.length,
       })}
       items={
-        <span>
-          {mode === 'learn'
-            ? newItemsText(outcome.newItems)
-            : t.words.practiceCount(plan.questions.length)}
-        </span>
+        mode === 'learn'
+          ? newItemsText(outcome.newItems)
+          : t.words.practiceCount(plan.questions.length)
       }
       actions={<SummaryButton onClick={back} />}
     />

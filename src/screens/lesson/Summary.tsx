@@ -1,15 +1,16 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { XpIcon } from '@/components/app/StatsBar'
-import { Button, Cat, Icon, ProgressRing } from '@/components/ui'
+import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
 import { cx } from '@/lib/cx'
-import { delay } from '@/lib/motion'
+import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
+import { StreakFlame } from './StreakFlame'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -18,12 +19,21 @@ export interface SummaryStat {
   tone: 'xp' | 'acc' | 'time'
 }
 
+export interface LearningProgress {
+  label: string
+  kind: 'steps' | 'sessions' | 'accuracy'
+  before: number
+  done: number
+  total: number
+}
+
 interface SummaryProps {
   title: string
   subtitle?: string
   outcome: Outcome
   stats: SummaryStat[]
   items?: ReactNode
+  learning?: LearningProgress
   /** Kartu tambahan setelah lencana, misalnya ajakan santai. */
   extra?: ReactNode
   mood?: 'cheer' | 'sad'
@@ -33,10 +43,9 @@ interface SummaryProps {
 
 const SPARKS = 14
 const AWARD_START = 420
-/** Dengan spanduk, kotak nilai menunggu judul selesai muncul. */
-const BANNER_OFFSET = 830
-const LETTERS_START = 560
-const LETTER_STEP = 38
+const AWARD_DURATION = 700
+const LETTERS_START = 440
+const LETTER_STEP = 24
 const AWARD_STEP = 140
 
 /** Ledakan kecil di belakang kucing saat layar ringkasan muncul. */
@@ -50,7 +59,17 @@ export function Sparkburst() {
   )
 }
 
-function AwardValue({ value, wait }: { value: string; wait: number }) {
+function AwardValue({
+  value,
+  wait,
+  score,
+  label,
+}: {
+  value: string
+  wait: number
+  score: boolean
+  label: string
+}) {
   const percent = /^(\d+)%$/.exec(value)
   const plain = /^(\+?)(\d+)$/.exec(value)
   const time = /^(\d+):(\d{2})$/.exec(value)
@@ -61,7 +80,23 @@ function AwardValue({ value, wait }: { value: string; wait: number }) {
       : time
         ? Number(time[1]) * 60 + Number(time[2])
         : 0
-  const shown = useCountUp(target, wait)
+  const shown = useCountUp(target, wait, AWARD_DURATION)
+  if (score && percent)
+    return (
+      <ProgressRing
+        value={target / 100}
+        reveal={{ delay: wait, duration: AWARD_DURATION }}
+        size={160}
+        strokeWidth={12}
+        tone="success"
+        className={styles.scoreRing}
+      >
+        <div className={styles.scoreNumber}>
+          <strong>{shown}%</strong>
+          <span>{label}</span>
+        </div>
+      </ProgressRing>
+    )
   if (percent) return <>{shown}%</>
   if (plain) return <>{`${plain[1]}${shown}`}</>
   if (time) return <>{`${Math.floor(shown / 60)}:${String(shown % 60).padStart(2, '0')}`}</>
@@ -73,18 +108,32 @@ export function Award({
   stat,
   index,
   offset = 0,
+  wait: start,
+  score = false,
 }: {
   stat: SummaryStat
   index: number
   offset?: number
+  wait?: number
+  score?: boolean
 }) {
-  const wait = AWARD_START + offset + index * AWARD_STEP
+  const wait = start ?? AWARD_START + offset + index * AWARD_STEP
   return (
-    <div className={cx(styles.award, styles[stat.tone], styles.popIn)} style={delay(wait)}>
-      <div className={styles.awardHead}>{stat.label}</div>
-      <div className={styles.awardBody}>
+    <div
+      className={cx(styles.award, styles[stat.tone], styles.popIn, score && styles.scoreAward)}
+      style={delay(wait)}
+      role="group"
+      aria-label={`${stat.label}: ${stat.value}`}
+      data-summary-stat={stat.tone}
+    >
+      {!score && (
+        <div className={styles.awardHead} aria-hidden="true">
+          {stat.label}
+        </div>
+      )}
+      <div className={styles.awardBody} aria-hidden="true">
         {stat.tone === 'xp' && <XpIcon />}
-        <AwardValue value={stat.value} wait={wait + 100} />
+        <AwardValue value={stat.value} wait={wait + 100} score={score} label={stat.label} />
       </div>
     </div>
   )
@@ -131,7 +180,7 @@ function Banner() {
 }
 
 /** Judul yang muncul huruf demi huruf setelah spanduk berhenti; huruf satu kata tidak terpisah baris. */
-function Letters({ text, start }: { text: string; start: number }) {
+function Letters({ text, start, step }: { text: string; start: number; step: number }) {
   const words = text.split(' ').map((word) => [...word])
   const firsts = words.map((_, w) =>
     words.slice(0, w).reduce((sum, word) => sum + word.length + 1, 0),
@@ -146,7 +195,7 @@ function Letters({ text, start }: { text: string; start: number }) {
               <span
                 key={index}
                 className={styles.letter}
-                style={delay(start + ((firsts[w] ?? 0) + index) * LETTER_STEP)}
+                style={delay(start + ((firsts[w] ?? 0) + index) * step)}
               >
                 {letter}
               </span>
@@ -158,17 +207,127 @@ function Letters({ text, start }: { text: string; start: number }) {
   )
 }
 
-export function BadgeRow({ badges, offset = 0 }: { badges: BadgeId[]; offset?: number }) {
+export function BadgeRow({
+  badges,
+  offset = 0,
+  wait,
+  compact = false,
+}: {
+  badges: BadgeId[]
+  offset?: number
+  wait?: number
+  compact?: boolean
+}) {
   if (badges.length === 0) return null
   return (
-    <div className={cx(styles.badgeRow, styles.popIn)} style={delay(860 + offset)}>
+    <div className={cx(styles.badgeRow, styles.popIn)} style={delay(wait ?? 860 + offset)}>
       {badges.map((badge) => (
-        <span key={badge} className={styles.badgeChip}>
+        <span
+          key={badge}
+          className={styles.badgeChip}
+          aria-label={`${t.summary.badge}: ${t.badges[badge].name}`}
+        >
           <Icon name="star" size={18} />
-          {t.summary.badge}: {t.badges[badge].name}
+          {!compact && `${t.summary.badge}: `}
+          {t.badges[badge].name}
         </span>
       ))}
     </div>
+  )
+}
+
+function GoalRing({ outcome, size, wait }: { outcome: Outcome; size: number; wait: number }) {
+  const { before, done, target } = outcome.goal
+  const value = useCountUp(
+    Math.min(100, (done / target) * 100),
+    wait,
+    700,
+    Math.min(100, (before / target) * 100),
+  )
+  const reached = done >= target && value >= 100
+  return (
+    <ProgressRing
+      value={value / 100}
+      size={size}
+      strokeWidth={size > 40 ? 10 : 5}
+      tone={done >= target ? 'success' : 'streak'}
+      label={t.summary.goal(done, target)}
+    >
+      <span
+        className={cx(
+          styles.goalBolt,
+          reached && styles.goalCharged,
+          reached && outcome.goal.reachedNow && styles.goalBuzz,
+        )}
+      >
+        <Icon name="bolt" size={Math.min(32, size / 2)} />
+      </span>
+      {reached && (
+        <span className={styles.goalCheck}>
+          <Icon name="check" size={12} />
+        </span>
+      )}
+    </ProgressRing>
+  )
+}
+
+function StreakCount({ current, increased }: { current: number; increased: boolean }) {
+  const count = useCountUp(current, 350, 700, increased ? Math.max(0, current - 1) : current)
+  return (
+    <span className={styles.nextCount} aria-label={t.summary.streakUp(current)}>
+      {formatNumber(count)}
+    </span>
+  )
+}
+
+function LearningGain({ progress }: { progress: LearningProgress }) {
+  const { label, kind, before, done, total } = progress
+  const count = useCountUp(done * 100, 700, 1400, before * 100, 'in-out') / 100
+  const improved = before < done
+  const arrived = count === done
+  const metric =
+    kind === 'accuracy'
+      ? t.summary.bestAccuracy
+      : kind === 'steps'
+        ? t.summary.stepsDone
+        : t.summary.sessionsDone
+  const value = (n: number) =>
+    kind === 'accuracy' ? `${Math.round(n)}%` : formatNumber(Math.floor(n))
+  return (
+    <section className={cx(styles.learningGain, styles.rise)} aria-label={label}>
+      <span className={styles.learningMetric}>{metric}</span>
+      <h1 className={styles.title}>{label}</h1>
+      <div
+        className={cx(styles.learningNumbers, improved && arrived && styles.learningArrived)}
+        aria-hidden="true"
+      >
+        {improved && (
+          <>
+            <span className={styles.learningBefore}>{value(before)}</span>
+            <Icon name="chevronRight" size={24} />
+          </>
+        )}
+        <strong>{value(count)}</strong>
+        {kind !== 'accuracy' && <span className={styles.learningTotal}>/{total}</span>}
+      </div>
+      <div className={styles.learningTrack}>
+        <ProgressBar
+          value={count / total}
+          label={`${label} · ${metric}`}
+          segments={kind !== 'accuracy' && total <= 12 ? total : 1}
+          className={styles.learningBar}
+        />
+        {improved && (
+          <span
+            className={cx(styles.learningFinish, arrived && styles.learningFinished)}
+            style={{ left: `${(done / total) * 100}%` }}
+            aria-hidden="true"
+          >
+            <Icon name="check" size={20} />
+          </span>
+        )}
+      </div>
+    </section>
   )
 }
 
@@ -178,102 +337,129 @@ export function Summary({
   outcome,
   stats,
   items,
+  learning,
   extra,
   mood = 'cheer',
   perfect = false,
   actions,
 }: SummaryProps) {
   useScrollTop()
-  // Satu layar satu kabar: kucing, judul, dan nilai dulu; streak, target, kucing, dan hadiah di layar kedua.
-  const [step, setStep] = useState<0 | 1>(0)
-  const cheer = mood === 'cheer'
-  const offset = cheer ? BANNER_OFFSET : 0
-  // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
-  const [lettersDone, setLettersDone] = useState(false)
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () => setLettersDone(true),
-      LETTERS_START + title.length * LETTER_STEP + 420,
+  const [position, setPosition] = useState(0)
+  const koban = outcome.kobanGained > 0 || outcome.kobanCapped
+  const rewards = koban || outcome.badges.length > 0 || extra || (!learning && items)
+  const steps = [
+    'score',
+    ...(learning ? ['progress'] : []),
+    'streak',
+    ...(rewards ? ['rewards'] : []),
+  ]
+  const step = steps[position]!
+  const footer =
+    position === steps.length - 1 ? (
+      actions
+    ) : (
+      <Button block onClick={() => setPosition(position + 1)} autoFocus>
+        {t.common.continue}
+      </Button>
     )
+  const cheer = mood === 'cheer'
+  const [still] = useState(reducedMotion)
+  // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
+  const letterStep = Math.min(LETTER_STEP, 720 / Math.max(1, title.length))
+  const scoreAt = cheer ? LETTERS_START + title.length * letterStep + 250 : 420
+  const xpAt = scoreAt + 800
+  const timeAt = xpAt + 180
+  // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
+  const [lettersDone, setLettersDone] = useState(still)
+  useEffect(() => {
+    if (still) return
+    const timer = window.setTimeout(() => setLettersDone(true), scoreAt)
     return () => window.clearTimeout(timer)
-  }, [title])
+  }, [scoreAt, still])
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
 
-  if (step === 1) {
-    const streak = outcome.streak.increased
-    // Setiap kali koban didapat (atau jatah harian terpotong), kobannya terbang ke bilah harian di sini.
-    const koban = outcome.kobanGained > 0 || outcome.kobanCapped
+  if (step !== 'score') {
     return (
-      <div className={styles.summary}>
-        <div className={cx(styles.summaryBody, styles.summaryNext)}>
-          <div className={cx(styles.nextHero, styles.popIn)}>
-            {streak ? (
-              <>
-                <Icon name="flame" size={112} className={styles.pawStreak} />
-                <span className={styles.nextCount}>{formatNumber(outcome.streak.current)}</span>
-                <span className={styles.nextLabel}>
-                  {t.summary.streakUp(outcome.streak.current)}
-                </span>
-              </>
-            ) : (
-              <>
-                <ProgressRing
-                  value={outcome.goal.done / outcome.goal.target}
-                  size={112}
-                  strokeWidth={12}
-                  tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
-                />
-                <span className={styles.nextLabel}>
-                  {outcome.goal.reachedNow
-                    ? t.summary.goalReached
-                    : t.summary.goal(outcome.goal.done, outcome.goal.target)}
-                </span>
-              </>
-            )}
-          </div>
-          {extra && (
-            <div className={cx(styles.extra, styles.rise)} style={delay(120)}>
-              {extra}
-            </div>
+      <div
+        className={styles.summary}
+        key={step}
+        data-summary-step={step}
+        data-summary-final={position === steps.length - 1}
+      >
+        <div
+          className={cx(
+            styles.summaryBody,
+            styles.rewardBody,
+            step === 'streak' && styles.streakBody,
           )}
-          {(items || streak) && (
-            <div className={cx(styles.listCard, styles.rise)} style={delay(200)}>
-              {items && <div className={styles.listRow}>{items}</div>}
-              {streak && (
-                <div className={styles.listRow}>
-                  <ProgressRing
-                    value={outcome.goal.done / outcome.goal.target}
-                    size={30}
-                    strokeWidth={5}
-                    tone={outcome.goal.done >= outcome.goal.target ? 'success' : 'streak'}
-                  />
-                  <span className={styles.flex}>
-                    {outcome.goal.reachedNow
-                      ? t.summary.goalReached
-                      : t.summary.goal(outcome.goal.done, outcome.goal.target)}
-                  </span>
+        >
+          {step === 'progress' && learning && (
+            <>
+              <LearningGain progress={learning} />
+              {items && (
+                <div className={cx(styles.rewardItems, styles.rise)} style={delay(2300)}>
+                  {items}
                 </div>
               )}
-            </div>
+            </>
           )}
-          {koban && (
-            <KobanDaily
-              compact
-              gained={outcome.kobanGained}
-              today={outcome.kobanToday}
-              before={outcome.kobanBefore}
-              capped={outcome.kobanCapped}
-            />
+          {step === 'streak' && (
+            <>
+              {outcome.streak.current > 0 && (
+                <div className={cx(styles.streakHero, styles.rise)}>
+                  <StreakFlame increased={outcome.streak.increased} />
+                  <h1 className={styles.streakHeading}>
+                    <StreakCount {...outcome.streak} />
+                    <span>{t.summary.streakDays}</span>
+                  </h1>
+                </div>
+              )}
+              <Card className={cx(styles.goalCard, styles.rise)} style={delay(500)}>
+                <GoalRing outcome={outcome} size={56} wait={650} />
+                <div className={styles.goalText}>
+                  <strong className={styles.habitValue}>
+                    {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
+                  </strong>
+                  <span className={styles.habitLabel}>
+                    {outcome.goal.done >= outcome.goal.target
+                      ? t.summary.targetDone
+                      : t.summary.target}
+                  </span>
+                </div>
+              </Card>
+            </>
+          )}
+          {step === 'rewards' && (
+            <>
+              <BadgeRow badges={outcome.badges} wait={350} />
+              {koban && (
+                <KobanDaily
+                  alive
+                  inline
+                  gained={outcome.kobanGained}
+                  today={outcome.kobanToday}
+                  before={outcome.kobanBefore}
+                  capped={outcome.kobanCapped}
+                />
+              )}
+              {!learning && items && <div className={styles.rewardItems}>{items}</div>}
+              {extra && <div className={styles.extra}>{extra}</div>}
+            </>
           )}
         </div>
-        <div className={styles.footer}>{actions}</div>
+        <div className={styles.footer}>{footer}</div>
       </div>
     )
   }
   return (
-    <div className={styles.summary}>
-      <div className={styles.summaryBody}>
+    <div
+      className={styles.summary}
+      key="score"
+      data-summary-step="score"
+      data-summary-final="false"
+    >
+      <div className={cx(styles.summaryBody, styles.scoreBody)}>
         {cheer && <Confetti />}
         {cheer ? (
           <Banner />
@@ -289,7 +475,11 @@ export function Summary({
               className={cx(styles.display, perfect && lettersDone && styles.shine)}
               aria-label={title}
             >
-              {lettersDone ? title : <Letters text={title} start={LETTERS_START} />}
+              {lettersDone ? (
+                title
+              ) : (
+                <Letters text={title} start={LETTERS_START} step={letterStep} />
+              )}
             </h1>
           ) : (
             <h1 className={cx(styles.display, styles.rise)} style={delay(200)}>
@@ -303,24 +493,31 @@ export function Summary({
               <Icon name="star" size={18} strokeWidth={2.4} />
             </span>
           )}
-          {subtitle && (
-            <p className={cx(styles.muted, styles.rise)} style={delay(cheer ? 1100 : 260)}>
+          {subtitle && (perfect || !learning) && (
+            <p className={cx(styles.muted, styles.rise)} style={delay(scoreAt - 120)}>
               {subtitle}
             </p>
           )}
         </div>
-        <div className={styles.awards}>
+        <div className={cx(styles.awards, styles.scoreAwards)}>
           {stats.map((stat, index) => (
-            <Award key={stat.label} stat={stat} index={index} offset={offset} />
+            <Award
+              key={stat.label}
+              stat={
+                stat.tone === 'xp' && /^\d+$/.test(stat.value) && Number(stat.value) > 0
+                  ? { ...stat, value: `+${stat.value}` }
+                  : stat.tone === 'acc'
+                    ? { ...stat, label: t.summary.accuracy }
+                    : stat
+              }
+              index={index}
+              wait={stat.tone === 'acc' ? scoreAt : stat.tone === 'xp' ? xpAt : timeAt}
+              score={stat.tone === 'acc'}
+            />
           ))}
         </div>
-        <BadgeRow badges={outcome.badges} offset={offset} />
       </div>
-      <div className={cx(styles.footer, styles.rise)} style={delay(1000 + offset)}>
-        <Button block onClick={() => setStep(1)} autoFocus>
-          {t.common.continue}
-        </Button>
-      </div>
+      <div className={styles.footer}>{footer}</div>
     </div>
   )
 }

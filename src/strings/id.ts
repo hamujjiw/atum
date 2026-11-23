@@ -464,8 +464,15 @@ export const t = {
     accuracyGood: 'Bagus',
     time: 'Waktu',
     timeFast: 'Kilat',
+    bestAccuracy: 'Akurasi terbaik',
+    stepsDone: 'Bagian selesai',
+    sessionsDone: 'Sesi selesai',
+    streakDays: 'hari streak',
+    replayStreak: 'Ulangi animasi api streak',
+    target: 'Target harian',
+    targetDone: 'Target tercapai',
     score: 'Skor',
-    newItems: (parts: string[]) => `${parts.join(' dan ')} baru masuk ulanganmu.`,
+    newItems: (parts: string[]) => `${parts.join(' · ')} baru`,
     itemCount: (count: number, label: string) => `${count} ${label}`,
     itemLabel: { kana: 'huruf', kanji: 'kanji', vocab: 'kata', pattern: 'pola' },
     noNewItems: 'Tidak ada item baru kali ini.',
@@ -478,7 +485,7 @@ export const t = {
     badge: 'Lencana baru',
     retryTest: 'Coba lagi',
     backToMap: 'Kembali ke peta',
-    slowNext: 'Yang tadi masih licin? Coba mampir ke tab Ulangan biar makin nempel.',
+    slowNext: 'Ulangi di tab Ulangan.',
     skipFailedBody: (score: number) =>
       `Skormu ${score}%, minimal 80% untuk melompat. Tenang, pelajari unitnya dari awal juga seru kok.`,
     skipLabel: (code: string) => `Tes lompat unit ${code}`,
@@ -688,6 +695,7 @@ export const t = {
     /** Koban yang baru didapat, sama banyak dengan XP-nya. */
     gain: (koban: number) => `+${formatNumber(koban)} koban`,
     achievement: (koban: number) => `Pencapaian: +${formatNumber(koban)} koban`,
+    bonus: (koban: number) => `${formatNumber(koban)} bonus`,
     /** Ringkasan harian satu baris di layar jari selesai, misalnya "8/15 koban hari ini". */
     today: (n: number, cap: number) => `${n}/${cap} koban hari ini`,
     /** Baris kecil di Toko. */

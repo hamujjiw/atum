@@ -133,7 +133,7 @@ export interface Outcome {
   xpGained: number
   xpTotal: number
   newItems: NewItemCount
-  goal: { done: number; target: number; reachedNow: boolean }
+  goal: { before: number; done: number; target: number; reachedNow: boolean }
   streak: { current: number; increased: boolean }
   badges: BadgeId[]
   /** Koban yang benar-benar didapat dari kegiatan ini, setelah dipotong batas harian. */

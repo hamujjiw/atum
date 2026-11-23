@@ -368,6 +368,347 @@
   height: 24px;
 }
 
+/* Nilai dulu, baru hasilnya: cincin akurasi memakai ProgressRing yang sama dengan target harian. */
+.summaryBody.scoreBody {
+  justify-content: center;
+  gap: var(--space-5);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.scoreBody .banner {
+  width: 100%;
+  height: 200px;
+  margin: 0;
+}
+
+.scoreBody .bannerTilt {
+  top: 124px;
+  height: 56px;
+}
+
+.scoreBody .bannerTail {
+  top: var(--space-2);
+  height: 56px;
+}
+
+.scoreBody .bannerRider {
+  --cat: 124px;
+}
+
+.scoreAwards {
+  grid-template-columns: minmax(0, 1fr) 160px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.scoreAwards .award {
+  border-radius: var(--radius-card);
+}
+
+.scoreAwards .awardBody {
+  min-height: 64px;
+  padding: var(--space-3) var(--space-1);
+}
+
+.scoreAwards .scoreAward {
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+
+.scoreAwards .scoreAward .awardBody {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+}
+
+.scoreAward .awardBody svg {
+  width: 160px;
+  height: 160px;
+}
+
+.scoreAwards .xp .awardBody > svg {
+  display: none;
+}
+
+.scoreNumber {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-success-strong);
+}
+
+.scoreNumber strong {
+  font-size: var(--type-display);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-leading);
+}
+
+.scoreNumber span {
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+@media (max-height: 760px) {
+  .summaryBody.scoreBody {
+    gap: var(--space-4);
+    padding-block: var(--space-6) var(--space-4);
+  }
+
+  .scoreBody .banner {
+    height: 176px;
+  }
+
+  .scoreBody .bannerTilt {
+    top: 108px;
+  }
+
+  .scoreBody .bannerRider {
+    --cat: 108px;
+  }
+}
+
+.rewardBody {
+  justify-content: center;
+  gap: var(--space-5);
+}
+
+.learningGain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  text-align: center;
+}
+
+.learningMetric {
+  color: var(--color-success-strong);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.learningNumbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  color: var(--color-success-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.learningNumbers strong {
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: 1;
+}
+
+.learningBefore,
+.learningTotal {
+  color: var(--color-text-muted);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.learningArrived strong {
+  animation: progress-land 380ms var(--ease-spring);
+}
+
+.learningTrack {
+  position: relative;
+  width: 100%;
+}
+
+.learningBar {
+  height: 20px;
+}
+
+.learningBar > div,
+.learningBar > div > div {
+  transition: none;
+}
+
+.learningFinish {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: var(--color-on-color);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+.learningFinished {
+  animation: progress-check 320ms var(--ease-spring) both;
+}
+
+.streakHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.streakHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-streak-ink);
+}
+
+.streakHeading .nextCount {
+  font-size: var(--type-hero);
+  font-weight: var(--type-hero-weight);
+  line-height: var(--type-hero-leading);
+}
+
+.streakHeading > span:last-child {
+  color: var(--color-text-2);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.goalCard {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  border-color: var(--color-success-light);
+  background: var(--color-success-soft);
+}
+
+.goalText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.goalBolt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+}
+
+.goalCharged {
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+.goalBuzz {
+  animation: goal-buzz 680ms var(--ease-out);
+}
+
+.goalBuzz::before {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--color-done);
+  border-radius: var(--radius-pill);
+  content: '';
+  opacity: 0;
+  animation: goal-charge 700ms var(--ease-out);
+}
+
+.goalCheck {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: var(--color-on-color);
+}
+
+@keyframes goal-buzz {
+  20% {
+    transform: scale(1.15) rotate(-12deg);
+  }
+  35%,
+  65% {
+    transform: scale(1.1) rotate(10deg);
+  }
+  50%,
+  80% {
+    transform: scale(1.1) rotate(-8deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes goal-charge {
+  from {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.habitValue {
+  color: var(--color-success-strong);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.habitLabel {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+@keyframes progress-land {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes progress-check {
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.rewardItems {
+  color: var(--color-text-2);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  text-align: center;
+}
+
+@media (max-height: 760px) {
+  .summaryBody.rewardBody {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+}
+
 .badgeRow {
   display: flex;
   flex-wrap: wrap;
@@ -875,6 +1216,20 @@
   .bannerStar,
   .letter {
     animation: none;
+  }
+
+  .learningArrived strong {
+    animation: none;
+  }
+
+  .goalBuzz,
+  .goalBuzz::before {
+    animation: none;
+  }
+  .learningFinished {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
 
   .bannerLines {
