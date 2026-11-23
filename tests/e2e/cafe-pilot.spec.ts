@@ -74,7 +74,9 @@ async function fitsMobile(page: Page) {
 }
 
 async function bubbleNearSpeaker(scene: Locator, line: string) {
-  const bubble = await scene.getByText(line, { exact: true }).boundingBox()
+  await expect(scene.getByText(line, { exact: true })).toBeInViewport({ ratio: 1 })
+  // Balasan kini tetap terlihat di HP; tepi utas, bukan baris pertama, dekat dengan kucing.
+  const bubble = await scene.locator('[class*="thread"] > div').last().boundingBox()
   const speaker = await scene.locator('[data-side="them"]').boundingBox()
   expect(bubble).not.toBeNull()
   expect(speaker).not.toBeNull()
@@ -153,15 +155,8 @@ for (const migrated of [false, true]) {
     await page.addLocatorHandler(later, () => later.click())
     await page.goto(CAFE_PATH)
     await expect(page).toHaveURL(/\/belajar$/)
-    if (migrated) {
-      await page.getByRole('button', { name: /Praktik: di kafe, selesai/ }).click()
-      const details = page.getByRole('dialog', { name: 'Praktik: di kafe' })
-      await expect(details.getByText('Sesi 2 dari 2')).toBeVisible()
-      await details.getByRole('button', { name: /Ulangi/ }).click()
-      await expect(page).toHaveURL(new RegExp(`${lesson}$`))
-    } else {
-      await page.goto(lesson)
-    }
+    // Peta Paw menggantikan panduan unit; bukti persiapan pelajaran lama tetap bisa dipakai.
+    await page.goto(lesson)
     const reviewed: string[] = []
     await playUntil(page, /^(Pelajaran selesai!|Nilai sempurna!)$/, async () => {
       for (const prompt of [
@@ -177,8 +172,9 @@ for (const migrated of [false, true]) {
       'Kamu pesan teh, bukan kopi:',
     ])
     const next = page.getByRole('button', { name: 'Lanjut', exact: true })
-    await next.click()
-    if (!migrated) await next.click()
+    for (let screen = 0; screen < 5 && !page.url().endsWith(home); screen++) await next.click()
+    await expect(page).toHaveURL(/\/belajar$/)
+    await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
     await page.getByRole('button', { name: 'Pesan di kafe', exact: true }).click()
     await expect(page).toHaveURL(new RegExp(`${CAFE_PATH}$`))
     const cafeScene = page.getByRole('region', { name: 'Pesan di kafe' })
@@ -202,7 +198,8 @@ for (const migrated of [false, true]) {
     if (migrated) {
       await expect(page.getByText('コーヒー、どうぞ。')).toBeVisible()
       await expect(page.getByText('おちゃをください。', { exact: true })).toBeVisible()
-      await expect(page.getByText('Kamu memesan kopi, tapi kali ini kamu ingin teh.')).toBeVisible()
+      await expect(page.getByText('Pesan teh, bukan kopi.')).toBeVisible()
+      await expect(page.getByText('Cek pesanan baru tujuh hari lagi.')).toHaveCount(0)
       if (browserName === 'webkit') {
         await page.screenshot({ path: testInfo.outputPath('koreksi-pesanan.png') })
       }
@@ -227,14 +224,17 @@ for (const migrated of [false, true]) {
 
     await page.clock.setFixedTime(timestamp.getTime() + CAFE_DELAY)
     await page.goto(home)
-    const check = page.getByRole('button', { name: 'Cek pesanan di tempat baru' })
+    await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
+    const check = page
+      .getByRole('dialog', { name: 'Kafe & cerita' })
+      .getByRole('button', { name: 'Cek pesanan di tempat baru' })
     await expect(check).toBeInViewport()
     await check.click()
     const stationScene = page.getByRole('region', { name: 'Cek pesanan di tempat baru' })
     await expect(stationScene.locator('img[src*="stasiun.svg"]')).toBeVisible()
     await expect(stationScene.getByText('メニュー、どうぞ。')).toBeInViewport({ ratio: 1 })
     await bubbleNearSpeaker(stationScene, 'メニュー、どうぞ。')
-    await expect(page.getByText(/kios minuman di stasiun/)).toBeVisible()
+    await expect(page.getByText('Pesan air di kios stasiun.', { exact: true })).toBeVisible()
     await expect(page.getByText('みずをください。', { exact: true })).toHaveCount(0)
     await fitsMobile(page)
     if (!migrated && browserName === 'webkit') {
@@ -244,7 +244,7 @@ for (const migrated of [false, true]) {
     await input.fill(migrated ? 'みずですか' : 'お水をください。')
     await page.getByRole('button', { name: 'Kirim pesanan' }).click()
     if (migrated) {
-      await expect(page.getByText(/^Aku belum bisa memastikan/)).toBeVisible()
+      await expect(page.getByText('Contoh pesanan', { exact: true })).toBeVisible()
       await expect(page.getByText('みずをください。', { exact: true })).toBeVisible()
     } else {
       await expect(page.getByText('みず、どうぞ。')).toBeVisible()

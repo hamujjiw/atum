@@ -3,6 +3,7 @@ import { findUnit } from './courseView'
 import { HOUR } from './dates'
 import type { Course } from './content'
 import type { ProgressDoc } from './progressModel'
+import { pawMapDone } from './pawMap'
 
 export const CAFE_UNIT = 'f-u5'
 export const CAFE_LESSON = 'f-u5-l4'
@@ -17,6 +18,7 @@ export const cafeReplaySession = (lessonId: string, total: number) =>
   lessonId === CAFE_LESSON ? total - 1 : 0
 
 export function cafeAvailable(course: Course, progress: ProgressDoc) {
+  if (pawMapDone(progress)) return true
   const lesson = findUnit(course, CAFE_UNIT)?.lessons.at(-1)
   if (!lesson) return false
   const done = progress.lessons[lesson.id]

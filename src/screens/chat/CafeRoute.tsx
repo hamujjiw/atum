@@ -105,13 +105,18 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
         <div className={styles.cats}>
           <span className={styles.cat} data-side="them">
             <span className={styles.figure}>
-              <Cat mascot={partner} size="var(--cat-fit)" label="" />
+              <Cat
+                mascot={partner}
+                mood={result ? 'happy' : 'idle'}
+                size="var(--cat-fit)"
+                label=""
+              />
             </span>
             {partner && <span className={styles.nameplate}>{t.mascots[partner].name}</span>}
           </span>
           <span className={styles.cat}>
             <span className={styles.figure}>
-              <Cat size="var(--cat-fit)" label="" />
+              <Cat mood={matched ? 'cheer' : 'idle'} size="var(--cat-fit)" label="" />
             </span>
           </span>
         </div>
@@ -138,24 +143,26 @@ function CafeOrder({ script, delayed }: { script: CafeScript; delayed: boolean }
         </>
       ) : (
         <FeedbackPanel
+          inline
           correct={matched}
           note={!matched}
-          title={matched ? t.cafe.served : t.cafe.exampleTitle}
+          title={
+            matched
+              ? t.cafe.served
+              : heard?.meaning && target.meaning
+                ? t.cafe.otherDrink(heard.meaning, target.meaning)
+                : t.cafe.exampleTitle
+          }
           detail={
             <>
               {!matched && (
                 <>
-                  <p>
-                    {heard?.meaning && target.meaning
-                      ? t.cafe.otherDrink(heard.meaning, target.meaning)
-                      : t.cafe.exampleBody}
-                  </p>
                   <Jp as="p" className={styles.example}>
                     {model}
                   </Jp>
                 </>
               )}
-              {!delayed && <p>{t.cafe.dueLater}</p>}
+              {matched && !delayed && <p>{t.cafe.dueLater}</p>}
             </>
           }
           peek={false}

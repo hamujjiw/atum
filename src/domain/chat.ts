@@ -109,20 +109,16 @@ export function migrateChatCounter(course: Course, progress: ProgressDoc): Progr
 }
 
 /**
- * Giliran obrolan unit ini. `prompt.id` jadi situasi yang ditampilkan: giliran pertama memuat pembuka dan
- * catatannya, giliran berikutnya catatannya sendiri, atau pembukanya lagi kalau tidak punya catatan, supaya
- * konteks seperti "kamu pelajar dari Indonesia" tidak hilang. `{nama}` diganti nama kucing lawan bicara.
+ * Catatan giliran hanya memuat petunjuk menjawab; latar dan lawan bicara sudah tampil di panggung.
+ * `{nama}` diganti nama kucing lawan bicara.
  */
 export function chatTurns(scripts: ChatScript[], unitId: string, partnerName: string): ChatTurn[] {
   const script = scripts.find((entry) => entry.unit === unitId)
   if (!script) return []
-  return script.turns.map((turn, index) => {
-    const note = turn.prompt.id
-    const situation =
-      index === 0 ? [script.intro, note].filter(Boolean).join(' ') : note || script.intro
+  return script.turns.map((turn) => {
     return {
       ...turn,
-      prompt: { ...turn.prompt, id: situation.replaceAll('{nama}', partnerName) },
+      prompt: { ...turn.prompt, id: turn.prompt.id.replaceAll('{nama}', partnerName) },
       scene: script.scene,
       outfits: script.outfits,
     }

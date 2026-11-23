@@ -39,6 +39,7 @@ import { SkipStageSheet } from './SkipStageSheet'
 import { StreakSheet } from './StreakSheet'
 import { TicketSheet } from './TicketSheet'
 import { UnitSheet } from './UnitSheet'
+import { ActivitiesSheet } from './ActivitiesSheet'
 import styles from './Home.module.css'
 
 type Status = 'ready' | 'loading' | 'failed'
@@ -69,6 +70,7 @@ export function Home() {
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
   const [examSheet, setExamSheet] = useState(false)
+  const [activitiesOpen, setActivitiesOpen] = useState(false)
   const levelExam = levelExamOf(course, state.progress, city.meta.jlptLevel ?? '')
   const cityLevelExam = levelExam?.city === city.meta.id ? levelExam : null
   const splashDone = useSplashDone()
@@ -295,6 +297,7 @@ export function Home() {
     skipTarget === null &&
     ticketTo === null &&
     !streakOpen &&
+    !activitiesOpen &&
     loginFor === null &&
     splashDone
 
@@ -318,6 +321,15 @@ export function Home() {
             total={view.cities.length}
             onChange={() => navigate('/kota')}
           />
+          {city.meta.id === PAW_MAP_CITY && (
+            <Button
+              variant="secondary"
+              icon={<Icon name="book" size={18} />}
+              onClick={() => setActivitiesOpen(true)}
+            >
+              {t.activities.title}
+            </Button>
+          )}
           {chatOffer && (
             <Button
               variant="secondary"
@@ -329,6 +341,7 @@ export function Home() {
             </Button>
           )}
         </div>
+        <ActivitiesSheet open={activitiesOpen} onClose={() => setActivitiesOpen(false)} />
         <PawMap
           stages={cityStages}
           levelExam={

@@ -588,7 +588,12 @@ export const t: Strings = {
     bestShort: (time: string) => `Best ${time}`,
   },
 
+  activities: {
+    title: 'Café & stories',
+    locked: 'Finish all Fukuoka Paws to unlock.',
+  },
   story: {
+    dialogue: (now: number, total: number) => `Line ${now} of ${total}`,
     open: 'Read this unit’s story',
     progress: (now: number, total: number) => `Part ${now} of ${total}`,
     panel: (n: number) => `Panel ${n}`,
@@ -609,12 +614,11 @@ export const t: Strings = {
     inputHelp: 'Use kana or type with Latin letters.',
     send: 'Send order',
     served: 'You ordered the right drink',
-    otherDrink: (drink: string, target: string) =>
-      `You ordered ${drink}, but this time you wanted ${target}.`,
+    otherDrink: (drink: string, target: string) => `Order ${target}, not ${drink}.`,
     exampleTitle: 'An example order',
     exampleBody:
       'I couldn’t confirm what you meant. Try naming the drink and adding a polite request.',
-    dueLater: 'Check again after seven days, in a new place with a different order.',
+    dueLater: 'Try a new order in seven days.',
     firstMatched: 'Café order matched on the first attempt.',
     firstUnconfirmed: 'Café order wasn’t confirmed on the first attempt.',
     delayedMatched: 'Order in a new place matched on the first attempt.',
@@ -1211,6 +1215,10 @@ export const t: Strings = {
       mulaiKobe: {
         name: 'Start Kobe',
         detail: 'Every unit through Okayama done, your cat just arrived in Kobe',
+      },
+      kafeCerita: {
+        name: 'Café & stories',
+        detail: 'Order a drink and read Fukuoka stories.',
       },
       siapSurat: {
         name: 'Letter ready',

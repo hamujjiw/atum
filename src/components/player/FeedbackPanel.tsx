@@ -14,6 +14,8 @@ interface FeedbackPanelProps {
   peek?: boolean
   /** Catatan tanpa benar atau salah, misalnya koreksi balasan yang diketik di obrolan. */
   note?: boolean
+  /** Ikut alur layar dialog agar tidak menutupi percakapan atau pilihan. */
+  inline?: boolean
   actionLabel?: string
   onContinue: () => void
 }
@@ -25,6 +27,7 @@ export function FeedbackPanel({
   leaving = false,
   peek = true,
   note = false,
+  inline = false,
   actionLabel = t.common.continue,
   onContinue,
 }: FeedbackPanelProps) {
@@ -38,6 +41,7 @@ export function FeedbackPanel({
     <section
       className={cx(
         styles.feedback,
+        inline && styles.inline,
         note ? styles.note : correct ? styles.ok : styles.bad,
         leaving && styles.leave,
       )}

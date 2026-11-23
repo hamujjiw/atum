@@ -32,6 +32,7 @@ export const PRESETS = [
   'mulaiHiroshima',
   'mulaiKobe',
   'siapSurat',
+  'kafeCerita',
   'ujiStatus',
 ] as const
 export type Preset = (typeof PRESETS)[number]
@@ -398,6 +399,13 @@ function presetBase(preset: Preset, now: number): AppState {
     case 'siapSurat':
       // Ujian tahap pemicu surat-h3 lulus, tapi suratnya belum dibuka.
       return withMascot(stagesDone(now, 4, 900), 'atum')
+    case 'kafeCerita': {
+      const state = stagesDone(now, 3, 720)
+      state.user!.settings.city = 'fukuoka'
+      const prepared = state.progress.lessons['f-u5-l4']
+      if (prepared) prepared.cafePrepared = true
+      return state
+    }
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

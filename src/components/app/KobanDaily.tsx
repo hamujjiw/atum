@@ -182,7 +182,7 @@ export function KobanDaily({
         {!full && (
           <div className={styles.earnings}>
             <p className={styles.gain}>{t.koban.gain(gained)}</p>
-            {achievement > 0 && (
+            {achievement > 0 && (!inline || daily > 0) && (
               <p className={cx(styles.text, styles.achievement)}>
                 <span aria-label={t.koban.achievement(achievement)}>
                   {inline ? t.koban.bonus(achievement) : t.koban.achievement(achievement)}
@@ -192,20 +192,22 @@ export function KobanDaily({
           </div>
         )}
       </div>
-      <div className={styles.daily} data-koban-daily={still || daily === 0 ? 'still' : 'play'}>
-        <span className={styles.icon} ref={icon} aria-hidden="true">
-          {alive ? <Icon name="wallet" size={28} /> : <KobanIcon size={25} />}
-          {alive && (
-            <span className={styles.landingGlint} ref={glint}>
-              <Icon name="star" size={18} />
-            </span>
-          )}
-        </span>
-        <span className={styles.bar} aria-hidden="true">
-          <i style={{ width: `${(count / DAILY_CAP) * 100}%` }} />
-        </span>
-        <span className={styles.text}>{t.koban.today(count, DAILY_CAP)}</span>
-      </div>
+      {(!inline || daily > 0 || capped) && (
+        <div className={styles.daily} data-koban-daily={still || daily === 0 ? 'still' : 'play'}>
+          <span className={styles.icon} ref={icon} aria-hidden="true">
+            {alive ? <Icon name="wallet" size={28} /> : <KobanIcon size={25} />}
+            {alive && (
+              <span className={styles.landingGlint} ref={glint}>
+                <Icon name="star" size={18} />
+              </span>
+            )}
+          </span>
+          <span className={styles.bar} aria-hidden="true">
+            <i style={{ width: `${(count / DAILY_CAP) * 100}%` }} />
+          </span>
+          <span className={styles.text}>{t.koban.today(count, DAILY_CAP)}</span>
+        </div>
+      )}
       <div className={styles.fullWrap} aria-live="polite">
         {capped && showFull && (
           <p className={styles.full}>
