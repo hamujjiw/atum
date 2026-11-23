@@ -226,7 +226,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('vocabulary')
   await teachWords(page, 'one', 0)
   await expect(heading(page, '〜は〜です')).toBeVisible()
-  await expect(page.getByText('は dibaca wa, ketik ha', { exact: true })).toBeVisible()
+  await expect(page.getByText('は dibaca わ', { exact: true })).toBeVisible()
   await expect(button(page, 'Dengarkan わたしはがくせいです')).toBeVisible()
   await expect(button(page, 'Dengarkan わたしはせんせいです')).toBeVisible()
   await expectRaisedAudio(page, 'Dengarkan わたしはせんせいです')

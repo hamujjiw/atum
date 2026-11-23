@@ -83,7 +83,7 @@ PAW01 = {
         step('one', 'Sebutkan peranmu', 'Say what you are', [
             {'words': CORE_WORDS},
             {'pattern': 'identity',
-             'body': text('は dibaca wa, ketik ha', 'Read は as wa, type ha'),
+             'body': text('は dibaca わ', 'は is read as わ'),
              'examples': [STUDENT, TEACHER]},
             {'words': ['pupil', 'exchange'], 'session': 1},
             {'words': ['japanese', 'indonesian'], 'session': 2},
