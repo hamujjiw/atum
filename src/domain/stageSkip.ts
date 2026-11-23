@@ -1,3 +1,4 @@
+import { pawOfNode } from './pawMap'
 import type { ExamContent, Question } from './content'
 import type { CourseView, StageView } from './courseView'
 
@@ -8,7 +9,7 @@ const PER_STAGE_MAX = 12
 
 /** Tahap bisa dituju lewat lompat tahap kalau unit pertamanya masih terkunci. */
 export function canSkipTo(stage: StageView): boolean {
-  return stage.units[0]?.status === 'locked'
+  return stage.units[0]?.status === 'locked' && !pawOfNode(stage.units[0].meta.id)
 }
 
 /** Tahap yang dilewati kalau melompat ke tahap `target`: tahap sebelumnya yang unitnya belum semua selesai. */

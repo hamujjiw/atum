@@ -1,0 +1,110 @@
+import paw01Json from '../../content/paw-01.json' with { type: 'json' }
+import type { LessonView, StageView, UnitView } from './courseView'
+import { paw01, pawEvidence, pawStepId } from './paw01'
+import { paw02 } from './paw02'
+import { pawCourse } from './pawCourse'
+import type { ProgressDoc } from './progressModel'
+
+type Text = { id: string; en: string }
+type MapPaw = { id: string; title?: Text; steps: { key: string; title: Text }[] }
+
+/** Kota yang petanya memakai Paw kurikulum baru, bukan unit lama. */
+export const PAW_MAP_CITY = 'fukuoka'
+const TOES = ['one', 'two', 'three', 'four']
+const PAWS_PER_STAGE = 2
+const STAGE_ID_BASE = 1000
+
+export const mapPaws: MapPaw[] = [{ id: paw01.id, steps: paw01Json.steps }, paw02, ...pawCourse]
+
+/** Id Paw dari id langkah di peta (`paw-03:two`), atau null untuk pelajaran lama. */
+export function pawOfNode(id: string): string | null {
+  const paw = id.split(':')[0]!
+  return mapPaws.some((entry) => entry.id === paw) ? paw : null
+}
+
+export const pawMapDone = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', mapPaws.at(-1)!.id))
+
+/**
+ * Peta Fukuoka dari Paw kurikulum baru: tiap Paw satu unit, empat langkah pertama jadi jari kaki dan
+ * telapak jadi bantalan. Statusnya hanya dari bukti Paw, jadi progres lama tidak dihitung dan tidak hilang.
+ */
+export function buildPawMap(
+  progress: ProgressDoc,
+  labels: { paw: (paw: MapPaw) => string; step: (title: Text) => string; stage: readonly string[] },
+  openAll = false,
+): StageView[] {
+  let ready = true
+  const units = mapPaws.map((paw, index): UnitView => {
+    const unlocked = ready || openAll
+    const completed = Boolean(pawEvidence(progress, 'palm', paw.id))
+    ready = completed
+    const status = completed ? 'completed' : unlocked ? 'current' : 'locked'
+    let currentFound = false
+    const lessons = TOES.map((key, toe): LessonView => {
+      const done = completed || Boolean(pawEvidence(progress, key, paw.id))
+      let lessonStatus: LessonView['status'] = 'locked'
+      if (done) lessonStatus = 'done'
+      else if (status === 'current' && !currentFound) {
+        lessonStatus = 'current'
+        currentFound = true
+      }
+      return {
+        meta: {
+          id: pawStepId(key, paw.id),
+          title: labels.step(paw.steps.find((step) => step.key === key)!.title),
+          kind: 'pola',
+          sessions: 1,
+          playableSessions: 1,
+        },
+        index: toe,
+        status: lessonStatus,
+        sessionsDone: done ? 1 : 0,
+      }
+    })
+    const lessonsDone = lessons.filter((lesson) => lesson.status === 'done').length
+    const palm = paw.steps.find((step) => step.key === 'palm')!
+    return {
+      meta: {
+        id: paw.id,
+        stage: STAGE_ID_BASE + Math.floor(index / PAWS_PER_STAGE) + 1,
+        order: index + 1,
+        code: String(index + 1),
+        title: labels.paw(paw),
+        goal: '',
+        romajiMode: 'never',
+        items: [],
+        lessons: lessons.map((lesson) => lesson.meta),
+        test: { id: pawStepId('palm', paw.id), title: labels.step(palm.title), playable: true },
+      },
+      status,
+      lessons,
+      lessonsDone,
+      test: {
+        status: completed
+          ? 'done'
+          : status === 'current' && lessonsDone === lessons.length
+            ? 'current'
+            : 'locked',
+      },
+      gated: false,
+    }
+  })
+
+  return labels.stage.map((title, index): StageView => {
+    const own = units.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE)
+    return {
+      meta: {
+        id: STAGE_ID_BASE + index + 1,
+        city: PAW_MAP_CITY,
+        number: index + 1,
+        title,
+        units: own.map((unit) => unit.meta),
+      },
+      city: PAW_MAP_CITY,
+      units: own,
+      unitsDone: own.filter((unit) => unit.status === 'completed').length,
+      exam: null,
+    }
+  })
+}
