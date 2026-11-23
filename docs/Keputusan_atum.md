@@ -145,7 +145,7 @@ Tantangan kilat (tugas 23, `src/domain/flash.ts`, `FlashChallenge`): 60 detik, s
 
 ### Tiba di kota
 
-Layar tiba di kota (`/tiba`: klip Shinkansen, jalan-jalan di Fukuoka dengan kucing tuan rumah, dan cap kota berikutnya) dihapus pada 22 November 2026 atas permintaan pemilik dan akan diganti satu layar dengan animasi yang lebih seru (tugas desain terpisah). Kode lamanya ada di tag `backup-2026-11-22`; gambar `tiba-*` di `src/assets/kota`, alat `tools/scene-generator/shinkansen3d`, dan penampilan kucing tuan rumah (`HOST_ART` di `costumeArt.ts`) tetap disimpan. `settings.arrivals` sekarang mencatat kota yang sudah dikunjungi untuk cap stasiun: peta Belajar menandai kotanya saat pertama dibuka, tanpa layar perantara. Sesudah onboarding, tes awal, atau tes tiket, pengguna langsung ke peta atau pelajaran pertamanya.
+Sambutan kota (`/tiba`) satu layar, sekali per kota sebelum peta Belajar pertama dibuka setelah kana selesai. Siluet dan `StationSign` memakai komponen peta yang sama; kucing pilihan pengguna tiba bersama koper, lalu cap kota muncul. Ketuk kucing untuk menyapa. Tombol Jelajahi dan Lewati langsung tersedia tanpa menunggu animasi; keduanya menyimpan kota ke `settings.arrivals` sebelum masuk peta. Kota yang sudah tercatat tidak mengulang sambutan, termasuk akun lama. Tidak ada alur tur, fakta bergilir, atau film. Demo Tiba di Fukuoka membuka sambutan pertama. Kode tur lama tetap di tag `backup-2026-11-22`; gambar `tiba-*`, alat `tools/scene-generator/shinkansen3d`, dan penampilan kucing tuan rumah tetap disimpan, bukan dipakai kembali.
 
 ### Ngobrol
 
@@ -360,6 +360,8 @@ Akun dan sinkron (`src/services/supabase/`): `authService` memilih Supabase kala
 ## 10. Pengecualian gerak
 
 Amplop Tegami yang belum dibuka bergoyang kecil dua kali (±2°) lalu diam, berulang setiap 4,8 detik. Segel lepas, tutup berbalik, dan kertas naik sebelum pembaca muncul. Seluruh gerak amplop dan pembuka pembaca mati di `prefers-reduced-motion`.
+
+Sambutan kota memakai rangkaian sekali jalan sekitar 1.700 ms: siluet membuka 600 ms, papan masuk 550 ms mulai 200 ms, kucing mendarat dan memantul 750 ms mulai 500 ms, koper berhenti 550 ms mulai 650 ms, lalu cap mengecil ke bentuk akhirnya 400 ms mulai 1.300 ms. Sesudahnya dekorasi diam; kucing tetap memakai napas dan kedip bawaan. Ketuk kucing memutar reaksi `correct` yang sudah ada, tanpa mengubah rig atau gambar kostum. Tombol selalu aktif dan gerak tidak menavigasi otomatis. Semua gerak langsung ke keadaan akhir di `prefers-reduced-motion`, tanpa timer JS.
 
 Lembar streak memakai api dan cincin target yang sama dengan ringkasan sesi. Api aktif melentur selama lembar terbuka; streak nol tetap abu-abu dan diam. Cincin mengisi ke jumlah pelajaran yang benar-benar tersimpan dalam 700 ms, tanpa mengaku target baru tercapai saat lembar dibuka. Target harian dan hari belajar ditampilkan terpisah: satu kegiatan menjaga streak, jumlah pelajaran memenuhi target. Gerak dikurangi langsung menampilkan keadaan akhir.
 

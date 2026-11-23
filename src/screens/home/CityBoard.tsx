@@ -165,7 +165,7 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
   },
 }
 
-function Skyline({ city }: { city: string }) {
+export function CitySkyline({ city }: { city: string }) {
   const art = SKYLINES[city]
   if (!art) return null
   return (
@@ -187,9 +187,11 @@ function Skyline({ city }: { city: string }) {
 export function StationSign({
   city,
   compact = false,
+  showLevel = true,
 }: {
   city: CityView['meta']
   compact?: boolean
+  showLevel?: boolean
 }) {
   const index = ROUTE_KANA.indexOf(city.kana as (typeof ROUTE_KANA)[number])
   const previous = index > 0 ? ROUTE_KANA[index - 1] : undefined
@@ -198,16 +200,18 @@ export function StationSign({
     <div
       className={cx(styles.sign, compact && styles.signCompact)}
       role="img"
-      aria-label={t.city.sign(city.kanji, city.name, city.jlptLevel)}
+      aria-label={t.city.sign(city.kanji, city.name, showLevel ? city.jlptLevel : undefined)}
     >
-      <Skyline city={city.id} />
+      <CitySkyline city={city.id} />
       <span className={styles.signName}>
         <span className={styles.signKanji} lang="ja">
           <KanjiRuby text={city.kanji} kana={city.kana} />
         </span>
         <span className={styles.signLabel}>
           <span className={styles.signRomaji}>{city.name}</span>
-          {city.jlptLevel && <span className={styles.levelBadge}>{city.jlptLevel}</span>}
+          {showLevel && city.jlptLevel && (
+            <span className={styles.levelBadge}>{city.jlptLevel}</span>
+          )}
         </span>
       </span>
       <span className={styles.signRail}>
