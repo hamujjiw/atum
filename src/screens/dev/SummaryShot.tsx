@@ -1,0 +1,67 @@
+import { useNavigate, useSearchParams } from 'react-router'
+import { Summary, SummaryButton } from '@/screens/lesson/Summary'
+import { newItemsText, resultStats } from '@/screens/lesson/format'
+import type { Outcome } from '@/services/types'
+import { t } from '@/strings'
+
+/** Pratinjau komponen ringkasan, tanpa menulis progres; hanya tersedia di dev/demo. */
+export function SummaryShot() {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const mode = params.get('mode') ?? 'paw'
+  const perfect = mode === 'perfect' || mode === 'repeat' || mode === 'unchanged' || mode === 'paw'
+  const capped = mode === 'capped'
+  const repeat = mode === 'repeat' || mode === 'unchanged'
+  const review = mode === 'review' || mode === 'empty'
+  const paw = mode === 'paw'
+  const reached = mode === 'reached' || repeat || paw
+  const outcome: Outcome = {
+    xpGained: 15,
+    xpTotal: 1190,
+    newItems: {
+      kana: 0,
+      kanji: 0,
+      vocab: repeat || review ? 0 : 3,
+      pattern: repeat || review ? 0 : 1,
+    },
+    goal: {
+      before: review ? 2 : 1,
+      done: 2,
+      target: reached ? 2 : 3,
+      reachedNow: reached,
+    },
+    streak: { current: Number(params.get('days') ?? 7), increased: params.get('streak') !== '0' },
+    badges: reached ? ['streak-7'] : [],
+    kobanGained: capped || mode === 'empty' ? 0 : reached ? 27 : 7,
+    kobanToday: capped ? 15 : 7,
+    kobanBefore: capped ? 15 : 0,
+    kobanCapped: capped,
+  }
+  return (
+    <Summary
+      title={perfect ? t.summary.perfectTitle : t.summary.title}
+      subtitle={perfect ? t.summary.perfectBody : t.summary.sessionProgress(2, 3)}
+      outcome={outcome}
+      learning={
+        review
+          ? undefined
+          : {
+              label: t.paw01.title,
+              kind: repeat ? 'accuracy' : paw ? 'steps' : 'sessions',
+              before: repeat ? (mode === 'unchanged' ? 100 : 90) : paw ? 0 : 1,
+              done: repeat ? 100 : paw ? 1 : 2,
+              total: repeat ? 100 : paw ? 6 : 3,
+            }
+      }
+      perfect={perfect}
+      stats={resultStats({
+        xp: outcome.xpGained,
+        accuracy: perfect ? 1 : mode === 'low' ? 0.6 : 0.85,
+        durationMs: 198000,
+        questions: 13,
+      })}
+      items={newItemsText(outcome.newItems)}
+      actions={<SummaryButton onClick={() => navigate('/belajar')} />}
+    />
+  )
+}

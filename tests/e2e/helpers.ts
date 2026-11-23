@@ -155,8 +155,22 @@ export async function expectNoHorizontalScroll(page: Page) {
   expect(scrollWidth).toBeLessThanOrEqual(width)
 }
 
-/** Ringkasan sesi punya dua layar: tombol pertama membuka layar kedua (streak, target, dan koban yang didapat). */
+/** Membuka langkah terakhir ringkasan, tanpa menekan aksi yang meninggalkan ringkasan. */
 export async function summaryNext(page: Page, label = 'Lanjut') {
+  const summary = page.locator('[data-summary-step]')
+  if (await summary.count()) {
+    for (
+      let step = 0;
+      step < 4 && (await summary.getAttribute('data-summary-final')) !== 'true';
+      step += 1
+    ) {
+      const previous = await summary.getAttribute('data-summary-step')
+      await page.getByRole('button', { name: label, exact: true }).click()
+      await expect(summary).not.toHaveAttribute('data-summary-step', previous!)
+    }
+    await expect(summary).toHaveAttribute('data-summary-final', 'true')
+    return
+  }
   await page.getByRole('button', { name: label, exact: true }).click()
   // Layar kedua ringkasan: target harian atau streak (baris koban hanya tampil kalau ada koban).
   await expect(

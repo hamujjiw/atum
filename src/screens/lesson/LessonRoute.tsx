@@ -67,6 +67,7 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
   const [start] = useState(() => ({
     srs: activeSrs(course, progress, srs.items, srs.words),
     lastAccuracy: progress.lastAccuracy,
+    lesson: progress.lessons[lessonId],
     now: Date.now(),
   }))
   const session = unit.data?.lessons.find((lesson) => lesson.id === lessonId)?.sessions[
@@ -212,6 +213,7 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
   const invite = quiet
     ? pickInvite({ mistakes, unit: found.unit, items: srs.items, words: srs.words })
     : null
+  const repeated = (start.lesson?.sessionsDone ?? 0) >= outcome.sessionsTotal
 
   return (
     <>
@@ -227,6 +229,17 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
               }`
         }
         outcome={outcome}
+        learning={{
+          label: found.lesson.title,
+          kind: repeated ? 'accuracy' : 'sessions',
+          before: repeated
+            ? Math.round((start.lesson?.bestAccuracy ?? 0) * 100)
+            : (start.lesson?.sessionsDone ?? 0),
+          done: repeated
+            ? Math.round(Math.max(start.lesson?.bestAccuracy ?? 0, result.accuracy) * 100)
+            : outcome.sessionsDone,
+          total: repeated ? 100 : outcome.sessionsTotal,
+        }}
         perfect={result.perfect}
         stats={resultStats({
           xp: outcome.xpGained,
@@ -235,10 +248,12 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
           questions: questions.length,
         })}
         items={
-          <span>
-            {newItemsText(outcome.newItems)}
-            {result.accuracy < SLOW_ACCURACY && ` ${t.summary.slowNext}`}
-          </span>
+          (newItemsText(outcome.newItems) || result.accuracy < SLOW_ACCURACY) && (
+            <span>
+              {newItemsText(outcome.newItems)}
+              {result.accuracy < SLOW_ACCURACY && ` ${t.summary.slowNext}`}
+            </span>
+          )
         }
         extra={
           invite && (

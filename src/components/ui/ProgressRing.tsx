@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import styles from './ProgressRing.module.css'
 
@@ -10,6 +10,7 @@ interface ProgressRingProps {
   label?: string
   children?: ReactNode
   className?: string
+  reveal?: { delay: number; duration: number }
 }
 
 export function ProgressRing({
@@ -20,6 +21,7 @@ export function ProgressRing({
   label,
   children,
   className,
+  reveal,
 }: ProgressRingProps) {
   const clamped = Math.min(1, Math.max(0, value))
   const radius = (size - strokeWidth) / 2
@@ -29,7 +31,17 @@ export function ProgressRing({
   return (
     <div
       className={cx(styles.ring, className)}
-      style={{ width: size, height: size }}
+      style={
+        {
+          width: size,
+          height: size,
+          ...(reveal && {
+            '--ring-length': `${circumference}px`,
+            '--ring-delay': `${reveal.delay}ms`,
+            '--ring-duration': `${reveal.duration}ms`,
+          }),
+        } as CSSProperties
+      }
       role={label ? 'progressbar' : undefined}
       aria-label={label}
       aria-valuemin={label ? 0 : undefined}
@@ -47,7 +59,7 @@ export function ProgressRing({
         />
         {clamped > 0 && (
           <circle
-            className={cx(styles.arc, styles[tone])}
+            className={cx(styles.arc, styles[tone], reveal && styles.reveal)}
             cx={center}
             cy={center}
             r={radius}

@@ -106,11 +106,9 @@ export function KanaSession({ mode }: { mode: Mode }) {
         questions: plan.questions.length,
       })}
       items={
-        <span>
-          {mode === 'learn'
-            ? newItemsText(outcome.newItems)
-            : t.kana.practiceCount(plan.questions.length)}
-        </span>
+        mode === 'learn'
+          ? newItemsText(outcome.newItems)
+          : t.kana.practiceCount(plan.questions.length)
       }
       actions={<SummaryButton onClick={back} />}
     />

@@ -1,8 +1,17 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import styles from './KobanIcon.module.css'
 
-export function KobanIcon({ size = 20, className }: { size?: number; className?: string }) {
+export function KobanIcon({
+  size = 20,
+  className,
+  shimmer = false,
+}: {
+  size?: number
+  className?: string
+  shimmer?: boolean
+}) {
+  const clip = useId()
   return (
     <svg
       viewBox="0 0 32 40"
@@ -20,6 +29,18 @@ export function KobanIcon({ size = 20, className }: { size?: number; className?:
         strokeWidth="2"
         strokeLinecap="round"
       />
+      {shimmer && (
+        <>
+          <defs>
+            <clipPath id={clip}>
+              <ellipse cx="16" cy="20" rx="12.5" ry="16.5" />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${clip})`}>
+            <path className={styles.glint} d="M-13-5h5l30 50h-5Z" stroke="none" />
+          </g>
+        </>
+      )}
     </svg>
   )
 }

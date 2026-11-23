@@ -137,6 +137,16 @@ const routes: RouteObject[] = [
             },
           ]
         : []),
+      ...(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1'
+        ? [
+            {
+              path: '_ringkasan',
+              lazy: async () => ({
+                Component: (await import('@/screens/dev/SummaryShot')).SummaryShot,
+              }),
+            },
+          ]
+        : []),
       {
         path: 'gerak-kucing',
         element: (

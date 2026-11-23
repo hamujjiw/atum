@@ -46,8 +46,38 @@
 }
 
 .icon {
+  position: relative;
   display: inline-flex;
   flex: none;
+}
+
+.landingGlint {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  color: var(--color-done);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.alive .coinbox {
+  height: 100px;
+}
+.alive .coin {
+  width: 80px;
+  height: 100px;
+  transform: none;
+}
+.alive .icon {
+  color: var(--color-done-text);
+}
+.alive .flyer {
+  top: 48px;
+  perspective: 120px;
+}
+.alive .flyer svg {
+  transform-origin: center;
+  transform-box: fill-box;
 }
 
 .bar {
@@ -166,7 +196,28 @@
   display: none;
 }
 
+.inline .earnings {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.inline .achievement {
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .alive .coinbox,
+  .alive .coin {
+    animation: none;
+  }
+
+  .alive:not(.calm):not(.quiet) .spin > svg {
+    animation: coin-live 3400ms ease-in-out 900ms infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
   .spin {
     animation: spin 900ms cubic-bezier(0.15, 0.7, 0.25, 1) both;
   }
@@ -233,6 +284,16 @@
 
   .daily[data-koban-daily='still'] i {
     transition: none;
+  }
+}
+
+@keyframes coin-live {
+  0%,
+  100% {
+    transform: rotateY(-16deg) rotateZ(-3deg);
+  }
+  50% {
+    transform: rotateY(22deg) rotateZ(3deg);
   }
 }
 
