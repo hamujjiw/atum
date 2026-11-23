@@ -1,5 +1,7 @@
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { KobanDaily } from '@/components/app/KobanDaily'
+import { DailyGoalRing } from '@/components/app/DailyGoalRing'
+import { StreakFlame } from '@/components/app/StreakFlame'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
@@ -10,7 +12,6 @@ import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
-import { StreakFlame } from './StreakFlame'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -236,41 +237,6 @@ export function BadgeRow({
   )
 }
 
-function GoalRing({ outcome, size, wait }: { outcome: Outcome; size: number; wait: number }) {
-  const { before, done, target } = outcome.goal
-  const value = useCountUp(
-    Math.min(100, (done / target) * 100),
-    wait,
-    700,
-    Math.min(100, (before / target) * 100),
-  )
-  const reached = done >= target && value >= 100
-  return (
-    <ProgressRing
-      value={value / 100}
-      size={size}
-      strokeWidth={size > 40 ? 10 : 5}
-      tone={done >= target ? 'success' : 'streak'}
-      label={t.summary.goal(done, target)}
-    >
-      <span
-        className={cx(
-          styles.goalBolt,
-          reached && styles.goalCharged,
-          reached && outcome.goal.reachedNow && styles.goalBuzz,
-        )}
-      >
-        <Icon name="bolt" size={Math.min(32, size / 2)} />
-      </span>
-      {reached && (
-        <span className={styles.goalCheck}>
-          <Icon name="check" size={12} />
-        </span>
-      )}
-    </ProgressRing>
-  )
-}
-
 function StreakCount({ current, increased }: { current: number; increased: boolean }) {
   const count = useCountUp(current, 350, 700, increased ? Math.max(0, current - 1) : current)
   return (
@@ -421,7 +387,7 @@ export function Summary({
                 </div>
               )}
               <Card className={cx(styles.goalCard, styles.rise)} style={delay(500)}>
-                <GoalRing outcome={outcome} size={56} wait={650} />
+                <DailyGoalRing {...outcome.goal} size={56} wait={650} />
                 <div className={styles.goalText}>
                   <strong className={styles.habitValue}>
                     {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}

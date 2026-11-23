@@ -863,6 +863,9 @@ export const t = {
   } satisfies Record<LessonKind, string>,
 
   streak: {
+    heading: 'Streak',
+    studyToday: 'Nyalakan apimu dengan satu kegiatan.',
+    keepLearning: 'Lanjut belajar',
     title: (days: number) => (days > 0 ? `${days} hari berturut-turut` : 'Belum ada streak'),
     body: 'Selesaikan satu kegiatan belajar setiap hari supaya jejakmu tidak putus.',
     week: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
