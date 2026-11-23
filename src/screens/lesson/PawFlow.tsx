@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
-import { pawReviewReady, pawSessionsDone } from '@/domain/paw01'
+import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
 import { useAppState } from '@/hooks/useAppState'
 import { finishPawStep } from '@/services/local/progressService'
 import type { Outcome } from '@/services/types'
@@ -60,7 +60,14 @@ export function PawFlow({
       total: all.length,
     })),
   )
+  // Jari yang sudah lulus dari peta diputar ulang; bukti lulusnya tetap.
+  const [replay] = useState(() => {
+    const key = params.get('langkah')
+    const index = plays.findIndex(({ step }) => step.key === key)
+    return index !== -1 && pawEvidence(progress, plays[index]!.step.key, id) ? index : -1
+  })
   const [section, setSection] = useState(() => {
+    if (replay !== -1) return replay
     const next = plays.findIndex(
       ({ step, index }) => pawSessionsDone(progress, step.key, id) <= index,
     )
@@ -72,6 +79,9 @@ export function PawFlow({
   const step = current?.step
   const session = current?.session
 
+  const passedPlays = plays.filter(
+    ({ step, index }) => pawSessionsDone(progress, step.key, id) > index,
+  ).length
   const questionTotal = plays.reduce((total, { session }) => total + session.questions.length, 0)
   const exit = () => navigate('/belajar')
   if (!current || !step || !session) return <NotReady message={mastered} action={next} />
@@ -102,8 +112,8 @@ export function PawFlow({
         learning={{
           label: title,
           kind: 'steps',
-          before: section,
-          done: section + 1,
+          before: replay === -1 ? section : passedPlays,
+          done: replay === -1 ? section + 1 : passedPlays,
           total: plays.length,
         }}
         stats={resultStats({ ...play, xp: outcome.xpGained, questions: session.questions.length })}
@@ -152,6 +162,7 @@ export function PawFlow({
           { index: current.index, total: current.total },
           session.taught,
           play,
+          section === replay,
         )
         setResult({ play, outcome })
       }}

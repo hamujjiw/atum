@@ -77,6 +77,38 @@ test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', a
   expect(saved.progress.lessons['paw-01:one']).toMatchObject({ sessionsDone: 1 })
 })
 
+test('jari selesai diputar ulang: langkahnya sendiri, bukti lulus tetap, lalu kembali ke peta', async ({
+  page,
+}) => {
+  const evidence = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
+  await openMap(page, 'migrated', { 'paw-01:one': evidence })
+  await toes(page).first().click()
+  await page.getByRole('button', { name: /^Ulangi/ }).click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one$/)
+  await expect(page.getByRole('heading', { name: 'Kata baru', exact: true })).toBeVisible()
+  const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+  const question = page.getByRole('heading', { name: 'Apa artinya?' })
+  while (!(await question.isVisible())) await next.click()
+  for (const answer of ['Saya adalah mahasiswa.', 'Saya adalah guru.']) {
+    await page.getByRole('button', { name: answer, exact: true }).click()
+    await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+    await next.click()
+  }
+  await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+  for (let i = 0; i < 5 && !page.url().endsWith('/belajar'); i++)
+    await next.click({ timeout: 3000 }).catch(() => {})
+  await expect(page).toHaveURL(/\/belajar$/)
+  await expect(toes(page).and(page.locator('[data-current]'))).toHaveAccessibleName(
+    /Sangkal sebuah peran/,
+  )
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(saved.progress.lessons['paw-01:one']).toMatchObject({
+    completedAt: 1,
+    sessionsDone: 1,
+    timesCompleted: 2,
+  })
+})
+
 test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu unit lama Fukuoka', () => {
   const course = stages as unknown as Course
   const { progress } = initialState()

@@ -222,6 +222,8 @@ export function finishPawStep(
     accuracy: number
     perfect: boolean
   },
+  /** Langkah yang sudah lulus boleh diulang: XP dan SRS tetap dihitung, bukti lulusnya tidak berubah. */
+  replay = false,
 ): Outcome | null {
   const finalAnswers = new Map(result.answers.map((answer) => [answer.questionId, answer.correct]))
   const correct = step.exercises.map((question) => finalAnswers.get(question.key) === true)
@@ -238,7 +240,7 @@ export function finishPawStep(
   if (
     (review && !pawReviewReady(progress, undefined, pawId)) ||
     !passed ||
-    pawSessionsDone(progress, step.key, pawId) > session.index
+    (!replay && pawSessionsDone(progress, step.key, pawId) > session.index)
   )
     return null
 
@@ -246,6 +248,7 @@ export function finishPawStep(
   const sessionsDone = session.index + 1
   const last = sessionsDone >= session.total
   const before = progress.lessons[lessonId]
+  const previous = replay ? before : undefined
   const weights = step.exercises.map((question) =>
     question.kind === 'match' ? (question.words?.length ?? 1) : 1,
   )
@@ -281,13 +284,19 @@ export function finishPawStep(
       ...nextState.progress,
       lessons: {
         ...nextState.progress.lessons,
-        [lessonId]: {
-          sessionsDone,
-          timesCompleted: last ? 1 : 0,
-          completedAt: last ? now : null,
-          bestAccuracy: Math.max(before?.bestAccuracy ?? 0, result.accuracy),
-          xpEarned: (before?.xpEarned ?? 0) + outcome.xpGained,
-        },
+        [lessonId]: previous
+          ? {
+              ...previous,
+              timesCompleted: previous.timesCompleted + 1,
+              bestAccuracy: Math.max(previous.bestAccuracy, result.accuracy),
+            }
+          : {
+              sessionsDone,
+              timesCompleted: last ? 1 : 0,
+              completedAt: last ? now : null,
+              bestAccuracy: Math.max(before?.bestAccuracy ?? 0, result.accuracy),
+              xpEarned: (before?.xpEarned ?? 0) + outcome.xpGained,
+            },
       },
     },
   })
