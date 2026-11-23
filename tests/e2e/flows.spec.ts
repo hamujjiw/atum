@@ -818,6 +818,25 @@ test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', a
   expect(saved?.settings?.catName).toBe('Bubu')
 })
 
+test('profil: pilihan kucing tetap bisa digulir di layar mendatar', async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 })
+  await applyPreset(page, /^Pelajar aktif/)
+  await tab(page, 'Profil').click()
+  await button(page, /^Ubah penampilan/).click()
+  const sheet = page.getByRole('dialog', { name: 'Buat kucingmu' })
+  await settled(page)
+  const bounds = (await sheet.boundingBox())!
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+  await page.mouse.wheel(0, 600)
+  const choice = sheet.getByRole('radio', { name: /^Manja/ })
+  await expect(choice).toBeInViewport({ ratio: 1 })
+  await choice.click()
+  await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
+  await button(page, 'Simpan').click()
+  await button(page, /^Ubah penampilan/).click()
+  await expect(sheet.getByRole('radio', { name: /^Manja/ })).toHaveAttribute('aria-checked', 'true')
+})
+
 test('onboarding: pilihan alasan muat satu layar di HP kecil', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await freshStart(page)
