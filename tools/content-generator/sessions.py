@@ -7,6 +7,7 @@ isi partikel, tulis), sesi 3 mencampur dengan materi Paw dan jari sebelumnya. Je
 berturut-turut, dan soal yang persis sama tidak muncul dua kali di seluruh jalur. Soal hanya memakai kata dan pola
 yang sudah dikenalkan, dan soal dengar hanya memakai kalimat yang sudah punya klip suara.
 """
+import itertools
 import json
 import math
 import os
@@ -21,7 +22,7 @@ MAX_TOE_SESSIONS = 4
 MIN_SESSION = 6
 PARTICLES = ['は', 'も', 'の', 'が', 'を', 'に', 'で', 'へ', 'と', 'や', 'から', 'まで']
 # Partikel yang sama-sama benar di kalimat yang sama, jadi tidak dipakai sebagai pengecoh satu sama lain.
-CONFUSABLE = [{'は', 'が'}, {'に', 'へ'}, {'は', 'も'}]
+CONFUSABLE = [{'は', 'が'}, {'に', 'へ'}, {'は', 'も'}, {'は', 'を'}]
 ROLES = {
     'recognize': ['L03', 'L02', 'L05', 'L03w', 'L02w'],
     'produce': ['L04', 'L06', 'L09', 'L07', 'L04w'],
@@ -119,6 +120,22 @@ def tokens_of(line):
     return out
 
 
+def reorders(tokens):
+    """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat."""
+    phrases, current = [], []
+    for token in tokens:
+        current.append(token)
+        if token in PARTICLES and token != 'の':
+            phrases.append(current)
+            current = []
+    head = [phrases.pop(0)] if phrases and phrases[0][-1] in ('は', 'も') else []
+    if len(phrases) < 2:
+        return []
+    fixed = [t for phrase in head for t in phrase]
+    return [fixed + [t for phrase in order for t in phrase] + current
+            for order in itertools.permutations(phrases) if list(order) != phrases]
+
+
 def item_ids(exercise):
     keys = set(exercise.get('words', []))
     for line in exercise.get('lines', []) + [l for c in exercise.get('choices', []) if isinstance(c, list) for l in c]:
@@ -200,7 +217,7 @@ class Builder:
                 if self.taught(line, pool, paw) and has_clip(line['jp']) and line['jp'] not in pool.lines:
                     pool.lines[line['jp']] = (line, 0)
             last = index == len(groups) - 1
-            ready = chunks[index] if chunks else [e for e in authored if last or item_ids(e) <= set(pool.words)]
+            ready = chunks[index] if chunks else [e for e in authored if last or self.teachable(e, pool, paw)]
             authored = [e for e in authored if e not in ready]
             role = session_role(key, index, len(groups))
             same = max([sum(player_type(e) == player_type(o) for o in ready) for e in ready], default=0)
@@ -247,6 +264,13 @@ class Builder:
             self.used.discard(drill.get('variant'))
             self.local.discard(drill.get('sig'))
         return out
+
+    def teachable(self, exercise, pool, paw):
+        own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
+        patterns = {line['pattern'] for line in exercise.get('lines', []) if 'pattern' in line}
+        patterns |= {exercise['target']} if exercise['kind'] == 'write' else set()
+        carriers = {'kanji:' + exercise['target']} if exercise['kind'] == 'carrier' else set()
+        return item_ids(exercise) | carriers <= set(pool.words) and patterns & own <= pool.patterns
 
     def taught(self, line, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
@@ -355,7 +379,8 @@ class Builder:
         if kind == 'L06':
             if len(tokens) < 3 or ''.join(tokens) != jp:
                 return None
-            return {**base, 'meaning': meaning, 'tokens': tokens}
+            orders = reorders(tokens)
+            return {**base, 'meaning': meaning, 'tokens': tokens, **({'alternatives': orders} if orders else {})}
         if kind == 'L09':
             return self.blank(base, item, tokens, pool)
         if kind == 'L07':

@@ -480,7 +480,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -694,7 +694,7 @@
         {
           "key": "one-18-l05",
           "kind": "match",
-          "words": ["last-month", "this-year", "next-year", "last-year"]
+          "words": ["this-year", "next-year", "last-year", "age-o"]
         },
         {
           "kind": "drill",
@@ -725,6 +725,32 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["sat", "sun"],
+          "meaning": {
+            "id": "Dari Sabtu sampai Minggu.",
+            "en": "From Saturday to Sunday."
+          },
+          "before": "どようび",
+          "after": "にちようびまでです",
+          "choices": ["から", "は", "も"],
+          "answer": 0,
+          "key": "one-31-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["am"],
+          "meaning": {
+            "id": "pagi (a.m.)",
+            "en": "a.m."
+          },
+          "choices": ["ごぜん", "にちようび", "もくようび"],
+          "answer": 0,
+          "key": "one-32-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["tue", "thu", "rest-masu"],
           "meaning": {
@@ -732,7 +758,104 @@
             "en": "I rest from Tuesday to Thursday."
           },
           "tokens": ["かようび", "から", "もくようび", "まで", "やすみます"],
-          "key": "one-37-l06"
+          "alternatives": [["もくようび", "まで", "かようび", "から", "やすみます"]],
+          "key": "one-34-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tue", "thu", "rest-masu"],
+          "meaning": {
+            "id": "Saya libur dari Selasa sampai Kamis.",
+            "en": "I rest from Tuesday to Thursday."
+          },
+          "before": "かようび",
+          "after": "もくようびまでやすみます",
+          "choices": ["から", "は", "も"],
+          "answer": 0,
+          "key": "one-35-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
+          "choices": [
+            {
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
+            },
+            {
+              "id": "Saya libur dari Selasa sampai Kamis.",
+              "en": "I rest from Tuesday to Thursday."
+            },
+            {
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
+            }
+          ],
+          "answer": 0,
+          "key": "one-45-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tue", "thu", "rest-masu"],
+          "meaning": {
+            "id": "Saya libur dari Selasa sampai Kamis.",
+            "en": "I rest from Tuesday to Thursday."
+          },
+          "choices": [
+            "かようびからもくようびまでやすみます",
+            "どようびからにちようびまでです",
+            "あまりテレビをみません"
+          ],
+          "answer": 0,
+          "key": "one-46-l04"
+        },
+        {
+          "key": "one-51-l05",
+          "kind": "match",
+          "words": ["age-o", "twenty-age", "nansai", "morning-t"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "にちようび", "かようび"],
+          "answer": 0,
+          "key": "one-49-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mon"],
+          "jp": "げつようび",
+          "choices": [
+            {
+              "id": "Senin",
+              "en": "Monday"
+            },
+            {
+              "id": "Minggu",
+              "en": "Sunday"
+            },
+            {
+              "id": "Rabu",
+              "en": "Wednesday"
+            }
+          ],
+          "answer": 0,
+          "key": "one-50-l02"
+        },
+        {
+          "key": "one-58-l05",
+          "kind": "match",
+          "words": ["wed", "thu", "fri", "sat"]
         },
         {
           "kind": "drill",
@@ -754,7 +877,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-38-l02"
+          "key": "one-52-l02"
         },
         {
           "kind": "drill",
@@ -770,145 +893,7 @@
             "まいにちべんきょうします"
           ],
           "answer": 0,
-          "key": "one-39-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["sat", "sun"],
-          "meaning": {
-            "id": "Dari Sabtu sampai Minggu.",
-            "en": "From Saturday to Sunday."
-          },
-          "before": "どようび",
-          "after": "にちようびまでです",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "one-40-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
-            },
-            {
-              "id": "Saya jarang membaca buku.",
-              "en": "I don't read much."
-            }
-          ],
-          "answer": 0,
-          "key": "one-41-l03"
-        },
-        {
-          "key": "one-45-l05",
-          "kind": "match",
-          "words": ["last-year", "age-o", "twenty-age", "nansai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self"],
-          "meaning": {
-            "id": "saya",
-            "en": "I"
-          },
-          "choices": ["わたし", "にちようび", "かようび"],
-          "answer": 0,
-          "key": "one-43-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mon"],
-          "jp": "げつようび",
-          "choices": [
-            {
-              "id": "Senin",
-              "en": "Monday"
-            },
-            {
-              "id": "Minggu",
-              "en": "Sunday"
-            },
-            {
-              "id": "Rabu",
-              "en": "Wednesday"
-            }
-          ],
-          "answer": 0,
-          "key": "one-42-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mon"],
-          "jp": "げつようび",
-          "choices": [
-            {
-              "id": "Senin",
-              "en": "Monday"
-            },
-            {
-              "id": "Minggu",
-              "en": "Sunday"
-            },
-            {
-              "id": "Rabu",
-              "en": "Wednesday"
-            }
-          ],
-          "answer": 0,
-          "key": "one-44-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tue", "thu", "rest-masu"],
-          "meaning": {
-            "id": "Saya libur dari Selasa sampai Kamis.",
-            "en": "I rest from Tuesday to Thursday."
-          },
-          "before": "かようび",
-          "after": "もくようびまでやすみます",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "one-48-l09"
-        },
-        {
-          "key": "one-53-l05",
-          "kind": "match",
-          "words": ["age-o", "twenty-age", "nansai", "morning-t"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
-            },
-            {
-              "id": "Saya jarang membaca buku.",
-              "en": "I don't read much."
-            }
-          ],
-          "answer": 0,
-          "key": "one-46-l02"
+          "key": "one-53-l04"
         }
       ],
       "sessions": [
@@ -965,15 +950,15 @@
             "kara-listen",
             "kara-read",
             "kara-guided",
-            "carrier-go",
             "ampm-words",
-            "carrier-zen",
             "one-29-l04",
+            "one-30-l06",
+            "one-31-l09",
             "week-a-words",
-            "carrier-gogo",
+            "one-32-l04",
             "week-b-words",
-            "carrier-you",
-            "one-30-l06"
+            "one-34-l06",
+            "one-35-l09"
           ]
         },
         {
@@ -989,18 +974,18 @@
             }
           ],
           "exercises": [
-            "one-37-l06",
-            "one-38-l02",
-            "one-39-l04",
-            "one-40-l09",
-            "one-41-l03",
-            "one-45-l05",
-            "one-43-l04",
-            "one-42-l03",
-            "one-44-l02",
-            "one-48-l09",
-            "one-53-l05",
-            "one-46-l02"
+            "carrier-go",
+            "one-45-l02",
+            "one-46-l04",
+            "one-51-l05",
+            "carrier-zen",
+            "one-49-l04",
+            "one-50-l02",
+            "carrier-gogo",
+            "one-58-l05",
+            "carrier-you",
+            "one-52-l02",
+            "one-53-l04"
           ]
         }
       ]
@@ -1175,7 +1160,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|六|6)(?:時|じ)ごろ(?:おきます|起きます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -1224,6 +1209,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["six", "hour-o", "wake-masu"],
+          "jp": "ろくじごろおきます",
+          "choices": [
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            },
+            {
+              "id": "Saya belajar sekitar satu jam.",
+              "en": "I study for about an hour."
+            },
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-65-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["hours-time"],
           "jp": "じかん",
@@ -1247,24 +1254,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["six", "hour-o", "wake-masu"],
-          "jp": "ろくじごろおきます",
+          "words": ["hours-time"],
+          "jp": "じかん",
           "choices": [
             {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
+              "id": "waktu, jam (lama)",
+              "en": "time, hours"
             },
             {
-              "id": "Saya belajar sekitar satu jam.",
-              "en": "I study for about an hour."
+              "id": "buka",
+              "en": "to open"
             },
             {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
+              "id": "Sabtu",
+              "en": "Saturday"
             }
           ],
           "answer": 0,
-          "key": "two-65-l03"
+          "key": "two-68-l03"
         },
         {
           "key": "two-67-l05",
@@ -1296,24 +1303,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hours-time"],
-          "jp": "じかん",
+          "words": ["one", "hours-time", "study-masu"],
+          "jp": "いちじかんくらいべんきょうします",
           "choices": [
             {
-              "id": "waktu, jam (lama)",
-              "en": "time, hours"
+              "id": "Saya belajar sekitar satu jam.",
+              "en": "I study for about an hour."
             },
             {
-              "id": "buka",
-              "en": "to open"
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
             },
             {
-              "id": "Sabtu",
-              "en": "Saturday"
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
             }
           ],
           "answer": 0,
-          "key": "two-68-l03"
+          "key": "two-70-l03"
         },
         {
           "key": "two-72-l05",
@@ -1334,7 +1341,7 @@
             "かようびからもくようびまでやすみます"
           ],
           "answer": 0,
-          "key": "two-83-l04"
+          "key": "two-85-l04"
         },
         {
           "kind": "drill",
@@ -1345,7 +1352,7 @@
             "en": "I get up around six."
           },
           "tokens": ["ろく", "じ", "ごろ", "おきます"],
-          "key": "two-84-l06"
+          "key": "two-86-l06"
         },
         {
           "kind": "drill",
@@ -1357,9 +1364,9 @@
           },
           "before": "みせ",
           "after": "ごごはちじごろしまります",
-          "choices": ["は", "の", "を"],
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-85-l09"
+          "key": "two-87-l09"
         },
         {
           "kind": "write",
@@ -1369,143 +1376,11 @@
             "en": "Write: “The shop closes around 8 p.m.”"
           },
           "accept": [
-            "^(?:みせ|店)は(?:午後|ごご)(?:はち|八|8)(?:じ|時)ごろ(?:しまります|閉まります)$"
+            "^(?:みせ|店)は(?:午後|ごご)(?:はち|8|八)(?:時|じ)ごろ(?:しまります|閉まります)$"
           ],
           "example": "みせはごごはちじごろしまります",
           "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "key": "two-86-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["one", "hours-time", "study-masu"],
-          "jp": "いちじかんくらいべんきょうします",
-          "choices": [
-            {
-              "id": "Saya belajar sekitar satu jam.",
-              "en": "I study for about an hour."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Saya belajar setiap hari.",
-              "en": "I study every day."
-            }
-          ],
-          "answer": 0,
-          "key": "two-100-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hours-time"],
-          "meaning": {
-            "id": "waktu, jam (lama)",
-            "en": "time, hours"
-          },
-          "choices": ["じかん", "しまります", "あく"],
-          "answer": 0,
-          "key": "two-87-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["one", "hours-time", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar sekitar satu jam.",
-            "en": "I study for about an hour."
-          },
-          "tokens": ["いち", "じかん", "くらい", "べんきょうします"],
-          "key": "two-89-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
-            }
-          ],
-          "answer": 0,
-          "key": "two-102-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["one", "hours-time", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar sekitar satu jam.",
-            "en": "I study for about an hour."
-          },
-          "choices": [
-            "いちじかんくらいべんきょうします",
-            "みせはごごはちじごろしまります",
-            "まいにちべんきょうします"
-          ],
-          "answer": 0,
-          "key": "two-88-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "meaning": {
-            "id": "Tokonya tutup sekitar jam delapan malam.",
-            "en": "The shop closes around 8 p.m."
-          },
-          "tokens": ["みせ", "は", "ごご", "はち", "じ", "ごろ", "しまります"],
-          "key": "two-105-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "japanese"],
-          "jp": "わたしはにほんじんです",
-          "choices": [
-            {
-              "id": "Saya adalah orang Jepang.",
-              "en": "I am a Japanese person."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
-            }
-          ],
-          "answer": 0,
-          "key": "two-106-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "みせはごごはちじごろしまります",
-            "いちじかんくらいべんきょうします"
-          ],
-          "answer": 0,
-          "key": "two-107-l04"
+          "key": "two-88-l07"
         },
         {
           "kind": "drill",
@@ -1527,12 +1402,144 @@
             }
           ],
           "answer": 0,
-          "key": "two-108-l03"
+          "key": "two-102-l03"
         },
         {
-          "key": "two-112-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hours-time"],
+          "meaning": {
+            "id": "waktu, jam (lama)",
+            "en": "time, hours"
+          },
+          "choices": ["じかん", "しまります", "あく"],
+          "answer": 0,
+          "key": "two-89-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["one", "hours-time", "study-masu"],
+          "meaning": {
+            "id": "Saya belajar sekitar satu jam.",
+            "en": "I study for about an hour."
+          },
+          "tokens": ["いち", "じかん", "くらい", "べんきょうします"],
+          "key": "two-91-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Saya libur dari Selasa sampai Kamis.",
+              "en": "I rest from Tuesday to Thursday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-104-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["one", "hours-time", "study-masu"],
+          "meaning": {
+            "id": "Saya belajar sekitar satu jam.",
+            "en": "I study for about an hour."
+          },
+          "choices": [
+            "いちじかんくらいべんきょうします",
+            "みせはごごはちじごろしまります",
+            "まいにちべんきょうします"
+          ],
+          "answer": 0,
+          "key": "two-90-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "meaning": {
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
+          },
+          "tokens": ["みせ", "は", "ごご", "はち", "じ", "ごろ", "しまります"],
+          "key": "two-107-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんです",
+          "choices": [
+            {
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-108-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": [
+            "わたしはせんせいです",
+            "みせはごごはちじごろしまります",
+            "いちじかんくらいべんきょうします"
+          ],
+          "answer": 0,
+          "key": "two-109-l04"
+        },
+        {
+          "key": "two-114-l05",
           "kind": "match",
           "words": ["open-v", "shut-v", "begin-masu", "end-masu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sat", "sun"],
+          "jp": "どようびからにちようびまでです",
+          "choices": [
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
+            },
+            {
+              "id": "Saya libur dari Selasa sampai Kamis.",
+              "en": "I rest from Tuesday to Thursday."
+            },
+            {
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
+            }
+          ],
+          "answer": 0,
+          "key": "two-110-l03"
         },
         {
           "kind": "drill",
@@ -1544,29 +1551,7 @@
           },
           "choices": ["いま", "しまります", "あきます"],
           "answer": 0,
-          "key": "two-110-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "tutup (sopan)",
-              "en": "closes (polite)"
-            },
-            {
-              "id": "buka",
-              "en": "to open"
-            }
-          ],
-          "answer": 0,
-          "key": "two-109-l03"
+          "key": "two-112-l04"
         },
         {
           "kind": "drill",
@@ -1588,28 +1573,34 @@
             }
           ],
           "answer": 0,
-          "key": "two-111-l02"
+          "key": "two-113-l02"
         },
         {
-          "key": "two-119-l05",
+          "key": "two-121-l05",
           "kind": "match",
           "words": ["twenty-age", "nansai", "morning-t", "noon"]
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "meaning": {
-            "id": "Tokonya tutup sekitar jam delapan malam.",
-            "en": "The shop closes around 8 p.m."
-          },
+          "type": "L03",
+          "words": ["self"],
+          "jp": "わたし",
           "choices": [
-            "みせはごごはちじごろしまります",
-            "いちじかんくらいべんきょうします",
-            "まいにちべんきょうします"
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "tutup (sopan)",
+              "en": "closes (polite)"
+            },
+            {
+              "id": "buka",
+              "en": "to open"
+            }
           ],
           "answer": 0,
-          "key": "two-114-l04"
+          "key": "two-111-l03"
         },
         {
           "kind": "drill",
@@ -1631,29 +1622,23 @@
             }
           ],
           "answer": 0,
-          "key": "two-113-l02"
+          "key": "two-115-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
+          "type": "L04",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "meaning": {
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
+          },
           "choices": [
-            {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
-            }
+            "みせはごごはちじごろしまります",
+            "いちじかんくらいべんきょうします",
+            "まいにちべんきょうします"
           ],
           "answer": 0,
-          "key": "two-115-l03"
+          "key": "two-116-l04"
         }
       ],
       "sessions": [
@@ -1696,13 +1681,13 @@
             "goro-guided",
             "ampm-now-words",
             "two-66-l02",
-            "carrier-kan",
+            "two-65-l03",
             "length-words",
             "two-69-l02",
-            "two-65-l03",
+            "two-68-l03",
             "two-67-l05",
             "two-71-l02",
-            "two-68-l03",
+            "two-70-l03",
             "two-72-l05"
           ]
         },
@@ -1715,16 +1700,16 @@
           "exercises": [
             "goro-listen",
             "verb-words",
-            "two-83-l04",
-            "two-84-l06",
-            "two-85-l09",
-            "two-86-l07",
-            "two-100-l03",
+            "two-85-l04",
+            "two-86-l06",
+            "two-87-l09",
+            "two-88-l07",
+            "two-102-l03",
             "polite-words",
-            "two-87-l04",
-            "two-89-l06",
-            "two-102-l02",
-            "two-88-l04"
+            "two-89-l04",
+            "two-91-l06",
+            "two-104-l02",
+            "two-90-l04"
           ]
         },
         {
@@ -1734,18 +1719,18 @@
             }
           ],
           "exercises": [
-            "two-105-l06",
-            "two-106-l02",
-            "two-107-l04",
-            "two-108-l03",
-            "two-112-l05",
-            "two-110-l04",
-            "two-109-l03",
-            "two-111-l02",
-            "two-119-l05",
-            "two-114-l04",
+            "carrier-kan",
+            "two-107-l06",
+            "two-108-l02",
+            "two-109-l04",
+            "two-114-l05",
+            "two-110-l03",
+            "two-112-l04",
             "two-113-l02",
-            "two-115-l03"
+            "two-121-l05",
+            "two-111-l03",
+            "two-115-l02",
+            "two-116-l04"
           ]
         }
       ]
@@ -1959,16 +1944,16 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sat", "sun"],
-          "jp": "どようびからにちようびまでです",
+          "words": ["tue", "thu", "rest-masu"],
+          "jp": "かようびからもくようびまでやすみます",
           "choices": [
-            {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
-            },
             {
               "id": "Saya libur dari Selasa sampai Kamis.",
               "en": "I rest from Tuesday to Thursday."
+            },
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
             },
             {
               "id": "Saya belajar setiap hari.",
@@ -2057,20 +2042,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tue", "thu", "rest-masu"],
-          "jp": "かようびからもくようびまでやすみます",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
           "choices": [
             {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
             },
             {
               "id": "Dari Sabtu sampai Minggu.",
               "en": "From Saturday to Sunday."
-            },
-            {
-              "id": "Saya belajar setiap hari.",
-              "en": "I study every day."
             }
           ],
           "answer": 0,
@@ -2180,7 +2165,7 @@
           },
           "before": "やすみ",
           "after": "いつですか",
-          "choices": ["は", "の", "を"],
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "three-161-l09"
         },
@@ -2229,7 +2214,7 @@
           },
           "before": "なつやすみ",
           "after": "いつからですか",
-          "choices": ["は", "の", "を"],
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "three-166-l09"
         },
@@ -2690,8 +2675,8 @@
             "en": "Say you rest for about two hours."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:二|に|2)(?:じかん|時間)くらい(?:やすみます|休みます)$",
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:二|に|2)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:2|二|に)(?:じかん|時間)くらい(?:やすみます|休みます)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:2|二|に)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
           ],
           "example": "にじかんくらいやすみます",
           "words": ["self", "two", "hours-time", "rest-masu"]
@@ -2711,7 +2696,7 @@
         {
           "key": "four-209-l05",
           "kind": "match",
-          "words": ["sat", "sun", "hours-time", "now-t"]
+          "words": ["sun", "hours-time", "now-t", "begin-v"]
         },
         {
           "kind": "drill",
@@ -2760,17 +2745,17 @@
         {
           "key": "four-214-l05",
           "kind": "match",
-          "words": ["sun", "hours-time", "now-t", "begin-v"]
+          "words": ["end-masu", "open-masu", "shut-masu", "when-q"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tue"],
-          "jp": "かようび",
+          "words": ["mon"],
+          "jp": "げつようび",
           "choices": [
             {
-              "id": "Selasa",
-              "en": "Tuesday"
+              "id": "Senin",
+              "en": "Monday"
             },
             {
               "id": "libur musim panas",
@@ -2809,7 +2794,7 @@
         {
           "key": "four-219-l05",
           "kind": "match",
-          "words": ["end-masu", "open-masu", "shut-masu", "when-q"]
+          "words": ["open-masu", "shut-masu", "when-q", "two-days-ago"]
         },
         {
           "kind": "drill",
@@ -2848,7 +2833,7 @@
           },
           "before": "なつやすみ",
           "after": "はちがつからです",
-          "choices": ["は", "の", "を"],
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "four-227-l09"
         },
@@ -2859,7 +2844,7 @@
             "id": "Tulis: “Libur musim panas mulai bulan Agustus.”",
             "en": "Write: “Summer break starts in August.”"
           },
-          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|八|8)(?:がつ|月)からです$"],
+          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|8|八)(?:がつ|月)からです$"],
           "example": "なつやすみははちがつからです",
           "words": ["summer-break", "eight", "month-o"],
           "key": "four-228-l07"
@@ -2911,17 +2896,17 @@
         {
           "key": "four-245-l05",
           "kind": "match",
-          "words": ["shut-masu", "when-q", "two-days-ago", "two-days-later"]
+          "words": ["every-month", "day-off", "summer-break"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["am"],
+          "words": ["pm"],
           "meaning": {
-            "id": "pagi (a.m.)",
-            "en": "a.m."
+            "id": "siang, sore (p.m.)",
+            "en": "p.m."
           },
-          "choices": ["ごぜん", "なつやすみ", "まいしゅう"],
+          "choices": ["ごご", "なつやすみ", "おととい"],
           "answer": 0,
           "key": "four-229-l04"
         },
@@ -2941,12 +2926,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wed"],
-          "jp": "すいようび",
+          "words": ["tue"],
+          "jp": "かようび",
           "choices": [
             {
-              "id": "Rabu",
-              "en": "Wednesday"
+              "id": "Selasa",
+              "en": "Tuesday"
             },
             {
               "id": "libur musim panas",
@@ -2963,15 +2948,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tue", "thu", "rest-masu"],
+          "words": ["sun"],
           "meaning": {
-            "id": "Saya libur dari Selasa sampai Kamis.",
-            "en": "I rest from Tuesday to Thursday."
+            "id": "Hari Minggu.",
+            "en": "It's Sunday."
           },
           "choices": [
-            "かようびからもくようびまでやすみます",
-            "なつやすみははちがつからです",
-            "やすみはいつですか"
+            "にちようびです",
+            "なつやすみはいつからですか",
+            "なつやすみははちがつからです"
           ],
           "answer": 0,
           "key": "four-230-l04"
@@ -3053,7 +3038,7 @@
             "en": "Say you rest from Tuesday to Thursday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
           ],
           "example": "かようびからもくようびまでやすみます",
           "words": ["self", "tue", "thu", "rest-masu"]
@@ -3067,8 +3052,8 @@
             "en": "Say you study for about an hour."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|一|1)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|一|1)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|一|1)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|一|1)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
           ],
           "example": "いちじかんくらいべんきょうします",
           "words": ["self", "one", "hours-time", "study-masu"]
@@ -3174,13 +3159,13 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sun"],
+          "words": ["when-q", "begin-masu"],
           "meaning": {
-            "id": "Hari Minggu.",
-            "en": "It's Sunday."
+            "id": "Kapan mulainya?",
+            "en": "When does it start?"
           },
           "choices": [
-            "にちようびです",
+            "いつはじまりますか",
             "なつやすみはいつからですか",
             "なつやすみははちがつからです"
           ],
@@ -3234,36 +3219,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["when-q", "begin-masu"],
+          "words": ["now-t", "begin-masu"],
           "meaning": {
-            "id": "Kapan mulainya?",
-            "en": "When does it start?"
+            "id": "Mulai sekarang.",
+            "en": "It starts now."
           },
-          "choices": [
-            "いつはじまりますか",
-            "なつやすみはいつからですか",
-            "なつやすみははちがつからです"
-          ],
+          "choices": ["いまはじまります", "なつやすみはいつからですか", "にちようびです"],
           "answer": 0,
           "key": "palm-257-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "japanese"],
-          "jp": "わたしはにほんじんです",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
           "choices": [
             {
-              "id": "Saya adalah orang Jepang.",
-              "en": "I am a Japanese person."
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
             },
             {
               "id": "Libur musim panas mulai bulan Agustus.",
               "en": "Summer break starts in August."
             },
             {
-              "id": "Hari Minggu.",
-              "en": "It's Sunday."
+              "id": "Kapan mulainya?",
+              "en": "When does it start?"
             }
           ],
           "answer": 0,
@@ -3294,24 +3275,24 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["now-t", "begin-masu"],
+          "words": ["summer-break", "when-q"],
           "meaning": {
-            "id": "Mulai sekarang.",
-            "en": "It starts now."
+            "id": "Libur musim panas mulai kapan?",
+            "en": "When does summer break start?"
           },
-          "choices": ["いまはじまります", "なつやすみはいつからですか", "にちようびです"],
+          "choices": ["なつやすみはいつからですか", "いまはじまります", "にちようびです"],
           "answer": 0,
           "key": "palm-260-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "indonesian"],
-          "jp": "わたしはインドネシアじんです",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんです",
           "choices": [
             {
-              "id": "Saya adalah orang Indonesia.",
-              "en": "I am an Indonesian person."
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
             },
             {
               "id": "Libur musim panas mulai bulan Agustus.",
@@ -3363,7 +3344,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -3377,7 +3358,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|六|6)(?:時|じ)ごろ(?:おきます|起きます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -3523,32 +3504,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["summer-break", "when-q"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Libur musim panas mulai kapan?",
-            "en": "When does summer break start?"
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "choices": ["なつやすみはいつからですか", "いまはじまります", "にちようびです"],
+          "choices": ["わたしはにほんじんです", "なつやすみははちがつからです", "にちようびです"],
           "answer": 0,
           "key": "review-273-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいじゃないです",
+          "words": ["self", "indonesian"],
+          "jp": "わたしはインドネシアじんです",
           "choices": [
             {
-              "id": "Saya bukan guru.",
-              "en": "I’m not a teacher."
+              "id": "Saya adalah orang Indonesia.",
+              "en": "I am an Indonesian person."
             },
             {
               "id": "Libur musim panas mulai bulan Agustus.",
               "en": "Summer break starts in August."
             },
             {
-              "id": "Libur musim panas mulai kapan?",
-              "en": "When does summer break start?"
+              "id": "Hari Minggu.",
+              "en": "It's Sunday."
             }
           ],
           "answer": 0,
@@ -3579,12 +3560,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pm"],
+          "words": ["mon"],
           "meaning": {
-            "id": "siang, sore (p.m.)",
-            "en": "p.m."
+            "id": "Senin",
+            "en": "Monday"
           },
-          "choices": ["ごご", "なつやすみ", "おととい"],
+          "choices": ["げつようび", "なつやすみ", "あさって"],
           "answer": 0,
           "key": "review-276-l04"
         }

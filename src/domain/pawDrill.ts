@@ -13,6 +13,7 @@ export type PawDrill = {
   choices?: (string | Text)[]
   answer?: number
   tokens?: string[]
+  alternatives?: string[][]
   before?: string
   after?: string
 }
@@ -54,7 +55,13 @@ export function drillQuestion(
     case 'L04':
       return { ...base, type: 'L04', prompt: { id: meaning }, choices, answer }
     case 'L06':
-      return { ...base, type: 'L06', prompt: { id: meaning }, tokens: drill.tokens! }
+      return {
+        ...base,
+        type: 'L06',
+        prompt: { id: meaning },
+        tokens: drill.tokens!,
+        ...(drill.alternatives && { alternatives: drill.alternatives }),
+      }
     case 'L09':
       return {
         ...base,

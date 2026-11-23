@@ -620,7 +620,7 @@
             "id": "Bilang kemarin kamu makan ramen.",
             "en": "Say you ate ramen yesterday."
           },
-          "accept": ["^(?:きのう|昨日)(?:らーめん)を(?:食べました|たべました)$"],
+          "accept": ["^(?:きのう|昨日)(?:らーめん)を(?:たべました|食べました)$"],
           "example": "きのうラーメンをたべました",
           "words": ["yesterday", "ramen", "eat-mashita"]
         },
@@ -1172,7 +1172,7 @@
           },
           "before": "きのうラーメン",
           "after": "たべました",
-          "choices": ["を", "は", "も"],
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-74-l09"
         },
@@ -1183,7 +1183,7 @@
             "id": "Tulis: “Saya membeli oleh-oleh.”",
             "en": "Write: “I bought souvenirs.”"
           },
-          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:かいました|買いました)$"],
+          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:買いました|かいました)$"],
           "example": "おみやげをかいました",
           "words": ["souvenir", "buy-mashita"],
           "key": "one-76-l07"
@@ -1620,7 +1620,7 @@
             "id": "Bilang kamu tidak sarapan.",
             "en": "Say you didn't have breakfast."
           },
-          "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:食べませんでした|たべませんでした)$"],
+          "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべませんでした|食べませんでした)$"],
           "example": "あさごはんをたべませんでした",
           "words": ["breakfast", "eat-masendeshita"]
         },
@@ -1632,7 +1632,7 @@
             "id": "Bilang kamu tidak menonton TV.",
             "en": "Say you didn't watch TV."
           },
-          "accept": ["^(?:てれび)を(?:見ませんでした|みませんでした)$"],
+          "accept": ["^(?:てれび)を(?:みませんでした|見ませんでした)$"],
           "example": "テレビをみませんでした",
           "words": ["tv", "watch-masendeshita"]
         },
@@ -1886,7 +1886,7 @@
           },
           "before": "しゅくだい",
           "after": "しましたか",
-          "choices": ["を", "は", "も"],
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-123-l09"
         },
@@ -1968,7 +1968,7 @@
           },
           "before": "おみやげ",
           "after": "かいました",
-          "choices": ["を", "は", "も"],
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-127-l09"
         },
@@ -2160,6 +2160,11 @@
           "key": "two-155-l04"
         },
         {
+          "key": "two-160-l05",
+          "kind": "match",
+          "words": ["luggage", "hold-v", "put-out-v", "wait-v"]
+        },
+        {
           "kind": "drill",
           "type": "L06",
           "words": ["yesterday", "homework", "do-masendeshita"],
@@ -2168,7 +2173,7 @@
             "en": "I didn't do my homework yesterday."
           },
           "tokens": ["きのう", "しゅくだい", "を", "しませんでした"],
-          "key": "two-169-l06"
+          "key": "two-171-l06"
         },
         {
           "kind": "drill",
@@ -2184,7 +2189,7 @@
             "おみやげをかいました"
           ],
           "answer": 0,
-          "key": "two-171-l04"
+          "key": "two-173-l04"
         },
         {
           "kind": "drill",
@@ -2196,9 +2201,9 @@
           },
           "before": "きのうしゅくだい",
           "after": "しませんでした",
-          "choices": ["を", "は", "も"],
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-172-l09"
+          "key": "two-174-l09"
         },
         {
           "kind": "drill",
@@ -2220,7 +2225,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-170-l02"
+          "key": "two-172-l02"
         },
         {
           "kind": "drill",
@@ -2242,19 +2247,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-173-l03"
-        },
-        {
-          "kind": "write",
-          "target": "masendeshita",
-          "prompt": {
-            "id": "Tulis: “Tidak, saya tidak mengerjakannya.”",
-            "en": "Write: “No, I didn't.”"
-          },
-          "accept": ["^(?:いいえ)(?:しませんでした)$"],
-          "example": "いいえ、しませんでした",
-          "words": ["no", "do-masendeshita"],
-          "key": "two-174-l07"
+          "key": "two-175-l03"
         },
         {
           "kind": "drill",
@@ -2266,10 +2259,10 @@
           },
           "choices": ["ふくろ", "かいませんでした", "しませんでした"],
           "answer": 0,
-          "key": "two-176-l04"
+          "key": "two-178-l04"
         },
         {
-          "key": "two-178-l05",
+          "key": "two-180-l05",
           "kind": "match",
           "words": ["put-out-v", "wait-v", "take-time", "do-mashita"]
         }
@@ -2331,7 +2324,6 @@
           ],
           "exercises": [
             "past3-read",
-            "neg-guided",
             "past3-words",
             "two-147-l02",
             "two-148-l04",
@@ -2341,7 +2333,8 @@
             "two-153-l05",
             "two-150-l03",
             "two-154-l02",
-            "two-155-l04"
+            "two-155-l04",
+            "two-160-l05"
           ]
         },
         {
@@ -2381,16 +2374,16 @@
           "exercises": [
             "neg-listen",
             "neg-read",
-            "neg-tv",
+            "neg-guided",
             "neg-words",
-            "two-169-l06",
-            "two-171-l04",
-            "two-172-l09",
-            "two-170-l02",
-            "two-173-l03",
-            "two-174-l07",
-            "two-176-l04",
-            "two-178-l05"
+            "two-171-l06",
+            "two-173-l04",
+            "two-174-l09",
+            "neg-tv",
+            "two-172-l02",
+            "two-175-l03",
+            "two-178-l04",
+            "two-180-l05"
           ]
         }
       ]
@@ -2579,7 +2572,7 @@
             "id": "Bilang kamu datang dari Indonesia.",
             "en": "Say you came from Indonesia."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:いんどねしあ)から(?:きました|来ました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:いんどねしあ)から(?:きました|来ました)$"],
           "example": "インドネシアからきました",
           "words": ["self", "indonesia", "come-mashita"]
         },
@@ -2799,29 +2792,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-234-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["where", "come-mashita"],
-          "jp": "どこからきましたか",
-          "choices": [
-            {
-              "id": "Kamu datang dari mana?",
-              "en": "Where did you come from?"
-            },
-            {
-              "id": "Saya datang dari luar negeri.",
-              "en": "I came from abroad."
-            },
-            {
-              "id": "Tidak, saya tidak mengerjakannya.",
-              "en": "No, I didn't."
-            }
-          ],
-          "answer": 0,
-          "key": "three-236-l02"
+          "key": "three-235-l03"
         },
         {
           "kind": "drill",
@@ -2861,6 +2832,18 @@
           "key": "three-216-l09"
         },
         {
+          "kind": "write",
+          "target": "masendeshita",
+          "prompt": {
+            "id": "Tulis: “Tidak, saya tidak mengerjakannya.”",
+            "en": "Write: “No, I didn't.”"
+          },
+          "accept": ["^(?:いいえ)(?:しませんでした)$"],
+          "example": "いいえ、しませんでした",
+          "words": ["no", "do-masendeshita"],
+          "key": "three-217-l07"
+        },
+        {
           "kind": "drill",
           "type": "L04",
           "words": ["foreign", "come-mashita"],
@@ -2885,7 +2868,7 @@
             "en": "Where did you come from?"
           },
           "tokens": ["どこ", "から", "きました", "か"],
-          "key": "three-219-l06"
+          "key": "three-220-l06"
         },
         {
           "kind": "drill",
@@ -2899,7 +2882,7 @@
           "after": "きましたか",
           "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "three-220-l09"
+          "key": "three-221-l09"
         },
         {
           "kind": "drill",
@@ -2915,16 +2898,16 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hotel", "dou"],
-          "jp": "ホテルはどうですか",
+          "words": ["where", "come-mashita"],
+          "jp": "どこからきましたか",
           "choices": [
-            {
-              "id": "Hotelnya bagaimana?",
-              "en": "How's the hotel?"
-            },
             {
               "id": "Kamu datang dari mana?",
               "en": "Where did you come from?"
+            },
+            {
+              "id": "Saya datang dari luar negeri.",
+              "en": "I came from abroad."
             },
             {
               "id": "Tidak, saya tidak mengerjakannya.",
@@ -2956,7 +2939,7 @@
           },
           "before": "ホテル",
           "after": "どうですか",
-          "choices": ["は", "の", "を"],
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "three-240-l09"
         },
@@ -2985,7 +2968,7 @@
         {
           "key": "three-245-l05",
           "kind": "match",
-          "words": ["meet-mashou", "run-mashou", "stroll-mashou", "meet-mashouka"]
+          "words": ["buy-v", "run-v", "meet-mashou", "run-mashou"]
         },
         {
           "kind": "drill",
@@ -3131,14 +3114,14 @@
             "three-210-l06",
             "three-211-l09",
             "three-212-l07",
-            "three-234-l03",
-            "three-236-l02",
+            "three-235-l03",
             "three-213-l04",
             "three-215-l06",
             "three-216-l09",
+            "three-217-l07",
             "three-214-l04",
-            "three-219-l06",
-            "three-220-l09"
+            "three-220-l06",
+            "three-221-l09"
           ]
         },
         {
@@ -3306,7 +3289,7 @@
             "id": "Bilang kamu tidak membeli oleh-oleh.",
             "en": "Say you didn't buy souvenirs."
           },
-          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:かいませんでした|買いませんでした)$"],
+          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:買いませんでした|かいませんでした)$"],
           "example": "おみやげをかいませんでした",
           "words": ["souvenir", "buy-masendeshita"]
         },
@@ -3661,8 +3644,8 @@
             "en": "Say you went to the airport yesterday."
           },
           "accept": [
-            "^(?:きのう|昨日)(?:くうこう|空港)に(?:いきました|行きました)$",
-            "^(?:きのう|昨日)(?:くうこう|空港)へ(?:いきました|行きました)$"
+            "^(?:きのう|昨日)(?:くうこう|空港)に(?:行きました|いきました)$",
+            "^(?:きのう|昨日)(?:くうこう|空港)へ(?:行きました|いきました)$"
           ],
           "example": "きのうくうこうにいきました",
           "words": ["yesterday", "airport", "go-mashita"]
@@ -3690,7 +3673,7 @@
             "id": "Bilang kamu datang dari luar negeri.",
             "en": "Say you came from abroad."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:がいこく|外国)から(?:きました|来ました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:がいこく|外国)から(?:きました|来ました)$"],
           "example": "がいこくからきました",
           "words": ["self", "foreign", "come-mashita"]
         },
@@ -3821,16 +3804,16 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとじゃないです",
+          "words": ["hotel", "dou"],
+          "jp": "ホテルはどうですか",
           "choices": [
-            {
-              "id": "Saya bukan murid.",
-              "en": "I’m not a pupil."
-            },
             {
               "id": "Hotelnya bagaimana?",
               "en": "How's the hotel?"
+            },
+            {
+              "id": "Kamu datang dari mana?",
+              "en": "Where did you come from?"
             },
             {
               "id": "Tidak, saya tidak mengerjakannya.",
@@ -3881,20 +3864,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいじゃないです",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとじゃないです",
           "choices": [
             {
-              "id": "Saya bukan pelajar asing.",
-              "en": "I’m not a foreign student."
+              "id": "Saya bukan murid.",
+              "en": "I’m not a pupil."
             },
             {
               "id": "Hotelnya bagaimana?",
               "en": "How's the hotel?"
             },
             {
-              "id": "Saya datang dari Indonesia.",
-              "en": "I came from Indonesia."
+              "id": "Tidak, saya tidak mengerjakannya.",
+              "en": "No, I didn't."
             }
           ],
           "answer": 0,
@@ -3999,7 +3982,7 @@
             "id": "Bilang kamu datang dari bandara.",
             "en": "Say you came from the airport."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:くうこう|空港)から(?:きました|来ました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:くうこう|空港)から(?:きました|来ました)$"],
           "example": "くうこうからきました",
           "words": ["self", "airport", "come-mashita"]
         },
@@ -4182,20 +4165,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "japanese"],
-          "jp": "わたしはにほんじんじゃないです",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいじゃないです",
           "choices": [
             {
-              "id": "Saya bukan orang Jepang.",
-              "en": "I’m not a Japanese person."
+              "id": "Saya bukan pelajar asing.",
+              "en": "I’m not a foreign student."
             },
             {
               "id": "Hotelnya bagaimana?",
               "en": "How's the hotel?"
             },
             {
-              "id": "Tidak, saya tidak mengerjakannya.",
-              "en": "No, I didn't."
+              "id": "Saya datang dari Indonesia.",
+              "en": "I came from Indonesia."
             }
           ],
           "answer": 0,
@@ -4294,12 +4277,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "indonesian"],
-          "jp": "わたしはインドネシアじんじゃないです",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんじゃないです",
           "choices": [
             {
-              "id": "Saya bukan orang Indonesia.",
-              "en": "I’m not an Indonesian person."
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
             },
             {
               "id": "Hotelnya bagaimana?",
@@ -4328,20 +4311,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいじゃないです",
+          "words": ["self", "indonesian"],
+          "jp": "わたしはインドネシアじんじゃないです",
           "choices": [
             {
-              "id": "Saya bukan mahasiswa.",
-              "en": "I’m not a college student."
+              "id": "Saya bukan orang Indonesia.",
+              "en": "I’m not an Indonesian person."
             },
             {
               "id": "Hotelnya bagaimana?",
               "en": "How's the hotel?"
             },
             {
-              "id": "Saya datang dari Indonesia.",
-              "en": "I came from Indonesia."
+              "id": "Tidak, saya tidak mengerjakannya.",
+              "en": "No, I didn't."
             }
           ],
           "answer": 0,
@@ -4444,12 +4427,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["student"],
-          "jp": "がくせいですか",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいじゃないです",
           "choices": [
             {
-              "id": "Apakah kamu mahasiswa?",
-              "en": "Are you a college student?"
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             },
             {
               "id": "Hotelnya bagaimana?",
