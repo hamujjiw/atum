@@ -168,6 +168,8 @@ def sentence(exercise):
     if exercise['kind'] == 'drill':
         sig = exercise['sig']
         return sig[2] if sig[1] == 'w' else sig[1]
+    if 'said' in exercise:
+        return exercise['said']
     if exercise['kind'] in ('match', 'carrier'):
         return None
     return signature(exercise)[1]
@@ -211,6 +213,7 @@ class Builder:
             for exercise in step['exercises']:
                 exercise.pop('sig', None)
                 exercise.pop('variant', None)
+                exercise.pop('said', None)
 
     def step(self, paw, step, pool):
         key = step['key']
@@ -220,6 +223,10 @@ class Builder:
             card.pop('session', None)
         lines = lines_of(paw, step)
         authored = list(step['exercises'])
+        if paw['id'] == 'paw-01':
+            for exercise in authored:
+                if exercise['kind'] in ('read', 'listen') and len(exercise['lines']) == 1:
+                    exercise['said'] = paw01_line(paw, exercise['lines'][0])['jp']
         chunks = None
         most = max([sum(player_type(e) == player_type(o) for o in authored) for e in authored], default=0)
         if key in SIZE and (len(authored) > SIZE[key] + 2 or 2 * most - 1 > SIZE[key] + 2):
