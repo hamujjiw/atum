@@ -860,7 +860,6 @@ export const t = {
 
   streak: {
     heading: 'Streak',
-    studiedToday: 'Apimu menyala hari ini.',
     studyToday: 'Nyalakan apimu dengan satu kegiatan.',
     keepLearning: 'Lanjut belajar',
     title: (days: number) => (days > 0 ? `${days} hari berturut-turut` : 'Belum ada streak'),

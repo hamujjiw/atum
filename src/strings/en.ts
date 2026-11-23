@@ -829,7 +829,6 @@ export const t: Strings = {
 
   streak: {
     heading: 'Streak',
-    studiedToday: 'Your flame is lit today.',
     studyToday: 'Light your flame with one activity.',
     keepLearning: 'Keep learning',
     title: (days: number) =>

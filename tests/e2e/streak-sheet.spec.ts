@@ -52,11 +52,9 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
           .last(),
       ).toHaveAttribute('aria-label', `Hari ini: ${scenario.studied ? 'sudah belajar' : 'belum'}`)
       await expect(sheet(page).getByText('Rekor terpanjang 9 hari')).toBeVisible()
-      await expect(
-        sheet(page).getByText(
-          scenario.studied ? 'Apimu menyala hari ini.' : 'Nyalakan apimu dengan satu kegiatan.',
-        ),
-      ).toBeVisible()
+      await expect(sheet(page).getByText('Nyalakan apimu dengan satu kegiatan.')).toHaveCount(
+        scenario.studied ? 0 : 1,
+      )
       await expect(sheet(page).getByRole('progressbar')).toHaveAttribute(
         'aria-valuenow',
         String(Math.min(100, scenario.lessons * 50)),

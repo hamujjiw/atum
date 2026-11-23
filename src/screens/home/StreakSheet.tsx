@@ -42,9 +42,7 @@ export function StreakSheet({ open, onClose }: { open: boolean; onClose: () => v
               <span className={styles.caption}>{t.summary.streakDays}</span>
             </div>
           </div>
-          <p className={styles.status}>
-            {studiedToday ? t.streak.studiedToday : t.streak.studyToday}
-          </p>
+          {!studiedToday && <p className={styles.status}>{t.streak.studyToday}</p>}
           <div className={styles.week} role="list">
             {days.map((day) => {
               const met = user?.history[day] !== undefined
