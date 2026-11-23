@@ -12,6 +12,10 @@ const praise = /^(?:Betul|Mantap|Keren|Hebat|Sip|Pas|Sugoi)!/
 
 /** Jawaban benar soal ketik karangan Paw 01. */
 export const writes: Record<string, string> = {
+  'one-write-student': 'わたしはがくせいです',
+  'one-write-teacher': 'わたしはせんせいです',
+  'one-write-pupil': 'わたしはせいとです',
+  'one-write-japanese': 'わたしはにほんじんです',
   'first-intro': 'リナです',
   'first-denial': '私は先生じゃないです。',
   respond: 'わたしはがくせいです',

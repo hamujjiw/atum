@@ -147,6 +147,8 @@ def item_ids(exercise):
         keys.update(k for k in (line.get('topic'), line.get('predicate')) if k)
     if exercise['kind'] == 'carrier':
         keys.update([exercise['target'], *exercise.get('choices', [])])
+    if exercise['kind'] == 'write' and exercise.get('role'):
+        keys.add(exercise['role'])
     return keys
 
 
@@ -175,14 +177,14 @@ def sentence(exercise):
     return signature(exercise)[1]
 
 
-def fits(exercise, out):
+def fits(exercise, out, rest=()):
     """G16: kalimat yang sama paling banyak dua kali per sesi, dengan minimal tiga soal di antaranya. G19: satu L05 per sesi."""
     if exercise['kind'] == 'match':
         return not any(e['kind'] == 'match' for e in out)
     if any(sum(word in item_ids(e) for e in out) >= WORD_CAP for word in item_ids(exercise)):
         return False
     said = sentence(exercise)
-    seen = [e for e in out if sentence(e) == said]
+    seen = [e for e in [*out, *rest] if sentence(e) == said]
     return len(seen) < 2 and all(sentence(e) != said for e in out[-3:])
 
 
@@ -227,6 +229,9 @@ class Builder:
             for exercise in authored:
                 if exercise['kind'] in ('read', 'listen') and len(exercise['lines']) == 1:
                     exercise['said'] = paw01_line(paw, exercise['lines'][0])['jp']
+                if exercise['kind'] == 'write' and exercise.get('role'):
+                    pattern = 'deny' if exercise['target'] == 'deny' else 'identity'
+                    exercise['said'] = paw01_line(paw, {'pattern': pattern, 'topic': 'self', 'predicate': exercise['role']})['jp']
         chunks = None
         most = max([sum(player_type(e) == player_type(o) for o in authored) for e in authored], default=0)
         if key in SIZE and (len(authored) > SIZE[key] + 2 or 2 * most - 1 > SIZE[key] + 2):
@@ -281,7 +286,7 @@ class Builder:
         out, rest, extra = [], list(authored), list(drills)
         while rest or (len(out) < size and extra):
             prev = [player_type(e) for e in out[-2:]]
-            pool = rest + ([e for e in extra if fits(e, out)] if len(out) < size else [])
+            pool = rest + ([e for e in extra if fits(e, out, rest)] if len(out) < size else [])
             options = [e for e in pool if not prev or player_type(e) != prev[-1]]
             if not options:
                 if not rest:
@@ -291,7 +296,8 @@ class Builder:
             left = [player_type(e) for e in rest]
             # Soal karangan yang jenisnya menumpuk didahulukan, supaya tidak tersisa berderet di akhir sesi.
             urgent = {kind for kind in left if 2 * left.count(kind) + 1 >= size - len(out)}
-            options.sort(key=lambda e: (player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
+            near = {sentence(e) for e in out[-3:]} - {None}
+            options.sort(key=lambda e: (sentence(e) in near, player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
                                         urgent else 0, player_type(e) in prev, used.count(player_type(e)), e not in rest))
             pick = options[0]
             (rest if pick in rest else extra).remove(pick)

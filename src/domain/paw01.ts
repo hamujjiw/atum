@@ -84,6 +84,10 @@ const pawKana = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・]+$/u
 const roles: Record<string, readonly string[]> = {
   student: ['がくせい', '学生', 'だいがくせい', '大学生'],
   teacher: ['せんせい', '先生', 'きょうし', '教師'],
+  pupil: ['せいと', '生徒'],
+  exchange: ['りゅうがくせい', '留学生'],
+  japanese: ['にほんじん', '日本人'],
+  indonesian: ['いんどねしあじん', 'いんどねしあ人'],
 }
 
 const knownRole = (noun: string) =>

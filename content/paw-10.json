@@ -851,7 +851,7 @@
             "id": "Tulis: “Jam satu.”",
             "en": "Write: “It's one o'clock.”"
           },
-          "accept": ["^(?:いちじ|1時|一時)です$"],
+          "accept": ["^(?:いちじ|一時|1時)です$"],
           "example": "いちじです",
           "words": ["ichiji"],
           "key": "one-44-l07"
@@ -1341,7 +1341,7 @@
             "id": "Bilang kamu makan jam enam.",
             "en": "Say you eat at six."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|6|六)(?:時|じ)に(?:食べます|たべます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:時|じ)に(?:食べます|たべます)$"],
           "example": "ろくじにたべます",
           "words": ["self", "six", "hour-o", "eat-masu"]
         },
@@ -2178,7 +2178,7 @@
             "id": "Bilang ulang tahunmu bulan Mei.",
             "en": "Say your birthday is in May."
           },
-          "accept": ["^(?:(?:たんじょうび|誕生日)は)?(?:5|五|ご)(?:がつ|月)です$"],
+          "accept": ["^(?:(?:たんじょうび|誕生日)は)?(?:5|ご|五)(?:がつ|月)です$"],
           "example": "ごがつです",
           "words": ["birthday", "five", "month-o"]
         },
@@ -3059,7 +3059,7 @@
             "id": "Bilang anak itu umur lima tahun.",
             "en": "Say the child is five."
           },
-          "accept": ["^(?:(?:子ども|こども|子供)は)?(?:5|五|ご)(?:さい|才|歳)です$"],
+          "accept": ["^(?:(?:子ども|こども|子供)は)?(?:5|ご|五)(?:さい|才|歳)です$"],
           "example": "ごさいです",
           "words": ["child", "five", "age-o"]
         },
@@ -3072,7 +3072,7 @@
             "en": "Say you have dinner at eight."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:はち|八|8)(?:時|じ)に(?:ばんごはん|晩ごはん|晩ご飯)を(?:食べます|たべます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:はち|八|8)(?:時|じ)に(?:ばんごはん|晩ごはん|晩ご飯)を(?:食べます|たべます)$"
           ],
           "example": "はちじにばんごはんをたべます",
           "words": ["self", "eight", "hour-o", "dinner", "eat-masu"]
@@ -3499,7 +3499,7 @@
             "id": "Bilang sekarang jam sepuluh lewat lima.",
             "en": "Say it's five past ten."
           },
-          "accept": ["^(?:じゅう|10|十)(?:時|じ)(?:ごふん|五分|5分)です$"],
+          "accept": ["^(?:じゅう|10|十)(?:時|じ)(?:ごふん|5分|五分)です$"],
           "example": "じゅうじごふんです",
           "words": ["ten", "hour-o", "gofun"]
         },
@@ -3512,7 +3512,7 @@
             "en": "Say you'll eat curry tomorrow."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あした|明日)(?:かれー)を(?:食べます|たべます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あした|明日)(?:かれー)を(?:食べます|たべます)$"
           ],
           "example": "あしたカレーをたべます",
           "words": ["self", "tomorrow", "curry", "eat-masu"]
@@ -3537,7 +3537,7 @@
             "id": "Tanya umur temanmu.",
             "en": "Ask your friend's age."
           },
-          "accept": ["^(?:なんさい|何才|何歳)ですか$"],
+          "accept": ["^(?:なんさい|何歳|何才)ですか$"],
           "example": "なんさいですか",
           "words": ["nansai"]
         },
@@ -3792,7 +3792,7 @@
             "en": "Say you'll eat ramen tonight."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:こんばん|今晩)(?:らーめん)を(?:食べます|たべます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:こんばん|今晩)(?:らーめん)を(?:食べます|たべます)$"
           ],
           "example": "こんばんラーメンをたべます",
           "words": ["self", "tonight", "ramen", "eat-masu"]
@@ -3817,7 +3817,7 @@
             "id": "Bilang umurmu dua puluh tahun.",
             "en": "Say you're twenty."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:20才|20歳|二十才|はたち|二十歳)です$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:二十才|はたち|20歳|20才|二十歳)です$"],
           "example": "はたちです",
           "words": ["self", "twenty-age"]
         },
@@ -4002,6 +4002,18 @@
           "key": "review-470-l03"
         },
         {
+          "kind": "write",
+          "target": "age",
+          "prompt": {
+            "id": "Tulis: “Umurku dua puluh tahun.”",
+            "en": "Write: “I'm twenty.”"
+          },
+          "accept": ["^(?:わたし|ぼく|僕|私)は(?:二十才|はたち|20歳|20才|二十歳)です$"],
+          "example": "わたしははたちです",
+          "words": ["self", "twenty-age"],
+          "key": "review-468-l07"
+        },
+        {
           "kind": "drill",
           "type": "L04",
           "words": ["hour-o"],
@@ -4068,18 +4080,6 @@
           "choices": ["あしたカレーをたべます", "なんじにたべますか", "なんさいですか"],
           "answer": 0,
           "key": "review-472-l04"
-        },
-        {
-          "kind": "write",
-          "target": "when",
-          "prompt": {
-            "id": "Tulis: “Jam berapa kamu makan?”",
-            "en": "Write: “What time do you eat?”"
-          },
-          "accept": ["^(?:なんじ|何時)に(?:食べます|たべます)か$"],
-          "example": "なんじにたべますか",
-          "words": ["nanji", "eat-masu"],
-          "key": "review-475-l07"
         },
         {
           "kind": "drill",
@@ -4195,14 +4195,14 @@
         },
         {
           "kind": "write",
-          "target": "age",
+          "target": "when",
           "prompt": {
-            "id": "Tulis: “Umurku dua puluh tahun.”",
-            "en": "Write: “I'm twenty.”"
+            "id": "Tulis: “Jam berapa kamu makan?”",
+            "en": "Write: “What time do you eat?”"
           },
-          "accept": ["^(?:わたし|ぼく|私|僕)は(?:20才|20歳|二十才|はたち|二十歳)です$"],
-          "example": "わたしははたちです",
-          "words": ["self", "twenty-age"],
+          "accept": ["^(?:なんじ|何時)に(?:食べます|たべます)か$"],
+          "example": "なんじにたべますか",
+          "words": ["nanji", "eat-masu"],
           "key": "review-497-l07"
         },
         {
@@ -4228,16 +4228,16 @@
             "review-465-l04",
             "review-470-l03",
             "review-words-days",
-            "review-age",
+            "review-468-l07",
             "review-words-dates",
             "review-469-l04",
             "review-words-ask-date",
             "review-471-l02",
             "review-words-months",
             "review-474-l03",
+            "review-age",
             "review-words-age",
-            "review-472-l04",
-            "review-475-l07"
+            "review-472-l04"
           ]
         },
         {

@@ -632,7 +632,7 @@
             "id": "Bilang kamu mengambil foto.",
             "en": "Say you took photos."
           },
-          "accept": ["^(?:しゃしん|写真)を(?:撮りました|とりました)$"],
+          "accept": ["^(?:しゃしん|写真)を(?:とりました|撮りました)$"],
           "example": "しゃしんをとりました",
           "words": ["photo", "take-mashita"]
         },
@@ -999,12 +999,12 @@
               "en": "You are a teacher."
             },
             {
-              "id": "Kue dan jus.",
-              "en": "Sweets and juice."
+              "id": "Ayo pergi.",
+              "en": "Let's go."
             },
             {
-              "id": "Beli apa lagi?",
-              "en": "What else are you buying?"
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
             }
           ],
           "answer": 0,
@@ -1247,7 +1247,7 @@
             "id": "Tulis: “Saya membeli oleh-oleh.”",
             "en": "Write: “I bought souvenirs.”"
           },
-          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:買いました|かいました)$"],
+          "accept": ["^(?:おみやげ|みやげ|お土産|土産)を(?:買いました|かいました)$"],
           "example": "おみやげをかいました",
           "words": ["souvenir", "buy-mashita"],
           "key": "one-117-l07"
@@ -2575,12 +2575,12 @@
           "exercises": [
             "neg-listen",
             "neg-read",
-            "neg-guided",
+            "neg-tv",
             "neg-words",
             "two-270-l06",
             "two-272-l04",
             "two-283-l09",
-            "neg-tv",
+            "neg-guided",
             "two-271-l02",
             "two-273-l09",
             "two-274-l03",
@@ -2773,7 +2773,7 @@
             "id": "Bilang kamu datang dari Indonesia.",
             "en": "Say you came from Indonesia."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:いんどねしあ)から(?:きました|来ました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:いんどねしあ)から(?:来ました|きました)$"],
           "example": "インドネシアからきました",
           "words": ["self", "indonesia", "come-mashita"]
         },
@@ -3479,7 +3479,7 @@
             "id": "Bilang kamu menginap di hotel.",
             "en": "Say you stayed at a hotel."
           },
-          "accept": ["^(?:ほてる)に(?:とまりました|泊まりました)$"],
+          "accept": ["^(?:ほてる)に(?:泊まりました|とまりました)$"],
           "example": "ホテルにとまりました",
           "words": ["hotel", "stay-mashita"]
         },
@@ -3491,7 +3491,7 @@
             "id": "Bilang kamu tidak membeli oleh-oleh.",
             "en": "Say you didn't buy souvenirs."
           },
-          "accept": ["^(?:おみやげ|お土産|みやげ|土産)を(?:かいませんでした|買いませんでした)$"],
+          "accept": ["^(?:おみやげ|みやげ|お土産|土産)を(?:かいませんでした|買いませんでした)$"],
           "example": "おみやげをかいませんでした",
           "words": ["souvenir", "buy-masendeshita"]
         },
@@ -3503,7 +3503,7 @@
             "id": "Tanya dia datang dari mana.",
             "en": "Ask where they came from."
           },
-          "accept": ["^(?:どこ)から(?:きました|来ました)か$"],
+          "accept": ["^(?:どこ)から(?:来ました|きました)か$"],
           "example": "どこからきましたか",
           "words": ["where", "come-mashita"]
         },
@@ -3908,8 +3908,8 @@
             "en": "Say you didn't go to school yesterday."
           },
           "accept": [
-            "^(?:きのう|昨日)(?:がっこう|学校)に(?:行きませんでした|いきませんでした)$",
-            "^(?:きのう|昨日)(?:がっこう|学校)へ(?:行きませんでした|いきませんでした)$"
+            "^(?:きのう|昨日)(?:がっこう|学校)に(?:いきませんでした|行きませんでした)$",
+            "^(?:きのう|昨日)(?:がっこう|学校)へ(?:いきませんでした|行きませんでした)$"
           ],
           "example": "きのうがっこうにいきませんでした",
           "words": ["yesterday", "school", "go-masendeshita"]
@@ -3922,7 +3922,7 @@
             "id": "Bilang kamu datang dari luar negeri.",
             "en": "Say you came from abroad."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:がいこく|外国)から(?:きました|来ました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:がいこく|外国)から(?:来ました|きました)$"],
           "example": "がいこくからきました",
           "words": ["self", "foreign", "come-mashita"]
         },
@@ -4097,18 +4097,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["foreign", "come-mashita"],
+          "words": ["where", "come-mashita"],
           "meaning": {
-            "id": "Saya datang dari luar negeri.",
-            "en": "I came from abroad."
+            "id": "Kamu datang dari mana?",
+            "en": "Where did you come from?"
           },
-          "choices": [
-            "がいこくからきました",
-            "どこからきましたか",
-            "きのうがっこうにいきませんでした"
-          ],
+          "choices": ["どこからきましたか", "がいこくからきました", "いいえ、しませんでした"],
           "answer": 0,
-          "key": "palm-499-l04"
+          "key": "palm-502-l04"
         },
         {
           "kind": "drill",
@@ -4179,11 +4175,11 @@
             "palm-listen",
             "palm-493-l04",
             "palm-494-l03",
-            "palm-neg",
+            "palm-from",
             "palm-492-l02",
             "palm-497-l03",
-            "palm-499-l04",
-            "palm-from",
+            "palm-502-l04",
+            "palm-neg",
             "palm-500-l03",
             "palm-496-l04",
             "palm-504-l02"
@@ -4231,7 +4227,7 @@
             "id": "Bilang kamu datang dari bandara.",
             "en": "Say you came from the airport."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:くうこう|空港)から(?:きました|来ました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:くうこう|空港)から(?:来ました|きました)$"],
           "example": "くうこうからきました",
           "words": ["self", "airport", "come-mashita"]
         },
@@ -4380,12 +4376,16 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["where", "come-mashita"],
+          "words": ["foreign", "come-mashita"],
           "meaning": {
-            "id": "Kamu datang dari mana?",
-            "en": "Where did you come from?"
+            "id": "Saya datang dari luar negeri.",
+            "en": "I came from abroad."
           },
-          "choices": ["どこからきましたか", "がいこくからきました", "いいえ、しませんでした"],
+          "choices": [
+            "がいこくからきました",
+            "どこからきましたか",
+            "きのうがっこうにいきませんでした"
+          ],
           "answer": 0,
           "key": "review-524-l04"
         },

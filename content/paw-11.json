@@ -555,7 +555,7 @@
             "en": "Say you go to bed at ten every night."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:まいばん|毎晩)(?:じゅう|10|十)(?:時|じ)に(?:寝ます|ねます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:まいばん|毎晩)(?:じゅう|10|十)(?:時|じ)に(?:ねます|寝ます)$"
           ],
           "example": "まいばんじゅうじにねます",
           "words": ["self", "every-night", "ten", "hour-o", "sleep-masu"]
@@ -1329,7 +1329,7 @@
             "id": "Bilang kamu tidak minum kopi.",
             "en": "Say you don't drink coffee."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:こーひー|珈琲)を(?:のみません|飲みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:こーひー|珈琲)を(?:のみません|飲みません)$"],
           "example": "コーヒーをのみません",
           "words": ["self", "coffee", "drink-masen"]
         },
@@ -1666,7 +1666,7 @@
             "id": "Tulis: “Setiap pagi saya bangun jam enam.”",
             "en": "Write: “I get up at six every morning.”"
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ろく|6|六)(?:時|じ)に(?:おきます|起きます)$"],
+          "accept": ["^(?:まいあさ|毎朝)(?:ろく|6|六)(?:時|じ)に(?:起きます|おきます)$"],
           "example": "まいあさろくじにおきます",
           "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "key": "two-149-l07"
@@ -2328,7 +2328,7 @@
             "id": "Bilang kamu jarang menonton TV.",
             "en": "Say you don't watch much TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
           "example": "あまりテレビをみません",
           "words": ["self", "not-much", "tv", "watch-masen"]
         },
@@ -2340,7 +2340,7 @@
             "id": "Bilang kamu sering membaca buku.",
             "en": "Say you often read books."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:よく)(?:ほん|本)を(?:よみます|読みます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:よく)(?:ほん|本)を(?:よみます|読みます)$"],
           "example": "よくほんをよみます",
           "words": ["self", "often", "book", "read-masu"]
         },
@@ -3053,7 +3053,7 @@
             "en": "Say you don't eat breakfast."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:食べません|たべません)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:食べません|たべません)$"
           ],
           "example": "あさごはんをたべません",
           "words": ["self", "breakfast", "eat-masen"]
@@ -3067,7 +3067,7 @@
             "en": "Say you study every day."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:まいにち|毎日)(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:まいにち|毎日)(?:べんきょうします|勉強します)$"
           ],
           "example": "まいにちべんきょうします",
           "words": ["self", "every-day", "study-masu"]
@@ -3081,7 +3081,7 @@
             "en": "Say you don't read much."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:ほん|本)を(?:よみません|読みません)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:ほん|本)を(?:読みません|よみません)$"
           ],
           "example": "あまりほんをよみません",
           "words": ["self", "not-much", "book", "read-masen"]
@@ -3104,17 +3104,6 @@
           "key": "four-376-l05",
           "kind": "match",
           "words": ["drink-masen", "watch-masen", "read-masen", "always"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["not-much", "book", "read-masen"],
-          "meaning": {
-            "id": "Saya jarang membaca buku.",
-            "en": "I don't read much."
-          },
-          "tokens": ["あまり", "ほん", "を", "よみません"],
-          "key": "four-373-l06"
         },
         {
           "kind": "drill",
@@ -3206,22 +3195,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["every-day", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar setiap hari.",
-            "en": "I study every day."
-          },
-          "choices": [
-            "まいにちべんきょうします",
-            "あまりほんをよみません",
-            "あまりテレビをみません"
-          ],
-          "answer": 0,
-          "key": "four-401-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": ["self", "japanese"],
           "jp": "わたしはにほんじんです",
@@ -3240,7 +3213,56 @@
             }
           ],
           "answer": 0,
-          "key": "four-425-l02"
+          "key": "four-380-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["every-day", "study-masu"],
+          "meaning": {
+            "id": "Saya belajar setiap hari.",
+            "en": "I study every day."
+          },
+          "choices": [
+            "まいにちべんきょうします",
+            "あまりほんをよみません",
+            "あまりテレビをみません"
+          ],
+          "answer": 0,
+          "key": "four-401-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["not-much", "book", "read-masen"],
+          "meaning": {
+            "id": "Saya jarang membaca buku.",
+            "en": "I don't read much."
+          },
+          "tokens": ["あまり", "ほん", "を", "よみません"],
+          "key": "four-402-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "indonesian"],
+          "jp": "わたしはインドネシアじんです",
+          "choices": [
+            {
+              "id": "Saya adalah orang Indonesia.",
+              "en": "I am an Indonesian person."
+            },
+            {
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
+            },
+            {
+              "id": "Saya tidak sarapan.",
+              "en": "I don't eat breakfast."
+            }
+          ],
+          "answer": 0,
+          "key": "four-426-l02"
         },
         {
           "kind": "drill",
@@ -3262,7 +3284,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-427-l03"
+          "key": "four-428-l03"
         },
         {
           "kind": "drill",
@@ -3274,7 +3296,7 @@
           },
           "choices": ["まいにち", "あらう", "ぬぐ"],
           "answer": 0,
-          "key": "four-402-l04"
+          "key": "four-403-l04"
         },
         {
           "kind": "drill",
@@ -3287,7 +3309,7 @@
             "あまりテレビをみません"
           ],
           "answer": 0,
-          "key": "four-426-l02j"
+          "key": "four-427-l02j"
         },
         {
           "kind": "drill",
@@ -3309,7 +3331,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-431-l03"
+          "key": "four-432-l03"
         },
         {
           "kind": "drill",
@@ -3325,7 +3347,7 @@
             "あまりほんをよみません"
           ],
           "answer": 0,
-          "key": "four-403-l04"
+          "key": "four-404-l04"
         },
         {
           "kind": "drill",
@@ -3347,7 +3369,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-429-l02"
+          "key": "four-430-l02"
         },
         {
           "kind": "drill",
@@ -3369,7 +3391,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-435-l03"
+          "key": "four-436-l03"
         },
         {
           "kind": "drill",
@@ -3385,7 +3407,7 @@
             "あまりテレビをみません"
           ],
           "answer": 0,
-          "key": "four-405-l04"
+          "key": "four-406-l04"
         },
         {
           "kind": "drill",
@@ -3394,29 +3416,7 @@
           "jp": "あさ",
           "choices": ["あさ", "あらう", "あまり"],
           "answer": 0,
-          "key": "four-430-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["not-much", "coffee", "drink-masen"],
-          "jp": "あまりコーヒーをのみません",
-          "choices": [
-            {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
-            },
-            {
-              "id": "Saya jarang membaca buku.",
-              "en": "I don't read much."
-            },
-            {
-              "id": "Saya tidak minum kopi.",
-              "en": "I don't drink coffee."
-            }
-          ],
-          "answer": 0,
-          "key": "four-439-l03"
+          "key": "four-431-l02j"
         }
       ],
       "sessions": [
@@ -3428,30 +3428,30 @@
             "masen-transfer",
             "four-375-l09",
             "four-376-l05",
-            "four-373-l06",
             "freq-transfer",
             "four-374-l02",
             "four-377-l03",
             "amari-transfer",
             "four-378-l02",
-            "four-379-l03"
+            "four-379-l03",
+            "four-380-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-401-l04",
-            "four-425-l02",
-            "four-427-l03",
-            "four-402-l04",
-            "four-426-l02j",
-            "four-431-l03",
+            "four-402-l06",
+            "four-426-l02",
+            "four-428-l03",
             "four-403-l04",
-            "four-429-l02",
-            "four-435-l03",
-            "four-405-l04",
-            "four-430-l02j",
-            "four-439-l03"
+            "four-427-l02j",
+            "four-432-l03",
+            "four-404-l04",
+            "four-430-l02",
+            "four-436-l03",
+            "four-406-l04",
+            "four-431-l02j"
           ]
         }
       ]
@@ -3473,7 +3473,7 @@
             "en": "Say you always get up at six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いつも)(?:ろく|6|六)(?:時|じ)に(?:おきます|起きます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いつも)(?:ろく|6|六)(?:時|じ)に(?:起きます|おきます)$"
           ],
           "example": "いつもろくじにおきます",
           "words": ["self", "always", "six", "hour-o", "wake-masu"]
@@ -3486,7 +3486,7 @@
             "id": "Bilang kamu tidak menonton TV.",
             "en": "Say you don't watch TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:てれび)を(?:見ません|みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:てれび)を(?:見ません|みません)$"],
           "example": "テレビをみません",
           "words": ["self", "tv", "watch-masen"]
         },
@@ -3499,7 +3499,7 @@
             "en": "Say you don't drink much coffee."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:こーひー|珈琲)を(?:のみません|飲みません)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:こーひー|珈琲)を(?:のみません|飲みません)$"
           ],
           "example": "あまりコーヒーをのみません",
           "words": ["self", "not-much", "coffee", "drink-masen"]
@@ -3605,20 +3605,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["every-day", "study-masu"],
-          "jp": "まいにちべんきょうします",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "jp": "あまりコーヒーをのみません",
           "choices": [
             {
-              "id": "Saya belajar setiap hari.",
-              "en": "I study every day."
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             },
             {
               "id": "Saya jarang membaca buku.",
               "en": "I don't read much."
             },
             {
-              "id": "Saya jarang menonton TV.",
-              "en": "I don't watch much TV."
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             }
           ],
           "answer": 0,
@@ -3627,40 +3627,6 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "indonesian"],
-          "jp": "わたしはインドネシアじんです",
-          "choices": [
-            {
-              "id": "Saya adalah orang Indonesia.",
-              "en": "I am an Indonesian person."
-            },
-            {
-              "id": "Saya belajar setiap hari.",
-              "en": "I study every day."
-            },
-            {
-              "id": "Saya tidak sarapan.",
-              "en": "I don't eat breakfast."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-445-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["breakfast", "eat-masen"],
-          "meaning": {
-            "id": "Saya tidak sarapan.",
-            "en": "I don't eat breakfast."
-          },
-          "choices": ["あさごはんをたべません", "テレビをみません", "あまりほんをよみません"],
-          "answer": 0,
-          "key": "palm-452-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["you", "japanese"],
           "jp": "あなたはにほんじんです",
           "choices": [
@@ -3678,19 +3644,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-453-l03"
+          "key": "palm-445-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["every-day", "study-masu"],
+          "jp": "まいにちべんきょうします",
+          "choices": [
+            {
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
+            },
+            {
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
+            },
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-450-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tv", "watch-masen"],
+          "words": ["breakfast", "eat-masen"],
           "meaning": {
-            "id": "Saya tidak menonton TV.",
-            "en": "I don't watch TV."
+            "id": "Saya tidak sarapan.",
+            "en": "I don't eat breakfast."
           },
-          "choices": ["テレビをみません", "あさごはんをたべません", "まいにちべんきょうします"],
+          "choices": ["あさごはんをたべません", "テレビをみません", "あまりほんをよみません"],
           "answer": 0,
-          "key": "palm-449-l04"
+          "key": "palm-452-l04"
         },
         {
           "kind": "drill",
@@ -3712,29 +3700,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-451-l02"
+          "key": "palm-448-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tv", "watch-masen"],
+          "meaning": {
+            "id": "Saya tidak menonton TV.",
+            "en": "I don't watch TV."
+          },
+          "choices": ["テレビをみません", "あさごはんをたべません", "まいにちべんきょうします"],
+          "answer": 0,
+          "key": "palm-449-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["good-night"],
-          "jp": "おやすみなさい",
+          "words": ["self", "indonesian"],
+          "jp": "わたしはインドネシアじんです",
           "choices": [
             {
-              "id": "selamat tidur",
-              "en": "good night"
+              "id": "Saya adalah orang Indonesia.",
+              "en": "I am an Indonesian person."
             },
             {
-              "id": "mencuci",
-              "en": "to wash"
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
             },
             {
-              "id": "jarang (+ません)",
-              "en": "not much (+ません)"
+              "id": "Saya tidak sarapan.",
+              "en": "I don't eat breakfast."
             }
           ],
           "answer": 0,
-          "key": "palm-473-l03"
+          "key": "palm-453-l03"
         }
       ],
       "sessions": [
@@ -3747,12 +3747,12 @@
             "palm-447-l03",
             "palm-masen",
             "palm-445-l02",
+            "palm-450-l03",
             "palm-452-l04",
-            "palm-453-l03",
             "palm-amari",
+            "palm-448-l02",
             "palm-449-l04",
-            "palm-451-l02",
-            "palm-473-l03"
+            "palm-453-l03"
           ]
         }
       ]
@@ -3774,7 +3774,7 @@
             "en": "Say you sometimes watch TV."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ときどき|時々)(?:てれび)を(?:みます|見ます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ときどき|時々)(?:てれび)を(?:見ます|みます)$"
           ],
           "example": "ときどきテレビをみます",
           "words": ["self", "sometimes", "tv", "watch-masu"]
@@ -3787,7 +3787,7 @@
             "id": "Bilang kamu tidak membaca buku.",
             "en": "Say you don't read books."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:ほん|本)を(?:よみません|読みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ほん|本)を(?:読みません|よみません)$"],
           "example": "ほんをよみません",
           "words": ["self", "book", "read-masen"]
         },
@@ -3799,7 +3799,7 @@
             "id": "Bilang kamu jarang menonton TV.",
             "en": "Say you don't watch much TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
           "example": "あまりテレビをみません",
           "words": ["self", "not-much", "tv", "watch-masen"]
         },
@@ -3958,20 +3958,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wake-masu"],
-          "jp": "おきます",
+          "words": ["good-night"],
+          "jp": "おやすみなさい",
           "choices": [
             {
-              "id": "bangun (sopan)",
-              "en": "get up (polite)"
+              "id": "selamat tidur",
+              "en": "good night"
             },
             {
               "id": "mencuci",
               "en": "to wash"
             },
             {
-              "id": "kadang-kadang",
-              "en": "sometimes"
+              "id": "jarang (+ません)",
+              "en": "not much (+ません)"
             }
           ],
           "answer": 0,
@@ -3988,6 +3988,17 @@
           "choices": ["まいあさ", "あらう", "あまり"],
           "answer": 0,
           "key": "review-482-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["always", "six", "hour-o", "wake-masu"],
+          "meaning": {
+            "id": "Saya selalu bangun jam enam.",
+            "en": "I always get up at six."
+          },
+          "tokens": ["いつも", "ろく", "じ", "に", "おきます"],
+          "key": "review-479-l06"
         },
         {
           "kind": "drill",
@@ -4014,20 +4025,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "indonesian"],
-          "jp": "わたしはインドネシアじんです",
+          "words": ["you", "japanese"],
+          "jp": "あなたはにほんじんです",
           "choices": [
             {
-              "id": "Saya adalah orang Indonesia.",
-              "en": "I am an Indonesian person."
+              "id": "Kamu adalah orang Jepang.",
+              "en": "You are a Japanese person."
             },
             {
               "id": "Saya selalu bangun jam enam.",
               "en": "I always get up at six."
             },
             {
-              "id": "Saya jarang menonton TV.",
-              "en": "I don't watch much TV."
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
             }
           ],
           "answer": 0,
@@ -4048,12 +4059,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["you", "japanese"],
-          "jp": "あなたはにほんじんです",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいじゃないです",
           "choices": [
             {
-              "id": "Kamu adalah orang Jepang.",
-              "en": "You are a Japanese person."
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
             },
             {
               "id": "Saya selalu bangun jam enam.",
@@ -4070,36 +4081,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sleep-masu"],
-          "jp": "ねます",
+          "words": ["you", "indonesian"],
+          "jp": "あなたはインドネシアじんです",
           "choices": [
             {
-              "id": "tidur (sopan)",
-              "en": "sleep (polite)"
+              "id": "Kamu adalah orang Indonesia.",
+              "en": "You are an Indonesian person."
             },
             {
-              "id": "mencuci",
-              "en": "to wash"
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
             },
             {
-              "id": "kadang-kadang",
-              "en": "sometimes"
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
             }
           ],
           "answer": 0,
-          "key": "review-489-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["every-night"],
-          "meaning": {
-            "id": "setiap malam",
-            "en": "every night"
-          },
-          "choices": ["まいばん", "あらう", "ぬぐ"],
-          "answer": 0,
-          "key": "review-488-l04"
+          "key": "review-493-l03"
         },
         {
           "kind": "drill",
@@ -4142,12 +4141,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["rest-v"],
-          "jp": "やすむ",
+          "words": ["wake-masu"],
+          "jp": "おきます",
           "choices": [
             {
-              "id": "istirahat",
-              "en": "to rest"
+              "id": "bangun (sopan)",
+              "en": "get up (polite)"
             },
             {
               "id": "mencuci",
@@ -4159,74 +4158,33 @@
             }
           ],
           "answer": 0,
-          "key": "review-518-l03"
+          "key": "review-517-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L09",
           "words": ["always", "six", "hour-o", "wake-masu"],
           "meaning": {
             "id": "Saya selalu bangun jam enam.",
             "en": "I always get up at six."
           },
-          "tokens": ["いつも", "ろく", "じ", "に", "おきます"],
-          "key": "review-514-l06"
+          "before": "いつもろくじ",
+          "after": "おきます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "review-515-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wake-v"],
+          "words": ["every-night"],
           "meaning": {
-            "id": "bangun",
-            "en": "to get up"
+            "id": "setiap malam",
+            "en": "every night"
           },
-          "choices": ["おきる", "あらう", "よく"],
+          "choices": ["まいばん", "あらう", "ぬぐ"],
           "answer": 0,
-          "key": "review-517-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいじゃないです",
-          "choices": [
-            {
-              "id": "Saya bukan guru.",
-              "en": "I’m not a teacher."
-            },
-            {
-              "id": "Saya selalu bangun jam enam.",
-              "en": "I always get up at six."
-            },
-            {
-              "id": "Saya belajar setiap hari.",
-              "en": "I study every day."
-            }
-          ],
-          "answer": 0,
-          "key": "review-521-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "indonesian"],
-          "jp": "あなたはインドネシアじんです",
-          "choices": [
-            {
-              "id": "Kamu adalah orang Indonesia.",
-              "en": "You are an Indonesian person."
-            },
-            {
-              "id": "Saya selalu bangun jam enam.",
-              "en": "I always get up at six."
-            },
-            {
-              "id": "Saya belajar setiap hari.",
-              "en": "I study every day."
-            }
-          ],
-          "answer": 0,
-          "key": "review-522-l03"
+          "key": "review-516-l04"
         },
         {
           "kind": "drill",
@@ -4248,7 +4206,29 @@
             }
           ],
           "answer": 0,
-          "key": "review-519-l02"
+          "key": "review-518-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいじゃないです",
+          "choices": [
+            {
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
+            },
+            {
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
+            },
+            {
+              "id": "Saya belajar setiap hari.",
+              "en": "I study every day."
+            }
+          ],
+          "answer": 0,
+          "key": "review-521-l03"
         },
         {
           "kind": "drill",
@@ -4260,7 +4240,29 @@
           },
           "choices": ["わたしはにほんじんです", "いつもろくじにおきます", "あまりテレビをみません"],
           "answer": 0,
-          "key": "review-520-l04"
+          "key": "review-519-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sleep-masu"],
+          "jp": "ねます",
+          "choices": [
+            {
+              "id": "tidur (sopan)",
+              "en": "sleep (polite)"
+            },
+            {
+              "id": "mencuci",
+              "en": "to wash"
+            },
+            {
+              "id": "kadang-kadang",
+              "en": "sometimes"
+            }
+          ],
+          "answer": 0,
+          "key": "review-523-l03"
         }
       ],
       "sessions": [
@@ -4274,15 +4276,15 @@
             "review-483-l03",
             "review-words-sleep-polite",
             "review-482-l04",
+            "review-479-l06",
             "review-484-l02",
-            "review-487-l03",
             "review-words-senses",
-            "review-485-l04",
+            "review-487-l03",
             "review-words-neg",
-            "review-486-l02",
+            "review-485-l04",
             "review-words-clothes",
-            "review-489-l03",
-            "review-488-l04"
+            "review-486-l02",
+            "review-493-l03"
           ]
         },
         {
@@ -4292,18 +4294,18 @@
             "review-freq",
             "review-512-l04",
             "review-513-l02",
-            "review-518-l03",
+            "review-517-l03",
             "review-words-sleep",
             "review-amari",
-            "review-514-l06",
-            "review-517-l04",
+            "review-515-l09",
+            "review-516-l04",
             "review-words-study",
-            "review-521-l02",
+            "review-518-l02",
             "review-words-polite",
-            "review-522-l03",
+            "review-521-l03",
             "review-words-freq",
-            "review-519-l02",
-            "review-520-l04"
+            "review-519-l04",
+            "review-523-l03"
           ]
         }
       ]

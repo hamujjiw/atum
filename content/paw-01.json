@@ -428,6 +428,46 @@
           "words": ["pupil", "exchange", "japanese", "indonesian"]
         },
         {
+          "key": "one-write-student",
+          "kind": "write",
+          "target": "topic",
+          "prompt": {
+            "id": "Tulis: “Saya adalah mahasiswa.”",
+            "en": "Write: “I am a college student.”"
+          },
+          "role": "student"
+        },
+        {
+          "key": "one-write-teacher",
+          "kind": "write",
+          "target": "topic",
+          "prompt": {
+            "id": "Tulis: “Saya adalah guru.”",
+            "en": "Write: “I am a teacher.”"
+          },
+          "role": "teacher"
+        },
+        {
+          "key": "one-write-pupil",
+          "kind": "write",
+          "target": "topic",
+          "prompt": {
+            "id": "Tulis: “Saya adalah murid.”",
+            "en": "Write: “I am a pupil.”"
+          },
+          "role": "pupil"
+        },
+        {
+          "key": "one-write-japanese",
+          "kind": "write",
+          "target": "topic",
+          "prompt": {
+            "id": "Tulis: “Saya adalah orang Jepang.”",
+            "en": "Write: “I am a Japanese person.”"
+          },
+          "role": "japanese"
+        },
+        {
           "key": "one-04-l05",
           "kind": "match",
           "words": ["you", "student", "teacher"]
@@ -458,28 +498,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
-          "choices": [
-            {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
-            },
-            {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["you"],
           "jp": "あなた",
           "choices": [
@@ -497,7 +515,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-11-l02"
+          "key": "one-10-l03"
         },
         {
           "kind": "drill",
@@ -509,7 +527,7 @@
           },
           "choices": ["わたしはがくせいです", "あなたはりゅうがくせいです", "わたしはせいとです"],
           "answer": 0,
-          "key": "one-38-l04"
+          "key": "one-33-l04"
         },
         {
           "kind": "drill",
@@ -520,10 +538,10 @@
             "en": "I am a teacher."
           },
           "tokens": ["わたし", "は", "せんせい", "です"],
-          "key": "one-42-l06"
+          "key": "one-37-l06"
         },
         {
-          "key": "one-60-l05",
+          "key": "one-55-l05",
           "kind": "match",
           "words": ["you", "student", "teacher", "pupil"]
         },
@@ -537,7 +555,7 @@
           },
           "choices": ["あなた", "りゅうがくせい", "わたし"],
           "answer": 0,
-          "key": "one-40-l04"
+          "key": "one-35-l04"
         },
         {
           "kind": "drill",
@@ -548,41 +566,63 @@
             "en": "You are a teacher."
           },
           "tokens": ["あなた", "は", "せんせい", "です"],
-          "key": "one-45-l06"
+          "key": "one-40-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
+              "id": "mahasiswa",
+              "en": "college student"
             },
             {
-              "id": "Kamu adalah pelajar asing.",
-              "en": "You are a foreign student."
+              "id": "pelajar asing",
+              "en": "foreign student"
             },
             {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
+              "id": "kamu",
+              "en": "you"
             }
           ],
           "answer": 0,
-          "key": "one-65-l03"
+          "key": "one-64-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pupil"],
+          "words": ["exchange"],
           "meaning": {
-            "id": "murid",
-            "en": "pupil"
+            "id": "pelajar asing",
+            "en": "foreign student"
           },
-          "choices": ["せいと", "りゅうがくせい", "わたし"],
+          "choices": ["りゅうがくせい", "せいと", "わたし"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-47-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["you"],
+          "jp": "あなた",
+          "choices": [
+            {
+              "id": "kamu",
+              "en": "you"
+            },
+            {
+              "id": "pelajar asing",
+              "en": "foreign student"
+            },
+            {
+              "id": "saya",
+              "en": "I"
+            }
+          ],
+          "answer": 0,
+          "key": "one-65-l02"
         },
         {
           "kind": "drill",
@@ -593,7 +633,7 @@
             "en": "I am a college student."
           },
           "tokens": ["わたし", "は", "がくせい", "です"],
-          "key": "one-76-l06"
+          "key": "one-68-l06"
         },
         {
           "kind": "drill",
@@ -609,29 +649,29 @@
             "あなたはにほんじんです"
           ],
           "answer": 0,
-          "key": "one-78-l04"
+          "key": "one-70-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
+          "words": ["teacher"],
+          "jp": "せんせい",
           "choices": [
             {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
+              "id": "guru",
+              "en": "teacher"
             },
             {
-              "id": "Kamu adalah orang Indonesia.",
-              "en": "You are an Indonesian person."
+              "id": "orang Indonesia",
+              "en": "Indonesian person"
             },
             {
-              "id": "Saya adalah orang Jepang.",
-              "en": "I am a Japanese person."
+              "id": "kamu",
+              "en": "you"
             }
           ],
           "answer": 0,
-          "key": "one-87-l03"
+          "key": "one-80-l03"
         },
         {
           "kind": "drill",
@@ -653,7 +693,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-90-l02"
+          "key": "one-82-l02"
         },
         {
           "kind": "drill",
@@ -665,7 +705,7 @@
           },
           "choices": ["あなたはがくせいです", "あなたはインドネシアじんです", "あなたはせいとです"],
           "answer": 0,
-          "key": "one-86-l04"
+          "key": "one-78-l04"
         },
         {
           "kind": "drill",
@@ -676,25 +716,25 @@
             "en": "You are a pupil."
           },
           "tokens": ["あなた", "は", "せいと", "です"],
-          "key": "one-99-l06"
+          "key": "one-91-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you"],
-          "jp": "あなた",
+          "words": ["pupil"],
+          "jp": "せいと",
           "choices": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "murid",
+              "en": "pupil"
             },
             {
               "id": "orang Indonesia",
               "en": "Indonesian person"
             },
             {
-              "id": "pelajar asing",
-              "en": "foreign student"
+              "id": "guru",
+              "en": "teacher"
             }
           ],
           "answer": 0,
@@ -710,29 +750,7 @@
           },
           "choices": ["がくせい", "インドネシアじん", "りゅうがくせい"],
           "answer": 0,
-          "key": "one-81-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teacher"],
-          "jp": "せんせい",
-          "choices": [
-            {
-              "id": "guru",
-              "en": "teacher"
-            },
-            {
-              "id": "orang Indonesia",
-              "en": "Indonesian person"
-            },
-            {
-              "id": "kamu",
-              "en": "you"
-            }
-          ],
-          "answer": 0,
-          "key": "one-98-l02"
+          "key": "one-73-l04"
         }
       ],
       "sessions": [
@@ -766,9 +784,10 @@
             "hear-teacher",
             "one-04-l05",
             "one-13-l06",
+            "one-write-student",
             "one-24-l04",
-            "one-07-l03",
-            "one-11-l02"
+            "one-10-l03",
+            "one-write-teacher"
           ]
         },
         {
@@ -780,13 +799,15 @@
           "exercises": [
             "read-pupil",
             "hear-exchange",
-            "one-38-l04",
-            "one-42-l06",
-            "one-60-l05",
-            "one-40-l04",
-            "one-45-l06",
-            "one-65-l03",
-            "one-49-l04"
+            "one-33-l04",
+            "one-37-l06",
+            "one-write-pupil",
+            "one-55-l05",
+            "one-35-l04",
+            "one-40-l06",
+            "one-64-l03",
+            "one-47-l04",
+            "one-65-l02"
           ]
         },
         {
@@ -799,15 +820,15 @@
             "read-japanese",
             "hear-indonesian",
             "practice-words-1",
-            "one-76-l06",
+            "one-68-l06",
+            "one-write-japanese",
+            "one-70-l04",
+            "one-80-l03",
+            "one-82-l02",
             "one-78-l04",
-            "one-87-l03",
-            "one-90-l02",
-            "one-86-l04",
-            "one-99-l06",
+            "one-91-l06",
             "one-88-l03",
-            "one-81-l04",
-            "one-98-l02"
+            "one-73-l04"
           ]
         }
       ]
@@ -1082,7 +1103,51 @@
             "en": "I’m not a pupil."
           },
           "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "key": "two-117-l06"
+          "key": "two-106-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teacher"],
+          "jp": "せんせい",
+          "choices": [
+            {
+              "id": "guru",
+              "en": "teacher"
+            },
+            {
+              "id": "orang Indonesia",
+              "en": "Indonesian person"
+            },
+            {
+              "id": "kamu",
+              "en": "you"
+            }
+          ],
+          "answer": 0,
+          "key": "two-109-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["exchange"],
+          "jp": "りゅうがくせい",
+          "choices": [
+            {
+              "id": "pelajar asing",
+              "en": "foreign student"
+            },
+            {
+              "id": "orang Indonesia",
+              "en": "Indonesian person"
+            },
+            {
+              "id": "murid",
+              "en": "pupil"
+            }
+          ],
+          "answer": 0,
+          "key": "two-108-l03"
         },
         {
           "kind": "drill",
@@ -1104,73 +1169,29 @@
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-114-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["student"],
-          "jp": "がくせい",
+          "words": ["japanese"],
+          "jp": "にほんじん",
           "choices": [
             {
-              "id": "mahasiswa",
-              "en": "college student"
+              "id": "orang Jepang",
+              "en": "Japanese person"
             },
             {
               "id": "orang Indonesia",
               "en": "Indonesian person"
             },
-            {
-              "id": "pelajar asing",
-              "en": "foreign student"
-            }
-          ],
-          "answer": 0,
-          "key": "two-119-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["exchange"],
-          "jp": "りゅうがくせい",
-          "choices": [
-            {
-              "id": "pelajar asing",
-              "en": "foreign student"
-            },
-            {
-              "id": "orang Indonesia",
-              "en": "Indonesian person"
-            },
-            {
-              "id": "murid",
-              "en": "pupil"
-            }
-          ],
-          "answer": 0,
-          "key": "two-125-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["teacher"],
-          "jp": "せんせい",
-          "choices": [
             {
               "id": "guru",
               "en": "teacher"
-            },
-            {
-              "id": "orang Indonesia",
-              "en": "Indonesian person"
-            },
-            {
-              "id": "kamu",
-              "en": "you"
             }
           ],
           "answer": 0,
-          "key": "two-124-l03"
+          "key": "two-113-l03"
         },
         {
           "kind": "drill",
@@ -1186,7 +1207,7 @@
             "あなたはにほんじんじゃないです"
           ],
           "answer": 0,
-          "key": "two-134-l04"
+          "key": "two-123-l04"
         },
         {
           "kind": "drill",
@@ -1197,7 +1218,7 @@
             "en": "I’m not a foreign student."
           },
           "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "key": "two-138-l06"
+          "key": "two-127-l06"
         },
         {
           "kind": "drill",
@@ -1219,7 +1240,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-165-l03"
+          "key": "two-154-l03"
         },
         {
           "kind": "drill",
@@ -1241,7 +1262,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-170-l02"
+          "key": "two-159-l02"
         },
         {
           "kind": "drill",
@@ -1253,7 +1274,7 @@
           },
           "choices": ["せんせい", "インドネシアじん", "あなた"],
           "answer": 0,
-          "key": "two-136-l04"
+          "key": "two-125-l04"
         },
         {
           "kind": "drill",
@@ -1264,63 +1285,63 @@
             "en": "You aren’t a college student."
           },
           "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "key": "two-149-l06"
+          "key": "two-138-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pupil"],
-          "jp": "せいと",
+          "words": ["indonesian"],
+          "jp": "インドネシアじん",
           "choices": [
-            {
-              "id": "murid",
-              "en": "pupil"
-            },
             {
               "id": "orang Indonesia",
               "en": "Indonesian person"
             },
-            {
-              "id": "guru",
-              "en": "teacher"
-            }
-          ],
-          "answer": 0,
-          "key": "two-173-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["japanese"],
-          "jp": "にほんじん",
-          "choices": [
             {
               "id": "orang Jepang",
               "en": "Japanese person"
             },
             {
-              "id": "orang Indonesia",
-              "en": "Indonesian person"
-            },
-            {
               "id": "guru",
               "en": "teacher"
             }
           ],
           "answer": 0,
-          "key": "two-174-l02"
+          "key": "two-162-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["exchange"],
+          "jp": "りゅうがくせい",
+          "choices": [
+            {
+              "id": "pelajar asing",
+              "en": "foreign student"
+            },
+            {
+              "id": "orang Indonesia",
+              "en": "Indonesian person"
+            },
+            {
+              "id": "murid",
+              "en": "pupil"
+            }
+          ],
+          "answer": 0,
+          "key": "two-163-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["exchange"],
+          "words": ["pupil"],
           "meaning": {
-            "id": "pelajar asing",
-            "en": "foreign student"
+            "id": "murid",
+            "en": "pupil"
           },
-          "choices": ["りゅうがくせい", "インドネシアじん", "せいと"],
+          "choices": ["せいと", "インドネシアじん", "せんせい"],
           "answer": 0,
-          "key": "two-139-l04"
+          "key": "two-128-l04"
         },
         {
           "kind": "drill",
@@ -1331,7 +1352,7 @@
             "en": "You aren’t a teacher."
           },
           "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "key": "two-151-l06"
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
@@ -1340,7 +1361,7 @@
           "jp": "あなた",
           "choices": ["あなた", "インドネシアじん", "りゅうがくせい"],
           "answer": 0,
-          "key": "two-175-l02j"
+          "key": "two-164-l02j"
         },
         {
           "kind": "drill",
@@ -1352,7 +1373,7 @@
           },
           "choices": ["にほんじん", "インドネシアじん", "せんせい"],
           "answer": 0,
-          "key": "two-142-l04"
+          "key": "two-131-l04"
         },
         {
           "kind": "drill",
@@ -1363,7 +1384,7 @@
             "en": "I am a pupil."
           },
           "tokens": ["わたし", "は", "せいと", "です"],
-          "key": "two-178-l06"
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
@@ -1385,7 +1406,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-179-l02"
+          "key": "two-168-l02"
         },
         {
           "kind": "drill",
@@ -1401,29 +1422,29 @@
             "あなたはせいとじゃないです"
           ],
           "answer": 0,
-          "key": "two-180-l04"
+          "key": "two-169-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["exchange"],
-          "jp": "りゅうがくせい",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとじゃないです",
           "choices": [
             {
-              "id": "pelajar asing",
-              "en": "foreign student"
+              "id": "Saya bukan murid.",
+              "en": "I’m not a pupil."
             },
             {
-              "id": "orang Indonesia",
-              "en": "Indonesian person"
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
             },
             {
-              "id": "murid",
-              "en": "pupil"
+              "id": "Kamu bukan guru.",
+              "en": "You aren’t a teacher."
             }
           ],
           "answer": 0,
-          "key": "two-182-l03"
+          "key": "two-176-l03"
         },
         {
           "kind": "drill",
@@ -1445,7 +1466,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-184-l02"
+          "key": "two-172-l02"
         },
         {
           "kind": "drill",
@@ -1457,29 +1478,7 @@
           },
           "choices": ["インドネシアじん", "にほんじん", "せんせい"],
           "answer": 0,
-          "key": "two-183-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいじゃないです",
-          "choices": [
-            {
-              "id": "Saya bukan guru.",
-              "en": "I’m not a teacher."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan orang Jepang.",
-              "en": "You aren’t a Japanese person."
-            }
-          ],
-          "answer": 0,
-          "key": "two-181-l03"
+          "key": "two-171-l04"
         },
         {
           "kind": "drill",
@@ -1490,27 +1489,33 @@
             "en": "You are a foreign student."
           },
           "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "key": "two-200-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "choices": [
-            "あなたはせいとです",
-            "あなたはインドネシアじんじゃないです",
-            "あなたはにほんじんじゃないです"
-          ],
-          "answer": 0,
-          "key": "two-206-l04"
+          "key": "two-183-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいじゃないです",
+          "choices": [
+            {
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
+            }
+          ],
+          "answer": 0,
+          "key": "two-202-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["japanese"],
           "jp": "にほんじん",
           "choices": [
@@ -1528,7 +1533,23 @@
             }
           ],
           "answer": 0,
-          "key": "two-189-l03"
+          "key": "two-177-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "choices": [
+            "あなたはせいとです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはにほんじんじゃないです"
+          ],
+          "answer": 0,
+          "key": "two-189-l04"
         },
         {
           "kind": "drill",
@@ -1550,18 +1571,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "key": "two-212-l06"
+          "key": "two-182-l02"
         }
       ],
       "sessions": [
@@ -1584,51 +1594,50 @@
           ],
           "exercises": [
             "read-denial",
-            "hear-denial",
-            "two-117-l06",
-            "read-not-pupil",
             "hear-not-exchange",
+            "two-106-l06",
             "read-not-japanese",
-            "hear-not-indonesian",
+            "hear-denial",
             "read-not-student",
-            "two-120-l02",
-            "two-119-l03",
-            "two-125-l02",
-            "two-124-l03"
+            "hear-not-indonesian",
+            "read-not-pupil",
+            "two-109-l02",
+            "two-108-l03",
+            "two-114-l02",
+            "two-113-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-134-l04",
+            "two-123-l04",
+            "two-127-l06",
+            "two-154-l03",
+            "two-159-l02",
+            "two-125-l04",
             "two-138-l06",
-            "two-165-l03",
-            "two-170-l02",
-            "two-136-l04",
-            "two-149-l06",
-            "two-173-l03",
-            "two-174-l02",
-            "two-139-l04",
-            "two-151-l06",
-            "two-175-l02j",
-            "two-142-l04"
+            "two-162-l03",
+            "two-163-l02",
+            "two-128-l04",
+            "two-140-l06",
+            "two-164-l02j",
+            "two-131-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-178-l06",
-            "two-179-l02",
-            "two-180-l04",
-            "two-182-l03",
-            "two-184-l02",
-            "two-183-l04",
-            "two-181-l03",
-            "two-200-l06",
-            "two-206-l04",
-            "two-189-l03",
-            "two-190-l02",
-            "two-212-l06"
+            "two-167-l06",
+            "two-168-l02",
+            "two-169-l04",
+            "two-176-l03",
+            "two-172-l02",
+            "two-171-l04",
+            "two-183-l06",
+            "two-202-l03",
+            "two-177-l02",
+            "two-189-l04",
+            "two-182-l02"
           ]
         }
       ]
@@ -1697,7 +1706,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-222-l03"
+          "key": "three-211-l03"
         },
         {
           "kind": "drill",
@@ -1708,7 +1717,7 @@
             "en": "I am a foreign student."
           },
           "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "key": "three-223-l06"
+          "key": "three-212-l06"
         },
         {
           "kind": "drill",
@@ -1730,29 +1739,23 @@
             }
           ],
           "answer": 0,
-          "key": "three-226-l02"
+          "key": "three-215-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
           "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
           "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan guru.",
-              "en": "You aren’t a teacher."
-            }
+            "わたしはせいとです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはせんせいじゃないです"
           ],
           "answer": 0,
-          "key": "three-227-l03"
+          "key": "three-245-l04"
         },
         {
           "kind": "drill",
@@ -1774,18 +1777,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-224-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "key": "three-238-l06"
+          "key": "three-213-l02"
         },
         {
           "kind": "drill",
@@ -1807,7 +1799,18 @@
             }
           ],
           "answer": 0,
-          "key": "three-225-l03"
+          "key": "three-214-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "key": "three-227-l06"
         },
         {
           "kind": "drill",
@@ -1829,34 +1832,45 @@
             }
           ],
           "answer": 0,
-          "key": "three-231-l02"
+          "key": "three-220-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "key": "three-254-l06"
+          "type": "L03",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
+            }
+          ],
+          "answer": 0,
+          "key": "three-221-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "pupil"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
           "choices": [
-            "わたしはせいとです",
+            "わたしはりゅうがくせいです",
             "あなたはインドネシアじんじゃないです",
-            "あなたはせんせいじゃないです"
+            "あなたはせいとじゃないです"
           ],
           "answer": 0,
-          "key": "three-257-l04"
+          "key": "three-246-l04"
         },
         {
           "kind": "drill",
@@ -1867,33 +1881,11 @@
             "en": "I am a Japanese person."
           },
           "tokens": ["わたし", "は", "にほんじん", "です"],
-          "key": "three-258-l06"
+          "key": "three-247-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan murid.",
-              "en": "You aren’t a pupil."
-            }
-          ],
-          "answer": 0,
-          "key": "three-283-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["self", "teacher"],
           "jp": "わたしはせんせいです",
           "choices": [
@@ -1911,7 +1903,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-285-l02"
+          "key": "three-274-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            "わたしはがくせいです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはせいとじゃないです"
+          ],
+          "answer": 0,
+          "key": "three-278-l02j"
         },
         {
           "kind": "drill",
@@ -1923,18 +1928,18 @@
           },
           "choices": ["ひと", "くに", "インドネシアじん"],
           "answer": 0,
-          "key": "three-259-l04"
+          "key": "three-248-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "key": "three-276-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "key": "three-253-l06"
         },
         {
           "kind": "drill",
@@ -1956,7 +1961,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-288-l03"
+          "key": "three-279-l03"
         },
         {
           "kind": "drill",
@@ -1978,7 +1983,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-289-l02"
+          "key": "three-280-l02"
         },
         {
           "kind": "drill",
@@ -1994,18 +1999,18 @@
             "あなたはがくせいじゃないです"
           ],
           "answer": 0,
-          "key": "three-263-l04"
+          "key": "three-249-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "key": "three-278-l06"
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
@@ -2014,7 +2019,7 @@
           "jp": "ひと",
           "choices": ["ひと", "くに", "インドネシアじん"],
           "answer": 0,
-          "key": "three-290-l02j"
+          "key": "three-281-l02j"
         },
         {
           "kind": "drill",
@@ -2025,55 +2030,17 @@
             "en": "I am an Indonesian person."
           },
           "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "key": "three-298-l06"
+          "key": "three-287-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan mahasiswa.",
-              "en": "You aren’t a college student."
-            }
-          ],
-          "answer": 0,
-          "key": "three-299-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "choices": [
-            "わたしはりゅうがくせいです",
-            "あなたはインドネシアじんじゃないです",
-            "あなたはせいとじゃないです"
-          ],
-          "answer": 0,
-          "key": "three-300-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "pupil"],
-          "jp": "あなたはせいとです",
-          "choices": [
-            {
-              "id": "Kamu adalah murid.",
-              "en": "You are a pupil."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
               "id": "Kamu bukan orang Indonesia.",
@@ -2085,10 +2052,48 @@
             }
           ],
           "answer": 0,
-          "key": "three-301-l03"
+          "key": "three-288-l02"
         },
         {
-          "key": "three-305-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "choices": [
+            "わたしはにほんじんです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはせんせいじゃないです"
+          ],
+          "answer": 0,
+          "key": "three-289-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you", "teacher"],
+          "jp": "あなたはせんせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Kamu bukan murid.",
+              "en": "You aren’t a pupil."
+            }
+          ],
+          "answer": 0,
+          "key": "three-290-l03"
+        },
+        {
+          "key": "three-294-l05",
           "kind": "match",
           "words": ["title", "japan", "indonesia", "country"]
         },
@@ -2102,29 +2107,29 @@
           },
           "choices": ["なまえ", "くに", "ひと"],
           "answer": 0,
-          "key": "three-303-l04"
+          "key": "three-292-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["indonesian"],
-          "jp": "インドネシアじん",
+          "words": ["title"],
+          "jp": "さん",
           "choices": [
             {
-              "id": "orang Indonesia",
-              "en": "Indonesian person"
+              "id": "sapaan setelah nama",
+              "en": "polite title"
             },
             {
               "id": "negara",
               "en": "country"
             },
             {
-              "id": "sapaan setelah nama",
-              "en": "polite title"
+              "id": "orang",
+              "en": "person"
             }
           ],
           "answer": 0,
-          "key": "three-302-l03"
+          "key": "three-291-l03"
         },
         {
           "kind": "drill",
@@ -2146,7 +2151,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-304-l02"
+          "key": "three-293-l02"
         },
         {
           "kind": "drill",
@@ -2157,55 +2162,33 @@
             "en": "I’m not a teacher."
           },
           "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "key": "three-306-l06"
+          "key": "three-295-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "japanese"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
           "choices": [
-            "わたしはにほんじんです",
+            "あなたはにほんじんです",
             "あなたはインドネシアじんじゃないです",
-            "あなたはせんせいじゃないです"
+            "あなたはにほんじんじゃないです"
           ],
           "answer": 0,
-          "key": "three-308-l04"
+          "key": "three-304-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
           "choices": [
             {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan murid.",
-              "en": "You aren’t a pupil."
-            }
-          ],
-          "answer": 0,
-          "key": "three-307-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "exchange"],
-          "jp": "あなたはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah pelajar asing.",
-              "en": "You are a foreign student."
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
             },
             {
               "id": "Kamu bukan orang Indonesia.",
@@ -2217,7 +2200,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l03"
+          "key": "three-296-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["japan"],
+          "jp": "にほん",
+          "choices": [
+            {
+              "id": "Jepang",
+              "en": "Japan"
+            },
+            {
+              "id": "negara",
+              "en": "country"
+            },
+            {
+              "id": "sapaan setelah nama",
+              "en": "polite title"
+            }
+          ],
+          "answer": 0,
+          "key": "three-299-l03"
         }
       ],
       "sessions": [
@@ -2230,16 +2235,16 @@
           "exercises": [
             "first-intro",
             "practice-words-2",
-            "three-222-l03",
-            "three-223-l06",
-            "three-226-l02",
+            "three-211-l03",
+            "three-212-l06",
+            "three-215-l02",
+            "three-245-l04",
             "first-denial",
-            "three-227-l03",
-            "three-224-l02",
-            "three-238-l06",
-            "three-225-l03",
-            "three-231-l02",
-            "three-254-l06"
+            "three-213-l02",
+            "three-214-l03",
+            "three-227-l06",
+            "three-220-l02",
+            "three-221-l03"
           ]
         },
         {
@@ -2250,34 +2255,34 @@
           ],
           "exercises": [
             "practice-words-3",
-            "three-257-l04",
-            "three-258-l06",
-            "three-283-l03",
-            "three-285-l02",
-            "three-259-l04",
-            "three-276-l06",
-            "three-288-l03",
-            "three-289-l02",
-            "three-263-l04",
-            "three-278-l06",
-            "three-290-l02j"
+            "three-246-l04",
+            "three-247-l06",
+            "three-274-l03",
+            "three-278-l02j",
+            "three-248-l04",
+            "three-253-l06",
+            "three-279-l03",
+            "three-280-l02",
+            "three-249-l04",
+            "three-267-l06",
+            "three-281-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-298-l06",
-            "three-299-l02",
-            "three-300-l04",
-            "three-301-l03",
-            "three-305-l05",
-            "three-303-l04",
-            "three-302-l03",
-            "three-304-l02",
-            "three-306-l06",
-            "three-308-l04",
-            "three-307-l02",
-            "three-309-l03"
+            "three-287-l06",
+            "three-288-l02",
+            "three-289-l04",
+            "three-290-l03",
+            "three-294-l05",
+            "three-292-l04",
+            "three-291-l03",
+            "three-293-l02",
+            "three-295-l06",
+            "three-304-l04",
+            "three-296-l02",
+            "three-299-l03"
           ]
         }
       ]
@@ -2325,12 +2330,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "japanese"],
-          "jp": "わたしはにほんじんです",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
           "choices": [
             {
-              "id": "Saya adalah orang Jepang.",
-              "en": "I am a Japanese person."
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
             },
             {
               "id": "Kamu bukan orang Indonesia.",
@@ -2342,7 +2347,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-342-l03"
+          "key": "four-331-l03"
         },
         {
           "kind": "drill",
@@ -2353,7 +2358,62 @@
             "en": "I’m not a Japanese person."
           },
           "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "key": "four-343-l06"
+          "key": "four-332-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["you", "teacher"],
+          "jp": "あなたはせんせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Kamu bukan murid.",
+              "en": "You aren’t a pupil."
+            }
+          ],
+          "answer": 0,
+          "key": "four-333-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hello"],
+          "jp": "こんにちは",
+          "choices": [
+            {
+              "id": "halo",
+              "en": "hello"
+            },
+            {
+              "id": "silakan",
+              "en": "go ahead"
+            },
+            {
+              "id": "salam akrab",
+              "en": "let’s get along"
+            }
+          ],
+          "answer": 0,
+          "key": "four-335-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "key": "four-338-l06"
         },
         {
           "kind": "drill",
@@ -2375,44 +2435,11 @@
             }
           ],
           "answer": 0,
-          "key": "four-344-l02"
+          "key": "four-339-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hello"],
-          "jp": "こんにちは",
-          "choices": [
-            {
-              "id": "halo",
-              "en": "hello"
-            },
-            {
-              "id": "silakan",
-              "en": "go ahead"
-            },
-            {
-              "id": "salam akrab",
-              "en": "let’s get along"
-            }
-          ],
-          "answer": 0,
-          "key": "four-346-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "key": "four-349-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["pleased"],
           "jp": "はじめまして",
           "choices": [
@@ -2430,17 +2457,50 @@
             }
           ],
           "answer": 0,
-          "key": "four-353-l02"
+          "key": "four-341-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "key": "four-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hello"],
+          "jp": "こんにちは",
+          "choices": [
+            {
+              "id": "halo",
+              "en": "hello"
+            },
+            {
+              "id": "silakan",
+              "en": "go ahead"
+            },
+            {
+              "id": "salam akrab",
+              "en": "let’s get along"
+            }
+          ],
+          "answer": 0,
+          "key": "four-336-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "japanese"],
-          "jp": "あなたはにほんじんです",
+          "words": ["you", "pupil"],
+          "jp": "あなたはせいとです",
           "choices": [
             {
-              "id": "Kamu adalah orang Jepang.",
-              "en": "You are a Japanese person."
+              "id": "Kamu adalah murid.",
+              "en": "You are a pupil."
             },
             {
               "id": "Kamu bukan orang Indonesia.",
@@ -2452,62 +2512,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-354-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
-          "key": "four-361-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hello"],
-          "jp": "こんにちは",
-          "choices": [
-            {
-              "id": "halo",
-              "en": "hello"
-            },
-            {
-              "id": "silakan",
-              "en": "go ahead"
-            },
-            {
-              "id": "salam akrab",
-              "en": "let’s get along"
-            }
-          ],
-          "answer": 0,
-          "key": "four-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["pleased"],
-          "jp": "はじめまして",
-          "choices": [
-            {
-              "id": "salam kenal",
-              "en": "nice to meet you"
-            },
-            {
-              "id": "silakan",
-              "en": "go ahead"
-            },
-            {
-              "id": "halo",
-              "en": "hello"
-            }
-          ],
-          "answer": 0,
-          "key": "four-352-l03"
+          "key": "four-343-l03"
         },
         {
           "kind": "drill",
@@ -2523,7 +2528,7 @@
             "あなたはせんせいじゃないです"
           ],
           "answer": 0,
-          "key": "four-380-l04"
+          "key": "four-369-l04"
         },
         {
           "kind": "drill",
@@ -2534,11 +2539,11 @@
             "en": "I’m not a college student."
           },
           "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "key": "four-381-l06"
+          "key": "four-370-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["self", "exchange"],
           "jp": "わたしはりゅうがくせいです",
           "choices": [
@@ -2556,29 +2561,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-405-l02"
+          "key": "four-394-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["regards"],
-          "jp": "よろしく",
+          "type": "L02",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
-            {
-              "id": "salam akrab",
-              "en": "let’s get along"
-            },
-            {
-              "id": "permisi atau maaf",
-              "en": "excuse me or sorry"
-            },
-            {
-              "id": "terima kasih",
-              "en": "thank you"
-            }
+            "わたしはせんせいです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはにほんじんじゃないです"
           ],
           "answer": 0,
-          "key": "four-408-l03"
+          "key": "four-398-l02j"
         },
         {
           "kind": "drill",
@@ -2590,62 +2586,22 @@
           },
           "choices": ["こんにちは", "すみません", "ありがとう"],
           "answer": 0,
-          "key": "four-382-l04"
+          "key": "four-371-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
-          "choices": [
-            "わたしはがくせいです",
-            "あなたはインドネシアじんじゃないです",
-            "あなたはせいとじゃないです"
-          ],
-          "answer": 0,
-          "key": "four-407-l02j"
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "key": "four-373-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "indonesian"],
-          "jp": "あなたはインドネシアじんです",
-          "choices": [
-            {
-              "id": "Kamu adalah orang Indonesia.",
-              "en": "You are an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan orang Jepang.",
-              "en": "You aren’t a Japanese person."
-            }
-          ],
-          "answer": 0,
-          "key": "four-412-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "choices": [
-            "あなたはにほんじんです",
-            "あなたはインドネシアじんじゃないです",
-            "あなたはにほんじんじゃないです"
-          ],
-          "answer": 0,
-          "key": "four-383-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["regards"],
           "jp": "よろしく",
           "choices": [
@@ -2663,41 +2619,65 @@
             }
           ],
           "answer": 0,
-          "key": "four-410-l02"
+          "key": "four-399-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["please"],
-          "jp": "どうぞ",
+          "type": "L02",
+          "words": ["pleased"],
+          "jp": "はじめまして",
           "choices": [
             {
-              "id": "silakan",
-              "en": "go ahead"
+              "id": "salam kenal",
+              "en": "nice to meet you"
             },
             {
               "id": "permisi atau maaf",
               "en": "excuse me or sorry"
             },
             {
-              "id": "salam akrab",
-              "en": "let’s get along"
+              "id": "selamat malam",
+              "en": "good evening"
             }
           ],
           "answer": 0,
-          "key": "four-417-l03"
+          "key": "four-401-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pleased"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "salam kenal",
-            "en": "nice to meet you"
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "choices": ["はじめまして", "すみません", "こんばんは"],
+          "choices": [
+            "あなたはインドネシアじんです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはにほんじんじゃないです"
+          ],
           "answer": 0,
-          "key": "four-384-l04"
+          "key": "four-372-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "key": "four-376-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hello"],
+          "jp": "こんにちは",
+          "choices": ["こんにちは", "すみません", "ありがとう"],
+          "answer": 0,
+          "key": "four-402-l02j"
         }
       ],
       "sessions": [
@@ -2710,16 +2690,16 @@
           "exercises": [
             "practice-words-4",
             "respond",
-            "four-342-l03",
-            "four-343-l06",
-            "four-344-l02",
-            "four-346-l03",
-            "four-349-l06",
-            "four-353-l02",
-            "four-354-l03",
-            "four-361-l06",
-            "four-347-l02",
-            "four-352-l03"
+            "four-331-l03",
+            "four-332-l06",
+            "four-333-l02",
+            "four-335-l03",
+            "four-338-l06",
+            "four-339-l02",
+            "four-341-l03",
+            "four-350-l06",
+            "four-336-l02",
+            "four-343-l03"
           ]
         },
         {
@@ -2730,17 +2710,17 @@
           ],
           "exercises": [
             "practice-words-5",
-            "four-380-l04",
-            "four-381-l06",
-            "four-405-l02",
-            "four-408-l03",
-            "four-382-l04",
-            "four-407-l02j",
-            "four-412-l03",
-            "four-383-l04",
-            "four-410-l02",
-            "four-417-l03",
-            "four-384-l04"
+            "four-369-l04",
+            "four-370-l06",
+            "four-394-l03",
+            "four-398-l02j",
+            "four-371-l04",
+            "four-373-l06",
+            "four-399-l03",
+            "four-401-l02",
+            "four-372-l04",
+            "four-376-l06",
+            "four-402-l02j"
           ]
         }
       ]
@@ -2831,40 +2811,100 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "indonesian"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
           "choices": [
-            "あなたはインドネシアじんです",
+            "わたしはせいとじゃないです",
             "あなたはインドネシアじんじゃないです",
-            "あなたはにほんじんじゃないです"
+            "あなたはせんせいじゃないです"
           ],
           "answer": 0,
-          "key": "palm-422-l04"
+          "key": "palm-411-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "indonesian"],
-          "jp": "わたしはインドネシアじんです",
+          "words": ["you", "exchange"],
+          "jp": "あなたはりゅうがくせいです",
           "choices": [
             {
-              "id": "Saya adalah orang Indonesia.",
-              "en": "I am an Indonesian person."
+              "id": "Kamu adalah pelajar asing.",
+              "en": "You are a foreign student."
             },
             {
               "id": "Kamu bukan orang Indonesia.",
               "en": "You aren’t an Indonesian person."
             },
             {
-              "id": "Kamu bukan guru.",
-              "en": "You aren’t a teacher."
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
             }
           ],
           "answer": 0,
-          "key": "palm-423-l03"
+          "key": "palm-412-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Kamu bukan murid.",
+              "en": "You aren’t a pupil."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-410-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "choices": [
+            "わたしはりゅうがくせいじゃないです",
+            "あなたはインドネシアじんじゃないです",
+            "あなたはせいとじゃないです"
+          ],
+          "answer": 0,
+          "key": "palm-414-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you", "japanese"],
+          "jp": "あなたはにほんじんです",
+          "choices": [
+            {
+              "id": "Kamu adalah orang Jepang.",
+              "en": "You are a Japanese person."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Kamu bukan orang Jepang.",
+              "en": "You aren’t a Japanese person."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-421-l03"
         },
         {
           "kind": "drill",
@@ -2886,67 +2926,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-421-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "choices": [
-            "わたしはせいとじゃないです",
-            "あなたはインドネシアじんじゃないです",
-            "あなたはせんせいじゃないです"
-          ],
-          "answer": 0,
-          "key": "palm-425-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいじゃないです",
-          "choices": [
-            {
-              "id": "Saya bukan pelajar asing.",
-              "en": "I’m not a foreign student."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan murid.",
-              "en": "You aren’t a pupil."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-429-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["you", "exchange"],
-          "jp": "あなたはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah pelajar asing.",
-              "en": "You are a foreign student."
-            },
-            {
-              "id": "Kamu bukan orang Indonesia.",
-              "en": "You aren’t an Indonesian person."
-            },
-            {
-              "id": "Kamu bukan mahasiswa.",
-              "en": "You aren’t a college student."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-424-l02"
+          "key": "palm-413-l02"
         },
         {
           "kind": "drill",
@@ -2962,33 +2942,11 @@
             "わたしはがくせいじゃないです"
           ],
           "answer": 0,
-          "key": "palm-440-l04"
+          "key": "palm-426-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["title"],
-          "jp": "さん",
-          "choices": [
-            {
-              "id": "sapaan setelah nama",
-              "en": "polite title"
-            },
-            {
-              "id": "permisi atau maaf",
-              "en": "excuse me or sorry"
-            },
-            {
-              "id": "silakan",
-              "en": "go ahead"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-452-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["indonesia"],
           "jp": "インドネシア",
           "choices": [
@@ -3006,7 +2964,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-454-l02"
+          "key": "palm-441-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["title"],
+          "meaning": {
+            "id": "sapaan setelah nama",
+            "en": "polite title"
+          },
+          "choices": ["さん", "すみません", "どうぞ"],
+          "answer": 0,
+          "key": "palm-442-l04"
         }
       ],
       "sessions": [
@@ -3015,16 +2985,16 @@
           "exercises": [
             "palm-intro",
             "palm-dialog",
-            "palm-422-l04",
-            "palm-423-l03",
+            "palm-411-l04",
+            "palm-412-l03",
             "palm-denial",
-            "palm-421-l02",
-            "palm-425-l04",
-            "palm-429-l03",
-            "palm-424-l02",
-            "palm-440-l04",
-            "palm-452-l03",
-            "palm-454-l02"
+            "palm-410-l02",
+            "palm-414-l04",
+            "palm-421-l03",
+            "palm-413-l02",
+            "palm-426-l04",
+            "palm-441-l03",
+            "palm-442-l04"
           ]
         }
       ]
@@ -3145,28 +3115,28 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "exchange"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
           "choices": [
-            "わたしはりゅうがくせいじゃないです",
+            "わたしはにほんじんじゃないです",
             "あなたはインドネシアじんじゃないです",
-            "あなたはせいとじゃないです"
+            "あなたはせんせいじゃないです"
           ],
           "answer": 0,
-          "key": "review-456-l04"
+          "key": "review-445-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとじゃないです",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんです",
           "choices": [
             {
-              "id": "Saya bukan murid.",
-              "en": "I’m not a pupil."
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
             },
             {
               "id": "Kamu bukan orang Indonesia.",
@@ -3178,45 +3148,45 @@
             }
           ],
           "answer": 0,
-          "key": "review-458-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["title"],
-          "meaning": {
-            "id": "sapaan setelah nama",
-            "en": "polite title"
-          },
-          "choices": ["さん", "すみません", "どうぞ"],
-          "answer": 0,
-          "key": "review-459-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["japan"],
-          "jp": "にほん",
-          "choices": [
-            {
-              "id": "Jepang",
-              "en": "Japan"
-            },
-            {
-              "id": "permisi atau maaf",
-              "en": "excuse me or sorry"
-            },
-            {
-              "id": "selamat malam",
-              "en": "good evening"
-            }
-          ],
-          "answer": 0,
-          "key": "review-460-l03"
+          "key": "review-447-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["you", "exchange"],
+          "jp": "あなたはりゅうがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah pelajar asing.",
+              "en": "You are a foreign student."
+            },
+            {
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
+            },
+            {
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
+            }
+          ],
+          "answer": 0,
+          "key": "review-446-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["japan"],
+          "meaning": {
+            "id": "Jepang",
+            "en": "Japan"
+          },
+          "choices": ["にほん", "すみません", "こんばんは"],
+          "answer": 0,
+          "key": "review-448-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["country"],
           "jp": "くに",
           "choices": [
@@ -3234,23 +3204,11 @@
             }
           ],
           "answer": 0,
-          "key": "review-461-l02"
+          "key": "review-449-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["japan"],
-          "meaning": {
-            "id": "Jepang",
-            "en": "Japan"
-          },
-          "choices": ["にほん", "すみません", "こんばんは"],
-          "answer": 0,
-          "key": "review-465-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["indonesia"],
           "jp": "インドネシア",
           "choices": [
@@ -3268,7 +3226,29 @@
             }
           ],
           "answer": 0,
-          "key": "review-466-l03"
+          "key": "review-450-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["please"],
+          "jp": "どうぞ",
+          "choices": [
+            {
+              "id": "silakan",
+              "en": "go ahead"
+            },
+            {
+              "id": "permisi atau maaf",
+              "en": "excuse me or sorry"
+            },
+            {
+              "id": "salam akrab",
+              "en": "let’s get along"
+            }
+          ],
+          "answer": 0,
+          "key": "review-455-l03"
         }
       ],
       "sessions": [
@@ -3278,19 +3258,19 @@
             "review-intro",
             "review-dialog",
             "review-words-1",
-            "review-456-l04",
-            "review-458-l03",
+            "review-445-l04",
+            "review-447-l03",
             "review-words-2",
             "review-denial",
             "review-words-3",
-            "review-459-l04",
+            "review-446-l02",
             "review-words-4",
-            "review-460-l03",
+            "review-448-l04",
             "review-words-5",
-            "review-461-l02",
+            "review-449-l03",
             "review-words-6",
-            "review-465-l04",
-            "review-466-l03"
+            "review-450-l02",
+            "review-455-l03"
           ]
         }
       ]
