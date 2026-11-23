@@ -5,11 +5,11 @@
   padding-bottom: var(--space-6);
 }
 
-/* Pita warna penuh dengan kucingmu yang besar berdiri di tepi bawahnya. */
+/* Pita hidup tetap di atas, progres belajar terlihat tanpa menggulir. */
 .band {
   position: relative;
   flex-shrink: 0;
-  height: 272px;
+  height: calc(var(--space-8) * 5);
   animation: drift 9s linear infinite;
 }
 
@@ -63,6 +63,7 @@
   left: var(--space-4);
   display: flex;
   justify-content: center;
+  pointer-events: none;
 }
 
 .bubble {
@@ -71,8 +72,8 @@
   flex-direction: column;
   align-items: center;
   max-width: 100%;
-  padding: 5px 14px 6px;
-  border-radius: 16px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
   background: var(--color-surface);
   box-shadow: var(--shadow-float);
   text-align: center;
@@ -126,8 +127,8 @@
   position: absolute;
   bottom: -6px;
   left: 50%;
-  width: 200px;
-  margin-left: -100px;
+  width: calc(var(--space-8) * 4);
+  margin-left: calc(var(--space-8) * -2);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -168,7 +169,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: var(--space-4) var(--space-4) var(--space-3);
+  padding: var(--space-3) var(--space-4);
   text-align: center;
 }
 
@@ -212,16 +213,17 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
 .stat {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: center;
   align-items: center;
-  gap: 2px;
-  padding: 10px 6px;
+  gap: var(--space-2);
+  padding: var(--space-3);
   text-align: center;
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -403,17 +405,74 @@
 
 .levelProgress {
   display: grid;
+  align-content: start;
   gap: var(--space-2);
 }
 
 .levelLabel {
+  color: var(--color-done-strong);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+  text-align: center;
+}
+
+.journeyCard {
   composes: glass from '../../styles/Jlpt.module.css';
 
-  justify-self: start;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-pill);
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+}
+
+.journeyCity {
+  text-align: center;
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.learningStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.learningStat {
+  composes: card from '../../components/app/Page.module.css';
+
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-1);
+}
+
+.learningStat dt {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.learningStat dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-primary-ink);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  font-variant-numeric: tabular-nums;
+}
+
+.learningStat:first-child dd {
   color: var(--color-done-strong);
-  font-weight: var(--font-weight-heavy);
+}
+
+.learningStat dd [lang='ja'] {
+  font-family: var(--font-jp);
+  font-size: var(--jp-sm);
 }
 
 .examLink {

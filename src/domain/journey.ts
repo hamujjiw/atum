@@ -3,6 +3,9 @@ import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
 import type { DailyGoal } from './goals'
+import { paw01, pawEvidence } from './paw01'
+import { paw02 } from './paw02'
+import { pawCourse } from './pawCourse'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -21,13 +24,16 @@ export function journeyOf(
   progress: ProgressDoc,
   goal: DailyGoal,
   today: string,
+  cityId?: string,
 ): Journey {
-  const playable = course.stages.filter((stage) => stage.units.length > 0)
+  const playable = course.stages.filter(
+    (stage) => stage.units.length > 0 && (!cityId || cityOfStage(course, stage) === cityId),
+  )
   const current =
     playable.find((stage) =>
       stage.units.some((unit) => progress.units[unit.id]?.status !== 'completed'),
     ) ?? playable.at(-1)
-  const city = current ? cityOfStage(course, current) : (citiesOf(course)[0]?.id ?? '')
+  const city = cityId ?? (current ? cityOfStage(course, current) : (citiesOf(course)[0]?.id ?? ''))
   const stages = cityStages(course, city)
   const unitsTotal = stages.reduce((sum, stage) => sum + stage.units.length, 0)
   const units = stages.flatMap((stage) => stage.units)
@@ -65,6 +71,48 @@ export function levelProgressOf(course: Course, progress: ProgressDoc) {
   return [...levels.values()]
     .filter(({ total }) => total > 0)
     .map((entry) => ({ ...entry, percent: Math.round((entry.done / entry.total) * 100) }))
+}
+
+/** Tingkat mengikuti kota aktif, termasuk ketika masuk langsung ke tingkat lebih tinggi. */
+export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city: string) {
+  const level =
+    citiesOf(course).find((entry) => entry.id === city)?.jlptLevel ??
+    cityStages(course, city).find((stage) => stage.level)?.level
+  if (!level) return null
+  const cities = citiesOf(course).flatMap((entry) => {
+    if (HIDDEN_CITIES.includes(entry.id)) return []
+    const stages = cityStages(course, entry.id)
+    if ((entry.jlptLevel ?? stages.find((stage) => stage.level)?.level) !== level) return []
+    const units = stages.flatMap((stage) => stage.units)
+    const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
+    const paws = entry.id === 'fukuoka' ? [paw01, paw02, ...pawCourse] : []
+    const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
+    const unitCoverage = units.length ? unitsDone / units.length : 0
+    const pawCoverage = paws.length ? pawsDone / paws.length : 0
+    const weight = paws.length || units.length
+    if (!weight) return []
+    // Dua kurikulum kota yang sama bukan dua jalur tambahan. Pertahankan cakupan terbaiknya.
+    const usePaws = paws.length > 0 && pawCoverage >= unitCoverage
+    return [
+      {
+        city: entry.name,
+        kind: usePaws ? ('paws' as const) : ('units' as const),
+        done: usePaws ? pawsDone : unitsDone,
+        total: usePaws ? paws.length : units.length,
+        coverage: Math.max(pawCoverage, unitCoverage),
+        weight,
+      },
+    ]
+  })
+  const total = cities.reduce((sum, entry) => sum + entry.weight, 0)
+  if (!total) return null
+  return {
+    level,
+    percent: Math.round(
+      (cities.reduce((sum, entry) => sum + entry.coverage * entry.weight, 0) / total) * 100,
+    ),
+    cities,
+  }
 }
 
 export function learningCounts(

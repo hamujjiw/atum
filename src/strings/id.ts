@@ -889,6 +889,9 @@ export const t = {
     readyNow: 'Siap diulang sekarang',
     count: (count: number) => `${count} item`,
     doneTitle: 'Semua beres',
+    emptyTitle: 'Belum ada ulangan',
+    emptyHint: 'Selesaikan satu pelajaran dulu.',
+    continueLearning: 'Lanjut belajar',
     startLearning: 'Mulai belajar',
     levelShort: (level: number) => `Lv ${level}`,
     levelBar: (level: number, count: number) => `Level ${level}: ${count} item`,
@@ -944,6 +947,10 @@ export const t = {
     createAccount: 'Buat akun',
     provider: { google: 'Google', email: 'Email' },
     settings: 'Pengaturan',
+    learnedTitle: 'Sudah dipelajari',
+    pawsDone: 'Paw selesai',
+    words: 'Kata',
+    kanji: 'Kanji',
     stats: {
       streak: 'Hari streak',
       xp: 'Total XP',
@@ -962,6 +969,8 @@ export const t = {
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} dari ${total} unit selesai`,
+    levelPaws: (level: string, done: number, total: number) =>
+      `${level}: ${done} dari ${total} Paw selesai`,
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
     seeMonth: 'Lihat progres bulananmu',

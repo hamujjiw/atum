@@ -859,6 +859,9 @@ export const t: Strings = {
     readyNow: 'Ready to review now',
     count: (count: number) => `${count} ${plural(count, 'item', 'items')}`,
     doneTitle: 'All caught up',
+    emptyTitle: 'No reviews yet',
+    emptyHint: 'Finish one lesson first.',
+    continueLearning: 'Keep learning',
     startLearning: 'Start learning',
     levelShort: (level: number) => `Lv ${level}`,
     levelBar: (level: number, count: number) =>
@@ -916,6 +919,10 @@ export const t: Strings = {
     createAccount: 'Create account',
     provider: { google: 'Google', email: 'Email' },
     settings: 'Settings',
+    learnedTitle: 'Learned so far',
+    pawsDone: 'Paws done',
+    words: 'Words',
+    kanji: 'Kanji',
     stats: {
       streak: 'Day streak',
       xp: 'Total XP',
@@ -933,6 +940,8 @@ export const t: Strings = {
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} of ${total} units completed`,
+    levelPaws: (level: string, done: number, total: number) =>
+      `${level}: ${done} of ${total} Paws completed`,
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
     seeMonth: 'See your monthly progress',
