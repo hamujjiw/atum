@@ -8,9 +8,16 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react'
 import { Button, Cat, Icon, IconButton, Paw } from '@/components/ui'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import { hasKanji, tokenize, type Gloss, type Segment } from '@/domain/hints'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
-import { letterSpeaker, spokenSentence, type LetterPara, type LetterScript } from '@/domain/letters'
+import {
+  letterAddressee,
+  letterSpeaker,
+  spokenSentence,
+  type LetterPara,
+  type LetterScript,
+} from '@/domain/letters'
 import { useAppState } from '@/hooks/useAppState'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
@@ -131,7 +138,7 @@ export function LetterReader({
   doneLabel,
   entrance,
 }: LetterReaderProps) {
-  const catName = useCatName()
+  const catName = letterAddressee(useCatName())
   const { srs } = useAppState()
   const [sheetIndex, setSheetIndex] = useState(() =>
     Math.min(Math.max(initialSheet, 0), letter.sheets.length - 1),
@@ -340,19 +347,21 @@ export function LetterReader({
       aria-label={t.letters.from(name)}
     >
       <div className={styles.head}>
+        <IconButton icon="close" label={t.common.close} onClick={onClose} />
         <div className={styles.who}>
           <b>{t.letters.from(name)}</b>
           <span>{t.letters.sheet(sheetIndex + 1, total)}</span>
         </div>
         {sentences.length > 0 && (
-          <IconButton
-            icon="volume"
+          <ListenButton
+            text=""
             label={hear === null ? t.letters.listen : t.letters.stopListening}
-            aria-pressed={hear !== null}
-            onClick={toggleHear}
+            playing={hear !== null}
+            onPlay={toggleHear}
+            required
           />
         )}
-        <IconButton icon="close" label={t.common.close} onClick={onClose} />
+        {sentences.length === 0 && <span className={styles.headSpacer} />}
       </div>
 
       <div className={styles.paperWrap} ref={wrap}>
@@ -493,16 +502,11 @@ export function LetterReader({
               ) : null}
             </div>
             <div className={styles.popActs}>
-              <button
-                type="button"
-                className={styles.mini}
-                onClick={() =>
-                  audioService.play(popItem?.audioText ?? popGloss.kana ?? pop.segment.text)
-                }
-              >
-                <Icon name="volume" size={18} />
-                {t.letters.listenWord}
-              </button>
+              <ListenButton
+                text={popItem?.audioText ?? popGloss.kana ?? pop.segment.text}
+                label={t.letters.listenWord}
+                required
+              />
               {popSaveable && popId && (
                 <button
                   type="button"

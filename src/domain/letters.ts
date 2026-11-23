@@ -1,6 +1,21 @@
 import type { Course, StageMeta } from './content'
 import type { MascotId } from './mascot'
 import type { LessonProgress, ProgressDoc } from './progressModel'
+import { toKana } from './romaji'
+
+/** Nama profil tetap utuh; isi surat Jepang tidak menampilkan huruf Latin. */
+export function letterAddressee(name: string): string {
+  const mascots: Record<string, string> = {
+    atum: 'アトム',
+    miko: 'ミコ',
+    ace: 'エース',
+    mochi: 'モチ',
+  }
+  const known = mascots[name.toLowerCase()]
+  if (known) return known
+  const kana = toKana(name.normalize('NFKC'), { final: true, katakana: true, preserveKana: true })
+  return /\p{Script=Latin}/u.test(kana) || !kana.trim() ? 'あなた' : kana
+}
 
 /** Surat dari kucing teman (Tegami), satu per tahap pemicu (content/letters.json). */
 export type LetterSender = MascotId | 'bersama'

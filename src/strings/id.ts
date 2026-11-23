@@ -584,6 +584,7 @@ export const t = {
     backToQuiz: 'Kembali ke soal',
     reply: 'Balas surat',
     replyLabel: 'Ketik balasanmu',
+    replyHint: 'Balas dalam bahasa Jepang.',
     send: 'Kirim',
     skip: 'Lewati',
     stored: 'Surat disimpan di Profil',

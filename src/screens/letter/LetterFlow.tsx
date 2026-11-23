@@ -1,8 +1,18 @@
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { useId, useMemo, useState } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
+import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import type { Reward } from '@/components/app/RewardFly'
-import { Button, ChoiceButton, Icon, IconButton, Jp, type ChoiceState } from '@/components/ui'
+import {
+  Button,
+  Cat,
+  ChoiceButton,
+  Icon,
+  IconButton,
+  Jp,
+  ProgressBar,
+  type ChoiceState,
+} from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { gradeClosest, type ReplyGrade } from '@/domain/chatTyping'
 import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters'
@@ -14,7 +24,7 @@ import { randomPraise, t } from '@/strings'
 import { LetterReader } from './LetterReader'
 import styles from './Letter.module.css'
 
-type Phase = 'reading' | 'quiz' | 'review' | 'reply' | 'done'
+type Phase = 'reading' | 'quiz' | 'reply' | 'done'
 
 interface Summary {
   correct: number
@@ -49,7 +59,6 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const [correct, setCorrect] = useState(0)
   const [summary, setSummary] = useState<Summary | null>(null)
   const questions = letter.questions
-  const lastSheet = letter.sheets.length - 1
 
   const finish = async (info: { readMs: number; saved: number }, right: number) => {
     const previousBest = letterProgress(progress, letter.id)?.readMsBest
@@ -84,20 +93,14 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
     else if (read) void finish(read, right)
   }
 
-  if (phase === 'reading' || phase === 'review') {
+  if (phase === 'reading') {
     return (
       <LetterReader
         key={phase}
         letter={letter}
-        entrance={phase === 'reading' ? entrance : undefined}
-        initialSheet={phase === 'review' ? lastSheet : 0}
-        doneLabel={phase === 'review' ? t.letters.backToQuiz : undefined}
+        entrance={entrance}
         onClose={onClose}
         onDoneReading={(info) => {
-          if (phase === 'review') {
-            setPhase('quiz')
-            return
-          }
           setRead(info)
           if (questions.length > 0) setPhase('quiz')
           else if (letter.reply) setPhase('reply')
@@ -108,14 +111,7 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   }
 
   if (phase === 'quiz') {
-    return (
-      <Quiz
-        letter={letter}
-        onClose={onClose}
-        onReread={() => setPhase('review')}
-        onDone={afterQuiz}
-      />
-    )
+    return <Quiz letter={letter} onClose={onClose} onDone={afterQuiz} />
   }
 
   if (phase === 'reply' && letter.reply && read) {
@@ -183,18 +179,17 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
 function Quiz({
   letter,
   onClose,
-  onReread,
   onDone,
 }: {
   letter: LetterScript
   onClose: () => void
-  onReread: () => void
   onDone: (correct: number) => void
 }) {
   const questions = letter.questions
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [right, setRight] = useState(0)
+  const [rereading, setRereading] = useState(false)
   const question = questions[index]
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const praise = useMemo(() => randomPraise(), [index])
@@ -218,17 +213,45 @@ function Quiz({
       setPicked(null)
     } else onDone(right)
   }
+  if (rereading)
+    return (
+      <LetterReader
+        letter={letter}
+        initialSheet={letter.sheets.length - 1}
+        doneLabel={t.letters.backToQuiz}
+        onClose={onClose}
+        onDoneReading={() => setRereading(false)}
+      />
+    )
   return (
-    <div className={styles.card} role="dialog" aria-label={t.letters.quizTitle}>
-      <div className={styles.head}>
-        <div className={styles.who}>
-          <b>{t.letters.quizTitle}</b>
-          <span>{t.letters.quizStep(index + 1, questions.length)}</span>
-        </div>
+    <div
+      className={`${styles.card} ${styles.exerciseCard}`}
+      role="dialog"
+      aria-label={t.letters.quizTitle}
+    >
+      <div className={styles.quizHead}>
         <IconButton icon="close" label={t.common.close} onClick={onClose} />
+        <ProgressBar
+          value={index / questions.length}
+          label={t.letters.quizTitle}
+          valueText={t.letters.quizStep(index + 1, questions.length)}
+        />
+        <span className={styles.counter}>
+          {index + 1}/{questions.length}
+        </span>
       </div>
       <div className={styles.step} key={index}>
-        <p className={styles.question}>{question.prompt}</p>
+        <div className={styles.prompt}>
+          <Cat
+            mascot={letter.sender === 'bersama' ? 'atum' : letter.sender}
+            mood="idle"
+            face
+            size={64}
+            label=""
+          />
+          <span className={styles.eyebrow}>{t.letters.quizTitle}</span>
+          <p className={styles.question}>{question.prompt}</p>
+        </div>
         <div className={styles.choices} role="group" aria-label={question.prompt}>
           {question.choices.map((choice, position) => (
             <ChoiceButton key={choice} state={stateOf(position)} onClick={() => pick(position)}>
@@ -236,23 +259,22 @@ function Quiz({
             </ChoiceButton>
           ))}
         </div>
-        {checked && (
-          <p className={styles.verdict} role="status">
-            {picked === question.answer
-              ? praise
-              : `${t.feedback.wrong} ${t.feedback.correctAnswer} ${question.choices[question.answer]}`}
-          </p>
-        )}
       </div>
-      <div className={styles.foot}>
+      <div className={styles.feedbackDock}>
         {checked ? (
-          <Button block onClick={next}>
-            {t.letters.next}
-          </Button>
+          <FeedbackPanel
+            correct={picked === question.answer}
+            title={picked === question.answer ? praise : t.feedback.wrong}
+            detail={picked === question.answer ? undefined : question.choices[question.answer]}
+            actionLabel={t.letters.next}
+            onContinue={next}
+          />
         ) : (
-          <Button block variant="secondary" onClick={onReread}>
-            {t.letters.rereadLetter}
-          </Button>
+          <div className={styles.foot}>
+            <Button block variant="ghost" onClick={() => setRereading(true)}>
+              {t.letters.rereadLetter}
+            </Button>
+          </div>
         )}
       </div>
     </div>
@@ -282,78 +304,103 @@ function Reply({
     audioService.cue(result.level === 'far' ? 'wrong' : 'correct')
   }
   return (
-    <div className={styles.card} role="dialog" aria-label={t.letters.reply}>
+    <div
+      className={`${styles.card} ${styles.exerciseCard}`}
+      role="dialog"
+      aria-label={t.letters.reply}
+    >
       <div className={styles.head}>
+        <IconButton icon="close" label={t.common.close} onClick={onClose} />
         <div className={styles.who}>
           <b>{t.letters.reply}</b>
           <span>{letter.title}</span>
         </div>
-        <IconButton icon="close" label={t.common.close} onClick={onClose} />
+        <span className={styles.headSpacer} />
       </div>
       <div className={styles.step}>
-        <p className={styles.question}>{reply.prompt}</p>
-        <Jp as="p" className={styles.frame}>
-          {reply.frame}
-        </Jp>
-        <div className={exerciseStyles.typeField}>
-          <label htmlFor={inputId} className={exerciseStyles.typeLabel}>
-            {t.letters.replyLabel}
-          </label>
-          <input
-            id={inputId}
-            className={exerciseStyles.typeInput}
-            lang="ja"
-            value={typed}
-            placeholder={t.chat.typePlaceholder}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            enterKeyHint="send"
-            readOnly={grade !== null}
-            {...kanaInput}
-            onKeyDown={(event) => event.key === 'Enter' && !event.nativeEvent.isComposing && send()}
+        <div className={styles.prompt}>
+          <Cat
+            mascot={letter.sender === 'bersama' ? 'atum' : letter.sender}
+            mood="happy"
+            face
+            size={64}
+            label=""
           />
-          <span className={exerciseStyles.muted}>{t.chat.typeHint}</span>
+          <p className={styles.question}>{reply.prompt}</p>
         </div>
-        {grade && (
-          <div className={styles.graded} role="status">
-            <p className={styles.verdict}>
-              <Icon name={grade.level === 'far' ? 'info' : 'check'} size={18} strokeWidth={3} />
-              {grade.level === 'exact'
+        <div className={styles.replyPaper}>
+          <Jp as="p" className={styles.frame}>
+            <KanjiRuby text={reply.frame} />
+          </Jp>
+          <div className={exerciseStyles.typeField}>
+            <label htmlFor={inputId} className={exerciseStyles.typeLabel}>
+              {t.letters.replyLabel}
+            </label>
+            <input
+              id={inputId}
+              className={exerciseStyles.typeInput}
+              lang="ja"
+              value={typed}
+              placeholder={t.chat.typePlaceholder}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="send"
+              readOnly={grade !== null}
+              {...kanaInput}
+              onKeyDown={(event) =>
+                event.key === 'Enter' && !event.nativeEvent.isComposing && send()
+              }
+            />
+            <span className={exerciseStyles.muted}>{t.letters.replyHint}</span>
+          </div>
+        </div>
+      </div>
+      <div className={styles.feedbackDock}>
+        {grade ? (
+          <FeedbackPanel
+            correct={grade.level === 'exact'}
+            note={grade.level !== 'exact'}
+            title={
+              grade.level === 'exact'
                 ? t.chat.exact
                 : grade.level === 'almost'
                   ? t.chat.almost
-                  : t.chat.model}
-            </p>
-            <p lang="ja" className={styles.marks}>
-              {grade.marks.map((mark, position) => (
-                <span key={position} data-ok={mark.ok}>
-                  <KanjiRuby text={mark.char} />
-                </span>
-              ))}
-            </p>
-            {grade.level !== 'exact' && (
-              <p>
-                {t.chat.example} <Jp className={styles.modelText}>{grade.model}</Jp>
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-      <div className={styles.foot}>
-        {grade ? (
-          <Button block onClick={onDone}>
-            {t.letters.next}
-          </Button>
+                  : t.chat.model
+            }
+            detail={
+              <div className={styles.graded}>
+                <p lang="ja" className={styles.marks}>
+                  {grade.marks.map((mark, position) => (
+                    <span key={position} data-ok={mark.ok}>
+                      <KanjiRuby text={mark.char} />
+                    </span>
+                  ))}
+                </p>
+                {grade.level !== 'exact' && (
+                  <p>
+                    {t.chat.example}{' '}
+                    <Jp className={styles.modelText}>
+                      <KanjiRuby text={grade.model} />
+                    </Jp>
+                  </p>
+                )}
+              </div>
+            }
+            actionLabel={t.letters.next}
+            onContinue={onDone}
+          />
         ) : (
-          <div className={styles.pair}>
-            <Button variant="ghost" onClick={onDone}>
-              {t.letters.skip}
-            </Button>
-            <Button block disabled={!kana} onClick={send}>
-              {t.letters.send}
-            </Button>
+          <div className={styles.foot}>
+            <div className={styles.pair}>
+              <Button variant="ghost" onClick={onDone}>
+                {t.letters.skip}
+              </Button>
+              <Button block disabled={!kana} onClick={send}>
+                {t.letters.send}
+              </Button>
+            </div>
           </div>
         )}
       </div>

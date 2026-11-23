@@ -562,6 +562,7 @@ export const t: Strings = {
     backToQuiz: 'Back to the questions',
     reply: 'Write back',
     replyLabel: 'Type your reply',
+    replyHint: 'Reply in Japanese.',
     send: 'Send',
     skip: 'Skip',
     stored: 'Saved to your Profile',

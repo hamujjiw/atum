@@ -1,5 +1,33 @@
 import { expect, test, type Page } from './base.ts'
 import { freshStart } from './helpers'
+import { letterAddressee } from '../../src/domain/letters'
+
+test('surat: nama di teks Jepang memakai kana atau sapaan, bukan huruf Latin', () => {
+  for (const [name, expected] of [
+    ['Atum', 'アトム'],
+    ['Ace', 'エース'],
+    ['Tama', 'タマ'],
+    ['はな', 'はな'],
+    ['XYZ', 'あなた'],
+    ['É', 'あなた'],
+    ['Łukasz', 'あなた'],
+  ])
+    expect(letterAddressee(name!)).toBe(expected)
+})
+
+test('surat: baca ulang dari soal kedua mempertahankan kemajuan kuis', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await openLetter(page, 'surat-h3')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+  await page.getByRole('group').last().getByRole('button').first().click()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  const progress = page.getByRole('progressbar', { name: 'Paham suratnya?' })
+  await expect(progress).toHaveAttribute('aria-valuetext', 'Soal 2 dari 3')
+  await page.getByRole('button', { name: 'Lihat surat lagi' }).click()
+  await page.getByRole('button', { name: 'Kembali ke soal', exact: true }).click()
+  await expect(progress).toHaveAttribute('aria-valuetext', 'Soal 2 dari 3')
+})
 
 /** Ucapan terakhir yang dikirim ke speechSynthesis; klip rekaman dimatikan supaya semua suara lewat sini. */
 async function recordSpeech(page: Page) {
