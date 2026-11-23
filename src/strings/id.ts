@@ -510,6 +510,15 @@ export const t = {
       `Skormu ${score}%, minimal 80% untuk melompat. Belajar dari tahap sekarang dulu, nanti coba lagi.`,
   },
 
+  cityArrival: {
+    title: 'Sampai juga!',
+    stamp: 'Cap kota didapat',
+    skip: 'Lewati',
+    greet: 'Sapa kucingmu',
+    start: (city: string) => `Jelajahi ${city}`,
+    error: 'Belum tersimpan. Coba lagi, yuk.',
+  },
+
   city: {
     sign: (kanji: string, name: string, level?: string) =>
       `Papan stasiun ${name} (${kanji})${level ? ` · ${level}` : ''}`,
@@ -1186,6 +1195,7 @@ export const t = {
     presets: {
       baru: { name: 'Pengguna baru', detail: 'Belum onboarding, mulai dari layar sambutan' },
       kana: { name: 'Belajar kana', detail: 'Paw dan Kanji masih terkunci' },
+      tibaFukuoka: { name: 'Tiba di Fukuoka', detail: 'Sambutan kota pertama setelah kana' },
       tamu: {
         name: 'Tamu setelah sesi pertama',
         detail: 'Sesi pertama Unit 1 selesai, belum login',
