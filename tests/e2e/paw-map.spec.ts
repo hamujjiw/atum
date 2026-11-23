@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import stages from '../../content/stages.json' with { type: 'json' }
-import type { Course } from '../../src/domain/content.ts'
+import type { Course, ExamContent } from '../../src/domain/content.ts'
 import { focusFor, focusUnlocked } from '../../src/domain/focus.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
 import { buildPawMap, mapPaws, PAW_CITY_STAGE, pawStageExams } from '../../src/domain/pawMap.ts'
@@ -139,4 +139,35 @@ test('ujian tingkat akun Paw memuat bank dari Paw, bukan hanya Hiroshima', async
   await page.goto('/ujian-jlpt/N5')
   await expect(page.locator('[role="group"][aria-label="Jawabanmu"] button').first()).toBeVisible()
   expect(loaded.some((url) => /content\/exams\/paw-/.test(url))).toBe(false)
+})
+
+test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa bantuan', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const banks = await page.evaluate(async (path) => {
+    const { pawExams } = (await import(/* @vite-ignore */ path)) as {
+      pawExams: Record<string, ExamContent>
+    }
+    return Object.values(pawExams).map((exam) => ({
+      id: exam.id,
+      size: exam.questions.length,
+      aided: exam.questions.filter((question) => !question.bare).length,
+      bare: exam.questions.filter((question) => question.bare).length,
+      texts: exam.questions.map((question) =>
+        question.type === 'L02'
+          ? question.audioText
+          : question.type === 'L03'
+            ? question.prompt.jp
+            : question.id,
+      ),
+    }))
+  }, '/src/screens/lesson/pawExam.ts')
+  expect(banks).toHaveLength(pawStageExams.length + 1)
+  for (const bank of banks) {
+    expect(bank.aided, bank.id).toBeGreaterThan(0)
+    expect(bank.bare, bank.id).toBeGreaterThan(0)
+    expect(new Set(bank.texts).size, bank.id).toBe(bank.size)
+  }
+  expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(24)
 })

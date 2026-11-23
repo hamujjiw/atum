@@ -16,22 +16,22 @@ function poolOf(id: string, steps: { key: string; questions: Question[] }[]): Po
     .filter((step) => step.key !== 'review')
     .flatMap((step) => step.questions)
     .map((question) => ({ ...question, id: `${id}:${question.id}` }))
-  // Kalimat yang sama muncul lagi di telapak; cukup sekali, supaya jawabannya tidak bocor ke soal berikutnya.
+  // Satu kalimat cukup diuji sekali, dengar atau baca, supaya jawabannya tidak bocor ke soal lain.
   const seen = new Set<string>()
-  const once = (question: Question) => {
+  const unique = questions.filter((question) => {
     const key =
       question.type === 'L02'
         ? question.audioText
         : question.type === 'L03'
-          ? JSON.stringify(question.prompt)
+          ? question.prompt.jp
           : question.id
     if (seen.has(key)) return false
     seen.add(key)
     return true
-  }
+  })
   return {
-    listen: questions.filter((question) => question.type === 'L02' && once(question)),
-    read: questions.filter((question) => question.type === 'L03' && once(question)),
+    listen: unique.filter((question) => question.type === 'L02'),
+    read: unique.filter((question) => question.type === 'L03'),
   }
 }
 
