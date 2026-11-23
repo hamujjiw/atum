@@ -63,6 +63,7 @@ export function PawFlow({
   const step = steps[section]
   const session = sessions[section]
 
+  const passedSteps = steps.filter(({ key }) => pawEvidence(progress, key, id)).length
   const questionTotal = sessions.reduce((total, { questions }) => total + questions.length, 0)
   const exit = () => navigate('/belajar')
   if (!step || !session) return <NotReady message={mastered} action={next} />
@@ -93,8 +94,8 @@ export function PawFlow({
         learning={{
           label: title,
           kind: 'steps',
-          before: section,
-          done: section + 1,
+          before: replay === -1 ? section : passedSteps,
+          done: replay === -1 ? section + 1 : passedSteps,
           total: steps.length,
         }}
         stats={resultStats({ ...play, xp: outcome.xpGained, questions: session.questions.length })}
