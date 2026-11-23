@@ -27,7 +27,8 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
         .sort()
         .join()
     need(
-      cardKeys(sessions.flatMap(({ cards }) => cards)) === cardKeys(step.cards),
+      cardKeys(sessions.flatMap(({ cards }) => cards.filter((card) => !card.recap))) ===
+        cardKeys(step.cards),
       `${step.key}: kartu sesi tidak sama dengan kartu langkah`,
     )
     if (!step.sessions) continue

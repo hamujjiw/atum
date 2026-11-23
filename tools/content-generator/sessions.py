@@ -221,6 +221,12 @@ class Builder:
         key = step['key']
         toe = key not in SIZE
         groups = split_cards(step['cards'], BASE[key], toe)
+        seen = []
+        for group in groups:
+            # Pola jari ini diulang sebentar di awal tiap sesi berikutnya.
+            recap = [{**card, 'recap': True} for card in seen]
+            seen += [card for card in group if 'pattern' in card]
+            group[:0] = recap
         for card in step['cards']:
             card.pop('session', None)
         lines = lines_of(paw, step)

@@ -654,8 +654,8 @@
             "en": "Say let's go to the cinema."
           },
           "accept": [
-            "^(?:えいがかん|映画館)に(?:いきましょう|行きましょう)$",
-            "^(?:えいがかん|映画館)へ(?:いきましょう|行きましょう)$"
+            "^(?:えいがかん|映画館)に(?:行きましょう|いきましょう)$",
+            "^(?:えいがかん|映画館)へ(?:行きましょう|いきましょう)$"
           ],
           "example": "えいがかんにいきましょう",
           "words": ["cinema", "go-mashou"]
@@ -1422,6 +1422,35 @@
         {
           "cards": [
             {
+              "pattern": "masenka",
+              "title": "Vませんか",
+              "body": {
+                "id": "ます jadi ませんか.",
+                "en": "ます becomes ませんか."
+              },
+              "examples": [
+                {
+                  "pattern": "masenka",
+                  "words": ["together", "movie", "watch-masenka"],
+                  "jp": "いっしょにえいがをみませんか",
+                  "meaning": {
+                    "id": "Apakah kamu mau nonton film bersama?",
+                    "en": "Want to watch a movie together?"
+                  }
+                },
+                {
+                  "pattern": "masenka",
+                  "words": ["tomorrow", "tennis", "do-masenka"],
+                  "jp": "あしたテニスをしませんか",
+                  "meaning": {
+                    "id": "Apakah besok kamu mau main tenis?",
+                    "en": "Want to play tennis tomorrow?"
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "words": ["go-mashou", "watch-mashou", "eat-mashou", "drink-mashou"]
             },
             {
@@ -1768,7 +1797,7 @@
             "en": "Say you drink coffee or juice."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:こーひー|珈琲)か(?:じゅーす)を(?:のみます|飲みます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:こーひー|珈琲)か(?:じゅーす)を(?:飲みます|のみます)$"
           ],
           "example": "コーヒーかジュースをのみます",
           "words": ["self", "coffee", "juice", "drink-masu"]
@@ -2252,6 +2281,26 @@
         {
           "cards": [
             {
+              "pattern": "ka",
+              "title": "NかN",
+              "body": {
+                "id": "N + か + N.",
+                "en": "N + か + N."
+              },
+              "examples": [
+                {
+                  "pattern": "ka",
+                  "words": ["coffee", "juice", "drink-masu"],
+                  "jp": "コーヒーかジュースをのみます",
+                  "meaning": {
+                    "id": "Saya minum kopi atau jus.",
+                    "en": "I drink coffee or juice."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "words": [
                 "meet-mashou",
                 "run-mashou",
@@ -2306,6 +2355,55 @@
         },
         {
           "cards": [
+            {
+              "pattern": "ka",
+              "title": "NかN",
+              "body": {
+                "id": "N + か + N.",
+                "en": "N + か + N."
+              },
+              "examples": [
+                {
+                  "pattern": "ka",
+                  "words": ["coffee", "juice", "drink-masu"],
+                  "jp": "コーヒーかジュースをのみます",
+                  "meaning": {
+                    "id": "Saya minum kopi atau jus.",
+                    "en": "I drink coffee or juice."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
+              "pattern": "mashouka",
+              "title": "Vましょうか",
+              "body": {
+                "id": "ます jadi ましょうか.",
+                "en": "ます becomes ましょうか."
+              },
+              "examples": [
+                {
+                  "pattern": "mashouka",
+                  "words": ["station", "meet-mashouka"],
+                  "jp": "えきであいましょうか",
+                  "meaning": {
+                    "id": "Bagaimana kalau bertemu di stasiun?",
+                    "en": "Shall we meet at the station?"
+                  }
+                },
+                {
+                  "pattern": "mashouka",
+                  "words": ["eat-mashouka"],
+                  "jp": "なにをたべましょうか",
+                  "meaning": {
+                    "id": "Kita makan apa?",
+                    "en": "What shall we eat?"
+                  }
+                }
+              ],
+              "recap": true
+            },
             {
               "words": ["buy-mashouka", "dochira", "soredewa", "jaa"]
             }
@@ -2512,7 +2610,7 @@
             "en": "Say you eat bread and eggs."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ぱん)と(?:たまご|玉子|卵)を(?:食べます|たべます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ぱん)と(?:たまご|玉子|卵)を(?:食べます|たべます)$"
           ],
           "example": "パンとたまごをたべます",
           "words": ["self", "bread", "egg", "eat-masu"]
@@ -2526,7 +2624,7 @@
             "en": "Say you buy sweets, juice and so on."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:おかし|お菓子)や(?:じゅーす)を(?:かいます|買います)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:おかし|お菓子)や(?:じゅーす)を(?:かいます|買います)$"
           ],
           "example": "おかしやジュースをかいます",
           "words": ["self", "sweets", "juice", "buy-masu"]
@@ -3042,7 +3140,37 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "pattern": "to-ya",
+              "title": "NとN・NやN",
+              "body": {
+                "id": "と lengkap, や contoh.",
+                "en": "と complete, や examples."
+              },
+              "examples": [
+                {
+                  "pattern": "to-ya",
+                  "words": ["bread", "egg", "eat-masu"],
+                  "jp": "パンとたまごをたべます",
+                  "meaning": {
+                    "id": "Saya makan roti dan telur.",
+                    "en": "I eat bread and eggs."
+                  }
+                },
+                {
+                  "pattern": "to-ya",
+                  "words": ["sweets", "juice", "buy-masu"],
+                  "jp": "おかしやジュースをかいます",
+                  "meaning": {
+                    "id": "Saya beli kue, jus, dan lain-lain.",
+                    "en": "I buy sweets, juice and so on."
+                  }
+                }
+              ],
+              "recap": true
+            }
+          ],
           "exercises": [
             "other-words",
             "three-275-l04",
@@ -3056,7 +3184,37 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "pattern": "to-ya",
+              "title": "NとN・NやN",
+              "body": {
+                "id": "と lengkap, や contoh.",
+                "en": "と complete, や examples."
+              },
+              "examples": [
+                {
+                  "pattern": "to-ya",
+                  "words": ["bread", "egg", "eat-masu"],
+                  "jp": "パンとたまごをたべます",
+                  "meaning": {
+                    "id": "Saya makan roti dan telur.",
+                    "en": "I eat bread and eggs."
+                  }
+                },
+                {
+                  "pattern": "to-ya",
+                  "words": ["sweets", "juice", "buy-masu"],
+                  "jp": "おかしやジュースをかいます",
+                  "meaning": {
+                    "id": "Saya beli kue, jus, dan lain-lain.",
+                    "en": "I buy sweets, juice and so on."
+                  }
+                }
+              ],
+              "recap": true
+            }
+          ],
           "exercises": [
             "three-316-l06",
             "three-318-l04",
@@ -3203,8 +3361,8 @@
             "en": "Say well then, let's meet at the station."
           },
           "accept": [
-            "^(?:それでは)(?:えき|駅)で(?:あいましょう|会いましょう)$",
-            "^(?:じゃあ)(?:えき|駅)で(?:あいましょう|会いましょう)$"
+            "^(?:それでは)(?:えき|駅)で(?:会いましょう|あいましょう)$",
+            "^(?:じゃあ)(?:えき|駅)で(?:会いましょう|あいましょう)$"
           ],
           "example": "それではえきであいましょう",
           "words": ["soredewa", "station", "meet-mashou", "jaa"]
@@ -3636,7 +3794,7 @@
             "id": "Ajak bertemu di restoran atau kafe.",
             "en": "Say let's meet at a restaurant or a café."
           },
-          "accept": ["^(?:れすとらん)か(?:きっさてん|喫茶店)で(?:あいましょう|会いましょう)$"],
+          "accept": ["^(?:れすとらん)か(?:きっさてん|喫茶店)で(?:会いましょう|あいましょう)$"],
           "example": "レストランかきっさてんであいましょう",
           "words": ["restaurant", "kissaten", "meet-mashou"]
         },
@@ -3661,7 +3819,7 @@
             "en": "Say you buy sweets and juice."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:おかし|お菓子)と(?:じゅーす)を(?:かいます|買います)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:おかし|お菓子)と(?:じゅーす)を(?:かいます|買います)$"
           ],
           "example": "おかしとジュースをかいます",
           "words": ["self", "sweets", "juice", "buy-masu"]
@@ -3899,8 +4057,8 @@
             "en": "Ask what to eat."
           },
           "accept": [
-            "^なにを(?:たべましょうか|食べましょうか)$",
-            "^何を(?:たべましょうか|食べましょうか)$"
+            "^なにを(?:食べましょうか|たべましょうか)$",
+            "^何を(?:食べましょうか|たべましょうか)$"
           ],
           "example": "なにをたべましょうか",
           "words": ["eat-mashouka"]
@@ -3914,8 +4072,8 @@
             "en": "Say you go to cinemas, restaurants and so on."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:えいがかん|映画館)や(?:れすとらん)に(?:行きます|いきます)$",
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:えいがかん|映画館)や(?:れすとらん)へ(?:行きます|いきます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:えいがかん|映画館)や(?:れすとらん)に(?:行きます|いきます)$",
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:えいがかん|映画館)や(?:れすとらん)へ(?:行きます|いきます)$"
           ],
           "example": "えいがかんやレストランにいきます",
           "words": ["self", "cinema", "restaurant", "go-masu"]
@@ -3940,7 +4098,7 @@
             "id": "Ajak minum teh atau kopi.",
             "en": "Say let's have tea or coffee."
           },
-          "accept": ["^(?:おちゃ|ちゃ|お茶|茶)か(?:こーひー|珈琲)を(?:のみましょう|飲みましょう)$"],
+          "accept": ["^(?:おちゃ|お茶|ちゃ|茶)か(?:こーひー|珈琲)を(?:飲みましょう|のみましょう)$"],
           "example": "おちゃかコーヒーをのみましょう",
           "words": ["tea", "coffee", "drink-mashou"]
         },

@@ -620,7 +620,7 @@
             "id": "Bilang kemarin kamu makan ramen.",
             "en": "Say you ate ramen yesterday."
           },
-          "accept": ["^(?:きのう|昨日)(?:らーめん)を(?:たべました|食べました)$"],
+          "accept": ["^(?:きのう|昨日)(?:らーめん)を(?:食べました|たべました)$"],
           "example": "きのうラーメンをたべました",
           "words": ["yesterday", "ramen", "eat-mashita"]
         },
@@ -632,7 +632,7 @@
             "id": "Bilang kamu mengambil foto.",
             "en": "Say you took photos."
           },
-          "accept": ["^(?:しゃしん|写真)を(?:とりました|撮りました)$"],
+          "accept": ["^(?:しゃしん|写真)を(?:撮りました|とりました)$"],
           "example": "しゃしんをとりました",
           "words": ["photo", "take-mashita"]
         },
@@ -1454,6 +1454,35 @@
         {
           "cards": [
             {
+              "pattern": "mashita",
+              "title": "Vました",
+              "body": {
+                "id": "ます jadi ました.",
+                "en": "ます becomes ました."
+              },
+              "examples": [
+                {
+                  "pattern": "mashita",
+                  "words": ["yesterday", "airport", "go-mashita"],
+                  "jp": "きのうくうこうにいきました",
+                  "meaning": {
+                    "id": "Kemarin saya pergi ke bandara.",
+                    "en": "I went to the airport yesterday."
+                  }
+                },
+                {
+                  "pattern": "mashita",
+                  "words": ["yesterday", "ramen", "eat-mashita"],
+                  "jp": "きのうラーメンをたべました",
+                  "meaning": {
+                    "id": "Kemarin saya makan ramen.",
+                    "en": "I ate ramen yesterday."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "words": ["make-mashita", "send-mashita", "travel-mashita"]
             }
           ],
@@ -1730,7 +1759,7 @@
             "id": "Bilang kamu tidak menonton TV.",
             "en": "Say you didn't watch TV."
           },
-          "accept": ["^(?:てれび)を(?:みませんでした|見ませんでした)$"],
+          "accept": ["^(?:てれび)を(?:見ませんでした|みませんでした)$"],
           "example": "テレビをみませんでした",
           "words": ["tv", "watch-masendeshita"]
         },
@@ -2773,7 +2802,7 @@
             "id": "Bilang kamu datang dari Indonesia.",
             "en": "Say you came from Indonesia."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:いんどねしあ)から(?:来ました|きました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:いんどねしあ)から(?:きました|来ました)$"],
           "example": "インドネシアからきました",
           "words": ["self", "indonesia", "come-mashita"]
         },
@@ -3312,7 +3341,37 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "pattern": "kara-kimashita",
+              "title": "Tempatから来ました",
+              "body": {
+                "id": "Tempat + から + 来ました.",
+                "en": "Place + から + 来ました."
+              },
+              "examples": [
+                {
+                  "pattern": "kara-kimashita",
+                  "words": ["indonesia", "come-mashita"],
+                  "jp": "インドネシアからきました",
+                  "meaning": {
+                    "id": "Saya datang dari Indonesia.",
+                    "en": "I came from Indonesia."
+                  }
+                },
+                {
+                  "pattern": "kara-kimashita",
+                  "words": ["foreign", "come-mashita"],
+                  "jp": "がいこくからきました",
+                  "meaning": {
+                    "id": "Saya datang dari luar negeri.",
+                    "en": "I came from abroad."
+                  }
+                }
+              ],
+              "recap": true
+            }
+          ],
           "exercises": [
             "three-331-l04",
             "three-334-l07",
@@ -3327,7 +3386,37 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "pattern": "kara-kimashita",
+              "title": "Tempatから来ました",
+              "body": {
+                "id": "Tempat + から + 来ました.",
+                "en": "Place + から + 来ました."
+              },
+              "examples": [
+                {
+                  "pattern": "kara-kimashita",
+                  "words": ["indonesia", "come-mashita"],
+                  "jp": "インドネシアからきました",
+                  "meaning": {
+                    "id": "Saya datang dari Indonesia.",
+                    "en": "I came from Indonesia."
+                  }
+                },
+                {
+                  "pattern": "kara-kimashita",
+                  "words": ["foreign", "come-mashita"],
+                  "jp": "がいこくからきました",
+                  "meaning": {
+                    "id": "Saya datang dari luar negeri.",
+                    "en": "I came from abroad."
+                  }
+                }
+              ],
+              "recap": true
+            }
+          ],
           "exercises": [
             "three-375-l06",
             "three-377-l04",
@@ -3479,7 +3568,7 @@
             "id": "Bilang kamu menginap di hotel.",
             "en": "Say you stayed at a hotel."
           },
-          "accept": ["^(?:ほてる)に(?:泊まりました|とまりました)$"],
+          "accept": ["^(?:ほてる)に(?:とまりました|泊まりました)$"],
           "example": "ホテルにとまりました",
           "words": ["hotel", "stay-mashita"]
         },
@@ -3503,7 +3592,7 @@
             "id": "Tanya dia datang dari mana.",
             "en": "Ask where they came from."
           },
-          "accept": ["^(?:どこ)から(?:来ました|きました)か$"],
+          "accept": ["^(?:どこ)から(?:きました|来ました)か$"],
           "example": "どこからきましたか",
           "words": ["where", "come-mashita"]
         },
@@ -3922,7 +4011,7 @@
             "id": "Bilang kamu datang dari luar negeri.",
             "en": "Say you came from abroad."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:がいこく|外国)から(?:来ました|きました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:がいこく|外国)から(?:きました|来ました)$"],
           "example": "がいこくからきました",
           "words": ["self", "foreign", "come-mashita"]
         },
@@ -4227,7 +4316,7 @@
             "id": "Bilang kamu datang dari bandara.",
             "en": "Say you came from the airport."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:くうこう|空港)から(?:来ました|きました)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:くうこう|空港)から(?:きました|来ました)$"],
           "example": "くうこうからきました",
           "words": ["self", "airport", "come-mashita"]
         },

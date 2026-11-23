@@ -480,7 +480,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -1032,6 +1032,26 @@
         {
           "cards": [
             {
+              "pattern": "kara",
+              "title": "～から～まで",
+              "body": {
+                "id": "Mulai + から, akhir + まで.",
+                "en": "Start + から, end + まで."
+              },
+              "examples": [
+                {
+                  "pattern": "kara",
+                  "words": ["sat", "sun"],
+                  "jp": "どようびからにちようびまでです",
+                  "meaning": {
+                    "id": "Dari Sabtu sampai Minggu.",
+                    "en": "From Saturday to Sunday."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "carrier": "前"
             },
             {
@@ -1228,7 +1248,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:時|じ)ごろ(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:おきます|起きます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -1632,7 +1652,7 @@
             "en": "Write: “The shop closes around 8 p.m.”"
           },
           "accept": [
-            "^(?:みせ|店)は(?:午後|ごご)(?:はち|八|8)(?:時|じ)ごろ(?:しまります|閉まります)$"
+            "^(?:みせ|店)は(?:午後|ごご)(?:はち|8|八)(?:じ|時)ごろ(?:しまります|閉まります)$"
           ],
           "example": "みせはごごはちじごろしまります",
           "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
@@ -1786,6 +1806,35 @@
         {
           "cards": [
             {
+              "pattern": "goro",
+              "title": "～ごろ・～くらい",
+              "body": {
+                "id": "Jam + ごろ, lama + くらい.",
+                "en": "Clock time + ごろ, length + くらい."
+              },
+              "examples": [
+                {
+                  "pattern": "goro",
+                  "words": ["six", "hour-o", "wake-masu"],
+                  "jp": "ろくじごろおきます",
+                  "meaning": {
+                    "id": "Saya bangun sekitar jam enam.",
+                    "en": "I get up around six."
+                  }
+                },
+                {
+                  "pattern": "goro",
+                  "words": ["one", "hours-time", "study-masu"],
+                  "jp": "いちじかんくらいべんきょうします",
+                  "meaning": {
+                    "id": "Saya belajar sekitar satu jam.",
+                    "en": "I study for about an hour."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "words": ["shut-v", "begin-masu", "end-masu", "open-masu", "shut-masu"]
             }
           ],
@@ -1804,6 +1853,35 @@
         },
         {
           "cards": [
+            {
+              "pattern": "goro",
+              "title": "～ごろ・～くらい",
+              "body": {
+                "id": "Jam + ごろ, lama + くらい.",
+                "en": "Clock time + ごろ, length + くらい."
+              },
+              "examples": [
+                {
+                  "pattern": "goro",
+                  "words": ["six", "hour-o", "wake-masu"],
+                  "jp": "ろくじごろおきます",
+                  "meaning": {
+                    "id": "Saya bangun sekitar jam enam.",
+                    "en": "I get up around six."
+                  }
+                },
+                {
+                  "pattern": "goro",
+                  "words": ["one", "hours-time", "study-masu"],
+                  "jp": "いちじかんくらいべんきょうします",
+                  "meaning": {
+                    "id": "Saya belajar sekitar satu jam.",
+                    "en": "I study for about an hour."
+                  }
+                }
+              ],
+              "recap": true
+            },
             {
               "carrier": "間"
             }
@@ -2642,7 +2720,37 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "pattern": "itsu",
+              "title": "いつですか",
+              "body": {
+                "id": "いつ untuk tanya waktu.",
+                "en": "いつ asks when."
+              },
+              "examples": [
+                {
+                  "pattern": "itsu",
+                  "words": ["day-off", "when-q"],
+                  "jp": "やすみはいつですか",
+                  "meaning": {
+                    "id": "Liburnya kapan?",
+                    "en": "When is your day off?"
+                  }
+                },
+                {
+                  "pattern": "itsu",
+                  "words": ["sun"],
+                  "jp": "にちようびです",
+                  "meaning": {
+                    "id": "Hari Minggu.",
+                    "en": "It's Sunday."
+                  }
+                }
+              ],
+              "recap": true
+            }
+          ],
           "exercises": [
             "three-284-l06",
             "three-286-l04",
@@ -2825,8 +2933,8 @@
             "en": "Say you rest for about two hours."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:に|二|2)(?:じかん|時間)くらい(?:やすみます|休みます)$",
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:に|二|2)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:二|に|2)(?:じかん|時間)くらい(?:やすみます|休みます)$",
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:二|に|2)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
           ],
           "example": "にじかんくらいやすみます",
           "words": ["self", "two", "hours-time", "rest-masu"]
@@ -3029,7 +3137,7 @@
             "id": "Tulis: “Libur musim panas mulai bulan Agustus.”",
             "en": "Write: “Summer break starts in August.”"
           },
-          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|八|8)(?:がつ|月)からです$"],
+          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|8|八)(?:がつ|月)からです$"],
           "example": "なつやすみははちがつからです",
           "words": ["summer-break", "eight", "month-o"],
           "key": "four-358-l07"
@@ -3205,7 +3313,7 @@
             "en": "Say you rest from Tuesday to Thursday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
           ],
           "example": "かようびからもくようびまでやすみます",
           "words": ["self", "tue", "thu", "rest-masu"]
@@ -3219,8 +3327,8 @@
             "en": "Say you study for about an hour."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|一|1)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|一|1)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|一|1)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|一|1)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
           ],
           "example": "いちじかんくらいべんきょうします",
           "words": ["self", "one", "hours-time", "study-masu"]
@@ -3511,7 +3619,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -3525,7 +3633,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:時|じ)ごろ(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:おきます|起きます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]

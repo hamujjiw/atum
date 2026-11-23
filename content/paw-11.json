@@ -555,7 +555,7 @@
             "en": "Say you go to bed at ten every night."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:まいばん|毎晩)(?:じゅう|10|十)(?:時|じ)に(?:ねます|寝ます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:まいばん|毎晩)(?:じゅう|10|十)(?:じ|時)に(?:寝ます|ねます)$"
           ],
           "example": "まいばんじゅうじにねます",
           "words": ["self", "every-night", "ten", "hour-o", "sleep-masu"]
@@ -1329,7 +1329,7 @@
             "id": "Bilang kamu tidak minum kopi.",
             "en": "Say you don't drink coffee."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:こーひー|珈琲)を(?:のみません|飲みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:こーひー|珈琲)を(?:のみません|飲みません)$"],
           "example": "コーヒーをのみません",
           "words": ["self", "coffee", "drink-masen"]
         },
@@ -1584,7 +1584,7 @@
             "id": "Tulis: “Setiap pagi saya minum kopi.”",
             "en": "Write: “I drink coffee every morning.”"
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:こーひー|珈琲)を(?:のみます|飲みます)$"],
+          "accept": ["^(?:まいあさ|毎朝)(?:こーひー|珈琲)を(?:飲みます|のみます)$"],
           "example": "まいあさコーヒーをのみます",
           "words": ["every-morning", "coffee", "drink-masu"],
           "key": "two-146-l07"
@@ -1666,7 +1666,7 @@
             "id": "Tulis: “Setiap pagi saya bangun jam enam.”",
             "en": "Write: “I get up at six every morning.”"
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ろく|6|六)(?:時|じ)に(?:起きます|おきます)$"],
+          "accept": ["^(?:まいあさ|毎朝)(?:ろく|六|6)(?:じ|時)に(?:おきます|起きます)$"],
           "example": "まいあさろくじにおきます",
           "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "key": "two-149-l07"
@@ -2160,6 +2160,35 @@
         {
           "cards": [
             {
+              "pattern": "masen",
+              "title": "Vません",
+              "body": {
+                "id": "ます jadi ません.",
+                "en": "ます becomes ません."
+              },
+              "examples": [
+                {
+                  "pattern": "masen",
+                  "words": ["coffee", "drink-masen"],
+                  "jp": "コーヒーをのみません",
+                  "meaning": {
+                    "id": "Saya tidak minum kopi.",
+                    "en": "I don't drink coffee."
+                  }
+                },
+                {
+                  "pattern": "masen",
+                  "words": ["tv", "watch-masen"],
+                  "jp": "テレビをみません",
+                  "meaning": {
+                    "id": "Saya tidak menonton TV.",
+                    "en": "I don't watch TV."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "words": ["read-masen"]
             }
           ],
@@ -2328,7 +2357,7 @@
             "id": "Bilang kamu jarang menonton TV.",
             "en": "Say you don't watch much TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
           "example": "あまりテレビをみません",
           "words": ["self", "not-much", "tv", "watch-masen"]
         },
@@ -2340,7 +2369,7 @@
             "id": "Bilang kamu sering membaca buku.",
             "en": "Say you often read books."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:よく)(?:ほん|本)を(?:よみます|読みます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:よく)(?:ほん|本)を(?:読みます|よみます)$"],
           "example": "よくほんをよみます",
           "words": ["self", "often", "book", "read-masu"]
         },
@@ -2902,6 +2931,35 @@
         {
           "cards": [
             {
+              "pattern": "amari",
+              "title": "あまりVません",
+              "body": {
+                "id": "あまり + ません.",
+                "en": "あまり + ません."
+              },
+              "examples": [
+                {
+                  "pattern": "amari",
+                  "words": ["not-much", "tv", "watch-masen"],
+                  "jp": "あまりテレビをみません",
+                  "meaning": {
+                    "id": "Saya jarang menonton TV.",
+                    "en": "I don't watch much TV."
+                  }
+                },
+                {
+                  "pattern": "amari",
+                  "words": ["not-much", "coffee", "drink-masen"],
+                  "jp": "あまりコーヒーをのみません",
+                  "meaning": {
+                    "id": "Saya jarang minum kopi.",
+                    "en": "I don't drink much coffee."
+                  }
+                }
+              ],
+              "recap": true
+            },
+            {
               "words": ["take-off-v", "wash-v"]
             }
           ],
@@ -2918,7 +2976,37 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "pattern": "amari",
+              "title": "あまりVません",
+              "body": {
+                "id": "あまり + ません.",
+                "en": "あまり + ません."
+              },
+              "examples": [
+                {
+                  "pattern": "amari",
+                  "words": ["not-much", "tv", "watch-masen"],
+                  "jp": "あまりテレビをみません",
+                  "meaning": {
+                    "id": "Saya jarang menonton TV.",
+                    "en": "I don't watch much TV."
+                  }
+                },
+                {
+                  "pattern": "amari",
+                  "words": ["not-much", "coffee", "drink-masen"],
+                  "jp": "あまりコーヒーをのみません",
+                  "meaning": {
+                    "id": "Saya jarang minum kopi.",
+                    "en": "I don't drink much coffee."
+                  }
+                }
+              ],
+              "recap": true
+            }
+          ],
           "exercises": [
             "three-328-l06",
             "three-329-l02",
@@ -3053,7 +3141,7 @@
             "en": "Say you don't eat breakfast."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:食べません|たべません)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:たべません|食べません)$"
           ],
           "example": "あさごはんをたべません",
           "words": ["self", "breakfast", "eat-masen"]
@@ -3067,7 +3155,7 @@
             "en": "Say you study every day."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:まいにち|毎日)(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:まいにち|毎日)(?:べんきょうします|勉強します)$"
           ],
           "example": "まいにちべんきょうします",
           "words": ["self", "every-day", "study-masu"]
@@ -3081,7 +3169,7 @@
             "en": "Say you don't read much."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:ほん|本)を(?:読みません|よみません)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:ほん|本)を(?:よみません|読みません)$"
           ],
           "example": "あまりほんをよみません",
           "words": ["self", "not-much", "book", "read-masen"]
@@ -3473,7 +3561,7 @@
             "en": "Say you always get up at six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いつも)(?:ろく|6|六)(?:時|じ)に(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いつも)(?:ろく|六|6)(?:じ|時)に(?:おきます|起きます)$"
           ],
           "example": "いつもろくじにおきます",
           "words": ["self", "always", "six", "hour-o", "wake-masu"]
@@ -3486,7 +3574,7 @@
             "id": "Bilang kamu tidak menonton TV.",
             "en": "Say you don't watch TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:てれび)を(?:見ません|みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:てれび)を(?:見ません|みません)$"],
           "example": "テレビをみません",
           "words": ["self", "tv", "watch-masen"]
         },
@@ -3499,7 +3587,7 @@
             "en": "Say you don't drink much coffee."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:こーひー|珈琲)を(?:のみません|飲みません)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:こーひー|珈琲)を(?:のみません|飲みません)$"
           ],
           "example": "あまりコーヒーをのみません",
           "words": ["self", "not-much", "coffee", "drink-masen"]
@@ -3774,7 +3862,7 @@
             "en": "Say you sometimes watch TV."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ときどき|時々)(?:てれび)を(?:見ます|みます)$"
+            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ときどき|時々)(?:てれび)を(?:みます|見ます)$"
           ],
           "example": "ときどきテレビをみます",
           "words": ["self", "sometimes", "tv", "watch-masu"]
@@ -3787,7 +3875,7 @@
             "id": "Bilang kamu tidak membaca buku.",
             "en": "Say you don't read books."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ほん|本)を(?:読みません|よみません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:ほん|本)を(?:よみません|読みません)$"],
           "example": "ほんをよみません",
           "words": ["self", "book", "read-masen"]
         },
@@ -3799,7 +3887,7 @@
             "id": "Bilang kamu jarang menonton TV.",
             "en": "Say you don't watch much TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
           "example": "あまりテレビをみません",
           "words": ["self", "not-much", "tv", "watch-masen"]
         },
