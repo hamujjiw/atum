@@ -269,8 +269,12 @@ class Builder:
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
         patterns = {line['pattern'] for line in exercise.get('lines', []) if 'pattern' in line}
         patterns |= {exercise['target']} if exercise['kind'] == 'write' else set()
-        carriers = {'kanji:' + exercise['target']} if exercise['kind'] == 'carrier' else set()
-        return item_ids(exercise) | carriers <= set(pool.words) and patterns & own <= pool.patterns
+        known = set(pool.words)
+        if exercise['kind'] == 'carrier':
+            chars = {'kanji:' + c for c in exercise.get('chars', [])}
+            if not ('kanji:' + exercise['target'] in known or chars and chars <= known):
+                return False
+        return item_ids(exercise) <= known and patterns & own <= pool.patterns
 
     def taught(self, line, pool, paw):
         own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
@@ -421,7 +425,8 @@ class Builder:
             if other['jp'] == item['jp'] or other['meaning']['id'] == item['meaning']['id'] \
                     or other['meaning']['en'] == item['meaning']['en']:
                 continue
-            if any(o['meaning'] == other['meaning'] or o['jp'] == other['jp'] for _, o in found):
+            if any(o['jp'] == other['jp'] or o['meaning']['id'] == other['meaning']['id']
+                   or o['meaning']['en'] == other['meaning']['en'] for _, o in found):
                 continue
             same = not is_word and other.get('pattern') == item.get('pattern')
             found.append((not same, other))

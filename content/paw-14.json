@@ -470,8 +470,8 @@
             "en": "Say you're going to the station tomorrow."
           },
           "accept": [
-            "^(?:あした|明日)(?:えき|駅)に(?:行きます|いきます)$",
-            "^(?:あした|明日)(?:えき|駅)へ(?:行きます|いきます)$"
+            "^(?:あした|明日)(?:えき|駅)に(?:いきます|行きます)$",
+            "^(?:あした|明日)(?:えき|駅)へ(?:いきます|行きます)$"
           ],
           "example": "あしたえきにいきます",
           "words": ["tomorrow", "station", "go-masu"]
@@ -721,7 +721,7 @@
             "id": "Tulis: “Hari ini saya pergi ke bank.”",
             "en": "Write: “I'm going to the bank today.”"
           },
-          "accept": ["^(?:きょう|今日)(?:ぎんこう|銀行)に(?:行きます|いきます)$"],
+          "accept": ["^(?:きょう|今日)(?:ぎんこう|銀行)に(?:いきます|行きます)$"],
           "example": "きょうぎんこうにいきます",
           "words": ["today", "bank", "go-masu"],
           "key": "one-30-l07"
@@ -764,18 +764,6 @@
           "key": "one-34-l09"
         },
         {
-          "kind": "write",
-          "target": "ni-iku",
-          "prompt": {
-            "id": "Tulis: “Saya pergi ke kantor pos.”",
-            "en": "Write: “I'm going to the post office.”"
-          },
-          "accept": ["^(?:ゆうびんきょく|郵便局)に(?:行きます|いきます)$"],
-          "example": "ゆうびんきょくにいきます",
-          "words": ["post-office", "go-masu"],
-          "key": "one-35-l07"
-        },
-        {
           "kind": "drill",
           "type": "L06",
           "words": ["post-office", "go-masu"],
@@ -784,7 +772,7 @@
             "en": "I'm going to the post office."
           },
           "tokens": ["ゆうびんきょく", "に", "いきます"],
-          "key": "one-47-l06"
+          "key": "one-45-l06"
         },
         {
           "kind": "drill",
@@ -806,7 +794,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-48-l02"
+          "key": "one-46-l02"
         },
         {
           "kind": "drill",
@@ -818,7 +806,7 @@
           },
           "choices": ["わたしはがくせいです", "としょかんにいきます", "あしたえきにいきます"],
           "answer": 0,
-          "key": "one-49-l04"
+          "key": "one-47-l04"
         },
         {
           "kind": "drill",
@@ -832,12 +820,7 @@
           "after": "いきます",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-50-l09"
-        },
-        {
-          "key": "one-55-l05",
-          "kind": "match",
-          "words": ["day-off", "summer-break", "red-a", "blue-a"]
+          "key": "one-48-l09"
         },
         {
           "kind": "drill",
@@ -859,41 +842,80 @@
             }
           ],
           "answer": 0,
-          "key": "one-51-l03"
+          "key": "one-49-l03"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self"],
-          "meaning": {
-            "id": "saya",
-            "en": "I"
+          "kind": "write",
+          "target": "ni-iku",
+          "prompt": {
+            "id": "Tulis: “Saya pergi ke kantor pos.”",
+            "en": "Write: “I'm going to the post office.”"
           },
-          "choices": ["わたし", "こうえん", "えき"],
-          "answer": 0,
-          "key": "one-53-l04"
+          "accept": ["^(?:ゆうびんきょく|郵便局)に(?:いきます|行きます)$"],
+          "example": "ゆうびんきょくにいきます",
+          "words": ["post-office", "go-masu"],
+          "key": "one-50-l07"
+        },
+        {
+          "key": "one-54-l05",
+          "kind": "match",
+          "words": ["bank", "post-office", "hospital", "library"]
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["station"],
-          "jp": "えき",
+          "type": "L03",
+          "words": ["self"],
+          "jp": "わたし",
           "choices": [
             {
-              "id": "stasiun",
-              "en": "station"
+              "id": "saya",
+              "en": "I"
             },
             {
               "id": "taman kota",
               "en": "park"
             },
             {
-              "id": "perpustakaan",
-              "en": "library"
+              "id": "stasiun",
+              "en": "station"
             }
           ],
           "answer": 0,
-          "key": "one-54-l02"
+          "key": "one-51-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["go-masu"],
+          "meaning": {
+            "id": "pergi (sopan)",
+            "en": "go (polite)"
+          },
+          "choices": ["いきます", "こうえん", "ゆうびんきょく"],
+          "answer": 0,
+          "key": "one-52-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "taman kota",
+              "en": "park"
+            },
+            {
+              "id": "stasiun",
+              "en": "station"
+            }
+          ],
+          "answer": 0,
+          "key": "one-53-l02"
         },
         {
           "kind": "drill",
@@ -904,7 +926,7 @@
             "en": "I'm going to the library."
           },
           "tokens": ["としょかん", "に", "いきます"],
-          "key": "one-56-l06"
+          "key": "one-55-l06"
         },
         {
           "kind": "drill",
@@ -918,12 +940,7 @@
           "after": "いきます",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-59-l09"
-        },
-        {
-          "key": "one-64-l05",
-          "kind": "match",
-          "words": ["bank", "post-office", "hospital", "library"]
+          "key": "one-58-l09"
         }
       ],
       "sessions": [
@@ -993,28 +1010,28 @@
             "one-28-l06",
             "one-29-l09",
             "one-30-l07",
+            "carrier-iku",
             "go-places-words",
             "one-31-l04",
             "one-33-l06",
-            "one-34-l09",
-            "one-35-l07"
+            "one-34-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "carrier-iku",
-            "one-47-l06",
-            "one-48-l02",
-            "one-49-l04",
-            "one-50-l09",
-            "one-55-l05",
+            "one-45-l06",
+            "one-46-l02",
+            "one-47-l04",
+            "one-48-l09",
+            "one-49-l03",
+            "one-50-l07",
+            "one-54-l05",
             "one-51-l03",
-            "one-53-l04",
-            "one-54-l02",
-            "one-56-l06",
-            "one-59-l09",
-            "one-64-l05"
+            "one-52-l04",
+            "one-53-l02",
+            "one-55-l06",
+            "one-58-l09"
           ]
         }
       ]
@@ -1228,8 +1245,8 @@
             "en": "Say you're going to the hospital."
           },
           "accept": [
-            "^(?:びょういん|病院)に(?:行きます|いきます)$",
-            "^(?:びょういん|病院)へ(?:行きます|いきます)$"
+            "^(?:びょういん|病院)に(?:いきます|行きます)$",
+            "^(?:びょういん|病院)へ(?:いきます|行きます)$"
           ],
           "example": "びょういんにいきます",
           "words": ["hospital", "go-masu"]
@@ -1438,7 +1455,7 @@
         {
           "key": "two-90-l05",
           "kind": "match",
-          "words": ["post-office", "hospital", "library", "park"]
+          "words": ["hospital", "library", "park"]
         },
         {
           "kind": "drill",
@@ -1484,7 +1501,7 @@
             "id": "Tulis: “Saya pergi ke rumah sakit.”",
             "en": "Write: “I'm going to the hospital.”"
           },
-          "accept": ["^(?:びょういん|病院)へ(?:行きます|いきます)$"],
+          "accept": ["^(?:びょういん|病院)へ(?:いきます|行きます)$"],
           "example": "びょういんへいきます",
           "words": ["hospital", "go-masu"],
           "key": "two-104-l07"
@@ -1600,7 +1617,7 @@
             "id": "Tulis: “Saya pergi ke kota.”",
             "en": "Write: “I'm going into town.”"
           },
-          "accept": ["^(?:まち|町)へ(?:行きます|いきます)$"],
+          "accept": ["^(?:まち|町)へ(?:いきます|行きます)$"],
           "example": "まちへいきます",
           "words": ["town", "go-masu"],
           "key": "two-122-l07"
@@ -1613,20 +1630,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "mahasiswa",
+              "en": "college student"
             },
             {
               "id": "kedutaan",
               "en": "embassy"
             },
             {
-              "id": "tiba (sopan)",
-              "en": "arrive (polite)"
+              "id": "kota kecil",
+              "en": "town"
             }
           ],
           "answer": 0,
@@ -1647,20 +1664,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self"],
-          "jp": "わたし",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "mahasiswa",
+              "en": "college student"
             },
             {
               "id": "kedutaan",
               "en": "embassy"
             },
             {
-              "id": "tiba (sopan)",
-              "en": "arrive (polite)"
+              "id": "kota kecil",
+              "en": "town"
             }
           ],
           "answer": 0,
@@ -1687,7 +1704,7 @@
             "id": "Tulis: “Besok saya pergi ke kedutaan.”",
             "en": "Write: “I'm going to the embassy tomorrow.”"
           },
-          "accept": ["^(?:あした|明日)(?:たいしかん|大使館)へ(?:行きます|いきます)$"],
+          "accept": ["^(?:あした|明日)(?:たいしかん|大使館)へ(?:いきます|行きます)$"],
           "example": "あしたたいしかんへいきます",
           "words": ["tomorrow", "embassy", "go-masu"],
           "key": "two-131-l07"
@@ -1989,7 +2006,7 @@
             "id": "Bilang kamu datang dari Indonesia.",
             "en": "Say you come from Indonesia."
           },
-          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:いんどねしあ)から(?:きます|来ます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:いんどねしあ)から(?:きます|来ます)$"],
           "example": "インドネシアからきます",
           "words": ["self", "indonesia", "come-masu"]
         },
@@ -2381,12 +2398,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["student"],
+          "words": ["self"],
           "meaning": {
-            "id": "mahasiswa",
-            "en": "college student"
+            "id": "saya",
+            "en": "I"
           },
-          "choices": ["がくせい", "かど", "バスてい"],
+          "choices": ["わたし", "かど", "みち"],
           "answer": 0,
           "key": "three-193-l04"
         },
@@ -2708,8 +2725,8 @@
             "en": "Say you're going to the embassy tomorrow."
           },
           "accept": [
-            "^(?:あした|明日)(?:たいしかん|大使館)に(?:行きます|いきます)$",
-            "^(?:あした|明日)(?:たいしかん|大使館)へ(?:行きます|いきます)$"
+            "^(?:あした|明日)(?:たいしかん|大使館)に(?:いきます|行きます)$",
+            "^(?:あした|明日)(?:たいしかん|大使館)へ(?:いきます|行きます)$"
           ],
           "example": "あしたたいしかんにいきます",
           "words": ["tomorrow", "embassy", "go-masu"]
@@ -2805,12 +2822,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bank"],
-          "jp": "ぎんこう",
+          "words": ["station"],
+          "jp": "えき",
           "choices": [
             {
-              "id": "bank",
-              "en": "bank"
+              "id": "stasiun",
+              "en": "station"
             },
             {
               "id": "sudut jalan",
@@ -2918,12 +2935,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["go-masu"],
+          "words": ["station"],
           "meaning": {
-            "id": "pergi (sopan)",
-            "en": "go (polite)"
+            "id": "stasiun",
+            "en": "station"
           },
-          "choices": ["いきます", "かど", "バス"],
+          "choices": ["えき", "かど", "こうばん"],
           "answer": 0,
           "key": "four-232-l04"
         },
@@ -2973,20 +2990,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["post-office"],
-          "jp": "ゆうびんきょく",
+          "words": ["bank"],
+          "jp": "ぎんこう",
           "choices": [
             {
-              "id": "kantor pos",
-              "en": "post office"
+              "id": "bank",
+              "en": "bank"
             },
             {
               "id": "sudut jalan",
               "en": "corner"
             },
             {
-              "id": "peta",
-              "en": "map"
+              "id": "pos polisi",
+              "en": "police box"
             }
           ],
           "answer": 0,
@@ -3068,7 +3085,7 @@
             "id": "Tanya mau pergi ke mana.",
             "en": "Ask where someone is going."
           },
-          "accept": ["^(?:どこ)に(?:行きます|いきます)か$", "^(?:どこ)へ(?:行きます|いきます)か$"],
+          "accept": ["^(?:どこ)に(?:いきます|行きます)か$", "^(?:どこ)へ(?:いきます|行きます)か$"],
           "example": "どこにいきますか",
           "words": ["where", "go-masu"]
         },
@@ -3081,8 +3098,8 @@
             "en": "Say you're going into town."
           },
           "accept": [
-            "^(?:まち|町)に(?:行きます|いきます)$",
-            "^(?:まち|町)へ(?:行きます|いきます)$"
+            "^(?:まち|町)に(?:いきます|行きます)$",
+            "^(?:まち|町)へ(?:いきます|行きます)$"
           ],
           "example": "まちにいきます",
           "words": ["town", "go-masu"]
@@ -3360,8 +3377,8 @@
             "en": "Say you're going to the library."
           },
           "accept": [
-            "^(?:としょかん|図書館)に(?:行きます|いきます)$",
-            "^(?:としょかん|図書館)へ(?:行きます|いきます)$"
+            "^(?:としょかん|図書館)に(?:いきます|行きます)$",
+            "^(?:としょかん|図書館)へ(?:いきます|行きます)$"
           ],
           "example": "としょかんにいきます",
           "words": ["library", "go-masu"]

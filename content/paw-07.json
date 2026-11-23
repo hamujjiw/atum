@@ -608,7 +608,7 @@
             "id": "Tulis: “Ramennya enak.”",
             "en": "Write: “The ramen is tasty.”"
           },
-          "accept": ["^(?:らーめん)は(?:美味しい|おいしい)です$"],
+          "accept": ["^(?:らーめん)は(?:おいしい|美味しい)です$"],
           "example": "ラーメンはおいしいです",
           "words": ["ramen", "delicious"],
           "key": "one-26-l07"
@@ -1397,6 +1397,40 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
+            },
+            {
+              "id": "Pulpen ini murah.",
+              "en": "This pen is cheap."
+            },
+            {
+              "id": "Karinya pedas.",
+              "en": "The curry is spicy."
+            }
+          ],
+          "answer": 0,
+          "key": "two-117-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "pen", "cheap"],
+          "meaning": {
+            "id": "Pulpen ini murah.",
+            "en": "This pen is cheap."
+          },
+          "choices": ["このペンはやすいです", "このかばんはおおきいです", "カレーはからいです"],
+          "answer": 0,
+          "key": "two-118-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["this-n", "pen", "cheap"],
           "meaning": {
@@ -1407,7 +1441,24 @@
           "after": "やすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-108-l09"
+          "key": "two-119-l09"
+        },
+        {
+          "kind": "write",
+          "target": "i-adj",
+          "prompt": {
+            "id": "Tulis: “Pulpen ini murah.”",
+            "en": "Write: “This pen is cheap.”"
+          },
+          "accept": ["^(?:この)(?:ぺん)は(?:やすい|安い)です$"],
+          "example": "このペンはやすいです",
+          "words": ["this-n", "pen", "cheap"],
+          "key": "two-121-l07"
+        },
+        {
+          "key": "two-125-l05",
+          "kind": "match",
+          "words": ["ramen", "bento", "rice-bowl", "chopsticks"]
         },
         {
           "kind": "drill",
@@ -1429,97 +1480,68 @@
             }
           ],
           "answer": 0,
-          "key": "two-117-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
-            },
-            {
-              "id": "Pulpen ini murah.",
-              "en": "This pen is cheap."
-            },
-            {
-              "id": "Karinya pedas.",
-              "en": "The curry is spicy."
-            }
-          ],
-          "answer": 0,
-          "key": "two-121-l02"
+          "key": "two-120-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n", "pen", "cheap"],
+          "words": ["self"],
           "meaning": {
-            "id": "Pulpen ini murah.",
-            "en": "This pen is cheap."
+            "id": "saya",
+            "en": "I"
           },
-          "choices": ["このペンはやすいです", "このかばんはおおきいです", "カレーはからいです"],
+          "choices": ["わたし", "ふるい", "よい"],
           "answer": 0,
-          "key": "two-122-l04"
-        },
-        {
-          "kind": "write",
-          "target": "i-adj",
-          "prompt": {
-            "id": "Tulis: “Pulpen ini murah.”",
-            "en": "Write: “This pen is cheap.”"
-          },
-          "accept": ["^(?:この)(?:ぺん)は(?:やすい|安い)です$"],
-          "example": "このペンはやすいです",
-          "words": ["this-n", "pen", "cheap"],
-          "key": "two-124-l07"
-        },
-        {
-          "key": "two-128-l05",
-          "kind": "match",
-          "words": ["bad", "big", "small", "new"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cheap"],
-          "meaning": {
-            "id": "murah",
-            "en": "cheap"
-          },
-          "choices": ["やすい", "ふるい", "わるい"],
-          "answer": 0,
-          "key": "two-126-l04"
+          "key": "two-123-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["student"],
-          "jp": "がくせい",
+          "words": ["good"],
+          "jp": "よい",
           "choices": [
             {
-              "id": "mahasiswa",
-              "en": "college student"
+              "id": "bagus",
+              "en": "good"
             },
             {
               "id": "lama",
               "en": "old (things)"
             },
             {
-              "id": "kecil",
-              "en": "small"
+              "id": "baru",
+              "en": "new"
             }
           ],
           "answer": 0,
-          "key": "two-127-l02"
+          "key": "two-124-l02"
         },
         {
-          "key": "two-135-l05",
+          "key": "two-132-l05",
           "kind": "match",
-          "words": ["ramen", "bento", "rice-bowl", "chopsticks"]
+          "words": ["good", "bad", "big", "small"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["good"],
+          "jp": "よい",
+          "choices": [
+            {
+              "id": "bagus",
+              "en": "good"
+            },
+            {
+              "id": "lama",
+              "en": "old (things)"
+            },
+            {
+              "id": "baru",
+              "en": "new"
+            }
+          ],
+          "answer": 0,
+          "key": "two-122-l03"
         },
         {
           "kind": "drill",
@@ -1541,19 +1563,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-129-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["coffee", "hot"],
-          "meaning": {
-            "id": "Kopinya panas.",
-            "en": "The coffee is hot."
-          },
-          "choices": ["コーヒーはあついです", "このペンはやすいです", "このかばんはおおきいです"],
-          "answer": 0,
-          "key": "two-130-l04"
+          "key": "two-126-l02"
         }
       ],
       "sessions": [
@@ -1598,11 +1608,11 @@
             "two-101-l04",
             "two-102-l06",
             "two-103-l09",
+            "carrier-big",
             "two-104-l07",
+            "carrier-small",
             "two-105-l04",
-            "two-107-l06",
-            "two-108-l09",
-            "two-117-l03"
+            "two-107-l06"
           ]
         },
         {
@@ -1612,18 +1622,18 @@
             }
           ],
           "exercises": [
-            "carrier-big",
-            "two-121-l02",
-            "two-122-l04",
-            "two-124-l07",
-            "two-128-l05",
-            "carrier-small",
-            "two-126-l04",
-            "two-127-l02",
-            "two-135-l05",
             "carrier-expensive",
-            "two-129-l02",
-            "two-130-l04"
+            "two-117-l02",
+            "two-118-l04",
+            "two-119-l09",
+            "two-121-l07",
+            "two-125-l05",
+            "two-120-l03",
+            "two-123-l04",
+            "two-124-l02",
+            "two-132-l05",
+            "two-122-l03",
+            "two-126-l02"
           ]
         }
       ]
@@ -2214,20 +2224,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["teacher"],
-          "jp": "せんせい",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
             {
-              "id": "guru",
-              "en": "teacher"
+              "id": "mahasiswa",
+              "en": "college student"
             },
             {
               "id": "kuat",
               "en": "sturdy"
             },
             {
-              "id": "tenang",
-              "en": "quiet"
+              "id": "sehat",
+              "en": "well"
             }
           ],
           "answer": 0,
@@ -2236,7 +2246,7 @@
         {
           "key": "three-205-l05",
           "kind": "match",
-          "words": ["bento", "rice-bowl", "chopsticks", "cooking"]
+          "words": ["cold", "expensive", "cheap", "good"]
         },
         {
           "kind": "drill",
@@ -2565,7 +2575,7 @@
             "id": "Bilang ramen di toko ini enak.",
             "en": "Say this shop's ramen is tasty."
           },
-          "accept": ["^(?:この)(?:みせ|店)は(?:らーめん)が(?:美味しい|おいしい)です$"],
+          "accept": ["^(?:この)(?:みせ|店)は(?:らーめん)が(?:おいしい|美味しい)です$"],
           "example": "このみせはラーメンがおいしいです",
           "words": ["this-n", "shop", "ramen", "delicious"]
         },
@@ -2621,7 +2631,7 @@
         {
           "key": "four-219-l05",
           "kind": "match",
-          "words": ["cold", "expensive", "cheap", "good"]
+          "words": ["bad", "big", "small", "new"]
         },
         {
           "kind": "drill",
