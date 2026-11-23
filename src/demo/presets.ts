@@ -6,6 +6,7 @@ import { allUnits } from '@/domain/courseView'
 import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
 import { kanaOrder } from '@/domain/kanaSession'
 import { pawCourse } from '@/domain/pawCourse'
+import { mapPaws, PAW_MAP_CITY } from '@/domain/pawMap'
 import { pawTeaching } from '@/domain/pawSteps'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
@@ -21,6 +22,7 @@ export const PRESETS = [
   'baru',
   'kana',
   'siapPaw',
+  'pawSelesai',
   'tamu',
   'aktif',
   'ulanganKosong',
@@ -373,6 +375,22 @@ function presetBase(preset: Preset, now: number): AppState {
             timesCompleted: 1,
             bestAccuracy: 1,
           }
+      return state
+    }
+    case 'pawSelesai': {
+      // Semua Paw lulus dan unit N5 kota sesudahnya selesai: ujian Fukuoka dan ujian tingkat bisa dicoba.
+      const state = presetBase('kana', now)
+      for (const paw of mapPaws)
+        for (const { key } of paw.steps)
+          state.progress.lessons[`${paw.id}:${key}`] = {
+            completedAt: now - DAY,
+            sessionsDone: 1,
+            timesCompleted: 1,
+            bestAccuracy: 1,
+          }
+      for (const stage of course.stages)
+        if (stage.level === 'N5' && cityOfStage(course, stage) !== PAW_MAP_CITY)
+          for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
       return state
     }
     case 'tamu':
