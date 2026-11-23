@@ -11,6 +11,7 @@ import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { pawOfNode } from '@/domain/pawMap'
 import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
@@ -403,7 +404,10 @@ function UnitBlock({
             }
             aria-hidden="true"
           >
-            {t.home.pawTopic(current.index + 1, current.meta.title)}
+            {t.home.pawTopic(
+              pawOfNode(unit.meta.id) ? Number(unit.meta.code) : current.index + 1,
+              current.meta.title,
+            )}
           </span>
         )}
 

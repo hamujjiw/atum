@@ -47,6 +47,7 @@ test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', a
   const evidence = { completedAt: Date.now(), bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
   await openMap(page, 'migrated', { 'paw-01:one': evidence })
   await expect(toes(page).first()).toHaveAccessibleName(/Sebutkan peranmu.*selesai/i)
+  await expect(page.locator('[data-toe-index="1"]')).toHaveText('Paw 1 · Sangkal sebuah peran')
   await start(page, 'Sangkal sebuah peran')
   await expect(page.getByRole('heading', { name: '〜じゃないです', exact: true })).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
