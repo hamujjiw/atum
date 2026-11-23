@@ -6,6 +6,8 @@ import {
   pawCourse,
   type CoursePaw,
 } from '../../src/domain/pawCourse'
+import { stepSessions } from '../../src/domain/pawDrill'
+import { answerDrill, leaveSummary } from './pawDrill'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
@@ -98,90 +100,99 @@ for (const paw of only) {
       await page.screenshot({ animations: 'disabled', path: info.outputPath(`${name}.png`) })
     }
     let feedbackShown = false
-    for (const step of paw.steps) {
-      if (step.key === 'review') {
-        await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
-        const tomorrow = new Date(today)
-        tomorrow.setDate(tomorrow.getDate() + 1)
-        await page.clock.setFixedTime(tomorrow)
-        await page.goto(path)
-      }
-      for (const card of step.cards) {
-        if ('words' in card) {
-          for (const key of card.words) {
-            await expect(page.getByText(coursePawWords[key]!.jp, { exact: true })).toBeVisible()
-            await capture('01-word')
+    for (const step of paw.steps)
+      for (const [sessionIndex, session] of stepSessions(step).entries()) {
+        if (step.key === 'review' && sessionIndex === 0) {
+          await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
+          const tomorrow = new Date(today)
+          tomorrow.setDate(tomorrow.getDate() + 1)
+          await page.clock.setFixedTime(tomorrow)
+          await page.goto(path)
+        }
+        for (const card of session.cards) {
+          if ('words' in card) {
+            for (const key of card.words) {
+              await expect(page.getByText(coursePawWords[key]!.jp, { exact: true })).toBeVisible()
+              await capture('01-word')
+              await next()
+            }
+          } else if ('pattern' in card) {
+            await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
+            await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
+            await capture(`02-pattern-${card.pattern}`)
+            await next()
+          } else {
+            await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
+            await capture('03-kanji')
             await next()
           }
-        } else if ('pattern' in card) {
-          await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
-          await expect(button(page, `Dengarkan ${card.examples[0]!.jp}`)).toBeVisible()
-          await capture(`02-pattern-${card.pattern}`)
-          await next()
-        } else {
-          await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
-          await capture('03-kanji')
-          await next()
         }
-      }
-      for (const q of step.exercises) {
-        await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
-        const answers = page.locator(
-          '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
-        )
-        if (await answers.count()) {
-          const gap = await answers.evaluate(
-            (el) =>
-              el.getBoundingClientRect().top -
-              el.previousElementSibling!.getBoundingClientRect().bottom,
+        for (const q of session.exercises.map((key) =>
+          step.exercises.find((entry) => entry.key === key)!,
+        )) {
+          await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+          const answers = page.locator(
+            '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
           )
-          expect(gap).toBeGreaterThanOrEqual(28)
-        }
-        await capture(`04-${q.kind}${'focus' in q && q.focus ? '-first' : ''}`)
-        if (q.kind === 'match') {
-          for (const key of q.words) {
-            const word = coursePawWords[key]!
-            await page
-              .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
-              .click()
-            await button(page, word.meaning.id).click()
-          }
-          await next()
-          continue
-        }
-        if (q.kind === 'write') {
-          const input = page.getByRole('textbox')
-          if (
-            !feedbackShown &&
-            particleAt(q.example) >= 0 &&
-            step.key !== 'palm' &&
-            step.key !== 'review'
-          ) {
-            feedbackShown = true
-            await input.fill(wrongParticle(q.example))
-            await check()
-            await expect(page.getByRole('status').last()).toContainText(
-              `Tulis ${q.example[particleAt(q.example)]}, bukan ${SOUND[q.example[particleAt(q.example)]!]}.`,
+          if (await answers.count()) {
+            const gap = await answers.evaluate(
+              (el) =>
+                el.getBoundingClientRect().top -
+                el.previousElementSibling!.getBoundingClientRect().bottom,
             )
-            await expect(page.getByRole('status').last()).toContainText(q.example)
-            await capture('05-write-feedback')
-            await button(page, 'Coba lagi').click()
+            expect(gap).toBeGreaterThanOrEqual(28)
           }
-          await input.fill(q.example)
-        } else if (q.kind === 'carrier') {
-          await button(page, coursePawWords[q.target]!.meaning.id).click()
-        } else if (q.kind !== 'drill') {
-          await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+          await capture(`04-${q.kind}${'focus' in q && q.focus ? '-first' : ''}`)
+          if (q.kind === 'drill') {
+            await answerDrill(page, q)
+            await check()
+            await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
+            await next()
+            continue
+          }
+          if (q.kind === 'match') {
+            for (const key of q.words) {
+              const word = coursePawWords[key]!
+              await page
+                .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
+                .click()
+              await button(page, word.meaning.id).click()
+            }
+            await next()
+            continue
+          }
+          if (q.kind === 'write') {
+            const input = page.getByRole('textbox')
+            if (
+              !feedbackShown &&
+              particleAt(q.example) >= 0 &&
+              step.key !== 'palm' &&
+              step.key !== 'review'
+            ) {
+              feedbackShown = true
+              await input.fill(wrongParticle(q.example))
+              await check()
+              await expect(page.getByRole('status').last()).toContainText(
+                `Tulis ${q.example[particleAt(q.example)]}, bukan ${SOUND[q.example[particleAt(q.example)]!]}.`,
+              )
+              await expect(page.getByRole('status').last()).toContainText(q.example)
+              await capture('05-write-feedback')
+              await button(page, 'Coba lagi').click()
+            }
+            await input.fill(q.example)
+          } else if (q.kind === 'carrier') {
+            await button(page, coursePawWords[q.target]!.meaning.id).click()
+          } else {
+            await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+          }
+          await check()
+          await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
+          await next()
         }
-        await check()
-        await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
-        await next()
+        await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+        await capture('06-summary')
+        await leaveSummary(page)
       }
-      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
-      await capture('06-summary')
-      await next()
-      await next()
-    }
     await expect(
       page.getByRole('heading', { name: `Paw ${paw.id.slice(4)} selesai!` }),
     ).toBeVisible()

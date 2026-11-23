@@ -385,7 +385,7 @@
             "id": "Bilang ada TV.",
             "en": "Say there's a TV."
           },
-          "accept": ["^(?:てれび)が(?:有ります|あります|在ります)$"],
+          "accept": ["^(?:てれび)が(?:あります|有ります|在ります)$"],
           "example": "テレビがあります",
           "words": ["tv", "aru-masu"]
         },
@@ -405,12 +405,12 @@
               "en": "There's a TV."
             },
             {
-              "id": "Ada meja makan.",
-              "en": "There's a table."
+              "id": "Ada kasur.",
+              "en": "There's a bed."
             },
             {
-              "id": "Daging di kari ini besar.",
-              "en": "This curry has big meat."
+              "id": "Masakan Indonesia seperti apa?",
+              "en": "What is Indonesian food like?"
             }
           ],
           "answer": 0,
@@ -427,12 +427,12 @@
               "en": "There's a TV."
             },
             {
-              "id": "Ada meja makan.",
-              "en": "There's a table."
+              "id": "Ada kasur.",
+              "en": "There's a bed."
             },
             {
-              "id": "Daging di kari ini besar.",
-              "en": "This curry has big meat."
+              "id": "Masakan Indonesia seperti apa?",
+              "en": "What is Indonesian food like?"
             }
           ],
           "answer": 0,
@@ -503,12 +503,12 @@
               "en": "There's a bed."
             },
             {
-              "id": "Ada meja makan.",
-              "en": "There's a table."
+              "id": "Ada TV.",
+              "en": "There's a TV."
             },
             {
-              "id": "Praktis.",
-              "en": "It's handy."
+              "id": "Kamus ini kamus seperti apa?",
+              "en": "What kind of dictionary is this?"
             }
           ],
           "answer": 0,
@@ -525,12 +525,12 @@
               "en": "There's a bed."
             },
             {
-              "id": "Ada meja makan.",
-              "en": "There's a table."
+              "id": "Ada TV.",
+              "en": "There's a TV."
             },
             {
-              "id": "Praktis.",
-              "en": "It's handy."
+              "id": "Kamus ini kamus seperti apa?",
+              "en": "What kind of dictionary is this?"
             }
           ],
           "answer": 0,
@@ -593,7 +593,7 @@
             "id": "Ada TV.",
             "en": "There's a TV."
           },
-          "choices": ["テレビがあります", "れいぞうこがあります", "このじしょはどんなじしょですか"],
+          "choices": ["テレビがあります", "れいぞうこがあります", "からいです"],
           "answer": 0,
           "key": "one-27-l04"
         },
@@ -629,7 +629,7 @@
             "id": "Tulis: “Ada kasur.”",
             "en": "Write: “There's a bed.”"
           },
-          "accept": ["^(?:べっど)が(?:有ります|あります|在ります)$"],
+          "accept": ["^(?:べっど)が(?:あります|有ります|在ります)$"],
           "example": "ベッドがあります",
           "words": ["bed", "aru-masu"],
           "key": "one-30-l07"
@@ -675,94 +675,56 @@
           "kind": "write",
           "target": "aru",
           "prompt": {
-            "id": "Tulis: “Ada meja makan.”",
-            "en": "Write: “There's a table.”"
+            "id": "Tulis: “Ada kulkas.”",
+            "en": "Write: “There's a fridge.”"
           },
-          "accept": ["^(?:てーぶる)が(?:有ります|あります|在ります)$"],
-          "example": "テーブルがあります",
-          "words": ["table", "aru-masu"],
+          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:あります|有ります|在ります)$"],
+          "example": "れいぞうこがあります",
+          "words": ["fridge", "aru-masu"],
           "key": "one-35-l07"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["bed", "aru-masu"],
-          "meaning": {
-            "id": "Ada kasur.",
-            "en": "There's a bed."
-          },
-          "choices": ["ベッドがあります", "れいぞうこがあります", "しずかです"],
+          "type": "L03",
+          "words": ["fridge", "aru-masu"],
+          "jp": "れいぞうこがあります",
+          "choices": [
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
+            },
+            {
+              "id": "Ada kasur.",
+              "en": "There's a bed."
+            },
+            {
+              "id": "Ada TV.",
+              "en": "There's a TV."
+            }
+          ],
           "answer": 0,
-          "key": "one-32-l04"
+          "key": "one-47-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that-n", "dictionary", "old"],
+          "words": ["fridge", "aru-masu"],
           "meaning": {
-            "id": "Kamus itu lama.",
-            "en": "That dictionary is old."
+            "id": "Ada kulkas.",
+            "en": "There's a fridge."
           },
-          "tokens": ["その", "じしょ", "は", "ふるい", "です"],
+          "tokens": ["れいぞうこ", "が", "あります"],
           "key": "one-49-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["lively"],
-          "jp": "にぎやかです",
+          "words": ["this-n", "shop", "ramen", "delicious"],
+          "jp": "このみせはラーメンがおいしいです",
           "choices": [
             {
-              "id": "Ramai.",
-              "en": "It's lively."
-            },
-            {
-              "id": "Tenang.",
-              "en": "It's quiet."
-            },
-            {
-              "id": "Ada meja makan.",
-              "en": "There's a table."
-            }
-          ],
-          "answer": 0,
-          "key": "one-50-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["friend", "three", "nin"],
-          "meaning": {
-            "id": "Temannya tiga orang.",
-            "en": "There are three friends."
-          },
-          "choices": ["ともだちはさんにんです", "れいぞうこがあります", "べんりです"],
-          "answer": 0,
-          "key": "one-51-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["table", "aru-masu"],
-          "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
-          },
-          "before": "テーブル",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["friend", "three", "nin"],
-          "jp": "ともだちはさんにんです",
-          "choices": [
-            {
-              "id": "Temannya tiga orang.",
-              "en": "There are three friends."
+              "id": "Ramen di toko ini enak.",
+              "en": "This shop's ramen is tasty."
             },
             {
               "id": "Ada kulkas.",
@@ -774,91 +736,19 @@
             }
           ],
           "answer": 0,
-          "key": "one-53-l03"
-        },
-        {
-          "kind": "write",
-          "target": "aru",
-          "prompt": {
-            "id": "Tulis: “Ada kulkas.”",
-            "en": "Write: “There's a fridge.”"
-          },
-          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:有ります|あります|在ります)$"],
-          "example": "れいぞうこがあります",
-          "words": ["fridge", "aru-masu"],
-          "key": "one-54-l07"
-        },
-        {
-          "key": "one-58-l05",
-          "kind": "match",
-          "words": ["table", "tv", "fridge"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["man"],
-          "jp": "おとこ",
-          "choices": [
-            {
-              "id": "laki-laki",
-              "en": "man"
-            },
-            {
-              "id": "kulkas",
-              "en": "fridge"
-            },
-            {
-              "id": "TV",
-              "en": "TV"
-            }
-          ],
-          "answer": 0,
-          "key": "one-55-l03"
+          "key": "one-50-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["aru-masu"],
+          "words": ["lively"],
           "meaning": {
-            "id": "ada (benda, sopan)",
-            "en": "there is (things, polite)"
+            "id": "Ramai.",
+            "en": "It's lively."
           },
-          "choices": ["あります", "れいぞうこ", "テーブル"],
+          "choices": ["にぎやかです", "しずかです", "ベッドがあります"],
           "answer": 0,
-          "key": "one-56-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["eraser"],
-          "jp": "けしゴム",
-          "choices": [
-            {
-              "id": "penghapus",
-              "en": "eraser"
-            },
-            {
-              "id": "kulkas",
-              "en": "fridge"
-            },
-            {
-              "id": "ada (benda)",
-              "en": "to be there (things)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-57-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "plate", "pretty"],
-          "meaning": {
-            "id": "Piring ini cantik.",
-            "en": "This plate is pretty."
-          },
-          "tokens": ["この", "さら", "は", "きれい", "です"],
-          "key": "one-59-l06"
+          "key": "one-51-l04"
         },
         {
           "kind": "drill",
@@ -872,7 +762,129 @@
           "after": "あります",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "one-62-l09"
+          "key": "one-52-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["supermarket", "fruit", "cheap"],
+          "jp": "スーパーはくだものがやすいです",
+          "choices": [
+            {
+              "id": "Buah di supermarket murah.",
+              "en": "Fruit is cheap at the supermarket."
+            },
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
+            },
+            {
+              "id": "Ada TV.",
+              "en": "There's a TV."
+            }
+          ],
+          "answer": 0,
+          "key": "one-53-l03"
+        },
+        {
+          "key": "one-57-l05",
+          "kind": "match",
+          "words": ["mittsu", "yottsu", "itsutsu", "muttsu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hitotsu"],
+          "meaning": {
+            "id": "satu (buah)",
+            "en": "one (thing)"
+          },
+          "choices": ["ひとつ", "れいぞうこ", "ベッド"],
+          "answer": 0,
+          "key": "one-55-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bed"],
+          "jp": "ベッド",
+          "choices": [
+            {
+              "id": "kasur",
+              "en": "bed"
+            },
+            {
+              "id": "kulkas",
+              "en": "fridge"
+            },
+            {
+              "id": "ada (benda, sopan)",
+              "en": "there is (things, polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-54-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bed"],
+          "jp": "ベッド",
+          "choices": [
+            {
+              "id": "kasur",
+              "en": "bed"
+            },
+            {
+              "id": "kulkas",
+              "en": "fridge"
+            },
+            {
+              "id": "ada (benda, sopan)",
+              "en": "there is (things, polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-56-l02"
+        },
+        {
+          "key": "one-64-l05",
+          "kind": "match",
+          "words": ["table", "tv", "fridge"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "shop", "ramen", "delicious"],
+          "meaning": {
+            "id": "Ramen di toko ini enak.",
+            "en": "This shop's ramen is tasty."
+          },
+          "choices": ["このみせはラーメンがおいしいです", "れいぞうこがあります", "べんりです"],
+          "answer": 0,
+          "key": "one-59-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["supermarket", "fruit", "cheap"],
+          "jp": "スーパーはくだものがやすいです",
+          "choices": [
+            {
+              "id": "Buah di supermarket murah.",
+              "en": "Fruit is cheap at the supermarket."
+            },
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
+            },
+            {
+              "id": "Ada TV.",
+              "en": "There's a TV."
+            }
+          ],
+          "answer": 0,
+          "key": "one-58-l02"
         }
       ],
       "sessions": [
@@ -943,7 +955,7 @@
             "one-33-l06",
             "one-34-l09",
             "one-35-l07",
-            "one-32-l04"
+            "one-47-l03"
           ]
         },
         {
@@ -954,13 +966,13 @@
             "one-51-l04",
             "one-52-l09",
             "one-53-l03",
-            "one-54-l07",
-            "one-58-l05",
-            "one-55-l03",
-            "one-56-l04",
-            "one-57-l02",
-            "one-59-l06",
-            "one-62-l09"
+            "one-57-l05",
+            "one-55-l04",
+            "one-54-l03",
+            "one-56-l02",
+            "one-64-l05",
+            "one-59-l04",
+            "one-58-l02"
           ]
         }
       ]
@@ -1124,7 +1136,7 @@
             "id": "Tanya apakah ada toilet.",
             "en": "Ask if there is a toilet."
           },
-          "accept": ["^(?:といれ)が(?:有ります|あります|在ります)か$"],
+          "accept": ["^(?:といれ)が(?:あります|有ります|在ります)か$"],
           "example": "トイレがありますか",
           "words": ["toilet", "aru-masu"]
         },
@@ -1154,12 +1166,12 @@
               "en": "Is there a bath?"
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             },
             {
-              "id": "Ada kasur.",
-              "en": "There's a bed."
+              "id": "Praktis.",
+              "en": "It's handy."
             }
           ],
           "answer": 0,
@@ -1176,12 +1188,12 @@
               "en": "Is there a bath?"
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             },
             {
-              "id": "Ada kasur.",
-              "en": "There's a bed."
+              "id": "Praktis.",
+              "en": "It's handy."
             }
           ],
           "answer": 0,
@@ -1252,12 +1264,12 @@
               "en": "Yes, there is."
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
-            },
-            {
               "id": "Apakah ada kamar mandi?",
               "en": "Is there a bath?"
+            },
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
             }
           ],
           "answer": 0,
@@ -1274,12 +1286,12 @@
               "en": "Yes, there is."
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
-            },
-            {
               "id": "Apakah ada kamar mandi?",
               "en": "Is there a bath?"
+            },
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
             }
           ],
           "answer": 0,
@@ -1288,7 +1300,7 @@
         {
           "key": "two-89-l05",
           "kind": "match",
-          "words": ["over-n", "which-n", "school", "university"]
+          "words": ["yottsu", "itsutsu", "muttsu", "nanatsu"]
         },
         {
           "kind": "drill",
@@ -1315,36 +1327,36 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kitchen", "aru-masu"],
+          "words": ["bath", "aru-masu"],
           "meaning": {
-            "id": "Ada dapur.",
-            "en": "There's a kitchen."
+            "id": "Apakah ada kamar mandi?",
+            "en": "Is there a bath?"
           },
-          "choices": ["だいどころがあります", "まどがあります", "おふろがありますか"],
+          "choices": ["おふろがありますか", "はい、あります", "べんりです"],
           "answer": 0,
           "key": "two-101-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kitchen", "aru-masu"],
+          "words": ["bath", "aru-masu"],
           "meaning": {
-            "id": "Ada dapur.",
-            "en": "There's a kitchen."
+            "id": "Apakah ada kamar mandi?",
+            "en": "Is there a bath?"
           },
-          "tokens": ["だいどころ", "が", "あります"],
+          "tokens": ["おふろ", "が", "あります", "か"],
           "key": "two-102-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kitchen", "aru-masu"],
+          "words": ["bath", "aru-masu"],
           "meaning": {
-            "id": "Ada dapur.",
-            "en": "There's a kitchen."
+            "id": "Apakah ada kamar mandi?",
+            "en": "Is there a bath?"
           },
-          "before": "だいどころ",
-          "after": "あります",
+          "before": "おふろ",
+          "after": "ありますか",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "two-103-l09"
@@ -1356,10 +1368,32 @@
             "id": "Tulis: “Ya, ada.”",
             "en": "Write: “Yes, there is.”"
           },
-          "accept": ["^(?:はい)、(?:有ります|あります|在ります)$"],
+          "accept": ["^(?:はい)、(?:あります|有ります|在ります)$"],
           "example": "はい、あります",
           "words": ["yes", "aru-masu"],
           "key": "two-104-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["indonesia", "cooking", "what-kind"],
+          "jp": "インドネシアりょうりはどんなりょうりですか",
+          "choices": [
+            {
+              "id": "Masakan Indonesia seperti apa?",
+              "en": "What is Indonesian food like?"
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Tenang.",
+              "en": "It's quiet."
+            }
+          ],
+          "answer": 0,
+          "key": "two-118-l02"
         },
         {
           "kind": "drill",
@@ -1375,206 +1409,207 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["bath", "aru-masu"],
-          "meaning": {
-            "id": "Apakah ada kamar mandi?",
-            "en": "Is there a bath?"
-          },
-          "tokens": ["おふろ", "が", "あります", "か"],
-          "key": "two-107-l06"
+          "type": "L03",
+          "words": ["indonesia", "cooking", "what-kind"],
+          "jp": "インドネシアりょうりはどんなりょうりですか",
+          "choices": [
+            {
+              "id": "Masakan Indonesia seperti apa?",
+              "en": "What is Indonesian food like?"
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Tenang.",
+              "en": "It's quiet."
+            }
+          ],
+          "answer": 0,
+          "key": "two-116-l03"
+        },
+        {
+          "key": "two-119-l05",
+          "kind": "match",
+          "words": ["kitchen", "bath", "toilet", "entrance"]
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L02",
           "words": ["bath", "aru-masu"],
-          "meaning": {
-            "id": "Apakah ada kamar mandi?",
-            "en": "Is there a bath?"
-          },
-          "before": "おふろ",
-          "after": "ありますか",
-          "choices": ["が", "も", "の"],
+          "jp": "おふろがありますか",
+          "choices": ["おふろがありますか", "はい、あります", "べんりです"],
           "answer": 0,
-          "key": "two-108-l09"
-        },
-        {
-          "kind": "write",
-          "target": "aru",
-          "prompt": {
-            "id": "Tulis: “Ada jendela.”",
-            "en": "Write: “There's a window.”"
-          },
-          "accept": ["^(?:まど|窓)が(?:有ります|あります|在ります)$"],
-          "example": "まどがあります",
-          "words": ["window", "aru-masu"],
-          "key": "two-109-l07"
+          "key": "two-120-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bath", "aru-masu"],
+          "words": ["yes", "aru-masu"],
           "meaning": {
-            "id": "Apakah ada kamar mandi?",
-            "en": "Is there a bath?"
+            "id": "Ya, ada.",
+            "en": "Yes, there is."
           },
-          "choices": ["おふろがありますか", "まどがあります", "れいぞうこがあります"],
+          "choices": ["はい、あります", "おふろがありますか", "れいぞうこがあります"],
           "answer": 0,
           "key": "two-106-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["toilet", "aru-masu"],
-          "meaning": {
-            "id": "Apakah ada toilet?",
-            "en": "Is there a toilet?"
-          },
-          "tokens": ["トイレ", "が", "あります", "か"],
-          "key": "two-112-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "bag", "sturdy"],
-          "meaning": {
-            "id": "Tas itu kuat.",
-            "en": "That bag is sturdy."
-          },
-          "tokens": ["その", "かばん", "は", "じょうぶ", "です"],
-          "key": "two-125-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["teacher", "hitori"],
+          "words": ["bed", "aru-masu"],
           "meaning": {
-            "id": "Gurunya satu orang.",
-            "en": "There is one teacher."
+            "id": "Ada kasur.",
+            "en": "There's a bed."
           },
-          "choices": ["せんせいはひとりです", "かいだんがあります", "にわがあります"],
+          "choices": ["ベッドがあります", "はい、あります", "テレビがあります"],
           "answer": 0,
-          "key": "two-127-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["toilet", "aru-masu"],
-          "meaning": {
-            "id": "Apakah ada toilet?",
-            "en": "Is there a toilet?"
-          },
-          "before": "トイレ",
-          "after": "ありますか",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "two-128-l09"
+          "key": "two-126-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teacher", "hitori"],
-          "jp": "せんせいはひとりです",
+          "words": ["spicy"],
+          "jp": "からいです",
           "choices": [
             {
-              "id": "Gurunya satu orang.",
-              "en": "There is one teacher."
-            },
-            {
-              "id": "Ada tangga.",
-              "en": "There are stairs."
-            },
-            {
-              "id": "Ada taman.",
-              "en": "There's a garden."
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l03"
-        },
-        {
-          "kind": "write",
-          "target": "aru",
-          "prompt": {
-            "id": "Tulis: “Ada tangga.”",
-            "en": "Write: “There are stairs.”"
-          },
-          "accept": ["^(?:かいだん|階段)が(?:有ります|あります|在ります)$"],
-          "example": "かいだんがあります",
-          "words": ["stairs", "aru-masu"],
-          "key": "two-130-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["toilet", "aru-masu"],
-          "jp": "トイレがありますか",
-          "choices": [
-            {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
-            },
-            {
-              "id": "Ada tangga.",
-              "en": "There are stairs."
+              "id": "Pedas.",
+              "en": "It's spicy."
             },
             {
               "id": "Ya, ada.",
               "en": "Yes, there is."
+            },
+            {
+              "id": "Ada kasur.",
+              "en": "There's a bed."
             }
           ],
           "answer": 0,
-          "key": "two-126-l02"
+          "key": "two-127-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["spicy"],
+          "jp": "からいです",
+          "choices": [
+            {
+              "id": "Pedas.",
+              "en": "It's spicy."
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Ada kasur.",
+              "en": "There's a bed."
+            }
+          ],
+          "answer": 0,
+          "key": "two-125-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["futatsu"],
+          "meaning": {
+            "id": "dua (buah)",
+            "en": "two (things)"
+          },
+          "choices": ["ふたつ", "かいだん", "ドア"],
+          "answer": 0,
+          "key": "two-129-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["woman"],
-          "jp": "おんな",
+          "words": ["kitchen"],
+          "jp": "だいどころ",
           "choices": [
             {
-              "id": "perempuan",
-              "en": "woman"
+              "id": "dapur",
+              "en": "kitchen"
             },
             {
               "id": "tangga",
               "en": "stairs"
             },
             {
-              "id": "pintu",
-              "en": "door"
+              "id": "taman",
+              "en": "garden"
             }
           ],
           "answer": 0,
-          "key": "two-131-l03"
+          "key": "two-128-l03"
+        },
+        {
+          "key": "two-131-l05",
+          "kind": "match",
+          "words": ["itsutsu", "muttsu", "nanatsu", "yattsu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["room"],
+          "jp": "へや",
+          "choices": [
+            {
+              "id": "kamar",
+              "en": "room"
+            },
+            {
+              "id": "tangga",
+              "en": "stairs"
+            },
+            {
+              "id": "taman",
+              "en": "garden"
+            }
+          ],
+          "answer": 0,
+          "key": "two-130-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["room"],
+          "words": ["supermarket", "fruit", "cheap"],
           "meaning": {
-            "id": "kamar",
-            "en": "room"
+            "id": "Buah di supermarket murah.",
+            "en": "Fruit is cheap at the supermarket."
           },
-          "choices": ["へや", "かいだん", "にわ"],
+          "choices": ["スーパーはくだものがやすいです", "はい、あります", "れいぞうこがあります"],
           "answer": 0,
-          "key": "two-132-l04"
-        },
-        {
-          "key": "two-134-l05",
-          "kind": "match",
-          "words": ["kitchen", "bath", "toilet", "entrance"]
+          "key": "two-133-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["indonesia", "cooking", "what-kind"],
-          "meaning": {
-            "id": "Masakan Indonesia seperti apa?",
-            "en": "What is Indonesian food like?"
-          },
-          "tokens": ["インドネシア", "りょうり", "は", "どんな", "りょうり", "ですか"],
-          "key": "two-135-l06"
+          "type": "L03",
+          "words": ["convenient"],
+          "jp": "べんりです",
+          "choices": [
+            {
+              "id": "Praktis.",
+              "en": "It's handy."
+            },
+            {
+              "id": "Tenang.",
+              "en": "It's quiet."
+            },
+            {
+              "id": "Ada kasur.",
+              "en": "There's a bed."
+            }
+          ],
+          "answer": 0,
+          "key": "two-134-l03"
+        },
+        {
+          "key": "two-138-l05",
+          "kind": "match",
+          "words": ["bath", "toilet", "entrance", "garden"]
         }
       ],
       "sessions": [
@@ -1612,12 +1647,12 @@
             "two-102-l06",
             "two-103-l09",
             "two-104-l07",
+            "two-118-l02",
             "two-105-l04",
-            "two-107-l06",
-            "two-108-l09",
-            "two-109-l07",
-            "two-106-l04",
-            "two-112-l06"
+            "two-116-l03",
+            "two-119-l05",
+            "two-120-l02j",
+            "two-106-l04"
           ]
         },
         {
@@ -1629,16 +1664,16 @@
           "exercises": [
             "house-listen",
             "fixture-words",
-            "two-125-l06",
-            "two-127-l04",
-            "two-128-l09",
-            "two-129-l03",
-            "two-130-l07",
-            "two-126-l02",
-            "two-131-l03",
-            "two-132-l04",
-            "two-134-l05",
-            "two-135-l06"
+            "two-126-l04",
+            "two-127-l03",
+            "two-125-l02",
+            "two-129-l04",
+            "two-128-l03",
+            "two-131-l05",
+            "two-130-l02",
+            "two-133-l04",
+            "two-134-l03",
+            "two-138-l05"
           ]
         }
       ]
@@ -1816,12 +1851,12 @@
               "en": "There's a cat."
             },
             {
-              "id": "Ada anak perempuan.",
-              "en": "There's a girl."
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
+              "id": "Ada TV.",
+              "en": "There's a TV."
             }
           ],
           "answer": 0,
@@ -1838,12 +1873,12 @@
               "en": "There's a cat."
             },
             {
-              "id": "Ada anak perempuan.",
-              "en": "There's a girl."
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
+              "id": "Ada TV.",
+              "en": "There's a TV."
             }
           ],
           "answer": 0,
@@ -1914,12 +1949,12 @@
               "en": "There's a boy."
             },
             {
-              "id": "Ada anak perempuan.",
-              "en": "There's a girl."
-            },
-            {
               "id": "Ada kucing.",
               "en": "There's a cat."
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
@@ -1936,19 +1971,19 @@
               "en": "There's a boy."
             },
             {
-              "id": "Ada anak perempuan.",
-              "en": "There's a girl."
-            },
-            {
               "id": "Ada kucing.",
               "en": "There's a cat."
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
           "key": "three-155-l02"
         },
         {
-          "key": "three-161-l05",
+          "key": "three-160-l05",
           "kind": "match",
           "words": ["boy", "girl", "cat"]
         },
@@ -2004,7 +2039,7 @@
             "id": "Ada kucing.",
             "en": "There's a cat."
           },
-          "choices": ["ねこがいます", "とりがいます", "まどがあります"],
+          "choices": ["ねこがいます", "いぬがいます", "ベッドがあります"],
           "answer": 0,
           "key": "three-175-l04"
         },
@@ -2084,44 +2119,54 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["boy", "iru-masu"],
-          "meaning": {
-            "id": "Ada anak laki-laki.",
-            "en": "There's a boy."
-          },
-          "choices": ["おとこのこがいます", "とりがいます", "いぬがいます"],
+          "type": "L03",
+          "words": ["dog", "iru-masu"],
+          "jp": "いぬがいます",
+          "choices": [
+            {
+              "id": "Ada anjing.",
+              "en": "There's a dog."
+            },
+            {
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
+            },
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
+            }
+          ],
           "answer": 0,
-          "key": "three-180-l04"
+          "key": "three-192-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["department", "bread", "expensive"],
+          "words": ["dog", "iru-masu"],
           "meaning": {
-            "id": "Roti di department store mahal.",
-            "en": "Bread is pricey at the department store."
+            "id": "Ada anjing.",
+            "en": "There's a dog."
           },
-          "tokens": ["デパート", "は", "パン", "が", "たかい", "です"],
+          "tokens": ["いぬ", "が", "います"],
           "key": "three-195-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["this-n", "shop", "ramen", "delicious"],
-          "jp": "このみせはラーメンがおいしいです",
+          "words": ["convenient"],
+          "jp": "べんりです",
           "choices": [
             {
-              "id": "Ramen di toko ini enak.",
-              "en": "This shop's ramen is tasty."
+              "id": "Praktis.",
+              "en": "It's handy."
             },
             {
-              "id": "Ada burung.",
-              "en": "There's a bird."
+              "id": "Ada anjing.",
+              "en": "There's a dog."
             },
             {
-              "id": "Ada kucing.",
-              "en": "There's a cat."
+              "id": "Apakah ada kamar mandi?",
+              "en": "Is there a bath?"
             }
           ],
           "answer": 0,
@@ -2130,24 +2175,28 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cup-k", "five", "hundred", "yen"],
+          "words": ["indonesia", "cooking", "what-kind"],
           "meaning": {
-            "id": "Cangkirnya lima ratus yen.",
-            "en": "The cup is five hundred yen."
+            "id": "Masakan Indonesia seperti apa?",
+            "en": "What is Indonesian food like?"
           },
-          "choices": ["カップはごひゃくえんです", "とりがいます", "おとこのこがいます"],
+          "choices": [
+            "インドネシアりょうりはどんなりょうりですか",
+            "いぬがいます",
+            "れいぞうこがあります"
+          ],
           "answer": 0,
           "key": "three-197-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["girl", "iru-masu"],
+          "words": ["dog", "iru-masu"],
           "meaning": {
-            "id": "Ada anak perempuan.",
-            "en": "There's a girl."
+            "id": "Ada anjing.",
+            "en": "There's a dog."
           },
-          "before": "おんなのこ",
+          "before": "いぬ",
           "after": "います",
           "choices": ["が", "も", "の"],
           "answer": 0,
@@ -2156,115 +2205,124 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["coffee"],
-          "jp": "コーヒーをください",
+          "words": ["ten-thousand"],
+          "jp": "まん",
           "choices": [
             {
-              "id": "Minta kopi.",
-              "en": "Coffee, please."
+              "id": "sepuluh ribu",
+              "en": "ten thousand"
             },
             {
-              "id": "Ada burung.",
-              "en": "There's a bird."
+              "id": "burung",
+              "en": "bird"
             },
             {
-              "id": "Ada tangga.",
-              "en": "There are stairs."
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
             }
           ],
           "answer": 0,
           "key": "three-199-l03"
         },
         {
-          "key": "three-203-l05",
+          "key": "three-202-l05",
           "kind": "match",
-          "words": ["which-n", "school", "university", "classroom"]
+          "words": ["boy", "girl", "cat", "dog"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["goodbye"],
+          "words": ["iru-masu"],
           "meaning": {
-            "id": "selamat tinggal",
-            "en": "goodbye"
+            "id": "ada (makhluk, sopan)",
+            "en": "there is (living, polite)"
           },
-          "choices": ["さようなら", "とり", "います"],
+          "choices": ["います", "とり", "おんなのこ"],
           "answer": 0,
-          "key": "three-201-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["boy"],
-          "jp": "おとこのこ",
-          "choices": [
-            {
-              "id": "anak laki-laki",
-              "en": "boy"
-            },
-            {
-              "id": "burung",
-              "en": "bird"
-            },
-            {
-              "id": "ada (makhluk)",
-              "en": "to be there (living things)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-200-l03"
+          "key": "three-200-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["boy"],
-          "jp": "おとこのこ",
+          "words": ["too"],
+          "jp": "とお",
           "choices": [
             {
-              "id": "anak laki-laki",
-              "en": "boy"
+              "id": "sepuluh (buah)",
+              "en": "ten (things)"
             },
             {
               "id": "burung",
               "en": "bird"
             },
             {
-              "id": "ada (makhluk)",
-              "en": "to be there (living things)"
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
             }
           ],
           "answer": 0,
-          "key": "three-202-l02"
+          "key": "three-201-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["girl", "iru-masu"],
-          "meaning": {
-            "id": "Ada anak perempuan.",
-            "en": "There's a girl."
-          },
-          "tokens": ["おんなのこ", "が", "います"],
-          "key": "three-204-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that-n", "book", "new"],
-          "meaning": {
-            "id": "Buku itu baru.",
-            "en": "That book is new."
-          },
-          "before": "そのほん",
-          "after": "あたらしいです",
-          "choices": ["は", "の", "を"],
+          "type": "L03",
+          "words": ["half"],
+          "jp": "はん",
+          "choices": [
+            {
+              "id": "setengah",
+              "en": "half"
+            },
+            {
+              "id": "burung",
+              "en": "bird"
+            },
+            {
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
+            }
+          ],
           "answer": 0,
-          "key": "three-207-l09"
+          "key": "three-205-l03"
         },
         {
-          "key": "three-212-l05",
+          "key": "three-208-l05",
           "kind": "match",
-          "words": ["boy", "girl", "cat", "dog"]
+          "words": ["girl", "cat", "dog", "bird"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["quiet"],
+          "jp": "しずかです",
+          "choices": [
+            {
+              "id": "Tenang.",
+              "en": "It's quiet."
+            },
+            {
+              "id": "Ada anjing.",
+              "en": "There's a dog."
+            },
+            {
+              "id": "Ada kulkas.",
+              "en": "There's a fridge."
+            }
+          ],
+          "answer": 0,
+          "key": "three-203-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["boy", "iru-masu"],
+          "meaning": {
+            "id": "Ada anak laki-laki.",
+            "en": "There's a boy."
+          },
+          "choices": ["おとこのこがいます", "いぬがいます", "ねこがいます"],
+          "answer": 0,
+          "key": "three-204-l04"
         }
       ],
       "sessions": [
@@ -2312,7 +2370,7 @@
             "three-156-l05",
             "three-154-l03",
             "three-155-l02",
-            "three-161-l05",
+            "three-160-l05",
             "three-157-l03",
             "three-158-l02"
           ]
@@ -2335,7 +2393,7 @@
             "three-179-l04",
             "three-181-l06",
             "three-182-l09",
-            "three-180-l04"
+            "three-192-l03"
           ]
         },
         {
@@ -2346,13 +2404,13 @@
             "three-197-l04",
             "three-198-l09",
             "three-199-l03",
-            "three-203-l05",
-            "three-201-l04",
-            "three-200-l03",
-            "three-202-l02",
-            "three-204-l06",
-            "three-207-l09",
-            "three-212-l05"
+            "three-202-l05",
+            "three-200-l04",
+            "three-201-l02",
+            "three-205-l03",
+            "three-208-l05",
+            "three-203-l02",
+            "three-204-l04"
           ]
         }
       ]
@@ -2509,7 +2567,7 @@
             "id": "Tanya apakah ada kulkas.",
             "en": "Ask if there is a fridge."
           },
-          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:有ります|あります|在ります)か$"],
+          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:あります|有ります|在ります)か$"],
           "example": "れいぞうこがありますか",
           "words": ["fridge", "aru-masu"]
         },
@@ -2533,7 +2591,7 @@
             "id": "Bilang kamar ini ada jendelanya.",
             "en": "Say this room has a window."
           },
-          "accept": ["^(?:この)(?:部屋|へや)は(?:まど|窓)が(?:有ります|あります|在ります)$"],
+          "accept": ["^(?:この)(?:へや|部屋)は(?:まど|窓)が(?:あります|有ります|在ります)$"],
           "example": "このへやはまどがあります",
           "words": ["this-n", "room", "window", "aru-masu"]
         },
@@ -2553,12 +2611,12 @@
               "en": "Is there a dog?"
             },
             {
-              "id": "Apakah ada kucing?",
-              "en": "Is there a cat?"
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             },
             {
-              "id": "Ada burung.",
-              "en": "There's a bird."
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
             }
           ],
           "answer": 0,
@@ -2575,12 +2633,12 @@
               "en": "Is there a dog?"
             },
             {
-              "id": "Apakah ada kucing?",
-              "en": "Is there a cat?"
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             },
             {
-              "id": "Ada burung.",
-              "en": "There's a bird."
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
             }
           ],
           "answer": 0,
@@ -2594,20 +2652,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bed"],
-          "jp": "ベッド",
+          "words": ["table"],
+          "jp": "テーブル",
           "choices": [
             {
-              "id": "kasur",
-              "en": "bed"
+              "id": "meja makan",
+              "en": "table"
             },
             {
               "id": "burung",
               "en": "bird"
             },
             {
-              "id": "anak perempuan",
-              "en": "girl"
+              "id": "kucing",
+              "en": "cat"
             }
           ],
           "answer": 0,
@@ -2616,27 +2674,27 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bed"],
-          "jp": "ベッド",
+          "words": ["table"],
+          "jp": "テーブル",
           "choices": [
             {
-              "id": "kasur",
-              "en": "bed"
+              "id": "meja makan",
+              "en": "table"
             },
             {
               "id": "burung",
               "en": "bird"
             },
             {
-              "id": "anak perempuan",
-              "en": "girl"
+              "id": "kucing",
+              "en": "cat"
             }
           ],
           "answer": 0,
           "key": "four-227-l02"
         },
         {
-          "key": "four-235-l05",
+          "key": "four-233-l05",
           "kind": "match",
           "words": ["fridge", "house", "room", "kitchen"]
         },
@@ -2648,7 +2706,7 @@
             "id": "Apakah ada anjing?",
             "en": "Is there a dog?"
           },
-          "choices": ["いぬがいますか", "ねこがいますか", "とりがいます"],
+          "choices": ["いぬがいますか", "はい、います", "おとこのこがいます"],
           "answer": 0,
           "key": "four-241-l04"
         },
@@ -2691,40 +2749,64 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["yes", "iru-masu"],
+          "jp": "はい、います",
+          "choices": [
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Apakah ada anjing?",
+              "en": "Is there a dog?"
+            },
+            {
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
+            }
+          ],
+          "answer": 0,
+          "key": "four-258-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "iru-masu"],
+          "jp": "はい、います",
+          "choices": [
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Apakah ada anjing?",
+              "en": "Is there a dog?"
+            },
+            {
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
+            }
+          ],
+          "answer": 0,
+          "key": "four-259-l02"
+        },
+        {
+          "key": "four-260-l05",
+          "kind": "match",
+          "words": ["entrance", "garden", "window", "door"]
+        },
+        {
+          "kind": "drill",
           "type": "L04",
-          "words": ["bed"],
+          "words": ["aru-masu"],
           "meaning": {
-            "id": "kasur",
-            "en": "bed"
+            "id": "ada (benda, sopan)",
+            "en": "there is (things, polite)"
           },
-          "choices": ["ベッド", "とり", "おんなのこ"],
+          "choices": ["あります", "とり", "ねこ"],
           "answer": 0,
           "key": "four-245-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cat", "iru-masu"],
-          "meaning": {
-            "id": "Apakah ada kucing?",
-            "en": "Is there a cat?"
-          },
-          "tokens": ["ねこ", "が", "います", "か"],
-          "key": "four-247-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cat", "iru-masu"],
-          "meaning": {
-            "id": "Apakah ada kucing?",
-            "en": "Is there a cat?"
-          },
-          "before": "ねこ",
-          "after": "いますか",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "four-248-l09"
         },
         {
           "kind": "write",
@@ -2736,58 +2818,43 @@
           "accept": ["^(?:はい)、(?:います|居ます)$"],
           "example": "はい、います",
           "words": ["yes", "iru-masu"],
-          "key": "four-249-l07"
+          "key": "four-247-l07"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yes", "iru-masu"],
-          "meaning": {
-            "id": "Ya, ada.",
-            "en": "Yes, there is."
-          },
-          "choices": ["はい、います", "ねこがいますか", "とりがいます"],
+          "type": "L02",
+          "words": ["dog", "iru-masu"],
+          "jp": "いぬがいますか",
+          "choices": ["いぬがいますか", "はい、います", "おとこのこがいます"],
           "answer": 0,
-          "key": "four-246-l04"
+          "key": "four-261-l02j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "room", "window", "aru-masu"],
-          "meaning": {
-            "id": "Kamar ini ada jendelanya.",
-            "en": "This room has a window."
-          },
-          "tokens": ["この", "へや", "は", "まど", "が", "あります"],
-          "key": "four-252-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "room", "window", "aru-masu"],
-          "meaning": {
-            "id": "Kamar ini ada jendelanya.",
-            "en": "This room has a window."
-          },
-          "before": "このへや",
-          "after": "まどがあります",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "four-253-l09"
-        },
-        {
-          "kind": "write",
-          "target": "aru",
-          "prompt": {
-            "id": "Tulis: “Rumahku ada tamannya.”",
-            "en": "Write: “My house has a garden.”"
-          },
-          "accept": [
-            "^(?:わたし|ぼく|私|僕)の(?:いえ|家)は(?:にわ|庭)が(?:有ります|あります|在ります)$"
+          "type": "L03",
+          "words": ["tv"],
+          "jp": "テレビ",
+          "choices": [
+            {
+              "id": "TV",
+              "en": "TV"
+            },
+            {
+              "id": "burung",
+              "en": "bird"
+            },
+            {
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
+            }
           ],
-          "example": "わたしのいえはにわがあります",
-          "words": ["self", "house", "garden", "aru-masu"],
-          "key": "four-254-l07"
+          "answer": 0,
+          "key": "four-262-l03"
+        },
+        {
+          "key": "four-266-l05",
+          "kind": "match",
+          "words": ["garden", "window", "door", "apartment"]
         }
       ],
       "sessions": [
@@ -2805,7 +2872,7 @@
             "room-transfer",
             "four-226-l03",
             "four-227-l02",
-            "four-235-l05"
+            "four-233-l05"
           ]
         },
         {
@@ -2815,14 +2882,14 @@
             "four-242-l06",
             "four-243-l09",
             "four-244-l07",
+            "four-258-l03",
+            "four-259-l02",
+            "four-260-l05",
             "four-245-l04",
-            "four-247-l06",
-            "four-248-l09",
-            "four-249-l07",
-            "four-246-l04",
-            "four-252-l06",
-            "four-253-l09",
-            "four-254-l07"
+            "four-247-l07",
+            "four-261-l02j",
+            "four-262-l03",
+            "four-266-l05"
           ]
         }
       ]
@@ -2843,7 +2910,7 @@
             "id": "Bilang ada dapur.",
             "en": "Say there's a kitchen."
           },
-          "accept": ["^(?:だいどころ|台所)が(?:有ります|あります|在ります)$"],
+          "accept": ["^(?:だいどころ|台所)が(?:あります|有ります|在ります)$"],
           "example": "だいどころがあります",
           "words": ["kitchen", "aru-masu"]
         },
@@ -2960,24 +3027,24 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["table", "aru-masu"],
+          "words": ["toilet", "aru-masu"],
           "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
+            "id": "Apakah ada toilet?",
+            "en": "Is there a toilet?"
           },
-          "tokens": ["テーブル", "が", "あります"],
+          "tokens": ["トイレ", "が", "あります", "か"],
           "key": "palm-269-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["garden", "aru-masu"],
+          "words": ["toilet", "aru-masu"],
           "meaning": {
-            "id": "Ada taman.",
-            "en": "There's a garden."
+            "id": "Apakah ada toilet?",
+            "en": "Is there a toilet?"
           },
-          "before": "にわ",
-          "after": "あります",
+          "before": "トイレ",
+          "after": "ありますか",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "palm-271-l09"
@@ -2985,32 +3052,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["table", "aru-masu"],
+          "words": ["toilet", "aru-masu"],
           "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
+            "id": "Apakah ada toilet?",
+            "en": "Is there a toilet?"
           },
-          "choices": ["テーブルがあります", "わたしのいえはにわがあります", "ねこがいますか"],
+          "choices": ["トイレがありますか", "おふろがありますか", "いぬがいます"],
           "answer": 0,
           "key": "palm-272-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fridge", "aru-masu"],
-          "jp": "れいぞうこがあります",
+          "words": ["toilet", "aru-masu"],
+          "jp": "トイレがありますか",
           "choices": [
             {
-              "id": "Ada kulkas.",
-              "en": "There's a fridge."
+              "id": "Apakah ada toilet?",
+              "en": "Is there a toilet?"
             },
             {
-              "id": "Rumahku ada tamannya.",
-              "en": "My house has a garden."
+              "id": "Apakah ada kamar mandi?",
+              "en": "Is there a bath?"
             },
             {
-              "id": "Kamar ini ada jendelanya.",
-              "en": "This room has a window."
+              "id": "Ada anjing.",
+              "en": "There's a dog."
             }
           ],
           "answer": 0,
@@ -3019,49 +3086,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yes", "iru-masu"],
-          "jp": "はい、います",
+          "words": ["toilet", "aru-masu"],
+          "jp": "トイレがありますか",
           "choices": [
             {
-              "id": "Ya, ada.",
-              "en": "Yes, there is."
+              "id": "Apakah ada toilet?",
+              "en": "Is there a toilet?"
             },
             {
-              "id": "Apakah ada kucing?",
-              "en": "Is there a cat?"
+              "id": "Apakah ada kamar mandi?",
+              "en": "Is there a bath?"
             },
             {
-              "id": "Ada burung.",
-              "en": "There's a bird."
+              "id": "Ada anjing.",
+              "en": "There's a dog."
             }
           ],
           "answer": 0,
           "key": "palm-270-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fridge", "aru-masu"],
-          "meaning": {
-            "id": "Ada kulkas.",
-            "en": "There's a fridge."
-          },
-          "tokens": ["れいぞうこ", "が", "あります"],
-          "key": "palm-274-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["window", "aru-masu"],
-          "meaning": {
-            "id": "Ada jendela.",
-            "en": "There's a window."
-          },
-          "before": "まど",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "palm-276-l09"
         },
         {
           "kind": "drill",
@@ -3071,13 +3113,43 @@
             "id": "Ada kulkas.",
             "en": "There's a fridge."
           },
+          "choices": ["れいぞうこがあります", "トイレがありますか", "はい、います"],
+          "answer": 0,
+          "key": "palm-274-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fridge"],
+          "jp": "れいぞうこ",
           "choices": [
-            "れいぞうこがあります",
-            "わたしのいえはにわがあります",
-            "このへやはまどがあります"
+            {
+              "id": "kulkas",
+              "en": "fridge"
+            },
+            {
+              "id": "burung",
+              "en": "bird"
+            },
+            {
+              "id": "anjing",
+              "en": "dog"
+            }
           ],
           "answer": 0,
-          "key": "palm-277-l04"
+          "key": "palm-280-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dog", "iru-masu"],
+          "meaning": {
+            "id": "Ada anjing.",
+            "en": "There's a dog."
+          },
+          "choices": ["いぬがいます", "はい、います", "トイレがありますか"],
+          "answer": 0,
+          "key": "palm-275-l04"
         }
       ],
       "sessions": [
@@ -3092,10 +3164,10 @@
             "palm-273-l03",
             "palm-iru",
             "palm-270-l02",
-            "palm-274-l06",
+            "palm-274-l04",
             "palm-ask",
-            "palm-276-l09",
-            "palm-277-l04"
+            "palm-280-l03",
+            "palm-275-l04"
           ]
         }
       ]
@@ -3116,7 +3188,7 @@
             "id": "Bilang ada taman.",
             "en": "Say there's a garden."
           },
-          "accept": ["^(?:にわ|庭)が(?:有ります|あります|在ります)$"],
+          "accept": ["^(?:にわ|庭)が(?:あります|有ります|在ります)$"],
           "example": "にわがあります",
           "words": ["garden", "aru-masu"]
         },
@@ -3140,7 +3212,7 @@
             "id": "Tanya apakah ada kamar mandi.",
             "en": "Ask if there is a bath."
           },
-          "accept": ["^(?:おふろ|お風呂|風呂|ふろ)が(?:有ります|あります|在ります)か$"],
+          "accept": ["^(?:お風呂|おふろ|ふろ|風呂)が(?:あります|有ります|在ります)か$"],
           "example": "おふろがありますか",
           "words": ["bath", "aru-masu"]
         },
@@ -3263,43 +3335,43 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "aru-masu"],
+          "words": ["cat", "iru-masu"],
           "meaning": {
-            "id": "Ya, ada.",
-            "en": "Yes, there is."
+            "id": "Apakah ada kucing?",
+            "en": "Is there a cat?"
           },
-          "choices": ["はい、あります", "わたしのいえはにわがあります", "このへやはまどがあります"],
+          "choices": ["ねこがいますか", "はい、います", "おとこのこがいます"],
           "answer": 0,
           "key": "review-289-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["garden", "aru-masu"],
+          "words": ["cat", "iru-masu"],
           "meaning": {
-            "id": "Ada taman.",
-            "en": "There's a garden."
+            "id": "Apakah ada kucing?",
+            "en": "Is there a cat?"
           },
-          "tokens": ["にわ", "が", "あります"],
+          "tokens": ["ねこ", "が", "います", "か"],
           "key": "review-291-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["toilet", "aru-masu"],
-          "jp": "トイレがありますか",
+          "words": ["cat", "iru-masu"],
+          "jp": "ねこがいますか",
           "choices": [
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
-            },
-            {
-              "id": "Rumahku ada tamannya.",
-              "en": "My house has a garden."
+              "id": "Apakah ada kucing?",
+              "en": "Is there a cat?"
             },
             {
               "id": "Ya, ada.",
               "en": "Yes, there is."
+            },
+            {
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
             }
           ],
           "answer": 0,
@@ -3308,13 +3380,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["stairs", "aru-masu"],
+          "words": ["cat", "iru-masu"],
           "meaning": {
-            "id": "Ada tangga.",
-            "en": "There are stairs."
+            "id": "Apakah ada kucing?",
+            "en": "Is there a cat?"
           },
-          "before": "かいだん",
-          "after": "あります",
+          "before": "ねこ",
+          "after": "いますか",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "review-293-l09"
@@ -3334,8 +3406,8 @@
               "en": "Yes, there is."
             },
             {
-              "id": "Ada anjing.",
-              "en": "There's a dog."
+              "id": "Ada anak laki-laki.",
+              "en": "There's a boy."
             }
           ],
           "answer": 0,
@@ -3344,12 +3416,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["table"],
+          "words": ["bed"],
           "meaning": {
-            "id": "meja makan",
-            "en": "table"
+            "id": "kasur",
+            "en": "bed"
           },
-          "choices": ["テーブル", "とり", "ねこ"],
+          "choices": ["ベッド", "とり", "おんなのこ"],
           "answer": 0,
           "key": "review-294-l04"
         }

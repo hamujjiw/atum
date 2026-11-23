@@ -469,7 +469,7 @@
           },
           "choices": ["これ", "ノート", "さようなら"],
           "answer": 0,
-          "key": "one-22-l04"
+          "key": "one-20-l04"
         },
         {
           "key": "one-01-l05",
@@ -521,6 +521,18 @@
           "key": "one-06-l02"
         },
         {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["that"],
+          "meaning": {
+            "id": "itu (dekat kamu)",
+            "en": "that one (near you)"
+          },
+          "choices": ["それ", "ノート", "さようなら"],
+          "answer": 0,
+          "key": "one-24-l04"
+        },
+        {
           "key": "one-04-l05",
           "kind": "match",
           "words": ["over", "book", "notebook"]
@@ -570,11 +582,6 @@
           "key": "one-09-l02"
         },
         {
-          "key": "one-07-l05",
-          "kind": "match",
-          "words": ["evening", "thanks", "sorry", "who"]
-        },
-        {
           "kind": "drill",
           "type": "L04",
           "words": ["this", "book"],
@@ -582,7 +589,7 @@
             "id": "Ini adalah buku.",
             "en": "This is a book."
           },
-          "choices": ["これはほんです", "これはノートです", "それはほんです"],
+          "choices": ["これはほんです", "それはえんぴつです", "リナさんのともだちです"],
           "answer": 0,
           "key": "one-25-l04"
         },
@@ -612,12 +619,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["that"],
+          "words": ["over"],
           "meaning": {
-            "id": "itu (dekat kamu)",
-            "en": "that one (near you)"
+            "id": "yang di sana",
+            "en": "that one over there"
           },
-          "choices": ["それ", "えんぴつ", "これ"],
+          "choices": ["あれ", "えんぴつ", "ほん"],
           "answer": 0,
           "key": "one-28-l04"
         },
@@ -633,62 +640,26 @@
           "key": "one-30-l06"
         },
         {
-          "kind": "write",
-          "target": "kosoa",
-          "prompt": {
-            "id": "Tulis: “Itu adalah buku.”",
-            "en": "Write: “That is a book.”"
-          },
-          "accept": ["^(?:それ)は(?:ほん|本)です$"],
-          "example": "それはほんです",
-          "words": ["that", "book"],
-          "key": "one-31-l07"
-        },
-        {
           "kind": "drill",
-          "type": "L04",
-          "words": ["that", "pencil"],
-          "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
-          },
-          "choices": ["それはえんぴつです", "これはノートです", "これはほんです"],
+          "type": "L03",
+          "words": ["this", "book"],
+          "jp": "これはほんです",
+          "choices": [
+            {
+              "id": "Ini adalah buku.",
+              "en": "This is a book."
+            },
+            {
+              "id": "Itu adalah pensil.",
+              "en": "That is a pencil."
+            },
+            {
+              "id": "Dia adalah teman Rina.",
+              "en": "They are Rina’s friend."
+            }
+          ],
           "answer": 0,
-          "key": "one-29-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "book"],
-          "meaning": {
-            "id": "Itu adalah buku.",
-            "en": "That is a book."
-          },
-          "tokens": ["それ", "は", "ほん", "です"],
-          "key": "one-34-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kosoa",
-          "prompt": {
-            "id": "Tulis: “Ini adalah pena.”",
-            "en": "Write: “This is a pen.”"
-          },
-          "accept": ["^(?:これ)は(?:ぺん)です$"],
-          "example": "これはペンです",
-          "words": ["this", "pen"],
-          "key": "one-35-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "pen"],
-          "meaning": {
-            "id": "Ini adalah pena.",
-            "en": "This is a pen."
-          },
-          "tokens": ["これ", "は", "ペン", "です"],
-          "key": "one-47-l06"
+          "key": "one-35-l03"
         },
         {
           "kind": "drill",
@@ -701,101 +672,67 @@
               "en": "That is a pencil."
             },
             {
-              "id": "Ini adalah buku tulis.",
-              "en": "This is a notebook."
-            },
-            {
               "id": "Ini adalah buku.",
               "en": "This is a book."
+            },
+            {
+              "id": "Rina adalah teman saya.",
+              "en": "Rina is my friend."
             }
           ],
           "answer": 0,
-          "key": "one-48-l02"
+          "key": "one-36-l02"
+        },
+        {
+          "key": "one-37-l05",
+          "kind": "match",
+          "words": ["over", "book", "notebook", "pen"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["that", "book"],
+          "words": ["that", "pencil"],
           "meaning": {
-            "id": "Itu adalah buku.",
-            "en": "That is a book."
+            "id": "Itu adalah pensil.",
+            "en": "That is a pencil."
           },
-          "choices": ["それはほんです", "これはノートです", "それはえんぴつです"],
+          "choices": ["それはえんぴつです", "これはほんです", "リナさんはわたしのともだちです"],
+          "answer": 0,
+          "key": "one-29-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["that", "pencil"],
+          "jp": "それはえんぴつです",
+          "choices": [
+            {
+              "id": "Itu adalah pensil.",
+              "en": "That is a pencil."
+            },
+            {
+              "id": "Ini adalah buku.",
+              "en": "This is a book."
+            },
+            {
+              "id": "Rina adalah teman saya.",
+              "en": "Rina is my friend."
+            }
+          ],
+          "answer": 0,
+          "key": "one-47-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["book"],
+          "meaning": {
+            "id": "buku",
+            "en": "book"
+          },
+          "choices": ["ほん", "えんぴつ", "ノート"],
           "answer": 0,
           "key": "one-49-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this", "book"],
-          "jp": "これはほんです",
-          "choices": [
-            {
-              "id": "Ini adalah buku.",
-              "en": "This is a book."
-            },
-            {
-              "id": "Ini adalah buku tulis.",
-              "en": "This is a notebook."
-            },
-            {
-              "id": "Itu adalah buku.",
-              "en": "That is a book."
-            }
-          ],
-          "answer": 0,
-          "key": "one-50-l03"
-        },
-        {
-          "kind": "write",
-          "target": "kosoa",
-          "prompt": {
-            "id": "Tulis: “Yang di sana adalah buku tulis.”",
-            "en": "Write: “That one over there is a notebook.”"
-          },
-          "accept": ["^(?:あれ)は(?:のーと)です$"],
-          "example": "あれはノートです",
-          "words": ["over", "notebook"],
-          "key": "one-51-l07"
-        },
-        {
-          "key": "one-55-l05",
-          "kind": "match",
-          "words": ["thanks", "sorry", "who", "who-polite"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["book"],
-          "jp": "ほん",
-          "choices": [
-            {
-              "id": "buku",
-              "en": "book"
-            },
-            {
-              "id": "pensil",
-              "en": "pencil"
-            },
-            {
-              "id": "buku tulis",
-              "en": "notebook"
-            }
-          ],
-          "answer": 0,
-          "key": "one-52-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hello"],
-          "meaning": {
-            "id": "halo",
-            "en": "hello"
-          },
-          "choices": ["こんにちは", "えんぴつ", "ペン"],
-          "answer": 0,
-          "key": "one-53-l04"
         },
         {
           "kind": "drill",
@@ -817,33 +754,132 @@
             }
           ],
           "answer": 0,
-          "key": "one-54-l02"
+          "key": "one-50-l02"
+        },
+        {
+          "key": "one-51-l05",
+          "kind": "match",
+          "words": ["evening", "thanks", "sorry", "who"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["over", "notebook"],
+          "type": "L03",
+          "words": ["book"],
+          "jp": "ほん",
+          "choices": [
+            {
+              "id": "buku",
+              "en": "book"
+            },
+            {
+              "id": "pensil",
+              "en": "pencil"
+            },
+            {
+              "id": "buku tulis",
+              "en": "notebook"
+            }
+          ],
+          "answer": 0,
+          "key": "one-48-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["notebook"],
           "meaning": {
-            "id": "Yang di sana adalah buku tulis.",
-            "en": "That one over there is a notebook."
+            "id": "buku tulis",
+            "en": "notebook"
           },
-          "tokens": ["あれ", "は", "ノート", "です"],
-          "key": "one-56-l06"
+          "choices": ["ノート", "えんぴつ", "あれ"],
+          "answer": 0,
+          "key": "one-53-l04"
         },
         {
-          "kind": "write",
-          "target": "kosoa",
-          "prompt": {
-            "id": "Tulis: “Ini adalah buku tulis.”",
-            "en": "Write: “This is a notebook.”"
-          },
-          "accept": ["^(?:これ)は(?:のーと)です$"],
-          "example": "これはノートです",
-          "words": ["this", "notebook"],
-          "key": "one-59-l07"
+          "kind": "drill",
+          "type": "L02",
+          "words": ["notebook"],
+          "jp": "ノート",
+          "choices": [
+            {
+              "id": "buku tulis",
+              "en": "notebook"
+            },
+            {
+              "id": "pensil",
+              "en": "pencil"
+            },
+            {
+              "id": "yang di sana",
+              "en": "that one over there"
+            }
+          ],
+          "answer": 0,
+          "key": "one-54-l02"
         },
         {
-          "key": "one-63-l05",
+          "key": "one-55-l05",
+          "kind": "match",
+          "words": ["thanks", "sorry", "who", "who-polite"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["notebook"],
+          "jp": "ノート",
+          "choices": [
+            {
+              "id": "buku tulis",
+              "en": "notebook"
+            },
+            {
+              "id": "pensil",
+              "en": "pencil"
+            },
+            {
+              "id": "yang di sana",
+              "en": "that one over there"
+            }
+          ],
+          "answer": 0,
+          "key": "one-52-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pen"],
+          "meaning": {
+            "id": "pena",
+            "en": "pen"
+          },
+          "choices": ["ペン", "えんぴつ", "あれ"],
+          "answer": 0,
+          "key": "one-57-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["pen"],
+          "jp": "ペン",
+          "choices": [
+            {
+              "id": "pena",
+              "en": "pen"
+            },
+            {
+              "id": "pensil",
+              "en": "pencil"
+            },
+            {
+              "id": "yang di sana",
+              "en": "that one over there"
+            }
+          ],
+          "answer": 0,
+          "key": "one-58-l02"
+        },
+        {
+          "key": "one-59-l05",
           "kind": "match",
           "words": ["sorry", "who", "who-polite", "yes"]
         }
@@ -860,14 +896,14 @@
             "kosoa-words",
             "one-02-l03",
             "one-03-l02",
-            "one-22-l04",
+            "one-20-l04",
             "one-01-l05",
             "one-05-l03",
             "one-06-l02",
+            "one-24-l04",
             "one-04-l05",
             "one-08-l03",
-            "one-09-l02",
-            "one-07-l05"
+            "one-09-l02"
           ]
         },
         {
@@ -913,27 +949,27 @@
             "one-27-l07",
             "one-28-l04",
             "one-30-l06",
-            "one-31-l07",
-            "one-29-l04",
-            "one-34-l06",
-            "one-35-l07"
+            "one-35-l03",
+            "one-36-l02",
+            "one-37-l05",
+            "one-29-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-47-l06",
-            "one-48-l02",
+            "one-47-l03",
             "one-49-l04",
-            "one-50-l03",
-            "one-51-l07",
-            "one-55-l05",
-            "one-52-l03",
+            "one-50-l02",
+            "one-51-l05",
+            "one-48-l03",
             "one-53-l04",
             "one-54-l02",
-            "one-56-l06",
-            "one-59-l07",
-            "one-63-l05"
+            "one-55-l05",
+            "one-52-l03",
+            "one-57-l04",
+            "one-58-l02",
+            "one-59-l05"
           ]
         }
       ]
@@ -1147,16 +1183,16 @@
               "en": "What is that?"
             },
             {
-              "id": "Penghapusnya yang mana?",
-              "en": "Which one is the eraser?"
+              "id": "Kamusnya yang mana?",
+              "en": "Which one is the dictionary?"
             },
             {
-              "id": "Itu adalah kamus.",
-              "en": "That is a dictionary."
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             }
           ],
           "answer": 0,
-          "key": "two-75-l03"
+          "key": "two-73-l03"
         },
         {
           "kind": "drill",
@@ -1169,19 +1205,19 @@
               "en": "What is that?"
             },
             {
-              "id": "Penghapusnya yang mana?",
-              "en": "Which one is the eraser?"
+              "id": "Kamusnya yang mana?",
+              "en": "Which one is the dictionary?"
             },
             {
-              "id": "Itu adalah kamus.",
-              "en": "That is a dictionary."
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             }
           ],
           "answer": 0,
-          "key": "two-76-l02"
+          "key": "two-74-l02"
         },
         {
-          "key": "two-77-l05",
+          "key": "two-75-l05",
           "kind": "match",
           "words": ["what", "which", "dictionary", "paper"]
         },
@@ -1205,7 +1241,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-78-l03"
+          "key": "two-76-l03"
         },
         {
           "kind": "drill",
@@ -1227,10 +1263,10 @@
             }
           ],
           "answer": 0,
-          "key": "two-79-l02"
+          "key": "two-77-l02"
         },
         {
-          "key": "two-82-l05",
+          "key": "two-80-l05",
           "kind": "match",
           "words": ["which", "dictionary", "paper", "eraser"]
         },
@@ -1245,16 +1281,16 @@
               "en": "Which one is the dictionary?"
             },
             {
-              "id": "Penghapusnya yang mana?",
-              "en": "Which one is the eraser?"
+              "id": "Itu apa?",
+              "en": "What is that?"
             },
             {
-              "id": "Ini apa?",
-              "en": "What is this?"
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
             }
           ],
           "answer": 0,
-          "key": "two-80-l03"
+          "key": "two-78-l03"
         },
         {
           "kind": "drill",
@@ -1267,16 +1303,16 @@
               "en": "Which one is the dictionary?"
             },
             {
-              "id": "Penghapusnya yang mana?",
-              "en": "Which one is the eraser?"
+              "id": "Itu apa?",
+              "en": "What is that?"
             },
             {
-              "id": "Ini apa?",
-              "en": "What is this?"
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
             }
           ],
           "answer": 0,
-          "key": "two-81-l02"
+          "key": "two-79-l02"
         },
         {
           "kind": "drill",
@@ -1286,9 +1322,9 @@
             "id": "Itu apa?",
             "en": "What is that?"
           },
-          "choices": ["それはなんですか", "けしゴムはどれですか", "それはじしょです"],
+          "choices": ["それはなんですか", "じしょはどれですか", "ともだちもがくせいです"],
           "answer": 0,
-          "key": "two-95-l04"
+          "key": "two-93-l04"
         },
         {
           "kind": "drill",
@@ -1299,7 +1335,7 @@
             "en": "What is that?"
           },
           "tokens": ["それ", "は", "なん", "ですか"],
-          "key": "two-96-l06"
+          "key": "two-94-l06"
         },
         {
           "kind": "write",
@@ -1311,7 +1347,7 @@
           "accept": ["^(?:これ)は(?:じしょ|辞書)です$"],
           "example": "これはじしょです",
           "words": ["this", "dictionary"],
-          "key": "two-97-l07"
+          "key": "two-95-l07"
         },
         {
           "kind": "drill",
@@ -1324,16 +1360,38 @@
               "en": "This is a dictionary."
             },
             {
-              "id": "Itu adalah penghapus.",
-              "en": "That is an eraser."
+              "id": "Itu adalah pensil.",
+              "en": "That is a pencil."
             },
             {
-              "id": "Ini adalah kertas.",
-              "en": "This is paper."
+              "id": "Ini adalah buku.",
+              "en": "This is a book."
             }
           ],
           "answer": 0,
-          "key": "two-120-l03"
+          "key": "two-107-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this", "dictionary"],
+          "jp": "これはじしょです",
+          "choices": [
+            {
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
+            },
+            {
+              "id": "Itu adalah pensil.",
+              "en": "That is a pencil."
+            },
+            {
+              "id": "Ini adalah buku.",
+              "en": "This is a book."
+            }
+          ],
+          "answer": 0,
+          "key": "two-108-l02"
         },
         {
           "kind": "drill",
@@ -1345,7 +1403,7 @@
           },
           "choices": ["なん", "ボールペン", "えんぴつ"],
           "answer": 0,
-          "key": "two-98-l04"
+          "key": "two-96-l04"
         },
         {
           "kind": "drill",
@@ -1356,19 +1414,43 @@
             "en": "Which one is the dictionary?"
           },
           "tokens": ["じしょ", "は", "どれ", "ですか"],
-          "key": "two-100-l06"
+          "key": "two-98-l06"
         },
         {
-          "kind": "write",
-          "target": "kosoa",
-          "prompt": {
-            "id": "Tulis: “Ini adalah kertas.”",
-            "en": "Write: “This is paper.”"
-          },
-          "accept": ["^(?:これ)は(?:かみ|紙)です$"],
-          "example": "これはかみです",
-          "words": ["this", "paper"],
-          "key": "two-101-l07"
+          "key": "two-109-l05",
+          "kind": "match",
+          "words": ["dictionary", "paper", "eraser", "ballpoint"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["that", "what"],
+          "jp": "それはなんですか",
+          "choices": ["それはなんですか", "じしょはどれですか", "ともだちもがくせいです"],
+          "answer": 0,
+          "key": "two-110-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["which"],
+          "jp": "どれ",
+          "choices": [
+            {
+              "id": "yang mana",
+              "en": "which one"
+            },
+            {
+              "id": "bolpoin",
+              "en": "ballpoint pen"
+            },
+            {
+              "id": "kertas",
+              "en": "paper"
+            }
+          ],
+          "answer": 0,
+          "key": "two-111-l03"
         },
         {
           "kind": "drill",
@@ -1378,9 +1460,9 @@
             "id": "Kamusnya yang mana?",
             "en": "Which one is the dictionary?"
           },
-          "choices": ["じしょはどれですか", "けしゴムはどれですか", "これはなんですか"],
+          "choices": ["じしょはどれですか", "それはなんですか", "これはじしょです"],
           "answer": 0,
-          "key": "two-99-l04"
+          "key": "two-97-l04"
         },
         {
           "kind": "drill",
@@ -1391,19 +1473,68 @@
             "en": "This is a dictionary."
           },
           "tokens": ["これ", "は", "じしょ", "です"],
-          "key": "two-104-l06"
+          "key": "two-119-l06"
         },
         {
-          "kind": "write",
-          "target": "ask",
-          "prompt": {
-            "id": "Tulis: “Penghapusnya yang mana?”",
-            "en": "Write: “Which one is the eraser?”"
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this", "dictionary"],
+          "meaning": {
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
           },
-          "accept": ["^(?:消しごむ|けしごむ)は(?:どれ)ですか$"],
-          "example": "けしゴムはどれですか",
-          "words": ["eraser", "which"],
-          "key": "two-105-l07"
+          "choices": ["これはじしょです", "それはえんぴつです", "これはほんです"],
+          "answer": 0,
+          "key": "two-120-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pen"],
+          "jp": "ペン",
+          "choices": [
+            {
+              "id": "pena",
+              "en": "pen"
+            },
+            {
+              "id": "bolpoin",
+              "en": "ballpoint pen"
+            },
+            {
+              "id": "kamus",
+              "en": "dictionary"
+            }
+          ],
+          "answer": 0,
+          "key": "two-121-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yeah"],
+          "jp": "ええ",
+          "choices": [
+            {
+              "id": "iya",
+              "en": "yeah"
+            },
+            {
+              "id": "bolpoin",
+              "en": "ballpoint pen"
+            },
+            {
+              "id": "penghapus",
+              "en": "eraser"
+            }
+          ],
+          "answer": 0,
+          "key": "two-123-l02"
+        },
+        {
+          "key": "two-124-l05",
+          "kind": "match",
+          "words": ["book", "notebook", "pen", "pencil"]
         },
         {
           "kind": "drill",
@@ -1415,125 +1546,90 @@
           },
           "choices": ["どれ", "ボールペン", "かみ"],
           "answer": 0,
-          "key": "two-102-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "notebook"],
-          "meaning": {
-            "id": "Ini adalah buku tulis.",
-            "en": "This is a notebook."
-          },
-          "tokens": ["これ", "は", "ノート", "です"],
-          "key": "two-121-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["this", "dictionary"],
-          "jp": "これはじしょです",
-          "choices": [
-            {
-              "id": "Ini adalah kamus.",
-              "en": "This is a dictionary."
-            },
-            {
-              "id": "Itu adalah penghapus.",
-              "en": "That is an eraser."
-            },
-            {
-              "id": "Ini adalah kertas.",
-              "en": "This is paper."
-            }
-          ],
-          "answer": 0,
-          "key": "two-122-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this", "pen"],
-          "meaning": {
-            "id": "Ini adalah pena.",
-            "en": "This is a pen."
-          },
-          "choices": ["これはペンです", "それはけしゴムです", "けしゴムはどれですか"],
-          "answer": 0,
-          "key": "two-123-l04"
+          "key": "two-122-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["this", "what"],
-          "jp": "これはなんですか",
+          "words": ["pencil"],
+          "jp": "えんぴつ",
           "choices": [
             {
-              "id": "Ini apa?",
-              "en": "What is this?"
+              "id": "pensil",
+              "en": "pencil"
             },
             {
-              "id": "Penghapusnya yang mana?",
-              "en": "Which one is the eraser?"
+              "id": "bolpoin",
+              "en": "ballpoint pen"
             },
             {
-              "id": "Itu adalah kamus.",
-              "en": "That is a dictionary."
+              "id": "kamus",
+              "en": "dictionary"
             }
           ],
           "answer": 0,
-          "key": "two-124-l03"
+          "key": "two-125-l03"
         },
         {
-          "kind": "write",
-          "target": "kosoa",
-          "prompt": {
-            "id": "Tulis: “Itu adalah penghapus.”",
-            "en": "Write: “That is an eraser.”"
-          },
-          "accept": ["^(?:それ)は(?:消しごむ|けしごむ)です$"],
-          "example": "それはけしゴムです",
-          "words": ["that", "eraser"],
-          "key": "two-125-l07"
+          "kind": "drill",
+          "type": "L02",
+          "words": ["pencil"],
+          "jp": "えんぴつ",
+          "choices": [
+            {
+              "id": "pensil",
+              "en": "pencil"
+            },
+            {
+              "id": "bolpoin",
+              "en": "ballpoint pen"
+            },
+            {
+              "id": "kamus",
+              "en": "dictionary"
+            }
+          ],
+          "answer": 0,
+          "key": "two-127-l02"
         },
         {
-          "key": "two-129-l05",
+          "key": "two-128-l05",
           "kind": "match",
           "words": ["younger-brother", "younger-sister", "siblings", "your-father"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["which"],
-          "jp": "どれ",
-          "choices": [
-            {
-              "id": "yang mana",
-              "en": "which one"
-            },
-            {
-              "id": "bolpoin",
-              "en": "ballpoint pen"
-            },
-            {
-              "id": "kertas",
-              "en": "paper"
-            }
-          ],
-          "answer": 0,
-          "key": "two-126-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["pleased"],
+          "words": ["dictionary"],
           "meaning": {
-            "id": "salam kenal",
-            "en": "nice to meet you"
+            "id": "kamus",
+            "en": "dictionary"
           },
-          "choices": ["はじめまして", "ボールペン", "かみ"],
+          "choices": ["じしょ", "ボールペン", "えんぴつ"],
           "answer": 0,
-          "key": "two-127-l04"
+          "key": "two-126-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["dictionary"],
+          "jp": "じしょ",
+          "choices": [
+            {
+              "id": "kamus",
+              "en": "dictionary"
+            },
+            {
+              "id": "bolpoin",
+              "en": "ballpoint pen"
+            },
+            {
+              "id": "pensil",
+              "en": "pencil"
+            }
+          ],
+          "answer": 0,
+          "key": "two-129-l03"
         },
         {
           "kind": "drill",
@@ -1552,44 +1648,6 @@
             {
               "id": "kertas",
               "en": "paper"
-            }
-          ],
-          "answer": 0,
-          "key": "two-128-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "what"],
-          "meaning": {
-            "id": "Ini apa?",
-            "en": "What is this?"
-          },
-          "tokens": ["これ", "は", "なん", "ですか"],
-          "key": "two-130-l06"
-        },
-        {
-          "key": "two-137-l05",
-          "kind": "match",
-          "words": ["younger-sister", "siblings", "your-father", "your-mother"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["this", "what"],
-          "jp": "これはなんですか",
-          "choices": [
-            {
-              "id": "Ini apa?",
-              "en": "What is this?"
-            },
-            {
-              "id": "Penghapusnya yang mana?",
-              "en": "Which one is the eraser?"
-            },
-            {
-              "id": "Itu adalah kamus.",
-              "en": "That is a dictionary."
             }
           ],
           "answer": 0,
@@ -1636,14 +1694,14 @@
             "ask-read",
             "ask-guided",
             "ask-words",
-            "two-75-l03",
-            "two-76-l02",
-            "two-77-l05",
+            "two-73-l03",
+            "two-74-l02",
+            "two-75-l05",
+            "two-76-l03",
+            "two-77-l02",
+            "two-80-l05",
             "two-78-l03",
-            "two-79-l02",
-            "two-82-l05",
-            "two-80-l03",
-            "two-81-l02"
+            "two-79-l02"
           ]
         },
         {
@@ -1654,33 +1712,33 @@
           ],
           "exercises": [
             "class-words",
-            "two-95-l04",
-            "two-96-l06",
-            "two-97-l07",
-            "two-120-l03",
-            "two-98-l04",
-            "two-100-l06",
-            "two-101-l07",
-            "two-99-l04",
-            "two-104-l06",
-            "two-105-l07",
-            "two-102-l04"
+            "two-93-l04",
+            "two-94-l06",
+            "two-95-l07",
+            "two-107-l03",
+            "two-108-l02",
+            "two-96-l04",
+            "two-98-l06",
+            "two-109-l05",
+            "two-110-l02j",
+            "two-111-l03",
+            "two-97-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-121-l06",
-            "two-122-l02",
-            "two-123-l04",
-            "two-124-l03",
-            "two-125-l07",
-            "two-129-l05",
-            "two-126-l03",
-            "two-127-l04",
-            "two-128-l02",
-            "two-130-l06",
-            "two-137-l05",
+            "two-119-l06",
+            "two-120-l04",
+            "two-121-l03",
+            "two-123-l02",
+            "two-124-l05",
+            "two-122-l04",
+            "two-125-l03",
+            "two-127-l02",
+            "two-128-l05",
+            "two-126-l04",
+            "two-129-l03",
             "two-131-l02"
           ]
         }
@@ -1864,19 +1922,19 @@
               "en": "This book is a dictionary."
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
+              "id": "Buku yang ini.",
+              "en": "This book."
             },
             {
-              "id": "Buku yang mana?",
-              "en": "Which book?"
+              "id": "Pena itu adalah bolpoin.",
+              "en": "That pen is a ballpoint pen."
             }
           ],
           "answer": 0,
-          "key": "three-149-l03"
+          "key": "three-147-l03"
         },
         {
-          "key": "three-151-l05",
+          "key": "three-149-l05",
           "kind": "match",
           "words": ["that-n", "over-n", "which-n"]
         },
@@ -1900,7 +1958,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-152-l03"
+          "key": "three-150-l03"
         },
         {
           "kind": "drill",
@@ -1913,21 +1971,21 @@
               "en": "This book is a dictionary."
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
+              "id": "Buku yang ini.",
+              "en": "This book."
             },
             {
-              "id": "Buku yang mana?",
-              "en": "Which book?"
+              "id": "Pena itu adalah bolpoin.",
+              "en": "That pen is a ballpoint pen."
             }
           ],
           "answer": 0,
-          "key": "three-150-l02"
+          "key": "three-148-l02"
         },
         {
-          "key": "three-156-l05",
+          "key": "three-154-l05",
           "kind": "match",
-          "words": ["over", "book", "notebook", "pen"]
+          "words": ["notebook", "pen", "pencil", "what"]
         },
         {
           "kind": "drill",
@@ -1940,16 +1998,16 @@
               "en": "That person over there is a teacher."
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
+              "id": "Buku yang ini.",
+              "en": "This book."
             },
             {
-              "id": "Pena ini adalah bolpoin.",
-              "en": "This pen is a ballpoint pen."
+              "id": "Buku ini adalah kamus.",
+              "en": "This book is a dictionary."
             }
           ],
           "answer": 0,
-          "key": "three-154-l03"
+          "key": "three-152-l03"
         },
         {
           "kind": "drill",
@@ -1971,12 +2029,12 @@
             }
           ],
           "answer": 0,
-          "key": "three-153-l02"
+          "key": "three-151-l02"
         },
         {
-          "key": "three-161-l05",
+          "key": "three-159-l05",
           "kind": "match",
-          "words": ["book", "notebook", "pen", "pencil"]
+          "words": ["pen", "pencil", "what", "which"]
         },
         {
           "kind": "drill",
@@ -1986,9 +2044,9 @@
             "id": "Buku ini adalah kamus.",
             "en": "This book is a dictionary."
           },
-          "choices": ["このほんはじしょです", "そのほんです", "どのほんですか"],
+          "choices": ["このほんはじしょです", "このほんです", "そのペンはボールペンです"],
           "answer": 0,
-          "key": "three-169-l04"
+          "key": "three-167-l04"
         },
         {
           "kind": "drill",
@@ -1999,7 +2057,7 @@
             "en": "This book is a dictionary."
           },
           "tokens": ["この", "ほん", "は", "じしょ", "です"],
-          "key": "three-170-l06"
+          "key": "three-168-l06"
         },
         {
           "kind": "write",
@@ -2011,7 +2069,7 @@
           "accept": ["^(?:この)(?:ほん|本)は(?:じしょ|辞書)です$"],
           "example": "このほんはじしょです",
           "words": ["this-n", "book", "dictionary"],
-          "key": "three-171-l07"
+          "key": "three-169-l07"
         },
         {
           "kind": "drill",
@@ -2024,120 +2082,16 @@
               "en": "That pen is a ballpoint pen."
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
+              "id": "Buku yang ini.",
+              "en": "This book."
             },
             {
-              "id": "Buku yang mana?",
-              "en": "Which book?"
+              "id": "Orang di sana itu adalah guru.",
+              "en": "That person over there is a teacher."
             }
           ],
           "answer": 0,
-          "key": "three-196-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n"],
-          "meaning": {
-            "id": "ini (+ benda)",
-            "en": "this (+ noun)"
-          },
-          "choices": ["この", "どの", "かみ"],
-          "answer": 0,
-          "key": "three-172-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["over-n", "person", "teacher"],
-          "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
-          },
-          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
-          "key": "three-174-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kono",
-          "prompt": {
-            "id": "Tulis: “Orang di sana itu adalah guru.”",
-            "en": "Write: “That person over there is a teacher.”"
-          },
-          "accept": ["^(?:あの)(?:ひと|人)は(?:せんせい|先生)です$"],
-          "example": "あのひとはせんせいです",
-          "words": ["over-n", "person", "teacher"],
-          "key": "three-175-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["over-n", "person", "teacher"],
-          "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
-          },
-          "choices": ["あのひとはせんせいです", "そのほんです", "このペンはボールペンです"],
-          "answer": 0,
-          "key": "three-173-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "pen", "ballpoint"],
-          "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
-          },
-          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
-          "key": "three-178-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kono",
-          "prompt": {
-            "id": "Tulis: “Pena itu adalah bolpoin.”",
-            "en": "Write: “That pen is a ballpoint pen.”"
-          },
-          "accept": ["^(?:その)(?:ぺん)は(?:ぼーるぺん)です$"],
-          "example": "そのペンはボールペンです",
-          "words": ["that-n", "pen", "ballpoint"],
-          "key": "three-179-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["that-n"],
-          "meaning": {
-            "id": "itu (+ benda)",
-            "en": "that (+ noun)"
-          },
-          "choices": ["その", "どの", "かみ"],
-          "answer": 0,
-          "key": "three-176-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "pen", "ballpoint"],
-          "meaning": {
-            "id": "Pena ini adalah bolpoin.",
-            "en": "This pen is a ballpoint pen."
-          },
-          "tokens": ["この", "ペン", "は", "ボールペン", "です"],
-          "key": "three-182-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "dictionary"],
-          "meaning": {
-            "id": "Itu adalah kamus.",
-            "en": "That is a dictionary."
-          },
-          "tokens": ["それ", "は", "じしょ", "です"],
-          "key": "three-197-l06"
+          "key": "three-189-l03"
         },
         {
           "kind": "drill",
@@ -2150,67 +2104,65 @@
               "en": "That person over there is a teacher."
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
+              "id": "Buku yang ini.",
+              "en": "This book."
             },
             {
-              "id": "Pena ini adalah bolpoin.",
-              "en": "This pen is a ballpoint pen."
+              "id": "Buku ini adalah kamus.",
+              "en": "This book is a dictionary."
             }
           ],
           "answer": 0,
-          "key": "three-198-l02"
+          "key": "three-190-l02"
+        },
+        {
+          "key": "three-191-l05",
+          "kind": "match",
+          "words": ["pencil", "what", "which", "dictionary"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["over", "notebook"],
+          "words": ["this-n"],
           "meaning": {
-            "id": "Yang di sana adalah buku tulis.",
-            "en": "That one over there is a notebook."
+            "id": "ini (+ benda)",
+            "en": "this (+ noun)"
           },
-          "choices": ["あれはノートです", "そのほんです", "どのほんですか"],
+          "choices": ["この", "どの", "かみ"],
           "answer": 0,
-          "key": "three-199-l04"
+          "key": "three-170-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["this-n", "pen", "ballpoint"],
-          "jp": "このペンはボールペンです",
-          "choices": [
-            {
-              "id": "Pena ini adalah bolpoin.",
-              "en": "This pen is a ballpoint pen."
-            },
-            {
-              "id": "Buku yang itu.",
-              "en": "That book."
-            },
-            {
-              "id": "Buku yang mana?",
-              "en": "Which book?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-200-l03"
+          "type": "L06",
+          "words": ["over-n", "person", "teacher"],
+          "meaning": {
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
+          },
+          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
+          "key": "three-172-l06"
         },
         {
           "kind": "write",
           "target": "kono",
           "prompt": {
-            "id": "Tulis: “Buku yang mana?”",
-            "en": "Write: “Which book?”"
+            "id": "Tulis: “Orang di sana itu adalah guru.”",
+            "en": "Write: “That person over there is a teacher.”"
           },
-          "accept": ["^(?:どの)(?:ほん|本)ですか$"],
-          "example": "どのほんですか",
-          "words": ["which-n", "book"],
-          "key": "three-201-l07"
+          "accept": ["^(?:あの)(?:ひと|人)は(?:せんせい|先生)です$"],
+          "example": "あのひとはせんせいです",
+          "words": ["over-n", "person", "teacher"],
+          "key": "three-173-l07"
         },
         {
-          "key": "three-205-l05",
-          "kind": "match",
-          "words": ["siblings", "your-father", "your-mother", "your-older-brother"]
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this-n", "book", "dictionary"],
+          "jp": "このほんはじしょです",
+          "choices": ["このほんはじしょです", "このほんです", "そのペンはボールペンです"],
+          "answer": 0,
+          "key": "three-192-l02j"
         },
         {
           "kind": "drill",
@@ -2232,19 +2184,137 @@
             }
           ],
           "answer": 0,
-          "key": "three-202-l03"
+          "key": "three-193-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["regards"],
+          "words": ["over-n", "person", "teacher"],
           "meaning": {
-            "id": "salam akrab",
-            "en": "let’s get along"
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
           },
-          "choices": ["よろしく", "どの", "あの"],
+          "choices": ["あのひとはせんせいです", "このほんです", "このほんはじしょです"],
           "answer": 0,
-          "key": "three-203-l04"
+          "key": "three-171-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "pen", "ballpoint"],
+          "meaning": {
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
+          },
+          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
+          "key": "three-195-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["which-n", "book"],
+          "jp": "どのほんですか",
+          "choices": [
+            {
+              "id": "Buku yang mana?",
+              "en": "Which book?"
+            },
+            {
+              "id": "Buku yang ini.",
+              "en": "This book."
+            },
+            {
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
+            }
+          ],
+          "answer": 0,
+          "key": "three-196-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["that-n", "pen", "ballpoint"],
+          "meaning": {
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
+          },
+          "choices": ["そのペンはボールペンです", "このほんです", "あのひとはせんせいです"],
+          "answer": 0,
+          "key": "three-197-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["which-n", "book"],
+          "jp": "どのほんですか",
+          "choices": [
+            {
+              "id": "Buku yang mana?",
+              "en": "Which book?"
+            },
+            {
+              "id": "Buku yang ini.",
+              "en": "This book."
+            },
+            {
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
+            }
+          ],
+          "answer": 0,
+          "key": "three-198-l03"
+        },
+        {
+          "kind": "write",
+          "target": "kono",
+          "prompt": {
+            "id": "Tulis: “Pena itu adalah bolpoin.”",
+            "en": "Write: “That pen is a ballpoint pen.”"
+          },
+          "accept": ["^(?:その)(?:ぺん)は(?:ぼーるぺん)です$"],
+          "example": "そのペンはボールペンです",
+          "words": ["that-n", "pen", "ballpoint"],
+          "key": "three-199-l07"
+        },
+        {
+          "key": "three-203-l05",
+          "kind": "match",
+          "words": ["younger-sister", "siblings", "your-father", "your-mother"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["over-n"],
+          "jp": "あの",
+          "choices": [
+            {
+              "id": "di sana itu (+ benda)",
+              "en": "that over there (+ noun)"
+            },
+            {
+              "id": "yang mana (+ benda)",
+              "en": "which (+ noun)"
+            },
+            {
+              "id": "bolpoin",
+              "en": "ballpoint pen"
+            }
+          ],
+          "answer": 0,
+          "key": "three-200-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pencil"],
+          "meaning": {
+            "id": "pensil",
+            "en": "pencil"
+          },
+          "choices": ["えんぴつ", "どの", "この"],
+          "answer": 0,
+          "key": "three-201-l04"
         },
         {
           "kind": "drill",
@@ -2266,7 +2336,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-204-l02"
+          "key": "three-202-l02"
         },
         {
           "kind": "drill",
@@ -2277,24 +2347,24 @@
             "en": "Which book?"
           },
           "tokens": ["どの", "ほん", "ですか"],
-          "key": "three-206-l06"
+          "key": "three-204-l06"
         },
         {
           "kind": "write",
           "target": "kono",
           "prompt": {
-            "id": "Tulis: “Buku yang ini.”",
-            "en": "Write: “This book.”"
+            "id": "Tulis: “Buku yang mana?”",
+            "en": "Write: “Which book?”"
           },
-          "accept": ["^(?:この)(?:ほん|本)です$"],
-          "example": "このほんです",
-          "words": ["this-n", "book"],
-          "key": "three-210-l07"
+          "accept": ["^(?:どの)(?:ほん|本)ですか$"],
+          "example": "どのほんですか",
+          "words": ["which-n", "book"],
+          "key": "three-208-l07"
         },
         {
-          "key": "three-214-l05",
+          "key": "three-212-l05",
           "kind": "match",
-          "words": ["notebook", "pen", "pencil", "what"]
+          "words": ["siblings", "your-father", "your-mother", "your-older-brother"]
         }
       ],
       "sessions": [
@@ -2336,49 +2406,49 @@
             "kono-listen",
             "kono-guided",
             "kono-words",
-            "three-149-l03",
+            "three-147-l03",
             "kono-dialog",
-            "three-151-l05",
+            "three-149-l05",
+            "three-150-l03",
+            "three-148-l02",
+            "three-154-l05",
             "three-152-l03",
-            "three-150-l02",
-            "three-156-l05",
-            "three-154-l03",
-            "three-153-l02",
-            "three-161-l05"
+            "three-151-l02",
+            "three-159-l05"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-169-l04",
-            "three-170-l06",
-            "three-171-l07",
-            "three-196-l03",
-            "three-172-l04",
-            "three-174-l06",
-            "three-175-l07",
-            "three-173-l04",
-            "three-178-l06",
-            "three-179-l07",
-            "three-176-l04",
-            "three-182-l06"
+            "three-167-l04",
+            "three-168-l06",
+            "three-169-l07",
+            "three-189-l03",
+            "three-190-l02",
+            "three-191-l05",
+            "three-170-l04",
+            "three-172-l06",
+            "three-173-l07",
+            "three-192-l02j",
+            "three-193-l03",
+            "three-171-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-197-l06",
-            "three-198-l02",
-            "three-199-l04",
+            "three-195-l06",
+            "three-196-l02",
+            "three-197-l04",
+            "three-198-l03",
+            "three-199-l07",
+            "three-203-l05",
             "three-200-l03",
-            "three-201-l07",
-            "three-205-l05",
-            "three-202-l03",
-            "three-203-l04",
-            "three-204-l02",
-            "three-206-l06",
-            "three-210-l07",
-            "three-214-l05"
+            "three-201-l04",
+            "three-202-l02",
+            "three-204-l06",
+            "three-208-l07",
+            "three-212-l05"
           ]
         }
       ]
@@ -2471,27 +2541,50 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["which-n", "book"],
-          "jp": "どのほんですか",
+          "words": ["this-n", "book"],
+          "jp": "このほんです",
           "choices": [
+            {
+              "id": "Buku yang ini.",
+              "en": "This book."
+            },
             {
               "id": "Buku yang mana?",
               "en": "Which book?"
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
-            },
-            {
-              "id": "Orang di sana itu adalah guru.",
-              "en": "That person over there is a teacher."
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
             }
           ],
           "answer": 0,
-          "key": "four-226-l02"
+          "key": "four-224-l02"
         },
         {
-          "key": "four-227-l05",
+          "kind": "drill",
+          "type": "L04",
+          "words": ["which-n", "book"],
+          "meaning": {
+            "id": "Buku yang mana?",
+            "en": "Which book?"
+          },
+          "choices": ["どのほんですか", "このほんです", "これはじしょです"],
+          "answer": 0,
+          "key": "four-237-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "book"],
+          "meaning": {
+            "id": "Buku yang ini.",
+            "en": "This book."
+          },
+          "tokens": ["この", "ほん", "です"],
+          "key": "four-238-l06"
+        },
+        {
+          "key": "four-225-l05",
           "kind": "match",
           "words": ["school", "university", "classroom", "desk"]
         },
@@ -2515,16 +2608,40 @@
             }
           ],
           "answer": 0,
-          "key": "four-229-l02"
+          "key": "four-227-l02"
         },
         {
-          "key": "four-232-l05",
+          "key": "four-228-l05",
           "kind": "match",
           "words": ["university", "classroom", "desk", "chair"]
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
+          "words": ["this-n", "book"],
+          "meaning": {
+            "id": "Buku yang ini.",
+            "en": "This book."
+          },
+          "choices": ["このほんです", "どのほんですか", "これはじしょです"],
+          "answer": 0,
+          "key": "four-239-l04"
+        },
+        {
+          "kind": "write",
+          "target": "kono",
+          "prompt": {
+            "id": "Tulis: “Buku yang ini.”",
+            "en": "Write: “This book.”"
+          },
+          "accept": ["^(?:この)(?:ほん|本)です$"],
+          "example": "このほんです",
+          "words": ["this-n", "book"],
+          "key": "four-240-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["this-n", "book"],
           "jp": "このほんです",
           "choices": [
@@ -2533,104 +2650,25 @@
               "en": "This book."
             },
             {
-              "id": "Buku yang itu.",
-              "en": "That book."
+              "id": "Buku yang mana?",
+              "en": "Which book?"
             },
             {
-              "id": "Orang di sana itu adalah guru.",
-              "en": "That person over there is a teacher."
+              "id": "Ini adalah kamus.",
+              "en": "This is a dictionary."
             }
           ],
           "answer": 0,
-          "key": "four-231-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["that", "pencil"],
-          "jp": "それはえんぴつです",
-          "choices": [
-            {
-              "id": "Itu adalah pensil.",
-              "en": "That is a pencil."
-            },
-            {
-              "id": "Buku yang itu.",
-              "en": "That book."
-            },
-            {
-              "id": "Pena itu adalah bolpoin.",
-              "en": "That pen is a ballpoint pen."
-            }
-          ],
-          "answer": 0,
-          "key": "four-225-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this", "notebook"],
-          "meaning": {
-            "id": "Ini adalah buku tulis.",
-            "en": "This is a notebook."
-          },
-          "choices": ["これはノートです", "そのほんです", "そのペンはボールペンです"],
-          "answer": 0,
-          "key": "four-241-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "paper"],
-          "meaning": {
-            "id": "Ini adalah kertas.",
-            "en": "This is paper."
-          },
-          "tokens": ["これ", "は", "かみ", "です"],
-          "key": "four-242-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kono",
-          "prompt": {
-            "id": "Tulis: “Buku yang itu.”",
-            "en": "Write: “That book.”"
-          },
-          "accept": ["^(?:その)(?:ほん|本)です$"],
-          "example": "そのほんです",
-          "words": ["that-n", "book"],
-          "key": "four-243-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["that", "book"],
-          "jp": "それはほんです",
-          "choices": [
-            {
-              "id": "Itu adalah buku.",
-              "en": "That is a book."
-            },
-            {
-              "id": "Buku yang itu.",
-              "en": "That book."
-            },
-            {
-              "id": "Pena ini adalah bolpoin.",
-              "en": "This pen is a ballpoint pen."
-            }
-          ],
-          "answer": 0,
-          "key": "four-261-l03"
+          "key": "four-248-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["this", "book"],
           "jp": "これはほんです",
-          "choices": ["これはほんです", "そのほんです", "このペンはボールペンです"],
+          "choices": ["これはほんです", "これはじしょです", "そのペンはボールペンです"],
           "answer": 0,
-          "key": "four-264-l02j"
+          "key": "four-250-l02j"
         },
         {
           "kind": "drill",
@@ -2642,21 +2680,10 @@
           },
           "choices": ["がっこう", "かばん", "いす"],
           "answer": 0,
-          "key": "four-244-l04"
+          "key": "four-241-l04"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eraser", "which"],
-          "meaning": {
-            "id": "Penghapusnya yang mana?",
-            "en": "Which one is the eraser?"
-          },
-          "tokens": ["けしゴム", "は", "どれ", "ですか"],
-          "key": "four-246-l06"
-        },
-        {
-          "key": "four-263-l05",
+          "key": "four-249-l05",
           "kind": "match",
           "words": ["classroom", "desk", "chair", "bag"]
         },
@@ -2680,30 +2707,55 @@
             }
           ],
           "answer": 0,
-          "key": "four-265-l03"
+          "key": "four-251-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["university"],
+          "jp": "だいがく",
+          "choices": [
+            {
+              "id": "universitas",
+              "en": "university"
+            },
+            {
+              "id": "tas",
+              "en": "bag"
+            },
+            {
+              "id": "meja",
+              "en": "desk"
+            }
+          ],
+          "answer": 0,
+          "key": "four-253-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this", "dictionary"],
+          "words": ["university"],
           "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
+            "id": "universitas",
+            "en": "university"
           },
-          "choices": ["これはじしょです", "そのほんです", "このほんです"],
+          "choices": ["だいがく", "かばん", "つくえ"],
           "answer": 0,
-          "key": "four-245-l04"
+          "key": "four-242-l04"
+        },
+        {
+          "key": "four-255-l05",
+          "kind": "match",
+          "words": ["paper", "eraser", "ballpoint", "this-n"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["that", "eraser"],
-          "meaning": {
-            "id": "Itu adalah penghapus.",
-            "en": "That is an eraser."
-          },
-          "tokens": ["それ", "は", "けしゴム", "です"],
-          "key": "four-249-l06"
+          "type": "L02",
+          "words": ["school"],
+          "jp": "がっこう",
+          "choices": ["がっこう", "かばん", "いす"],
+          "answer": 0,
+          "key": "four-254-l02j"
         }
       ],
       "sessions": [
@@ -2720,15 +2772,15 @@
             "carrier-student",
             "school-words",
             "ask-transfer",
-            "four-226-l02",
+            "four-224-l02",
+            "four-237-l04",
+            "four-238-l06",
             "carrier-what",
             "kono-transfer",
-            "four-227-l05",
-            "four-229-l02",
+            "four-225-l05",
             "carrier-book",
-            "four-232-l05",
-            "four-231-l02",
-            "four-225-l03"
+            "four-227-l02",
+            "four-228-l05"
           ]
         },
         {
@@ -2751,17 +2803,17 @@
           ],
           "exercises": [
             "furniture-words",
+            "four-239-l04",
+            "four-240-l07",
+            "four-248-l03",
+            "four-250-l02j",
             "four-241-l04",
-            "four-242-l06",
-            "four-243-l07",
-            "four-261-l03",
-            "four-264-l02j",
-            "four-244-l04",
-            "four-246-l06",
-            "four-263-l05",
-            "four-265-l03",
-            "four-245-l04",
-            "four-249-l06"
+            "four-249-l05",
+            "four-251-l03",
+            "four-253-l02",
+            "four-242-l04",
+            "four-255-l05",
+            "four-254-l02j"
           ]
         }
       ]
@@ -2902,58 +2954,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "pencil"],
+          "words": ["this", "what"],
           "meaning": {
-            "id": "Ini adalah pensil.",
-            "en": "This is a pencil."
+            "id": "Ini apa?",
+            "en": "What is this?"
           },
-          "tokens": ["これ", "は", "えんぴつ", "です"],
-          "key": "palm-267-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this", "pencil"],
-          "meaning": {
-            "id": "Ini adalah pensil.",
-            "en": "This is a pencil."
-          },
-          "choices": ["これはえんぴつです", "そのほんです", "そのペンはボールペンです"],
-          "answer": 0,
-          "key": "palm-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this", "pencil"],
-          "jp": "これはえんぴつです",
-          "choices": [
-            {
-              "id": "Ini adalah pensil.",
-              "en": "This is a pencil."
-            },
-            {
-              "id": "Buku yang itu.",
-              "en": "That book."
-            },
-            {
-              "id": "Pena itu adalah bolpoin.",
-              "en": "That pen is a ballpoint pen."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-269-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "book"],
-          "meaning": {
-            "id": "Buku yang ini.",
-            "en": "This book."
-          },
-          "tokens": ["この", "ほん", "です"],
-          "key": "palm-270-l06"
+          "tokens": ["これ", "は", "なん", "ですか"],
+          "key": "palm-265-l06"
         },
         {
           "kind": "drill",
@@ -2963,51 +2970,118 @@
             "id": "Ini apa?",
             "en": "What is this?"
           },
-          "choices": ["これはなんですか", "これはえんぴつです", "このペンはボールペンです"],
+          "choices": ["これはなんですか", "このほんです", "このほんはじしょです"],
+          "answer": 0,
+          "key": "palm-267-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["this", "what"],
+          "jp": "これはなんですか",
+          "choices": [
+            {
+              "id": "Ini apa?",
+              "en": "What is this?"
+            },
+            {
+              "id": "Buku yang ini.",
+              "en": "This book."
+            },
+            {
+              "id": "Buku ini adalah kamus.",
+              "en": "This book is a dictionary."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-268-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this", "what"],
+          "jp": "これはなんですか",
+          "choices": [
+            {
+              "id": "Ini apa?",
+              "en": "What is this?"
+            },
+            {
+              "id": "Buku yang ini.",
+              "en": "This book."
+            },
+            {
+              "id": "Buku ini adalah kamus.",
+              "en": "This book is a dictionary."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-266-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["paper"],
+          "jp": "かみ",
+          "choices": [
+            {
+              "id": "kertas",
+              "en": "paper"
+            },
+            {
+              "id": "tas",
+              "en": "bag"
+            },
+            {
+              "id": "universitas",
+              "en": "university"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-270-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["paper"],
+          "meaning": {
+            "id": "kertas",
+            "en": "paper"
+          },
+          "choices": ["かみ", "かばん", "だいがく"],
           "answer": 0,
           "key": "palm-271-l04"
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["this", "what"],
+          "jp": "これはなんですか",
+          "choices": ["これはなんですか", "このほんです", "このほんはじしょです"],
+          "answer": 0,
+          "key": "palm-269-l02j"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["this", "pen"],
-          "jp": "これはペンです",
+          "words": ["eraser"],
+          "jp": "けしゴム",
           "choices": [
             {
-              "id": "Ini adalah pena.",
-              "en": "This is a pen."
+              "id": "penghapus",
+              "en": "eraser"
             },
             {
-              "id": "Ini adalah pensil.",
-              "en": "This is a pencil."
+              "id": "tas",
+              "en": "bag"
             },
             {
-              "id": "Pena ini adalah bolpoin.",
-              "en": "This pen is a ballpoint pen."
+              "id": "sekolah",
+              "en": "school"
             }
           ],
           "answer": 0,
-          "key": "palm-272-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["that", "pencil"],
-          "jp": "それはえんぴつです",
-          "choices": ["それはえんぴつです", "これはえんぴつです", "このペンはボールペンです"],
-          "answer": 0,
-          "key": "palm-283-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "book"],
-          "meaning": {
-            "id": "Buku yang itu.",
-            "en": "That book."
-          },
-          "tokens": ["その", "ほん", "です"],
-          "key": "palm-273-l06"
+          "key": "palm-275-l03"
         }
       ],
       "sessions": [
@@ -3016,16 +3090,16 @@
           "exercises": [
             "palm-kosoa",
             "palm-listen",
-            "palm-267-l06",
-            "palm-268-l04",
-            "palm-269-l03",
+            "palm-265-l06",
+            "palm-267-l04",
+            "palm-268-l03",
             "palm-ask",
-            "palm-270-l06",
+            "palm-266-l02",
+            "palm-270-l03",
             "palm-271-l04",
-            "palm-272-l03",
             "palm-kono",
-            "palm-283-l02j",
-            "palm-273-l06"
+            "palm-269-l02j",
+            "palm-275-l03"
           ]
         }
       ]
@@ -3046,7 +3120,7 @@
             "id": "Ada kursi jauh di sana. Bilang itu kursi.",
             "en": "A chair is over there. Say that is a chair."
           },
-          "accept": ["^(?:あれ)は(?:いす|椅子)です$"],
+          "accept": ["^(?:あれ)は(?:椅子|いす)です$"],
           "example": "あれはいすです",
           "words": ["over", "chair"]
         },
@@ -3196,104 +3270,114 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["that", "dictionary"],
+          "words": ["eraser"],
           "meaning": {
-            "id": "Itu adalah kamus.",
-            "en": "That is a dictionary."
+            "id": "penghapus",
+            "en": "eraser"
           },
-          "choices": ["それはじしょです", "これはえんぴつです", "そのほんです"],
+          "choices": ["けしゴム", "かばん", "がっこう"],
           "answer": 0,
-          "key": "review-287-l04"
+          "key": "review-285-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["this", "notebook"],
-          "jp": "これはノートです",
+          "words": ["ballpoint"],
+          "jp": "ボールペン",
           "choices": [
             {
-              "id": "Ini adalah buku tulis.",
-              "en": "This is a notebook."
-            },
-            {
-              "id": "Ini adalah pensil.",
-              "en": "This is a pencil."
-            },
-            {
-              "id": "Pena ini adalah bolpoin.",
-              "en": "This pen is a ballpoint pen."
-            }
-          ],
-          "answer": 0,
-          "key": "review-288-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["over"],
-          "meaning": {
-            "id": "yang di sana",
-            "en": "that one over there"
-          },
-          "choices": ["あれ", "かばん", "きょうしつ"],
-          "answer": 0,
-          "key": "review-290-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["notebook"],
-          "jp": "ノート",
-          "choices": [
-            {
-              "id": "buku tulis",
-              "en": "notebook"
+              "id": "bolpoin",
+              "en": "ballpoint pen"
             },
             {
               "id": "tas",
               "en": "bag"
             },
             {
-              "id": "ruang kelas",
-              "en": "classroom"
+              "id": "universitas",
+              "en": "university"
             }
           ],
           "answer": 0,
-          "key": "review-291-l03"
+          "key": "review-286-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["notebook"],
-          "jp": "ノート",
+          "words": ["dictionary"],
+          "jp": "じしょ",
           "choices": [
             {
-              "id": "buku tulis",
-              "en": "notebook"
+              "id": "kamus",
+              "en": "dictionary"
             },
             {
               "id": "tas",
               "en": "bag"
             },
             {
-              "id": "ruang kelas",
-              "en": "classroom"
+              "id": "sekolah",
+              "en": "school"
             }
           ],
           "answer": 0,
-          "key": "review-292-l02"
+          "key": "review-287-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this", "paper"],
+          "words": ["ballpoint"],
           "meaning": {
-            "id": "Ini adalah kertas.",
-            "en": "This is paper."
+            "id": "bolpoin",
+            "en": "ballpoint pen"
           },
-          "choices": ["これはかみです", "これはえんぴつです", "そのペンはボールペンです"],
+          "choices": ["ボールペン", "かばん", "だいがく"],
           "answer": 0,
-          "key": "review-293-l04"
+          "key": "review-288-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["which-n"],
+          "jp": "どの",
+          "choices": [
+            {
+              "id": "yang mana (+ benda)",
+              "en": "which (+ noun)"
+            },
+            {
+              "id": "tas",
+              "en": "bag"
+            },
+            {
+              "id": "meja",
+              "en": "desk"
+            }
+          ],
+          "answer": 0,
+          "key": "review-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["paper"],
+          "jp": "かみ",
+          "choices": [
+            {
+              "id": "kertas",
+              "en": "paper"
+            },
+            {
+              "id": "tas",
+              "en": "bag"
+            },
+            {
+              "id": "universitas",
+              "en": "university"
+            }
+          ],
+          "answer": 0,
+          "key": "review-290-l02"
         }
       ],
       "sessions": [
@@ -3303,19 +3387,19 @@
             "review-kosoa",
             "review-listen",
             "review-words-1",
-            "review-287-l04",
-            "review-288-l03",
+            "review-285-l04",
+            "review-286-l03",
             "review-words-2",
             "review-ask",
             "review-words-3",
-            "review-290-l04",
+            "review-287-l02",
             "review-words-4",
-            "review-291-l03",
+            "review-288-l04",
             "review-words-5",
-            "review-292-l02",
+            "review-289-l03",
             "review-kono",
             "review-words-6",
-            "review-293-l04"
+            "review-290-l02"
           ]
         }
       ]

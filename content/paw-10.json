@@ -582,55 +582,6 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["spicy"],
-          "jp": "からいです",
-          "choices": [
-            {
-              "id": "Pedas.",
-              "en": "It's spicy."
-            },
-            {
-              "id": "Di situ.",
-              "en": "It's there."
-            },
-            {
-              "id": "Gurunya ada di dalam gedung.",
-              "en": "The teacher is inside the building."
-            }
-          ],
-          "answer": 0,
-          "key": "one-02-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["water"],
-          "jp": "みずをください",
-          "choices": [
-            {
-              "id": "Minta air.",
-              "en": "Water, please."
-            },
-            {
-              "id": "Di situ.",
-              "en": "It's there."
-            },
-            {
-              "id": "Gurunya ada di dalam gedung.",
-              "en": "The teacher is inside the building."
-            }
-          ],
-          "answer": 0,
-          "key": "one-01-l03"
-        },
-        {
-          "key": "one-03-l05",
-          "kind": "match",
-          "words": ["hour-o", "minute", "clock", "ichiji"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["minute"],
           "jp": "ふん",
           "choices": [
@@ -648,7 +599,24 @@
             }
           ],
           "answer": 0,
-          "key": "one-05-l02"
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hour-o"],
+          "meaning": {
+            "id": "jam (pukul)",
+            "en": "o'clock"
+          },
+          "choices": ["じ", "いっぷん", "とけい"],
+          "answer": 0,
+          "key": "one-22-l04"
+        },
+        {
+          "key": "one-01-l05",
+          "kind": "match",
+          "words": ["hour-o", "minute", "clock", "ichiji"]
         },
         {
           "kind": "drill",
@@ -670,59 +638,81 @@
             }
           ],
           "answer": 0,
-          "key": "one-04-l03"
+          "key": "one-02-l03"
         },
         {
-          "key": "one-08-l05",
+          "kind": "drill",
+          "type": "L02",
+          "words": ["clock"],
+          "jp": "とけい",
+          "choices": [
+            {
+              "id": "jam dinding",
+              "en": "clock"
+            },
+            {
+              "id": "satu menit",
+              "en": "one minute"
+            },
+            {
+              "id": "jam (pukul)",
+              "en": "o'clock"
+            }
+          ],
+          "answer": 0,
+          "key": "one-06-l02"
+        },
+        {
+          "key": "one-04-l05",
           "kind": "match",
           "words": ["minute", "clock", "ichiji", "ippun"]
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["convenient"],
-          "jp": "べんりです",
+          "type": "L03",
+          "words": ["minute"],
+          "jp": "ふん",
           "choices": [
             {
-              "id": "Praktis.",
-              "en": "It's handy."
+              "id": "menit",
+              "en": "minute"
             },
             {
-              "id": "Di situ.",
-              "en": "It's there."
+              "id": "satu menit",
+              "en": "one minute"
             },
             {
-              "id": "Tokonya ada di lantai satu.",
-              "en": "The shop is on the first floor."
+              "id": "jam satu",
+              "en": "one o'clock"
             }
           ],
           "answer": 0,
-          "key": "one-07-l02"
+          "key": "one-05-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nihyaku", "yen"],
-          "jp": "にひゃくえんです",
+          "type": "L02",
+          "words": ["ichiji"],
+          "jp": "いちじ",
           "choices": [
             {
-              "id": "Dua ratus yen.",
-              "en": "Two hundred yen."
+              "id": "jam satu",
+              "en": "one o'clock"
             },
             {
-              "id": "Di situ.",
-              "en": "It's there."
+              "id": "satu menit",
+              "en": "one minute"
             },
             {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
+              "id": "jam (pukul)",
+              "en": "o'clock"
             }
           ],
           "answer": 0,
-          "key": "one-06-l03"
+          "key": "one-09-l02"
         },
         {
-          "key": "one-13-l05",
+          "key": "one-07-l05",
           "kind": "match",
           "words": ["clock", "ichiji", "ippun"]
         },
@@ -734,7 +724,7 @@
             "id": "Jam berapa?",
             "en": "What time is it?"
           },
-          "choices": ["なんじですか", "ろくじはんです", "さんじはんです"],
+          "choices": ["なんじですか", "じゅうじごふんです", "そこです"],
           "answer": 0,
           "key": "one-23-l04"
         },
@@ -750,64 +740,28 @@
           "key": "one-24-l06"
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that-n", "dictionary", "old"],
-          "meaning": {
-            "id": "Kamus itu lama.",
-            "en": "That dictionary is old."
-          },
-          "before": "そのじしょ",
-          "after": "ふるいです",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "one-25-l09"
-        },
-        {
           "kind": "write",
           "target": "ji",
           "prompt": {
             "id": "Tulis: “Jam satu.”",
             "en": "Write: “It's one o'clock.”"
           },
-          "accept": ["^(?:いちじ|一時|1時)です$"],
+          "accept": ["^(?:いちじ|1時|一時)です$"],
           "example": "いちじです",
           "words": ["ichiji"],
-          "key": "one-26-l07"
+          "key": "one-25-l07"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hour-o"],
+          "words": ["minute"],
           "meaning": {
-            "id": "jam (pukul)",
-            "en": "o'clock"
+            "id": "menit",
+            "en": "minute"
           },
-          "choices": ["じ", "ごふん", "いちじはん"],
+          "choices": ["ふん", "ごふん", "なんじ"],
           "answer": 0,
-          "key": "one-27-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["three", "hour-o", "half"],
-          "meaning": {
-            "id": "Jam setengah empat.",
-            "en": "It's half past three."
-          },
-          "tokens": ["さん", "じ", "はん", "です"],
-          "key": "one-29-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "outside", "iru-masu"],
-          "meaning": {
-            "id": "Temanku ada di luar.",
-            "en": "My friend is outside."
-          },
-          "tokens": ["ともだち", "は", "そと", "に", "います"],
-          "key": "one-39-l06"
+          "key": "one-26-l04"
         },
         {
           "kind": "drill",
@@ -820,91 +774,111 @@
               "en": "What time is it?"
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
             },
             {
-              "id": "Jam setengah empat.",
-              "en": "It's half past three."
+              "id": "Di situ.",
+              "en": "It's there."
             }
           ],
           "answer": 0,
-          "key": "one-40-l02"
+          "key": "one-33-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["juice"],
+          "words": ["ichiji"],
           "meaning": {
-            "id": "Minta jus.",
-            "en": "Juice, please."
+            "id": "Jam satu.",
+            "en": "It's one o'clock."
           },
-          "choices": ["ジュースをください", "ろくじはんです", "さんじはんです"],
+          "choices": ["いちじです", "じゅうじごふんです", "なんじですか"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-27-l04"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["friend", "healthy"],
-          "meaning": {
-            "id": "Temanku sehat.",
-            "en": "My friend is well."
-          },
-          "before": "ともだち",
-          "after": "げんきです",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "one-42-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sanbyaku", "yen"],
-          "jp": "さんびゃくえんです",
+          "type": "L02",
+          "words": ["ichiji"],
+          "jp": "いちじです",
           "choices": [
             {
-              "id": "Tiga ratus yen.",
-              "en": "Three hundred yen."
+              "id": "Jam satu.",
+              "en": "It's one o'clock."
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
             },
             {
-              "id": "Jam dua.",
-              "en": "It's two o'clock."
+              "id": "Jam berapa?",
+              "en": "What time is it?"
             }
           ],
           "answer": 0,
-          "key": "one-43-l03"
+          "key": "one-39-l02"
         },
         {
-          "kind": "write",
-          "target": "ji",
-          "prompt": {
-            "id": "Tulis: “Jam dua.”",
-            "en": "Write: “It's two o'clock.”"
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ten", "hour-o", "gofun"],
+          "meaning": {
+            "id": "Jam sepuluh lewat lima.",
+            "en": "It's five past ten."
           },
-          "accept": ["^(?:二|に|2)(?:時|じ)です$"],
-          "example": "にじです",
-          "words": ["two", "hour-o"],
-          "key": "one-44-l07"
-        },
-        {
-          "key": "one-48-l05",
-          "kind": "match",
-          "words": ["clock", "ichiji", "ippun", "ichijihan"]
+          "choices": ["じゅうじごふんです", "いちじです", "そこです"],
+          "answer": 0,
+          "key": "one-40-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pen"],
-          "jp": "ペン",
+          "words": ["nanji"],
+          "jp": "なんじですか",
           "choices": [
             {
-              "id": "pena",
-              "en": "pen"
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            },
+            {
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
+            },
+            {
+              "id": "Di situ.",
+              "en": "It's there."
+            }
+          ],
+          "answer": 0,
+          "key": "one-41-l03"
+        },
+        {
+          "key": "one-45-l05",
+          "kind": "match",
+          "words": ["sanbon", "nin", "hitori", "futari"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yottsu"],
+          "meaning": {
+            "id": "empat (buah)",
+            "en": "four (things)"
+          },
+          "choices": ["よっつ", "ごふん", "とけい"],
+          "answer": 0,
+          "key": "one-43-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["clock"],
+          "jp": "とけい",
+          "choices": [
+            {
+              "id": "jam dinding",
+              "en": "clock"
             },
             {
               "id": "lima menit",
@@ -916,66 +890,95 @@
             }
           ],
           "answer": 0,
-          "key": "one-45-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["minute"],
-          "meaning": {
-            "id": "menit",
-            "en": "minute"
-          },
-          "choices": ["ふん", "ごふん", "なんじ"],
-          "answer": 0,
-          "key": "one-46-l04"
+          "key": "one-42-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["university"],
-          "jp": "だいがく",
+          "words": ["ippun"],
+          "jp": "いっぷん",
           "choices": [
             {
-              "id": "universitas",
-              "en": "university"
+              "id": "satu menit",
+              "en": "one minute"
             },
             {
               "id": "lima menit",
               "en": "five minutes"
             },
             {
-              "id": "jam setengah dua",
-              "en": "half past one"
+              "id": "jam berapa",
+              "en": "what time"
             }
           ],
           "answer": 0,
-          "key": "one-47-l02"
+          "key": "one-44-l02"
+        },
+        {
+          "key": "one-50-l05",
+          "kind": "match",
+          "words": ["clock", "ichiji", "ippun", "ichijihan"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tv", "beside", "table", "aru-masu"],
-          "meaning": {
-            "id": "Ada meja di samping TV.",
-            "en": "There's a table beside the TV."
-          },
-          "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
-          "key": "one-49-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "plate", "pretty"],
-          "meaning": {
-            "id": "Piring ini cantik.",
-            "en": "This plate is pretty."
-          },
-          "before": "このさら",
-          "after": "きれいです",
-          "choices": ["は", "の", "を"],
+          "type": "L03",
+          "words": ["ichiji"],
+          "jp": "いちじです",
+          "choices": [
+            {
+              "id": "Jam satu.",
+              "en": "It's one o'clock."
+            },
+            {
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
+            },
+            {
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            }
+          ],
           "answer": 0,
-          "key": "one-52-l09"
+          "key": "one-46-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["clock"],
+          "meaning": {
+            "id": "jam dinding",
+            "en": "clock"
+          },
+          "choices": ["とけい", "ごふん", "いっぷん"],
+          "answer": 0,
+          "key": "one-48-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hitori"],
+          "jp": "ひとり",
+          "choices": [
+            {
+              "id": "satu orang",
+              "en": "one person"
+            },
+            {
+              "id": "lima menit",
+              "en": "five minutes"
+            },
+            {
+              "id": "jam berapa",
+              "en": "what time"
+            }
+          ],
+          "answer": 0,
+          "key": "one-49-l02"
+        },
+        {
+          "key": "one-55-l05",
+          "kind": "match",
+          "words": ["nin", "hitori", "futari", "hundred"]
         }
       ],
       "sessions": [
@@ -989,15 +992,15 @@
             "ji-read",
             "ji-guided",
             "time-words",
-            "one-02-l02",
-            "one-01-l03",
-            "one-03-l05",
-            "one-05-l02",
-            "one-04-l03",
-            "one-08-l05",
-            "one-07-l02",
-            "one-06-l03",
-            "one-13-l05"
+            "one-03-l02",
+            "one-22-l04",
+            "one-01-l05",
+            "one-02-l03",
+            "one-06-l02",
+            "one-04-l05",
+            "one-05-l03",
+            "one-09-l02",
+            "one-07-l05"
           ]
         },
         {
@@ -1046,13 +1049,13 @@
             "one-time-words",
             "one-23-l04",
             "one-24-l06",
-            "one-25-l09",
-            "one-26-l07",
+            "one-25-l07",
             "carrier-minute",
             "ask-time-words",
+            "one-26-l04",
             "carrier-half",
-            "one-27-l04",
-            "one-29-l06"
+            "one-33-l02",
+            "one-27-l04"
           ]
         },
         {
@@ -1062,18 +1065,18 @@
             }
           ],
           "exercises": [
-            "one-39-l06",
-            "one-40-l02",
-            "one-41-l04",
-            "one-42-l09",
-            "one-43-l03",
-            "one-44-l07",
-            "one-48-l05",
-            "one-45-l03",
-            "one-46-l04",
-            "one-47-l02",
-            "one-49-l06",
-            "one-52-l09"
+            "one-39-l02",
+            "one-40-l04",
+            "one-41-l03",
+            "one-45-l05",
+            "one-43-l04",
+            "one-42-l03",
+            "one-44-l02",
+            "one-50-l05",
+            "one-46-l03",
+            "one-48-l04",
+            "one-49-l02",
+            "one-55-l05"
           ]
         }
       ]
@@ -1226,7 +1229,7 @@
             "id": "Bilang kamu makan jam enam.",
             "en": "Say you eat at six."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|6|六)(?:時|じ)に(?:食べます|たべます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:時|じ)に(?:食べます|たべます)$"],
           "example": "ろくじにたべます",
           "words": ["self", "six", "hour-o", "eat-masu"]
         },
@@ -1251,12 +1254,12 @@
               "en": "I eat at six."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             },
             {
-              "id": "Malam ini saya makan ramen.",
-              "en": "I'll eat ramen tonight."
+              "id": "Besok saya makan kari.",
+              "en": "I'll eat curry tomorrow."
             }
           ],
           "answer": 0,
@@ -1273,12 +1276,12 @@
               "en": "I eat at six."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             },
             {
-              "id": "Malam ini saya makan ramen.",
-              "en": "I'll eat ramen tonight."
+              "id": "Besok saya makan kari.",
+              "en": "I'll eat curry tomorrow."
             }
           ],
           "answer": 0,
@@ -1349,12 +1352,12 @@
               "en": "I'll eat curry tomorrow."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             },
             {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
+              "id": "Jam satu.",
+              "en": "It's one o'clock."
             }
           ],
           "answer": 0,
@@ -1371,12 +1374,12 @@
               "en": "I'll eat curry tomorrow."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             },
             {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
+              "id": "Jam satu.",
+              "en": "It's one o'clock."
             }
           ],
           "answer": 0,
@@ -1390,7 +1393,7 @@
             "id": "Saya makan jam enam.",
             "en": "I eat at six."
           },
-          "choices": ["ろくじにたべます", "きょうコーヒーをのみます", "こんばんラーメンをたべます"],
+          "choices": ["ろくじにたべます", "はちじにばんごはんをたべます", "あしたカレーをたべます"],
           "answer": 0,
           "key": "two-87-l04"
         },
@@ -1420,16 +1423,35 @@
           "key": "two-89-l09"
         },
         {
-          "kind": "write",
-          "target": "when",
-          "prompt": {
-            "id": "Tulis: “Hari ini saya minum kopi.”",
-            "en": "Write: “I'll drink coffee today.”"
-          },
-          "accept": ["^(?:きょう|今日)(?:こーひー|珈琲)を(?:のみます|飲みます)$"],
-          "example": "きょうコーヒーをのみます",
-          "words": ["today", "coffee", "drink-masu"],
-          "key": "two-90-l07"
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eight", "hour-o", "dinner", "eat-masu"],
+          "jp": "はちじにばんごはんをたべます",
+          "choices": [
+            {
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
+            },
+            {
+              "id": "Besok saya makan kari.",
+              "en": "I'll eat curry tomorrow."
+            },
+            {
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-103-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["six", "hour-o", "eat-masu"],
+          "jp": "ろくじにたべます",
+          "choices": ["ろくじにたべます", "はちじにばんごはんをたべます", "あしたカレーをたべます"],
+          "answer": 0,
+          "key": "two-105-l02j"
         },
         {
           "kind": "drill",
@@ -1441,7 +1463,7 @@
           },
           "choices": ["きょう", "はんぶん", "こんばん"],
           "answer": 0,
-          "key": "two-91-l04"
+          "key": "two-90-l04"
         },
         {
           "kind": "drill",
@@ -1452,7 +1474,7 @@
             "en": "I'll eat curry tomorrow."
           },
           "tokens": ["あした", "カレー", "を", "たべます"],
-          "key": "two-93-l06"
+          "key": "two-92-l06"
         },
         {
           "kind": "drill",
@@ -1466,31 +1488,56 @@
           "after": "たべます",
           "choices": ["を", "は", "も"],
           "answer": 0,
-          "key": "two-94-l09"
+          "key": "two-93-l09"
         },
         {
-          "kind": "write",
-          "target": "ji",
-          "prompt": {
-            "id": "Tulis: “Jam setengah tujuh.”",
-            "en": "Write: “It's half past six.”"
-          },
-          "accept": ["^(?:ろく|6|六)(?:時|じ)(?:はん|半)です$"],
-          "example": "ろくじはんです",
-          "words": ["six", "hour-o", "half"],
-          "key": "two-95-l07"
+          "key": "two-104-l05",
+          "kind": "match",
+          "words": ["yesterday", "tonight", "one-day", "half-part"]
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "curry", "eat-masu"],
-          "meaning": {
-            "id": "Besok saya makan kari.",
-            "en": "I'll eat curry tomorrow."
-          },
-          "choices": ["あしたカレーをたべます", "きょうコーヒーをのみます", "ろくじにたべます"],
+          "type": "L03",
+          "words": ["tomorrow"],
+          "jp": "あした",
+          "choices": [
+            {
+              "id": "besok",
+              "en": "tomorrow"
+            },
+            {
+              "id": "separuh",
+              "en": "half (a part)"
+            },
+            {
+              "id": "kemarin",
+              "en": "yesterday"
+            }
+          ],
           "answer": 0,
-          "key": "two-92-l04"
+          "key": "two-106-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tomorrow"],
+          "jp": "あした",
+          "choices": [
+            {
+              "id": "besok",
+              "en": "tomorrow"
+            },
+            {
+              "id": "separuh",
+              "en": "half (a part)"
+            },
+            {
+              "id": "kemarin",
+              "en": "yesterday"
+            }
+          ],
+          "answer": 0,
+          "key": "two-108-l02"
         },
         {
           "kind": "drill",
@@ -1501,7 +1548,19 @@
             "en": "I have dinner at eight."
           },
           "tokens": ["はち", "じ", "に", "ばんごはん", "を", "たべます"],
-          "key": "two-98-l06"
+          "key": "two-113-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tomorrow", "curry", "eat-masu"],
+          "meaning": {
+            "id": "Besok saya makan kari.",
+            "en": "I'll eat curry tomorrow."
+          },
+          "choices": ["あしたカレーをたべます", "はちじにばんごはんをたべます", "いちじです"],
+          "answer": 0,
+          "key": "two-114-l04"
         },
         {
           "kind": "drill",
@@ -1515,179 +1574,151 @@
           "after": "ばんごはんをたべます",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-99-l09"
+          "key": "two-115-l09"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["shop", "next-door", "supermarket", "aru-masu"],
-          "meaning": {
-            "id": "Ada supermarket di sebelah toko.",
-            "en": "There's a supermarket next to the shop."
-          },
-          "tokens": ["みせ", "の", "となり", "に", "スーパー", "が", "あります"],
-          "key": "two-113-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ichiji"],
-          "jp": "いちじです",
+          "type": "L03",
+          "words": ["ten", "hour-o", "gofun"],
+          "jp": "じゅうじごふんです",
           "choices": [
+            {
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
+            },
             {
               "id": "Jam satu.",
               "en": "It's one o'clock."
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
-            },
-            {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             }
           ],
           "answer": 0,
-          "key": "two-114-l02"
+          "key": "two-116-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["milk"],
-          "meaning": {
-            "id": "Minta susu.",
-            "en": "Milk, please."
-          },
-          "choices": ["ぎゅうにゅうをください", "きょうコーヒーをのみます", "ろくじにたべます"],
+          "type": "L02",
+          "words": ["futari"],
+          "jp": "ふたり",
+          "choices": [
+            {
+              "id": "dua orang",
+              "en": "two people"
+            },
+            {
+              "id": "separuh",
+              "en": "half (a part)"
+            },
+            {
+              "id": "hari ini",
+              "en": "today"
+            }
+          ],
           "answer": 0,
-          "key": "two-115-l04"
+          "key": "two-119-l02"
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tonight", "ramen", "eat-masu"],
-          "meaning": {
-            "id": "Malam ini saya makan ramen.",
-            "en": "I'll eat ramen tonight."
-          },
-          "before": "こんばんラーメン",
-          "after": "たべます",
-          "choices": ["を", "は", "も"],
-          "answer": 0,
-          "key": "two-116-l09"
+          "key": "two-120-l05",
+          "kind": "match",
+          "words": ["tonight", "one-day", "half-part"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["juice", "how-much"],
-          "jp": "ジュースはいくらですか",
+          "words": ["gram"],
+          "jp": "グラム",
           "choices": [
             {
-              "id": "Jusnya berapa?",
-              "en": "How much is the juice?"
+              "id": "gram",
+              "en": "gram"
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "separuh",
+              "en": "half (a part)"
             },
             {
-              "id": "Malam ini saya makan ramen.",
-              "en": "I'll eat ramen tonight."
+              "id": "kemarin",
+              "en": "yesterday"
             }
           ],
           "answer": 0,
           "key": "two-117-l03"
         },
         {
-          "key": "two-121-l05",
-          "kind": "match",
-          "words": ["desk", "chair", "bag", "zero"]
-        },
-        {
           "kind": "drill",
           "type": "L04",
-          "words": ["yeah"],
-          "meaning": {
-            "id": "iya",
-            "en": "yeah"
-          },
-          "choices": ["ええ", "はんぶん", "いちにち"],
-          "answer": 0,
-          "key": "two-119-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["tomorrow"],
-          "jp": "あした",
-          "choices": [
-            {
-              "id": "besok",
-              "en": "tomorrow"
-            },
-            {
-              "id": "separuh",
-              "en": "half (a part)"
-            },
-            {
-              "id": "kemarin",
-              "en": "yesterday"
-            }
-          ],
+          "meaning": {
+            "id": "besok",
+            "en": "tomorrow"
+          },
+          "choices": ["あした", "はんぶん", "きのう"],
           "answer": 0,
-          "key": "two-118-l03"
+          "key": "two-118-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tomorrow"],
-          "jp": "あした",
+          "words": ["yesterday"],
+          "jp": "きのう",
           "choices": [
             {
-              "id": "besok",
-              "en": "tomorrow"
+              "id": "kemarin",
+              "en": "yesterday"
             },
             {
               "id": "separuh",
               "en": "half (a part)"
             },
             {
-              "id": "kemarin",
-              "en": "yesterday"
+              "id": "malam ini",
+              "en": "tonight"
             }
           ],
           "answer": 0,
-          "key": "two-120-l02"
+          "key": "two-124-l02"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tonight", "ramen", "eat-masu"],
-          "meaning": {
-            "id": "Malam ini saya makan ramen.",
-            "en": "I'll eat ramen tonight."
-          },
-          "tokens": ["こんばん", "ラーメン", "を", "たべます"],
-          "key": "two-122-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that-n", "bag", "sturdy"],
-          "meaning": {
-            "id": "Tas itu kuat.",
-            "en": "That bag is sturdy."
-          },
-          "before": "そのかばん",
-          "after": "じょうぶです",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "two-125-l09"
-        },
-        {
-          "key": "two-130-l05",
+          "key": "two-125-l05",
           "kind": "match",
-          "words": ["yesterday", "tonight", "one-day", "half-part"]
+          "words": ["hitori", "futari", "hundred", "thousand"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["eight", "hour-o", "dinner", "eat-masu"],
+          "meaning": {
+            "id": "Saya makan malam jam delapan.",
+            "en": "I have dinner at eight."
+          },
+          "choices": ["はちじにばんごはんをたべます", "あしたカレーをたべます", "なんじですか"],
+          "answer": 0,
+          "key": "two-121-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yesterday"],
+          "jp": "きのう",
+          "choices": [
+            {
+              "id": "kemarin",
+              "en": "yesterday"
+            },
+            {
+              "id": "separuh",
+              "en": "half (a part)"
+            },
+            {
+              "id": "malam ini",
+              "en": "tonight"
+            }
+          ],
+          "answer": 0,
+          "key": "two-122-l03"
         }
       ],
       "sessions": [
@@ -1751,31 +1782,31 @@
             "two-87-l04",
             "two-88-l06",
             "two-89-l09",
-            "two-90-l07",
-            "two-91-l04",
-            "two-93-l06",
-            "two-94-l09",
-            "two-95-l07",
-            "two-92-l04",
-            "two-98-l06",
-            "two-99-l09"
+            "two-103-l03",
+            "two-105-l02j",
+            "two-90-l04",
+            "two-92-l06",
+            "two-93-l09",
+            "two-104-l05",
+            "two-106-l03",
+            "two-108-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "two-113-l06",
-            "two-114-l02",
-            "two-115-l04",
-            "two-116-l09",
+            "two-114-l04",
+            "two-115-l09",
+            "two-116-l03",
+            "two-119-l02",
+            "two-120-l05",
             "two-117-l03",
-            "two-121-l05",
-            "two-119-l04",
-            "two-118-l03",
-            "two-120-l02",
-            "two-122-l06",
-            "two-125-l09",
-            "two-130-l05"
+            "two-118-l04",
+            "two-124-l02",
+            "two-125-l05",
+            "two-121-l04",
+            "two-122-l03"
           ]
         }
       ]
@@ -2011,7 +2042,7 @@
             "id": "Bilang ulang tahunmu bulan Mei.",
             "en": "Say your birthday is in May."
           },
-          "accept": ["^(?:(?:たんじょうび|誕生日)は)?(?:五|ご|5)(?:がつ|月)です$"],
+          "accept": ["^(?:(?:たんじょうび|誕生日)は)?(?:ご|5|五)(?:がつ|月)です$"],
           "example": "ごがつです",
           "words": ["birthday", "five", "month-o"]
         },
@@ -2048,76 +2079,44 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["two", "hour-o"],
-          "jp": "にじです",
+          "words": ["day-o"],
+          "jp": "にち",
           "choices": [
             {
-              "id": "Jam dua.",
-              "en": "It's two o'clock."
+              "id": "tanggal",
+              "en": "day (date)"
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
+              "id": "Januari",
+              "en": "January"
             },
             {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
+              "id": "ulang tahun",
+              "en": "birthday"
             }
           ],
           "answer": 0,
-          "key": "three-142-l02"
+          "key": "three-143-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["nanji"],
-          "jp": "なんじですか",
-          "choices": [
-            {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
-            },
-            {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
-            },
-            {
-              "id": "Malam ini saya makan ramen.",
-              "en": "I'll eat ramen tonight."
-            }
-          ],
+          "type": "L04",
+          "words": ["day-o"],
+          "meaning": {
+            "id": "tanggal",
+            "en": "day (date)"
+          },
+          "choices": ["にち", "いちがつ", "たんじょうび"],
           "answer": 0,
-          "key": "three-141-l03"
+          "key": "three-162-l04"
         },
         {
-          "key": "three-143-l05",
+          "key": "three-141-l05",
           "kind": "match",
           "words": ["month-o", "year-o", "birthday", "ichigatsu"]
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["day-o"],
-          "jp": "にち",
-          "choices": [
-            {
-              "id": "tanggal",
-              "en": "day (date)"
-            },
-            {
-              "id": "Januari",
-              "en": "January"
-            },
-            {
-              "id": "ulang tahun",
-              "en": "birthday"
-            }
-          ],
-          "answer": 0,
-          "key": "three-145-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["day-o"],
           "jp": "にち",
@@ -2136,59 +2135,81 @@
             }
           ],
           "answer": 0,
-          "key": "three-144-l03"
+          "key": "three-142-l03"
         },
         {
-          "key": "three-148-l05",
+          "kind": "drill",
+          "type": "L02",
+          "words": ["month-o"],
+          "jp": "がつ",
+          "choices": [
+            {
+              "id": "bulan ke-",
+              "en": "month (name)"
+            },
+            {
+              "id": "Januari",
+              "en": "January"
+            },
+            {
+              "id": "tanggal",
+              "en": "day (date)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-146-l02"
+        },
+        {
+          "key": "three-144-l05",
           "kind": "match",
           "words": ["year-o", "birthday", "ichigatsu"]
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["quiet"],
-          "jp": "しずかです",
+          "type": "L03",
+          "words": ["month-o"],
+          "jp": "がつ",
           "choices": [
             {
-              "id": "Tenang.",
-              "en": "It's quiet."
+              "id": "bulan ke-",
+              "en": "month (name)"
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Januari",
+              "en": "January"
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
+              "id": "tanggal",
+              "en": "day (date)"
             }
           ],
           "answer": 0,
-          "key": "three-147-l02"
+          "key": "three-145-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["ichiji"],
-          "jp": "いちじです",
+          "type": "L02",
+          "words": ["year-o"],
+          "jp": "ねん",
           "choices": [
             {
-              "id": "Jam satu.",
-              "en": "It's one o'clock."
+              "id": "tahun",
+              "en": "year"
             },
             {
-              "id": "Jam setengah tujuh.",
-              "en": "It's half past six."
+              "id": "Januari",
+              "en": "January"
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "tanggal",
+              "en": "day (date)"
             }
           ],
           "answer": 0,
-          "key": "three-146-l03"
+          "key": "three-149-l02"
         },
         {
-          "key": "three-152-l05",
+          "key": "three-147-l05",
           "kind": "match",
           "words": ["ichiji", "ippun", "ichijihan", "nanji"]
         },
@@ -2200,11 +2221,7 @@
             "id": "Ulang tahunku bulan Maret.",
             "en": "My birthday is in March."
           },
-          "choices": [
-            "たんじょうびはさんがつです",
-            "たんじょうびはごがつです",
-            "たんじょうびはじゅうがつです"
-          ],
+          "choices": ["たんじょうびはさんがつです", "ろくがつです", "たんじょうびはなんがつですか"],
           "answer": 0,
           "key": "three-163-l04"
         },
@@ -2248,24 +2265,24 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["day-o"],
+          "words": ["month-o"],
           "meaning": {
-            "id": "tanggal",
-            "en": "day (date)"
+            "id": "bulan ke-",
+            "en": "month (name)"
           },
-          "choices": ["にち", "せんしゅう", "らいしゅう"],
+          "choices": ["がつ", "せんしゅう", "いちねん"],
           "answer": 0,
           "key": "three-167-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "by", "bed", "aru-masu"],
+          "words": ["birthday", "nangatsu"],
           "meaning": {
-            "id": "Ada kasur di sisi jendela.",
-            "en": "There's a bed by the window."
+            "id": "Ulang tahunmu bulan apa?",
+            "en": "Which month is your birthday?"
           },
-          "tokens": ["まど", "の", "そば", "に", "ベッド", "が", "あります"],
+          "tokens": ["たんじょうび", "は", "なんがつ", "ですか"],
           "key": "three-177-l06"
         },
         {
@@ -2279,12 +2296,12 @@
               "en": "My birthday is in March."
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Bulan Juni.",
+              "en": "It's in June."
             },
             {
-              "id": "Ulang tahunku bulan Oktober.",
-              "en": "My birthday is in October."
+              "id": "Ulang tahunmu bulan apa?",
+              "en": "Which month is your birthday?"
             }
           ],
           "answer": 0,
@@ -2293,16 +2310,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sanbyaku", "yen"],
+          "words": ["birthday", "nangatsu"],
           "meaning": {
-            "id": "Tiga ratus yen.",
-            "en": "Three hundred yen."
+            "id": "Ulang tahunmu bulan apa?",
+            "en": "Which month is your birthday?"
           },
-          "choices": [
-            "さんびゃくえんです",
-            "たんじょうびはごがつです",
-            "たんじょうびはじゅうがつです"
-          ],
+          "choices": ["たんじょうびはなんがつですか", "ろくがつです", "じゅうじごふんです"],
           "answer": 0,
           "key": "three-179-l04"
         },
@@ -2323,20 +2336,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["egg", "eat-masu"],
-          "jp": "たまごをたべます",
+          "words": ["birthday", "three", "month-o"],
+          "jp": "たんじょうびはさんがつです",
           "choices": [
             {
-              "id": "Saya makan telur.",
-              "en": "I eat an egg."
+              "id": "Ulang tahunku bulan Maret.",
+              "en": "My birthday is in March."
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Bulan Juni.",
+              "en": "It's in June."
             },
             {
-              "id": "Bulan Februari.",
-              "en": "It's in February."
+              "id": "Ulang tahunmu bulan apa?",
+              "en": "Which month is your birthday?"
             }
           ],
           "answer": 0,
@@ -2349,7 +2362,7 @@
             "id": "Tulis: “Bulan Juni.”",
             "en": "Write: “It's in June.”"
           },
-          "accept": ["^(?:ろく|6|六)(?:がつ|月)です$"],
+          "accept": ["^(?:ろく|六|6)(?:がつ|月)です$"],
           "example": "ろくがつです",
           "words": ["six", "month-o"],
           "key": "three-182-l07"
@@ -2357,32 +2370,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["month-o"],
+          "words": ["year-o"],
           "meaning": {
-            "id": "bulan ke-",
-            "en": "month (name)"
+            "id": "tahun",
+            "en": "year"
           },
-          "choices": ["がつ", "らいねん", "らいげつ"],
+          "choices": ["ねん", "らいねん", "らいげつ"],
           "answer": 0,
           "key": "three-184-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pencil"],
-          "jp": "えんぴつ",
+          "words": ["ko"],
+          "jp": "こ",
           "choices": [
             {
-              "id": "pensil",
-              "en": "pencil"
+              "id": "buah (benda kecil)",
+              "en": "small things (counter)"
             },
             {
               "id": "tahun depan",
               "en": "next year"
             },
             {
-              "id": "bulan depan",
-              "en": "next month"
+              "id": "bulan lalu",
+              "en": "last month"
             }
           ],
           "answer": 0,
@@ -2391,12 +2404,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["classroom"],
-          "jp": "きょうしつ",
+          "words": ["half"],
+          "jp": "はん",
           "choices": [
             {
-              "id": "ruang kelas",
-              "en": "classroom"
+              "id": "setengah",
+              "en": "half"
             },
             {
               "id": "tahun depan",
@@ -2418,24 +2431,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["elevator", "where"],
+          "words": ["six", "month-o"],
           "meaning": {
-            "id": "Liftnya di mana?",
-            "en": "Where is the elevator?"
+            "id": "Bulan Juni.",
+            "en": "It's in June."
           },
-          "tokens": ["エレベーター", "は", "どこ", "ですか"],
+          "tokens": ["ろく", "がつ", "です"],
           "key": "three-187-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["elevator", "way-in", "near", "aru-masu"],
-          "meaning": {
-            "id": "Liftnya ada di dekat pintu masuk gedung.",
-            "en": "The elevator is near the entrance."
-          },
-          "tokens": ["エレベーター", "は", "いりぐち", "の", "ちかく", "に", "あります"],
-          "key": "three-203-l06"
         },
         {
           "kind": "drill",
@@ -2448,152 +2450,176 @@
               "en": "Which month is your birthday?"
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Bulan Juni.",
+              "en": "It's in June."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
             }
           ],
           "answer": 0,
-          "key": "three-204-l02"
+          "key": "three-203-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["juice", "how-much"],
+          "words": ["six", "month-o"],
           "meaning": {
-            "id": "Jusnya berapa?",
-            "en": "How much is the juice?"
+            "id": "Bulan Juni.",
+            "en": "It's in June."
           },
           "choices": [
-            "ジュースはいくらですか",
-            "たんじょうびはごがつです",
-            "たんじょうびはじゅうがつです"
+            "ろくがつです",
+            "たんじょうびはなんがつですか",
+            "はちじにばんごはんをたべます"
           ],
           "answer": 0,
-          "key": "three-205-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["birthday", "ten", "month-o"],
-          "meaning": {
-            "id": "Ulang tahunku bulan Oktober.",
-            "en": "My birthday is in October."
-          },
-          "before": "たんじょうび",
-          "after": "じゅうがつです",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "three-206-l09"
+          "key": "three-204-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ramen", "eat-masu"],
-          "jp": "ラーメンをたべますか",
+          "words": ["birthday", "nangatsu"],
+          "jp": "たんじょうびはなんがつですか",
           "choices": [
             {
-              "id": "Apakah kamu makan ramen?",
-              "en": "Do you eat ramen?"
+              "id": "Ulang tahunmu bulan apa?",
+              "en": "Which month is your birthday?"
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Bulan Juni.",
+              "en": "It's in June."
             },
             {
-              "id": "Ulang tahunku bulan Oktober.",
-              "en": "My birthday is in October."
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
             }
           ],
           "answer": 0,
-          "key": "three-207-l03"
-        },
-        {
-          "kind": "write",
-          "target": "date",
-          "prompt": {
-            "id": "Tulis: “Bulan Februari.”",
-            "en": "Write: “It's in February.”"
-          },
-          "accept": ["^(?:二|に|2)(?:がつ|月)です$"],
-          "example": "にがつです",
-          "words": ["two", "month-o"],
-          "key": "three-208-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["year-o"],
-          "meaning": {
-            "id": "tahun",
-            "en": "year"
-          },
-          "choices": ["ねん", "きょねん", "せんげつ"],
-          "answer": 0,
-          "key": "three-210-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["dictionary"],
-          "jp": "じしょ",
-          "choices": [
-            {
-              "id": "kamus",
-              "en": "dictionary"
-            },
-            {
-              "id": "tahun lalu",
-              "en": "last year"
-            },
-            {
-              "id": "bulan ini",
-              "en": "this month"
-            }
-          ],
-          "answer": 0,
-          "key": "three-209-l03"
+          "key": "three-205-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["desk"],
-          "jp": "つくえ",
+          "words": ["birthday"],
+          "jp": "たんじょうび",
           "choices": [
             {
-              "id": "meja",
-              "en": "desk"
+              "id": "ulang tahun",
+              "en": "birthday"
             },
             {
               "id": "tahun lalu",
               "en": "last year"
             },
             {
-              "id": "tahun depan",
-              "en": "next year"
+              "id": "bulan depan",
+              "en": "next month"
             }
           ],
           "answer": 0,
-          "key": "three-211-l02"
-        },
-        {
-          "key": "three-212-l05",
-          "kind": "match",
-          "words": ["birthday", "ichigatsu", "nangatsu", "ichinen"]
+          "key": "three-208-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["shop", "first-floor", "aru-masu"],
+          "type": "L04",
+          "words": ["itsutsu"],
           "meaning": {
-            "id": "Tokonya ada di lantai satu.",
-            "en": "The shop is on the first floor."
+            "id": "lima (buah)",
+            "en": "five (things)"
           },
-          "tokens": ["みせ", "は", "いっかい", "に", "あります"],
-          "key": "three-213-l06"
+          "choices": ["いつつ", "きょねん", "せんげつ"],
+          "answer": 0,
+          "key": "three-207-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["year-o"],
+          "jp": "ねん",
+          "choices": [
+            {
+              "id": "tahun",
+              "en": "year"
+            },
+            {
+              "id": "tahun lalu",
+              "en": "last year"
+            },
+            {
+              "id": "bulan lalu",
+              "en": "last month"
+            }
+          ],
+          "answer": 0,
+          "key": "three-206-l03"
+        },
+        {
+          "key": "three-209-l05",
+          "kind": "match",
+          "words": ["futari", "hundred", "thousand", "ten-thousand"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["six", "month-o"],
+          "jp": "ろくがつです",
+          "choices": [
+            {
+              "id": "Bulan Juni.",
+              "en": "It's in June."
+            },
+            {
+              "id": "Ulang tahunmu bulan apa?",
+              "en": "Which month is your birthday?"
+            },
+            {
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
+            }
+          ],
+          "answer": 0,
+          "key": "three-210-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["six", "month-o"],
+          "jp": "ろくがつです",
+          "choices": [
+            {
+              "id": "Bulan Juni.",
+              "en": "It's in June."
+            },
+            {
+              "id": "Ulang tahunmu bulan apa?",
+              "en": "Which month is your birthday?"
+            },
+            {
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
+            }
+          ],
+          "answer": 0,
+          "key": "three-211-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["muttsu"],
+          "meaning": {
+            "id": "enam (buah)",
+            "en": "six (things)"
+          },
+          "choices": ["むっつ", "きょねん", "ことし"],
+          "answer": 0,
+          "key": "three-213-l04"
+        },
+        {
+          "key": "three-215-l05",
+          "kind": "match",
+          "words": ["dai", "hiki", "hai-counter", "satsu"]
         }
       ],
       "sessions": [
@@ -2607,15 +2633,15 @@
             "date-read",
             "date-guided",
             "date-words",
-            "three-142-l02",
-            "three-141-l03",
-            "three-143-l05",
-            "three-145-l02",
-            "three-144-l03",
-            "three-148-l05",
-            "three-147-l02",
-            "three-146-l03",
-            "three-152-l05"
+            "three-143-l02",
+            "three-162-l04",
+            "three-141-l05",
+            "three-142-l03",
+            "three-146-l02",
+            "three-144-l05",
+            "three-145-l03",
+            "three-149-l02",
+            "three-147-l05"
           ]
         },
         {
@@ -2705,17 +2731,17 @@
           ],
           "exercises": [
             "year-words",
-            "three-203-l06",
-            "three-204-l02",
-            "three-205-l04",
-            "three-206-l09",
-            "three-207-l03",
-            "three-208-l07",
-            "three-210-l04",
-            "three-209-l03",
-            "three-211-l02",
-            "three-212-l05",
-            "three-213-l06"
+            "three-203-l02",
+            "three-204-l04",
+            "three-205-l03",
+            "three-208-l02",
+            "three-207-l04",
+            "three-206-l03",
+            "three-209-l05",
+            "three-210-l02",
+            "three-211-l03",
+            "three-213-l04",
+            "three-215-l05"
           ]
         }
       ]
@@ -2904,7 +2930,7 @@
             "id": "Bilang anak itu umur lima tahun.",
             "en": "Say the child is five."
           },
-          "accept": ["^(?:(?:こども|子ども|子供)は)?(?:五|ご|5)(?:さい|歳|才)です$"],
+          "accept": ["^(?:(?:こども|子ども|子供)は)?(?:ご|5|五)(?:さい|歳|才)です$"],
           "example": "ごさいです",
           "words": ["child", "five", "age-o"]
         },
@@ -2938,12 +2964,12 @@
               "en": "How old are you?"
             },
             {
-              "id": "Adik perempuanku umur tiga tahun.",
-              "en": "My little sister is three."
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             }
           ],
           "answer": 0,
@@ -2960,12 +2986,12 @@
               "en": "How old are you?"
             },
             {
-              "id": "Adik perempuanku umur tiga tahun.",
-              "en": "My little sister is three."
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             }
           ],
           "answer": 0,
@@ -3036,12 +3062,12 @@
               "en": "I'm twenty."
             },
             {
-              "id": "Adik perempuanku umur tiga tahun.",
-              "en": "My little sister is three."
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Ulang tahunku bulan Mei.",
-              "en": "My birthday is in May."
+              "id": "Ulang tahunku bulan Maret.",
+              "en": "My birthday is in March."
             }
           ],
           "answer": 0,
@@ -3055,7 +3081,7 @@
             "id": "Umurnya berapa?",
             "en": "How old are you?"
           },
-          "choices": ["なんさいですか", "いもうとはさんさいです", "たんじょうびはごがつです"],
+          "choices": ["なんさいですか", "ろくさいです", "はちじにばんごはんをたべます"],
           "answer": 0,
           "key": "four-247-l04"
         },
@@ -3091,10 +3117,59 @@
             "id": "Tulis: “Umurku dua puluh tahun.”",
             "en": "Write: “I'm twenty.”"
           },
-          "accept": ["^(?:わたし|ぼく|私|僕)は(?:二十歳|二十才|20歳|20才|はたち)です$"],
+          "accept": ["^(?:わたし|ぼく|私|僕)は(?:はたち|二十才|20才|20歳|二十歳)です$"],
           "example": "わたしははたちです",
           "words": ["self", "twenty-age"],
           "key": "four-250-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["six", "age-o"],
+          "jp": "ろくさいです",
+          "choices": [
+            {
+              "id": "Enam tahun.",
+              "en": "I'm six."
+            },
+            {
+              "id": "Umurku dua puluh tahun.",
+              "en": "I'm twenty."
+            },
+            {
+              "id": "Ulang tahunku bulan Maret.",
+              "en": "My birthday is in March."
+            }
+          ],
+          "answer": 0,
+          "key": "four-262-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "twenty-age"],
+          "jp": "わたしははたちです",
+          "choices": [
+            {
+              "id": "Umurku dua puluh tahun.",
+              "en": "I'm twenty."
+            },
+            {
+              "id": "Enam tahun.",
+              "en": "I'm six."
+            },
+            {
+              "id": "Ulang tahunku bulan Maret.",
+              "en": "My birthday is in March."
+            }
+          ],
+          "answer": 0,
+          "key": "four-263-l02"
+        },
+        {
+          "key": "four-264-l05",
+          "kind": "match",
+          "words": ["nanji", "gofun", "today", "tomorrow"]
         },
         {
           "kind": "drill",
@@ -3120,79 +3195,47 @@
           "key": "four-253-l06"
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["child", "five", "age-o"],
-          "meaning": {
-            "id": "Anak itu umur lima tahun.",
-            "en": "The child is five."
-          },
-          "before": "こども",
-          "after": "ごさいです",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "four-254-l09"
-        },
-        {
           "kind": "write",
           "target": "age",
           "prompt": {
             "id": "Tulis: “Enam tahun.”",
             "en": "Write: “I'm six.”"
           },
-          "accept": ["^(?:ろく|6|六)(?:さい|歳|才)です$"],
+          "accept": ["^(?:ろく|六|6)(?:さい|歳|才)です$"],
           "example": "ろくさいです",
           "words": ["six", "age-o"],
-          "key": "four-255-l07"
+          "key": "four-254-l07"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["self", "twenty-age"],
-          "meaning": {
-            "id": "Umurku dua puluh tahun.",
-            "en": "I'm twenty."
-          },
-          "choices": ["わたしははたちです", "いもうとはさんさいです", "たんじょうびはごがつです"],
+          "type": "L02",
+          "words": ["nansai"],
+          "jp": "なんさいですか",
+          "choices": ["なんさいですか", "ろくさいです", "はちじにばんごはんをたべます"],
           "answer": 0,
-          "key": "four-252-l04"
+          "key": "four-265-l02j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["child", "five", "age-o"],
-          "meaning": {
-            "id": "Anak itu umur lima tahun.",
-            "en": "The child is five."
-          },
-          "tokens": ["こども", "は", "ご", "さい", "です"],
-          "key": "four-258-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["younger-sister", "three", "age-o"],
-          "meaning": {
-            "id": "Adik perempuanku umur tiga tahun.",
-            "en": "My little sister is three."
-          },
-          "before": "いもうと",
-          "after": "さんさいです",
-          "choices": ["は", "の", "を"],
+          "type": "L03",
+          "words": ["twenty-age"],
+          "jp": "はたち",
+          "choices": [
+            {
+              "id": "umur 20",
+              "en": "twenty years old"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "tahun depan",
+              "en": "next year"
+            }
+          ],
           "answer": 0,
-          "key": "four-259-l09"
-        },
-        {
-          "kind": "write",
-          "target": "age",
-          "prompt": {
-            "id": "Tulis: “Anak itu umur lima tahun.”",
-            "en": "Write: “The child is five.”"
-          },
-          "accept": ["^(?:こども|子ども|子供)は(?:五|ご|5)(?:さい|歳|才)です$"],
-          "example": "こどもはごさいです",
-          "words": ["child", "five", "age-o"],
-          "key": "four-260-l07"
+          "key": "four-266-l03"
         }
       ],
       "sessions": [
@@ -3252,14 +3295,14 @@
             "four-248-l06",
             "four-249-l09",
             "four-250-l07",
+            "four-262-l03",
+            "four-263-l02",
+            "four-264-l05",
             "four-251-l04",
             "four-253-l06",
-            "four-254-l09",
-            "four-255-l07",
-            "four-252-l04",
-            "four-258-l06",
-            "four-259-l09",
-            "four-260-l07"
+            "four-254-l07",
+            "four-265-l02j",
+            "four-266-l03"
           ]
         }
       ]
@@ -3441,7 +3484,7 @@
             "id": "Jam berapa kamu makan?",
             "en": "What time do you eat?"
           },
-          "choices": ["なんじにたべますか", "いもうとはさんさいです", "はたちです"],
+          "choices": ["なんじにたべますか", "ろくさいです", "なんさいですか"],
           "answer": 0,
           "key": "palm-278-l04"
         },
@@ -3456,12 +3499,12 @@
               "en": "What time do you eat?"
             },
             {
-              "id": "Adik perempuanku umur tiga tahun.",
-              "en": "My little sister is three."
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Dua puluh tahun.",
-              "en": "I'm twenty."
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             }
           ],
           "answer": 0,
@@ -3478,12 +3521,12 @@
               "en": "What time do you eat?"
             },
             {
-              "id": "Adik perempuanku umur tiga tahun.",
-              "en": "My little sister is three."
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Dua puluh tahun.",
-              "en": "I'm twenty."
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             }
           ],
           "answer": 0,
@@ -3491,28 +3534,37 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["two", "hour-o"],
+          "type": "L04",
+          "words": ["self", "twenty-age"],
           "meaning": {
-            "id": "Jam dua.",
-            "en": "It's two o'clock."
+            "id": "Umurku dua puluh tahun.",
+            "en": "I'm twenty."
           },
-          "tokens": ["に", "じ", "です"],
-          "key": "palm-280-l06"
+          "choices": ["わたしははたちです", "ろくさいです", "たんじょうびはなんがつですか"],
+          "answer": 0,
+          "key": "palm-281-l04"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["today", "coffee", "drink-masu"],
-          "meaning": {
-            "id": "Hari ini saya minum kopi.",
-            "en": "I'll drink coffee today."
-          },
-          "before": "きょうコーヒー",
-          "after": "のみます",
-          "choices": ["を", "は", "も"],
+          "type": "L03",
+          "words": ["ichiji"],
+          "jp": "いちじ",
+          "choices": [
+            {
+              "id": "jam satu",
+              "en": "one o'clock"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "tahun lalu",
+              "en": "last year"
+            }
+          ],
           "answer": 0,
-          "key": "palm-282-l09"
+          "key": "palm-285-l03"
         }
       ],
       "sessions": [
@@ -3529,8 +3581,8 @@
             "palm-date",
             "palm-276-l02",
             "palm-age",
-            "palm-280-l06",
-            "palm-282-l09"
+            "palm-281-l04",
+            "palm-285-l03"
           ]
         }
       ]
@@ -3589,7 +3641,7 @@
             "id": "Bilang umurmu dua puluh tahun.",
             "en": "Say you're twenty."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:二十歳|二十才|20歳|20才|はたち)です$"],
+          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:はたち|二十才|20才|20歳|二十歳)です$"],
           "example": "はたちです",
           "words": ["self", "twenty-age"]
         },
@@ -3742,198 +3794,58 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ichiji"],
+          "words": ["twenty-age"],
           "meaning": {
-            "id": "Jam satu.",
-            "en": "It's one o'clock."
+            "id": "Dua puluh tahun.",
+            "en": "I'm twenty."
           },
-          "choices": ["いちじです", "なんじにたべますか", "いもうとはさんさいです"],
+          "choices": ["はたちです", "ろくさいです", "なんさいですか"],
           "answer": 0,
           "key": "review-293-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["six", "hour-o", "half"],
-          "meaning": {
-            "id": "Jam setengah tujuh.",
-            "en": "It's half past six."
-          },
-          "tokens": ["ろく", "じ", "はん", "です"],
-          "key": "review-295-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["ten", "hour-o", "gofun"],
-          "jp": "じゅうじごふんです",
+          "words": ["twenty-age"],
+          "jp": "はたちです",
           "choices": [
             {
-              "id": "Jam sepuluh lewat lima.",
-              "en": "It's five past ten."
+              "id": "Dua puluh tahun.",
+              "en": "I'm twenty."
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Anak itu umur lima tahun.",
-              "en": "The child is five."
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             }
           ],
           "answer": 0,
-          "key": "review-296-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["birthday", "five", "month-o"],
-          "meaning": {
-            "id": "Ulang tahunku bulan Mei.",
-            "en": "My birthday is in May."
-          },
-          "before": "たんじょうび",
-          "after": "ごがつです",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "review-297-l09"
+          "key": "review-295-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["six", "month-o"],
-          "jp": "ろくがつです",
+          "words": ["twenty-age"],
+          "jp": "はたちです",
           "choices": [
             {
-              "id": "Bulan Juni.",
-              "en": "It's in June."
+              "id": "Dua puluh tahun.",
+              "en": "I'm twenty."
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Enam tahun.",
+              "en": "I'm six."
             },
             {
-              "id": "Anak itu umur lima tahun.",
-              "en": "The child is five."
+              "id": "Umurnya berapa?",
+              "en": "How old are you?"
             }
           ],
           "answer": 0,
           "key": "review-294-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["clock"],
-          "meaning": {
-            "id": "jam dinding",
-            "en": "clock"
-          },
-          "choices": ["とけい", "なんさい", "きょねん"],
-          "answer": 0,
-          "key": "review-299-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["minute"],
-          "jp": "ふん",
-          "choices": [
-            {
-              "id": "menit",
-              "en": "minute"
-            },
-            {
-              "id": "umur berapa",
-              "en": "how old"
-            },
-            {
-              "id": "umur 20",
-              "en": "twenty years old"
-            }
-          ],
-          "answer": 0,
-          "key": "review-300-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ten", "hour-o", "gofun"],
-          "meaning": {
-            "id": "Jam sepuluh lewat lima.",
-            "en": "It's five past ten."
-          },
-          "choices": ["じゅうじごふんです", "なんじにたべますか", "こどもはごさいです"],
-          "answer": 0,
-          "key": "review-311-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "twenty-age"],
-          "jp": "わたしははたちです",
-          "choices": [
-            {
-              "id": "Umurku dua puluh tahun.",
-              "en": "I'm twenty."
-            },
-            {
-              "id": "Adik perempuanku umur tiga tahun.",
-              "en": "My little sister is three."
-            },
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            }
-          ],
-          "answer": 0,
-          "key": "review-312-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "coffee", "drink-masu"],
-          "meaning": {
-            "id": "Hari ini saya minum kopi.",
-            "en": "I'll drink coffee today."
-          },
-          "tokens": ["きょう", "コーヒー", "を", "のみます"],
-          "key": "review-313-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["three", "hour-o", "half"],
-          "jp": "さんじはんです",
-          "choices": [
-            {
-              "id": "Jam setengah empat.",
-              "en": "It's half past three."
-            },
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            },
-            {
-              "id": "Anak itu umur lima tahun.",
-              "en": "The child is five."
-            }
-          ],
-          "answer": 0,
-          "key": "review-314-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["indonesia", "cooking", "what-kind"],
-          "meaning": {
-            "id": "Masakan Indonesia seperti apa?",
-            "en": "What is Indonesian food like?"
-          },
-          "before": "インドネシアりょうり",
-          "after": "どんなりょうりですか",
-          "choices": ["は", "の", "を"],
-          "answer": 0,
-          "key": "review-315-l09"
         },
         {
           "kind": "drill",
@@ -3945,39 +3857,197 @@
           },
           "choices": ["いちじ", "なんさい", "きょねん"],
           "answer": 0,
-          "key": "review-317-l04"
+          "key": "review-297-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["clock"],
-          "jp": "とけい",
+          "words": ["ippun"],
+          "jp": "いっぷん",
           "choices": [
             {
-              "id": "jam dinding",
-              "en": "clock"
+              "id": "satu menit",
+              "en": "one minute"
             },
             {
               "id": "umur berapa",
               "en": "how old"
             },
             {
-              "id": "tahun lalu",
-              "en": "last year"
+              "id": "umur 20",
+              "en": "twenty years old"
             }
           ],
           "answer": 0,
-          "key": "review-318-l03"
+          "key": "review-298-l03"
+        },
+        {
+          "kind": "write",
+          "target": "when",
+          "prompt": {
+            "id": "Tulis: “Jam berapa kamu makan?”",
+            "en": "Write: “What time do you eat?”"
+          },
+          "accept": ["^(?:なんじ|何時)に(?:食べます|たべます)か$"],
+          "example": "なんじにたべますか",
+          "words": ["nanji", "eat-masu"],
+          "key": "review-296-l07"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["clock"],
-          "jp": "とけい",
+          "words": ["ichijihan"],
+          "jp": "いちじはん",
           "choices": [
             {
-              "id": "jam dinding",
-              "en": "clock"
+              "id": "jam setengah dua",
+              "en": "half past one"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "tahun (umur)",
+              "en": "years old"
+            }
+          ],
+          "answer": 0,
+          "key": "review-299-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["six", "age-o"],
+          "meaning": {
+            "id": "Enam tahun.",
+            "en": "I'm six."
+          },
+          "choices": ["ろくさいです", "はたちです", "ろくがつです"],
+          "answer": 0,
+          "key": "review-311-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["six", "age-o"],
+          "jp": "ろくさいです",
+          "choices": [
+            {
+              "id": "Enam tahun.",
+              "en": "I'm six."
+            },
+            {
+              "id": "Dua puluh tahun.",
+              "en": "I'm twenty."
+            },
+            {
+              "id": "Bulan Juni.",
+              "en": "It's in June."
+            }
+          ],
+          "answer": 0,
+          "key": "review-312-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ichijihan"],
+          "jp": "いちじはん",
+          "choices": [
+            {
+              "id": "jam setengah dua",
+              "en": "half past one"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "tahun (umur)",
+              "en": "years old"
+            }
+          ],
+          "answer": 0,
+          "key": "review-314-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ippun"],
+          "meaning": {
+            "id": "satu menit",
+            "en": "one minute"
+          },
+          "choices": ["いっぷん", "なんさい", "はたち"],
+          "answer": 0,
+          "key": "review-313-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nanji"],
+          "jp": "なんじ",
+          "choices": [
+            {
+              "id": "jam berapa",
+              "en": "what time"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "umur 20",
+              "en": "twenty years old"
+            }
+          ],
+          "answer": 0,
+          "key": "review-315-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nanji"],
+          "jp": "なんじ",
+          "choices": [
+            {
+              "id": "jam berapa",
+              "en": "what time"
+            },
+            {
+              "id": "umur berapa",
+              "en": "how old"
+            },
+            {
+              "id": "umur 20",
+              "en": "twenty years old"
+            }
+          ],
+          "answer": 0,
+          "key": "review-317-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ichijihan"],
+          "meaning": {
+            "id": "jam setengah dua",
+            "en": "half past one"
+          },
+          "choices": ["いちじはん", "なんさい", "さい"],
+          "answer": 0,
+          "key": "review-316-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gofun"],
+          "jp": "ごふん",
+          "choices": [
+            {
+              "id": "lima menit",
+              "en": "five minutes"
             },
             {
               "id": "umur berapa",
@@ -3989,7 +4059,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-319-l02"
+          "key": "review-318-l02"
         }
       ],
       "sessions": [
@@ -4000,18 +4070,18 @@
             "review-words-one-time",
             "review-when",
             "review-293-l04",
-            "review-295-l06",
+            "review-295-l03",
             "review-words-days",
-            "review-296-l03",
-            "review-words-dates",
-            "review-297-l09",
-            "review-words-ask-date",
             "review-age",
-            "review-words-months",
+            "review-words-dates",
             "review-294-l02",
+            "review-words-ask-date",
+            "review-297-l04",
+            "review-words-months",
+            "review-298-l03",
             "review-words-age",
-            "review-299-l04",
-            "review-300-l03"
+            "review-296-l07",
+            "review-299-l02"
           ]
         },
         {
@@ -4021,18 +4091,18 @@
             "review-ji",
             "review-311-l04",
             "review-312-l02",
-            "review-313-l06",
-            "review-words-ask-time",
             "review-314-l03",
-            "review-words-span",
-            "review-315-l09",
-            "review-words-one-date",
+            "review-words-ask-time",
             "review-date",
+            "review-words-span",
+            "review-313-l04",
+            "review-words-one-date",
+            "review-315-l02",
             "review-words-weeks",
-            "review-317-l04",
+            "review-317-l03",
             "review-words-years",
-            "review-318-l03",
-            "review-319-l02"
+            "review-316-l04",
+            "review-318-l02"
           ]
         }
       ]

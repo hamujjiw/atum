@@ -84,7 +84,6 @@ def lines_of(paw, step):
     for exercise in step['exercises']:
         if exercise['kind'] in ('read', 'listen'):
             found += [convert(line) for line in exercise['lines']]
-            found += [convert(line) for choice in exercise['choices'] for line in choice]
     return [line for line in found if '。' not in line['jp'] and line['jp']]
 
 
@@ -192,7 +191,7 @@ class Builder:
                     pool.patterns.add(card['pattern'])
             extra = paw01_extra(paw, pool.words) if paw['id'] == 'paw-01' else []
             for line in lines + extra:
-                if self.taught(line, pool, paw) and line['jp'] not in pool.lines:
+                if self.taught(line, pool, paw) and has_clip(line['jp']) and line['jp'] not in pool.lines:
                     pool.lines[line['jp']] = (line, 0)
             last = index == len(groups) - 1
             ready = chunks[index] if chunks else [e for e in authored if last or item_ids(e) <= set(pool.words)]
