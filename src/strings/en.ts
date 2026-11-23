@@ -828,6 +828,10 @@ export const t: Strings = {
   },
 
   streak: {
+    heading: 'Streak',
+    studiedToday: 'Your flame is lit today.',
+    studyToday: 'Light your flame with one activity.',
+    keepLearning: 'Keep learning',
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
     body: 'Finish one study activity every day so your paw prints don’t break.',

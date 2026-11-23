@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Button, Cat, Icon, Logo, ProgressRing } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
@@ -8,12 +9,13 @@ import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { formatNumber, t } from '@/strings'
+import { StreakSheet } from '@/screens/home/StreakSheet'
 import { ShopButton, ShopIcon } from './ShopButton'
 import { XpIcon } from './StatsBar'
 import { NavItems } from './TabBar'
 import styles from './Desktop.module.css'
 
-function StatRow() {
+function StatRow({ onStreak }: { onStreak: () => void }) {
   const stats = useStats()
   const hold = useRewardHold()
   const streak = stats.streak - hold.streak
@@ -24,14 +26,16 @@ function StatRow() {
       <Link to="/profil" className={styles.stat} aria-label={t.home.catLabel(catName)}>
         <Cat face size={30} animated={false} label="" />
       </Link>
-      <span
+      <button
+        type="button"
         className={cx(styles.stat, streak > 0 ? styles.streak : styles.off)}
         aria-label={t.home.streakLabel(streak)}
         data-reward-target="streak"
+        onClick={onStreak}
       >
         <Icon name="flame" size={24} />
         {streak}
-      </span>
+      </button>
       <span
         className={cx(styles.stat, styles.xp)}
         aria-label={t.home.xpLabel(xp)}
@@ -99,6 +103,7 @@ export function DesktopNav() {
 
 /** Panel kanan di desktop: statistik, target harian, ulangan, dan kucing (kecuali di Profil yang sudah memuatnya). */
 export function DesktopRail() {
+  const [streakOpen, setStreakOpen] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { auth } = useAppState()
@@ -109,7 +114,8 @@ export function DesktopRail() {
   const goalReached = stats.goalDone >= stats.goal
   return (
     <aside className={styles.rail}>
-      <StatRow />
+      <StatRow onStreak={() => setStreakOpen(true)} />
+      <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
       {!pathname.startsWith('/profil') && (
         <section className={styles.card}>
           <ProgressRing
