@@ -924,6 +924,8 @@ export const t: Strings = {
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} of ${total} units completed`,
+    levelPaws: (level: string, done: number, total: number) =>
+      `${level}: ${done} of ${total} Paws completed`,
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
     seeMonth: 'See your monthly progress',

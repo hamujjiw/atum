@@ -151,9 +151,7 @@ for (const account of ['new', 'migrated'] as const) {
     await page.getByRole('button', { name: 'Masuk ke Fukuoka', exact: true }).click()
     await page.goto('/profil')
     const journey = page.getByRole('region', { name: 'Perjalanan belajar' })
-    await expect(
-      journey.getByRole('progressbar', { name: /^N5: \d+ dari 34 unit selesai$/ }),
-    ).toBeVisible()
+    await expect(journey.getByRole('progressbar', { name: /^N5 · \d+%$/ })).toBeVisible()
     await expect(journey.getByRole('progressbar')).toHaveCount(1)
     await expect(journey.getByRole('heading', { name: /^N5 · \d+%$/ })).toBeVisible()
     await expect(journey.getByRole('heading', { name: 'N4 · 0%' })).toHaveCount(0)

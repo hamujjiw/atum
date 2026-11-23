@@ -3,6 +3,9 @@ import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
 import type { DailyGoal } from './goals'
+import { paw01, pawEvidence } from './paw01'
+import { paw02 } from './paw02'
+import { pawCourse } from './pawCourse'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -75,7 +78,41 @@ export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city:
   const level =
     citiesOf(course).find((entry) => entry.id === city)?.jlptLevel ??
     cityStages(course, city).find((stage) => stage.level)?.level
-  return levelProgressOf(course, progress).find((entry) => entry.level === level) ?? null
+  if (!level) return null
+  const cities = citiesOf(course).flatMap((entry) => {
+    if (HIDDEN_CITIES.includes(entry.id)) return []
+    const stages = cityStages(course, entry.id)
+    if ((entry.jlptLevel ?? stages.find((stage) => stage.level)?.level) !== level) return []
+    const units = stages.flatMap((stage) => stage.units)
+    const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
+    const paws = entry.id === 'fukuoka' ? [paw01, paw02, ...pawCourse] : []
+    const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
+    const unitCoverage = units.length ? unitsDone / units.length : 0
+    const pawCoverage = paws.length ? pawsDone / paws.length : 0
+    const weight = paws.length || units.length
+    if (!weight) return []
+    // Dua kurikulum kota yang sama bukan dua jalur tambahan. Pertahankan cakupan terbaiknya.
+    const usePaws = paws.length > 0 && pawCoverage >= unitCoverage
+    return [
+      {
+        city: entry.name,
+        kind: usePaws ? ('paws' as const) : ('units' as const),
+        done: usePaws ? pawsDone : unitsDone,
+        total: usePaws ? paws.length : units.length,
+        coverage: Math.max(pawCoverage, unitCoverage),
+        weight,
+      },
+    ]
+  })
+  const total = cities.reduce((sum, entry) => sum + entry.weight, 0)
+  if (!total) return null
+  return {
+    level,
+    percent: Math.round(
+      (cities.reduce((sum, entry) => sum + entry.coverage * entry.weight, 0) / total) * 100,
+    ),
+    cities,
+  }
 }
 
 export function learningCounts(

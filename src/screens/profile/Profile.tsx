@@ -168,12 +168,17 @@ export function Profile() {
                 {t.profile.levelProgress(levelProgress.level, levelProgress.percent)}
               </h3>
               <ProgressBar
-                value={levelProgress.done / levelProgress.total}
-                label={t.profile.levelUnits(
-                  levelProgress.level,
-                  levelProgress.done,
-                  levelProgress.total,
-                )}
+                value={levelProgress.percent / 100}
+                label={t.profile.levelProgress(levelProgress.level, levelProgress.percent)}
+                valueText={levelProgress.cities
+                  .map(({ city, kind, done, total }) =>
+                    (kind === 'paws' ? t.profile.levelPaws : t.profile.levelUnits)(
+                      city,
+                      done,
+                      total,
+                    ),
+                  )
+                  .join('; ')}
                 tone="gold"
               />
               {levelExam?.unlocked && (

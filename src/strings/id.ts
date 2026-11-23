@@ -953,6 +953,8 @@ export const t = {
     levelProgress: (level: string, percent: number) => `${level} · ${percent}%`,
     levelUnits: (level: string, done: number, total: number) =>
       `${level}: ${done} dari ${total} unit selesai`,
+    levelPaws: (level: string, done: number, total: number) =>
+      `${level}: ${done} dari ${total} Paw selesai`,
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
     seeMonth: 'Lihat progres bulananmu',
