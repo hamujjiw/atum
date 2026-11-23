@@ -21,7 +21,7 @@ export interface SummaryStat {
 
 export interface LearningProgress {
   label: string
-  kind: 'steps' | 'sessions' | 'accuracy'
+  kind: 'steps' | 'sessions' | 'accuracy' | 'letters'
   before: number
   done: number
   total: number
@@ -288,9 +288,11 @@ function LearningGain({ progress }: { progress: LearningProgress }) {
   const metric =
     kind === 'accuracy'
       ? t.summary.bestAccuracy
-      : kind === 'steps'
-        ? t.summary.stepsDone
-        : t.summary.sessionsDone
+      : kind === 'letters'
+        ? t.letters.storedInProfile
+        : kind === 'steps'
+          ? t.summary.stepsDone
+          : t.summary.sessionsDone
   const value = (n: number) =>
     kind === 'accuracy' ? `${Math.round(n)}%` : formatNumber(Math.floor(n))
   const finalValue = kind === 'accuracy' ? value(done) : t.summary.progressOf(value(done), total)

@@ -1,4 +1,3 @@
-import { KobanDaily } from '@/components/app/KobanDaily'
 import { useId, useMemo, useState } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
@@ -7,7 +6,6 @@ import {
   Button,
   Cat,
   ChoiceButton,
-  Icon,
   IconButton,
   Jp,
   ProgressBar,
@@ -19,8 +17,10 @@ import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters
 import { toKana } from '@/domain/romaji'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
-import { audioService, progressService } from '@/services'
+import { audioService, contentService, progressService, type Outcome } from '@/services'
 import { randomPraise, t } from '@/strings'
+import { Summary as ActivitySummary } from '../lesson/Summary'
+import { resultStats } from '../lesson/format'
 import { LetterReader } from './LetterReader'
 import styles from './Letter.module.css'
 
@@ -32,12 +32,10 @@ interface Summary {
   saved: number
   readMs: number
   previousBest: number | undefined
-  xp: number
-  koban: number
-  kobanCapped: boolean
-  kobanToday: number
-  kobanBefore: number
-  streakUp: boolean
+  outcome: Outcome
+  lettersBefore: number
+  lettersDone: number
+  lettersTotal: number
 }
 
 interface LetterFlowProps {
@@ -61,7 +59,12 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   const questions = letter.questions
 
   const finish = async (info: { readMs: number; saved: number }, right: number) => {
-    const previousBest = letterProgress(progress, letter.id)?.readMsBest
+    const previous = letterProgress(progress, letter.id)
+    const previousBest = previous?.readMsBest
+    const letters = await contentService.getLetters()
+    const lettersBefore = letters.filter(
+      (item) => letterProgress(progress, item.id)?.completedAt != null,
+    ).length
     const outcome = await progressService.completeLetter({
       letterId: letter.id,
       correct: right,
@@ -69,20 +72,16 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
       readMs: info.readMs,
       chars: letter.chars,
     })
-    const verdict = readVerdict(previousBest, info.readMs)
-    audioService.cue(verdict.kind === 'faster' ? 'celebrate' : 'done')
     setSummary({
       correct: right,
       total: questions.length,
       saved: info.saved,
       readMs: info.readMs,
       previousBest,
-      xp: outcome.xpGained,
-      koban: outcome.kobanGained,
-      kobanCapped: outcome.kobanCapped,
-      kobanToday: outcome.kobanToday,
-      kobanBefore: outcome.kobanBefore,
-      streakUp: outcome.streak.increased,
+      outcome,
+      lettersBefore,
+      lettersDone: lettersBefore + (previous?.completedAt == null ? 1 : 0),
+      lettersTotal: letters.length,
     })
     setPhase('done')
   }
@@ -128,50 +127,43 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
   if (!summary) return null
   const verdict = readVerdict(summary.previousBest, summary.readMs)
   const rewards: Reward[] = []
-  if (summary.streakUp) rewards.push({ kind: 'streak', amount: 1 })
-  if (summary.xp) rewards.push({ kind: 'xp', amount: summary.xp })
+  if (summary.outcome.streak.increased) rewards.push({ kind: 'streak', amount: 1 })
+  if (summary.outcome.xpGained) rewards.push({ kind: 'xp', amount: summary.outcome.xpGained })
   return (
-    <div className={styles.card} role="dialog" aria-label={t.letters.stored}>
-      <div className={styles.done}>
-        <span className={styles.stamp} aria-hidden="true">
-          <Icon name="seal" size={38} />
-        </span>
-        <h2 className={styles.doneTitle}>{t.letters.stored}</h2>
-        <div className={styles.stats}>
-          <div className={styles.stat}>
-            <b>{t.letters.quizScore(summary.correct, summary.total)}</b>
-            <span>{t.letters.quizTitle}</span>
-          </div>
-          <div className={styles.stat}>
-            <b>{summary.saved}</b>
-            <span>{t.letters.wordsSaved}</span>
-          </div>
-        </div>
-        <p className={styles.readLine}>
-          {verdict.kind === 'faster'
-            ? t.letters.faster(t.letters.duration(verdict.by))
-            : verdict.kind === 'best'
-              ? t.letters.bestTime(t.letters.duration(verdict.best))
-              : verdict.kind === 'first'
-                ? t.letters.readIn(t.letters.duration(verdict.ms))
-                : null}
-        </p>
-        {verdict.kind === 'faster' && <p className={styles.record}>{t.letters.record}</p>}
-        {(summary.koban > 0 || summary.kobanCapped) && (
-          <KobanDaily
-            compact
-            gained={summary.koban}
-            today={summary.kobanToday}
-            before={summary.kobanBefore}
-            capped={summary.kobanCapped}
-          />
+    <div className={styles.completion} role="dialog" aria-label={t.letters.stored}>
+      <ActivitySummary
+        title={t.letters.finished}
+        outcome={summary.outcome}
+        perfect={summary.correct === summary.total && summary.total > 0}
+        stats={resultStats({
+          xp: summary.outcome.xpGained,
+          accuracy: summary.correct / Math.max(1, summary.total),
+          durationMs: summary.readMs,
+          questions: summary.total,
+        }).map((stat) =>
+          stat.tone === 'time' && verdict.kind === 'faster'
+            ? { ...stat, label: t.letters.record }
+            : stat,
         )}
-      </div>
-      <div className={styles.foot}>
-        <Button block onClick={() => onFinish(rewards)}>
-          {finishLabel ?? t.letters.toMap}
-        </Button>
-      </div>
+        learning={{
+          label: t.letters.profileTitle,
+          kind: 'letters',
+          before: summary.lettersBefore,
+          done: summary.lettersDone,
+          total: summary.lettersTotal,
+        }}
+        items={
+          <span>
+            {t.letters.quizScore(summary.correct, summary.total)} ·{' '}
+            {t.letters.savedCount(summary.saved)}
+          </span>
+        }
+        actions={
+          <Button block onClick={() => onFinish(rewards)}>
+            {finishLabel ?? t.letters.toMap}
+          </Button>
+        }
+      />
     </div>
   )
 }

@@ -109,14 +109,25 @@ async function answerLetter(page: Page, fit: boolean, reread = false) {
   await button(page, 'Kirim').click()
   if (fit) await expectFits(page, 'balasan dinilai', 450)
   await button(page, 'Lanjut').click()
-  await expect(page.getByText('Surat disimpan di Profil').first()).toBeVisible()
-  await expect(
-    page.getByText(
-      reread ? /lebih cepat dari sebelumnya|Waktu terbaikmu/ : /Kamu baca surat ini dalam/,
-    ),
-  ).toBeVisible()
-  // Surat pertama kali memberi koban (animasinya di kartu selesai); baca ulang tidak.
+  await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Surat selesai!' })).toBeVisible()
+  await expect(page.getByRole('group', { name: /^(Waktu|Rekor baru!):/ })).toBeVisible()
+  if (fit) await expectFits(page, 'nilai surat', 450)
+  await button(page, 'Lanjut').click()
+  await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
+  await expect(page.getByText('Tersimpan di Profil', { exact: true })).toBeVisible()
+  await expect(page.getByText(/\d\/3 benar · \d kata disimpan/)).toBeVisible()
+  if (fit) await expectFits(page, 'kemajuan surat', 450)
+  await button(page, 'Lanjut').click()
+  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+  if (fit) await expectFits(page, 'streak surat', 450)
+  // Surat pertama memberi hadiah; baca ulang tidak mengulang hadiah yang sama.
+  if (!reread) {
+    await button(page, 'Lanjut').click()
+    await expect(page.locator('[data-summary-step="rewards"]')).toBeVisible()
+  }
   await expect(page.locator('[data-koban-anim="play"]')).toHaveCount(reread ? 0 : 1)
+  await expect(page.locator('[data-summary-final="true"]')).toBeVisible()
   if (fit) await expectFits(page, 'surat selesai', 450)
 }
 
