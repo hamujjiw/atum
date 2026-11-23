@@ -114,6 +114,26 @@ test('surat: arti kata dapat didengar dan disimpan lewat papan ketik di kertas p
   await expect(word).toBeFocused()
 })
 
+test('surat: selesai pertama memberi 10 XP lewat empat langkah ringkasan pelajaran', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await openLetter(page, 'surat-h3')
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+  for (let index = 0; index < 3; index += 1) {
+    await page.getByRole('group').last().getByRole('button').first().click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+  await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Total XP: +10', exact: true })).toBeVisible()
+  for (const step of ['progress', 'streak', 'rewards']) {
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page.locator(`[data-summary-step="${step}"]`)).toBeVisible()
+  }
+})
+
 for (const { best, note } of [
   { best: 15_000, note: '10 detik lebih cepat dari sebelumnya!' },
   { best: 2_000, note: 'Waktu terbaikmu 2 detik.' },
@@ -142,6 +162,7 @@ for (const { best, note } of [
     }
     await page.getByRole('button', { name: 'Lewati', exact: true }).click()
     await expect(page.getByText(note, { exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('[data-summary-stat="xp"]')).toHaveCount(0)
     await expect(page.getByRole('group', { name: /^(Waktu|Rekor baru!): 0:05$/ })).toBeVisible()
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport({
       ratio: 1,

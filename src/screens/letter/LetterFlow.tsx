@@ -147,11 +147,13 @@ export function LetterFlow({ letter, entrance, onClose, onFinish, finishLabel }:
           accuracy: summary.correct / Math.max(1, summary.total),
           durationMs: summary.readMs,
           questions: summary.total,
-        }).map((stat) =>
-          stat.tone === 'time' && verdict.kind === 'faster'
-            ? { ...stat, label: t.letters.record }
-            : stat,
-        )}
+        })
+          .filter((stat) => stat.tone !== 'xp' || summary.outcome.xpGained > 0)
+          .map((stat) =>
+            stat.tone === 'time' && verdict.kind === 'faster'
+              ? { ...stat, label: t.letters.record }
+              : stat,
+          )}
         learning={{
           label: t.letters.profileTitle,
           kind: 'letters',
