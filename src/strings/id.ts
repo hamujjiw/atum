@@ -684,7 +684,6 @@ export const t = {
         : `Rekor baru · +${Number(points.toFixed(1)).toLocaleString('id-ID')} poin`,
     best: (score: number) => `Rekor tetap ${score}%`,
     sameBest: 'Rekor tetap',
-    before: (score: number) => `Rekor sebelumnya ${score}%`,
     review: (count: number) => `Tinjau ${count} kesalahan`,
     reviewed: 'Latihan kesalahan selesai',
     practice: 'Latihan kesalahan',

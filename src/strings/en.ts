@@ -662,7 +662,6 @@ export const t: Strings = {
         : `New best · +${Number(points.toFixed(1)).toLocaleString('en-US')} points`,
     best: (score: number) => `Best stays at ${score}%`,
     sameBest: 'Best unchanged',
-    before: (score: number) => `Previous best ${score}%`,
     review: (count: number) => `Review ${count} mistakes`,
     reviewed: 'Mistake practice complete',
     practice: 'Mistake practice',

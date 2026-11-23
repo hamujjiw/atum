@@ -92,7 +92,6 @@ export function AssessmentSummary({
                       ? t.assessment.sameBest
                       : t.assessment.best(before)}
               </span>
-              {gain > 0 && <span className={styles.previous}>{t.assessment.before(before!)}</span>}
               <Card className={styles.skills}>
                 {evidence.skills.map(({ skill, correct, total }) => (
                   <div className={styles.skill} key={skill}>
@@ -116,8 +115,12 @@ export function AssessmentSummary({
                 <p className={styles.goal}>{t.unitPassed.canDo(canDo)}</p>
               )}
               {evidence.mistakes.length > 0 ? (
-                <Button block variant="secondary" onClick={() => setReviewing(true)}>
-                  <Icon name={reviewed ? 'check' : 'review'} size={20} />
+                <Button
+                  block
+                  variant="secondary"
+                  icon={<Icon name={reviewed ? 'check' : 'review'} size={20} />}
+                  onClick={() => setReviewing(true)}
+                >
                   {reviewed ? t.assessment.reviewed : t.assessment.review(evidence.mistakes.length)}
                 </Button>
               ) : null}

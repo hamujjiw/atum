@@ -97,5 +97,6 @@ test('N5 compares raw records even when changed exam lengths round to the same p
     await expect(skills.getByText('34/36 benar', { exact: true })).toBeVisible()
     await expect(skills.getByText(record, { exact: true })).toBeVisible()
     await expect(skills.getByText(/\+0 poin/)).toHaveCount(0)
+    await expect(skills.getByText(/Rekor sebelumnya/)).toHaveCount(0)
   }
 })
