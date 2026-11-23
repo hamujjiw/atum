@@ -330,6 +330,8 @@ function UnitBlock({
   const locked = unit.status === 'locked'
   const current = unit.lessons.find((lesson) => lesson.status === 'current')
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
+  const padTitle =
+    pawOfNode(meta.id) && unit.status === 'completed' ? meta.test.title : t.home.padTitle
 
   return (
     <div className={styles.unitBlock} data-unit={meta.id} data-first={first || undefined}>
@@ -438,12 +440,12 @@ function UnitBlock({
           ) : unit.test.status === 'current' ? (
             <>
               <Icon name="review" size={26} strokeWidth={2.4} />
-              <span className={styles.padName}>{t.home.padTitle}</span>
+              <span className={styles.padName}>{padTitle}</span>
             </>
           ) : (
             <>
               <Icon name="lock" size={24} />
-              <span className={styles.padName}>{t.home.padTitle}</span>
+              <span className={styles.padName}>{padTitle}</span>
             </>
           )}
         </button>

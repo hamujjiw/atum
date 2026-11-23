@@ -10,7 +10,14 @@ import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
-import { buildPawMap, inPawMapCity, mapPaws, PAW_MAP_CITY, pawOfNode } from '@/domain/pawMap'
+import {
+  buildPawMap,
+  inPawMapCity,
+  mapPaws,
+  PAW_MAP_CITY,
+  pawOfNode,
+  pawStepPath,
+} from '@/domain/pawMap'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
@@ -112,10 +119,9 @@ export function Home() {
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
-      const paw = pawOfNode(lesson.meta.id)
-      const path = paw
-        ? `/pelajaran/${paw}`
-        : `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
+      const path =
+        pawStepPath(lesson.meta.id) ??
+        `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
       if (guestBlocked) {
         setOpen(null)
         setLoginFor(path)
@@ -147,7 +153,9 @@ export function Home() {
           ? t.home.kanaGate
           : unit.status === 'locked'
             ? t.home.nodeLocked
-            : t.home.testLocked,
+            : unit.status === 'completed'
+              ? t.paw01.wait
+              : t.home.testLocked,
       )
       return
     }
@@ -155,10 +163,10 @@ export function Home() {
       showToast(t.lessonCard.notReady)
       return
     }
-    const paw = pawOfNode(unit.meta.id)
-    if (paw) {
-      if (guestBlocked) setLoginFor(`/pelajaran/${paw}`)
-      else navigate(`/pelajaran/${paw}`)
+    const pawPath = pawStepPath(unit.meta.test.id)
+    if (pawPath) {
+      if (guestBlocked) setLoginFor(pawPath)
+      else navigate(pawPath)
       return
     }
     // Unit yang sudah lulus diulang lewat soal ulang dari isinya, bukan ulangan unit yang sama lagi.
