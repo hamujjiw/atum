@@ -92,6 +92,28 @@ test('surat: penutup surat Hiroshima terakhir dapat dibaca di HP kecil', async (
   await expect(body).toHaveJSProperty('scrollTop', 0)
 })
 
+test('surat: arti kata dapat didengar dan disimpan lewat papan ketik di kertas panjang', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await openLetter(page, 'surat-h9', 21)
+  const word = page
+    .locator('[class*="sheetBody"]')
+    .getByRole('button', { name: 'ニュース', exact: true })
+    .first()
+  await word.focus()
+  await page.keyboard.press('Enter')
+  const glossary = page.getByRole('dialog', { name: 'ニュース', exact: true })
+  await expect(glossary.getByRole('button', { name: 'Dengar kata' })).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(glossary.getByRole('button', { name: 'Simpan', exact: true })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(glossary.getByRole('button', { name: 'Disimpan', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(glossary).toHaveCount(0)
+  await expect(word).toBeFocused()
+})
+
 for (const { best, note } of [
   { best: 15_000, note: '10 detik lebih cepat dari sebelumnya!' },
   { best: 2_000, note: 'Waktu terbaikmu 2 detik.' },

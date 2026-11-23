@@ -152,6 +152,7 @@ export function LetterReader({
   >(new Map())
   const wrap = useRef<HTMLDivElement>(null)
   const popover = useRef<HTMLDivElement>(null)
+  const wordTrigger = useRef<HTMLElement | null>(null)
   const text = useRef<HTMLDivElement>(null)
   const swipe = useRef<number | null>(null)
   const [ruleShift, setRuleShift] = useState<number | null>(null)
@@ -230,12 +231,17 @@ export function LetterReader({
 
   useEffect(() => {
     if (!pop) return
+    popover.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true })
     const close = (event: PointerEvent) => {
       const target = event.target as Element
       if (popover.current?.contains(target) || target.closest('[data-word]')) return
       setPop(null)
     }
-    const key = (event: KeyboardEvent) => event.key === 'Escape' && setPop(null)
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setPop(null)
+      wordTrigger.current?.focus({ preventScroll: true })
+    }
     document.addEventListener('pointerdown', close)
     document.addEventListener('keydown', key)
     return () => {
@@ -288,6 +294,7 @@ export function LetterReader({
   }
 
   const openWord = (key: string, segment: Segment, element: HTMLElement) => {
+    wordTrigger.current = element
     if (pop?.key === key) {
       setPop(null)
       return
