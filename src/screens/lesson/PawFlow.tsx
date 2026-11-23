@@ -45,15 +45,9 @@ export function PawFlow({
   const navigate = useNavigate()
   const { progress } = useAppState()
   const [params] = useSearchParams()
-  // Dari peta, tiap jari membuka langkahnya sendiri (bila langkah sebelumnya sudah selesai) lalu kembali ke peta.
-  const [single] = useState(() => {
-    const index = steps.findIndex(({ key }) => key === params.get('langkah'))
-    return index !== -1 && steps.slice(0, index).every(({ key }) => pawEvidence(progress, key, id))
-      ? index
-      : null
-  })
+  // Dari peta, tiap jari memainkan satu langkah lalu kembali ke peta.
+  const single = params.has('langkah')
   const [section, setSection] = useState(() => {
-    if (single !== null) return single
     const next = steps.findIndex(({ key }) => !pawEvidence(progress, key, id))
     return next === -1 ? steps.length : next
   })
@@ -101,7 +95,7 @@ export function PawFlow({
         actions={
           <SummaryButton
             onClick={() => {
-              if (single !== null) return exit()
+              if (single) return exit()
               setSection(section + 1)
               setAttempt(0)
               setResult(undefined)
