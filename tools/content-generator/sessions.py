@@ -19,6 +19,7 @@ SIZE = {'palm': 12, 'review': 16}
 TOE_SIZE = 12
 MAX_NEW = 5
 MAX_TOE_SESSIONS = 4
+MAX_MATCH_SESSIONS = 6
 MIN_SESSION = 6
 WORD_CAP = 4
 PARTICLES = ['は', 'も', 'の', 'が', 'を', 'に', 'で', 'へ', 'と', 'や', 'から', 'まで']
@@ -258,7 +259,7 @@ class Builder:
                 if self.taught(line, pool, paw) and has_clip(line['jp']) and line['jp'] not in pool.lines:
                     pool.lines[line['jp']] = (line, 0)
             last = index == len(groups) - 1
-            if (last and toe and not chunks and len(groups) < MAX_TOE_SESSIONS
+            if (last and toe and not chunks and len(groups) < MAX_MATCH_SESSIONS
                     and sum(e['kind'] == 'match' for e in authored) > 1):
                 # G19: pasangan karangan yang masih menumpuk mendapat satu sesi latihan lagi tanpa kartu baru.
                 groups.append([])

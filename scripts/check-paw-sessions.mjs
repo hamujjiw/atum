@@ -39,8 +39,8 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
       const said = new Map()
       const matches = exercises.filter((key) => byKey.get(key)?.kind === 'match')
       need(
-        matches.length <= 1 || !matches.some((key) => /-l05$/.test(key)),
-        `${at}: L05 tambahan di sesi yang sudah punya L05`,
+        matches.length <= 1 || step.key === 'review',
+        `${at}: ${matches.length} L05 dalam satu sesi`,
       )
       exercises.forEach((key, at2) => {
         const q = byKey.get(key)
