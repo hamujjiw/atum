@@ -124,24 +124,38 @@ export function Intro() {
 
   return (
     <main className={cx(styles.screen, adopting && styles.fixed)}>
-      <header className={styles.top}>
+      <header className={cx(styles.top, adopting && styles.creatorTop)}>
         <IconButton
           icon="chevronLeft"
           label={t.intro.back}
           onClick={() => (index === 0 ? navigate('/mulai') : setIndex(index - 1))}
         />
-        <div className={styles.dots} role="img" aria-label={t.intro.progress(index + 1, STEPS)}>
-          {Array.from({ length: STEPS }, (_, dot) => (
-            <span key={dot} className={cx(dot <= index && styles.dotOn)} />
-          ))}
-        </div>
+        {adopting ? (
+          <>
+            <h1 ref={title} tabIndex={-1} className={styles.creatorTitle}>
+              {t.look.title}
+            </h1>
+            <span
+              className={styles.creatorProgress}
+              aria-label={t.intro.progress(index + 1, STEPS)}
+            >
+              {index + 1}/{STEPS}
+            </span>
+          </>
+        ) : (
+          <div className={styles.dots} role="img" aria-label={t.intro.progress(index + 1, STEPS)}>
+            {Array.from({ length: STEPS }, (_, dot) => (
+              <span key={dot} className={cx(dot <= index && styles.dotOn)} />
+            ))}
+          </div>
+        )}
         {index > LANGUAGE && !adopting ? (
           <button type="button" className={styles.skip} onClick={() => setIndex(ADOPT)}>
             {t.intro.skip}
           </button>
-        ) : (
+        ) : !adopting ? (
           <span className={styles.skipSpace} />
-        )}
+        ) : null}
       </header>
 
       {choosing ? (
@@ -191,11 +205,6 @@ export function Intro() {
         </section>
       ) : (
         <section className={cx(styles.adopt, styles.styling)}>
-          <div className={styles.text}>
-            <h1 ref={title} tabIndex={-1} className={styles.title}>
-              {t.look.title}
-            </h1>
-          </div>
           <CatLooks
             mascot={mascot}
             look={look}

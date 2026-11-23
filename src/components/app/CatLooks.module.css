@@ -1,64 +1,44 @@
 .shell {
+  display: flex;
+  flex-direction: column;
   container-type: inline-size;
   min-height: 0;
 }
 
 .root {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--space-3);
-  height: 100%;
+  gap: var(--space-4);
   min-height: 0;
 }
 
 .side {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-height: 0;
 }
 
-/* Layar lebar: panggung di kiri, pilihan di kanan. */
-@container (min-width: 720px) {
-  .root {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: stretch;
-    gap: var(--space-6);
-  }
-
-  .stage {
-    --look-stage: 380px;
-    --look-cat: 260px;
-
-    height: auto;
-    min-height: var(--look-stage);
-  }
-
-  .side {
-    height: 100%;
-  }
-}
-
-/* Panggung: pita biru bermotif dengan kucing berdiri di lantainya dan nama di pil putih. */
+/* The wardrobe preview stays visible while only the choices scroll. */
 .stage {
   position: relative;
   display: flex;
   flex: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  height: var(--look-stage, 248px);
-  margin-bottom: 22px;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--look-stage, 184px);
+  margin-bottom: var(--space-5);
   border-radius: var(--radius-card);
 }
 
 .floor {
   position: absolute;
-  bottom: 34px;
+  bottom: var(--space-6);
   left: 50%;
-  width: calc(var(--look-cat, 184px) * 0.86);
-  height: 22px;
+  width: calc(var(--look-cat, 184px) * 0.7);
+  height: var(--space-4);
   border-radius: 50%;
   background: color-mix(in srgb, var(--ai-900) 34%, transparent);
   transform: translateX(-50%);
@@ -68,35 +48,39 @@
   position: relative;
   display: flex;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: var(--space-3);
+}
+
+.react {
+  animation: cat-react var(--duration-slow) var(--ease-out);
 }
 
 .namePill {
   position: absolute;
-  bottom: -22px;
+  bottom: calc(-1 * var(--space-5));
   left: 50%;
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  width: min(240px, calc(100% - 32px));
-  min-height: 48px;
-  padding: 0 var(--space-3) 0 var(--space-4);
+  width: min(240px, calc(100% - var(--space-8)));
+  min-height: var(--tap-min);
+  padding-inline: var(--space-4) var(--space-3);
   border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
-  box-shadow: 0 4px 0 var(--color-border-strong);
   transform: translateX(-50%);
 }
 
 .namePill:focus-within {
   border-color: var(--color-primary);
-  box-shadow: 0 4px 0 var(--color-primary-dark);
+  outline: 2px solid var(--color-primary-soft);
+  outline-offset: 2px;
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--tap-min);
   padding: 0;
   border: 0;
   background: transparent;
@@ -111,90 +95,66 @@
 .input:focus {
   outline: none;
 }
-
 .input::placeholder {
   color: var(--color-text-muted);
   font-weight: var(--font-weight);
 }
-
 .pencil {
   flex: none;
   color: var(--color-text-muted);
 }
 
-/* Tab berikon dengan garis bawah yang meluncur. */
+/* Soft active pills follow the app tabs, without another raised control. */
 .tabs {
   display: grid;
   flex: none;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  border-bottom: 2px solid var(--color-border);
+  gap: var(--space-1);
 }
 
 .tab {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-height: 56px;
-  padding: var(--space-1) 2px;
+  gap: var(--space-1);
+  min-height: calc(var(--tap-min) + var(--space-2));
+  padding: var(--space-1);
+  border-radius: var(--radius-small);
   color: var(--color-text-muted);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   cursor: pointer;
-  transition: color var(--duration-fast) ease;
+  transition:
+    color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
 }
 
 .tabIcon {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
 }
-
-.tabIcon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.tab::after {
-  content: '';
-  position: absolute;
-  inset: auto var(--space-2) -2px;
-  height: 3px;
-  border-radius: 3px 3px 0 0;
-  background: transparent;
-  transition: background-color var(--duration-fast) ease;
-}
-
 .tabOn {
+  background: var(--color-primary-soft);
   color: var(--color-primary-ink);
 }
-
-.tabOn::after {
-  background: var(--color-primary);
-}
-
 .tab:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: -3px;
-  border-radius: var(--radius-button);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .panel {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-2);
   min-height: 0;
-  margin-inline: -8px;
-  padding: 2px 8px var(--space-4);
+  margin-inline: calc(-1 * var(--space-1));
+  padding: var(--space-1) var(--space-1) var(--space-2);
   overflow-y: auto;
   overscroll-behavior: contain;
-  mask-image: linear-gradient(to bottom, black calc(100% - 28px), transparent);
   animation: panel-in var(--duration-base) var(--ease-out);
 }
 
@@ -203,129 +163,137 @@
   flex-direction: column;
   gap: var(--space-2);
 }
-
 .groupTitle {
   margin: 0;
-  color: var(--color-text);
-  font-size: var(--type-body);
-  font-weight: var(--font-weight-heavy);
-  line-height: var(--type-body-leading);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
 }
 
-/* Petak dibungkus dan baris terakhir yang kurang ditaruh di tengah, jadi tidak ada slot kosong. */
 .tiles {
-  --gap: var(--space-2);
-
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--gap);
+  gap: var(--space-2);
 }
-
 .tile {
-  position: relative;
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--space-2)) / var(--cols));
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+}
+.tileContent {
   display: flex;
-  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  min-width: 0;
-  padding: var(--space-2) var(--space-1) var(--space-2);
-  border: 2px solid var(--color-border-strong);
-  border-radius: var(--radius-choice);
-  background: transparent;
-  box-shadow: 0 4px 0 var(--color-border-strong);
-  color: var(--color-text);
-  cursor: pointer;
-  transition:
-    transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+  gap: var(--space-1);
 }
-
-.tile:active {
-  box-shadow: 0 1px 0 var(--color-border-strong);
-  transform: translateY(3px);
-}
-
-.tile.on {
-  border-color: var(--color-primary);
-  background: var(--color-primary-soft);
-  box-shadow: 0 4px 0 var(--color-primary);
-}
-
-.tile:focus-visible {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
 .art {
   display: grid;
   place-items: center;
-  height: 84px;
+  height: calc(var(--tap-min) + var(--space-1));
   overflow: hidden;
   pointer-events: none;
 }
-
-/* Petak mata memperbesar wajah supaya warna matanya kelihatan. */
 .eyeZoom {
   display: grid;
   place-items: center;
-  height: 84px;
+  height: calc(var(--tap-min) + var(--space-1));
 }
-
 .eyeZoom > * {
-  margin-top: 10px;
+  margin-top: var(--space-3);
 }
-
 .tileLabel {
   max-width: 100%;
+  color: var(--color-text);
   font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-caption-leading);
   text-align: center;
 }
-
-.tileDetail {
-  color: var(--color-text-muted);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  text-align: center;
-}
-
 .check {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: var(--space-1);
+  right: var(--space-1);
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: var(--space-5);
+  height: var(--space-5);
   border-radius: 50%;
   background: var(--color-primary);
   color: var(--color-on-color);
 }
+.compact {
+  --look-tile-cat: var(--tap-min);
 
+  display: grid;
+  grid-template-columns: calc(var(--tap-min) + var(--space-3)) 1fr;
+  align-items: center;
+}
+.compact .groupTitle {
+  white-space: nowrap;
+}
+.compact .tileContent {
+  flex-direction: row;
+  justify-content: center;
+}
+.compact .art {
+  flex: none;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  overflow: visible;
+}
+.compact .art > * {
+  width: var(--tap-min) !important;
+}
+.compact .tileLabel {
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
 .note {
   margin: 0;
   color: var(--color-text-2);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
+  text-align: center;
 }
 
+@container (min-width: 720px) {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: stretch;
+    gap: var(--space-6);
+  }
+  .stage {
+    --look-cat: 280px;
+    height: auto;
+    min-height: 360px;
+  }
+  .hero {
+    margin-bottom: var(--space-6);
+  }
+  .floor {
+    bottom: var(--space-8);
+  }
+}
 @keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--space-2));
   }
 }
-
+@keyframes cat-react {
+  50% {
+    transform: translateY(calc(-1 * var(--space-2))) rotate(-3deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .tile,
   .tab,
-  .tab::after,
-  .panel {
+  .panel,
+  .react {
     transition: none;
     animation: none;
   }

@@ -735,6 +735,11 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   await button(page, 'Lanjut').click()
   await button(page, 'Lewati').click()
   await expect(page.getByRole('heading', { name: 'Buat kucingmu' })).toBeVisible()
+  for (const trait of ['Rajin', 'Mager', 'Lincah', 'Manja']) {
+    await expect(page.getByRole('radio', { name: new RegExp(`^${trait}`) })).toBeInViewport({
+      ratio: 1,
+    })
+  }
   await page.getByRole('tab', { name: 'Corak' }).click()
   await page.getByRole('radio', { name: 'Loreng', exact: true }).click()
   await page.getByRole('tab', { name: 'Warna' }).click()
@@ -742,6 +747,9 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
   await page.getByRole('tab', { name: 'Mata' }).click()
   await page.getByRole('radio', { name: 'Hijau' }).click()
   await page.getByRole('tab', { name: 'Bentuk' }).click()
+  for (const choice of await page.getByRole('tabpanel').getByRole('radio').all()) {
+    await expect(choice).toBeInViewport({ ratio: 1 })
+  }
   await page
     .getByRole('radiogroup', { name: 'Bulu' })
     .getByRole('radio', { name: 'Panjang' })
@@ -781,9 +789,16 @@ test('adopsi: corak, warna, mata, bentuk, dan nama kucing disimpan', async ({ pa
 })
 
 test('profil: penampilan kucing bisa diubah dan nama dipakai di kartu kucing', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
   await applyPreset(page, /^Pelajar aktif/)
   await tab(page, 'Profil').click()
   await button(page, /^Ubah penampilan/).click()
+  await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
+  await page.getByRole('tab', { name: 'Sifat' }).focus()
+  await page.keyboard.press('End')
+  await expect(page.getByRole('tab', { name: 'Bentuk' })).toBeFocused()
+  await expect(page.getByRole('tab', { name: 'Bentuk' })).toHaveAttribute('aria-selected', 'true')
+  await expect(button(page, 'Simpan')).toBeInViewport({ ratio: 1 })
   await page.getByRole('tab', { name: 'Corak' }).click()
   await page.getByRole('radio', { name: 'Loreng', exact: true }).click()
   await page.getByRole('tab', { name: 'Warna' }).click()
