@@ -29,6 +29,32 @@ test('surat: baca ulang dari soal kedua mempertahankan kemajuan kuis', async ({ 
   await expect(progress).toHaveAttribute('aria-valuetext', 'Soal 2 dari 3')
 })
 
+for (const [width, height] of [
+  [1024, 640],
+  [1280, 600],
+]) {
+  test(`surat: koreksi tetap bisa dilanjutkan di desktop ${width} x ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: width!, height: height! })
+    await openLetter(page, 'surat-h3')
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+    await page
+      .getByRole('group')
+      .last()
+      .getByRole('button', { name: 'Sekolah', exact: true })
+      .click()
+    const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+    await expect(next).toBeInViewport({ ratio: 1 })
+    await next.click()
+    await expect(page.getByRole('progressbar', { name: 'Paham suratnya?' })).toHaveAttribute(
+      'aria-valuetext',
+      'Soal 2 dari 3',
+    )
+  })
+}
+
 /** Ucapan terakhir yang dikirim ke speechSynthesis; klip rekaman dimatikan supaya semua suara lewat sini. */
 async function recordSpeech(page: Page) {
   await page.addInitScript(() => {
