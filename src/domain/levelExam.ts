@@ -1,6 +1,6 @@
 import { cityOfStage, HIDDEN_CITIES } from './city'
 import type { Course, ExamContent, Question } from './content'
-import { unitDone } from './pawMap'
+import { PAW_MAP_CITY, unitDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 import { sample, shuffle } from './shuffle'
 
@@ -21,7 +21,14 @@ export function levelExamOf(course: Course, progress: ProgressDoc, level: string
     level,
     city,
     stageId: last.id,
-    examIds: stages.flatMap((stage) => (stage.exam ? [stage.exam.id] : [])),
+    // Ujian tahap kota peta Paw menguji pelajaran lama; hanya ikut bila unit lamanya memang dituntaskan.
+    examIds: stages.flatMap((stage) =>
+      stage.exam &&
+      (cityOfStage(course, stage) !== PAW_MAP_CITY ||
+        stage.units.every((unit) => progress.units[unit.id]?.status === 'completed'))
+        ? [stage.exam.id]
+        : [],
+    ),
     unlocked:
       Boolean(saved) ||
       (units.length > 0 && units.every((unit) => unitDone(course, progress, unit.id))),

@@ -78,4 +78,10 @@ test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu u
   }
   expect(focusUnlocked(course, progress, focus)).toBe(true)
   expect(levelExamOf(course, progress, 'N5')?.unlocked).toBe(true)
+  const fukuokaExams = course.stages
+    .filter((stage) => stage.city === 'fukuoka')
+    .map((stage) => stage.exam!.id)
+  expect(levelExamOf(course, progress, 'N5')!.examIds.some((id) => fukuokaExams.includes(id))).toBe(
+    false,
+  )
 })
