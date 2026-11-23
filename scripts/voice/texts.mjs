@@ -150,6 +150,9 @@ for (const file of readdirSync('content').filter((name) =>
   const line = (entry) =>
     [false, true].forEach((slow) => add(say(entry), slow, 1, false, 'fukuoka'))
   for (const word of paw.words) add(word.jp, false, 1, false, 'fukuoka')
+  for (const topic of ['self', 'you'])
+    for (const predicate of ['student', 'teacher', 'pupil', 'exchange', 'japanese', 'indonesian'])
+      for (const pattern of ['identity', 'deny']) line({ pattern, topic, predicate })
   for (const step of paw.steps) {
     for (const card of step.cards) (card.examples ?? []).forEach(line)
     for (const q of step.exercises)

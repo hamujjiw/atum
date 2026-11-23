@@ -40,10 +40,10 @@ NOT_PUPIL = line('deny', 'pupil')
 NOT_EXCHANGE = line('deny', 'exchange')
 NOT_JAPANESE = line('deny', 'japanese')
 NOT_INDONESIAN = line('deny', 'indonesian')
-CORE_WORDS = ['self', 'student', 'teacher']
+CORE_WORDS = ['self', 'you', 'student', 'teacher']
 EXTENSION_WORDS = [
     ['pupil', 'exchange', 'japanese', 'indonesian'],
-    ['you', 'person', 'name', 'title'],
+    ['person', 'name', 'title'],
     ['japan', 'indonesia', 'country'],
     ['hello', 'pleased', 'regards', 'please'],
     ['morning', 'evening', 'thanks', 'sorry'],

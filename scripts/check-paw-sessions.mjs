@@ -36,6 +36,24 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
       for (const card of cards) for (const key of card.words ?? []) taught.add(key)
       need(exercises.length >= 4 && exercises.length <= 18, `${at}: ${exercises.length} soal`)
       let last
+      const said = new Map()
+      const matches = exercises.filter((key) => byKey.get(key)?.kind === 'match')
+      need(
+        matches.length <= 1 || !matches.some((key) => /-l05$/.test(key)),
+        `${at}: L05 tambahan di sesi yang sudah punya L05`,
+      )
+      exercises.forEach((key, at2) => {
+        const q = byKey.get(key)
+        if (q?.kind !== 'drill') return
+        const text = q.type === 'L09' ? q.before + q.choices[q.answer] + q.after : q.jp
+        if (!text) return
+        const before = said.get(text) ?? []
+        need(
+          before.length < 2 && before.every((n) => at2 - n > 3),
+          `${at}: kalimat ${text} diulang terlalu rapat (${key})`,
+        )
+        said.set(text, [...before, at2])
+      })
       for (const key of exercises) {
         const q = byKey.get(key)
         need(q, `${at}: soal tidak ada: ${key}`)

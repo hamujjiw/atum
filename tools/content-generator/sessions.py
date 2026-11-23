@@ -20,11 +20,12 @@ TOE_SIZE = 12
 MAX_NEW = 5
 MAX_TOE_SESSIONS = 4
 MIN_SESSION = 6
+WORD_CAP = 4
 PARTICLES = ['は', 'も', 'の', 'が', 'を', 'に', 'で', 'へ', 'と', 'や', 'から', 'まで']
 # Partikel yang sama-sama benar di kalimat yang sama, jadi tidak dipakai sebagai pengecoh satu sama lain.
 CONFUSABLE = [{'は', 'が'}, {'に', 'へ'}, {'は', 'も'}, {'は', 'を'}]
 ROLES = {
-    'recognize': ['L03', 'L02', 'L05', 'L03w', 'L02w'],
+    'recognize': ['L03', 'L06', 'L02', 'L09', 'L05', 'L03w', 'L02w'],
     'produce': ['L04', 'L06', 'L09', 'L07', 'L04w'],
     'mix': ['L06', 'L02', 'L04', 'L09', 'L03', 'L07', 'L03w', 'L04w', 'L02w', 'L05'],
     'palm': ['L06', 'L02', 'L09', 'L04', 'L03'],
@@ -70,10 +71,12 @@ def paw01_line(paw, line):
     jp = f"{topic['jp']}{pattern['topic']}{predicate['jp']}{pattern['ending']}"
     pid, pen = predicate['meaning']['id'], predicate['meaning']['en']
     article = 'an' if pen[0].lower() in 'aeiou' else 'a'
+    you = line['topic'] == 'you'
+    who, be, isnt = ('Kamu', 'You are', 'You aren’t') if you else ('Saya', 'I am', 'I’m not')
     if line['pattern'] == 'deny':
-        meaning = text(f'Saya bukan {pid}.', f'I’m not {article} {pen}.')
+        meaning = text(f'{who} bukan {pid}.', f'{isnt} {article} {pen}.')
     else:
-        meaning = text(f'Saya adalah {pid}.', f'I am {article} {pen}.')
+        meaning = text(f'{who} adalah {pid}.', f'{be} {article} {pen}.')
     return {'pattern': line['pattern'], 'words': [line['topic'], line['predicate']], 'jp': jp, 'meaning': meaning}
 
 
@@ -90,9 +93,10 @@ def lines_of(paw, step):
 
 def paw01_extra(paw, words):
     """Paw 01 hanya punya kalimat peran; kata peran yang dikenalkan di jari 4 dijadikan kalimat yang sama."""
-    roles = ['pupil', 'exchange', 'japanese', 'indonesian']
-    return [paw01_line(paw, {'pattern': p, 'topic': 'self', 'predicate': r})
-            for r in roles if r in words for p in ('identity', 'deny')]
+    roles = ['student', 'teacher', 'pupil', 'exchange', 'japanese', 'indonesian']
+    return [paw01_line(paw, {'pattern': p, 'topic': t, 'predicate': r})
+            for t in ('self', 'you') if t in words for r in roles if r in words
+            for p in ('identity', 'deny')]
 
 
 def tokens_of(line):
@@ -159,6 +163,27 @@ def signature(exercise):
     return (PLAYER[kind], '。'.join(line.get('jp') or str(line) for line in exercise['lines']))
 
 
+def sentence(exercise):
+    """Kalimat atau kata yang diuji soal, untuk batas pengulangan G16 di dalam satu sesi."""
+    if exercise['kind'] == 'drill':
+        sig = exercise['sig']
+        return sig[2] if sig[1] == 'w' else sig[1]
+    if exercise['kind'] in ('match', 'carrier'):
+        return None
+    return signature(exercise)[1]
+
+
+def fits(exercise, out):
+    """G16: kalimat yang sama paling banyak dua kali per sesi, dengan minimal tiga soal di antaranya. G19: satu L05 per sesi."""
+    if exercise['kind'] == 'match':
+        return not any(e['kind'] == 'match' for e in out)
+    if any(sum(word in item_ids(e) for e in out) >= WORD_CAP for word in item_ids(exercise)):
+        return False
+    said = sentence(exercise)
+    seen = [e for e in out if sentence(e) == said]
+    return len(seen) < 2 and all(sentence(e) != said for e in out[-3:])
+
+
 class Builder:
     def __init__(self, paws):
         self.paws = paws
@@ -218,12 +243,16 @@ class Builder:
                     pool.lines[line['jp']] = (line, 0)
             last = index == len(groups) - 1
             ready = chunks[index] if chunks else [e for e in authored if last or self.teachable(e, pool, paw)]
+            if not chunks and not last:
+                # G19: satu L05 per sesi; pasangan karangan lainnya menunggu sesi berikutnya.
+                ready = [e for n, e in enumerate(ready) if e['kind'] != 'match'
+                         or not any(o['kind'] == 'match' for o in ready[:n])]
             authored = [e for e in authored if e not in ready]
             role = session_role(key, index, len(groups))
             same = max([sum(player_type(e) == player_type(o) for o in ready) for e in ready], default=0)
             size = max(SIZE.get(key, TOE_SIZE), len(ready), 2 * same - 1)
             skip = ('L05',) if key in SIZE else ()
-            want = 2 * (size - len(ready)) + 4
+            want = 3 * (size - len(ready)) + 8
             drills = self.fill(role, pool, want, paw, step, skip)
             drills += self.fill('any', pool, want - len(drills), paw, step, skip)
             exercises = self.arrange(ready, drills, size)
@@ -245,7 +274,7 @@ class Builder:
         out, rest, extra = [], list(authored), list(drills)
         while rest or (len(out) < size and extra):
             prev = [player_type(e) for e in out[-2:]]
-            pool = rest + (extra if len(out) < size else [])
+            pool = rest + ([e for e in extra if fits(e, out)] if len(out) < size else [])
             options = [e for e in pool if not prev or player_type(e) != prev[-1]]
             if not options:
                 if not rest:
