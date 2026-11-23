@@ -385,7 +385,7 @@
             "id": "Bilang ada TV.",
             "en": "Say there's a TV."
           },
-          "accept": ["^(?:てれび)が(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:てれび)が(?:あります|有ります|在ります)$"],
           "example": "テレビがあります",
           "words": ["tv", "aru-masu"]
         },
@@ -423,37 +423,37 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["bed", "aru-masu"],
-          "meaning": {
-            "id": "Ada kasur.",
-            "en": "There's a bed."
-          },
-          "tokens": ["ベッド", "が", "あります"],
-          "distractors": ["あなた"],
-          "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["tv", "aru-masu"],
-          "jp": "テレビがあります",
+          "words": ["aru-masu"],
+          "jp": "あります",
           "choices": [
             {
-              "id": "Ada TV.",
-              "en": "There's a TV."
+              "id": "ada (benda, sopan)",
+              "en": "there is (things, polite)"
             },
             {
-              "id": "Ada kasur.",
-              "en": "There's a bed."
+              "id": "TV",
+              "en": "TV"
             },
             {
-              "id": "Masakan Indonesia seperti apa?",
-              "en": "What is Indonesian food like?"
+              "id": "kasur",
+              "en": "bed"
             }
           ],
           "answer": 0,
-          "key": "one-03-l02"
+          "key": "one-07-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tv", "aru-masu"],
+          "meaning": {
+            "id": "Ada TV.",
+            "en": "There's a TV."
+          },
+          "tokens": ["テレビ", "が", "あります"],
+          "distractors": ["ある"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -468,6 +468,28 @@
           "choices": ["も", "の", "が"],
           "answer": 0,
           "key": "one-18-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bed"],
+          "jp": "ベッド",
+          "choices": [
+            {
+              "id": "kasur",
+              "en": "bed"
+            },
+            {
+              "id": "TV",
+              "en": "TV"
+            },
+            {
+              "id": "ada (benda)",
+              "en": "to be there (things)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-14-l02"
         },
         {
           "kind": "drill",
@@ -493,28 +515,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["be-thing"],
-          "jp": "ある",
-          "choices": [
-            {
-              "id": "ada (benda)",
-              "en": "to be there (things)"
-            },
-            {
-              "id": "TV",
-              "en": "TV"
-            },
-            {
-              "id": "kasur",
-              "en": "bed"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["self", "teacher"],
           "meaning": {
@@ -528,38 +528,16 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that-n", "pen", "ballpoint"],
+          "words": ["this-n", "book", "dictionary"],
           "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
+            "id": "Buku ini adalah kamus.",
+            "en": "This book is a dictionary."
           },
-          "before": "そのペン",
-          "after": "ボールペンです",
+          "before": "このほん",
+          "after": "じしょです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-25-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
-            },
-            {
-              "id": "Ada kasur.",
-              "en": "There's a bed."
-            },
-            {
-              "id": "Praktis.",
-              "en": "It's handy."
-            }
-          ],
-          "answer": 0,
-          "key": "one-17-l02"
         },
         {
           "kind": "drill",
@@ -586,26 +564,38 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tv", "aru-masu"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Ada TV.",
-            "en": "There's a TV."
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
           },
-          "tokens": ["テレビ", "が", "あります"],
+          "tokens": ["わたし", "は", "がくせい", "です"],
           "distractors": ["ある"],
+          "key": "one-16-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bed", "aru-masu"],
+          "meaning": {
+            "id": "Ada kasur.",
+            "en": "There's a bed."
+          },
+          "tokens": ["ベッド", "が", "あります"],
+          "distractors": ["わたし"],
           "key": "one-42-l06"
         },
         {
           "kind": "write",
           "target": "aru",
           "prompt": {
-            "id": "Tulis: “Ada kasur.”",
-            "en": "Write: “There's a bed.”"
+            "id": "Tulis: “Ada kulkas.”",
+            "en": "Write: “There's a fridge.”"
           },
-          "accept": ["^(?:べっど)が(?:有ります|在ります|あります)$"],
-          "example": "ベッドがあります",
-          "words": ["bed", "aru-masu"],
-          "key": "one-43-l07"
+          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:あります|有ります|在ります)$"],
+          "example": "れいぞうこがあります",
+          "words": ["fridge", "aru-masu"],
+          "key": "one-46-l07"
         },
         {
           "kind": "drill",
@@ -628,13 +618,13 @@
           "kind": "write",
           "target": "aru",
           "prompt": {
-            "id": "Tulis: “Ada kulkas.”",
-            "en": "Write: “There's a fridge.”"
+            "id": "Tulis: “Ada kasur.”",
+            "en": "Write: “There's a bed.”"
           },
-          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:有ります|在ります|あります)$"],
-          "example": "れいぞうこがあります",
-          "words": ["fridge", "aru-masu"],
-          "key": "one-46-l07"
+          "accept": ["^(?:べっど)が(?:あります|有ります|在ります)$"],
+          "example": "ベッドがあります",
+          "words": ["bed", "aru-masu"],
+          "key": "one-43-l07"
         },
         {
           "kind": "drill",
@@ -656,13 +646,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
-          "tokens": ["わたし", "は", "がくせい", "です"],
-          "distractors": ["ある"],
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["ベッド"],
           "key": "one-48-l06"
         },
         {
@@ -680,13 +670,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "what"],
+          "words": ["over-n", "person", "teacher"],
           "meaning": {
-            "id": "Ini apa?",
-            "en": "What is this?"
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
           },
-          "before": "これ",
-          "after": "なんですか",
+          "before": "あのひと",
+          "after": "せんせいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-68-l09"
@@ -723,20 +713,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bed", "aru-masu"],
-          "jp": "ベッドがあります",
+          "words": ["tv", "aru-masu"],
+          "jp": "テレビがあります",
           "choices": [
             {
-              "id": "Ada kasur.",
-              "en": "There's a bed."
+              "id": "Ada TV.",
+              "en": "There's a TV."
             },
             {
               "id": "Ada kulkas.",
               "en": "There's a fridge."
             },
             {
-              "id": "Praktis.",
-              "en": "It's handy."
+              "id": "Pedas.",
+              "en": "It's spicy."
             }
           ],
           "answer": 0,
@@ -774,13 +764,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["ベッド"],
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["あります"],
           "key": "one-91-l06"
         },
         {
@@ -800,13 +790,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["あります"],
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["テーブル"],
           "key": "one-92-l06"
         },
         {
@@ -834,13 +824,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["テーブル"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["れいぞうこ"],
           "key": "one-93-l06"
         },
         {
@@ -851,12 +841,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "tokens": ["あなた", "は", "せいと", "です"],
           "distractors": ["れいぞうこ"],
           "key": "one-94-l06"
         },
@@ -922,15 +912,15 @@
             "aru-guided",
             "one-05-l05",
             "one-06-l03",
-            "one-09-l06",
-            "one-03-l02",
-            "one-18-l09",
-            "one-15-l03",
             "one-07-l02",
+            "one-02-l06",
+            "one-18-l09",
+            "one-14-l02",
+            "one-15-l03",
             "one-23-l06",
             "one-25-l09",
-            "one-17-l02",
-            "one-20-l03"
+            "one-20-l03",
+            "one-16-l06"
           ]
         },
         {
@@ -941,13 +931,13 @@
           ],
           "exercises": [
             "one-42-l06",
-            "one-43-l07",
-            "one-44-l06j",
             "one-46-l07",
-            "one-47-l06j",
+            "one-44-l06j",
             "aru-read",
-            "one-48-l06",
+            "one-43-l07",
+            "one-47-l06j",
             "aru-listen",
+            "one-48-l06",
             "furniture-words",
             "one-57-l04",
             "one-68-l09",
@@ -1132,7 +1122,7 @@
             "id": "Tanya apakah ada toilet.",
             "en": "Ask if there is a toilet."
           },
-          "accept": ["^(?:といれ)が(?:有ります|在ります|あります)か$"],
+          "accept": ["^(?:といれ)が(?:あります|有ります|在ります)か$"],
           "example": "トイレがありますか",
           "words": ["toilet", "aru-masu"]
         },
@@ -1198,13 +1188,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["ある"],
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["へや"],
           "key": "two-153-l06"
         },
         {
@@ -1268,25 +1258,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["へや"],
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["トイレ"],
           "key": "two-160-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["box", "how-many"],
+          "words": ["that-n", "pen", "ballpoint"],
           "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
           },
-          "before": "はこ",
-          "after": "いくつですか",
+          "before": "そのペン",
+          "after": "ボールペンです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-168-l09"
@@ -1316,24 +1306,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
+          "words": ["bath"],
+          "jp": "おふろ",
           "choices": [
             {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
+              "id": "kamar mandi",
+              "en": "bath"
             },
             {
-              "id": "Ya, ada.",
-              "en": "Yes, there is."
+              "id": "toilet",
+              "en": "toilet"
             },
             {
-              "id": "Apakah ada kamar mandi?",
-              "en": "Is there a bath?"
+              "id": "kamar",
+              "en": "room"
             }
           ],
           "answer": 0,
-          "key": "two-161-l02"
+          "key": "two-164-l02"
         },
         {
           "kind": "drill",
@@ -1354,7 +1344,7 @@
             "id": "Tulis: “Ya, ada.”",
             "en": "Write: “Yes, there is.”"
           },
-          "accept": ["^(?:はい)(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:はい)(?:あります|有ります|在ります)$"],
           "example": "はい、あります",
           "words": ["yes", "aru-masu"],
           "key": "two-184-l07"
@@ -1362,13 +1352,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
           },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["トイレ"],
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["げんかん"],
           "key": "two-186-l06"
         },
         {
@@ -1391,13 +1381,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["げんかん"],
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["いえ"],
           "key": "two-187-l06"
         },
         {
@@ -1415,25 +1405,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["いえ"],
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["へや"],
           "key": "two-188-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["box", "mittsu"],
+          "words": ["this", "what"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Ini apa?",
+            "en": "What is this?"
           },
-          "before": "はこ",
-          "after": "みっつです",
+          "before": "これ",
+          "after": "なんですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-205-l09"
@@ -1453,18 +1443,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["へや"],
-          "key": "two-189-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["self", "teacher"],
           "meaning": {
             "id": "Saya bukan guru.",
@@ -1472,7 +1450,7 @@
           },
           "tokens": ["わたし", "は", "せんせい", "じゃないです"],
           "distractors": ["だいどころ"],
-          "key": "two-233-l06"
+          "key": "two-189-l06"
         },
         {
           "kind": "drill",
@@ -1484,7 +1462,7 @@
           },
           "tokens": ["わたし", "は", "せいと", "じゃないです"],
           "distractors": ["いえ"],
-          "key": "two-234-l06"
+          "key": "two-233-l06"
         },
         {
           "kind": "drill",
@@ -1496,6 +1474,18 @@
           },
           "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
           "distractors": ["だいどころ"],
+          "key": "two-234-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["へや"],
           "key": "two-235-l06"
         },
         {
@@ -1520,7 +1510,7 @@
           },
           "tokens": ["あなた", "は", "がくせい", "じゃないです"],
           "distractors": ["げんかん"],
-          "key": "two-239-l06"
+          "key": "two-238-l06"
         },
         {
           "kind": "drill",
@@ -1546,7 +1536,7 @@
           },
           "tokens": ["あなた", "は", "せんせい", "じゃないです"],
           "distractors": ["トイレ"],
-          "key": "two-240-l06"
+          "key": "two-239-l06"
         },
         {
           "kind": "drill",
@@ -1580,7 +1570,7 @@
           },
           "tokens": ["あなた", "は", "せいと", "じゃないです"],
           "distractors": ["だいどころ"],
-          "key": "two-241-l06"
+          "key": "two-240-l06"
         },
         {
           "kind": "drill",
@@ -1624,7 +1614,7 @@
             "two-160-l06",
             "two-168-l09",
             "two-157-l03",
-            "two-161-l02"
+            "two-164-l02"
           ]
         },
         {
@@ -1661,11 +1651,11 @@
             "fixture-words",
             "two-235-l06",
             "two-247-l04",
-            "two-239-l06",
+            "two-238-l06",
             "two-248-l09",
-            "two-240-l06",
+            "two-239-l06",
             "two-249-l03",
-            "two-241-l06",
+            "two-240-l06",
             "two-246-l02"
           ]
         }
@@ -1858,20 +1848,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["be-alive"],
-          "jp": "いる",
+          "words": ["iru-masu"],
+          "jp": "います",
           "choices": [
             {
-              "id": "ada (makhluk)",
-              "en": "to be there (living things)"
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
             },
             {
               "id": "kucing",
               "en": "cat"
             },
             {
-              "id": "tangga",
-              "en": "stairs"
+              "id": "ada (makhluk)",
+              "en": "to be there (living things)"
             }
           ],
           "answer": 0,
@@ -1905,28 +1895,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["cat", "iru-masu"],
-          "jp": "ねこがいます",
-          "choices": [
-            {
-              "id": "Ada kucing.",
-              "en": "There's a cat."
-            },
-            {
-              "id": "Ada anak laki-laki.",
-              "en": "There's a boy."
-            },
-            {
-              "id": "Ada TV.",
-              "en": "There's a TV."
-            }
-          ],
-          "answer": 0,
-          "key": "three-285-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["be-alive"],
           "jp": "いる",
@@ -1949,25 +1917,47 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["boy"],
+          "jp": "おとこのこ",
+          "choices": [
+            {
+              "id": "anak laki-laki",
+              "en": "boy"
+            },
+            {
+              "id": "kucing",
+              "en": "cat"
+            },
+            {
+              "id": "apartemen",
+              "en": "apartment"
+            }
+          ],
+          "answer": 0,
+          "key": "three-296-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["います"],
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["おとこのこ"],
           "key": "three-298-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["cup", "how-many"],
+          "words": ["box", "how-many"],
           "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
           },
-          "before": "コップ",
+          "before": "はこ",
           "after": "いくつですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
@@ -1998,20 +1988,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["bed", "aru-masu"],
+          "jp": "ベッドがあります",
           "choices": [
-            {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Ada anak laki-laki.",
-              "en": "There's a boy."
-            },
             {
               "id": "Ada kasur.",
               "en": "There's a bed."
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Ada TV.",
+              "en": "There's a TV."
             }
           ],
           "answer": 0,
@@ -2020,13 +2010,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["おとこのこ"],
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["おんなのこ"],
           "key": "three-305-l06"
         },
         {
@@ -2061,18 +2051,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
-          },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["おんなのこ"],
-          "key": "three-328-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["you", "exchange"],
           "meaning": {
             "id": "Kamu bukan pelajar asing.",
@@ -2080,6 +2058,18 @@
           },
           "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
           "distractors": ["ねこ"],
+          "key": "three-328-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["おんなのこ"],
           "key": "three-329-l06"
         },
         {
@@ -2097,25 +2087,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "distractors": ["おんなのこ"],
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["ねこ"],
           "key": "three-330-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["cup", "futatsu"],
+          "words": ["box", "mittsu"],
           "meaning": {
-            "id": "Gelasnya dua.",
-            "en": "There are two glasses."
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
           },
-          "before": "コップ",
-          "after": "ふたつです",
+          "before": "はこ",
+          "after": "みっつです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "three-350-l09"
@@ -2142,7 +2132,7 @@
           },
           "tokens": ["いぬ", "が", "います"],
           "distractors": ["おとこのこ"],
-          "key": "three-367-l06"
+          "key": "three-368-l06"
         },
         {
           "kind": "write",
@@ -2154,52 +2144,18 @@
           "accept": ["^(?:ねこ|猫)が(?:居ます|います)$"],
           "example": "ねこがいます",
           "words": ["cat", "iru-masu"],
-          "key": "three-368-l07"
+          "key": "three-369-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["self", "friend", "rina"],
           "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["ねこ"],
-          "key": "three-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["boy", "iru-masu"],
-          "jp": "おとこのこがいます",
-          "choices": [
-            {
-              "id": "Ada anak laki-laki.",
-              "en": "There's a boy."
-            },
-            {
-              "id": "Ada anjing.",
-              "en": "There's a dog."
-            },
-            {
-              "id": "Ada kucing.",
-              "en": "There's a cat."
-            }
-          ],
-          "answer": 0,
-          "key": "three-380-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "yes"],
-          "meaning": {
-            "id": "Ya, saya adalah mahasiswa.",
-            "en": "Yes, I am a college student."
-          },
-          "tokens": ["はい、", "がくせい", "です"],
-          "distractors": ["おとこのこ"],
+          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "distractors": ["おんなのこ"],
           "key": "three-370-l06"
         },
         {
@@ -2212,33 +2168,7 @@
           },
           "choices": ["あなたはがくせいです", "いぬがいます", "れいぞうこがあります"],
           "answer": 0,
-          "key": "three-381-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "friend", "rina"],
-          "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
-          },
-          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
-          "distractors": ["おんなのこ"],
-          "key": "three-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cat", "iru-masu"],
-          "meaning": {
-            "id": "Ada kucing.",
-            "en": "There's a cat."
-          },
-          "before": "ねこ",
-          "after": "います",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "three-382-l09"
+          "key": "three-382-l04"
         },
         {
           "kind": "drill",
@@ -2250,6 +2180,40 @@
           },
           "tokens": ["リナさんの", "ともだち", "です"],
           "distractors": ["いぬ"],
+          "key": "three-371-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["cat", "iru-masu"],
+          "jp": "ねこがいます",
+          "choices": [
+            {
+              "id": "Ada kucing.",
+              "en": "There's a cat."
+            },
+            {
+              "id": "Ada anjing.",
+              "en": "There's a dog."
+            },
+            {
+              "id": "Ada kasur.",
+              "en": "There's a bed."
+            }
+          ],
+          "answer": 0,
+          "key": "three-381-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
+          },
+          "tokens": ["わたし", "も", "がくせい", "です"],
+          "distractors": ["います"],
           "key": "three-372-l06"
         },
         {
@@ -2272,24 +2236,60 @@
             }
           ],
           "answer": 0,
-          "key": "three-383-l03"
+          "key": "three-384-l03"
         },
         {
-          "key": "three-387-l05",
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "student"],
+          "meaning": {
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
+          },
+          "tokens": ["ともだち", "も", "がくせい", "です"],
+          "distractors": ["います"],
+          "key": "three-373-l06"
+        },
+        {
+          "key": "three-388-l05",
           "kind": "match",
           "words": ["window", "door", "apartment", "stairs"]
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["self"],
+          "type": "L09",
+          "words": ["cup", "how-many"],
           "meaning": {
-            "id": "saya",
-            "en": "I"
+            "id": "Gelasnya berapa?",
+            "en": "How many glasses?"
           },
-          "choices": ["わたし", "とり", "います"],
+          "before": "コップ",
+          "after": "いくつですか",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-385-l04"
+          "key": "three-392-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["iru-masu"],
+          "jp": "います",
+          "choices": [
+            {
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
+            },
+            {
+              "id": "burung",
+              "en": "bird"
+            },
+            {
+              "id": "anak perempuan",
+              "en": "girl"
+            }
+          ],
+          "answer": 0,
+          "key": "three-385-l03"
         }
       ],
       "sessions": [
@@ -2333,8 +2333,8 @@
             "three-289-l02",
             "three-291-l06",
             "three-300-l09",
-            "three-285-l02",
             "three-288-l03",
+            "three-296-l02",
             "three-298-l06",
             "three-307-l09",
             "three-297-l03",
@@ -2366,18 +2366,18 @@
         {
           "cards": [],
           "exercises": [
-            "three-367-l06",
-            "three-368-l07",
-            "three-369-l06",
-            "three-380-l02",
+            "three-368-l06",
+            "three-369-l07",
             "three-370-l06",
-            "three-381-l04",
+            "three-382-l04",
             "three-371-l06",
-            "three-382-l09",
+            "three-381-l02",
             "three-372-l06",
-            "three-383-l03",
-            "three-387-l05",
-            "three-385-l04"
+            "three-384-l03",
+            "three-373-l06",
+            "three-388-l05",
+            "three-392-l09",
+            "three-385-l03"
           ]
         }
       ]
@@ -2534,7 +2534,7 @@
             "id": "Tanya apakah ada kulkas.",
             "en": "Ask if there is a fridge."
           },
-          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:有ります|在ります|あります)か$"],
+          "accept": ["^(?:れいぞうこ|冷蔵庫)が(?:あります|有ります|在ります)か$"],
           "example": "れいぞうこがありますか",
           "words": ["fridge", "aru-masu"]
         },
@@ -2558,7 +2558,7 @@
             "id": "Bilang kamar ini ada jendelanya.",
             "en": "Say this room has a window."
           },
-          "accept": ["^(?:この)(?:部屋|へや)は(?:まど|窓)が(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:この)(?:へや|部屋)は(?:まど|窓)が(?:あります|有ります|在ります)$"],
           "example": "このへやはまどがあります",
           "words": ["this-n", "room", "window", "aru-masu"]
         },
@@ -2572,26 +2572,26 @@
           },
           "tokens": ["いぬ", "が", "います", "か"],
           "distractors": ["テレビ"],
-          "key": "four-424-l06"
+          "key": "four-425-l06"
         },
         {
-          "key": "four-427-l05",
+          "key": "four-428-l05",
           "kind": "match",
           "words": ["door", "apartment", "stairs", "be-alive"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["boy", "iru-masu"],
+          "words": ["cat", "iru-masu"],
           "meaning": {
-            "id": "Ada anak laki-laki.",
-            "en": "There's a boy."
+            "id": "Ada kucing.",
+            "en": "There's a cat."
           },
-          "before": "おとこのこ",
+          "before": "ねこ",
           "after": "います",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "four-433-l09"
+          "key": "four-434-l09"
         },
         {
           "kind": "drill",
@@ -2613,79 +2613,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-428-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["aru-masu"],
-          "jp": "あります",
-          "choices": [
-            {
-              "id": "ada (benda, sopan)",
-              "en": "there is (things, polite)"
-            },
-            {
-              "id": "burung",
-              "en": "bird"
-            },
-            {
-              "id": "kucing",
-              "en": "cat"
-            }
-          ],
-          "answer": 0,
-          "key": "four-429-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
-          },
-          "tokens": ["わたし", "も", "がくせい", "です"],
-          "distractors": ["あります"],
-          "key": "four-431-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["coffee", "drink-masu"],
-          "meaning": {
-            "id": "Apakah kamu minum kopi?",
-            "en": "Do you drink coffee?"
-          },
-          "before": "コーヒー",
-          "after": "のみますか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "four-447-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "student"],
-          "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
-          },
-          "tokens": ["ともだち", "も", "がくせい", "です"],
-          "distractors": ["あります"],
-          "key": "four-452-l06"
-        },
-        {
-          "kind": "write",
-          "target": "iru",
-          "prompt": {
-            "id": "Tulis: “Apakah ada anjing?”",
-            "en": "Write: “Is there a dog?”"
-          },
-          "accept": ["^(?:いぬ|犬)が(?:居ます|います)か$"],
-          "example": "いぬがいますか",
-          "words": ["dog", "iru-masu"],
-          "key": "four-453-l07"
+          "key": "four-429-l03"
         },
         {
           "kind": "drill",
@@ -2697,19 +2625,29 @@
           },
           "tokens": ["これ", "は", "ほん", "です"],
           "distractors": ["テレビ"],
-          "key": "four-455-l06"
+          "key": "four-432-l06"
         },
         {
-          "kind": "write",
-          "target": "iru",
-          "prompt": {
-            "id": "Tulis: “Ya, ada.”",
-            "en": "Write: “Yes, there is.”"
-          },
-          "accept": ["^(?:はい)(?:居ます|います)$"],
-          "example": "はい、います",
-          "words": ["yes", "iru-masu"],
-          "key": "four-456-l07"
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tv"],
+          "jp": "テレビ",
+          "choices": [
+            {
+              "id": "TV",
+              "en": "TV"
+            },
+            {
+              "id": "burung",
+              "en": "bird"
+            },
+            {
+              "id": "ada (makhluk, sopan)",
+              "en": "there is (living, polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-437-l02"
         },
         {
           "kind": "drill",
@@ -2721,19 +2659,7 @@
           },
           "tokens": ["それ", "は", "えんぴつ", "です"],
           "distractors": ["れいぞうこ"],
-          "key": "four-457-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dog", "iru-masu"],
-          "meaning": {
-            "id": "Apakah ada anjing?",
-            "en": "Is there a dog?"
-          },
-          "choices": ["いぬがいますか", "はい、います", "おとこのこがいます"],
-          "answer": 0,
-          "key": "four-464-l04"
+          "key": "four-439-l06"
         },
         {
           "kind": "drill",
@@ -2745,33 +2671,19 @@
           },
           "tokens": ["それ", "は", "なん", "ですか"],
           "distractors": ["ある"],
-          "key": "four-458-l06"
+          "key": "four-453-l06"
         },
         {
-          "kind": "drill",
-          "type": "L09",
+          "kind": "write",
+          "target": "iru",
+          "prompt": {
+            "id": "Tulis: “Apakah ada anjing?”",
+            "en": "Write: “Is there a dog?”"
+          },
+          "accept": ["^(?:いぬ|犬)が(?:居ます|います)か$"],
+          "example": "いぬがいますか",
           "words": ["dog", "iru-masu"],
-          "meaning": {
-            "id": "Ada anjing.",
-            "en": "There's a dog."
-          },
-          "before": "いぬ",
-          "after": "います",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "four-470-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["aru-masu"],
-          "meaning": {
-            "id": "ada (benda, sopan)",
-            "en": "there is (things, polite)"
-          },
-          "choices": ["あります", "とり", "ねこ"],
-          "answer": 0,
-          "key": "four-467-l04"
+          "key": "four-454-l07"
         },
         {
           "kind": "drill",
@@ -2783,21 +2695,107 @@
           },
           "tokens": ["じしょ", "は", "どれ", "ですか"],
           "distractors": ["テーブル"],
+          "key": "four-456-l06"
+        },
+        {
+          "kind": "write",
+          "target": "iru",
+          "prompt": {
+            "id": "Tulis: “Ya, ada.”",
+            "en": "Write: “Yes, there is.”"
+          },
+          "accept": ["^(?:はい)(?:居ます|います)$"],
+          "example": "はい、います",
+          "words": ["yes", "iru-masu"],
+          "key": "four-457-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this", "dictionary"],
+          "meaning": {
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
+          },
+          "tokens": ["これ", "は", "じしょ", "です"],
+          "distractors": ["ベッド"],
+          "key": "four-458-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dog", "iru-masu"],
+          "meaning": {
+            "id": "Apakah ada anjing?",
+            "en": "Is there a dog?"
+          },
+          "choices": ["いぬがいますか", "はい、います", "おとこのこがいます"],
+          "answer": 0,
+          "key": "four-465-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "book", "dictionary"],
+          "meaning": {
+            "id": "Buku ini adalah kamus.",
+            "en": "This book is a dictionary."
+          },
+          "tokens": ["この", "ほん", "は", "じしょ", "です"],
+          "distractors": ["ベッド"],
           "key": "four-459-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["indonesia", "cooking", "what-kind"],
+          "words": ["boy", "iru-masu"],
           "meaning": {
-            "id": "Masakan Indonesia seperti apa?",
-            "en": "What is Indonesian food like?"
+            "id": "Ada anak laki-laki.",
+            "en": "There's a boy."
           },
-          "before": "インドネシアりょうり",
-          "after": "どんなりょうりですか",
+          "before": "おとこのこ",
+          "after": "います",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "four-471-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["aru-masu"],
+          "meaning": {
+            "id": "ada (benda, sopan)",
+            "en": "there is (things, polite)"
+          },
+          "choices": ["あります", "とり", "ねこ"],
+          "answer": 0,
+          "key": "four-468-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["over-n", "person", "teacher"],
+          "meaning": {
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
+          },
+          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
+          "distractors": ["ベッド"],
+          "key": "four-460-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["cup", "futatsu"],
+          "meaning": {
+            "id": "Gelasnya dua.",
+            "en": "There are two glasses."
+          },
+          "before": "コップ",
+          "after": "ふたつです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-474-l09"
+          "key": "four-479-l09"
         },
         {
           "kind": "drill",
@@ -2809,7 +2807,7 @@
           },
           "choices": ["ベッド", "とり", "おんなのこ"],
           "answer": 0,
-          "key": "four-471-l04"
+          "key": "four-472-l04"
         }
       ],
       "sessions": [
@@ -2819,32 +2817,32 @@
             "mix-listen",
             "mix-read",
             "aru-transfer",
-            "four-424-l06",
-            "four-427-l05",
-            "four-433-l09",
+            "four-425-l06",
+            "four-428-l05",
+            "four-434-l09",
             "iru-transfer",
-            "four-428-l03",
-            "four-429-l02",
+            "four-429-l03",
+            "four-432-l06",
             "room-transfer",
-            "four-431-l06",
-            "four-447-l09"
+            "four-437-l02",
+            "four-439-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-452-l06",
-            "four-453-l07",
-            "four-455-l06",
-            "four-456-l07",
-            "four-457-l06",
-            "four-464-l04",
+            "four-453-l06",
+            "four-454-l07",
+            "four-456-l06",
+            "four-457-l07",
             "four-458-l06",
-            "four-470-l09",
-            "four-467-l04",
+            "four-465-l04",
             "four-459-l06",
-            "four-474-l09",
-            "four-471-l04"
+            "four-471-l09",
+            "four-468-l04",
+            "four-460-l06",
+            "four-479-l09",
+            "four-472-l04"
           ]
         }
       ]
@@ -2865,7 +2863,7 @@
             "id": "Bilang ada dapur.",
             "en": "Say there's a kitchen."
           },
-          "accept": ["^(?:だいどころ|台所)が(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:だいどころ|台所)が(?:あります|有ります|在ります)$"],
           "example": "だいどころがあります",
           "words": ["kitchen", "aru-masu"]
         },
@@ -2989,21 +2987,21 @@
           },
           "tokens": ["トイレ", "が", "あります", "か"],
           "distractors": ["ある"],
-          "key": "palm-501-l06"
+          "key": "palm-505-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["dog", "iru-masu"],
           "meaning": {
-            "id": "Apakah ada anjing?",
-            "en": "Is there a dog?"
+            "id": "Ada anjing.",
+            "en": "There's a dog."
           },
           "before": "いぬ",
-          "after": "いますか",
+          "after": "います",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "palm-508-l09"
+          "key": "palm-512-l09"
         },
         {
           "kind": "drill",
@@ -3015,7 +3013,7 @@
           },
           "choices": ["テレビがあります", "トイレがありますか", "ねこがいます"],
           "answer": 0,
-          "key": "palm-509-l04"
+          "key": "palm-513-l04"
         },
         {
           "kind": "drill",
@@ -3037,43 +3035,43 @@
             }
           ],
           "answer": 0,
-          "key": "palm-523-l03"
+          "key": "palm-529-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "dictionary"],
+          "words": ["that-n", "pen", "ballpoint"],
           "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
           },
-          "tokens": ["これ", "は", "じしょ", "です"],
-          "distractors": ["ベッド"],
-          "key": "palm-506-l06"
+          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
+          "distractors": ["れいぞうこ"],
+          "key": "palm-510-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "dictionary", "what-kind"],
+          "words": ["coffee", "drink-masu"],
           "meaning": {
-            "id": "Kamus ini kamus seperti apa?",
-            "en": "What kind of dictionary is this?"
+            "id": "Apakah kamu minum kopi?",
+            "en": "Do you drink coffee?"
           },
-          "before": "このじしょ",
-          "after": "どんなじしょですか",
-          "choices": ["は", "の", "に"],
+          "before": "コーヒー",
+          "after": "のみますか",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "palm-513-l09"
+          "key": "palm-522-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
           "choices": [
             {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             },
             {
               "id": "Apakah ada toilet?",
@@ -3085,19 +3083,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-517-l02"
+          "key": "palm-526-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "book", "dictionary"],
+          "words": ["which-n", "book"],
           "meaning": {
-            "id": "Buku ini adalah kamus.",
-            "en": "This book is a dictionary."
+            "id": "Buku yang mana?",
+            "en": "Which book?"
           },
-          "tokens": ["この", "ほん", "は", "じしょ", "です"],
+          "tokens": ["どの", "ほん", "ですか"],
           "distractors": ["ベッド"],
-          "key": "palm-511-l06"
+          "key": "palm-515-l06"
         }
       ],
       "sessions": [
@@ -3106,16 +3104,16 @@
           "exercises": [
             "palm-aru",
             "palm-listen",
-            "palm-501-l06",
-            "palm-508-l09",
-            "palm-509-l04",
-            "palm-523-l03",
-            "palm-iru",
-            "palm-506-l06",
-            "palm-513-l09",
+            "palm-505-l06",
+            "palm-512-l09",
+            "palm-513-l04",
+            "palm-529-l03",
             "palm-ask",
-            "palm-517-l02",
-            "palm-511-l06"
+            "palm-510-l06",
+            "palm-522-l09",
+            "palm-iru",
+            "palm-526-l02",
+            "palm-515-l06"
           ]
         }
       ]
@@ -3136,7 +3134,7 @@
             "id": "Bilang ada taman.",
             "en": "Say there's a garden."
           },
-          "accept": ["^(?:にわ|庭)が(?:有ります|在ります|あります)$"],
+          "accept": ["^(?:にわ|庭)が(?:あります|有ります|在ります)$"],
           "example": "にわがあります",
           "words": ["garden", "aru-masu"]
         },
@@ -3160,7 +3158,7 @@
             "id": "Tanya apakah ada kamar mandi.",
             "en": "Ask if there is a bath."
           },
-          "accept": ["^(?:おふろ|お風呂|風呂|ふろ)が(?:有ります|在ります|あります)か$"],
+          "accept": ["^(?:おふろ|お風呂|風呂|ふろ)が(?:あります|有ります|在ります)か$"],
           "example": "おふろがありますか",
           "words": ["bath", "aru-masu"]
         },
@@ -3290,7 +3288,7 @@
           },
           "choices": ["ねこがいますか", "はい、います", "おとこのこがいます"],
           "answer": 0,
-          "key": "review-533-l04"
+          "key": "review-537-l04"
         },
         {
           "kind": "drill",
@@ -3312,19 +3310,19 @@
             }
           ],
           "answer": 0,
-          "key": "review-539-l03"
+          "key": "review-543-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["over-n", "person", "teacher"],
+          "words": ["this-n", "book"],
           "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
+            "id": "Buku yang ini.",
+            "en": "This book."
           },
-          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
-          "distractors": ["ベッド"],
-          "key": "review-543-l06"
+          "tokens": ["この", "ほん", "です"],
+          "distractors": ["あります"],
+          "key": "review-547-l06"
         },
         {
           "kind": "drill",
@@ -3338,7 +3336,7 @@
           "after": "いますか",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "review-537-l09"
+          "key": "review-541-l09"
         },
         {
           "kind": "drill",
@@ -3350,29 +3348,29 @@
           },
           "choices": ["テーブル", "とり", "ねこ"],
           "answer": 0,
-          "key": "review-538-l04"
+          "key": "review-542-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["bed"],
-          "jp": "ベッド",
+          "type": "L03",
+          "words": ["fridge"],
+          "jp": "れいぞうこ",
           "choices": [
             {
-              "id": "kasur",
-              "en": "bed"
+              "id": "kulkas",
+              "en": "fridge"
             },
             {
               "id": "burung",
               "en": "bird"
             },
             {
-              "id": "anak perempuan",
-              "en": "girl"
+              "id": "anjing",
+              "en": "dog"
             }
           ],
           "answer": 0,
-          "key": "review-540-l02"
+          "key": "review-551-l03"
         }
       ],
       "sessions": [
@@ -3382,19 +3380,19 @@
             "review-aru",
             "review-listen",
             "review-words-verbs",
-            "review-533-l04",
-            "review-539-l03",
+            "review-537-l04",
+            "review-543-l03",
             "review-words-furniture",
-            "review-543-l06",
+            "review-547-l06",
             "review-words-house",
-            "review-537-l09",
+            "review-541-l09",
             "review-words-parts",
             "review-iru",
             "review-words-fixtures",
-            "review-538-l04",
+            "review-542-l04",
             "review-ask",
             "review-words-beings",
-            "review-540-l02"
+            "review-551-l03"
           ]
         }
       ]

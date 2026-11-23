@@ -45,7 +45,8 @@ def player_type(exercise):
 
 
 def has_clip(jp):
-    return jp in CLIPS
+    # Tombol pelan di soal dengar juga butuh rekamannya, supaya tidak jatuh ke suara perangkat.
+    return jp in CLIPS and 'slow:' + jp in CLIPS
 
 
 class Pool:
