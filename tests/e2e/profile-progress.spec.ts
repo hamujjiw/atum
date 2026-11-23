@@ -12,6 +12,48 @@ const completed = {
   timesCompleted: 1,
 }
 
+for (const width of [360, 375]) {
+  for (const lang of ['id', 'en'] as const) {
+    test(`Profile long-name greeting leaves header artwork visible: ${width}, ${lang}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: width === 360 ? 640 : 660 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.clock.install({ time: new Date('2026-11-23T12:00:00') })
+      const state = accountState('new')
+      const name = 'Muhammad Rizky Pratama Wijaya'
+      state.auth = { status: 'linked', provider: 'email' }
+      state.user!.displayName = name
+      await seedAccount(page, state)
+      await page.addInitScript((lang) => localStorage.setItem('atum:lang', lang), lang)
+      await page.goto('/profil')
+      await page.evaluate(() => document.fonts.ready)
+      const text = `${lang === 'id' ? 'Selamat siang' : 'Good afternoon'}, ${name}!`
+      const greeting = page.getByText(text, { exact: true })
+      await expect(greeting).toBeVisible()
+      const bubble = await greeting.locator('..').boundingBox()
+      expect(bubble).not.toBeNull()
+      expect(bubble!.y).toBeGreaterThanOrEqual(0)
+      await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+      for (const [label, route] of [
+        [lang === 'id' ? 'Pengaturan' : 'Settings', '/pengaturan'],
+        [lang === 'id' ? 'Lemari' : 'Wardrobe', '/lemari'],
+      ] as const) {
+        const button = page.getByLabel(label, { exact: true })
+        const artwork = await button.locator('svg').boundingBox()
+        expect(artwork).not.toBeNull()
+        expect(bubble!.x + bubble!.width).toBeLessThanOrEqual(artwork!.x)
+        await button.click()
+        await expect(page).toHaveURL(route)
+        await page.goto('/profil')
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width,
+      )
+    })
+  }
+}
+
 test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async ({ page }) => {
   const state = accountState('new')
   for (const id of ['paw-01', 'paw-02', 'paw-03']) {
