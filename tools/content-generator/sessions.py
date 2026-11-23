@@ -11,6 +11,7 @@ import itertools
 import json
 import math
 import os
+import re
 
 from pawkit import KNOWN, TEMPLATES, text
 
@@ -45,8 +46,17 @@ def player_type(exercise):
 
 
 def has_clip(jp):
+    return jp in CLIPS
+
+
+def has_slow_clip(jp):
     # Tombol pelan di soal dengar juga butuh rekamannya, supaya tidak jatuh ke suara perangkat.
-    return jp in CLIPS and 'slow:' + jp in CLIPS
+    return has_clip(jp) and 'slow:' + jp in CLIPS
+
+
+def sense(meaning):
+    """Arti tanpa catatan ragam: "tiba (sopan)" dan "tiba" sama-sama "tiba"."""
+    return re.sub(r'^to ', '', re.sub(r'\s*\(.*\)$', '', meaning)).lower()
 
 
 class Pool:
@@ -418,7 +428,7 @@ class Builder:
                     self.counter += 1
                     drill['key'] = f"{step['key']}-{self.counter:02d}-{base.lower()}"
                     return drill
-                if base in ('L06', 'L07', 'L06j') or (base.startswith('L02') and not has_clip(item['jp'])) or (base == 'L09' and not drill):
+                if base in ('L06', 'L07', 'L06j') or (base.startswith('L02') and not has_slow_clip(item['jp'])) or (base == 'L09' and not drill):
                     self.failed.add(quick)
         return None
 
@@ -456,13 +466,13 @@ class Builder:
                 return None
             others = others[shift:]
         if kind in ('L03', 'L02'):
-            if kind == 'L02' and not has_clip(jp):
+            if kind == 'L02' and not has_slow_clip(jp):
                 return None
             if len(others) < 2:
                 return None
             return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
         if kind == 'L02j':
-            if not has_clip(jp) or len(others) < 2:
+            if not has_slow_clip(jp) or len(others) < 2:
                 return None
             return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
         if kind == 'L04':
@@ -547,11 +557,11 @@ class Builder:
         entries.sort(key=lambda entry: entry[:2])
         found = []
         for _, _, other in entries:
-            if other['jp'] == item['jp'] or other['meaning']['id'] == item['meaning']['id'] \
-                    or other['meaning']['en'] == item['meaning']['en']:
+            if other['jp'] == item['jp'] or sense(other['meaning']['id']) == sense(item['meaning']['id']) \
+                    or sense(other['meaning']['en']) == sense(item['meaning']['en']):
                 continue
-            if any(o['jp'] == other['jp'] or o['meaning']['id'] == other['meaning']['id']
-                   or o['meaning']['en'] == other['meaning']['en'] for _, o in found):
+            if any(o['jp'] == other['jp'] or sense(o['meaning']['id']) == sense(other['meaning']['id'])
+                   or sense(o['meaning']['en']) == sense(other['meaning']['en']) for _, o in found):
                 continue
             same = not is_word and other.get('pattern') == item.get('pattern')
             found.append((not same, other))

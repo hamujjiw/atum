@@ -480,7 +480,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -1367,7 +1367,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:時|じ)ごろ(?:起きます|おきます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -1572,7 +1572,7 @@
             "en": "Write: “The shop closes around 8 p.m.”"
           },
           "accept": [
-            "^(?:みせ|店)は(?:ごご|午後)(?:はち|8|八)(?:じ|時)ごろ(?:しまります|閉まります)$"
+            "^(?:みせ|店)は(?:ごご|午後)(?:はち|8|八)(?:時|じ)ごろ(?:閉まります|しまります)$"
           ],
           "example": "みせはごごはちじごろしまります",
           "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
@@ -1660,7 +1660,7 @@
             "id": "waktu, jam (lama)",
             "en": "time, hours"
           },
-          "choices": ["じかん", "しまります", "あく"],
+          "choices": ["じかん", "しまります", "にちようび"],
           "answer": 0,
           "key": "two-227-l04"
         },
@@ -1816,13 +1816,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "friend", "rina"],
+          "words": ["student", "yes"],
           "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
           },
-          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
-          "distractors": ["おわる"],
+          "tokens": ["はい、", "がくせい", "です"],
+          "distractors": ["はじまる"],
           "key": "two-260-l06"
         },
         {
@@ -1833,9 +1833,21 @@
             "id": "saya",
             "en": "I"
           },
-          "choices": ["わたし", "しまります", "あく"],
+          "choices": ["わたし", "しまります", "じかん"],
           "answer": 0,
           "key": "two-273-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "friend", "rina"],
+          "meaning": {
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
+          },
+          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "distractors": ["おわる"],
+          "key": "two-305-l06"
         },
         {
           "kind": "drill",
@@ -1847,18 +1859,6 @@
           },
           "tokens": ["リナさんの", "ともだち", "です"],
           "distractors": ["しまる"],
-          "key": "two-305-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
-          },
-          "tokens": ["わたし", "も", "がくせい", "です"],
-          "distractors": ["いま"],
           "key": "two-306-l06"
         },
         {
@@ -1886,12 +1886,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "student"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
           },
-          "tokens": ["ともだち", "も", "がくせい", "です"],
+          "tokens": ["わたし", "も", "がくせい", "です"],
           "distractors": ["いま"],
           "key": "two-307-l06"
         },
@@ -1914,13 +1914,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "book"],
+          "words": ["friend", "student"],
           "meaning": {
-            "id": "Ini adalah buku.",
-            "en": "This is a book."
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
           },
-          "tokens": ["これ", "は", "ほん", "です"],
-          "distractors": ["あく"],
+          "tokens": ["ともだち", "も", "がくせい", "です"],
+          "distractors": ["いま"],
           "key": "two-308-l06"
         },
         {
@@ -1940,13 +1940,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that", "pencil"],
+          "words": ["this", "book"],
           "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
           },
-          "tokens": ["それ", "は", "えんぴつ", "です"],
-          "distractors": ["しまる"],
+          "tokens": ["これ", "は", "ほん", "です"],
+          "distractors": ["あく"],
           "key": "two-309-l06"
         },
         {
@@ -1974,13 +1974,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that", "what"],
+          "words": ["that", "pencil"],
           "meaning": {
-            "id": "Itu apa?",
-            "en": "What is that?"
+            "id": "Itu adalah pensil.",
+            "en": "That is a pencil."
           },
-          "tokens": ["それ", "は", "なん", "ですか"],
-          "distractors": ["じかん"],
+          "tokens": ["それ", "は", "えんぴつ", "です"],
+          "distractors": ["しまる"],
           "key": "two-310-l06"
         },
         {
@@ -2338,13 +2338,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dictionary", "which"],
+          "words": ["that", "what"],
           "meaning": {
-            "id": "Kamusnya yang mana?",
-            "en": "Which one is the dictionary?"
+            "id": "Itu apa?",
+            "en": "What is that?"
           },
-          "tokens": ["じしょ", "は", "どれ", "ですか"],
-          "distractors": ["まいしゅう"],
+          "tokens": ["それ", "は", "なん", "ですか"],
+          "distractors": ["いつ"],
           "key": "three-359-l06"
         },
         {
@@ -2394,13 +2394,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "dictionary"],
+          "words": ["dictionary", "which"],
           "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
+            "id": "Kamusnya yang mana?",
+            "en": "Which one is the dictionary?"
           },
-          "tokens": ["これ", "は", "じしょ", "です"],
-          "distractors": ["あさって"],
+          "tokens": ["じしょ", "は", "どれ", "ですか"],
+          "distractors": ["まいしゅう"],
           "key": "three-365-l06"
         },
         {
@@ -2450,12 +2450,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "book", "dictionary"],
+          "words": ["this", "dictionary"],
           "meaning": {
-            "id": "Buku ini adalah kamus.",
-            "en": "This book is a dictionary."
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
           },
-          "tokens": ["この", "ほん", "は", "じしょ", "です"],
+          "tokens": ["これ", "は", "じしょ", "です"],
           "distractors": ["あさって"],
           "key": "three-371-l06"
         },
@@ -2506,12 +2506,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["over-n", "person", "teacher"],
+          "words": ["this-n", "book", "dictionary"],
           "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
+            "id": "Buku ini adalah kamus.",
+            "en": "This book is a dictionary."
           },
-          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
+          "tokens": ["この", "ほん", "は", "じしょ", "です"],
           "distractors": ["あさって"],
           "key": "three-377-l06"
         },
@@ -2599,13 +2599,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that-n", "pen", "ballpoint"],
+          "words": ["over-n", "person", "teacher"],
           "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
           },
-          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
-          "distractors": ["やすみ"],
+          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
+          "distractors": ["あさって"],
           "key": "three-405-l06"
         },
         {
@@ -2657,13 +2657,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["which-n", "book"],
+          "words": ["that-n", "pen", "ballpoint"],
           "meaning": {
-            "id": "Buku yang mana?",
-            "en": "Which book?"
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
           },
-          "tokens": ["どの", "ほん", "ですか"],
-          "distractors": ["あさって"],
+          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
+          "distractors": ["やすみ"],
           "key": "three-438-l06"
         },
         {
@@ -2681,13 +2681,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "book"],
+          "words": ["which-n", "book"],
           "meaning": {
-            "id": "Buku yang ini.",
-            "en": "This book."
+            "id": "Buku yang mana?",
+            "en": "Which book?"
           },
-          "tokens": ["この", "ほん", "です"],
-          "distractors": ["おととい"],
+          "tokens": ["どの", "ほん", "ですか"],
+          "distractors": ["あさって"],
           "key": "three-439-l06"
         },
         {
@@ -2707,13 +2707,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "what"],
+          "words": ["this-n", "book"],
           "meaning": {
-            "id": "Ini apa?",
-            "en": "What is this?"
+            "id": "Buku yang ini.",
+            "en": "This book."
           },
-          "tokens": ["これ", "は", "なん", "ですか"],
-          "distractors": ["あさって"],
+          "tokens": ["この", "ほん", "です"],
+          "distractors": ["おととい"],
           "key": "three-440-l06"
         },
         {
@@ -2741,13 +2741,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "how-many"],
+          "words": ["this", "what"],
           "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
+            "id": "Ini apa?",
+            "en": "What is this?"
           },
-          "tokens": ["はこ", "は", "いくつ", "ですか"],
-          "distractors": ["まいしゅう"],
+          "tokens": ["これ", "は", "なん", "ですか"],
+          "distractors": ["あさって"],
           "key": "three-441-l06"
         },
         {
@@ -2758,13 +2758,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "mittsu"],
+          "words": ["box", "how-many"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
           },
-          "tokens": ["はこ", "は", "みっつ", "です"],
-          "distractors": ["おととい"],
+          "tokens": ["はこ", "は", "いくつ", "ですか"],
+          "distractors": ["まいしゅう"],
           "key": "three-442-l06"
         },
         {
@@ -3045,8 +3045,8 @@
             "en": "Say you rest for about two hours."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:2|に|二)(?:じかん|時間)くらい(?:やすみます|休みます)$",
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:2|に|二)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:に|2|二)(?:じかん|時間)くらい(?:やすみます|休みます)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:に|2|二)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
           ],
           "example": "にじかんくらいやすみます",
           "words": ["self", "two", "hours-time", "rest-masu"]
@@ -3141,13 +3141,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup", "how-many"],
+          "words": ["box", "mittsu"],
           "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
           },
-          "tokens": ["コップ", "は", "いくつ", "ですか"],
-          "distractors": ["げつようび"],
+          "tokens": ["はこ", "は", "みっつ", "です"],
+          "distractors": ["ごご"],
           "key": "four-501-l06"
         },
         {
@@ -3175,13 +3175,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup", "futatsu"],
+          "words": ["cup", "how-many"],
           "meaning": {
-            "id": "Gelasnya dua.",
-            "en": "There are two glasses."
+            "id": "Gelasnya berapa?",
+            "en": "How many glasses?"
           },
-          "tokens": ["コップ", "は", "ふたつ", "です"],
-          "distractors": ["すいようび"],
+          "tokens": ["コップ", "は", "いくつ", "ですか"],
+          "distractors": ["げつようび"],
           "key": "four-522-l06"
         },
         {
@@ -3199,13 +3199,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["paper", "two", "mai"],
+          "words": ["cup", "futatsu"],
           "meaning": {
-            "id": "Kertasnya dua lembar.",
-            "en": "There are two sheets of paper."
+            "id": "Gelasnya dua.",
+            "en": "There are two glasses."
           },
-          "tokens": ["かみ", "は", "に", "まい", "です"],
-          "distractors": ["げつようび"],
+          "tokens": ["コップ", "は", "ふたつ", "です"],
+          "distractors": ["すいようび"],
           "key": "four-525-l06"
         },
         {
@@ -3223,13 +3223,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["pen", "ippon"],
+          "words": ["paper", "two", "mai"],
           "meaning": {
-            "id": "Penanya satu batang.",
-            "en": "There is one pen."
+            "id": "Kertasnya dua lembar.",
+            "en": "There are two sheets of paper."
           },
-          "tokens": ["ペン", "は", "いっぽん", "です"],
-          "distractors": ["かようび"],
+          "tokens": ["かみ", "は", "に", "まい", "です"],
+          "distractors": ["げつようび"],
           "key": "four-526-l06"
         },
         {
@@ -3249,13 +3249,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["student", "futari"],
+          "words": ["pen", "ippon"],
           "meaning": {
-            "id": "Mahasiswanya dua orang.",
-            "en": "There are two students."
+            "id": "Penanya satu batang.",
+            "en": "There is one pen."
           },
-          "tokens": ["がくせい", "は", "ふたり", "です"],
-          "distractors": ["ごご"],
+          "tokens": ["ペン", "は", "いっぽん", "です"],
+          "distractors": ["かようび"],
           "key": "four-527-l06"
         },
         {
@@ -3277,13 +3277,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "three", "nin"],
+          "words": ["student", "futari"],
           "meaning": {
-            "id": "Temannya tiga orang.",
-            "en": "There are three friends."
+            "id": "Mahasiswanya dua orang.",
+            "en": "There are two students."
           },
-          "tokens": ["ともだち", "は", "さん", "にん", "です"],
-          "distractors": ["すいようび"],
+          "tokens": ["がくせい", "は", "ふたり", "です"],
+          "distractors": ["ごご"],
           "key": "four-528-l06"
         },
         {
@@ -3301,13 +3301,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "hitori"],
+          "words": ["friend", "three", "nin"],
           "meaning": {
-            "id": "Gurunya satu orang.",
-            "en": "There is one teacher."
+            "id": "Temannya tiga orang.",
+            "en": "There are three friends."
           },
-          "tokens": ["せんせい", "は", "ひとり", "です"],
-          "distractors": ["ごぜん"],
+          "tokens": ["ともだち", "は", "さん", "にん", "です"],
+          "distractors": ["すいようび"],
           "key": "four-529-l06"
         },
         {
@@ -3381,7 +3381,7 @@
             "en": "Say you rest from Tuesday to Thursday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
           ],
           "example": "かようびからもくようびまでやすみます",
           "words": ["self", "tue", "thu", "rest-masu"]
@@ -3395,8 +3395,8 @@
             "en": "Say you study for about an hour."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|1|一)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|1|一)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|1|一)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|1|一)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
           ],
           "example": "いちじかんくらいべんきょうします",
           "words": ["self", "one", "hours-time", "study-masu"]
@@ -3502,13 +3502,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "yottsu"],
+          "words": ["teacher", "hitori"],
           "meaning": {
-            "id": "Kotaknya empat.",
-            "en": "There are four boxes."
+            "id": "Gurunya satu orang.",
+            "en": "There is one teacher."
           },
-          "tokens": ["はこ", "は", "よっつ", "です"],
-          "distractors": ["すいようび"],
+          "tokens": ["せんせい", "は", "ひとり", "です"],
+          "distractors": ["ごぜん"],
           "key": "palm-568-l06"
         },
         {
@@ -3574,13 +3574,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wallet", "how-much"],
+          "words": ["box", "yottsu"],
           "meaning": {
-            "id": "Dompetnya berapa?",
-            "en": "How much is the wallet?"
+            "id": "Kotaknya empat.",
+            "en": "There are four boxes."
           },
-          "tokens": ["さいふ", "は", "いくら", "ですか"],
-          "distractors": ["げつようび"],
+          "tokens": ["はこ", "は", "よっつ", "です"],
+          "distractors": ["すいようび"],
           "key": "palm-572-l06"
         },
         {
@@ -3681,7 +3681,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -3695,7 +3695,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:時|じ)ごろ(?:起きます|おきます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -3841,13 +3841,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wallet", "thousand", "yen"],
+          "words": ["wallet", "how-much"],
           "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
+            "id": "Dompetnya berapa?",
+            "en": "How much is the wallet?"
           },
-          "tokens": ["さいふ", "は", "せん", "えん", "です"],
-          "distractors": ["すいようび"],
+          "tokens": ["さいふ", "は", "いくら", "ですか"],
+          "distractors": ["げつようび"],
           "key": "review-602-l06"
         },
         {

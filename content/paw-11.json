@@ -555,7 +555,7 @@
             "en": "Say you go to bed at ten every night."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:まいばん|毎晩)(?:じゅう|10|十)(?:じ|時)に(?:寝ます|ねます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:まいばん|毎晩)(?:じゅう|10|十)(?:時|じ)に(?:ねます|寝ます)$"
           ],
           "example": "まいばんじゅうじにねます",
           "words": ["self", "every-night", "ten", "hour-o", "sleep-masu"]
@@ -829,7 +829,7 @@
             "id": "pagi",
             "en": "morning"
           },
-          "choices": ["あさ", "おきます", "おきる"],
+          "choices": ["あさ", "おきます", "まいばん"],
           "answer": 0,
           "key": "one-56-l04"
         },
@@ -906,7 +906,7 @@
             "id": "siang",
             "en": "noon"
           },
-          "choices": ["ひる", "おきます", "まいあさ"],
+          "choices": ["ひる", "おきます", "まいにち"],
           "answer": 0,
           "key": "one-59-l04"
         },
@@ -953,7 +953,7 @@
             "id": "Tulis: “Setiap pagi saya bangun jam enam.”",
             "en": "Write: “I get up at six every morning.”"
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:ろく|六|6)(?:じ|時)に(?:起きます|おきます)$"],
+          "accept": ["^(?:まいあさ|毎朝)(?:ろく|6|六)(?:時|じ)に(?:起きます|おきます)$"],
           "example": "まいあさろくじにおきます",
           "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "key": "one-91-l07"
@@ -977,7 +977,7 @@
             "id": "Tulis: “Setiap pagi saya minum kopi.”",
             "en": "Write: “I drink coffee every morning.”"
           },
-          "accept": ["^(?:まいあさ|毎朝)(?:こーひー|珈琲)を(?:のみます|飲みます)$"],
+          "accept": ["^(?:まいあさ|毎朝)(?:こーひー|珈琲)を(?:飲みます|のみます)$"],
           "example": "まいあさコーヒーをのみます",
           "words": ["every-morning", "coffee", "drink-masu"],
           "key": "one-88-l07"
@@ -1454,7 +1454,7 @@
             "id": "Bilang kamu tidak minum kopi.",
             "en": "Say you don't drink coffee."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:こーひー|珈琲)を(?:のみません|飲みません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:こーひー|珈琲)を(?:のみません|飲みません)$"],
           "example": "コーヒーをのみません",
           "words": ["self", "coffee", "drink-masen"]
         },
@@ -1735,7 +1735,7 @@
             "id": "belajar",
             "en": "to study"
           },
-          "choices": ["べんきょうする", "みます", "みる"],
+          "choices": ["べんきょうする", "みます", "かく"],
           "answer": 0,
           "key": "two-230-l04"
         },
@@ -1787,7 +1787,7 @@
             "id": "membaca",
             "en": "to read"
           },
-          "choices": ["よむ", "みます", "よみます"],
+          "choices": ["よむ", "みます", "べんきょうします"],
           "answer": 0,
           "key": "two-233-l04"
         },
@@ -2372,7 +2372,7 @@
             "id": "Bilang kamu jarang menonton TV.",
             "en": "Say you don't watch much TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:てれび)を(?:みません|見ません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
           "example": "あまりテレビをみません",
           "words": ["self", "not-much", "tv", "watch-masen"]
         },
@@ -2384,7 +2384,7 @@
             "id": "Bilang kamu sering membaca buku.",
             "en": "Say you often read books."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:よく)(?:ほん|本)を(?:読みます|よみます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:よく)(?:ほん|本)を(?:読みます|よみます)$"],
           "example": "よくほんをよみます",
           "words": ["self", "often", "book", "read-masu"]
         },
@@ -2401,13 +2401,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "friend", "rina"],
+          "words": ["student", "yes"],
           "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
           },
-          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
-          "distractors": ["あまり"],
+          "tokens": ["はい、", "がくせい", "です"],
+          "distractors": ["ときどき"],
           "key": "three-380-l06"
         },
         {
@@ -2604,13 +2604,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rina", "friend"],
+          "words": ["self", "friend", "rina"],
           "meaning": {
-            "id": "Dia adalah teman Rina.",
-            "en": "They are Rina’s friend."
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
           },
-          "tokens": ["リナさんの", "ともだち", "です"],
-          "distractors": ["ぬぐ"],
+          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "distractors": ["あまり"],
           "key": "three-393-l06"
         },
         {
@@ -2628,13 +2628,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["rina", "friend"],
           "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
+            "id": "Dia adalah teman Rina.",
+            "en": "They are Rina’s friend."
           },
-          "tokens": ["わたし", "も", "がくせい", "です"],
-          "distractors": ["よく"],
+          "tokens": ["リナさんの", "ともだち", "です"],
+          "distractors": ["ぬぐ"],
           "key": "three-394-l06"
         },
         {
@@ -2654,12 +2654,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "student"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
           },
-          "tokens": ["ともだち", "も", "がくせい", "です"],
+          "tokens": ["わたし", "も", "がくせい", "です"],
           "distractors": ["よく"],
           "key": "three-395-l06"
         },
@@ -2741,13 +2741,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "book"],
+          "words": ["friend", "student"],
           "meaning": {
-            "id": "Ini adalah buku.",
-            "en": "This is a book."
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
           },
-          "tokens": ["これ", "は", "ほん", "です"],
-          "distractors": ["きる"],
+          "tokens": ["ともだち", "も", "がくせい", "です"],
+          "distractors": ["よく"],
           "key": "three-438-l06"
         },
         {
@@ -2767,13 +2767,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that", "pencil"],
+          "words": ["this", "book"],
           "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
           },
-          "tokens": ["それ", "は", "えんぴつ", "です"],
-          "distractors": ["ぬぐ"],
+          "tokens": ["これ", "は", "ほん", "です"],
+          "distractors": ["きる"],
           "key": "three-440-l06"
         },
         {
@@ -2801,13 +2801,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that", "what"],
+          "words": ["that", "pencil"],
           "meaning": {
-            "id": "Itu apa?",
-            "en": "What is that?"
+            "id": "Itu adalah pensil.",
+            "en": "That is a pencil."
           },
-          "tokens": ["それ", "は", "なん", "ですか"],
-          "distractors": ["いつも"],
+          "tokens": ["それ", "は", "えんぴつ", "です"],
+          "distractors": ["ぬぐ"],
           "key": "three-441-l06"
         },
         {
@@ -2818,13 +2818,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dictionary", "which"],
+          "words": ["that", "what"],
           "meaning": {
-            "id": "Kamusnya yang mana?",
-            "en": "Which one is the dictionary?"
+            "id": "Itu apa?",
+            "en": "What is that?"
           },
-          "tokens": ["じしょ", "は", "どれ", "ですか"],
-          "distractors": ["あまり"],
+          "tokens": ["それ", "は", "なん", "ですか"],
+          "distractors": ["いつも"],
           "key": "three-442-l06"
         },
         {
@@ -3057,7 +3057,7 @@
             "en": "Say you don't eat breakfast."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:食べません|たべません)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あさごはん|朝ごはん|朝ご飯)を(?:食べません|たべません)$"
           ],
           "example": "あさごはんをたべません",
           "words": ["self", "breakfast", "eat-masen"]
@@ -3071,7 +3071,7 @@
             "en": "Say you study every day."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:まいにち|毎日)(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:まいにち|毎日)(?:べんきょうします|勉強します)$"
           ],
           "example": "まいにちべんきょうします",
           "words": ["self", "every-day", "study-masu"]
@@ -3085,7 +3085,7 @@
             "en": "Say you don't read much."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:ほん|本)を(?:読みません|よみません)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:ほん|本)を(?:よみません|読みません)$"
           ],
           "example": "あまりほんをよみません",
           "words": ["self", "not-much", "book", "read-masen"]
@@ -3093,13 +3093,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "dictionary"],
+          "words": ["dictionary", "which"],
           "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
+            "id": "Kamusnya yang mana?",
+            "en": "Which one is the dictionary?"
           },
-          "tokens": ["これ", "は", "じしょ", "です"],
-          "distractors": ["よる"],
+          "tokens": ["じしょ", "は", "どれ", "ですか"],
+          "distractors": ["まいにち"],
           "key": "four-493-l06"
         },
         {
@@ -3168,12 +3168,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "book", "dictionary"],
+          "words": ["this", "dictionary"],
           "meaning": {
-            "id": "Buku ini adalah kamus.",
-            "en": "This book is a dictionary."
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
           },
-          "tokens": ["この", "ほん", "は", "じしょ", "です"],
+          "tokens": ["これ", "は", "じしょ", "です"],
           "distractors": ["よる"],
           "key": "four-500-l06"
         },
@@ -3202,12 +3202,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["over-n", "person", "teacher"],
+          "words": ["this-n", "book", "dictionary"],
           "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
+            "id": "Buku ini adalah kamus.",
+            "en": "This book is a dictionary."
           },
-          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
+          "tokens": ["この", "ほん", "は", "じしょ", "です"],
           "distractors": ["よる"],
           "key": "four-521-l06"
         },
@@ -3230,13 +3230,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that-n", "pen", "ballpoint"],
+          "words": ["over-n", "person", "teacher"],
           "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
           },
-          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
-          "distractors": ["まいばん"],
+          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
+          "distractors": ["よる"],
           "key": "four-523-l06"
         },
         {
@@ -3312,13 +3312,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["which-n", "book"],
+          "words": ["that-n", "pen", "ballpoint"],
           "meaning": {
-            "id": "Buku yang mana?",
-            "en": "Which book?"
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
           },
-          "tokens": ["どの", "ほん", "ですか"],
-          "distractors": ["よる"],
+          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
+          "distractors": ["まいばん"],
           "key": "four-525-l06"
         },
         {
@@ -3336,13 +3336,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "book"],
+          "words": ["which-n", "book"],
           "meaning": {
-            "id": "Buku yang ini.",
-            "en": "This book."
+            "id": "Buku yang mana?",
+            "en": "Which book?"
           },
-          "tokens": ["この", "ほん", "です"],
-          "distractors": ["ひる"],
+          "tokens": ["どの", "ほん", "ですか"],
+          "distractors": ["よる"],
           "key": "four-526-l06"
         },
         {
@@ -3412,7 +3412,7 @@
             "en": "Say you always get up at six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いつも)(?:ろく|六|6)(?:じ|時)に(?:起きます|おきます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いつも)(?:ろく|6|六)(?:時|じ)に(?:起きます|おきます)$"
           ],
           "example": "いつもろくじにおきます",
           "words": ["self", "always", "six", "hour-o", "wake-masu"]
@@ -3425,7 +3425,7 @@
             "id": "Bilang kamu tidak menonton TV.",
             "en": "Say you don't watch TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:てれび)を(?:みません|見ません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:てれび)を(?:見ません|みません)$"],
           "example": "テレビをみません",
           "words": ["self", "tv", "watch-masen"]
         },
@@ -3438,7 +3438,7 @@
             "en": "Say you don't drink much coffee."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:こーひー|珈琲)を(?:のみません|飲みません)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:こーひー|珈琲)を(?:のみません|飲みません)$"
           ],
           "example": "あまりコーヒーをのみません",
           "words": ["self", "not-much", "coffee", "drink-masen"]
@@ -3532,13 +3532,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "what"],
+          "words": ["this-n", "book"],
           "meaning": {
-            "id": "Ini apa?",
-            "en": "What is this?"
+            "id": "Buku yang ini.",
+            "en": "This book."
           },
-          "tokens": ["これ", "は", "なん", "ですか"],
-          "distractors": ["よる"],
+          "tokens": ["この", "ほん", "です"],
+          "distractors": ["ひる"],
           "key": "palm-566-l06"
         },
         {
@@ -3578,13 +3578,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "how-many"],
+          "words": ["this", "what"],
           "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
+            "id": "Ini apa?",
+            "en": "What is this?"
           },
-          "tokens": ["はこ", "は", "いくつ", "ですか"],
-          "distractors": ["まいにち"],
+          "tokens": ["これ", "は", "なん", "ですか"],
+          "distractors": ["よる"],
           "key": "palm-570-l06"
         },
         {
@@ -3707,7 +3707,7 @@
             "en": "Say you sometimes watch TV."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ときどき|時々)(?:てれび)を(?:みます|見ます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ときどき|時々)(?:てれび)を(?:みます|見ます)$"
           ],
           "example": "ときどきテレビをみます",
           "words": ["self", "sometimes", "tv", "watch-masu"]
@@ -3720,7 +3720,7 @@
             "id": "Bilang kamu tidak membaca buku.",
             "en": "Say you don't read books."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:ほん|本)を(?:読みません|よみません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:ほん|本)を(?:よみません|読みません)$"],
           "example": "ほんをよみません",
           "words": ["self", "book", "read-masen"]
         },
@@ -3732,7 +3732,7 @@
             "id": "Bilang kamu jarang menonton TV.",
             "en": "Say you don't watch much TV."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:あまり)(?:てれび)を(?:みません|見ません)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:あまり)(?:てれび)を(?:見ません|みません)$"],
           "example": "あまりテレビをみません",
           "words": ["self", "not-much", "tv", "watch-masen"]
         },
@@ -3913,13 +3913,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "mittsu"],
+          "words": ["box", "how-many"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
           },
-          "tokens": ["はこ", "は", "みっつ", "です"],
-          "distractors": ["ひる"],
+          "tokens": ["はこ", "は", "いくつ", "ですか"],
+          "distractors": ["まいにち"],
           "key": "review-608-l06"
         },
         {
@@ -3995,13 +3995,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup", "how-many"],
+          "words": ["box", "mittsu"],
           "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
           },
-          "tokens": ["コップ", "は", "いくつ", "ですか"],
-          "distractors": ["よる"],
+          "tokens": ["はこ", "は", "みっつ", "です"],
+          "distractors": ["ひる"],
           "key": "review-615-l06"
         },
         {
@@ -4079,13 +4079,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup", "futatsu"],
+          "words": ["cup", "how-many"],
           "meaning": {
-            "id": "Gelasnya dua.",
-            "en": "There are two glasses."
+            "id": "Gelasnya berapa?",
+            "en": "How many glasses?"
           },
-          "tokens": ["コップ", "は", "ふたつ", "です"],
-          "distractors": ["まいあさ"],
+          "tokens": ["コップ", "は", "いくつ", "ですか"],
+          "distractors": ["よる"],
           "key": "review-642-l06"
         },
         {
