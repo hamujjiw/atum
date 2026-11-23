@@ -5,6 +5,7 @@
 
 Setelah itu jalankan `npm run format` dan `npm run check:content`.
 """
+import copy
 import importlib
 import json
 import os
@@ -277,7 +278,10 @@ def rendered():
 def write(root):
     paws = [PAW01, PAW02, PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14,
             PAW15, PAW16, PAW17, PAW18]
+    # Paw 01 tetap Paw perkenalan yang pendek: jarinya cuma tiga kata, belum cukup untuk tiga sesi.
+    intro = copy.deepcopy(PAW01)
     add_sessions(paws)
+    paws[0] = intro
     for paw in paws:
         dump(f"{root}/{paw['id']}.json", paw)
     units, focus, exams, checkpoints, chats, stories = rendered()
