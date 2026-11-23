@@ -14,7 +14,15 @@ const frames = [
 ].join(';')
 
 /** Bentuk dan lubang ikon asli dipertahankan; hanya kontur lidahnya yang melentur. */
-export function StreakFlame({ increased }: { increased: boolean }) {
+export function StreakFlame({
+  increased = false,
+  active = true,
+  size = 144,
+}: {
+  increased?: boolean
+  active?: boolean
+  size?: number
+}) {
   const [replay, setReplay] = useState(0)
   const [still, setStill] = useState(reducedMotion)
   useEffect(() => {
@@ -27,11 +35,18 @@ export function StreakFlame({ increased }: { increased: boolean }) {
     <Button
       variant="ghost"
       className={styles.button}
+      style={{ width: size, height: size }}
       aria-label={t.summary.replayStreak}
       onClick={() => setReplay(replay + 1)}
-      disabled={still}
+      disabled={still || !active}
     >
-      <svg viewBox="0 0 24 24" width="144" height="144" aria-hidden="true" className={styles.flame}>
+      <svg
+        viewBox="0 0 24 24"
+        width={size}
+        height={size}
+        aria-hidden="true"
+        className={cx(styles.flame, !active && styles.off)}
+      >
         <g key={replay} className={cx(!still && (increased || replay > 0) && styles.ignite)}>
           <path
             d={flamePath}
@@ -41,7 +56,7 @@ export function StreakFlame({ increased }: { increased: boolean }) {
             strokeLinecap="round"
             strokeLinejoin="round"
           >
-            {!still && (
+            {!still && active && (
               <animate
                 attributeName="d"
                 values={frames}
