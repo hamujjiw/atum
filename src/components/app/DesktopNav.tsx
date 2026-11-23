@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { Button, Cat, Icon, Logo, ProgressRing } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
@@ -8,12 +9,13 @@ import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
 import { formatNumber, t } from '@/strings'
+import { StreakSheet } from '@/screens/home/StreakSheet'
 import { ShopButton, ShopIcon } from './ShopButton'
 import { XpIcon } from './StatsBar'
 import { NavItems } from './TabBar'
 import styles from './Desktop.module.css'
 
-function StatRow() {
+function StatRow({ onStreak }: { onStreak: () => void }) {
   const stats = useStats()
   const hold = useRewardHold()
   const streak = stats.streak - hold.streak
@@ -24,14 +26,16 @@ function StatRow() {
       <Link to="/profil" className={styles.stat} aria-label={t.home.catLabel(catName)}>
         <Cat face size={30} animated={false} label="" />
       </Link>
-      <span
+      <button
+        type="button"
         className={cx(styles.stat, streak > 0 ? styles.streak : styles.off)}
         aria-label={t.home.streakLabel(streak)}
         data-reward-target="streak"
+        onClick={onStreak}
       >
         <Icon name="flame" size={24} />
         {streak}
-      </span>
+      </button>
       <span
         className={cx(styles.stat, styles.xp)}
         aria-label={t.home.xpLabel(xp)}
@@ -99,6 +103,7 @@ export function DesktopNav() {
 
 /** Panel kanan di desktop: statistik, target harian, ulangan, dan kucing (kecuali di Profil yang sudah memuatnya). */
 export function DesktopRail() {
+  const [streakOpen, setStreakOpen] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { auth } = useAppState()
@@ -108,48 +113,51 @@ export function DesktopRail() {
   const due = stats.due.length
   const goalReached = stats.goalDone >= stats.goal
   return (
-    <aside className={styles.rail}>
-      <StatRow />
-      {!pathname.startsWith('/profil') && (
-        <section className={styles.card}>
-          <ProgressRing
-            value={stats.goalDone / Math.max(1, stats.goal)}
-            size={56}
-            strokeWidth={7}
-            tone={goalReached ? 'success' : 'streak'}
-          />
-          <span className={styles.cardText}>
-            <span className={styles.cardTitle}>{t.desktop.goalTitle}</span>
-            <span className={styles.muted}>
-              {goalReached ? t.desktop.goalDone : t.desktop.goalBody(stats.goalDone, stats.goal)}
+    <>
+      <aside className={styles.rail}>
+        <StatRow onStreak={() => setStreakOpen(true)} />
+        {!pathname.startsWith('/profil') && (
+          <section className={styles.card}>
+            <ProgressRing
+              value={stats.goalDone / Math.max(1, stats.goal)}
+              size={56}
+              strokeWidth={7}
+              tone={goalReached ? 'success' : 'streak'}
+            />
+            <span className={styles.cardText}>
+              <span className={styles.cardTitle}>{t.desktop.goalTitle}</span>
+              <span className={styles.muted}>
+                {goalReached ? t.desktop.goalDone : t.desktop.goalBody(stats.goalDone, stats.goal)}
+              </span>
             </span>
-          </span>
-        </section>
-      )}
-      {!pathname.startsWith('/ulangan') && (
-        <section className={cx(styles.card, styles.column)}>
-          <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>
-          <span className={styles.muted}>{t.desktop.reviewBody(due)}</span>
-          {due > 0 && (
-            <Button variant="secondary" onClick={() => navigate('/ulangan/sesi')}>
-              {t.desktop.reviewStart}
+          </section>
+        )}
+        {!pathname.startsWith('/ulangan') && (
+          <section className={cx(styles.card, styles.column)}>
+            <span className={styles.cardTitle}>{t.desktop.reviewTitle}</span>
+            <span className={styles.muted}>{t.desktop.reviewBody(due)}</span>
+            {due > 0 && (
+              <Button variant="secondary" onClick={() => navigate('/ulangan/sesi')}>
+                {t.desktop.reviewStart}
+              </Button>
+            )}
+          </section>
+        )}
+        {!onProfile && (
+          <section className={cx(styles.card, styles.column, styles.catCard)}>
+            <Cat size={120} label={t.cat.mood.idle} />
+            <span className={styles.cardTitle}>{catName}</span>
+          </section>
+        )}
+        {auth.status !== 'linked' && !onProfile && (
+          <section className={cx(styles.card, styles.column)}>
+            <Button onClick={() => navigate('/masuk?mode=daftar&dari=%2Fbelajar')}>
+              {t.profile.createAccount}
             </Button>
-          )}
-        </section>
-      )}
-      {!onProfile && (
-        <section className={cx(styles.card, styles.column, styles.catCard)}>
-          <Cat size={120} label={t.cat.mood.idle} />
-          <span className={styles.cardTitle}>{catName}</span>
-        </section>
-      )}
-      {auth.status !== 'linked' && !onProfile && (
-        <section className={cx(styles.card, styles.column)}>
-          <Button onClick={() => navigate('/masuk?mode=daftar&dari=%2Fbelajar')}>
-            {t.profile.createAccount}
-          </Button>
-        </section>
-      )}
-    </aside>
+          </section>
+        )}
+      </aside>
+      <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
+    </>
   )
 }
