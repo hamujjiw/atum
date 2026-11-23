@@ -123,3 +123,30 @@ test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () 
   expect(paw().meta.test.id).toBe('paw-01:palm')
   expect(paw().test.status).toBe('done')
 })
+
+test('jari bersesi banyak: tetap jari sekarang sampai semua sesinya selesai, bukti lama tetap selesai', () => {
+  const step = mapPaws[0]!.steps[1]!
+  const original = step.sessions
+  step.sessions = [{}, {}, {}]
+  try {
+    const { progress } = initialState()
+    const toe = () => buildPawMap(progress, labels)[0]!.units[0]!.lessons[1]!
+    progress.lessons['paw-01:one'] = {
+      completedAt: Date.now(),
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 1,
+    }
+    expect(toe()).toMatchObject({ status: 'current', sessionsDone: 0, meta: { sessions: 3 } })
+    const partial = { completedAt: null, bestAccuracy: 1, timesCompleted: 0, sessionsDone: 1 }
+    progress.lessons['paw-01:two'] = partial
+    expect(toe()).toMatchObject({ status: 'current', sessionsDone: 1 })
+    progress.lessons['paw-01:two'] = { ...partial, sessionsDone: 3 }
+    expect(toe()).toMatchObject({ status: 'done', sessionsDone: 3 })
+    expect(buildPawMap(progress, labels)[0]!.units[0]!.lessons[2]!.status).toBe('current')
+    progress.lessons['paw-01:two'] = { ...partial, sessionsDone: 1, completedAt: Date.now() }
+    expect(toe()).toMatchObject({ status: 'done', sessionsDone: 3 })
+  } finally {
+    step.sessions = original
+  }
+})
