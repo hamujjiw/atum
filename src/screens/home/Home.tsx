@@ -10,7 +10,7 @@ import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
-import { buildPawMap, PAW_MAP_CITY, pawOfNode } from '@/domain/pawMap'
+import { buildPawMap, inPawMapCity, mapPaws, PAW_MAP_CITY, pawOfNode } from '@/domain/pawMap'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
@@ -230,7 +230,11 @@ export function Home() {
   const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
   const slots: Partial<Record<string, ReactNode>> = {}
   if (focusRequires)
-    slots[focusRequires] = (
+    slots[
+      city.meta.id === PAW_MAP_CITY && inPawMapCity(course, focusRequires)
+        ? mapPaws.at(-1)!.id
+        : focusRequires
+    ] = (
       <FocusCard
         onStart={(lessonId) => {
           const path = `/pelajaran/${lessonId}`

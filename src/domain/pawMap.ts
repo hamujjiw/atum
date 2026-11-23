@@ -1,4 +1,6 @@
 import paw01Json from '../../content/paw-01.json' with { type: 'json' }
+import { cityOfStage } from './city'
+import type { Course } from './content'
 import type { LessonView, StageView, UnitView } from './courseView'
 import { paw01, pawEvidence, pawStepId } from './paw01'
 import { paw02 } from './paw02'
@@ -24,6 +26,16 @@ export function pawOfNode(id: string): string | null {
 
 export const pawMapDone = (progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', mapPaws.at(-1)!.id))
+
+/** Unit lama kota peta Paw tidak tampil lagi; yang menunggunya ikut terbuka begitu semua Paw lulus. */
+export function inPawMapCity(course: Course, unitId: string) {
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  return stage !== undefined && cityOfStage(course, stage) === PAW_MAP_CITY
+}
+
+export const unitDone = (course: Course, progress: ProgressDoc, unitId: string) =>
+  progress.units[unitId]?.status === 'completed' ||
+  (inPawMapCity(course, unitId) && pawMapDone(progress))
 
 /**
  * Peta Fukuoka dari Paw kurikulum baru: tiap Paw satu unit, empat langkah pertama jadi jari kaki dan

@@ -1,6 +1,10 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount, type Account } from './accounts.ts'
-import { buildPawMap } from '../../src/domain/pawMap.ts'
+import stages from '../../content/stages.json' with { type: 'json' }
+import type { Course } from '../../src/domain/content.ts'
+import { focusFor, focusUnlocked } from '../../src/domain/focus.ts'
+import { levelExamOf } from '../../src/domain/levelExam.ts'
+import { buildPawMap, mapPaws } from '../../src/domain/pawMap.ts'
 import { initialState } from '../../src/services/local/store.ts'
 
 const labels = { paw: () => '', step: () => '', stage: Array.from({ length: 9 }, () => '') }
@@ -54,4 +58,24 @@ test('akun migrasi: progres lama tetap, Paw 1 lanjut dari langkah berikutnya', a
   expect(saved.progress.lessons['k1-u1-l1']).toMatchObject({ sessionsDone: 3 })
   expect(saved.progress.units['k1-u1']).toEqual({ status: 'completed' })
   expect(saved.progress.lessons['paw-01:one']).toMatchObject({ sessionsDone: 1 })
+})
+
+test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu unit lama Fukuoka', () => {
+  const course = stages as unknown as Course
+  const { progress } = initialState()
+  const focus = focusFor(course, 'kerja')!
+  for (const stage of course.stages.filter(
+    (stage) => stage.level === 'N5' && stage.city !== 'fukuoka',
+  ))
+    for (const unit of stage.units) progress.units[unit.id] = { status: 'completed' }
+  expect(focusUnlocked(course, progress, focus)).toBe(false)
+  expect(levelExamOf(course, progress, 'N5')?.unlocked).toBe(false)
+  progress.lessons[`${mapPaws.at(-1)!.id}:palm`] = {
+    completedAt: Date.now(),
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  }
+  expect(focusUnlocked(course, progress, focus)).toBe(true)
+  expect(levelExamOf(course, progress, 'N5')?.unlocked).toBe(true)
 })

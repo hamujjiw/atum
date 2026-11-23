@@ -1,8 +1,10 @@
 import { Button, Icon, ProgressBar } from '@/components/ui'
 import { findUnit } from '@/domain/courseView'
 import { focusFor, focusUnlocked } from '@/domain/focus'
+import { inPawMapCity, mapPaws } from '@/domain/pawMap'
 import { useAppState } from '@/hooks/useAppState'
 import { course } from '@/services/local/contentService'
+import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import styles from './Home.module.css'
 
@@ -12,7 +14,7 @@ export function FocusCard({ onStart }: { onStart: (lessonId: string) => void }) 
   const focus = focusFor(course, reason)
   if (!focus || !reason) return null
 
-  const unlocked = focusUnlocked(progress, focus)
+  const unlocked = focusUnlocked(course, progress, focus)
   const done = (id: string) => progress.lessons[id]?.sessionsDone ?? 0
   const total = focus.lessons.reduce((sum, lesson) => sum + lesson.sessions, 0)
   const finished = focus.lessons.reduce(
@@ -20,7 +22,10 @@ export function FocusCard({ onStart }: { onStart: (lessonId: string) => void }) 
     0,
   )
   const next = focus.lessons.find((lesson) => done(lesson.id) < lesson.sessions)
-  const requires = findUnit(course, focus.requires)
+  const lastPaw = mapPaws.at(-1)!
+  const requires = inPawMapCity(course, focus.requires)
+    ? { code: String(mapPaws.length), title: lastPaw.title?.[localeService.locale] ?? '' }
+    : findUnit(course, focus.requires)
 
   return (
     <section className={styles.focusCard} aria-labelledby="fokus-judul">
