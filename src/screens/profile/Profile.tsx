@@ -12,13 +12,15 @@ import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
-import { calendarDays, journeyOf, learningCounts, levelProgressOf } from '@/domain/journey'
+import { calendarDays, cityLevelProgressOf, journeyOf, learningCounts } from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { pawCourse } from '@/domain/pawCourse'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
+import { useCity } from '@/hooks/useCity'
+import { useCourseView } from '@/hooks/useCourseView'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
@@ -119,8 +121,10 @@ export function Profile() {
   })
   const weekXp = bars.reduce((sum, bar) => sum + bar.value, 0)
   const goal = user?.onboarding?.dailyGoal ?? 2
-  const journey = journeyOf(course, progress, goal, stats.today)
-  const levels = levelProgressOf(course, progress)
+  const { city } = useCity(useCourseView())
+  const journey = journeyOf(course, progress, goal, stats.today, city.meta.id)
+  const levelProgress = cityLevelProgressOf(course, progress, city.meta.id)
+  const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level) : null
   const visited = user?.settings.arrivals ?? []
   const counts = learningCounts(activeItems.items, itemsById)
   const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
@@ -158,30 +162,31 @@ export function Profile() {
           <span className={styles.journeyCity}>
             {t.profile.journeyStage(journey.city, journey.stageNumber, journey.stageCount)}
           </span>
-          <div className={styles.levelGrid}>
-            {levels.map(({ level, done, total, percent }) => {
-              const exam = levelExamOf(course, progress, level)
-              return (
-                <div key={level} className={styles.levelProgress}>
-                  <h3 className={styles.levelLabel}>{t.profile.levelProgress(level, percent)}</h3>
-                  <ProgressBar
-                    value={done / total}
-                    label={t.profile.levelUnits(level, done, total)}
-                    tone="gold"
-                  />
-                  {exam?.unlocked && (
-                    <Button
-                      variant="ghost"
-                      className={styles.examLink}
-                      onClick={() => navigate(`/ujian-jlpt/${level}`)}
-                    >
-                      {t.jlpt.exam(level)}
-                    </Button>
-                  )}
-                </div>
-              )
-            })}
-          </div>
+          {levelProgress && (
+            <div className={styles.levelProgress}>
+              <h3 className={styles.levelLabel}>
+                {t.profile.levelProgress(levelProgress.level, levelProgress.percent)}
+              </h3>
+              <ProgressBar
+                value={levelProgress.done / levelProgress.total}
+                label={t.profile.levelUnits(
+                  levelProgress.level,
+                  levelProgress.done,
+                  levelProgress.total,
+                )}
+                tone="gold"
+              />
+              {levelExam?.unlocked && (
+                <Button
+                  variant="ghost"
+                  className={styles.examLink}
+                  onClick={() => navigate(`/ujian-jlpt/${levelProgress.level}`)}
+                >
+                  {t.jlpt.exam(levelProgress.level)}
+                </Button>
+              )}
+            </div>
+          )}
         </section>
 
         <dl className={styles.learningStats} aria-label={t.profile.learnedTitle}>

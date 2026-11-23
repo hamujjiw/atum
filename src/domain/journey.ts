@@ -21,13 +21,16 @@ export function journeyOf(
   progress: ProgressDoc,
   goal: DailyGoal,
   today: string,
+  cityId?: string,
 ): Journey {
-  const playable = course.stages.filter((stage) => stage.units.length > 0)
+  const playable = course.stages.filter(
+    (stage) => stage.units.length > 0 && (!cityId || cityOfStage(course, stage) === cityId),
+  )
   const current =
     playable.find((stage) =>
       stage.units.some((unit) => progress.units[unit.id]?.status !== 'completed'),
     ) ?? playable.at(-1)
-  const city = current ? cityOfStage(course, current) : (citiesOf(course)[0]?.id ?? '')
+  const city = cityId ?? (current ? cityOfStage(course, current) : (citiesOf(course)[0]?.id ?? ''))
   const stages = cityStages(course, city)
   const unitsTotal = stages.reduce((sum, stage) => sum + stage.units.length, 0)
   const units = stages.flatMap((stage) => stage.units)
@@ -65,6 +68,14 @@ export function levelProgressOf(course: Course, progress: ProgressDoc) {
   return [...levels.values()]
     .filter(({ total }) => total > 0)
     .map((entry) => ({ ...entry, percent: Math.round((entry.done / entry.total) * 100) }))
+}
+
+/** Tingkat mengikuti kota aktif, termasuk ketika masuk langsung ke tingkat lebih tinggi. */
+export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city: string) {
+  const level =
+    citiesOf(course).find((entry) => entry.id === city)?.jlptLevel ??
+    cityStages(course, city).find((stage) => stage.level)?.level
+  return levelProgressOf(course, progress).find((entry) => entry.level === level) ?? null
 }
 
 export function learningCounts(

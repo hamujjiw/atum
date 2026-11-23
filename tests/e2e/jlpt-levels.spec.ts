@@ -154,11 +154,9 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(
       journey.getByRole('progressbar', { name: /^N5: \d+ dari 34 unit selesai$/ }),
     ).toBeVisible()
-    await expect(
-      journey.getByRole('progressbar', { name: 'N4: 0 dari 16 unit selesai' }),
-    ).toHaveAttribute('aria-valuenow', '0')
+    await expect(journey.getByRole('progressbar')).toHaveCount(1)
     await expect(journey.getByRole('heading', { name: /^N5 · \d+%$/ })).toBeVisible()
-    await expect(journey.getByRole('heading', { name: 'N4 · 0%' })).toBeVisible()
+    await expect(journey.getByRole('heading', { name: 'N4 · 0%' })).toHaveCount(0)
     await expect(journey.getByText(/^\d+ \/ \d+$/)).toHaveCount(0)
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(saved.user.contentVersion).toBe(course.contentVersion)
