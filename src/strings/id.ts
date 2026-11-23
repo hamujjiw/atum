@@ -467,6 +467,8 @@ export const t = {
     bestAccuracy: 'Akurasi terbaik',
     stepsDone: 'Bagian selesai',
     sessionsDone: 'Sesi selesai',
+    progressOf: (done: string, total: number) => `${done} dari ${total}`,
+    progressChange: (before: string, after: string) => `Dari ${before} menjadi ${after}`,
     streakDays: 'hari streak',
     replayStreak: 'Ulangi animasi api streak',
     target: 'Target harian',

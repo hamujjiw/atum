@@ -447,6 +447,8 @@ export const t: Strings = {
     bestAccuracy: 'Best accuracy',
     stepsDone: 'Sections completed',
     sessionsDone: 'Sessions completed',
+    progressOf: (done: string, total: number) => `${done} of ${total}`,
+    progressChange: (before: string, after: string) => `From ${before} to ${after}`,
     streakDays: 'day streak',
     replayStreak: 'Replay streak flame animation',
     target: 'Daily goal',

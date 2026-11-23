@@ -144,6 +144,10 @@ test('ringkasan: pengulangan menunjukkan rekor nyata, target penuh dicentang, ta
   await expect(skill).toContainText('90%')
   await expect(skill).toContainText('100%')
   await expect(skill.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100')
+  await expect(skill.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    'Dari 90% menjadi 100%',
+  )
   await fits(page)
   await next(page).click()
   await expect(goal(page)).toHaveAttribute('aria-valuenow', '100')
@@ -162,6 +166,7 @@ test('ringkasan: pengulangan menunjukkan rekor nyata, target penuh dicentang, ta
   await next(page).click()
   const unchanged = page.getByRole('region', { name: 'Kenalkan diri' })
   await expect(unchanged.getByText('100%', { exact: true })).toHaveCount(1)
+  await expect(unchanged.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '100%')
 })
 
 test('ringkasan: empat langkah muat di HP kecil dan tinggi, terang dan gelap, termasuk koban penuh', async ({
@@ -252,6 +257,10 @@ test('ringkasan: Paw tetap 0→1/6; tanpa progres dan hadiah tidak menambah laya
   const skill = page.getByRole('region', { name: 'Kenalkan diri' })
   await expect(skill).toContainText('Bagian selesai')
   await expect(skill.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '17')
+  await expect(skill.getByRole('progressbar')).toHaveAttribute(
+    'aria-valuetext',
+    'Dari 0 menjadi 1 dari 6',
+  )
   await expect(skill.locator('strong')).toHaveText('1')
   await expect(skill.getByText('/6', { exact: true })).toBeVisible()
   await page.goto('/_ringkasan?mode=empty&days=0&streak=0')

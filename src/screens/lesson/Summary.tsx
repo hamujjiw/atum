@@ -293,6 +293,8 @@ function LearningGain({ progress }: { progress: LearningProgress }) {
         : t.summary.sessionsDone
   const value = (n: number) =>
     kind === 'accuracy' ? `${Math.round(n)}%` : formatNumber(Math.floor(n))
+  const finalValue = kind === 'accuracy' ? value(done) : t.summary.progressOf(value(done), total)
+  const valueText = improved ? t.summary.progressChange(value(before), finalValue) : finalValue
   return (
     <section className={cx(styles.learningGain, styles.rise)} aria-label={label}>
       <span className={styles.learningMetric}>{metric}</span>
@@ -314,6 +316,7 @@ function LearningGain({ progress }: { progress: LearningProgress }) {
         <ProgressBar
           value={count / total}
           label={`${label} · ${metric}`}
+          valueText={valueText}
           segments={kind !== 'accuracy' && total <= 12 ? total : 1}
           className={styles.learningBar}
         />

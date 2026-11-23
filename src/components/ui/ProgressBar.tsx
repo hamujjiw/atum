@@ -4,6 +4,7 @@ import styles from './ProgressBar.module.css'
 interface ProgressBarProps {
   value: number
   label: string
+  valueText?: string
   tone?: 'success' | 'primary' | 'gold'
   /** Naikkan angkanya untuk menyapukan kilau di isian, misalnya setiap jawaban benar. */
   flash?: number
@@ -15,6 +16,7 @@ interface ProgressBarProps {
 export function ProgressBar({
   value,
   label,
+  valueText,
   tone = 'success',
   flash = 0,
   segments = 1,
@@ -38,6 +40,7 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
+      aria-valuetext={valueText}
     >
       {parts === 1
         ? fill(percent / 100)
