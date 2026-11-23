@@ -656,7 +656,10 @@ export const t: Strings = {
     correct: (correct: number, total: number) => `${correct}/${total} correct`,
     target: (percent: number) => `Target ${percent}%`,
     first: 'Your first result',
-    newBest: (points: number) => `New best · +${points} points`,
+    newBest: (points: number) =>
+      points < 0.05
+        ? 'New best'
+        : `New best · +${Number(points.toFixed(1)).toLocaleString('en-US')} points`,
     best: (score: number) => `Best stays at ${score}%`,
     sameBest: 'Best unchanged',
     before: (score: number) => `Previous best ${score}%`,

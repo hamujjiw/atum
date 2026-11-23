@@ -678,7 +678,10 @@ export const t = {
     correct: (correct: number, total: number) => `${correct}/${total} benar`,
     target: (percent: number) => `Target ${percent}%`,
     first: 'Catatan pertamamu',
-    newBest: (points: number) => `Rekor baru · +${points} poin`,
+    newBest: (points: number) =>
+      points < 0.05
+        ? 'Rekor baru'
+        : `Rekor baru · +${Number(points.toFixed(1)).toLocaleString('id-ID')} poin`,
     best: (score: number) => `Rekor tetap ${score}%`,
     sameBest: 'Rekor tetap',
     before: (score: number) => `Rekor sebelumnya ${score}%`,

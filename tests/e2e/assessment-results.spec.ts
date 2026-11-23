@@ -82,3 +82,20 @@ test('assessment history returns the real prior best, preserves higher scores, a
   expect(results.units['f-u1']).toMatchObject({ status: 'completed', testScore: 1 })
   expect(results.units['jlpt-n5']).toMatchObject({ status: 'completed', testScore: 1 })
 })
+
+test('N5 compares raw records even when changed exam lengths round to the same percent', async ({
+  page,
+}) => {
+  for (const [before, record] of [
+    [(32 / 34) * 100, 'Rekor baru · +0,3 poin'],
+    [(34 / 36) * 100, 'Rekor tetap'],
+    [94.49, 'Rekor tetap 94%'],
+  ] as const) {
+    await page.goto(`/_hasil-tes?mode=n5&score=${(34 / 36) * 100}&before=${before}`)
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    const skills = page.getByRole('region', { name: 'Kemampuanmu' })
+    await expect(skills.getByText('34/36 benar', { exact: true })).toBeVisible()
+    await expect(skills.getByText(record, { exact: true })).toBeVisible()
+    await expect(skills.getByText(/\+0 poin/)).toHaveCount(0)
+  }
+})

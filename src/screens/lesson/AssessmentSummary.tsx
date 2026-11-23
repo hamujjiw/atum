@@ -49,7 +49,7 @@ export function AssessmentSummary({
   const score = Math.round(outcome.score * 100)
   const before =
     outcome.previousBest === undefined ? undefined : Math.round(outcome.previousBest * 100)
-  const gain = before === undefined ? 0 : score - before
+  const gain = outcome.previousBest === undefined ? 0 : (outcome.score - outcome.previousBest) * 100
   const pill = <span className={cx(styles.label, gold && styles.gold)}>{label}</span>
 
   return (
@@ -88,7 +88,7 @@ export function AssessmentSummary({
                   ? t.assessment.first
                   : gain > 0
                     ? t.assessment.newBest(gain)
-                    : score === before
+                    : outcome.score === outcome.previousBest
                       ? t.assessment.sameBest
                       : t.assessment.best(before)}
               </span>
