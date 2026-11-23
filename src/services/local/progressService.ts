@@ -221,6 +221,8 @@ export function finishPawStep(
     accuracy: number
     perfect: boolean
   },
+  /** Langkah yang sudah lulus boleh diulang: XP dan SRS tetap dihitung, bukti lulusnya tidak berubah. */
+  replay = false,
 ): Outcome | null {
   const finalAnswers = new Map(result.answers.map((answer) => [answer.questionId, answer.correct]))
   const correct = step.exercises.map((question) => finalAnswers.get(question.key) === true)
@@ -237,11 +239,12 @@ export function finishPawStep(
   if (
     (review && !pawReviewReady(progress, undefined, pawId)) ||
     !passed ||
-    pawEvidence(progress, step.key, pawId)
+    (!replay && pawEvidence(progress, step.key, pawId))
   )
     return null
 
   const lessonId = pawStepId(step.key, pawId)
+  const previous = replay ? progress.lessons[lessonId] : undefined
   const weights = step.exercises.map((question) =>
     question.kind === 'match' ? (question.words?.length ?? 1) : 1,
   )
@@ -275,13 +278,19 @@ export function finishPawStep(
       ...nextState.progress,
       lessons: {
         ...nextState.progress.lessons,
-        [lessonId]: {
-          sessionsDone: 1,
-          timesCompleted: 1,
-          completedAt: now,
-          bestAccuracy: result.accuracy,
-          xpEarned: outcome.xpGained,
-        },
+        [lessonId]: previous
+          ? {
+              ...previous,
+              timesCompleted: previous.timesCompleted + 1,
+              bestAccuracy: Math.max(previous.bestAccuracy, result.accuracy),
+            }
+          : {
+              sessionsDone: 1,
+              timesCompleted: 1,
+              completedAt: now,
+              bestAccuracy: result.accuracy,
+              xpEarned: outcome.xpGained,
+            },
       },
     },
   })

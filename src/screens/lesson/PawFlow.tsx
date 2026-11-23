@@ -47,7 +47,14 @@ export function PawFlow({
   const [params] = useSearchParams()
   // Dari peta, tiap jari memainkan satu langkah lalu kembali ke peta.
   const single = params.has('langkah')
+  // Jari yang sudah lulus dari peta diputar ulang; bukti lulusnya tetap.
+  const [replay] = useState(() => {
+    const key = params.get('langkah')
+    const index = steps.findIndex((entry) => entry.key === key)
+    return index !== -1 && pawEvidence(progress, steps[index]!.key, id) ? index : -1
+  })
   const [section, setSection] = useState(() => {
+    if (replay !== -1) return replay
     const next = steps.findIndex(({ key }) => !pawEvidence(progress, key, id))
     return next === -1 ? steps.length : next
   })
@@ -130,7 +137,10 @@ export function PawFlow({
       onExit={exit}
       onFinish={(result) => {
         const play = attempt > 0 ? { ...result, perfect: false } : result
-        setResult({ play, outcome: finishPawStep(id, step, taught(section), play) })
+        setResult({
+          play,
+          outcome: finishPawStep(id, step, taught(section), play, section === replay),
+        })
       }}
     />
   )
