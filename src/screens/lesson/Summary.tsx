@@ -81,20 +81,23 @@ function AwardValue({
   tone: 'success' | 'primary'
 }) {
   const percent = /^(\d+)%$/.exec(value)
+  const fraction = /^(\d+)\/(\d+)$/.exec(value)
   const plain = /^(\+?)(\d+)$/.exec(value)
   const time = /^(\d+):(\d{2})$/.exec(value)
   const target = percent
     ? Number(percent[1])
-    : plain
-      ? Number(plain[2])
-      : time
-        ? Number(time[1]) * 60 + Number(time[2])
-        : 0
+    : fraction
+      ? Number(fraction[1])
+      : plain
+        ? Number(plain[2])
+        : time
+          ? Number(time[1]) * 60 + Number(time[2])
+          : 0
   const shown = useCountUp(target, wait, AWARD_DURATION)
-  if (score && percent)
+  if (score && (percent || fraction))
     return (
       <ProgressRing
-        value={target / 100}
+        value={target / (fraction ? Math.max(1, Number(fraction[2])) : 100)}
         reveal={{ delay: wait, duration: AWARD_DURATION }}
         size={160}
         strokeWidth={12}
@@ -102,7 +105,7 @@ function AwardValue({
         className={styles.scoreRing}
       >
         <div className={cx(styles.scoreNumber, tone === 'primary' && styles.scoreNeutral)}>
-          <strong>{shown}%</strong>
+          <strong>{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
           <span>{label}</span>
         </div>
       </ProgressRing>

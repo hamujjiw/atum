@@ -623,7 +623,12 @@ export const t = {
     bestShort: (time: string) => `Terbaik ${time}`,
   },
 
+  activities: {
+    title: 'Kafe & cerita',
+    locked: 'Terbuka setelah semua Paw Fukuoka selesai.',
+  },
   story: {
+    dialogue: (now: number, total: number) => `Dialog ${now} dari ${total}`,
     open: 'Baca cerita unit ini',
     progress: (now: number, total: number) => `Bagian ${now} dari ${total}`,
     panel: (n: number) => `Panel ${n}`,
@@ -638,18 +643,17 @@ export const t = {
   cafe: {
     practiceTitle: 'Pesan di kafe',
     delayedTitle: 'Cek pesanan di tempat baru',
-    practiceGoal: 'Kamu di kafe. Pesan teh dalam bahasa Jepang.',
-    delayedGoal: 'Kamu mampir ke kios minuman di stasiun. Pesan air dalam bahasa Jepang.',
+    practiceGoal: 'Pesan teh dalam bahasa Jepang.',
+    delayedGoal: 'Pesan air di kios stasiun.',
     typeOrder: 'Ketik pesananmu',
     inputHelp: 'Bisa pakai kana atau ketik dengan huruf Latin.',
     send: 'Kirim pesanan',
     served: 'Pesananmu sesuai',
-    otherDrink: (drink: string, target: string) =>
-      `Kamu memesan ${drink}, tapi kali ini kamu ingin ${target}.`,
+    otherDrink: (drink: string, target: string) => `Pesan ${target}, bukan ${drink}.`,
     exampleTitle: 'Contoh pesanan',
     exampleBody:
       'Aku belum bisa memastikan maksud pesananmu. Coba sebut nama minuman, lalu tambahkan ungkapan untuk meminta.',
-    dueLater: 'Cek lagi setelah tujuh hari, di tempat dan dengan pesanan yang berbeda.',
+    dueLater: 'Cek pesanan baru tujuh hari lagi.',
     firstMatched: 'Pesanan kafe sesuai pada percobaan pertama.',
     firstUnconfirmed: 'Pesanan kafe belum terkonfirmasi pada percobaan pertama.',
     delayedMatched: 'Pesanan di tempat baru sesuai pada percobaan pertama.',
@@ -1291,6 +1295,10 @@ export const t = {
       mulaiKobe: {
         name: 'Mulai Kobe',
         detail: 'Semua unit sampai Okayama selesai, kucingmu baru tiba di Kobe',
+      },
+      kafeCerita: {
+        name: 'Kafe & cerita',
+        detail: 'Pesan minuman dan baca cerita Fukuoka.',
       },
       siapSurat: {
         name: 'Siap surat',

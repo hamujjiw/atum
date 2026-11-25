@@ -14,6 +14,15 @@ export default defineConfig({
   fullyParallel: false,
   reporter: 'list',
   projects: [
+    {
+      name: 'webkit-cafe-story',
+      testMatch: 'cafe-story.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
       name: 'webkit-assessment',

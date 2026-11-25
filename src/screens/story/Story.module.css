@@ -1,77 +1,65 @@
 .screen {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
   min-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
   background: var(--color-background);
 }
 
 .top {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: 56px;
-  padding: 0 var(--space-3) 0 var(--space-2);
-}
-
-.round {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  border-radius: 50%;
-  color: var(--color-text-muted);
+  composes: topBar from '../../components/app/Page.module.css';
+  position: relative;
+  flex-shrink: 0;
+  height: calc(var(--tap-min) + var(--space-3));
+  border: 0;
 }
 
 .title {
-  flex: 1;
   min-width: 0;
-  overflow: hidden;
   color: var(--color-text);
   font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
+  font-weight: var(--font-weight-heavy);
   line-height: var(--type-caption-leading);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
 }
 
-.dots {
+.count,
+.speaker {
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.count {
+  text-align: center;
+}
+.progress {
+  padding: 0 var(--space-4);
+}
+
+.reader {
   display: flex;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
 }
 
-.dots li {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-border);
-}
-
-.dots li[data-state='done'] {
-  background: var(--color-primary-border);
-}
-
-.dots li[data-state='now'] {
-  width: 18px;
-  border-radius: 4px;
-  background: var(--color-primary);
-}
-
-/* Panel komik: latar obrolan dan kucing ber-rig yang berdiri di tanahnya. */
 .panel {
   position: relative;
   isolation: isolate;
-  height: clamp(180px, 34dvh, 280px);
-  margin: 0 var(--space-4);
+  height: clamp(144px, 28dvh, 240px);
+  flex-shrink: 0;
   overflow: hidden;
-  border: 3px solid var(--color-text);
+  border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-card);
   background: var(--color-primary-faint);
-  animation: panel-in var(--duration-slow) var(--ease-out);
 }
 
 .scene {
@@ -87,7 +75,7 @@
 
 .cats {
   position: absolute;
-  inset: auto var(--space-3) 4% var(--space-3);
+  inset: auto var(--space-3) var(--space-2);
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
@@ -107,191 +95,117 @@
   width: min(31%, 80cqh);
 }
 
-.caption {
-  margin: 0 var(--space-4);
+.caption,
+.meaning {
+  margin: 0;
   color: var(--color-text-muted);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);
   line-height: var(--type-caption-leading);
+  text-align: center;
+  text-wrap: balance;
 }
 
-.lines {
+.dialogue {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  margin: 0;
-  padding: 0 var(--space-4);
-  list-style: none;
+}
+
+.speaker {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: var(--space-2);
+  color: var(--color-primary-ink);
 }
 
 .bubble {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  gap: var(--space-3);
+  padding: var(--space-3);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
+  border-bottom-left-radius: var(--space-1);
   background: var(--color-surface);
-  animation: panel-in var(--duration-slow) var(--ease-out) backwards;
 }
 
-.bubble + .bubble {
-  animation-delay: 120ms;
+.bubble > button {
+  flex-shrink: 0;
 }
-
-.bubbleMe {
+.bubble[data-side='me'] {
   border-color: var(--color-primary-border);
+  border-radius: var(--radius-card) var(--radius-card) var(--space-1) var(--radius-card);
   background: var(--color-primary-faint);
 }
 
-.bubbleText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.who {
-  color: var(--color-primary-ink);
-  font-size: var(--type-label);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-}
-
 .jp {
-  font-size: var(--type-body);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-leading);
+  font-size: var(--jp-base);
 }
 
-.meaning {
-  color: var(--color-text-muted);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
-.question,
-.done {
+.question {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-}
-
-.done {
   align-items: center;
   justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
   text-align: center;
 }
 
 .kicker {
-  color: var(--color-done-text);
+  color: var(--color-primary-ink);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+}
+
+.question[data-checked] {
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+
+.question[data-checked] .choices {
+  margin-top: var(--space-3);
 }
 
 .prompt {
   margin: 0;
-  font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-leading);
+  font-size: var(--type-question);
+  font-weight: var(--type-question-weight);
+  line-height: var(--type-question-leading);
   text-wrap: balance;
 }
 
 .choices {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-2);
+  width: 100%;
+  margin-top: var(--space-5);
 }
 
 .foot {
-  position: sticky;
-  bottom: 0;
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: var(--space-1);
-  margin-top: auto;
   padding: var(--space-2) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
-  border-top: 2px solid var(--color-border);
-  background: var(--color-background);
-}
-
-.meaningToggle {
-  align-self: center;
-  min-height: var(--tap-min);
-  padding: 0 var(--space-3);
-  color: var(--color-primary-ink);
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
-}
-
-/* Arti terbuka di bawah tiap gelembung: panel dikecilkan supaya semuanya tetap muat satu layar. */
-.screen[data-meaning] .panel {
-  height: clamp(88px, 14dvh, 240px);
-}
-
-.screen[data-meaning] .lines {
-  gap: 4px;
-}
-
-.screen[data-meaning] .bubble {
-  padding-block: 4px;
-}
-
-/* Nama pembicara dan arti satu baris di bawah kalimat, supaya satu panel penuh tetap muat. */
-.screen[data-meaning] .bubbleText {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: var(--space-2);
-}
-
-.screen[data-meaning] .jp {
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-
-.screen[data-meaning] .who {
-  grid-row: 2;
-}
-
-.screen[data-meaning] .meaning {
-  grid-row: 2;
 }
 
 @media (max-height: 720px) {
-  .panel {
-    height: clamp(150px, 30dvh, 280px);
-  }
-
-  .caption {
-    font-size: var(--type-label);
-    font-weight: var(--type-label-weight);
-    line-height: var(--type-label-leading);
-  }
-}
-
-@keyframes panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel,
-  .bubble {
-    animation: none;
+  .reader {
+    gap: var(--space-2);
+    padding-block: var(--space-3);
   }
 }
 
 @media (min-width: 1024px) {
   .screen {
-    width: min(100%, 680px);
-    margin: 0 auto;
+    justify-content: center;
+  }
+  .reader,
+  .question {
+    flex: 0;
   }
 }
