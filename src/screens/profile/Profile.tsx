@@ -36,6 +36,8 @@ import { StreakSheet } from '../home/StreakSheet'
 
 /** Lencana yang tampil di kartu; sisanya di lembar "Lihat semua lencana". */
 const BADGE_PREVIEW = 3
+/** Lencana yang diraih dalam 24 jam terakhir tampil dengan kilau halus. */
+const FRESH_BADGE_MS = 24 * 60 * 60 * 1000
 
 function CalendarGrid({
   days,
@@ -75,10 +77,10 @@ function CalendarGrid({
   )
 }
 
-function BadgeChip({ id, got }: { id: BadgeId; got: boolean }) {
+function BadgeChip({ id, got, fresh }: { id: BadgeId; got: boolean; fresh: boolean }) {
   return (
     <li
-      className={cx(styles.badge, !got && styles.badgeLocked)}
+      className={cx(styles.badge, !got && styles.badgeLocked, fresh && styles.badgeFresh)}
       aria-label={`${t.badges[id].name}, ${got ? t.badges[id].requirement : t.profile.badgeLocked}`}
     >
       <span className={styles.badgeIcon} aria-hidden="true">
@@ -136,6 +138,10 @@ export function Profile() {
     (user?.history[day]?.lessons ?? 0) + (user?.history[day]?.reviews ?? 0) > 0
   const activeDays = calendar.filter(active).length
   const earned = BADGE_IDS.filter((id) => user?.badges[id] !== undefined)
+  const isFreshBadge = (id: BadgeId) => {
+    const earnedAt = user?.badges[id]
+    return earnedAt !== undefined && stats.now - earnedAt < FRESH_BADGE_MS
+  }
   const badges = [...earned, ...BADGE_IDS.filter((id) => !earned.includes(id))]
   const week = calendar.slice(-7)
 
@@ -346,7 +352,7 @@ export function Profile() {
           </div>
           <ul className={styles.badgeGrid}>
             {badges.slice(0, BADGE_PREVIEW).map((id) => (
-              <BadgeChip key={id} id={id} got={earned.includes(id)} />
+              <BadgeChip key={id} id={id} got={earned.includes(id)} fresh={isFreshBadge(id)} />
             ))}
           </ul>
           <Button variant="ghost" onClick={() => setSheet('badges')}>
@@ -440,8 +446,16 @@ export function Profile() {
         <ul className={styles.badgeList}>
           {badges.map((id) => {
             const got = earned.includes(id)
+            const fresh = isFreshBadge(id)
             return (
-              <li key={id} className={cx(styles.badgeRow, !got && styles.badgeLocked)}>
+              <li
+                key={id}
+                className={cx(
+                  styles.badgeRow,
+                  !got && styles.badgeLocked,
+                  fresh && styles.badgeFresh,
+                )}
+              >
                 <span className={styles.badgeIcon} aria-hidden="true">
                   {got ? (
                     <Icon name="star" size={14} strokeWidth={2.6} />
