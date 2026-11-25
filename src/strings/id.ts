@@ -681,6 +681,30 @@ export const t = {
     exitLeave: 'Keluar',
   },
 
+  assessment: {
+    passed: 'Tes lulus!',
+    cityPassed: (city: string) => `${city} tuntas!`,
+    finished: 'Ujian selesai!',
+    notYet: 'Belum lulus',
+    skills: 'Kemampuanmu',
+    skill: { listening: 'Menyimak', reading: 'Membaca', sentences: 'Pola & kalimat' },
+    correct: (correct: number, total: number) => `${correct}/${total} benar`,
+    target: (percent: number) => `Target ${percent}%`,
+    first: 'Catatan pertamamu',
+    newBest: (points: number) =>
+      points < 0.05
+        ? 'Rekor baru'
+        : `Rekor baru · +${Number(points.toFixed(1)).toLocaleString('id-ID')} poin`,
+    best: (score: number) => `Rekor tetap ${score}%`,
+    sameBest: 'Rekor tetap',
+    review: (count: number) => `Tinjau ${count} kesalahan`,
+    reviewed: 'Latihan kesalahan selesai',
+    practice: 'Latihan kesalahan',
+    lessons: (count: number) => `${count} pelajaran diuji`,
+    units: (count: number) => `${count} unit diuji`,
+    paws: (count: number) => `${count} Paw diuji`,
+  },
+
   unitPassed: {
     label: 'Ulangan unit lulus',
     title: (code: string) => `Unit ${code} selesai!`,

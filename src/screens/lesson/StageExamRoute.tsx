@@ -1,21 +1,18 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { Button } from '@/components/ui'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
-import { cityOfStage, cityStages } from '@/domain/city'
-import { mapPaws, PAW_CITY_EXAM, PAW_CITY_STAGE, PAW_MAP_CITY, PAW_STAGES } from '@/domain/pawMap'
+import { citiesOf, cityOfStage, cityStages, stageNumber } from '@/domain/city'
+import { mapPaws, PAW_CITY_EXAM, PAW_CITY_STAGE, PAW_MAP_CITY } from '@/domain/pawMap'
 import { varyTest } from '@/domain/sessionVariety'
 import { useAsync } from '@/hooks/useAsync'
 import { audioService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
 import { loadExam } from './pawExam'
-import { Summary } from './Summary'
-import { UnitPassed } from './UnitPassed'
+import { AssessmentSummary } from './AssessmentSummary'
 
 type Phase = 'play' | 'result'
 
@@ -37,7 +34,7 @@ export function StageExamRoute() {
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
-  const [duration, setDuration] = useState(0)
+  const [result, setResult] = useState<PlayerResult | null>(null)
   const source = exam.data?.questions
   // Setiap percobaan mendapat urutan dan bentuk soal yang berbeda.
   const questions = useMemo(
@@ -53,7 +50,7 @@ export function StageExamRoute() {
   const badge = stage.exam.badge
   const cityFinal = cityStages(course, cityOfStage(course, stage)).at(-1)?.id === stage.id
   const unitCount = pawFinal ? mapPaws.length : stage.units.length
-  const stageNumber = pawFinal ? PAW_STAGES : stage.id
+  const city = citiesOf(course).find((city) => city.id === cityOfStage(course, stage))
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeStageExam({
@@ -67,7 +64,7 @@ export function StageExamRoute() {
       passScore: content.passScore,
     })
     setOutcome(next)
-    setDuration(result.durationMs)
+    setResult(result)
     setPhase('result')
   }
 
@@ -85,51 +82,25 @@ export function StageExamRoute() {
     )
   }
 
-  if (!outcome) return <Loading />
-
-  if (outcome.passed) {
-    return (
-      <UnitPassed
-        label={cityFinal ? stage.exam.title : t.unitPassed.examLabel}
-        title={t.unitPassed.examTitle(stageNumber)}
-        count={{ label: t.unitPassed.units, value: unitCount }}
-        next={null}
-        nextLabel={t.common.continue}
-        outcome={outcome}
-        onNext={() => navigate('/belajar')}
-        onMap={() => navigate('/belajar')}
-      />
-    )
-  }
-
+  if (!outcome || !result) return <Loading />
   return (
-    <Summary
-      title={t.summary.testFailed}
-      subtitle={t.summary.testFailedBody(Math.round(outcome.score * 100))}
-      outcome={outcome}
-      mood="sad"
-      stats={[
-        { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },
-        { label: t.summary.score, value: `${Math.round(outcome.score * 100)}%`, tone: 'acc' },
-        { label: t.summary.time, value: formatDuration(duration), tone: 'time' },
-      ]}
-      actions={
-        <>
-          <Button
-            block
-            autoFocus
-            onClick={() => {
-              setAttempt((value) => value + 1)
-              setPhase('play')
-            }}
-          >
-            {t.summary.retryTest}
-          </Button>
-          <Button block variant="ghost" onClick={() => navigate('/belajar')}>
-            {t.summary.backToMap}
-          </Button>
-        </>
+    <AssessmentSummary
+      label={stage.exam.title}
+      title={
+        cityFinal && city
+          ? t.assessment.cityPassed(city.name)
+          : t.unitPassed.examTitle(stageNumber(stage))
       }
+      coverage={pawFinal ? t.assessment.paws(unitCount) : t.assessment.units(unitCount)}
+      outcome={outcome}
+      result={result}
+      questions={questions}
+      passScore={content.passScore}
+      onRetry={() => {
+        setAttempt((value) => value + 1)
+        setPhase('play')
+      }}
+      onMap={() => navigate('/belajar')}
     />
   )
 }

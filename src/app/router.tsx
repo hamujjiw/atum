@@ -147,6 +147,12 @@ const routes: RouteObject[] = [
                 Component: (await import('@/screens/dev/SummaryShot')).SummaryShot,
               }),
             },
+            {
+              path: '_hasil-tes',
+              lazy: async () => ({
+                Component: (await import('@/screens/dev/AssessmentShot')).AssessmentShot,
+              }),
+            },
           ]
         : []),
       {

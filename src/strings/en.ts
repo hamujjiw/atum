@@ -659,6 +659,30 @@ export const t: Strings = {
     exitLeave: 'Leave',
   },
 
+  assessment: {
+    passed: 'Test passed!',
+    cityPassed: (city: string) => `${city} complete!`,
+    finished: 'Exam complete!',
+    notYet: 'Not passed yet',
+    skills: 'Your skills',
+    skill: { listening: 'Listening', reading: 'Reading', sentences: 'Patterns & sentences' },
+    correct: (correct: number, total: number) => `${correct}/${total} correct`,
+    target: (percent: number) => `Target ${percent}%`,
+    first: 'Your first result',
+    newBest: (points: number) =>
+      points < 0.05
+        ? 'New best'
+        : `New best · +${Number(points.toFixed(1)).toLocaleString('en-US')} points`,
+    best: (score: number) => `Best stays at ${score}%`,
+    sameBest: 'Best unchanged',
+    review: (count: number) => `Review ${count} mistakes`,
+    reviewed: 'Mistake practice complete',
+    practice: 'Mistake practice',
+    lessons: (count: number) => `${count} lessons tested`,
+    units: (count: number) => `${count} units tested`,
+    paws: (count: number) => `${count} Paws tested`,
+  },
+
   unitPassed: {
     label: 'Unit test passed',
     title: (code: string) => `Unit ${code} done!`,
