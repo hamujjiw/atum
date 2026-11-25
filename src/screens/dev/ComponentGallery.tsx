@@ -58,7 +58,7 @@ export function ComponentGallery() {
   return (
     <main className={styles.page}>
       <header className={styles.hero}>
-        <Logo size="lg" tone="white" />
+        <Logo size="lg" />
         <Jp className={styles.tagline}>{t.app.tagline}</Jp>
         <p className={styles.heroText}>Galeri komponen · fondasi tampilan Fase 1</p>
       </header>

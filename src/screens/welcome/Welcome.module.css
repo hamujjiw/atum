@@ -9,7 +9,7 @@
   flex-direction: column;
   min-height: 100dvh;
   overflow: hidden;
-  color: var(--color-on-color);
+  color: var(--color-text);
 }
 
 .brand {
@@ -50,7 +50,7 @@
   width: 28px;
   height: 28px;
   margin: -14px 0 0 -14px;
-  color: var(--color-on-color);
+  color: var(--color-primary-ink);
   opacity: 0;
   transform: rotate(var(--angle));
   animation:
@@ -68,13 +68,13 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: var(--color-on-color);
+  color: var(--color-primary);
   animation: paw-stamp 600ms var(--ease-spring) 950ms both;
 }
 
 .pawShape {
   display: block;
-  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--color-primary-dark) 60%, transparent));
+  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--color-primary-border) 60%, transparent));
 }
 
 .pawShape :global(svg) {
@@ -93,7 +93,7 @@
   left: 50%;
   width: calc(var(--paw-size) * 1.56);
   height: calc(var(--paw-size) * 1.56);
-  border: 5px solid color-mix(in srgb, var(--color-on-color) 70%, transparent);
+  border: 5px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
@@ -103,7 +103,8 @@
 
 .word {
   display: flex;
-  text-shadow: 0 5px 0 color-mix(in srgb, var(--color-primary-dark) 60%, transparent);
+  color: var(--color-primary-ink);
+  text-shadow: 0 5px 0 color-mix(in srgb, var(--color-primary-border) 60%, transparent);
 }
 
 .word span {
@@ -112,7 +113,7 @@
 }
 
 .tagline {
-  color: var(--color-on-primary-muted);
+  color: var(--color-text-2);
   font-size: var(--type-heading);
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
@@ -188,8 +189,9 @@
   gap: var(--space-2);
   padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-on-color) 16%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-on-color) 30%, transparent);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-border);
+  color: var(--color-text);
   font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-caption-leading);
@@ -206,28 +208,26 @@
 }
 
 .start {
-  --btn-top: var(--color-on-color);
-  --btn-bg: color-mix(in srgb, var(--color-on-color) 90%, var(--color-primary-light));
-  --btn-fg: var(--color-primary);
+  --btn-top: var(--color-primary-light);
+  --btn-bg: var(--color-primary);
+  --btn-fg: var(--color-on-color);
   --btn-edge: var(--color-primary-dark);
 }
 
 /*
- * Tiga tingkat tombol di atas biru: Mulai belajar putih penuh, Aku sudah punya akun bergaris putih
- * selebar tombol utama, dan mode demo berupa tombol kecil bergaris.
+ * Tiga tingkat tombol di atas kertas washi: Mulai belajar tombol utama biru ai, Aku sudah punya akun
+ * tombol sekunder penuh, dan mode demo berupa tombol pil ringkas.
  */
 .account,
 .demo {
-  --btn-top: color-mix(in srgb, var(--color-on-color) 14%, transparent);
-  --btn-bg: color-mix(in srgb, var(--color-on-color) 10%, transparent);
-  --btn-fg: var(--color-on-color);
-  --btn-edge: var(--color-primary-dark);
-  --btn-border: color-mix(in srgb, var(--color-on-color) 75%, transparent);
+  --btn-top: var(--color-surface);
+  --btn-bg: var(--color-background-2);
+  --btn-fg: var(--color-primary-ink);
+  --btn-edge: var(--color-border-strong);
+  --btn-border: var(--color-border-strong);
 }
 
 .demo {
-  --btn-border: color-mix(in srgb, var(--color-on-color) 50%, transparent);
-
   align-self: center;
   min-height: var(--tap-min);
   padding: var(--space-2) var(--space-5);
@@ -240,8 +240,8 @@
 @media (hover: hover) {
   .account:hover:not(:disabled),
   .demo:hover:not(:disabled) {
-    --btn-top: color-mix(in srgb, var(--color-on-color) 20%, transparent);
-    --btn-bg: color-mix(in srgb, var(--color-on-color) 16%, transparent);
+    --btn-top: var(--color-surface);
+    --btn-bg: var(--color-primary-faint);
 
     filter: none;
   }
@@ -252,7 +252,7 @@
   align-items: center;
   justify-content: center;
   min-height: var(--tap-min);
-  color: var(--color-on-primary-muted);
+  color: var(--color-primary-ink);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
@@ -521,8 +521,8 @@
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      color-mix(in srgb, var(--color-on-color) 28%, transparent) 0%,
-      color-mix(in srgb, var(--color-on-color) 12%, transparent) 50%,
+      color-mix(in srgb, var(--color-done-light) 34%, transparent) 0%,
+      color-mix(in srgb, var(--color-primary-soft) 34%, transparent) 50%,
       transparent 70%
     );
     transform: translate(-50%, -50%);
@@ -538,7 +538,7 @@
     width: 112%;
     height: calc(var(--cat-size) * 0.16);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--color-primary-dark) 45%, transparent);
+    background: color-mix(in srgb, var(--color-text) 14%, transparent);
     transform: translate(-50%, 50%);
     content: '';
   }

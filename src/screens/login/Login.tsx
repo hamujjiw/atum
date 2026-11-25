@@ -156,7 +156,7 @@ export function Login() {
   return (
     <main className={styles.screen}>
       <aside className={cx(styles.side, 'mizutama')}>
-        <Logo size="lg" tone="white" />
+        <Logo size="lg" />
         <CatPile label={t.welcome.catAlt} />
       </aside>
       <div className={styles.column}>

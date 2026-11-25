@@ -69,29 +69,17 @@ html:has(dialog[open]) {
   }
 }
 
-/* Mizutama: bintik air bergaya Jepang, besar dan kecil berselang, di atas biru ai yang sedikit bergradasi. */
+/* Latar kertas hangat khas atum berbasis token semantik (adaptif terang & gelap). */
 .mizutama {
-  background-color: var(--ai-600);
+  background-color: var(--color-background);
   background-image:
     radial-gradient(
-      circle,
-      color-mix(in srgb, var(--ai-300) 24%, transparent) 0 7px,
-      transparent 7.5px
+      ellipse 80% 60% at 50% 0%,
+      color-mix(in srgb, var(--color-surface) 75%, transparent),
+      transparent 70%
     ),
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--ai-300) 16%, transparent) 0 3.5px,
-      transparent 4px
-    ),
-    linear-gradient(180deg, var(--ai-500), var(--ai-600) 75%);
-  background-position:
-    0 0,
-    30px 30px,
-    0 0;
-  background-size:
-    60px 60px,
-    60px 60px,
-    100% 100%;
+    linear-gradient(180deg, var(--color-background) 0%, var(--color-background-2) 100%);
+  color: var(--color-text);
 }
 
 /* Desktop: sisakan ruang scrollbar supaya kolom tengah tidak bergeser saat scrollbar muncul (misalnya saat lembar umpan di pemutar pelajaran membuat halaman sedikit lebih tinggi). */
