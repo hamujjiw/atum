@@ -1,14 +1,20 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import stages from '../../content/stages.json' with { type: 'json' }
-import type { Course } from '../../src/domain/content.ts'
+import type { Course, ExamContent } from '../../src/domain/content.ts'
 import { focusFor, focusUnlocked } from '../../src/domain/focus.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
-import { buildPawMap, mapPaws } from '../../src/domain/pawMap.ts'
+import { buildPawMap, mapPaws, PAW_CITY_STAGE, pawStageExams } from '../../src/domain/pawMap.ts'
+import { readdirSync, readFileSync } from 'node:fs'
 import { initialState } from '../../src/services/local/store.ts'
 import { play01, teach01 } from './paw01Play.ts'
 
-const labels = { paw: () => '', step: () => '', stage: Array.from({ length: 9 }, () => '') }
+const labels = {
+  paw: () => '',
+  step: () => '',
+  stage: Array.from({ length: 9 }, () => ''),
+  exam: 'Ujian Fukuoka',
+}
 const toes = (page: Page) => page.locator('button[data-toe]')
 
 async function openMap(page: Page, account: Account, lessons = {}) {
@@ -125,9 +131,90 @@ test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu u
   const fukuokaExams = course.stages
     .filter((stage) => stage.city === 'fukuoka')
     .map((stage) => stage.exam!.id)
-  expect(levelExamOf(course, progress, 'N5')!.examIds.some((id) => fukuokaExams.includes(id))).toBe(
-    false,
-  )
+  const { examIds } = levelExamOf(course, progress, 'N5')!
+  expect(examIds.some((id) => fukuokaExams.includes(id))).toBe(false)
+  expect(examIds.filter((id) => id.startsWith('paw-'))).toEqual(pawStageExams.map(({ id }) => id))
+})
+
+const evidence = { completedAt: Date.now(), bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
+const allPaws = Object.fromEntries(
+  mapPaws.flatMap((paw) => paw.steps.map((step) => [`${paw.id}:${step.key}`, evidence])),
+)
+
+/** Semua teks Paw 01–18 (kalimat, kata, dan artinya), sumber yang boleh muncul di soal ujian Paw. */
+const pawText = new Set<string>()
+const collect = (value: unknown): void => {
+  if (typeof value === 'string') pawText.add(value)
+  else if (value && typeof value === 'object') Object.values(value).forEach(collect)
+}
+for (const file of readdirSync('content').filter((name) => /^paw-\d+\.json$/.test(name)))
+  collect(JSON.parse(readFileSync(`content/${file}`, 'utf8')))
+
+async function expectPawQuestion(page: Page) {
+  const choices = page.locator('[role="group"][aria-label="Jawabanmu"] button')
+  await expect(choices.first()).toBeVisible()
+  for (const choice of await choices.allInnerTexts())
+    for (const part of choice.split(' / ')) expect(pawText, part).toContain(part.trim())
+}
+
+test('akun yang hanya menuntaskan Paw: ujian Fukuoka di peta menguji isi Paw', async ({ page }) => {
+  await openMap(page, 'new', allPaws)
+  await page.getByRole('button', { name: 'Lewati', exact: true }).click()
+  await page.getByRole('button', { name: 'Ganti kota' }).click()
+  await page.getByRole('button', { name: /Papan stasiun Fukuoka/ }).click()
+  await page.getByRole('button', { name: 'Masuk ke Fukuoka' }).click()
+  const exam = page.getByRole('button', { name: /^Ujian Fukuoka/ })
+  await exam.scrollIntoViewIfNeeded()
+  await exam.click()
+  await expect(page).toHaveURL(new RegExp(`/ujian-tahap/${PAW_CITY_STAGE}$`))
+  await expectPawQuestion(page)
+})
+
+test('ujian tingkat akun Paw memuat bank dari Paw, bukan hanya Hiroshima', async ({ page }) => {
+  const course = stages as unknown as Course
+  const state = accountState('new')
+  Object.assign(state.progress.lessons, allPaws)
+  for (const stage of course.stages.filter(
+    (stage) => stage.level === 'N5' && stage.city !== 'fukuoka',
+  ))
+    for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
+  await seedAccount(page, state)
+  const loaded: string[] = []
+  page.on('request', (request) => loaded.push(request.url()))
+  await page.goto('/ujian-jlpt/N5')
+  await expect(page.locator('[role="group"][aria-label="Jawabanmu"] button').first()).toBeVisible()
+  expect(loaded.some((url) => /content\/exams\/paw-/.test(url))).toBe(false)
+})
+
+test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa bantuan', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const banks = await page.evaluate(async (path) => {
+    const { pawExams } = (await import(/* @vite-ignore */ path)) as {
+      pawExams: Record<string, ExamContent>
+    }
+    return Object.values(pawExams).map((exam) => ({
+      id: exam.id,
+      size: exam.questions.length,
+      aided: exam.questions.filter((question) => !question.bare).length,
+      bare: exam.questions.filter((question) => question.bare).length,
+      texts: exam.questions.map((question) =>
+        question.type === 'L02'
+          ? question.audioText
+          : question.type === 'L03'
+            ? question.prompt.jp
+            : question.id,
+      ),
+    }))
+  }, '/src/screens/lesson/pawExam.ts')
+  expect(banks).toHaveLength(pawStageExams.length + 1)
+  for (const bank of banks) {
+    expect(bank.aided, bank.id).toBeGreaterThan(0)
+    expect(bank.bare, bank.id).toBeGreaterThan(0)
+    expect(new Set(bank.texts).size, bank.id).toBe(bank.size)
+  }
+  expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(24)
 })
 
 test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {

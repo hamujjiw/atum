@@ -19,6 +19,19 @@ const STAGE_ID_BASE = 1000
 
 export const mapPaws: MapPaw[] = [{ id: paw01.id, steps: paw01Json.steps }, paw02, ...pawCourse]
 
+export const pawMapDone = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', mapPaws.at(-1)!.id))
+
+export const PAW_STAGES = Math.ceil(mapPaws.length / PAWS_PER_STAGE)
+/** Tahap terakhir peta Paw, tempat ujian kota Fukuoka. */
+export const PAW_CITY_STAGE = STAGE_ID_BASE + PAW_STAGES
+export const PAW_CITY_EXAM = 'paw-fukuoka-ujian'
+/** Bank ujian tingkat per tahap peta Paw, masing-masing dari dua Paw. */
+export const pawStageExams = Array.from({ length: PAW_STAGES }, (_, index) => ({
+  id: `paw-tahap-${index + 1}-ujian`,
+  paws: mapPaws.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE).map((paw) => paw.id),
+}))
+
 /** Id Paw dari id langkah di peta (`paw-03:two`), atau null untuk pelajaran lama. */
 export function pawOfNode(id: string): string | null {
   const paw = id.split(':')[0]!
@@ -34,9 +47,6 @@ export function pawStepPath(id: string): string | null {
 
 /** Jumlah sesi satu langkah Paw; langkah tanpa daftar sesi berisi satu sesi. */
 export const pawStepSessions = (step: MapStep) => Math.max(1, step.sessions?.length ?? 0)
-
-export const pawMapDone = (progress: ProgressDoc) =>
-  Boolean(pawEvidence(progress, 'palm', mapPaws.at(-1)!.id))
 
 /** Unit lama kota peta Paw tidak tampil lagi; yang menunggunya ikut terbuka begitu semua Paw lulus. */
 export function inPawMapCity(course: Course, unitId: string) {
@@ -54,7 +64,12 @@ export const unitDone = (course: Course, progress: ProgressDoc, unitId: string) 
  */
 export function buildPawMap(
   progress: ProgressDoc,
-  labels: { paw: (paw: MapPaw) => string; step: (title: Text) => string; stage: readonly string[] },
+  labels: {
+    paw: (paw: MapPaw) => string
+    step: (title: Text) => string
+    stage: readonly string[]
+    exam: string
+  },
   openAll = false,
 ): StageView[] {
   let ready = true
@@ -138,7 +153,19 @@ export function buildPawMap(
       city: PAW_MAP_CITY,
       units: own,
       unitsDone: own.filter((unit) => unit.status === 'completed').length,
-      exam: null,
+      exam:
+        index === labels.stage.length - 1
+          ? {
+              id: PAW_CITY_EXAM,
+              title: labels.exam,
+              status:
+                progress.units[PAW_CITY_EXAM]?.status === 'completed'
+                  ? 'done'
+                  : pawMapDone(progress)
+                    ? 'current'
+                    : 'locked',
+            }
+          : null,
     }
   })
 }

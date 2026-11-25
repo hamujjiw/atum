@@ -265,6 +265,8 @@ function HomeMap() {
           paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
           step: (title) => title[localeService.locale],
           stage: t.home.pawStages,
+          exam:
+            view.stages.filter((stage) => stage.city === PAW_MAP_CITY).at(-1)?.exam?.title ?? '',
         },
         admin,
       )

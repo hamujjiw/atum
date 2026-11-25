@@ -1234,6 +1234,10 @@ export const t: Strings = {
         name: 'Newest Paw ready',
         detail: 'Kana passed, every Paw before the newest one done',
       },
+      pawSelesai: {
+        name: 'Paws done',
+        detail: 'Every Paw and Hiroshima unit done, Fukuoka exam and level exam open',
+      },
       mulaiKobe: {
         name: 'Start Kobe',
         detail: 'Every unit through Okayama done, your cat just arrived in Kobe',

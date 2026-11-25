@@ -1260,6 +1260,10 @@ export const t = {
         name: 'Siap Paw terbaru',
         detail: 'Kana lulus, semua Paw sebelum yang terbaru selesai',
       },
+      pawSelesai: {
+        name: 'Paw selesai',
+        detail: 'Semua Paw dan unit Hiroshima selesai, ujian Fukuoka dan ujian tingkat terbuka',
+      },
       mulaiKobe: {
         name: 'Mulai Kobe',
         detail: 'Semua unit sampai Okayama selesai, kucingmu baru tiba di Kobe',

@@ -4,14 +4,16 @@ import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlaye
 import { Button } from '@/components/ui'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { cityOfStage, cityStages } from '@/domain/city'
+import { mapPaws, PAW_CITY_EXAM, PAW_CITY_STAGE, PAW_MAP_CITY, PAW_STAGES } from '@/domain/pawMap'
 import { varyTest } from '@/domain/sessionVariety'
 import { useAsync } from '@/hooks/useAsync'
-import { audioService, contentService, progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
+import { loadExam } from './pawExam'
 import { Summary } from './Summary'
 import { UnitPassed } from './UnitPassed'
 
@@ -23,9 +25,15 @@ const isBadge = (value: string | undefined): value is BadgeId =>
 export function StageExamRoute() {
   const { stageId = '' } = useParams()
   const navigate = useNavigate()
-  const stage = course.stages.find((entry) => String(entry.id) === stageId)
+  const pawFinal = stageId === String(PAW_CITY_STAGE)
+  const legacyFinal = cityStages(course, PAW_MAP_CITY).at(-1)
+  // Ujian kota peta Paw memakai judul dan lencana ujian kota Fukuoka lama, dengan soal dari Paw.
+  const stage =
+    pawFinal && legacyFinal?.exam
+      ? { ...legacyFinal, exam: { ...legacyFinal.exam, id: PAW_CITY_EXAM } }
+      : course.stages.find((entry) => String(entry.id) === stageId)
   const examId = stage?.exam?.id ?? ''
-  const exam = useAsync(() => contentService.getExam(examId), [examId])
+  const exam = useAsync(() => loadExam(examId), [examId])
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
@@ -44,6 +52,8 @@ export function StageExamRoute() {
   const content = exam.data
   const badge = stage.exam.badge
   const cityFinal = cityStages(course, cityOfStage(course, stage)).at(-1)?.id === stage.id
+  const unitCount = pawFinal ? mapPaws.length : stage.units.length
+  const stageNumber = pawFinal ? PAW_STAGES : stage.id
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeStageExam({
@@ -81,8 +91,8 @@ export function StageExamRoute() {
     return (
       <UnitPassed
         label={cityFinal ? stage.exam.title : t.unitPassed.examLabel}
-        title={t.unitPassed.examTitle(stage.id)}
-        count={{ label: t.unitPassed.units, value: stage.units.length }}
+        title={t.unitPassed.examTitle(stageNumber)}
+        count={{ label: t.unitPassed.units, value: unitCount }}
         next={null}
         nextLabel={t.common.continue}
         outcome={outcome}

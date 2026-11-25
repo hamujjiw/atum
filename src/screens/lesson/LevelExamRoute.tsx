@@ -6,12 +6,13 @@ import { LEVEL_EXAM_PASS, levelExamOf, levelExamQuestions } from '@/domain/level
 import { varyTest } from '@/domain/sessionVariety'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
-import { audioService, contentService, progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { formatDuration } from './format'
+import { loadExam } from './pawExam'
 import { Loading, NotReady } from './NotReady'
 import { Summary } from './Summary'
 
@@ -21,10 +22,7 @@ export function LevelExamRoute() {
   const { progress, auth } = useAppState()
   const checkpoint = levelExamOf(course, progress, level)
   const ids = checkpoint?.examIds ?? []
-  const exams = useAsync(
-    () => Promise.all(ids.map((id) => contentService.getExam(id))),
-    [ids.join()],
-  )
+  const exams = useAsync(() => Promise.all(ids.map((id) => loadExam(id))), [ids.join()])
   const [attempt, setAttempt] = useState(0)
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
