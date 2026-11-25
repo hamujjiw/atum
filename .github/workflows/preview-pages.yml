@@ -1,0 +1,182 @@
+name: Real App Preview (PRs & GitHub Pages)
+
+on:
+  push:
+    branches:
+      - claude/new-session-2823kr
+      - main
+  workflow_dispatch:
+    inputs:
+      prs:
+        description: 'Space-separated PR numbers to build (e.g. 63 72)'
+        required: false
+        default: '63 72'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: preview-pages
+  cancel-in-progress: true
+
+jobs:
+  build-previews:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout base branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build real app for main and target PRs
+        env:
+          TARGET_PRS: ${{ inputs.prs || '63 72' }}
+          OUT_DIR: ${{ runner.temp }}/atum-preview
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT_DIR/site/voice" "$OUT_DIR/artifacts"
+
+          # Copy shared voice packs once from base branch
+          for f in src/assets/voice/voice-*.bin; do
+            num=$(basename "$f" | sed -E 's/^voice-([0-9]+)\.bin$/\1/')
+            cp "$f" "$OUT_DIR/site/voice/voice-${num}.mp3"
+          done
+
+          echo '## Real App Preview Build Summary' >> "$GITHUB_STEP_SUMMARY"
+          echo '| Target | SHA | typecheck | lint | format:check | check:content | build |' >> "$GITHUB_STEP_SUMMARY"
+          echo '| :--- | :--- | :---: | :---: | :---: | :---: | :---: |' >> "$GITHUB_STEP_SUMMARY"
+
+          build_target() {
+            local slug="$1"
+            local label="$2"
+            local sha
+            sha=$(git rev-parse --short HEAD)
+
+            echo "=== Building $label ($sha) ==="
+            npm ci
+
+            local status_lines=""
+            local row="| ${label} | \`${sha}\` |"
+            for gate in typecheck lint format:check check:content build; do
+              if npm run "$gate"; then
+                status_lines="${status_lines}<li><strong>${gate}</strong>: PASS</li>"
+                row="${row} PASS |"
+              else
+                status_lines="${status_lines}<li><strong>${gate}</strong>: FAIL</li>"
+                row="${row} FAIL |"
+              fi
+            done
+            echo "$row" >> "$GITHUB_STEP_SUMMARY"
+
+            # 1) GitHub Pages preview build (shared ../voice/voice-{pack}.mp3)
+            VITE_VOICE_URL='../voice/voice-{pack}.mp3' npm run build:artifact
+            mkdir -p "$OUT_DIR/site/${slug}"
+            cp dist-artifact/atum.html "$OUT_DIR/site/${slug}/index.html"
+
+            # 2) Standalone downloadable full app artifact (voice-{pack}.mp3 beside atum.html)
+            npm run build:artifact
+            mkdir -p "$OUT_DIR/artifacts/${slug}"
+            cp dist-artifact/atum.html "$OUT_DIR/artifacts/${slug}/atum.html"
+            cp dist-artifact/atum.html "$OUT_DIR/artifacts/${slug}/index.html"
+            cp dist-artifact/voice-*.mp3 "$OUT_DIR/artifacts/${slug}/"
+
+            cat >> "$OUT_DIR/links.html" <<EOF
+          <div class="card">
+            <h2><a href="./${slug}/">${label}</a> <code>${sha}</code></h2>
+            <ul>${status_lines}</ul>
+            <p><a class="btn" href="./${slug}/">Buka Real App (${label})</a></p>
+          </div>
+          EOF
+          }
+
+          : > "$OUT_DIR/links.html"
+          build_target "main" "Base (claude/new-session-2823kr)"
+
+          for pr in $TARGET_PRS; do
+            echo "Fetching PR #${pr}..."
+            git fetch origin "refs/pull/${pr}/head:refs/remotes/origin/pr-${pr}"
+            git checkout --force "refs/remotes/origin/pr-${pr}"
+            git clean -fd
+            build_target "pr-${pr}" "PR #${pr}"
+          done
+
+          cat > "$OUT_DIR/site/index.html" <<'HTML_HEAD'
+          <!doctype html>
+          <html lang="id">
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width,initial-scale=1" />
+            <title>atum — Real App Previews</title>
+            <style>
+              body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;padding:0 16px;background:#fff9f2;color:#1f2430}
+              .card{background:#fff;border:2px solid #eae3d8;border-radius:16px;padding:16px;margin:16px 0}
+              h1{font-size:24px} h2{font-size:18px;margin:0 0 8px}
+              ul{padding-left:20px;margin:8px 0 12px}
+              .btn{display:inline-block;padding:10px 16px;border-radius:14px;background:#3a5bc7;color:#fff;text-decoration:none;font-weight:700}
+            </style>
+          </head>
+          <body>
+            <h1>atum — Real Built App Previews</h1>
+            <p>Semua tautan di bawah adalah hasil <code>npm run build:artifact</code> asli dari repo <code>hamujjiw/atum</code>.</p>
+          HTML_HEAD
+          cat "$OUT_DIR/links.html" >> "$OUT_DIR/site/index.html"
+          echo '</body></html>' >> "$OUT_DIR/site/index.html"
+          rm -f "$OUT_DIR/links.html"
+
+      - name: Upload standalone real app artifact (main)
+        uses: actions/upload-artifact@v4
+        with:
+          name: atum-full-app-main
+          path: ${{ runner.temp }}/atum-preview/artifacts/main
+          retention-days: 14
+
+      - name: Upload standalone real app artifact (PR #63)
+        uses: actions/upload-artifact@v4
+        with:
+          name: atum-full-app-pr-63
+          path: ${{ runner.temp }}/atum-preview/artifacts/pr-63
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Upload standalone real app artifact (PR #72)
+        uses: actions/upload-artifact@v4
+        with:
+          name: atum-full-app-pr-72
+          path: ${{ runner.temp }}/atum-preview/artifacts/pr-72
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Configure GitHub Pages
+        id: pages
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        if: steps.pages.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/atum-preview/site
+
+  deploy-pages:
+    needs: build-previews
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
