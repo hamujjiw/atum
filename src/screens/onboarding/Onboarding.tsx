@@ -74,7 +74,10 @@ export function Onboarding() {
     }
     if (!reason || !goal || !kana) return
     await progressService.completeOnboarding({ reason, dailyGoal: goal, kana })
-    navigate(KANA_STAGE_PATH, { replace: true })
+    navigate(kana === 'both' ? `${KANA_STAGE_PATH}/tes` : KANA_STAGE_PATH, {
+      replace: true,
+      state: kana === 'both' ? { fromOnboarding: true } : undefined,
+    })
   }
 
   return (

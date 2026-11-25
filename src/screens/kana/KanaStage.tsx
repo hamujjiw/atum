@@ -49,7 +49,7 @@ function MixedText({ text }: { text: string }) {
 export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' }) {
   const { groupId } = useParams()
   const location = useLocation()
-  const { progress } = useAppState()
+  const { progress, user } = useAppState()
   const navigate = useNavigate()
   const evidence = kanaProgress(progress.kana)
   const ready = kanaPassed(evidence)
@@ -66,8 +66,18 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
   if (mode === 'test') {
     if (ready) return <Navigate to={KANA_STAGE_PATH} replace />
     const script = scriptOf(location.state?.script)
+    const fromOnboarding =
+      location.state?.fromOnboarding === true ||
+      (user?.onboarding?.kana === 'both' &&
+        !script &&
+        Object.keys(evidence.attempts ?? {}).length === 0)
     return (
-      <KanaAttempt groups={remaining} back={script ? '/kana' : KANA_STAGE_PATH} script={script} />
+      <KanaAttempt
+        groups={remaining}
+        back={script || fromOnboarding ? '/kana' : KANA_STAGE_PATH}
+        script={script}
+        fromOnboarding={fromOnboarding}
+      />
     )
   }
   if (mode === 'learn')
@@ -179,10 +189,12 @@ function KanaAttempt({
   groups,
   back,
   script,
+  fromOnboarding = false,
 }: {
   groups: readonly KanaGroup[]
   back: string
   script?: ReturnType<typeof scriptOf>
+  fromOnboarding?: boolean
 }) {
   const { progress } = useAppState()
   const navigate = useNavigate()
@@ -202,30 +214,48 @@ function KanaAttempt({
 
   if (result) {
     const canStart = kanaPassed(progress.kana)
-    if (!result.length)
+    const returning =
+      progress.placement !== null ||
+      Object.values(progress.lessons).some((lesson) => lesson.sessionsDone > 0)
+    const chooseStart = (path: string) => {
+      progressService.chooseKanaStart()
+      navigate(path, { replace: true })
+    }
+    if (!result.length) {
+      if (canStart) {
+        return (
+          <LearningHandoff title={copy.passed} detail={copy.mastered(KANA_GROUPS.length)}>
+            <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
+              {copy.basics}
+            </Button>
+            <Button block variant="secondary" onClick={() => chooseStart('/tes')}>
+              {copy.findLevel}
+            </Button>
+            {returning && (
+              <Button block variant="ghost" onClick={() => chooseStart('/belajar')}>
+                {copy.resume}
+              </Button>
+            )}
+          </LearningHandoff>
+        )
+      }
       return (
         <LearningHandoff
-          title={canStart ? copy.passed : copy.doneGroup}
-          detail={
-            canStart
-              ? copy.mastered(KANA_GROUPS.length)
-              : copy.retryScore(questions.length, questions.length)
-          }
+          title={copy.doneGroup}
+          detail={copy.retryScore(questions.length, questions.length)}
         >
-          <Button
-            block
-            onClick={() =>
-              navigate(canStart ? KANA_STAGE_PATH : back, { replace: true, state: { script } })
-            }
-          >
+          <Button block onClick={() => navigate(back, { replace: true, state: { script } })}>
             {t.common.continue}
           </Button>
         </LearningHandoff>
       )
+    }
 
     const wrong = questions.flatMap((entry, i) =>
       kanaAnswerCorrect(entry, answers[i] ?? '') ? [] : [{ entry, typed: answers[i] ?? '' }],
     )
+    const missedGroups = KANA_GROUPS.filter((group) => result.includes(group.id))
+    const learnScript = script ?? missedGroups[0]?.script
     return (
       <main className={player.screen}>
         <Header onBack={onBack} title={copy.notYet} />
@@ -233,8 +263,9 @@ function KanaAttempt({
           <p className={cx(page.small, styles.center)}>
             {copy.retryScore(questions.length - wrong.length, questions.length)}
           </p>
+          <p className={cx(page.small, styles.center)}>{copy.notYetNote}</p>
           <div className={page.list}>
-            {KANA_GROUPS.filter((group) => result.includes(group.id)).map((group) => (
+            {missedGroups.map((group) => (
               <GroupLink key={group.id} group={group} />
             ))}
           </div>
@@ -259,11 +290,10 @@ function KanaAttempt({
           <Button
             block
             onClick={() => {
-              const retry = KANA_GROUPS.filter((group) => result.includes(group.id))
               audioService.stop()
               setAttempt({
-                ids: retry.map((group) => group.id),
-                questions: kanaQuestions(retry, progress.kana),
+                ids: missedGroups.map((group) => group.id),
+                questions: kanaQuestions(missedGroups, progress.kana),
               })
               setAnswers([])
               setResult(null)
@@ -271,6 +301,16 @@ function KanaAttempt({
             }}
           >
             {copy.tryAgain}
+          </Button>
+          <Button
+            block
+            variant="ghost"
+            onClick={() => {
+              audioService.stop()
+              navigate('/kana', { state: { script: learnScript } })
+            }}
+          >
+            {copy.learnFirst}
           </Button>
         </div>
       </main>
@@ -280,12 +320,20 @@ function KanaAttempt({
   if (!question) return <Navigate to={back} replace state={{ script }} />
   if (!started)
     return (
-      <LearningHandoff title={copy.test} detail={copy.testDetail(questions.length)} mood="idle">
+      <LearningHandoff
+        title={fromOnboarding ? copy.onboardingTestTitle : copy.test}
+        detail={
+          fromOnboarding
+            ? copy.onboardingTestDetail(questions.length)
+            : copy.testDetail(questions.length)
+        }
+        mood="idle"
+      >
         <Button block onClick={() => setStarted(true)}>
-          {t.common.continue}
+          {fromOnboarding ? copy.startTest : t.common.continue}
         </Button>
         <Button block variant="ghost" onClick={onBack}>
-          {copy.back}
+          {fromOnboarding ? copy.learnInstead : copy.back}
         </Button>
       </LearningHandoff>
     )
