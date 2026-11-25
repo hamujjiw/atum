@@ -10,6 +10,14 @@ import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
+import {
+  buildPawMap,
+  inPawMapCity,
+  mapPaws,
+  PAW_MAP_CITY,
+  pawOfNode,
+  pawStepPath,
+} from '@/domain/pawMap'
 import { skippedStages } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
@@ -21,6 +29,7 @@ import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
+import { localeService } from '@/services/local/localeService'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -113,7 +122,9 @@ function HomeMap() {
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
-      const path = `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
+      const path =
+        pawStepPath(lesson.meta.id) ??
+        `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
       if (guestBlocked) {
         setOpen(null)
         setLoginFor(path)
@@ -145,12 +156,20 @@ function HomeMap() {
           ? t.home.kanaGate
           : unit.status === 'locked'
             ? t.home.nodeLocked
-            : t.home.testLocked,
+            : unit.status === 'completed'
+              ? t.paw01.wait
+              : t.home.testLocked,
       )
       return
     }
     if (!unit.meta.test.playable) {
       showToast(t.lessonCard.notReady)
+      return
+    }
+    const pawPath = pawStepPath(unit.meta.test.id)
+    if (pawPath) {
+      if (guestBlocked) setLoginFor(pawPath)
+      else navigate(pawPath)
       return
     }
     // Unit yang sudah lulus diulang lewat soal ulang dari isinya, bukan ulangan unit yang sama lagi.
@@ -179,7 +198,9 @@ function HomeMap() {
   const onSkipStage = (stage: StageView) => setSkipTarget(stage)
 
   const onGuide = (unit: UnitView) => {
+    const paw = pawOfNode(unit.meta.id)
     if (unit.status === 'locked' && !admin) showToast(t.home.nodeLocked)
+    else if (paw) navigate(`/pelajaran/${paw}`)
     else setSheetUnit(unit)
   }
 
@@ -222,7 +243,11 @@ function HomeMap() {
   const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
   const slots: Partial<Record<string, ReactNode>> = {}
   if (focusRequires)
-    slots[focusRequires] = (
+    slots[
+      city.meta.id === PAW_MAP_CITY && inPawMapCity(course, focusRequires)
+        ? mapPaws.at(-1)!.id
+        : focusRequires
+    ] = (
       <FocusCard
         onStart={(lessonId) => {
           const path = `/pelajaran/${lessonId}`
@@ -232,12 +257,30 @@ function HomeMap() {
       />
     )
 
-  const cityStages = view.stages.filter((stage) => stage.city === city.meta.id)
+  const pawMap = city.meta.id === PAW_MAP_CITY
+  const cityStages = pawMap
+    ? buildPawMap(
+        state.progress,
+        {
+          paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
+          step: (title) => title[localeService.locale],
+          stage: t.home.pawStages,
+        },
+        admin,
+      )
+    : view.stages.filter((stage) => stage.city === city.meta.id)
+  const cityUnits = cityStages.flatMap((stage) => stage.units)
+  const header = pawMap
+    ? {
+        ...city,
+        stages: cityStages,
+        unitsDone: cityUnits.filter((unit) => unit.status === 'completed').length,
+        unitsTotal: cityUnits.length,
+      }
+    : city
   // Atum menyapa tepat di bawah unit yang sedang berjalan, karena peta langsung digulir ke sana.
   // Kalau semua unit di kota ini sudah selesai, ia menunggu di bawah peta.
-  const currentUnit = cityStages
-    .flatMap((stage) => stage.units)
-    .find((unit) => unit.status === 'current')
+  const currentUnit = cityUnits.find((unit) => unit.status === 'current')
   const host = (
     <TabHost tab="belajar" lines={stats.streak > 0 ? [t.hosts.streak(stats.streak)] : []} />
   )
@@ -283,7 +326,7 @@ function HomeMap() {
         <div className={styles.cityHead}>
           <CityHeader
             key={city.meta.id}
-            city={city}
+            city={header}
             index={cityIndex}
             total={view.cities.length}
             onChange={() => navigate('/kota')}

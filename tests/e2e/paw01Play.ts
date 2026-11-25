@@ -1,0 +1,111 @@
+import { expect, type Page } from './base.ts'
+import { paw01, pawWords } from '../../src/domain/paw01.ts'
+import { t } from '../../src/strings/id.ts'
+import { answerDrill, leaveSummary } from './pawDrill.ts'
+
+type Step = (typeof paw01.steps)[number]
+type Exercise = Step['exercises'][number]
+type Line = { pattern: 'identity' | 'deny'; predicate: string }
+
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const praise = /^(?:Betul|Mantap|Keren|Hebat|Sip|Pas|Sugoi)!/
+
+/** Jawaban benar soal ketik karangan Paw 01. */
+export const writes: Record<string, string> = {
+  'one-write-student': 'わたしはがくせいです',
+  'one-write-teacher': 'わたしはせんせいです',
+  'one-write-pupil': 'わたしはせいとです',
+  'one-write-japanese': 'わたしはにほんじんです',
+  'first-intro': 'リナです',
+  'first-denial': '私は先生じゃないです。',
+  respond: 'わたしはがくせいです',
+  'palm-intro': '私 は 教師 です。',
+  'palm-denial': '大学生じゃないです',
+  'review-intro': 'わたしはがくせいです',
+  'review-denial': '先生じゃないです',
+}
+
+export const step01 = (key: string) => paw01.steps.find((step) => step.key === key)!
+export const session01 = (key: string, index: number) => step01(key).sessions![index]!
+const question01 = (step: string, key: string) =>
+  step01(step).exercises.find((question) => question.key === key)!
+
+const meaning = (line: Line) => t.paw01[line.pattern](pawWords[line.predicate]!.meaning.id)
+export const readAnswer = (question: Exercise) => {
+  if (question.kind !== 'read' && question.kind !== 'listen') throw new Error(question.key)
+  return question.choices[question.answer]!.map((line) => meaning(line as Line)).join(' / ')
+}
+
+/** Kartu kata sesi; kartu pola dilewati pemanggil. */
+export async function teach01(
+  page: Page,
+  step: string,
+  index: number,
+  onWord?: (key: string) => Promise<void>,
+) {
+  for (const card of session01(step, index).cards) {
+    if (!('words' in card)) continue
+    for (const key of card.words) {
+      const word = pawWords[key]!
+      await expect(page.getByText(word.jp, { exact: true })).toBeVisible()
+      await expect(page.getByText(`= ${word.meaning.id}`, { exact: true })).toBeVisible()
+      await onWord?.(key)
+      await button(page, 'Lanjut').click()
+    }
+  }
+}
+
+/** Jawab benar satu soal sesi Paw 01. */
+export async function answer01(page: Page, step: string, key: string) {
+  const question = question01(step, key)
+  if (question.kind === 'match') {
+    await expect(page.getByRole('status', { name: /^0 dari/ })).toBeVisible()
+    for (const word of question.words.map((key) => pawWords[key]!)) {
+      await page
+        .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
+        .click()
+      await button(page, word.meaning.id).click()
+    }
+  } else {
+    if (question.kind === 'drill') await answerDrill(page, question)
+    else if (question.kind === 'write') await page.getByRole('textbox').fill(writes[key]!)
+    else await button(page, readAnswer(question)).click()
+    await button(page, 'Periksa').click()
+    await expect(page.getByRole('status').filter({ hasText: praise })).toBeVisible()
+  }
+  await button(page, 'Lanjut').click()
+}
+
+/** Jawab benar soal sesi dari urutan `from` sampai sebelum `to`. */
+export async function play01(page: Page, step: string, index: number, from = 0, to?: number) {
+  for (const key of session01(step, index).exercises.slice(from, to))
+    await answer01(page, step, key)
+}
+
+/** Lewati layar streak, target harian, atau koban sampai sesi berikutnya (atau layar akhir) tampil. */
+export async function settle01(page: Page) {
+  const back = page
+    .getByRole('progressbar', { name: 'Progres pelajaran' })
+    .or(page.getByRole('heading', { name: /selesai!$|^Besok kita ulang\.$/ }))
+  for (let round = 0; round < 6 && !(await back.count()); round++) {
+    await button(page, 'Lanjut').click()
+    await page.waitForTimeout(300)
+  }
+}
+
+/** Ringkasan sesi lalu layar sesudahnya. */
+export async function leave01(page: Page) {
+  await expect(
+    page.getByRole('heading', { name: /^(?:Pelajaran selesai!|Nilai sempurna!)$/ }),
+  ).toBeVisible()
+  await leaveSummary(page)
+}
+
+/** Satu sesi utuh: kartu, soal, ringkasan. */
+export async function session01Play(page: Page, step: string, index: number) {
+  await teach01(page, step, index)
+  if (session01(step, index).cards.some((card) => 'pattern' in card))
+    await button(page, 'Lanjut').click()
+  await play01(page, step, index)
+  await leave01(page)
+}

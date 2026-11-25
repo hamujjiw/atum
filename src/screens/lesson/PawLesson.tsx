@@ -14,6 +14,7 @@ import {
   type PawStep,
 } from '@/domain/paw01'
 import { itemsById } from '@/services/local/contentService'
+import { drillQuestion, sessionQuestions, stepSessions } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { PawFlow } from './PawFlow'
@@ -46,6 +47,12 @@ function cardsFor(step: PawStep): Card[] {
 function questionsFor(step: PawStep): Question[] {
   return step.exercises.map((question): Question => {
     const id = question.key
+    if (question.kind === 'drill')
+      return drillQuestion(
+        question,
+        local,
+        question.words.filter((key) => pawWords[key]).map(pawWordId),
+      )
     if (question.kind === 'write') {
       const prompt = local(question.prompt)
       return {
@@ -94,10 +101,15 @@ function questionsFor(step: PawStep): Question[] {
   })
 }
 
-const sessions = paw01.steps.map((step) => ({
-  cards: cardsFor(step),
-  questions: questionsFor(step),
-}))
+const sessions = paw01.steps.map((step) => {
+  const questions = questionsFor(step)
+  return stepSessions(step).map(({ cards, exercises }) => ({
+    cards: cardsFor({ ...step, cards }),
+    questions: sessionQuestions(questions, exercises),
+    exercises: exercises.map((key) => step.exercises.find((exercise) => exercise.key === key)!),
+    taught: pawStepWordIds({ ...step, cards }),
+  }))
+})
 
 function gradeTyped(step: PawStep, question: TypeQuestion, value: string) {
   const original = step.exercises.find((entry) => entry.key === question.id)
@@ -146,7 +158,6 @@ export function PawLesson() {
       steps={paw01.steps}
       sessions={sessions}
       items={itemsById}
-      taught={(index) => pawStepWordIds(paw01.steps[index]!)}
       gradeTyped={(index, question, value) => gradeTyped(paw01.steps[index]!, question, value)}
     />
   )

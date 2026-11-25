@@ -11,6 +11,7 @@ import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { pawOfNode } from '@/domain/pawMap'
 import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
@@ -329,6 +330,8 @@ function UnitBlock({
   const locked = unit.status === 'locked'
   const current = unit.lessons.find((lesson) => lesson.status === 'current')
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
+  const padTitle =
+    pawOfNode(meta.id) && unit.status === 'completed' ? meta.test.title : t.home.padTitle
 
   return (
     <div className={styles.unitBlock} data-unit={meta.id} data-first={first || undefined}>
@@ -403,7 +406,10 @@ function UnitBlock({
             }
             aria-hidden="true"
           >
-            {t.home.pawTopic(current.index + 1, current.meta.title)}
+            {t.home.pawTopic(
+              pawOfNode(unit.meta.id) ? Number(unit.meta.code) : current.index + 1,
+              current.meta.title,
+            )}
           </span>
         )}
 
@@ -415,7 +421,9 @@ function UnitBlock({
             unit.test.status === 'locked' && styles.padLocked,
           )}
           aria-label={t.home.padLabel(meta.code, t.home.status[unit.test.status])}
-          data-current={(unit.test.status === 'current' && !current) || undefined}
+          data-current={
+            (unit.test.status === 'current' && unit.status !== 'completed' && !current) || undefined
+          }
           onClick={() => onPad(unit)}
         >
           <svg
@@ -434,12 +442,12 @@ function UnitBlock({
           ) : unit.test.status === 'current' ? (
             <>
               <Icon name="review" size={26} strokeWidth={2.4} />
-              <span className={styles.padName}>{t.home.padTitle}</span>
+              <span className={styles.padName}>{padTitle}</span>
             </>
           ) : (
             <>
               <Icon name="lock" size={24} />
-              <span className={styles.padName}>{t.home.padTitle}</span>
+              <span className={styles.padName}>{padTitle}</span>
             </>
           )}
         </button>

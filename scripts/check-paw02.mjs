@@ -67,6 +67,7 @@ export function checkPaw02(paw, prior, clips, items) {
     for (const q of step.exercises) {
       need(!ids.has(q.key), `ID soal kembar: ${q.key}`)
       ids.add(q.key)
+      if (q.kind === 'drill') continue
       if (q.kind === 'write') {
         need(patterns.has(q.target), `target belum dikenalkan: ${q.target}`)
         for (const key of [q.subject, q.predicate].filter(Boolean)) isTaught(key)

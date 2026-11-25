@@ -1,6 +1,8 @@
+import { stepSessions } from '../../src/domain/pawDrill'
+import { answerDrill, leaveSummary } from './pawDrill'
 import { expect, test, type Page } from './base'
 import { accountState } from './accounts'
-import { gradePaw02Write, paw02, paw02Words } from '../../src/domain/paw02'
+import { gradePaw02Write, paw02, paw02Carriers, paw02Words } from '../../src/domain/paw02'
 import { newSrsItem } from '../../src/domain/srs'
 
 const path = '/pelajaran/paw-02'
@@ -39,23 +41,37 @@ test('Paw 02 omits ruby on a carrier the learner already knows', async ({ page }
       bestAccuracy: 1,
     }
   }
+  const step = paw02.steps.find(({ key }) => key === 'four')!
+  const sessions = stepSessions(step)
+  const index = sessions.findIndex(({ cards }) =>
+    cards.some((card) => 'carrier' in card && paw02Carriers[card.carrier]!.char === '国'),
+  )
+  state.progress.lessons['paw-02:four'] = {
+    completedAt: null,
+    sessionsDone: index,
+    timesCompleted: 0,
+    bestAccuracy: 1,
+  }
   state.srs.items['kanji:国'] = newSrsItem(Date.now())
   await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
   await page.goto(path)
-  const step = paw02.steps.find(({ key }) => key === 'four')!
-  for (const card of step.cards) {
-    if (!('words' in card)) break
-    for (const key of card.words) {
-      await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
+  for (const card of sessions[index]!.cards) {
+    if ('words' in card) {
+      for (const key of card.words) {
+        await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
+        await button(page, 'Lanjut').click()
+      }
+    } else if ('carrier' in card && paw02Carriers[card.carrier]!.char !== '国') {
+      await expect(page.locator('ruby rt').first()).toHaveText(/\S/)
+      await button(page, 'Lanjut').click()
+    } else if ('carrier' in card) {
+      await expect(page.getByText('国', { exact: true })).toBeVisible()
+      await expect(page.locator('ruby rt')).toHaveCount(0)
+      break
+    } else {
       await button(page, 'Lanjut').click()
     }
   }
-  for (const reading of ['ひと', 'な']) {
-    await expect(page.locator('ruby rt').first()).toHaveText(reading)
-    await button(page, 'Lanjut').click()
-  }
-  await expect(page.getByText('国', { exact: true })).toBeVisible()
-  await expect(page.locator('ruby rt')).toHaveCount(0)
 })
 
 test('Paw 02: teach, understand, produce, and recall the next day', async ({ page }, info) => {
@@ -109,165 +125,178 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
   let stepPosition = 0
   let completeCount = 0
   const total = paw02.steps.reduce((count, step) => count + step.exercises.length, 0)
-  for (const step of paw02.steps) {
-    if (step.key === 'review') {
-      await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
-      await expect.poll(saved).not.toHaveProperty('paw-02:review')
-      await capture('16-wait')
-      const tomorrow = new Date(today)
-      tomorrow.setDate(tomorrow.getDate() + 1)
-      await page.clock.setFixedTime(tomorrow)
-      await page.goto(path)
-      await expect(page.getByRole('textbox', { name: 'Tanya: “Apakah kamu guru?”' })).toBeVisible()
-      await capture('17-review')
-    }
-    for (const card of step.cards) {
-      if ('words' in card) {
-        for (const key of card.words) {
-          await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
-          if (key === 'who') await capture('01-word')
+  for (const step of paw02.steps)
+    for (const [sessionIndex, session] of stepSessions(step).entries()) {
+      if (step.key === 'review' && sessionIndex === 0) {
+        await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
+        await expect.poll(saved).not.toHaveProperty('paw-02:review')
+        await capture('16-wait')
+        const tomorrow = new Date(today)
+        tomorrow.setDate(tomorrow.getDate() + 1)
+        await page.clock.setFixedTime(tomorrow)
+        await page.goto(path)
+        await expect(
+          page.getByRole('textbox', { name: 'Tanya: “Apakah kamu guru?”' }),
+        ).toBeVisible()
+        await capture('17-review')
+      }
+      for (const card of session.cards) {
+        if ('words' in card) {
+          for (const key of card.words) {
+            await expect(page.getByText(paw02Words[key]!.jp, { exact: true })).toBeVisible()
+            if (key === 'who') await capture('01-word')
+            await next()
+          }
+        } else if ('pattern' in card) {
+          await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
+          const speaker = button(page, `Dengarkan ${card.examples[0]!.jp}`)
+          await expect(speaker).toBeVisible()
+          if (card.pattern === 'ask') {
+            const before = await page.evaluate(() => Reflect.get(window, 'pawClips'))
+            await speaker.click()
+            await expect
+              .poll(() => page.evaluate(() => Reflect.get(window, 'pawClips')))
+              .toBeGreaterThan(before)
+            expect(
+              await speaker.evaluate((element) => getComputedStyle(element).boxShadow),
+            ).not.toBe('none')
+          }
+          await capture(
+            { ask: '02', relation: '05', also: '08' }[card.pattern] + `-pattern-${card.pattern}`,
+          )
+          await next()
+        } else {
+          const carrier = paw02.carriers.find(({ word }) => word === card.carrier)!
+          await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
+          await expect(button(page, 'Dengarkan')).toHaveAttribute('title', 'Dengarkan')
+          await expect(button(page, 'Putar pelan')).toHaveCount(0)
+          await expect(
+            page
+              .locator('[lang="ja"]')
+              .filter({ hasText: new RegExp([...carrier.jp].join('[ぁ-ゖ]*'), 'u') })
+              .first(),
+          ).toBeVisible()
+          const example = page.getByText('Dipakai di', { exact: true })
+          if (carrier.char === carrier.jp) {
+            await expect(example).toHaveCount(0)
+            if (carrier.word === 'person') await expect(page.locator('ruby rt')).toHaveText('ひと')
+            if (carrier.word === 'country') await expect(page.locator('ruby rt')).toHaveText('くに')
+          } else {
+            await expect(example).toBeVisible()
+            await expect(page.locator('ruby rt').first()).toHaveText('な')
+            await expect(page.getByText('nama', { exact: true })).toHaveCount(1)
+          }
+          await capture(`10-kanji-${card.carrier}`)
           await next()
         }
-      } else if ('pattern' in card) {
-        await expect(page.getByRole('heading', { name: card.title })).toBeVisible()
-        const speaker = button(page, `Dengarkan ${card.examples[0]!.jp}`)
-        await expect(speaker).toBeVisible()
-        if (card.pattern === 'ask') {
-          const before = await page.evaluate(() => Reflect.get(window, 'pawClips'))
-          await speaker.click()
-          await expect
-            .poll(() => page.evaluate(() => Reflect.get(window, 'pawClips')))
-            .toBeGreaterThan(before)
-          expect(await speaker.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(
-            'none',
-          )
-        }
-        await capture(
-          { ask: '02', relation: '05', also: '08' }[card.pattern] + `-pattern-${card.pattern}`,
-        )
-        await next()
-      } else {
-        const carrier = paw02.carriers.find(({ word }) => word === card.carrier)!
-        await expect(page.getByRole('heading', { name: 'Kanji baru' })).toBeVisible()
-        await expect(button(page, 'Dengarkan')).toHaveAttribute('title', 'Dengarkan')
-        await expect(button(page, 'Putar pelan')).toHaveCount(0)
-        await expect(
-          page.locator('[lang="ja"]').filter({ hasText: carrier.jp }).first(),
-        ).toBeVisible()
-        const example = page.getByText('Dipakai di', { exact: true })
-        if (carrier.char === carrier.jp) {
-          await expect(example).toHaveCount(0)
-          if (carrier.word === 'person') await expect(page.locator('ruby rt')).toHaveText('ひと')
-          if (carrier.word === 'country') await expect(page.locator('ruby rt')).toHaveText('くに')
-        } else {
-          await expect(example).toBeVisible()
-          await expect(page.locator('ruby rt').first()).toHaveText('な')
-          await expect(page.getByText('nama', { exact: true })).toHaveCount(1)
-        }
-        await capture(`10-kanji-${card.carrier}`)
-        await next()
       }
-    }
-    for (const [questionIndex, q] of step.exercises.entries()) {
-      const progressValue = String(Math.round((100 * completeCount++) / total))
-      await expect(progress()).toHaveAttribute('aria-valuenow', progressValue)
-      await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
-      if (q.kind === 'listen' && q.focus === 'first') {
-        await expect(
-          page.getByRole('heading', { name: 'Apa kata pembicara pertama?' }),
-        ).toBeVisible()
-        await expect(button(page, 'Dengar pembicara 1')).toBeVisible()
-        await expect(button(page, 'Dengar pembicara 2')).toBeVisible()
-        const options = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
-        await expect(options).toHaveCount(3)
-        await page.evaluate(() => document.fonts.ready)
-        for (const option of await options.all()) {
-          await expect(option).not.toContainText('/')
-          const lines = await option
-            .locator('span')
-            .last()
-            .evaluate((element) => {
-              const text = document.createRange()
-              text.selectNodeContents(element)
-              return new Set(Array.from(text.getClientRects(), ({ top }) => top)).size
-            })
-          expect(lines).toBe(1)
-        }
-      }
-      if (q.key === 'relation-guided') {
-        await expect(page.getByRole('textbox')).toHaveAccessibleDescription('Rina itu temanmu.')
-        await expect(page.getByText('Rina itu temanmu.', { exact: true })).toBeVisible()
-      }
-      const screenshot = (
-        {
-          'ask-listen': '03-listen',
-          'ask-read': '04-read',
-          'ask-words': '04-match',
-          'relation-read': '06-relation-read',
-          'relation-guided': '07-write-relation',
-          'also-guided': '09-write-also',
-          'carrier-person': '11-read-kanji',
-          'palm-ask': '14-palm',
-          'palm-listen': '15-palm-listen',
-        } as Record<string, string>
-      )[q.key]
-      if (screenshot) {
-        const answersArea = page.locator(
-          '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
-        )
-        if (await answersArea.count()) {
-          const gap = await answersArea.evaluate(
-            (el) =>
-              el.getBoundingClientRect().top -
-              el.previousElementSibling!.getBoundingClientRect().bottom,
-          )
-          expect(gap).toBeGreaterThanOrEqual(28)
-        }
-        await capture(screenshot)
-      }
-      if (q.kind === 'match') {
-        for (const key of q.words) {
-          const word = paw02Words[key]!
-          await page
-            .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
-            .click()
-          await button(page, word.meaning.id).click()
-        }
-        await next()
-        continue
-      }
-      if (q.kind === 'write') {
-        const input = page.getByRole('textbox')
-        if (q.key === 'relation-guided') {
-          await input.fill('わたしはともだちです')
+      for (const [questionIndex, q] of session.exercises
+        .map((key) => step.exercises.find((entry) => entry.key === key)!)
+        .entries()) {
+        const progressValue = String(Math.round((100 * completeCount++) / total))
+        await expect(progress()).toHaveAttribute('aria-valuenow', progressValue)
+        await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
+        if (q.kind === 'drill') {
+          await answerDrill(page, q)
           await check()
-          await expect(page.getByRole('status')).toContainText('Hubungkan kedua kata benda.')
-          await expect(page.getByRole('status')).toContainText('わたしのともだちです')
-          await expect(page.getByRole('status').locator('ruby')).toHaveCount(0)
-          await capture('07-write-feedback')
-          await button(page, 'Coba lagi').click()
+          await next()
+          continue
         }
-        await input.fill(answers[q.key]!)
-      } else if (q.kind === 'carrier') {
-        const ruby = page.locator('ruby rt')
-        const word = paw02Words[q.target]!
-        if (q.target === 'country') await expect(ruby).toHaveText('くに')
-        if (q.target === 'person') await expect(ruby).toHaveText('ひと')
-        await button(page, word.meaning.id).click()
-      } else {
-        await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+        if (q.kind === 'listen' && q.focus === 'first') {
+          await expect(
+            page.getByRole('heading', { name: 'Apa kata pembicara pertama?' }),
+          ).toBeVisible()
+          await expect(button(page, 'Dengar pembicara 1')).toBeVisible()
+          await expect(button(page, 'Dengar pembicara 2')).toBeVisible()
+          const options = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
+          await expect(options).toHaveCount(3)
+          await page.evaluate(() => document.fonts.ready)
+          for (const option of await options.all()) {
+            await expect(option).not.toContainText('/')
+            const lines = await option
+              .locator('span')
+              .last()
+              .evaluate((element) => {
+                const text = document.createRange()
+                text.selectNodeContents(element)
+                return new Set(Array.from(text.getClientRects(), ({ top }) => top)).size
+              })
+            expect(lines).toBe(1)
+          }
+        }
+        if (q.key === 'relation-guided') {
+          await expect(page.getByRole('textbox')).toHaveAccessibleDescription('Rina itu temanmu.')
+          await expect(page.getByText('Rina itu temanmu.', { exact: true })).toBeVisible()
+        }
+        const screenshot = (
+          {
+            'ask-listen': '03-listen',
+            'ask-read': '04-read',
+            'ask-words': '04-match',
+            'relation-read': '06-relation-read',
+            'relation-guided': '07-write-relation',
+            'also-guided': '09-write-also',
+            'carrier-person': '11-read-kanji',
+            'palm-ask': '14-palm',
+            'palm-listen': '15-palm-listen',
+          } as Record<string, string>
+        )[q.key]
+        if (screenshot) {
+          const answersArea = page.locator(
+            '[class*="centerExercises"] > div > :is([class*="typeField"], [role="group"][aria-label="Jawabanmu"], [class*="matchGrid"])',
+          )
+          if (await answersArea.count()) {
+            const gap = await answersArea.evaluate(
+              (el) =>
+                el.getBoundingClientRect().top -
+                el.previousElementSibling!.getBoundingClientRect().bottom,
+            )
+            expect(gap).toBeGreaterThanOrEqual(28)
+          }
+          await capture(screenshot)
+        }
+        if (q.kind === 'match') {
+          for (const key of q.words) {
+            const word = paw02Words[key]!
+            await page
+              .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
+              .click()
+            await button(page, word.meaning.id).click()
+          }
+          await next()
+          continue
+        }
+        if (q.kind === 'write') {
+          const input = page.getByRole('textbox')
+          if (q.key === 'relation-guided') {
+            await input.fill('わたしはともだちです')
+            await check()
+            await expect(page.getByRole('status')).toContainText('Hubungkan kedua kata benda.')
+            await expect(page.getByRole('status')).toContainText('わたしのともだちです')
+            await expect(page.getByRole('status').locator('ruby')).toHaveCount(0)
+            await capture('07-write-feedback')
+            await button(page, 'Coba lagi').click()
+          }
+          await input.fill(answers[q.key]!)
+        } else if (q.kind === 'carrier') {
+          const ruby = page.locator('ruby rt')
+          const word = paw02Words[q.target]!
+          if (q.target === 'country') await expect(ruby).toHaveText('くに')
+          if (q.target === 'person') await expect(ruby).toHaveText('ひと')
+          await button(page, word.meaning.id).click()
+        } else {
+          await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+        }
+        await check()
+        await expect(page.getByRole('status')).not.toContainText('Belum tepat.')
+        await next()
+        if (step.key === 'palm' && questionIndex === 0)
+          await expect.poll(saved).not.toHaveProperty('paw-02:palm')
       }
-      await check()
-      await expect(page.getByRole('status')).not.toContainText('Belum tepat.')
-      await next()
-      if (step.key === 'palm' && questionIndex === 0)
-        await expect.poll(saved).not.toHaveProperty('paw-02:palm')
+      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+      if (stepPosition++ === 3) await capture('13-summary')
+      await leaveSummary(page)
     }
-    await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
-    if (stepPosition++ === 3) await capture('13-summary')
-    await next()
-    await next()
-  }
   await expect(page.getByRole('heading', { name: 'Paw 02 selesai!' })).toBeVisible()
   await expect.poll(saved).toHaveProperty('paw-02:review.sessionsDone', 1)
   await capture('18-complete')

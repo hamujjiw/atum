@@ -1,0 +1,631 @@
+"""Pemecah langkah Paw menjadi beberapa sesi.
+
+Jari 1 sampai 3 tiga sesi, jari 4 dua sesi, telapak satu sesi 12 soal, Ulang satu sesi 16 soal. Jari yang kartunya
+banyak mendapat sesi tambahan (paling banyak empat) supaya tiap sesi mengenalkan paling banyak lima kata. Tiap
+sesi punya tugas sendiri: sesi 1 mengenali (baca, dengar, jodohkan), sesi 2 menghasilkan (pilih kalimat, susun,
+isi partikel, tulis), sesi 3 mencampur dengan materi Paw dan jari sebelumnya. Jenis soal tidak pernah sama dua kali
+berturut-turut, dan soal yang persis sama tidak muncul dua kali di seluruh jalur. Soal hanya memakai kata dan pola
+yang sudah dikenalkan, dan soal dengar hanya memakai kalimat yang sudah punya klip suara.
+"""
+import itertools
+import json
+import math
+import os
+import re
+
+from pawkit import KNOWN, TEMPLATES, text
+
+BASE = {'one': 3, 'two': 3, 'three': 3, 'four': 2, 'palm': 1, 'review': 1}
+SIZE = {'palm': 12, 'review': 16}
+TOE_SIZE = 12
+MAX_NEW = 5
+MAX_TOE_SESSIONS = 4
+MAX_MATCH_SESSIONS = 6
+MIN_SESSION = 6
+WORD_CAP = 4
+PARTICLES = ['は', 'も', 'の', 'が', 'を', 'に', 'で', 'へ', 'と', 'や', 'から', 'まで']
+# Partikel yang sama-sama benar di kalimat yang sama, jadi tidak dipakai sebagai pengecoh satu sama lain.
+CONFUSABLE = [{'は', 'が'}, {'に', 'へ'}, {'は', 'も'}, {'は', 'を'}]
+ROLES = {
+    'recognize': ['L03', 'L06', 'L02', 'L09', 'L05', 'L03w', 'L02w'],
+    'produce': ['L04', 'L06', 'L09', 'L07', 'L04w'],
+    'mix': ['L06', 'L02', 'L04', 'L09', 'L03', 'L07', 'L03w', 'L04w', 'L02w', 'L05'],
+    'palm': ['L06', 'L02', 'L09', 'L04', 'L03'],
+    'any': ['L03', 'L04', 'L02', 'L06', 'L09', 'L07', 'L05', 'L02j', 'L03w', 'L04w', 'L02w', 'L02wj'],
+    'review': ['L04', 'L02', 'L06', 'L03', 'L09', 'L07', 'L04w', 'L03w', 'L02w', 'L05'],
+    'build': ['L06', 'L07', 'L06j'],
+}
+BUILD = ('L06', 'L07')
+PLAYER = {'read': 'L03', 'carrier': 'L03', 'listen': 'L02', 'match': 'L05', 'write': 'L07'}
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
+CLIPS = json.load(open(os.path.join(ROOT, 'src/assets/voice/index.json'), encoding='utf-8'))['clips']
+
+
+def player_type(exercise):
+    return exercise['type'] if exercise['kind'] == 'drill' else PLAYER[exercise['kind']]
+
+
+def has_clip(jp):
+    return jp in CLIPS
+
+
+def has_slow_clip(jp):
+    # Tombol pelan di soal dengar juga butuh rekamannya, supaya tidak jatuh ke suara perangkat.
+    return has_clip(jp) and 'slow:' + jp in CLIPS
+
+
+def sense(meaning):
+    """Arti tanpa catatan ragam: "tiba (sopan)" dan "tiba" sama-sama "tiba"."""
+    return re.sub(r'^to ', '', re.sub(r'\s*\(.*\)$', '', meaning)).lower()
+
+
+class Pool:
+    """Kata dan kalimat yang sudah dikenalkan, dengan asalnya (0 jari ini, 1 jari lain di Paw ini, 2 Paw lalu)."""
+
+    def __init__(self):
+        self.words = {}
+        self.lines = {}
+        self.patterns = set()
+
+    def copy(self):
+        other = Pool()
+        other.words, other.lines, other.patterns = dict(self.words), dict(self.lines), set(self.patterns)
+        return other
+
+    def age(self, rank):
+        for table in (self.words, self.lines):
+            for key, (item, old) in table.items():
+                table[key] = (item, max(old, rank))
+
+
+def paw01_line(paw, line):
+    words = {w['key']: w for w in paw['words']}
+    pattern = paw['patterns'][line['pattern']]
+    topic, predicate = words[line['topic']], words[line['predicate']]
+    jp = f"{topic['jp']}{pattern['topic']}{predicate['jp']}{pattern['ending']}"
+    pid, pen = predicate['meaning']['id'], predicate['meaning']['en']
+    article = 'an' if pen[0].lower() in 'aeiou' else 'a'
+    you = line['topic'] == 'you'
+    who, be, isnt = ('Kamu', 'You are', 'You aren’t') if you else ('Saya', 'I am', 'I’m not')
+    if line['pattern'] == 'deny':
+        meaning = text(f'{who} bukan {pid}.', f'{isnt} {article} {pen}.')
+    else:
+        meaning = text(f'{who} adalah {pid}.', f'{be} {article} {pen}.')
+    return {'pattern': line['pattern'], 'words': [line['topic'], line['predicate']], 'jp': jp, 'meaning': meaning}
+
+
+def lines_of(paw, step):
+    convert = (lambda line: paw01_line(paw, line)) if paw['id'] == 'paw-01' else (lambda line: line)
+    found = []
+    for card in step['cards']:
+        found += [convert(line) for line in card.get('examples', [])]
+    for exercise in step['exercises']:
+        if exercise['kind'] in ('read', 'listen'):
+            found += [convert(line) for line in exercise['lines']]
+    return [line for line in found if '。' not in line['jp'] and line['jp']]
+
+
+def paw01_extra(paw, words):
+    """Paw 01 hanya punya kalimat peran; kata peran yang dikenalkan di jari 4 dijadikan kalimat yang sama."""
+    roles = ['student', 'teacher', 'pupil', 'exchange', 'japanese', 'indonesian']
+    return [paw01_line(paw, {'pattern': p, 'topic': t, 'predicate': r})
+            for t in ('self', 'you') if t in words for r in roles if r in words
+            for p in ('identity', 'deny')]
+
+
+def tokens_of(line):
+    forms = sorted({KNOWN[k]['jp'] for k in line['words'] if k in KNOWN}, key=len, reverse=True)
+    jp, out, buffer, index = line['jp'], [], '', 0
+    while index < len(jp):
+        form = next((f for f in forms if jp.startswith(f, index)), None)
+        if form:
+            if buffer:
+                out.append(buffer)
+                buffer = ''
+            out.append(form)
+            index += len(form)
+        elif jp[index] in '、？' and (buffer or out):
+            if buffer:
+                buffer += jp[index]
+            else:
+                out[-1] += jp[index]
+            index += 1
+        else:
+            buffer += jp[index]
+            index += 1
+    if buffer:
+        out.append(buffer)
+    return out
+
+
+def reorders(tokens):
+    """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat."""
+    phrases, current = [], []
+    for token in tokens:
+        current.append(token)
+        if token in PARTICLES and token != 'の':
+            phrases.append(current)
+            current = []
+    head = [phrases.pop(0)] if phrases and phrases[0][-1] in ('は', 'も') else []
+    if len(phrases) < 2:
+        return []
+    fixed = [t for phrase in head for t in phrase]
+    return [fixed + [t for phrase in order for t in phrase] + current
+            for order in itertools.permutations(phrases) if list(order) != phrases]
+
+
+def item_ids(exercise):
+    keys = set(exercise.get('words', []))
+    for line in exercise.get('lines', []) + [l for c in exercise.get('choices', []) if isinstance(c, list) for l in c]:
+        keys.update(line.get('words', []))
+        keys.update(k for k in (line.get('topic'), line.get('predicate')) if k)
+    if exercise['kind'] == 'carrier':
+        keys.update([exercise['target'], *exercise.get('choices', [])])
+    if exercise['kind'] == 'write' and exercise.get('role'):
+        keys.add(exercise['role'])
+    return keys
+
+
+def signature(exercise):
+    kind = exercise['kind']
+    if kind == 'drill':
+        return exercise['sig']
+    if kind == 'match':
+        return ('L05', tuple(sorted(exercise['words'])))
+    if kind == 'write':
+        return ('L07', exercise.get('example') or exercise['key'])
+    if kind == 'carrier':
+        return ('carrier', exercise['target'])
+    return (PLAYER[kind], '。'.join(line.get('jp') or str(line) for line in exercise['lines']))
+
+
+def sentence(exercise):
+    """Kalimat atau kata yang diuji soal, untuk batas pengulangan G16 di dalam satu sesi."""
+    if exercise['kind'] == 'drill':
+        sig = exercise['sig']
+        return sig[2] if sig[1] == 'w' else sig[1]
+    if 'said' in exercise:
+        return exercise['said']
+    if exercise['kind'] in ('match', 'carrier'):
+        return None
+    return signature(exercise)[1]
+
+
+def fits(exercise, out, rest=()):
+    """G16: kalimat yang sama paling banyak dua kali per sesi, dengan minimal tiga soal di antaranya. G19: satu L05 per sesi."""
+    if exercise['kind'] == 'match':
+        return not any(e['kind'] == 'match' for e in out)
+    if any(sum(word in item_ids(e) for e in out) >= WORD_CAP for word in item_ids(exercise)):
+        return False
+    said = sentence(exercise)
+    seen = [e for e in [*out, *rest] if sentence(e) == said]
+    return len(seen) < 2 and all(sentence(e) != said for e in out[-3:])
+
+
+class Builder:
+    def __init__(self, paws):
+        self.paws = paws
+        self.used = set()
+        self.local = set()
+        self.failed = set()
+
+    def build(self):
+        pool = Pool()
+        for paw in self.paws:
+            self.paw(paw, pool)
+            pool.age(2)
+
+    def paw(self, paw, pool):
+        self.current = paw
+        self.local = set()
+        for exercise in (e for step in paw['steps'] for e in step['exercises']):
+            self.used.add(signature(exercise))
+            self.local.add(signature(exercise))
+        self.counter = 0
+        self.failed = set()
+        for step in paw['steps']:
+            pool.age(1)
+            self.step(paw, step, pool)
+        for step in paw['steps']:
+            for exercise in step['exercises']:
+                exercise.pop('sig', None)
+                exercise.pop('variant', None)
+                exercise.pop('said', None)
+
+    def step(self, paw, step, pool):
+        key = step['key']
+        toe = key not in SIZE
+        known = set(pool.words)
+        groups = split_cards(step['cards'], BASE[key], toe)
+        for card in step['cards']:
+            card.pop('session', None)
+        lines = lines_of(paw, step)
+        authored = list(step['exercises'])
+        if paw['id'] == 'paw-01':
+            for exercise in authored:
+                if exercise['kind'] in ('read', 'listen') and len(exercise['lines']) == 1:
+                    exercise['said'] = paw01_line(paw, exercise['lines'][0])['jp']
+                if exercise['kind'] == 'write' and exercise.get('role'):
+                    pattern = 'deny' if exercise['target'] == 'deny' else 'identity'
+                    exercise['said'] = paw01_line(paw, {'pattern': pattern, 'topic': 'self', 'predicate': exercise['role']})['jp']
+        chunks = None
+        most = max([sum(player_type(e) == player_type(o) for o in authored) for e in authored], default=0)
+        if key in SIZE and (len(authored) > SIZE[key] + 2 or 2 * most - 1 > SIZE[key] + 2):
+            # Paw berat: telapak atau ulangan yang kepanjangan dibagi jadi beberapa sesi seukuran target.
+            parts = max(math.ceil(len(authored) / SIZE[key]), math.ceil((2 * most - 1) / SIZE[key]))
+            ordered = sorted(authored, key=player_type)
+            chunks = [ordered[n::parts] for n in range(parts)]
+            groups = [groups[0]] + [[] for _ in range(parts - 1)]
+        sessions = []
+        for index, cards in enumerate(groups):
+            for card in cards:
+                for word in card.get('words', []):
+                    pool.words[word] = (KNOWN.get(word) or next(w for w in paw['words'] if w['key'] == word), 0)
+                if 'carrier' in card:
+                    pool.words['kanji:' + card['carrier']] = (None, 0)
+                if 'pattern' in card:
+                    pool.patterns.add(card['pattern'])
+            extra = paw01_extra(paw, pool.words) if paw['id'] == 'paw-01' else []
+            for line in lines + extra:
+                if self.taught(line, pool, paw) and has_clip(line['jp']) and line['jp'] not in pool.lines:
+                    pool.lines[line['jp']] = (line, 0)
+            last = index == len(groups) - 1
+            if (last and toe and not chunks and len(groups) < MAX_MATCH_SESSIONS
+                    and sum(e['kind'] == 'match' for e in authored) > 1):
+                # G19: pasangan karangan yang masih menumpuk mendapat satu sesi latihan lagi tanpa kartu baru.
+                groups.append([])
+                last = False
+            ready = chunks[index] if chunks else [e for e in authored if last or self.teachable(e, pool, paw)]
+            if not chunks and not last:
+                # G19: satu L05 per sesi; pasangan karangan lainnya menunggu sesi berikutnya.
+                ready = [e for n, e in enumerate(ready) if e['kind'] != 'match'
+                         or not any(o['kind'] == 'match' for o in ready[:n])]
+            authored = [e for e in authored if e not in ready]
+            role = session_role(key, index, len(groups))
+            same = max([sum(player_type(e) == player_type(o) for o in ready) for e in ready], default=0)
+            size = max(SIZE.get(key, TOE_SIZE), len(ready), 2 * same - 1)
+            skip = ('L05',) if key in SIZE else ()
+            want = 3 * (size - len(ready)) + 8
+            # Sesi 2 dan 3 sebuah jari: paling tidak separuh soalnya menyusun atau mengetik.
+            build = math.ceil(size / 2) if toe and index > 0 else 0
+            drills = self.fill('build', pool, 2 * build, paw, step) if build else []
+            drills += self.fill(role, pool, want, paw, step, skip)
+            drills += self.fill('any', pool, want - len(drills), paw, step, skip)
+            exercises = self.arrange(ready, drills, size, build)
+            sessions.append({'cards': cards, 'exercises': exercises})
+        while len(sessions) > 1 and len(sessions[-1]['exercises']) < MIN_SESSION:
+            tail = sessions.pop()
+            sessions[-1]['cards'] += tail['cards']
+            merged = sessions[-1]['exercises'] + tail['exercises']
+            sessions[-1]['exercises'] = self.arrange([e for e in merged if e['kind'] != 'drill' and e in step['exercises']],
+                                                     [e for e in merged if not (e['kind'] != 'drill' and e in step['exercises'])],
+                                                     len(merged))
+        self.spread_matches(sessions, known)
+        for session in sessions:
+            step['exercises'] += [e for e in session['exercises'] if e not in step['exercises']]
+            session['exercises'] = [e['key'] for e in session['exercises']]
+        step['sessions'] = sessions
+
+    def spread_matches(self, sessions, known):
+        """G19: pasangan karangan yang menumpuk di satu sesi pindah ke sesi lain jari ini yang belum punya L05."""
+        taught = []
+        for session in sessions:
+            known = known | {w for card in session['cards'] for w in card.get('words', [])}
+            taught.append(known)
+        for index, session in enumerate(sessions):
+            matches = [e for e in session['exercises'] if e['kind'] == 'match']
+            moved = False
+            for extra in [e for e in matches if 'sig' not in e][1 if all('sig' not in e for e in matches) else 0:]:
+                # Sesi lain tanpa L05, atau yang L05-nya buatan generator (diganti pasangan karangan ini).
+                def room(t):
+                    there = [e for e in sessions[t]['exercises'] if e['kind'] == 'match']
+                    return not there or len(there) == 1 and 'sig' in there[0]
+                target = next((t for t in range(len(sessions)) if t != index
+                               and set(extra['words']) <= taught[t] and room(t)), None)
+                if target is None:
+                    continue
+                session['exercises'].remove(extra)
+                there = sessions[target]['exercises']
+                made = next((n for n, e in enumerate(there) if e['kind'] == 'match'), None)
+                if made is None:
+                    there.insert(len(there) // 2, extra)
+                else:
+                    self.used.discard(there[made]['sig'])
+                    there[made] = extra
+                moved = True
+            if moved:
+                own = session['exercises']
+                build = sum(player_type(e) in BUILD for e in own)
+                session['exercises'] = self.arrange([e for e in own if e['kind'] != 'drill'],
+                                                    [e for e in own if e['kind'] == 'drill'], len(own), build)
+
+    def arrange(self, authored, drills, size, build=0):
+        """Urutkan soal sesi: jenis soal tidak sama dua kali berturut-turut dan jenis yang jarang didahulukan."""
+        out, rest, extra = [], list(authored), list(drills)
+        while rest or (len(out) < size and extra):
+            prev = [player_type(e) for e in out[-2:]]
+            pool = rest + ([e for e in extra if fits(e, out, rest)] if len(out) < size else [])
+            options = [e for e in pool if not prev or player_type(e) != prev[-1]]
+            if not options:
+                if not rest:
+                    break
+                options = rest[:1]
+            used = [player_type(e) for e in out]
+            left = [player_type(e) for e in rest]
+            # Soal karangan yang jenisnya menumpuk didahulukan, supaya tidak tersisa berderet di akhir sesi.
+            urgent = {kind for kind in left if 2 * left.count(kind) + 1 >= size - len(out)}
+            near = {sentence(e) for e in out[-3:]} - {None}
+            short = sum(player_type(e) in BUILD for e in out) < build
+            options.sort(key=lambda e: (sentence(e) in near, short and player_type(e) not in BUILD, player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
+                                        urgent else 0, player_type(e) in prev, used.count(player_type(e)), e not in rest))
+            pick = options[0]
+            (rest if pick in rest else extra).remove(pick)
+            out.append(pick)
+        for drill in extra:
+            self.used.discard(drill.get('variant'))
+            self.local.discard(drill.get('sig'))
+        return out
+
+    def teachable(self, exercise, pool, paw):
+        own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
+        patterns = {line['pattern'] for line in exercise.get('lines', []) if 'pattern' in line}
+        patterns |= {exercise['target']} if exercise['kind'] == 'write' else set()
+        known = set(pool.words)
+        if exercise['kind'] == 'carrier':
+            chars = {'kanji:' + c for c in exercise.get('chars', [])}
+            if not ('kanji:' + exercise['target'] in known or chars and chars <= known):
+                return False
+        return item_ids(exercise) <= known and patterns & own <= pool.patterns
+
+    def taught(self, line, pool, paw):
+        own = {card['pattern'] for step in paw['steps'] for card in step['cards'] if 'pattern' in card}
+        if line['pattern'] in own and line['pattern'] not in pool.patterns:
+            return False
+        return all(k in pool.words or k not in KNOWN for k in line['words']) and \
+            all(k in pool.words for k in line['words'] if k in KNOWN)
+
+    def fill(self, role, pool, count, paw, step, skip=()):
+        if count <= 0:
+            return []
+        types = [kind for kind in ROLES[role] if kind not in skip]
+        ranks = (0, 1, 2) if role != 'mix' else (2, 1, 0)
+        cap = count if role == 'build' else max(2, math.ceil(count / 4))
+        chosen, made, last_len = [], {}, -1
+        while len(chosen) < count and len(chosen) != last_len:
+            last_len = len(chosen)
+            for kind in types:
+                if len(chosen) >= count or made.get(kind, 0) >= cap:
+                    continue
+                order = ranks if role != 'mix' or len(chosen) % 2 == 0 else (0, 1, 2)
+                drill = self.make(kind, pool, order, paw, step)
+                if drill:
+                    made[kind] = made.get(kind, 0) + 1
+                    chosen.append(drill)
+        return chosen
+
+    def make(self, kind, pool, ranks, paw, step):
+        words = 'w' in kind
+        if kind == 'L05':
+            return self.match(pool, ranks, step)
+        base = kind.replace('w', '')
+        source = pool.words if words else pool.lines
+        for rank in ranks:
+            for key, (item, age) in source.items():
+                if age != rank or item is None:
+                    continue
+                quick = (base, 'w', item['jp']) if words else (base, item['jp'])
+                if quick in self.local or quick in self.failed:
+                    continue
+                # Satu soal sekali per Paw; Paw berikutnya boleh menanyakan materi lama dengan pengecoh lain.
+                for shift in range(6 if base in ('L06', 'L06j') else 3):
+                    drill = self.drill(base, item, words, pool, paw, step, shift)
+                    if not drill or drill['sig'] in self.local:
+                        break
+                    if drill['variant'] in self.used:
+                        continue
+                    self.used.add(drill['variant'])
+                    self.local.add(drill['sig'])
+                    self.counter += 1
+                    drill['key'] = f"{step['key']}-{self.counter:02d}-{base.lower()}"
+                    return drill
+                if base in ('L06', 'L07', 'L06j') or (base.startswith('L02') and not has_slow_clip(item['jp'])) or (base == 'L09' and not drill):
+                    self.failed.add(quick)
+        return None
+
+    def match(self, pool, ranks, step):
+        for rank in ranks:
+            keys = [k for k, (w, age) in pool.words.items() if w is not None and age == rank]
+            meanings = set()
+            keys = [k for k in keys if not (pool.words[k][0]['meaning']['id'] in meanings
+                                             or meanings.add(pool.words[k][0]['meaning']['id']))]
+            for start in range(0, max(0, len(keys) - 2)):
+                group = keys[start:start + 4]
+                sig = ('L05', tuple(sorted(group)))
+                if len(group) >= 3 and sig not in self.used:
+                    self.used.add(sig)
+                    self.counter += 1
+                    return {'key': f"{step['key']}-{self.counter:02d}-l05", 'kind': 'match', 'words': group, 'sig': sig}
+        return None
+
+    def drill(self, kind, item, is_word, pool, paw, step, shift=0):
+        made = self.question(kind, item, is_word, pool, paw, step, shift)
+        if made:
+            choices = frozenset(c if isinstance(c, str) else c['id']
+                                for c in made.get('choices', []) + made.get('distractors', []))
+            made['variant'] = (made['sig'], choices)
+        return made
+
+    def question(self, kind, item, is_word, pool, paw, step, shift):
+        jp, meaning = item['jp'], item['meaning']
+        words = [item['key']] if is_word else list(item['words'])
+        sig = (kind, jp) if not is_word else (kind, 'w', jp)
+        base = {'kind': 'drill', 'type': kind, 'words': words, 'sig': sig}
+        others = self.others(item, is_word, pool)
+        if shift and kind in ('L03', 'L02', 'L02j', 'L04'):
+            if len(others) < 2 + shift:
+                return None
+            others = others[shift:]
+        if kind in ('L03', 'L02'):
+            if kind == 'L02' and not has_slow_clip(jp):
+                return None
+            if len(others) < 2:
+                return None
+            return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
+        if kind == 'L02j':
+            if not has_slow_clip(jp) or len(others) < 2:
+                return None
+            return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
+        if kind == 'L04':
+            if len(others) < 2:
+                return None
+            return {**base, 'meaning': meaning, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
+        if is_word:
+            return None
+        if kind == 'L06j':
+            # Susun arti dari kalimat Jepang yang didengar dan dibaca; ubinnya kata bahasa Indonesia.
+            if not has_clip(jp) or len(meaning['id'].rstrip('.!?').split()) < 3:
+                return None
+            decoy = self.decoy_meaning(item, pool, shift)
+            if not decoy:
+                return None
+            return {**base, 'type': 'L06', 'jp': jp, 'meaning': meaning, 'decoys': [decoy]}
+        tokens = tokens_of(item)
+        if kind == 'L06':
+            if len(tokens) < 3 or ''.join(tokens) != jp:
+                return None
+            orders = reorders(tokens)
+            decoy = self.decoy(item, tokens, pool, shift)
+            if not decoy:
+                return None
+            return {**base, 'meaning': meaning, 'tokens': tokens, 'distractors': [decoy],
+                    **({'alternatives': orders} if orders else {})}
+        if kind == 'L09':
+            return self.blank(base, item, tokens, pool)
+        if kind == 'L07':
+            owner = TEMPLATES.get(jp)
+            if not owner or owner[0].id != paw['id'] or item['pattern'] not in paw.get('patterns', {}):
+                return None
+            if any('\u3040' <= c <= '\u30ff' or '\u4e00' <= c <= '\u9fff' for c in meaning['id'] + meaning['en']):
+                return None
+            maker, template = owner
+            return {'kind': 'write', 'target': item['pattern'],
+                    'prompt': text(f'Tulis: “{meaning["id"]}”', f'Write: “{meaning["en"]}”'),
+                    'accept': [maker.regex(template)], 'example': jp, 'words': words, 'sig': ('L07', jp)}
+        return None
+
+    def decoy(self, item, tokens, pool, shift=0):
+        """Satu ubin pengecoh: kata lain yang sudah diajarkan, artinya beda dari semua kata di kalimat."""
+        meanings = {w['meaning']['id'] for k in item['words'] for w in [pool.words.get(k, (None,))[0]] if w}
+        found = [w['jp'] for w, age in sorted(pool.words.values(), key=lambda pair: pair[1])
+                 if w is not None and w['jp'] not in tokens and w['jp'] not in item['jp']
+                 and w['meaning']['id'] not in meanings and not any('a' <= c.lower() <= 'z' for c in w['jp'])]
+        if not found:
+            return None
+        recent = found[:6]
+        return recent[(sum(map(ord, item['jp'])) + shift) % len(recent)]
+
+    def decoy_meaning(self, item, pool, shift=0):
+        said = item['meaning']['id'].lower(), item['meaning']['en'].lower()
+        found = [w['meaning'] for w, age in sorted(pool.words.values(), key=lambda pair: pair[1])
+                 if w is not None and w['key'] not in item['words'] and '(' not in w['meaning']['id']
+                 and w['meaning']['id'].lower() not in said[0] and w['meaning']['en'].lower() not in said[1]]
+        if not found:
+            return None
+        recent = found[:6]
+        return recent[(sum(map(ord, item['jp'])) + shift) % len(recent)]
+
+    def blank(self, base, item, tokens, pool):
+        known = {line['jp'] for line, _ in pool.lines.values()}
+        seen = {t for line, _ in pool.lines.values() for t in tokens_of(line)}
+        particles = [p for p in PARTICLES if p in seen]
+        for index, token in enumerate(tokens):
+            if token not in PARTICLES or index == 0:
+                continue
+            before, after = ''.join(tokens[:index]), ''.join(tokens[index + 1:])
+            wrong = [p for p in particles if p != token and {p, token} not in CONFUSABLE
+                     and before + p + after not in known]
+            if len(wrong) < 2:
+                continue
+            return {**base, 'meaning': item['meaning'], 'before': before, 'after': after,
+                    'choices': [token, *wrong[:2]], 'answer': 0, 'sig': ('L09', item['jp'], index)}
+        return None
+
+    def others(self, item, is_word, pool):
+        """Pengecoh: materi terbaru dulu, pola yang sama dulu, digilir supaya tidak selalu sama."""
+        source = pool.words if is_word else pool.lines
+        entries = [(age, -n, other) for n, (other, age) in enumerate(source.values()) if other is not None]
+        entries.sort(key=lambda entry: entry[:2])
+        found = []
+        for _, _, other in entries:
+            if other['jp'] == item['jp'] or sense(other['meaning']['id']) == sense(item['meaning']['id']) \
+                    or sense(other['meaning']['en']) == sense(item['meaning']['en']):
+                continue
+            if any(o['jp'] == other['jp'] or sense(o['meaning']['id']) == sense(other['meaning']['id'])
+                   or sense(o['meaning']['en']) == sense(other['meaning']['en']) for _, o in found):
+                continue
+            same = not is_word and other.get('pattern') == item.get('pattern')
+            found.append((not same, other))
+            if len(found) >= 6:
+                break
+        found.sort(key=lambda pair: pair[0])
+        picks = [o for _, o in found]
+        if len(picks) > 2:
+            turn = sum(map(ord, item['jp'])) % (len(picks) - 1)
+            picks = [picks[0], *picks[1 + turn:], *picks[1:1 + turn]]
+        return picks
+
+
+def session_role(key, index, total):
+    if key in ('palm', 'review'):
+        return key
+    if index == 0:
+        return 'recognize'
+    if index == total - 1 and total > 2:
+        return 'mix'
+    return 'produce' if index == 1 or key == 'four' else 'mix'
+
+
+def split_cards(cards, base, toe):
+    items = [(i, w) for i, card in enumerate(cards) for w in card.get('words', [])]
+    items += [(i, None) for i, card in enumerate(cards) if 'carrier' in card]
+    count = max(base, min(MAX_TOE_SESSIONS, math.ceil(len(items) / MAX_NEW))) if toe else base
+    if any('session' in card for card in cards):
+        # Kartu yang sudah menentukan sesinya sendiri (Paw 01) dipakai apa adanya.
+        groups = [[] for _ in range(count)]
+        for card in cards:
+            groups[card.get('session', 0)].append({k: v for k, v in card.items() if k != 'session'})
+        return groups
+    if not items:
+        return [list(cards)] + [[] for _ in range(count - 1)]
+    per = max(math.ceil(len(items) / count), min(len(items), MAX_NEW))
+    chunk = {}
+    for n, (i, w) in enumerate(sorted(items, key=lambda pair: pair[0])):
+        chunk.setdefault(min(n // per, count - 1), []).append((i, w))
+    groups = [[] for _ in range(count)]
+    placed = set()
+    for session in range(count):
+        for i, w in chunk.get(session, []):
+            card = cards[i]
+            if 'carrier' in card:
+                groups[session].append(card)
+            elif groups[session] and groups[session][-1].get('_from') == i:
+                groups[session][-1]['words'].append(w)
+            else:
+                groups[session].append({**card, 'words': [w], '_from': i})
+            placed.add(i)
+    for i, card in enumerate(cards):
+        if 'pattern' in card:
+            needed = {k for line in card.get('examples', []) for k in line.get('words', [])}
+            needed |= {line.get(k) for line in card.get('examples', []) for k in ('topic', 'predicate') if line.get(k)}
+            at = max([s for s in range(count) for c in groups[s] for k in c.get('words', []) if k in needed],
+                     default=0)
+            groups[at].append(card)
+    for group in groups:
+        for card in group:
+            card.pop('_from', None)
+    return groups
+
+
+def add_sessions(paws):
+    Builder(paws).build()
+    return paws

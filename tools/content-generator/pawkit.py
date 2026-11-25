@@ -38,6 +38,8 @@ KNOWN_SPELLINGS = {
     'country': ['国'],
     'child': ['子供', '子ども'],
 }
+# Templat tiap kalimat contoh, dipakai sessions.py untuk soal tulis tambahan.
+TEMPLATES = {}
 _TOKEN = re.compile(r'\{([^}]+)\}|\[|\]|[^{}\[\]]+')
 
 
@@ -86,7 +88,7 @@ class Paw:
             elif kind == ']':
                 out += ')?'
             elif kind == 'text':
-                out += re.escape(hira(value))
+                out += re.escape(hira(value).replace('、', ''))
             else:
                 forms = []
                 for key in value:
@@ -98,6 +100,7 @@ class Paw:
 
     def line(self, template, id, en, pattern):
         first = re.sub(r'\[[^\]]*\]', '', template)
+        TEMPLATES.setdefault(self.render(template), (self, template))
         return {'pattern': pattern, 'words': list(dict.fromkeys(self._keys(first))),
                 'jp': self.render(template), 'meaning': text(id, en)}
 

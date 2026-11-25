@@ -15,6 +15,7 @@ import {
 import { nextPaw } from '@/domain/pawCourse'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
+import { drillQuestion, sessionQuestions, stepSessions } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
 import { NotReady } from './NotReady'
@@ -65,6 +66,12 @@ function cardsFor(step: Paw02Step): Card[] {
 function questionsFor(step: Paw02Step): Question[] {
   return step.exercises.map((question): Question => {
     const id = question.key
+    if (question.kind === 'drill')
+      return drillQuestion(
+        question,
+        local,
+        question.words.filter((key) => paw02Words[key]).map(paw02WordId),
+      )
     if (question.kind === 'write') {
       const instruction = local(question.prompt)
       return {
@@ -127,10 +134,15 @@ function questionsFor(step: Paw02Step): Question[] {
   })
 }
 
-const sessions = paw02.steps.map((step) => ({
-  cards: cardsFor(step),
-  questions: questionsFor(step),
-}))
+const sessions = paw02.steps.map((step) => {
+  const questions = questionsFor(step)
+  return stepSessions(step).map(({ cards, exercises }) => ({
+    cards: cardsFor({ ...step, cards }),
+    questions: sessionQuestions(questions, exercises),
+    exercises: exercises.map((key) => step.exercises.find((exercise) => exercise.key === key)!),
+    taught: paw02StepItemIds({ ...step, cards }),
+  }))
+})
 
 function gradeTyped(index: number, question: TypeQuestion, value: string) {
   const entry = paw02.steps[index]?.exercises.find(({ key }) => key === question.id)
@@ -174,7 +186,6 @@ export function Paw02Lesson() {
       steps={paw02.steps}
       sessions={sessions}
       items={items}
-      taught={(index) => paw02StepItemIds(paw02.steps[index]!)}
       gradeTyped={gradeTyped}
     />
   )

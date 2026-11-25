@@ -146,7 +146,7 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
   await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Pelajaran 1, Menyapa orang/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Pelajaran 1, Sebutkan peranmu/ })).toBeVisible()
 })
 
 test('pengguna lama tanpa penanda kota langsung di peta, dan kotanya tercatat dikunjungi', async ({
