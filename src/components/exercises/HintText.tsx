@@ -107,7 +107,7 @@ function contextualWords(text: string, kana: string | null | undefined): WordLet
       (part) => part.reading && (part.start < start || part.end > wordEnd),
     )
     const reading = missing
-      ? undefined
+      ? gloss.kana
       : overlaps
           .map(
             (part) =>
