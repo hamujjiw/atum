@@ -1,0 +1,60 @@
+# Gerbang kualitas otomatis + pembangun full app artifact (dist-artifact/atum.html + voice-*.mp3)
+# untuk setiap Pull Request dan pemicuan manual, supaya seluruh perubahan bisa diverifikasi penuh.
+name: CI & Full App Artifact
+
+on:
+  pull_request:
+    branches:
+      - main
+      - claude/new-session-2823kr
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-artifact-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Ambil repositori
+        uses: actions/checkout@v4
+
+      - name: Pasang Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Periksa tipe (typecheck)
+        run: npm run typecheck
+
+      - name: Periksa lint
+        run: npm run lint
+
+      - name: Periksa format Prettier
+        run: npm run format:check
+
+      - name: Periksa konten kurikulum
+        run: npm run check:content
+
+      - name: Bangun produksi
+        run: npm run build
+
+      - name: Bangun full app artifact (atum.html + suara)
+        run: npm run build:artifact
+
+      - name: Unggah full app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: atum-full-app-artifact
+          path: dist-artifact/
+          retention-days: 14
+          if-no-files-found: error
