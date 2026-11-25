@@ -15,8 +15,10 @@ for (const reduced of [false, true]) {
     await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' })
     await page.addInitScript(() => {
       document.addEventListener('animationstart', (event) => {
-        const sign = (event.target as Element).closest('[role="img"]')
-        if (!sign?.getAttribute('aria-label')?.startsWith('Papan stasiun')) return
+        const target = event.target as Element
+        const sign = target.parentElement
+        if (sign?.getAttribute('role') !== 'img') return
+        if (!sign.getAttribute('aria-label')?.startsWith('Papan stasiun')) return
         const root = document.documentElement
         root.dataset.stationReveals = String(Number(root.dataset.stationReveals ?? 0) + 1)
       })
