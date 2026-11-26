@@ -1,0 +1,51 @@
+// Teks Paw 1 sampai 36 yang benar-benar diputar aplikasi, dari pembangun soal yang sama dengan pemutar: soal dengar
+// (dan tombol pelannya), prompt yang diputar otomatis, kartu kata (dan tombol pelannya), contoh kartu pola, dan
+// pilihan Jepang yang bersuara saat diketuk. Dipakai scripts/voice/texts.mjs lewat Vite.
+import type { Question } from '@/domain/content'
+import { paw01 } from '@/domain/paw01'
+import { paw02 } from '@/domain/paw02'
+import { coursePawWords, pawCourse } from '@/domain/pawCourse'
+import { coursePawQuestions, paw01Questions, paw02Questions } from '@/screens/lesson/pawQuestions'
+
+export interface PlayedText {
+  paw: number
+  text: string
+  slow: boolean
+}
+
+export function pawPlayedTexts(): PlayedText[] {
+  const out: PlayedText[] = []
+  const say = (paw: number, text: string | undefined, slow = false) => {
+    if (text) out.push({ paw, text, slow })
+  }
+  const questions = (paw: number, list: Question[]) => {
+    for (const q of list) {
+      if (q.type === 'L02') {
+        say(paw, q.audioText)
+        say(paw, q.audioText, true)
+        continue
+      }
+      if (q.type === 'L01' || q.type === 'L04') say(paw, q.prompt.jp)
+      if ('audioText' in q && typeof q.audioText === 'string') say(paw, q.audioText)
+      if ('choices' in q && Array.isArray(q.choices))
+        for (const choice of q.choices) if (typeof choice === 'string') say(paw, choice)
+    }
+  }
+  for (const step of paw01.steps) questions(1, paw01Questions(step))
+  for (const step of paw02.steps) questions(2, paw02Questions(step))
+  for (const paw of pawCourse) {
+    const n = Number(paw.id.slice(4))
+    for (const step of paw.steps) {
+      questions(n, coursePawQuestions(paw, step))
+      for (const card of step.cards) {
+        if ('words' in card)
+          for (const key of card.words) {
+            say(n, coursePawWords[key]?.jp)
+            say(n, coursePawWords[key]?.jp, true)
+          }
+        if ('examples' in card) for (const example of card.examples) say(n, example.jp)
+      }
+    }
+  }
+  return out
+}

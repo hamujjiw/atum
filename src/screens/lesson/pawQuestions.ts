@@ -14,6 +14,12 @@ import { t } from '@/strings'
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 const paw02Word = (key: string) => paw02Words[key]!
 const courseWord = (key: string) => coursePawWords[key]!
+/** Baris dialog digabung dengan 。, kecuali baris yang sudah berakhir dengan tanda akhir (？ tidak jadi ？。). */
+const joinLines = (lines: string[]) =>
+  lines
+    .map((line, at) => (at < lines.length - 1 && !/[。？！]$/u.test(line) ? `${line}。` : line))
+    .join('')
+
 export const paw02CarrierId = (key: string) => `kanji:${paw02Carriers[key]!.char}`
 export const pawMeaning = (line: Parameters<typeof pawLine>[0]) =>
   t.paw01[line.pattern](local(pawWords[line.predicate]!.meaning))
@@ -59,7 +65,7 @@ export function paw01Questions(step: PawStep): Question[] {
           instruction: t.paw01.listen,
           choices,
           answer,
-          audioText: lines.join('。'),
+          audioText: joinLines(lines),
           audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
         }
       : {
@@ -69,7 +75,7 @@ export function paw01Questions(step: PawStep): Question[] {
           instruction: t.paw01.read,
           choices,
           answer,
-          prompt: { jp: lines.join('。') },
+          prompt: { jp: joinLines(lines) },
         }
   })
 }
@@ -131,14 +137,14 @@ export function paw02Questions(step: Paw02Step): Question[] {
           ...common,
           type: 'L02',
           instruction: question.focus === 'first' ? t.paw02.listenFirst : t.paw01.listen,
-          audioText: lines.join('。'),
+          audioText: joinLines(lines),
           audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
         }
       : {
           ...common,
           type: 'L03',
           instruction: t.paw01.read,
-          prompt: { jp: lines.join('。') },
+          prompt: { jp: joinLines(lines) },
         }
   })
 }
@@ -200,14 +206,14 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
           ...common,
           type: 'L02',
           instruction: question.focus === 'first' ? t.paw02.listenFirst : t.paw01.listen,
-          audioText: lines.join('。'),
+          audioText: joinLines(lines),
           audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
         }
       : {
           ...common,
           type: 'L03',
           instruction: t.paw01.read,
-          prompt: { jp: lines.join('。') },
+          prompt: { jp: joinLines(lines) },
         }
   })
 }

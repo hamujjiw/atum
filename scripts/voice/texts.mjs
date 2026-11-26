@@ -20,6 +20,7 @@ const { spokenSentence } = await server.ssrLoadModule('/src/domain/letters.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
+const { pawPlayedTexts } = await server.ssrLoadModule('/scripts/voice/pawPlayed.ts')
 await server.close()
 
 const files = (dir) =>
@@ -176,6 +177,13 @@ for (const file of readdirSync('content')
     for (const q of step.exercises)
       if (q.kind === 'read' || q.kind === 'listen') [...q.lines, ...q.choices.flat()].forEach(line)
   }
+}
+// Semua teks Paw yang benar-benar diputar pemutar (soal sesi buatan generator, dialog beberapa kalimat, versi pelan
+// kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak jatuh ke suara perangkat.
+for (const { paw, text, slow } of pawPlayedTexts()) {
+  const hiroshima = paw >= 19
+  const pack = hiroshima ? (unitPack.get(`h-u${paw - 18}`) ?? unitPack.get('h-u1') ?? 1) : 1
+  add(text, slow, pack, false, hiroshima ? 'hiroshima' : 'fukuoka')
 }
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
