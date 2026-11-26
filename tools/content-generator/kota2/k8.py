@@ -62,7 +62,7 @@ SUNDE_ORIMASU = S('今、岡山にすんでおります。', 'Sekarang saya ting
 YOROSHIKU_ITASHI = S('どうぞよろしくおねがいいたします。', 'Mohon bimbingannya.', 'It is a pleasure to meet you.')
 KOOHII_NI = S('コーヒーにいたします。', 'Saya pilih kopi.', "I'll have coffee.", [KENJOU])
 ASHITA_MAIRI = S('あしたもういちどまいります。', 'Besok saya datang lagi.', "I'll come again tomorrow.", [KENJOU])
-SHITSUREI_ITASHI = S('しつれいいたします。', 'Permisi.', 'Excuse me.')
+SHITSUREI_ITASHI = S('しつれいいたします。', 'Mohon izin, permisi.', 'Excuse me.')
 DOCHIRA_KARA = S('どちらからいらっしゃいましたか。', 'Anda datang dari mana?', 'Where are you from?')
 
 CARD_KENJOU = card('まいります・おります・いたします',

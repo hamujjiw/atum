@@ -491,7 +491,7 @@ lesson(
                                       'もう + ました artinya "sudah": もう食べました. Kalau belum, jawab いいえ、まだです.',
                                       'もう + ました means "already": もう食べました. If not yet, answer いいえ、まだです.',
                                       [P_MOU_TABE, P_HAI_MOU]),
-                 sents=[P_MOU_TABE, P_HAI_MOU, P_KIPPU_MOU, P_NATSU_IKITAI, KAIMONO_IKU, YAMA_NOBORITAI],
+                 sents=[P_MOU_TABE, P_HAI_MOU, P_KIPPU_MOU, P_NATSU_IKITAI, KAIMONO_IKU, YAMA_NOBORITAI, KUTSU_HOSHII],
                  tasks=[P_SUMMER, P_ALREADY, T_WANT_WHAT, T_WANT_SWIM, T_WHY_GO, T_NOTHING]),
     lambda: sesi(new=[mada],
                  sents=[P_MADA, P_MADA_KAU, P_ISSHO_IKOU, DOKOKA_IKITAI, TANJOUBI_KAMERA, NANI_TABETAI],

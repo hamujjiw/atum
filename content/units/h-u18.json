@@ -1177,82 +1177,6 @@
           "questions": [
             {
               "id": "q1",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau sudah sampai di Okayama, saya kabari, ya.",
-                "before": "おかやまに",
-                "after": "、れんらくしますね。"
-              },
-              "choices": ["ついたら", "思ったら", "りゅうがくしたら"],
-              "answer": "ついたら",
-              "items": ["pattern:tara", "pattern:ne", "vocab:tsukimasu", "vocab:renrakushimasu"]
-            },
-            {
-              "id": "q2",
-              "type": "L04",
-              "prompt": {
-                "id": "Kalau sudah sampai di bandara, tolong telepon."
-              },
-              "choices": [
-                "くうこうについたら、電話してください。",
-                "駅についたら、れんらくします。",
-                "おかやまについたら、れんらくしますね。"
-              ],
-              "answer": "くうこうについたら、電話してください。",
-              "items": [
-                "pattern:tara",
-                "pattern:te-kudasai",
-                "vocab:kuukou",
-                "vocab:tsukimasu",
-                "vocab:denwashimasu"
-              ]
-            },
-            {
-              "id": "q3",
-              "type": "L06",
-              "prompt": {
-                "id": "Tidak apa-apa kok."
-              },
-              "tokens": ["だいじょうぶ", "です", "よ"],
-              "distractors": ["よろこびます", "を"],
-              "items": ["pattern:yo", "vocab:daijoubu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "instruction": "Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Temanmu bertanya soal cuaca besok. Langit mendung sekali:",
-                "jp": "あしたは雨がふりますか。"
-              },
-              "choices": [
-                "あしたは雨がふると思います。",
-                "あしたもさむいでしょう？",
-                "たなかさんは来ないと思います。"
-              ],
-              "answer": "あしたは雨がふると思います。",
-              "items": [
-                "pattern:to-omoimasu",
-                "vocab:ashita",
-                "vocab:ame",
-                "vocab:furimasu",
-                "vocab:omoimasu"
-              ]
-            },
-            {
-              "id": "q5",
-              "type": "L02",
-              "audioText": "だいじょうぶですよ",
-              "choices": [
-                "だいじょうぶですよ。",
-                "たなかさん、だいじょうぶです。",
-                "あさは人がすくないですよ。"
-              ],
-              "answer": "だいじょうぶですよ。",
-              "items": ["pattern:yo", "vocab:daijoubu"]
-            },
-            {
-              "id": "q6",
               "type": "L04",
               "layout": "picture",
               "prompt": {
@@ -1263,7 +1187,7 @@
               "items": ["vocab:kuremasu"]
             },
             {
-              "id": "q7",
+              "id": "q2",
               "type": "L03",
               "prompt": {
                 "jp": "リナさんがにもつをもってくれました。",
@@ -1284,22 +1208,85 @@
               ]
             },
             {
-              "id": "q8",
+              "id": "q3",
+              "type": "L02",
+              "audioText": "もしひまだったら、でんわしてください",
+              "choices": [
+                "もしひまだったら、電話してください。",
+                "ひまだったら、いっしょに行きませんか。",
+                "くうこうについたら、電話してください。"
+              ],
+              "answer": "もしひまだったら、電話してください。",
+              "items": [
+                "pattern:tara",
+                "pattern:te-kudasai",
+                "vocab:moshi",
+                "vocab:hima",
+                "vocab:denwashimasu"
+              ]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Saya akan kuliah di Jepang."
+              },
+              "choices": [
+                "日本へりゅうがくします。",
+                "たなかさんはらいげつ日本へ帰ります。",
+                "さむくても、うみへ行きたいです。"
+              ],
+              "answer": "日本へりゅうがくします。",
+              "items": ["vocab:nihon", "vocab:ryuugakushimasu"]
+            },
+            {
+              "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Menurut saya besok hujan.",
-                "before": "あしたは雨がふると",
-                "after": "。"
+                "id": "Saya bisa sendiri.",
+                "before": "",
+                "after": "できます。"
               },
-              "choices": ["思います", "つきます", "くれます"],
-              "answer": "思います",
-              "items": [
-                "pattern:to-omoimasu",
-                "vocab:ashita",
-                "vocab:ame",
-                "vocab:furimasu",
-                "vocab:omoimasu"
-              ]
+              "choices": ["自分で", "もし", "ぜんぶで"],
+              "answer": "自分で",
+              "items": ["vocab:jibunde", "vocab:dekimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Benarkah?"
+              },
+              "tokens": ["ほんとう", "です", "か"],
+              "distractors": ["くうこう", "じゃないです"],
+              "items": ["vocab:hontou"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Tidak apa-apa kok.",
+                "before": "",
+                "after": "ですよ。"
+              },
+              "choices": ["だいじょうぶ", "おなかいっぱい", "こんばんは"],
+              "answer": "だいじょうぶ",
+              "items": ["pattern:yo", "vocab:daijoubu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "instruction": "Pilih kalimat yang pas",
+              "prompt": {
+                "id": "Hari terakhirmu di Hiroshima. Kamu berterima kasih ke Pak Tanaka yang sudah mengajarimu banyak hal ..."
+              },
+              "choices": [
+                "いろいろおしえてくれて、ありがとうございました。",
+                "たなかさんが日本語をおしえてくれました。",
+                "また会いましょう。"
+              ],
+              "answer": "いろいろおしえてくれて、ありがとうございました。",
+              "items": ["pattern:te-kuremasu", "vocab:oshiemasu", "vocab:kuremasu"]
             },
             {
               "id": "q9",
@@ -1326,17 +1313,24 @@
             {
               "id": "q10",
               "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
+              "instruction": "Pilih jawaban yang pas",
               "prompt": {
-                "id": "Hari terakhirmu di Hiroshima. Kamu berterima kasih ke Pak Tanaka yang sudah mengajarimu banyak hal ..."
+                "id": "Temanmu bertanya soal cuaca besok. Langit mendung sekali:",
+                "jp": "あしたは雨がふりますか。"
               },
               "choices": [
-                "いろいろおしえてくれて、ありがとうございました。",
-                "たなかさんが日本語をおしえてくれました。",
-                "また会いましょう。"
+                "あしたは雨がふると思います。",
+                "あしたもさむいでしょう？",
+                "たなかさんは来ないと思います。"
               ],
-              "answer": "いろいろおしえてくれて、ありがとうございました。",
-              "items": ["pattern:te-kuremasu", "vocab:oshiemasu", "vocab:kuremasu"]
+              "answer": "あしたは雨がふると思います。",
+              "items": [
+                "pattern:to-omoimasu",
+                "vocab:ashita",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:omoimasu"
+              ]
             },
             {
               "id": "q11",
@@ -1389,7 +1383,7 @@
                 "jp": "もらいます",
                 "audioText": "もらいます"
               },
-              "choices": ["menerima", "kuliah di luar negeri", "senang, gembira"],
+              "choices": ["menerima", "tiba, sampai", "senang, gembira"],
               "answer": "menerima",
               "items": ["vocab:moraimasu"]
             },
@@ -1400,7 +1394,7 @@
               "choices": [
                 "友だちにプレゼントをもらいました。",
                 "友だちのプレゼントを買いました。",
-                "母にプレゼントを買いました。"
+                "友だちにメールを書きます。"
               ],
               "answer": "友だちにプレゼントをもらいました。",
               "items": ["vocab:tomodachi", "vocab:purezento", "vocab:moraimasu"]
@@ -1408,38 +1402,73 @@
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "またあいましょう",
+              "audioText": "もしあめがふったら、どうしますか",
               "choices": [
-                "また会いましょう。",
-                "じゃ、十時に駅で会いましょう。",
-                "店の前で会いましょう。"
+                "もし雨がふったら、どうしますか。",
+                "あしたは雨がふりますか。",
+                "雨がふったら、うちでえいがを見ましょう。"
               ],
-              "answer": "また会いましょう。",
-              "items": ["pattern:mashou", "vocab:aimasu"]
+              "answer": "もし雨がふったら、どうしますか。",
+              "items": [
+                "pattern:tara",
+                "vocab:moshi",
+                "vocab:ame",
+                "vocab:furimasu",
+                "vocab:dou",
+                "vocab:shimasu"
+              ]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Walaupun hujan, saya tetap pergi."
+                "id": "Foto ini saya ambil sendiri."
               },
               "choices": [
-                "雨がふっても、行きます。",
-                "雨がふったら、うちでえいがを見ましょう。",
-                "もし雨がふったら、どうしますか。"
+                "このしゃしんは自分でとりました。",
+                "このおかしはおいしいですね。",
+                "このぬいぐるみはかわいいですね。"
               ],
-              "answer": "雨がふっても、行きます。",
-              "items": ["pattern:temo", "vocab:ame", "vocab:furimasu", "vocab:ikimasu"]
+              "answer": "このしゃしんは自分でとりました。",
+              "items": [
+                "pattern:kono",
+                "vocab:kono",
+                "vocab:shashin",
+                "vocab:jibunde",
+                "vocab:torimasu"
+              ]
             },
             {
               "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Sampai ketemu lagi.",
+                "before": "また",
+                "after": "。"
+              },
+              "choices": ["会いましょう", "くれましょう", "思いましょう"],
+              "answer": "会いましょう",
+              "items": ["pattern:mashou", "vocab:aimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Menurut saya benar-benar keren."
+              },
+              "tokens": ["ほんとうに", "すごい", "と", "思います"],
+              "distractors": ["りゅうがくします", "だけ"],
+              "items": ["pattern:to-omoimasu", "vocab:sugoi", "vocab:omoimasu"]
+            },
+            {
+              "id": "q7",
               "type": "L09",
               "prompt": {
                 "id": "Menurut saya okonomiyaki di sini paling enak.",
                 "before": "ここのおこのみやきはいちばんおいしいと",
                 "after": "。"
               },
-              "choices": ["思います", "つきます", "りゅうがくします"],
+              "choices": ["思います", "よろこびます", "りゅうがくします"],
               "answer": "思います",
               "items": [
                 "pattern:to-omoimasu",
@@ -1448,34 +1477,6 @@
                 "vocab:ichiban",
                 "vocab:oishii",
                 "vocab:omoimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L06",
-              "prompt": {
-                "id": "Nenek memberi saya camilan."
-              },
-              "tokens": ["おばあさん", "が", "おかし", "を", "くれました"],
-              "distractors": ["もし", "に"],
-              "items": ["vocab:obaasan", "vocab:okashi", "vocab:kuremasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Siapa yang mengajarimu bahasa Jepang?",
-                "before": "だれが日本語をおしえて",
-                "after": "か。"
-              },
-              "choices": ["くれました", "つきました", "りゅうがくしました"],
-              "answer": "くれました",
-              "items": [
-                "pattern:te-kuremasu",
-                "vocab:dare",
-                "vocab:nihongo",
-                "vocab:oshiemasu",
-                "vocab:kuremasu"
               ]
             },
             {

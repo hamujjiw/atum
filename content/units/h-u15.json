@@ -1059,68 +1059,62 @@
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "いらっしゃいませ。どうしましたか",
+              "audioText": "あさはひとがすくないですよ",
               "choices": [
-                "いらっしゃいませ。どうしましたか。",
-                "いらっしゃいませ。何人ですか。",
-                "ここににもつをおかないでください。"
+                "あさは人がすくないですよ。",
+                "きのうはのどがいたかったです。",
+                "ざんねんですが、土曜日はアルバイトです。"
               ],
-              "answer": "いらっしゃいませ。どうしましたか。",
-              "items": ["vocab:irasshaimase"]
+              "answer": "あさは人がすくないですよ。",
+              "items": ["pattern:yo", "vocab:asa"]
             },
             {
               "id": "q4",
               "type": "L04",
               "prompt": {
-                "id": "Baik, besok saya kembalikan."
+                "id": "Hari ini saya harus mengerjakan PR."
               },
               "choices": [
-                "はい、あしたかえします。",
-                "はい、ありがとうございます。",
-                "あしたは来なくてもいいですよ。"
+                "今日はしゅくだいをしなければなりません。",
+                "しゅくだいはたいへんでした。",
+                "かぜですから、今日は休みます。"
               ],
-              "answer": "はい、あしたかえします。",
-              "items": ["vocab:hai", "vocab:ashita", "vocab:kaeshimasu"]
+              "answer": "今日はしゅくだいをしなければなりません。",
+              "items": ["pattern:nakereba", "vocab:kyou", "vocab:shukudai", "vocab:shimasu"]
             },
             {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Saya lupa membawa kunci.",
-                "before": "かぎを",
-                "after": "。"
+                "id": "Selamat datang. Ada apa?",
+                "before": "",
+                "after": "。どうしましたか。"
               },
-              "choices": ["わすれました", "そうじしました", "出しました"],
-              "answer": "わすれました",
-              "items": ["vocab:kagi", "vocab:wasuremasu"]
+              "choices": ["いらっしゃいませ", "はじめまして", "わかりません"],
+              "answer": "いらっしゃいませ",
+              "items": ["vocab:irasshaimase"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Tenggorokan saya sakit dan saya juga demam."
+                "id": "Baik, besok saya kembalikan."
               },
-              "tokens": ["のど", "が", "いたくて", "ねつ", "も", "あります"],
-              "distractors": ["何回", "か"],
-              "items": [
-                "pattern:kute-de",
-                "vocab:nodo",
-                "vocab:itai",
-                "vocab:netsu",
-                "vocab:arimasu"
-              ]
+              "tokens": ["はい", "あした", "かえします"],
+              "distractors": ["いたい", "だけ"],
+              "items": ["vocab:hai", "vocab:ashita", "vocab:kaeshimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Jangan lupa obatnya.",
-                "before": "くすりを",
-                "after": "ください。"
+                "id": "Kapan kamu mengembalikannya?",
+                "before": "いつ",
+                "after": "か。"
               },
-              "choices": ["わすれないで", "はらわないで", "おかないで"],
-              "answer": "わすれないで",
-              "items": ["pattern:naide-kudasai", "vocab:kusuri", "vocab:wasuremasu"]
+              "choices": ["かえします", "そうじします", "おきます"],
+              "answer": "かえします",
+              "items": ["vocab:itsu", "vocab:kaeshimasu"]
             },
             {
               "id": "q8",
@@ -1215,40 +1209,14 @@
                 "jp": "たくさん",
                 "audioText": "たくさん"
               },
-              "choices": ["banyak sekali", "semua", "belum, masih"],
+              "choices": ["banyak sekali", "semua", "lumayan"],
               "answer": "banyak sekali",
               "items": ["vocab:takusan"]
             },
             {
               "id": "q2",
               "type": "L02",
-              "audioText": "きょうはたくさんねます",
-              "choices": [
-                "今日はたくさんねます。",
-                "今日はしゅくだいをしなければなりません。",
-                "今日はおふろに入らないでください。"
-              ],
-              "answer": "今日はたくさんねます。",
-              "items": ["vocab:kyou", "vocab:takusan", "vocab:nemasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L02",
-              "audioText": "おかねははらわなくてもいいです",
-              "choices": [
-                "お金ははらわなくてもいいです。",
-                "今日はそうじしなくてもいいです。",
-                "あしたは来なくてもいいですよ。"
-              ],
-              "answer": "お金ははらわなくてもいいです。",
-              "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Tolong minum air yang banyak."
-              },
+              "audioText": "みずをたくさんのんでください",
               "choices": [
                 "水をたくさん飲んでください。",
                 "一日に三回、ごはんを食べてから飲んでください。",
@@ -1258,38 +1226,64 @@
               "items": ["pattern:te-kudasai", "vocab:mizu", "vocab:takusan", "vocab:nomimasu"]
             },
             {
+              "id": "q3",
+              "type": "L02",
+              "audioText": "しゅくだいはたいへんでした",
+              "choices": [
+                "しゅくだいはたいへんでした。",
+                "今日はしゅくだいをしなければなりません。",
+                "きのうは土曜日でしたか。"
+              ],
+              "answer": "しゅくだいはたいへんでした。",
+              "items": ["vocab:shukudai", "vocab:taihen"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Uangnya tidak perlu dibayar."
+              },
+              "choices": [
+                "お金ははらわなくてもいいです。",
+                "あしたは来なくてもいいですよ。",
+                "くすりはぜんぶ飲まなくてもいいです。"
+              ],
+              "answer": "お金ははらわなくてもいいです。",
+              "items": ["pattern:nakutemo", "vocab:okane", "vocab:haraimasu"]
+            },
+            {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Jangan dikembalikan dulu.",
-                "before": "まだ",
-                "after": "ください。"
+                "id": "Hari ini saya tidur yang banyak.",
+                "before": "今日は",
+                "after": "ねます。"
               },
-              "choices": ["かえさないで", "おかないで", "そうじしないで"],
-              "answer": "かえさないで",
-              "items": ["pattern:naide-kudasai", "vocab:mada", "vocab:kaeshimasu"]
+              "choices": ["たくさん", "ぜんぶ", "よく"],
+              "answer": "たくさん",
+              "items": ["vocab:kyou", "vocab:takusan", "vocab:nemasu"]
             },
             {
               "id": "q6",
               "type": "L06",
               "prompt": {
-                "id": "Pagi hari orangnya sedikit, lho."
+                "id": "Jangan dikembalikan dulu."
               },
-              "tokens": ["あさ", "は", "人", "が", "すくない", "です", "よ"],
-              "distractors": ["出します", "いけません"],
-              "items": ["pattern:yo", "vocab:asa"]
+              "tokens": ["まだ", "かえさないで", "ください"],
+              "distractors": ["ぜんぶ", "を"],
+              "items": ["pattern:naide-kudasai", "vocab:mada", "vocab:kaeshimasu"]
             },
             {
               "id": "q7",
               "type": "L09",
               "prompt": {
-                "id": "Obatnya tidak perlu diminum semua.",
-                "before": "",
-                "after": "はぜんぶ飲まなくてもいいです。"
+                "id": "Uangnya nanti saya bayar.",
+                "before": "お金はあとで",
+                "after": "。"
               },
-              "choices": ["くすり", "いえ", "ねつ"],
-              "answer": "くすり",
-              "items": ["pattern:nakutemo", "vocab:kusuri", "vocab:zenbu", "vocab:nomimasu"]
+              "choices": ["はらいます", "わすれます", "出します"],
+              "answer": "はらいます",
+              "items": ["vocab:okane", "vocab:haraimasu"]
             },
             {
               "id": "q8",
