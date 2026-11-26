@@ -55,7 +55,7 @@ export function applySet(svg: string, id: SetId, face = false): string {
 
   headMove.append(...fragment(doc, `<g class="set-head">${art.head}</g>`))
   const box = root.getAttribute('data-face-box')?.split(' ').map(Number)
-  const hatTop = art.top - 4
+  const hatTop = art.top - 6
   if (box?.length === 4 && hatTop < box[1]!) {
     // Kotak wajah dipertinggi supaya topi di atas kepala tidak terpotong.
     const [x, y, w, h] = box as [number, number, number, number]
