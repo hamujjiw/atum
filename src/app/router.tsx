@@ -139,7 +139,9 @@ const routes: RouteObject[] = [
             },
           ]
         : []),
-      ...(import.meta.env.DEV || import.meta.env.VITE_DEMO === '1'
+      ...(import.meta.env.DEV ||
+      import.meta.env.VITE_DEMO === '1' ||
+      import.meta.env.VITE_DEMO_MODE === 'true'
         ? [
             {
               path: '_ringkasan',
@@ -152,6 +154,19 @@ const routes: RouteObject[] = [
               lazy: async () => ({
                 Component: (await import('@/screens/dev/AssessmentShot')).AssessmentShot,
               }),
+            },
+            {
+              path: 'demo/animasi',
+              lazy: async () => {
+                const { DemoAnimations } = await import('@/screens/dev/DemoAnimations')
+                return {
+                  Component: () => (
+                    <RequireDemoTools>
+                      <DemoAnimations />
+                    </RequireDemoTools>
+                  ),
+                }
+              },
             },
           ]
         : []),

@@ -46,6 +46,7 @@ interface SummaryProps {
   extra?: ReactNode
   mood?: 'cheer' | 'sad'
   perfect?: boolean
+  initialStep?: 'score' | 'progress' | 'streak' | 'rewards'
   actions: ReactNode
 }
 
@@ -338,10 +339,10 @@ export function Summary({
   extra,
   mood = 'cheer',
   perfect = false,
+  initialStep,
   actions,
 }: SummaryProps) {
   useScrollTop()
-  const [position, setPosition] = useState(0)
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
   const rewards = koban || outcome.badges.length > 0 || extra || (!learning && items)
   const steps = [
@@ -350,6 +351,10 @@ export function Summary({
     'streak',
     ...(rewards ? ['rewards'] : []),
   ]
+  const [position, setPosition] = useState(() => {
+    const idx = initialStep ? steps.indexOf(initialStep) : 0
+    return idx >= 0 ? idx : 0
+  })
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (

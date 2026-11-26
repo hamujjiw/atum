@@ -520,10 +520,13 @@ export const t = {
 
   cityArrival: {
     title: 'Sampai juga!',
+    returnTitle: 'Selamat datang kembali!',
     stamp: 'Cap kota didapat',
+    returnStamp: 'Cap sudah di paspor',
     skip: 'Lewati',
     greet: 'Sapa kucingmu',
     start: (city: string) => `Jelajahi ${city}`,
+    returnStart: (city: string) => `Lanjut di ${city}`,
     error: 'Belum tersimpan. Coba lagi, yuk.',
   },
 
@@ -1247,6 +1250,8 @@ export const t = {
       'Preset demo hanya mengganti data di perangkat ini. Muat ulang halaman untuk kembali ke akunmu.',
     demo: 'Mode demo',
     catLab: 'Lihat gerak kucing',
+    animShowcase: 'Pratinjau animasi pasca-sesi',
+    animShowcaseDetail: 'Uji semua animasi selesai sesi, streak, paw, lencana, ujian, & kota',
     demoBody: 'Ganti status pengguna untuk mencoba alur lain.',
     demoNote: 'Hanya tampil di versi pengembangan atau dengan\u00a0?demo=1',
     aboutTitle: 'Tentang atum',
@@ -1611,6 +1616,84 @@ export const t = {
     combo: 'Pop kombo',
     comboBody: 'Putar pop kombo dengan kucingmu, aksesori, dan bentuk yang dipilih di atas.',
     comboPlay: (count: number) => `Putar kombo x${count}`,
+  },
+
+  animShowcase: {
+    title: 'Pratinjau Animasi',
+    chip: 'Demo',
+    body: 'Uji semua animasi pasca-sesi, perayaan, ekspresi kucing, lencana JLPT, kombo, dan kedatangan kota tanpa mengerjakan soal.',
+    replay: 'Putar ulang',
+    close: 'Tutup pratinjau',
+    catTitle: 'Ekspresi & Reaksi Kucing',
+    catBody: 'Ketuk ekspresi atau reaksi jawaban untuk memeriksa gerak karakter Atum.',
+    reactions: {
+      none: 'Normal',
+      correct: 'Benar',
+      wrong: 'Salah',
+      combo: 'Kombo',
+    },
+    comboTitle: 'Slot Animasi Kombo',
+    comboBody: 'Uji pop kombo di tengah sesi tanpa harus menjawab beruntun.',
+    jlptTitle: 'Kilau Lencana JLPT N5',
+    jlptBody: 'Efek kaca berkilau lambat pada lencana tingkat dan kartu perjalanan.',
+    jlptBadge: 'Tingkat N5',
+    jlptJourney: 'Fukuoka · Persiapan N5',
+    scenesTitle: 'Layar Selesai Sesi & Perayaan',
+    scenesBody: 'Pilih satu adegan untuk memutar komponen asli layar penuh beserta tombol Putar ulang.',
+    openScene: 'Putar',
+    scenes: {
+      session: {
+        title: 'Selesai Sesi Latihan',
+        detail: 'Spanduk selesai, cincin akurasi, hitung naik XP, dan waktu',
+      },
+      perfect: {
+        title: 'Sesi Sempurna 100%',
+        detail: 'Judul berkilau emas, bintang berkelip, konfeti, dan bonus penuh',
+      },
+      pawStep: {
+        title: 'Progres Paw Bertambah',
+        detail: 'Bilah segmen langkah paw naik dengan tanda centang selesai',
+      },
+      fingerDone: {
+        title: 'Jari Paw Selesai',
+        detail: 'Layar perantara setelah satu jari paw tuntas dan koban harian didapat',
+      },
+      streak: {
+        title: 'Streak Harian & Milestone',
+        detail: 'Api streak menyala, angka naik ke 7 hari, dan cincin target penuh',
+      },
+      badges: {
+        title: 'Lencana Baru & Koban',
+        detail: 'Lencana baru muncul beserta animasi koban harian terbang',
+      },
+      unitPassed: {
+        title: 'Lulus Ulangan / Ujian (Piala)',
+        detail: 'Piala berkilau, ledakan bintang, kucing bersorak, dan kartu unit berikutnya',
+      },
+      examN5: {
+        title: 'Lulus Ujian Tingkat N5',
+        detail: 'Ringkasan ujian berlencana emas N5 dengan rincian kemahiran',
+      },
+      skipStage: {
+        title: 'Lompat Tahap (Kostum Langka)',
+        detail: 'Sinar berputar, kucing terjun memakai kostum Samurai, dan konfeti',
+      },
+      cityFirst: {
+        title: 'Tiba di Kota Pertama Kali',
+        detail: 'Sambutan stasiun Fukuoka pertama kali dengan cap kota baru',
+      },
+      cityReturn: {
+        title: 'Kembali ke Kota Sebelumnya',
+        detail: 'Sambutan hangat saat kembali ke kota yang capnya sudah di paspor',
+      },
+      storyLetter: {
+        title: 'Surat & Cerita Selesai',
+        detail: 'Amplop bersegel lilin terbuka dan ringkasan cerita unit selesai',
+      },
+    },
+    envelopeReplay: 'Buka amplop lagi',
+    storySwitch: 'Lihat ringkasan cerita',
+    envelopeSwitch: 'Lihat animasi amplop',
   },
 
   mascots: {

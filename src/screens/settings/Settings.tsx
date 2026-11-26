@@ -263,6 +263,9 @@ export function Settings() {
               <span className={page.small}>{t.settings.demoBody}</span>
               <DemoPresets />
               <div className={styles.demoLinks}>
+                <Button variant="secondary" onClick={() => navigate('/demo/animasi')}>
+                  {t.settings.animShowcase}
+                </Button>
                 <Button variant="secondary" onClick={() => navigate('/gerak-kucing')}>
                   {t.settings.catLab}
                 </Button>

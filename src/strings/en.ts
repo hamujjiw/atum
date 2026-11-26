@@ -497,10 +497,13 @@ export const t: Strings = {
 
   cityArrival: {
     title: 'You made it!',
+    returnTitle: 'Welcome back!',
     stamp: 'City stamp collected',
+    returnStamp: 'City stamp in passport',
     skip: 'Skip',
     greet: 'Say hi to your cat',
     start: (city: string) => `Explore ${city}`,
+    returnStart: (city: string) => `Continue in ${city}`,
     error: 'Not saved yet. Try again.',
   },
 
@@ -1221,6 +1224,8 @@ export const t: Strings = {
       'Demo presets only replace the data on this device. Reload the page to get back to your account.',
     demo: 'Demo mode',
     catLab: 'See cat animations',
+    animShowcase: 'Post-session animation showcase',
+    animShowcaseDetail: 'Preview all session results, streaks, paws, badges, exams, & cities',
     demoBody: 'Switch user state to try other flows.',
     demoNote: 'Only shown in development builds or with ?demo=1',
     aboutTitle: 'About atum',
@@ -1580,6 +1585,84 @@ export const t: Strings = {
     combo: 'Combo pop',
     comboBody: 'Play the combo pop with your cat and the costume and stage picked above.',
     comboPlay: (count: number) => `Play combo x${count}`,
+  },
+
+  animShowcase: {
+    title: 'Animation Showcase',
+    chip: 'Demo',
+    body: 'Test all post-session animations, celebrations, cat expressions, JLPT badge sheen, combos, and city arrivals without answering questions.',
+    replay: 'Replay',
+    close: 'Close preview',
+    catTitle: 'Cat Expressions & Reactions',
+    catBody: 'Tap an expression or answer reaction to inspect Atum character motion.',
+    reactions: {
+      none: 'Normal',
+      correct: 'Correct',
+      wrong: 'Wrong',
+      combo: 'Combo',
+    },
+    comboTitle: 'Combo Animation Slot',
+    comboBody: 'Trigger mid-session combo pops right away without a streak of answers.',
+    jlptTitle: 'JLPT N5 Slow Sheen',
+    jlptBody: 'Gentle glass sheen across level badges and journey cards.',
+    jlptBadge: 'JLPT N5',
+    jlptJourney: 'Fukuoka · N5 Journey',
+    scenesTitle: 'Post-Session & Celebration Screens',
+    scenesBody: 'Pick any scene to launch the real full-screen component with a Replay control.',
+    openScene: 'Play',
+    scenes: {
+      session: {
+        title: 'Lesson Session Complete',
+        detail: 'Finish banner, accuracy ring sweep, XP count-up, and duration',
+      },
+      perfect: {
+        title: 'Perfect 100% Session',
+        detail: 'Gold-shimmer title, twinkling stars, confetti, and full bonus',
+      },
+      pawStep: {
+        title: 'Paw Step Progress',
+        detail: 'Segmented paw bar advances with a completion checkmark',
+      },
+      fingerDone: {
+        title: 'Paw Toe Finished',
+        detail: 'Interstitial screen after finishing one paw toe with daily koban',
+      },
+      streak: {
+        title: 'Daily Streak & Milestone',
+        detail: 'Streak flame ignites, counter ticks up to 7 days, and daily ring completes',
+      },
+      badges: {
+        title: 'New Badge & Koban Rewards',
+        detail: 'Unlocked badge chips pop in alongside live daily koban progress',
+      },
+      unitPassed: {
+        title: 'Unit / Stage Passed (Trophy)',
+        detail: 'Gleaming trophy, sparkburst, cheering cat, and next unit card',
+      },
+      examN5: {
+        title: 'JLPT N5 Exam Passed',
+        detail: 'Gold-badged N5 exam summary with skill breakdown',
+      },
+      skipStage: {
+        title: 'Stage Skip (Rare Costume)',
+        detail: 'Spinning rays, Samurai cat drop-in with dust puff, and confetti',
+      },
+      cityFirst: {
+        title: 'First City Arrival',
+        detail: 'First-time Fukuoka station welcome with newly collected stamp',
+      },
+      cityReturn: {
+        title: 'Returning to Previous City',
+        detail: 'Warm welcome back copy when revisiting an already stamped city',
+      },
+      storyLetter: {
+        title: 'Letter & Story Complete',
+        detail: 'Wax-sealed envelope opening sequence and completed story summary',
+      },
+    },
+    envelopeReplay: 'Reopen envelope',
+    storySwitch: 'View story summary',
+    envelopeSwitch: 'View envelope animation',
   },
 
   mascots: {
