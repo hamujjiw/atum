@@ -1754,6 +1754,18 @@ export const t = {
       line: 'Bintang dan bulan di kain empuk. Waktunya mimpi indah.',
     },
     pelaut: { name: 'Pelaut', line: 'Kerah bergaris dan pita koral. Siap berlayar.' },
+    yatai: {
+      name: 'Penjaga Yatai Hakata',
+      line: 'Topi kedai dan happi indigo berombak. Kuah hangat siap disajikan.',
+    },
+    tsuyu: {
+      name: 'Hari Hujan Tsuyu',
+      line: 'Topi kuning dan jas hujan berkancing bulat. Gerimis pun terasa ceria.',
+    },
+    kissaten: {
+      name: 'Barista Kissaten Retro',
+      line: 'Topi kafe moka dan dasi kupu-kupu ceri. Kopi susu siap dituang.',
+    },
     kimono: { name: 'Kimono', line: 'Sakura di kain, obi bersimpul. Anggun tapi tetap empuk.' },
     ninja: { name: 'Ninja', line: 'Tudung bulat dan syal berkibar. Diam-diam menggemaskan.' },
     yukata: {
@@ -1769,6 +1781,14 @@ export const t = {
       name: 'Penyihir Mungil',
       line: 'Topi terkulai dan jubah berbintang. Mantranya masih belajar.',
     },
+    matcha: {
+      name: 'Peracik Matcha',
+      line: 'Baret daun teh dan samue hijau lembut. Teh hangat dikocok pelan.',
+    },
+    momiji: {
+      name: 'Gugur Daun Momiji',
+      line: 'Baret maple berpin daun dan syal ginkgo. Musim gugur di Hiroshima.',
+    },
     peri: { name: 'Peri', line: 'Mahkota bunga dan sayap bulat. Terbang pelan, mendarat empuk.' },
     kerajaan: {
       name: 'Kerajaan',
@@ -1778,9 +1798,17 @@ export const t = {
       name: 'Bulan dan Bintang',
       line: 'Topi bulan sabit dan jubah bertabur bintang. Jaga malam dimulai.',
     },
+    hanabi: {
+      name: 'Malam Kembang Api',
+      line: 'Topi festival malam, yukata percikan emas, dan pita obi besar. Langit musim panas menyala.',
+    },
     samurai: {
       name: 'Samurai',
       line: 'Kabuto bersabit dan kimono kotak. Hadiah buat yang lolos tes awal melewati Tahap 1.',
+    },
+    'kaligrafer-kana': {
+      name: 'Kaligrafer Kana',
+      line: 'Baret tinta berpin ume dan haori washi. Hadiah buat yang menguasai seluruh Hiragana dan Katakana.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 
@@ -1793,6 +1821,7 @@ export const t = {
     nothing: 'Tanpa kostum',
     takeOff: 'Lepas kostum',
     placement: 'Lolos tes awal',
+    kanaMastery: 'Kuasai Hiragana & Katakana',
     wear: (name: string) => `Pakai ${name}`,
     wearing: (name: string) => `${name}, sedang dipakai`,
     entry: 'Lemari kostum',

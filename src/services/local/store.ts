@@ -3,11 +3,17 @@ import { normalizeLook, sameLook } from '@/domain/catLook'
 import { migrateChatCounter } from '@/domain/chat'
 import {
   CLOSET_VERSION,
+  emptyCloset,
+  grantKanaMasterySet,
   legacyCloset,
   migrateKoban,
   migrateSetCloset,
   type Closet,
 } from '@/domain/closet'
+import { kanaOrder } from '@/domain/kanaSession'
+import { kanaPassed } from '@/domain/kanaGate'
+import type { KanaTable } from '@/domain/content'
+import kanaJson from '../../../content/kana.json' with { type: 'json' }
 import { DEFAULT_MASCOT, isMascot, type MascotId } from '@/domain/mascot'
 import { FIRST_UNIT } from '@/domain/city'
 import { pawEvidence } from '@/domain/paw01'
@@ -20,6 +26,10 @@ import hiroshimaMap from '../../../content/migrations/hiroshima-v11.json' with {
 import courseJson from '../../../content/stages.json' with { type: 'json' }
 
 const KEY = 'atum:v1'
+const ALL_KANA_IDS = [
+  ...kanaOrder(kanaJson as unknown as KanaTable, 'hira'),
+  ...kanaOrder(kanaJson as unknown as KanaTable, 'kata'),
+].map((cell) => cell.id)
 
 export function initialState(): AppState {
   return {
@@ -364,6 +374,16 @@ export function migrate(input: AppState, now = Date.now()): AppState {
   if ('anak-kucing' in badges) {
     delete badges['anak-kucing']
     user = { ...user, badges }
+  }
+  // Hadiah otomatis set eksklusif Kaligrafer Kana (termasuk retroaktif bagi pengguna yang sudah menguasai seluruh kana).
+  const masteredKana =
+    Boolean(user.badges['penakluk-kana']) ||
+    kanaPassed(state.progress.kana) ||
+    ALL_KANA_IDS.every((id) => Boolean(state.srs.items[id]))
+  if (masteredKana) {
+    const baseCloset = user.closet ?? emptyCloset(CLOSET_VERSION)
+    const granted = grantKanaMasterySet(baseCloset, true, user.badges['penakluk-kana'] ?? now)
+    if (granted !== user.closet) user = { ...user, closet: granted }
   }
   return user === state.user ? state : { ...state, user }
 }
