@@ -129,16 +129,36 @@ for (const chat of read('content/chats.json').chats)
   walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1, false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
-// Paw 03 ke atas: kata, contoh kartu, dan kalimat simakan (beserta versi pelannya).
-for (const file of readdirSync('content').filter((name) =>
-  /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name),
-)) {
+// Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
+// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18).
+for (const file of readdirSync('content')
+  .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
+  .sort()) {
+  const pawNum = Number(file.slice(4, 6))
+  const isHiroshima = pawNum >= 19
+  const city = isHiroshima ? 'hiroshima' : 'fukuoka'
+  const pack = isHiroshima
+    ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1)
+    : 1
   const paw = read(join('content', file))
-  const line = (jp) => [false, true].forEach((slow) => add(jp, slow, 1, false, 'fukuoka'))
-  for (const { jp } of paw.words) add(jp, false, 1, false, 'fukuoka')
+  const line = (jp) => [false, true].forEach((slow) => add(jp, slow, pack, false, city))
+  for (const { jp } of paw.words) add(jp, false, pack, false, city)
+  if (isHiroshima) {
+    for (const carrier of paw.carriers ?? []) {
+      if (carrier.example?.kana) add(carrier.example.kana, false, pack, false, city)
+      if (carrier.example?.jp) add(carrier.example.jp, false, pack, false, city)
+    }
+  }
   for (const step of paw.steps) {
     for (const card of step.cards) for (const { jp } of card.examples ?? []) line(jp)
-    for (const q of step.exercises) if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
+    for (const q of step.exercises) {
+      if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
+      else if (isHiroshima && q.kind === 'read') for (const { jp } of q.lines) line(jp)
+      else if (isHiroshima && q.kind === 'write') {
+        if (q.example) line(q.example)
+        if (q.context?.jp) line(q.context.jp)
+      }
+    }
   }
 }
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
