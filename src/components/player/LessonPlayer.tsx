@@ -5,7 +5,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
   type ReactNode,
 } from 'react'
 import { useLocation } from 'react-router'
@@ -43,7 +42,7 @@ import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
 import { randomPraise, t } from '@/strings'
 import { CardDeck } from './CardDeck'
-import { ComboPop } from './ComboPop'
+import { ComboBadge, ComboPill, ComboPop } from './ComboPop'
 import { FeedbackPanel } from './FeedbackPanel'
 import { ReportSheet } from './ReportSheet'
 import { MarkerScene } from './MarkerScene'
@@ -487,14 +486,7 @@ export function LessonPlayer({
               flash={silent ? 0 : combo}
             />
             {!silent && combo >= COMBO_SHOWN && (
-              <span
-                key={combo}
-                className={cx(styles.combo, hot && styles.comboHot)}
-                style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
-                aria-label={t.lesson.combo(combo)}
-              >
-                {t.lesson.comboLabel(combo)}
-              </span>
+              <ComboPill key={combo} count={combo} atPercent={progress * 100} />
             )}
           </div>
           {label && (
@@ -506,13 +498,11 @@ export function LessonPlayer({
             <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
           )}
           {burst > 0 && (
-            <span key={burst} className={styles.burst} role="status">
-              <span className={styles.burstSparks} aria-hidden="true">
-                {Array.from({ length: 8 }, (_, index) => (
-                  <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
-                ))}
+            <span key={burst} className={styles.burst}>
+              <span className="sr-only" role="status">
+                {t.lesson.comboBurst(burst)}
               </span>
-              <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
+              <ComboBadge count={burst} compact />
             </span>
           )}
         </div>

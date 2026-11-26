@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
-import { ComboPop } from '@/components/player/ComboPop'
+import { ComboBadge, ComboPill, ComboPop, NikukyuIcon } from '@/components/player/ComboPop'
 import type { PlayerResult } from '@/components/player/LessonPlayer'
-import { Button, Cat, Icon, IconButton, Jp, type IconName } from '@/components/ui'
+import { Button, Cat, Icon, IconButton, Jp, ProgressBar, type IconName } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
-import type { ComboPage } from '@/domain/combo'
+import { comboTierFor } from '@/domain/combo'
 import type { Question } from '@/domain/content'
 import { allUnits } from '@/domain/courseView'
 import { CAT_MOODS, type CatMood, type CatReaction } from '@/domain/mascot'
@@ -18,7 +18,7 @@ import { Summary, SummaryButton } from '@/screens/lesson/Summary'
 import { UnitPassed } from '@/screens/lesson/UnitPassed'
 import { Envelope } from '@/screens/letter/Envelope'
 import { SkipCelebration } from '@/screens/placement/SkipCelebration'
-import { progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { course } from '@/services/local/contentService'
 import type { Outcome, TestOutcome } from '@/services/types'
 import { t } from '@/strings'
@@ -376,7 +376,9 @@ export function DemoAnimations() {
     kind: null,
     key: 0,
   })
-  const [combo, setCombo] = useState<{ page: ComboPage; key: number } | null>(null)
+  const [combo, setCombo] = useState<{ page: number; key: number } | null>(null)
+  const [simStreak, setSimStreak] = useState(3)
+  const [simBurst, setSimBurst] = useState<{ count: number; key: number } | null>(null)
   const [active, setActive] = useState<{ id: SceneId; key: number } | null>(null)
   const [dark, setDark] = useState(
     () =>
@@ -387,6 +389,28 @@ export function DemoAnimations() {
 
   const closeCombo = useCallback(() => setCombo(null), [])
   const closeScene = useCallback(() => setActive(null), [])
+
+  const simTier = comboTierFor(simStreak)
+  const simProgress = Math.min(1, Math.max(0.18, ((simStreak % 12) || 12) / 12))
+
+  const stepCombo = () => {
+    const next = simStreak + 1
+    setSimStreak(next)
+    if (next === 5 || next === 10) {
+      setSimBurst(null)
+      setCombo({ page: next, key: Date.now() })
+      return
+    }
+    audioService.cue('correct')
+    if (next >= 2) {
+      setSimBurst({ count: next, key: Date.now() })
+    }
+  }
+
+  const resetCombo = () => {
+    setSimStreak(0)
+    setSimBurst(null)
+  }
 
   const toggleTheme = () => {
     const next = !dark
@@ -462,14 +486,64 @@ export function DemoAnimations() {
           </h2>
           <p className={page.small}>{t.animShowcase.comboBody}</p>
         </div>
+
+        <div className={cx(styles.comboSandbox, 'mizutama')}>
+          <div className={styles.comboSandboxMeta}>
+            <span className={styles.comboBarCaption}>{t.animShowcase.comboBarPreview}</span>
+            <span className={styles.comboTierChip} data-tier={simTier ?? 0}>
+              <NikukyuIcon size={12} />
+              {simTier === 1
+                ? t.animShowcase.comboTierNames.t1
+                : simTier === 2
+                  ? t.animShowcase.comboTierNames.t2
+                  : simTier === 3
+                    ? t.animShowcase.comboTierNames.t3
+                    : t.animShowcase.comboTierNames.idle}
+            </span>
+          </div>
+
+          <div className={styles.comboBarStage}>
+            <ProgressBar
+              value={simStreak === 0 ? 0.08 : simProgress}
+              label={t.lesson.progressLabel}
+              tone={simStreak >= 5 ? 'gold' : 'success'}
+              flash={simStreak}
+            />
+            {simStreak >= 2 && (
+              <ComboPill key={simStreak} count={simStreak} atPercent={simProgress * 100} />
+            )}
+          </div>
+
+          <div className={styles.comboPreviewWell} aria-hidden="true">
+            {simStreak >= 2 ? (
+              <ComboBadge key={`preview-${simStreak}-${simBurst?.key ?? 0}`} count={simStreak} />
+            ) : (
+              <span className={styles.comboIdleHint}>
+                {t.animShowcase.comboStepBtn} → 2×, 5×, 10×
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className={styles.comboStepRow}>
+          <Button onClick={stepCombo}>{t.animShowcase.comboStepBtn}</Button>
+          <Button variant="ghost" disabled={simStreak === 0} onClick={resetCombo}>
+            {t.animShowcase.comboResetBtn}
+          </Button>
+        </div>
+
         <div className={styles.comboGrid}>
-          {([5, 10] as const).map((count) => (
+          {([3, 5, 10] as const).map((count) => (
             <Button
               key={count}
               variant="secondary"
-              onClick={() => setCombo({ page: count, key: Date.now() })}
+              onClick={() => {
+                setSimStreak(count)
+                setSimBurst(null)
+                setCombo({ page: count, key: Date.now() })
+              }}
             >
-              {t.catLab.comboPlay(count)}
+              {t.animShowcase.comboPopTrigger(count)}
             </Button>
           ))}
         </div>

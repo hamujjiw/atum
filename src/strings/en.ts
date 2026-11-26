@@ -349,6 +349,8 @@ export const t: Strings = {
 
   comboPop: {
     word: { 5: 'すごい！', 10: 'さいこう！' },
+    tierWord: { 1: 'いいね！', 2: 'すごい！', 3: 'さいこう！' },
+    tierTag: { 1: 'Warm pace', 2: 'Blazing streak', 3: 'Golden koban' },
   },
 
   questions: {
@@ -1601,8 +1603,19 @@ export const t: Strings = {
       wrong: 'Wrong',
       combo: 'Combo',
     },
-    comboTitle: 'Combo Animation Slot',
-    comboBody: 'Trigger mid-session combo pops right away without a streak of answers.',
+    comboTitle: 'Tiered Combo Animations',
+    comboBody:
+      'Test all three combo escalation tiers (Tier 1 warm 2–4×, Tier 2 blazing torii 5–9×, Tier 3 golden koban 10×+) on both the live bar pill and full celebration pop.',
+    comboStepBtn: '+1 Correct Answer',
+    comboResetBtn: 'Reset',
+    comboPopTrigger: (count: number) => `Pop ${count}×`,
+    comboTierNames: {
+      idle: 'No combo yet (0–1×)',
+      t1: 'Tier 1 · Warm & Cheerful (2–4×)',
+      t2: 'Tier 2 · Blazing Torii (5–9×)',
+      t3: 'Tier 3 · Epic Koban (10×+)',
+    },
+    comboBarPreview: 'Live exercise bar preview',
     jlptTitle: 'JLPT N5 Slow Sheen',
     jlptBody: 'Gentle glass sheen across level badges and journey cards.',
     jlptBadge: 'JLPT N5',

@@ -365,8 +365,10 @@ export const t = {
   },
 
   comboPop: {
-    /** Seruan Jepang di lencana kombo. */
+    /** Seruan Jepang di lencana kombo (mendukung kata berdasarkan tier & angka). */
     word: { 5: 'すごい！', 10: 'さいこう！' } satisfies Record<ComboPage, string>,
+    tierWord: { 1: 'いいね！', 2: 'すごい！', 3: 'さいこう！' },
+    tierTag: { 1: 'Langkah hangat', 2: 'Rentetan menyala', 3: 'Kilau koban' },
   },
 
   questions: {
@@ -1632,8 +1634,19 @@ export const t = {
       wrong: 'Salah',
       combo: 'Kombo',
     },
-    comboTitle: 'Slot Animasi Kombo',
-    comboBody: 'Uji pop kombo di tengah sesi tanpa harus menjawab beruntun.',
+    comboTitle: 'Animasi Kombo Bertingkat',
+    comboBody:
+      'Uji ketiga tier eskalasi kombo (Tier 1 hangat 2–4×, Tier 2 torii menyala 5–9×, Tier 3 koban emas 10×+) baik pada pil in-lesson maupun pop perayaan.',
+    comboStepBtn: '+1 Jawaban Benar',
+    comboResetBtn: 'Reset',
+    comboPopTrigger: (count: number) => `Pop ${count}×`,
+    comboTierNames: {
+      idle: 'Belum kombo (0–1×)',
+      t1: 'Tier 1 · Hangat & Ceria (2–4×)',
+      t2: 'Tier 2 · Energetik Torii (5–9×)',
+      t3: 'Tier 3 · Epik Koban (10×+)',
+    },
+    comboBarPreview: 'Simulasi bar latihan langsung',
     jlptTitle: 'Kilau Lencana JLPT N5',
     jlptBody: 'Efek kaca berkilau lambat pada lencana tingkat dan kartu perjalanan.',
     jlptBadge: 'Tingkat N5',

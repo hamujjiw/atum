@@ -140,7 +140,7 @@ import {
   missingReadings,
   readingLetters,
 } from '../../src/domain/readingLetters.ts'
-import { comboPageFor } from '../../src/domain/combo.ts'
+import { comboPageFor, comboTierFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'
 import {
@@ -927,8 +927,9 @@ test('sesi: satu kata tidak diulang terus, sisanya diganti soal kalimat', () => 
   expect(new Set(out.map((question) => question.id)).size).toBe(out.length)
 })
 
-test('kombo: pop hanya di 5 dan 10', () => {
+test('kombo: pop di 5 dan 10, eskalasi 3 tier akurat', () => {
   expect([1, 4, 5, 6, 10, 15].map(comboPageFor)).toEqual([null, null, 5, null, 10, null])
+  expect([0, 1, 2, 4, 5, 9, 10, 18].map(comboTierFor)).toEqual([null, null, 1, 1, 2, 2, 3, 3])
 })
 
 test.describe('menulis goresan', () => {
