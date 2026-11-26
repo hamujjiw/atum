@@ -1,5 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
+import { freshStart } from './helpers.ts'
 import {
   gradeKanaAttempt,
   kanaAnswerCorrect,
@@ -265,6 +266,66 @@ for (const [viewportWidth, viewportHeight] of [
     expect(inputBounds!.y + inputBounds!.height).toBeLessThan((viewportHeight * 4) / 5)
   })
 }
+
+async function onboardWithKana(page: Page, kanaLabel: RegExp) {
+  await freshStart(page)
+  await tap(page, 'Mulai belajar').click()
+  await tap(page, 'Lanjut').click()
+  await tap(page, 'Lanjut').click()
+  await tap(page, 'Lewati').click()
+  await page.getByRole('button', { name: /^Adopsi / }).click()
+  await page.getByRole('radio', { name: /Budaya/ }).click()
+  await tap(page, 'Lanjut').click()
+  await page.getByRole('radio', { name: /Normal/ }).click()
+  await tap(page, 'Lanjut').click()
+  await page.getByRole('radio', { name: kanaLabel }).click()
+  await tap(page, 'Lanjut').click()
+}
+
+test('new learner choosing Hiragana dan katakana goes straight to kana test, then chooses Paw 1 or placement', async ({
+  page,
+}) => {
+  await onboardWithKana(page, /Hiragana dan katakana/)
+  await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+  await expect(heading(page, 'Cek hiragana dan katakana dulu')).toBeVisible()
+  await expect(tap(page, 'Belajar kana dulu saja')).toBeVisible()
+  await tap(page, 'Mulai tes kana').click()
+
+  // Fail once first to confirm supportive message and option to learn kana first
+  await answerQuestions(page, KANA_GROUPS, undefined, 1)
+  await expect(heading(page, 'Latih bagian ini lagi')).toBeVisible()
+  await expect(
+    page.getByText(/Tidak apa-apa! Latih dulu bagian yang masih ragu di tab Huruf/),
+  ).toBeVisible()
+  await expect(tap(page, 'Belajar kana dulu')).toBeVisible()
+
+  // Retest the missed section and pass completely
+  await tap(page, 'Tes ulang bagian ini').click()
+  const afterFail = (await saved(page)).progress.kana!
+  const remaining = KANA_GROUPS.filter(({ id }) => !afterFail.passed[id])
+  expect(remaining).toHaveLength(1)
+  await answerQuestions(page, remaining, afterFail)
+
+  // Passed screen immediately presents Mulai dari dasar N5 and Cari levelmu
+  await expect(heading(page, 'Kana lulus')).toBeVisible()
+  await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
+  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toBeVisible()
+
+  // Choosing placement opens /tes directly
+  await tap(page, 'Cari levelmu').click()
+  await expect(page).toHaveURL(/\/tes$/)
+  await expect(heading(page, 'Cek kosakata')).toBeVisible()
+})
+
+test('new learner choosing Hiragana dan katakana can back out to learn kana instead', async ({
+  page,
+}) => {
+  await onboardWithKana(page, /Hiragana dan katakana/)
+  await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+  await tap(page, 'Belajar kana dulu saja').click()
+  await expect(page).toHaveURL(/\/kana$/)
+})
 
 async function answerQuestions(
   page: Page,

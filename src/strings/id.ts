@@ -239,9 +239,17 @@ export const t = {
     learn: 'Belajar kana',
     test: 'Tes kana',
     testDetail: (count: number) => `${count} soal baca dan ketik kana`,
+    onboardingTestTitle: 'Cek hiragana dan katakana dulu',
+    onboardingTestDetail: (count: number) =>
+      `${count} soal baca dan ketik. Lulus untuk langsung buka Paw.`,
+    startTest: 'Mulai tes kana',
+    learnInstead: 'Belajar kana dulu saja',
+    learnFirst: 'Belajar kana dulu',
     tryAgain: 'Tes ulang bagian ini',
     passed: 'Kana lulus',
     notYet: 'Latih bagian ini lagi',
+    notYetNote:
+      'Tidak apa-apa! Latih dulu bagian yang masih ragu di tab Huruf, atau coba tes lagi kapan saja.',
     retryScore: (correct: number, total: number) => `${correct} dari ${total} soal benar`,
     mastered: (count: number) => `${count} dari ${count} bagian dikuasai`,
     basics: 'Mulai dari dasar N5',

@@ -223,9 +223,17 @@ export const t: Strings = {
     learn: 'Learn kana',
     test: 'Kana test',
     testDetail: (count: number) => `${count} kana reading and typing questions`,
+    onboardingTestTitle: 'Quick kana check first',
+    onboardingTestDetail: (count: number) =>
+      `${count} reading and typing questions. Pass to unlock Paws right away.`,
+    startTest: 'Start kana test',
+    learnInstead: 'Learn kana first instead',
+    learnFirst: 'Learn kana first',
     tryAgain: 'Retest this section',
     passed: 'Kana passed',
     notYet: 'Practice these sections again',
+    notYetNote:
+      'No worries! Practice the tricky sections in the Characters tab, or try the test again anytime.',
     retryScore: (correct: number, total: number) => `${correct} of ${total} questions correct`,
     mastered: (count: number) => `${count} of ${count} sections mastered`,
     basics: 'Start with N5 basics',
