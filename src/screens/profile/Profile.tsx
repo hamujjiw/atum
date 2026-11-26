@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { CatLooks } from '@/components/app/CatLooks'
@@ -12,7 +12,13 @@ import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
-import { calendarDays, cityLevelProgressOf, journeyOf, learningCounts } from '@/domain/journey'
+import {
+  calendarDays,
+  cityLevelProgressOf,
+  journeyOf,
+  learnedSrsOf,
+  learningCounts,
+} from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
@@ -21,7 +27,6 @@ import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
-import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
@@ -98,8 +103,7 @@ export function Profile() {
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
   const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | null>(null)
-  const { auth, user, progress } = useAppState()
-  const activeItems = useActiveSrs()
+  const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
   const koban = useKoban()
   const mascot = useMascot()
@@ -129,7 +133,8 @@ export function Profile() {
   const levelProgress = cityLevelProgressOf(course, progress, city.meta.id)
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level) : null
   const visited = user?.settings.arrivals ?? []
-  const counts = learningCounts(activeItems.items, itemsById)
+  const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
+  const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
     pawEvidence(progress, 'palm', paw.id),
   ).length
@@ -152,7 +157,7 @@ export function Profile() {
         name={guest ? null : (user?.displayName ?? null)}
         now={stats.now}
         goalDone={stats.goalDone >= stats.goal}
-        srs={activeItems.items}
+        srs={learnedSrs}
       />
 
       <div className={styles.identity}>
