@@ -118,7 +118,7 @@ const cityByUnit = new Map(
 for (const checkpoint of placement.kosakata)
   walk(checkpoint, undefined, PLACEMENT_PACK, false, cityByStage.get(checkpoint.stage))
 for (const file of files('content/units')) {
-  const unit = file.replace(/^.*\/|\.json$/g, '')
+  const unit = file.replace(/^.*[\\/]|\.json$/g, '')
   walk(read(file), undefined, unitPack.get(unit) ?? 1, false, cityByUnit.get(unit))
 }
 for (const file of files('content/exams')) {
