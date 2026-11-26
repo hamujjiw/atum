@@ -1,34 +1,35 @@
-# Naskah obrolan kucing Kota 2, satu per unit. Aturannya sama dengan mnn1/chats.py.
+# Naskah obrolan kucing Kota 3 (Okayama, ID unit lama k2-u1..k2-u16). Aturannya sama dengan mnn1/chats.py.
 from core import *
 
 chat('k2-u1', 'stasiun',
-     'Kamu baru tiba di Hiroshima dan bingung mencari trem. {nama} petugas di halte.',
-     "You just arrived in Hiroshima and can't find the tram. {nama} works at the stop.", [
+     'Kamu baru tiba di Stasiun Okayama dan bingung mencari halte bus. {nama} petugas di stasiun.',
+     "You just arrived at Okayama Station and can't find the bus stop. {nama} works at the station.", [
          turn('どうしたんですか。', '道にまよったんです。', ['ちょっとつかれたんです。', 'おなかがすいたんです。'],
               'Kamu tersesat.', "You're lost."),
-         turn('どこへ行くんですか。', '島へ行くんです。', ['十時に出るんです。', 'ろめんでんしゃは安いんです。'],
-              'Kamu mau ke pulau.', 'You want to go to the island.', typed=True),
-         turn('広島ははじめてなんですか。', 'はい、はじめてなんです。', ['アニメがすきなんです。', 'ええ、近いですよ。'],
-              'Ini pertama kalinya kamu ke Hiroshima.', "It's your first time in Hiroshima.", typed=True,
-              also=['はい、そうなんです。']),
-         turn('ふねで島へ行くんです。', 'ろめんでんしゃに乗りたいんですが、のりばはどこですか。',
+         turn('道にまよったんですか。', 'はい、そうなんです。', ['アニメがすきなんです。', 'ええ、近いですよ。'],
+              'Kamu membenarkan bahwa kamu tersesat.', 'You confirm that you got lost.', typed=True,
+              also=['はい、はじめてなんです。']),
+         turn('どこへ行くんですか。', 'バスていで降りるんです。', ['十時に出るんです。', 'こうばんへ行くんです。'],
+              'Kamu mau naik bus lalu turun di halte bus.', 'You want to take a bus and get off at the bus stop.',
+              typed=True),
+         turn('駅は近いですか。', 'きっぷを買いたいんですが、どうやって買いますか。',
               ['ケータイをなくしたんです。', 'つぎの駅で降ります。'],
-              'Kamu perlu naik trem dulu ke dermaga.', 'You need to take the tram to the pier first.'),
+              'Kamu ingin beli tiket bus dan bertanya caranya.', 'You want to buy a bus ticket and ask how.'),
          turn('のりばはこちらです。', 'ありがとうございます。たすかります。', ['道にまよったんですか。', 'ちずがほしいんですが…。'],
               typed=True),
      ], them='petugas')
 
 chat('k2-u2', 'restoran',
-     'Kamu dan {nama} mampir ke kedai okonomiyaki dekat stasiun.',
-     'You and {nama} stop by an okonomiyaki shop near the station.', [
+     'Kamu dan {nama} mampir ke kedai lokal dekat Stasiun Okayama.',
+     'You and {nama} stop by a local diner near Okayama Station.', [
          turn('よかったら、いっしょに食べませんか。', 'ええ、いいですね。', ['すみません、あしたは来られません。', 'もう食べられません。'],
               'Kamu lapar dan mau ikut.', "You're hungry and want to join."),
          turn('すしが食べられますか。', 'はい、食べられます。', ['からいものは食べられません。', 'いいえ、つくれません。'],
               'Kamu suka sushi.', 'You like sushi.', typed=True),
-         turn('おこのみやきがつくれますか。', 'いいえ、つくれません。', ['はい、食べられます。', 'ひらがなが書けます。'],
-              'Kamu belum pernah membuatnya.', "You've never made one.", typed=True),
-         turn('このおこのみやきはおいしいですね。', 'ええ、とてもおいしいです。', ['これはぶたにくですか。', 'どこで買えますか。'],
-              'Kamu setuju, rasanya enak sekali.', 'You agree, it tastes great.'),
+         turn('これはぶたにくですか。', 'いいえ、ぶたにくじゃないですよ。', ['はい、食べられます。', 'ひらがなが書けます。'],
+              'Bukan, makanan ini bukan daging babi.', "No, this dish isn't pork.", typed=True),
+         turn('わさびはすこし食べられます。', 'からいものは食べられません。', ['これはぶたにくですか。', 'どこで買えますか。'],
+              'Kamu bilang tidak bisa makan makanan pedas.', "You say you can't eat spicy food."),
          turn('よかったら、どうぞ。', 'もう食べられません。', ['すしが食べられますか。', 'どこで買えますか。'],
               'Kamu sudah kenyang sekali.', "You're completely full.", typed=True),
      ], offered=False)
