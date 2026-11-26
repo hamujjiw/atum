@@ -1,4 +1,16 @@
-import type { ChoiceQuestionL02, ChoiceQuestionL03, ChoiceQuestionL04, Question } from './content'
+import type {
+  ChoiceQuestionL02,
+  ChoiceQuestionL03,
+  ChoiceQuestionL04,
+  ChoiceQuestionL09,
+  Question,
+} from './content'
+import {
+  CONTRAST_PARTICLES,
+  rankDistractors,
+  scoreJpDistractor,
+  scoreMeaningDistractor,
+} from './jlptDistractors'
 import { shuffle } from './shuffle'
 import { isOneMora } from './voice'
 
@@ -14,10 +26,38 @@ interface Entry {
   items: string[]
 }
 
-type Format = 'meaning' | 'pick' | 'listen'
+type Format = 'meaning' | 'pick' | 'listen' | 'particle'
 
 const sameItems = (a: string[], b: string[]) =>
   a.length === b.length && a.every((id) => b.includes(id))
+
+/**
+ * Butir target kosakata utama sebuah soal: dipakai untuk mencegah kata yang sama diuji dua kali berturut-turut
+ * (anti-bosan) meski bentuk soalnya berbeda.
+ */
+export function targetVocabIds(question: Question): string[] {
+  return [...new Set(question.items.filter((id) => id.startsWith('vocab:')))]
+}
+
+/** Apakah dua soal berbagi setidaknya satu kata kosakata target (`vocab:*`). */
+export function sharesTargetVocab(a: Question, b: Question): boolean {
+  const left = targetVocabIds(a)
+  if (left.length === 0) return false
+  const right = targetVocabIds(b)
+  if (right.length === 0) return false
+  return left.some((id) => right.includes(id))
+}
+
+/** Soal pilihan ganda pasif (dengar/pilih arti/pilih kalimat) tanpa produksi aktif. */
+export const isPassiveChoice = (question: Question): boolean =>
+  question.type === 'L02' || question.type === 'L03' || question.type === 'L04'
+
+/** Soal produksi aktif atau terbimbing (susun kalimat, ketik, isi rumpang). */
+export const isActiveProduction = (question: Question): boolean =>
+  question.type === 'L06' || question.type === 'L07' || question.type === 'L09'
+
+/** Batas deretan maksimal soal pilihan ganda pasif berurutan sebelum dipecah oleh soal aktif/berbeda. */
+export const MAX_PASSIVE_RUN = 2
 
 const authored = (question: Question) =>
   !!(question.instruction || question.context || question.explanation)
@@ -48,27 +88,253 @@ function distinct(texts: string[], answer: string) {
   })
 }
 
-function reshape(question: Question, entry: Entry, bank: Entry[]): Question | null {
-  const others = shuffle(
-    bank.filter(
-      (other) =>
-        choiceKey(other.jp) !== choiceKey(entry.jp) &&
-        choiceKey(other.meaning) !== choiceKey(entry.meaning),
-    ),
+/**
+ * Kontras partikel khas tata bahasa Jepang terstruktur: setiap partikel dipasangkan dengan pengecoh yang
+ * benar-benar memaksa pemelajar membedakan fungsi gramatikal (topik vs subjek, tujuan vs lokasi aksi, objek, dll.).
+ */
+const PARTICLE_CONTRASTS: Record<string, readonly string[]> = {
+  は: ['が', 'を', 'に', 'で', 'も'],
+  が: ['は', 'を', 'に', 'で', 'の'],
+  を: ['に', 'で', 'は', 'が', 'へ'],
+  に: ['で', 'へ', 'を', 'は', 'と'],
+  で: ['に', 'を', 'へ', 'は', 'と'],
+  へ: ['に', 'で', 'を', 'は', 'と'],
+  と: ['に', 'で', 'を', 'の', 'も'],
+  も: ['は', 'が', 'を', 'に', 'で'],
+  の: ['は', 'に', 'と', 'が', 'で'],
+}
+
+/**
+ * Pemetaan pola tata bahasa (`pattern:*`) ke partikel inti yang secara eksplisit dilatih oleh pola tersebut.
+ * Hanya pola yang memang berpusat pada partikel yang dibelah menjadi rumpang partikel (L09), supaya huruf kana
+ * biasa di dalam kata seperti `ありがとう` tidak pernah terpotong menjadi rumpang keliru.
+ */
+const PATTERN_PARTICLES: Record<string, readonly string[]> = {
+  'pattern:wa-desu': ['は'],
+  'pattern:ja-arimasen': ['は'],
+  'pattern:ikura': ['は'],
+  'pattern:koko': ['は'],
+  'pattern:doko': ['は'],
+  'pattern:youbi': ['は'],
+  'pattern:i-desu': ['は'],
+  'pattern:na-desu': ['は'],
+  'pattern:dou-desuka': ['は'],
+  'pattern:yori': ['は'],
+  'pattern:mo': ['も'],
+  'pattern:wo-kudasai': ['を'],
+  'pattern:wo-tabemasu': ['を'],
+  'pattern:kazoeru': ['を'],
+  'pattern:ji-ni': ['に'],
+  'pattern:ni-ga-arimasu': ['に', 'が'],
+  'pattern:wa-ni-arimasu': ['は', 'に'],
+  'pattern:ni-imasu': ['に'],
+  'pattern:ni-arimasu': ['に'],
+  'pattern:ni-ikimasu': ['へ', 'に'],
+  'pattern:ni-narimasu': ['に'],
+  'pattern:de-basho': ['で'],
+  'pattern:de-ikimasu': ['で'],
+  'pattern:de-shudan': ['で'],
+  'pattern:ichiban': ['で', 'が'],
+  'pattern:e-ikimasu': ['へ'],
+  'pattern:to': ['と'],
+  'pattern:to-ikimasu': ['と'],
+  'pattern:ga-arimasu': ['が'],
+  'pattern:ga-imasu': ['が'],
+  'pattern:ga-suki': ['が'],
+  'pattern:ga-jouzu': ['が'],
+  'pattern:hoshii': ['が'],
+  'pattern:ga-hoshii': ['が'],
+  'pattern:ga-dekimasu': ['が'],
+  'pattern:ga-wakarimasu': ['が'],
+  'pattern:no': ['の'],
+  'pattern:ichi': ['の'],
+  'pattern:no-wa': ['は'],
+  'pattern:no-ga-suki': ['が'],
+}
+
+/** Daftar partikel yang sudah diajarkan ke pengguna berdasarkan himpunan `known` dan `items` soal. */
+function knownParticlePool(known: ReadonlySet<string>, items: readonly string[]): string[] {
+  const pool = new Set<string>()
+  const inspect = (id: string) => {
+    const mapped = PATTERN_PARTICLES[id]
+    if (mapped) mapped.forEach((p) => pool.add(p))
+  }
+  known.forEach(inspect)
+  items.forEach(inspect)
+  return [...pool]
+}
+
+/**
+ * Mencoba membangun soal rumpang partikel (L09) dari kalimat lengkap bila soal tersebut memang melatih pola
+ * partikel yang diketahui, kemunculan partikelnya unik & aman dibelah, serta tersedia ≥ 2 partikel kontras.
+ */
+function buildParticleCloze(
+  question: Question,
+  entry: Entry,
+  known: ReadonlySet<string>,
+  bank: readonly Entry[],
+): ChoiceQuestionL09 | null {
+  const text = entry.jp.trim()
+  if (!isSentence(question) || text.length < 6) return null
+
+  // Hanya ambil partikel yang secara eksplisit menjadi bagian dari pola tata bahasa soal ini.
+  const targetParticles = [...new Set(entry.items.flatMap((id) => PATTERN_PARTICLES[id] ?? []))]
+  if (targetParticles.length === 0) return null
+
+  let split: { before: string; particle: string; after: string } | null = null
+  for (const particle of targetParticles) {
+    // Cari kemunculan yang aman dan hindari ambiguitas (jika muncul berkali-kali, pilih posisi partikel valid pertama).
+    let index = text.indexOf(particle, 2)
+    while (index >= 2 && index <= text.length - 4) {
+      const before = text.slice(0, index)
+      const after = text.slice(index + 1)
+      const invalid =
+        (particle === 'は' &&
+          (before.endsWith('で') ||
+            before.endsWith('に') ||
+            before.endsWith('と') ||
+            before.endsWith('こんにち') ||
+            before.endsWith('こんばん'))) ||
+        (particle === 'で' &&
+          (after.startsWith('す') || after.startsWith('は') || after.startsWith('した'))) ||
+        (particle === 'に' && (before.endsWith('おく') || before.endsWith('にほん'))) ||
+        (particle === 'が' &&
+          (before.endsWith('あり') || after.startsWith('とう') || before.endsWith('ち'))) ||
+        (particle === 'と' &&
+          (before.endsWith('ありが') || after.startsWith('う') || after.startsWith('ても'))) ||
+        (particle === 'の' &&
+          (before.endsWith('こ') || before.endsWith('そ') || before.endsWith('あ')))
+      if (!invalid) {
+        split = { before, particle, after }
+        break
+      }
+      index = text.indexOf(particle, index + 1)
+    }
+    if (split) break
+  }
+  if (!split) return null
+
+  // Pedoman G20.9: utamakan pengecoh partikel yang sudah dikenal di kurikulum / muncul di bank sesi.
+  const bankText = bank.map((item) => item.jp).join('')
+  const taughtParticles = new Set(knownParticlePool(known, entry.items))
+  const contrasts = PARTICLE_CONTRASTS[split.particle] ?? CONTRAST_PARTICLES
+  const learnedContrasts = contrasts.filter(
+    (p) => p !== split.particle && (taughtParticles.has(p) || bankText.includes(p)),
   )
-  const jps = distinct(
-    others.map((other) => other.jp),
-    entry.jp,
-  ).slice(0, 3)
-  const meanings = distinct(
-    others.map((other) => other.meaning),
-    entry.meaning,
-  ).slice(0, 3)
+  const fallbackContrasts = contrasts.filter(
+    (p) => p !== split.particle && !learnedContrasts.includes(p),
+  )
+  // Minimal 1 partikel kontras sudah benar-benar dikenal; lengkapi maksimal 3 pengecoh (total 4 pilihan).
+  if (learnedContrasts.length === 0) return null
+  const decoys = [...learnedContrasts, ...fallbackContrasts].slice(0, 3)
+  if (decoys.length < 2) return null
+
+  return {
+    id: `${question.id}~particle`,
+    type: 'L09',
+    prompt: { before: split.before, after: split.after, id: entry.meaning },
+    choices: shuffle([split.particle, ...decoys]),
+    answer: split.particle,
+    items: entry.items,
+  }
+}
+
+/**
+ * Tingkat tantangan format soal (untuk eskalasi bertahap antar kemunculan kata/butir):
+ * 1 = pengenalan pasif arti (L03 kata / L04 gambar / L05), 2 = pemahaman kalimat & dengar (L02, L03 kalimat, L04),
+ * 3 = diskriminasi gramatika / rumpang (L09), 4 = produksi aktif penuh (L06, L07).
+ */
+export function challengeTier(question: Question): number {
+  if (question.type === 'L01' || question.type === 'L05' || question.type === 'L08') return 1
+  if (question.type === 'L03') return isSentence(question) ? 2 : 1
+  if (question.type === 'L02') return 2
+  if (question.type === 'L04') return question.layout === 'picture' ? 1 : 2
+  if (question.type === 'L09') return 3
+  if (question.type === 'L06' || question.type === 'L07') return 4
+  return 2
+}
+
+/**
+ * Memilih pengecoh cerdas dari bank sesi berdasarkan kemiripan linguistik: satuan (kalimat vs kata),
+ * panjang teks, kelas kata/akhiran, modalitas (tanya/negatif/lampau), kontras partikel, dan pola bersama.
+ */
+export function selectSmartDistractors(
+  entry: Entry,
+  bank: readonly Entry[],
+  mode: 'jp' | 'meaning',
+  count = 3,
+): string[] {
+  const others = bank.filter(
+    (other) =>
+      choiceKey(other.jp) !== choiceKey(entry.jp) &&
+      choiceKey(other.meaning) !== choiceKey(entry.meaning),
+  )
+  const ranked = rankDistractors(others, (other) =>
+    mode === 'jp'
+      ? scoreJpDistractor(entry.jp, other.jp, entry.items, other.items)
+      : scoreMeaningDistractor(entry.meaning, other.meaning, entry.items, other.items),
+  )
+  const texts = ranked.map((other) => (mode === 'jp' ? other.jp : other.meaning))
+  const answer = mode === 'jp' ? entry.jp : entry.meaning
+  return distinct(texts, answer).slice(0, count)
+}
+
+interface ReshapeContext {
+  /** Berapa kali butir utama soal ini sudah muncul sebelumnya di sesi. */
+  priorAppearances: number
+  /** Apakah semua butir soal ini sudah dikenal sebelumnya (SRS / sesi sebelumnya). */
+  allKnown: boolean
+  /** Himpunan butir yang sudah dikenal pengguna. */
+  known: ReadonlySet<string>
+  /** Apakah kategori boleh bergeser dari pemahaman ke produksi (menjaga batas G19 ±1). */
+  canEscalateToProduction: boolean
+  /** Apakah soal-soal terakhir terlalu banyak memakai jalur baca (butuh pendengaran L02). */
+  preferListening: boolean
+}
+
+function reshape(
+  question: Question,
+  entry: Entry,
+  bank: Entry[],
+  context?: ReshapeContext,
+): Question | null {
+  const jps = selectSmartDistractors(entry, bank, 'jp', 3)
+  const meanings = selectSmartDistractors(entry, bank, 'meaning', 3)
   const formats: Format[] = []
   if (question.type !== 'L03' && meanings.length >= 2) formats.push('meaning')
   if (question.type !== 'L04' && jps.length >= 2) formats.push('pick')
   if (!question.bare && jps.length >= 2 && !isOneMora(entry.jp)) formats.push('listen')
-  const format = formats[Math.floor(Math.random() * formats.length)]
+
+  // Eskalasi bertahap berbasis kemunculan & penguasaan:
+  // - Kemunculan ulang (≥ 2) pada butir yang sudah dikenal atau sudah sering muncul di sesi -> prioritaskan
+  //   diskriminasi partikel (L09) bila G19 mengizinkan dan pola partikelnya eksplisit, atau pendengaran (L02) / pilih JP (L04).
+  const canParticle =
+    !question.bare &&
+    Boolean(context?.canEscalateToProduction) &&
+    ((context?.priorAppearances ?? 0) >= 2 ||
+      (context?.allKnown && (context?.priorAppearances ?? 0) >= 1))
+  const particleQuestion =
+    canParticle && context ? buildParticleCloze(question, entry, context.known, bank) : null
+  if (particleQuestion && context && context.priorAppearances >= 2) {
+    return particleQuestion
+  }
+
+  let format: Format | undefined
+  if (context) {
+    const escalated = context.priorAppearances >= 1 || context.allKnown
+    if (particleQuestion && escalated && Math.random() < 0.55) {
+      return particleQuestion
+    }
+    if (context.preferListening && formats.includes('listen')) {
+      format = 'listen'
+    } else if (escalated) {
+      // Utamakan recall makna→JP (L04) dan pendengaran aktif (L02) daripada pengenalan pasif JP→ID (L03).
+      const harder = formats.filter((item) => item === 'pick' || item === 'listen')
+      if (harder.length > 0) format = harder[Math.floor(Math.random() * harder.length)]
+    }
+  }
+  if (!format) format = formats[Math.floor(Math.random() * formats.length)]
+
   const base = { id: `${question.id}~${format}`, items: entry.items }
   if (format === 'meaning')
     return {
@@ -164,6 +430,34 @@ function crowdedPairs(list: readonly Question[]): number {
   return pairs
 }
 
+/** Jumlah pasangan soal bersebelahan yang menguji target kata (`vocab:*`) yang sama. */
+function adjacentVocabOverlaps(list: readonly Question[]): number {
+  let overlaps = 0
+  for (let index = 1; index < list.length; index += 1) {
+    if (sharesTargetVocab(list[index - 1]!, list[index]!)) overlaps += 1
+  }
+  return overlaps
+}
+
+/** Skor kekakuan ritme: pengulangan tipe soal persis sama atau deretan panjang pilihan ganda pasif (≥ 3). */
+function rhythmPenalty(list: readonly Question[]): number {
+  let penalty = 0
+  let passiveRun = 0
+  for (let index = 0; index < list.length; index += 1) {
+    const current = list[index]!
+    if (index > 0 && list[index - 1]!.type === current.type) {
+      penalty += current.type === 'L06' ? 6 : 2
+    }
+    if (isPassiveChoice(current)) {
+      passiveRun += 1
+      if (passiveRun > MAX_PASSIVE_RUN) penalty += 3
+    } else {
+      passiveRun = 0
+    }
+  }
+  return penalty
+}
+
 /** Soal pertama yang menyentuh tiap butir yang belum dikenal; urutan "kenalkan dulu, baru uji" harus tetap sama. */
 function firstUse(list: readonly Question[], known: ReadonlySet<string>): string {
   const seen = new Set(known)
@@ -179,9 +473,9 @@ function firstUse(list: readonly Question[], known: ReadonlySet<string>): string
 }
 
 /**
- * Menjauhkan kalimat yang sama yang berdempetan (kurang dari `SENTENCE_GAP` soal di antaranya) dengan memindahkan
- * satu soalnya. Pemindahan dipilih hanya kalau jumlah pasangan berdempet turun dan soal yang pertama kali
- * mengenalkan tiap butir tidak berubah. Soal tanpa bantuan tetap di akhir.
+ * Menjauhkan kalimat yang sama yang berdempetan (kurang dari `SENTENCE_GAP` soal di antaranya), lalu memisahkan
+ * pasangan soal latihan yang mengulang target kata (`vocab:*`) secara berurutan atau menumpuk format pasif identik.
+ * Soal pengenalan butir baru tetap menjadi jangkar dan soal tanpa bantuan tetap di akhir.
  */
 export function settleRepeats(questions: Question[], known: ReadonlySet<string>): Question[] {
   const main = questions.filter((question) => !question.bare)
@@ -194,6 +488,8 @@ export function settleRepeats(questions: Question[], known: ReadonlySet<string>)
   const crossesAnchor = (from: number, to: number) =>
     list.slice(Math.min(from, to), Math.max(from, to) + 1).some((entry) => anchors.has(entry.id))
   const keyAt = (at: number) => sentenceKey(list[at]!)
+
+  // Tahap 1: jauhkan kalimat identik yang lebih dekat dari SENTENCE_GAP (Pedoman G16).
   for (let pass = 0; pass < 3 && crowdedPairs([...list, ...ending]) > 0; pass += 1) {
     for (let index = 0; index < list.length; index += 1) {
       const key = keyAt(index)
@@ -223,12 +519,77 @@ export function settleRepeats(questions: Question[], known: ReadonlySet<string>)
       }
     }
   }
+
+  // Tahap 2: pecah pengulangan kata target berurutan dan deretan panjang format pasif tanpa melanggar G16/anchor.
+  const qualityOf = (candidate: readonly Question[]) => {
+    const full = [...candidate, ...ending]
+    return {
+      crowded: crowdedPairs(full),
+      overlaps: adjacentVocabOverlaps(full),
+      rhythm: rhythmPenalty(full),
+    }
+  }
+
+  for (let pass = 0; pass < 2; pass += 1) {
+    let improved = false
+    for (let index = 0; index < list.length; index += 1) {
+      const prev = index > 0 ? list[index - 1] : undefined
+      const next = index + 1 < list.length ? list[index + 1] : ending[0]
+      const currentQ = list[index]!
+      const needsMove =
+        (prev && (sharesTargetVocab(prev, currentQ) || prev.type === currentQ.type)) ||
+        (next && (sharesTargetVocab(currentQ, next) || currentQ.type === next.type)) ||
+        (index >= MAX_PASSIVE_RUN &&
+          list.slice(index - MAX_PASSIVE_RUN, index + 1).every(isPassiveChoice))
+      if (!needsMove) continue
+
+      const before = qualityOf(list)
+      let bestTrial: Question[] | null = null
+      let bestScore = before.overlaps * 100 + before.rhythm
+
+      for (let to = 0; to < list.length; to += 1) {
+        if (to === index || crossesAnchor(index, to)) continue
+        const trial = [...list]
+        trial.splice(to, 0, ...trial.splice(index, 1))
+        const full = [...trial, ...ending]
+        if (firstUse(full, known) !== base) continue
+        const after = qualityOf(trial)
+        if (after.crowded > before.crowded) continue
+        const score = after.overlaps * 100 + after.rhythm
+        if (score < bestScore) {
+          bestScore = score
+          bestTrial = trial
+        }
+      }
+      if (bestTrial) {
+        list = bestTrial
+        improved = true
+      }
+    }
+    if (!improved) break
+  }
+
   return [...list, ...ending]
 }
 
+/** Panjang deretan soal pilihan ganda pasif tepat di ekor `sequence`. */
+function trailingPassiveRun(sequence: readonly Question[]): number {
+  let run = 0
+  for (let i = sequence.length - 1; i >= 0; i -= 1) {
+    if (isPassiveChoice(sequence[i]!)) run += 1
+    else break
+  }
+  return run
+}
+
 /**
- * Mengacak urutan sambil menghindari jenis soal atau butir yang sama berdempetan, dan kalimat yang sama
- * (`prior` adalah soal yang sudah ada di depannya).
+ * Mengurutkan soal latihan secara sadar-konteks:
+ * - Memisahkan kalimat identik minimal `SENTENCE_GAP` soal (G16).
+ * - Menghindari pengulangan target kata (`vocab:*`) berurutan apabila ada kandidat lain.
+ * - Menghindari tipe soal persis sama berturut-turut dan memecah deretan panjang pilihan ganda pasif (`L02`/`L03`/`L04`)
+ *   dengan menyelingi produksi aktif (`L06`/`L07`/`L09`) atau format berbeda.
+ * - Mendorong eskalasi bertahap: ketika sebuah butir muncul lebih dari sekali di sesi, kemunculan yang lebih menantang
+ *   cenderung jatuh setelah kemunculan yang lebih ringan.
  */
 function spread(questions: Question[], prior: Question[] = [], after: Question[] = []): Question[] {
   // Soal yang kalimatnya sama dengan salah satu soal tanpa bantuan didahulukan, supaya tidak terjebak di ujung.
@@ -236,9 +597,21 @@ function spread(questions: Question[], prior: Question[] = [], after: Question[]
   const urgent = (question: Question) => (afterKeys.has(sentenceKey(question)) ? 1 : 0)
   const rest = shuffle(questions).sort((a, b) => urgent(b) - urgent(a))
   const out: Question[] = []
+  const seenCounts = new Map<string, number>()
+  const recordSeen = (question: Question) => {
+    for (const id of targetVocabIds(question)) seenCounts.set(id, (seenCounts.get(id) ?? 0) + 1)
+  }
+  prior.forEach(recordSeen)
+
   const recent = () => [...prior, ...out].slice(-SENTENCE_GAP)
+
   while (rest.length > 0) {
-    const last = out.at(-1) ?? prior.at(-1)
+    const history = [...prior, ...out]
+    const last = history.at(-1)
+    const passiveRun = trailingPassiveRun(history)
+    const activeLeft = rest.some(isActiveProduction)
+    const remainingSlots = rest.length
+
     const apart = (question: Question) => {
       const key = sentenceKey(question)
       if (!key) return true
@@ -249,18 +622,68 @@ function spread(questions: Question[], prior: Question[] = [], after: Question[]
       )
       return behind && recent().every((other) => sentenceKey(other) !== key)
     }
-    const strict = rest.findIndex(
-      (question) =>
-        apart(question) &&
-        (!last || (question.type !== last.type && !sameItems(question.items, last.items))),
-    )
-    const spaced = rest.findIndex(apart)
-    const fallback = rest.findIndex((question) => !last || question.type !== last.type)
-    const [next] = rest.splice(
-      strict >= 0 ? strict : spaced >= 0 ? spaced : Math.max(0, fallback),
-      1,
-    )
-    if (next) out.push(next)
+
+    let bestIndex = 0
+    let bestScore = -Infinity
+
+    for (let i = 0; i < rest.length; i += 1) {
+      const candidate = rest[i]!
+      let score = 0
+
+      // 1. Prioritas tertinggi: jarak kalimat G16 & soal urgent yang kalimatnya muncul di ending bare.
+      const isApart = apart(candidate)
+      if (isApart) score += 1000
+      if (urgent(candidate) && isApart) score += 900
+
+      // 2. Anti-repetisi kata target berurutan (bukan hanya himpunan items yang persis identik).
+      if (last) {
+        if (!sharesTargetVocab(candidate, last)) score += 320
+        if (!sameItems(candidate.items, last.items)) score += 120
+        // Jika ini slot terakhir sebelum `ending`, hindari tumpang-tindih kata dengan soal bare pertama.
+        if (remainingSlots === 1 && after[0] && !sharesTargetVocab(candidate, after[0]))
+          score += 120
+        if (remainingSlots === 1 && after[0] && candidate.type !== after[0].type) score += 60
+      }
+
+      // 3. Rotasi format: hindari tipe persis sama berturut-turut, terutama L06 berturut-turut (G19).
+      if (last) {
+        if (candidate.type !== last.type) score += 180
+        else if (candidate.type === 'L06') score -= 220
+      }
+
+      // 4. Ritme aktif vs pasif: setelah 2 soal pasif (L02/L03/L04), dorong soal aktif (L06/L07/L09) bila ada.
+      if (passiveRun >= MAX_PASSIVE_RUN && activeLeft) {
+        if (isActiveProduction(candidate)) score += 210
+        else if (isPassiveChoice(candidate)) score -= 140
+      } else if (last && isActiveProduction(last) && isPassiveChoice(candidate)) {
+        // Setelah produksi aktif, menyelingi dengan pemahaman/pendengaran menjaga tempo tetap terarah.
+        score += 40
+      }
+
+      // 5. Eskalasi bertahap: butir yang belum banyak muncul lebih cocok dengan tantangan ringan dulu,
+      // sedangkan butir yang sudah muncul lagi cocok dengan tantangan lebih tinggi (L09/L06/L07).
+      const vocabIds = targetVocabIds(candidate)
+      const minSeen =
+        vocabIds.length > 0 ? Math.min(...vocabIds.map((id) => seenCounts.get(id) ?? 0)) : 0
+      const tier = challengeTier(candidate)
+      if (minSeen === 0 && tier <= 2) score += 45
+      if (minSeen >= 1 && tier >= 3) score += 55
+      if (minSeen >= 2 && tier >= 3) score += 35
+
+      // 6. Sedikit prioritas untuk menjaga urutan acak yang sudah di-shuffle saat skor setara.
+      score -= i * 0.01
+
+      if (score > bestScore) {
+        bestScore = score
+        bestIndex = i
+      }
+    }
+
+    const [next] = rest.splice(bestIndex, 1)
+    if (next) {
+      out.push(next)
+      recordSeen(next)
+    }
   }
   return out
 }
@@ -369,8 +792,18 @@ export function diversifyLesson(
     question.items
       .filter((id) => id.startsWith('pattern:'))
       .every((id) => (total.get(id) ?? 0) < itemCap(id, known))
-  // Kalimat yang memuat kata soal itu didahulukan, lalu kata lain di sesi ini, lalu kalimat pengingat.
-  const replacement = (wanted: string[], usable: ReadonlySet<string>) =>
+  // Kalimat yang memuat kata soal itu didahulukan (bila berbeda format/lebih aktif), lalu kata lain di sesi ini, lalu kalimat pengingat.
+  const replacement = (
+    wanted: string[],
+    usable: ReadonlySet<string>,
+    avoidType?: Question['type'],
+  ) =>
+    candidates.find(
+      (question) =>
+        fits(question, usable) &&
+        question.items.some((id) => wanted.includes(id)) &&
+        (!avoidType || question.type !== avoidType),
+    ) ??
     candidates.find(
       (question) => fits(question, usable) && question.items.some((id) => wanted.includes(id)),
     ) ??
@@ -406,7 +839,7 @@ export function diversifyLesson(
     fixed.push(keep)
     if (!keep && !isSentence(question)) {
       const over = capped(question).some((id) => (counts.get(id) ?? 0) >= MAX_REPEAT)
-      const swap = over ? replacement(question.items, seen) : undefined
+      const swap = over ? replacement(question.items, seen, question.type) : undefined
       if (swap) {
         moveShift(question, swap)
         bump(question, -1)
@@ -424,7 +857,7 @@ export function diversifyLesson(
     const question = out[index]!
     if (fixed[index] || isSentence(question)) continue
     bump(question, -1)
-    const swap = replacement(question.items, usableAt[index]!)
+    const swap = replacement(question.items, usableAt[index]!, question.type)
     if (!swap || !shiftOk(question, swap)) {
       bump(question, 1)
       continue
@@ -438,8 +871,9 @@ export function diversifyLesson(
 
 /**
  * Membuat sesi pelajaran tidak terasa itu-itu saja: soal perkenalan tetap di depan dan bagian tanpa bantuan
- * tetap di akhir, sedangkan soal latihan di antaranya diacak dan sebagian diganti bentuknya (arti, pilih
- * kalimat, atau dengar) dengan isi yang sama. Hanya kalimat yang punya rekaman yang dipakai.
+ * tetap di akhir, sedangkan soal latihan di antaranya diacak secara sadar-konteks (anti-repetisi kata berurutan,
+ * rotasi format aktif-pasif) dan sebagian diganti bentuknya dengan pengecoh cerdas serta eskalasi bertahap
+ * antar kemunculan. Hanya kalimat yang punya rekaman yang dipakai.
  */
 export function varyLesson(
   questions: Question[],
@@ -457,30 +891,101 @@ export function varyLesson(
     )
   tally(questions, 1)
   tally(reference, -1)
+  const hasDiversifyShift =
+    reference === questions && questions.some((question) => question.id.startsWith('mix'))
+  const canShift = (from: string, to: string) =>
+    from === to ||
+    (!hasDiversifyShift && (shift.get(from) ?? 0) - 1 >= -1 && (shift.get(to) ?? 0) + 1 <= 1)
+
   const boundary = introLength(main, known)
   const intro = main.slice(0, boundary)
   const practice = main.slice(boundary)
   const bank = questions
     .map(entryOf)
     .filter((entry): entry is Entry => entry !== null && voiced(entry.jp))
-  const varied = practice.map((question, index) => {
+
+  // Hitung kemunculan butir kosakata di bagian pengenalan untuk mendorong eskalasi bertahap.
+  const itemCounts = new Map<string, number>()
+  const bumpCounts = (question: Question) => {
+    for (const id of targetVocabIds(question)) {
+      itemCounts.set(id, (itemCounts.get(id) ?? 0) + 1)
+    }
+  }
+  intro.forEach(bumpCounts)
+
+  let readingCount = intro.filter((q) => q.type === 'L03' || q.type === 'L04').length
+  let listenCount = intro.filter((q) => q.type === 'L02').length
+
+  const varied: Question[] = []
+  for (let index = 0; index < practice.length; index += 1) {
+    const question = practice[index]!
     const entry = entryOf(question)
-    if (!entry || !voiced(entry.jp)) return question
-    const twin = [...intro, ...practice.slice(0, index)].some(
+    const prior = [...intro, ...varied]
+    const vocabIds = targetVocabIds(question)
+    const priorAppearances =
+      vocabIds.length > 0 ? Math.max(...vocabIds.map((id) => itemCounts.get(id) ?? 0)) : 0
+    const allKnown = question.items.length > 0 && question.items.every((id) => known.has(id))
+
+    if (!entry || !voiced(entry.jp)) {
+      varied.push(question)
+      bumpCounts(question)
+      continue
+    }
+
+    const twin = prior.some(
       (other) => other.type === question.type && sameItems(other.items, question.items),
     )
-    if (!twin && (question.type === 'L06' || Math.random() >= RESHAPE_CHANCE)) return question
-    const changed = reshape(question, entry, bank)
-    if (!changed) return question
+    // Eskalasi juga memicu reshape bila butir sudah sering muncul dalam format pasif yang sama.
+    const repeatedPassive =
+      isPassiveChoice(question) &&
+      priorAppearances >= 1 &&
+      prior.some((other) => other.type === question.type && sharesTargetVocab(other, question))
+
+    const shouldReshape =
+      twin || repeatedPassive || (question.type !== 'L06' && Math.random() < RESHAPE_CHANCE)
+
+    if (!shouldReshape) {
+      varied.push(question)
+      bumpCounts(question)
+      if (question.type === 'L03' || question.type === 'L04') readingCount += 1
+      if (question.type === 'L02') listenCount += 1
+      continue
+    }
+
     const from = category(question)
+    // Pedoman G19: seperempat sampai sepertiga soal pemahaman memakai suara (dengar).
+    const preferListening = readingCount >= 3 && listenCount * 3 < readingCount
+    const changed = reshape(question, entry, bank, {
+      priorAppearances,
+      allKnown,
+      known,
+      canEscalateToProduction: canShift(from, 'produksi'),
+      preferListening,
+    })
+
+    if (!changed) {
+      varied.push(question)
+      bumpCounts(question)
+      continue
+    }
+
     const to = category(changed)
     if (from !== to) {
-      if ((shift.get(from) ?? 0) - 1 < -1 || (shift.get(to) ?? 0) + 1 > 1) return question
+      if (!canShift(from, to)) {
+        varied.push(question)
+        bumpCounts(question)
+        continue
+      }
       shift.set(from, (shift.get(from) ?? 0) - 1)
       shift.set(to, (shift.get(to) ?? 0) + 1)
     }
-    return changed
-  })
+
+    varied.push(changed)
+    bumpCounts(changed)
+    if (changed.type === 'L03' || changed.type === 'L04') readingCount += 1
+    if (changed.type === 'L02') listenCount += 1
+  }
+
   return [...intro, ...spread(varied, intro, ending), ...ending]
 }
 

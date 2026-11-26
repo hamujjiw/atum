@@ -1,6 +1,12 @@
 import type { Item, Question } from './content'
 import { buildReviewQuestions } from './reviewQuestions'
-import { fitsAt, isSentence, settleRepeats } from './sessionVariety'
+import {
+  challengeTier,
+  fitsAt,
+  isSentence,
+  settleRepeats,
+  sharesTargetVocab,
+} from './sessionVariety'
 import { shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
@@ -35,7 +41,8 @@ function refreshItemIds(
 
 /**
  * Soal ulang untuk butir lama: kalau ada, soal kalimat dari `pool` yang memuat butir itu dan semua butirnya sudah
- * dikenal, supaya kata diulang di dalam kalimat. Kalau tidak ada, soal kata biasa.
+ * dikenal, supaya kata diulang di dalam kalimat. Format soal disesuaikan dengan level penguasaan SRS (eskalasi).
+ * Kalau tidak ada, soal kata biasa.
  */
 function refreshQuestions(
   ids: string[],
@@ -64,11 +71,49 @@ function refreshQuestions(
     ),
   )
   return ids.flatMap((id, index) => {
-    const found = sentences.find((question) => question.items.includes(id))
+    const matches = sentences.filter((question) => question.items.includes(id))
+    const level = srs[id]?.lvl ?? 1
+    // Eskalasi sesuai SRS: level 3 ke atas mendahulukan produksi/rumpang (L06/L09), level 1 mendahulukan pemahaman.
+    if (level >= 3) matches.sort((a, b) => challengeTier(b) - challengeTier(a))
+    else if (level <= 1) matches.sort((a, b) => challengeTier(a) - challengeTier(b))
+    const found = matches[0]
     if (!found) return buildReviewQuestions([id], srs, dictionary, voiced, [], fallbackIds)
     sentences.splice(sentences.indexOf(found), 1)
     return [{ ...found, id: `r${index}-${found.id}` }]
   })
+}
+
+/**
+ * Mencari indeks sisipan terbaik di sekitar `preferred` (tetap di paruh kedua sesi) agar soal sisipan tidak
+ * bersebelahan dengan target kata yang sama atau mengulang tipe soal identik.
+ */
+function bestInsertIndex(
+  mixed: readonly Question[],
+  ending: readonly Question[],
+  question: Question,
+  start: number,
+  preferred: number,
+  known: ReadonlySet<string>,
+): number {
+  const candidates: number[] = []
+  for (let at = start; at <= mixed.length; at += 1) {
+    if (fitsAt([...mixed, ...ending], question, at, known)) candidates.push(at)
+  }
+  if (candidates.length === 0) return -1
+  candidates.sort((a, b) => {
+    const penalty = (at: number) => {
+      const prev = at > 0 ? mixed[at - 1] : undefined
+      const next = at < mixed.length ? mixed[at] : ending[0]
+      let p = Math.abs(at - preferred) * 0.5
+      if (prev && sharesTargetVocab(prev, question)) p += 20
+      if (next && sharesTargetVocab(next, question)) p += 20
+      if (prev && prev.type === question.type) p += 8
+      if (next && next.type === question.type) p += 8
+      return p
+    }
+    return penalty(a) - penalty(b)
+  })
+  return candidates[0]!
 }
 
 /**
@@ -103,8 +148,8 @@ export function mixLessonSession(
   for (const id of ids) {
     if (refreshed >= REFRESH_COUNT) break
     const step = Math.max(1, Math.floor((main.length - start) / REFRESH_COUNT))
-    const at = Math.min(mixed.length, start + refreshed * (step + 1))
-    const introduced = [...introducedBefore, ...mixed.slice(0, at).flatMap((q) => q.items)]
+    const preferred = Math.min(mixed.length, start + refreshed * (step + 1))
+    const introduced = [...introducedBefore, ...mixed.slice(0, preferred).flatMap((q) => q.items)]
     const [question] = refreshQuestions(
       [id],
       mixed,
@@ -116,7 +161,8 @@ export function mixLessonSession(
       introduced,
     )
     if (!question) continue
-    if (!fitsAt([...mixed, ...ending], question, at, known)) continue
+    const at = bestInsertIndex(mixed, ending, question, start, preferred, known)
+    if (at < 0) continue
     mixed.splice(at, 0, { ...question, id: `r${refreshed}-${question.id.replace(/^r\d*-/, '')}` })
     refreshed += 1
   }
