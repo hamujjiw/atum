@@ -60,7 +60,7 @@ function trailStyle(
     left: place(step.x + side * Math.cos(rad)),
     top: place(step.y + side * Math.sin(rad)),
     '--angle': `${angle}deg`,
-    ...delay(150 + index * 130),
+    ...delay(40 + index * 55),
   } as CSSProperties
 }
 
@@ -123,7 +123,7 @@ export function Welcome() {
           </button>
           <span className={styles.word} aria-hidden="true">
             {[...t.app.name].map((letter, index) => (
-              <span key={index} style={delay(1150 + index * 70)}>
+              <span key={index} style={delay(160 + index * 40)}>
                 {letter}
               </span>
             ))}
@@ -151,7 +151,7 @@ export function Welcome() {
               type="button"
               key={mascot}
               className={styles.catButton}
-              style={delay(1450 + index * 110)}
+              style={delay(200 + index * 55)}
               aria-label={t.welcome.pet(t.mascots[mascot].name)}
               onClick={() => pet(mascot)}
             >
@@ -172,20 +172,20 @@ export function Welcome() {
       </div>
 
       <div className={styles.actions}>
-        <span className={styles.free} style={delay(1700)}>
+        <span className={styles.free} style={delay(260)}>
           <span className={styles.freeIcon}>
             <Icon name="check" size={16} strokeWidth={3} />
           </span>
           {t.welcome.free}
         </span>
-        <Button block className={styles.start} style={delay(1800)} onClick={start}>
+        <Button block className={styles.start} style={delay(300)} onClick={start}>
           {t.welcome.start}
         </Button>
         <Button
           block
           variant="secondary"
           className={styles.account}
-          style={delay(1880)}
+          style={delay(340)}
           onClick={() => navigate('/masuk?mode=masuk')}
         >
           {t.welcome.haveAccount}
@@ -194,14 +194,14 @@ export function Welcome() {
           <Button
             variant="secondary"
             className={styles.demo}
-            style={delay(1940)}
+            style={delay(380)}
             onClick={() => setDemoOpen(true)}
           >
             {t.welcome.demo}
           </Button>
         )}
         <DemoReturn />
-        <Link to="/tentang" className={styles.aboutLink} style={delay(2000)}>
+        <Link to="/tentang" className={styles.aboutLink} style={delay(410)}>
           {t.welcome.aboutLink}
         </Link>
       </div>

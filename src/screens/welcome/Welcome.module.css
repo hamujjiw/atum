@@ -7,6 +7,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 100%;
   min-height: 100dvh;
   overflow: hidden;
   color: var(--color-text);
@@ -54,8 +56,8 @@
   opacity: 0;
   transform: rotate(var(--angle));
   animation:
-    print-stamp 320ms var(--ease-spring) var(--delay) forwards,
-    print-fade 800ms ease-out 1300ms forwards;
+    print-stamp 240ms var(--ease-spring) var(--delay) forwards,
+    print-fade 520ms ease-out 420ms forwards;
 }
 
 .paw {
@@ -69,7 +71,7 @@
   border-radius: 50%;
   background: none;
   color: var(--color-primary);
-  animation: paw-stamp 600ms var(--ease-spring) 950ms both;
+  animation: paw-stamp 420ms var(--ease-spring) 80ms both;
 }
 
 .pawShape {
@@ -98,7 +100,7 @@
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  animation: ring 700ms ease-out 1080ms both;
+  animation: ring 560ms ease-out 160ms both;
 }
 
 .word {
@@ -109,7 +111,7 @@
 
 .word span {
   display: inline-block;
-  animation: letter 420ms var(--ease-spring) var(--delay) both;
+  animation: letter 340ms var(--ease-spring) var(--delay) both;
 }
 
 .tagline {
@@ -118,15 +120,17 @@
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
   letter-spacing: 0.14em;
-  animation: rise 420ms var(--ease-out) 1400ms both;
+  animation: rise 320ms var(--ease-out) 220ms both;
 }
 
 .art {
-  --cat-size: 128px;
+  --cat-size: min(124px, calc((100vw - var(--space-6)) / 2.95));
 
   position: relative;
   display: flex;
   justify-content: center;
+  width: 100%;
+  max-width: 100%;
   margin: var(--space-8) 0 auto;
 }
 
@@ -140,6 +144,7 @@
   z-index: 1;
   display: flex;
   justify-content: center;
+  max-width: 100%;
 }
 
 .catButton {
@@ -150,7 +155,7 @@
   padding: 0;
   border: 0;
   background: none;
-  animation: cat-in 520ms var(--ease-spring) var(--delay) both;
+  animation: cat-in 380ms var(--ease-spring) var(--delay) both;
 }
 
 .cat {
@@ -174,12 +179,12 @@
   align-self: center;
   gap: var(--space-3);
   width: 100%;
-  max-width: 480px;
+  max-width: min(480px, 100%);
   padding: var(--space-4) var(--space-5) calc(var(--space-4) + env(safe-area-inset-bottom));
 }
 
 .actions > * {
-  animation: rise 420ms var(--ease-out) var(--delay) both;
+  animation: rise 320ms var(--ease-out) var(--delay) both;
 }
 
 .free {
@@ -526,7 +531,7 @@
       transparent 70%
     );
     transform: translate(-50%, -50%);
-    animation: glow-in 900ms var(--ease-out) 1250ms both;
+    animation: glow-in 600ms var(--ease-out) 160ms both;
   }
 
   /* Bayangan tempat keempat kucing berdiri. */
