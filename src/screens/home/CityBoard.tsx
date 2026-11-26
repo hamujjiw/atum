@@ -19,6 +19,12 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
   fukuoka: {
     left: (
       <>
+        <g className={styles.skyCloud}>
+          <path d="M12 21H54A3.5 3.5 0 0 0 54 14H47A6 6 0 0 0 36 11A7.5 7.5 0 0 0 22 14H12A3.5 3.5 0 0 0 12 21Z" />
+        </g>
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M68 15H94A2.5 2.5 0 0 0 94 10H88A4.5 4.5 0 0 0 79 8.5A4 4 0 0 0 72 10H68A2.5 2.5 0 0 0 68 15Z" />
+        </g>
         <g className={styles.skyBack}>
           <rect x="30" y="30" width="14" height="34" />
           <rect x="128" y="34" width="12" height="30" />
@@ -26,6 +32,19 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
         <path className={styles.skySea} d="M0 64V50Q46 30 92 50V64Z" />
         <path className={styles.skyBack} d="M98 64V24Q104 17 112 23V64Z" />
         <rect className={styles.skyCity} x="114" y="44" width="14" height="20" />
+        <g className={styles.skyWindow}>
+          <rect x="101" y="28" width="2" height="2.5" rx="0.4" />
+          <rect x="106" y="34" width="2" height="2.5" rx="0.4" />
+          <rect x="117" y="48" width="2" height="2.5" rx="0.4" />
+          <rect x="122" y="53" width="2" height="2.5" rx="0.4" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="34" y="35" width="2" height="2" rx="0.4" />
+          <rect x="106" y="28" width="2" height="2.5" rx="0.4" />
+          <rect x="101" y="40" width="2" height="2.5" rx="0.4" />
+          <rect x="122" y="48" width="2" height="2.5" rx="0.4" />
+          <rect x="132" y="40" width="2" height="2" rx="0.4" />
+        </g>
         <rect className={styles.skySea} x="0" y="60" width="140" height="4" />
       </>
     ),
@@ -39,12 +58,37 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
           className={styles.skyCity}
           d="M0 64V50H10V40H22V46H34V36H44V48H56V42H70V52H82V38H94V46H108V54H120V44H132V50H146V40H158V48H170V56H184V46H200V64Z"
         />
+        <g className={styles.skyWindow}>
+          <rect x="15" y="44" width="2.2" height="2.2" rx="0.3" />
+          <rect x="44" y="25" width="2.2" height="2.2" rx="0.3" />
+          <rect x="61" y="46" width="2.2" height="2.2" rx="0.3" />
+          <rect x="101" y="27" width="2.2" height="2.2" rx="0.3" />
+          <rect x="125" y="48" width="2.2" height="2.2" rx="0.3" />
+          <rect x="156" y="23" width="2.2" height="2.2" rx="0.3" />
+          <rect x="189" y="50" width="2.2" height="2.2" rx="0.3" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="19" y="29" width="2.2" height="2.2" rx="0.3" />
+          <rect x="38" y="41" width="2.2" height="2.2" rx="0.3" />
+          <rect x="71" y="31" width="2.2" height="2.2" rx="0.3" />
+          <rect x="87" y="43" width="2.2" height="2.2" rx="0.3" />
+          <rect x="129" y="33" width="2.2" height="2.2" rx="0.3" />
+          <rect x="151" y="45" width="2.2" height="2.2" rx="0.3" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowCalm)}>
+          <rect x="38" y="47" width="2.2" height="2.2" rx="0.3" />
+          <rect x="87" y="49" width="2.2" height="2.2" rx="0.3" />
+          <rect x="151" y="51" width="2.2" height="2.2" rx="0.3" />
+        </g>
         <rect className={styles.skySea} x="0" y="60" width="200" height="4" />
       </>
     ),
     right: (
       <>
         <circle className={styles.skySun} cx="40" cy="30" r="13" />
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M12 18H46A3 3 0 0 0 46 12H40A5.5 5.5 0 0 0 30 9.5A5 5 0 0 0 21 12H12A3 3 0 0 0 12 18Z" />
+        </g>
         <g className={styles.skyCity}>
           <rect x="2" y="46" width="12" height="18" />
           <rect x="16" y="38" width="14" height="26" />
@@ -56,6 +100,20 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
           <rect x="57.5" y="15" width="9" height="4" rx="1" />
           <rect x="0" y="60" width="96" height="4" />
         </g>
+        <g className={styles.skyWindow}>
+          <rect x="5" y="50" width="2" height="2.5" rx="0.4" />
+          <rect x="19" y="43" width="2" height="2.5" rx="0.4" />
+          <rect x="24" y="49" width="2" height="2.5" rx="0.4" />
+          <rect x="60.5" y="25" width="3" height="1.6" rx="0.4" />
+          <rect x="83" y="52" width="2" height="2.5" rx="0.4" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="9" y="54" width="2" height="2.5" rx="0.4" />
+          <rect x="24" y="43" width="2" height="2.5" rx="0.4" />
+          <rect x="19" y="54" width="2" height="2.5" rx="0.4" />
+          <rect x="60" y="34" width="4" height="1.6" rx="0.4" />
+          <rect x="87" y="55" width="2" height="2.5" rx="0.4" />
+        </g>
       </>
     ),
   },
@@ -63,6 +121,12 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
   hiroshima: {
     left: (
       <>
+        <g className={styles.skyCloud}>
+          <path d="M74 20H116A3.5 3.5 0 0 0 116 13H109A6 6 0 0 0 98 10A7 7 0 0 0 85 13H74A3.5 3.5 0 0 0 74 20Z" />
+        </g>
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M6 25H32A2.5 2.5 0 0 0 32 20H27A4.5 4.5 0 0 0 18 18A4 4 0 0 0 11 20H6A2.5 2.5 0 0 0 6 25Z" />
+        </g>
         <g className={styles.skyHill}>
           <circle cx="4" cy="56" r="9" />
           <circle cx="84" cy="54" r="10" />
@@ -80,24 +144,48 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
             strokeWidth="2"
           />
         </g>
+        <g className={styles.skyWindow}>
+          <rect x="35" y="31" width="3" height="4" rx="0.5" />
+          <rect x="42" y="31" width="3" height="4" rx="0.5" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowCalm)}>
+          <circle cx="88" cy="57" r="1.1" />
+          <circle cx="110" cy="58" r="1.1" />
+        </g>
       </>
     ),
     middle: (
       <>
         <path className={styles.skyBack} d="M0 64V40Q40 14 80 32Q120 6 160 28Q184 22 200 34V64Z" />
         <path className={styles.skyHill} d="M0 64V48Q30 30 60 42Q92 22 124 38Q160 28 200 46V64Z" />
+        <g className={styles.skyWindow}>
+          <rect x="24" y="54" width="2" height="2" rx="0.4" />
+          <rect x="96" y="53" width="2" height="2" rx="0.4" />
+          <rect x="164" y="54" width="2" height="2" rx="0.4" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="58" y="55" width="2" height="2" rx="0.4" />
+          <rect x="132" y="54" width="2" height="2" rx="0.4" />
+        </g>
         <rect className={styles.skySea} x="0" y="60" width="200" height="4" />
       </>
     ),
     right: (
       <>
         <circle className={styles.skySun} cx="46" cy="30" r="14" />
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M52 24H88A3 3 0 0 0 88 18H82A5.5 5.5 0 0 0 72 15.5A5 5 0 0 0 63 18H52A3 3 0 0 0 52 24Z" />
+        </g>
         <g className={styles.skyTorii}>
           <path d="M6 14Q46 6 86 14V19Q46 12 6 19Z" />
           <rect x="18" y="19" width="6" height="40" />
           <rect x="68" y="19" width="6" height="40" />
           <rect x="12" y="28" width="68" height="4" />
           <rect x="43" y="19" width="6" height="9" />
+        </g>
+        <g className={styles.skyWindow}>
+          <circle cx="10" cy="55" r="1.2" />
+          <circle cx="82" cy="55" r="1.2" />
         </g>
         <rect className={styles.skySea} x="0" y="58" width="96" height="6" />
       </>
@@ -107,6 +195,12 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
   okayama: {
     left: (
       <>
+        <g className={styles.skyCloud}>
+          <path d="M6 22H42A3 3 0 0 0 42 16H36A5.5 5.5 0 0 0 26 13.5A5 5 0 0 0 17 16H6A3 3 0 0 0 6 22Z" />
+        </g>
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M96 19H130A3 3 0 0 0 130 13H124A5 5 0 0 0 115 10.5A4.5 4.5 0 0 0 106 13H96A3 3 0 0 0 96 19Z" />
+        </g>
         <g className={styles.skyBack}>
           <rect x="0" y="38" width="16" height="26" />
           <rect x="116" y="34" width="14" height="30" />
@@ -127,6 +221,21 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
              M60 11V7H72V11Z"
           fillRule="evenodd"
         />
+        <g className={styles.skyWindow}>
+          <rect x="52" y="42" width="4" height="4" rx="0.5" />
+          <rect x="64" y="42" width="4" height="4" rx="0.5" />
+          <rect x="76" y="42" width="4" height="4" rx="0.5" />
+          <rect x="63" y="18" width="2.2" height="2.6" rx="0.4" />
+          <rect x="67" y="18" width="2.2" height="2.6" rx="0.4" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="4" y="42" width="2" height="2.5" rx="0.4" />
+          <rect x="9" y="47" width="2" height="2.5" rx="0.4" />
+          <rect x="59" y="29" width="2.5" height="2.8" rx="0.4" />
+          <rect x="70.5" y="29" width="2.5" height="2.8" rx="0.4" />
+          <rect x="120" y="39" width="2" height="2.5" rx="0.4" />
+          <rect x="124" y="44" width="2" height="2.5" rx="0.4" />
+        </g>
         <g className={styles.skySun}>
           <rect x="58" y="4" width="3" height="4" rx="1" />
           <rect x="71" y="4" width="3" height="4" rx="1" />
@@ -140,6 +249,16 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
           className={styles.skyBack}
           d="M0 64V44H16V38H30V46H48V36H62V44H200V64ZM120 64V40H136V34H150V42H170V38H186V46H200V64Z"
         />
+        <g className={styles.skyWindow}>
+          <rect x="21" y="41" width="2.2" height="2.2" rx="0.3" />
+          <rect x="53" y="39" width="2.2" height="2.2" rx="0.3" />
+          <rect x="141" y="37" width="2.2" height="2.2" rx="0.3" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="7" y="47" width="2.2" height="2.2" rx="0.3" />
+          <rect x="127" y="43" width="2.2" height="2.2" rx="0.3" />
+          <rect x="176" y="41" width="2.2" height="2.2" rx="0.3" />
+        </g>
         <path
           className={styles.skyHill}
           d="M0 64V52Q8 42 18 48Q28 38 40 46Q50 40 58 48Q72 30 90 44Q104 38 114 48Q126 40 138 47Q150 36 164 46Q176 42 186 49Q194 44 200 50V64Z"
@@ -150,6 +269,9 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
     right: (
       <>
         <circle className={styles.skySun} cx="54" cy="28" r="13" />
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M8 19H42A3 3 0 0 0 42 13H36A5.5 5.5 0 0 0 26 10.5A5 5 0 0 0 17 13H8A3 3 0 0 0 8 19Z" />
+        </g>
         <circle className={styles.skyHill} cx="86" cy="50" r="10" />
         <g className={styles.skyStone}>
           <path d="M4 38L18 30H46L60 38Z" />
@@ -158,6 +280,10 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
           <rect x="50" y="38" width="4" height="16" />
           <rect x="6" y="52" width="52" height="4" />
           <path d="M62 58Q72 46 82 58" fill="none" stroke="currentColor" strokeWidth="3" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowCalm)}>
+          <rect x="20" y="43" width="3" height="5" rx="0.6" />
+          <rect x="41" y="43" width="3" height="5" rx="0.6" />
         </g>
         <rect className={styles.skySea} x="0" y="58" width="96" height="6" />
       </>
