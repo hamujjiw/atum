@@ -1652,7 +1652,8 @@ export const t = {
     jlptBadge: 'Tingkat N5',
     jlptJourney: 'Fukuoka · Persiapan N5',
     scenesTitle: 'Layar Selesai Sesi & Perayaan',
-    scenesBody: 'Pilih satu adegan untuk memutar komponen asli layar penuh beserta tombol Putar ulang.',
+    scenesBody:
+      'Pilih satu adegan untuk memutar komponen asli layar penuh beserta tombol Putar ulang.',
     openScene: 'Putar',
     scenes: {
       session: {

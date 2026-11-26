@@ -86,11 +86,7 @@ test('L05 Match the pairs: tepat 5 pasang bila pool >= 5, dan tanpa duplikasi sa
   )
   expect(matchRounds(wordPractice.questions)[0]!.pairs).toHaveLength(MATCH_PAIRS)
 
-  const wordLearn = planWordSession(
-    'learn',
-    srsOf(tenWords.slice(0, 4).map((w) => w.id)),
-    tenWords,
-  )
+  const wordLearn = planWordSession('learn', srsOf(tenWords.slice(0, 4).map((w) => w.id)), tenWords)
   expect(matchRounds(wordLearn.questions)[0]!.pairs).toHaveLength(MATCH_PAIRS)
 
   // wordSession.ts: hanya 3 kata total -> 3 pasang tanpa duplikasi
@@ -235,7 +231,9 @@ test('Autoplay audio soal listening (L02, L10, L06, L07): patuh autoAudio dan te
     accept: ['こんにちは'],
     items: ['vocab:konnichiwa'],
   }
-  expect(resolveTypeAutoAudio({ question: l07, autoAudio: true, aidAudio: true })).toBe('こんにちは')
+  expect(resolveTypeAutoAudio({ question: l07, autoAudio: true, aidAudio: true })).toBe(
+    'こんにちは',
+  )
   expect(resolveTypeAutoAudio({ question: l07, autoAudio: false, aidAudio: true })).toBeNull()
 })
 

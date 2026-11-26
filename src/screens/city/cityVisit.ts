@@ -17,7 +17,6 @@ export function isReturningToCity(
   const targetIndex = view.cities.findIndex((entry) => entry.meta.id === target.meta.id)
   if (targetIndex < 0) return false
   return view.cities.some(
-    (entry, index) =>
-      index > targetIndex && (entry.reached || visited.includes(entry.meta.id)),
+    (entry, index) => index > targetIndex && (entry.reached || visited.includes(entry.meta.id)),
   )
 }

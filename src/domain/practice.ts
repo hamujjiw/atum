@@ -165,14 +165,12 @@ export function buildPractice(
           ? pickMatchItems(round, candidates, keyOf, PAIRS_PER_ROUND)
           : round,
       )
-    return rounds.map(
-      (round, index): MatchQuestion => ({
-        id: `p-${index}`,
-        type: 'L05',
-        pairs: round.map((item) => [item.jp, item.meaning ?? '']),
-        items: round.map((item) => item.id),
-      }),
-    )
+    return rounds.map((round, index): MatchQuestion => ({
+      id: `p-${index}`,
+      type: 'L05',
+      pairs: round.map((item) => [item.jp, item.meaning ?? '']),
+      items: round.map((item) => item.id),
+    }))
   }
 
   const picks = sample(kind === 'listen' ? listenable(words) : words, PRACTICE_SIZE)

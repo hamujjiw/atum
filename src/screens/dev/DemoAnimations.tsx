@@ -358,7 +358,9 @@ function ActiveScene({ scene, onClose }: { scene: SceneId; onClose: () => void }
       return <SkipCelebration item="samurai" unit={secondUnit ?? firstUnit} onStart={onClose} />
 
     case 'cityFirst':
-      return <CityArrivalScene city={fukuoka} returning={false} onEnter={onClose} onSkip={onClose} />
+      return (
+        <CityArrivalScene city={fukuoka} returning={false} onEnter={onClose} onSkip={onClose} />
+      )
 
     case 'cityReturn':
       return <CityArrivalScene city={fukuoka} returning onEnter={onClose} onSkip={onClose} />
@@ -391,7 +393,7 @@ export function DemoAnimations() {
   const closeScene = useCallback(() => setActive(null), [])
 
   const simTier = comboTierFor(simStreak)
-  const simProgress = Math.min(1, Math.max(0.18, ((simStreak % 12) || 12) / 12))
+  const simProgress = Math.min(1, Math.max(0.18, (simStreak % 12 || 12) / 12))
 
   const stepCombo = () => {
     const next = simStreak + 1
