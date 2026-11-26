@@ -15,6 +15,8 @@
 }
 
 .item {
+  --tab-color: var(--color-primary-ink);
+  --tab-soft: var(--color-primary-soft);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -26,6 +28,31 @@
   font-size: var(--type-body);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-body-leading);
+}
+
+.item[data-tab='review'] {
+  --tab-color: var(--color-accent-strong);
+  --tab-soft: var(--color-accent-soft);
+}
+
+.item[data-tab='kana'] {
+  --tab-color: var(--color-success-strong);
+  --tab-soft: var(--color-success-soft);
+}
+
+.item[data-tab='words'] {
+  --tab-color: var(--color-done-strong);
+  --tab-soft: var(--color-done-soft);
+}
+
+.item[data-tab='shop'] {
+  --tab-color: var(--color-info-strong);
+  --tab-soft: var(--color-info-soft);
+}
+
+.item[data-tab='profile'] {
+  --tab-color: var(--color-streak-strong);
+  --tab-soft: var(--color-streak-soft);
 }
 
 .item > :first-child {
@@ -44,13 +71,13 @@
   background: var(--color-background-2);
 }
 
-/* Aktif: kartu bertepi di belakang ikon dan label, ikon sedikit membesar. */
+/* Aktif: kartu dan ikon berwarna khas tab seperti bar tab HP, ikon sedikit membesar. */
 .itemActive,
 .itemActive:hover {
-  border-color: var(--color-border);
-  background: var(--color-surface);
-  box-shadow: 0 3px 0 var(--color-border-strong);
-  color: var(--color-text);
+  border-color: var(--tab-color);
+  background: var(--tab-soft);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--tab-color) 38%, transparent);
+  color: var(--tab-color);
 }
 
 .itemActive > :first-child {
@@ -222,6 +249,10 @@
 .shopIcon {
   position: relative;
   display: inline-grid;
+}
+
+.shopIcon .shopGlyph {
+  color: inherit;
 }
 
 .shopDot {
