@@ -334,7 +334,11 @@
 
   .barInner,
   .barText,
-  .jump {
+  .jump,
+  .toeCurrent,
+  .toeCurrent::after,
+  .padCurrent .padShape,
+  .tip {
     animation: none;
   }
 }
@@ -464,7 +468,18 @@
 }
 
 .toeCurrent {
-  animation: glow 2.2s ease-in-out infinite;
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+.toeCurrent::after {
+  position: absolute;
+  inset: -4px;
+  border: 2.5px solid color-mix(in srgb, var(--tahap) 42%, var(--color-surface));
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: paw-halo 2.4s var(--ease-out) infinite;
+  content: '';
 }
 
 .toeOpen {
@@ -477,7 +492,7 @@
 .toeCurrent[data-jelly] {
   animation:
     toe-jelly 420ms var(--ease-out),
-    glow 2.2s ease-in-out infinite;
+    glow 2.4s ease-in-out infinite;
 }
 
 .toeOpen[data-jelly] {
@@ -617,6 +632,10 @@
 
 .padLocked svg:not(.padShape) {
   color: var(--color-locked-ink);
+}
+
+.padCurrent .padShape {
+  animation: pad-pulse 2.4s ease-in-out infinite;
 }
 
 .mapCat {
@@ -914,13 +933,43 @@
   100% {
     box-shadow:
       0 5px 0 var(--tahap-edge),
-      0 0 0 0 color-mix(in srgb, var(--tahap) 35%, transparent);
+      0 0 0 0 color-mix(in srgb, var(--tahap) 38%, transparent);
   }
 
   50% {
     box-shadow:
       0 5px 0 var(--tahap-edge),
       0 0 0 12px color-mix(in srgb, var(--tahap) 0%, transparent);
+  }
+}
+
+@keyframes paw-halo {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+
+  70% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes pad-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 5px 0 var(--tahap-edge))
+      drop-shadow(0 0 0 color-mix(in srgb, var(--tahap) 0%, transparent));
+  }
+
+  50% {
+    filter: drop-shadow(0 5px 0 var(--tahap-edge))
+      drop-shadow(0 0 10px color-mix(in srgb, var(--tahap) 42%, transparent));
   }
 }
 

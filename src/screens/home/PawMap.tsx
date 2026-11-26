@@ -330,6 +330,7 @@ function UnitBlock({
   const locked = unit.status === 'locked'
   const current = unit.lessons.find((lesson) => lesson.status === 'current')
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
+  const padCurrent = unit.test.status === 'current' && !done && !current
   const padTitle =
     pawOfNode(meta.id) && unit.status === 'completed' ? meta.test.title : t.home.padTitle
 
@@ -414,16 +415,16 @@ function UnitBlock({
         )}
 
         <button
+          ref={padCurrent ? currentRef : undefined}
           type="button"
           className={cx(
             styles.pad,
             unit.test.status === 'done' && styles.padDone,
             unit.test.status === 'locked' && styles.padLocked,
+            padCurrent && !openHere && styles.padCurrent,
           )}
           aria-label={t.home.padLabel(meta.code, t.home.status[unit.test.status])}
-          data-current={
-            (unit.test.status === 'current' && unit.status !== 'completed' && !current) || undefined
-          }
+          data-current={padCurrent || undefined}
           onClick={() => onPad(unit)}
         >
           <svg
