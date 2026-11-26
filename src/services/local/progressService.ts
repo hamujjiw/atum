@@ -40,6 +40,7 @@ import {
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
 import { pawReviewReady, pawSessionsDone, pawStepId } from '@/domain/paw01'
+import { isPawId, markPawsCompleted, pawItemIds } from '@/domain/pawMap'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -121,12 +122,16 @@ function kanaBadge(items: Record<string, SrsItem>): BadgeId[] {
 }
 
 async function unitItemIds(unitIds: string[]): Promise<string[]> {
-  const units = await Promise.all(unitIds.map((id) => contentService.getUnit(id)))
-  const ids = new Set<string>()
-  for (const unit of units) {
-    for (const lesson of unit?.lessons ?? []) {
-      for (const session of lesson.sessions) {
-        for (const question of session.questions) question.items.forEach((id) => ids.add(id))
+  const pawIds = unitIds.filter(isPawId)
+  const legacyIds = unitIds.filter((id) => !isPawId(id))
+  const ids = new Set<string>(pawItemIds(pawIds))
+  if (legacyIds.length > 0) {
+    const units = await Promise.all(legacyIds.map((id) => contentService.getUnit(id)))
+    for (const unit of units) {
+      for (const lesson of unit?.lessons ?? []) {
+        for (const session of lesson.sessions) {
+          for (const question of session.questions) question.items.forEach((id) => ids.add(id))
+        }
       }
     }
   }
@@ -352,10 +357,12 @@ export const progressService: ProgressService = {
   async applyPlacement({ startUnit, skippedUnitIds, knownScripts, knownKanaIds }) {
     const now = Date.now()
     const learned = await unitItemIds(skippedUnitIds)
+    const skippedPaws = skippedUnitIds.filter(isPawId)
     store.setState((state) => {
       const user = state.user ?? newUser(now)
       const units = { ...state.progress.units }
       for (const id of skippedUnitIds) units[id] = { status: 'completed' }
+      const lessons = markPawsCompleted(state.progress.lessons, skippedPaws, now)
       const srsItems = { ...state.srs.items }
       const kanaIds = knownScripts.flatMap((script) =>
         kanaOrder(kanaTable, script).map((cell) => cell.id),
@@ -390,6 +397,7 @@ export const progressService: ProgressService = {
         },
         progress: {
           ...state.progress,
+          lessons,
           units,
           placement: { result: startUnit, takenAt: now },
         },
@@ -948,12 +956,15 @@ export const progressService: ProgressService = {
       now,
     )
     const units = { ...nextState.progress.units }
+    let lessons = nextState.progress.lessons
     if (passed) {
+      const skippedPaws = result.unitIds.filter(isPawId)
+      lessons = markPawsCompleted(lessons, skippedPaws, now)
       for (const id of [...result.unitIds, ...result.examIds]) {
         units[id] = { ...units[id], status: 'completed' }
       }
     }
-    store.replace({ ...nextState, progress: { ...nextState.progress, units } })
+    store.replace({ ...nextState, progress: { ...nextState.progress, lessons, units } })
     return { ...outcome, passed, score: result.score }
   },
 

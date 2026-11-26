@@ -1,4 +1,6 @@
 import type { Course, Item } from './content'
+import { pawEvidence } from './paw01'
+import { isPawId } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
 export function availableKanji(
@@ -12,7 +14,9 @@ export function availableKanji(
     units.flatMap((unit) => [unit.id, ...unit.lessons.map((lesson) => lesson.id)]),
   )
   const completed = (id: string) =>
-    progress.units[id]?.status === 'completed' || progress.lessons[id]?.completedAt != null
+    progress.units[id]?.status === 'completed' ||
+    progress.lessons[id]?.completedAt != null ||
+    (isPawId(id) && Boolean(pawEvidence(progress, 'palm', id)))
   return new Set(
     kanji
       .filter((item) => {

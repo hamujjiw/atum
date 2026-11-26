@@ -18,7 +18,7 @@ import {
   pawOfNode,
   pawStepPath,
 } from '@/domain/pawMap'
-import { skippedStages } from '@/domain/stageSkip'
+import { skippedStagesFrom } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -427,7 +427,7 @@ function HomeMap() {
       />
       <SkipStageSheet
         stage={skipTarget}
-        skipped={skipTarget ? skippedStages(view, skipTarget.meta.id) : []}
+        skipped={skipTarget ? skippedStagesFrom(cityStages, skipTarget.meta.id) : []}
         onClose={() => setSkipTarget(null)}
         onStart={(stage) => {
           setSkipTarget(null)

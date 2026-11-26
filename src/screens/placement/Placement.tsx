@@ -13,6 +13,7 @@ import {
   nextUnitProbe,
   placementStartUnit,
   probeUnits,
+  resolvePlacementOutcome,
   MAX_SKIP_STAGE,
   STAGE_PASS,
   STAGE_SIZE,
@@ -21,6 +22,7 @@ import {
   unitProbeQuestions,
   type PlacementScores,
 } from '@/domain/placement'
+import { isPawId } from '@/domain/pawMap'
 import { useAsync } from '@/hooks/useAsync'
 import { contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
@@ -81,10 +83,12 @@ const firstCityCap = (scores: PlacementScores) =>
       ? cityAt(0).stages.length
       : cityAt(0).stages.length - 1,
   )
-const startsAtPaw = (unitId: string) => unitId === (unitOrder[0] ?? FIRST_UNIT)
-/** Pelajaran pertama di unit tempat pengguna mulai. */
-const arriveAt = (unitId: string) =>
-  startsAtPaw(unitId) ? BEGINNER_PAW_PATH : `/pelajaran/${firstLessonOf(unitId)}`
+const startsAtPaw = (unitId: string) => unitId === (unitOrder[0] ?? FIRST_UNIT) || isPawId(unitId)
+/** Pelajaran pertama di unit atau Paw tempat pengguna mulai. */
+const arriveAt = (unitId: string) => {
+  if (isPawId(unitId)) return `/pelajaran/${unitId}`
+  return startsAtPaw(unitId) ? BEGINNER_PAW_PATH : `/pelajaran/${firstLessonOf(unitId)}`
+}
 const unitCode = (unitId: string) => units.find((unit) => unit.id === unitId)?.code ?? ''
 const firstLessonOf = (unitId: string) =>
   units.find((unit) => unit.id === unitId)?.lessons[0]?.id ?? `${FIRST_UNIT}-l1`
@@ -234,16 +238,32 @@ function PlacementTest({ content }: { content: PlacementContent }) {
   }
 
   const offer = !second && !stayFirst && cityOffer(scores, cityAt(0).stages.length)
-  const startUnitId = second
+  const rawStartUnitId = second
     ? placementStartUnit(second, cityAt(1).ranks, MAX_SKIP_STAGE)
     : stayFirst
       ? (cityAt(0).ranks[0]?.units[0] ?? FIRST_UNIT)
       : placementStartUnit(scores, cityAt(0).ranks, firstCityCap(scores))
-  const startIndex = Math.max(0, unitOrder.indexOf(startUnitId))
+  const startCity = unitCity(rawStartUnitId)
+  const fukuokaUnitOrder = cityAt(0).ranks.flatMap((rank) => rank.units)
+  const resolved = resolvePlacementOutcome({
+    startUnitId: rawStartUnitId,
+    startCity,
+    fukuokaUnitOrder,
+    allUnitOrder: unitOrder,
+  })
+  const startUnitId = resolved.startUnit
+  const startIndex = Math.max(0, unitOrder.indexOf(rawStartUnitId))
   const startUnit = units[startIndex]
-  const skipped = units.slice(0, startIndex)
-  const startCity = unitCity(startUnitId)
+  const startUnitForCelebration = isPawId(startUnitId)
+    ? startUnit
+      ? { ...startUnit, id: startUnitId, code: String(Number(resolved.startPawCode)) }
+      : undefined
+    : startUnit
+  const skipped = resolved.skippedUnitIds
   const cityName = CITIES.find((city) => city.id === startCity)?.name ?? ''
+  const startPawCode = isPawId(startUnitId)
+    ? resolved.startPawCode
+    : (startUnit?.code.padStart(2, '0') ?? resolved.startPawCode)
   const { correct, total } = resultScore
   const takeSecond = () => {
     const next: PlacementScores = {
@@ -262,7 +282,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     progressService.chooseKanaStart()
     await progressService.applyPlacement({
       startUnit: startUnitId,
-      skippedUnitIds: skipped.map((unit) => unit.id),
+      skippedUnitIds: skipped,
       knownScripts: [],
       knownKanaIds: [],
     })
@@ -275,7 +295,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
     return (
       <SkipCelebration
         item={step.item}
-        unit={startUnit}
+        unit={startUnitForCelebration}
         onStart={async (wear) => {
           if (wear) await progressService.setWear(step.item)
           navigate(arriveAt(startUnitId), { replace: true })
@@ -289,7 +309,7 @@ function PlacementTest({ content }: { content: PlacementContent }) {
       title={
         offer
           ? t.placement.offerTitle(cityAt(1).name)
-          : t.placement.resultStartPaw(cityName, startUnit?.code.padStart(2, '0') ?? '01')
+          : t.placement.resultStartPaw(cityName, startPawCode)
       }
       detail={
         total > 0

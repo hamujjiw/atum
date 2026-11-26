@@ -5,7 +5,8 @@ import type { LessonView, StageView, UnitView } from './courseView'
 import { paw01, pawEvidence, pawReviewReady, pawStepId } from './paw01'
 import { paw02 } from './paw02'
 import { pawCourse } from './pawCourse'
-import type { ProgressDoc } from './progressModel'
+import { pawTeaching } from './pawSteps'
+import type { LessonProgress, ProgressDoc } from './progressModel'
 
 type Text = { id: string; en: string }
 type MapStep = { key: string; title: Text; sessions?: unknown[] }
@@ -13,9 +14,11 @@ type MapPaw = { id: string; title?: Text; steps: MapStep[] }
 
 /** Kota yang petanya memakai Paw kurikulum baru, bukan unit lama. */
 export const PAW_MAP_CITY = 'fukuoka'
-const TOES = ['one', 'two', 'three', 'four']
-const PAWS_PER_STAGE = 2
-const STAGE_ID_BASE = 1000
+export const PAW_TOES = ['one', 'two', 'three', 'four'] as const
+export const PAWS_PER_STAGE = 2
+export const PAW_STAGE_ID_BASE = 1000
+const TOES = PAW_TOES
+const STAGE_ID_BASE = PAW_STAGE_ID_BASE
 
 export const mapPaws: MapPaw[] = [{ id: paw01.id, steps: paw01Json.steps }, paw02, ...pawCourse]
 
@@ -31,6 +34,76 @@ export const pawStageExams = Array.from({ length: PAW_STAGES }, (_, index) => ({
   id: `paw-tahap-${index + 1}-ujian`,
   paws: mapPaws.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE).map((paw) => paw.id),
 }))
+
+/** Cek apakah id adalah Paw yang terdaftar di peta Paw saat ini. */
+export const isPawId = (id: string): boolean => mapPaws.some((entry) => entry.id === id)
+
+/** Urutan Paw (0-based) di peta Paw, atau -1 kalau bukan id Paw. */
+export const pawIndexOf = (id: string): number => mapPaws.findIndex((entry) => entry.id === id)
+
+/** Cek apakah id tahap milik peta Paw (mis. 1001..1009 untuk Fukuoka 9 tahap). */
+export const isPawStageId = (stageId: number): boolean =>
+  Number.isInteger(stageId) &&
+  stageId > PAW_STAGE_ID_BASE &&
+  stageId <= PAW_STAGE_ID_BASE + PAW_STAGES
+
+/** Nomor tahap (1-based) dari id tahap peta Paw, atau null kalau bukan tahap Paw. */
+export const pawStageNumberOf = (stageId: number): number | null =>
+  isPawStageId(stageId) ? stageId - PAW_STAGE_ID_BASE : null
+
+/** Id ujian tahap peta Paw (1-based), dihitung dinamis dari `pawStageExams`. */
+export const pawStageExamId = (stageId: number): string | null => {
+  const num = pawStageNumberOf(stageId)
+  return num ? (pawStageExams[num - 1]?.id ?? null) : null
+}
+
+/** Semua butir ajar (kosakata & kanji) dari daftar Paw, berurutan dan tanpa duplikat. */
+export function pawItemIds(pawIds: readonly string[]): string[] {
+  const wanted = new Set(pawIds)
+  const ids = new Set<string>()
+  for (const entry of pawTeaching) {
+    if (!wanted.has(entry.id)) continue
+    for (const itemId of entry.items) ids.add(itemId)
+  }
+  return [...ids]
+}
+
+/**
+ * Tandai semua langkah Paw yang dilewati (jari, telapak, dan ulasan) sebagai selesai tanpa menimpa
+ * bukti langkah yang sudah pernah dikerjakan pengguna.
+ */
+export function markPawsCompleted(
+  lessons: Record<string, LessonProgress>,
+  pawIds: readonly string[],
+  now: number,
+): Record<string, LessonProgress> {
+  if (pawIds.length === 0) return lessons
+  let next: Record<string, LessonProgress> | null = null
+  for (const pawId of pawIds) {
+    const paw = mapPaws.find((entry) => entry.id === pawId)
+    if (!paw) continue
+    for (const step of paw.steps) {
+      const lessonId = pawStepId(step.key, paw.id)
+      const sessions = pawStepSessions(step)
+      const existing = lessons[lessonId]
+      if (existing?.completedAt != null && existing.sessionsDone >= sessions) continue
+      next ??= { ...lessons }
+      next[lessonId] = {
+        ...existing,
+        completedAt: existing?.completedAt ?? now,
+        bestAccuracy: Math.max(existing?.bestAccuracy ?? 0, 1),
+        timesCompleted: Math.max(existing?.timesCompleted ?? 0, 1),
+        sessionsDone: Math.max(existing?.sessionsDone ?? 0, sessions),
+      }
+    }
+  }
+  return next ?? lessons
+}
+
+/** Paw pertama yang belum lulus telapaknya, atau null kalau semua Paw sudah selesai. */
+export function nextIncompletePawId(progress: ProgressDoc): string | null {
+  return mapPaws.find((paw) => !pawEvidence(progress, 'palm', paw.id))?.id ?? null
+}
 
 /** Id Paw dari id langkah di peta (`paw-03:two`), atau null untuk pelajaran lama. */
 export function pawOfNode(id: string): string | null {

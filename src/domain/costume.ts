@@ -1,4 +1,5 @@
 import type { Course } from './content'
+import { PAWS_PER_STAGE, isPawId, mapPaws, pawIndexOf } from './pawMap'
 
 /** Id kostum set lama (pensiun). Hanya dipakai migrasi lemari (sistem keping) untuk menghitung kostum yang dulu dimiliki; tidak ada gambarnya lagi. */
 export const COSTUMES = [
@@ -109,10 +110,17 @@ export const KANA_MASTERY_SET: SetId = 'kaligrafer-kana'
 /** Set eksklusif untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
 export const PLACEMENT_SETS: Partial<Record<number, SetId>> = { 1: 'samurai' }
 
-/** Set eksklusif yang didapat kalau tes awal menempatkan pengguna di `startUnit`. */
+/** Set eksklusif yang didapat kalau tes awal menempatkan pengguna di `startUnit` (baik jalur unit maupun jalur Paw). */
 export function placementCostumes(course: Course, startUnit: string | undefined): SetId[] {
+  if (!startUnit) return []
+  // Jalur Paw Kota 1 (Fukuoka 18 Paw): melewati Tahap 1 penuh (Paw 1 dan 2) memberi set eksklusif Tahap 1.
+  if (isPawId(startUnit)) {
+    const index = pawIndexOf(startUnit)
+    const set = PLACEMENT_SETS[1]
+    return set && index >= PAWS_PER_STAGE && mapPaws.length >= PAWS_PER_STAGE ? [set] : []
+  }
   const order = course.stages.flatMap((stage) => stage.units.map((unit) => unit.id))
-  const start = startUnit ? order.indexOf(startUnit) : -1
+  const start = order.indexOf(startUnit)
   if (start < 0) return []
   return course.stages.flatMap((stage) => {
     const set = PLACEMENT_SETS[stage.id]

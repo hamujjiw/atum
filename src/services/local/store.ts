@@ -20,6 +20,7 @@ import { pawEvidence } from '@/domain/paw01'
 import { pawTeaching } from '@/domain/pawSteps'
 import { CURRICULUM_VERSION, emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import { newSrsItem } from '@/domain/srs'
+import { sanitizeAppState } from '@/domain/stateSafety'
 import type { AppState } from '../types'
 import fukuokaMap from '../../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 import hiroshimaMap from '../../../content/migrations/hiroshima-v11.json' with { type: 'json' }
@@ -151,6 +152,7 @@ interface CourseUnitLite {
 const COURSE_UNITS = (courseJson as unknown as Course).stages.flatMap(
   (stage) => stage.units as unknown as CourseUnitLite[],
 )
+const VALID_UNIT_IDS: ReadonlySet<string> = new Set(COURSE_UNITS.map((unit) => unit.id))
 /** Kunci progres kota sesudah Fukuoka: pelajaran atau unit di Hiroshima dan seterusnya. */
 const LATER_CITY_KEY = /^(k[2-9]-|u\d+|cerita-k[2-9]-|cerita-u\d+)/
 
@@ -328,9 +330,39 @@ function migrateCloset(state: AppState, now: number): AppState {
 }
 
 export function migrate(input: AppState, now = Date.now()): AppState {
+  // Pastikan struktur dasar progress/srs/user tidak null sebelum migrasi versi berjalan (tanpa
+  // menghapus lencana/startUnit lama yang masih akan dipetakan oleh remapFukuoka / remapHiroshima).
+  const guarded: AppState = {
+    ...initialState(),
+    ...input,
+    progress: {
+      ...emptyProgress(),
+      ...(input.progress && typeof input.progress === 'object' ? input.progress : {}),
+      lessons:
+        input.progress?.lessons &&
+        typeof input.progress.lessons === 'object' &&
+        !Array.isArray(input.progress.lessons)
+          ? input.progress.lessons
+          : {},
+      units:
+        input.progress?.units &&
+        typeof input.progress.units === 'object' &&
+        !Array.isArray(input.progress.units)
+          ? input.progress.units
+          : {},
+    },
+    srs: {
+      items:
+        input.srs?.items && typeof input.srs.items === 'object' && !Array.isArray(input.srs.items)
+          ? input.srs.items
+          : {},
+      ...(input.srs?.words !== undefined ? { words: input.srs.words } : {}),
+      ...(input.srs?.kanji !== undefined ? { kanji: input.srs.kanji } : {}),
+    },
+  }
   const base = migrateCloset(
     remapHiroshima(
-      flagLegacyLessons(remapFukuoka(splitUnits(shiftCities(resetCurriculum(input))), now)),
+      flagLegacyLessons(remapFukuoka(splitUnits(shiftCities(resetCurriculum(guarded))), now)),
       now,
     ),
     now,
@@ -350,7 +382,7 @@ export function migrate(input: AppState, now = Date.now()): AppState {
     progress === base.progress && items === base.srs.items
       ? base
       : { ...base, progress, srs: { ...base.srs, items } }
-  if (!state.user) return state
+  if (!state.user) return sanitizeAppState(state, VALID_UNIT_IDS, now)
   let user = state.user
   const mascot: unknown = user.mascot
   if (mascot !== undefined && !isMascot(mascot)) {
@@ -385,7 +417,8 @@ export function migrate(input: AppState, now = Date.now()): AppState {
     const granted = grantKanaMasterySet(baseCloset, true, user.badges['penakluk-kana'] ?? now)
     if (granted !== user.closet) user = { ...user, closet: granted }
   }
-  return user === state.user ? state : { ...state, user }
+  const migrated = user === state.user ? state : { ...state, user }
+  return sanitizeAppState(migrated, VALID_UNIT_IDS, now)
 }
 
 function load(): AppState {
