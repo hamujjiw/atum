@@ -1,7 +1,8 @@
 import { confusablesOf } from './confusable'
 import type { Item, Question } from './content'
+import { rankDistractors, scoreItemDistractor } from './jlptDistractors'
 import { hiraganaToKatakana } from './romaji'
-import { isSentence } from './sessionVariety'
+import { challengeTier, isSentence, sharesTargetVocab } from './sessionVariety'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 import { isOneMora } from './voice'
@@ -36,7 +37,13 @@ export function distractors(
     .filter((item): item is Item => Boolean(item))
   const known = confusable.filter((item) => learned.has(item.id))
   const rest = pool(items, target, learned).filter((item) => !known.includes(item))
-  const chosen = [...sample(known, 2), ...shuffle([...known, ...rest])]
+  const orderedRest =
+    target.type === 'vocab'
+      ? rankDistractors(rest, (candidate) =>
+          scoreItemDistractor(target, candidate, pick(target) === target.jp ? 'jp' : 'meaning'),
+        )
+      : shuffle(rest)
+  const chosen = [...sample(known, 2), ...shuffle(known), ...orderedRest]
   const seen = new Set([key(target)])
   return chosen
     .filter((item) => {
@@ -98,6 +105,13 @@ function patternQuestion(
         (question.type !== 'L02' || !voiced || voiced(question.audioText)),
     ),
   )
+  // Eskalasi pola sesuai level SRS: level tinggi mendahulukan rumpang/susun (L09/L06) di atas pilihan pasif.
+  const level = srs[id]?.lvl ?? 1
+  if (level >= 3) {
+    candidates.sort((a, b) => challengeTier(b) - challengeTier(a))
+  } else if (level <= 1) {
+    candidates.sort((a, b) => challengeTier(a) - challengeTier(b))
+  }
   const found = candidates[0]
   if (!found) return []
   used.add(found)
@@ -240,10 +254,28 @@ export function buildReviewQuestions(
       },
     ]
   })
-  return questions.filter(
+  const valid = questions.filter(
     (question) =>
       question.items.some((id) => dictionary[id]?.type === 'pattern') ||
       !('choices' in question) ||
       (question.choices.length === 4 && new Set(question.choices).size === 4),
   )
+  // Hindari tipe soal identik dan target kata berurutan di sesi ulangan.
+  const remaining = [...valid]
+  const ordered: Question[] = []
+  while (remaining.length > 0) {
+    const last = ordered.at(-1)
+    let best = 0
+    if (last) {
+      const both = remaining.findIndex(
+        (candidate) => candidate.type !== last.type && !sharesTargetVocab(candidate, last),
+      )
+      const diffVocab = remaining.findIndex((candidate) => !sharesTargetVocab(candidate, last))
+      const diffType = remaining.findIndex((candidate) => candidate.type !== last.type)
+      best = both >= 0 ? both : diffVocab >= 0 ? diffVocab : diffType >= 0 ? diffType : 0
+    }
+    const [picked] = remaining.splice(best, 1)
+    if (picked) ordered.push(picked)
+  }
+  return ordered
 }
