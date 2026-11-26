@@ -34,7 +34,6 @@ async function seed(page: Page, migrated: boolean) {
   await page.evaluate(
     ({ migrated, id }) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-      state.user.contentVersion = migrated ? 9 : 10
       state.user.settings = {
         ...state.user.settings,
         city: 'fukuoka',
@@ -145,7 +144,8 @@ test('session variety retains questions whose approved context or feedback would
   }
 })
 
-for (const migrated of [false, true]) {
+// Varian akun lama (tiket Hiroshima dari kurikulum lama) dihapus: data versi lama kini di-reset (reset.spec.ts).
+for (const migrated of [false]) {
   test(`café handoff and seven-day transfer check for a ${migrated ? 'migrated' : 'new-curriculum'} account`, async ({
     page,
     browserName,

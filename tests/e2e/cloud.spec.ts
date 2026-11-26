@@ -132,44 +132,6 @@ for (const account of ['new', 'migrated'] as Account[]) {
   })
 }
 
-test('akun: migrasi Hiroshima v11 ditarik dan dikirim kembali tanpa mengubah SRS', async ({
-  page,
-}) => {
-  const server = await fakeSupabase(page, [RINA])
-  const now = Date.now()
-  const state = accountState('migrated', now)
-  const oldLesson = { completedAt: now - 1, bestAccuracy: 0.9, timesCompleted: 1, sessionsDone: 3 }
-  const saved = { lvl: 2, due: now - 1, ok: 3, ng: 1, last: now - 100 }
-  seedProfile(server, RINA.id, 'Rina', 9, {
-    closet: state.user!.closet,
-    settings: { ...state.user!.settings, arrivals: ['fukuoka', 'hiroshima'] },
-  })
-  server.seed('progress', {
-    user_id: RINA.id,
-    lessons: { ...state.progress.lessons, 'u3-l2': oldLesson },
-    units: { ...state.progress.units, 'tiket-hiroshima': { status: 'completed' } },
-    placement: { result: 'u3', takenAt: now - 2, kana: state.progress.kana },
-    guest_lesson_used: false,
-  })
-  server.seed('srs', { user_id: RINA.id, items: { 'vocab:ima': saved } })
-  await start(page)
-  await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
-  await expect
-    .poll(() => server.tables.profiles.get(RINA.id)?.content_version)
-    .toBe(CURRICULUM_VERSION)
-  await expect
-    .poll(() => server.tables.progress.get(RINA.id)?.lessons)
-    .toMatchObject({ 'h-u1-l1': { fromLegacy: true }, 'h-u1-l2': { fromLegacy: true } })
-  expect(server.tables.progress.get(RINA.id)?.lessons).not.toHaveProperty('u3-l2')
-  expect(server.tables.progress.get(RINA.id)?.placement).toEqual({
-    result: 'h-u1',
-    takenAt: now - 2,
-    kana: state.progress.kana,
-  })
-  expect(server.tables.srs.get(RINA.id)?.items).toEqual({ 'vocab:ima': saved })
-})
-
 test('akun: bukti kana tersimpan bersama hasil penempatan lama dan ditarik lagi', async ({
   page,
 }) => {
@@ -603,22 +565,52 @@ test('akun: progres dari kurikulum lama diulang dari awal dan dikirim lagi', asy
   seedProfile(server, RINA.id, 'Rina', RESET_BEFORE_VERSION - 1)
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  // Versi lama diulang total: onboarding diisi lagi, lalu tes penempatan yang baru.
+  // Rilis N5: versi lama diulang total, kucing tetap, onboarding diisi lagi.
   await expect(page).toHaveURL(/\/onboarding/)
-  // Tanpa pengumuman reset: pengguna langsung mengisi onboarding lagi.
-  await expect(page.getByRole('alertdialog')).toHaveCount(0)
+  const notice = page.getByRole('dialog', { name: 'Kurikulum atum diperbarui' })
+  await expect(notice).toBeVisible()
   const pulled = await localState(page)
   expect(pulled.user).toMatchObject({
     displayName: 'Rina',
     onboarding: null,
+    mascot: 'miko',
     contentVersion: CURRICULUM_VERSION,
   })
+  expect(pulled.user.stats.xpTotal).toBe(0)
   expect(pulled.progress.lessons).toEqual({})
+  expect(pulled.progress.placement).toBeNull()
   expect(pulled.srs.items).toEqual({})
   await expect
     .poll(() => server.tables.profiles.get(RINA.id)?.content_version)
     .toBe(CURRICULUM_VERSION)
-  expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
+  const profile = server.tables.profiles.get(RINA.id)!
+  expect(profile.costume).toBeNull()
+  expect(profile.mascot).toBe('miko')
+  expect((profile.stats as { xpTotal: number }).xpTotal).toBe(0)
+  expect(profile.onboarding).toBeNull()
+  await notice.getByRole('button', { name: 'Mulai lagi' }).click()
+  await expect(notice).toBeHidden()
+
+  // Perangkat lain yang masih menyimpan data versi lama (belum terkirim) tidak bisa mengembalikannya ke akun:
+  // datanya di-reset saat dimuat, sebelum dikirim.
+  const legacy = accountState('migrated')
+  legacy.auth = { status: 'linked', provider: 'email', uid: RINA.id }
+  legacy.user!.contentVersion = RESET_BEFORE_VERSION - 1
+  legacy.user!.stats.xpTotal = 4200
+  await page.evaluate(
+    ([state, uid]) => {
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+      localStorage.setItem('atum:sync', JSON.stringify({ uid, dirty: true }))
+    },
+    [legacy, RINA.id] as const,
+  )
+  await page.reload()
+  await expect(page.getByRole('dialog', { name: 'Kurikulum atum diperbarui' })).toBeVisible()
+  await expect
+    .poll(() => (server.tables.profiles.get(RINA.id)?.stats as { xpTotal?: number })?.xpTotal)
+    .toBe(0)
+  expect(server.tables.profiles.get(RINA.id)?.content_version).toBe(CURRICULUM_VERSION)
+  expect(server.tables.progress.get(RINA.id)?.lessons).toEqual({})
 })
 
 test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ page }) => {

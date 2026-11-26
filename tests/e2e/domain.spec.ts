@@ -132,7 +132,7 @@ import unitFU9 from '../../content/units/f-u9.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
-import { BADGE_IDS } from '../../src/domain/progressModel.ts'
+import { BADGE_IDS, CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { applyStudied, displayStreak, type Stats } from '../../src/domain/goals.ts'
 import {
   aidOn,
@@ -714,7 +714,7 @@ test('migrasi lemari saat dimuat: dari kepemilikan sistem keping, sekali per ver
     course.stages.find((stage) => stage.id === stageId)!.units.map((unit) => unit.id)
   const base = () => {
     const state = initialState()
-    state.user = { ...newUser(1111), contentVersion: 11, closet: undefined }
+    state.user = { ...newUser(1111), contentVersion: CURRICULUM_VERSION, closet: undefined }
     // Tahap 1 dan tahap 2 tamat: enam kostum set lama.
     for (const id of [...unitsOf(1), ...unitsOf(2)])
       state.progress.units[id] = { status: 'completed', testScore: 0.9 }
@@ -787,7 +787,7 @@ test('kucing tidak tumbuh: data lama dengan catStage dan lencana anak-kucing dim
     user: {
       displayName: null,
       provider: null,
-      contentVersion: 1,
+      contentVersion: CURRICULUM_VERSION,
       onboarding: null,
       settings: {},
       stats: {

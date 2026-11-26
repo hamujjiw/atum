@@ -100,6 +100,11 @@ export const t = {
     needsAccount: 'Masuk ke akunmu dulu untuk mengirim laporan.',
     failed: 'Laporan belum terkirim. Coba lagi sebentar.',
   },
+  resetNotice: {
+    title: 'Kurikulum atum diperbarui',
+    body: 'Progresmu dimulai lagi dari awal supaya pelajarannya runtut. Kucingmu dan pengaturanmu tetap ada.',
+    action: 'Mulai lagi',
+  },
   common: {
     continue: 'Lanjut',
     check: 'Periksa',

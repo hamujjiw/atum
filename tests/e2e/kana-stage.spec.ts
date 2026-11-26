@@ -8,7 +8,6 @@ import {
   kanaQuestions,
   KANA_GROUPS,
 } from '../../src/domain/kanaGate.ts'
-import kana from '../../content/kana.json' with { type: 'json' }
 import voice from '../../src/assets/voice/index.json' with { type: 'json' }
 import type { AppState } from '../../src/services/types.ts'
 
@@ -146,50 +145,7 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(page).toHaveURL(/\/belajar$/)
 })
 
-test('migrated learner keeps prior progress but old kana SRS and placement cannot open paws', async ({
-  page,
-}) => {
-  const state = accountState('migrated')
-  delete state.progress.kana
-  state.progress.placement = { result: 'f-u2', takenAt: Date.now() - 1000 }
-  const sample = { lvl: 6, due: 1, ok: 9, ng: 0, last: 1 }
-  for (const script of Object.values(kana))
-    for (const cell of Object.values(script).flat(2)) if (cell) state.srs.items[cell.id] = sample
-  await seedAccount(page, state)
-  for (const path of [
-    '/pelajaran/paw-01',
-    '/pelajaran/f-u1-l1',
-    '/ulangan-unit/f-u1',
-    '/ujian-tahap/1',
-    '/lompat-tahap/1',
-    '/tes',
-  ]) {
-    await page.goto(path)
-    await expect(page).toHaveURL(/\/kana$/)
-  }
-  const migrated: AppState = await page.evaluate(async () => {
-    const module = '/src/services/local/store.ts'
-    const { store } = await import(module)
-    return store.getState()
-  })
-  expect(migrated.progress.placement).toEqual(state.progress.placement)
-  expect(migrated.progress.lessons['f-u1-l2']).toMatchObject({
-    fromLegacy: true,
-    timesCompleted: 1,
-  })
-  expect(migrated.srs.items['kana:hira:a']).toEqual(sample)
-
-  await page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }).click()
-  await tap(page, 'Lanjut').click()
-  await answerQuestions(page, KANA_GROUPS)
-  await expect(heading(page, 'Kana lulus')).toBeVisible()
-  await page.reload()
-  await tap(page, 'Lanjutkan pelajaran').click()
-  await expect(page).toHaveURL(/\/belajar$/)
-  expect((await saved(page)).progress.lessons).toEqual(migrated.progress.lessons)
-  expect((await saved(page)).srs.items['kana:hira:a']).toEqual(sample)
-})
-
+// Tes migrasi akun lama dihapus: data versi lama kini di-reset rilis N5 (reset.spec.ts).
 for (const [viewportWidth, viewportHeight] of [
   [360, 640],
   [375, 660],

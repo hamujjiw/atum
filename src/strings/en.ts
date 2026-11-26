@@ -83,6 +83,11 @@ export const t: Strings = {
     needsAccount: 'Sign in to your account first to send a report.',
     failed: 'The report didn’t go through. Try again in a moment.',
   },
+  resetNotice: {
+    title: 'atum has a new curriculum',
+    body: 'Your progress starts over so the lessons build in order. Your cat and your settings are still here.',
+    action: 'Start again',
+  },
   common: {
     continue: 'Continue',
     check: 'Check',

@@ -158,10 +158,6 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(journey.getByText(/^\d+ \/ \d+$/)).toHaveCount(0)
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(saved.user.contentVersion).toBe(course.contentVersion)
-    if (account === 'migrated') {
-      expect(Object.keys(saved.progress.lessons).some((id) => id.startsWith('f-u'))).toBe(true)
-      expect(saved.progress.units['k1-u1']).toBeUndefined()
-    }
     await page.goto('/belajar')
     const sign = page.getByRole('img', { name: /Papan stasiun Fukuoka.*N5/ })
     await expect(sign).toBeVisible()

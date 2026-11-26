@@ -114,6 +114,7 @@ export function createSync(supabase: SupabaseClient) {
     pulledClosetVersion = Number((row.closet as { migrated?: number } | null)?.migrated ?? 0) || 0
     const base = newUser(Date.parse(row.created_at))
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
+    const settings = { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) }
     return {
       user: {
         ...base,
@@ -121,11 +122,17 @@ export function createSync(supabase: SupabaseClient) {
         provider: row.provider === 'google' || row.provider === 'email' ? row.provider : null,
         contentVersion: row.content_version,
         onboarding,
-        // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi.
-        mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
+        // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi, kecuali
+        // kucingnya dibawa dari sebelum reset rilis N5 (`adopted`).
+        mascot:
+          onboarding || settings.adopted
+            ? isMascot(row.mascot)
+              ? row.mascot
+              : DEFAULT_MASCOT
+            : undefined,
         // Kolom kosong (`{}`) berarti akun ini belum dimigrasi dari sistem keping: migrate() yang mengisinya.
         closet: normalizeCloset(row.closet),
-        settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
+        settings,
         stats: {
           ...base.stats,
           ...fromJson<Partial<UserDoc['stats']>>(row.stats),

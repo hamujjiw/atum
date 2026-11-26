@@ -26,7 +26,6 @@ for (const account of ['new', 'migrated'] as const) {
       await page.evaluate((oldLessons) => {
         const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
         const ago = Date.now() - 1000
-        state.user.contentVersion = 9
         state.user.onboarding.startUnit = 'k1-u1'
         state.progress = {
           kana: state.progress.kana,

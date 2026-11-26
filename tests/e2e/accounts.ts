@@ -46,7 +46,8 @@ export function accountState(account: Account, now = Date.now()): AppState {
     romajiNotice: true,
   })
   if (account === 'migrated') {
-    state.user.contentVersion = 9
+    // Sejak reset rilis N5 (versi 12) data versi lama tidak pernah dimuat lagi (lihat reset.spec.ts). Varian ini kini
+    // akun versi sekarang yang masih membawa kunci progres dan hafalan lama, yang harus diabaikan dengan aman.
     for (let u = 1; u <= 4; u++) {
       state.progress.units[`k1-u${u}`] = { status: 'completed' }
       for (let l = 1; l <= 4; l++)

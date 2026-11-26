@@ -72,7 +72,7 @@ KOTA2H = [f'h{n}' for n in range(1, 10)]
 KOTA2 = ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8']
 # Kota 4 (Kobe): b0 memuat kota dan 8 tahap; b1 sampai b8 menambah unitnya per tahap (langkah B4 sampai B11).
 KOTA4 = ['b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8']
-CONTENT_VERSION = 11
+CONTENT_VERSION = 12
 
 
 def run_specs():

@@ -481,34 +481,7 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(heading(page, 'Pasangkan yang cocok')).toBeVisible()
 })
 
-test('Paw 01: an older account keeps mapped lessons and earns new evidence separately', async ({
-  page,
-}) => {
-  const server = await signIn(page, 'migrated')
-  await expect(heading(page, 'Kata baru')).toBeVisible()
-  const before = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
-  expect(before.progress.lessons['f-u1-l1']).toMatchObject({ fromLegacy: true })
-  expect(before.user.stats.xpTotal).toBe(250)
-  expect(Object.keys(before.srs.items).length).toBeGreaterThan(0)
-  expect(before.progress.lessons['paw-01:palm']).toBeUndefined()
-  await teach01(page, 'one', 0)
-  await forward(page)
-  await play01(page, 'one', 0)
-  await expect
-    .poll(() => server.tables.progress.get(profile.id)?.lessons)
-    .toMatchObject({
-      ...before.progress.lessons,
-      'paw-01:one': { sessionsDone: 1 },
-    })
-  await expect.poll(() => server.tables.srs.get(profile.id)?.items).toMatchObject(before.srs.items)
-  await expect
-    .poll(() => server.tables.srs.get(profile.id)?.items)
-    .toHaveProperty('vocab:paw-01:student')
-  await page.reload()
-  await expect(heading(page, 'Kata baru')).toBeVisible()
-  await expect(page.getByText(pawWords.pupil!.jp, { exact: true })).toBeVisible()
-})
-
+// Tes migrasi akun lama dihapus: data versi lama kini di-reset rilis N5 (reset.spec.ts).
 test('Paw 01: checks taught words and patterns in audio, choices, and independent prompts', () => {
   expect(checkPaw01(paw01)).toEqual([])
   const bad = structuredClone(paw01)
