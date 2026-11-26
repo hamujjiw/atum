@@ -137,9 +137,7 @@ for (const file of readdirSync('content')
   const pawNum = Number(file.slice(4, 6))
   const isHiroshima = pawNum >= 19
   const city = isHiroshima ? 'hiroshima' : 'fukuoka'
-  const pack = isHiroshima
-    ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1)
-    : 1
+  const pack = isHiroshima ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1) : 1
   const paw = read(join('content', file))
   const line = (jp) => [false, true].forEach((slow) => add(jp, slow, pack, false, city))
   for (const { jp } of paw.words) add(jp, false, pack, false, city)
