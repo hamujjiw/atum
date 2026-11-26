@@ -845,6 +845,11 @@
   fill: var(--yama-800);
 }
 
+.trophySheen {
+  transform: skewX(-18deg) translateX(0);
+  animation: trophy-sheen 4.6s var(--ease-out) infinite;
+}
+
 .trophyCat {
   position: relative;
   align-self: flex-end;
@@ -1130,6 +1135,18 @@
   }
 }
 
+@keyframes trophy-sheen {
+  0%,
+  18% {
+    transform: skewX(-18deg) translateX(0);
+  }
+
+  52%,
+  100% {
+    transform: skewX(-18deg) translateX(104px);
+  }
+}
+
 @keyframes streak-pop {
   0%,
   100% {
@@ -1157,7 +1174,8 @@
   .bannerJump,
   .bannerShine,
   .bannerStar,
-  .letter {
+  .letter,
+  .trophySheen {
     animation: none;
   }
 

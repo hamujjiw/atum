@@ -651,9 +651,47 @@
 }
 
 .examDone {
+  position: relative;
+  overflow: hidden;
   background: radial-gradient(circle at 50% 30%, var(--color-done-light), var(--color-done) 72%);
   box-shadow: 0 6px 0 var(--color-done-edge);
   color: var(--color-done-ink);
+}
+
+.examDone::after {
+  position: absolute;
+  inset: -20% -50%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    color-mix(in srgb, var(--color-on-color) 28%, transparent) 47%,
+    color-mix(in srgb, var(--color-done-light) 36%, transparent) 50%,
+    color-mix(in srgb, var(--color-on-color) 28%, transparent) 53%,
+    transparent 62%
+  );
+  content: '';
+  pointer-events: none;
+  transform: translateX(-120%);
+  animation: exam-trophy-sheen 4.6s var(--ease-out) infinite;
+}
+
+@keyframes exam-trophy-sheen {
+  0%,
+  18% {
+    transform: translateX(-120%);
+  }
+
+  52%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .examDone::after {
+    display: none;
+    animation: none;
+  }
 }
 
 .levelExamNode {

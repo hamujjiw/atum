@@ -1,4 +1,6 @@
 .glass {
+  position: relative;
+  overflow: hidden;
   border: var(--jlpt-glass-border-width) solid var(--jlpt-glass-border);
   background: var(--jlpt-glass-background);
   box-shadow: var(--shadow-jlpt-glass);
@@ -6,4 +8,40 @@
   backdrop-filter: blur(var(--jlpt-glass-blur));
   color: var(--color-done-strong);
   font-weight: var(--font-weight-heavy);
+}
+
+.glass::after {
+  position: absolute;
+  inset: -20% -50%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    color-mix(in srgb, var(--color-on-color) 28%, transparent) 47%,
+    color-mix(in srgb, var(--color-done-light) 36%, transparent) 50%,
+    color-mix(in srgb, var(--color-on-color) 28%, transparent) 53%,
+    transparent 62%
+  );
+  content: '';
+  pointer-events: none;
+  transform: translateX(-120%);
+  animation: jlpt-sheen 4.6s var(--ease-out) infinite;
+}
+
+@keyframes jlpt-sheen {
+  0%,
+  18% {
+    transform: translateX(-120%);
+  }
+
+  52%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass::after {
+    display: none;
+    animation: none;
+  }
 }
