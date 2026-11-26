@@ -197,7 +197,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Disusun mengikuti JLPT N5 sampai N2',
+    jlpt: 'Mulai dari JLPT N5, N4 menyusul',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',

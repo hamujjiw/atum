@@ -181,7 +181,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Following JLPT levels N5 to N2',
+    jlpt: 'Starts at JLPT N5, with N4 coming next',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
