@@ -24,7 +24,9 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const [setsPath, outDir = 'costume-check-out'] = process.argv.slice(2)
 if (!setsPath) {
   console.error('Pakai: node tools/costume-check/check.mjs <sets.json> [folder-keluaran]')

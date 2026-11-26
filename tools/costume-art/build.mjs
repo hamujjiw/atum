@@ -10,7 +10,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const target = path.join(root, 'src/components/ui/setArtData.ts')
 const source = fs.readFileSync(target, 'utf8')
 
@@ -205,9 +207,10 @@ const NEW = {
         3.6,
       ) +
       shape('M95 50 Q120 56 145 50 Q147 56 145 61 Q120 67 95 61 Q93 56 95 50 Z', '#F2E6D6') +
-      line('M108 32 Q111 41 110 50', '#E3D3BE', 1.6) +
-      line('M132 32 Q129 41 130 50', '#E3D3BE', 1.6) +
-      dot(120, 56, 3.2, C.coral, 1.8) +
+      line('M108 28 Q111 39 110 50', '#D9C4AA', 1.8) +
+      line('M120 24 V51', '#D9C4AA', 1.6) +
+      line('M132 28 Q129 39 130 50', '#D9C4AA', 1.8) +
+      dot(120, 56, 3.4, C.coral, 1.8) +
       shine(104, 26, 5, 2.6, -25),
     body: body({
       base: C.cream,
@@ -365,12 +368,12 @@ const NEW = {
     top: 8,
     head:
       shape('M88 60 C85 36 102 26 120 26 C138 26 155 36 152 60 Z', C.mint, 3.6) +
-      line('M104 31 Q101 44 102 55', '#A5DDBA', 1.6) +
-      line('M120 27 V56', '#A5DDBA', 1.6) +
-      line('M136 31 Q139 44 138 55', '#A5DDBA', 1.6) +
+      line('M104 31 Q101 44 102 55', '#96D6AE', 1.8) +
+      line('M120 27 V56', '#96D6AE', 1.8) +
+      line('M136 31 Q139 44 138 55', '#96D6AE', 1.8) +
       shape('M85 52 Q120 60 155 52 Q158 59 154 65 Q120 73 86 65 Q82 59 85 52 Z', C.mint, 2.4) +
       [94, 102, 110, 118, 126, 134, 142, 150]
-        .map((x) => line(`M${x} ${57 + Math.abs(x - 120) * 0.05} v6`, '#A5DDBA', 1.6))
+        .map((x) => line(`M${x} ${57 + Math.abs(x - 120) * 0.05} v6`, '#96D6AE', 1.6))
         .join('') +
       dot(120, 19, 10, C.cream, 2.4) +
       shine(116, 15, 3.4, 1.8, -25) +
@@ -386,8 +389,9 @@ const NEW = {
           C.mint,
         ) +
         shape('M97 184 Q92 196 94 208 Q99 211 105 208 Q103 196 107 186 Z', C.mint) +
-        line('M95.5 196 Q100 197.5 104.5 196', C.white, 1.6) +
-        line('M95 202 Q100 203.5 105 202', C.white, 1.6) +
+        line('M95.5 196 Q100 197.5 104.5 196', C.white, 1.8) +
+        line('M95 202 Q100 203.5 105 202', C.white, 1.8) +
+        line('M96 208 v4 M100 209 v4 M104 208 v4', '#93D3AE', 1.6) +
         `<rect x="128" y="193" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
         `<rect x="128" y="204" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
         line(
@@ -422,6 +426,8 @@ const NEW = {
         2.4,
       ) +
       line('M110 34 Q120 36 130 33', '#EAD9C0', 1.4) +
+      shape('M114 25 C109 21 112 17 118 21 Z', C.mint, 1.6) +
+      shape('M127 25 C132 21 129 17 123 21 Z', C.mint, 1.6) +
       line('M121 21 Q123 13 129 10', INK, 2) +
       dot(121, 20, 5.6, '#EF6F7A', 2.2) +
       shine(119, 18, 1.8, 1, -30, '.7'),
@@ -642,6 +648,7 @@ const HAT_VARIANTS = {
           '#7F8ACF',
           3.6,
         ) +
+        line('M90 63.5 Q120 67.5 150 63.5', C.butter, 2) +
         moon(131, 45, 8.4, -25) +
         star(112, 44, 3, C.butter, 1.4) +
         star(122, 33, 2.4, C.butter, 1.2) +

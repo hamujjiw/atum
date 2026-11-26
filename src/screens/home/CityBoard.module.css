@@ -223,14 +223,41 @@
   gap: 6px;
   min-height: var(--tap-min);
   padding: 0 var(--space-3);
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-border);
   color: var(--color-primary-ink);
   font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-caption-leading);
   cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .change:hover {
+    background: var(--color-primary-faint);
+    border-color: var(--color-primary-border);
+  }
+}
+
+.change:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .change {
+    transition: none;
+  }
+
+  .change:active {
+    transform: none;
+  }
 }
 
 .change:focus-visible {
