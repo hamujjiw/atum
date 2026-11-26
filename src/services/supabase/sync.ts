@@ -130,22 +130,22 @@ export function createSync(supabase: SupabaseClient) {
           ...base.stats,
           ...fromJson<Partial<UserDoc['stats']>>(row.stats),
         },
-        history: fromJson<UserDoc['history']>(row.history),
-        badges: fromJson<UserDoc['badges']>(row.badges),
+        history: fromJson<UserDoc['history']>(row.history) ?? {},
+        badges: fromJson<UserDoc['badges']>(row.badges) ?? {},
       },
       progress: progress.data
         ? {
-            lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons),
-            units: fromJson<ProgressDoc['units']>(progress.data.units),
+            lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons) ?? {},
+            units: fromJson<ProgressDoc['units']>(progress.data.units) ?? {},
             ...placementFromRow(progress.data.placement),
-            guestLessonUsed: progress.data.guest_lesson_used,
+            guestLessonUsed: Boolean(progress.data.guest_lesson_used),
             lastAccuracy: progress.data.last_accuracy ?? undefined,
           }
         : emptyProgress(),
       srs: {
-        items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}),
-        words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}),
-        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}),
+        items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}) ?? {},
+        words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}) ?? {},
+        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}) ?? {},
       },
     }
   }
@@ -294,10 +294,16 @@ export function createSync(supabase: SupabaseClient) {
       connectedUid = uid
       // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
       // kucingnya memakai pilihan lama: kirim balik supaya akun ikut berganti.
+      const sanitizedChanged =
+        next.user?.onboarding?.startUnit !== remote.user.onboarding?.startUnit ||
+        next.progress.placement?.result !== remote.progress.placement?.result ||
+        next.user?.settings.city !== remote.user.settings?.city ||
+        next.user?.closet?.wear !== remote.user.closet?.wear
       const reset =
         next.user?.contentVersion !== remote.user.contentVersion ||
         (next.user?.closet?.migrated ?? 0) !== pulledClosetVersion ||
         next.user?.settings.look !== remote.user.settings?.look ||
+        sanitizedChanged ||
         closetChanged ||
         kanaChanged
       writeMeta({ uid, dirty: reset })
@@ -307,18 +313,20 @@ export function createSync(supabase: SupabaseClient) {
     // Data demo dari akun admin tidak pernah dikirim ke akun: akun kosong mulai dari awal.
     const own = local.demo.admin
       ? { ...initialState(), demo: { homeStatus: 'normal' as const } }
-      : local
+      : migrate(local)
     const user = own.user ?? newUser(Date.now())
-    apply({
-      ...own,
-      auth,
-      user: {
-        ...user,
-        provider: info.provider,
-        email: info.email,
-        displayName: user.displayName ?? info.name,
-      },
-    })
+    apply(
+      migrate({
+        ...own,
+        auth,
+        user: {
+          ...user,
+          provider: info.provider,
+          email: info.email,
+          displayName: user.displayName ?? info.name,
+        },
+      }),
+    )
     connectedUid = uid
     writeMeta({ uid, dirty: true })
     await flush()

@@ -88,7 +88,7 @@ export function isLessonDone(progress: ProgressDoc, lesson: LessonMeta): boolean
  * pengguna sudah mulai belajar di tahap itu sebelum gerbangnya ada.
  */
 function gateOpen(progress: ProgressDoc, stage: StageMeta, kanaReady: boolean): boolean {
-  if (!stage.kanaGate || kanaReady) return true
+  if (!stage.kanaGate || kanaReady || pawMapDone(progress)) return true
   if (progress.units[stage.kanaGate]?.status === 'completed') return true
   return stage.units.some(
     (unit) =>

@@ -1,5 +1,6 @@
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
+import { isPawStageId, pawStageNumberOf } from '@/domain/pawMap'
 import { tahapOf } from '@/domain/city'
 import type { UnitMeta } from '@/domain/content'
 import { useCueOnMount } from '@/hooks/useCue'
@@ -13,6 +14,10 @@ import { Award, BadgeRow, Confetti, Sparkburst } from './Summary'
 import styles from './Lesson.module.css'
 
 function tahapOfId(id: number) {
+  if (isPawStageId(id)) {
+    const num = pawStageNumberOf(id) ?? 1
+    return ((num - 1) % 8) + 1
+  }
   const stage = course.stages.find((item) => item.id === id)
   return stage ? tahapOf(stage) : undefined
 }
