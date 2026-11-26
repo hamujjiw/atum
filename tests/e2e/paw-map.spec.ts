@@ -4,7 +4,13 @@ import stages from '../../content/stages.json' with { type: 'json' }
 import type { Course, ExamContent } from '../../src/domain/content.ts'
 import { focusFor, focusUnlocked } from '../../src/domain/focus.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
-import { buildPawMap, mapPaws, PAW_CITY_STAGE, pawStageExams } from '../../src/domain/pawMap.ts'
+import {
+  allPawStageExams,
+  buildPawMap,
+  mapPaws,
+  PAW_CITY_STAGE,
+  pawStageExams,
+} from '../../src/domain/pawMap.ts'
 import { readdirSync, readFileSync } from 'node:fs'
 import { initialState } from '../../src/services/local/store.ts'
 import { play01, teach01 } from './paw01Play.ts'
@@ -208,13 +214,17 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
       ),
     }))
   }, '/src/screens/lesson/pawExam.ts')
-  expect(banks).toHaveLength(pawStageExams.length + 1)
+  // Satu bank per tahap Fukuoka dan Hiroshima, ditambah ujian kota masing-masing (b185874).
+  expect(banks.map((bank) => bank.id).sort()).toEqual(
+    [...allPawStageExams.map(({ id }) => id), 'paw-fukuoka-ujian', 'paw-hiroshima-ujian'].sort(),
+  )
   for (const bank of banks) {
     expect(bank.aided, bank.id).toBeGreaterThan(0)
     expect(bank.bare, bank.id).toBeGreaterThan(0)
     expect(new Set(bank.texts).size, bank.id).toBe(bank.size)
   }
   expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(24)
+  expect(banks.find((bank) => bank.id === 'paw-hiroshima-ujian')?.size).toBe(24)
 })
 
 test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {

@@ -16,25 +16,31 @@ const PASS = 0.8
 
 type Pool = { listen: Question[]; read: Question[] }
 
+const sentenceOf = (question: Question) =>
+  question.type === 'L02'
+    ? question.audioText
+    : question.type === 'L03'
+      ? question.prompt.jp
+      : question.id
+
+/** Satu kalimat cukup diuji sekali, dengar atau baca, supaya jawabannya tidak bocor ke soal lain. */
+function onceEach(questions: Question[]): Question[] {
+  const seen = new Set<string>()
+  return questions.filter((question) => {
+    const key = sentenceOf(question)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
+}
+
 /** Soal dengar dan baca dari langkah pelajaran dan telapak tiap Paw, tanpa ulasan yang mengulangnya. */
 function poolOf(id: string, steps: { key: string; questions: Question[] }[]): Pool {
   const questions = steps
     .filter((step) => step.key !== 'review')
     .flatMap((step) => step.questions)
     .map((question) => ({ ...question, id: `${id}:${question.id}` }))
-  // Satu kalimat cukup diuji sekali, dengar atau baca, supaya jawabannya tidak bocor ke soal lain.
-  const seen = new Set<string>()
-  const unique = questions.filter((question) => {
-    const key =
-      question.type === 'L02'
-        ? question.audioText
-        : question.type === 'L03'
-          ? question.prompt.jp
-          : question.id
-    if (seen.has(key)) return false
-    seen.add(key)
-    return true
-  })
+  const unique = onceEach(questions)
   return {
     listen: unique.filter((question) => question.type === 'L02'),
     read: unique.filter((question) => question.type === 'L03'),
@@ -86,10 +92,11 @@ const stageExam = ({ id, paws }: (typeof allPawStageExams)[number]): ExamContent
   return {
     id,
     passScore: PASS,
-    questions: [
+    // Paw kedua sering mengulang kalimat Paw pertama di sesinya; di bank tahap tetap sekali.
+    questions: onceEach([
       ...own.flatMap((pool) => pool.listen),
       ...own.flatMap((pool) => pool.read.map(bare)),
-    ],
+    ]),
   }
 }
 
