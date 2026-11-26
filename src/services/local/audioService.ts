@@ -230,7 +230,8 @@ if (webAudio) {
 function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
   const token = playToken
   const ctx = audioContext()
-  void clipBuffer(ctx, text, slow, speaker).then((buffer) => {
+  const ready = ctx.state === 'running' ? Promise.resolve() : ctx.resume().catch(() => undefined)
+  void Promise.all([clipBuffer(ctx, text, slow, speaker), ready]).then(([buffer]) => {
     if (token !== playToken) return
     if (!buffer) {
       speak(text, slow, false)

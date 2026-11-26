@@ -89,6 +89,8 @@ interface LessonPlayerProps {
   labelTone?: 'gold'
   romajiMode?: RomajiMode
   kanaStage?: boolean
+  /** Bisukan suara saat mengetuk pilihan bahasa Jepang (misalnya mode tes JLPT). */
+  muteChoiceAudio?: boolean
   onExit: () => void
   onFinish: (result: PlayerResult) => void
   /** Rentang bilah kemajuan untuk rangkaian yang dibagi beberapa sesi, misalnya tes penempatan. */
@@ -133,6 +135,7 @@ export function LessonPlayer({
   labelTone,
   romajiMode = 'never',
   kanaStage = false,
+  muteChoiceAudio = false,
   onExit,
   onFinish,
   progressRange,
@@ -147,7 +150,8 @@ export function LessonPlayer({
   )
   const { user, srs } = useAppState()
   const active = useActiveSrs()
-  const autoAudio = !fixedTeaching && (user?.settings.autoAudio ?? true)
+  const autoAudio = user?.settings.autoAudio ?? true
+  const cardAutoAudio = !fixedTeaching && autoAudio
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = !fixedTeaching && (mode === 'lesson' || mode === 'learn')
   const silent = mode === 'placement'
@@ -547,7 +551,7 @@ export function LessonPlayer({
               showRomaji={romajiMode !== 'never'}
               key={toTeach}
               item={items[toTeach]}
-              autoAudio={autoAudio}
+              autoAudio={cardAutoAudio}
               onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
             />
           </AidContext>
@@ -598,6 +602,7 @@ export function LessonPlayer({
                         selected={choice}
                         onSelect={(value) => phase === 'answering' && setChoice(value)}
                         autoAudio={autoAudio}
+                        muteChoiceAudio={muteChoiceAudio}
                         hintIds={hintIds}
                         newIds={newWordIds}
                         openIds={freshWordIds}
@@ -608,6 +613,7 @@ export function LessonPlayer({
                       <MatchExercise
                         question={question}
                         showHint={!fixedTeaching}
+                        muteChoiceAudio={muteChoiceAudio}
                         onDone={(hadMistake, itemResults) =>
                           onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
                         }
@@ -627,6 +633,7 @@ export function LessonPlayer({
                           setWords(nextWords)
                         }}
                         autoAudio={autoAudio}
+                        muteChoiceAudio={muteChoiceAudio}
                         newIds={newWordIds}
                         openIds={freshWordIds}
                         intro={intro}
@@ -639,6 +646,7 @@ export function LessonPlayer({
                         correct={lastCorrect}
                         value={typed}
                         onChange={setTyped}
+                        autoAudio={autoAudio}
                         fragment={typedGrade?.fragment}
                         annotateSubmitted={fixedTeaching}
                         intro={intro}

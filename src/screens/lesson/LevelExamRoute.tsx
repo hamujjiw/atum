@@ -70,6 +70,7 @@ export function LevelExamRoute() {
         questions={questions}
         items={itemsById}
         mode="test"
+        muteChoiceAudio
         label={t.jlpt.exam(level)}
         labelTone="gold"
         onExit={() => navigate('/belajar')}

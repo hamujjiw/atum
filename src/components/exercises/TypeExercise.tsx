@@ -18,6 +18,7 @@ interface TypeExerciseProps {
   correct: boolean | null
   value: string
   onChange: (value: string) => void
+  autoAudio?: boolean
   intro?: ReactNode
   fragment?: string
   annotateSubmitted?: boolean
@@ -99,6 +100,7 @@ export function TypeExercise({
   correct,
   value,
   onChange,
+  autoAudio = true,
   intro,
   fragment,
   annotateSubmitted = false,
@@ -111,9 +113,9 @@ export function TypeExercise({
 
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
-    if (question.audioText && audio) audioService.play(question.audioText)
+    if (question.audioText && autoAudio && audio) audioService.play(question.audioText)
     return () => audioService.stop()
-  }, [question, audio])
+  }, [question, autoAudio, audio])
 
   const title = question.instruction
     ? question.instruction

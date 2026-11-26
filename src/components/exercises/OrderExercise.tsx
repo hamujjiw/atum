@@ -28,6 +28,7 @@ interface OrderExerciseProps {
   picked: number[]
   onChange: (picked: number[], words: string[]) => void
   autoAudio: boolean
+  muteChoiceAudio?: boolean
   newIds?: string[]
   openIds?: string[]
   intro?: ReactNode
@@ -40,6 +41,7 @@ export function OrderExercise({
   picked,
   onChange,
   autoAudio,
+  muteChoiceAudio = false,
   newIds = [],
   openIds = [],
   intro,
@@ -78,7 +80,7 @@ export function OrderExercise({
   useEffect(() => {
     if (sentence && autoAudio && audio) audioService.play(sentence)
     return () => audioService.stop()
-  }, [sentence, autoAudio, audio])
+  }, [question.id, sentence, autoAudio, audio])
 
   // Ubin terbang (FLIP): posisi semua ubin dicatat sebelum berpindah, lalu setiap ubin yang tempatnya
   // berubah digerakkan dari posisi lama ke posisi barunya dan mendarat dengan pantulan kecil.
@@ -227,7 +229,8 @@ export function OrderExercise({
               aria-hidden={used || undefined}
               tabIndex={used ? -1 : undefined}
               onClick={() => {
-                if (!translating && !question.kana && audio) audioService.play(token)
+                if (!translating && !question.kana && audio && !muteChoiceAudio)
+                  audioService.play(token)
                 update([...picked, index])
               }}
             >
