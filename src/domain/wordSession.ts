@@ -1,5 +1,6 @@
 import { cityOfStage } from './city'
 import type { ChoiceQuestionL10, Course, Item, MatchQuestion, Question } from './content'
+import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 
@@ -112,7 +113,12 @@ export function planWordSession(
       ...fresh.map((word) => card(word, 'emoji', pool, 2)),
       ...warm.map((word) => card(word, 'word', pool, 3)),
     ]
-    const matchSet = [...fresh, ...warm]
+    const matchSet = pickMatchItems(
+      [...fresh, ...warm],
+      [...fresh, ...learned],
+      (item) => ({ id: item.id, left: item.jp, right: meaningOf(item) }),
+      MATCH_PAIRS,
+    )
     if (matchSet.length >= 3) questions.push(match(matchSet))
     questions.push(...shuffle(fresh).map((word) => card(word, 'word', pool, 3)))
     return { questions, freshIds: fresh.map((item) => item.id) }
@@ -129,6 +135,12 @@ export function planWordSession(
   const questions: Question[] = shuffle(weakest).map((word, index) =>
     card(word, index % 2 === 0 ? 'word' : 'emoji', pool, 3),
   )
-  if (weakest.length >= 4) questions.splice(4, 0, match(sample(weakest, 4)))
+  const practiceMatch = pickMatchItems(
+    sample(weakest, MATCH_PAIRS),
+    learned,
+    (item) => ({ id: item.id, left: item.jp, right: meaningOf(item) }),
+    MATCH_PAIRS,
+  )
+  if (practiceMatch.length >= 4) questions.splice(4, 0, match(practiceMatch))
   return { questions, freshIds: [] }
 }

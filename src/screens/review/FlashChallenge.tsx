@@ -37,7 +37,8 @@ interface Run {
 /** Tantangan kilat (tugas 23): 60 detik, soal datang terus, jawaban langsung dinilai tanpa lembar umpan balik. */
 export function FlashChallenge() {
   const navigate = useNavigate()
-  const { progress } = useAppState()
+  const { user, progress } = useAppState()
+  const autoAudio = user?.settings.autoAudio ?? true
   const srs = useActiveSrs()
   const [scope, setScope] = useState<FlashScope>('recent')
   const [run, setRun] = useState<Run | null>(null)
@@ -204,7 +205,7 @@ export function FlashChallenge() {
           checked={picked !== null}
           selected={picked}
           onSelect={answer}
-          autoAudio={question.type === 'L02'}
+          autoAudio={question.type === 'L02' && autoAudio}
         />
       </div>
     </div>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { MatchQuestion } from '@/domain/content'
+import { shouldSpeakMatchTile } from '@/domain/exerciseAudio'
 import { kanaTexts } from '@/services/local/contentService'
 import { cx } from '@/lib/cx'
 import { shuffle } from '@/domain/shuffle'
@@ -13,12 +14,18 @@ import styles from './Exercises.module.css'
 interface MatchExerciseProps {
   question: MatchQuestion
   showHint?: boolean
+  muteChoiceAudio?: boolean
   onDone: (hadMistake: boolean, itemResults: boolean[]) => void
 }
 
 type Side = 'left' | 'right'
 
-export function MatchExercise({ question, showHint = true, onDone }: MatchExerciseProps) {
+export function MatchExercise({
+  question,
+  showHint = true,
+  muteChoiceAudio = false,
+  onDone,
+}: MatchExerciseProps) {
   const { audio } = useAid()
   const left = useMemo(
     () => shuffle(question.pairs.map((pair, index) => ({ text: pair[0], index }))),
@@ -60,17 +67,20 @@ export function MatchExercise({ question, showHint = true, onDone }: MatchExerci
     }
   }, [matched, question.pairs, mistake, onDone, firstAnswers])
 
-  // Pasangan huruf: bunyinya sama dengan romaji di kanan, jadi huruf baru dibacakan setelah cocok.
-  const letters = question.items.every((id) => id.startsWith('kana:'))
-  const speaks = audio && !letters
-
   const pick = (side: Side, index: number, text: string) => {
-    if (matched.includes(index) && selected?.index !== index) {
-      if (side === 'left' && speaks) audioService.play(text)
-      if (side === 'left' && audio && letters) audioService.play(text, { speaker: 'kana' })
-      return
+    const alreadyMatched = matched.includes(index) && selected?.index !== index
+    const decision = shouldSpeakMatchTile({
+      question,
+      side,
+      text,
+      matched: alreadyMatched,
+      aidAudio: audio,
+      muteChoiceAudio,
+    })
+    if (decision) {
+      audioService.play(decision.text, decision.speaker ? { speaker: decision.speaker } : undefined)
     }
-    if (side === 'left' && speaks) audioService.play(text)
+    if (alreadyMatched) return
     if (!selected || selected.side === side) {
       setSelected({ side, index })
       return

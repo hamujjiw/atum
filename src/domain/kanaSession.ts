@@ -12,6 +12,7 @@ import type {
   TraceQuestion,
 } from './content'
 import { confusablesOf } from './confusable'
+import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { kanaToRomaji } from './romaji'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -166,7 +167,13 @@ export function kanaLearnQuestions(
     // Huruf pertama dibaca di antara huruf baru yang belum dikenal, jadi pilihannya dibuat sedikit.
     questions.push(readKana(item, group.slice(0, Math.max(2, index + 1)), Math.min(index + 1, 2)))
   })
-  if (pool.length >= 3) questions.push(matchKana(pool.slice(0, 5)))
+  const matchPool = pickMatchItems(
+    pool,
+    [...pool, ...known],
+    (item) => ({ id: item.id, left: item.jp, right: item.romaji ?? '' }),
+    MATCH_PAIRS,
+  )
+  if (matchPool.length >= 3) questions.push(matchKana(matchPool))
   shuffle(fresh).forEach((item, index) => {
     questions.push(
       index % 2 === 1 && voiced?.(item.jp) ? listenKana(item, pool, 3) : pickKana(item, pool, 3),
@@ -197,8 +204,14 @@ function kanaPracticeQuestions(
         ? readKana(item, pool)
         : pickKana(item, pool),
   )
-  if (focus.length >= 3) {
-    questions.splice(Math.min(4, questions.length), 0, matchKana(sample(focus, 5)))
+  const matchPool = pickMatchItems(
+    sample(focus, MATCH_PAIRS),
+    pool,
+    (item) => ({ id: item.id, left: item.jp, right: item.romaji ?? '' }),
+    MATCH_PAIRS,
+  )
+  if (matchPool.length >= 3) {
+    questions.splice(Math.min(4, questions.length), 0, matchKana(matchPool))
   }
   const [first, ...rest] = sample(words, 3)
   if (first) {
