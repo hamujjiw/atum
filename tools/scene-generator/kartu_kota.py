@@ -455,3 +455,200 @@ def kartu_hiroshima():
     s.body.append(deer)
     sc.vignette(s, 0.1)
     return s
+
+
+# ---------- Kobe: Pelabuhan Meriken Park saat senja ----------
+
+def port_tower(s, cx, base, height=118):
+    """Kobe Port Tower merah: siluet hiperboloid yang ramping di pinggang dengan jaring baja miring dan dek kaca."""
+    top = base - height
+    waist_y = base - height * 0.56
+    # Bayangan jatuh lembut di dermaga.
+    s.shadow(cx - 4, base + 2, 16, 3.2, 0.25, 2.5)
+    red = s.lin([(0, '#EC5A47'), (0.5, '#CF3B2E'), (1, '#9E241C')], 0, 0, 1, 0)
+    # Dek bawah & podium.
+    s.add(f'<rect x="{f(cx - 17)}" y="{f(base - 11)}" width="34" height="11" rx="1.5" fill="{s.lin([(0, "#D8D2C6"), (1, "#A8A094")])}"/>')
+    s.add(f'<rect x="{f(cx - 14)}" y="{f(base - 7)}" width="28" height="4" fill="#FFE6A3" opacity="0.65"/>')
+    # Siluet tubuh hiperboloid merah dengan rongga lembut di tengah.
+    body = (f'M{f(cx - 13)} {f(base - 11)} '
+            f'Q{f(cx - 5.5)} {f(waist_y)} {f(cx - 9.5)} {f(top + 24)} '
+            f'H{f(cx + 9.5)} '
+            f'Q{f(cx + 5.5)} {f(waist_y)} {f(cx + 13)} {f(base - 11)}Z')
+    s.add(f'<path d="{body}" fill="{red}" opacity="0.92"/>')
+    # Inti silinder merah gelap di dalam kisi.
+    s.add(f'<rect x="{f(cx - 3.6)}" y="{f(top + 24)}" width="7.2" height="{f(height - 35)}" fill="#8A1E18" opacity="0.6"/>')
+    # Kisi baja menyilang (khas struktur hiperboloid Port Tower).
+    y0, y1 = top + 24, base - 11
+    lattice = []
+    for k in range(7):
+        t0 = k / 6
+        x_top = cx - 9.2 + 18.4 * t0
+        x_bot = cx + 12.6 - 25.2 * t0
+        lattice.append(f'M{f(x_top)} {f(y0)} Q{f(cx + (x_top + x_bot - 2 * cx) * 0.22)} {f(waist_y)} {f(x_bot)} {f(y1)}')
+        x_top2 = cx + 9.2 - 18.4 * t0
+        x_bot2 = cx - 12.6 + 25.2 * t0
+        lattice.append(f'M{f(x_top2)} {f(y0)} Q{f(cx + (x_top2 + x_bot2 - 2 * cx) * 0.22)} {f(waist_y)} {f(x_bot2)} {f(y1)}')
+    s.add(f'<path d="{"".join(lattice)}" stroke="#FF9C84" stroke-width="0.7" fill="none" opacity="0.72"/>')
+    # Cincin observatorium atas tiga tingkat + jendela menyala hangat.
+    s.add(f'<path d="M{f(cx - 12.5)} {f(top + 24)} H{f(cx + 12.5)} L{f(cx + 14.5)} {f(top + 17)} H{f(cx - 14.5)}Z" fill="{red}"/>')
+    s.add(f'<rect x="{f(cx - 13.5)}" y="{f(top + 11)}" width="27" height="6.5" rx="1" fill="#FFF0BF" opacity="0.9"/>')
+    s.add(f'<rect x="{f(cx - 13.5)}" y="{f(top + 11)}" width="27" height="6.5" rx="1" fill="none" stroke="#C9382C" stroke-width="1"/>')
+    s.add(f'<path d="M{f(cx - 14)} {f(top + 11)} H{f(cx + 14)} L{f(cx + 9.5)} {f(top + 5.5)} H{f(cx - 9.5)}Z" fill="{red}"/>')
+    # Antena dan lampu puncak.
+    s.add(f'<rect x="{f(cx - 1)}" y="{f(top - 10)}" width="2" height="16" fill="#D93D30"/>')
+    s.add(f'<circle cx="{f(cx)}" cy="{f(top - 10)}" r="2" fill="#FFF3B0"/>')
+
+
+def maritime_museum(s, x, base, w=96, h=46):
+    """Atap rangka jaring putih melengkung khas Museum Maritim Kobe (berbentuk layar/ombak)."""
+    # Alas bangunan gelap di bawah layar putih.
+    s.add(f'<rect x="{f(x + 8)}" y="{f(base - 14)}" width="{f(w - 16)}" height="14" fill="{s.lin([(0, "#3D4E66"), (1, "#253145")])}"/>')
+    s.add(''.join(
+        f'<rect x="{f(x + 14 + i * 11)}" y="{f(base - 10)}" width="6" height="5" rx="0.6" fill="#FFE7A8" opacity="0.72"/>'
+        for i in range(6)
+    ))
+    # Dua puncak layar putih bersilangan.
+    left_peak = (x + w * 0.34, base - h)
+    right_peak = (x + w * 0.68, base - h * 0.92)
+    sail = (f'M{f(x)} {f(base - 8)} '
+            f'Q{f(x + w * 0.14)} {f(base - h * 0.72)} {f(left_peak[0])} {f(left_peak[1])} '
+            f'Q{f(x + w * 0.5)} {f(base - h * 0.42)} {f(right_peak[0])} {f(right_peak[1])} '
+            f'Q{f(x + w * 0.86)} {f(base - h * 0.66)} {f(x + w)} {f(base - 8)} '
+            f'Q{f(x + w * 0.5)} {f(base - 16)} {f(x)} {f(base - 8)}Z')
+    s.add(f'<path d="{sail}" fill="{s.lin([(0, "#FFFFFF"), (1, "#DCE7F2")])}" opacity="0.88"/>')
+    # Garis rangka baja halus.
+    ribs = []
+    for k in range(1, 8):
+        t = k / 8
+        rx = x + w * t
+        ry = base - 10 - (h - 14) * math.sin(t * math.pi) * (0.75 + 0.25 * math.cos((t - 0.34) * 5))
+        ribs.append(f'M{f(rx)} {f(base - 11)} L{f(rx)} {f(ry)}')
+    ribs.append(f'M{f(x + 6)} {f(base - 18)} Q{f(x + w * 0.5)} {f(base - 30)} {f(x + w - 6)} {f(base - 18)}')
+    ribs.append(f'M{f(x + 14)} {f(base - 26)} Q{f(x + w * 0.5)} {f(base - 38)} {f(x + w - 14)} {f(base - 26)}')
+    s.add(f'<path d="{"".join(ribs)}" stroke="#B6CBE0" stroke-width="0.9" fill="none" opacity="0.85"/>')
+    s.add(f'<path d="{sail}" stroke="#FFFFFF" stroke-width="1.3" fill="none"/>')
+
+
+def harbor_ship(s, cx, wy, scale=1.0):
+    """Kapal pesiar pelabuhan Kobe: lambung putih-biru, dek bertingkat, cerobong merah, dan lampu hangat."""
+    k = scale
+    hull = (f'M{f(cx - 40 * k)} {f(wy - 9 * k)} H{f(cx + 36 * k)} L{f(cx + 46 * k)} {f(wy - 14 * k)} '
+            f'L{f(cx + 39 * k)} {f(wy)} H{f(cx - 36 * k)}Z')
+    s.add(f'<path d="{hull}" fill="{s.lin([(0, "#F8FAFC"), (0.65, "#DCE5EE"), (1, "#2A476E")])}"/>')
+    s.add(f'<path d="M{f(cx - 38 * k)} {f(wy - 3.5 * k)} H{f(cx + 41 * k)}" stroke="#C84034" stroke-width="{f(1.4 * k)}"/>')
+    # Dek kabin bertingkat.
+    s.add(f'<rect x="{f(cx - 28 * k)}" y="{f(wy - 17 * k)}" width="{f(56 * k)}" height="{f(8 * k)}" rx="{f(1.5 * k)}" fill="#F4F7FA"/>')
+    s.add(f'<rect x="{f(cx - 18 * k)}" y="{f(wy - 23 * k)}" width="{f(36 * k)}" height="{f(6 * k)}" rx="{f(1.2 * k)}" fill="#FFFFFF"/>')
+    # Cerobong khas pelabuhan.
+    s.add(f'<path d="M{f(cx - 8 * k)} {f(wy - 23 * k)} L{f(cx - 12 * k)} {f(wy - 32 * k)} H{f(cx - 3 * k)} L{f(cx + 1 * k)} {f(wy - 23 * k)}Z" fill="#D44335"/>')
+    s.add(f'<rect x="{f(cx - 11.5 * k)}" y="{f(wy - 32 * k)}" width="{f(8.5 * k)}" height="{f(2.4 * k)}" fill="#263244"/>')
+    # Jendela kabin menyala hangat.
+    wins = ''.join(
+        f'<rect x="{f(cx - 24 * k + i * 7 * k)}" y="{f(wy - 14.5 * k)}" width="{f(4 * k)}" height="{f(2.6 * k)}" rx="0.5" fill="#FFE699" opacity="0.9"/>'
+        for i in range(7)
+    )
+    s.add(wins)
+
+
+def rokko_ridge(s, horizon):
+    """Pegunungan Rokko di belakang kota Kobe saat senja, dengan taburan lampu lereng bukit yang hangat."""
+    s.add(f'<path d="M0 {horizon} L0 118 Q48 92 104 102 Q164 80 226 96 Q290 74 352 94 Q380 100 400 92 V{horizon}Z" '
+          f'fill="{s.lin([(0, "#6E7F9E"), (1, "#4E6282")])}"/>')
+    s.add(f'<path d="M0 {horizon} L0 128 Q56 108 118 118 Q186 98 258 114 Q326 98 400 116 V{horizon}Z" '
+          f'fill="{s.lin([(0, "#4F6B6B"), (1, "#354F54")])}"/>')
+    # Taburan lampu lereng Rokko (pemandangan malam Kobe yang terkenal).
+    rnd = random.Random(42)
+    lights = []
+    for _ in range(44):
+        lx = rnd.uniform(12, 388)
+        ly = rnd.uniform(118, horizon - 6)
+        r = rnd.uniform(0.7, 1.35)
+        color = '#FFE8A6' if rnd.random() < 0.72 else '#FFD08A'
+        lights.append(f'<circle cx="{f(lx)}" cy="{f(ly)}" r="{f(r)}" fill="{color}" opacity="{rnd.uniform(0.45, 0.9):.2f}"/>')
+    s.add(''.join(lights))
+
+
+def kartu_kobe():
+    """Pelabuhan Kobe saat senja: Pegunungan Rokko berlampu, Kobe Port Tower merah, atap layar Museum Maritim,
+    jembatan pelabuhan di kejauhan, kapal pesiar, dan pantulan hangat di air tenang."""
+    s = sc.Scene('kobe')
+    # Langit senja hangat selaras palet Fukuoka & Hiroshima.
+    s.add(f'<rect width="{W}" height="{H}" fill="{s.lin([(0, "#5B84B8"), (0.34, "#9BB3D4"), (0.58, "#F2C6A6"), (0.76, "#FBE1BC"), (1, "#FCE8C8")])}"/>')
+    # Matahari senja lembut di kiri-tengah.
+    s.add(f'<circle cx="94" cy="116" r="92" fill="{s.rad([(0, "#FFF4CE", 0.92), (0.35, "#FFE0A8", 0.45), (1, "#FFE0A8", 0)])}"/>')
+    s.add('<circle cx="94" cy="116" r="11" fill="#FFFDF0"/>')
+    for x, y, w, h in ((78, 34, 88, 10), (242, 26, 114, 12), (336, 56, 72, 9)):
+        soft_cloud(s, x, y, w, h, 0.68)
+
+    horizon = 158
+    rokko_ridge(s, horizon)
+
+    # Jembatan gantung pelabuhan tipis di kejauhan kiri.
+    s.add(f'<path d="M-6 {horizon - 10} H112" stroke="#536884" stroke-width="1.6" opacity="0.65"/>')
+    s.add(f'<path d="M22 {horizon} V{horizon - 28} M78 {horizon} V{horizon - 28}" stroke="#4A5E7A" stroke-width="2" opacity="0.7"/>')
+    s.add(f'<path d="M-6 {horizon - 14} Q8 {horizon - 16} 22 {horizon - 27} Q50 {horizon - 12} 78 {horizon - 27} Q96 {horizon - 16} 112 {horizon - 14}" '
+          f'stroke="#6A7E99" stroke-width="0.9" fill="none" opacity="0.72"/>')
+
+    # Siluet kota Sannomiya & Harbourland di kaki Gunung Rokko.
+    rnd = random.Random(27)
+    x = 114
+    city_blocks = []
+    while x < 398:
+        bw = rnd.uniform(9, 18)
+        bh = rnd.uniform(12, 34)
+        city_blocks.append(f'<rect x="{f(x)}" y="{f(horizon - bh)}" width="{f(bw)}" height="{f(bh)}" fill="#4A5D78" opacity="0.88"/>')
+        for wy in range(int(horizon - bh + 4), horizon - 3, 6):
+            for wx in range(int(x + 2), int(x + bw - 3), 5):
+                if rnd.random() < 0.38:
+                    city_blocks.append(f'<rect x="{wx}" y="{wy}" width="2" height="2.4" rx="0.3" fill="#FFE7A6" opacity="{rnd.uniform(0.5, 0.9):.2f}"/>')
+        x += bw + rnd.uniform(1, 3)
+    s.add(''.join(city_blocks))
+
+    # Dermaga Meriken Park di garis air.
+    s.add(f'<rect x="148" y="{horizon - 4}" width="252" height="7" fill="{s.lin([(0, "#B8B0A2"), (1, "#847D72")])}"/>')
+
+    # Bangunan ikon: Kobe Port Tower + Museum Maritim, disimpan untuk pantulan air.
+    def landmarks():
+        maritime_museum(s, 272, horizon - 2, 98, 44)
+        port_tower(s, 224, horizon - 1, 114)
+
+    marks = take(s, landmarks)
+
+    # Laut Teluk Osaka / Pelabuhan Kobe yang hangat memantulkan senja.
+    s.add(f'<rect x="0" y="{horizon}" width="{W}" height="{H - horizon}" fill="{s.lin([(0, "#7FAAC6"), (0.35, "#5A8BB0"), (0.75, "#3E6D94"), (1, "#2A5175")])}"/>')
+    # Pantulan cahaya matahari di air.
+    s.add(''.join(
+        f'<rect x="{f(94 - (4 + k * 2.5) + rnd.uniform(-5, 5))}" y="{f(horizon + 4 + k * 4.2)}" '
+        f'width="{f(8 + k * 5)}" height="1.6" rx="0.8" fill="#FFF2C2" opacity="{max(0.12, 0.78 - k * 0.04):.2f}"/>'
+        for k in range(16)
+    ))
+    # Pantulan Port Tower & Museum Maritim di air.
+    reflect(s, marks, horizon, 0.42, 5, 4)
+    s.add(marks)
+
+    # Riak lembut di permukaan laut.
+    s.add(''.join(
+        f'<path d="M{f(rnd.uniform(-10, W))} {f(horizon + 8 + (H - horizon - 12) * (k / 28) ** 1.15)}h{f(rnd.uniform(12, 34))}" '
+        f'stroke="#FFFFFF" stroke-opacity="{rnd.uniform(0.14, 0.34):.2f}" stroke-width="0.9"/>'
+        for k in range(28)
+    ))
+
+    # Kapal pesiar di perairan depan kiri-tengah beserta pantulannya.
+    ship = take(s, lambda: harbor_ship(s, 118, 212, 0.92))
+    reflect(s, ship, 212, 0.36, 4, 7)
+    s.add(ship)
+
+    # Promenade tepi laut di sudut kanan bawah untuk kedalaman bingkai.
+    s.add(f'<path d="M236 260 L264 234 H400 V260Z" fill="{s.lin([(0, "#DDD2BD"), (1, "#B8AA8F")])}"/>')
+    s.add('<path d="M264 234 H400" stroke="#F7F0E2" stroke-width="1.6"/>')
+    # Pagar dermaga tipis dan tiang tambat kapal.
+    posts = ''.join(f'M{px} 234 V224' for px in range(274, 400, 18))
+    s.add(f'<path d="{posts} M266 225 H400 M266 229.5 H400" stroke="#4D5A6E" stroke-width="1.1" fill="none" opacity="0.78"/>')
+    # Lampu promenade hangat.
+    s.add('<rect x="364" y="200" width="2.4" height="34" fill="#3C4859"/>')
+    s.add(f'<circle cx="365.2" cy="198" r="14" fill="{s.rad([(0, "#FFE9A8", 0.75), (1, "#FFE9A8", 0)])}"/>')
+    s.add('<circle cx="365.2" cy="198" r="3.4" fill="#FFF7D6"/>')
+
+    sc.vignette(s, 0.1)
+    return s
+

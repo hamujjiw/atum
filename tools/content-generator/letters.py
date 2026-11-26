@@ -27,7 +27,13 @@ KNOWN_MIN = 0.98
 QUESTIONS = (2, 3)
 # Nama yang tidak dihitung sebagai kata baru; yang belum ada di kamus pelajaran didaftarkan sebagai nama supaya bisa diketuk.
 CATS = [('ミコ', 'みこ', 'Miko'), ('アトム', 'あとむ', 'Atum'), ('エース', 'えーす', 'Ace'), ('モチ', 'もち', 'Mochi')]
-PLACES = [('ひろしま', 'Hiroshima'), ('ふくおか', 'Fukuoka'), ('おかやま', 'Okayama'), ('くらしき', 'Kurashiki')]
+PLACES = [
+    ('ひろしま', 'Hiroshima'),
+    ('ふくおか', 'Fukuoka'),
+    ('おかやま', 'Okayama'),
+    ('くらしき', 'Kurashiki'),
+    ('こうべ', 'Kobe'),
+]
 NAMES = [jp for jp, _, _ in CATS] + [jp for jp, _ in PLACES]
 
 LETTERS = []
@@ -87,7 +93,7 @@ SKIP_STAGES = set()
 
 def define_all():
     LETTERS.clear()
-    for d in naskah.LETTERS:
+    for d in naskah.LETTERS + getattr(naskah, 'LETTERS_KOBE', []):
         if d['stage'] not in SKIP_STAGES:
             letter(**from_naskah(d))
 

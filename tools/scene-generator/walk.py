@@ -779,5 +779,5 @@ for build in (plaza, yatai, momochi):
     (OUT / f'{fg.name}.svg').write_text(finish(fg))
 import kartu_kota  # noqa: E402
 
-for build in (kartu_fukuoka, kartu_kota.kartu_hiroshima, kartu_kota.kartu_okayama):
+for build in (kartu_fukuoka, kartu_kota.kartu_hiroshima, kartu_kota.kartu_okayama, kartu_kota.kartu_kobe):
     (OUT / f'{build().name}.svg').write_text(build().svg())

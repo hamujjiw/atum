@@ -103,6 +103,9 @@ def run_specs():
     importlib.import_module('stories2')
     for name in KOTA4:
         importlib.import_module(name)
+    for mod in ('chats4', 'stories4'):
+        if os.path.exists(os.path.join(HERE, 'kota4', f'{mod}.py')):
+            importlib.import_module(mod)
 
 
 def dump(path, data):

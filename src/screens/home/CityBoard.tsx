@@ -289,6 +289,112 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  // Kobe: Gunung Rokko dengan lampu lereng & jembatan pelabuhan di kiri, deret pelabuhan + Museum Maritim + Port Tower di tengah, rumah Kitano & menara pelabuhan di depan matahari di kanan.
+  kobe: {
+    left: (
+      <>
+        <g className={styles.skyCloud}>
+          <path d="M10 19H50A3.5 3.5 0 0 0 50 12H43A6 6 0 0 0 32 9A7 7 0 0 0 19 12H10A3.5 3.5 0 0 0 10 19Z" />
+        </g>
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M84 16H114A2.5 2.5 0 0 0 114 11H108A4.5 4.5 0 0 0 99 9A4 4 0 0 0 91 11H84A2.5 2.5 0 0 0 84 16Z" />
+        </g>
+        <path className={styles.skyBack} d="M0 64V36Q24 14 54 26Q84 10 116 28Q130 24 140 32V64Z" />
+        <path className={styles.skyHill} d="M0 64V44Q28 28 60 40Q92 26 124 42L140 46V64Z" />
+        {/* Jembatan gantung pelabuhan di depan lereng Rokko */}
+        <g className={styles.skyCity}>
+          <rect x="18" y="34" width="2.4" height="26" />
+          <rect x="64" y="34" width="2.4" height="26" />
+          <rect x="2" y="50" width="80" height="2.2" />
+          <path
+            d="M2 50Q10 46 19.2 35Q42 52 65.2 35Q74 46 82 50"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+          />
+        </g>
+        <g className={styles.skyCity}>
+          <rect x="92" y="42" width="12" height="18" />
+          <rect x="108" y="36" width="14" height="24" />
+          <rect x="124" y="46" width="12" height="14" />
+        </g>
+        {/* Lampu lereng Rokko & jendela gedung pelabuhan */}
+        <g className={styles.skyWindow}>
+          <circle cx="30" cy="36" r="1.1" />
+          <circle cx="52" cy="40" r="1.1" />
+          <circle cx="78" cy="35" r="1.1" />
+          <rect x="96" y="46" width="2" height="2.4" rx="0.4" />
+          <rect x="112" y="41" width="2" height="2.4" rx="0.4" />
+          <rect x="117" y="48" width="2" height="2.4" rx="0.4" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <circle cx="42" cy="32" r="1" />
+          <circle cx="68" cy="42" r="1" />
+          <circle cx="96" cy="34" r="1" />
+          <rect x="112" y="49" width="2" height="2.4" rx="0.4" />
+          <rect x="128" y="50" width="2" height="2.4" rx="0.4" />
+        </g>
+        <rect className={styles.skySea} x="0" y="60" width="140" height="4" />
+      </>
+    ),
+    middle: (
+      <>
+        <path className={styles.skyBack} d="M0 64V36Q36 20 74 32Q114 18 154 32Q180 24 200 34V64Z" />
+        <path
+          className={styles.skyCity}
+          d="M0 64V48H18V40H32V46H52V38H68V48H128V40H144V46H164V38H182V46H200V64Z"
+        />
+        {/* Atap layar Museum Maritim Kobe */}
+        <path className={styles.skyBack} d="M72 60Q84 36 96 28Q106 44 116 32Q126 42 134 60Z" />
+        <g className={styles.skyWindow}>
+          <rect x="23" y="44" width="2.2" height="2.2" rx="0.3" />
+          <rect x="57" y="42" width="2.2" height="2.2" rx="0.3" />
+          <rect x="134" y="44" width="2.2" height="2.2" rx="0.3" />
+          <rect x="170" y="42" width="2.2" height="2.2" rx="0.3" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowAlt)}>
+          <rect x="10" y="52" width="2.2" height="2.2" rx="0.3" />
+          <rect x="40" y="50" width="2.2" height="2.2" rx="0.3" />
+          <rect x="150" y="50" width="2.2" height="2.2" rx="0.3" />
+          <rect x="188" y="50" width="2.2" height="2.2" rx="0.3" />
+        </g>
+        <rect className={styles.skySea} x="0" y="60" width="200" height="4" />
+      </>
+    ),
+    right: (
+      <>
+        <circle className={styles.skySun} cx="46" cy="28" r="13" />
+        <g className={cx(styles.skyCloud, styles.skyCloudSlow)}>
+          <path d="M52 21H88A3 3 0 0 0 88 15H82A5.5 5.5 0 0 0 72 12.5A5 5 0 0 0 63 15H52A3 3 0 0 0 52 21Z" />
+        </g>
+        {/* Rumah Ijinkan Kitano dengan menara sudut & ayam penunjuk angin */}
+        <g className={styles.skyStone}>
+          <path d="M46 60V38H52L58 30L64 38H86V60Z" />
+          <path d="M44 38L65 28L88 38Z" />
+          <rect x="57.3" y="22" width="1.4" height="8" />
+          <path d="M54 24.5H62L60 22.5H56Z" />
+        </g>
+        {/* Kobe Port Tower merah di depan matahari senja */}
+        <g className={styles.skyKobe}>
+          <path d="M16 60Q22 40 19 20H29Q26 40 32 60Z" />
+          <rect x="17" y="15" width="14" height="5" rx="1" />
+          <path d="M19 15L24 10L29 15Z" />
+          <rect x="23.2" y="3" width="1.6" height="8" />
+        </g>
+        <g className={styles.skyWindow}>
+          <rect x="20" y="16.5" width="8" height="2" rx="0.5" />
+          <rect x="55" y="42" width="3" height="4.5" rx="0.5" />
+          <rect x="65" y="42" width="3" height="4.5" rx="0.5" />
+          <rect x="75" y="42" width="3" height="4.5" rx="0.5" />
+        </g>
+        <g className={cx(styles.skyWindow, styles.skyWindowCalm)}>
+          <rect x="65" y="50" width="3" height="4.5" rx="0.5" />
+          <rect x="75" y="50" width="3" height="4.5" rx="0.5" />
+        </g>
+        <rect className={styles.skySea} x="0" y="58" width="96" height="6" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {
