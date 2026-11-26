@@ -29,9 +29,10 @@
   align-items: center;
   gap: 2px;
   min-height: 84px;
-  padding: 6px 2px;
+  padding: 8px 6px;
+  overflow: hidden;
   border: 2px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: var(--radius-cell);
   background: var(--color-surface);
   box-shadow: 0 3px 0 var(--color-border);
 }
@@ -67,12 +68,18 @@
 }
 
 .word {
+  max-width: 100%;
   font-size: var(--jp-xs);
   line-height: 1.5;
   text-align: center;
+  white-space: nowrap;
 }
 
-.word,
+.wordLong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .sheetWord {
   white-space: nowrap;
 }

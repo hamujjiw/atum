@@ -82,7 +82,7 @@ function Scene({ index }: { index: number }) {
     <div className={styles.scene}>
       <div className={styles.buddy} aria-hidden="true">
         <span className={styles.pop}>
-          <Cat mascot="atum" mood="happy" size={140} label="" />
+          <Cat mascot="atum" mood="happy" size="var(--buddy-size)" label="" />
         </span>
       </div>
     </div>
