@@ -130,7 +130,7 @@ STOVE_KESU = S('ねるまえに、ストーブをけしてください。', 'Seb
                'Please turn off the heater before bed.', [MAENI, TE_KUDASAI])
 STOVE_TSUKETA = S('さむいので、ストーブをつけました。', 'Dingin, jadi saya menyalakan pemanas.',
                   "It was cold, so I turned on the heater.", [NODE])
-YUKA_TSUMETAI = S('ゆかがつめたいです。', 'Lantainya dingin.', 'The floor is cold.')
+YUKA_TSUMETAI = S('ゆかがつめたいです。', 'Lantainya terasa dingin.', 'The floor is cold.')
 YUKA_NEKO = S('ねこがゆかの上でねています。', 'Kucingnya tidur di lantai.', 'The cat is sleeping on the floor.')
 MADO_PPANASHI = S('まどがあけっぱなしでした。', 'Jendelanya dibiarkan terbuka.', 'The window had been left open.',
                   [PPANASHI])

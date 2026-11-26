@@ -506,10 +506,10 @@ lesson(
                                          'Someone does something for you: て form + くれます. たなかさんがおしえてくれました, '
                                          'Mr. Tanaka taught me. Receiving a thing: もらいます.',
                                          [P_TANAKA_OSHIETE, P_RINA_TETSUDATTE]),
-                 sents=[P_TANAKA_OSHIETE, P_RINA_TETSUDATTE, P_OKASHI_KURETA, P_ARIGATOU_IROIRO, AME_OMOU, DAIJOUBU_YO],
+                 sents=[P_TANAKA_OSHIETE, P_RINA_TETSUDATTE, P_OKASHI_KURETA, P_ARIGATOU_IROIRO, AME_OMOU, DAIJOUBU_YO, HONTOU_Q, RYUUGAKU, JIBUNDE_DEKIRU, MOSHI_HIMA],
                  tasks=[P_THANKS_TANAKA, P_WHO_TAUGHT, T_RAIN_THINK, T_LONELY, T_NEWS_RAIN, T_CALL_ARRIVE]),
     lambda: sesi(new=[morau],
-                 sents=[P_PUREZENTO_MORATTA, P_OKAYAMA_ITTARA, P_MATA_AU, TANAKA_YASUMI, AME_FUTTEMO, OISHII_OMOU],
+                 sents=[P_PUREZENTO_MORATTA, P_OKAYAMA_ITTARA, P_MATA_AU, TANAKA_YASUMI, AME_FUTTEMO, OISHII_OMOU, HONTOU_SUGOI, JIBUNDE_TSUKUTTA, MOSHI_AME],
                  tasks=[P_GIFT_FROM, P_LET_KNOW, T_OPINION, T_TANAKA_OFF, T_GRANDMA, T_RAIN_PLAN]),
 )
 end_unit()

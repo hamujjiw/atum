@@ -96,7 +96,7 @@ def _s_botan(s):
 
 # ---------- Pelajaran 2: sebaiknya bagaimana? ----------
 uketsuke = word('uketsuke', 'うけつけ', meaning='resepsionis, meja depan', english='reception', emoji='🛎️')
-DOU_SUREBA = S('どうすればいいですか。', 'Sebaiknya saya bagaimana?', 'What should I do?', [BAII])
+DOU_SUREBA = S('どうすればいいですか。', 'Sebaiknya saya harus bagaimana?', 'What would be best to do?', [BAII])
 DOKO_KAEBA = S('きっぷはどこで買えばいいですか。', 'Tiketnya sebaiknya dibeli di mana?', 'Where should I buy a ticket?',
                [BAII])
 DONO_BASU = S('どのバスに乗ればいいですか。', 'Sebaiknya naik bus yang mana?', 'Which bus should I take?', [BAII])

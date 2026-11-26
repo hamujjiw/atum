@@ -232,7 +232,7 @@ lesson(
                  extra=[_r_tasukaru, _r_sou_nan]),
     lambda: sesi(sents=[DOUSHITA_Q, ONAKA, FUNE_NANJI, JUUJI_DERU, CHIZU_HOSHII, HAI_DOUZO, TASUKARU, KOUBAN, BASUTEI],
                  extra=[_r_doushita, _s_mayotta]),
-    lambda: sesi(sents=[HAJIMETE_Q, HAJIMETE, ANIME_SUKI, DOUSHITE_NIHONGO, ORITAIN, CHIKAI_Q, HAI_SOU_NAN, KOUBAN, BASUTEI],
+    lambda: sesi(sents=[HAJIMETE_Q, HAJIMETE, ANIME_SUKI, DOUSHITE_NIHONGO, ORITAIN, CHIKAI_Q, HAI_SOU_NAN, KOUBAN, BASUTEI, CHIZU_HOSHII],
                  extra=[_r_doko, _s_shashin]),
 )
 kanji('広', 'luas', 'wide', 'コウ', 'ひろ(い)')
