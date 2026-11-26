@@ -15,6 +15,7 @@ import {
   shouldSpeakMatchTile,
 } from '../../src/domain/exerciseAudio.ts'
 import { MATCH_PAIRS, pickMatchItems } from '../../src/domain/matchPairs.ts'
+import { drillQuestion } from '../../src/domain/pawDrill.ts'
 import { buildPractice } from '../../src/domain/practice.ts'
 import { planWordSession } from '../../src/domain/wordSession.ts'
 import { kanaLearnQuestions, planKanaSession } from '../../src/domain/kanaSession.ts'
@@ -370,6 +371,54 @@ test('Audio klik pilihan bahasa Jepang: normal vs no-hint, tes JLPT, L02, dan no
       matched: false,
       aidAudio: true,
       muteChoiceAudio: true,
+    }),
+  ).toBeNull()
+})
+
+test('Sesi Paw: drill L03 punya audio (bukan showAudio: false) dan patuh bare/NO_AID', () => {
+  const pawL03 = drillQuestion(
+    {
+      key: 'paw-l03-test',
+      kind: 'drill',
+      type: 'L03',
+      words: ['watashi', 'student'],
+      jp: 'わたしはがくせいです',
+      choices: [
+        { id: 'Saya adalah mahasiswa.', en: 'I am a college student.' },
+        { id: 'Saya adalah guru.', en: 'I am a teacher.' },
+      ],
+      answer: 0,
+    },
+    (text) => text.id,
+    ['vocab:watashi', 'vocab:gakusei'],
+  )
+  expect(pawL03.type).toBe('L03')
+  if (pawL03.type !== 'L03') throw new Error('expected L03')
+  expect(pawL03.showAudio).not.toBe(false)
+
+  // Autoplay aktif saat normal (aidAudio=true, autoAudio=true)
+  expect(
+    resolveChoiceAutoAudio({
+      question: pawL03,
+      autoAudio: true,
+      aidAudio: true,
+      introducing: false,
+      kanaDrill: false,
+      letterAudio: false,
+      meaningAudio: pawL03.prompt.jp,
+    }),
+  ).toEqual({ text: 'わたしはがくせいです' })
+
+  // Tetap diam saat mode no-hint / bare (aidAudio=false)
+  expect(
+    resolveChoiceAutoAudio({
+      question: { ...pawL03, bare: true },
+      autoAudio: true,
+      aidAudio: false,
+      introducing: false,
+      kanaDrill: false,
+      letterAudio: false,
+      meaningAudio: pawL03.prompt.jp,
     }),
   ).toBeNull()
 })

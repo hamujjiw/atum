@@ -151,10 +151,10 @@ export function LessonPlayer({
   const { user, srs } = useAppState()
   const active = useActiveSrs()
   const autoAudio = user?.settings.autoAudio ?? true
-  const cardAutoAudio = !fixedTeaching && autoAudio
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = !fixedTeaching && (mode === 'lesson' || mode === 'learn')
   const silent = mode === 'placement'
+  const cardAutoAudio = !silent && autoAudio
   const aid = fixedTeaching ? { ...EXERCISE_AID, taps: false } : EXERCISE_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
@@ -198,8 +198,13 @@ export function LessonPlayer({
   const finished = useRef(false)
 
   useEffect(() => {
-    audioService.preload(textsOf([questions, cards]))
-  }, [questions, cards])
+    const cardTexts = cards.flatMap((card) => {
+      if (card.kind !== 'word' && card.kind !== 'kana') return []
+      const item = items[card.itemId]
+      return item ? [item.type === 'kana' ? item.jp : item.audioText] : []
+    })
+    audioService.preload([...cardTexts, ...textsOf([questions, cards])])
+  }, [questions, cards, items])
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
@@ -527,6 +532,7 @@ export function LessonPlayer({
             index={cardIndex}
             romajiMode={romajiMode}
             items={items}
+            autoAudio={cardAutoAudio}
             onNext={() =>
               cardIndex + 1 < cards.length
                 ? setCardIndex((value) => value + 1)
@@ -551,7 +557,7 @@ export function LessonPlayer({
               showRomaji={romajiMode !== 'never'}
               key={toTeach}
               item={items[toTeach]}
-              autoAudio={cardAutoAudio}
+              autoAudio={cardAutoAudio && !question.bare}
               onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
             />
           </AidContext>

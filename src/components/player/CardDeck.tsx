@@ -18,6 +18,7 @@ interface CardDeckProps {
   index: number
   romajiMode: RomajiMode
   items: Record<string, Item>
+  autoAudio?: boolean
   onNext: () => void
 }
 
@@ -292,7 +293,14 @@ function CardDots({ total, index }: { total: number; index: number }) {
   )
 }
 
-export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckProps) {
+export function CardDeck({
+  cards,
+  index,
+  romajiMode,
+  items,
+  autoAudio = false,
+  onNext,
+}: CardDeckProps) {
   const [exampleIndex, setExampleIndex] = useState(0)
   const card = cards[index]
   if (!card) return null
@@ -302,7 +310,7 @@ export function CardDeck({ cards, index, romajiMode, items, onNext }: CardDeckPr
       <TeachCard
         key={item.id}
         item={item}
-        autoAudio={false}
+        autoAudio={autoAudio}
         compact
         showRomaji={romajiMode !== 'never'}
         onContinue={onNext}
