@@ -177,9 +177,44 @@ test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page
   await openWardrobe(page)
   await tab(page, 'Toko').click()
   await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
+  await expect(button(page, 'Coba Penjaga Yatai Hakata')).toBeVisible()
   await expect(button(page, 'Coba Kimono')).toContainText(/300.*Spesial/)
   await expect(button(page, 'Coba Peri')).toContainText(/600.*Langka/)
+  await expect(button(page, 'Coba Malam Kembang Api')).toContainText(/600.*Langka/)
   await expect(button(page, 'Coba Samurai')).toHaveCount(0)
+  await expect(button(page, 'Coba Kaligrafer Kana')).toHaveCount(0)
+  await expect(page.getByRole('img', { name: 'Gugur Daun Momiji, Buka di kotanya' })).toBeVisible()
+})
+
+test('batch 1 kostum: applySet valid untuk semua 7 set dan hanabi memakai lapisan belakang', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Siap ujian tahap/)
+  await setUser(
+    page,
+    `for (const id of ['yatai', 'tsuyu', 'kissaten', 'matcha', 'momiji', 'hanabi', 'kaligrafer-kana']) {
+      user.closet.owned[id] = { at: 1, price: 0, from: id === 'kaligrafer-kana' ? 'achievement' : 'shop' }
+    }`,
+  )
+  await page.reload()
+  await openWardrobe(page)
+  const cat = page.locator('main [data-cat]').first()
+  const names = [
+    'Penjaga Yatai Hakata',
+    'Hari Hujan Tsuyu',
+    'Barista Kissaten Retro',
+    'Peracik Matcha',
+    'Gugur Daun Momiji',
+    'Malam Kembang Api',
+    'Kaligrafer Kana',
+  ]
+  for (const name of names) {
+    await button(page, `Pakai ${name}`).click()
+    await expect(cat.locator('.set-head')).toHaveCount(1)
+    await expect(cat.locator('.set-body')).toHaveCount(1)
+    await expect(cat.locator('parsererror')).toHaveCount(0)
+    if (name === 'Malam Kembang Api') await expect(cat.locator('.set-back')).toHaveCount(1)
+  }
 })
 
 test('toko: saldo kurang mematikan tombol beli', async ({ page }) => {

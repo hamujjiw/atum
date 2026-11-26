@@ -80,21 +80,31 @@ export const SETS = [
   'sekolah',
   'piyama',
   'pelaut',
+  'yatai',
+  'tsuyu',
+  'kissaten',
   'kimono',
   'ninja',
   'yukata',
   'dingin',
   'parfait',
   'penyihir',
+  'matcha',
+  'momiji',
   'peri',
   'kerajaan',
   'bulan',
+  'hanabi',
   'samurai',
+  'kaligrafer-kana',
 ] as const
 export type SetId = (typeof SETS)[number]
 
 export const isSet = (value: unknown): value is SetId =>
   typeof value === 'string' && (SETS as readonly string[]).includes(value)
+
+/** Set eksklusif untuk yang menguasai seluruh Hiragana dan Katakana. */
+export const KANA_MASTERY_SET: SetId = 'kaligrafer-kana'
 
 /** Set eksklusif untuk yang lolos tes awal sampai melewati seluruh tahap. Tidak bisa didapat dengan cara lain. */
 export const PLACEMENT_SETS: Partial<Record<number, SetId>> = { 1: 'samurai' }

@@ -1725,6 +1725,18 @@ export const t: Strings = {
       line: 'Stars and moons on soft fabric. Time for sweet dreams.',
     },
     pelaut: { name: 'Sailor', line: 'A striped collar and a coral bow. Ready to sail.' },
+    yatai: {
+      name: 'Hakata Yatai Keeper',
+      line: 'A round stall cap and a wave-hem indigo happi. Warm broth ready to serve.',
+    },
+    tsuyu: {
+      name: 'Rainy Tsuyu',
+      line: 'A sunny rain hat and a big-button raincoat. Even drizzle feels cheerful.',
+    },
+    kissaten: {
+      name: 'Retro Kissaten Barista',
+      line: 'A mocha cafe cap and a cherry bow tie. Milk coffee ready to pour.',
+    },
     kimono: {
       name: 'Kimono',
       line: 'Sakura on the fabric, a knotted obi. Elegant and still fluffy.',
@@ -1740,15 +1752,31 @@ export const t: Strings = {
       name: 'Tiny Witch',
       line: 'A drooping hat and a starry cape. Still learning the spells.',
     },
+    matcha: {
+      name: 'Matcha Master',
+      line: 'A tea-leaf beret and a soft green samue. Whisking warm tea gently.',
+    },
+    momiji: {
+      name: 'Autumn Momiji',
+      line: 'A maple beret with a leaf pin and a ginkgo scarf. Autumn in Hiroshima.',
+    },
     peri: { name: 'Fairy', line: 'A flower crown and round wings. Floats gently, lands softly.' },
     kerajaan: { name: 'Royal', line: 'A round crown and a furry cape. The most honored cat.' },
     bulan: {
       name: 'Moon and Stars',
       line: 'A crescent moon hat and a starry night cape. The night watch begins.',
     },
+    hanabi: {
+      name: 'Summer Hanabi',
+      line: 'A night festival boater, gold-spark yukata, and a big obi bow. The summer sky lights up.',
+    },
     samurai: {
       name: 'Samurai',
       line: 'A crescent kabuto and a checkered kimono. A reward for passing the placement test through Stage 1.',
+    },
+    'kaligrafer-kana': {
+      name: 'Kana Calligrapher',
+      line: 'An ink beret with an ume pin and a washi haori. A reward for mastering all Hiragana and Katakana.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 
@@ -1761,6 +1789,7 @@ export const t: Strings = {
     nothing: 'No costume',
     takeOff: 'Take off the costume',
     placement: 'Passed the placement test',
+    kanaMastery: 'Mastered Hiragana & Katakana',
     wear: (name: string) => `Wear ${name}`,
     wearing: (name: string) => `${name}, currently worn`,
     entry: 'Costume wardrobe',

@@ -240,7 +240,14 @@ export function Wardrobe() {
                     {mine.map((id) => {
                       const name = t.sets[id].name
                       const on = worn === id
-                      const gift = owned[id]?.from === 'placement'
+                      const from = owned[id]?.from
+                      const gift = from === 'placement' || from === 'achievement'
+                      const giftLabel =
+                        from === 'placement'
+                          ? t.wardrobe.placement
+                          : from === 'achievement'
+                            ? t.wardrobe.kanaMastery
+                            : undefined
                       return (
                         <Tile
                           key={id}
@@ -249,7 +256,7 @@ export function Wardrobe() {
                           label={on ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
                           active={on}
                           rare={gift}
-                          sub={on ? t.wardrobe.inUse : gift ? t.wardrobe.placement : undefined}
+                          sub={on ? t.wardrobe.inUse : giftLabel}
                           onClick={() => void progressService.setWear(on ? null : id)}
                         />
                       )

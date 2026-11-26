@@ -3,6 +3,7 @@ import {
   buy,
   CLOSET_VERSION,
   emptyCloset,
+  grantKanaMasterySet,
   grantPlacement,
   openCities,
   markShopNudged,
@@ -98,11 +99,12 @@ export function completeKanaPreparation(state: AppState, now: number): AppState 
   const user = state.user ?? newUser(now)
   const badge = 'penakluk-kana'
   const badges = user.badges[badge] === undefined ? { ...user.badges, [badge]: now } : user.badges
-  const { closet } = awardKoban(
+  const awarded = awardKoban(
     user.closet ?? emptyCloset(CLOSET_VERSION),
     KANA_AWARDS,
     localDate(now),
-  )
+  ).closet
+  const closet = grantKanaMasterySet(awarded, true, now)
   if (items === state.srs.items && badges === user.badges && closet === user.closet) return state
   return {
     ...state,
@@ -184,6 +186,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   if (newBadges.includes('penakluk-kana')) awards.push(...KANA_AWARDS)
   const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
   const given = awardKoban(closetNow, awards, today)
+  const nextCloset = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
 
   const nextState: AppState = {
     ...state,
@@ -192,7 +195,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       stats,
       badges,
       history,
-      ...(given.closet === closetNow && user.closet ? {} : { closet: given.closet }),
+      ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
   }
@@ -206,7 +209,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     badges: newBadges,
     kobanGained: given.gained,
     kobanCapped: given.capped,
-    kobanToday: kobanToday(given.closet, today),
+    kobanToday: kobanToday(nextCloset, today),
     kobanBefore: kobanToday(closetNow, today),
   }
   return { nextState, outcome }
@@ -367,10 +370,14 @@ export const progressService: ProgressService = {
       })
       const badges = { ...user.badges }
       for (const badge of kanaBadge(srsItems)) badges[badge] ??= now
-      // Set hadiah tes awal (Samurai) langsung masuk lemari.
-      const closet = grantPlacement(
-        user.closet ?? emptyCloset(CLOSET_VERSION),
-        placementCostumes(course, startUnit),
+      // Set hadiah tes awal (Samurai) dan prestasi kana (Kaligrafer Kana) langsung masuk lemari.
+      const closet = grantKanaMasterySet(
+        grantPlacement(
+          user.closet ?? emptyCloset(CLOSET_VERSION),
+          placementCostumes(course, startUnit),
+          now,
+        ),
+        Boolean(badges['penakluk-kana']),
         now,
       )
       return {
