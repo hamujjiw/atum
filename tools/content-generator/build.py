@@ -43,6 +43,24 @@ from paw15 import PAW15  # noqa: E402
 from paw16 import PAW16  # noqa: E402
 from paw17 import PAW17  # noqa: E402
 from paw18 import PAW18  # noqa: E402
+from paw19 import PAW19  # noqa: E402
+from paw20 import PAW20  # noqa: E402
+from paw21 import PAW21  # noqa: E402
+from paw22 import PAW22  # noqa: E402
+from paw23 import PAW23  # noqa: E402
+from paw24 import PAW24  # noqa: E402
+from paw25 import PAW25  # noqa: E402
+from paw26 import PAW26  # noqa: E402
+from paw27 import PAW27  # noqa: E402
+from paw28 import PAW28  # noqa: E402
+from paw29 import PAW29  # noqa: E402
+from paw30 import PAW30  # noqa: E402
+from paw31 import PAW31  # noqa: E402
+from paw32 import PAW32  # noqa: E402
+from paw33 import PAW33  # noqa: E402
+from paw34 import PAW34  # noqa: E402
+from paw35 import PAW35  # noqa: E402
+from paw36 import PAW36  # noqa: E402
 from sessions import add_sessions  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 
@@ -276,7 +294,8 @@ def rendered():
 
 def write(root):
     paws = [PAW01, PAW02, PAW03, PAW04, PAW05, PAW06, PAW07, PAW08, PAW09, PAW10, PAW11, PAW12, PAW13, PAW14,
-            PAW15, PAW16, PAW17, PAW18]
+            PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
+            PAW29, PAW30, PAW31, PAW32, PAW33, PAW34, PAW35, PAW36]
     add_sessions(paws)
     for paw in paws:
         dump(f"{root}/{paw['id']}.json", paw)

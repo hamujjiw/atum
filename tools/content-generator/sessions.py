@@ -7,6 +7,7 @@ isi partikel, tulis), sesi 3 mencampur dengan materi Paw dan jari sebelumnya. Je
 berturut-turut, dan soal yang persis sama tidak muncul dua kali di seluruh jalur. Soal hanya memakai kata dan pola
 yang sudah dikenalkan, dan soal dengar hanya memakai kalimat yang sudah punya klip suara.
 """
+import functools
 import itertools
 import json
 import math
@@ -54,6 +55,7 @@ def has_slow_clip(jp):
     return has_clip(jp) and 'slow:' + jp in CLIPS
 
 
+@functools.lru_cache(maxsize=None)
 def sense(meaning):
     """Arti tanpa catatan ragam: "tiba (sopan)" dan "tiba" sama-sama "tiba"."""
     return re.sub(r'^to ', '', re.sub(r'\s*\(.*\)$', '', meaning)).lower()
@@ -66,6 +68,12 @@ class Pool:
         self.words = {}
         self.lines = {}
         self.patterns = set()
+        self._ver = 0
+        self._cache = {}
+
+    def bump(self):
+        self._ver += 1
+        self._cache.clear()
 
     def copy(self):
         other = Pool()
@@ -76,6 +84,36 @@ class Pool:
         for table in (self.words, self.lines):
             for key, (item, old) in table.items():
                 table[key] = (item, max(old, rank))
+        self.bump()
+
+    def sorted_entries(self, is_word):
+        key = ('sorted', is_word)
+        cached = self._cache.get(key)
+        if cached is None:
+            source = self.words if is_word else self.lines
+            cached = [(age, -n, other) for n, (other, age) in enumerate(source.values()) if other is not None]
+            cached.sort(key=lambda entry: entry[:2])
+            self._cache[key] = cached
+        return cached
+
+    def sorted_words(self):
+        key = 'sorted_words'
+        cached = self._cache.get(key)
+        if cached is None:
+            cached = [w for w, _ in sorted(self.words.values(), key=lambda pair: pair[1]) if w is not None]
+            self._cache[key] = cached
+        return cached
+
+    def blank_meta(self):
+        key = 'blank_meta'
+        cached = self._cache.get(key)
+        if cached is None:
+            known = {line['jp'] for line, _ in self.lines.values()}
+            seen = {t for line, _ in self.lines.values() for t in tokens_of(line)}
+            particles = [p for p in PARTICLES if p in seen]
+            cached = (known, particles)
+            self._cache[key] = cached
+        return cached
 
 
 def paw01_line(paw, line):
@@ -113,7 +151,14 @@ def paw01_extra(paw, words):
             for p in ('identity', 'deny')]
 
 
+_TOKENS_CACHE = {}
+
+
 def tokens_of(line):
+    cache_key = (line['jp'], tuple(line['words']))
+    cached = _TOKENS_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     forms = sorted({KNOWN[k]['jp'] for k in line['words'] if k in KNOWN}, key=len, reverse=True)
     jp, out, buffer, index = line['jp'], [], '', 0
     while index < len(jp):
@@ -135,6 +180,7 @@ def tokens_of(line):
             index += 1
     if buffer:
         out.append(buffer)
+    _TOKENS_CACHE[cache_key] = out
     return out
 
 
@@ -147,11 +193,16 @@ def reorders(tokens):
             phrases.append(current)
             current = []
     head = [phrases.pop(0)] if phrases and phrases[0][-1] in ('は', 'も') else []
-    if len(phrases) < 2:
+    if len(phrases) < 2 or len(phrases) > 5:
         return []
     fixed = [t for phrase in head for t in phrase]
-    return [fixed + [t for phrase in order for t in phrase] + current
-            for order in itertools.permutations(phrases) if list(order) != phrases]
+    out = []
+    for order in itertools.permutations(phrases):
+        if list(order) != phrases:
+            out.append(fixed + [t for phrase in order for t in phrase] + current)
+            if len(out) >= 6:
+                break
+    return out
 
 
 def item_ids(exercise):
@@ -267,8 +318,9 @@ class Builder:
                     pool.patterns.add(card['pattern'])
             extra = paw01_extra(paw, pool.words) if paw['id'] == 'paw-01' else []
             for line in lines + extra:
-                if self.taught(line, pool, paw) and has_clip(line['jp']) and line['jp'] not in pool.lines:
+                if self.taught(line, pool, paw) and line['jp'] not in pool.lines:
                     pool.lines[line['jp']] = (line, 0)
+            pool.bump()
             last = index == len(groups) - 1
             if (last and toe and not chunks and len(groups) < MAX_MATCH_SESSIONS
                     and sum(e['kind'] == 'match' for e in authored) > 1):
@@ -342,25 +394,83 @@ class Builder:
     def arrange(self, authored, drills, size, build=0):
         """Urutkan soal sesi: jenis soal tidak sama dua kali berturut-turut dan jenis yang jarang didahulukan."""
         out, rest, extra = [], list(authored), list(drills)
+        ids_cache = {id(e): item_ids(e) for e in rest + extra}
+        sent_cache = {id(e): sentence(e) for e in rest + extra}
+        type_cache = {id(e): player_type(e) for e in rest + extra}
+        word_counts = {}
+        out_sent_counts = {}
+        rest_sent_counts = {}
+        for e in rest:
+            s = sent_cache[id(e)]
+            rest_sent_counts[s] = rest_sent_counts.get(s, 0) + 1
+        has_match_out = False
+        used_counts = {}
+        left_counts = {}
+        for e in rest:
+            t = type_cache[id(e)]
+            left_counts[t] = left_counts.get(t, 0) + 1
+        build_out = 0
+        rest_ids = {id(e) for e in rest}
         while rest or (len(out) < size and extra):
-            prev = [player_type(e) for e in out[-2:]]
-            pool = rest + ([e for e in extra if fits(e, out, rest)] if len(out) < size else [])
-            options = [e for e in pool if not prev or player_type(e) != prev[-1]]
+            prev = [type_cache[id(e)] for e in out[-2:]]
+            near = {sent_cache[id(e)] for e in out[-3:]}
+            near_non_none = near - {None}
+            if len(out) < size:
+                fit_extra = []
+                for e in extra:
+                    if e['kind'] == 'match':
+                        if not has_match_out:
+                            fit_extra.append(e)
+                        continue
+                    eids = ids_cache[id(e)]
+                    if any(word_counts.get(w, 0) >= WORD_CAP for w in eids):
+                        continue
+                    said = sent_cache[id(e)]
+                    if out_sent_counts.get(said, 0) + rest_sent_counts.get(said, 0) < 2 and said not in near:
+                        fit_extra.append(e)
+                pool = rest + fit_extra
+            else:
+                pool = rest
+            options = [e for e in pool if not prev or type_cache[id(e)] != prev[-1]]
             if not options:
                 if not rest:
                     break
                 options = rest[:1]
-            used = [player_type(e) for e in out]
-            left = [player_type(e) for e in rest]
             # Soal karangan yang jenisnya menumpuk didahulukan, supaya tidak tersisa berderet di akhir sesi.
-            urgent = {kind for kind in left if 2 * left.count(kind) + 1 >= size - len(out)}
-            near = {sentence(e) for e in out[-3:]} - {None}
-            short = sum(player_type(e) in BUILD for e in out) < build
-            options.sort(key=lambda e: (sentence(e) in near, short and player_type(e) not in BUILD, player_type(e) not in urgent or e not in rest, -left.count(player_type(e)) if
-                                        urgent else 0, player_type(e) in prev, used.count(player_type(e)), e not in rest))
+            rem = size - len(out)
+            urgent = {kind for kind, cnt in left_counts.items() if cnt > 0 and 2 * cnt + 1 >= rem}
+            short = build_out < build
+            options.sort(key=lambda e: (
+                sent_cache[id(e)] in near_non_none,
+                short and type_cache[id(e)] not in BUILD,
+                type_cache[id(e)] not in urgent or id(e) not in rest_ids,
+                -left_counts.get(type_cache[id(e)], 0) if urgent else 0,
+                type_cache[id(e)] in prev,
+                used_counts.get(type_cache[id(e)], 0),
+                id(e) not in rest_ids,
+            ))
             pick = options[0]
-            (rest if pick in rest else extra).remove(pick)
+            pid = id(pick)
+            if pid in rest_ids:
+                rest.remove(pick)
+                rest_ids.remove(pid)
+                s = sent_cache[pid]
+                rest_sent_counts[s] -= 1
+                t = type_cache[pid]
+                left_counts[t] -= 1
+            else:
+                extra.remove(pick)
             out.append(pick)
+            if pick['kind'] == 'match':
+                has_match_out = True
+            for w in ids_cache[pid]:
+                word_counts[w] = word_counts.get(w, 0) + 1
+            s = sent_cache[pid]
+            out_sent_counts[s] = out_sent_counts.get(s, 0) + 1
+            t = type_cache[pid]
+            used_counts[t] = used_counts.get(t, 0) + 1
+            if t in BUILD:
+                build_out += 1
         for drill in extra:
             self.used.discard(drill.get('variant'))
             self.local.discard(drill.get('sig'))
@@ -417,7 +527,9 @@ class Builder:
                 if quick in self.local or quick in self.failed:
                     continue
                 # Satu soal sekali per Paw; Paw berikutnya boleh menanyakan materi lama dengan pengecoh lain.
-                for shift in range(6 if base in ('L06', 'L06j') else 3):
+                shifts = 1 if base in ('L09', 'L07') else (6 if base in ('L06', 'L06j') else 3)
+                drill = None
+                for shift in range(shifts):
                     drill = self.drill(base, item, words, pool, paw, step, shift)
                     if not drill or drill['sig'] in self.local:
                         break
@@ -428,7 +540,7 @@ class Builder:
                     self.counter += 1
                     drill['key'] = f"{step['key']}-{self.counter:02d}-{base.lower()}"
                     return drill
-                if base in ('L06', 'L07', 'L06j') or (base.startswith('L02') and not has_slow_clip(item['jp'])) or (base == 'L09' and not drill):
+                if base in ('L06', 'L07', 'L06j', 'L09') or (base.startswith('L02') and not has_slow_clip(item['jp'])):
                     self.failed.add(quick)
         return None
 
@@ -460,24 +572,20 @@ class Builder:
         words = [item['key']] if is_word else list(item['words'])
         sig = (kind, jp) if not is_word else (kind, 'w', jp)
         base = {'kind': 'drill', 'type': kind, 'words': words, 'sig': sig}
-        others = self.others(item, is_word, pool)
-        if shift and kind in ('L03', 'L02', 'L02j', 'L04'):
-            if len(others) < 2 + shift:
+        if kind in ('L03', 'L02', 'L02j', 'L04'):
+            if kind in ('L02', 'L02j') and not has_slow_clip(jp):
                 return None
-            others = others[shift:]
-        if kind in ('L03', 'L02'):
-            if kind == 'L02' and not has_slow_clip(jp):
-                return None
+            others = self.others(item, is_word, pool)
+            if shift:
+                if len(others) < 2 + shift:
+                    return None
+                others = others[shift:]
             if len(others) < 2:
                 return None
-            return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
-        if kind == 'L02j':
-            if not has_slow_clip(jp) or len(others) < 2:
-                return None
-            return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
-        if kind == 'L04':
-            if len(others) < 2:
-                return None
+            if kind in ('L03', 'L02'):
+                return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
+            if kind == 'L02j':
+                return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
             return {**base, 'meaning': meaning, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
         if is_word:
             return None
@@ -516,28 +624,43 @@ class Builder:
     def decoy(self, item, tokens, pool, shift=0):
         """Satu ubin pengecoh: kata lain yang sudah diajarkan, artinya beda dari semua kata di kalimat."""
         meanings = {w['meaning']['id'] for k in item['words'] for w in [pool.words.get(k, (None,))[0]] if w}
-        found = [w['jp'] for w, age in sorted(pool.words.values(), key=lambda pair: pair[1])
-                 if w is not None and w['jp'] not in tokens and w['jp'] not in item['jp']
-                 and w['meaning']['id'] not in meanings and not any('a' <= c.lower() <= 'z' for c in w['jp'])]
-        if not found:
+        tok_set = set(tokens)
+        item_jp = item['jp']
+        recent = []
+        for w in pool.sorted_words():
+            wjp = w['jp']
+            if wjp in tok_set or wjp in item_jp or w['meaning']['id'] in meanings:
+                continue
+            if wjp.isascii() and any(c.isalpha() for c in wjp):
+                continue
+            if any('a' <= c.lower() <= 'z' for c in wjp):
+                continue
+            recent.append(wjp)
+            if len(recent) >= 6:
+                break
+        if not recent:
             return None
-        recent = found[:6]
-        return recent[(sum(map(ord, item['jp'])) + shift) % len(recent)]
+        return recent[(sum(map(ord, item_jp)) + shift) % len(recent)]
 
     def decoy_meaning(self, item, pool, shift=0):
-        said = item['meaning']['id'].lower(), item['meaning']['en'].lower()
-        found = [w['meaning'] for w, age in sorted(pool.words.values(), key=lambda pair: pair[1])
-                 if w is not None and w['key'] not in item['words'] and '(' not in w['meaning']['id']
-                 and w['meaning']['id'].lower() not in said[0] and w['meaning']['en'].lower() not in said[1]]
-        if not found:
+        said0, said1 = item['meaning']['id'].lower(), item['meaning']['en'].lower()
+        item_words = set(item['words'])
+        recent = []
+        for w in pool.sorted_words():
+            if w['key'] in item_words:
+                continue
+            mid = w['meaning']['id']
+            if '(' in mid or mid.lower() in said0 or w['meaning']['en'].lower() in said1:
+                continue
+            recent.append(w['meaning'])
+            if len(recent) >= 6:
+                break
+        if not recent:
             return None
-        recent = found[:6]
         return recent[(sum(map(ord, item['jp'])) + shift) % len(recent)]
 
     def blank(self, base, item, tokens, pool):
-        known = {line['jp'] for line, _ in pool.lines.values()}
-        seen = {t for line, _ in pool.lines.values() for t in tokens_of(line)}
-        particles = [p for p in PARTICLES if p in seen]
+        known, particles = pool.blank_meta()
         for index, token in enumerate(tokens):
             if token not in PARTICLES or index == 0:
                 continue
@@ -552,25 +675,36 @@ class Builder:
 
     def others(self, item, is_word, pool):
         """Pengecoh: materi terbaru dulu, pola yang sama dulu, digilir supaya tidak selalu sama."""
-        source = pool.words if is_word else pool.lines
-        entries = [(age, -n, other) for n, (other, age) in enumerate(source.values()) if other is not None]
-        entries.sort(key=lambda entry: entry[:2])
+        entries = pool.sorted_entries(is_word)
+        item_jp = item['jp']
+        item_id = sense(item['meaning']['id'])
+        item_en = sense(item['meaning']['en'])
+        item_pattern = item.get('pattern')
         found = []
+        found_jps = set()
+        found_ids = set()
+        found_ens = set()
         for _, _, other in entries:
-            if other['jp'] == item['jp'] or sense(other['meaning']['id']) == sense(item['meaning']['id']) \
-                    or sense(other['meaning']['en']) == sense(item['meaning']['en']):
+            ojp = other['jp']
+            if ojp == item_jp or ojp in found_jps:
                 continue
-            if any(o['jp'] == other['jp'] or sense(o['meaning']['id']) == sense(other['meaning']['id'])
-                   or sense(o['meaning']['en']) == sense(other['meaning']['en']) for _, o in found):
+            oid = sense(other['meaning']['id'])
+            if oid == item_id or oid in found_ids:
                 continue
-            same = not is_word and other.get('pattern') == item.get('pattern')
+            oen = sense(other['meaning']['en'])
+            if oen == item_en or oen in found_ens:
+                continue
+            same = not is_word and other.get('pattern') == item_pattern
             found.append((not same, other))
+            found_jps.add(ojp)
+            found_ids.add(oid)
+            found_ens.add(oen)
             if len(found) >= 6:
                 break
         found.sort(key=lambda pair: pair[0])
         picks = [o for _, o in found]
         if len(picks) > 2:
-            turn = sum(map(ord, item['jp'])) % (len(picks) - 1)
+            turn = sum(map(ord, item_jp)) % (len(picks) - 1)
             picks = [picks[0], *picks[1 + turn:], *picks[1:1 + turn]]
         return picks
 
