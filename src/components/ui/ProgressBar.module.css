@@ -1,7 +1,30 @@
-.track {
+.root {
+  --spark-a: var(--color-success-light);
+  --spark-b: var(--color-done);
+  --spark-c: var(--color-on-color);
+
   position: relative;
   width: 100%;
   height: 16px;
+  overflow: visible;
+}
+
+.root[data-combo-level='hot'] {
+  --spark-a: var(--color-streak);
+  --spark-b: var(--color-done);
+  --spark-c: var(--color-done-light);
+}
+
+.root[data-combo-level='epic'] {
+  --spark-a: var(--color-done);
+  --spark-b: var(--color-streak);
+  --spark-c: var(--color-on-color);
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   border-radius: var(--radius-pill);
   background: var(--color-locked);
@@ -14,8 +37,53 @@
   overflow: hidden;
   border-radius: var(--radius-pill);
   transition:
-    width var(--duration-slow) var(--ease-out),
-    background-color var(--duration-slow) ease;
+    width 440ms cubic-bezier(0.34, 1.38, 0.64, 1),
+    background 280ms ease;
+}
+
+/* Strip highlight 3D glossy melengkung di sisi atas fill (khas Duolingo). */
+.gloss {
+  position: absolute;
+  top: 3px;
+  inset-inline: 7px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-on-color) 34%, transparent);
+  pointer-events: none;
+}
+
+/* Sapuan kilau diagonal aktif saat kombo memanas (5+ dan 10+). */
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 24%,
+    color-mix(in srgb, var(--color-on-color) 36%, transparent) 46%,
+    color-mix(in srgb, var(--color-on-color) 12%, transparent) 58%,
+    transparent 74%
+  );
+  transform: translateX(-120%);
+  animation: bar-sheen 2.1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.root[data-combo-level='epic'] .sheen {
+  animation-duration: 1.55s;
+}
+
+/* Titik kilau tajam di ujung kanan bilah saat kombo 5+ / 10+ (nol blur). */
+.tipGlint {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-on-color) 88%, transparent);
+  transform: translateY(-50%);
+  animation: tip-pulse 900ms ease-in-out infinite;
+  pointer-events: none;
 }
 
 .segmented {
@@ -28,6 +96,7 @@
 .segment {
   flex: 1;
   min-width: 0;
+  height: 100%;
   overflow: hidden;
   border-radius: var(--radius-pill);
   background: var(--color-locked);
@@ -37,18 +106,108 @@
   min-width: 0;
 }
 
-/* Kilau putih yang menyapu isian dari kiri ke kanan. */
+/* Kilau putih cepat menyapu isian saat jawaban benar. */
 .flash {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     100deg,
-    transparent 30%,
-    color-mix(in srgb, var(--color-on-color) 70%, transparent) 50%,
-    transparent 70%
+    transparent 28%,
+    color-mix(in srgb, var(--color-on-color) 65%, transparent) 50%,
+    transparent 72%
   );
   transform: translateX(-100%);
-  animation: flash 600ms var(--ease-out) 120ms forwards;
+  animation: flash 480ms var(--ease-out) 60ms forwards;
+  pointer-events: none;
+}
+
+/* Percikan geometris crisp langsung memancar dari ujung kanan bilah (nol blur). */
+.tipBurst {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center;
+  animation: tip-spark 460ms cubic-bezier(0.16, 1, 0.3, 1) var(--wait, 0ms) both;
+}
+
+.spark_ray {
+  width: var(--sz, 10px);
+  height: 3px;
+  margin-top: -1.5px;
+  margin-left: calc(var(--sz, 10px) * -0.5);
+  border-radius: var(--radius-pill);
+}
+
+.spark_dot {
+  width: var(--sz, 5px);
+  height: var(--sz, 5px);
+  margin-top: calc(var(--sz, 5px) * -0.5);
+  margin-left: calc(var(--sz, 5px) * -0.5);
+  border-radius: 50%;
+}
+
+.spark_star {
+  width: var(--sz, 10px);
+  height: var(--sz, 10px);
+  margin-top: calc(var(--sz, 10px) * -0.5);
+  margin-left: calc(var(--sz, 10px) * -0.5);
+  clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+}
+
+.sparkTone_a {
+  background: var(--spark-a);
+}
+
+.sparkTone_b {
+  background: var(--spark-b);
+}
+
+.sparkTone_c {
+  background: var(--spark-c);
+}
+
+.empty {
+  min-width: 0;
+}
+
+.empty .gloss {
+  opacity: 0;
+}
+
+.success {
+  background: linear-gradient(180deg, var(--color-success-light), var(--color-success));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-success-dark) 35%, transparent);
+}
+
+.primary {
+  background: linear-gradient(180deg, var(--color-primary-light), var(--color-primary));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-primary-dark) 35%, transparent);
+}
+
+.gold {
+  background: linear-gradient(180deg, var(--color-done-light), var(--color-done));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-done-edge) 40%, transparent);
+}
+
+/* Kombo 5–9: oranye-emas hangat penuh energi. */
+.hot {
+  background: linear-gradient(180deg, #ffbe4d, var(--color-streak));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-streak-edge) 38%, transparent);
+}
+
+/* Kombo 10+: emas koban cerah berkilau. */
+.epic {
+  background: linear-gradient(180deg, #ffe26b, var(--color-done) 62%, var(--color-done-edge));
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-done-edge) 50%, transparent);
 }
 
 @keyframes flash {
@@ -57,18 +216,61 @@
   }
 }
 
-.empty {
-  min-width: 0;
+@keyframes bar-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  55%,
+  100% {
+    transform: translateX(140%);
+  }
 }
 
-.success {
-  background: linear-gradient(var(--color-success-light), var(--color-success));
+@keyframes tip-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateY(-50%) scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.25);
+  }
 }
 
-.primary {
-  background: linear-gradient(var(--color-primary-light), var(--color-primary));
+@keyframes tip-spark {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--ang, 0deg)) translateX(2px) scale(0.25);
+  }
+
+  22% {
+    opacity: 1;
+    transform: rotate(var(--ang, 0deg)) translateX(calc(var(--dist, 24px) * 0.55)) scale(1.12);
+  }
+
+  75% {
+    opacity: 1;
+    transform: rotate(var(--ang, 0deg)) translateX(var(--dist, 24px)) scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--ang, 0deg)) translateX(calc(var(--dist, 24px) * 1.18)) scale(0.15);
+  }
 }
 
-.gold {
-  background: linear-gradient(var(--color-done-light), var(--color-done));
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: width var(--duration-base) linear;
+  }
+
+  .sheen,
+  .flash,
+  .tipBurst,
+  .tipGlint {
+    display: none;
+  }
 }

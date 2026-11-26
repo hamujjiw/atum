@@ -34,7 +34,7 @@ import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
 import { randomPraise, t } from '@/strings'
 import { CardDeck } from './CardDeck'
-import { ComboBadge, ComboPill, ComboPop } from './ComboPop'
+import { ComboPop } from './ComboPop'
 import { FeedbackPanel } from './FeedbackPanel'
 import { ReportSheet } from './ReportSheet'
 import { MarkerScene } from './MarkerScene'
@@ -97,8 +97,6 @@ const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
 const AUTO_HINTS = 2
 /** Lama soal bergeser keluar sebelum soal berikutnya masuk. */
 const LEAVE_MS = 240
-/** Kombo mulai tampil di atas bilah kemajuan, lalu bilahnya berubah emas. */
-const COMBO_SHOWN = 2
 const COMBO_HOT = 5
 const NO_CARDS: Card[] = []
 
@@ -400,17 +398,9 @@ export function LessonPlayer({
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  // Kombo hilang diam-diam saat salah. Setiap kelipatan 5 ada ledakan kecil di bawah bilah kemajuan.
+  // Kombo hilang diam-diam saat salah; progres bar memanas mulai 5× dan 10×.
   const hot = !silent && combo >= COMBO_HOT
-  const burst =
-    hot &&
-    phase === 'checked' &&
-    lastCorrect &&
-    combo % COMBO_HOT === 0 &&
-    pageAhead === null &&
-    !pop
-      ? combo
-      : 0
+  const activeCombo = silent ? 0 : combo
   const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
 
   const progress = useMemo(() => {
@@ -467,12 +457,7 @@ export function LessonPlayer({
 
   return (
     <AidContext value={silent ? PLACEMENT_AID : aid}>
-      <div
-        className={cx(
-          styles.screen,
-          (centerExercises || reviewingCorrection) && styles.centerExercises,
-        )}
-      >
+      <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
         <div className={styles.top}>
           <IconButton
             icon="close"
@@ -484,11 +469,9 @@ export function LessonPlayer({
               value={progress}
               label={t.lesson.progressLabel}
               tone={hot ? 'gold' : 'success'}
-              flash={silent ? 0 : combo}
+              flash={activeCombo}
+              combo={activeCombo}
             />
-            {!silent && combo >= COMBO_SHOWN && (
-              <ComboPill key={combo} count={combo} atPercent={progress * 100} />
-            )}
           </div>
           {label && (
             <span className={cx(styles.topLabel, labelTone === 'gold' && styles.goldLabel)}>
@@ -497,14 +480,6 @@ export function LessonPlayer({
           )}
           {question && !silent && (phase === 'answering' || phase === 'checked') && (
             <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
-          )}
-          {burst > 0 && (
-            <span key={burst} className={styles.burst}>
-              <span className="sr-only" role="status">
-                {t.lesson.comboBurst(burst)}
-              </span>
-              <ComboBadge count={burst} compact />
-            </span>
           )}
         </div>
 

@@ -50,18 +50,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Wadah micro-burst kombo kelipatan 5 di bawah bilah kemajuan (tidak menghalangi ketukan soal). */
-.burst {
-  position: absolute;
-  top: calc(100% + 2px);
-  left: 50%;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  transform: translateX(-50%);
-}
-
 .body {
   display: flex;
   flex: 1 1 auto;
@@ -707,22 +695,7 @@
     --exercise-prompt-gap: var(--space-3);
 
     justify-content: safe center;
-  }
-
-  .centerExercises > .dock {
-    position: sticky;
-    bottom: 0;
-    z-index: var(--z-header);
-    display: grid;
-    flex-shrink: 0;
-  }
-
-  .centerExercises > .dock > * {
-    grid-area: 1 / 1;
-  }
-
-  .centerExercises > .dock > .feedback {
-    position: relative;
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
   }
 }
 
@@ -791,6 +764,7 @@
   .feedback {
     position: absolute;
     inset: auto 0 0;
+    z-index: 2;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -801,11 +775,6 @@
   .feedback > button:not(.fbMascot) {
     width: auto;
     min-width: 160px;
-  }
-
-  .screen .dock > .feedback.bad {
-    position: relative;
-    inset: auto;
   }
 
   .fbPeek {

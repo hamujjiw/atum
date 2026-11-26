@@ -9,49 +9,271 @@ import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './ComboPop.module.css'
 
-/** Lama pop perayaan tampil per tier sebelum memudar tenang dengan sendirinya. */
-const SHOW_MS: Record<ComboTier, number> = { 1: 1280, 2: 1520, 3: 1850 }
-const LEAVE_MS = 220
+/** Lama perayaan tampil sebelum menutup otomatis (1350ms untuk 5×, 1650ms untuk 10×+). */
+const SHOW_MS: Record<ComboTier, number> = { 1: 1250, 2: 1350, 3: 1650 }
+const LEAVE_MS = 210
 
-type ParticleKind = 'paw' | 'petal' | 'star'
+type ConfettiShape = 'ribbon' | 'dot' | 'paw'
+type ConfettiTone = 'gold' | 'streak' | 'primary' | 'success' | 'accent'
 
-interface ParticleSpec {
-  dx: number
-  dy: number
+interface ConfettiSpec {
+  x0: number
+  peakX: number
+  peakY: number
+  endX: number
+  endY: number
   rot: number
-  scale: number
-  wait: number
-  kind: ParticleKind
+  flip: number
+  delay: number
+  duration: number
+  shape: ConfettiShape
+  tone: ConfettiTone
 }
 
-/** Partikel per tier: Tier 1 kilau lembut, Tier 2 kelopak + percikan, Tier 3 burst simetris bintang & nikukyū. */
-const TIER_PARTICLES: Record<ComboTier, readonly ParticleSpec[]> = {
-  1: [
-    { dx: -102, dy: -36, rot: -18, scale: 0.9, wait: 150, kind: 'paw' },
-    { dx: 104, dy: -28, rot: 22, scale: 0.95, wait: 220, kind: 'star' },
-    { dx: 84, dy: 42, rot: -14, scale: 0.78, wait: 290, kind: 'star' },
-  ],
-  2: [
-    { dx: -124, dy: -46, rot: -26, scale: 1, wait: 110, kind: 'paw' },
-    { dx: 126, dy: -42, rot: 28, scale: 1, wait: 150, kind: 'star' },
-    { dx: -134, dy: 18, rot: -48, scale: 0.92, wait: 190, kind: 'petal' },
-    { dx: 136, dy: 22, rot: 46, scale: 0.92, wait: 230, kind: 'petal' },
-    { dx: -74, dy: -76, rot: 18, scale: 0.84, wait: 260, kind: 'star' },
-    { dx: 78, dy: 64, rot: -20, scale: 0.86, wait: 300, kind: 'petal' },
-  ],
-  3: [
-    { dx: 0, dy: -98, rot: 0, scale: 1.08, wait: 90, kind: 'paw' },
-    { dx: -106, dy: -70, rot: -24, scale: 1.04, wait: 120, kind: 'star' },
-    { dx: 106, dy: -70, rot: 24, scale: 1.04, wait: 120, kind: 'star' },
-    { dx: -144, dy: -4, rot: -32, scale: 0.98, wait: 165, kind: 'paw' },
-    { dx: 144, dy: -4, rot: 32, scale: 0.98, wait: 165, kind: 'paw' },
-    { dx: -112, dy: 62, rot: -42, scale: 0.9, wait: 210, kind: 'petal' },
-    { dx: 112, dy: 62, rot: 42, scale: 0.9, wait: 210, kind: 'petal' },
-    { dx: 0, dy: 82, rot: 180, scale: 0.88, wait: 250, kind: 'star' },
-  ],
-}
+const IMPACT_ANGLES = [-150, -118, -86, -54, -22, 16, 164, 198] as const
 
-/** Siluet tapak kucing nikukyū (肉球) ringan khas atum. */
+const CONFETTI_5: readonly ConfettiSpec[] = [
+  {
+    x0: -18,
+    peakX: -96,
+    peakY: -138,
+    endX: -134,
+    endY: 18,
+    rot: -210,
+    flip: 360,
+    delay: 110,
+    duration: 920,
+    shape: 'ribbon',
+    tone: 'gold',
+  },
+  {
+    x0: 18,
+    peakX: 98,
+    peakY: -142,
+    endX: 136,
+    endY: 22,
+    rot: 225,
+    flip: -360,
+    delay: 120,
+    duration: 940,
+    shape: 'ribbon',
+    tone: 'streak',
+  },
+  {
+    x0: -8,
+    peakX: -62,
+    peakY: -168,
+    endX: -88,
+    endY: -4,
+    rot: -160,
+    flip: 280,
+    delay: 140,
+    duration: 900,
+    shape: 'dot',
+    tone: 'success',
+  },
+  {
+    x0: 10,
+    peakX: 66,
+    peakY: -164,
+    endX: 92,
+    endY: -2,
+    rot: 175,
+    flip: -280,
+    delay: 150,
+    duration: 920,
+    shape: 'dot',
+    tone: 'primary',
+  },
+  {
+    x0: -26,
+    peakX: -124,
+    peakY: -94,
+    endX: -158,
+    endY: 56,
+    rot: -240,
+    flip: 320,
+    delay: 165,
+    duration: 960,
+    shape: 'paw',
+    tone: 'streak',
+  },
+  {
+    x0: 26,
+    peakX: 124,
+    peakY: -98,
+    endX: 156,
+    endY: 54,
+    rot: 235,
+    flip: -320,
+    delay: 175,
+    duration: 960,
+    shape: 'paw',
+    tone: 'gold',
+  },
+  {
+    x0: -14,
+    peakX: -40,
+    peakY: -154,
+    endX: -56,
+    endY: 12,
+    rot: 190,
+    flip: 300,
+    delay: 195,
+    duration: 880,
+    shape: 'ribbon',
+    tone: 'primary',
+  },
+  {
+    x0: 14,
+    peakX: 44,
+    peakY: -150,
+    endX: 62,
+    endY: 16,
+    rot: -185,
+    flip: -300,
+    delay: 205,
+    duration: 880,
+    shape: 'ribbon',
+    tone: 'success',
+  },
+  {
+    x0: -32,
+    peakX: -112,
+    peakY: -56,
+    endX: -142,
+    endY: 88,
+    rot: -140,
+    flip: 240,
+    delay: 225,
+    duration: 940,
+    shape: 'dot',
+    tone: 'gold',
+  },
+  {
+    x0: 32,
+    peakX: 112,
+    peakY: -58,
+    endX: 144,
+    endY: 86,
+    rot: 150,
+    flip: -240,
+    delay: 235,
+    duration: 940,
+    shape: 'dot',
+    tone: 'accent',
+  },
+]
+
+const CONFETTI_10: readonly ConfettiSpec[] = [
+  ...CONFETTI_5,
+  {
+    x0: 0,
+    peakX: -16,
+    peakY: -192,
+    endX: -28,
+    endY: -18,
+    rot: 280,
+    flip: 420,
+    delay: 95,
+    duration: 1080,
+    shape: 'paw',
+    tone: 'gold',
+  },
+  {
+    x0: 0,
+    peakX: 20,
+    peakY: -188,
+    endX: 34,
+    endY: -14,
+    rot: -270,
+    flip: -420,
+    delay: 105,
+    duration: 1080,
+    shape: 'ribbon',
+    tone: 'streak',
+  },
+  {
+    x0: -22,
+    peakX: -146,
+    peakY: -124,
+    endX: -182,
+    endY: 42,
+    rot: -310,
+    flip: 450,
+    delay: 185,
+    duration: 1120,
+    shape: 'ribbon',
+    tone: 'accent',
+  },
+  {
+    x0: 22,
+    peakX: 148,
+    peakY: -128,
+    endX: 184,
+    endY: 44,
+    rot: 315,
+    flip: -450,
+    delay: 195,
+    duration: 1120,
+    shape: 'ribbon',
+    tone: 'gold',
+  },
+  {
+    x0: -12,
+    peakX: -82,
+    peakY: -182,
+    endX: -114,
+    endY: 26,
+    rot: 260,
+    flip: 380,
+    delay: 290,
+    duration: 1080,
+    shape: 'paw',
+    tone: 'primary',
+  },
+  {
+    x0: 12,
+    peakX: 84,
+    peakY: -178,
+    endX: 118,
+    endY: 30,
+    rot: -255,
+    flip: -380,
+    delay: 305,
+    duration: 1080,
+    shape: 'paw',
+    tone: 'success',
+  },
+  {
+    x0: -28,
+    peakX: -136,
+    peakY: -78,
+    endX: -170,
+    endY: 92,
+    rot: -220,
+    flip: 340,
+    delay: 340,
+    duration: 1100,
+    shape: 'ribbon',
+    tone: 'success',
+  },
+  {
+    x0: 28,
+    peakX: 136,
+    peakY: -76,
+    endX: 172,
+    endY: 94,
+    rot: 230,
+    flip: -340,
+    delay: 355,
+    duration: 1100,
+    shape: 'ribbon',
+    tone: 'streak',
+  },
+]
+
+/** Siluet tapak kucing nikukyū (肉球) crisp khas atum. */
 export function NikukyuIcon({ size = 16, className }: { size?: number; className?: string }) {
   return (
     <svg
@@ -72,133 +294,25 @@ export function NikukyuIcon({ size = 16, className }: { size?: number; className
   )
 }
 
-function SparkShape({ kind }: { kind: ParticleKind }) {
-  if (kind === 'paw') return <NikukyuIcon size={18} />
-  if (kind === 'petal') {
-    return (
-      <svg viewBox="0 0 20 20" width={16} height={16} fill="currentColor" aria-hidden="true">
-        <path d="M10 1.5C13.8 4.8 16.5 8.5 16.5 12.2 16.5 15.8 13.6 18.5 10 18.5 8.8 18.5 7.9 17.9 10 15.6 12.1 17.9 11.2 18.5 10 18.5 6.4 18.5 3.5 15.8 3.5 12.2 3.5 8.5 6.2 4.8 10 1.5Z" />
-      </svg>
-    )
-  }
-  return (
-    <svg viewBox="0 0 20 20" width={17} height={17} fill="currentColor" aria-hidden="true">
-      <path d="M10 1.2L12.3 7.7L18.8 10L12.3 12.3L10 18.8L7.7 12.3L1.2 10L7.7 7.7Z" />
-    </svg>
-  )
-}
-
-interface ComboBadgeProps {
-  count: number
-  /** Mode micro-burst ringan tanpa backdrop penuh (untuk kelipatan kombo di atas layar soal). */
-  compact?: boolean
-  className?: string
-}
-
-/**
- * Lencana pill kombo bertingkat (Tier 1 coral/amber, Tier 2 vermilion torii, Tier 3 emas koban).
- * Selalu `pointer-events: none` bila di-render mandiri agar tidak pernah menghalangi ketukan soal/tombol.
- */
-export function ComboBadge({ count, compact = false, className }: ComboBadgeProps) {
-  const tier: ComboTier = comboTierFor(count) ?? 1
-  const particles = TIER_PARTICLES[tier]
-
-  return (
-    <div
-      className={cx(styles.stage, compact && styles.compactStage, className)}
-      data-tier={tier}
-      aria-hidden="true"
-    >
-      {tier >= 2 && <span className={styles.ring} />}
-      {tier === 3 && <span className={cx(styles.ring, styles.ringOuter)} />}
-
-      <div className={styles.particles}>
-        {particles.map((item, index) => (
-          <span
-            key={index}
-            className={cx(styles.particle, styles[`particle_${item.kind}`])}
-            style={
-              {
-                '--dx': `${item.dx}px`,
-                '--dy': `${item.dy}px`,
-                '--rot': `${item.rot}deg`,
-                '--sc': item.scale,
-                '--wait': `${item.wait}ms`,
-              } as CSSProperties
-            }
-          >
-            <SparkShape kind={item.kind} />
-          </span>
-        ))}
-      </div>
-
-      <div className={styles.badge}>
-        <span className={styles.sheen} />
-        <span className={styles.emblem}>
-          <NikukyuIcon size={compact ? 16 : 20} />
-        </span>
-        <span className={styles.copy}>
-          <span className={styles.topRow}>
-            <Jp className={styles.word}>{t.comboPop.tierWord[tier]}</Jp>
-            {!compact && <span className={styles.tag}>{t.comboPop.tierTag[tier]}</span>}
-          </span>
-          <span className={styles.mainRow}>
-            <span className={styles.burstLabel}>{t.lesson.comboBurst(count)}</span>
-          </span>
-        </span>
-        <span className={styles.countPill}>
-          <span className={styles.countTimes}>×</span>
-          <span className={styles.countNum}>{count}</span>
-        </span>
-      </div>
-    </div>
-  )
-}
-
-interface ComboPillProps {
-  count: number
-  atPercent: number
-  className?: string
-}
-
-/**
- * Pil indikator kombo langsung di atas ujung bilah kemajuan latihan (`pointer-events: none`).
- * Berevolusi otomatis mengikuti Tier 1 (2–4×), Tier 2 (5–9×), dan Tier 3 (10×+).
- */
-export function ComboPill({ count, atPercent, className }: ComboPillProps) {
-  const tier = comboTierFor(count)
-  if (!tier) return null
-
-  return (
-    <span
-      className={cx(styles.pill, className)}
-      data-tier={tier}
-      style={{ '--at': `${Math.round(atPercent)}%` } as CSSProperties}
-      aria-label={t.lesson.combo(count)}
-    >
-      <NikukyuIcon size={11} className={styles.pillIcon} />
-      <span className={styles.pillText}>{t.lesson.comboLabel(count)}</span>
-    </span>
-  )
-}
-
 interface ComboPopProps {
-  /** Mendukung angka kombo berapa saja (mis. 3, 5, 10, 15) untuk eskalasi 3 tier. */
+  /** Angka kombo beruntun (mis. 5, 10, 15). */
   page: number
-  /** Set tertentu untuk halaman tinjauan. Tanpa ini, dipakai set pengguna. */
+  /** Set kostum tertentu untuk halaman tinjauan. Tanpa ini, dipakai set pengguna. */
   wear?: SetId | null
   onDone: () => void
 }
 
 /**
- * Perayaan kombo bertingkat: lencana washi organik + kucing melompat ceria sesuai eskalasi streak.
- * Seluruh elemen visual menggunakan `pointer-events: none` dan pendengar klik global untuk menutup cepat,
- * sehingga tidak pernah mengunci atau menghalangi interaksi pengguna.
+ * Perayaan milestone kombo bergaya Duolingo: karakter kucing atum sebagai bintang utama
+ * dengan lompatan squash-and-stretch, tipografi kinetik 3D tajam, garis ledakan, dan konfeti parabolik.
+ * Nol aura blur, selalu `pointer-events: none` + ketuk di mana saja untuk lewati cepat.
  */
 export function ComboPop({ page, wear: shown, onDone }: ComboPopProps) {
   const worn = useWear()
   const wear = shown === undefined ? worn : shown
-  const tier: ComboTier = comboTierFor(page) ?? 1
+  const tier: ComboTier = comboTierFor(page) ?? 2
+  const mega = page >= 10
+  const confetti = mega ? CONFETTI_10 : CONFETTI_5
   const [leaving, setLeaving] = useState(false)
   const done = useRef(onDone)
 
@@ -217,7 +331,7 @@ export function ComboPop({ page, wear: shown, onDone }: ComboPopProps) {
     return () => window.clearTimeout(timer)
   }, [leaving, tier])
 
-  // Ketukan di mana saja pada layar menutup perayaan lebih cepat tanpa menghalangi klik elemen di bawahnya.
+  // Ketuk di mana saja menutup perayaan lebih cepat tanpa memblokir elemen di bawahnya.
   useEffect(() => {
     if (leaving) return
     let armed = false
@@ -239,26 +353,70 @@ export function ComboPop({ page, wear: shown, onDone }: ComboPopProps) {
       className={styles.overlay}
       data-page={page}
       data-tier={tier}
+      data-mega={mega || undefined}
       data-leaving={leaving || undefined}
     >
       <p className="sr-only" role="status">
-        {t.lesson.comboBurst(page)}
+        {t.comboPop.inARow(page)}
       </p>
-      <div className={styles.halo} aria-hidden="true" />
-      <div className={styles.pop} aria-hidden="true">
-        <ComboBadge count={page} />
-        <span className={styles.cat}>
-          <span className={styles.jump}>
-            <Cat
-              wear={wear}
-              mood={tier === 1 ? 'happy' : 'cheer'}
-              reaction="combo"
-              size="100%"
-              headband={!wear}
-              label=""
-            />
+
+      <div className={styles.stage} aria-hidden="true">
+        <div className={styles.callout}>
+          <div className={styles.calloutRow}>
+            <span className={styles.bigCount}>{page}</span>
+            <div className={styles.calloutCopy}>
+              <Jp className={styles.jpWord}>{t.comboPop.tierWord[tier]}</Jp>
+              <span className={styles.headline}>{t.comboPop.inARow(page)}</span>
+            </div>
+          </div>
+          <span className={styles.bubbleTail} />
+        </div>
+
+        <div className={styles.catArena}>
+          <div className={styles.impactLines}>
+            {IMPACT_ANGLES.map((angle, index) => (
+              <span
+                key={angle}
+                className={cx(styles.ray, index % 2 === 1 && styles.rayAlt)}
+                style={{ '--ang': `${angle}deg` } as CSSProperties}
+              />
+            ))}
+          </div>
+
+          <div className={styles.confettiField}>
+            {confetti.map((piece, index) => (
+              <span
+                key={index}
+                className={cx(
+                  styles.confetti,
+                  styles[`shape_${piece.shape}`],
+                  styles[`tone_${piece.tone}`],
+                )}
+                style={
+                  {
+                    '--x0': `${piece.x0}px`,
+                    '--px': `${piece.peakX}px`,
+                    '--py': `${piece.peakY}px`,
+                    '--ex': `${piece.endX}px`,
+                    '--ey': `${piece.endY}px`,
+                    '--rot': `${piece.rot}deg`,
+                    '--flip': `${piece.flip}deg`,
+                    '--delay': `${piece.delay}ms`,
+                    '--dur': `${piece.duration}ms`,
+                  } as CSSProperties
+                }
+              >
+                {piece.shape === 'paw' && <NikukyuIcon size={14} />}
+              </span>
+            ))}
+          </div>
+
+          <span className={styles.groundShadow} />
+
+          <span className={styles.catWrap}>
+            <Cat wear={wear} mood="cheer" reaction="combo" size="100%" headband={!wear} label="" />
           </span>
-        </span>
+        </div>
       </div>
     </div>
   )

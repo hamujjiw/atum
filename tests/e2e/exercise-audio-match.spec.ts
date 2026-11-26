@@ -1,4 +1,8 @@
 import { expect, test } from './base.ts'
+import { accountState, passedKana } from './accounts.ts'
+import { fakeSupabase } from './fakeSupabase.ts'
+import { answer01, readAnswer, step01, teach01 } from './paw01Play.ts'
+import { pawWords } from '../../src/domain/paw01.ts'
 import type {
   ChoiceQuestion,
   Item,
@@ -419,4 +423,115 @@ test('Sesi Paw: drill L03 punya audio (bukan showAudio: false) dan patuh bare/NO
       meaningAudio: pawL03.prompt.jp,
     }),
   ).toBeNull()
+})
+
+test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) saat feedback benar/salah muncul, termasuk L05 Match', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+
+  const profile = {
+    id: '22222222-2222-4222-8222-222222222221',
+    email: 'nojump@example.com',
+    password: 'kata-sandi-uji',
+    provider: 'email' as const,
+    name: 'Ayu',
+  }
+  const server = await fakeSupabase(page, [profile])
+  const state = accountState('migrated')
+  const user = state.user!
+  server.seed('profiles', {
+    id: profile.id,
+    display_name: profile.name,
+    provider: profile.provider,
+    content_version: user.contentVersion,
+    created_at: new Date(user.createdAt).toISOString(),
+    onboarding: user.onboarding,
+    settings: { ...user.settings, romaji: 'always', furigana: 'always', sfx: false },
+    stats: user.stats,
+    history: {},
+    badges: {},
+  })
+  server.seed('progress', {
+    user_id: profile.id,
+    lessons: {},
+    units: state.progress.units,
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+  server.seed('srs', { user_id: profile.id, items: state.srs.items })
+
+  await page.goto(
+    `http://localhost:5198/masuk?mode=masuk&dari=${encodeURIComponent('/pelajaran/paw-01')}`,
+  )
+  await page.getByLabel('Email').fill(profile.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(profile.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await expect(page).toHaveURL('http://localhost:5198/pelajaran/paw-01')
+
+  // Lewati kartu pengenalan sesi 1 (4 kata + 1 kartu pola)
+  await teach01(page, 'one', 0)
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+
+  // 1. Soal pilihan pertama (read-student): uji feedback SALAH lalu BENAR -> 0px jump
+  const readQ = step01('one').exercises.find((e) => e.key === 'read-student')!
+  const correctRead = readAnswer(readQ)
+  const title = page.locator('h1').first()
+  await expect(title).toBeVisible()
+  const readYBeforeWrong = (await title.boundingBox())!.y
+
+  // Pilih jawaban salah
+  const choiceButtons = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
+  const wrongChoice = choiceButtons.filter({ hasNotText: correctRead }).first()
+  await wrongChoice.click()
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Coba lagi', exact: true })).toBeVisible()
+  const readYAfterWrong = (await title.boundingBox())!.y
+  expect(Math.abs(readYAfterWrong - readYBeforeWrong)).toBeLessThanOrEqual(1)
+
+  // Coba lagi lalu jawab BENAR -> 0px jump
+  await page.getByRole('button', { name: 'Coba lagi', exact: true }).click()
+  const readYBeforeRight = (await title.boundingBox())!.y
+  await page.getByRole('button', { name: correctRead, exact: true }).click()
+  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+  const readYAfterRight = (await title.boundingBox())!.y
+  expect(Math.abs(readYAfterRight - readYBeforeRight)).toBeLessThanOrEqual(1)
+
+  // Pastikan tidak ada pill kotak kombo yang numpuk di atas progress bar
+  await expect(page.getByText(/^(?:Kombo|Combo) x\d+$/)).toHaveCount(0)
+
+  // Lanjut ke soal ke-2 (hear-teacher), jawab benar agar masuk ke soal ke-3 (one-04-l05 Match)
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await answer01(page, 'one', 'hear-teacher')
+
+  // Pastikan setelah 2 benar berturut-turut pun TIDAK ada pill kotak kombo di atas progress bar
+  await expect(page.getByText(/^(?:Kombo|Combo) x\d+$/)).toHaveCount(0)
+
+  // 2. Soal L05 Match (one-04-l05): ukur y judul & kartu pertama SEBELUM dan SESUDAH semua pasangan cocok
+  const matchTitle = page.getByRole('heading', { name: 'Pasangkan yang cocok', exact: true })
+  await expect(matchTitle).toBeVisible()
+  const firstMatchTile = page.locator('button[lang="ja"]').first()
+  await expect(firstMatchTile).toBeVisible()
+
+  const matchTitleYBefore = (await matchTitle.boundingBox())!.y
+  const matchTileYBefore = (await firstMatchTile.boundingBox())!.y
+
+  const matchQ = step01('one').exercises.find((e) => e.key === 'one-04-l05')!
+  if (matchQ.kind !== 'match') throw new Error('expected match')
+  for (const key of matchQ.words) {
+    const word = pawWords[key]!
+    await page
+      .getByRole('button', { name: new RegExp(`^${[...word.jp].join('\\s*')}$`, 'u') })
+      .click()
+    await page.getByRole('button', { name: word.meaning.id, exact: true }).click()
+  }
+
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
+  const matchTitleYAfter = (await matchTitle.boundingBox())!.y
+  const matchTileYAfter = (await firstMatchTile.boundingBox())!.y
+
+  expect(Math.abs(matchTitleYAfter - matchTitleYBefore)).toBeLessThanOrEqual(1)
+  expect(Math.abs(matchTileYAfter - matchTileYBefore)).toBeLessThanOrEqual(1)
 })

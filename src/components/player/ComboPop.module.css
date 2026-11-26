@@ -1,185 +1,21 @@
 /*
- * Redesign Animasi Kombo Bertingkat (Tiered Escalation) khas atum:
- * - Tier 1 (2–4×): Hangat & ceria (coral/amber lembut, badge pill organik dengan nikukyū, spring pop-in halus).
- * - Tier 2 (5–9×): Energetik & bercahaya (vermilion torii & emas, cincin ekspansi + kelopak/percikan CSS murni).
- * - Tier 3 (10×+): Epik & celebratory (gradasi emas koban + shimmer, burst bintang/nikukyū simetris, mikro-goyang).
- * Seluruh elemen visual menjaga pointer-events: none dan kontras AA/AAA pada Light & Dark Mode.
+ * Perayaan milestone kombo bergaya Duolingo:
+ * - Bintang utama: karakter kucing atum (184–196px) dengan fisika squash-and-stretch.
+ * - Tipografi kinetik 3D crisp + gelembung ucapan tajam (nol aura blur / glow kabut).
+ * - 8 garis ledakan radial tajam + konfeti geometris parabolik berputar 3D.
+ * - Selalu pointer-events: none dan menghormati prefers-reduced-motion.
  */
 
-/* ==========================================================================
-   Token warna per Tier (Light Mode default)
-   ========================================================================== */
-.overlay,
-.stage,
-.pill {
-  /* Tier 1: Coral / Amber lembut di atas washi hangat */
-  --combo-bg-top: #fff9f0;
-  --combo-bg-bot: #ffe7cf;
-  --combo-edge: #d4652f;
-  --combo-border: #ee9762;
-  --combo-ink: #4a1c0b;
-  --combo-sub: #8a3614;
-  --combo-emblem-bg: #ffd3b6;
-  --combo-emblem-ink: #a83815;
-  --combo-chip-bg: #c9412a;
-  --combo-chip-ink: #fffaf5;
-  --combo-glow: rgb(240 100 63 / 24%);
-  --combo-spark-1: #f0643f;
-  --combo-spark-2: #e39a22;
-}
-
-.overlay[data-tier='2'],
-.stage[data-tier='2'],
-.pill[data-tier='2'] {
-  /* Tier 2: Vermilion Torii & Emas menyala */
-  --combo-bg-top: #ffe08a;
-  --combo-bg-bot: #ffb476;
-  --combo-edge: #9a2f1e;
-  --combo-border: #c9412a;
-  --combo-ink: #381108;
-  --combo-sub: #6b2111;
-  --combo-emblem-bg: #fff2cc;
-  --combo-emblem-ink: #9a2f1e;
-  --combo-chip-bg: #9a2f1e;
-  --combo-chip-ink: #fff8ed;
-  --combo-glow: rgb(240 100 63 / 38%);
-  --combo-spark-1: #f0643f;
-  --combo-spark-2: #f5b72e;
-}
-
-.overlay[data-tier='3'],
-.stage[data-tier='3'],
-.pill[data-tier='3'] {
-  /* Tier 3: Emas Koban Epik & Shimmer */
-  --combo-bg-top: #fff5bf;
-  --combo-bg-bot: #f5b72e;
-  --combo-edge: #8a5a12;
-  --combo-border: #c98f12;
-  --combo-ink: #2b1b00;
-  --combo-sub: #5c3b00;
-  --combo-emblem-bg: #fffbe6;
-  --combo-emblem-ink: #7d4e06;
-  --combo-chip-bg: #3d2600;
-  --combo-chip-ink: #ffe999;
-  --combo-glow: rgb(245 183 46 / 48%);
-  --combo-spark-1: #f5b72e;
-  --combo-spark-2: #f0643f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .overlay,
-  :root:not([data-theme='light']) .stage,
-  :root:not([data-theme='light']) .pill {
-    --combo-bg-top: #3c231a;
-    --combo-bg-bot: #2b1812;
-    --combo-edge: #d96543;
-    --combo-border: #ff8e6b;
-    --combo-ink: #fff4ec;
-    --combo-sub: #ffcbb8;
-    --combo-emblem-bg: #572e21;
-    --combo-emblem-ink: #ffb69e;
-    --combo-chip-bg: #ff8a66;
-    --combo-chip-ink: #290e06;
-    --combo-glow: rgb(255 128 89 / 28%);
-    --combo-spark-1: #ff8a66;
-    --combo-spark-2: #ffd166;
-  }
-
-  :root:not([data-theme='light']) .overlay[data-tier='2'],
-  :root:not([data-theme='light']) .stage[data-tier='2'],
-  :root:not([data-theme='light']) .pill[data-tier='2'] {
-    --combo-bg-top: #4d2218;
-    --combo-bg-bot: #371812;
-    --combo-edge: #f0643f;
-    --combo-border: #ff9c73;
-    --combo-ink: #fff6ed;
-    --combo-sub: #ffd8bd;
-    --combo-emblem-bg: #6b2b1d;
-    --combo-emblem-ink: #ffd982;
-    --combo-chip-bg: #ffb74d;
-    --combo-chip-ink: #2e1305;
-    --combo-glow: rgb(240 100 63 / 42%);
-    --combo-spark-1: #ff7b54;
-    --combo-spark-2: #ffd470;
-  }
-
-  :root:not([data-theme='light']) .overlay[data-tier='3'],
-  :root:not([data-theme='light']) .stage[data-tier='3'],
-  :root:not([data-theme='light']) .pill[data-tier='3'] {
-    --combo-bg-top: #ffe896;
-    --combo-bg-bot: #f0ad22;
-    --combo-edge: #a36c10;
-    --combo-border: #ffe28a;
-    --combo-ink: #261700;
-    --combo-sub: #543500;
-    --combo-emblem-bg: #fff9db;
-    --combo-emblem-ink: #7d4e06;
-    --combo-chip-bg: #2b1a00;
-    --combo-chip-ink: #ffe787;
-    --combo-glow: rgb(245 183 46 / 52%);
-    --combo-spark-1: #ffd86b;
-    --combo-spark-2: #ff855e;
-  }
-}
-
-:root[data-theme='dark'] .overlay,
-:root[data-theme='dark'] .stage,
-:root[data-theme='dark'] .pill {
-  --combo-bg-top: #3c231a;
-  --combo-bg-bot: #2b1812;
-  --combo-edge: #d96543;
-  --combo-border: #ff8e6b;
-  --combo-ink: #fff4ec;
-  --combo-sub: #ffcbb8;
-  --combo-emblem-bg: #572e21;
-  --combo-emblem-ink: #ffb69e;
-  --combo-chip-bg: #ff8a66;
-  --combo-chip-ink: #290e06;
-  --combo-glow: rgb(255 128 89 / 28%);
-  --combo-spark-1: #ff8a66;
-  --combo-spark-2: #ffd166;
-}
-
-:root[data-theme='dark'] .overlay[data-tier='2'],
-:root[data-theme='dark'] .stage[data-tier='2'],
-:root[data-theme='dark'] .pill[data-tier='2'] {
-  --combo-bg-top: #4d2218;
-  --combo-bg-bot: #371812;
-  --combo-edge: #f0643f;
-  --combo-border: #ff9c73;
-  --combo-ink: #fff6ed;
-  --combo-sub: #ffd8bd;
-  --combo-emblem-bg: #6b2b1d;
-  --combo-emblem-ink: #ffd982;
-  --combo-chip-bg: #ffb74d;
-  --combo-chip-ink: #2e1305;
-  --combo-glow: rgb(240 100 63 / 42%);
-  --combo-spark-1: #ff7b54;
-  --combo-spark-2: #ffd470;
-}
-
-:root[data-theme='dark'] .overlay[data-tier='3'],
-:root[data-theme='dark'] .stage[data-tier='3'],
-:root[data-theme='dark'] .pill[data-tier='3'] {
-  --combo-bg-top: #ffe896;
-  --combo-bg-bot: #f0ad22;
-  --combo-edge: #a36c10;
-  --combo-border: #ffe28a;
-  --combo-ink: #261700;
-  --combo-sub: #543500;
-  --combo-emblem-bg: #fff9db;
-  --combo-emblem-ink: #7d4e06;
-  --combo-chip-bg: #2b1a00;
-  --combo-chip-ink: #ffe787;
-  --combo-glow: rgb(245 183 46 / 52%);
-  --combo-spark-1: #ffd86b;
-  --combo-spark-2: #ff855e;
-}
-
-/* ==========================================================================
-   Overlay Perayaan Penuh (ComboPop)
-   ========================================================================== */
 .overlay {
+  --combo-num: var(--color-streak);
+  --combo-num-edge: var(--color-streak-edge);
+  --combo-accent: var(--color-done);
+  --combo-accent-edge: var(--color-done-edge);
+  --combo-bubble-bg: var(--color-surface);
+  --combo-bubble-border: var(--color-border-strong);
+  --combo-ray-a: var(--color-streak);
+  --combo-ray-b: var(--color-done);
+
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-header) + 2);
@@ -187,392 +23,296 @@
   place-items: center;
   padding: var(--space-4);
   overflow: clip;
-  background: color-mix(in srgb, var(--color-background) 64%, transparent);
-  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
   pointer-events: none;
-  animation: veil-in 180ms ease-out both;
+  animation: veil-in 160ms ease-out both;
+}
+
+.overlay[data-mega] {
+  --combo-num: var(--color-done);
+  --combo-num-edge: var(--color-done-edge);
+  --combo-accent: var(--color-streak);
+  --combo-accent-edge: var(--color-streak-edge);
+  --combo-ray-a: var(--color-done);
+  --combo-ray-b: var(--color-streak);
 }
 
 .overlay[data-leaving] {
-  animation: veil-out 210ms ease-in forwards;
+  animation: veil-out 200ms ease-in forwards;
 }
 
-.halo {
-  position: absolute;
-  width: min(380px, 92vw);
-  height: min(380px, 92vw);
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--combo-glow) 0%, transparent 68%);
-  pointer-events: none;
-  animation: halo-bloom 640ms var(--ease-out) both;
-}
-
-.overlay[data-tier='3'] .halo {
-  width: min(440px, 96vw);
-  height: min(440px, 96vw);
-}
-
-.pop {
+.stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: min(100%, 358px);
-  margin-bottom: var(--space-4);
+  gap: var(--space-3);
+  width: min(100%, 360px);
   pointer-events: none;
 }
 
-.overlay[data-leaving] .pop {
-  animation: pop-out 200ms ease-in forwards;
+.overlay[data-leaving] .stage {
+  animation: stage-out 190ms ease-in forwards;
 }
 
 /* ==========================================================================
-   Stage Lencana + Cincin + Partikel (ComboBadge)
+   Gelembung Ucapan + Tipografi Kinetik 3D Crisp (Nol Blur)
    ========================================================================== */
-.stage {
+.callout {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  padding: 12px 20px 14px;
+  border: 2.5px solid var(--combo-bubble-border);
+  border-radius: 22px;
+  background: var(--combo-bubble-bg);
+  box-shadow: 0 5px 0 var(--combo-bubble-border);
+  transform-origin: 50% 100%;
+  animation: callout-pop 480ms cubic-bezier(0.22, 1.45, 0.36, 1) 120ms both;
+}
+
+.overlay[data-mega] .callout {
+  border-color: var(--combo-num-edge);
+  box-shadow: 0 6px 0 var(--combo-num-edge);
+}
+
+.calloutRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Angka besar tebal dengan tepi 3D solid (nol blur) + miring playful -4deg. */
+.bigCount {
+  display: inline-block;
+  color: var(--combo-num);
+  font-size: 52px;
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-shadow:
+    0 1px 0 var(--combo-num-edge),
+    0 2px 0 var(--combo-num-edge),
+    0 3px 0 var(--combo-num-edge),
+    0 4px 0 var(--combo-num-edge);
+  transform: rotate(-5deg);
+  animation: count-snap 520ms cubic-bezier(0.2, 1.55, 0.38, 1) 150ms both;
+}
+
+.overlay[data-mega] .bigCount {
+  font-size: 58px;
+  text-shadow:
+    0 1px 0 var(--combo-num-edge),
+    0 2px 0 var(--combo-num-edge),
+    0 3px 0 var(--combo-num-edge),
+    0 4px 0 var(--combo-num-edge),
+    0 5px 0 var(--combo-num-edge);
+}
+
+.calloutCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.jpWord {
+  color: var(--combo-num);
+  font-size: var(--jp-xs);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+}
+
+.headline {
+  color: var(--color-text);
+  font-size: var(--type-title);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Ekor gelembung menunjuk ke kucing di bawahnya. */
+.bubbleTail {
+  position: absolute;
+  bottom: -11px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-right: 2.5px solid var(--combo-bubble-border);
+  border-bottom: 2.5px solid var(--combo-bubble-border);
+  border-bottom-right-radius: 4px;
+  background: var(--combo-bubble-bg);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.overlay[data-mega] .bubbleTail {
+  border-color: var(--combo-num-edge);
+}
+
+/* ==========================================================================
+   Arena Karakter Kucing + Garis Ledakan + Konfeti Parabolik
+   ========================================================================== */
+.catArena {
+  position: relative;
   display: grid;
   place-items: center;
-  max-width: calc(100vw - 28px);
-  pointer-events: none;
+  width: 240px;
+  height: 210px;
 }
 
-.compactStage {
-  transform-origin: 50% 0%;
-  animation: compact-life 1.45s var(--ease-out) forwards;
+.catWrap {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 184px;
+  height: 184px;
+  transform-origin: 50% 88%;
+  animation: cat-hop-5 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.ring {
+.overlay[data-mega] .catWrap {
+  width: 196px;
+  height: 196px;
+  animation: cat-double-hop-10 1040ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 1024px) {
+  .catWrap {
+    width: 196px;
+    height: 196px;
+  }
+}
+
+.groundShadow {
   position: absolute;
-  inset: -6px -10px;
-  border: 2.5px solid var(--combo-spark-1);
-  border-radius: var(--radius-pill);
-  opacity: 0;
-  pointer-events: none;
-  animation: ring-expand 680ms cubic-bezier(0.16, 0.84, 0.3, 1) 80ms both;
-}
-
-.ringOuter {
-  inset: -12px -18px;
-  border-color: var(--combo-spark-2);
-  border-style: dashed;
-  animation-delay: 160ms;
-  animation-duration: 780ms;
-}
-
-.particles {
-  position: absolute;
-  top: 50%;
+  bottom: 12px;
   left: 50%;
+  z-index: 1;
+  width: 106px;
+  height: 16px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 16%, transparent);
+  transform: translateX(-50%);
+  animation: shadow-hop-5 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.overlay[data-mega] .groundShadow {
+  animation: shadow-hop-10 1040ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 8 garis sinar tajam meletup cepat di belakang kucing saat puncak lompatan. */
+.impactLines {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  z-index: 1;
   width: 0;
   height: 0;
-  pointer-events: none;
 }
 
-.particle {
+.ray {
+  position: absolute;
+  top: -2.5px;
+  left: 0;
+  width: 26px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--combo-ray-a);
+  transform-origin: 0 50%;
+  animation: impact-burst 420ms cubic-bezier(0.16, 1, 0.3, 1) 130ms both;
+}
+
+.rayAlt {
+  width: 18px;
+  height: 4px;
+  top: -2px;
+  background: var(--combo-ray-b);
+  animation-delay: 165ms;
+}
+
+/* Konfeti geometris berfisika lengkung parabolik + putaran 3D. */
+.confettiField {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  perspective: 420px;
+}
+
+.confetti {
   position: absolute;
   top: 0;
   left: 0;
   display: grid;
   place-items: center;
-  color: var(--combo-spark-1);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0);
-  animation: particle-burst 740ms cubic-bezier(0.18, 0.88, 0.32, 1) var(--wait) both;
+  animation: confetti-arc var(--dur, 940ms) cubic-bezier(0.18, 0.72, 0.34, 1) var(--delay, 120ms)
+    both;
 }
 
-.particle:nth-child(even) {
-  color: var(--combo-spark-2);
+.shape_ribbon {
+  width: 12px;
+  height: 6px;
+  border-radius: 2px;
 }
 
-.compactStage .particle {
-  --dx-scale: 0.76;
-  --dy-scale: 0.76;
-}
-
-/* Lencana utama: washi pill organik berlapis */
-.badge {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  padding: 8px 12px 9px 10px;
-  overflow: hidden;
-  border: 2.5px solid var(--combo-border);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, var(--combo-bg-top) 0%, var(--combo-bg-bot) 100%);
-  box-shadow:
-    inset 0 1.5px 0 rgb(255 255 255 / 45%),
-    0 4px 0 var(--combo-edge),
-    0 12px 24px -8px var(--combo-glow);
-  color: var(--combo-ink);
-  transform-origin: 50% 65%;
-  animation: badge-spring-t1 460ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms both;
-}
-
-.compactStage .badge {
-  gap: 8px;
-  padding: 5px 9px 6px 8px;
-  border-width: 2px;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 40%),
-    0 3px 0 var(--combo-edge),
-    0 8px 18px -8px var(--combo-glow);
-}
-
-.stage[data-tier='2'] .badge {
-  animation: badge-spring-t2 500ms cubic-bezier(0.28, 1.62, 0.58, 1) 35ms both;
-}
-
-.stage[data-tier='3'] .badge {
-  border-width: 3px;
-  animation:
-    badge-spring-t3 540ms cubic-bezier(0.26, 1.66, 0.54, 1) 30ms both,
-    epic-wiggle 440ms ease-in-out 560ms both;
-}
-
-/* Kilau shimmer halus khusus Tier 2 (sekali) & Tier 3 (koban shimmer) */
-.sheen {
-  position: absolute;
-  inset: -20% 0;
-  background: linear-gradient(
-    110deg,
-    transparent 24%,
-    rgb(255 255 255 / 45%) 46%,
-    rgb(255 255 255 / 72%) 50%,
-    rgb(255 255 255 / 45%) 54%,
-    transparent 76%
-  );
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-125%);
-}
-
-.stage[data-tier='2'] .sheen {
-  animation: koban-sheen 820ms ease-out 260ms both;
-}
-
-.stage[data-tier='3'] .sheen {
-  animation: koban-sheen 920ms ease-in-out 240ms 2 both;
-}
-
-.emblem {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+.shape_dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--combo-emblem-bg);
-  color: var(--combo-emblem-ink);
-  box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / 10%);
-  animation: emblem-pop 420ms var(--ease-spring) 120ms both;
 }
 
-.compactStage .emblem {
-  width: 28px;
-  height: 28px;
+.shape_paw {
+  width: 14px;
+  height: 14px;
+  background: transparent;
 }
 
-.copy {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  min-width: 0;
+.tone_gold {
+  background: var(--color-done);
+  color: var(--color-done);
 }
 
-.topRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.tone_streak {
+  background: var(--color-streak);
+  color: var(--color-streak);
 }
 
-.word {
-  color: var(--combo-sub);
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.2;
+.tone_primary {
+  background: var(--color-primary);
+  color: var(--color-primary);
 }
 
-.compactStage .word {
-  font-size: var(--type-label);
+.tone_success {
+  background: var(--color-success);
+  color: var(--color-success);
 }
 
-.tag {
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--combo-ink) 9%, transparent);
-  color: var(--combo-sub);
-  font-size: 11px;
-  font-weight: var(--font-weight-strong);
-  line-height: 1.35;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+.tone_accent {
+  background: var(--color-accent);
+  color: var(--color-accent);
 }
 
-.mainRow {
-  display: flex;
-  align-items: baseline;
-}
-
-.burstLabel {
-  color: var(--combo-ink);
-  font-size: var(--type-question);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-.stage[data-tier='3']:not(.compactStage) .burstLabel {
-  font-size: var(--type-title);
-}
-
-.compactStage .burstLabel {
-  font-size: var(--type-body);
-}
-
-.countPill {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: baseline;
-  gap: 1px;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: var(--combo-chip-bg);
-  color: var(--combo-chip-ink);
-  font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 20%);
-  animation: count-snap 480ms cubic-bezier(0.24, 1.72, 0.52, 1) 150ms both;
-}
-
-.compactStage .countPill {
-  padding: 3px 9px;
-}
-
-.countTimes {
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: 1;
-  opacity: 0.88;
-}
-
-.countNum {
-  font-size: var(--type-question);
-  font-weight: var(--font-weight-heavy);
-  line-height: 1;
-}
-
-.stage[data-tier='3']:not(.compactStage) .countNum {
-  font-size: var(--type-title);
-}
-
-.compactStage .countNum {
-  font-size: var(--type-body);
+.shape_paw.tone_gold,
+.shape_paw.tone_streak,
+.shape_paw.tone_primary,
+.shape_paw.tone_success,
+.shape_paw.tone_accent {
+  background: transparent;
 }
 
 /* ==========================================================================
-   Kucing Perayaan di Bawah Lencana
-   ========================================================================== */
-.cat {
-  --cat-size: 168px;
-
-  position: relative;
-  z-index: 1;
-  width: var(--cat-size);
-  height: var(--cat-size);
-  margin-top: -8px;
-  pointer-events: none;
-}
-
-.overlay[data-tier='3'] .cat {
-  --cat-size: 180px;
-  --cat-reaction-height: 28%;
-}
-
-.jump {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-origin: 50% 90%;
-  animation: cat-in 460ms cubic-bezier(0.3, 1.42, 0.5, 1) both;
-}
-
-/* ==========================================================================
-   Pil Indikator Kombo di Atas Bilah Kemajuan (ComboPill)
-   ========================================================================== */
-.pill {
-  position: absolute;
-  bottom: calc(100% + 3px);
-  left: clamp(min(7.8em, 100%), var(--at), 100%);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px 2px 6px;
-  border: 1.5px solid var(--combo-border);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, var(--combo-bg-top) 0%, var(--combo-bg-bot) 100%);
-  box-shadow: 0 2px 0 var(--combo-edge);
-  color: var(--combo-ink);
-  font-size: 11.5px;
-  font-weight: var(--font-weight-heavy);
-  line-height: 1.15;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  pointer-events: none;
-  transform: translateX(-100%);
-  transform-origin: 100% 100%;
-  animation: pill-spring 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.pill[data-tier='2'] {
-  animation: pill-spring-hot 360ms cubic-bezier(0.28, 1.65, 0.56, 1) both;
-}
-
-.pill[data-tier='3'] {
-  overflow: hidden;
-  box-shadow:
-    0 2px 0 var(--combo-edge),
-    0 0 12px var(--combo-glow);
-  animation: pill-spring-epic 420ms cubic-bezier(0.26, 1.7, 0.52, 1) both;
-}
-
-.pill[data-tier='3']::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 55%) 50%, transparent 80%);
-  content: '';
-  pointer-events: none;
-  transform: translateX(-120%);
-  animation: koban-sheen 900ms ease-out 180ms both;
-}
-
-.pillIcon {
-  flex-shrink: 0;
-  color: var(--combo-emblem-ink);
-}
-
-.pillText {
-  position: relative;
-  z-index: 1;
-}
-
-/* ==========================================================================
-   Keyframes (100% GPU-friendly: transform & opacity)
+   Keyframes Fisika Squash-and-Stretch & Parabolik
    ========================================================================== */
 @keyframes veil-in {
   from {
     opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
@@ -582,76 +322,26 @@
   }
 }
 
-@keyframes halo-bloom {
-  from {
-    opacity: 0;
-    transform: scale(0.55);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pop-out {
+@keyframes stage-out {
   to {
     opacity: 0;
-    transform: translateY(-8px) scale(0.92);
+    transform: translateY(14px) scale(0.92);
   }
 }
 
-@keyframes badge-spring-t1 {
+@keyframes callout-pop {
   0% {
     opacity: 0;
-    transform: translateY(14px) scale(0.65) rotate(-3deg);
-  }
-
-  65% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.05) rotate(1deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotate(-1deg);
-  }
-}
-
-@keyframes badge-spring-t2 {
-  0% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.5) rotate(-6deg);
-  }
-
-  60% {
-    opacity: 1;
-    transform: translateY(-4px) scale(1.1) rotate(2deg);
-  }
-
-  82% {
-    transform: translateY(1px) scale(0.98) rotate(-2deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotate(-1.5deg);
-  }
-}
-
-@keyframes badge-spring-t3 {
-  0% {
-    opacity: 0;
-    transform: translateY(22px) scale(0.42) rotate(5deg);
+    transform: translateY(20px) scale(0.68) rotate(-4deg);
   }
 
   58% {
     opacity: 1;
-    transform: translateY(-6px) scale(1.13) rotate(-2.5deg);
+    transform: translateY(-6px) scale(1.07) rotate(1.5deg);
   }
 
   80% {
-    transform: translateY(1px) scale(0.97) rotate(1.5deg);
+    transform: translateY(2px) scale(0.97) rotate(-0.8deg);
   }
 
   100% {
@@ -660,245 +350,220 @@
   }
 }
 
-@keyframes epic-wiggle {
-  0%,
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
-
-  25% {
-    transform: rotate(-2.4deg) scale(1.025);
-  }
-
-  55% {
-    transform: rotate(2.4deg) scale(1.025);
-  }
-
-  80% {
-    transform: rotate(-1.1deg) scale(1.01);
-  }
-}
-
-@keyframes emblem-pop {
-  from {
-    opacity: 0;
-    transform: scale(0.35) rotate(-24deg);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
 @keyframes count-snap {
   0% {
     opacity: 0;
-    transform: scale(0.4);
+    transform: scale(0.45) rotate(-14deg);
   }
 
-  65% {
+  55% {
     opacity: 1;
-    transform: scale(1.18);
+    transform: scale(1.22) rotate(-3deg);
+  }
+
+  80% {
+    transform: scale(0.94) rotate(-6deg);
   }
 
   100% {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) rotate(-5deg);
   }
 }
 
-@keyframes ring-expand {
+/* 5 beruntun: 1 lompatan squash-and-stretch ceria + sedikit miring penuh semangat. */
+@keyframes cat-hop-5 {
   0% {
-    opacity: 0.85;
-    transform: scale(0.76);
+    opacity: 0;
+    transform: translateY(60px) scaleX(0.84) scaleY(0.76);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translateY(14px) scaleX(1.1) scaleY(0.88);
+  }
+
+  44% {
+    transform: translateY(-22px) scaleX(0.91) scaleY(1.11) rotate(-4deg);
+  }
+
+  68% {
+    transform: translateY(5px) scaleX(1.13) scaleY(0.87) rotate(2deg);
+  }
+
+  84% {
+    transform: translateY(-4px) scaleX(0.97) scaleY(1.03) rotate(-1deg);
   }
 
   100% {
-    opacity: 0;
-    transform: scale(1.34);
+    opacity: 1;
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
   }
 }
 
-@keyframes particle-burst {
+/* 10+ beruntun: double-hop + celebratory tilt/wiggle yang benar-benar beda fisiknya! */
+@keyframes cat-double-hop-10 {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.2) rotate(0deg);
+    transform: translateY(64px) scaleX(0.82) scaleY(0.74);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateY(10px) scaleX(1.12) scaleY(0.86);
+  }
+
+  28% {
+    transform: translateY(-24px) scaleX(0.9) scaleY(1.12) rotate(-6deg);
+  }
+
+  42% {
+    transform: translateY(6px) scaleX(1.15) scaleY(0.85) rotate(0deg);
+  }
+
+  58% {
+    transform: translateY(-28px) scaleX(0.9) scaleY(1.13) rotate(7deg);
+  }
+
+  74% {
+    transform: translateY(6px) scaleX(1.13) scaleY(0.87) rotate(-4deg);
+  }
+
+  86% {
+    transform: translateY(-5px) scaleX(0.98) scaleY(1.03) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+}
+
+@keyframes shadow-hop-5 {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.6);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.06);
+  }
+
+  44% {
+    opacity: 0.55;
+    transform: translateX(-50%) scaleX(0.74);
+  }
+
+  68% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.14);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes shadow-hop-10 {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.6);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.08);
+  }
+
+  28% {
+    opacity: 0.52;
+    transform: translateX(-50%) scaleX(0.72);
+  }
+
+  42% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.16);
+  }
+
+  58% {
+    opacity: 0.48;
+    transform: translateX(-50%) scaleX(0.68);
+  }
+
+  74% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.14);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes impact-burst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--ang, 0deg)) translateX(48px) scaleX(0.2);
   }
 
   28% {
     opacity: 1;
+    transform: rotate(var(--ang, 0deg)) translateX(74px) scaleX(1.1);
   }
 
-  100% {
-    opacity: 0;
-    transform: translate(
-        calc(-50% + var(--dx) * var(--dx-scale, 1)),
-        calc(-50% + var(--dy) * var(--dy-scale, 1))
-      )
-      scale(var(--sc, 1)) rotate(var(--rot, 0deg));
-  }
-}
-
-@keyframes koban-sheen {
-  0% {
-    opacity: 0;
-    transform: translateX(-125%);
-  }
-
-  25%,
-  70% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateX(125%);
-  }
-}
-
-@keyframes cat-in {
-  from {
-    opacity: 0;
-    transform: translateY(48%) scale(0.65);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes compact-life {
-  0%,
   78% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(var(--ang, 0deg)) translateX(104px) scaleX(0.75);
   }
 
   100% {
     opacity: 0;
-    transform: translateY(-10px) scale(0.92);
+    transform: rotate(var(--ang, 0deg)) translateX(118px) scaleX(0.15);
   }
 }
 
-@keyframes pill-spring {
-  from {
-    opacity: 0.4;
-    transform: translateX(-100%) translateY(3px) scale(0.84);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(-100%) translateY(0) scale(1);
-  }
-}
-
-@keyframes pill-spring-hot {
+@keyframes confetti-arc {
   0% {
-    opacity: 0.4;
-    transform: translateX(-100%) translateY(4px) scale(0.76) rotate(-4deg);
+    opacity: 0;
+    transform: translate3d(var(--x0, 0px), 10px, 0) scale(0.35) rotate(0deg) rotateX(0deg);
   }
 
-  65% {
+  16% {
     opacity: 1;
-    transform: translateX(-100%) translateY(-1px) scale(1.1) rotate(1.5deg);
+  }
+
+  44% {
+    opacity: 1;
+    transform: translate3d(var(--px, 0px), var(--py, -140px), 0) scale(1.06)
+      rotate(calc(var(--rot, 180deg) * 0.52)) rotateX(calc(var(--flip, 300deg) * 0.5));
+  }
+
+  82% {
+    opacity: 1;
   }
 
   100% {
-    opacity: 1;
-    transform: translateX(-100%) translateY(0) scale(1) rotate(0deg);
+    opacity: 0;
+    transform: translate3d(var(--ex, 0px), var(--ey, 40px), 0) scale(0.78)
+      rotate(var(--rot, 180deg)) rotateX(var(--flip, 300deg)) rotateY(140deg);
   }
 }
 
-@keyframes pill-spring-epic {
-  0% {
-    opacity: 0.4;
-    transform: translateX(-100%) translateY(4px) scale(0.72) rotate(4deg);
-  }
-
-  60% {
-    opacity: 1;
-    transform: translateX(-100%) translateY(-2px) scale(1.14) rotate(-2deg);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(-100%) translateY(0) scale(1) rotate(0deg);
-  }
-}
-
-/* Layar pendek (mis. landscape atau HP mungil): jaga agar kucing + badge tidak terpotong */
-@media (max-height: 680px) {
-  .cat {
-    --cat-size: 142px;
-  }
-
-  .overlay[data-tier='3'] .cat {
-    --cat-size: 150px;
-  }
-
-  .pop {
-    margin-bottom: 0;
-  }
-}
-
-@media (max-width: 360px) {
-  .tag {
-    display: none;
-  }
-
-  .badge {
-    gap: 8px;
-    padding: 7px 10px 8px 8px;
-  }
-}
-
-/* ==========================================================================
-   Reduced Motion: transisi fade tenang tanpa pantulan/partikel mendadak
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .overlay {
-    animation: veil-in 140ms ease-out both !important;
+  .overlay,
+  .stage,
+  .callout,
+  .bigCount,
+  .catWrap,
+  .groundShadow {
+    animation: none;
   }
 
-  .overlay[data-leaving] {
-    animation: veil-out 140ms ease-in forwards !important;
-  }
-
-  .overlay[data-leaving] .pop,
-  .halo,
-  .badge,
-  .stage[data-tier='2'] .badge,
-  .stage[data-tier='3'] .badge,
-  .emblem,
-  .countPill,
-  .jump,
-  .pill,
-  .pill[data-tier='2'],
-  .pill[data-tier='3'] {
-    animation: none !important;
-  }
-
-  .compactStage {
-    animation: compact-fade-calm 1.3s ease-out forwards !important;
-  }
-
-  .ring,
-  .particles,
-  .sheen,
-  .pill[data-tier='3']::after {
-    display: none !important;
-  }
-}
-
-@keyframes compact-fade-calm {
-  0%,
-  80% {
-    opacity: 1;
-  }
-
-  100% {
-    opacity: 0;
+  .impactLines,
+  .confettiField {
+    display: none;
   }
 }

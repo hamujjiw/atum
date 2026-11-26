@@ -107,14 +107,10 @@ export function ChoiceExercise({
   newIds = [],
   openIds = [],
   intro,
-  reviewingCorrection = false,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
   const choices = useMemo(() => shuffle(question.choices), [question])
-  const shownChoices =
-    reviewingCorrection && checked && selected !== null && selected !== question.answer
-      ? choices.filter((choice) => choice === selected)
-      : choices
+  const shownChoices = choices
   const picture = question.type === 'L04' && question.layout === 'picture'
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   const { audio: meaningAudio, kana: meaningKana } =
@@ -387,11 +383,7 @@ export function ChoiceExercise({
               align="center"
               shortcut={index + 1}
               state={stateOf(choice)}
-              className={cx(
-                styles.pictureCard,
-                reviewingCorrection && styles.reviewChoice,
-                won(choice) && styles.win,
-              )}
+              className={cx(styles.pictureCard, won(choice) && styles.win)}
               onClick={() => choose(choice)}
             >
               <span className={styles.pictureInner}>
@@ -425,11 +417,7 @@ export function ChoiceExercise({
                 shortcut={index + 1}
                 state={stateOf(choice)}
                 lang={jp ? 'ja' : undefined}
-                className={cx(
-                  !grid && styles.rowChoice,
-                  reviewingCorrection && styles.reviewChoice,
-                  won(choice) && styles.win,
-                )}
+                className={cx(!grid && styles.rowChoice, won(choice) && styles.win)}
                 onClick={() => choose(choice)}
               >
                 <span
