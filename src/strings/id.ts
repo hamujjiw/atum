@@ -73,8 +73,8 @@ export const t = {
     },
   },
   maintenance: {
-    title: 'Atum lagi di perbaiki...',
-    body: 'Ada perbaikan dan pembaruan nih, sabar sebentar yaa, atum akan kembali secepatnya :>',
+    title: 'atum sedang diperbaiki sebentar',
+    body: 'Kami sedang merapikan beberapa hal di balik layar. Tunggu sebentar ya, atum dan para kucing segera kembali.',
   },
   app: {
     name: 'atum',
