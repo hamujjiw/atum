@@ -23,6 +23,9 @@ MAX_NEW = 5
 MAX_TOE_SESSIONS = 4
 MAX_MATCH_SESSIONS = 6
 MIN_SESSION = 6
+# G19: jari 1 sampai 3; soal tulis (L07) paling banyak dua per sesi di jari itu.
+FINGERS = ('one', 'two', 'three')
+MAX_WRITES = 2
 WORD_CAP = 4
 PARTICLES = ['は', 'も', 'の', 'が', 'を', 'に', 'で', 'へ', 'と', 'や', 'から', 'まで']
 # Partikel yang sama-sama benar di kalimat yang sama, jadi tidak dipakai sebagai pengecoh satu sama lain.
@@ -332,18 +335,23 @@ class Builder:
                 # G19: satu L05 per sesi; pasangan karangan lainnya menunggu sesi berikutnya.
                 ready = [e for n, e in enumerate(ready) if e['kind'] != 'match'
                          or not any(o['kind'] == 'match' for o in ready[:n])]
+            if key in FINGERS and not last:
+                # G19: soal tulis karangan lebih dari dua menunggu sesi berikutnya jari ini.
+                ready = [e for n, e in enumerate(ready) if e['kind'] != 'write'
+                         or sum(o['kind'] == 'write' for o in ready[:n]) < MAX_WRITES]
             authored = [e for e in authored if e not in ready]
             role = session_role(key, index, len(groups))
             same = max([sum(player_type(e) == player_type(o) for o in ready) for e in ready], default=0)
             size = max(SIZE.get(key, TOE_SIZE), len(ready), 2 * same - 1)
             skip = ('L05',) if key in SIZE else ()
             want = 3 * (size - len(ready)) + 8
-            # Sesi 2 dan 3 sebuah jari: paling tidak separuh soalnya menyusun atau mengetik.
-            build = math.ceil(size / 2) if toe and index > 0 else 0
+            # G19: sesi kedua dan seterusnya di jari 1 sampai 3 paling tidak sepertiganya menyusun atau mengetik;
+            # jari 4 (praktik) mengikuti proporsi praktiknya sendiri.
+            build = math.ceil(size / 3) if key in FINGERS and index > 0 else 0
             drills = self.fill('build', pool, 2 * build, paw, step) if build else []
             drills += self.fill(role, pool, want, paw, step, skip)
             drills += self.fill('any', pool, want - len(drills), paw, step, skip)
-            exercises = self.arrange(ready, drills, size, build)
+            exercises = self.arrange(ready, drills, size, build, MAX_WRITES if key in FINGERS else None)
             sessions.append({'cards': cards, 'exercises': exercises})
         while len(sessions) > 1 and len(sessions[-1]['exercises']) < MIN_SESSION:
             tail = sessions.pop()
@@ -391,7 +399,7 @@ class Builder:
                 session['exercises'] = self.arrange([e for e in own if e['kind'] != 'drill'],
                                                     [e for e in own if e['kind'] == 'drill'], len(own), build)
 
-    def arrange(self, authored, drills, size, build=0):
+    def arrange(self, authored, drills, size, build=0, writes=None):
         """Urutkan soal sesi: jenis soal tidak sama dua kali berturut-turut dan jenis yang jarang didahulukan."""
         out, rest, extra = [], list(authored), list(drills)
         ids_cache = {id(e): item_ids(e) for e in rest + extra}
@@ -424,6 +432,9 @@ class Builder:
                         continue
                     eids = ids_cache[id(e)]
                     if any(word_counts.get(w, 0) >= WORD_CAP for w in eids):
+                        continue
+                    if (writes is not None and type_cache[id(e)] == 'L07'
+                            and used_counts.get('L07', 0) + left_counts.get('L07', 0) >= writes):
                         continue
                     said = sent_cache[id(e)]
                     if out_sent_counts.get(said, 0) + rest_sent_counts.get(said, 0) < 2 and said not in near:

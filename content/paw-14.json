@@ -470,8 +470,8 @@
             "en": "Say you're going to the station tomorrow."
           },
           "accept": [
-            "^(?:あした|明日)(?:えき|駅)に(?:行きます|いきます)$",
-            "^(?:あした|明日)(?:えき|駅)へ(?:行きます|いきます)$"
+            "^(?:あした|明日)(?:えき|駅)に(?:いきます|行きます)$",
+            "^(?:あした|明日)(?:えき|駅)へ(?:いきます|行きます)$"
           ],
           "example": "あしたえきにいきます",
           "words": ["tomorrow", "station", "go-masu"]
@@ -550,14 +550,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["table", "aru-masu"],
+          "words": ["elevator", "way-in", "near", "aru-masu"],
           "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
+            "id": "Liftnya ada di dekat pintu masuk gedung.",
+            "en": "The elevator is near the entrance."
           },
-          "before": "テーブル",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
+          "before": "エレベーター",
+          "after": "いりぐちのちかくにあります",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-25-l09"
         },
@@ -620,14 +620,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["fridge", "aru-masu"],
+          "words": ["tomorrow", "curry", "eat-masu"],
           "meaning": {
-            "id": "Ada kulkas.",
-            "en": "There's a fridge."
+            "id": "Besok saya makan kari.",
+            "en": "I'll eat curry tomorrow."
           },
-          "before": "れいぞうこ",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
+          "before": "あしたカレー",
+          "after": "たべます",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-32-l09"
         },
@@ -684,7 +684,7 @@
             "id": "Tulis: “Hari ini saya pergi ke bank.”",
             "en": "Write: “I'm going to the bank today.”"
           },
-          "accept": ["^(?:きょう|今日)(?:ぎんこう|銀行)に(?:行きます|いきます)$"],
+          "accept": ["^(?:きょう|今日)(?:ぎんこう|銀行)に(?:いきます|行きます)$"],
           "example": "きょうぎんこうにいきます",
           "words": ["today", "bank", "go-masu"],
           "key": "one-43-l07"
@@ -711,36 +711,7 @@
           },
           "tokens": ["あなた", "は", "がくせい", "です"],
           "distractors": ["えき"],
-          "key": "one-50-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["いきます"],
-          "key": "one-52-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["which-n", "shirt"],
-          "jp": "どのシャツですか",
-          "meaning": {
-            "id": "Kemeja yang mana?",
-            "en": "Which shirt?"
-          },
-          "decoys": [
-            {
-              "id": "bank",
-              "en": "bank"
-            }
-          ],
-          "key": "one-53-l06j"
+          "key": "one-51-l06"
         },
         {
           "kind": "drill",
@@ -752,19 +723,45 @@
           },
           "choices": ["いく", "こうえん", "ぎんこう"],
           "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-53-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["girl", "iru-masu"],
+          "words": ["every-night", "ten", "hour-o", "sleep-masu"],
           "meaning": {
-            "id": "Ada anak perempuan.",
-            "en": "There's a girl."
+            "id": "Setiap malam saya tidur jam sepuluh.",
+            "en": "I go to bed at ten every night."
           },
-          "before": "おんなのこ",
-          "after": "います",
-          "choices": ["が", "も", "の"],
+          "before": "まいばんじゅうじ",
+          "after": "ねます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-56-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "choices": ["わたしはがくせいです", "としょかんにいきます", "あしたえきにいきます"],
+          "answer": 0,
+          "key": "one-66-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["book", "read-masen"],
+          "meaning": {
+            "id": "Saya tidak membaca buku.",
+            "en": "I don't read books."
+          },
+          "before": "ほん",
+          "after": "よみません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-60-l09"
         },
@@ -778,7 +775,7 @@
           },
           "tokens": ["としょかん", "に", "いきます"],
           "distractors": ["えき"],
-          "key": "one-86-l06"
+          "key": "one-82-l06"
         },
         {
           "kind": "write",
@@ -787,10 +784,10 @@
             "id": "Tulis: “Saya pergi ke kantor pos.”",
             "en": "Write: “I'm going to the post office.”"
           },
-          "accept": ["^(?:ゆうびんきょく|郵便局)に(?:行きます|いきます)$"],
+          "accept": ["^(?:ゆうびんきょく|郵便局)に(?:いきます|行きます)$"],
           "example": "ゆうびんきょくにいきます",
           "words": ["post-office", "go-masu"],
-          "key": "one-87-l07"
+          "key": "one-83-l07"
         },
         {
           "kind": "drill",
@@ -807,19 +804,19 @@
               "en": "bank"
             }
           ],
-          "key": "one-88-l06j"
+          "key": "one-84-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["ぎんこう"],
-          "key": "one-89-l06"
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["いきます"],
+          "key": "one-85-l06"
         },
         {
           "kind": "drill",
@@ -841,57 +838,91 @@
             }
           ],
           "answer": 0,
-          "key": "one-99-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["びょういん"],
-          "key": "one-91-l06"
+          "key": "one-91-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "student"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
           },
-          "choices": ["わたしはがくせいです", "としょかんにいきます", "あしたえきにいきます"],
+          "choices": ["わたしはせんせいです", "としょかんにいきます", "ゆうびんきょくにいきます"],
           "answer": 0,
-          "key": "one-100-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["びょういん"],
-          "key": "one-93-l06"
+          "key": "one-92-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["child", "five", "age-o"],
+          "words": ["summer-break", "when-q"],
           "meaning": {
-            "id": "Anak itu umur lima tahun.",
-            "en": "The child is five."
+            "id": "Libur musim panas mulai kapan?",
+            "en": "When does summer break start?"
           },
-          "before": "こども",
-          "after": "ごさいです",
+          "before": "なつやすみ",
+          "after": "いつからですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-101-l09"
+          "key": "one-93-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "taman kota",
+              "en": "park"
+            },
+            {
+              "id": "stasiun",
+              "en": "station"
+            }
+          ],
+          "answer": 0,
+          "key": "one-104-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            },
+            {
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
+            },
+            {
+              "id": "Besok saya pergi ke stasiun.",
+              "en": "I'm going to the station tomorrow."
+            }
+          ],
+          "answer": 0,
+          "key": "one-100-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this", "red-a", "shirt"],
+          "meaning": {
+            "id": "Ini kemeja merah.",
+            "en": "It's a red shirt."
+          },
+          "before": "これ",
+          "after": "あかいシャツです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-102-l09"
         },
         {
           "kind": "drill",
@@ -913,19 +944,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-102-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you"],
-          "meaning": {
-            "id": "kamu",
-            "en": "you"
-          },
-          "choices": ["あなた", "こうえん", "びょういん"],
-          "answer": 0,
-          "key": "one-122-l04"
+          "key": "one-94-l03"
         }
       ],
       "sessions": [
@@ -992,31 +1011,31 @@
             "one-43-l07",
             "one-45-l06",
             "ni-listen",
-            "one-50-l06",
+            "one-51-l06",
             "carrier-iku",
-            "one-52-l06",
             "places1-words",
-            "one-53-l06j",
+            "one-53-l04",
+            "one-56-l09",
             "ni-read",
-            "one-57-l04",
+            "one-66-l04",
             "one-60-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-86-l06",
-            "one-87-l07",
-            "one-88-l06j",
+            "one-82-l06",
+            "one-83-l07",
+            "one-84-l06j",
             "go-places-words",
-            "one-89-l06",
-            "one-99-l02",
-            "one-91-l06",
-            "one-100-l04",
-            "one-93-l06",
-            "one-101-l09",
-            "one-102-l03",
-            "one-122-l04"
+            "one-85-l06",
+            "one-91-l02",
+            "one-92-l04",
+            "one-93-l09",
+            "one-104-l03",
+            "one-100-l02",
+            "one-102-l09",
+            "one-94-l03"
           ]
         }
       ]
@@ -1230,8 +1249,8 @@
             "en": "Say you're going to the hospital."
           },
           "accept": [
-            "^(?:びょういん|病院)に(?:行きます|いきます)$",
-            "^(?:びょういん|病院)へ(?:行きます|いきます)$"
+            "^(?:びょういん|病院)に(?:いきます|行きます)$",
+            "^(?:びょういん|病院)へ(?:いきます|行きます)$"
           ],
           "example": "びょういんにいきます",
           "words": ["hospital", "go-masu"]
@@ -1266,7 +1285,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-139-l03"
+          "key": "two-131-l03"
         },
         {
           "kind": "drill",
@@ -1279,7 +1298,7 @@
           "tokens": ["ろく", "じ", "に", "いえ", "に", "かえります"],
           "distractors": ["いく"],
           "alternatives": [["いえ", "に", "ろく", "じ", "に", "かえります"]],
-          "key": "two-140-l06"
+          "key": "two-132-l06"
         },
         {
           "kind": "drill",
@@ -1301,26 +1320,26 @@
             }
           ],
           "answer": 0,
-          "key": "two-141-l02"
+          "key": "two-133-l02"
         },
         {
-          "key": "two-143-l05",
+          "key": "two-135-l05",
           "kind": "match",
           "words": ["return-v", "return-masu", "arrive-v", "arrive-masu"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "coffee", "drink-masen"],
+          "words": ["this-n", "black-a", "shoes", "expensive"],
           "meaning": {
-            "id": "Saya jarang minum kopi.",
-            "en": "I don't drink much coffee."
+            "id": "Sepatu hitam ini mahal.",
+            "en": "These black shoes are expensive."
           },
-          "before": "あまりコーヒー",
-          "after": "のみません",
-          "choices": ["を", "も", "の"],
+          "before": "このくろいくつ",
+          "after": "たかいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-149-l09"
+          "key": "two-141-l09"
         },
         {
           "kind": "drill",
@@ -1342,7 +1361,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-144-l03"
+          "key": "two-136-l03"
         },
         {
           "kind": "drill",
@@ -1364,7 +1383,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-145-l02"
+          "key": "two-137-l02"
         },
         {
           "kind": "drill",
@@ -1378,19 +1397,19 @@
           "after": "いえにかえります",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-142-l09"
+          "key": "two-134-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["かえります"],
-          "key": "two-147-l06"
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["つきます"],
+          "key": "two-139-l06"
         },
         {
           "kind": "drill",
@@ -1412,41 +1431,41 @@
             }
           ],
           "answer": 0,
-          "key": "two-146-l03"
+          "key": "two-138-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
             {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
               "id": "Saya pulang ke rumah jam enam.",
               "en": "I go home at six."
             },
             {
-              "id": "Hari ini saya pergi ke bank.",
-              "en": "I'm going to the bank today."
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
             }
           ],
           "answer": 0,
-          "key": "two-148-l02"
+          "key": "two-140-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["はいる"],
-          "key": "two-154-l06"
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["いく"],
+          "key": "two-146-l06"
         },
         {
           "kind": "drill",
@@ -1458,7 +1477,7 @@
           },
           "tokens": ["びょういん", "へ", "いきます"],
           "distractors": ["かえります"],
-          "key": "two-183-l06"
+          "key": "two-175-l06"
         },
         {
           "kind": "write",
@@ -1467,10 +1486,10 @@
             "id": "Tulis: “Saya pergi ke kota.”",
             "en": "Write: “I'm going into town.”"
           },
-          "accept": ["^(?:まち|町)へ(?:行きます|いきます)$"],
+          "accept": ["^(?:まち|町)へ(?:いきます|行きます)$"],
           "example": "まちへいきます",
           "words": ["town", "go-masu"],
-          "key": "two-187-l07"
+          "key": "two-179-l07"
         },
         {
           "kind": "drill",
@@ -1482,31 +1501,7 @@
           },
           "tokens": ["あした", "たいしかん", "へ", "いきます"],
           "distractors": ["かえる"],
-          "key": "two-189-l06"
-        },
-        {
-          "kind": "write",
-          "target": "he-iku",
-          "prompt": {
-            "id": "Tulis: “Saya pulang ke desa.”",
-            "en": "Write: “I'm going back to the village.”"
-          },
-          "accept": ["^(?:むら|村)へ(?:かえります|帰ります)$"],
-          "example": "むらへかえります",
-          "words": ["village", "return-masu"],
-          "key": "two-193-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["はいります"],
-          "key": "two-196-l06"
+          "key": "two-181-l06"
         },
         {
           "kind": "drill",
@@ -1518,21 +1513,57 @@
           },
           "choices": ["かえる", "たいしかん", "むら"],
           "answer": 0,
-          "key": "two-198-l04"
+          "key": "two-187-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "red-a", "shirt"],
+          "words": ["village", "return-masu"],
           "meaning": {
-            "id": "Ini kemeja merah.",
-            "en": "It's a red shirt."
+            "id": "Saya pulang ke desa.",
+            "en": "I'm going back to the village."
           },
-          "before": "これ",
-          "after": "あかいシャツです",
-          "choices": ["は", "の", "に"],
+          "before": "むら",
+          "after": "かえります",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
-          "key": "two-213-l09"
+          "key": "two-198-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["six", "hour-o", "house", "return-masu"],
+          "meaning": {
+            "id": "Saya pulang ke rumah jam enam.",
+            "en": "I go home at six."
+          },
+          "choices": ["ろくじにいえにかえります", "としょかんにいきます", "まちへいきます"],
+          "answer": 0,
+          "key": "two-183-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["はいります"],
+          "key": "two-189-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["arrive-v"],
+          "meaning": {
+            "id": "tiba",
+            "en": "to arrive"
+          },
+          "choices": ["つく", "たいしかん", "むら"],
+          "answer": 0,
+          "key": "two-195-l04"
         },
         {
           "kind": "drill",
@@ -1544,7 +1575,7 @@
           },
           "tokens": ["まち", "へ", "いきます"],
           "distractors": ["かえります"],
-          "key": "two-224-l06"
+          "key": "two-212-l06"
         },
         {
           "kind": "write",
@@ -1553,10 +1584,10 @@
             "id": "Tulis: “Saya pergi ke rumah sakit.”",
             "en": "Write: “I'm going to the hospital.”"
           },
-          "accept": ["^(?:びょういん|病院)へ(?:行きます|いきます)$"],
+          "accept": ["^(?:びょういん|病院)へ(?:いきます|行きます)$"],
           "example": "びょういんへいきます",
           "words": ["hospital", "go-masu"],
-          "key": "two-225-l07"
+          "key": "two-213-l07"
         },
         {
           "kind": "drill",
@@ -1568,7 +1599,7 @@
           },
           "tokens": ["むら", "へ", "かえります"],
           "distractors": ["はいる"],
-          "key": "two-227-l06"
+          "key": "two-215-l06"
         },
         {
           "kind": "write",
@@ -1577,121 +1608,134 @@
             "id": "Tulis: “Besok saya pergi ke kedutaan.”",
             "en": "Write: “I'm going to the embassy tomorrow.”"
           },
-          "accept": ["^(?:あした|明日)(?:たいしかん|大使館)へ(?:行きます|いきます)$"],
+          "accept": ["^(?:あした|明日)(?:たいしかん|大使館)へ(?:いきます|行きます)$"],
           "example": "あしたたいしかんへいきます",
           "words": ["tomorrow", "embassy", "go-masu"],
-          "key": "two-228-l07"
+          "key": "two-216-l07"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["town", "go-masu"],
-          "jp": "まちへいきます",
-          "meaning": {
-            "id": "Saya pergi ke kota.",
-            "en": "I'm going into town."
-          },
-          "decoys": [
-            {
-              "id": "tiba",
-              "en": "to arrive"
-            }
-          ],
-          "key": "two-229-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["かえる"],
-          "key": "two-230-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": ["わたしはせんせいです", "むらへかえります", "あしたたいしかんへいきます"],
-          "answer": 0,
-          "key": "two-238-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that", "blue-a", "shirt"],
-          "meaning": {
-            "id": "Itu kemeja biru.",
-            "en": "That's a blue shirt."
-          },
-          "before": "それ",
-          "after": "あおいシャツです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-239-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "type": "L02",
+          "words": ["hospital", "go-masu"],
+          "jp": "びょういんへいきます",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
+              "id": "Saya pergi ke rumah sakit.",
+              "en": "I'm going to the hospital."
             },
             {
               "id": "Saya pulang ke desa.",
               "en": "I'm going back to the village."
             },
             {
-              "id": "Saya pergi ke perpustakaan.",
-              "en": "I'm going to the library."
+              "id": "Besok saya pergi ke kedutaan.",
+              "en": "I'm going to the embassy tomorrow."
             }
           ],
           "answer": 0,
-          "key": "two-240-l03"
+          "key": "two-221-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["arrive-masu"],
-          "jp": "つきます",
+          "type": "L04",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
+          },
+          "choices": ["あなたはがくせいです", "むらへかえります", "としょかんにいきます"],
+          "answer": 0,
+          "key": "two-222-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you"],
+          "jp": "あなた",
           "choices": [
             {
-              "id": "tiba (sopan)",
-              "en": "arrive (polite)"
+              "id": "kamu",
+              "en": "you"
             },
             {
               "id": "kedutaan",
               "en": "embassy"
             },
             {
-              "id": "taman kota",
-              "en": "park"
+              "id": "kota kecil",
+              "en": "town"
             }
           ],
           "answer": 0,
-          "key": "two-243-l02"
+          "key": "two-224-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "kedutaan",
+              "en": "embassy"
+            },
+            {
+              "id": "pulang (sopan)",
+              "en": "go home (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-226-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self"],
+          "words": ["return-masu"],
           "meaning": {
-            "id": "saya",
-            "en": "I"
+            "id": "pulang (sopan)",
+            "en": "go home (polite)"
           },
-          "choices": ["わたし", "たいしかん", "かえります"],
+          "choices": ["かえります", "たいしかん", "むら"],
           "answer": 0,
-          "key": "two-242-l04"
+          "key": "two-225-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["student"],
+          "jp": "がくせい",
+          "choices": [
+            {
+              "id": "mahasiswa",
+              "en": "college student"
+            },
+            {
+              "id": "kedutaan",
+              "en": "embassy"
+            },
+            {
+              "id": "kota kecil",
+              "en": "town"
+            }
+          ],
+          "answer": 0,
+          "key": "two-232-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["かえります"],
+          "key": "two-218-l06"
         }
       ],
       "sessions": [
@@ -1702,18 +1746,18 @@
             }
           ],
           "exercises": [
-            "two-139-l03",
-            "two-140-l06",
-            "two-141-l02",
-            "two-143-l05",
-            "two-149-l09",
-            "two-144-l03",
-            "two-145-l02",
-            "two-142-l09",
-            "two-147-l06",
-            "two-146-l03",
-            "two-148-l02",
-            "two-154-l06"
+            "two-131-l03",
+            "two-132-l06",
+            "two-133-l02",
+            "two-135-l05",
+            "two-141-l09",
+            "two-136-l03",
+            "two-137-l02",
+            "two-134-l09",
+            "two-139-l06",
+            "two-138-l03",
+            "two-140-l02",
+            "two-146-l06"
           ]
         },
         {
@@ -1752,34 +1796,35 @@
           ],
           "exercises": [
             "he-guided",
-            "two-183-l06",
-            "two-187-l07",
-            "two-189-l06",
-            "two-193-l07",
-            "two-196-l06",
+            "two-175-l06",
+            "two-179-l07",
+            "two-181-l06",
             "move-read",
-            "he-listen",
             "move-polite-words",
-            "he-read",
-            "two-198-l04",
-            "two-213-l09"
+            "two-187-l04",
+            "he-listen",
+            "two-198-l09",
+            "two-183-l04",
+            "two-189-l06",
+            "two-195-l04",
+            "he-read"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-224-l06",
-            "two-225-l07",
-            "two-227-l06",
-            "two-228-l07",
-            "two-229-l06j",
+            "two-212-l06",
+            "two-213-l07",
+            "two-215-l06",
+            "two-216-l07",
             "region-words",
-            "two-230-l06",
-            "two-238-l04",
-            "two-239-l09",
-            "two-240-l03",
-            "two-243-l02",
-            "two-242-l04"
+            "two-221-l02",
+            "two-222-l04",
+            "two-224-l03",
+            "two-226-l02",
+            "two-225-l04",
+            "two-232-l03",
+            "two-218-l06"
           ]
         }
       ]
@@ -1990,7 +2035,7 @@
             "id": "Bilang kamu datang dari Indonesia.",
             "en": "Say you come from Indonesia."
           },
-          "accept": ["^(?:(?:わたし|ぼく|私|僕)は)?(?:いんどねしあ)から(?:来ます|きます)$"],
+          "accept": ["^(?:(?:わたし|ぼく|僕|私)は)?(?:いんどねしあ)から(?:きます|来ます)$"],
           "example": "インドネシアからきます",
           "words": ["self", "indonesia", "come-masu"]
         },
@@ -2039,7 +2084,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-282-l03"
+          "key": "three-266-l03"
         },
         {
           "kind": "drill",
@@ -2051,7 +2096,7 @@
           },
           "tokens": ["ともだち", "は", "えき", "から", "きます"],
           "distractors": ["すむ"],
-          "key": "three-285-l06"
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
@@ -2065,7 +2110,7 @@
           "after": "きます",
           "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "three-280-l09"
+          "key": "three-264-l09"
         },
         {
           "kind": "drill",
@@ -2087,7 +2132,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-296-l03"
+          "key": "three-280-l03"
         },
         {
           "kind": "drill",
@@ -2109,37 +2154,23 @@
             }
           ],
           "answer": 0,
-          "key": "three-283-l02"
+          "key": "three-267-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["きます"],
-          "key": "three-306-l06"
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["すむ"],
+          "key": "three-290-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["color", "red-n"],
-          "meaning": {
-            "id": "Warnanya merah.",
-            "en": "The color is red."
-          },
-          "before": "いろ",
-          "after": "あかです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-308-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["leave-masu"],
           "jp": "でます",
           "choices": [
@@ -2157,7 +2188,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-297-l02"
+          "key": "three-287-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["go-masu"],
+          "jp": "いきます",
+          "choices": [
+            {
+              "id": "pergi (sopan)",
+              "en": "go (polite)"
+            },
+            {
+              "id": "tinggal",
+              "en": "to live"
+            },
+            {
+              "id": "kedutaan",
+              "en": "embassy"
+            }
+          ],
+          "answer": 0,
+          "key": "three-288-l02"
         },
         {
           "kind": "drill",
@@ -2179,7 +2232,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-305-l03"
+          "key": "three-289-l03"
         },
         {
           "kind": "drill",
@@ -2191,7 +2244,7 @@
           },
           "tokens": ["インドネシア", "から", "きます"],
           "distractors": ["くる"],
-          "key": "three-312-l06"
+          "key": "three-296-l06"
         },
         {
           "kind": "write",
@@ -2200,10 +2253,10 @@
             "id": "Tulis: “Saya datang dari Jepang.”",
             "en": "Write: “I come from Japan.”"
           },
-          "accept": ["^(?:にほん)から(?:来ます|きます)$"],
+          "accept": ["^(?:にほん)から(?:きます|来ます)$"],
           "example": "にほんからきます",
           "words": ["japan", "come-masu"],
-          "key": "three-313-l07"
+          "key": "three-297-l07"
         },
         {
           "kind": "drill",
@@ -2215,36 +2268,43 @@
           },
           "tokens": ["どこ", "から", "きます", "か"],
           "distractors": ["ちず"],
-          "key": "three-315-l06"
+          "key": "three-299-l06"
+        },
+        {
+          "kind": "write",
+          "target": "he-iku",
+          "prompt": {
+            "id": "Tulis: “Saya pulang ke desa.”",
+            "en": "Write: “I'm going back to the village.”"
+          },
+          "accept": ["^(?:むら|村)へ(?:かえります|帰ります)$"],
+          "example": "むらへかえります",
+          "words": ["village", "return-masu"],
+          "key": "three-300-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["come-v"],
+          "meaning": {
+            "id": "datang",
+            "en": "to come"
+          },
+          "choices": ["くる", "こうばん", "すむ"],
+          "answer": 0,
+          "key": "three-307-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["でる"],
-          "key": "three-321-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "bank", "go-masu"],
-          "jp": "きょうぎんこうにいきます",
-          "meaning": {
-            "id": "Hari ini saya pergi ke bank.",
-            "en": "I'm going to the bank today."
-          },
-          "decoys": [
-            {
-              "id": "bus",
-              "en": "bus"
-            }
-          ],
-          "key": "three-322-l06j"
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["みち"],
+          "key": "three-309-l06"
         },
         {
           "kind": "drill",
@@ -2258,57 +2318,43 @@
           "after": "バスていからでます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-326-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["くる"],
-          "key": "three-323-l06"
+          "key": "three-306-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["come-v"],
+          "words": ["leave-v"],
           "meaning": {
-            "id": "datang",
-            "en": "to come"
+            "id": "keluar, berangkat",
+            "en": "to leave"
           },
-          "choices": ["くる", "こうばん", "すむ"],
+          "choices": ["でる", "こうばん", "みち"],
           "answer": 0,
-          "key": "three-327-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["green", "shirt"],
-          "meaning": {
-            "id": "Kemeja hijau.",
-            "en": "It's a green shirt."
-          },
-          "before": "みどり",
-          "after": "シャツです",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-330-l09"
+          "key": "three-313-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["でる"],
-          "key": "three-325-l06"
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["くる"],
+          "key": "three-312-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["leave-masu"],
+          "meaning": {
+            "id": "berangkat (sopan)",
+            "en": "leave (polite)"
+          },
+          "choices": ["でます", "こうばん", "ちず"],
+          "answer": 0,
+          "key": "three-316-l04"
         },
         {
           "kind": "drill",
@@ -2320,7 +2366,7 @@
           },
           "tokens": ["にほん", "から", "きます"],
           "distractors": ["ちず"],
-          "key": "three-357-l06"
+          "key": "three-335-l06"
         },
         {
           "kind": "drill",
@@ -2337,7 +2383,7 @@
               "en": "to leave"
             }
           ],
-          "key": "three-358-l06j"
+          "key": "three-336-l06j"
         },
         {
           "kind": "drill",
@@ -2349,19 +2395,23 @@
           },
           "tokens": ["バス", "は", "バスてい", "から", "でます"],
           "distractors": ["きます"],
-          "key": "three-359-l06"
+          "key": "three-337-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "student"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
-          "choices": ["あなたはがくせいです", "バスはバスていからでます", "むらへかえります"],
+          "choices": [
+            "あなたはせんせいです",
+            "バスはバスていからでます",
+            "ともだちはえきからきます"
+          ],
           "answer": 0,
-          "key": "three-371-l04"
+          "key": "three-345-l04"
         },
         {
           "kind": "drill",
@@ -2378,7 +2428,7 @@
               "en": "map"
             }
           ],
-          "key": "three-360-l06j"
+          "key": "three-338-l06j"
         },
         {
           "kind": "drill",
@@ -2400,29 +2450,17 @@
             }
           ],
           "answer": 0,
-          "key": "three-370-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["きます"],
-          "key": "three-361-l06"
+          "key": "three-344-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
+          "words": ["teacher"],
+          "jp": "せんせい",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "guru",
+              "en": "teacher"
             },
             {
               "id": "sudut jalan",
@@ -2434,47 +2472,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-373-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["でる"],
-          "key": "three-363-l06"
+          "key": "three-347-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "teacher"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
+          "choices": ["わたしはせいとです", "バスはバスていからでます", "インドネシアからきます"],
+          "answer": 0,
+          "key": "three-353-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
-            "あなたはせんせいです",
-            "バスはバスていからでます",
-            "ともだちはえきからきます"
+            {
+              "id": "mahasiswa",
+              "en": "college student"
+            },
+            {
+              "id": "sudut jalan",
+              "en": "corner"
+            },
+            {
+              "id": "halte bus",
+              "en": "bus stop"
+            }
           ],
           "answer": 0,
-          "key": "three-379-l04"
+          "key": "three-349-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pupil"],
+          "jp": "せいと",
+          "choices": [
+            {
+              "id": "murid",
+              "en": "pupil"
+            },
+            {
+              "id": "sudut jalan",
+              "en": "corner"
+            },
+            {
+              "id": "bus",
+              "en": "bus"
+            }
+          ],
+          "answer": 0,
+          "key": "three-355-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["でます"],
-          "key": "three-407-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["きます"],
+          "key": "three-381-l06"
         },
         {
           "kind": "drill",
@@ -2491,7 +2557,7 @@
               "en": "bus stop"
             }
           ],
-          "key": "three-408-l06j"
+          "key": "three-382-l06j"
         },
         {
           "kind": "drill",
@@ -2513,31 +2579,35 @@
             }
           ],
           "answer": 0,
-          "key": "three-420-l02"
+          "key": "three-390-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["みち"],
-          "key": "three-409-l06"
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["でる"],
+          "key": "three-383-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "pupil"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
-          "choices": ["わたしはせいとです", "バスはバスていからでます", "インドネシアからきます"],
+          "choices": [
+            "わたしはりゅうがくせいです",
+            "バスはバスていからでます",
+            "ともだちはえきからきます"
+          ],
           "answer": 0,
-          "key": "three-421-l04"
+          "key": "three-391-l04"
         },
         {
           "kind": "drill",
@@ -2554,7 +2624,7 @@
               "en": "bus stop"
             }
           ],
-          "key": "three-410-l06j"
+          "key": "three-384-l06j"
         },
         {
           "kind": "drill",
@@ -2576,29 +2646,17 @@
             }
           ],
           "answer": 0,
-          "key": "three-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["すむ"],
-          "key": "three-411-l06"
+          "key": "three-392-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self"],
-          "jp": "わたし",
+          "words": ["teacher"],
+          "jp": "せんせい",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "guru",
+              "en": "teacher"
             },
             {
               "id": "sudut jalan",
@@ -2610,34 +2668,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-425-l02"
+          "key": "three-395-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["post-office", "go-masu"],
-          "jp": "ゆうびんきょくにいきます",
+          "type": "L04",
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya pergi ke kantor pos.",
-            "en": "I'm going to the post office."
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
           },
-          "decoys": [
-            {
-              "id": "datang",
-              "en": "to come"
-            }
-          ],
-          "key": "three-412-l06j"
+          "choices": ["あなたはせいとです", "バスはバスていからでます", "にほんからきます"],
+          "answer": 0,
+          "key": "three-399-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you"],
-          "jp": "あなた",
+          "words": ["exchange"],
+          "jp": "りゅうがくせい",
           "choices": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "pelajar asing",
+              "en": "foreign student"
             },
             {
               "id": "sudut jalan",
@@ -2649,36 +2702,58 @@
             }
           ],
           "answer": 0,
-          "key": "three-423-l03"
+          "key": "three-393-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["japanese"],
+          "jp": "にほんじん",
+          "choices": [
+            {
+              "id": "orang Jepang",
+              "en": "Japanese person"
+            },
+            {
+              "id": "sudut jalan",
+              "en": "corner"
+            },
+            {
+              "id": "bus",
+              "en": "bus"
+            }
+          ],
+          "answer": 0,
+          "key": "three-403-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["でる"],
-          "key": "three-460-l06"
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["くる"],
+          "key": "three-430-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["library", "go-masu"],
-          "jp": "としょかんにいきます",
+          "words": ["today", "bank", "go-masu"],
+          "jp": "きょうぎんこうにいきます",
           "meaning": {
-            "id": "Saya pergi ke perpustakaan.",
-            "en": "I'm going to the library."
+            "id": "Hari ini saya pergi ke bank.",
+            "en": "I'm going to the bank today."
           },
           "decoys": [
             {
-              "id": "keluar, berangkat",
-              "en": "to leave"
+              "id": "bus",
+              "en": "bus"
             }
           ],
-          "key": "three-461-l06j"
+          "key": "three-431-l06j"
         },
         {
           "kind": "drill",
@@ -2700,52 +2775,48 @@
             }
           ],
           "answer": 0,
-          "key": "three-473-l02"
+          "key": "three-439-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["すむ"],
-          "key": "three-462-l06"
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["でる"],
+          "key": "three-432-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "exchange"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
-          "choices": [
-            "わたしはりゅうがくせいです",
-            "バスはバスていからでます",
-            "ともだちはえきからきます"
-          ],
+          "choices": ["あなたはりゅうがくせいです", "バスはバスていからでます", "むらへかえります"],
           "answer": 0,
-          "key": "three-474-l04"
+          "key": "three-440-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hospital", "go-masu"],
-          "jp": "びょういんへいきます",
+          "words": ["post-office", "go-masu"],
+          "jp": "ゆうびんきょくにいきます",
           "meaning": {
-            "id": "Saya pergi ke rumah sakit.",
-            "en": "I'm going to the hospital."
+            "id": "Saya pergi ke kantor pos.",
+            "en": "I'm going to the post office."
           },
           "decoys": [
             {
-              "id": "keluar, berangkat",
-              "en": "to leave"
+              "id": "datang",
+              "en": "to come"
             }
           ],
-          "key": "three-463-l06j"
+          "key": "three-433-l06j"
         },
         {
           "kind": "drill",
@@ -2767,19 +2838,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-475-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "distractors": ["でます"],
-          "key": "three-464-l06"
+          "key": "three-441-l03"
         },
         {
           "kind": "drill",
@@ -2791,46 +2850,63 @@
           },
           "choices": ["きます", "かど", "バスてい"],
           "answer": 0,
-          "key": "three-477-l04"
+          "key": "three-443-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "embassy", "go-masu"],
-          "jp": "あしたたいしかんへいきます",
-          "meaning": {
-            "id": "Besok saya pergi ke kedutaan.",
-            "en": "I'm going to the embassy tomorrow."
-          },
-          "decoys": [
-            {
-              "id": "datang",
-              "en": "to come"
-            }
-          ],
-          "key": "three-465-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["student"],
-          "jp": "がくせい",
+          "type": "L02",
+          "words": ["person"],
+          "jp": "ひと",
           "choices": [
             {
-              "id": "mahasiswa",
-              "en": "college student"
+              "id": "orang",
+              "en": "person"
             },
             {
               "id": "sudut jalan",
               "en": "corner"
             },
             {
-              "id": "halte bus",
-              "en": "bus stop"
+              "id": "jalan",
+              "en": "road"
             }
           ],
           "answer": 0,
-          "key": "three-476-l03"
+          "key": "three-444-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["japanese"],
+          "jp": "にほんじん",
+          "choices": [
+            {
+              "id": "orang Jepang",
+              "en": "Japanese person"
+            },
+            {
+              "id": "sudut jalan",
+              "en": "corner"
+            },
+            {
+              "id": "bus",
+              "en": "bus"
+            }
+          ],
+          "answer": 0,
+          "key": "three-442-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "かど", "みち"],
+          "answer": 0,
+          "key": "three-450-l04"
         }
       ],
       "sessions": [
@@ -2872,15 +2948,15 @@
             "kara-listen",
             "kara-guided",
             "go-come-words",
-            "three-282-l03",
-            "three-285-l06",
-            "three-280-l09",
-            "three-296-l03",
-            "three-283-l02",
-            "three-306-l06",
-            "three-308-l09",
-            "three-297-l02",
-            "three-305-l03"
+            "three-266-l03",
+            "three-269-l06",
+            "three-264-l09",
+            "three-280-l03",
+            "three-267-l02",
+            "three-290-l06",
+            "three-287-l03",
+            "three-288-l02",
+            "three-289-l03"
           ]
         },
         {
@@ -2890,18 +2966,18 @@
             }
           ],
           "exercises": [
-            "three-312-l06",
-            "three-313-l07",
-            "three-315-l06",
+            "three-296-l06",
+            "three-297-l07",
+            "three-299-l06",
+            "three-300-l07",
             "kara-read",
-            "three-321-l06",
             "move-words",
-            "three-322-l06j",
-            "three-326-l09",
-            "three-323-l06",
-            "three-327-l04",
-            "three-330-l09",
-            "three-325-l06"
+            "three-307-l04",
+            "three-309-l06",
+            "three-306-l09",
+            "three-313-l04",
+            "three-312-l06",
+            "three-316-l04"
           ]
         },
         {
@@ -2914,52 +2990,52 @@
             }
           ],
           "exercises": [
-            "three-357-l06",
+            "three-335-l06",
             "carrier-kuru",
-            "three-358-l06j",
+            "three-336-l06j",
             "street-words",
-            "three-359-l06",
-            "three-371-l04",
-            "three-360-l06j",
-            "three-370-l02",
-            "three-361-l06",
-            "three-373-l03",
-            "three-363-l06",
-            "three-379-l04"
+            "three-337-l06",
+            "three-345-l04",
+            "three-338-l06j",
+            "three-344-l02",
+            "three-347-l03",
+            "three-353-l04",
+            "three-349-l02",
+            "three-355-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-407-l06",
+            "three-381-l06",
             "thing-words",
-            "three-408-l06j",
-            "three-420-l02",
-            "three-409-l06",
-            "three-421-l04",
-            "three-410-l06j",
-            "three-422-l03",
-            "three-411-l06",
-            "three-425-l02",
-            "three-412-l06j",
-            "three-423-l03"
+            "three-382-l06j",
+            "three-390-l02",
+            "three-383-l06",
+            "three-391-l04",
+            "three-384-l06j",
+            "three-392-l03",
+            "three-395-l02",
+            "three-399-l04",
+            "three-393-l03",
+            "three-403-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-460-l06",
+            "three-430-l06",
             "polite2-words",
-            "three-461-l06j",
-            "three-473-l02",
-            "three-462-l06",
-            "three-474-l04",
-            "three-463-l06j",
-            "three-475-l03",
-            "three-464-l06",
-            "three-477-l04",
-            "three-465-l06j",
-            "three-476-l03"
+            "three-431-l06j",
+            "three-439-l02",
+            "three-432-l06",
+            "three-440-l04",
+            "three-433-l06j",
+            "three-441-l03",
+            "three-443-l04",
+            "three-444-l02",
+            "three-442-l03",
+            "three-450-l04"
           ]
         }
       ]
@@ -3117,8 +3193,8 @@
             "en": "Say you go home at six."
           },
           "accept": [
-            "^(?:ろく|六|6)(?:じ|時)に(?:いえ|家)に(?:かえります|帰ります)$",
-            "^(?:ろく|六|6)(?:じ|時)に(?:いえ|家)へ(?:かえります|帰ります)$"
+            "^(?:ろく|6|六)(?:じ|時)に(?:いえ|家)に(?:かえります|帰ります)$",
+            "^(?:ろく|6|六)(?:じ|時)に(?:いえ|家)へ(?:かえります|帰ります)$"
           ],
           "example": "ろくじにいえにかえります",
           "words": ["six", "hour-o", "house", "return-masu"]
@@ -3132,8 +3208,8 @@
             "en": "Say you're going to the embassy tomorrow."
           },
           "accept": [
-            "^(?:あした|明日)(?:たいしかん|大使館)に(?:行きます|いきます)$",
-            "^(?:あした|明日)(?:たいしかん|大使館)へ(?:行きます|いきます)$"
+            "^(?:あした|明日)(?:たいしかん|大使館)に(?:いきます|行きます)$",
+            "^(?:あした|明日)(?:たいしかん|大使館)へ(?:いきます|行きます)$"
           ],
           "example": "あしたたいしかんにいきます",
           "words": ["tomorrow", "embassy", "go-masu"]
@@ -3146,7 +3222,7 @@
             "id": "Bilang temanmu datang dari stasiun.",
             "en": "Say your friend is coming from the station."
           },
-          "accept": ["^(?:ともだち|友だち|友達)は(?:えき|駅)から(?:来ます|きます)$"],
+          "accept": ["^(?:ともだち|友だち|友達)は(?:えき|駅)から(?:きます|来ます)$"],
           "example": "ともだちはえきからきます",
           "words": ["friend", "station", "come-masu"]
         },
@@ -3160,10 +3236,10 @@
           },
           "tokens": ["どこ", "に", "いきます", "か"],
           "distractors": ["びょういん"],
-          "key": "four-514-l06"
+          "key": "four-480-l06"
         },
         {
-          "key": "four-517-l05",
+          "key": "four-483-l05",
           "kind": "match",
           "words": ["town", "village", "embassy", "come-v"]
         },
@@ -3179,7 +3255,7 @@
           "after": "えきにつきます",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "four-523-l09"
+          "key": "four-489-l09"
         },
         {
           "kind": "drill",
@@ -3201,7 +3277,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-513-l03"
+          "key": "four-479-l03"
         },
         {
           "kind": "drill",
@@ -3223,19 +3299,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-526-l02"
+          "key": "four-485-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["ゆうびんきょく"],
-          "key": "four-528-l06"
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["いきます"],
+          "key": "four-494-l06"
         },
         {
           "kind": "drill",
@@ -3257,7 +3333,19 @@
             }
           ],
           "answer": 0,
-          "key": "four-525-l03"
+          "key": "four-491-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["where", "go-masu"],
+          "meaning": {
+            "id": "Pergi ke mana?",
+            "en": "Where are you going?"
+          },
+          "choices": ["どこにいきますか", "はちじにえきにつきます", "インドネシアからきます"],
+          "answer": 0,
+          "key": "four-508-l04"
         },
         {
           "kind": "drill",
@@ -3270,31 +3358,51 @@
           "tokens": ["はち", "じ", "に", "えき", "に", "つきます"],
           "distractors": ["いきます"],
           "alternatives": [["えき", "に", "はち", "じ", "に", "つきます"]],
-          "key": "four-542-l06"
+          "key": "four-509-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["where", "go-masu"],
-          "meaning": {
-            "id": "Pergi ke mana?",
-            "en": "Where are you going?"
-          },
-          "choices": ["どこにいきますか", "はちじにえきにつきます", "インドネシアからきます"],
+          "type": "L03",
+          "words": ["hospital", "go-masu"],
+          "jp": "びょういんへいきます",
+          "choices": [
+            {
+              "id": "Saya pergi ke rumah sakit.",
+              "en": "I'm going to the hospital."
+            },
+            {
+              "id": "Saya tiba di stasiun jam delapan.",
+              "en": "I arrive at the station at eight."
+            },
+            {
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
+            }
+          ],
           "answer": 0,
-          "key": "four-554-l04"
+          "key": "four-542-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["student", "yes"],
-          "meaning": {
-            "id": "Ya, saya adalah mahasiswa.",
-            "en": "Yes, I am a college student."
-          },
-          "tokens": ["はい、", "がくせい", "です"],
-          "distractors": ["えき"],
-          "key": "four-545-l06"
+          "type": "L02",
+          "words": ["bank"],
+          "jp": "ぎんこう",
+          "choices": [
+            {
+              "id": "bank",
+              "en": "bank"
+            },
+            {
+              "id": "sudut jalan",
+              "en": "corner"
+            },
+            {
+              "id": "pos polisi",
+              "en": "police box"
+            }
+          ],
+          "answer": 0,
+          "key": "four-549-l02"
         },
         {
           "kind": "drill",
@@ -3306,7 +3414,7 @@
           },
           "choices": ["いきます", "かど", "バス"],
           "answer": 0,
-          "key": "four-556-l04"
+          "key": "four-511-l04"
         },
         {
           "kind": "write",
@@ -3315,27 +3423,44 @@
             "id": "Tulis: “Saya tiba di stasiun jam delapan.”",
             "en": "Write: “I arrive at the station at eight.”"
           },
-          "accept": ["^(?:はち|八|8)(?:じ|時)に(?:えき|駅)に(?:着きます|つきます)$"],
+          "accept": ["^(?:はち|8|八)(?:じ|時)に(?:えき|駅)に(?:つきます|着きます)$"],
           "example": "はちじにえきにつきます",
           "words": ["eight", "hour-o", "station", "arrive-masu"],
-          "key": "four-543-l07"
+          "key": "four-510-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["えき"],
+          "key": "four-513-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["where", "go-masu"],
           "jp": "どこにいきますか",
-          "meaning": {
-            "id": "Pergi ke mana?",
-            "en": "Where are you going?"
-          },
-          "decoys": [
+          "choices": [
             {
-              "id": "perpustakaan",
-              "en": "library"
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
+            },
+            {
+              "id": "Saya tiba di stasiun jam delapan.",
+              "en": "I arrive at the station at eight."
+            },
+            {
+              "id": "Saya datang dari Indonesia.",
+              "en": "I come from Indonesia."
             }
           ],
-          "key": "four-544-l06j"
+          "answer": 0,
+          "key": "four-544-l02"
         },
         {
           "kind": "drill",
@@ -3347,43 +3472,28 @@
           },
           "choices": ["えき", "かど", "こうばん"],
           "answer": 0,
-          "key": "four-559-l04"
+          "key": "four-514-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "friend", "rina"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
           "distractors": ["ぎんこう"],
-          "key": "four-546-l06"
+          "key": "four-516-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "station", "go-masu"],
-          "meaning": {
-            "id": "Besok saya pergi ke stasiun.",
-            "en": "I'm going to the station tomorrow."
-          },
-          "choices": ["あしたえきにいきます", "はちじにえきにつきます", "ともだちはえきからきます"],
+          "type": "L02",
+          "words": ["go-v"],
+          "jp": "いく",
+          "choices": ["いく", "かど", "ちず"],
           "answer": 0,
-          "key": "four-560-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rina", "friend"],
-          "meaning": {
-            "id": "Dia adalah teman Rina.",
-            "en": "They are Rina’s friend."
-          },
-          "tokens": ["リナさんの", "ともだち", "です"],
-          "distractors": ["びょういん"],
-          "key": "four-547-l06"
+          "key": "four-550-l02j"
         },
         {
           "kind": "drill",
@@ -3395,19 +3505,7 @@
           },
           "choices": ["ぎんこう", "かど", "こうばん"],
           "answer": 0,
-          "key": "four-562-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "older-sister"],
-          "meaning": {
-            "id": "Dia adalah kakak perempuan saya.",
-            "en": "They are my older sister."
-          },
-          "tokens": ["わたし", "の", "あね", "です"],
-          "distractors": ["ゆうびんきょく"],
-          "key": "four-548-l06"
+          "key": "four-517-l04"
         }
       ],
       "sessions": [
@@ -3417,32 +3515,32 @@
             "mix-listen",
             "mix-read",
             "ni-transfer",
-            "four-514-l06",
-            "four-517-l05",
-            "four-523-l09",
+            "four-480-l06",
+            "four-483-l05",
+            "four-489-l09",
             "he-transfer",
-            "four-513-l03",
-            "four-526-l02",
+            "four-479-l03",
+            "four-485-l02",
             "kara-transfer",
-            "four-528-l06",
-            "four-525-l03"
+            "four-494-l06",
+            "four-491-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-542-l06",
-            "four-554-l04",
-            "four-545-l06",
-            "four-556-l04",
-            "four-543-l07",
-            "four-544-l06j",
-            "four-559-l04",
-            "four-546-l06",
-            "four-560-l04",
-            "four-547-l06",
-            "four-562-l04",
-            "four-548-l06"
+            "four-508-l04",
+            "four-509-l06",
+            "four-542-l03",
+            "four-549-l02",
+            "four-511-l04",
+            "four-510-l07",
+            "four-513-l06",
+            "four-544-l02",
+            "four-514-l04",
+            "four-516-l06",
+            "four-550-l02j",
+            "four-517-l04"
           ]
         }
       ]
@@ -3463,7 +3561,7 @@
             "id": "Tanya mau pergi ke mana.",
             "en": "Ask where someone is going."
           },
-          "accept": ["^(?:どこ)に(?:行きます|いきます)か$", "^(?:どこ)へ(?:行きます|いきます)か$"],
+          "accept": ["^(?:どこ)に(?:いきます|行きます)か$", "^(?:どこ)へ(?:いきます|行きます)か$"],
           "example": "どこにいきますか",
           "words": ["where", "go-masu"]
         },
@@ -3476,8 +3574,8 @@
             "en": "Say you're going into town."
           },
           "accept": [
-            "^(?:まち|町)に(?:行きます|いきます)$",
-            "^(?:まち|町)へ(?:行きます|いきます)$"
+            "^(?:まち|町)に(?:いきます|行きます)$",
+            "^(?:まち|町)へ(?:いきます|行きます)$"
           ],
           "example": "まちにいきます",
           "words": ["town", "go-masu"]
@@ -3490,7 +3588,7 @@
             "id": "Tanya datang dari mana.",
             "en": "Ask where someone comes from."
           },
-          "accept": ["^(?:どこ)から(?:来ます|きます)か$"],
+          "accept": ["^(?:どこ)から(?:きます|来ます)か$"],
           "example": "どこからきますか",
           "words": ["where", "come-masu"]
         },
@@ -3590,67 +3688,53 @@
           },
           "tokens": ["まち", "から", "きます"],
           "distractors": ["いきます"],
-          "key": "palm-587-l06"
+          "key": "palm-552-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["today", "bank", "go-masu"],
+          "words": ["tomorrow", "station", "go-masu"],
           "meaning": {
-            "id": "Hari ini saya pergi ke bank.",
-            "en": "I'm going to the bank today."
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
           },
-          "choices": ["きょうぎんこうにいきます", "はちじにえきにつきます", "にほんからきます"],
+          "choices": ["あしたえきにいきます", "はちじにえきにつきます", "どこからきますか"],
           "answer": 0,
-          "key": "palm-594-l04"
+          "key": "palm-559-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hospital", "go-masu"],
-          "jp": "びょういんへいきます",
+          "words": ["town", "go-masu"],
+          "jp": "まちへいきます",
           "choices": [
             {
-              "id": "Saya pergi ke rumah sakit.",
-              "en": "I'm going to the hospital."
+              "id": "Saya pergi ke kota.",
+              "en": "I'm going into town."
             },
             {
               "id": "Saya datang dari kota.",
               "en": "I come from town."
             },
             {
-              "id": "Saya tiba di stasiun jam delapan.",
-              "en": "I arrive at the station at eight."
+              "id": "Datang dari mana?",
+              "en": "Where are you coming from?"
             }
           ],
           "answer": 0,
-          "key": "palm-595-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["town", "come-masu"],
-          "meaning": {
-            "id": "Saya datang dari kota.",
-            "en": "I come from town."
-          },
-          "before": "まち",
-          "after": "きます",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "palm-589-l09"
+          "key": "palm-560-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
-          "tokens": ["わたし", "も", "がくせい", "です"],
-          "distractors": ["いきます"],
-          "key": "palm-592-l06"
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["びょういん"],
+          "key": "palm-557-l06"
         },
         {
           "kind": "drill",
@@ -3672,19 +3756,63 @@
             }
           ],
           "answer": 0,
-          "key": "palm-601-l02"
+          "key": "palm-562-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["six", "hour-o", "house", "return-masu"],
-          "meaning": {
-            "id": "Saya pulang ke rumah jam enam.",
-            "en": "I go home at six."
-          },
-          "choices": ["ろくじにいえにかえります", "はちじにえきにつきます", "にほんからきます"],
+          "type": "L03",
+          "words": ["where", "come-masu"],
+          "jp": "どこからきますか",
+          "choices": [
+            {
+              "id": "Datang dari mana?",
+              "en": "Where are you coming from?"
+            },
+            {
+              "id": "Saya datang dari kota.",
+              "en": "I come from town."
+            },
+            {
+              "id": "Saya datang dari Jepang.",
+              "en": "I come from Japan."
+            }
+          ],
           "answer": 0,
-          "key": "palm-606-l04"
+          "key": "palm-568-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["ゆうびんきょく"],
+          "key": "palm-561-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
+            {
+              "id": "Saya datang dari kota.",
+              "en": "I come from town."
+            },
+            {
+              "id": "Datang dari mana?",
+              "en": "Where are you coming from?"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-566-l02"
         },
         {
           "kind": "drill",
@@ -3706,7 +3834,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-615-l03"
+          "key": "palm-580-l03"
         }
       ],
       "sessions": [
@@ -3715,16 +3843,17 @@
           "exercises": [
             "palm-ni",
             "palm-listen",
-            "palm-587-l06",
-            "palm-594-l04",
-            "palm-595-l03",
+            "palm-552-l06",
+            "palm-559-l04",
+            "palm-560-l03",
             "palm-he",
-            "palm-589-l09",
-            "palm-592-l06",
-            "palm-601-l02",
-            "palm-kara",
-            "palm-606-l04",
-            "palm-615-l03"
+            "palm-557-l06",
+            "palm-562-l02",
+            "palm-568-l03",
+            "palm-561-l06",
+            "palm-566-l02",
+            "palm-580-l03",
+            "palm-kara"
           ]
         }
       ]
@@ -3746,8 +3875,8 @@
             "en": "Say you're going to the library."
           },
           "accept": [
-            "^(?:としょかん|図書館)に(?:行きます|いきます)$",
-            "^(?:としょかん|図書館)へ(?:行きます|いきます)$"
+            "^(?:としょかん|図書館)に(?:いきます|行きます)$",
+            "^(?:としょかん|図書館)へ(?:いきます|行きます)$"
           ],
           "example": "としょかんにいきます",
           "words": ["library", "go-masu"]
@@ -3915,19 +4044,19 @@
           },
           "choices": ["こうえんにいきます", "はちじにえきにつきます", "まちからきます"],
           "answer": 0,
-          "key": "review-619-l04"
+          "key": "review-584-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "student"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "tokens": ["ともだち", "も", "がくせい", "です"],
-          "distractors": ["いきます"],
-          "key": "review-630-l06"
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["えき"],
+          "key": "review-595-l06"
         },
         {
           "kind": "drill",
@@ -3949,7 +4078,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-634-l03"
+          "key": "review-599-l03"
         },
         {
           "kind": "drill",
@@ -3961,7 +4090,7 @@
           },
           "choices": ["びょういん", "かど", "こうばん"],
           "answer": 0,
-          "key": "review-633-l04"
+          "key": "review-598-l04"
         }
       ],
       "sessions": [
@@ -3977,13 +4106,13 @@
             "review-words-move",
             "review-kara",
             "review-words-polite",
-            "review-619-l04",
+            "review-584-l04",
             "review-words-polite2",
-            "review-630-l06",
+            "review-595-l06",
             "review-words-area",
-            "review-634-l03",
+            "review-599-l03",
             "review-words-things",
-            "review-633-l04"
+            "review-598-l04"
           ]
         }
       ]

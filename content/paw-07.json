@@ -606,16 +606,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["coffee", "drink-masu"],
-          "jp": "コーヒーをのみますか",
+          "words": ["this-n", "book"],
+          "jp": "このほんです",
           "meaning": {
-            "id": "Apakah kamu minum kopi?",
-            "en": "Do you drink coffee?"
+            "id": "Buku yang ini.",
+            "en": "This book."
           },
           "decoys": [
             {
-              "id": "enak",
-              "en": "tasty"
+              "id": "tidak enak",
+              "en": "tastes bad"
             }
           ],
           "key": "one-38-l06j"
@@ -634,30 +634,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "bread", "bad-taste"],
-          "meaning": {
-            "id": "Roti ini tidak enak.",
-            "en": "This bread tastes bad."
-          },
-          "tokens": ["この", "パン", "は", "まずい", "です"],
-          "distractors": ["からい"],
-          "key": "one-39-l06"
-        },
-        {
-          "kind": "write",
-          "target": "i-adj",
-          "prompt": {
-            "id": "Tulis: “Karinya pedas.”",
-            "en": "Write: “The curry is spicy.”"
-          },
-          "accept": ["^(?:かれー)は(?:からい|辛い)です$"],
-          "example": "カレーはからいです",
-          "words": ["curry", "spicy"],
-          "key": "one-40-l07"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
           "words": ["ramen", "delicious"],
           "meaning": {
@@ -666,7 +642,7 @@
           },
           "choices": ["ラーメンはおいしいです", "このパンはまずいです", "カレーはからいです"],
           "answer": 0,
-          "key": "one-48-l04"
+          "key": "one-44-l04"
         },
         {
           "kind": "drill",
@@ -680,24 +656,7 @@
           "after": "せんせいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-50-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yes", "drink-masu"],
-          "jp": "はい、のみます",
-          "meaning": {
-            "id": "Ya, saya minum.",
-            "en": "Yes, I drink it."
-          },
-          "decoys": [
-            {
-              "id": "manis",
-              "en": "sweet"
-            }
-          ],
-          "key": "one-41-l06j"
+          "key": "one-46-l09"
         },
         {
           "kind": "drill",
@@ -709,7 +668,45 @@
           },
           "choices": ["おいしい", "つめたい", "とりにく"],
           "answer": 0,
-          "key": "one-51-l04"
+          "key": "one-48-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "before": "わたし",
+          "after": "にほんじんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "bread", "bad-taste"],
+          "meaning": {
+            "id": "Roti ini tidak enak.",
+            "en": "This bread tastes bad."
+          },
+          "tokens": ["この", "パン", "は", "まずい", "です"],
+          "distractors": ["からい"],
+          "key": "one-39-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["curry", "spicy"],
+          "meaning": {
+            "id": "Karinya pedas.",
+            "en": "The curry is spicy."
+          },
+          "choices": ["カレーはからいです", "このパンはまずいです", "おべんとうをたべますか"],
+          "answer": 0,
+          "key": "one-49-l04"
         },
         {
           "kind": "drill",
@@ -721,7 +718,36 @@
           },
           "tokens": ["わたし", "は", "がくせい", "です"],
           "distractors": ["おいしい"],
-          "key": "one-86-l06"
+          "key": "one-82-l06"
+        },
+        {
+          "kind": "write",
+          "target": "i-adj",
+          "prompt": {
+            "id": "Tulis: “Karinya pedas.”",
+            "en": "Write: “The curry is spicy.”"
+          },
+          "accept": ["^(?:かれー)は(?:からい|辛い)です$"],
+          "example": "カレーはからいです",
+          "words": ["curry", "spicy"],
+          "key": "one-83-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["student", "futari"],
+          "jp": "がくせいはふたりです",
+          "meaning": {
+            "id": "Mahasiswanya dua orang.",
+            "en": "There are two students."
+          },
+          "decoys": [
+            {
+              "id": "tidak enak",
+              "en": "tastes bad"
+            }
+          ],
+          "key": "one-84-l06j"
         },
         {
           "kind": "write",
@@ -733,19 +759,7 @@
           "accept": ["^(?:この)(?:ぱん)は(?:まずい|不味い)です$"],
           "example": "このパンはまずいです",
           "words": ["this-n", "bread", "bad-taste"],
-          "key": "one-87-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["つめたい"],
-          "key": "one-88-l06"
+          "key": "one-86-l07"
         },
         {
           "kind": "drill",
@@ -767,19 +781,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-99-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["あまい"],
-          "key": "one-89-l06"
+          "key": "one-91-l02"
         },
         {
           "kind": "drill",
@@ -791,45 +793,21 @@
           },
           "choices": ["わたしはがくせいです", "このパンはまずいです", "ラーメンはおいしいです"],
           "answer": 0,
-          "key": "one-100-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["まずい"],
-          "key": "one-90-l06"
+          "key": "one-92-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "student"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "before": "わたし",
-          "after": "がくせいじゃないです",
+          "before": "あなた",
+          "after": "にほんじんじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-101-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["つめたい"],
-          "key": "one-93-l06"
+          "key": "one-93-l09"
         },
         {
           "kind": "drill",
@@ -851,12 +829,24 @@
             }
           ],
           "answer": 0,
-          "key": "one-103-l03"
+          "key": "one-95-l03"
         },
         {
-          "key": "one-106-l05",
+          "key": "one-98-l05",
           "kind": "match",
           "words": ["shopping", "eat", "drink-v", "eat-masu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "つめたい", "おいしい"],
+          "answer": 0,
+          "key": "one-96-l04"
         },
         {
           "kind": "drill",
@@ -878,7 +868,21 @@
             }
           ],
           "answer": 0,
-          "key": "one-105-l02"
+          "key": "one-97-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
+          },
+          "before": "あなた",
+          "after": "インドネシアじんじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-102-l09"
         }
       ],
       "sessions": [
@@ -942,31 +946,31 @@
             "one-37-l07",
             "one-38-l06j",
             "one-43-l07",
-            "one-39-l06",
-            "one-40-l07",
             "heat-words",
+            "one-44-l04",
+            "one-46-l09",
             "i-listen",
             "one-48-l04",
-            "one-50-l09",
-            "one-41-l06j",
-            "one-51-l04"
+            "one-51-l09",
+            "one-39-l06",
+            "one-49-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-86-l06",
-            "one-87-l07",
-            "one-88-l06",
-            "one-99-l02",
-            "one-89-l06",
-            "one-100-l04",
-            "one-90-l06",
-            "one-101-l09",
-            "one-93-l06",
-            "one-103-l03",
-            "one-106-l05",
-            "one-105-l02"
+            "one-82-l06",
+            "one-83-l07",
+            "one-84-l06j",
+            "one-86-l07",
+            "one-91-l02",
+            "one-92-l04",
+            "one-93-l09",
+            "one-95-l03",
+            "one-98-l05",
+            "one-96-l04",
+            "one-97-l02",
+            "one-102-l09"
           ]
         }
       ]
@@ -1155,7 +1159,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-142-l03"
+          "key": "two-134-l03"
         },
         {
           "kind": "drill",
@@ -1167,7 +1171,7 @@
           },
           "tokens": ["この", "かばん", "は", "おおきい", "です"],
           "distractors": ["やすい"],
-          "key": "two-143-l06"
+          "key": "two-135-l06"
         },
         {
           "kind": "drill",
@@ -1189,21 +1193,21 @@
             }
           ],
           "answer": 0,
-          "key": "two-148-l02"
+          "key": "two-140-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["you", "indonesian"],
+          "words": ["this", "dictionary"],
           "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
           },
-          "before": "あなた",
-          "after": "インドネシアじんじゃないです",
+          "before": "これ",
+          "after": "じしょです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-159-l09"
+          "key": "two-151-l09"
         },
         {
           "kind": "drill",
@@ -1225,7 +1229,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-149-l03"
+          "key": "two-141-l03"
         },
         {
           "kind": "drill",
@@ -1247,7 +1251,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-144-l02"
+          "key": "two-136-l02"
         },
         {
           "kind": "drill",
@@ -1259,21 +1263,21 @@
           },
           "tokens": ["この", "ペン", "は", "やすい", "です"],
           "distractors": ["おいしい"],
-          "key": "two-150-l06"
+          "key": "two-142-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["friend", "student"],
+          "words": ["that-n", "pen", "ballpoint"],
           "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
           },
-          "before": "ともだち",
-          "after": "がくせいです",
-          "choices": ["も", "の", "を"],
+          "before": "そのペン",
+          "after": "ボールペンです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-166-l09"
+          "key": "two-158-l09"
         },
         {
           "kind": "drill",
@@ -1295,7 +1299,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-147-l03"
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1317,31 +1321,31 @@
             }
           ],
           "answer": 0,
-          "key": "two-151-l02"
+          "key": "two-143-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
           },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["わるい"],
-          "key": "two-157-l06"
+          "tokens": ["わたし", "は", "せんせい", "です"],
+          "distractors": ["おいしい"],
+          "key": "two-149-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["ちいさい"],
-          "key": "two-183-l06"
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["よい"],
+          "key": "two-175-l06"
         },
         {
           "kind": "write",
@@ -1353,19 +1357,71 @@
           "accept": ["^(?:この)(?:かばん|鞄)は(?:おおきい|大きい)です$"],
           "example": "このかばんはおおきいです",
           "words": ["this-n", "bag", "big"],
-          "key": "two-184-l07"
+          "key": "two-176-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "tokens": ["あなた", "は", "せんせい", "です"],
           "distractors": ["やすい"],
-          "key": "two-186-l06"
+          "key": "two-178-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["box", "how-many"],
+          "meaning": {
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
+          },
+          "before": "はこ",
+          "after": "いくつですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-185-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["expensive"],
+          "meaning": {
+            "id": "mahal",
+            "en": "expensive"
+          },
+          "choices": ["たかい", "ふるい", "おおきい"],
+          "answer": 0,
+          "key": "two-186-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["box", "mittsu"],
+          "meaning": {
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
+          },
+          "before": "はこ",
+          "after": "みっつです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-189-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["わるい"],
+          "key": "two-209-l06"
         },
         {
           "kind": "write",
@@ -1377,45 +1433,7 @@
           "accept": ["^(?:この)(?:ぺん)は(?:やすい|安い)です$"],
           "example": "このペンはやすいです",
           "words": ["this-n", "pen", "cheap"],
-          "key": "two-187-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["おおきい"],
-          "key": "two-189-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["dictionary", "which"],
-          "meaning": {
-            "id": "Kamusnya yang mana?",
-            "en": "Which one is the dictionary?"
-          },
-          "before": "じしょ",
-          "after": "どれですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-197-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["ちいさい"],
-          "key": "two-221-l06"
+          "key": "two-210-l07"
         },
         {
           "kind": "drill",
@@ -1432,7 +1450,19 @@
               "en": "cheap"
             }
           ],
-          "key": "two-222-l06j"
+          "key": "two-211-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["ちいさい"],
+          "key": "two-212-l06"
         },
         {
           "kind": "drill",
@@ -1454,95 +1484,64 @@
             }
           ],
           "answer": 0,
-          "key": "two-234-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["たかい"],
-          "key": "two-223-l06"
+          "key": "two-218-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["box", "mittsu"],
+          "words": ["wallet", "how-much"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Dompetnya berapa?",
+            "en": "How much is the wallet?"
           },
-          "before": "はこ",
-          "after": "みっつです",
+          "before": "さいふ",
+          "after": "いくらですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-236-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "pen", "cheap"],
-          "jp": "このペンはやすいです",
-          "meaning": {
-            "id": "Pulpen ini murah.",
-            "en": "This pen is cheap."
-          },
-          "decoys": [
-            {
-              "id": "kecil",
-              "en": "small"
-            }
-          ],
-          "key": "two-224-l06j"
+          "key": "two-220-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "teacher"],
+          "words": ["you"],
           "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
+            "id": "kamu",
+            "en": "you"
           },
-          "choices": ["わたしはせんせいです", "このペンはやすいです", "このかばんはおおきいです"],
+          "choices": ["あなた", "ふるい", "ちいさい"],
           "answer": 0,
-          "key": "two-235-l04"
+          "key": "two-223-l04"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["やすい"],
-          "key": "two-225-l06"
-        },
-        {
-          "key": "two-241-l05",
+          "key": "two-225-l05",
           "kind": "match",
           "words": ["good", "bad", "big", "small"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["よい"],
-          "key": "two-226-l06"
+          "type": "L03",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            },
+            {
+              "id": "Pulpen ini murah.",
+              "en": "This pen is cheap."
+            },
+            {
+              "id": "Kopinya panas.",
+              "en": "The coffee is hot."
+            }
+          ],
+          "answer": 0,
+          "key": "two-221-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["cheap"],
           "jp": "やすい",
           "choices": [
@@ -1560,7 +1559,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-238-l03"
+          "key": "two-224-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "bag", "big"],
+          "meaning": {
+            "id": "Tas ini besar.",
+            "en": "This bag is big."
+          },
+          "choices": ["このかばんはおおきいです", "このペンはやすいです", "はい、のみます"],
+          "answer": 0,
+          "key": "two-228-l04"
         }
       ],
       "sessions": [
@@ -1572,17 +1583,17 @@
           ],
           "exercises": [
             "price-words",
-            "two-142-l03",
-            "two-143-l06",
-            "two-148-l02",
-            "two-159-l09",
-            "two-149-l03",
-            "two-144-l02",
-            "two-150-l06",
-            "two-166-l09",
-            "two-147-l03",
-            "two-151-l02",
-            "two-157-l06"
+            "two-134-l03",
+            "two-135-l06",
+            "two-140-l02",
+            "two-151-l09",
+            "two-141-l03",
+            "two-136-l02",
+            "two-142-l06",
+            "two-158-l09",
+            "two-139-l03",
+            "two-143-l02",
+            "two-149-l06"
           ]
         },
         {
@@ -1599,17 +1610,17 @@
           ],
           "exercises": [
             "i-transfer",
-            "two-183-l06",
-            "two-184-l07",
-            "two-186-l06",
-            "two-187-l07",
-            "two-189-l06",
-            "thing-read",
-            "size-words",
-            "carrier-big",
+            "two-175-l06",
+            "two-176-l07",
+            "two-178-l06",
             "thing-listen",
+            "carrier-big",
+            "size-words",
+            "thing-read",
+            "two-185-l09",
             "carrier-small",
-            "two-197-l09"
+            "two-186-l04",
+            "two-189-l09"
           ]
         },
         {
@@ -1619,18 +1630,18 @@
             }
           ],
           "exercises": [
-            "two-221-l06",
+            "two-209-l06",
+            "two-210-l07",
+            "two-211-l06j",
             "carrier-expensive",
-            "two-222-l06j",
-            "two-234-l02",
-            "two-223-l06",
-            "two-236-l09",
-            "two-224-l06j",
-            "two-235-l04",
-            "two-225-l06",
-            "two-241-l05",
-            "two-226-l06",
-            "two-238-l03"
+            "two-212-l06",
+            "two-218-l02",
+            "two-220-l09",
+            "two-223-l04",
+            "two-225-l05",
+            "two-221-l03",
+            "two-224-l02",
+            "two-228-l04"
           ]
         }
       ]
@@ -1817,7 +1828,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-274-l03"
+          "key": "three-258-l03"
         },
         {
           "kind": "drill",
@@ -1829,7 +1840,7 @@
           },
           "tokens": ["この", "みせ", "は", "にぎやか", "です"],
           "distractors": ["べんり"],
-          "key": "three-282-l06"
+          "key": "three-266-l06"
         },
         {
           "kind": "drill",
@@ -1843,7 +1854,7 @@
           "after": "べんりです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-291-l09"
+          "key": "three-275-l09"
         },
         {
           "kind": "drill",
@@ -1865,7 +1876,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-279-l03"
+          "key": "three-263-l03"
         },
         {
           "kind": "drill",
@@ -1877,7 +1888,7 @@
           },
           "tokens": ["きょうしつ", "は", "しずか", "です"],
           "distractors": ["おいしい"],
-          "key": "three-275-l06"
+          "key": "three-259-l06"
         },
         {
           "kind": "drill",
@@ -1899,21 +1910,21 @@
             }
           ],
           "answer": 0,
-          "key": "three-283-l02"
+          "key": "three-267-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["wallet", "how-much"],
+          "words": ["self", "drink-masu"],
           "meaning": {
-            "id": "Dompetnya berapa?",
-            "en": "How much is the wallet?"
+            "id": "Saya minum.",
+            "en": "I drink."
           },
-          "before": "さいふ",
-          "after": "いくらですか",
+          "before": "わたし",
+          "after": "のみます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-298-l09"
+          "key": "three-282-l09"
         },
         {
           "kind": "drill",
@@ -1935,7 +1946,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-295-l03"
+          "key": "three-279-l03"
         },
         {
           "kind": "drill",
@@ -1957,7 +1968,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-280-l02"
+          "key": "three-264-l02"
         },
         {
           "kind": "drill",
@@ -1969,7 +1980,7 @@
           },
           "tokens": ["スーパー", "は", "べんり", "です"],
           "distractors": ["じょうぶ"],
-          "key": "three-309-l06"
+          "key": "three-293-l06"
         },
         {
           "kind": "write",
@@ -1981,7 +1992,7 @@
           "accept": ["^(?:きょうしつ|教室)は(?:しずか|静か)です$"],
           "example": "きょうしつはしずかです",
           "words": ["classroom", "quiet"],
-          "key": "three-310-l07"
+          "key": "three-294-l07"
         },
         {
           "kind": "drill",
@@ -1998,7 +2009,7 @@
               "en": "handy"
             }
           ],
-          "key": "three-311-l06j"
+          "key": "three-295-l06j"
         },
         {
           "kind": "write",
@@ -2010,31 +2021,7 @@
           "accept": ["^(?:その)(?:かばん|鞄)は(?:じょうぶ|丈夫)です$"],
           "example": "そのかばんはじょうぶです",
           "words": ["that-n", "bag", "sturdy"],
-          "key": "three-317-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["きれい"],
-          "key": "three-314-l06"
-        },
-        {
-          "kind": "write",
-          "target": "na-adj",
-          "prompt": {
-            "id": "Tulis: “Supermarketnya praktis.”",
-            "en": "Write: “The supermarket is handy.”"
-          },
-          "accept": ["^(?:すーぱー)は(?:べんり|便利)です$"],
-          "example": "スーパーはべんりです",
-          "words": ["supermarket", "convenient"],
-          "key": "three-315-l07"
+          "key": "three-304-l07"
         },
         {
           "kind": "drill",
@@ -2046,33 +2033,21 @@
           },
           "choices": ["きょうしつはしずかです", "そのかばんはじょうぶです", "このペンはやすいです"],
           "answer": 0,
-          "key": "three-321-l04"
+          "key": "three-301-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["wallet", "thousand", "yen"],
+          "words": ["teacher", "eat-masu"],
           "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
+            "id": "Guru makan.",
+            "en": "The teacher eats."
           },
-          "before": "さいふ",
-          "after": "せんえんです",
+          "before": "せんせい",
+          "after": "たべます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-327-l09"
-        },
-        {
-          "kind": "write",
-          "target": "na-adj",
-          "prompt": {
-            "id": "Tulis: “Toko ini ramai.”",
-            "en": "Write: “This shop is lively.”"
-          },
-          "accept": ["^(?:この)(?:みせ|店)は(?:にぎやか|賑やか)です$"],
-          "example": "このみせはにぎやかです",
-          "words": ["this-n", "shop", "lively"],
-          "key": "three-313-l07"
+          "key": "three-308-l09"
         },
         {
           "kind": "drill",
@@ -2084,7 +2059,50 @@
           },
           "choices": ["きれい", "じょうぶ", "しずか"],
           "answer": 0,
-          "key": "three-324-l04"
+          "key": "three-305-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["fish", "eat-masu"],
+          "meaning": {
+            "id": "Saya makan ikan.",
+            "en": "I eat fish."
+          },
+          "before": "さかな",
+          "after": "たべます",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "three-312-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "pen", "cheap"],
+          "jp": "このペンはやすいです",
+          "meaning": {
+            "id": "Pulpen ini murah.",
+            "en": "This pen is cheap."
+          },
+          "decoys": [
+            {
+              "id": "sehat",
+              "en": "well"
+            }
+          ],
+          "key": "three-298-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "shop", "lively"],
+          "meaning": {
+            "id": "Toko ini ramai.",
+            "en": "This shop is lively."
+          },
+          "choices": ["このみせはにぎやかです", "そのかばんはじょうぶです", "このパンはまずいです"],
+          "answer": 0,
+          "key": "three-306-l04"
         },
         {
           "kind": "drill",
@@ -2096,7 +2114,48 @@
           },
           "tokens": ["その", "かばん", "は", "じょうぶ", "です"],
           "distractors": ["べんり"],
-          "key": "three-359-l06"
+          "key": "three-339-l06"
+        },
+        {
+          "kind": "write",
+          "target": "na-adj",
+          "prompt": {
+            "id": "Tulis: “Toko ini ramai.”",
+            "en": "Write: “This shop is lively.”"
+          },
+          "accept": ["^(?:この)(?:みせ|店)は(?:にぎやか|賑やか)です$"],
+          "example": "このみせはにぎやかです",
+          "words": ["this-n", "shop", "lively"],
+          "key": "three-340-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "three", "nin"],
+          "jp": "ともだちはさんにんです",
+          "meaning": {
+            "id": "Temannya tiga orang.",
+            "en": "There are three friends."
+          },
+          "decoys": [
+            {
+              "id": "sehat",
+              "en": "well"
+            }
+          ],
+          "key": "three-341-l06j"
+        },
+        {
+          "kind": "write",
+          "target": "na-adj",
+          "prompt": {
+            "id": "Tulis: “Supermarketnya praktis.”",
+            "en": "Write: “The supermarket is handy.”"
+          },
+          "accept": ["^(?:すーぱー)は(?:べんり|便利)です$"],
+          "example": "スーパーはべんりです",
+          "words": ["supermarket", "convenient"],
+          "key": "three-343-l07"
         },
         {
           "kind": "drill",
@@ -2118,146 +2177,114 @@
             }
           ],
           "answer": 0,
-          "key": "three-372-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["にぎやか"],
-          "key": "three-360-l06"
+          "key": "three-348-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "student"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
           },
-          "choices": [
-            "あなたはがくせいです",
-            "そのかばんはじょうぶです",
-            "このかばんはおおきいです"
-          ],
+          "choices": ["わたしはせんせいです", "そのかばんはじょうぶです", "スーパーはべんりです"],
           "answer": 0,
-          "key": "three-373-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["しずか"],
-          "key": "three-361-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["fish", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan ikan.",
-            "en": "I eat fish."
-          },
-          "before": "さかな",
-          "after": "たべます",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-374-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["にぎやか"],
-          "key": "three-362-l06"
+          "key": "three-349-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
+          "words": ["this-n", "shop", "lively"],
+          "jp": "このみせはにぎやかです",
           "choices": [
             {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
+              "id": "Toko ini ramai.",
+              "en": "This shop is lively."
             },
             {
               "id": "Tas itu kuat.",
               "en": "That bag is sturdy."
             },
             {
-              "id": "Kelasnya tenang.",
-              "en": "The classroom is quiet."
+              "id": "Roti ini tidak enak.",
+              "en": "This bread tastes bad."
             }
           ],
           "answer": 0,
-          "key": "three-375-l03"
+          "key": "three-350-l03"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["おなじ"],
-          "key": "three-364-l06"
-        },
-        {
-          "key": "three-379-l05",
+          "key": "three-354-l05",
           "kind": "match",
           "words": ["lively", "convenient", "healthy", "same"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
+          "type": "L04",
+          "words": ["quiet"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "tenang",
+            "en": "quiet"
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["げんき"],
-          "key": "three-365-l06"
+          "choices": ["しずか", "じょうぶ", "げんき"],
+          "answer": 0,
+          "key": "three-352-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["quiet"],
-          "jp": "しずか",
+          "words": ["self"],
+          "jp": "わたし",
           "choices": [
             {
-              "id": "tenang",
-              "en": "quiet"
+              "id": "saya",
+              "en": "I"
             },
             {
               "id": "kuat",
               "en": "sturdy"
             },
             {
-              "id": "sehat",
-              "en": "well"
+              "id": "tenang",
+              "en": "quiet"
             }
           ],
           "answer": 0,
-          "key": "three-376-l03"
+          "key": "three-351-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
+            {
+              "id": "Tas itu kuat.",
+              "en": "That bag is sturdy."
+            },
+            {
+              "id": "Tas ini besar.",
+              "en": "This bag is big."
+            }
+          ],
+          "answer": 0,
+          "key": "three-356-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["おなじ"],
+          "key": "three-342-l06"
         }
       ],
       "sessions": [
@@ -2299,15 +2326,15 @@
             "na-listen",
             "na-guided",
             "feel-words",
-            "three-274-l03",
-            "three-282-l06",
-            "three-291-l09",
+            "three-258-l03",
+            "three-266-l06",
+            "three-275-l09",
+            "three-263-l03",
+            "three-259-l06",
+            "three-267-l02",
+            "three-282-l09",
             "three-279-l03",
-            "three-275-l06",
-            "three-283-l02",
-            "three-298-l09",
-            "three-295-l03",
-            "three-280-l02"
+            "three-264-l02"
           ]
         },
         {
@@ -2317,35 +2344,35 @@
             }
           ],
           "exercises": [
-            "three-309-l06",
-            "three-310-l07",
-            "three-311-l06j",
-            "three-317-l07",
-            "three-314-l06",
-            "three-315-l07",
+            "three-293-l06",
+            "three-294-l07",
+            "three-295-l06j",
+            "three-304-l07",
             "sort-words",
+            "three-301-l04",
+            "three-308-l09",
             "na-read",
-            "three-321-l04",
-            "three-327-l09",
-            "three-313-l07",
-            "three-324-l04"
+            "three-305-l04",
+            "three-312-l09",
+            "three-298-l06j",
+            "three-306-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-359-l06",
-            "three-372-l02",
-            "three-360-l06",
-            "three-373-l04",
-            "three-361-l06",
-            "three-374-l09",
-            "three-362-l06",
-            "three-375-l03",
-            "three-364-l06",
-            "three-379-l05",
-            "three-365-l06",
-            "three-376-l03"
+            "three-339-l06",
+            "three-340-l07",
+            "three-341-l06j",
+            "three-343-l07",
+            "three-348-l02",
+            "three-349-l04",
+            "three-350-l03",
+            "three-354-l05",
+            "three-352-l04",
+            "three-351-l03",
+            "three-356-l02",
+            "three-342-l06"
           ]
         }
       ]
@@ -2593,7 +2620,7 @@
           },
           "tokens": ["その", "みせ", "は", "どんな", "みせ", "ですか"],
           "distractors": ["まずい"],
-          "key": "four-416-l06"
+          "key": "four-392-l06"
         },
         {
           "kind": "drill",
@@ -2607,7 +2634,7 @@
           "after": "ラーメンがおいしいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-425-l09"
+          "key": "four-401-l09"
         },
         {
           "kind": "drill",
@@ -2629,7 +2656,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-422-l03"
+          "key": "four-398-l03"
         },
         {
           "kind": "drill",
@@ -2651,7 +2678,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-428-l02"
+          "key": "four-404-l02"
         },
         {
           "kind": "drill",
@@ -2663,7 +2690,7 @@
           },
           "tokens": ["スーパー", "は", "くだもの", "が", "やすい", "です"],
           "distractors": ["おいしい"],
-          "key": "four-430-l06"
+          "key": "four-406-l06"
         },
         {
           "kind": "drill",
@@ -2685,7 +2712,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-424-l02"
+          "key": "four-400-l02"
         },
         {
           "kind": "drill",
@@ -2707,72 +2734,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-427-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "shop", "ramen", "delicious"],
-          "meaning": {
-            "id": "Ramen di toko ini enak.",
-            "en": "This shop's ramen is tasty."
-          },
-          "tokens": ["この", "みせ", "は", "ラーメン", "が", "おいしい", "です"],
-          "distractors": ["どんな"],
-          "key": "four-444-l06"
-        },
-        {
-          "kind": "write",
-          "target": "donna",
-          "prompt": {
-            "id": "Tulis: “Toko itu toko seperti apa?”",
-            "en": "Write: “What kind of shop is that?”"
-          },
-          "accept": ["^(?:その)(?:みせ|店)は(?:どんな)(?:みせ|店)ですか$"],
-          "example": "そのみせはどんなみせですか",
-          "words": ["that-n", "shop", "what-kind"],
-          "key": "four-445-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["indonesia", "cooking", "what-kind"],
-          "meaning": {
-            "id": "Masakan Indonesia seperti apa?",
-            "en": "What is Indonesian food like?"
-          },
-          "tokens": ["インドネシア", "りょうり", "は", "どんな", "りょうり", "ですか"],
-          "distractors": ["おいしい"],
-          "key": "four-447-l06"
-        },
-        {
-          "kind": "write",
-          "target": "na-adj",
-          "prompt": {
-            "id": "Tulis: “Ramai.”",
-            "en": "Write: “It's lively.”"
-          },
-          "accept": ["^(?:にぎやか|賑やか)です$"],
-          "example": "にぎやかです",
-          "words": ["lively"],
-          "key": "four-448-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "shop", "ramen", "delicious"],
-          "jp": "このみせはラーメンがおいしいです",
-          "meaning": {
-            "id": "Ramen di toko ini enak.",
-            "en": "This shop's ramen is tasty."
-          },
-          "decoys": [
-            {
-              "id": "seperti apa",
-              "en": "what kind of"
-            }
-          ],
-          "key": "four-449-l06j"
+          "key": "four-403-l03"
         },
         {
           "kind": "drill",
@@ -2788,19 +2750,79 @@
             "にぎやかです"
           ],
           "answer": 0,
-          "key": "four-456-l04"
+          "key": "four-420-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shop", "ramen", "delicious"],
+          "meaning": {
+            "id": "Ramen di toko ini enak.",
+            "en": "This shop's ramen is tasty."
+          },
+          "tokens": ["この", "みせ", "は", "ラーメン", "が", "おいしい", "です"],
+          "distractors": ["どんな"],
+          "key": "four-421-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["indonesia", "cooking", "what-kind"],
+          "meaning": {
+            "id": "Masakan Indonesia seperti apa?",
+            "en": "What is Indonesian food like?"
+          },
+          "before": "インドネシアりょうり",
+          "after": "どんなりょうりですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "four-422-l09"
         },
         {
           "kind": "write",
-          "target": "donna",
+          "target": "na-adj",
           "prompt": {
-            "id": "Tulis: “Masakan Indonesia seperti apa?”",
-            "en": "Write: “What is Indonesian food like?”"
+            "id": "Tulis: “Ramai.”",
+            "en": "Write: “It's lively.”"
           },
-          "accept": ["^(?:いんどねしあ)(?:りょうり|料理)は(?:どんな)(?:りょうり|料理)ですか$"],
-          "example": "インドネシアりょうりはどんなりょうりですか",
-          "words": ["indonesia", "cooking", "what-kind"],
-          "key": "four-451-l07"
+          "accept": ["^(?:にぎやか|賑やか)です$"],
+          "example": "にぎやかです",
+          "words": ["lively"],
+          "key": "four-428-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["that-n", "shop", "what-kind"],
+          "jp": "そのみせはどんなみせですか",
+          "choices": [
+            {
+              "id": "Toko itu toko seperti apa?",
+              "en": "What kind of shop is that?"
+            },
+            {
+              "id": "Masakan Indonesia seperti apa?",
+              "en": "What is Indonesian food like?"
+            },
+            {
+              "id": "Ramai.",
+              "en": "It's lively."
+            }
+          ],
+          "answer": 0,
+          "key": "four-458-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["what-kind"],
+          "meaning": {
+            "id": "seperti apa",
+            "en": "what kind of"
+          },
+          "choices": ["どんな", "じょうぶ", "べんり"],
+          "answer": 0,
+          "key": "four-424-l04"
         },
         {
           "kind": "drill",
@@ -2814,7 +2836,19 @@
           "after": "パンがたかいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-462-l09"
+          "key": "four-427-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["おいしい"],
+          "key": "four-435-l06"
         },
         {
           "kind": "drill",
@@ -2830,38 +2864,19 @@
             "スーパーはくだものがやすいです"
           ],
           "answer": 0,
-          "key": "four-460-l04"
+          "key": "four-425-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["supermarket", "fruit", "cheap"],
-          "jp": "スーパーはくだものがやすいです",
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Buah di supermarket murah.",
-            "en": "Fruit is cheap at the supermarket."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "decoys": [
-            {
-              "id": "enak",
-              "en": "tasty"
-            }
-          ],
-          "key": "four-452-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["coffee", "drink-masu"],
-          "meaning": {
-            "id": "Apakah kamu minum kopi?",
-            "en": "Do you drink coffee?"
-          },
-          "before": "コーヒー",
-          "after": "のみますか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "four-466-l09"
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["からい"],
+          "key": "four-438-l06"
         },
         {
           "kind": "drill",
@@ -2873,7 +2888,19 @@
           },
           "choices": ["まずい", "どんな", "べんり"],
           "answer": 0,
-          "key": "four-463-l04"
+          "key": "four-429-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["department", "bread", "expensive"],
+          "meaning": {
+            "id": "Roti di department store mahal.",
+            "en": "Bread is pricey at the department store."
+          },
+          "tokens": ["デパート", "は", "パン", "が", "たかい", "です"],
+          "distractors": ["あまい"],
+          "key": "four-431-l06"
         }
       ],
       "sessions": [
@@ -2944,31 +2971,31 @@
             "donna-guided",
             "part-read",
             "kind-words",
-            "four-416-l06",
-            "four-425-l09",
-            "four-422-l03",
-            "four-428-l02",
-            "four-430-l06",
+            "four-392-l06",
+            "four-401-l09",
+            "four-398-l03",
+            "four-404-l02",
+            "four-406-l06",
             "part-guided",
-            "four-424-l02",
-            "four-427-l03"
+            "four-400-l02",
+            "four-403-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-444-l06",
-            "four-445-l07",
-            "four-447-l06",
-            "four-448-l07",
-            "four-449-l06j",
-            "four-456-l04",
-            "four-451-l07",
-            "four-462-l09",
-            "four-460-l04",
-            "four-452-l06j",
-            "four-466-l09",
-            "four-463-l04"
+            "four-420-l04",
+            "four-421-l06",
+            "four-422-l09",
+            "four-428-l07",
+            "four-458-l03",
+            "four-424-l04",
+            "four-427-l09",
+            "four-435-l06",
+            "four-425-l04",
+            "four-438-l06",
+            "four-429-l04",
+            "four-431-l06"
           ]
         }
       ]
@@ -3125,7 +3152,7 @@
           },
           "tokens": ["この", "じしょ", "は", "どんな", "じしょ", "ですか"],
           "distractors": ["まずい"],
-          "key": "palm-492-l06"
+          "key": "palm-464-l06"
         },
         {
           "kind": "drill",
@@ -3141,29 +3168,29 @@
             "スーパーはくだものがやすいです"
           ],
           "answer": 0,
-          "key": "palm-499-l04"
+          "key": "palm-471-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["this-n", "shop", "lively"],
-          "jp": "このみせはにぎやかです",
+          "words": ["supermarket", "convenient"],
+          "jp": "スーパーはべんりです",
           "choices": [
             {
-              "id": "Toko ini ramai.",
-              "en": "This shop is lively."
+              "id": "Supermarketnya praktis.",
+              "en": "The supermarket is handy."
             },
             {
               "id": "Praktis.",
               "en": "It's handy."
             },
             {
-              "id": "Buah di supermarket murah.",
-              "en": "Fruit is cheap at the supermarket."
+              "id": "Pedas.",
+              "en": "It's spicy."
             }
           ],
           "answer": 0,
-          "key": "palm-504-l03"
+          "key": "palm-476-l03"
         },
         {
           "kind": "drill",
@@ -3177,19 +3204,7 @@
           "after": "どんなじしょですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "palm-494-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["department", "bread", "expensive"],
-          "meaning": {
-            "id": "Roti di department store mahal.",
-            "en": "Bread is pricey at the department store."
-          },
-          "tokens": ["デパート", "は", "パン", "が", "たかい", "です"],
-          "distractors": ["からい"],
-          "key": "palm-497-l06"
+          "key": "palm-466-l09"
         },
         {
           "kind": "drill",
@@ -3211,19 +3226,31 @@
             }
           ],
           "answer": 0,
-          "key": "palm-498-l02"
+          "key": "palm-470-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["つめたい"],
+          "key": "palm-473-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["curry", "spicy"],
+          "words": ["coffee", "hot"],
           "meaning": {
-            "id": "Karinya pedas.",
-            "en": "The curry is spicy."
+            "id": "Kopinya panas.",
+            "en": "The coffee is hot."
           },
-          "choices": ["カレーはからいです", "からいです", "スーパーはくだものがやすいです"],
+          "choices": ["コーヒーはあついです", "からいです", "べんりです"],
           "answer": 0,
-          "key": "palm-503-l04"
+          "key": "palm-475-l04"
         }
       ],
       "sessions": [
@@ -3232,16 +3259,16 @@
           "exercises": [
             "palm-i",
             "palm-listen",
-            "palm-492-l06",
-            "palm-499-l04",
-            "palm-504-l03",
+            "palm-464-l06",
+            "palm-471-l04",
+            "palm-476-l03",
             "palm-na",
-            "palm-494-l09",
+            "palm-466-l09",
             "palm-donna",
-            "palm-497-l06",
+            "palm-470-l02",
             "palm-part",
-            "palm-498-l02",
-            "palm-503-l04"
+            "palm-473-l06",
+            "palm-475-l04"
           ]
         }
       ]
@@ -3433,19 +3460,19 @@
           },
           "choices": ["しずかです", "べんりです", "スーパーはくだものがやすいです"],
           "answer": 0,
-          "key": "review-521-l04"
+          "key": "review-493-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["indonesia", "cooking", "what-kind"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Masakan Indonesia seperti apa?",
+            "en": "What is Indonesian food like?"
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["からい"],
-          "key": "review-523-l06"
+          "tokens": ["インドネシア", "りょうり", "は", "どんな", "りょうり", "ですか"],
+          "distractors": ["おいしい"],
+          "key": "review-495-l06"
         },
         {
           "kind": "drill",
@@ -3467,7 +3494,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-524-l03"
+          "key": "review-496-l03"
         },
         {
           "kind": "drill",
@@ -3479,7 +3506,7 @@
           },
           "choices": ["あまい", "どんな", "にぎやか"],
           "answer": 0,
-          "key": "review-526-l04"
+          "key": "review-498-l04"
         }
       ],
       "sessions": [
@@ -3490,18 +3517,18 @@
             "review-words-taste",
             "review-listen",
             "review-words-heat",
-            "review-521-l04",
+            "review-493-l04",
             "review-words-price",
-            "review-523-l06",
+            "review-495-l06",
             "review-words-size",
-            "review-524-l03",
+            "review-496-l03",
             "review-na",
             "review-words-feel",
             "review-donna",
             "review-words-sort",
             "review-part",
             "review-words-kind",
-            "review-526-l04"
+            "review-498-l04"
           ]
         }
       ]

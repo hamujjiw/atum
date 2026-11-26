@@ -1,6 +1,7 @@
 // Pemeriksa sesi langkah Paw (tools/content-generator/sessions.py): tiap soal dipakai sekali,
 // jenis soal tidak berturut-turut sama, tidak ada soal kembar, dan soal tambahan hanya memakai kata yang sudah dikenalkan.
 const latin = /[A-Za-z]/
+const FINGERS = ['one', 'two', 'three']
 const typeOf = (q) =>
   q.kind === 'drill'
     ? q.type
@@ -37,6 +38,18 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
       need(exercises.length >= 4 && exercises.length <= 18, `${at}: ${exercises.length} soal`)
       let last
       const said = new Map()
+      // G19: jari 1 sampai 3 (jari 4 praktik dikecualikan): sesi kedua dan seterusnya paling tidak sepertiganya
+      // susun (L06) atau tulis (L07), dan soal tulis paling banyak dua per sesi.
+      if (FINGERS.includes(step.key)) {
+        const types = exercises.map((key) => byKey.get(key) && typeOf(byKey.get(key)))
+        const build = types.filter((type) => type === 'L06' || type === 'L07').length
+        const writes = types.filter((type) => type === 'L07').length
+        need(
+          index === 0 || 3 * build >= exercises.length,
+          `${at}: L06/L07 ${build}/${exercises.length}, kurang dari sepertiga`,
+        )
+        need(writes <= 2, `${at}: ${writes} soal tulis L07, paling banyak 2`)
+      }
       const matches = exercises.filter((key) => byKey.get(key)?.kind === 'match')
       need(
         matches.length <= 1 || step.key === 'review',
@@ -84,6 +97,25 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
             (q.distractors ?? q.decoys)?.length === 1,
             `${at}: susun kalimat tanpa satu pengecoh ${key}`,
           )
+          if (q.tokens) {
+            // Ubin tampil tanpa tanda akhir kalimat (trailingMark di OrderExercise); jawaban dinilai dari ubin
+            // yang digabung (isOrderCorrect), jadi tiap ubin harus tetap berisi dan hanya satu ubin bertanda akhir.
+            const tiles = [...q.tokens, ...(q.distractors ?? [])]
+            const marked = tiles.filter((tile) => /[。？！]+$/u.test(tile))
+            need(marked.length <= 1, `${at}: lebih dari satu ubin bertanda akhir ${key}`)
+            need(
+              q.tokens.every(
+                (tile, n) =>
+                  tile.replace(/[。？！]+$/u, '') &&
+                  (!/[。？！]$/u.test(tile) || n === q.tokens.length - 1),
+              ),
+              `${at}: ubin kosong atau tanda akhir bukan di ubin terakhir ${key}`,
+            )
+            need(
+              !(q.distractors ?? []).some((tile) => q.tokens.includes(tile)),
+              `${at}: pengecoh sama dengan ubin jawaban ${key}`,
+            )
+          }
         } else {
           const choices = (q.choices ?? []).map((choice) =>
             typeof choice === 'string' ? choice : choice.id,

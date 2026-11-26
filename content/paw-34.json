@@ -526,7 +526,7 @@
             "id": "Bilang kamu memberi buket bunga kepada ibu.",
             "en": "Say you gave a bouquet of flowers to your mother."
           },
-          "accept": ["^(?:わたし|ぼく|私|僕)は(?:はは)に(?:はなたば|花束)を(?:あげました)$"],
+          "accept": ["^(?:わたし|ぼく|僕|私)は(?:はは)に(?:はなたば|花束)を(?:あげました)$"],
           "example": "わたしはははにはなたばをあげました",
           "words": ["self", "mother", "flower-bouquet", "give-mashita"]
         },
@@ -538,7 +538,7 @@
             "id": "Bilang nenek memberimu camilan.",
             "en": "Say grandma gave you sweets."
           },
-          "accept": ["^(?:お祖母さん|おばあさん)が(?:お菓子|おかし)を(?:くれました)$"],
+          "accept": ["^(?:おばあさん|お祖母さん)が(?:おかし|お菓子)を(?:くれました)$"],
           "example": "おばあさんがおかしをくれました",
           "words": ["grandma", "sweets", "give-me-mashita"]
         },
@@ -577,14 +577,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+          "words": ["kimono", "wear-ta", "koto", "aru-masu"],
           "meaning": {
-            "id": "Hobi saya mengumpulkan prangko.",
-            "en": "My hobby is collecting stamps."
+            "id": "Saya pernah memakai kimono.",
+            "en": "I have worn a kimono."
           },
-          "before": "わたし",
-          "after": "しゅみはきってをあつめることです",
-          "choices": ["の", "は", "も"],
+          "before": "きもの",
+          "after": "きたことがあります",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-04-l09"
         },
@@ -655,12 +655,12 @@
               "en": "I am a college student."
             },
             {
-              "id": "Seberangi jembatan, lalu belok kiri.",
-              "en": "Cross the bridge, then turn left."
-            },
-            {
               "id": "Kalau memutar ini ke kanan, suaranya menjadi besar.",
               "en": "When you turn this to the right, the sound gets louder."
+            },
+            {
+              "id": "Kalau jalan lurus, ada jembatan.",
+              "en": "If you go straight, there is a bridge."
             }
           ],
           "answer": 0,
@@ -669,13 +669,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
+          "words": ["spring", "warm-ku", "naru-masu"],
           "meaning": {
-            "id": "Hobi saya menonton sepak bola.",
-            "en": "My hobby is watching soccer."
+            "id": "Pada musim semi cuaca menjadi hangat.",
+            "en": "In spring it becomes warm."
           },
-          "before": "しゅみ",
-          "after": "サッカーをみることです",
+          "before": "はる",
+          "after": "あたたかくなります",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-11-l09"
@@ -695,24 +695,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chocolate"],
-          "jp": "チョコレート",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
             {
-              "id": "cokelat",
-              "en": "chocolate"
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
-              "id": "memberi (sopan)",
-              "en": "give (polite)"
+              "id": "Seberangi jembatan, lalu belok kiri.",
+              "en": "Cross the bridge, then turn left."
             },
             {
-              "id": "memutar (sopan)",
-              "en": "turns (polite)"
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
@@ -739,14 +739,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
+          "words": ["yesterday", "ramen", "was-tasty"],
           "meaning": {
-            "id": "Saya bisa memasak sendiri.",
-            "en": "I can cook by myself."
+            "id": "Ramen kemarin enak.",
+            "en": "Yesterday’s ramen was delicious."
           },
-          "before": "じぶん",
-          "after": "りょうりをつくることができます",
-          "choices": ["で", "は", "も"],
+          "before": "きのう",
+          "after": "ラーメンはおいしかった",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-18-l09"
         },
@@ -764,64 +764,33 @@
           "key": "one-45-l06"
         },
         {
-          "kind": "write",
-          "target": "give-receive",
-          "prompt": {
-            "id": "Tulis: “Dari siapa kamu menerima syal ini?”",
-            "en": "Write: “Who did you receive this scarf from?”"
-          },
-          "accept": ["^(?:だれ)に(?:この)(?:まふらー)を(?:もらいました)か$"],
-          "example": "だれにこのマフラーをもらいましたか",
+          "kind": "drill",
+          "type": "L06",
           "words": ["who", "this-n", "scarf-n", "receive-mashita"],
-          "key": "one-43-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mother", "receive-mashita"],
           "meaning": {
-            "id": "Saya menerimanya dari ibu.",
-            "en": "I received it from my mother."
+            "id": "Dari siapa kamu menerima syal ini?",
+            "en": "Who did you receive this scarf from?"
           },
-          "tokens": ["はは", "に", "もらいました"],
-          "distractors": ["いろいろ"],
-          "key": "one-51-l06"
-        },
-        {
-          "kind": "write",
-          "target": "give-receive",
-          "prompt": {
-            "id": "Tulis: “Saya memberi cokelat kepada teman.”",
-            "en": "Write: “I give chocolate to my friend.”"
-          },
-          "accept": ["^(?:ともだち|友だち|友達)に(?:ちょこれーと)を(?:あげます)$"],
-          "example": "ともだちにチョコレートをあげます",
-          "words": ["friend", "chocolate", "give-masu"],
-          "key": "one-49-l07"
+          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
+          "distractors": ["あげました"],
+          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
+          "key": "one-48-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L04",
           "words": ["self", "mother", "flower-bouquet", "give-mashita"],
           "meaning": {
             "id": "Saya memberi buket bunga kepada ibu.",
             "en": "I gave a bouquet of flowers to my mother."
           },
-          "tokens": ["わたし", "はは", "はに", "はなたば", "を", "あげました"],
-          "distractors": ["あげます"],
-          "key": "one-42-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["various"],
-          "meaning": {
-            "id": "bermacam-macam, banyak hal",
-            "en": "various, many things"
-          },
-          "choices": ["いろいろ", "くれました", "くれます"],
+          "choices": [
+            "わたしはははにはなたばをあげました",
+            "ともだちにチョコレートをあげます",
+            "だれにこのマフラーをもらいましたか"
+          ],
           "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-50-l04"
         },
         {
           "kind": "drill",
@@ -835,92 +804,115 @@
           "after": "チョコレートをあげます",
           "choices": ["に", "は", "も"],
           "answer": 0,
+          "key": "one-72-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["チョコレート"],
+          "key": "one-67-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["various"],
+          "meaning": {
+            "id": "bermacam-macam, banyak hal",
+            "en": "various, many things"
+          },
+          "choices": ["いろいろ", "くれました", "くれます"],
+          "answer": 0,
+          "key": "one-53-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
+          "meaning": {
+            "id": "Toko tempat saya membeli mantel biru itu dekat.",
+            "en": "The shop where I bought the blue coat is near."
+          },
+          "before": "あおいコート",
+          "after": "かったみせはちかいです",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
           "key": "one-76-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
           "meaning": {
-            "id": "Dari siapa kamu menerima syal ini?",
-            "en": "Who did you receive this scarf from?"
+            "id": "Saya memberi buket bunga kepada ibu.",
+            "en": "I gave a bouquet of flowers to my mother."
           },
-          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
-          "distractors": ["あげました"],
-          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
-          "key": "one-83-l06"
+          "tokens": ["わたし", "はは", "はに", "はなたば", "を", "あげました"],
+          "distractors": ["あげます"],
+          "key": "one-79-l06"
         },
         {
           "kind": "write",
           "target": "give-receive",
           "prompt": {
-            "id": "Tulis: “Saya menerimanya dari ibu.”",
-            "en": "Write: “I received it from my mother.”"
+            "id": "Tulis: “Dari siapa kamu menerima syal ini?”",
+            "en": "Write: “Who did you receive this scarf from?”"
           },
-          "accept": ["^(?:はは)に(?:もらいました)$"],
-          "example": "ははにもらいました",
-          "words": ["mother", "receive-mashita"],
-          "key": "one-84-l07"
+          "accept": ["^(?:だれ)に(?:この)(?:まふらー)を(?:もらいました)か$"],
+          "example": "だれにこのマフラーをもらいましたか",
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "key": "one-80-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["mother", "receive-mashita"],
+          "meaning": {
+            "id": "Saya menerimanya dari ibu.",
+            "en": "I received it from my mother."
+          },
+          "tokens": ["はは", "に", "もらいました"],
+          "distractors": ["いろいろ"],
+          "key": "one-82-l06"
+        },
+        {
+          "kind": "write",
+          "target": "give-receive",
+          "prompt": {
+            "id": "Tulis: “Saya memberi cokelat kepada teman.”",
+            "en": "Write: “I give chocolate to my friend.”"
+          },
+          "accept": ["^(?:ともだち|友だち|友達)に(?:ちょこれーと)を(?:あげます)$"],
+          "example": "ともだちにチョコレートをあげます",
+          "words": ["friend", "chocolate", "give-masu"],
+          "key": "one-86-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["self", "mother", "flower-bouquet", "give-mashita"],
           "jp": "わたしはははにはなたばをあげました",
-          "meaning": {
-            "id": "Saya memberi buket bunga kepada ibu.",
-            "en": "I gave a bouquet of flowers to my mother."
-          },
-          "decoys": [
+          "choices": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "Saya memberi buket bunga kepada ibu.",
+              "en": "I gave a bouquet of flowers to my mother."
+            },
+            {
+              "id": "Saya memberi cokelat kepada teman.",
+              "en": "I give chocolate to my friend."
+            },
+            {
+              "id": "Dari siapa kamu menerima syal ini?",
+              "en": "Who did you receive this scarf from?"
             }
           ],
-          "key": "one-85-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "father", "camera", "receive-mashita"],
-          "meaning": {
-            "id": "Saya menerima kamera dari ayah.",
-            "en": "I received a camera from my father."
-          },
-          "tokens": ["わたし", "は", "ちち", "に", "カメラ", "を", "もらいました"],
-          "distractors": ["チョコレート"],
-          "alternatives": [["わたし", "は", "カメラ", "を", "ちち", "に", "もらいました"]],
-          "key": "one-86-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["grandma", "sweets", "give-me-mashita"],
-          "jp": "おばあさんがおかしをくれました",
-          "meaning": {
-            "id": "Nenek memberi saya camilan.",
-            "en": "Grandma gave me sweets."
-          },
-          "decoys": [
-            {
-              "id": "mahasiswa",
-              "en": "college student"
-            }
-          ],
-          "key": "one-87-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "chocolate", "give-masu"],
-          "meaning": {
-            "id": "Saya memberi cokelat kepada teman.",
-            "en": "I give chocolate to my friend."
-          },
-          "tokens": ["ともだち", "に", "チョコレート", "を", "あげます"],
-          "distractors": ["いろいろ"],
-          "alternatives": [["チョコレート", "を", "ともだち", "に", "あげます"]],
-          "key": "one-88-l06"
+          "answer": 0,
+          "key": "one-88-l02"
         },
         {
           "kind": "drill",
@@ -936,21 +928,26 @@
             "だれにこのマフラーをもらいましたか"
           ],
           "answer": 0,
-          "key": "one-97-l04"
+          "key": "one-89-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["dinner", "eat-te-kara", "medicine", "drink-masu"],
+          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
           "meaning": {
-            "id": "Setelah makan malam, saya minum obat.",
-            "en": "After eating dinner, I take medicine."
+            "id": "Siapa orang yang memakai topi biru?",
+            "en": "Who is the person wearing the blue hat?"
           },
-          "before": "ばんごはん",
-          "after": "たべてから、くすりをのみます",
+          "before": "あおいぼうし",
+          "after": "かぶっているひとはだれですか",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-98-l09"
+          "key": "one-90-l09"
+        },
+        {
+          "key": "one-95-l05",
+          "kind": "match",
+          "words": ["turn-dial", "sound-n", "move-v", "turn-right-v"]
         }
       ],
       "sessions": [
@@ -970,7 +967,7 @@
             "one-03-l02",
             "one-11-l09",
             "one-16-l06",
-            "one-13-l03",
+            "one-08-l03",
             "one-14-l02",
             "one-18-l09"
           ]
@@ -1018,15 +1015,15 @@
           "exercises": [
             "gr-give-guided",
             "one-45-l06",
-            "one-43-l07",
-            "one-51-l06",
-            "one-49-l07",
-            "one-42-l06",
             "gr-listen",
+            "one-48-l06",
             "gr-read",
-            "gr-masu1-words",
             "gr-kure-guided",
-            "one-57-l04",
+            "gr-masu1-words",
+            "one-50-l04",
+            "one-72-l09",
+            "one-67-l06",
+            "one-53-l04",
             "one-76-l09"
           ]
         },
@@ -1046,18 +1043,18 @@
             }
           ],
           "exercises": [
-            "one-83-l06",
-            "one-84-l07",
-            "one-85-l06j",
-            "gr-more",
-            "one-86-l06",
+            "one-79-l06",
+            "one-80-l07",
+            "one-82-l06",
+            "one-86-l07",
             "carrier-chichi",
-            "one-87-l06j",
+            "one-88-l02",
             "carrier-haha",
-            "one-88-l06",
+            "one-89-l04",
+            "gr-more",
+            "one-90-l09",
             "carrier-tomo",
-            "one-97-l04",
-            "one-98-l09"
+            "one-95-l05"
           ]
         }
       ]
@@ -1222,7 +1219,7 @@
             "en": "Say you lent an umbrella to your friend."
           },
           "accept": [
-            "^(?:わたし|ぼく|私|僕)は(?:ともだち|友だち|友達)に(?:かさ|傘)を(?:かして|貸して)(?:あげました)$"
+            "^(?:わたし|ぼく|僕|私)は(?:ともだち|友だち|友達)に(?:かさ|傘)を(?:かして|貸して)(?:あげました)$"
           ],
           "example": "わたしはともだちにかさをかしてあげました",
           "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"]
@@ -1236,7 +1233,7 @@
             "en": "Say you had the teacher teach you kanji."
           },
           "accept": [
-            "^(?:わたし|ぼく|私|僕)は(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
+            "^(?:わたし|ぼく|僕|私)は(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
           ],
           "example": "わたしはせんせいにかんじをおしえてもらいました",
           "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"]
@@ -1271,7 +1268,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-129-l02"
+          "key": "two-121-l02"
         },
         {
           "kind": "drill",
@@ -1293,7 +1290,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-132-l03"
+          "key": "two-124-l03"
         },
         {
           "kind": "drill",
@@ -1308,21 +1305,21 @@
           "alternatives": [
             ["わたし", "は", "かさ", "を", "ともだち", "に", "かして", "あげました"]
           ],
-          "key": "two-128-l06"
+          "key": "two-120-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["yesterday", "rain", "copula-datta"],
+          "words": ["lonely-a", "toki", "family", "phone-n"],
           "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It was rainy yesterday."
+            "id": "Saat kesepian, saya menelepon keluarga.",
+            "en": "When I am lonely, I call my family."
           },
-          "before": "きのう",
-          "after": "あめだった",
-          "choices": ["は", "の", "に"],
+          "before": "さびしいとき、かぞく",
+          "after": "でんわをします",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-144-l09"
+          "key": "two-136-l09"
         },
         {
           "kind": "drill",
@@ -1344,7 +1341,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-133-l02"
+          "key": "two-125-l02"
         },
         {
           "kind": "drill",
@@ -1366,55 +1363,56 @@
             }
           ],
           "answer": 0,
-          "key": "two-139-l03"
+          "key": "two-131-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["friend", "chocolate", "give-masu"],
           "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
+            "id": "Saya memberi cokelat kepada teman.",
+            "en": "I give chocolate to my friend."
           },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["もらう"],
-          "key": "two-149-l06"
+          "tokens": ["ともだち", "に", "チョコレート", "を", "あげます"],
+          "distractors": ["あげる"],
+          "alternatives": [["チョコレート", "を", "ともだち", "に", "あげます"]],
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
+          "words": ["rain", "toki", "outside", "go-nai"],
           "meaning": {
-            "id": "Toko tempat saya membeli mantel biru itu dekat.",
-            "en": "The shop where I bought the blue coat is near."
+            "id": "Saat hujan, tidak pergi ke luar.",
+            "en": "When it rains, do not go outside."
           },
-          "before": "あおいコート",
-          "after": "かったみせはちかいです",
-          "choices": ["を", "も", "の"],
+          "before": "あめ",
+          "after": "とき、そとへいかないです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "two-151-l09"
+          "key": "two-143-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["give-me-masu"],
-          "jp": "くれます",
+          "words": ["grandma", "sweets", "give-me-mashita"],
+          "jp": "おばあさんがおかしをくれました",
           "choices": [
             {
-              "id": "memberi ke saya (sopan)",
-              "en": "give to me (polite)"
+              "id": "Nenek memberi saya camilan.",
+              "en": "Grandma gave me sweets."
             },
             {
-              "id": "memandu, menemani berkeliling",
-              "en": "to guide, to show around"
+              "id": "Saya memberi cokelat kepada teman.",
+              "en": "I give chocolate to my friend."
             },
             {
-              "id": "memberi (kepada saya/keluarga)",
-              "en": "to give (to me/my family)"
+              "id": "Saya meminjamkan payung kepada teman.",
+              "en": "I lent an umbrella to my friend."
             }
           ],
           "answer": 0,
-          "key": "two-140-l02"
+          "key": "two-128-l02"
         },
         {
           "kind": "drill",
@@ -1429,7 +1427,117 @@
           "alternatives": [
             ["わたし", "は", "かんじ", "を", "せんせい", "に", "おしえて", "もらいました"]
           ],
-          "key": "two-162-l06"
+          "key": "two-154-l06"
+        },
+        {
+          "kind": "write",
+          "target": "give-receive",
+          "prompt": {
+            "id": "Tulis: “Saya menerimanya dari ibu.”",
+            "en": "Write: “I received it from my mother.”"
+          },
+          "accept": ["^(?:はは)に(?:もらいました)$"],
+          "example": "ははにもらいました",
+          "words": ["mother", "receive-mashita"],
+          "key": "two-155-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "jp": "わたしはともだちにかさをかしてあげました",
+          "meaning": {
+            "id": "Saya meminjamkan payung kepada teman.",
+            "en": "I lent an umbrella to my friend."
+          },
+          "decoys": [
+            {
+              "id": "cokelat",
+              "en": "chocolate"
+            }
+          ],
+          "key": "two-156-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
+          "jp": "わたしはせんせいにかんじをおしえてもらいました",
+          "meaning": {
+            "id": "Saya diajari kanji oleh guru.",
+            "en": "I had the teacher teach me kanji."
+          },
+          "decoys": [
+            {
+              "id": "cokelat",
+              "en": "chocolate"
+            }
+          ],
+          "key": "two-158-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["give-v"],
+          "meaning": {
+            "id": "memberi (kepada orang lain)",
+            "en": "to give (to someone else)"
+          },
+          "choices": ["あげる", "あんないして", "つくって"],
+          "answer": 0,
+          "key": "two-165-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["child", "toki", "outside", "play-v"],
+          "meaning": {
+            "id": "Waktu kecil, sering bermain di luar.",
+            "en": "When I was a child, I often played outside."
+          },
+          "before": "こども",
+          "after": "とき、そとでよくあそぶ",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "two-168-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["もって"],
+          "key": "two-171-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["receive-v"],
+          "meaning": {
+            "id": "menerima",
+            "en": "to receive"
+          },
+          "choices": ["もらう", "あんないして", "つくって"],
+          "answer": 0,
+          "key": "two-169-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+          "meaning": {
+            "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
+            "en": "When crossing at a crosswalk, I look right and left."
+          },
+          "before": "おうだんほどう",
+          "after": "わたるとき、みぎとひだりをみます",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-172-l09"
         },
         {
           "kind": "drill",
@@ -1453,36 +1561,80 @@
           "alternatives": [
             ["わたし", "は", "ひろしま", "へ", "ともだち", "を", "あんないして", "あげます"]
           ],
-          "key": "two-164-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
-          "jp": "わたしはせんせいにかんじをおしえてもらいました",
-          "meaning": {
-            "id": "Saya diajari kanji oleh guru.",
-            "en": "I had the teacher teach me kanji."
-          },
-          "decoys": [
-            {
-              "id": "cokelat",
-              "en": "chocolate"
-            }
-          ],
-          "key": "two-165-l06j"
+          "key": "two-197-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["give-v"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "memberi (kepada orang lain)",
-            "en": "to give (to someone else)"
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
           },
-          "choices": ["あげる", "あんないして", "つくって"],
+          "choices": [
+            "わたしはせんせいです",
+            "わたしはともだちをひろしまへあんないしてあげます",
+            "わたしはせんせいにかんじをおしえてもらいました"
+          ],
           "answer": 0,
-          "key": "two-177-l04"
+          "key": "two-207-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "father", "camera", "receive-mashita"],
+          "meaning": {
+            "id": "Saya menerima kamera dari ayah.",
+            "en": "I received a camera from my father."
+          },
+          "tokens": ["わたし", "は", "ちち", "に", "カメラ", "を", "もらいました"],
+          "distractors": ["もらう"],
+          "alternatives": [["わたし", "は", "カメラ", "を", "ちち", "に", "もらいました"]],
+          "key": "two-199-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "jp": "わたしはともだちにかさをかしてあげました",
+          "choices": [
+            {
+              "id": "Saya meminjamkan payung kepada teman.",
+              "en": "I lent an umbrella to my friend."
+            },
+            {
+              "id": "Saya memandu teman berkeliling Hiroshima.",
+              "en": "I show my friend around Hiroshima."
+            },
+            {
+              "id": "Saya memberi cokelat kepada teman.",
+              "en": "I give chocolate to my friend."
+            }
+          ],
+          "answer": 0,
+          "key": "two-208-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["grandma", "sweets", "give-me-mashita"],
+          "jp": "おばあさんがおかしをくれました",
+          "meaning": {
+            "id": "Nenek memberi saya camilan.",
+            "en": "Grandma gave me sweets."
+          },
+          "decoys": [
+            {
+              "id": "syal",
+              "en": "scarf"
+            }
+          ],
+          "key": "two-202-l06j"
+        },
+        {
+          "key": "two-212-l05",
+          "kind": "match",
+          "words": ["give-me-v", "glad-v", "guide-v", "carry-te"]
         },
         {
           "kind": "drill",
@@ -1499,83 +1651,77 @@
               "en": "bouquet of flowers"
             }
           ],
-          "key": "two-169-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["もって"],
-          "key": "two-172-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
-          "meaning": {
-            "id": "Orang yang memakai kimono adalah adik perempuan saya.",
-            "en": "The person wearing a kimono is my younger sister."
-          },
-          "before": "きもの",
-          "after": "きているひとはいもうとです",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-180-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["もらう"],
-          "key": "two-175-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["receive-v"],
-          "meaning": {
-            "id": "menerima",
-            "en": "to receive"
-          },
-          "choices": ["もらう", "あんないして", "つくって"],
-          "answer": 0,
-          "key": "two-181-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "tokens": ["わたし", "は", "がくせい", "です"],
-          "distractors": ["あげる"],
-          "key": "two-209-l06"
+          "key": "two-204-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "friend", "hiroshima", "guide-te", "give-masu"],
-          "jp": "わたしはともだちをひろしまへあんないしてあげます",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
             {
-              "id": "Saya memandu teman berkeliling Hiroshima.",
-              "en": "I show my friend around Hiroshima."
+              "id": "mahasiswa",
+              "en": "college student"
             },
             {
-              "id": "Saya diajari kanji oleh guru.",
-              "en": "I had the teacher teach me kanji."
+              "id": "memandu (bentuk て)",
+              "en": "guide (て-form)"
+            },
+            {
+              "id": "membuat (bentuk て)",
+              "en": "make (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-219-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["give-me-v"],
+          "meaning": {
+            "id": "memberi (kepada saya/keluarga)",
+            "en": "to give (to me/my family)"
+          },
+          "choices": ["くれる", "あんないして", "かって"],
+          "answer": 0,
+          "key": "two-210-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you"],
+          "jp": "あなた",
+          "choices": [
+            {
+              "id": "kamu",
+              "en": "you"
+            },
+            {
+              "id": "memandu (bentuk て)",
+              "en": "guide (て-form)"
+            },
+            {
+              "id": "membuat (bentuk て)",
+              "en": "make (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-217-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "jp": "だれにこのマフラーをもらいましたか",
+          "choices": [
+            {
+              "id": "Dari siapa kamu menerima syal ini?",
+              "en": "Who did you receive this scarf from?"
+            },
+            {
+              "id": "Saya memberi cokelat kepada teman.",
+              "en": "I give chocolate to my friend."
             },
             {
               "id": "Saya menerimanya dari ibu.",
@@ -1583,158 +1729,23 @@
             }
           ],
           "answer": 0,
-          "key": "two-222-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
-          "jp": "わたしはともだちにかさをかしてあげました",
-          "meaning": {
-            "id": "Saya meminjamkan payung kepada teman.",
-            "en": "I lent an umbrella to my friend."
-          },
-          "decoys": [
-            {
-              "id": "cokelat",
-              "en": "chocolate"
-            }
-          ],
-          "key": "two-210-l06j"
+          "key": "two-214-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "teacher"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
           "choices": [
-            "わたしはせんせいです",
+            "あなたはがくせいです",
             "わたしはともだちをひろしまへあんないしてあげます",
-            "わたしはせんせいにかんじをおしえてもらいました"
+            "ははにもらいました"
           ],
           "answer": 0,
-          "key": "two-223-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mother", "receive-mashita"],
-          "jp": "ははにもらいました",
-          "meaning": {
-            "id": "Saya menerimanya dari ibu.",
-            "en": "I received it from my mother."
-          },
-          "decoys": [
-            {
-              "id": "senang, gembira",
-              "en": "to be glad, to rejoice"
-            }
-          ],
-          "key": "two-214-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["child", "toki", "outside", "play-v"],
-          "meaning": {
-            "id": "Waktu kecil, sering bermain di luar.",
-            "en": "When I was a child, I often played outside."
-          },
-          "before": "こども",
-          "after": "とき、そとでよくあそぶ",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "two-224-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "chocolate", "give-masu"],
-          "jp": "ともだちにチョコレートをあげます",
-          "meaning": {
-            "id": "Saya memberi cokelat kepada teman.",
-            "en": "I give chocolate to my friend."
-          },
-          "decoys": [
-            {
-              "id": "menerima",
-              "en": "to receive"
-            }
-          ],
-          "key": "two-218-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["give-me-v"],
-          "jp": "くれる",
-          "choices": [
-            {
-              "id": "memberi (kepada saya/keluarga)",
-              "en": "to give (to me/my family)"
-            },
-            {
-              "id": "memandu (bentuk て)",
-              "en": "guide (て-form)"
-            },
-            {
-              "id": "membeli (bentuk て)",
-              "en": "buy (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-226-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["あげる"],
-          "key": "two-219-l06"
-        },
-        {
-          "key": "two-229-l05",
-          "kind": "match",
-          "words": ["move-v", "turn-right-v", "come-out-masu", "move-masu"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["straight", "go-v", "bridge-n", "aru-masu"],
-          "jp": "まっすぐいくと、はしがあります",
-          "meaning": {
-            "id": "Kalau jalan lurus, ada jembatan.",
-            "en": "If you go straight, there is a bridge."
-          },
-          "decoys": [
-            {
-              "id": "senang, gembira",
-              "en": "to be glad, to rejoice"
-            }
-          ],
-          "key": "two-220-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
-          "meaning": {
-            "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
-            "en": "When crossing at a crosswalk, I look right and left."
-          },
-          "before": "おうだんほどう",
-          "after": "わたるとき、みぎとひだりをみます",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-233-l09"
+          "key": "two-215-l04"
         }
       ],
       "sessions": [
@@ -1775,16 +1786,16 @@
           "exercises": [
             "tam-lend-guided",
             "gr-base-words",
-            "two-129-l02",
-            "two-132-l03",
-            "two-128-l06",
-            "two-144-l09",
+            "two-121-l02",
+            "two-124-l03",
+            "two-120-l06",
+            "two-136-l09",
             "tam-teach-guided",
-            "two-133-l02",
-            "two-139-l03",
-            "two-149-l06",
-            "two-151-l09",
-            "two-140-l02"
+            "two-125-l02",
+            "two-131-l03",
+            "two-141-l06",
+            "two-143-l09",
+            "two-128-l02"
           ]
         },
         {
@@ -1794,35 +1805,35 @@
             }
           ],
           "exercises": [
-            "two-162-l06",
-            "tam-listen",
-            "two-164-l06",
-            "gr-te-words",
-            "two-165-l06j",
-            "two-177-l04",
-            "two-169-l06j",
+            "two-154-l06",
+            "two-155-l07",
+            "two-156-l06j",
             "tam-read",
-            "two-172-l06",
-            "two-180-l09",
-            "two-175-l06",
-            "two-181-l04"
+            "two-158-l06j",
+            "gr-te-words",
+            "tam-listen",
+            "two-165-l04",
+            "two-168-l09",
+            "two-171-l06",
+            "two-169-l04",
+            "two-172-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-209-l06",
-            "two-222-l02",
-            "two-210-l06j",
-            "two-223-l04",
-            "two-214-l06j",
-            "two-224-l09",
-            "two-218-l06j",
-            "two-226-l03",
-            "two-219-l06",
-            "two-229-l05",
-            "two-220-l06j",
-            "two-233-l09"
+            "two-197-l06",
+            "two-207-l04",
+            "two-199-l06",
+            "two-208-l03",
+            "two-202-l06j",
+            "two-212-l05",
+            "two-204-l06j",
+            "two-219-l02",
+            "two-210-l04",
+            "two-217-l03",
+            "two-214-l02",
+            "two-215-l04"
           ]
         }
       ]
@@ -2036,7 +2047,51 @@
             }
           ],
           "answer": 0,
-          "key": "three-270-l03"
+          "key": "three-254-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["give-me-masu"],
+          "jp": "くれます",
+          "choices": [
+            {
+              "id": "memberi ke saya (sopan)",
+              "en": "give to me (polite)"
+            },
+            {
+              "id": "terima kasih banyak (atas yang sudah dilakukan)",
+              "en": "thank you very much (for what was done)"
+            },
+            {
+              "id": "mengirim (bentuk て)",
+              "en": "send (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-255-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chocolate"],
+          "jp": "チョコレート",
+          "choices": [
+            {
+              "id": "cokelat",
+              "en": "chocolate"
+            },
+            {
+              "id": "terima kasih banyak (atas yang sudah dilakukan)",
+              "en": "thank you very much (for what was done)"
+            },
+            {
+              "id": "membawa (bentuk て)",
+              "en": "carry (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-261-l03"
         },
         {
           "kind": "drill",
@@ -2058,7 +2113,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-271-l02"
+          "key": "three-262-l02"
         },
         {
           "kind": "drill",
@@ -2080,51 +2135,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-277-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["student"],
-          "jp": "がくせい",
-          "choices": [
-            {
-              "id": "mahasiswa",
-              "en": "college student"
-            },
-            {
-              "id": "terima kasih banyak (atas yang sudah dilakukan)",
-              "en": "thank you very much (for what was done)"
-            },
-            {
-              "id": "mengirim (bentuk て)",
-              "en": "send (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-278-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["flower-bouquet"],
-          "jp": "はなたば",
-          "choices": [
-            {
-              "id": "buket bunga",
-              "en": "bouquet of flowers"
-            },
-            {
-              "id": "terima kasih banyak (atas yang sudah dilakukan)",
-              "en": "thank you very much (for what was done)"
-            },
-            {
-              "id": "mengirim (bentuk て)",
-              "en": "send (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-284-l03"
+          "key": "three-268-l03"
         },
         {
           "kind": "drill",
@@ -2146,7 +2157,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-285-l02"
+          "key": "three-269-l02"
         },
         {
           "kind": "drill",
@@ -2168,7 +2179,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-286-l03"
+          "key": "three-270-l03"
         },
         {
           "kind": "drill",
@@ -2181,7 +2192,7 @@
           "tokens": ["せんせい", "が", "にほんご", "を", "おしえて", "くれました"],
           "distractors": ["はなたば"],
           "alternatives": [["にほんご", "を", "せんせい", "が", "おしえて", "くれました"]],
-          "key": "three-294-l06"
+          "key": "three-278-l06"
         },
         {
           "kind": "write",
@@ -2193,7 +2204,7 @@
           "accept": ["^(?:だれ)が(?:にほんご|日本語)を(?:おしえて|教えて)(?:くれました)か$"],
           "example": "だれがにほんごをおしえてくれましたか",
           "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
-          "key": "three-295-l07"
+          "key": "three-279-l07"
         },
         {
           "kind": "drill",
@@ -2206,7 +2217,7 @@
           "tokens": ["ともだち", "が", "にもつ", "を", "もって", "くれました"],
           "distractors": ["チョコレート"],
           "alternatives": [["にもつ", "を", "ともだち", "が", "もって", "くれました"]],
-          "key": "three-297-l06"
+          "key": "three-281-l06"
         },
         {
           "kind": "write",
@@ -2220,19 +2231,7 @@
           ],
           "example": "ひろしまのともだちがみやじまをあんないしてくれました",
           "words": ["hiroshima", "friend", "miyajima", "guide-te", "give-me-mashita"],
-          "key": "three-298-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["マフラー"],
-          "key": "three-304-l06"
+          "key": "three-282-l07"
         },
         {
           "kind": "drill",
@@ -2244,38 +2243,19 @@
           },
           "choices": ["ありがとうございました", "あんないして", "もって"],
           "answer": 0,
-          "key": "three-309-l04"
+          "key": "three-289-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "father", "camera", "receive-mashita"],
-          "jp": "わたしはちちにカメラをもらいました",
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Saya menerima kamera dari ayah.",
-            "en": "I received a camera from my father."
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
           },
-          "decoys": [
-            {
-              "id": "cokelat",
-              "en": "chocolate"
-            }
-          ],
-          "key": "three-305-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["straight", "go-v", "bridge-n", "aru-masu"],
-          "meaning": {
-            "id": "Kalau jalan lurus, ada jembatan.",
-            "en": "If you go straight, there is a bridge."
-          },
-          "before": "まっすぐいくと、はし",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "three-312-l09"
+          "tokens": ["わたし", "は", "がくせい", "です"],
+          "distractors": ["ありがとうございました"],
+          "key": "three-291-l06"
         },
         {
           "kind": "drill",
@@ -2287,33 +2267,19 @@
           },
           "choices": ["チョコレート", "ありがとうございました", "もって"],
           "answer": 0,
-          "key": "three-313-l04"
+          "key": "three-292-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["あげます"],
-          "key": "three-307-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["here", "right", "turn-dial", "sound-n", "big"],
-          "meaning": {
-            "id": "Kalau memutar ini ke kanan, suaranya menjadi besar.",
-            "en": "When you turn this to the right, the sound gets louder."
-          },
-          "before": "ここ",
-          "after": "みぎへまわすと、おとがおおきいくなります",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-316-l09"
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["マフラー"],
+          "key": "three-294-l06"
         },
         {
           "kind": "drill",
@@ -2325,7 +2291,43 @@
           },
           "choices": ["マフラー", "ありがとうございました", "つくって"],
           "answer": 0,
-          "key": "three-317-l04"
+          "key": "three-295-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["あげます"],
+          "key": "three-297-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["flower-bouquet"],
+          "meaning": {
+            "id": "buket bunga",
+            "en": "bouquet of flowers"
+          },
+          "choices": ["はなたば", "ありがとうございました", "おくって"],
+          "answer": 0,
+          "key": "three-298-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["いろいろ"],
+          "key": "three-300-l06"
         },
         {
           "kind": "drill",
@@ -2338,7 +2340,7 @@
           "tokens": ["だれ", "が", "にほんご", "を", "おしえて", "くれました", "か"],
           "distractors": ["チョコレート"],
           "alternatives": [["にほんご", "を", "だれ", "が", "おしえて", "くれました", "か"]],
-          "key": "three-344-l06"
+          "key": "three-322-l06"
         },
         {
           "kind": "drill",
@@ -2360,7 +2362,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-357-l02"
+          "key": "three-331-l02"
         },
         {
           "kind": "drill",
@@ -2384,23 +2386,23 @@
           "alternatives": [
             ["みやじま", "を", "ひろしま", "の", "ともだち", "が", "あんないして", "くれました"]
           ],
-          "key": "three-346-l06"
+          "key": "three-324-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "student"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
           "choices": [
-            "あなたはがくせいです",
+            "あなたはせんせいです",
             "ひろしまのともだちがみやじまをあんないしてくれました",
-            "わたしはせんせいにかんじをおしえてもらいました"
+            "せんせいがにほんごをおしえてくれました"
           ],
           "answer": 0,
-          "key": "three-358-l04"
+          "key": "three-332-l04"
         },
         {
           "kind": "drill",
@@ -2417,7 +2419,7 @@
               "en": "scarf"
             }
           ],
-          "key": "three-347-l06j"
+          "key": "three-325-l06j"
         },
         {
           "kind": "drill",
@@ -2439,7 +2441,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-360-l03"
+          "key": "three-334-l03"
         },
         {
           "kind": "drill",
@@ -2451,48 +2453,24 @@
           },
           "tokens": ["わたし", "は", "にほんじん", "です"],
           "distractors": ["はなたば"],
-          "key": "three-348-l06"
+          "key": "three-326-l06"
         },
         {
-          "key": "three-363-l05",
+          "key": "three-337-l05",
           "kind": "match",
           "words": ["glad-mashita", "give-v", "receive-v", "give-me-v"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["あげます"],
-          "key": "three-350-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["flower-bouquet"],
+          "words": ["give-masu"],
           "meaning": {
-            "id": "buket bunga",
-            "en": "bouquet of flowers"
+            "id": "memberi (sopan)",
+            "en": "give (polite)"
           },
-          "choices": ["はなたば", "ありがとうございました", "おくって"],
+          "choices": ["あげます", "ありがとうございました", "あんないして"],
           "answer": 0,
-          "key": "three-361-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["いろいろ"],
-          "key": "three-352-l06"
+          "key": "three-335-l04"
         },
         {
           "kind": "drill",
@@ -2514,7 +2492,45 @@
             }
           ],
           "answer": 0,
-          "key": "three-362-l02"
+          "key": "three-336-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["student"],
+          "jp": "がくせい",
+          "choices": [
+            {
+              "id": "mahasiswa",
+              "en": "college student"
+            },
+            {
+              "id": "terima kasih banyak (atas yang sudah dilakukan)",
+              "en": "thank you very much (for what was done)"
+            },
+            {
+              "id": "mengirim (bentuk て)",
+              "en": "send (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-342-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "choices": [
+            "わたしはせいとです",
+            "ひろしまのともだちがみやじまをあんないしてくれました",
+            "わたしはともだちをひろしまへあんないしてあげます"
+          ],
+          "answer": 0,
+          "key": "three-340-l04"
         }
       ],
       "sessions": [
@@ -2557,48 +2573,48 @@
             "tk-read",
             "tk-teach-guided",
             "gr-masu2-words",
-            "three-270-l03",
+            "three-254-l03",
             "tk-carry-guided",
-            "three-271-l02",
-            "three-277-l03",
-            "three-278-l02",
-            "three-284-l03",
-            "three-285-l02",
-            "three-286-l03"
+            "three-255-l02",
+            "three-261-l03",
+            "three-262-l02",
+            "three-268-l03",
+            "three-269-l02",
+            "three-270-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-278-l06",
+            "three-279-l07",
+            "three-281-l06",
+            "three-282-l07",
+            "three-289-l04",
+            "three-291-l06",
+            "three-292-l04",
             "three-294-l06",
-            "three-295-l07",
+            "three-295-l04",
             "three-297-l06",
-            "three-298-l07",
-            "three-304-l06",
-            "three-309-l04",
-            "three-305-l06j",
-            "three-312-l09",
-            "three-313-l04",
-            "three-307-l06",
-            "three-316-l09",
-            "three-317-l04"
+            "three-298-l04",
+            "three-300-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-344-l06",
-            "three-357-l02",
-            "three-346-l06",
-            "three-358-l04",
-            "three-347-l06j",
-            "three-360-l03",
-            "three-348-l06",
-            "three-363-l05",
-            "three-350-l06",
-            "three-361-l04",
-            "three-352-l06",
-            "three-362-l02"
+            "three-322-l06",
+            "three-331-l02",
+            "three-324-l06",
+            "three-332-l04",
+            "three-325-l06j",
+            "three-334-l03",
+            "three-326-l06",
+            "three-337-l05",
+            "three-335-l04",
+            "three-336-l02",
+            "three-342-l03",
+            "three-340-l04"
           ]
         }
       ]
@@ -2746,7 +2762,7 @@
             "id": "Bilang kamu menerima kamera dari ayah.",
             "en": "Say you received a camera from your father."
           },
-          "accept": ["^(?:わたし|ぼく|私|僕)は(?:ちち)に(?:かめら)を(?:もらいました)$"],
+          "accept": ["^(?:わたし|ぼく|僕|私)は(?:ちち)に(?:かめら)を(?:もらいました)$"],
           "example": "わたしはちちにカメラをもらいました",
           "words": ["self", "father", "camera", "receive-mashita"]
         },
@@ -2777,21 +2793,21 @@
           "words": ["mother", "dinner", "make-te", "give-me-mashita"]
         },
         {
-          "key": "four-403-l05",
+          "key": "four-377-l05",
           "kind": "match",
           "words": ["make-te", "send-te", "guide-te", "thanks-past"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["マフラー"],
-          "key": "four-407-l06"
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["あげました"],
+          "key": "four-381-l06"
         },
         {
           "kind": "drill",
@@ -2813,7 +2829,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-400-l03"
+          "key": "four-374-l03"
         },
         {
           "kind": "drill",
@@ -2825,7 +2841,7 @@
           },
           "tokens": ["いろいろ", "おしえて", "くれて、", "ありがとうございました"],
           "distractors": ["もらいます"],
-          "key": "four-401-l06"
+          "key": "four-375-l06"
         },
         {
           "kind": "drill",
@@ -2847,7 +2863,159 @@
             }
           ],
           "answer": 0,
-          "key": "four-405-l02"
+          "key": "four-379-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["flower-bouquet"],
+          "jp": "はなたば",
+          "choices": [
+            {
+              "id": "buket bunga",
+              "en": "bouquet of flowers"
+            },
+            {
+              "id": "terima kasih banyak (atas yang sudah dilakukan)",
+              "en": "thank you very much (for what was done)"
+            },
+            {
+              "id": "mengirim (bentuk て)",
+              "en": "send (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-378-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["name"],
+          "jp": "なまえ",
+          "choices": [
+            {
+              "id": "nama",
+              "en": "name"
+            },
+            {
+              "id": "terima kasih banyak (atas yang sudah dilakukan)",
+              "en": "thank you very much (for what was done)"
+            },
+            {
+              "id": "membeli (bentuk て)",
+              "en": "buy (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-385-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["various", "teach-te", "thanks-past"],
+          "meaning": {
+            "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+            "en": "Thank you very much for teaching me so many things."
+          },
+          "choices": [
+            "いろいろおしえてくれて、ありがとうございました",
+            "ひろしまのともだちがみやじまをあんないしてくれました",
+            "わたしはせんせいにかんじをおしえてもらいました"
+          ],
+          "answer": 0,
+          "key": "four-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["いろいろ"],
+          "key": "four-404-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "jp": "だれにこのマフラーをもらいましたか",
+          "choices": [
+            {
+              "id": "Dari siapa kamu menerima syal ini?",
+              "en": "Who did you receive this scarf from?"
+            },
+            {
+              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+              "en": "Thank you very much for teaching me so many things."
+            },
+            {
+              "id": "Siapa yang mengajarimu bahasa Jepang?",
+              "en": "Who taught you Japanese?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-437-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["title"],
+          "jp": "さん",
+          "choices": [
+            {
+              "id": "sapaan setelah nama",
+              "en": "polite title"
+            },
+            {
+              "id": "terima kasih banyak (atas yang sudah dilakukan)",
+              "en": "thank you very much (for what was done)"
+            },
+            {
+              "id": "membeli (bentuk て)",
+              "en": "buy (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-444-l02"
+        },
+        {
+          "kind": "write",
+          "target": "te-kureru",
+          "prompt": {
+            "id": "Tulis: “Terima kasih banyak sudah mengajari berbagai hal.”",
+            "en": "Write: “Thank you very much for teaching me so many things.”"
+          },
+          "accept": ["^(?:いろいろ)(?:おしえて|教えて)くれて(?:ありがとうございました)$"],
+          "example": "いろいろおしえてくれて、ありがとうございました",
+          "words": ["various", "teach-te", "thanks-past"],
+          "key": "four-405-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["give-mashita"],
+          "meaning": {
+            "id": "telah memberi (sopan)",
+            "en": "gave (polite)"
+          },
+          "choices": ["あげました", "ありがとうございました", "おくって"],
+          "answer": 0,
+          "key": "four-406-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["チョコレート"],
+          "key": "four-408-l06"
         },
         {
           "kind": "drill",
@@ -2869,151 +3037,16 @@
             }
           ],
           "answer": 0,
-          "key": "four-404-l03"
+          "key": "four-442-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "jp": "わたしはははにはなたばをあげました",
-          "choices": [
-            {
-              "id": "Saya memberi buket bunga kepada ibu.",
-              "en": "I gave a bouquet of flowers to my mother."
-            },
-            {
-              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
-              "en": "Thank you very much for teaching me so many things."
-            },
-            {
-              "id": "Teman membawakan barang bawaan saya.",
-              "en": "My friend carried my luggage for me."
-            }
-          ],
+          "words": ["scarf-n"],
+          "jp": "マフラー",
+          "choices": ["マフラー", "ありがとうございました", "つくって"],
           "answer": 0,
-          "key": "four-408-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["いろいろ"],
-          "key": "four-429-l06"
-        },
-        {
-          "kind": "write",
-          "target": "te-kureru",
-          "prompt": {
-            "id": "Tulis: “Terima kasih banyak sudah mengajari berbagai hal.”",
-            "en": "Write: “Thank you very much for teaching me so many things.”"
-          },
-          "accept": ["^(?:いろいろ)(?:おしえて|教えて)くれて(?:ありがとうございました)$"],
-          "example": "いろいろおしえてくれて、ありがとうございました",
-          "words": ["various", "teach-te", "thanks-past"],
-          "key": "four-430-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["マフラー"],
-          "key": "four-432-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["give-masu"],
-          "meaning": {
-            "id": "memberi (sopan)",
-            "en": "give (polite)"
-          },
-          "choices": ["あげます", "ありがとうございました", "あんないして"],
-          "answer": 0,
-          "key": "four-443-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "friend", "hiroshima", "guide-te", "give-masu"],
-          "jp": "わたしはともだちをひろしまへあんないしてあげます",
-          "meaning": {
-            "id": "Saya memandu teman berkeliling Hiroshima.",
-            "en": "I show my friend around Hiroshima."
-          },
-          "decoys": [
-            {
-              "id": "menerima",
-              "en": "to receive"
-            }
-          ],
-          "key": "four-433-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["various", "teach-te", "thanks-past"],
-          "meaning": {
-            "id": "Terima kasih banyak sudah mengajari berbagai hal.",
-            "en": "Thank you very much for teaching me so many things."
-          },
-          "choices": [
-            "いろいろおしえてくれて、ありがとうございました",
-            "ひろしまのともだちがみやじまをあんないしてくれました",
-            "わたしはせんせいにかんじをおしえてもらいました"
-          ],
-          "answer": 0,
-          "key": "four-441-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["チョコレート"],
-          "key": "four-434-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["give-mashita"],
-          "meaning": {
-            "id": "telah memberi (sopan)",
-            "en": "gave (polite)"
-          },
-          "choices": ["あげました", "ありがとうございました", "おくって"],
-          "answer": 0,
-          "key": "four-446-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
-          "jp": "せんせいがにほんごをおしえてくれました",
-          "meaning": {
-            "id": "Guru mengajari saya bahasa Jepang.",
-            "en": "The teacher taught me Japanese."
-          },
-          "decoys": [
-            {
-              "id": "menerima",
-              "en": "to receive"
-            }
-          ],
-          "key": "four-435-l06j"
+          "key": "four-445-l02j"
         },
         {
           "kind": "drill",
@@ -3029,36 +3062,41 @@
             "わたしはともだちをひろしまへあんないしてあげます"
           ],
           "answer": 0,
-          "key": "four-447-l04"
+          "key": "four-407-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
-          "jp": "だれがにほんごをおしえてくれましたか",
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Siapa yang mengajarimu bahasa Jepang?",
-            "en": "Who taught you Japanese?"
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "decoys": [
-            {
-              "id": "syal",
-              "en": "scarf"
-            }
-          ],
-          "key": "four-437-l06j"
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["マフラー"],
+          "key": "four-411-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["receive-masu"],
-          "meaning": {
-            "id": "menerima (sopan)",
-            "en": "receive (polite)"
-          },
-          "choices": ["もらいます", "ありがとうございました", "あんないして"],
+          "type": "L03",
+          "words": ["mother", "receive-mashita"],
+          "jp": "ははにもらいました",
+          "choices": [
+            {
+              "id": "Saya menerimanya dari ibu.",
+              "en": "I received it from my mother."
+            },
+            {
+              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+              "en": "Thank you very much for teaching me so many things."
+            },
+            {
+              "id": "Saya memandu teman berkeliling Hiroshima.",
+              "en": "I show my friend around Hiroshima."
+            }
+          ],
           "answer": 0,
-          "key": "four-449-l04"
+          "key": "four-446-l03"
         }
       ],
       "sessions": [
@@ -3068,32 +3106,32 @@
             "mix-listen",
             "mix-read",
             "gr-transfer",
-            "four-403-l05",
-            "four-407-l06",
+            "four-377-l05",
+            "four-381-l06",
             "tam-transfer",
-            "four-400-l03",
-            "four-401-l06",
-            "four-405-l02",
+            "four-374-l03",
+            "four-375-l06",
+            "four-379-l02",
             "tk-transfer",
-            "four-404-l03",
-            "four-408-l02"
+            "four-378-l03",
+            "four-385-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-429-l06",
-            "four-430-l07",
-            "four-432-l06",
-            "four-443-l04",
-            "four-433-l06j",
-            "four-441-l04",
-            "four-434-l06",
-            "four-446-l04",
-            "four-435-l06j",
-            "four-447-l04",
-            "four-437-l06j",
-            "four-449-l04"
+            "four-403-l04",
+            "four-404-l06",
+            "four-437-l03",
+            "four-444-l02",
+            "four-405-l07",
+            "four-406-l04",
+            "four-408-l06",
+            "four-442-l03",
+            "four-445-l02j",
+            "four-407-l04",
+            "four-411-l06",
+            "four-446-l03"
           ]
         }
       ]
@@ -3127,7 +3165,7 @@
             "en": "Say you show your friend around Hiroshima."
           },
           "accept": [
-            "^(?:わたし|ぼく|私|僕)は(?:ともだち|友だち|友達)を(?:ひろしま|広島)へ(?:あんないして|案内して)(?:あげます)$"
+            "^(?:わたし|ぼく|僕|私)は(?:ともだち|友だち|友達)を(?:ひろしま|広島)へ(?:あんないして|案内して)(?:あげます)$"
           ],
           "example": "わたしはともだちをひろしまへあんないしてあげます",
           "words": ["self", "friend", "hiroshima", "guide-te", "give-masu"]
@@ -3224,86 +3262,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["マフラー"],
-          "key": "palm-474-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "meaning": {
-            "id": "Saya memberi buket bunga kepada ibu.",
-            "en": "I gave a bouquet of flowers to my mother."
-          },
-          "choices": [
-            "わたしはははにはなたばをあげました",
-            "いろいろおしえてくれて、ありがとうございました",
-            "ともだちがにもつをもってくれました"
-          ],
-          "answer": 0,
-          "key": "palm-476-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
-          "jp": "だれにこのマフラーをもらいましたか",
-          "choices": [
-            {
-              "id": "Dari siapa kamu menerima syal ini?",
-              "en": "Who did you receive this scarf from?"
-            },
-            {
-              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
-              "en": "Thank you very much for teaching me so many things."
-            },
-            {
-              "id": "Siapa yang mengajarimu bahasa Jepang?",
-              "en": "Who taught you Japanese?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-477-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["grandma", "sweets", "give-me-mashita"],
-          "jp": "おばあさんがおかしをくれました",
-          "choices": [
-            {
-              "id": "Nenek memberi saya camilan.",
-              "en": "Grandma gave me sweets."
-            },
-            {
-              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
-              "en": "Thank you very much for teaching me so many things."
-            },
-            {
-              "id": "Saya memandu teman berkeliling Hiroshima.",
-              "en": "I show my friend around Hiroshima."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-475-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
-          },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["はなたば"],
-          "key": "palm-478-l06"
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["いろいろ"],
+          "key": "palm-447-l06"
         },
         {
           "kind": "drill",
@@ -3319,7 +3285,41 @@
             "だれがにほんごをおしえてくれましたか"
           ],
           "answer": 0,
-          "key": "palm-480-l04"
+          "key": "palm-449-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
+          "jp": "わたしはせんせいにかんじをおしえてもらいました",
+          "choices": [
+            {
+              "id": "Saya diajari kanji oleh guru.",
+              "en": "I had the teacher teach me kanji."
+            },
+            {
+              "id": "Saya memandu teman berkeliling Hiroshima.",
+              "en": "I show my friend around Hiroshima."
+            },
+            {
+              "id": "Teman membawakan barang bawaan saya.",
+              "en": "My friend carried my luggage for me."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-450-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["マフラー"],
+          "key": "palm-451-l06"
         },
         {
           "kind": "drill",
@@ -3341,7 +3341,51 @@
             }
           ],
           "answer": 0,
-          "key": "palm-493-l03"
+          "key": "palm-454-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["friend", "chocolate", "give-masu"],
+          "jp": "ともだちにチョコレートをあげます",
+          "choices": [
+            {
+              "id": "Saya memberi cokelat kepada teman.",
+              "en": "I give chocolate to my friend."
+            },
+            {
+              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+              "en": "Thank you very much for teaching me so many things."
+            },
+            {
+              "id": "Teman membawakan barang bawaan saya.",
+              "en": "My friend carried my luggage for me."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-456-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
+          "jp": "ともだちがにもつをもってくれました",
+          "choices": [
+            {
+              "id": "Teman membawakan barang bawaan saya.",
+              "en": "My friend carried my luggage for me."
+            },
+            {
+              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+              "en": "Thank you very much for teaching me so many things."
+            },
+            {
+              "id": "Teman di Hiroshima memandu saya berkeliling Miyajima.",
+              "en": "My friend in Hiroshima guided me around Miyajima."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-458-l03"
         },
         {
           "kind": "drill",
@@ -3353,7 +3397,7 @@
           },
           "tokens": ["あなた", "は", "がくせい", "じゃないです"],
           "distractors": ["あげました"],
-          "key": "palm-482-l06"
+          "key": "palm-467-l06"
         }
       ],
       "sessions": [
@@ -3362,16 +3406,16 @@
           "exercises": [
             "palm-gr",
             "palm-listen",
-            "palm-474-l06",
-            "palm-476-l04",
-            "palm-477-l03",
+            "palm-447-l06",
+            "palm-449-l04",
+            "palm-450-l03",
             "palm-tam",
-            "palm-475-l02",
-            "palm-478-l06",
-            "palm-480-l04",
+            "palm-451-l06",
+            "palm-454-l03",
+            "palm-456-l02",
             "palm-tk",
-            "palm-493-l03",
-            "palm-482-l06"
+            "palm-458-l03",
+            "palm-467-l06"
           ]
         }
       ]
@@ -3405,7 +3449,7 @@
             "en": "Say you had the teacher teach you kanji."
           },
           "accept": [
-            "^(?:わたし|ぼく|私|僕)は(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
+            "^(?:わたし|ぼく|僕|私)は(?:せんせい|先生)に(?:かんじ|漢字)を(?:おしえて|教えて)(?:もらいました)$"
           ],
           "example": "わたしはせんせいにかんじをおしえてもらいました",
           "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"]
@@ -3540,19 +3584,75 @@
             "わたしはともだちをひろしまへあんないしてあげます"
           ],
           "answer": 0,
-          "key": "review-506-l04"
+          "key": "review-479-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["あげます"],
-          "key": "review-508-l06"
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["チョコレート"],
+          "key": "review-481-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
+          "jp": "だれがにほんごをおしえてくれましたか",
+          "choices": [
+            {
+              "id": "Siapa yang mengajarimu bahasa Jepang?",
+              "en": "Who taught you Japanese?"
+            },
+            {
+              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+              "en": "Thank you very much for teaching me so many things."
+            },
+            {
+              "id": "Teman di Hiroshima memandu saya berkeliling Miyajima.",
+              "en": "My friend in Hiroshima guided me around Miyajima."
+            }
+          ],
+          "answer": 0,
+          "key": "review-482-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mother", "receive-mashita"],
+          "jp": "ははにもらいました",
+          "choices": [
+            {
+              "id": "Saya menerimanya dari ibu.",
+              "en": "I received it from my mother."
+            },
+            {
+              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+              "en": "Thank you very much for teaching me so many things."
+            },
+            {
+              "id": "Saya memandu teman berkeliling Hiroshima.",
+              "en": "I show my friend around Hiroshima."
+            }
+          ],
+          "answer": 0,
+          "key": "review-480-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["receive-masu"],
+          "meaning": {
+            "id": "menerima (sopan)",
+            "en": "receive (polite)"
+          },
+          "choices": ["もらいます", "ありがとうございました", "あんないして"],
+          "answer": 0,
+          "key": "review-483-l04"
         },
         {
           "kind": "drill",
@@ -3574,75 +3674,19 @@
             }
           ],
           "answer": 0,
-          "key": "review-511-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
-          "jp": "だれにこのマフラーをもらいましたか",
-          "choices": [
-            {
-              "id": "Dari siapa kamu menerima syal ini?",
-              "en": "Who did you receive this scarf from?"
-            },
-            {
-              "id": "Terima kasih banyak sudah mengajari berbagai hal.",
-              "en": "Thank you very much for teaching me so many things."
-            },
-            {
-              "id": "Siapa yang mengajarimu bahasa Jepang?",
-              "en": "Who taught you Japanese?"
-            }
-          ],
-          "answer": 0,
-          "key": "review-507-l02"
+          "key": "review-484-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
           "distractors": ["マフラー"],
-          "key": "review-515-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
-          "jp": "わたしはともだちにかさをかしてあげました",
-          "choices": [
-            {
-              "id": "Saya meminjamkan payung kepada teman.",
-              "en": "I lent an umbrella to my friend."
-            },
-            {
-              "id": "Saya memandu teman berkeliling Hiroshima.",
-              "en": "I show my friend around Hiroshima."
-            },
-            {
-              "id": "Teman di Hiroshima memandu saya berkeliling Miyajima.",
-              "en": "My friend in Hiroshima guided me around Miyajima."
-            }
-          ],
-          "answer": 0,
-          "key": "review-516-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["give-me-masu"],
-          "meaning": {
-            "id": "memberi ke saya (sopan)",
-            "en": "give to me (polite)"
-          },
-          "choices": ["くれます", "ありがとうございました", "おくって"],
-          "answer": 0,
-          "key": "review-517-l04"
+          "key": "review-488-l06"
         }
       ],
       "sessions": [
@@ -3652,19 +3696,19 @@
             "review-gr",
             "review-listen",
             "review-words-gr-base",
-            "review-506-l04",
-            "review-508-l06",
-            "review-511-l03",
+            "review-479-l04",
+            "review-481-l06",
+            "review-482-l03",
             "review-tam",
             "review-words-gr-gifts",
-            "review-507-l02",
+            "review-480-l02",
             "review-words-gr-te",
-            "review-515-l06",
+            "review-483-l04",
             "review-words-gr-masu1",
-            "review-516-l03",
+            "review-484-l03",
             "review-tk",
             "review-words-gr-masu2",
-            "review-517-l04"
+            "review-488-l06"
           ]
         }
       ]

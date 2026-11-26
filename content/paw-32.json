@@ -471,7 +471,7 @@
             "id": "Bilang ini adalah foto yang kamu ambil di Miyajima.",
             "en": "Say this is a photo you took at Miyajima."
           },
-          "accept": ["^(?:これ)は(?:みやじま|宮島)で(?:撮った|とった)(?:しゃしん|写真)です$"],
+          "accept": ["^(?:これ)は(?:みやじま|宮島)で(?:とった|撮った)(?:しゃしん|写真)です$"],
           "example": "これはみやじまでとったしゃしんです",
           "words": ["this", "miyajima", "took-photo-ta", "photo"]
         },
@@ -483,7 +483,7 @@
             "id": "Bilang kue yang dibuat ibu enak.",
             "en": "Say the sweets your mother made are delicious."
           },
-          "accept": ["^(?:はは)が(?:つくった|作った)(?:お菓子|おかし)は(?:おいしい|美味しい)です$"],
+          "accept": ["^(?:はは)が(?:つくった|作った)(?:おかし|お菓子)は(?:おいしい|美味しい)です$"],
           "example": "ははがつくったおかしはおいしいです",
           "words": ["mother", "make-ta", "sweets", "delicious"]
         },
@@ -604,14 +604,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["coffee", "tea", "dochira", "like-na"],
+          "words": ["self", "sea", "swim-v", "koto", "can-masu"],
           "meaning": {
-            "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
-            "en": "Between coffee and tea, which do you prefer?"
+            "id": "Saya bisa berenang di laut.",
+            "en": "I can swim in the sea."
           },
-          "before": "コーヒー",
-          "after": "おちゃとどちらがすきですか",
-          "choices": ["と", "は", "も"],
+          "before": "わたし",
+          "after": "うみでおよぐことができます",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-25-l09"
         },
@@ -693,20 +693,45 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L04",
+          "words": ["meeting-n"],
+          "meaning": {
+            "id": "rapat",
+            "en": "meeting"
+          },
+          "choices": ["かいぎ", "コート", "あった"],
+          "answer": 0,
+          "key": "one-44-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
+          "meaning": {
+            "id": "Di toko ini bisa memakai kartu.",
+            "en": "You can use a card at this shop."
+          },
+          "before": "このみせ",
+          "after": "カードをつかうことができます",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-47-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["that", "hiroshima", "buy-ta", "souvenir"],
-          "jp": "それはひろしまでかったおみやげです",
           "meaning": {
             "id": "Itu adalah oleh-oleh yang saya beli di Hiroshima.",
             "en": "That is the souvenir I bought in Hiroshima."
           },
-          "decoys": [
-            {
-              "id": "tempat",
-              "en": "place"
-            }
+          "choices": [
+            "それはひろしまでかったおみやげです",
+            "あおいコートをかったみせはちかいです",
+            "ううん、ひまじゃない"
           ],
-          "key": "one-38-l06j"
+          "answer": 0,
+          "key": "one-45-l04"
         },
         {
           "kind": "drill",
@@ -718,31 +743,7 @@
           },
           "tokens": ["わたし", "は", "がくせい", "です"],
           "distractors": ["かいぎ"],
-          "key": "one-39-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meeting-n"],
-          "meaning": {
-            "id": "rapat",
-            "en": "meeting"
-          },
-          "choices": ["かいぎ", "コート", "あった"],
-          "answer": 0,
-          "key": "one-48-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["おくった"],
-          "key": "one-74-l06"
+          "key": "one-70-l06"
         },
         {
           "kind": "write",
@@ -756,24 +757,66 @@
           ],
           "example": "あおいコートをかったみせはちかいです",
           "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
-          "key": "one-75-l07"
+          "key": "one-71-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "see-ta", "movie", "long"],
-          "jp": "きのうみたえいがはながいかったです",
+          "words": ["that", "hiroshima", "buy-ta", "souvenir"],
+          "jp": "それはひろしまでかったおみやげです",
           "meaning": {
-            "id": "Film yang saya tonton kemarin panjang.",
-            "en": "The movie I watched yesterday was long."
+            "id": "Itu adalah oleh-oleh yang saya beli di Hiroshima.",
+            "en": "That is the souvenir I bought in Hiroshima."
           },
           "decoys": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "tempat",
+              "en": "place"
             }
           ],
-          "key": "one-76-l06j"
+          "key": "one-72-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "meaning": {
+            "id": "Sebelum membeli tiket, tekan tombol ini.",
+            "en": "Before buying a ticket, press this button."
+          },
+          "before": "きっぷ",
+          "after": "かうまえにこのボタンをおします",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-81-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "です"],
+          "distractors": ["おくった"],
+          "key": "one-73-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "choices": [
+            "わたしはがくせいです",
+            "あおいコートをかったみせはちかいです",
+            "これはみやじまでとったしゃしんです"
+          ],
+          "answer": 0,
+          "key": "one-80-l04"
         },
         {
           "kind": "drill",
@@ -795,103 +838,32 @@
             }
           ],
           "answer": 0,
-          "key": "one-87-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["はなし"],
-          "key": "one-77-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "choices": [
-            "わたしはがくせいです",
-            "あおいコートをかったみせはちかいです",
-            "これはみやじまでとったしゃしんです"
-          ],
-          "answer": 0,
-          "key": "one-88-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
-          "jp": "あおいコートをかったみせはちかいです",
-          "meaning": {
-            "id": "Toko tempat saya membeli mantel biru itu dekat.",
-            "en": "The shop where I bought the blue coat is near."
-          },
-          "decoys": [
-            {
-              "id": "guru",
-              "en": "teacher"
-            }
-          ],
-          "key": "one-78-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hobby", "picture-n", "write-v", "koto"],
-          "meaning": {
-            "id": "Hobi saya menggambar.",
-            "en": "My hobby is drawing pictures."
-          },
-          "before": "しゅみ",
-          "after": "えをかくことです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-89-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["どうりょう"],
-          "key": "one-79-l06"
+          "key": "one-79-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
+          "words": ["story-n"],
+          "jp": "はなし",
           "choices": [
             {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
+              "id": "cerita, pembicaraan",
+              "en": "story, talk"
             },
             {
-              "id": "Toko tempat saya membeli mantel biru itu dekat.",
-              "en": "The shop where I bought the blue coat is near."
+              "id": "mantel, jaket panjang",
+              "en": "coat"
             },
             {
-              "id": "Ini adalah foto yang saya ambil di Miyajima.",
-              "en": "This is a photo I took at Miyajima."
+              "id": "tempat",
+              "en": "place"
             }
           ],
           "answer": 0,
-          "key": "one-90-l03"
+          "key": "one-83-l03"
         },
         {
-          "key": "one-94-l05",
+          "key": "one-86-l05",
           "kind": "match",
           "words": ["skilled-ni", "hand", "yatai", "plushie"]
         },
@@ -905,7 +877,43 @@
           },
           "choices": ["わたし", "コート", "はなし"],
           "answer": 0,
-          "key": "one-92-l04"
+          "key": "one-84-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["student"],
+          "jp": "がくせい",
+          "choices": [
+            {
+              "id": "mahasiswa",
+              "en": "college student"
+            },
+            {
+              "id": "mantel, jaket panjang",
+              "en": "coat"
+            },
+            {
+              "id": "mengirim (bentuk た)",
+              "en": "sent (た-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-85-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["miyajima", "go-ta", "koto", "aru-masu"],
+          "meaning": {
+            "id": "Saya pernah pergi ke Miyajima.",
+            "en": "I have been to Miyajima."
+          },
+          "before": "みやじま",
+          "after": "いったことがあります",
+          "choices": ["へ", "は", "も"],
+          "answer": 0,
+          "key": "one-90-l09"
         }
       ],
       "sessions": [
@@ -977,29 +985,29 @@
             "carrier-kai",
             "one-35-l06j",
             "mp-read",
-            "one-38-l06j",
-            "mp-more",
-            "one-39-l06",
             "mod-ta-words",
+            "mp-more",
+            "one-44-l04",
             "carrier-naga",
-            "one-48-l04"
+            "one-47-l09",
+            "one-45-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-74-l06",
-            "one-75-l07",
-            "one-76-l06j",
-            "one-87-l02",
-            "one-77-l06",
-            "one-88-l04",
-            "one-78-l06j",
-            "one-89-l09",
-            "one-79-l06",
-            "one-90-l03",
-            "one-94-l05",
-            "one-92-l04"
+            "one-70-l06",
+            "one-71-l07",
+            "one-72-l06j",
+            "one-81-l09",
+            "one-73-l06",
+            "one-80-l04",
+            "one-79-l02",
+            "one-83-l03",
+            "one-86-l05",
+            "one-84-l04",
+            "one-85-l02",
+            "one-90-l09"
           ]
         }
       ]
@@ -1240,7 +1248,7 @@
             "id": "Bilang orang yang memakai kimono adalah adik perempuanmu.",
             "en": "Say the person wearing a kimono is your younger sister."
           },
-          "accept": ["^(?:きもの|着物)を(?:着ている|きている)(?:ひと|人)は(?:いもうと)です$"],
+          "accept": ["^(?:きもの|着物)を(?:きている|着ている)(?:ひと|人)は(?:いもうと)です$"],
           "example": "きものをきているひとはいもうとです",
           "words": ["kimono", "wearing-clothes", "person", "younger-sister"]
         },
@@ -1253,7 +1261,7 @@
             "en": "Say the house you live in is near the station."
           },
           "accept": [
-            "^(?:わたし|ぼく|私|僕)が(?:住んでいる|すんでいる)(?:いえ|家)は(?:えき|駅)の(?:ちかく|近く)です$"
+            "^(?:わたし|ぼく|僕|私)が(?:すんでいる|住んでいる)(?:いえ|家)は(?:えき|駅)の(?:ちかく|近く)です$"
           ],
           "example": "わたしがすんでいるいえはえきのちかくです",
           "words": ["self", "living-plain", "house", "station", "near"]
@@ -1294,19 +1302,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
+          "key": "two-122-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["セーター"],
-          "key": "two-131-l06"
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["ネクタイ"],
+          "key": "two-123-l06"
         },
         {
           "kind": "drill",
@@ -1328,21 +1336,21 @@
             }
           ],
           "answer": 0,
-          "key": "two-132-l02"
+          "key": "two-124-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kimono", "wear-ta", "koto", "aru-masu"],
+          "words": ["japanese-lang", "skilled-ni", "naru-mashita"],
           "meaning": {
-            "id": "Saya pernah memakai kimono.",
-            "en": "I have worn a kimono."
+            "id": "Bahasa Jepangnya sudah menjadi mahir.",
+            "en": "Your Japanese has become skilled."
           },
-          "before": "きもの",
-          "after": "きたことがあります",
-          "choices": ["を", "も", "の"],
+          "before": "にほんご",
+          "after": "じょうずになりました",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "two-133-l09"
+          "key": "two-125-l09"
         },
         {
           "kind": "drill",
@@ -1364,7 +1372,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-135-l03"
+          "key": "two-127-l03"
         },
         {
           "kind": "drill",
@@ -1386,55 +1394,55 @@
             }
           ],
           "answer": 0,
-          "key": "two-136-l02"
+          "key": "two-128-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["かいぎ"],
-          "key": "two-138-l06"
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["はく"],
+          "key": "two-130-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["many-times", "okonomiyaki", "eat-ta", "koto", "aru-masu"],
+          "words": ["cute", "plushie", "buy-ta"],
           "meaning": {
-            "id": "Saya sudah berkali-kali makan okonomiyaki.",
-            "en": "I have eaten okonomiyaki many times."
+            "id": "Beli boneka imut.",
+            "en": "Bought a cute stuffed toy."
           },
-          "before": "なんかいもおこのみやき",
-          "after": "たべたことがあります",
+          "before": "かわいいぬいぐるみ",
+          "after": "かった",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-140-l09"
+          "key": "two-132-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
           "choices": [
             {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             },
             {
               "id": "Toko tempat saya membeli mantel biru itu dekat.",
               "en": "The shop where I bought the blue coat is near."
             },
             {
-              "id": "Film yang saya tonton kemarin panjang.",
-              "en": "The movie I watched yesterday was long."
+              "id": "Ini adalah foto yang saya ambil di Miyajima.",
+              "en": "This is a photo I took at Miyajima."
             }
           ],
           "answer": 0,
-          "key": "two-137-l03"
+          "key": "two-129-l03"
         },
         {
           "kind": "drill",
@@ -1456,19 +1464,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-139-l02"
+          "key": "two-131-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["かいぎ"],
-          "key": "two-145-l06"
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["セーター"],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
@@ -1481,7 +1489,7 @@
           "tokens": ["めがね", "を", "かけている", "ひと", "は", "しゃちょう", "です"],
           "distractors": ["かぶっている"],
           "alternatives": [["かけている", "ひと", "は", "めがね", "を", "しゃちょう", "です"]],
-          "key": "two-174-l06"
+          "key": "two-166-l06"
         },
         {
           "kind": "drill",
@@ -1496,19 +1504,45 @@
           "alternatives": [
             ["かぶっている", "ひと", "は", "あおい", "ぼうし", "を", "だれ", "ですか"]
           ],
-          "key": "two-177-l06"
+          "key": "two-169-l06"
         },
         {
-          "kind": "write",
-          "target": "mod-state",
-          "prompt": {
-            "id": "Tulis: “Teman dari perusahaan di Hiroshima.”",
-            "en": "Write: “A friend from the company in Hiroshima.”"
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wear-hat"],
+          "meaning": {
+            "id": "memakai (topi)",
+            "en": "to wear (a hat)"
           },
-          "accept": ["^(?:ひろしま|広島)の(?:かいしゃ|会社)の(?:ともだち|友だち|友達)です$"],
-          "example": "ひろしまのかいしゃのともだちです",
+          "choices": ["かぶる", "かけている", "きている"],
+          "answer": 0,
+          "key": "two-174-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
           "words": ["hiroshima", "company", "friend"],
-          "key": "two-175-l07"
+          "meaning": {
+            "id": "Teman dari perusahaan di Hiroshima.",
+            "en": "A friend from the company in Hiroshima."
+          },
+          "before": "ひろしま",
+          "after": "かいしゃのともだちです",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "two-185-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wear-shoes"],
+          "meaning": {
+            "id": "memakai (celana, sepatu)",
+            "en": "to put on (trousers, shoes)"
+          },
+          "choices": ["はく", "かけている", "きている"],
+          "answer": 0,
+          "key": "two-178-l04"
         },
         {
           "kind": "drill",
@@ -1521,31 +1555,7 @@
           "tokens": ["きもの", "を", "きている", "ひと", "は", "いもうと", "です"],
           "distractors": ["ネクタイ"],
           "alternatives": [["きている", "ひと", "は", "きもの", "を", "いもうと", "です"]],
-          "key": "two-171-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wear-hat"],
-          "meaning": {
-            "id": "memakai (topi)",
-            "en": "to wear (a hat)"
-          },
-          "choices": ["かぶる", "かけている", "きている"],
-          "answer": 0,
-          "key": "two-186-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hiroshima", "company", "friend"],
-          "meaning": {
-            "id": "Teman dari perusahaan di Hiroshima.",
-            "en": "A friend from the company in Hiroshima."
-          },
-          "tokens": ["ひろしま", "の", "かいしゃ", "の", "ともだち", "です"],
-          "distractors": ["かぶる"],
-          "key": "two-206-l06"
+          "key": "two-194-l06"
         },
         {
           "kind": "write",
@@ -1559,24 +1569,19 @@
           ],
           "example": "あおいぼうしをかぶっているひとはだれですか",
           "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
-          "key": "two-207-l07"
+          "key": "two-195-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
-          "jp": "きものをきているひとはいもうとです",
+          "words": ["hiroshima", "company", "friend"],
           "meaning": {
-            "id": "Orang yang memakai kimono adalah adik perempuan saya.",
-            "en": "The person wearing a kimono is my younger sister."
+            "id": "Teman dari perusahaan di Hiroshima.",
+            "en": "A friend from the company in Hiroshima."
           },
-          "decoys": [
-            {
-              "id": "rapat",
-              "en": "meeting"
-            }
-          ],
-          "key": "two-208-l06j"
+          "tokens": ["ひろしま", "の", "かいしゃ", "の", "ともだち", "です"],
+          "distractors": ["かぶる"],
+          "key": "two-197-l06"
         },
         {
           "kind": "write",
@@ -1588,24 +1593,29 @@
           "accept": ["^(?:ぼうし|帽子)を(?:かぶっている|被っている)(?:ひと|人)は(?:だれ)ですか$"],
           "example": "ぼうしをかぶっているひとはだれですか",
           "words": ["hat", "wearing-hat", "person", "who"],
-          "key": "two-210-l07"
+          "key": "two-201-l07"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["glasses", "wearing-glasses", "person", "boss"],
-          "jp": "めがねをかけているひとはしゃちょうです",
-          "meaning": {
-            "id": "Orang yang memakai kacamata adalah atasan saya.",
-            "en": "The person wearing glasses is my boss."
-          },
-          "decoys": [
+          "type": "L02",
+          "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
+          "jp": "きものをきているひとはいもうとです",
+          "choices": [
             {
-              "id": "cerita, pembicaraan",
-              "en": "story, talk"
+              "id": "Orang yang memakai kimono adalah adik perempuan saya.",
+              "en": "The person wearing a kimono is my younger sister."
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Orang yang memakai kacamata adalah atasan saya.",
+              "en": "The person wearing glasses is my boss."
             }
           ],
-          "key": "two-211-l06j"
+          "answer": 0,
+          "key": "two-203-l02"
         },
         {
           "kind": "drill",
@@ -1621,82 +1631,7 @@
             "ぼうしをかぶっているひとはだれですか"
           ],
           "answer": 0,
-          "key": "two-220-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["はく"],
-          "key": "two-214-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Orang yang memakai sweter biru adalah teman saya.",
-              "en": "The person wearing the blue sweater is my friend."
-            },
-            {
-              "id": "Orang yang memakai kimono adalah adik perempuan saya.",
-              "en": "The person wearing a kimono is my younger sister."
-            }
-          ],
-          "answer": 0,
-          "key": "two-222-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["student"],
-          "jp": "がくせい",
-          "choices": [
-            {
-              "id": "mahasiswa",
-              "en": "college student"
-            },
-            {
-              "id": "sedang memakai kacamata (biasa)",
-              "en": "wearing glasses (plain)"
-            },
-            {
-              "id": "sedang memakai baju (biasa)",
-              "en": "wearing clothes (plain)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-225-l02"
-        },
-        {
-          "key": "two-226-l05",
-          "kind": "match",
-          "words": ["tie-n", "sweater-n", "wearing-hat", "wearing-shoes"]
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cute", "plushie", "buy-ta"],
-          "meaning": {
-            "id": "Beli boneka imut.",
-            "en": "Bought a cute stuffed toy."
-          },
-          "before": "かわいいぬいぐるみ",
-          "after": "かった",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-230-l09"
+          "key": "two-204-l04"
         },
         {
           "kind": "drill",
@@ -1718,7 +1653,82 @@
             }
           ],
           "answer": 0,
-          "key": "two-223-l03"
+          "key": "two-207-l03"
+        },
+        {
+          "key": "two-210-l05",
+          "kind": "match",
+          "words": ["tie-n", "sweater-n", "wearing-hat", "wearing-shoes"]
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tomorrow", "yatai", "go-v"],
+          "meaning": {
+            "id": "Besok mau pergi ke warung tenda?",
+            "en": "Going to the food stall tomorrow?"
+          },
+          "before": "あした、やたい",
+          "after": "いく？",
+          "choices": ["へ", "は", "も"],
+          "answer": 0,
+          "key": "two-214-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Siapa orang yang memakai topi?",
+              "en": "Who is the person wearing a hat?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-206-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you"],
+          "meaning": {
+            "id": "kamu",
+            "en": "you"
+          },
+          "choices": ["あなた", "かけている", "きている"],
+          "answer": 0,
+          "key": "two-208-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teacher"],
+          "jp": "せんせい",
+          "choices": [
+            {
+              "id": "guru",
+              "en": "teacher"
+            },
+            {
+              "id": "sedang memakai kacamata (biasa)",
+              "en": "wearing glasses (plain)"
+            },
+            {
+              "id": "sweter",
+              "en": "sweater"
+            }
+          ],
+          "answer": 0,
+          "key": "two-209-l02"
         }
       ],
       "sessions": [
@@ -1730,17 +1740,17 @@
           ],
           "exercises": [
             "clothes-v-words",
-            "two-130-l03",
-            "two-131-l06",
-            "two-132-l02",
-            "two-133-l09",
-            "two-135-l03",
-            "two-136-l02",
-            "two-138-l06",
-            "two-140-l09",
-            "two-137-l03",
-            "two-139-l02",
-            "two-145-l06"
+            "two-122-l03",
+            "two-123-l06",
+            "two-124-l02",
+            "two-125-l09",
+            "two-127-l03",
+            "two-128-l02",
+            "two-130-l06",
+            "two-132-l09",
+            "two-129-l03",
+            "two-131-l02",
+            "two-137-l06"
           ]
         },
         {
@@ -1782,34 +1792,34 @@
           ],
           "exercises": [
             "ms-kimono-guided",
-            "two-174-l06",
+            "two-166-l06",
             "ms-house-guided",
-            "two-177-l06",
-            "two-175-l07",
-            "two-171-l06",
-            "ms-read",
+            "two-169-l06",
             "ms-listen",
-            "ms-more",
+            "ms-read",
             "mod-iru-words",
+            "ms-more",
+            "two-174-l04",
             "carrier-ao",
-            "two-186-l04"
+            "two-185-l09",
+            "two-178-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-206-l06",
-            "two-207-l07",
-            "two-208-l06j",
-            "two-210-l07",
-            "two-211-l06j",
-            "two-220-l04",
-            "two-214-l06",
-            "two-222-l03",
-            "two-225-l02",
-            "two-226-l05",
-            "two-230-l09",
-            "two-223-l03"
+            "two-194-l06",
+            "two-195-l07",
+            "two-197-l06",
+            "two-201-l07",
+            "two-203-l02",
+            "two-204-l04",
+            "two-207-l03",
+            "two-210-l05",
+            "two-214-l09",
+            "two-206-l03",
+            "two-208-l04",
+            "two-209-l02"
           ]
         }
       ]
@@ -1977,7 +1987,7 @@
             "en": "Say today you have a promise to meet a friend."
           },
           "accept": [
-            "^(?:きょう|今日)は(?:ともだち|友だち|友達)と(?:会う|あう)(?:やくそく|約束)があります$"
+            "^(?:きょう|今日)は(?:ともだち|友だち|友達)と(?:あう|会う)(?:やくそく|約束)があります$"
           ],
           "example": "きょうはともだちとあうやくそくがあります",
           "words": ["today", "friend", "meet-v", "promise-n"]
@@ -1998,7 +2008,7 @@
           "tokens": ["ぼうし", "を", "かぶっている", "ひと", "は", "だれ", "ですか"],
           "distractors": ["もの"],
           "alternatives": [["かぶっている", "ひと", "は", "ぼうし", "を", "だれ", "ですか"]],
-          "key": "three-284-l06"
+          "key": "three-268-l06"
         },
         {
           "kind": "drill",
@@ -2012,7 +2022,7 @@
           "after": "いつかすむところです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-279-l09"
+          "key": "three-263-l09"
         },
         {
           "kind": "drill",
@@ -2034,11 +2044,48 @@
             }
           ],
           "answer": 0,
-          "key": "three-267-l03"
+          "key": "three-251-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["glasses", "wearing-glasses", "person", "boss"],
+          "jp": "めがねをかけているひとはしゃちょうです",
+          "choices": [
+            {
+              "id": "Orang yang memakai kacamata adalah atasan saya.",
+              "en": "The person wearing glasses is my boss."
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Hari ini saya ada janji bertemu teman.",
+              "en": "Today I have a promise to meet a friend."
+            }
+          ],
+          "answer": 0,
+          "key": "three-262-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["blue-a", "sweater-n", "wearing-clothes", "person", "friend"],
+          "meaning": {
+            "id": "Orang yang memakai sweter biru adalah teman saya.",
+            "en": "The person wearing the blue sweater is my friend."
+          },
+          "tokens": ["あおい", "セーター", "を", "きている", "ひと", "は", "ともだち", "です"],
+          "distractors": ["ようじ"],
+          "alternatives": [
+            ["きている", "ひと", "は", "あおい", "セーター", "を", "ともだち", "です"]
+          ],
+          "key": "three-274-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
           "jp": "きものをきているひとはいもうとです",
           "choices": [
@@ -2056,43 +2103,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-278-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cat", "hand", "cute"],
-          "meaning": {
-            "id": "Tangan kucing itu imut.",
-            "en": "The cat’s paw is cute."
-          },
-          "before": "ねこ",
-          "after": "てはかわいい",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-286-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["errand-n"],
-          "jp": "ようじ",
-          "choices": [
-            {
-              "id": "urusan, keperluan",
-              "en": "errand, business"
-            },
-            {
-              "id": "suatu hari nanti",
-              "en": "someday"
-            },
-            {
-              "id": "tinggal (bentuk biasa)",
-              "en": "living (plain)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-281-l03"
+          "key": "three-260-l03"
         },
         {
           "kind": "drill",
@@ -2114,7 +2125,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-268-l02"
+          "key": "three-252-l02"
         },
         {
           "kind": "drill",
@@ -2126,21 +2137,19 @@
           },
           "tokens": ["あさごはん", "を", "たべる", "じかん", "がありません"],
           "distractors": ["かいぎ"],
-          "key": "three-291-l06"
+          "key": "three-275-l06"
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tomorrow", "yatai", "go-v"],
-          "meaning": {
-            "id": "Besok mau pergi ke warung tenda?",
-            "en": "Going to the food stall tomorrow?"
+          "kind": "write",
+          "target": "mod-state",
+          "prompt": {
+            "id": "Tulis: “Teman dari perusahaan di Hiroshima.”",
+            "en": "Write: “A friend from the company in Hiroshima.”"
           },
-          "before": "あした、やたい",
-          "after": "いく？",
-          "choices": ["へ", "は", "も"],
-          "answer": 0,
-          "key": "three-305-l09"
+          "accept": ["^(?:ひろしま|広島)の(?:かいしゃ|会社)の(?:ともだち|友だち|友達)です$"],
+          "example": "ひろしまのかいしゃのともだちです",
+          "words": ["hiroshima", "company", "friend"],
+          "key": "three-276-l07"
         },
         {
           "kind": "drill",
@@ -2152,7 +2161,7 @@
           },
           "tokens": ["きょう", "は", "ともだち", "と", "あう", "やくそく", "があります"],
           "distractors": ["もの"],
-          "key": "three-293-l06"
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
@@ -2164,7 +2173,7 @@
           },
           "choices": ["もの", "いつか", "やくそく"],
           "answer": 0,
-          "key": "three-306-l04"
+          "key": "three-285-l04"
         },
         {
           "kind": "drill",
@@ -2181,7 +2190,7 @@
               "en": "meeting"
             }
           ],
-          "key": "three-292-l06j"
+          "key": "three-277-l06j"
         },
         {
           "kind": "drill",
@@ -2193,112 +2202,7 @@
           },
           "choices": ["やくそく", "いつか", "ようじ"],
           "answer": 0,
-          "key": "three-309-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "friend", "meet-v", "promise-n"],
-          "jp": "きょうはともだちとあうやくそくがあります",
-          "meaning": {
-            "id": "Hari ini saya ada janji bertemu teman.",
-            "en": "Today I have a promise to meet a friend."
-          },
-          "decoys": [
-            {
-              "id": "benda, barang",
-              "en": "thing, object"
-            }
-          ],
-          "key": "three-294-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hiroshima", "someday", "live-v", "place-n"],
-          "meaning": {
-            "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
-            "en": "Hiroshima is a place to live in someday."
-          },
-          "choices": [
-            "ひろしまはいつかすむところです",
-            "きょうはともだちとあうやくそくがあります",
-            "あおいぼうしをかぶっているひとはだれですか"
-          ],
-          "answer": 0,
-          "key": "three-310-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["blue-a", "sweater-n", "wearing-clothes", "person", "friend"],
-          "meaning": {
-            "id": "Orang yang memakai sweter biru adalah teman saya.",
-            "en": "The person wearing the blue sweater is my friend."
-          },
-          "tokens": ["あおい", "セーター", "を", "きている", "ひと", "は", "ともだち", "です"],
-          "distractors": ["ようじ"],
-          "alternatives": [
-            ["きている", "ひと", "は", "あおい", "セーター", "を", "ともだち", "です"]
-          ],
-          "key": "three-297-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["errand-n"],
-          "meaning": {
-            "id": "urusan, keperluan",
-            "en": "errand, business"
-          },
-          "choices": ["ようじ", "いつか", "すんでいる"],
-          "answer": 0,
-          "key": "three-312-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
-          "jp": "あおいぼうしをかぶっているひとはだれですか",
-          "meaning": {
-            "id": "Siapa orang yang memakai topi biru?",
-            "en": "Who is the person wearing the blue hat?"
-          },
-          "decoys": [
-            {
-              "id": "rapat",
-              "en": "meeting"
-            }
-          ],
-          "key": "three-298-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this", "miyajima", "took-photo-ta", "photo"],
-          "meaning": {
-            "id": "Ini adalah foto yang saya ambil di Miyajima.",
-            "en": "This is a photo I took at Miyajima."
-          },
-          "choices": [
-            "これはみやじまでとったしゃしんです",
-            "ひろしまはいつかすむところです",
-            "ぼうしをかぶっているひとはだれですか"
-          ],
-          "answer": 0,
-          "key": "three-313-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hiroshima", "someday", "live-v", "place-n"],
-          "meaning": {
-            "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
-            "en": "Hiroshima is a place to live in someday."
-          },
-          "tokens": ["ひろしま", "は", "いつか", "すむ", "ところ", "です"],
-          "distractors": ["はなし"],
-          "key": "three-337-l06"
+          "key": "three-288-l04"
         },
         {
           "kind": "drill",
@@ -2320,35 +2224,59 @@
             }
           ],
           "answer": 0,
-          "key": "three-350-l02"
+          "key": "three-318-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["hiroshima", "someday", "live-v", "place-n"],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
+            "en": "Hiroshima is a place to live in someday."
           },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["かいぎ"],
-          "key": "three-339-l06"
+          "tokens": ["ひろしま", "は", "いつか", "すむ", "ところ", "です"],
+          "distractors": ["はなし"],
+          "key": "three-280-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "student"],
+          "words": ["errand-n"],
           "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
+            "id": "urusan, keperluan",
+            "en": "errand, business"
+          },
+          "choices": ["ようじ", "いつか", "すんでいる"],
+          "answer": 0,
+          "key": "three-291-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["どうりょう"],
+          "key": "three-282-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this", "miyajima", "took-photo-ta", "photo"],
+          "meaning": {
+            "id": "Ini adalah foto yang saya ambil di Miyajima.",
+            "en": "This is a photo I took at Miyajima."
           },
           "choices": [
-            "あなたはがくせいです",
+            "これはみやじまでとったしゃしんです",
             "ひろしまはいつかすむところです",
-            "ひろしまのかいしゃのともだちです"
+            "ぼうしをかぶっているひとはだれですか"
           ],
           "answer": 0,
-          "key": "three-351-l04"
+          "key": "three-292-l04"
         },
         {
           "kind": "drill",
@@ -2365,7 +2293,86 @@
               "en": "story, talk"
             }
           ],
-          "key": "three-338-l06j"
+          "key": "three-281-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["どうりょう"],
+          "key": "three-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hiroshima", "someday", "live-v", "place-n"],
+          "jp": "ひろしまはいつかすむところです",
+          "choices": [
+            {
+              "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
+              "en": "Hiroshima is a place to live in someday."
+            },
+            {
+              "id": "Hari ini saya ada janji bertemu teman.",
+              "en": "Today I have a promise to meet a friend."
+            },
+            {
+              "id": "Siapa orang yang memakai topi biru?",
+              "en": "Who is the person wearing the blue hat?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-328-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "friend", "meet-v", "promise-n"],
+          "jp": "きょうはともだちとあうやくそくがあります",
+          "meaning": {
+            "id": "Hari ini saya ada janji bertemu teman.",
+            "en": "Today I have a promise to meet a friend."
+          },
+          "decoys": [
+            {
+              "id": "benda, barang",
+              "en": "thing, object"
+            }
+          ],
+          "key": "three-320-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
+          },
+          "choices": [
+            "あなたはがくせいです",
+            "ひろしまはいつかすむところです",
+            "ひろしまのかいしゃのともだちです"
+          ],
+          "answer": 0,
+          "key": "three-329-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["やくそく"],
+          "key": "three-321-l06"
         },
         {
           "kind": "drill",
@@ -2387,41 +2394,36 @@
             }
           ],
           "answer": 0,
-          "key": "three-352-l03"
+          "key": "three-330-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hiroshima", "company", "friend"],
-          "jp": "ひろしまのかいしゃのともだちです",
+          "words": ["yesterday", "see-ta", "movie", "long"],
+          "jp": "きのうみたえいがはながいかったです",
           "meaning": {
-            "id": "Teman dari perusahaan di Hiroshima.",
-            "en": "A friend from the company in Hiroshima."
+            "id": "Film yang saya tonton kemarin panjang.",
+            "en": "The movie I watched yesterday was long."
           },
           "decoys": [
             {
-              "id": "benda, barang",
-              "en": "thing, object"
+              "id": "rekan kerja",
+              "en": "colleague, coworker"
             }
           ],
-          "key": "three-340-l06j"
-        },
-        {
-          "key": "three-356-l05",
-          "kind": "match",
-          "words": ["wearing-clothes", "living-plain", "wearing-glasses"]
+          "key": "three-322-l06j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
+          "type": "L04",
+          "words": ["someday"],
           "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
+            "id": "suatu hari nanti",
+            "en": "someday"
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["どうりょう"],
-          "key": "three-341-l06"
+          "choices": ["いつか", "ようじ", "かけている"],
+          "answer": 0,
+          "key": "three-332-l04"
         },
         {
           "kind": "drill",
@@ -2443,36 +2445,67 @@
             }
           ],
           "answer": 0,
-          "key": "three-353-l03"
+          "key": "three-331-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["hat", "wearing-hat", "person", "who"],
-          "jp": "ぼうしをかぶっているひとはだれですか",
-          "meaning": {
-            "id": "Siapa orang yang memakai topi?",
-            "en": "Who is the person wearing a hat?"
-          },
-          "decoys": [
+          "type": "L02",
+          "words": ["japanese"],
+          "jp": "にほんじん",
+          "choices": [
+            {
+              "id": "orang Jepang",
+              "en": "Japanese person"
+            },
+            {
+              "id": "suatu hari nanti",
+              "en": "someday"
+            },
             {
               "id": "benda, barang",
               "en": "thing, object"
             }
           ],
-          "key": "three-342-l06j"
+          "answer": 0,
+          "key": "three-333-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["someday"],
+          "words": ["breakfast", "eat", "hours-time"],
           "meaning": {
-            "id": "suatu hari nanti",
-            "en": "someday"
+            "id": "Saya tidak punya waktu untuk sarapan.",
+            "en": "I have no time to eat breakfast."
           },
-          "choices": ["いつか", "ようじ", "かけている"],
+          "choices": [
+            "あさごはんをたべるじかんがありません",
+            "ひろしまはいつかすむところです",
+            "ぼうしをかぶっているひとはだれですか"
+          ],
           "answer": 0,
-          "key": "three-354-l04"
+          "key": "three-336-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
+            {
+              "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
+              "en": "Hiroshima is a place to live in someday."
+            },
+            {
+              "id": "Teman dari perusahaan di Hiroshima.",
+              "en": "A friend from the company in Hiroshima."
+            }
+          ],
+          "answer": 0,
+          "key": "three-337-l03"
         }
       ],
       "sessions": [
@@ -2515,48 +2548,48 @@
             "mn-read",
             "mn-promise-guided",
             "plan-n-words",
-            "three-284-l06",
-            "three-279-l09",
+            "three-268-l06",
+            "three-263-l09",
             "mn-time-guided",
-            "three-267-l03",
-            "three-278-l02",
-            "three-286-l09",
-            "three-281-l03",
-            "three-268-l02"
+            "three-251-l03",
+            "three-262-l02",
+            "three-274-l06",
+            "three-260-l03",
+            "three-252-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-291-l06",
-            "three-305-l09",
-            "three-293-l06",
-            "three-306-l04",
-            "three-292-l06j",
-            "three-309-l04",
-            "three-294-l06j",
-            "three-310-l04",
-            "three-297-l06",
-            "three-312-l04",
-            "three-298-l06j",
-            "three-313-l04"
+            "three-275-l06",
+            "three-276-l07",
+            "three-278-l06",
+            "three-285-l04",
+            "three-277-l06j",
+            "three-288-l04",
+            "three-318-l02",
+            "three-280-l06",
+            "three-291-l04",
+            "three-282-l06",
+            "three-292-l04",
+            "three-281-l06j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-337-l06",
-            "three-350-l02",
-            "three-339-l06",
-            "three-351-l04",
-            "three-338-l06j",
-            "three-352-l03",
-            "three-340-l06j",
-            "three-356-l05",
-            "three-341-l06",
-            "three-353-l03",
-            "three-342-l06j",
-            "three-354-l04"
+            "three-319-l06",
+            "three-328-l02",
+            "three-320-l06j",
+            "three-329-l04",
+            "three-321-l06",
+            "three-330-l03",
+            "three-322-l06j",
+            "three-332-l04",
+            "three-331-l03",
+            "three-333-l02",
+            "three-336-l04",
+            "three-337-l03"
           ]
         }
       ]
@@ -2710,7 +2743,7 @@
             "en": "Say the person wearing glasses is your boss."
           },
           "accept": [
-            "^(?:めがね|眼鏡)を(?:掛けている|かけている)(?:ひと|人)は(?:しゃちょう|社長)です$"
+            "^(?:めがね|眼鏡)を(?:かけている|掛けている)(?:ひと|人)は(?:しゃちょう|社長)です$"
           ],
           "example": "めがねをかけているひとはしゃちょうです",
           "words": ["glasses", "wearing-glasses", "person", "boss"]
@@ -2730,41 +2763,75 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["かいぎ"],
-          "key": "four-394-l06"
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["とった"],
+          "key": "four-372-l06"
         },
         {
-          "key": "four-396-l05",
+          "key": "four-374-l05",
           "kind": "match",
           "words": ["wearing-clothes", "living-plain", "wearing-glasses", "thing-n"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kimono", "wearing-clothes", "person", "younger-sister"],
-          "jp": "きものをきているひとはいもうとです",
+          "type": "L02",
+          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
+          "jp": "あおいぼうしをかぶっているひとはだれですか",
           "choices": [
             {
-              "id": "Orang yang memakai kimono adalah adik perempuan saya.",
-              "en": "The person wearing a kimono is my younger sister."
+              "id": "Siapa orang yang memakai topi biru?",
+              "en": "Who is the person wearing the blue hat?"
             },
             {
               "id": "Orang yang memakai sweter biru adalah teman saya.",
               "en": "The person wearing the blue sweater is my friend."
             },
             {
-              "id": "Hari ini saya ada janji bertemu teman.",
-              "en": "Today I have a promise to meet a friend."
+              "id": "Teman dari perusahaan di Hiroshima.",
+              "en": "A friend from the company in Hiroshima."
             }
           ],
           "answer": 0,
-          "key": "four-393-l03"
+          "key": "four-373-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["place-n"],
+          "jp": "ところ",
+          "choices": [
+            {
+              "id": "tempat",
+              "en": "place"
+            },
+            {
+              "id": "suatu hari nanti",
+              "en": "someday"
+            },
+            {
+              "id": "benda, barang",
+              "en": "thing, object"
+            }
+          ],
+          "answer": 0,
+          "key": "four-375-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["おくった"],
+          "key": "four-378-l06"
         },
         {
           "kind": "drill",
@@ -2786,132 +2853,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-398-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["どうりょう"],
-          "key": "four-400-l06"
+          "key": "four-376-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["story-n"],
-          "jp": "はなし",
+          "words": ["took-photo-ta"],
+          "jp": "とった",
           "choices": [
             {
-              "id": "cerita, pembicaraan",
-              "en": "story, talk"
+              "id": "memotret (bentuk た)",
+              "en": "took (a photo, た-form)"
             },
             {
               "id": "suatu hari nanti",
               "en": "someday"
             },
             {
-              "id": "sedang memakai kacamata (biasa)",
-              "en": "wearing glasses (plain)"
+              "id": "benda, barang",
+              "en": "thing, object"
             }
           ],
           "answer": 0,
-          "key": "four-397-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teacher"],
-          "jp": "せんせい",
-          "choices": [
-            {
-              "id": "guru",
-              "en": "teacher"
-            },
-            {
-              "id": "suatu hari nanti",
-              "en": "someday"
-            },
-            {
-              "id": "tinggal (bentuk biasa)",
-              "en": "living (plain)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-404-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["はなし"],
-          "key": "four-422-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["that", "hiroshima", "buy-ta", "souvenir"],
-          "meaning": {
-            "id": "Itu adalah oleh-oleh yang saya beli di Hiroshima.",
-            "en": "That is the souvenir I bought in Hiroshima."
-          },
-          "choices": [
-            "それはひろしまでかったおみやげです",
-            "ひろしまはいつかすむところです",
-            "あおいセーターをきているひとはともだちです"
-          ],
-          "answer": 0,
-          "key": "four-434-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["blue-a", "sweater-n", "wearing-clothes", "person", "friend"],
-          "jp": "あおいセーターをきているひとはともだちです",
-          "meaning": {
-            "id": "Orang yang memakai sweter biru adalah teman saya.",
-            "en": "The person wearing the blue sweater is my friend."
-          },
-          "decoys": [
-            {
-              "id": "cerita, pembicaraan",
-              "en": "story, talk"
-            }
-          ],
-          "key": "four-423-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["colleague"],
-          "meaning": {
-            "id": "rekan kerja",
-            "en": "colleague, coworker"
-          },
-          "choices": ["どうりょう", "いつか", "かけている"],
-          "answer": 0,
-          "key": "four-436-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["かいぎ"],
-          "key": "four-424-l06"
+          "key": "four-381-l03"
         },
         {
           "kind": "drill",
@@ -2927,48 +2891,122 @@
             "ぼうしをかぶっているひとはだれですか"
           ],
           "answer": 0,
-          "key": "four-437-l04"
+          "key": "four-400-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cas-no", "not-free"],
-          "jp": "ううん、ひまじゃない",
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Nggak, nggak senggang.",
-            "en": "Nah, I am not free."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "decoys": [
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["かいぎ"],
+          "key": "four-401-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["glasses", "wearing-glasses", "person", "boss"],
+          "jp": "めがねをかけているひとはしゃちょうです",
+          "choices": [
             {
-              "id": "tempat",
-              "en": "place"
+              "id": "Orang yang memakai kacamata adalah atasan saya.",
+              "en": "The person wearing glasses is my boss."
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Hari ini saya ada janji bertemu teman.",
+              "en": "Today I have a promise to meet a friend."
             }
           ],
-          "key": "four-425-l06j"
+          "answer": 0,
+          "key": "four-433-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hiroshima", "company", "friend"],
+          "jp": "ひろしまのかいしゃのともだちです",
+          "choices": [
+            {
+              "id": "Teman dari perusahaan di Hiroshima.",
+              "en": "A friend from the company in Hiroshima."
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Siapa orang yang memakai topi biru?",
+              "en": "Who is the person wearing the blue hat?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-435-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["story-n"],
+          "words": ["colleague"],
           "meaning": {
-            "id": "cerita, pembicaraan",
-            "en": "story, talk"
+            "id": "rekan kerja",
+            "en": "colleague, coworker"
           },
-          "choices": ["はなし", "いつか", "かけている"],
+          "choices": ["どうりょう", "いつか", "かけている"],
           "answer": 0,
-          "key": "four-439-l04"
+          "key": "four-402-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["はなし"],
-          "key": "four-426-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["どうりょう"],
+          "key": "four-404-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this", "miyajima", "took-photo-ta", "photo"],
+          "jp": "これはみやじまでとったしゃしんです",
+          "choices": [
+            "これはみやじまでとったしゃしんです",
+            "ひろしまはいつかすむところです",
+            "ぼうしをかぶっているひとはだれですか"
+          ],
+          "answer": 0,
+          "key": "four-437-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sent-ta"],
+          "jp": "おくった",
+          "choices": [
+            {
+              "id": "mengirim (bentuk た)",
+              "en": "sent (た-form)"
+            },
+            {
+              "id": "suatu hari nanti",
+              "en": "someday"
+            },
+            {
+              "id": "tinggal (bentuk biasa)",
+              "en": "living (plain)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-438-l03"
         },
         {
           "kind": "drill",
@@ -2984,31 +3022,63 @@
             "ひろしまのかいしゃのともだちです"
           ],
           "answer": 0,
-          "key": "four-440-l04"
+          "key": "four-403-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["どうりょう"],
-          "key": "four-427-l06"
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["はなし"],
+          "key": "four-407-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["place-n"],
-          "meaning": {
-            "id": "tempat",
-            "en": "place"
-          },
-          "choices": ["ところ", "いつか", "もの"],
+          "type": "L02",
+          "words": ["person"],
+          "jp": "ひと",
+          "choices": [
+            {
+              "id": "orang",
+              "en": "person"
+            },
+            {
+              "id": "suatu hari nanti",
+              "en": "someday"
+            },
+            {
+              "id": "tinggal (bentuk biasa)",
+              "en": "living (plain)"
+            }
+          ],
           "answer": 0,
-          "key": "four-442-l04"
+          "key": "four-440-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
+          "jp": "あおいぼうしをかぶっているひとはだれですか",
+          "choices": [
+            {
+              "id": "Siapa orang yang memakai topi biru?",
+              "en": "Who is the person wearing the blue hat?"
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Teman dari perusahaan di Hiroshima.",
+              "en": "A friend from the company in Hiroshima."
+            }
+          ],
+          "answer": 0,
+          "key": "four-442-l03"
         }
       ],
       "sessions": [
@@ -3018,32 +3088,32 @@
             "mix-listen",
             "mix-read",
             "mp-transfer",
-            "four-394-l06",
-            "four-396-l05",
+            "four-372-l06",
+            "four-374-l05",
             "ms-transfer",
-            "four-393-l03",
-            "four-398-l02",
-            "four-400-l06",
+            "four-373-l02",
+            "four-375-l03",
+            "four-378-l06",
             "mn-transfer",
-            "four-397-l03",
-            "four-404-l02"
+            "four-376-l02",
+            "four-381-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-422-l06",
-            "four-434-l04",
-            "four-423-l06j",
-            "four-436-l04",
-            "four-424-l06",
-            "four-437-l04",
-            "four-425-l06j",
-            "four-439-l04",
-            "four-426-l06",
-            "four-440-l04",
-            "four-427-l06",
-            "four-442-l04"
+            "four-400-l04",
+            "four-401-l06",
+            "four-433-l03",
+            "four-435-l02",
+            "four-402-l04",
+            "four-404-l06",
+            "four-437-l02j",
+            "four-438-l03",
+            "four-403-l04",
+            "four-407-l06",
+            "four-440-l02",
+            "four-442-l03"
           ]
         }
       ]
@@ -3079,7 +3149,7 @@
             "en": "Say the person wearing the blue sweater is your friend."
           },
           "accept": [
-            "^(?:あおい|青い)(?:せーたー)を(?:着ている|きている)(?:ひと|人)は(?:ともだち|友だち|友達)です$"
+            "^(?:あおい|青い)(?:せーたー)を(?:きている|着ている)(?:ひと|人)は(?:ともだち|友だち|友達)です$"
           ],
           "example": "あおいセーターをきているひとはともだちです",
           "words": ["blue-a", "sweater-n", "wearing-clothes", "person", "friend"]
@@ -3167,14 +3237,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["はなし"],
-          "key": "palm-467-l06"
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["かいぎ"],
+          "key": "palm-444-l06"
         },
         {
           "kind": "drill",
@@ -3190,45 +3260,11 @@
             "きょうはともだちとあうやくそくがあります"
           ],
           "answer": 0,
-          "key": "palm-469-l04"
+          "key": "palm-446-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["glasses", "wearing-glasses", "person", "boss"],
-          "jp": "めがねをかけているひとはしゃちょうです",
-          "choices": [
-            {
-              "id": "Orang yang memakai kacamata adalah atasan saya.",
-              "en": "The person wearing glasses is my boss."
-            },
-            {
-              "id": "Orang yang memakai sweter biru adalah teman saya.",
-              "en": "The person wearing the blue sweater is my friend."
-            },
-            {
-              "id": "Hari ini saya ada janji bertemu teman.",
-              "en": "Today I have a promise to meet a friend."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-470-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
-          },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["ところ"],
-          "key": "palm-471-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["hiroshima", "company", "friend"],
           "jp": "ひろしまのかいしゃのともだちです",
           "choices": [
@@ -3246,7 +3282,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-476-l02"
+          "key": "palm-447-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hat", "wearing-hat", "person", "who"],
+          "jp": "ぼうしをかぶっているひとはだれですか",
+          "choices": [
+            {
+              "id": "Siapa orang yang memakai topi?",
+              "en": "Who is the person wearing a hat?"
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Saya tidak punya waktu untuk sarapan.",
+              "en": "I have no time to eat breakfast."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-445-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["はなし"],
+          "key": "palm-448-l06"
         },
         {
           "kind": "drill",
@@ -3268,35 +3338,41 @@
             }
           ],
           "answer": 0,
-          "key": "palm-486-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["breakfast", "eat", "hours-time"],
-          "meaning": {
-            "id": "Saya tidak punya waktu untuk sarapan.",
-            "en": "I have no time to eat breakfast."
-          },
-          "choices": [
-            "あさごはんをたべるじかんがありません",
-            "ひろしまはいつかすむところです",
-            "ぼうしをかぶっているひとはだれですか"
-          ],
-          "answer": 0,
-          "key": "palm-493-l04"
+          "key": "palm-455-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["おくった"],
-          "key": "palm-475-l06"
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["どうりょう"],
+          "key": "palm-452-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            },
+            {
+              "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
+              "en": "Hiroshima is a place to live in someday."
+            },
+            {
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-453-l02"
         }
       ],
       "sessions": [
@@ -3305,16 +3381,16 @@
           "exercises": [
             "palm-mp",
             "palm-listen",
-            "palm-467-l06",
-            "palm-469-l04",
-            "palm-470-l03",
+            "palm-444-l06",
+            "palm-446-l04",
+            "palm-447-l03",
             "palm-ms",
-            "palm-471-l06",
-            "palm-476-l02",
-            "palm-486-l03",
+            "palm-445-l02",
+            "palm-448-l06",
+            "palm-455-l03",
             "palm-mn",
-            "palm-493-l04",
-            "palm-475-l06"
+            "palm-452-l06",
+            "palm-453-l02"
           ]
         }
       ]
@@ -3335,7 +3411,7 @@
             "id": "Bilang ini adalah foto yang kamu ambil di Miyajima.",
             "en": "Say this is a photo you took at Miyajima."
           },
-          "accept": ["^(?:これ)は(?:みやじま|宮島)で(?:撮った|とった)(?:しゃしん|写真)です$"],
+          "accept": ["^(?:これ)は(?:みやじま|宮島)で(?:とった|撮った)(?:しゃしん|写真)です$"],
           "example": "これはみやじまでとったしゃしんです",
           "words": ["this", "miyajima", "took-photo-ta", "photo"]
         },
@@ -3347,7 +3423,7 @@
             "id": "Bilang orang yang memakai kimono adalah adik perempuanmu.",
             "en": "Say the person wearing a kimono is your younger sister."
           },
-          "accept": ["^(?:きもの|着物)を(?:着ている|きている)(?:ひと|人)は(?:いもうと)です$"],
+          "accept": ["^(?:きもの|着物)を(?:きている|着ている)(?:ひと|人)は(?:いもうと)です$"],
           "example": "きものをきているひとはいもうとです",
           "words": ["kimono", "wearing-clothes", "person", "younger-sister"]
         },
@@ -3478,33 +3554,33 @@
             "きょうはともだちとあうやくそくがあります"
           ],
           "answer": 0,
-          "key": "review-499-l04"
+          "key": "review-476-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["とった"],
-          "key": "review-501-l06"
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["はなし"],
+          "key": "review-478-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
-          "jp": "あおいぼうしをかぶっているひとはだれですか",
+          "words": ["today", "friend", "meet-v", "promise-n"],
+          "jp": "きょうはともだちとあうやくそくがあります",
           "choices": [
             {
-              "id": "Siapa orang yang memakai topi biru?",
-              "en": "Who is the person wearing the blue hat?"
+              "id": "Hari ini saya ada janji bertemu teman.",
+              "en": "Today I have a promise to meet a friend."
             },
             {
-              "id": "Orang yang memakai sweter biru adalah teman saya.",
-              "en": "The person wearing the blue sweater is my friend."
+              "id": "Hiroshima adalah tempat yang suatu hari ingin saya tinggali.",
+              "en": "Hiroshima is a place to live in someday."
             },
             {
               "id": "Teman dari perusahaan di Hiroshima.",
@@ -3512,75 +3588,75 @@
             }
           ],
           "answer": 0,
-          "key": "review-502-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["took-photo-ta"],
-          "meaning": {
-            "id": "memotret (bentuk た)",
-            "en": "took (a photo, た-form)"
-          },
-          "choices": ["とった", "いつか", "もの"],
-          "answer": 0,
-          "key": "review-503-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["place-n"],
-          "jp": "ところ",
-          "choices": [
-            {
-              "id": "tempat",
-              "en": "place"
-            },
-            {
-              "id": "suatu hari nanti",
-              "en": "someday"
-            },
-            {
-              "id": "benda, barang",
-              "en": "thing, object"
-            }
-          ],
-          "answer": 0,
-          "key": "review-504-l03"
+          "key": "review-479-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["japanese"],
-          "jp": "にほんじん",
+          "words": ["blue-a", "sweater-n", "wearing-clothes", "person", "friend"],
+          "jp": "あおいセーターをきているひとはともだちです",
           "choices": [
             {
-              "id": "orang Jepang",
-              "en": "Japanese person"
+              "id": "Orang yang memakai sweter biru adalah teman saya.",
+              "en": "The person wearing the blue sweater is my friend."
+            },
+            {
+              "id": "Siapa orang yang memakai topi?",
+              "en": "Who is the person wearing a hat?"
+            },
+            {
+              "id": "Hari ini saya ada janji bertemu teman.",
+              "en": "Today I have a promise to meet a friend."
+            }
+          ],
+          "answer": 0,
+          "key": "review-477-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["story-n"],
+          "meaning": {
+            "id": "cerita, pembicaraan",
+            "en": "story, talk"
+          },
+          "choices": ["はなし", "いつか", "かけている"],
+          "answer": 0,
+          "key": "review-480-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["met-ta"],
+          "jp": "あった",
+          "choices": [
+            {
+              "id": "bertemu (bentuk た)",
+              "en": "met (た-form)"
             },
             {
               "id": "suatu hari nanti",
               "en": "someday"
             },
             {
-              "id": "benda, barang",
-              "en": "thing, object"
+              "id": "tinggal (bentuk biasa)",
+              "en": "living (plain)"
             }
           ],
           "answer": 0,
-          "key": "review-505-l02"
+          "key": "review-481-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["はなし"],
-          "key": "review-508-l06"
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["ところ"],
+          "key": "review-485-l06"
         }
       ],
       "sessions": [
@@ -3590,19 +3666,19 @@
             "review-mp",
             "review-listen",
             "review-words-clothes-v",
-            "review-499-l04",
-            "review-501-l06",
-            "review-502-l03",
+            "review-476-l04",
+            "review-478-l06",
+            "review-479-l03",
             "review-ms",
             "review-words-work-n",
-            "review-503-l04",
+            "review-477-l02",
             "review-words-plan-n",
-            "review-504-l03",
+            "review-480-l04",
             "review-words-mod-ta",
-            "review-505-l02",
+            "review-481-l03",
             "review-mn",
             "review-words-mod-iru",
-            "review-508-l06"
+            "review-485-l06"
           ]
         }
       ]

@@ -480,7 +480,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -525,13 +525,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "pencil"],
+          "words": ["this-n", "pen", "cheap"],
           "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
+            "id": "Pulpen ini murah.",
+            "en": "This pen is cheap."
           },
-          "before": "それ",
-          "after": "えんぴつです",
+          "before": "このペン",
+          "after": "やすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-04-l09"
@@ -600,13 +600,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that-n", "pen", "ballpoint"],
+          "words": ["this-n", "shop", "lively"],
           "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
+            "id": "Toko ini ramai.",
+            "en": "This shop is lively."
           },
-          "before": "そのペン",
-          "after": "ボールペンです",
+          "before": "このみせ",
+          "after": "にぎやかです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-11-l09"
@@ -692,14 +692,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["teacher", "eat-masu"],
+          "words": ["desk", "top", "book", "aru-masu"],
           "meaning": {
-            "id": "Guru makan.",
-            "en": "The teacher eats."
+            "id": "Ada buku di atas meja.",
+            "en": "There's a book on the desk."
           },
-          "before": "せんせい",
-          "after": "たべます",
-          "choices": ["は", "の", "に"],
+          "before": "つくえ",
+          "after": "うえにほんがあります",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-18-l09"
         },
@@ -723,7 +723,7 @@
             "en": "Write: “The shop is open from 10 a.m. to 8 p.m.”"
           },
           "accept": [
-            "^(?:みせ|店)は(?:ごぜん|午前)(?:じゅう|10|十)(?:じ|時)から(?:午後|ごご)(?:はち|八|8)(?:じ|時)までです$"
+            "^(?:みせ|店)は(?:ごぜん|午前)(?:じゅう|10|十)(?:じ|時)から(?:ごご|午後)(?:はち|8|八)(?:じ|時)までです$"
           ],
           "example": "みせはごぜんじゅうじからごごはちじまでです",
           "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
@@ -744,37 +744,33 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L04",
           "words": ["sat", "sun"],
-          "jp": "どようびからにちようびまでです",
           "meaning": {
             "id": "Dari Sabtu sampai Minggu.",
             "en": "From Saturday to Sunday."
           },
-          "decoys": [
-            {
-              "id": "Senin",
-              "en": "Monday"
-            }
+          "choices": [
+            "どようびからにちようびまでです",
+            "みせはごぜんじゅうじからごごはちじまでです",
+            "あまりほんをよみません"
           ],
-          "key": "one-47-l06j"
+          "answer": 0,
+          "key": "one-53-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["always", "six", "hour-o", "wake-masu"],
-          "jp": "いつもろくじにおきます",
+          "type": "L09",
+          "words": ["cat", "room", "iru-masu"],
           "meaning": {
-            "id": "Saya selalu bangun jam enam.",
-            "en": "I always get up at six."
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
           },
-          "decoys": [
-            {
-              "id": "Sabtu",
-              "en": "Saturday"
-            }
-          ],
-          "key": "one-51-l06j"
+          "before": "ねこ",
+          "after": "へやにいます",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-67-l09"
         },
         {
           "kind": "drill",
@@ -786,33 +782,38 @@
           },
           "choices": ["ごぜん", "にちようび", "もくようび"],
           "answer": 0,
-          "key": "one-60-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tv", "aru-masu"],
-          "meaning": {
-            "id": "Ada TV.",
-            "en": "There's a TV."
-          },
-          "before": "テレビ",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-71-l09"
+          "key": "one-56-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["elevator", "where"],
+          "jp": "エレベーターはどこですか",
           "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
+            "id": "Liftnya di mana?",
+            "en": "Where is the elevator?"
           },
-          "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["もくようび"],
-          "key": "one-52-l06"
+          "decoys": [
+            {
+              "id": "Jumat",
+              "en": "Friday"
+            }
+          ],
+          "key": "one-51-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["toilet", "left", "aru-masu"],
+          "meaning": {
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
+          },
+          "before": "トイレ",
+          "after": "ひだりにあります",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-71-l09"
         },
         {
           "kind": "drill",
@@ -835,7 +836,36 @@
             "までです"
           ],
           "distractors": ["きんようび"],
-          "key": "one-89-l06"
+          "key": "one-85-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sat", "sun"],
+          "jp": "どようびからにちようびまでです",
+          "meaning": {
+            "id": "Dari Sabtu sampai Minggu.",
+            "en": "From Saturday to Sunday."
+          },
+          "decoys": [
+            {
+              "id": "Senin",
+              "en": "Monday"
+            }
+          ],
+          "key": "one-86-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "です"],
+          "distractors": ["もくようび"],
+          "key": "one-87-l06"
         },
         {
           "kind": "drill",
@@ -852,55 +882,7 @@
               "en": "Sunday"
             }
           ],
-          "key": "one-90-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["ごご"],
-          "key": "one-91-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["かようび"],
-          "key": "one-92-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["もくようび"],
-          "key": "one-93-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["もくようび"],
-          "key": "one-94-l06"
+          "key": "one-88-l06j"
         },
         {
           "kind": "drill",
@@ -916,153 +898,21 @@
             "いつもろくじにおきます"
           ],
           "answer": 0,
-          "key": "one-103-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["ごご"],
-          "key": "one-130-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["すいようび"],
-          "key": "one-131-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sat", "sun"],
-          "jp": "どようびからにちようびまでです",
-          "choices": [
-            {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
-            },
-            {
-              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
-              "en": "The shop is open from 10 a.m. to 8 p.m."
-            },
-            {
-              "id": "Saya jarang membaca buku.",
-              "en": "I don't read much."
-            }
-          ],
-          "answer": 0,
-          "key": "one-143-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["もくようび"],
-          "key": "one-132-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "みせはごぜんじゅうじからごごはちじまでです",
-            "かようびからもくようびまでやすみます"
-          ],
-          "answer": 0,
-          "key": "one-144-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["ごぜん"],
-          "key": "one-133-l06"
+          "key": "one-95-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["desk", "top", "book", "aru-masu"],
+          "words": ["six", "hour-o", "eat-masu"],
           "meaning": {
-            "id": "Ada buku di atas meja.",
-            "en": "There's a book on the desk."
+            "id": "Saya makan jam enam.",
+            "en": "I eat at six."
           },
-          "before": "つくえ",
-          "after": "うえにほんがあります",
-          "choices": ["の", "は", "も"],
+          "before": "ろくじ",
+          "after": "たべます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-145-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["ごご"],
-          "key": "one-134-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
-              "en": "The shop is open from 10 a.m. to 8 p.m."
-            },
-            {
-              "id": "Kadang-kadang saya menonton TV.",
-              "en": "I sometimes watch TV."
-            }
-          ],
-          "answer": 0,
-          "key": "one-146-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["げつようび"],
-          "key": "one-135-l06"
+          "key": "one-96-l09"
         },
         {
           "kind": "drill",
@@ -1084,7 +934,195 @@
             }
           ],
           "answer": 0,
-          "key": "one-149-l02"
+          "key": "one-100-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["ごご"],
+          "key": "one-122-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "twenty-age"],
+          "jp": "わたしははたちです",
+          "meaning": {
+            "id": "Umurku dua puluh tahun.",
+            "en": "I'm twenty."
+          },
+          "decoys": [
+            {
+              "id": "Selasa",
+              "en": "Tuesday"
+            }
+          ],
+          "key": "one-123-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sat", "sun"],
+          "jp": "どようびからにちようびまでです",
+          "choices": [
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
+            },
+            {
+              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
+              "en": "The shop is open from 10 a.m. to 8 p.m."
+            },
+            {
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
+            }
+          ],
+          "answer": 0,
+          "key": "one-131-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["かようび"],
+          "key": "one-124-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": [
+            "わたしはせんせいです",
+            "みせはごぜんじゅうじからごごはちじまでです",
+            "かようびからもくようびまでやすみます"
+          ],
+          "answer": 0,
+          "key": "one-132-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nanji", "eat-masu"],
+          "jp": "なんじにたべますか",
+          "meaning": {
+            "id": "Jam berapa kamu makan?",
+            "en": "What time do you eat?"
+          },
+          "decoys": [
+            {
+              "id": "Senin",
+              "en": "Monday"
+            }
+          ],
+          "key": "one-125-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["eight", "hour-o", "dinner", "eat-masu"],
+          "meaning": {
+            "id": "Saya makan malam jam delapan.",
+            "en": "I have dinner at eight."
+          },
+          "before": "はちじ",
+          "after": "ばんごはんをたべます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-133-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
+            {
+              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
+              "en": "The shop is open from 10 a.m. to 8 p.m."
+            },
+            {
+              "id": "Kadang-kadang saya menonton TV.",
+              "en": "I sometimes watch TV."
+            }
+          ],
+          "answer": 0,
+          "key": "one-134-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "にちようび", "かようび"],
+          "answer": 0,
+          "key": "one-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tue"],
+          "jp": "かようび",
+          "choices": [
+            {
+              "id": "Selasa",
+              "en": "Tuesday"
+            },
+            {
+              "id": "Minggu",
+              "en": "Sunday"
+            },
+            {
+              "id": "Rabu",
+              "en": "Wednesday"
+            }
+          ],
+          "answer": 0,
+          "key": "one-137-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pm"],
+          "jp": "ごご",
+          "choices": [
+            {
+              "id": "siang, sore (p.m.)",
+              "en": "p.m."
+            },
+            {
+              "id": "Minggu",
+              "en": "Sunday"
+            },
+            {
+              "id": "Selasa",
+              "en": "Tuesday"
+            }
+          ],
+          "answer": 0,
+          "key": "one-135-l03"
         }
       ],
       "sessions": [
@@ -1143,13 +1181,13 @@
             "one-46-l07",
             "one-48-l06",
             "ampm-words",
-            "one-47-l06j",
+            "one-53-l04",
             "kara-read",
-            "one-51-l06j",
             "kara-listen",
-            "one-60-l04",
-            "one-71-l09",
-            "one-52-l06"
+            "one-67-l09",
+            "one-56-l04",
+            "one-51-l06j",
+            "one-71-l09"
           ]
         },
         {
@@ -1165,35 +1203,35 @@
             }
           ],
           "exercises": [
-            "one-89-l06",
+            "one-85-l06",
             "carrier-go",
-            "one-90-l06j",
+            "one-86-l06j",
             "week-a-words",
-            "one-91-l06",
+            "one-87-l06",
             "carrier-zen",
-            "one-92-l06",
+            "one-88-l06j",
             "carrier-gogo",
-            "one-93-l06",
+            "one-95-l04",
             "carrier-you",
-            "one-94-l06",
-            "one-103-l04"
+            "one-96-l09",
+            "one-100-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-130-l06",
+            "one-122-l06",
             "week-b-words",
-            "one-131-l06",
-            "one-143-l02",
-            "one-132-l06",
-            "one-144-l04",
-            "one-133-l06",
-            "one-145-l09",
-            "one-134-l06",
-            "one-146-l03",
-            "one-135-l06",
-            "one-149-l02"
+            "one-123-l06j",
+            "one-131-l02",
+            "one-124-l06",
+            "one-132-l04",
+            "one-125-l06j",
+            "one-133-l09",
+            "one-134-l03",
+            "one-136-l04",
+            "one-137-l02",
+            "one-135-l03"
           ]
         }
       ]
@@ -1368,7 +1406,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:おきます|起きます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:じ|時)ごろ(?:おきます|起きます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -1396,16 +1434,16 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "meaning": {
-            "id": "Ada toilet di seberang lift.",
-            "en": "There's a toilet across from the elevator."
+            "id": "Setiap pagi saya bangun jam enam.",
+            "en": "I get up at six every morning."
           },
-          "before": "エレベーター",
-          "after": "むこうにトイレがあります",
-          "choices": ["の", "は", "も"],
+          "before": "まいあさろくじ",
+          "after": "おきます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-186-l09"
+          "key": "two-174-l09"
         },
         {
           "kind": "drill",
@@ -1427,7 +1465,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-189-l02"
+          "key": "two-177-l02"
         },
         {
           "kind": "drill",
@@ -1439,7 +1477,7 @@
           },
           "tokens": ["ろく", "じ", "ごろ", "おきます"],
           "distractors": ["ごぜん"],
-          "key": "two-184-l06"
+          "key": "two-172-l06"
         },
         {
           "kind": "drill",
@@ -1461,21 +1499,21 @@
             }
           ],
           "answer": 0,
-          "key": "two-190-l03"
+          "key": "two-178-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["six", "hour-o", "eat-masu"],
+          "words": ["coffee", "drink-masen"],
           "meaning": {
-            "id": "Saya makan jam enam.",
-            "en": "I eat at six."
+            "id": "Saya tidak minum kopi.",
+            "en": "I don't drink coffee."
           },
-          "before": "ろくじ",
-          "after": "たべます",
-          "choices": ["に", "は", "も"],
+          "before": "コーヒー",
+          "after": "のみません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-193-l09"
+          "key": "two-181-l09"
         },
         {
           "kind": "drill",
@@ -1497,7 +1535,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-196-l02"
+          "key": "two-184-l02"
         },
         {
           "kind": "drill",
@@ -1509,7 +1547,7 @@
           },
           "tokens": ["に", "じかん", "くらい", "やすみます"],
           "distractors": ["ごぜん"],
-          "key": "two-198-l06"
+          "key": "two-186-l06"
         },
         {
           "kind": "drill",
@@ -1531,7 +1569,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-197-l03"
+          "key": "two-185-l03"
         },
         {
           "kind": "drill",
@@ -1553,7 +1591,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-199-l02"
+          "key": "two-187-l02"
         },
         {
           "kind": "drill",
@@ -1565,7 +1603,7 @@
           },
           "tokens": ["いち", "じかん", "くらい", "べんきょうします"],
           "distractors": ["あく"],
-          "key": "two-218-l06"
+          "key": "two-206-l06"
         },
         {
           "kind": "write",
@@ -1575,11 +1613,11 @@
             "en": "Write: “The shop closes around 8 p.m.”"
           },
           "accept": [
-            "^(?:みせ|店)は(?:午後|ごご)(?:はち|八|8)(?:じ|時)ごろ(?:しまります|閉まります)$"
+            "^(?:みせ|店)は(?:ごご|午後)(?:はち|8|八)(?:じ|時)ごろ(?:しまります|閉まります)$"
           ],
           "example": "みせはごごはちじごろしまります",
           "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "key": "two-219-l07"
+          "key": "two-207-l07"
         },
         {
           "kind": "drill",
@@ -1596,7 +1634,7 @@
               "en": "Monday"
             }
           ],
-          "key": "two-220-l06j"
+          "key": "two-208-l06j"
         },
         {
           "kind": "drill",
@@ -1613,19 +1651,7 @@
               "en": "to open"
             }
           ],
-          "key": "two-222-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["じかん"],
-          "key": "two-223-l06"
+          "key": "two-210-l06j"
         },
         {
           "kind": "drill",
@@ -1641,33 +1667,33 @@
             "いちじかんくらいべんきょうします"
           ],
           "answer": 0,
-          "key": "two-230-l04"
+          "key": "two-214-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["not-much", "tv", "watch-masen"],
+          "meaning": {
+            "id": "Saya jarang menonton TV.",
+            "en": "I don't watch much TV."
+          },
+          "before": "あまりテレビ",
+          "after": "みません",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-220-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["はじまる"],
-          "key": "two-225-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["birthday", "nangatsu"],
-          "meaning": {
-            "id": "Ulang tahunmu bulan apa?",
-            "en": "Which month is your birthday?"
-          },
-          "before": "たんじょうび",
-          "after": "なんがつですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-236-l09"
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["しまる"],
+          "key": "two-211-l06"
         },
         {
           "kind": "drill",
@@ -1679,19 +1705,33 @@
           },
           "choices": ["じかん", "しまります", "にちようび"],
           "answer": 0,
-          "key": "two-233-l04"
+          "key": "two-217-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "meaning": {
+            "id": "Saya jarang minum kopi.",
+            "en": "I don't drink much coffee."
+          },
+          "before": "あまりコーヒー",
+          "after": "のみません",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-224-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["いま"],
-          "key": "two-226-l06"
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["しまる"],
+          "key": "two-213-l06"
         },
         {
           "kind": "drill",
@@ -1703,19 +1743,19 @@
           },
           "tokens": ["みせ", "は", "ごご", "はち", "じ", "ごろ", "しまります"],
           "distractors": ["じかん"],
-          "key": "two-268-l06"
+          "key": "two-248-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["はじまる"],
-          "key": "two-270-l06"
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["いま"],
+          "key": "two-250-l06"
         },
         {
           "kind": "drill",
@@ -1732,7 +1772,7 @@
               "en": "now"
             }
           ],
-          "key": "two-269-l06j"
+          "key": "two-249-l06j"
         },
         {
           "kind": "drill",
@@ -1754,19 +1794,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-281-l02"
+          "key": "two-257-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["twenty-age"],
+          "jp": "はたちです",
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Dua puluh tahun.",
+            "en": "I'm twenty."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["おわる"],
-          "key": "two-271-l06"
+          "decoys": [
+            {
+              "id": "buka",
+              "en": "to open"
+            }
+          ],
+          "key": "two-251-l06j"
         },
         {
           "kind": "drill",
@@ -1782,211 +1827,7 @@
             "かようびからもくようびまでやすみます"
           ],
           "answer": 0,
-          "key": "two-282-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["しまる"],
-          "key": "two-272-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["not-much", "tv", "watch-masen"],
-          "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
-          },
-          "before": "あまりテレビ",
-          "after": "みません",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-283-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["あく"],
-          "key": "two-273-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
-            }
-          ],
-          "answer": 0,
-          "key": "two-284-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["はじまる"],
-          "key": "two-318-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["あく"],
-          "key": "two-319-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["one", "hours-time", "study-masu"],
-          "jp": "いちじかんくらいべんきょうします",
-          "choices": [
-            {
-              "id": "Saya belajar sekitar satu jam.",
-              "en": "I study for about an hour."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
-            }
-          ],
-          "answer": 0,
-          "key": "two-331-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "distractors": ["おわる"],
-          "key": "two-320-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "choices": [
-            "あなたはせんせいです",
-            "みせはごごはちじごろしまります",
-            "ろくじごろおきます"
-          ],
-          "answer": 0,
-          "key": "two-332-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "yes"],
-          "meaning": {
-            "id": "Ya, saya adalah mahasiswa.",
-            "en": "Yes, I am a college student."
-          },
-          "tokens": ["はい、", "がくせい", "です"],
-          "distractors": ["はじまる"],
-          "key": "two-322-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["six", "hour-o", "wake-masu"],
-          "jp": "ろくじごろおきます",
-          "choices": [
-            {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Saya belajar sekitar satu jam.",
-              "en": "I study for about an hour."
-            }
-          ],
-          "answer": 0,
-          "key": "two-333-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "friend", "rina"],
-          "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
-          },
-          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
-          "distractors": ["おわる"],
-          "key": "two-323-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["now-t"],
-          "meaning": {
-            "id": "sekarang",
-            "en": "now"
-          },
-          "choices": ["いま", "しまります", "あきます"],
-          "answer": 0,
-          "key": "two-335-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rina", "friend"],
-          "meaning": {
-            "id": "Dia adalah teman Rina.",
-            "en": "They are Rina’s friend."
-          },
-          "tokens": ["リナさんの", "ともだち", "です"],
-          "distractors": ["しまる"],
-          "key": "two-324-l06"
+          "key": "two-258-l04"
         },
         {
           "kind": "drill",
@@ -2008,7 +1849,253 @@
             }
           ],
           "answer": 0,
-          "key": "two-334-l03"
+          "key": "two-260-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["one", "hours-time", "study-masu"],
+          "jp": "いちじかんくらいべんきょうします",
+          "choices": [
+            {
+              "id": "Saya belajar sekitar satu jam.",
+              "en": "I study for about an hour."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-265-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["now-t"],
+          "meaning": {
+            "id": "sekarang",
+            "en": "now"
+          },
+          "choices": ["いま", "しまります", "あきます"],
+          "answer": 0,
+          "key": "two-261-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["six", "hour-o", "wake-masu"],
+          "jp": "ろくじごろおきます",
+          "choices": [
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Saya belajar sekitar satu jam.",
+              "en": "I study for about an hour."
+            }
+          ],
+          "answer": 0,
+          "key": "two-259-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["あく"],
+          "key": "two-294-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["every-day", "study-masu"],
+          "jp": "まいにちべんきょうします",
+          "meaning": {
+            "id": "Saya belajar setiap hari.",
+            "en": "I study every day."
+          },
+          "decoys": [
+            {
+              "id": "selesai",
+              "en": "to end"
+            }
+          ],
+          "key": "two-295-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Saya libur dari Selasa sampai Kamis.",
+              "en": "I rest from Tuesday to Thursday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-303-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["しまる"],
+          "key": "two-296-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "choices": [
+            "あなたはせんせいです",
+            "みせはごごはちじごろしまります",
+            "ろくじごろおきます"
+          ],
+          "answer": 0,
+          "key": "two-304-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["always", "six", "hour-o", "wake-masu"],
+          "jp": "いつもろくじにおきます",
+          "meaning": {
+            "id": "Saya selalu bangun jam enam.",
+            "en": "I always get up at six."
+          },
+          "decoys": [
+            {
+              "id": "Senin",
+              "en": "Monday"
+            }
+          ],
+          "key": "two-297-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "jp": "みせはごごはちじごろしまります",
+          "choices": [
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Saya istirahat sekitar dua jam.",
+              "en": "I rest for about two hours."
+            },
+            {
+              "id": "Dari Sabtu sampai Minggu.",
+              "en": "From Saturday to Sunday."
+            }
+          ],
+          "answer": 0,
+          "key": "two-305-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["begin-v"],
+          "meaning": {
+            "id": "mulai",
+            "en": "to begin"
+          },
+          "choices": ["はじまる", "しまります", "おわります"],
+          "answer": 0,
+          "key": "two-307-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "tutup (sopan)",
+              "en": "closes (polite)"
+            },
+            {
+              "id": "waktu, jam (lama)",
+              "en": "time, hours"
+            }
+          ],
+          "answer": 0,
+          "key": "two-308-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you"],
+          "jp": "あなた",
+          "choices": [
+            {
+              "id": "kamu",
+              "en": "you"
+            },
+            {
+              "id": "tutup (sopan)",
+              "en": "closes (polite)"
+            },
+            {
+              "id": "selesai (sopan)",
+              "en": "ends (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-306-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["one", "hours-time", "study-masu"],
+          "meaning": {
+            "id": "Saya belajar sekitar satu jam.",
+            "en": "I study for about an hour."
+          },
+          "choices": [
+            "いちじかんくらいべんきょうします",
+            "みせはごごはちじごろしまります",
+            "どようびからにちようびまでです"
+          ],
+          "answer": 0,
+          "key": "two-311-l04"
         }
       ],
       "sessions": [
@@ -2050,15 +2137,15 @@
             "goro-read",
             "goro-guided",
             "ampm-now-words",
-            "two-186-l09",
-            "two-189-l02",
-            "two-184-l06",
-            "two-190-l03",
-            "two-193-l09",
-            "two-196-l02",
-            "two-198-l06",
-            "two-197-l03",
-            "two-199-l02"
+            "two-174-l09",
+            "two-177-l02",
+            "two-172-l06",
+            "two-178-l03",
+            "two-181-l09",
+            "two-184-l02",
+            "two-186-l06",
+            "two-185-l03",
+            "two-187-l02"
           ]
         },
         {
@@ -2068,18 +2155,18 @@
             }
           ],
           "exercises": [
-            "two-218-l06",
-            "two-219-l07",
-            "two-220-l06j",
+            "two-206-l06",
+            "two-207-l07",
+            "two-208-l06j",
             "length-words",
-            "two-222-l06j",
+            "two-210-l06j",
             "goro-listen",
-            "two-223-l06",
-            "two-230-l04",
-            "two-225-l06",
-            "two-236-l09",
-            "two-233-l04",
-            "two-226-l06"
+            "two-214-l04",
+            "two-220-l09",
+            "two-211-l06",
+            "two-217-l04",
+            "two-224-l09",
+            "two-213-l06"
           ]
         },
         {
@@ -2089,35 +2176,35 @@
             }
           ],
           "exercises": [
-            "two-268-l06",
+            "two-248-l06",
             "carrier-kan",
-            "two-270-l06",
+            "two-250-l06",
             "verb-words",
-            "two-269-l06j",
-            "two-281-l02",
-            "two-271-l06",
-            "two-282-l04",
-            "two-272-l06",
-            "two-283-l09",
-            "two-273-l06",
-            "two-284-l03"
+            "two-249-l06j",
+            "two-257-l02",
+            "two-251-l06j",
+            "two-258-l04",
+            "two-260-l03",
+            "two-265-l02",
+            "two-261-l04",
+            "two-259-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-318-l06",
+            "two-294-l06",
             "polite-words",
-            "two-319-l06",
-            "two-331-l02",
-            "two-320-l06",
-            "two-332-l04",
-            "two-322-l06",
-            "two-333-l03",
-            "two-323-l06",
-            "two-335-l04",
-            "two-324-l06",
-            "two-334-l03"
+            "two-295-l06j",
+            "two-303-l02",
+            "two-296-l06",
+            "two-304-l04",
+            "two-297-l06j",
+            "two-305-l03",
+            "two-307-l04",
+            "two-308-l02",
+            "two-306-l03",
+            "two-311-l04"
           ]
         }
       ]
@@ -2348,75 +2435,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-371-l03"
+          "key": "three-343-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["まいつき"],
-          "key": "three-372-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Tokonya tutup sekitar jam delapan malam.",
-              "en": "The shop closes around 8 p.m."
-            },
-            {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
-            }
-          ],
-          "answer": 0,
-          "key": "three-373-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["when-q"],
-          "jp": "いつ",
-          "choices": [
-            {
-              "id": "kapan",
-              "en": "when"
-            },
-            {
-              "id": "setiap bulan",
-              "en": "every month"
-            },
-            {
-              "id": "buka (sopan)",
-              "en": "opens (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-375-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "older-sister"],
-          "meaning": {
-            "id": "Dia adalah kakak perempuan saya.",
-            "en": "They are my older sister."
-          },
-          "tokens": ["わたし", "の", "あね", "です"],
-          "distractors": ["まいつき"],
-          "key": "three-378-l06"
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["いつ"],
+          "key": "three-344-l06"
         },
         {
           "kind": "drill",
@@ -2438,41 +2469,97 @@
             }
           ],
           "answer": 0,
-          "key": "three-379-l02"
+          "key": "three-345-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "jp": "みせはごごはちじごろしまります",
+          "words": ["when-q"],
+          "jp": "いつ",
           "choices": [
+            {
+              "id": "kapan",
+              "en": "when"
+            },
+            {
+              "id": "setiap bulan",
+              "en": "every month"
+            },
+            {
+              "id": "buka (sopan)",
+              "en": "opens (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-347-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["おととい"],
+          "key": "three-350-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
+          "choices": [
+            {
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
+            },
             {
               "id": "Tokonya tutup sekitar jam delapan malam.",
               "en": "The shop closes around 8 p.m."
             },
             {
-              "id": "Saya istirahat sekitar dua jam.",
-              "en": "I rest for about two hours."
-            },
-            {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
+              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
+              "en": "The shop is open from 10 a.m. to 8 p.m."
             }
           ],
           "answer": 0,
-          "key": "three-377-l03"
+          "key": "three-351-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you", "teacher"],
+          "jp": "あなたはせんせいです",
+          "choices": [
+            {
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            },
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            }
+          ],
+          "answer": 0,
+          "key": "three-349-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["わたし", "も", "がくせい", "です"],
-          "distractors": ["おととい"],
-          "key": "three-384-l06"
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["あさって"],
+          "key": "three-356-l06"
         },
         {
           "kind": "drill",
@@ -2494,7 +2581,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-376-l02"
+          "key": "three-348-l02"
         },
         {
           "kind": "drill",
@@ -2516,19 +2603,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-381-l03"
+          "key": "three-353-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "student"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["ともだち", "も", "がくせい", "です"],
-          "distractors": ["おととい"],
-          "key": "three-390-l06"
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["いつ"],
+          "key": "three-362-l06"
         },
         {
           "kind": "drill",
@@ -2545,7 +2632,7 @@
               "en": "Monday"
             }
           ],
-          "key": "three-414-l06j"
+          "key": "three-386-l06j"
         },
         {
           "kind": "write",
@@ -2557,7 +2644,7 @@
           "accept": ["^(?:にちようび|日曜日|日曜)です$"],
           "example": "にちようびです",
           "words": ["sun"],
-          "key": "three-413-l07"
+          "key": "three-385-l07"
         },
         {
           "kind": "drill",
@@ -2569,31 +2656,7 @@
           },
           "tokens": ["いつ", "はじまります", "か"],
           "distractors": ["まいつき"],
-          "key": "three-415-l06"
-        },
-        {
-          "kind": "write",
-          "target": "itsu",
-          "prompt": {
-            "id": "Tulis: “Mulai sekarang.”",
-            "en": "Write: “It starts now.”"
-          },
-          "accept": ["^(?:いま|今)(?:はじまります|始まります)$"],
-          "example": "いまはじまります",
-          "words": ["now-t", "begin-masu"],
-          "key": "three-416-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["day-off", "when-q"],
-          "meaning": {
-            "id": "Liburnya kapan?",
-            "en": "When is your day off?"
-          },
-          "tokens": ["やすみ", "は", "いつ", "ですか"],
-          "distractors": ["おととい"],
-          "key": "three-412-l06"
+          "key": "three-387-l06"
         },
         {
           "kind": "drill",
@@ -2609,19 +2672,19 @@
             "みせはごごはちじごろしまります"
           ],
           "answer": 0,
-          "key": "three-428-l04"
+          "key": "three-396-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "book"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Ini adalah buku.",
-            "en": "This is a book."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["これ", "は", "ほん", "です"],
-          "distractors": ["まいつき"],
-          "key": "three-418-l06"
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["あさって"],
+          "key": "three-390-l06"
         },
         {
           "kind": "drill",
@@ -2633,7 +2696,55 @@
           },
           "choices": ["おととい", "なつやすみ", "まいしゅう"],
           "answer": 0,
-          "key": "three-431-l04"
+          "key": "three-399-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["おととい"],
+          "key": "three-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["two-days-later"],
+          "meaning": {
+            "id": "lusa",
+            "en": "day after tomorrow"
+          },
+          "choices": ["あさって", "なつやすみ", "いつ"],
+          "answer": 0,
+          "key": "three-402-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["day-off", "when-q"],
+          "meaning": {
+            "id": "Liburnya kapan?",
+            "en": "When is your day off?"
+          },
+          "tokens": ["やすみ", "は", "いつ", "ですか"],
+          "distractors": ["おととい"],
+          "key": "three-418-l06"
+        },
+        {
+          "kind": "write",
+          "target": "itsu",
+          "prompt": {
+            "id": "Tulis: “Mulai sekarang.”",
+            "en": "Write: “It starts now.”"
+          },
+          "accept": ["^(?:いま|今)(?:はじまります|始まります)$"],
+          "example": "いまはじまります",
+          "words": ["now-t", "begin-masu"],
+          "key": "three-419-l07"
         },
         {
           "kind": "drill",
@@ -2645,7 +2756,31 @@
           },
           "tokens": ["なつやすみ", "は", "いつ", "からですか"],
           "distractors": ["ごぜん"],
-          "key": "three-450-l06"
+          "key": "three-420-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "choices": ["わたしはせいとです", "なつやすみはいつからですか", "やすみはいつですか"],
+          "answer": 0,
+          "key": "three-428-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["あさって"],
+          "key": "three-421-l06"
         },
         {
           "kind": "drill",
@@ -2667,104 +2802,17 @@
             }
           ],
           "answer": 0,
-          "key": "three-463-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "pencil"],
-          "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
-          },
-          "tokens": ["それ", "は", "えんぴつ", "です"],
-          "distractors": ["やすみ"],
-          "key": "three-451-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "choices": ["わたしはせいとです", "なつやすみはいつからですか", "やすみはいつですか"],
-          "answer": 0,
-          "key": "three-464-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["over", "notebook"],
-          "meaning": {
-            "id": "Yang di sana adalah buku tulis.",
-            "en": "That one over there is a notebook."
-          },
-          "tokens": ["あれ", "は", "ノート", "です"],
-          "distractors": ["まいしゅう"],
-          "key": "three-452-l06"
+          "key": "three-427-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["day-off", "when-q"],
-          "jp": "やすみはいつですか",
+          "words": ["student"],
+          "jp": "がくせい",
           "choices": [
             {
-              "id": "Liburnya kapan?",
-              "en": "When is your day off?"
-            },
-            {
-              "id": "Libur musim panas mulai kapan?",
-              "en": "When does summer break start?"
-            },
-            {
-              "id": "Kapan mulainya?",
-              "en": "When does it start?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-465-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "what"],
-          "meaning": {
-            "id": "Itu apa?",
-            "en": "What is that?"
-          },
-          "tokens": ["それ", "は", "なん", "ですか"],
-          "distractors": ["いつ"],
-          "key": "three-453-l06"
-        },
-        {
-          "key": "three-469-l05",
-          "kind": "match",
-          "words": ["two-days-later", "every-week", "every-month", "day-off"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dictionary", "which"],
-          "meaning": {
-            "id": "Kamusnya yang mana?",
-            "en": "Which one is the dictionary?"
-          },
-          "tokens": ["じしょ", "は", "どれ", "ですか"],
-          "distractors": ["まいしゅう"],
-          "key": "three-454-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you"],
-          "jp": "あなた",
-          "choices": [
-            {
-              "id": "kamu",
-              "en": "you"
+              "id": "mahasiswa",
+              "en": "college student"
             },
             {
               "id": "libur musim panas",
@@ -2776,19 +2824,12 @@
             }
           ],
           "answer": 0,
-          "key": "three-466-l03"
+          "key": "three-430-l03"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "dictionary"],
-          "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
-          },
-          "tokens": ["これ", "は", "じしょ", "です"],
-          "distractors": ["あさって"],
-          "key": "three-455-l06"
+          "key": "three-433-l05",
+          "kind": "match",
+          "words": ["two-days-later", "every-week", "every-month", "day-off"]
         },
         {
           "kind": "drill",
@@ -2800,7 +2841,63 @@
           },
           "choices": ["いつ", "なつやすみ", "おととい"],
           "answer": 0,
-          "key": "three-467-l04"
+          "key": "three-431-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sun"],
+          "jp": "にちようびです",
+          "choices": [
+            {
+              "id": "Hari Minggu.",
+              "en": "It's Sunday."
+            },
+            {
+              "id": "Libur musim panas mulai kapan?",
+              "en": "When does summer break start?"
+            },
+            {
+              "id": "Tokonya tutup sekitar jam delapan malam.",
+              "en": "The shop closes around 8 p.m."
+            }
+          ],
+          "answer": 0,
+          "key": "three-435-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["teacher"],
+          "jp": "せんせい",
+          "choices": [
+            {
+              "id": "guru",
+              "en": "teacher"
+            },
+            {
+              "id": "libur musim panas",
+              "en": "summer break"
+            },
+            {
+              "id": "kemarin lusa",
+              "en": "day before yesterday"
+            }
+          ],
+          "answer": 0,
+          "key": "three-438-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "choices": ["わたしはりゅうがくせいです", "なつやすみはいつからですか", "にちようびです"],
+          "answer": 0,
+          "key": "three-436-l04"
         }
       ],
       "sessions": [
@@ -2812,17 +2909,17 @@
           ],
           "exercises": [
             "day-words",
-            "three-371-l03",
-            "three-372-l06",
-            "three-373-l02",
-            "three-375-l03",
-            "three-378-l06",
-            "three-379-l02",
-            "three-377-l03",
-            "three-384-l06",
-            "three-376-l02",
-            "three-381-l03",
-            "three-390-l06"
+            "three-343-l03",
+            "three-344-l06",
+            "three-345-l02",
+            "three-347-l03",
+            "three-350-l06",
+            "three-351-l02",
+            "three-349-l03",
+            "three-356-l06",
+            "three-348-l02",
+            "three-353-l03",
+            "three-362-l06"
           ]
         },
         {
@@ -2861,34 +2958,34 @@
           ],
           "exercises": [
             "itsu-guided",
-            "three-414-l06j",
-            "three-413-l07",
-            "three-415-l06",
-            "three-416-l07",
-            "three-412-l06",
+            "three-386-l06j",
+            "three-385-l07",
+            "three-387-l06",
             "itsu-listen",
             "itsu-read",
             "every-words",
-            "three-428-l04",
-            "three-418-l06",
-            "three-431-l04"
+            "three-396-l04",
+            "three-390-l06",
+            "three-399-l04",
+            "three-391-l06",
+            "three-402-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-450-l06",
-            "three-463-l02",
-            "three-451-l06",
-            "three-464-l04",
-            "three-452-l06",
-            "three-465-l03",
-            "three-453-l06",
-            "three-469-l05",
-            "three-454-l06",
-            "three-466-l03",
-            "three-455-l06",
-            "three-467-l04"
+            "three-418-l06",
+            "three-419-l07",
+            "three-420-l06",
+            "three-428-l04",
+            "three-421-l06",
+            "three-427-l02",
+            "three-430-l03",
+            "three-433-l05",
+            "three-431-l04",
+            "three-435-l02",
+            "three-438-l03",
+            "three-436-l04"
           ]
         }
       ]
@@ -3058,8 +3155,8 @@
             "en": "Say you rest for about two hours."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:二|に|2)(?:じかん|時間)くらい(?:やすみます|休みます)$",
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:二|に|2)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:2|に|二)(?:じかん|時間)くらい(?:やすみます|休みます)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:2|に|二)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
           ],
           "example": "にじかんくらいやすみます",
           "words": ["self", "two", "hours-time", "rest-masu"]
@@ -3086,34 +3183,34 @@
           },
           "tokens": ["なつやすみ", "は", "はち", "がつ", "からです"],
           "distractors": ["ごご"],
-          "key": "four-507-l06"
+          "key": "four-471-l06"
         },
         {
-          "key": "four-510-l05",
+          "key": "four-474-l05",
           "kind": "match",
           "words": ["end-masu", "open-masu", "shut-masu", "when-q"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pm"],
-          "jp": "ごご",
+          "words": ["mon"],
+          "jp": "げつようび",
           "choices": [
             {
-              "id": "siang, sore (p.m.)",
-              "en": "p.m."
+              "id": "Senin",
+              "en": "Monday"
             },
             {
               "id": "libur musim panas",
               "en": "summer break"
             },
             {
-              "id": "kemarin lusa",
-              "en": "day before yesterday"
+              "id": "lusa",
+              "en": "day after tomorrow"
             }
           ],
           "answer": 0,
-          "key": "four-511-l03"
+          "key": "four-475-l03"
         },
         {
           "kind": "drill",
@@ -3127,11 +3224,95 @@
           "after": "はちがつからです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-509-l09"
+          "key": "four-473-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["wed"],
+          "jp": "すいようび",
+          "choices": [
+            {
+              "id": "Rabu",
+              "en": "Wednesday"
+            },
+            {
+              "id": "libur musim panas",
+              "en": "summer break"
+            },
+            {
+              "id": "lusa",
+              "en": "day after tomorrow"
+            }
+          ],
+          "answer": 0,
+          "key": "four-476-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
+          },
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["かようび"],
+          "key": "four-478-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["day-off", "when-q"],
+          "jp": "やすみはいつですか",
+          "choices": [
+            {
+              "id": "Liburnya kapan?",
+              "en": "When is your day off?"
+            },
+            {
+              "id": "Libur musim panas mulai kapan?",
+              "en": "When does summer break start?"
+            },
+            {
+              "id": "Kapan mulainya?",
+              "en": "When does it start?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-477-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["summer-break", "eight", "month-o"],
+          "meaning": {
+            "id": "Libur musim panas mulai bulan Agustus.",
+            "en": "Summer break starts in August."
+          },
+          "choices": [
+            "なつやすみははちがつからです",
+            "なつやすみはいつからですか",
+            "いまはじまります"
+          ],
+          "answer": 0,
+          "key": "four-499-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
+          },
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["もくようび"],
+          "key": "four-500-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["tue"],
           "jp": "かようび",
           "choices": [
@@ -3149,19 +3330,74 @@
             }
           ],
           "answer": 0,
-          "key": "four-512-l02"
+          "key": "four-538-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["thu"],
+          "jp": "もくようび",
+          "choices": [
+            {
+              "id": "Kamis",
+              "en": "Thursday"
+            },
+            {
+              "id": "libur musim panas",
+              "en": "summer break"
+            },
+            {
+              "id": "libur",
+              "en": "day off"
+            }
+          ],
+          "answer": 0,
+          "key": "four-540-l02"
+        },
+        {
+          "kind": "write",
+          "target": "kara",
+          "prompt": {
+            "id": "Tulis: “Libur musim panas mulai bulan Agustus.”",
+            "en": "Write: “Summer break starts in August.”"
+          },
+          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|8|八)(?:がつ|月)からです$"],
+          "example": "なつやすみははちがつからです",
+          "words": ["summer-break", "eight", "month-o"],
+          "key": "four-501-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pm"],
+          "meaning": {
+            "id": "siang, sore (p.m.)",
+            "en": "p.m."
+          },
+          "choices": ["ごご", "なつやすみ", "おととい"],
+          "answer": 0,
+          "key": "four-502-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["eraser", "which"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Penghapusnya yang mana?",
-            "en": "Which one is the eraser?"
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "tokens": ["けしゴム", "は", "どれ", "ですか"],
-          "distractors": ["ごご"],
-          "key": "four-514-l06"
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["すいようび"],
+          "key": "four-504-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["am"],
+          "jp": "ごぜん",
+          "choices": ["ごぜん", "なつやすみ", "まいしゅう"],
+          "answer": 0,
+          "key": "four-541-l02j"
         },
         {
           "kind": "drill",
@@ -3183,147 +3419,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-513-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "book", "dictionary"],
-          "meaning": {
-            "id": "Buku ini adalah kamus.",
-            "en": "This book is a dictionary."
-          },
-          "tokens": ["この", "ほん", "は", "じしょ", "です"],
-          "distractors": ["げつようび"],
-          "key": "four-535-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kara",
-          "prompt": {
-            "id": "Tulis: “Libur musim panas mulai bulan Agustus.”",
-            "en": "Write: “Summer break starts in August.”"
-          },
-          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|八|8)(?:がつ|月)からです$"],
-          "example": "なつやすみははちがつからです",
-          "words": ["summer-break", "eight", "month-o"],
-          "key": "four-536-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["over-n", "person", "teacher"],
-          "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
-          },
-          "tokens": ["あの", "ひと", "は", "せんせい", "です"],
-          "distractors": ["げつようび"],
-          "key": "four-538-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["pm"],
-          "meaning": {
-            "id": "siang, sore (p.m.)",
-            "en": "p.m."
-          },
-          "choices": ["ごご", "なつやすみ", "おととい"],
-          "answer": 0,
-          "key": "four-549-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "pen", "ballpoint"],
-          "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
-          },
-          "tokens": ["その", "ペン", "は", "ボールペン", "です"],
-          "distractors": ["もくようび"],
-          "key": "four-539-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["summer-break", "eight", "month-o"],
-          "meaning": {
-            "id": "Libur musim panas mulai bulan Agustus.",
-            "en": "Summer break starts in August."
-          },
-          "choices": [
-            "なつやすみははちがつからです",
-            "なつやすみはいつからですか",
-            "いまはじまります"
-          ],
-          "answer": 0,
-          "key": "four-547-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["which-n", "book"],
-          "meaning": {
-            "id": "Buku yang mana?",
-            "en": "Which book?"
-          },
-          "tokens": ["どの", "ほん", "ですか"],
-          "distractors": ["げつようび"],
-          "key": "four-540-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sat", "sun"],
-          "meaning": {
-            "id": "Dari Sabtu sampai Minggu.",
-            "en": "From Saturday to Sunday."
-          },
-          "choices": [
-            "どようびからにちようびまでです",
-            "なつやすみははちがつからです",
-            "やすみはいつですか"
-          ],
-          "answer": 0,
-          "key": "four-550-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "book"],
-          "meaning": {
-            "id": "Buku yang ini.",
-            "en": "This book."
-          },
-          "tokens": ["この", "ほん", "です"],
-          "distractors": ["ごご"],
-          "key": "four-541-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mon"],
-          "meaning": {
-            "id": "Senin",
-            "en": "Monday"
-          },
-          "choices": ["げつようび", "なつやすみ", "あさって"],
-          "answer": 0,
-          "key": "four-552-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "what"],
-          "meaning": {
-            "id": "Ini apa?",
-            "en": "What is this?"
-          },
-          "tokens": ["これ", "は", "なん", "ですか"],
-          "distractors": ["げつようび"],
-          "key": "four-542-l06"
+          "key": "four-542-l03"
         },
         {
           "kind": "drill",
@@ -3339,7 +3435,31 @@
             "やすみはいつですか"
           ],
           "answer": 0,
-          "key": "four-553-l04"
+          "key": "four-503-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["げつようび"],
+          "key": "four-507-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mon"],
+          "meaning": {
+            "id": "Senin",
+            "en": "Monday"
+          },
+          "choices": ["げつようび", "なつやすみ", "あさって"],
+          "answer": 0,
+          "key": "four-505-l04"
         }
       ],
       "sessions": [
@@ -3349,32 +3469,32 @@
             "mix-read",
             "mix-listen",
             "kara-transfer",
-            "four-507-l06",
-            "four-510-l05",
+            "four-471-l06",
+            "four-474-l05",
             "kurai-transfer",
-            "four-511-l03",
-            "four-509-l09",
-            "four-512-l02",
+            "four-475-l03",
+            "four-473-l09",
+            "four-476-l02",
             "itsu-transfer",
-            "four-514-l06",
-            "four-513-l03"
+            "four-478-l06",
+            "four-477-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-535-l06",
-            "four-536-l07",
-            "four-538-l06",
-            "four-549-l04",
-            "four-539-l06",
-            "four-547-l04",
-            "four-540-l06",
-            "four-550-l04",
-            "four-541-l06",
-            "four-552-l04",
-            "four-542-l06",
-            "four-553-l04"
+            "four-499-l04",
+            "four-500-l06",
+            "four-538-l03",
+            "four-540-l02",
+            "four-501-l07",
+            "four-502-l04",
+            "four-504-l06",
+            "four-541-l02j",
+            "four-542-l03",
+            "four-503-l04",
+            "four-507-l06",
+            "four-505-l04"
           ]
         }
       ]
@@ -3396,7 +3516,7 @@
             "en": "Say you rest from Tuesday to Thursday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
           ],
           "example": "かようびからもくようびまでやすみます",
           "words": ["self", "tue", "thu", "rest-masu"]
@@ -3410,8 +3530,8 @@
             "en": "Say you study for about an hour."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|一|1)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:いち|一|1)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|1|一)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|1|一)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
           ],
           "example": "いちじかんくらいべんきょうします",
           "words": ["self", "one", "hours-time", "study-masu"]
@@ -3517,14 +3637,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "how-many"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
           },
-          "tokens": ["はこ", "は", "いくつ", "ですか"],
-          "distractors": ["かようび"],
-          "key": "palm-580-l06"
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["すいようび"],
+          "key": "palm-543-l06"
         },
         {
           "kind": "drill",
@@ -3540,7 +3660,7 @@
             "いまはじまります"
           ],
           "answer": 0,
-          "key": "palm-582-l04"
+          "key": "palm-545-l04"
         },
         {
           "kind": "drill",
@@ -3562,45 +3682,23 @@
             }
           ],
           "answer": 0,
-          "key": "palm-583-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sun"],
-          "jp": "にちようびです",
-          "choices": [
-            {
-              "id": "Hari Minggu.",
-              "en": "It's Sunday."
-            },
-            {
-              "id": "Libur musim panas mulai kapan?",
-              "en": "When does summer break start?"
-            },
-            {
-              "id": "Libur musim panas mulai bulan Agustus.",
-              "en": "Summer break starts in August."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-581-l02"
+          "key": "palm-546-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "mittsu"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "tokens": ["はこ", "は", "みっつ", "です"],
-          "distractors": ["ごご"],
-          "key": "palm-584-l06"
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["かようび"],
+          "key": "palm-547-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["now-t", "begin-masu"],
           "jp": "いまはじまります",
           "choices": [
@@ -3618,23 +3716,45 @@
             }
           ],
           "answer": 0,
-          "key": "palm-587-l03"
+          "key": "palm-548-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["one", "hours-time", "study-masu"],
+          "words": ["two", "hours-time", "rest-masu"],
           "meaning": {
-            "id": "Saya belajar sekitar satu jam.",
-            "en": "I study for about an hour."
+            "id": "Saya istirahat sekitar dua jam.",
+            "en": "I rest for about two hours."
           },
           "choices": [
-            "いちじかんくらいべんきょうします",
+            "にじかんくらいやすみます",
             "なつやすみははちがつからです",
-            "やすみはいつですか"
+            "なつやすみはいつからですか"
           ],
           "answer": 0,
-          "key": "palm-586-l04"
+          "key": "palm-549-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["summer-break", "eight", "month-o"],
+          "jp": "なつやすみははちがつからです",
+          "choices": [
+            {
+              "id": "Libur musim panas mulai bulan Agustus.",
+              "en": "Summer break starts in August."
+            },
+            {
+              "id": "Libur musim panas mulai kapan?",
+              "en": "When does summer break start?"
+            },
+            {
+              "id": "Mulai sekarang.",
+              "en": "It starts now."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-554-l03"
         },
         {
           "kind": "drill",
@@ -3656,7 +3776,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-585-l02"
+          "key": "palm-544-l02"
         }
       ],
       "sessions": [
@@ -3665,16 +3785,16 @@
           "exercises": [
             "palm-kara",
             "palm-listen",
-            "palm-580-l06",
-            "palm-582-l04",
-            "palm-583-l03",
+            "palm-543-l06",
+            "palm-545-l04",
+            "palm-546-l03",
             "palm-goro",
-            "palm-581-l02",
-            "palm-584-l06",
-            "palm-587-l03",
+            "palm-547-l06",
+            "palm-548-l02",
+            "palm-549-l04",
             "palm-itsu",
-            "palm-586-l04",
-            "palm-585-l02"
+            "palm-554-l03",
+            "palm-544-l02"
           ]
         }
       ]
@@ -3696,7 +3816,7 @@
             "en": "Say you study from Monday to Friday."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
           "example": "げつようびからきんようびまでべんきょうします",
           "words": ["self", "mon", "fri", "study-masu"]
@@ -3710,7 +3830,7 @@
             "en": "Say you get up around six."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:ろく|六|6)(?:じ|時)ごろ(?:おきます|起きます)$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:じ|時)ごろ(?:おきます|起きます)$"
           ],
           "example": "ろくじごろおきます",
           "words": ["self", "six", "hour-o", "wake-masu"]
@@ -3856,56 +3976,34 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["two", "hours-time", "rest-masu"],
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
           "meaning": {
-            "id": "Saya istirahat sekitar dua jam.",
-            "en": "I rest for about two hours."
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
           },
           "choices": [
-            "にじかんくらいやすみます",
+            "みせはごごはちじごろしまります",
             "なつやすみははちがつからです",
-            "なつやすみはいつからですか"
+            "やすみはいつですか"
           ],
           "answer": 0,
-          "key": "review-612-l04"
+          "key": "review-575-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup", "how-many"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "tokens": ["コップ", "は", "いくつ", "ですか"],
-          "distractors": ["げつようび"],
-          "key": "review-614-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["すいようび"],
+          "key": "review-577-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["summer-break", "eight", "month-o"],
-          "jp": "なつやすみははちがつからです",
-          "choices": [
-            {
-              "id": "Libur musim panas mulai bulan Agustus.",
-              "en": "Summer break starts in August."
-            },
-            {
-              "id": "Libur musim panas mulai kapan?",
-              "en": "When does summer break start?"
-            },
-            {
-              "id": "Mulai sekarang.",
-              "en": "It starts now."
-            }
-          ],
-          "answer": 0,
-          "key": "review-615-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["now-t", "begin-masu"],
           "jp": "いまはじまります",
           "choices": [
@@ -3923,7 +4021,29 @@
             }
           ],
           "answer": 0,
-          "key": "review-613-l02"
+          "key": "review-578-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["summer-break", "when-q"],
+          "jp": "なつやすみはいつからですか",
+          "choices": [
+            {
+              "id": "Libur musim panas mulai kapan?",
+              "en": "When does summer break start?"
+            },
+            {
+              "id": "Mulai sekarang.",
+              "en": "It starts now."
+            },
+            {
+              "id": "Hari Minggu.",
+              "en": "It's Sunday."
+            }
+          ],
+          "answer": 0,
+          "key": "review-576-l02"
         }
       ],
       "sessions": [
@@ -3939,13 +4059,13 @@
             "review-words-verbs",
             "review-itsu",
             "review-words-polite",
-            "review-612-l04",
+            "review-575-l04",
             "review-words-span",
-            "review-614-l06",
+            "review-577-l06",
             "review-words-days",
-            "review-615-l03",
+            "review-578-l03",
             "review-words-every",
-            "review-613-l02"
+            "review-576-l02"
           ]
         }
       ]

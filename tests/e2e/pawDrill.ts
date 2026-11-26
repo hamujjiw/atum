@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import { trailingMark } from '../../src/domain/layoutScale'
 import { meaningTiles, type PawDrill } from '../../src/domain/pawDrill'
 
 // Teks Jepang ditampilkan per kata, jadi nama tombolnya berspasi.
@@ -14,9 +15,16 @@ const loose = (text: string) =>
 export async function answerDrill(page: Page, drill: PawDrill) {
   if (drill.type === 'L06') {
     const bank = page.getByRole('group', { name: 'Potongan kata' })
-    for (const token of drill.jp ? meaningTiles(drill.meaning!.id) : drill.tokens!)
+    const tokens = drill.jp ? meaningTiles(drill.meaning!.id) : drill.tokens!
+    // Tanda akhir kalimat (？ 。 ！) tampil sendiri di ujung kalimat, bukan di ubinnya (OrderExercise).
+    const end = drill.jp ? null : trailingMark([...tokens, ...(drill.distractors ?? [])])
+    for (const token of tokens)
       await bank
-        .getByRole('button', { name: loose(token) })
+        .getByRole('button', {
+          name: loose(
+            end && token === tokens[end.index] ? token.slice(0, -end.mark.length) : token,
+          ),
+        })
         .first()
         .click()
     return

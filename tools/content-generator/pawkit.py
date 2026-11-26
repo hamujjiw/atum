@@ -95,7 +95,7 @@ class Paw:
                 for key in value:
                     entry = KNOWN[key]
                     forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
-                forms = sorted({hira(f) for f in forms}, key=len, reverse=True)
+                forms = sorted({hira(f) for f in forms}, key=lambda f: (-len(f), f))
                 out += '(?:' + '|'.join(re.escape(f) for f in forms) + ')'
         return f'^{out}$'
 

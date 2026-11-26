@@ -76,12 +76,22 @@ const bare = (question: Question): Question => ({ ...question, bare: true })
 /** Ujian kota: satu soal tiap Paw kota itu (dengar dan baca bergantian), lalu satu soal baca tanpa bantuan tiap tiga Paw. */
 function cityExam(id: string, pawIds: readonly string[]): ExamContent {
   const paws = pawIds.map((pawId) => pools.get(pawId)!)
+  // Paw yang berdekatan bisa berbagi kalimat, jadi tiap soal memakai kalimat yang belum dipakai soal lain.
+  const said = new Set<string>()
+  const pick = (candidates: Question[]) => {
+    const question =
+      candidates.find((candidate) => !said.has(sentenceOf(candidate))) ?? candidates[0]!
+    said.add(sentenceOf(question))
+    return question
+  }
   return {
     id,
     passScore: PASS,
     questions: [
-      ...paws.map((pool, index) => (index % 2 ? pool.read[0]! : pool.listen.at(-1)!)),
-      ...paws.flatMap((pool, index) => (index % 3 === 2 ? [bare(pool.read.at(-1)!)] : [])),
+      ...paws.map((pool, index) => pick(index % 2 ? pool.read : [...pool.listen].reverse())),
+      ...paws.flatMap((pool, index) =>
+        index % 3 === 2 ? [bare(pick([...pool.read].reverse()))] : [],
+      ),
     ],
   }
 }
