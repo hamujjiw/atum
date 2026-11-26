@@ -82,7 +82,7 @@ def _build():
     L = p.line
     p.carriers += [
         p.make_carrier('急', 'isogu-v', 'いそ'),
-        p.make_carrier('城', 'shiro', 'しろ', 'okayamajou'),
+        p.make_carrier('城', 'okayamajou', 'じょう', 'shiro'),
         p.make_carrier('橋', 'hashi-bridge', 'はし', 'setooohashi'),
         p.make_carrier('歩', 'walk-v', 'ある'),
         p.make_carrier('渡', 'cross-v', 'わた'),
@@ -147,7 +147,7 @@ def _build():
                 understand('s1-read-isogu', 'read', [ISOGEBA_MANIAU], [ISOGANAKEREBA_NG], [KADO_MAGARU]),
                 understand('s1-read-tsukiatari', 'read', [TSUKIATARI_BA], [HASHI_WATARU], [SHINGOU_MAGARU]),
                 p.carrier_q('s1-carrier-isogu', 'isogu-v', ['isogu-v', 'walk-v', 'cross-v']),
-                p.carrier_q('s1-carrier-shiro', 'shiro', ['shiro', 'okayamajou', 'teien']),
+                p.carrier_q('s1-carrier-shiro', 'okayamajou', ['okayamajou', 'shiro', 'teien']),
                 p.carrier_q('s1-carrier-hashi', 'hashi-bridge', ['hashi-bridge', 'kousaten', 'shingou']),
                 p.write(
                     's1-write-aruku',

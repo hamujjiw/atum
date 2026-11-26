@@ -15,7 +15,7 @@ GENERATOR_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if GENERATOR_DIR not in sys.path:
     sys.path.insert(0, GENERATOR_DIR)
 
-import paw18  # noqa: E402, F401  daftarkan kata Paw 01–18 ke pawkit.KNOWN (read-only)
+import paw36  # noqa: E402, F401  daftarkan kata Paw 01–36 ke pawkit.KNOWN (read-only)
 import pawkit  # noqa: E402
 from pawkit import hira, match, step, text, understand, word  # noqa: E402
 

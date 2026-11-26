@@ -130,20 +130,25 @@ for (const chat of read('content/chats.json').chats)
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
 // Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
-// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18).
+// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18);
+// Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16).
 for (const file of readdirSync('content')
   .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
   .sort()) {
   const pawNum = Number(file.slice(4, 6))
-  const isHiroshima = pawNum >= 19
-  const city = isHiroshima ? 'hiroshima' : 'fukuoka'
-  const pack = isHiroshima
-    ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1)
-    : 1
+  const isOkayama = pawNum >= 37 && pawNum <= 52
+  const isHiroshima = pawNum >= 19 && pawNum <= 36
+  const isExtendedPaw = isHiroshima || isOkayama
+  const city = isOkayama ? 'okayama' : isHiroshima ? 'hiroshima' : 'fukuoka'
+  const pack = isOkayama
+    ? (unitPack.get(`k2-u${pawNum - 36}`) ?? unitPack.get('k2-u1') ?? 1)
+    : isHiroshima
+      ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1)
+      : 1
   const paw = read(join('content', file))
   const line = (jp) => [false, true].forEach((slow) => add(jp, slow, pack, false, city))
   for (const { jp } of paw.words) add(jp, false, pack, false, city)
-  if (isHiroshima) {
+  if (isExtendedPaw) {
     for (const carrier of paw.carriers ?? []) {
       if (carrier.example?.kana) add(carrier.example.kana, false, pack, false, city)
       if (carrier.example?.jp) add(carrier.example.jp, false, pack, false, city)
@@ -153,13 +158,18 @@ for (const file of readdirSync('content')
     for (const card of step.cards) for (const { jp } of card.examples ?? []) line(jp)
     for (const q of step.exercises) {
       if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
-      else if (isHiroshima && q.kind === 'read') for (const { jp } of q.lines) line(jp)
-      else if (isHiroshima && q.kind === 'write') {
+      else if (isExtendedPaw && q.kind === 'read') for (const { jp } of q.lines) line(jp)
+      else if (isExtendedPaw && q.kind === 'write') {
         if (q.example) line(q.example)
         if (q.context?.jp) line(q.context.jp)
       }
     }
   }
+}
+// Tes tiket Okayama → Kobe: daftarkan seluruh teks Jepang ke pack ujian terakhir Okayama.
+{
+  const ticketPack = EXAM_PACK + 16
+  walk(read('content/tiket-kobe.json'), undefined, ticketPack, false, 'okayama')
 }
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
 {

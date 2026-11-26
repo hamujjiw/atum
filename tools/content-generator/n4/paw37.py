@@ -11,8 +11,7 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 
 def _build():
     words = [
-        # --- Kosakata baru khusus paw-37 (menggenapi 28 target kosakata kunci bersama kata N5) ---
-        n4_word('okayama', 'おかやま', 'Okayama', 'Okayama', '岡山'),
+        # --- Kosakata baru khusus paw-37 (menggenapi 28 target kosakata kunci bersama kata N5; `okayama` sudah ada di paw-36) ---
         n4_word('onaka', 'おなか', 'perut', 'stomach', 'お腹'),
         n4_word('suku-v', 'すく', 'kosong (perut)', 'to get empty (stomach)', '空く'),
         n4_word('nodo', 'のど', 'tenggorokan', 'throat', '喉'),
@@ -131,7 +130,7 @@ def _build():
     groups = {
         'body': ['onaka', 'suku-v', 'nodo', 'kawaku-v'],
         'trouble': ['atama', 'itai-a', 'tsukareru-v', 'nakusu-v'],
-        'lost': ['okayama', 'mayou-v', 'wasureru-v', 'hajimete'],
+        'lost': ['mayou-v', 'wasureru-v', 'hajimete'],
         'transit': ['korakuen', 'noriba', 'tsugi', 'chotto-n4'],
         'desk': ['annaijo', 'ekiin', 'oshieru-v', 'sou-adv'],
         'forms-1': ['suita', 'kawaita', 'tsukareta', 'nakushita'],

@@ -24,7 +24,7 @@ def _build():
         n4_word('ibento', 'イベント', 'acara, event', 'event'),
         n4_word('pareedo', 'パレード', 'parade, pawai', 'parade'),
         n4_word('odori', 'おどり', 'tarian', 'dance', '踊り'),
-        n4_word('yatai', 'やたい', 'kedai kaki lima, stan makanan', 'food stall', '屋台'),
+        n4_word('yatai-n4', 'やたい', 'kedai kaki lima, stan makanan', 'food stall', '屋台'),
         n4_word('taifuu', 'たいふう', 'angin topan', 'typhoon', '台風'),
         n4_word('kaminari', 'かみなり', 'petir, guntur', 'thunder, lightning', '雷'),
         n4_word('kion', 'きおん', 'suhu udara', 'air temperature', '気温'),
@@ -105,7 +105,7 @@ def _build():
     PARADE_SOU = L('{posutaa}によると、{ibento}で{pareedo}と{odori}が{aru-plain}そうです',
                    'Menurut poster, katanya di acara itu ada parade dan tarian.',
                    'According to the poster, there will be a parade and dance at the event.', 'sou-denbun')
-    YATAI_SOU = L('{matsuri}は{yatai}が{ooi-a}そうです',
+    YATAI_SOU = L('{matsuri}は{yatai-n4}が{ooi-a}そうです',
                   'Katanya di festival itu kedai kaki limanya banyak.',
                   'I heard there are lots of food stalls at the festival.', 'sou-denbun')
 
@@ -144,7 +144,7 @@ def _build():
                        'Apparently tomorrow\'s event is also going to be crowded.', 'rashii')
 
     groups = {
-        'festival': ['matsuri', 'ibento', 'pareedo', 'odori', 'yatai'],
+        'festival': ['matsuri', 'ibento', 'pareedo', 'odori', 'yatai-n4'],
         'media': ['yohou', 'tenkiyohou', 'nyuusu', 'uwasa', 'netto', 'posutaa'],
         'weather-n4': ['kumo', 'taifuu', 'kaminari', 'kion', 'sagaru-v', 'agaru-v'],
         'town-buzz': ['komu-v', 'suku-sepi', 'heiten', 'raamenya', 'gyouretsu'],
@@ -303,7 +303,7 @@ def _build():
                 p.write(
                     'palm-denbun',
                     'sou-denbun',
-                    '{matsuri}は{yatai}が{ooi-a}そうです',
+                    '{matsuri}は{yatai-n4}が{ooi-a}そうです',
                     'Sampaikan kabar: katanya di festival itu kedai kaki limanya banyak.',
                     'Report: I heard there are lots of food stalls at the festival.',
                 ),

@@ -849,6 +849,16 @@ export const t: Strings = {
       'Timing and helping out',
       'Opinions and plans',
     ],
+    okayamaPawStages: [
+      'Around town',
+      'While doing and prep',
+      'Plans and advice',
+      'If and so that',
+      'Looks like and heard that',
+      'Passive and permission',
+      'Asking and polite respect',
+      'Humble speech and farewell',
+    ],
     unitBarKicker: (stage: number, code: string) => `Stage ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
@@ -1153,7 +1163,7 @@ export const t: Strings = {
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     learnKanjiDone: 'New kanji learned!',
     kanjiTitle: 'Kanji',
-    library: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', later: 'Later' },
+    library: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama', later: 'Later' },
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
     masteredCount: (count: number) => `${count} mastered`,
     stamped: (count: number, total: number) => `${count} / ${total} stamped`,
@@ -1288,6 +1298,14 @@ export const t: Strings = {
       tamatHiroshima: {
         name: 'Hiroshima complete',
         detail: '36 Paws done, 100 core kanji, Hiroshima letters, and 7 new costume sets in Closet',
+      },
+      mulaiOkayama: {
+        name: 'Start Okayama',
+        detail: '36 Fukuoka & Hiroshima Paws + Okayama ticket done, ready for Paw 37 in Okayama',
+      },
+      tamatOkayama: {
+        name: 'Okayama complete',
+        detail: '52 Paws done, 196 kanji (Fukuoka–Okayama), Okayama letters unlocked, ready for Kobe',
       },
       siapPaw: {
         name: 'Newest Paw ready',

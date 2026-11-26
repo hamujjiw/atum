@@ -5,8 +5,9 @@
 // Di jaringan yang memakai proxy, jalankan dengan NODE_USE_ENV_PROXY=1.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const ROOT = new URL('../../', import.meta.url).pathname
+const ROOT = fileURLToPath(new URL('../../', import.meta.url))
 const CACHE = join(ROOT, 'node_modules/.cache/atum-kanjivg')
 mkdirSync(CACHE, { recursive: true })
 

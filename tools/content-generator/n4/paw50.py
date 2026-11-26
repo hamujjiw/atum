@@ -28,7 +28,7 @@ def _build():
         n4_word('annai', 'あんない', 'panduan, memandu', 'guidance, showing around', '案内'),
         n4_word('chekkuin', 'チェックイン', 'check-in penginapan', 'check-in'),
         n4_word('chekkuauto', 'チェックアウト', 'check-out penginapan', 'check-out'),
-        n4_word('onsen', 'おんせん', 'pemandian air panas', 'hot spring', '温泉'),
+        n4_word('onsen-n4', 'おんせん', 'pemandian air panas', 'hot spring', '温泉'),
         n4_word('yukata', 'ゆかた', 'yukata (kimono santai penginapan)', 'yukata', '浴衣'),
         n4_word('choushoku', 'ちょうしょく', 'sarapan (formal/penginapan)', 'breakfast (formal)', '朝食'),
         n4_word('yuushoku', 'ゆうしょく', 'makan malam (formal/penginapan)', 'dinner (formal)', '夕食'),
@@ -125,7 +125,7 @@ def _build():
     DOUZO_AGARU = L('{please}{oagarikudasai}、{oshibori}と{tea}です',
                     'Silakan masuk ke dalam; ini handuk hangat dan tehnya.',
                     'Please come inside; here is a warm towel and tea.', 'o-kudasai')
-    ONSEN_HAIRU = L('{yukata}で{onsen}に{ohairikudasai}',
+    ONSEN_HAIRU = L('{yukata}で{onsen-n4}に{ohairikudasai}',
                     'Silakan masuk ke pemandian air panas dengan mengenakan yukata.',
                     'Please enter the hot spring wearing a yukata.', 'o-kudasai')
     SHACHOU_KAERU = L('{shachou}は{tomorrow}{okaerininarimasu}',
@@ -159,7 +159,7 @@ def _build():
         'guest': ['okyakusama', 'seki-seat', 'suwaru-v', 'sama-suffix', 'youkoso'],
         'honorifics': ['irassharu-v', 'meshiagaru-v', 'ossharu-v', 'goranninaru-v', 'oagarikudasai'],
         'ryokan-a': ['oshibori', 'zabuton', 'furonto', 'annai', 'kochira'],
-        'ryokan-b': ['chekkuin', 'chekkuauto', 'onsen', 'yukata', 'choushoku', 'yuushoku'],
+        'ryokan-b': ['chekkuin', 'chekkuauto', 'onsen-n4', 'yukata', 'choushoku', 'yuushoku'],
         'staff': ['shachou', 'tenin', 'shoushou', 'kashikomarimashita'],
         'forms-a': ['irasshaimasu', 'irasshaimashita', 'meshiagarimasu', 'meshiagarimasuka', 'osshaimashita', 'goranninarimashita'],
         'forms-b': ['osuwarikudasai', 'omachikudasai', 'ohairikudasai', 'gorankudasai', 'oyomininarimasu', 'okaerininarimasu', 'okakininarimashita', 'oyasumininarimasu'],

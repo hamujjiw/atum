@@ -1155,7 +1155,8 @@ test('pustaka kanji: cakupan per paw, lalu kanji lama, dengan hitungan kota', ()
   expect(kanjiLibrary(ordered).map((group) => [group.id, group.kanji.length])).toEqual([
     ['fukuoka', 54],
     ['hiroshima', 46],
-    ['later', ordered.length - 100],
+    ['okayama', 96],
+    ['later', ordered.length - 196],
   ])
   expect(kanjiOrder({})).toEqual([])
   expect(kanjiLibrary([])).toEqual([])

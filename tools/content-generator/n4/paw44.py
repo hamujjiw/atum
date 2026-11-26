@@ -82,7 +82,7 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('習', 'narau-v', 'なら', 'renshuu'),
+        p.make_carrier('習', 'renshuu', 'しゅう', 'narau-v'),
         p.make_carrier('勉', 'benkyou', 'べん'),
         p.make_carrier('強', 'benkyou', 'きょう'),
         p.make_carrier('使', 'tsukau-v', 'つか'),
@@ -189,7 +189,7 @@ def _build():
                 understand('s1-listen-youni', 'listen', [KANJI_YOUNI], [WASURENAI_YOUNI], [KOE_YOUNI]),
                 understand('s1-read-nari', 'read', [KANJI_NARIMASHITA], [KAIWA_NARIMASHITA], [HATSUON_NARIMASHITA]),
                 understand('s1-read-keiken', 'read', [KEIKEN_FUERU], [KANJI_YOUNI], [KOE_YOUNI]),
-                p.carrier_q('s1-carrier-narau', 'narau-v', ['narau-v', 'renshuu', 'benkyou']),
+                p.carrier_q('s1-carrier-narau', 'renshuu', ['renshuu', 'narau-v', 'benkyou']),
                 p.carrier_q('s1-carrier-benkyou', 'benkyou', ['benkyou', 'renshuu', 'kaiwa']),
                 p.write(
                     's1-write-youni',

@@ -23,7 +23,7 @@ def _build():
         n4_word('utau-v', 'うたう', 'menyanyi', 'to sing', '歌う'),
         n4_word('untensuru-v', 'うんてんする', 'menyetir', 'to drive', '運転する'),
         n4_word('hiku-piano', 'ひく', 'memainkan (piano/gitar)', 'to play (piano/guitar)', '弾く'),
-        n4_word('piano', 'ピアノ', 'piano', 'piano'),
+        n4_word('piano-n4', 'ピアノ', 'piano', 'piano'),
         n4_word('yokattara', 'よかったら', 'kalau mau, silakan', 'if you like', '良かったら'),
         n4_word('onaka-ippai', 'おなかいっぱい', 'kenyang sekali', 'completely full', 'お腹いっぱい'),
         n4_word('mada-n4', 'まだ', 'masih, belum', 'still, not yet'),
@@ -88,7 +88,7 @@ def _build():
     KANJI_YOMEMASU = L('{kanji}が{little}{yomemasu}', 'Saya bisa membaca sedikit kanji.', 'I can read a little kanji.', 'kanou')
     HIRAGANA_YOMEMASU = L('{hiragana}と{katakana}が{yomemasu}', 'Saya bisa membaca hiragana dan katakana.', 'I can read hiragana and katakana.', 'kanou')
     RYOURI_TSUKUREMASU = L('{japan}の{cooking}が{tsukuremasu}', 'Saya bisa membuat masakan Jepang.', 'I can cook Japanese food.', 'kanou')
-    PIANO_HIKEMASU = L('{piano}が{hikemasu}', 'Saya bisa bermain piano.', 'I can play the piano.', 'kanou')
+    PIANO_HIKEMASU = L('{piano-n4}が{hikemasu}', 'Saya bisa bermain piano.', 'I can play the piano.', 'kanou')
     OYOGEMASU = L('{self}は{oyogemasu}', 'Saya bisa berenang.', 'I can swim.', 'kanou')
     UTAEMASU = L('{japanese}で{utaemasu}', 'Saya bisa menyanyi dalam bahasa Jepang.', 'I can sing in Japanese.', 'kanou')
     UNTEN_DEKIMASU = L('{car}が{untendekimasu}', 'Saya bisa menyetir mobil.', 'I can drive a car.', 'kanou')
@@ -117,7 +117,7 @@ def _build():
         'okayama-food': ['momo', 'kibidango', 'aji', 'yokattara'],
         'diet': ['nattou', 'wasabi', 'onaka-ippai', 'zenzen-n4'],
         'scripts': ['kanji', 'hiragana', 'katakana', 'mada-n4'],
-        'skills': ['utau-v', 'untensuru-v', 'hiku-piano', 'piano', 'mou-n4'],
+        'skills': ['utau-v', 'untensuru-v', 'hiku-piano', 'piano-n4', 'mou-n4'],
         'pot-1': ['taberaremasu', 'taberaremasen', 'yomemasu', 'yomemasen'],
         'pot-2': ['tsukuremasu', 'oyogemasu', 'utaemasu', 'hikemasu'],
         'pot-3': ['untendekimasu', 'untendekimasen', 'kaemasu', 'koraremasu'],
@@ -145,7 +145,7 @@ def _build():
                 understand('s1-listen-kanji', 'listen', [KANJI_YOMEMASU], [HIRAGANA_YOMEMASU], [RYOURI_TSUKUREMASU]),
                 understand('s1-read-piano', 'read', [PIANO_HIKEMASU], [OYOGEMASU], [UTAEMASU]),
                 p.carrier_q('s1-carrier-tsukuru', 'make-v', ['make-v', 'utau-v', 'hiku-piano']),
-                p.carrier_q('s1-carrier-ryouri', 'cooking', ['cooking', 'kanji', 'piano']),
+                p.carrier_q('s1-carrier-ryouri', 'cooking', ['cooking', 'kanji', 'piano-n4']),
                 p.write(
                     's1-write-kanji',
                     'kanou',
@@ -274,7 +274,7 @@ def _build():
                 p.write(
                     'palm-kanou',
                     'kanou',
-                    '{piano}が{hikemasu}',
+                    '{piano-n4}が{hikemasu}',
                     'Bilang kamu bisa bermain piano.',
                     'Say you can play the piano.',
                 ),

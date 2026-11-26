@@ -12,6 +12,7 @@ import {
   hiroshimaPaws,
   mapPaws,
   markPawsCompleted,
+  okayamaPaws,
   PAW_MAP_CITY,
 } from '@/domain/pawMap'
 import { pawTeaching } from '@/domain/pawSteps'
@@ -41,6 +42,8 @@ export const PRESETS = [
   'siapTiket',
   'mulaiHiroshima',
   'tamatHiroshima',
+  'mulaiOkayama',
+  'tamatOkayama',
   'mulaiKobe',
   'siapSurat',
   'kafeCerita',
@@ -316,6 +319,16 @@ const BATCH1_DEMO_SETS: SetId[] = [
 const N5_KANJI_IDS = itemList
   .filter((item) => item.type === 'kanji' && item.jlpt === 'N5')
   .map((item) => item.id)
+const N4_OKAYAMA_KANJI_IDS = itemList
+  .filter(
+    (item) =>
+      item.type === 'kanji' &&
+      item.jlpt === 'N4' &&
+      item.paw !== undefined &&
+      item.paw >= 37 &&
+      item.paw <= 52,
+  )
+  .map((item) => item.id)
 
 /** Fukuoka selesai (18 Paw + unit lama + tiket Hiroshima), siap mulai Paw 19 di peta Hiroshima. */
 function startingHiroshima(now: number): AppState {
@@ -348,7 +361,7 @@ function hiroshimaShowcase(now: number): AppState {
   const state = stagesDone(now, KOTA2_LAST, 4800)
   state.progress.lessons = markPawsCompleted(
     state.progress.lessons,
-    allMapPaws.map((paw) => paw.id),
+    [...fukuokaPaws, ...hiroshimaPaws].map((paw) => paw.id),
     now - DAY,
   )
   state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.95 }
@@ -372,6 +385,81 @@ function hiroshimaShowcase(now: number): AppState {
     }
   }
   const withSets = withCloset(withMascot(state, 'mochi'), BATCH1_DEMO_SETS, now)
+  if (withSets.user?.closet) {
+    withSets.user.closet.wear = 'momiji'
+    withSets.user.closet.owned['kaligrafer-kana'] = { at: now, price: 0, from: 'achievement' }
+  }
+  return withSets
+}
+
+const KOTA3_LAST =
+  course.stages.filter((stage) => cityOfStage(course, stage) === 'okayama').at(-1)?.id ??
+  KOTA2_LAST
+
+/** Fukuoka & Hiroshima selesai (36 Paw + tiket Okayama), siap mulai Paw 37 di peta Okayama. */
+function startingOkayama(now: number): AppState {
+  const state = stagesDone(now, KOTA2_LAST, 5200)
+  state.progress.lessons = markPawsCompleted(
+    state.progress.lessons,
+    [...fukuokaPaws, ...hiroshimaPaws].map((paw) => paw.id),
+    now - DAY,
+  )
+  state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.94 }
+  state.progress.units['paw-hiroshima-ujian'] = { status: 'completed', testScore: 0.94 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed', testScore: 0.92 }
+  state.progress.units['tiket-okayama'] = { status: 'completed', testScore: 0.9 }
+  learnItems(state.srs.items, N5_KANJI_IDS, now, (index) => (index % 3) + 3)
+  if (state.user) {
+    state.user = {
+      ...state.user,
+      settings: { ...state.user.settings, city: 'okayama' },
+    }
+  }
+  return arriving(state, 'okayama')
+}
+
+/**
+ * Showcase lengkap Okayama: 52 Paw selesai (Fukuoka 1–18, Hiroshima 19–36, Okayama 37–52),
+ * 196 Kanji (100 N5 + 96 N4 Okayama) di Rak Kanji, semua surat Tegami Okayama (surat-o1..o8) terbuka,
+ * dan siap melangkah ke Kobe.
+ */
+function okayamaShowcase(now: number): AppState {
+  const state = stagesDone(now, KOTA3_LAST, 9200)
+  state.progress.lessons = markPawsCompleted(
+    state.progress.lessons,
+    allMapPaws.map((paw) => paw.id),
+    now - DAY,
+  )
+  state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['paw-hiroshima-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['paw-okayama-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['tiket-okayama'] = { status: 'completed', testScore: 0.95 }
+  learnItems(
+    state.srs.items,
+    [...N5_KANJI_IDS, ...N4_OKAYAMA_KANJI_IDS],
+    now,
+    (index) => (index % 3) + 3,
+  )
+  for (const paw of [...hiroshimaPaws, ...okayamaPaws]) {
+    state.progress.units[paw.id] = { status: 'completed', testScore: 0.95 }
+  }
+  if (state.user) {
+    state.user = {
+      ...state.user,
+      badges: {
+        ...state.user.badges,
+        'penakluk-kana': now - 30 * DAY,
+        'warga-hiroshima': now - 14 * DAY,
+      },
+      settings: {
+        ...state.user.settings,
+        city: 'okayama',
+        arrivals: ['fukuoka', 'hiroshima', 'okayama'],
+      },
+    }
+  }
+  const withSets = withCloset(withMascot(state, 'atum'), BATCH1_DEMO_SETS, now)
   if (withSets.user?.closet) {
     withSets.user.closet.wear = 'momiji'
     withSets.user.closet.owned['kaligrafer-kana'] = { at: now, price: 0, from: 'achievement' }
@@ -500,6 +588,10 @@ function presetBase(preset: Preset, now: number): AppState {
       return withMascot(startingHiroshima(now), 'mochi')
     case 'tamatHiroshima':
       return hiroshimaShowcase(now)
+    case 'mulaiOkayama':
+      return withMascot(startingOkayama(now), 'atum')
+    case 'tamatOkayama':
+      return okayamaShowcase(now)
     case 'mulaiKobe':
       return withMascot(arriving(stagesDone(now, BEFORE_KOBE, 9600), 'kobe'), 'miko')
     case 'siapSurat':

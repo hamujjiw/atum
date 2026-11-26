@@ -111,16 +111,18 @@ test('T31a placement: pemetaan hasil Fukuoka ke jalur 18 Paw baru dan kota 2+ te
   expect(hiroshima.arrivePath).toBe('/pelajaran/paw-27')
   expect(placementCostumes(course, hiroshima.startUnit)).toEqual(['samurai'])
 
-  // Lolos ke Okayama (kota 3+) -> semua 36 Paw Fukuoka + Hiroshima ditandai dilewati
+  // Lolos ke Okayama -> dipetakan ke Paw Okayama (paw-37), semua 36 Paw Fukuoka + Hiroshima ditandai dilewati
   const okayama = resolvePlacementOutcome({
     startUnitId: 'k2-u1',
     startCity: 'okayama',
     fukuokaUnitOrder: fukuokaUnits,
     allUnitOrder,
   })
-  expect(okayama.startUnit).toBe('k2-u1')
-  for (const paw of allMapPaws) expect(okayama.skippedUnitIds).toContain(paw.id)
-  expect(okayama.arrivePath).toBe('/pelajaran/k2-u1-l1')
+  expect(okayama.startUnit).toBe('paw-37')
+  for (const paw of [...fukuokaPaws, ...hiroshimaPaws])
+    expect(okayama.skippedUnitIds).toContain(paw.id)
+  expect(okayama.skippedUnitIds).not.toContain('paw-37')
+  expect(okayama.arrivePath).toBe('/pelajaran/paw-37')
 
   // Semua pos placement.json hanya merujuk stage & unit yang valid di stages.json
   const stageIds = new Set(course.stages.map((stage) => stage.id))
