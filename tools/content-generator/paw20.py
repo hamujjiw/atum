@@ -173,8 +173,8 @@ PAW20 = P.build([
                 'Bilang perjalanannya sangat menyenangkan.', 'Say the trip was very fun.'),
         P.write('palm-link', 'adj-link', '{that-n}{town}は{famous}で{lively}です',
                 'Bilang kota itu terkenal dan ramai.', 'Say that town is famous and lively.'),
-        understand('palm-listen', 'listen', [ASK_WRONG, HEAD_HURTS, SAY_TAKE_CARE],
-                   [ASK_WRONG, IM_OKAY], [MOVIE_NOT_FUN]),
+        understand('palm-listen', 'listen', [ASK_WRONG, HEAD_HURTS],
+                   [ASK_WRONG, THROAT_HURTS], [ASK_WRONG, IM_OKAY]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-itai', 'itai', '{foot}が{painful}です',

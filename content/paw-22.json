@@ -351,7 +351,45 @@
             "neighborhood",
             "free-time",
             "busy",
-            "kind-na"
+            "kind-na",
+            "skilled",
+            "unskilled"
+          ]
+        },
+        {
+          "pattern": "jouzu",
+          "title": "Nがじょうずです・へたです",
+          "body": {
+            "id": "Hal yang dikuasai pakai が: りょうりがじょうずです.",
+            "en": "What you are good or poor at takes が: りょうりがじょうずです."
+          },
+          "examples": [
+            {
+              "pattern": "jouzu",
+              "words": [
+                "friend",
+                "cooking",
+                "skilled"
+              ],
+              "jp": "ともだちはりょうりがじょうずです",
+              "meaning": {
+                "id": "Teman saya pandai memasak.",
+                "en": "My friend is good at cooking."
+              }
+            },
+            {
+              "pattern": "jouzu",
+              "words": [
+                "self",
+                "tennis",
+                "unskilled"
+              ],
+              "jp": "わたしはテニスがへたです",
+              "meaning": {
+                "id": "Saya kurang mahir bermain tenis.",
+                "en": "I am poor at tennis."
+              }
+            }
           ]
         },
         {
@@ -359,12 +397,6 @@
         },
         {
           "carrier": "店"
-        },
-        {
-          "carrier": "男"
-        },
-        {
-          "carrier": "女"
         }
       ],
       "exercises": [
@@ -595,32 +627,6 @@
             "shop",
             "company",
             "school"
-          ]
-        },
-        {
-          "key": "carrier-otoko",
-          "kind": "carrier",
-          "target": "man",
-          "chars": [
-            "男"
-          ],
-          "choices": [
-            "man",
-            "woman",
-            "adult"
-          ]
-        },
-        {
-          "key": "carrier-onna",
-          "kind": "carrier",
-          "target": "woman",
-          "chars": [
-            "女"
-          ],
-          "choices": [
-            "woman",
-            "man",
-            "adult"
           ]
         },
         {
@@ -1220,28 +1226,6 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": [
-            "you",
-            "exchange"
-          ],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": [
-            "あなた",
-            "は",
-            "りゅうがくせい",
-            "です"
-          ],
-          "distractors": [
-            "かいしゃいん"
-          ],
-          "key": "one-97-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
           "words": [
             "you",
@@ -1269,23 +1253,23 @@
           "kind": "drill",
           "type": "L06",
           "words": [
-            "self",
-            "japanese"
+            "you",
+            "exchange"
           ],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
           "tokens": [
-            "わたし",
+            "あなた",
             "は",
-            "にほんじん",
+            "りゅうがくせい",
             "です"
           ],
           "distractors": [
-            "はたらく"
+            "かいしゃいん"
           ],
-          "key": "one-98-l06"
+          "key": "one-97-l06"
         },
         {
           "kind": "drill",
@@ -1311,22 +1295,22 @@
           "type": "L06",
           "words": [
             "self",
-            "indonesian"
+            "japanese"
           ],
           "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
           "tokens": [
             "わたし",
             "は",
-            "インドネシアじん",
+            "にほんじん",
             "です"
           ],
           "distractors": [
-            "はたらきます"
+            "はたらく"
           ],
-          "key": "one-99-l06"
+          "key": "one-98-l06"
         },
         {
           "kind": "drill",
@@ -1353,6 +1337,52 @@
           "kind": "drill",
           "type": "L06",
           "words": [
+            "self",
+            "indonesian"
+          ],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": [
+            "わたし",
+            "は",
+            "インドネシアじん",
+            "です"
+          ],
+          "distractors": [
+            "はたらきます"
+          ],
+          "key": "one-99-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": [
+            "work-n"
+          ],
+          "jp": "しごと",
+          "choices": [
+            {
+              "id": "pekerjaan",
+              "en": "work, job"
+            },
+            {
+              "id": "pandai, mahir",
+              "en": "good at, skilled"
+            },
+            {
+              "id": "bayi",
+              "en": "baby"
+            }
+          ],
+          "answer": 0,
+          "key": "one-112-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
             "you",
             "japanese"
           ],
@@ -1373,115 +1403,117 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": [
-            "work-n"
+            "office-worker"
           ],
-          "jp": "しごと",
+          "jp": "かいしゃいん",
           "choices": [
             {
-              "id": "pekerjaan",
-              "en": "work, job"
+              "id": "karyawan perusahaan",
+              "en": "office worker"
             },
             {
-              "id": "ramah, baik hati",
-              "en": "kind, friendly"
+              "id": "pandai, mahir",
+              "en": "good at, skilled"
             },
             {
-              "id": "nenek",
-              "en": "grandmother"
+              "id": "bayi",
+              "en": "baby"
             }
           ],
           "answer": 0,
-          "key": "one-112-l03"
+          "key": "one-114-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
-            "you",
-            "indonesian"
+            "friend",
+            "cooking",
+            "skilled"
           ],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Teman saya pandai memasak.",
+            "en": "My friend is good at cooking."
           },
           "tokens": [
-            "あなた",
+            "ともだち",
             "は",
-            "インドネシアじん",
+            "りょうり",
+            "が",
+            "じょうず",
             "です"
-          ],
-          "distractors": [
-            "かいしゃいん"
-          ],
-          "key": "one-145-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "teacher"
-          ],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": [
-            "わたし",
-            "は",
-            "せんせい",
-            "じゃないです"
-          ],
-          "distractors": [
-            "しごと"
-          ],
-          "key": "one-146-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "pupil"
-          ],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": [
-            "わたし",
-            "は",
-            "せいと",
-            "じゃないです"
-          ],
-          "distractors": [
-            "かいしゃ"
-          ],
-          "key": "one-147-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "exchange"
-          ],
-          "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
-          },
-          "tokens": [
-            "わたし",
-            "は",
-            "りゅうがくせい",
-            "じゃないです"
           ],
           "distractors": [
             "しごと"
           ],
           "key": "one-148-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
+            "tennis",
+            "unskilled"
+          ],
+          "meaning": {
+            "id": "Saya kurang mahir bermain tenis.",
+            "en": "I am poor at tennis."
+          },
+          "tokens": [
+            "わたし",
+            "は",
+            "テニス",
+            "が",
+            "へた",
+            "です"
+          ],
+          "distractors": [
+            "はたらきます"
+          ],
+          "key": "one-151-l06"
+        },
+        {
+          "kind": "write",
+          "target": "jouzu",
+          "prompt": {
+            "id": "Tulis: “Di toko ada banyak pelanggan.”",
+            "en": "Write: “There are many customers at the shop.”"
+          },
+          "accept": [
+            "^(?:みせ|店)に(?:おきゃくさん|お客さん)が(?:たくさん)(?:います|居ます)$"
+          ],
+          "example": "みせにおきゃくさんがたくさんいます",
+          "words": [
+            "shop",
+            "customer",
+            "many",
+            "iru-masu"
+          ],
+          "key": "one-152-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "friend",
+            "cooking",
+            "skilled"
+          ],
+          "jp": "ともだちはりょうりがじょうずです",
+          "meaning": {
+            "id": "Teman saya pandai memasak.",
+            "en": "My friend is good at cooking."
+          },
+          "decoys": [
+            {
+              "id": "pekerjaan",
+              "en": "work, job"
+            }
+          ],
+          "key": "one-150-l06j"
         },
         {
           "kind": "drill",
@@ -1496,11 +1528,21 @@
           },
           "choices": [
             "あなたはがくせいです",
-            "せんせいはことばのいみをおしえます",
-            "せんせいににほんごをならいます"
+            "こうえんにおとなとあかちゃんがいます",
+            "せんせいはことばのいみをおしえます"
           ],
           "answer": 0,
-          "key": "one-159-l04"
+          "key": "one-162-l04"
+        },
+        {
+          "key": "one-168-l05",
+          "kind": "match",
+          "words": [
+            "boss",
+            "customer",
+            "adult",
+            "grandpa"
+          ]
         }
       ],
       "sessions": [
@@ -1568,54 +1610,90 @@
                 "neighborhood",
                 "free-time",
                 "busy",
-                "kind-na"
+                "kind-na",
+                "skilled"
               ]
-            },
-            {
-              "carrier": "校"
             }
           ],
           "exercises": [
             "one-95-l06",
-            "carrier-kou",
-            "one-96-l06",
             "people-words",
-            "one-97-l06",
+            "one-96-l06",
             "one-108-l02",
-            "one-98-l06",
+            "one-97-l06",
             "one-109-l04",
-            "one-99-l06",
+            "one-98-l06",
             "one-110-l09",
+            "one-99-l06",
+            "one-112-l03",
             "one-100-l06",
-            "one-112-l03"
+            "one-114-l02"
           ]
         },
         {
           "cards": [
             {
+              "words": [
+                "unskilled"
+              ]
+            },
+            {
+              "carrier": "校"
+            },
+            {
               "carrier": "店"
             },
             {
-              "carrier": "男"
-            },
-            {
-              "carrier": "女"
+              "pattern": "jouzu",
+              "title": "Nがじょうずです・へたです",
+              "body": {
+                "id": "Hal yang dikuasai pakai が: りょうりがじょうずです.",
+                "en": "What you are good or poor at takes が: りょうりがじょうずです."
+              },
+              "examples": [
+                {
+                  "pattern": "jouzu",
+                  "words": [
+                    "friend",
+                    "cooking",
+                    "skilled"
+                  ],
+                  "jp": "ともだちはりょうりがじょうずです",
+                  "meaning": {
+                    "id": "Teman saya pandai memasak.",
+                    "en": "My friend is good at cooking."
+                  }
+                },
+                {
+                  "pattern": "jouzu",
+                  "words": [
+                    "self",
+                    "tennis",
+                    "unskilled"
+                  ],
+                  "jp": "わたしはテニスがへたです",
+                  "meaning": {
+                    "id": "Saya kurang mahir bermain tenis.",
+                    "en": "I am poor at tennis."
+                  }
+                }
+              ]
             }
           ],
           "exercises": [
             "work-guided",
-            "one-145-l06",
-            "manager-guided",
-            "one-146-l06",
-            "work-read",
-            "one-147-l06",
-            "people-read",
             "one-148-l06",
-            "carrier-mise",
+            "manager-guided",
+            "one-151-l06",
+            "one-152-l07",
+            "one-150-l06j",
+            "people-read",
             "work-listen",
-            "carrier-otoko",
-            "one-159-l04",
-            "carrier-onna"
+            "work-read",
+            "one-162-l04",
+            "carrier-kou",
+            "one-168-l05",
+            "carrier-mise"
           ]
         }
       ]
@@ -1629,8 +1707,6 @@
       "cards": [
         {
           "words": [
-            "skilled",
-            "unskilled",
             "hobby",
             "song",
             "sing-v",
@@ -1638,40 +1714,10 @@
           ]
         },
         {
-          "pattern": "jouzu",
-          "title": "Nがじょうずです・へたです",
-          "body": {
-            "id": "Hal yang dikuasai pakai が: りょうりがじょうずです.",
-            "en": "What you are good or poor at takes が: りょうりがじょうずです."
-          },
-          "examples": [
-            {
-              "pattern": "jouzu",
-              "words": [
-                "friend",
-                "cooking",
-                "skilled"
-              ],
-              "jp": "ともだちはりょうりがじょうずです",
-              "meaning": {
-                "id": "Teman saya pandai memasak.",
-                "en": "My friend is good at cooking."
-              }
-            },
-            {
-              "pattern": "jouzu",
-              "words": [
-                "self",
-                "tennis",
-                "unskilled"
-              ],
-              "jp": "わたしはテニスがへたです",
-              "meaning": {
-                "id": "Saya kurang mahir bermain tenis.",
-                "en": "I am poor at tennis."
-              }
-            }
-          ]
+          "carrier": "男"
+        },
+        {
+          "carrier": "女"
         }
       ],
       "exercises": [
@@ -1811,6 +1857,32 @@
           ]
         },
         {
+          "key": "carrier-otoko",
+          "kind": "carrier",
+          "target": "man",
+          "chars": [
+            "男"
+          ],
+          "choices": [
+            "man",
+            "woman",
+            "adult"
+          ]
+        },
+        {
+          "key": "carrier-onna",
+          "kind": "carrier",
+          "target": "woman",
+          "chars": [
+            "女"
+          ],
+          "choices": [
+            "woman",
+            "man",
+            "adult"
+          ]
+        },
+        {
           "key": "jouzu-guided",
           "kind": "write",
           "target": "jouzu",
@@ -1837,7 +1909,7 @@
             "en": "Say you are poor at tennis."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:てにす)が(?:へた|下手)です$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:てにす)が(?:へた|下手)です$"
           ],
           "example": "テニスがへたです",
           "words": [
@@ -1876,243 +1948,6 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": [
-            "skilled"
-          ],
-          "jp": "じょうず",
-          "choices": [
-            {
-              "id": "pandai, mahir",
-              "en": "good at, skilled"
-            },
-            {
-              "id": "bernyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "lagu",
-              "en": "song"
-            }
-          ],
-          "answer": 0,
-          "key": "two-182-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "tennis",
-            "unskilled"
-          ],
-          "meaning": {
-            "id": "Saya kurang mahir bermain tenis.",
-            "en": "I am poor at tennis."
-          },
-          "tokens": [
-            "わたし",
-            "は",
-            "テニス",
-            "が",
-            "へた",
-            "です"
-          ],
-          "distractors": [
-            "かいしゃいん"
-          ],
-          "key": "two-185-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": [
-            "friend",
-            "cooking",
-            "skilled"
-          ],
-          "meaning": {
-            "id": "Teman saya pandai memasak.",
-            "en": "My friend is good at cooking."
-          },
-          "before": "ともだち",
-          "after": "りょうりがじょうずです",
-          "choices": [
-            "は",
-            "の",
-            "に"
-          ],
-          "answer": 0,
-          "key": "two-180-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "unskilled"
-          ],
-          "jp": "へた",
-          "choices": [
-            {
-              "id": "kurang mahir, payah",
-              "en": "poor at, unskilled"
-            },
-            {
-              "id": "bernyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "hobi",
-              "en": "hobby"
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "self",
-            "tennis",
-            "unskilled"
-          ],
-          "jp": "わたしはテニスがへたです",
-          "choices": [
-            {
-              "id": "Saya kurang mahir bermain tenis.",
-              "en": "I am poor at tennis."
-            },
-            {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
-            },
-            {
-              "id": "Teman saya pandai memasak.",
-              "en": "My friend is good at cooking."
-            }
-          ],
-          "answer": 0,
-          "key": "two-186-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "hobby"
-          ],
-          "jp": "しゅみ",
-          "choices": [
-            {
-              "id": "hobi",
-              "en": "hobby"
-            },
-            {
-              "id": "bernyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "kurang mahir, payah",
-              "en": "poor at, unskilled"
-            }
-          ],
-          "answer": 0,
-          "key": "two-196-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "you",
-            "teacher"
-          ],
-          "jp": "あなたはせんせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
-            },
-            {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
-            },
-            {
-              "id": "Teman saya pandai memasak.",
-              "en": "My friend is good at cooking."
-            }
-          ],
-          "answer": 0,
-          "key": "two-200-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "song"
-          ],
-          "jp": "うた",
-          "choices": [
-            {
-              "id": "lagu",
-              "en": "song"
-            },
-            {
-              "id": "bernyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "kurang mahir, payah",
-              "en": "poor at, unskilled"
-            }
-          ],
-          "answer": 0,
-          "key": "two-203-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "friend",
-            "cooking",
-            "skilled"
-          ],
-          "meaning": {
-            "id": "Teman saya pandai memasak.",
-            "en": "My friend is good at cooking."
-          },
-          "tokens": [
-            "ともだち",
-            "は",
-            "りょうり",
-            "が",
-            "じょうず",
-            "です"
-          ],
-          "distractors": [
-            "うた"
-          ],
-          "key": "two-209-l06"
-        },
-        {
-          "kind": "write",
-          "target": "jouzu",
-          "prompt": {
-            "id": "Tulis: “Saya kurang mahir bermain tenis.”",
-            "en": "Write: “I am poor at tennis.”"
-          },
-          "accept": [
-            "^(?:わたし|ぼく|私|僕)は(?:てにす)が(?:へた|下手)です$"
-          ],
-          "example": "わたしはテニスがへたです",
-          "words": [
-            "self",
-            "tennis",
-            "unskilled"
-          ],
-          "key": "two-210-l07"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": [
             "teacher",
@@ -2134,157 +1969,129 @@
             "です"
           ],
           "distractors": [
-            "かいしゃ"
+            "かいしゃいん"
           ],
-          "key": "two-212-l06"
+          "key": "two-184-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": [
+            "self",
+            "hobby",
+            "music"
+          ],
+          "meaning": {
+            "id": "Hobi saya adalah musik.",
+            "en": "My hobby is music."
+          },
+          "before": "わたし",
+          "after": "しゅみはおんがくです",
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": 0,
+          "key": "two-193-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "hobby"
+          ],
+          "jp": "しゅみ",
+          "choices": [
+            {
+              "id": "hobi",
+              "en": "hobby"
+            },
+            {
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
+            },
+            {
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
+            }
+          ],
+          "answer": 0,
+          "key": "two-189-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
+          "words": [
+            "father",
+            "company",
+            "work-masu"
+          ],
+          "meaning": {
+            "id": "Ayah saya bekerja di perusahaan.",
+            "en": "My father works at a company."
+          },
+          "tokens": [
+            "ちち",
+            "は",
+            "かいしゃ",
+            "で",
+            "はたらきます"
+          ],
+          "distractors": [
+            "しゅみ"
+          ],
+          "key": "two-198-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": [
             "friend",
             "cooking",
             "skilled"
           ],
           "jp": "ともだちはりょうりがじょうずです",
-          "meaning": {
-            "id": "Teman saya pandai memasak.",
-            "en": "My friend is good at cooking."
-          },
-          "decoys": [
+          "choices": [
+            {
+              "id": "Teman saya pandai memasak.",
+              "en": "My friend is good at cooking."
+            },
+            {
+              "id": "Hobi saya adalah musik.",
+              "en": "My hobby is music."
+            },
+            {
+              "id": "Ayah saya bekerja di perusahaan.",
+              "en": "My father works at a company."
+            }
+          ],
+          "answer": 0,
+          "key": "two-190-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "song"
+          ],
+          "jp": "うた",
+          "choices": [
             {
               "id": "lagu",
               "en": "song"
-            }
-          ],
-          "key": "two-211-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "tennis",
-            "unskilled"
-          ],
-          "jp": "わたしはテニスがへたです",
-          "meaning": {
-            "id": "Saya kurang mahir bermain tenis.",
-            "en": "I am poor at tennis."
-          },
-          "decoys": [
+            },
             {
-              "id": "karyawan perusahaan",
-              "en": "office worker"
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
+            },
+            {
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
             }
           ],
-          "key": "two-213-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": [
-            "self",
-            "japanese-lang",
-            "little",
-            "understand-masu"
-          ],
-          "meaning": {
-            "id": "Saya sedikit mengerti bahasa Jepang.",
-            "en": "I understand a little Japanese."
-          },
-          "before": "わたし",
-          "after": "にほんごがすこしわかります",
-          "choices": [
-            "は",
-            "の",
-            "に"
-          ],
           "answer": 0,
-          "key": "two-223-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "you",
-            "student"
-          ],
-          "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
-          },
-          "tokens": [
-            "あなた",
-            "は",
-            "がくせい",
-            "じゃないです"
-          ],
-          "distractors": [
-            "うたいます"
-          ],
-          "key": "two-220-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "hobby"
-          ],
-          "meaning": {
-            "id": "hobi",
-            "en": "hobby"
-          },
-          "choices": [
-            "しゅみ",
-            "うたいます",
-            "へた"
-          ],
-          "answer": 0,
-          "key": "two-232-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": [
-            "japanese-lang",
-            "understand-masu"
-          ],
-          "meaning": {
-            "id": "Apakah kamu mengerti bahasa Jepang?",
-            "en": "Do you understand Japanese?"
-          },
-          "before": "にほんご",
-          "after": "わかりますか",
-          "choices": [
-            "が",
-            "も",
-            "の"
-          ],
-          "answer": 0,
-          "key": "two-227-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "you",
-            "teacher"
-          ],
-          "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
-          },
-          "tokens": [
-            "あなた",
-            "は",
-            "せんせい",
-            "じゃないです"
-          ],
-          "distractors": [
-            "うたう"
-          ],
-          "key": "two-222-l06"
+          "key": "two-196-l02"
         },
         {
           "kind": "drill",
@@ -2307,9 +2114,27 @@
             "です"
           ],
           "distractors": [
-            "うたう"
+            "かいしゃ"
           ],
-          "key": "two-257-l06"
+          "key": "two-209-l06"
+        },
+        {
+          "kind": "write",
+          "target": "jouzu",
+          "prompt": {
+            "id": "Tulis: “Saya kurang mahir bermain tenis.”",
+            "en": "Write: “I am poor at tennis.”"
+          },
+          "accept": [
+            "^(?:わたし|ぼく|僕|私)は(?:てにす)が(?:へた|下手)です$"
+          ],
+          "example": "わたしはテニスがへたです",
+          "words": [
+            "self",
+            "tennis",
+            "unskilled"
+          ],
+          "key": "two-210-l07"
         },
         {
           "kind": "drill",
@@ -2327,78 +2152,66 @@
           },
           "decoys": [
             {
-              "id": "karyawan perusahaan",
-              "en": "office worker"
+              "id": "pekerjaan",
+              "en": "work, job"
             }
           ],
-          "key": "two-258-l06j"
+          "key": "two-211-l06j"
         },
         {
-          "kind": "drill",
-          "type": "L02",
+          "kind": "write",
+          "target": "jouzu",
+          "prompt": {
+            "id": "Tulis: “Di taman ada orang dewasa dan bayi.”",
+            "en": "Write: “There are adults and babies in the park.”"
+          },
+          "accept": [
+            "^(?:こうえん|公園)に(?:おとな|大人)と(?:あかちゃん|赤ちゃん)が(?:います|居ます)$"
+          ],
+          "example": "こうえんにおとなとあかちゃんがいます",
           "words": [
-            "friend",
-            "cooking",
-            "skilled"
+            "park",
+            "adult",
+            "baby",
+            "iru-masu"
           ],
-          "jp": "ともだちはりょうりがじょうずです",
-          "choices": [
-            {
-              "id": "Teman saya pandai memasak.",
-              "en": "My friend is good at cooking."
-            },
-            {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
-            },
-            {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            }
-          ],
-          "answer": 0,
-          "key": "two-270-l02"
+          "key": "two-213-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
-            "self",
-            "japanese"
+            "shop",
+            "customer",
+            "many",
+            "iru-masu"
           ],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Di toko ada banyak pelanggan.",
+            "en": "There are many customers at the shop."
           },
           "tokens": [
-            "わたし",
-            "は",
-            "にほんじん",
-            "じゃないです"
+            "みせ",
+            "に",
+            "おきゃくさん",
+            "が",
+            "たくさん",
+            "います"
           ],
           "distractors": [
-            "へた"
+            "うたいます"
           ],
-          "key": "two-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "you",
-            "teacher"
+          "alternatives": [
+            [
+              "おきゃくさん",
+              "が",
+              "みせ",
+              "に",
+              "たくさん",
+              "います"
+            ]
           ],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "choices": [
-            "あなたはせんせいです",
-            "わたしのしゅみはおんがくです",
-            "ともだちはりょうりがじょうずです"
-          ],
-          "answer": 0,
-          "key": "two-271-l04"
+          "key": "two-212-l06"
         },
         {
           "kind": "drill",
@@ -2415,57 +2228,235 @@
           },
           "decoys": [
             {
-              "id": "bernyanyi",
-              "en": "to sing"
+              "id": "karyawan perusahaan",
+              "en": "office worker"
             }
           ],
-          "key": "two-260-l06j"
+          "key": "two-214-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
           "words": [
-            "friend",
-            "cooking",
+            "teacher",
+            "song",
+            "very",
             "skilled"
           ],
-          "jp": "ともだちはりょうりがじょうずです",
+          "meaning": {
+            "id": "Guru sangat pandai menyanyi.",
+            "en": "The teacher is very good at singing."
+          },
           "choices": [
-            {
-              "id": "Teman saya pandai memasak.",
-              "en": "My friend is good at cooking."
-            },
-            {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
-            },
-            {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            }
+            "せんせいはうたがとてもじょうずです",
+            "わたしのしゅみはおんがくです",
+            "みせにおきゃくさんがたくさんいます"
           ],
           "answer": 0,
-          "key": "two-272-l03"
+          "key": "two-221-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": [
+            "father",
+            "company",
+            "work-masu"
+          ],
+          "meaning": {
+            "id": "Ayah saya bekerja di perusahaan.",
+            "en": "My father works at a company."
+          },
+          "before": "ちち",
+          "after": "かいしゃではたらきます",
+          "choices": [
+            "は",
+            "の",
+            "に"
+          ],
+          "answer": 0,
+          "key": "two-223-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "park",
+            "adult",
+            "baby",
+            "iru-masu"
+          ],
+          "meaning": {
+            "id": "Di taman ada orang dewasa dan bayi.",
+            "en": "There are adults and babies in the park."
+          },
+          "tokens": [
+            "こうえん",
+            "に",
+            "おとな",
+            "と",
+            "あかちゃん",
+            "が",
+            "います"
+          ],
+          "distractors": [
+            "うたう"
+          ],
+          "alternatives": [
+            [
+              "こうえん",
+              "に",
+              "あかちゃん",
+              "が",
+              "おとな",
+              "と",
+              "います"
+            ],
+            [
+              "おとな",
+              "と",
+              "こうえん",
+              "に",
+              "あかちゃん",
+              "が",
+              "います"
+            ],
+            [
+              "おとな",
+              "と",
+              "あかちゃん",
+              "が",
+              "こうえん",
+              "に",
+              "います"
+            ],
+            [
+              "あかちゃん",
+              "が",
+              "こうえん",
+              "に",
+              "おとな",
+              "と",
+              "います"
+            ],
+            [
+              "あかちゃん",
+              "が",
+              "おとな",
+              "と",
+              "こうえん",
+              "に",
+              "います"
+            ]
+          ],
+          "key": "two-215-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "hobby"
+          ],
+          "meaning": {
+            "id": "hobi",
+            "en": "hobby"
+          },
+          "choices": [
+            "しゅみ",
+            "うたいます",
+            "へた"
+          ],
+          "answer": 0,
+          "key": "two-224-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "you",
+            "indonesian"
+          ],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": [
+            "あなた",
+            "は",
+            "インドネシアじん",
+            "です"
+          ],
+          "distractors": [
+            "うた"
+          ],
+          "key": "two-259-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
             "self",
-            "indonesian"
+            "tennis",
+            "unskilled"
+          ],
+          "jp": "わたしはテニスがへたです",
+          "meaning": {
+            "id": "Saya kurang mahir bermain tenis.",
+            "en": "I am poor at tennis."
+          },
+          "decoys": [
+            {
+              "id": "pekerjaan",
+              "en": "work, job"
+            }
+          ],
+          "key": "two-260-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "self",
+            "hobby",
+            "music"
+          ],
+          "jp": "わたしのしゅみはおんがくです",
+          "choices": [
+            {
+              "id": "Hobi saya adalah musik.",
+              "en": "My hobby is music."
+            },
+            {
+              "id": "Guru sangat pandai menyanyi.",
+              "en": "The teacher is very good at singing."
+            },
+            {
+              "id": "Saya kurang mahir bermain tenis.",
+              "en": "I am poor at tennis."
+            }
+          ],
+          "answer": 0,
+          "key": "two-272-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
+            "teacher"
           ],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
           "tokens": [
             "わたし",
             "は",
-            "インドネシアじん",
+            "せんせい",
             "じゃないです"
           ],
           "distractors": [
-            "しゅみ"
+            "うたう"
           ],
           "key": "two-261-l06"
         },
@@ -2473,33 +2464,78 @@
           "kind": "drill",
           "type": "L04",
           "words": [
-            "skilled"
+            "you",
+            "teacher"
           ],
           "meaning": {
-            "id": "pandai, mahir",
-            "en": "good at, skilled"
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
           "choices": [
-            "じょうず",
-            "うたいます",
-            "うた"
+            "あなたはせんせいです",
+            "わたしのしゅみはおんがくです",
+            "みせにおきゃくさんがたくさんいます"
           ],
           "answer": 0,
-          "key": "two-274-l04"
+          "key": "two-273-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
-            "you",
+            "father",
+            "company",
+            "work-masu"
+          ],
+          "jp": "ちちはかいしゃではたらきます",
+          "meaning": {
+            "id": "Ayah saya bekerja di perusahaan.",
+            "en": "My father works at a company."
+          },
+          "decoys": [
+            {
+              "id": "hobi",
+              "en": "hobby"
+            }
+          ],
+          "key": "two-262-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": [
+            "this-n",
+            "word-n",
+            "meaning-n",
+            "understand-masu"
+          ],
+          "meaning": {
+            "id": "Saya mengerti arti kata ini.",
+            "en": "I understand the meaning of this word."
+          },
+          "before": "このことば",
+          "after": "いみがわかります",
+          "choices": [
+            "の",
+            "は",
+            "も"
+          ],
+          "answer": 0,
+          "key": "two-274-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
             "pupil"
           ],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
           "tokens": [
-            "あなた",
+            "わたし",
             "は",
             "せいと",
             "じゃないです"
@@ -2513,25 +2549,71 @@
           "kind": "drill",
           "type": "L03",
           "words": [
-            "you"
+            "hobby"
           ],
-          "jp": "あなた",
+          "jp": "しゅみ",
           "choices": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "hobi",
+              "en": "hobby"
             },
             {
               "id": "bernyanyi (sopan)",
               "en": "sing (polite)"
             },
             {
-              "id": "hobi",
-              "en": "hobby"
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
             }
           ],
           "answer": 0,
-          "key": "two-281-l03"
+          "key": "two-276-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "shop",
+            "customer",
+            "many",
+            "iru-masu"
+          ],
+          "jp": "みせにおきゃくさんがたくさんいます",
+          "meaning": {
+            "id": "Di toko ada banyak pelanggan.",
+            "en": "There are many customers at the shop."
+          },
+          "decoys": [
+            {
+              "id": "perusahaan",
+              "en": "company"
+            }
+          ],
+          "key": "two-264-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "sing-masu"
+          ],
+          "jp": "うたいます",
+          "choices": [
+            {
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "ramah, baik hati",
+              "en": "kind, friendly"
+            }
+          ],
+          "answer": 0,
+          "key": "two-278-l02"
         }
       ],
       "sessions": [
@@ -2539,103 +2621,67 @@
           "cards": [
             {
               "words": [
-                "skilled",
-                "unskilled",
                 "hobby",
                 "song",
-                "sing-v"
+                "sing-v",
+                "sing-masu"
               ]
             },
             {
-              "pattern": "jouzu",
-              "title": "Nがじょうずです・へたです",
-              "body": {
-                "id": "Hal yang dikuasai pakai が: りょうりがじょうずです.",
-                "en": "What you are good or poor at takes が: りょうりがじょうずです."
-              },
-              "examples": [
-                {
-                  "pattern": "jouzu",
-                  "words": [
-                    "friend",
-                    "cooking",
-                    "skilled"
-                  ],
-                  "jp": "ともだちはりょうりがじょうずです",
-                  "meaning": {
-                    "id": "Teman saya pandai memasak.",
-                    "en": "My friend is good at cooking."
-                  }
-                },
-                {
-                  "pattern": "jouzu",
-                  "words": [
-                    "self",
-                    "tennis",
-                    "unskilled"
-                  ],
-                  "jp": "わたしはテニスがへたです",
-                  "meaning": {
-                    "id": "Saya kurang mahir bermain tenis.",
-                    "en": "I am poor at tennis."
-                  }
-                }
-              ]
+              "carrier": "男"
             }
           ],
           "exercises": [
             "skill-listen",
+            "skill-read",
             "jouzu-guided",
             "state-words",
-            "two-182-l03",
-            "two-185-l06",
-            "two-180-l09",
+            "two-184-l06",
+            "two-193-l09",
+            "carrier-otoko",
             "heta-guided",
-            "two-189-l03",
-            "two-186-l02",
-            "two-196-l03",
-            "two-200-l02",
-            "two-203-l03"
+            "two-189-l02",
+            "two-198-l06",
+            "two-190-l03",
+            "two-196-l02"
           ]
         },
         {
           "cards": [
             {
-              "words": [
-                "sing-masu"
-              ]
+              "carrier": "女"
             }
           ],
           "exercises": [
             "two-209-l06",
             "two-210-l07",
-            "two-212-l06",
-            "skill-read",
             "two-211-l06j",
+            "two-213-l07",
+            "two-212-l06",
+            "carrier-onna",
+            "two-214-l06j",
             "skill-words",
-            "two-213-l06j",
+            "two-221-l04",
             "two-223-l09",
-            "two-220-l06",
-            "two-232-l04",
-            "two-227-l09",
-            "two-222-l06"
+            "two-215-l06",
+            "two-224-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-257-l06",
-            "sing-words",
-            "two-258-l06j",
-            "two-270-l02",
             "two-259-l06",
-            "two-271-l04",
+            "sing-words",
             "two-260-l06j",
-            "two-272-l03",
+            "two-272-l02",
             "two-261-l06",
-            "two-274-l04",
+            "two-273-l04",
+            "two-262-l06j",
+            "two-274-l09",
             "two-263-l06",
-            "two-281-l03"
+            "two-276-l03",
+            "two-264-l06j",
+            "two-278-l02"
           ]
         }
       ]
@@ -2885,16 +2931,16 @@
           "distractors": [
             "てんちょう"
           ],
-          "key": "three-311-l06"
+          "key": "three-313-l06"
         },
         {
-          "key": "three-314-l05",
+          "key": "three-316-l05",
           "kind": "match",
           "words": [
-            "free-time",
-            "busy",
             "kind-na",
-            "skilled"
+            "skilled",
+            "unskilled",
+            "hobby"
           ]
         },
         {
@@ -2917,7 +2963,7 @@
             "の"
           ],
           "answer": 0,
-          "key": "three-320-l09"
+          "key": "three-322-l09"
         },
         {
           "kind": "drill",
@@ -2943,33 +2989,31 @@
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-312-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": [
-            "station",
-            "near-a",
-            "quiet"
+            "part-time"
           ],
-          "jp": "えきにちかいですが、しずかです",
+          "jp": "アルバイト",
           "choices": [
             {
-              "id": "Dekat dengan stasiun, tetapi tenang.",
-              "en": "It is near the station, but quiet."
+              "id": "kerja paruh waktu",
+              "en": "part-time job"
             },
             {
-              "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-              "en": "This shop is small, but there are many customers."
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
             },
             {
-              "id": "Saya kurang mahir bermain tenis.",
-              "en": "I am poor at tennis."
+              "id": "ramah, baik hati",
+              "en": "kind, friendly"
             }
           ],
           "answer": 0,
-          "key": "three-312-l02"
+          "key": "three-325-l02"
         },
         {
           "kind": "drill",
@@ -2994,7 +3038,7 @@
           "distractors": [
             "アルバイト"
           ],
-          "key": "three-318-l06"
+          "key": "three-320-l06"
         },
         {
           "kind": "drill",
@@ -3019,19 +3063,19 @@
             "に"
           ],
           "answer": 0,
-          "key": "three-327-l09"
+          "key": "three-329-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": [
-            "part-time"
+            "work-v"
           ],
-          "jp": "アルバイト",
+          "jp": "はたらく",
           "choices": [
             {
-              "id": "kerja paruh waktu",
-              "en": "part-time job"
+              "id": "bekerja",
+              "en": "to work"
             },
             {
               "id": "bernyanyi (sopan)",
@@ -3043,7 +3087,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-315-l03"
+          "key": "three-324-l03"
         },
         {
           "kind": "drill",
@@ -3074,7 +3118,7 @@
           "distractors": [
             "かいしゃいん"
           ],
-          "key": "three-342-l06"
+          "key": "three-344-l06"
         },
         {
           "kind": "write",
@@ -3092,7 +3136,7 @@
             "tough-na",
             "fun-a"
           ],
-          "key": "three-343-l07"
+          "key": "three-345-l07"
         },
         {
           "kind": "drill",
@@ -3117,7 +3161,7 @@
           "distractors": [
             "アルバイト"
           ],
-          "key": "three-345-l06"
+          "key": "three-347-l06"
         },
         {
           "kind": "write",
@@ -3127,7 +3171,7 @@
             "en": "Write: “I like songs, but I am not good at singing.”"
           },
           "accept": [
-            "^(?:うた|歌)が(?:好き|すき)ですが(?:へた|下手)です$"
+            "^(?:うた|歌)が(?:すき|好き)ですが(?:へた|下手)です$"
           ],
           "example": "うたがすきですが、へたです",
           "words": [
@@ -3135,7 +3179,215 @@
             "like-na",
             "unskilled"
           ],
-          "key": "three-346-l07"
+          "key": "three-348-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
+            "exchange"
+          ],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": [
+            "わたし",
+            "は",
+            "りゅうがくせい",
+            "じゃないです"
+          ],
+          "distractors": [
+            "しごと"
+          ],
+          "key": "three-350-l06"
+        },
+        {
+          "kind": "write",
+          "target": "desuga",
+          "prompt": {
+            "id": "Tulis: “Toko ini kecil, tetapi pelanggannya banyak.”",
+            "en": "Write: “This shop is small, but there are many customers.”"
+          },
+          "accept": [
+            "^(?:この)(?:みせ|店)は(?:ちいさい|小さい)ですが(?:おきゃくさん|お客さん)が(?:たくさん)(?:います|居ます)$"
+          ],
+          "example": "このみせはちいさいですが、おきゃくさんがたくさんいます",
+          "words": [
+            "this-n",
+            "shop",
+            "small",
+            "customer",
+            "many",
+            "iru-masu"
+          ],
+          "key": "three-351-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "work-n",
+            "tough-na",
+            "fun-a"
+          ],
+          "meaning": {
+            "id": "Pekerjaannya berat, tetapi menyenangkan.",
+            "en": "The work is tough, but it is fun."
+          },
+          "choices": [
+            "しごとはたいへんですが、たのしいです",
+            "えきにちかいですが、しずかです",
+            "うたがすきですが、へたです"
+          ],
+          "answer": 0,
+          "key": "three-356-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "song",
+            "like-na",
+            "unskilled"
+          ],
+          "jp": "うたがすきですが、へたです",
+          "meaning": {
+            "id": "Saya suka menyanyi, tetapi kurang mahir.",
+            "en": "I like songs, but I am not good at singing."
+          },
+          "decoys": [
+            {
+              "id": "kerja paruh waktu",
+              "en": "part-time job"
+            }
+          ],
+          "key": "three-349-l06j"
+        },
+        {
+          "kind": "write",
+          "target": "desuga",
+          "prompt": {
+            "id": "Tulis: “Dekat dengan stasiun, tetapi tenang.”",
+            "en": "Write: “It is near the station, but quiet.”"
+          },
+          "accept": [
+            "^(?:えき|駅)に(?:ちかい|近い)ですが(?:しずか|静か)です$"
+          ],
+          "example": "えきにちかいですが、しずかです",
+          "words": [
+            "station",
+            "near-a",
+            "quiet"
+          ],
+          "key": "three-354-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "office-worker"
+          ],
+          "meaning": {
+            "id": "karyawan perusahaan",
+            "en": "office worker"
+          },
+          "choices": [
+            "かいしゃいん",
+            "うたいます",
+            "しんせつ"
+          ],
+          "answer": 0,
+          "key": "three-358-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
+            "japanese"
+          ],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": [
+            "わたし",
+            "は",
+            "にほんじん",
+            "じゃないです"
+          ],
+          "distractors": [
+            "かいしゃいん"
+          ],
+          "key": "three-353-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "work-n"
+          ],
+          "meaning": {
+            "id": "pekerjaan",
+            "en": "work, job"
+          },
+          "choices": [
+            "しごと",
+            "うたいます",
+            "しんせつ"
+          ],
+          "answer": 0,
+          "key": "three-361-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
+            "indonesian"
+          ],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": [
+            "わたし",
+            "は",
+            "インドネシアじん",
+            "じゃないです"
+          ],
+          "distractors": [
+            "しごと"
+          ],
+          "key": "three-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "work-n",
+            "tough-na",
+            "fun-a"
+          ],
+          "jp": "しごとはたいへんですが、たのしいです",
+          "choices": [
+            {
+              "id": "Pekerjaannya berat, tetapi menyenangkan.",
+              "en": "The work is tough, but it is fun."
+            },
+            {
+              "id": "Dekat dengan stasiun, tetapi tenang.",
+              "en": "It is near the station, but quiet."
+            },
+            {
+              "id": "Saya suka menyanyi, tetapi kurang mahir.",
+              "en": "I like songs, but I am not good at singing."
+            }
+          ],
+          "answer": 0,
+          "key": "three-402-l02"
         },
         {
           "kind": "drill",
@@ -3157,19 +3409,30 @@
           "distractors": [
             "アルバイト"
           ],
-          "key": "three-348-l06"
+          "key": "three-391-l06"
         },
         {
-          "kind": "write",
-          "target": "desuga",
-          "prompt": {
-            "id": "Tulis: “Toko ini kecil, tetapi pelanggannya banyak.”",
-            "en": "Write: “This shop is small, but there are many customers.”"
-          },
-          "accept": [
-            "^(?:この)(?:みせ|店)は(?:ちいさい|小さい)ですが(?:おきゃくさん|お客さん)が(?:たくさん)(?:居ます|います)$"
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "self",
+            "pupil"
           ],
-          "example": "このみせはちいさいですが、おきゃくさんがたくさんいます",
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "choices": [
+            "わたしはせいとです",
+            "えきにちかいですが、しずかです",
+            "わたしのしゅみはおんがくです"
+          ],
+          "answer": 0,
+          "key": "three-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": [
             "this-n",
             "shop",
@@ -3178,172 +3441,42 @@
             "many",
             "iru-masu"
           ],
-          "key": "three-349-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "work-n",
-            "tough-na",
-            "fun-a"
-          ],
+          "jp": "このみせはちいさいですが、おきゃくさんがたくさんいます",
           "meaning": {
-            "id": "Pekerjaannya berat, tetapi menyenangkan.",
-            "en": "The work is tough, but it is fun."
-          },
-          "choices": [
-            "しごとはたいへんですが、たのしいです",
-            "えきにちかいですが、しずかです",
-            "うたがすきですが、へたです"
-          ],
-          "answer": 0,
-          "key": "three-354-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "song",
-            "like-na",
-            "unskilled"
-          ],
-          "jp": "うたがすきですが、へたです",
-          "meaning": {
-            "id": "Saya suka menyanyi, tetapi kurang mahir.",
-            "en": "I like songs, but I am not good at singing."
+            "id": "Toko ini kecil, tetapi pelanggannya banyak.",
+            "en": "This shop is small, but there are many customers."
           },
           "decoys": [
             {
-              "id": "kerja paruh waktu",
-              "en": "part-time job"
+              "id": "karyawan perusahaan",
+              "en": "office worker"
             }
           ],
-          "key": "three-347-l06j"
-        },
-        {
-          "kind": "write",
-          "target": "desuga",
-          "prompt": {
-            "id": "Tulis: “Dekat dengan stasiun, tetapi tenang.”",
-            "en": "Write: “It is near the station, but quiet.”"
-          },
-          "accept": [
-            "^(?:えき|駅)に(?:ちかい|近い)ですが(?:しずか|静か)です$"
-          ],
-          "example": "えきにちかいですが、しずかです",
-          "words": [
-            "station",
-            "near-a",
-            "quiet"
-          ],
-          "key": "three-352-l07"
+          "key": "three-392-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L03",
           "words": [
-            "office-worker"
+            "self"
           ],
-          "meaning": {
-            "id": "karyawan perusahaan",
-            "en": "office worker"
-          },
-          "choices": [
-            "かいしゃいん",
-            "うたいます",
-            "しんせつ"
-          ],
-          "answer": 0,
-          "key": "three-356-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "you",
-            "exchange"
-          ],
-          "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
-          },
-          "tokens": [
-            "あなた",
-            "は",
-            "りゅうがくせい",
-            "じゃないです"
-          ],
-          "distractors": [
-            "はたらく"
-          ],
-          "key": "three-351-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "work-n"
-          ],
-          "meaning": {
-            "id": "pekerjaan",
-            "en": "work, job"
-          },
-          "choices": [
-            "しごと",
-            "うたいます",
-            "しんせつ"
-          ],
-          "answer": 0,
-          "key": "three-359-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "you",
-            "japanese"
-          ],
-          "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
-          },
-          "tokens": [
-            "あなた",
-            "は",
-            "にほんじん",
-            "じゃないです"
-          ],
-          "distractors": [
-            "アルバイト"
-          ],
-          "key": "three-387-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "self",
-            "hobby",
-            "music"
-          ],
-          "jp": "わたしのしゅみはおんがくです",
+          "jp": "わたし",
           "choices": [
             {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
+              "id": "saya",
+              "en": "I"
             },
             {
-              "id": "Guru sangat pandai menyanyi.",
-              "en": "The teacher is very good at singing."
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
             },
             {
-              "id": "Saya suka menyanyi, tetapi kurang mahir.",
-              "en": "I like songs, but I am not good at singing."
+              "id": "ramah, baik hati",
+              "en": "kind, friendly"
             }
           ],
           "answer": 0,
-          "key": "three-400-l02"
+          "key": "three-405-l03"
         },
         {
           "kind": "drill",
@@ -3364,48 +3497,47 @@
               "en": "company president"
             }
           ],
-          "key": "three-388-l06j"
+          "key": "three-390-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": [
-            "self",
-            "pupil"
+            "part-time"
           ],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "kerja paruh waktu",
+            "en": "part-time job"
           },
           "choices": [
-            "わたしはせいとです",
-            "えきにちかいですが、しずかです",
-            "わたしのしゅみはおんがくです"
+            "アルバイト",
+            "うたいます",
+            "しんせつ"
           ],
           "answer": 0,
-          "key": "three-401-l04"
+          "key": "three-406-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
             "you",
-            "indonesian"
+            "student"
           ],
           "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
           "tokens": [
             "あなた",
             "は",
-            "インドネシアじん",
+            "がくせい",
             "じゃないです"
           ],
           "distractors": [
-            "はたらく"
+            "はたらきます"
           ],
-          "key": "three-389-l06"
+          "key": "three-393-l06"
         },
         {
           "kind": "drill",
@@ -3434,46 +3566,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-402-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "student",
-            "yes"
-          ],
-          "meaning": {
-            "id": "Ya, saya adalah mahasiswa.",
-            "en": "Yes, I am a college student."
-          },
-          "tokens": [
-            "はい、",
-            "がくせい",
-            "です"
-          ],
-          "distractors": [
-            "しごと"
-          ],
-          "key": "three-391-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "part-time"
-          ],
-          "meaning": {
-            "id": "kerja paruh waktu",
-            "en": "part-time job"
-          },
-          "choices": [
-            "アルバイト",
-            "うたいます",
-            "しんせつ"
-          ],
-          "answer": 0,
-          "key": "three-404-l04"
+          "key": "three-404-l03"
         },
         {
           "kind": "drill",
@@ -3494,80 +3587,32 @@
               "en": "part-time job"
             }
           ],
-          "key": "three-392-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "self"
-          ],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "bernyanyi (sopan)",
-              "en": "sing (polite)"
-            },
-            {
-              "id": "ramah, baik hati",
-              "en": "kind, friendly"
-            }
-          ],
-          "answer": 0,
-          "key": "three-403-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "this-n",
-            "shop",
-            "small",
-            "customer",
-            "many",
-            "iru-masu"
-          ],
-          "jp": "このみせはちいさいですが、おきゃくさんがたくさんいます",
-          "meaning": {
-            "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-            "en": "This shop is small, but there are many customers."
-          },
-          "decoys": [
-            {
-              "id": "karyawan perusahaan",
-              "en": "office worker"
-            }
-          ],
-          "key": "three-390-l06j"
+          "key": "three-394-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": [
-            "self",
-            "pupil"
+            "you",
+            "teacher"
           ],
-          "jp": "わたしはせいとです",
+          "jp": "あなたはせんせいです",
           "choices": [
             {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
             },
             {
               "id": "Dekat dengan stasiun, tetapi tenang.",
               "en": "It is near the station, but quiet."
             },
             {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
+              "id": "Pekerjaannya berat, tetapi menyenangkan.",
+              "en": "The work is tough, but it is fun."
             }
           ],
           "answer": 0,
-          "key": "three-407-l02"
+          "key": "three-409-l02"
         }
       ],
       "sessions": [
@@ -3614,49 +3659,49 @@
             "but-listen",
             "but-read",
             "but-guided",
-            "three-311-l06",
-            "three-314-l05",
-            "three-320-l09",
+            "three-313-l06",
+            "three-316-l05",
+            "three-322-l09",
             "but-time",
-            "three-310-l03",
-            "three-312-l02",
-            "three-318-l06",
-            "three-327-l09",
-            "three-315-l03"
+            "three-312-l03",
+            "three-325-l02",
+            "three-320-l06",
+            "three-329-l09",
+            "three-324-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-342-l06",
-            "three-343-l07",
-            "three-345-l06",
-            "three-346-l07",
-            "three-348-l06",
-            "three-349-l07",
-            "three-354-l04",
-            "three-347-l06j",
-            "three-352-l07",
+            "three-344-l06",
+            "three-345-l07",
+            "three-347-l06",
+            "three-348-l07",
+            "three-350-l06",
+            "three-351-l07",
             "three-356-l04",
-            "three-351-l06",
-            "three-359-l04"
+            "three-349-l06j",
+            "three-354-l07",
+            "three-358-l04",
+            "three-353-l06",
+            "three-361-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-387-l06",
-            "three-400-l02",
-            "three-388-l06j",
-            "three-401-l04",
             "three-389-l06",
-            "three-402-l03",
+            "three-402-l02",
             "three-391-l06",
-            "three-404-l04",
+            "three-403-l04",
             "three-392-l06j",
-            "three-403-l03",
+            "three-405-l03",
             "three-390-l06j",
-            "three-407-l02"
+            "three-406-l04",
+            "three-393-l06",
+            "three-404-l03",
+            "three-394-l06j",
+            "three-409-l02"
           ]
         }
       ]
@@ -3839,7 +3884,7 @@
             "en": "Say you like songs, but are poor at singing."
           },
           "accept": [
-            "^(?:うた|歌)が(?:好き|すき)ですが(?:へた|下手)です$"
+            "^(?:うた|歌)が(?:すき|好き)ですが(?:へた|下手)です$"
           ],
           "example": "うたがすきですがへたです",
           "words": [
@@ -3857,7 +3902,7 @@
             "en": "Say you are not very good at Japanese yet."
           },
           "accept": [
-            "^(?:(?:わたし|ぼく|私|僕)は)?(?:にほんご|日本語)が(?:あまり)(?:じょうず|上手)じゃないです$"
+            "^(?:(?:わたし|ぼく|僕|私)は)?(?:にほんご|日本語)が(?:あまり)(?:じょうず|上手)じゃないです$"
           ],
           "example": "にほんごがあまりじょうずじゃないです",
           "words": [
@@ -3871,25 +3916,23 @@
           "kind": "drill",
           "type": "L06",
           "words": [
-            "self",
-            "friend",
-            "rina"
+            "you",
+            "teacher"
           ],
           "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
           "tokens": [
-            "リナさんは",
-            "わたし",
-            "の",
-            "ともだち",
-            "です"
+            "あなた",
+            "は",
+            "せんせい",
+            "じゃないです"
           ],
           "distractors": [
-            "アルバイト"
+            "はたらく"
           ],
-          "key": "four-444-l06"
+          "key": "four-446-l06"
         },
         {
           "kind": "drill",
@@ -3915,32 +3958,332 @@
             }
           ],
           "answer": 0,
-          "key": "four-443-l03"
+          "key": "four-445-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": [
-            "self",
-            "exchange"
+            "friend",
+            "cooking",
+            "skilled"
           ],
-          "jp": "わたしはりゅうがくせいです",
+          "jp": "ともだちはりょうりがじょうずです",
           "choices": [
             {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
+              "id": "Teman saya pandai memasak.",
+              "en": "My friend is good at cooking."
             },
             {
-              "id": "Dekat dengan stasiun, tetapi tenang.",
-              "en": "It is near the station, but quiet."
+              "id": "Hobi saya adalah musik.",
+              "en": "My hobby is music."
             },
             {
-              "id": "Pekerjaannya berat, tetapi menyenangkan.",
-              "en": "The work is tough, but it is fun."
+              "id": "Saya suka menyanyi, tetapi kurang mahir.",
+              "en": "I like songs, but I am not good at singing."
             }
           ],
           "answer": 0,
-          "key": "four-445-l02"
+          "key": "four-447-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "you",
+            "pupil"
+          ],
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "tokens": [
+            "あなた",
+            "は",
+            "せいと",
+            "じゃないです"
+          ],
+          "distractors": [
+            "しごと"
+          ],
+          "key": "four-451-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": [
+            "part-time"
+          ],
+          "jp": "アルバイト",
+          "choices": [
+            {
+              "id": "kerja paruh waktu",
+              "en": "part-time job"
+            },
+            {
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
+            },
+            {
+              "id": "ramah, baik hati",
+              "en": "kind, friendly"
+            }
+          ],
+          "answer": 0,
+          "key": "four-448-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "work-n"
+          ],
+          "jp": "しごと",
+          "choices": [
+            {
+              "id": "pekerjaan",
+              "en": "work, job"
+            },
+            {
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
+            },
+            {
+              "id": "ramah, baik hati",
+              "en": "kind, friendly"
+            }
+          ],
+          "answer": 0,
+          "key": "four-449-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "you",
+            "exchange"
+          ],
+          "meaning": {
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
+          },
+          "tokens": [
+            "あなた",
+            "は",
+            "りゅうがくせい",
+            "じゃないです"
+          ],
+          "distractors": [
+            "はたらく"
+          ],
+          "key": "four-456-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "you",
+            "japanese"
+          ],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "tokens": [
+            "あなた",
+            "は",
+            "にほんじん",
+            "じゃないです"
+          ],
+          "distractors": [
+            "アルバイト"
+          ],
+          "key": "four-474-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "friend",
+            "cooking",
+            "skilled"
+          ],
+          "meaning": {
+            "id": "Teman saya pandai memasak.",
+            "en": "My friend is good at cooking."
+          },
+          "choices": [
+            "ともだちはりょうりがじょうずです",
+            "わたしのしゅみはおんがくです",
+            "うたがすきですが、へたです"
+          ],
+          "answer": 0,
+          "key": "four-486-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "park",
+            "adult",
+            "baby",
+            "iru-masu"
+          ],
+          "jp": "こうえんにおとなとあかちゃんがいます",
+          "meaning": {
+            "id": "Di taman ada orang dewasa dan bayi.",
+            "en": "There are adults and babies in the park."
+          },
+          "decoys": [
+            {
+              "id": "pekerjaan",
+              "en": "work, job"
+            }
+          ],
+          "key": "four-475-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "work-v"
+          ],
+          "meaning": {
+            "id": "bekerja",
+            "en": "to work"
+          },
+          "choices": [
+            "はたらく",
+            "うたいます",
+            "しんせつ"
+          ],
+          "answer": 0,
+          "key": "four-488-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "you",
+            "indonesian"
+          ],
+          "meaning": {
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
+          },
+          "tokens": [
+            "あなた",
+            "は",
+            "インドネシアじん",
+            "じゃないです"
+          ],
+          "distractors": [
+            "はたらく"
+          ],
+          "key": "four-476-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "self",
+            "tennis",
+            "unskilled"
+          ],
+          "meaning": {
+            "id": "Saya kurang mahir bermain tenis.",
+            "en": "I am poor at tennis."
+          },
+          "choices": [
+            "わたしはテニスがへたです",
+            "わたしのしゅみはおんがくです",
+            "えきにちかいですが、しずかです"
+          ],
+          "answer": 0,
+          "key": "four-489-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "student",
+            "yes"
+          ],
+          "meaning": {
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
+          },
+          "tokens": [
+            "はい、",
+            "がくせい",
+            "です"
+          ],
+          "distractors": [
+            "しごと"
+          ],
+          "key": "four-477-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "work-masu"
+          ],
+          "meaning": {
+            "id": "bekerja (sopan)",
+            "en": "work (polite)"
+          },
+          "choices": [
+            "はたらきます",
+            "うたいます",
+            "じょうず"
+          ],
+          "answer": 0,
+          "key": "four-491-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "self",
+            "friend",
+            "rina"
+          ],
+          "meaning": {
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
+          },
+          "tokens": [
+            "リナさんは",
+            "わたし",
+            "の",
+            "ともだち",
+            "です"
+          ],
+          "distractors": [
+            "アルバイト"
+          ],
+          "key": "four-478-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "father",
+            "company",
+            "work-masu"
+          ],
+          "meaning": {
+            "id": "Ayah saya bekerja di perusahaan.",
+            "en": "My father works at a company."
+          },
+          "choices": [
+            "ちちはかいしゃではたらきます",
+            "わたしのしゅみはおんがくです",
+            "えきにちかいですが、しずかです"
+          ],
+          "answer": 0,
+          "key": "four-492-l04"
         },
         {
           "kind": "drill",
@@ -3961,306 +4304,7 @@
           "distractors": [
             "はたらきます"
           ],
-          "key": "four-449-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "work-v"
-          ],
-          "jp": "はたらく",
-          "choices": [
-            {
-              "id": "bekerja",
-              "en": "to work"
-            },
-            {
-              "id": "bernyanyi (sopan)",
-              "en": "sing (polite)"
-            },
-            {
-              "id": "ramah, baik hati",
-              "en": "kind, friendly"
-            }
-          ],
-          "answer": 0,
-          "key": "four-446-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "office-worker"
-          ],
-          "jp": "かいしゃいん",
-          "choices": [
-            {
-              "id": "karyawan perusahaan",
-              "en": "office worker"
-            },
-            {
-              "id": "bernyanyi (sopan)",
-              "en": "sing (polite)"
-            },
-            {
-              "id": "ramah, baik hati",
-              "en": "kind, friendly"
-            }
-          ],
-          "answer": 0,
-          "key": "four-447-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "friend",
-            "student"
-          ],
-          "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
-          },
-          "tokens": [
-            "ともだち",
-            "も",
-            "がくせい",
-            "です"
-          ],
-          "distractors": [
-            "かいしゃいん"
-          ],
-          "key": "four-464-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "older-sister"
-          ],
-          "meaning": {
-            "id": "Dia adalah kakak perempuan saya.",
-            "en": "They are my older sister."
-          },
-          "tokens": [
-            "わたし",
-            "の",
-            "あね",
-            "です"
-          ],
-          "distractors": [
-            "はたらく"
-          ],
-          "key": "four-472-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "friend",
-            "cooking",
-            "skilled"
-          ],
-          "meaning": {
-            "id": "Teman saya pandai memasak.",
-            "en": "My friend is good at cooking."
-          },
-          "choices": [
-            "ともだちはりょうりがじょうずです",
-            "わたしのしゅみはおんがくです",
-            "うたがすきですが、へたです"
-          ],
-          "answer": 0,
-          "key": "four-484-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "self",
-            "student"
-          ],
-          "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
-          },
-          "tokens": [
-            "わたし",
-            "も",
-            "がくせい",
-            "です"
-          ],
-          "distractors": [
-            "かいしゃいん"
-          ],
-          "key": "four-473-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "work-v"
-          ],
-          "meaning": {
-            "id": "bekerja",
-            "en": "to work"
-          },
-          "choices": [
-            "はたらく",
-            "うたいます",
-            "しんせつ"
-          ],
-          "answer": 0,
-          "key": "four-486-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "this",
-            "book"
-          ],
-          "meaning": {
-            "id": "Ini adalah buku.",
-            "en": "This is a book."
-          },
-          "tokens": [
-            "これ",
-            "は",
-            "ほん",
-            "です"
-          ],
-          "distractors": [
-            "はたらく"
-          ],
-          "key": "four-474-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "self",
-            "tennis",
-            "unskilled"
-          ],
-          "meaning": {
-            "id": "Saya kurang mahir bermain tenis.",
-            "en": "I am poor at tennis."
-          },
-          "choices": [
-            "わたしはテニスがへたです",
-            "わたしのしゅみはおんがくです",
-            "えきにちかいですが、しずかです"
-          ],
-          "answer": 0,
-          "key": "four-487-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "that",
-            "pencil"
-          ],
-          "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
-          },
-          "tokens": [
-            "それ",
-            "は",
-            "えんぴつ",
-            "です"
-          ],
-          "distractors": [
-            "はたらきます"
-          ],
-          "key": "four-475-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "work-masu"
-          ],
-          "meaning": {
-            "id": "bekerja (sopan)",
-            "en": "work (polite)"
-          },
-          "choices": [
-            "はたらきます",
-            "うたいます",
-            "じょうず"
-          ],
-          "answer": 0,
-          "key": "four-489-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "over",
-            "notebook"
-          ],
-          "meaning": {
-            "id": "Yang di sana adalah buku tulis.",
-            "en": "That one over there is a notebook."
-          },
-          "tokens": [
-            "あれ",
-            "は",
-            "ノート",
-            "です"
-          ],
-          "distractors": [
-            "アルバイト"
-          ],
-          "key": "four-476-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "teacher",
-            "song",
-            "very",
-            "skilled"
-          ],
-          "meaning": {
-            "id": "Guru sangat pandai menyanyi.",
-            "en": "The teacher is very good at singing."
-          },
-          "choices": [
-            "せんせいはうたがとてもじょうずです",
-            "わたしのしゅみはおんがくです",
-            "えきにちかいですが、しずかです"
-          ],
-          "answer": 0,
-          "key": "four-490-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "that",
-            "what"
-          ],
-          "meaning": {
-            "id": "Itu apa?",
-            "en": "What is that?"
-          },
-          "tokens": [
-            "それ",
-            "は",
-            "なん",
-            "ですか"
-          ],
-          "distractors": [
-            "かいしゃ"
-          ],
-          "key": "four-477-l06"
+          "key": "four-479-l06"
         },
         {
           "kind": "drill",
@@ -4278,7 +4322,7 @@
             "しゅみ"
           ],
           "answer": 0,
-          "key": "four-492-l04"
+          "key": "four-494-l04"
         }
       ],
       "sessions": [
@@ -4288,32 +4332,32 @@
             "mix-listen",
             "mix-read",
             "jouzu-transfer",
-            "four-444-l06",
-            "four-443-l03",
+            "four-446-l06",
+            "four-445-l03",
             "desuga-transfer",
-            "four-445-l02",
-            "four-449-l06",
-            "modest-transfer",
-            "four-446-l03",
             "four-447-l02",
-            "four-464-l06"
+            "four-451-l06",
+            "modest-transfer",
+            "four-448-l03",
+            "four-449-l02",
+            "four-456-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-472-l06",
-            "four-484-l04",
-            "four-473-l06",
-            "four-486-l04",
             "four-474-l06",
-            "four-487-l04",
-            "four-475-l06",
-            "four-489-l04",
+            "four-486-l04",
+            "four-475-l06j",
+            "four-488-l04",
             "four-476-l06",
-            "four-490-l04",
+            "four-489-l04",
             "four-477-l06",
-            "four-492-l04"
+            "four-491-l04",
+            "four-478-l06",
+            "four-492-l04",
+            "four-479-l06",
+            "four-494-l04"
           ]
         }
       ]
@@ -4335,7 +4379,7 @@
             "en": "Say your hobby is music."
           },
           "accept": [
-            "^(?:わたし|ぼく|私|僕)の(?:しゅみ|趣味)は(?:おんがく|音楽)です$"
+            "^(?:わたし|ぼく|僕|私)の(?:しゅみ|趣味)は(?:おんがく|音楽)です$"
           ],
           "example": "わたしのしゅみはおんがくです",
           "words": [
@@ -4353,7 +4397,7 @@
             "en": "Say this shop is small, but there are many customers."
           },
           "accept": [
-            "^(?:この)(?:みせ|店)は(?:ちいさい|小さい)ですが(?:おきゃくさん|お客さん)が(?:たくさん)(?:居ます|います)$"
+            "^(?:この)(?:みせ|店)は(?:ちいさい|小さい)ですが(?:おきゃくさん|お客さん)が(?:たくさん)(?:います|居ます)$"
           ],
           "example": "このみせはちいさいですがおきゃくさんがたくさんいます",
           "words": [
@@ -4399,6 +4443,19 @@
                 "id": "Pekerjaannya berat, tetapi menyenangkan.",
                 "en": "The work is tough, but it is fun."
               }
+            },
+            {
+              "pattern": "jouzu",
+              "words": [
+                "friend",
+                "cooking",
+                "skilled"
+              ],
+              "jp": "ともだちはりょうりがじょうずです",
+              "meaning": {
+                "id": "Teman saya pandai memasak.",
+                "en": "My friend is good at cooking."
+              }
             }
           ],
           "choices": [
@@ -4415,37 +4472,78 @@
                   "id": "Pekerjaannya berat, tetapi menyenangkan.",
                   "en": "The work is tough, but it is fun."
                 }
+              },
+              {
+                "pattern": "jouzu",
+                "words": [
+                  "friend",
+                  "cooking",
+                  "skilled"
+                ],
+                "jp": "ともだちはりょうりがじょうずです",
+                "meaning": {
+                  "id": "Teman saya pandai memasak.",
+                  "en": "My friend is good at cooking."
+                }
               }
             ],
             [
               {
                 "pattern": "desuga",
                 "words": [
-                  "today",
-                  "busy",
-                  "tomorrow",
-                  "free-time"
+                  "this-n",
+                  "shop",
+                  "small",
+                  "customer",
+                  "many",
+                  "iru-masu"
                 ],
-                "jp": "きょうはいそがしいですが、あしたはひまです",
+                "jp": "このみせはちいさいですが、おきゃくさんがたくさんいます",
                 "meaning": {
-                  "id": "Hari ini sibuk, tetapi besok senggang.",
-                  "en": "Today is busy, but tomorrow is free."
+                  "id": "Toko ini kecil, tetapi pelanggannya banyak.",
+                  "en": "This shop is small, but there are many customers."
+                }
+              },
+              {
+                "pattern": "jouzu",
+                "words": [
+                  "self",
+                  "tennis",
+                  "unskilled"
+                ],
+                "jp": "わたしはテニスがへたです",
+                "meaning": {
+                  "id": "Saya kurang mahir bermain tenis.",
+                  "en": "I am poor at tennis."
                 }
               }
             ],
             [
               {
+                "pattern": "desuga",
+                "words": [
+                  "station",
+                  "near-a",
+                  "quiet"
+                ],
+                "jp": "えきにちかいですが、しずかです",
+                "meaning": {
+                  "id": "Dekat dengan stasiun, tetapi tenang.",
+                  "en": "It is near the station, but quiet."
+                }
+              },
+              {
                 "pattern": "jouzu",
                 "words": [
-                  "self",
-                  "japanese-lang",
-                  "not-much",
+                  "teacher",
+                  "song",
+                  "very",
                   "skilled"
                 ],
-                "jp": "わたしはにほんごがあまりじょうずじゃないです",
+                "jp": "せんせいはうたがとてもじょうずです",
                 "meaning": {
-                  "id": "Bahasa Jepang saya belum begitu mahir.",
-                  "en": "I am not very good at Japanese yet."
+                  "id": "Guru sangat pandai menyanyi.",
+                  "en": "The teacher is very good at singing."
                 }
               }
             ]
@@ -4455,23 +4553,117 @@
           "kind": "drill",
           "type": "L06",
           "words": [
-            "dictionary",
-            "which"
+            "self",
+            "older-sister"
           ],
           "meaning": {
-            "id": "Kamusnya yang mana?",
-            "en": "Which one is the dictionary?"
+            "id": "Dia adalah kakak perempuan saya.",
+            "en": "They are my older sister."
           },
           "tokens": [
-            "じしょ",
-            "は",
-            "どれ",
-            "ですか"
+            "わたし",
+            "の",
+            "あね",
+            "です"
           ],
           "distractors": [
-            "アルバイト"
+            "はたらく"
           ],
-          "key": "palm-517-l06"
+          "key": "palm-519-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "shop",
+            "customer",
+            "many",
+            "iru-masu"
+          ],
+          "meaning": {
+            "id": "Di toko ada banyak pelanggan.",
+            "en": "There are many customers at the shop."
+          },
+          "choices": [
+            "みせにおきゃくさんがたくさんいます",
+            "わたしのしゅみはおんがくです",
+            "しごとはたいへんですが、たのしいです"
+          ],
+          "answer": 0,
+          "key": "palm-521-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": [
+            "father",
+            "company",
+            "work-masu"
+          ],
+          "jp": "ちちはかいしゃではたらきます",
+          "choices": [
+            {
+              "id": "Ayah saya bekerja di perusahaan.",
+              "en": "My father works at a company."
+            },
+            {
+              "id": "Hobi saya adalah musik.",
+              "en": "My hobby is music."
+            },
+            {
+              "id": "Dekat dengan stasiun, tetapi tenang.",
+              "en": "It is near the station, but quiet."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-522-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": [
+            "self",
+            "tennis",
+            "unskilled"
+          ],
+          "jp": "わたしはテニスがへたです",
+          "choices": [
+            {
+              "id": "Saya kurang mahir bermain tenis.",
+              "en": "I am poor at tennis."
+            },
+            {
+              "id": "Hobi saya adalah musik.",
+              "en": "My hobby is music."
+            },
+            {
+              "id": "Dekat dengan stasiun, tetapi tenang.",
+              "en": "It is near the station, but quiet."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-520-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "park",
+            "adult",
+            "baby",
+            "iru-masu"
+          ],
+          "meaning": {
+            "id": "Di taman ada orang dewasa dan bayi.",
+            "en": "There are adults and babies in the park."
+          },
+          "choices": [
+            "こうえんにおとなとあかちゃんがいます",
+            "わたしのしゅみはおんがくです",
+            "えきにちかいですが、しずかです"
+          ],
+          "answer": 0,
+          "key": "palm-525-l04"
         },
         {
           "kind": "drill",
@@ -4498,144 +4690,55 @@
             }
           ],
           "answer": 0,
-          "key": "palm-520-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "self",
-            "hobby",
-            "music"
-          ],
-          "meaning": {
-            "id": "Hobi saya adalah musik.",
-            "en": "My hobby is music."
-          },
-          "choices": [
-            "わたしのしゅみはおんがくです",
-            "せんせいはうたがとてもじょうずです",
-            "うたがすきですが、へたです"
-          ],
-          "answer": 0,
-          "key": "palm-519-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "you",
-            "pupil"
-          ],
-          "jp": "あなたはせいとです",
-          "choices": [
-            {
-              "id": "Kamu adalah murid.",
-              "en": "You are a pupil."
-            },
-            {
-              "id": "Dekat dengan stasiun, tetapi tenang.",
-              "en": "It is near the station, but quiet."
-            },
-            {
-              "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-              "en": "This shop is small, but there are many customers."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-518-l02"
+          "key": "palm-526-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
-            "this",
-            "dictionary"
+            "friend",
+            "student"
           ],
           "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
           },
           "tokens": [
-            "これ",
-            "は",
-            "じしょ",
+            "ともだち",
+            "も",
+            "がくせい",
             "です"
           ],
           "distractors": [
-            "しごと"
+            "かいしゃいん"
           ],
-          "key": "palm-521-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "song",
-            "like-na",
-            "unskilled"
-          ],
-          "meaning": {
-            "id": "Saya suka menyanyi, tetapi kurang mahir.",
-            "en": "I like songs, but I am not good at singing."
-          },
-          "choices": [
-            "うたがすきですが、へたです",
-            "えきにちかいですが、しずかです",
-            "わたしのしゅみはおんがくです"
-          ],
-          "answer": 0,
-          "key": "palm-523-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "self",
-            "teacher"
-          ],
-          "jp": "わたしはせんせいです",
-          "choices": [
-            {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Dekat dengan stasiun, tetapi tenang.",
-              "en": "It is near the station, but quiet."
-            },
-            {
-              "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-              "en": "This shop is small, but there are many customers."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-524-l03"
+          "key": "palm-527-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": [
-            "you",
-            "exchange"
+            "song",
+            "like-na",
+            "unskilled"
           ],
-          "jp": "あなたはりゅうがくせいです",
+          "jp": "うたがすきですが、へたです",
           "choices": [
             {
-              "id": "Kamu adalah pelajar asing.",
-              "en": "You are a foreign student."
+              "id": "Saya suka menyanyi, tetapi kurang mahir.",
+              "en": "I like songs, but I am not good at singing."
             },
             {
               "id": "Dekat dengan stasiun, tetapi tenang.",
               "en": "It is near the station, but quiet."
             },
             {
-              "id": "Guru sangat pandai menyanyi.",
-              "en": "The teacher is very good at singing."
+              "id": "Hobi saya adalah musik.",
+              "en": "My hobby is music."
             }
           ],
           "answer": 0,
-          "key": "palm-522-l02"
+          "key": "palm-532-l02"
         }
       ],
       "sessions": [
@@ -4644,16 +4747,16 @@
           "exercises": [
             "palm-jouzu",
             "palm-listen",
-            "palm-517-l06",
-            "palm-520-l03",
-            "palm-519-l04",
+            "palm-519-l06",
+            "palm-521-l04",
+            "palm-522-l03",
             "palm-desuga",
-            "palm-518-l02",
-            "palm-521-l06",
-            "palm-523-l04",
+            "palm-520-l02",
+            "palm-525-l04",
+            "palm-526-l03",
             "palm-quiet",
-            "palm-524-l03",
-            "palm-522-l02"
+            "palm-527-l06",
+            "palm-532-l02"
           ]
         }
       ]
@@ -4719,6 +4822,19 @@
                 "id": "Saya suka menyanyi, tetapi kurang mahir.",
                 "en": "I like songs, but I am not good at singing."
               }
+            },
+            {
+              "pattern": "jouzu",
+              "words": [
+                "every-day",
+                "song",
+                "sing-masu"
+              ],
+              "jp": "まいにちうたをうたいます",
+              "meaning": {
+                "id": "Saya bernyanyi setiap hari.",
+                "en": "I sing songs every day."
+              }
             }
           ],
           "choices": [
@@ -4734,6 +4850,19 @@
                 "meaning": {
                   "id": "Saya suka menyanyi, tetapi kurang mahir.",
                   "en": "I like songs, but I am not good at singing."
+                }
+              },
+              {
+                "pattern": "jouzu",
+                "words": [
+                  "every-day",
+                  "song",
+                  "sing-masu"
+                ],
+                "jp": "まいにちうたをうたいます",
+                "meaning": {
+                  "id": "Saya bernyanyi setiap hari.",
+                  "en": "I sing songs every day."
                 }
               }
             ],
@@ -4753,20 +4882,46 @@
                   "id": "Toko ini kecil, tetapi pelanggannya banyak.",
                   "en": "This shop is small, but there are many customers."
                 }
+              },
+              {
+                "pattern": "jouzu",
+                "words": [
+                  "manager",
+                  "every-day",
+                  "busy"
+                ],
+                "jp": "てんちょうはまいにちいそがしいです",
+                "meaning": {
+                  "id": "Kepala tokonya sibuk setiap hari.",
+                  "en": "The shop manager is busy every day."
+                }
               }
             ],
             [
               {
+                "pattern": "desuga",
+                "words": [
+                  "work-n",
+                  "tough-na",
+                  "fun-a"
+                ],
+                "jp": "しごとはたいへんですが、たのしいです",
+                "meaning": {
+                  "id": "Pekerjaannya berat, tetapi menyenangkan.",
+                  "en": "The work is tough, but it is fun."
+                }
+              },
+              {
                 "pattern": "jouzu",
                 "words": [
-                  "boss",
-                  "very",
-                  "kind-na"
+                  "father",
+                  "company",
+                  "work-masu"
                 ],
-                "jp": "しゃちょうはとてもしんせつです",
+                "jp": "ちちはかいしゃではたらきます",
                 "meaning": {
-                  "id": "Direkturnya sangat ramah.",
-                  "en": "The company president is very kind."
+                  "id": "Ayah saya bekerja di perusahaan.",
+                  "en": "My father works at a company."
                 }
               }
             ]
@@ -4829,114 +4984,21 @@
           "kind": "drill",
           "type": "L04",
           "words": [
-            "this-n",
-            "shop",
-            "small",
-            "customer",
-            "many",
-            "iru-masu"
+            "every-day",
+            "song",
+            "sing-masu"
           ],
           "meaning": {
-            "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-            "en": "This shop is small, but there are many customers."
+            "id": "Saya bernyanyi setiap hari.",
+            "en": "I sing songs every day."
           },
           "choices": [
-            "このみせはちいさいですが、おきゃくさんがたくさんいます",
-            "えきにちかいですが、しずかです",
-            "せんせいはうたがとてもじょうずです"
+            "まいにちうたをうたいます",
+            "わたしのしゅみはおんがくです",
+            "うたがすきですが、へたです"
           ],
           "answer": 0,
-          "key": "review-549-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "eraser",
-            "which"
-          ],
-          "meaning": {
-            "id": "Penghapusnya yang mana?",
-            "en": "Which one is the eraser?"
-          },
-          "tokens": [
-            "けしゴム",
-            "は",
-            "どれ",
-            "ですか"
-          ],
-          "distractors": [
-            "かいしゃいん"
-          ],
-          "key": "review-551-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": [
-            "you",
-            "student"
-          ],
-          "jp": "あなたはがくせいです",
-          "choices": [
-            {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
-            },
-            {
-              "id": "Dekat dengan stasiun, tetapi tenang.",
-              "en": "It is near the station, but quiet."
-            },
-            {
-              "id": "Guru sangat pandai menyanyi.",
-              "en": "The teacher is very good at singing."
-            }
-          ],
-          "answer": 0,
-          "key": "review-552-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": [
-            "self",
-            "japanese"
-          ],
-          "jp": "わたしはにほんじんです",
-          "choices": [
-            {
-              "id": "Saya adalah orang Jepang.",
-              "en": "I am a Japanese person."
-            },
-            {
-              "id": "Dekat dengan stasiun, tetapi tenang.",
-              "en": "It is near the station, but quiet."
-            },
-            {
-              "id": "Hobi saya adalah musik.",
-              "en": "My hobby is music."
-            }
-          ],
-          "answer": 0,
-          "key": "review-550-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": [
-            "boss"
-          ],
-          "meaning": {
-            "id": "direktur, bos perusahaan",
-            "en": "company president"
-          },
-          "choices": [
-            "しゃちょう",
-            "うたいます",
-            "うた"
-          ],
-          "answer": 0,
-          "key": "review-553-l04"
+          "key": "review-551-l04"
         },
         {
           "kind": "drill",
@@ -4960,55 +5022,140 @@
             }
           ],
           "answer": 0,
-          "key": "review-554-l03"
+          "key": "review-558-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": [
-            "this-n",
-            "book",
-            "dictionary"
+            "self",
+            "student"
           ],
           "meaning": {
-            "id": "Buku ini adalah kamus.",
-            "en": "This book is a dictionary."
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
           },
           "tokens": [
-            "この",
-            "ほん",
-            "は",
-            "じしょ",
+            "わたし",
+            "も",
+            "がくせい",
             "です"
           ],
           "distractors": [
-            "しごと"
+            "かいしゃいん"
           ],
-          "key": "review-558-l06"
+          "key": "review-562-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": [
+            "every-day",
+            "song",
+            "sing-masu"
+          ],
+          "meaning": {
+            "id": "Saya bernyanyi setiap hari.",
+            "en": "I sing songs every day."
+          },
+          "before": "まいにちうた",
+          "after": "うたいます",
+          "choices": [
+            "を",
+            "も",
+            "の"
+          ],
+          "answer": 0,
+          "key": "review-555-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": [
+            "boss"
+          ],
+          "meaning": {
+            "id": "direktur, bos perusahaan",
+            "en": "company president"
+          },
+          "choices": [
+            "しゃちょう",
+            "うたいます",
+            "うた"
+          ],
+          "answer": 0,
+          "key": "review-557-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": [
-            "work-n"
+            "work-masu"
           ],
-          "jp": "しごと",
+          "jp": "はたらきます",
           "choices": [
             {
-              "id": "pekerjaan",
-              "en": "work, job"
+              "id": "bekerja (sopan)",
+              "en": "work (polite)"
             },
             {
               "id": "bernyanyi (sopan)",
               "en": "sing (polite)"
             },
             {
-              "id": "ramah, baik hati",
-              "en": "kind, friendly"
+              "id": "pandai, mahir",
+              "en": "good at, skilled"
             }
           ],
           "answer": 0,
-          "key": "review-555-l02"
+          "key": "review-559-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": [
+            "self",
+            "teacher"
+          ],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Saya bernyanyi setiap hari.",
+              "en": "I sing songs every day."
+            },
+            {
+              "id": "Dekat dengan stasiun, tetapi tenang.",
+              "en": "It is near the station, but quiet."
+            }
+          ],
+          "answer": 0,
+          "key": "review-563-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "this",
+            "book"
+          ],
+          "meaning": {
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
+          },
+          "tokens": [
+            "これ",
+            "は",
+            "ほん",
+            "です"
+          ],
+          "distractors": [
+            "はたらく"
+          ],
+          "key": "review-569-l06"
         }
       ],
       "sessions": [
@@ -5018,19 +5165,19 @@
             "review-jouzu",
             "review-listen",
             "review-words-work",
-            "review-549-l04",
-            "review-551-l06",
-            "review-552-l03",
+            "review-551-l04",
+            "review-558-l03",
+            "review-562-l06",
             "review-desuga",
             "review-words-staff",
-            "review-550-l02",
+            "review-555-l09",
             "review-words-people",
-            "review-553-l04",
+            "review-557-l04",
             "review-words-state",
-            "review-554-l03",
+            "review-559-l02",
             "review-words-skill",
-            "review-558-l06",
-            "review-555-l02"
+            "review-563-l03",
+            "review-569-l06"
           ]
         }
       ]

@@ -187,7 +187,8 @@ PAW21 = P.build([
                 'Bilang kamu menulis kata dengan katakana.', 'Say you write words in katakana.'),
         P.write('review-ni-learn', 'ni-learn', '{teacher}に{japanese-lang}を{learn-masu}',
                 'Bilang kamu belajar bahasa Jepang dari guru.', 'Say you learn Japanese from your teacher.'),
-        understand('review-listen', 'listen', [ASK_MEANING], [TEST_HARD], [PRACTICE_TODAY]),
+        understand('review-listen', 'listen', [ASK_MEANING, UNDERSTAND_MEANING],
+                   [ASK_MEANING, TEACH_MEANING], [ASK_UNDERSTAND, YES_UNDERSTAND]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),
 ])
