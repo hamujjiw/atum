@@ -869,6 +869,17 @@ export const t = {
       'Jalan bareng',
       'Kemarin',
     ],
+    hiroshimaPawStages: [
+      'Kesukaan dan perasaan',
+      'Belajar dan keahlian',
+      'Minta tolong dan izin',
+      'Sedang berlangsung dan keinginan',
+      'Bandingkan dan aturan',
+      'Kemampuan dan pengalaman',
+      'Bentuk biasa dan penjelas',
+      'Waktu dan saling bantu',
+      'Pendapat dan rencana',
+    ],
     unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
@@ -1298,7 +1309,11 @@ export const t = {
       },
       mulaiHiroshima: {
         name: 'Mulai Hiroshima',
-        detail: 'Semua unit Fukuoka selesai, kucingmu baru tiba di Hiroshima',
+        detail: '18 Paw Fukuoka & tiket Hiroshima selesai, siap mulai Paw 19 di Hiroshima',
+      },
+      tamatHiroshima: {
+        name: 'Tamat Hiroshima',
+        detail: '36 Paw selesai, 100 Kanji dasar, surat Hiroshima, & 7 set kostum baru di Lemari',
       },
       siapPaw: {
         name: 'Siap Paw terbaru',

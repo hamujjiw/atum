@@ -838,6 +838,17 @@ export const t: Strings = {
       'Going out',
       'Yesterday',
     ],
+    hiroshimaPawStages: [
+      'Likes and feelings',
+      'Learning and skills',
+      'Requests and permissions',
+      'Actions and desires',
+      'Comparisons and rules',
+      'Abilities and experiences',
+      'Plain form and modifiers',
+      'Timing and helping out',
+      'Opinions and plans',
+    ],
     unitBarKicker: (stage: number, code: string) => `Stage ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
@@ -1272,7 +1283,11 @@ export const t: Strings = {
       },
       mulaiHiroshima: {
         name: 'Start Hiroshima',
-        detail: 'Every Fukuoka unit done, your cat just arrived in Hiroshima',
+        detail: '18 Fukuoka Paws and Hiroshima ticket done, ready for Paw 19 in Hiroshima',
+      },
+      tamatHiroshima: {
+        name: 'Hiroshima complete',
+        detail: '36 Paws done, 100 core kanji, Hiroshima letters, and 7 new costume sets in Closet',
       },
       siapPaw: {
         name: 'Newest Paw ready',

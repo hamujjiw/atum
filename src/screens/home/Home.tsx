@@ -13,8 +13,10 @@ import { focusFor } from '@/domain/focus'
 import {
   buildPawMap,
   inPawMapCity,
+  isPawMapCity,
   mapPaws,
   PAW_MAP_CITY,
+  pawCityFinalStage,
   pawOfNode,
   pawStepPath,
 } from '@/domain/pawMap'
@@ -184,7 +186,11 @@ function HomeMap() {
   }
 
   const onExam = (stage: StageView) => {
-    if (cityLevelExam?.stageId === stage.meta.id) {
+    const levelStageId =
+      cityLevelExam && isPawMapCity(city.meta.id)
+        ? pawCityFinalStage(city.meta.id)
+        : cityLevelExam?.stageId
+    if (levelStageId === stage.meta.id) {
       setExamSheet(true)
       return
     }
@@ -259,22 +265,29 @@ function HomeMap() {
       />
     )
 
-  const pawMap = city.meta.id === PAW_MAP_CITY
-  const cityStages = pawMap
+  const pawCity = isPawMapCity(city.meta.id) ? city.meta.id : null
+  const legacyCityStages = view.stages.filter((stage) => stage.city === city.meta.id)
+  const legacyCityUnits = legacyCityStages.flatMap((stage) => stage.units)
+  const legacyCityDone =
+    legacyCityUnits.length > 0 && legacyCityUnits.every((unit) => unit.status === 'completed')
+  const cityStages = pawCity
     ? buildPawMap(
         state.progress,
         {
           paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
           step: (title) => title[localeService.locale],
-          stage: t.home.pawStages,
-          exam:
-            view.stages.filter((stage) => stage.city === PAW_MAP_CITY).at(-1)?.exam?.title ?? '',
+          stage: pawCity === 'hiroshima' ? t.home.hiroshimaPawStages : t.home.pawStages,
+          exam: legacyCityStages.at(-1)?.exam?.title ?? '',
         },
         admin,
+        pawCity,
+        legacyCityDone,
       )
-    : view.stages.filter((stage) => stage.city === city.meta.id)
+    : legacyCityStages
+  const levelExamStageId =
+    cityLevelExam && pawCity ? pawCityFinalStage(pawCity) : cityLevelExam?.stageId
   const cityUnits = cityStages.flatMap((stage) => stage.units)
-  const header = pawMap
+  const header = pawCity
     ? {
         ...city,
         stages: cityStages,
@@ -360,9 +373,9 @@ function HomeMap() {
         <PawMap
           stages={cityStages}
           levelExam={
-            cityLevelExam
+            cityLevelExam && levelExamStageId !== undefined
               ? {
-                  stageId: cityLevelExam.stageId,
+                  stageId: levelExamStageId,
                   title: t.jlpt.exam(cityLevelExam.level),
                   status: cityLevelExam.passed
                     ? 'done'
@@ -469,7 +482,8 @@ function HomeMap() {
             disabled={cityStages.at(-1)?.exam?.status === 'locked'}
             onClick={() => {
               setExamSheet(false)
-              const path = `/ujian-tahap/${cityLevelExam.stageId}`
+              const targetStageId = cityStages.at(-1)?.meta.id ?? cityLevelExam.stageId
+              const path = `/ujian-tahap/${targetStageId}`
               if (guestBlocked) setLoginFor(path)
               else navigate(path)
             }}

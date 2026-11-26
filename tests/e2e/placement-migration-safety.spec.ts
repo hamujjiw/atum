@@ -1,16 +1,31 @@
 import { expect, test } from './base.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import placementJson from '../../content/placement.json' with { type: 'json' }
-import type { Course, ExamContent } from '../../src/domain/content.ts'
+import lettersJson from '../../content/letters.json' with { type: 'json' }
+import itemsJson from '../../content/items.json' with { type: 'json' }
+import { openCities, inShop, catalogEntry } from '../../src/domain/closet.ts'
+import type { Course, ExamContent, Item } from '../../src/domain/content.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'
 import { buildCourseView } from '../../src/domain/courseView.ts'
+import { kanjiLibrary } from '../../src/domain/kanjiShelves.ts'
+import { unlockedLetters, type LetterScript } from '../../src/domain/letters.ts'
+import { levelExamOf } from '../../src/domain/levelExam.ts'
+import { coursePaw, coursePawReady, hiroshimaPawCourse } from '../../src/domain/pawCourse.ts'
 import {
+  allMapPaws,
   buildPawMap,
+  fukuokaPaws,
+  HIROSHIMA_CITY_STAGE,
+  HIROSHIMA_PAW_STAGES,
+  HIROSHIMA_STAGE_ID_BASE,
+  hiroshimaPaws,
+  hiroshimaStageExams,
   isPawId,
   isPawStageId,
   mapPaws,
   markPawsCompleted,
   nextIncompletePawId,
+  PAW_HIROSHIMA_EXAM,
   PAW_MAP_CITY,
   PAW_STAGE_ID_BASE,
   PAW_STAGES,
@@ -78,20 +93,34 @@ test('T31a placement: pemetaan hasil Fukuoka ke jalur 18 Paw baru dan kota 2+ te
   expect(midFukuoka.arrivePath).toBe(`/pelajaran/${midFukuoka.startUnit}`)
   expect(placementCostumes(course, midFukuoka.startUnit)).toEqual(['samurai'])
 
-  // Lolos ke Hiroshima -> semua 18 Paw Fukuoka ikut ditandai dilewati + Samurai tetap didapat
+  // Lolos ke Hiroshima -> dipetakan ke Paw Hiroshima (paw-19..paw-36), semua 18 Paw Fukuoka + Paw Hiroshima sebelumnya dilewati, Samurai tetap didapat
   const hiroshima = resolvePlacementOutcome({
     startUnitId: 'h-u9',
     startCity: 'hiroshima',
     fukuokaUnitOrder: fukuokaUnits,
     allUnitOrder,
   })
-  expect(hiroshima.startUnit).toBe('h-u9')
+  expect(hiroshima.startUnit).toBe('paw-27')
   for (const paw of mapPaws) expect(hiroshima.skippedUnitIds).toContain(paw.id)
+  expect(hiroshima.skippedUnitIds).toContain('paw-19')
+  expect(hiroshima.skippedUnitIds).toContain('paw-26')
+  expect(hiroshima.skippedUnitIds).not.toContain('paw-27')
   expect(hiroshima.skippedUnitIds).toContain('h-u1')
   expect(hiroshima.skippedUnitIds).toContain('h-u8')
   expect(hiroshima.skippedUnitIds).not.toContain('h-u9')
-  expect(hiroshima.arrivePath).toBe('/pelajaran/h-u9-l1')
+  expect(hiroshima.arrivePath).toBe('/pelajaran/paw-27')
   expect(placementCostumes(course, hiroshima.startUnit)).toEqual(['samurai'])
+
+  // Lolos ke Okayama (kota 3+) -> semua 36 Paw Fukuoka + Hiroshima ditandai dilewati
+  const okayama = resolvePlacementOutcome({
+    startUnitId: 'k2-u1',
+    startCity: 'okayama',
+    fukuokaUnitOrder: fukuokaUnits,
+    allUnitOrder,
+  })
+  expect(okayama.startUnit).toBe('k2-u1')
+  for (const paw of allMapPaws) expect(okayama.skippedUnitIds).toContain(paw.id)
+  expect(okayama.arrivePath).toBe('/pelajaran/k2-u1-l1')
 
   // Semua pos placement.json hanya merujuk stage & unit yang valid di stages.json
   const stageIds = new Set(course.stages.map((stage) => stage.id))
@@ -327,4 +356,133 @@ test('T32 safety & migrasi: state legacy/korup/Supabase lama aman, non-destrukti
   expect(nullish.progress.lessons).toEqual({})
   expect(nullish.progress.units).toEqual({})
   expect(nullish.srs.items).toEqual({})
+})
+
+test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tegami, Kostum, Kanji, & Preset T33', () => {
+  // 1. Semua 18 Paw Hiroshima (paw-19..paw-36) terdaftar di pawCourse & hiroshimaPaws
+  expect(hiroshimaPawCourse).toHaveLength(18)
+  expect(hiroshimaPaws.map((paw) => paw.id)).toEqual(
+    Array.from({ length: 18 }, (_, i) => `paw-${i + 19}`),
+  )
+  for (const paw of hiroshimaPawCourse) {
+    expect(coursePaw(paw.id)).toBeDefined()
+    expect(isPawId(paw.id)).toBe(true)
+  }
+
+  // 2. Gerbang paw-19: terkunci untuk akun baru, terbuka lewat tiket-hiroshima ATAU paw-18 selesai
+  const paw19 = coursePaw('paw-19')!
+  const paw20 = coursePaw('paw-20')!
+  expect(coursePawReady(paw19, emptyProgress())).toBe(false)
+  const viaTicket = {
+    ...emptyProgress(),
+    units: { 'tiket-hiroshima': { status: 'completed' as const } },
+  }
+  expect(coursePawReady(paw19, viaTicket)).toBe(true)
+  expect(coursePawReady(paw20, viaTicket)).toBe(false)
+  const viaFukuokaDone = {
+    ...emptyProgress(),
+    lessons: markPawsCompleted(
+      {},
+      fukuokaPaws.map((paw) => paw.id),
+      NOW,
+    ),
+  }
+  expect(coursePawReady(paw19, viaFukuokaDone)).toBe(true)
+
+  // 3. buildPawMap untuk Hiroshima: 9 tahap (2001..2009), paw-19 langsung 'current', ujian paw-hiroshima-ujian
+  const hLabels = {
+    paw: () => '',
+    step: () => '',
+    stage: Array.from({ length: HIROSHIMA_PAW_STAGES }, (_, i) => `Tahap H${i + 1}`),
+    exam: 'Ujian Hiroshima',
+  }
+  const hMap = buildPawMap(viaTicket, hLabels, false, 'hiroshima')
+  expect(hMap).toHaveLength(9)
+  expect(hMap[0]!.meta.id).toBe(HIROSHIMA_STAGE_ID_BASE + 1)
+  expect(hMap.at(-1)!.meta.id).toBe(HIROSHIMA_CITY_STAGE)
+  expect(hMap[0]!.units[0]!.meta.id).toBe('paw-19')
+  expect(hMap[0]!.units[0]!.meta.code).toBe('19')
+  expect(hMap[0]!.units[0]!.status).toBe('current')
+  expect(hMap[0]!.units[1]!.status).toBe('locked')
+  expect(hMap.at(-1)!.exam).toEqual({
+    id: PAW_HIROSHIMA_EXAM,
+    title: 'Ujian Hiroshima',
+    status: 'locked',
+  })
+
+  // 4. Lompat tahap Hiroshima (mis. ke Tahap 4 = 2004 melewati Paw 19..24 dan exam paw-hiroshima-tahap-1..3)
+  expect(canSkipTo(hMap[0]!)).toBe(false)
+  expect(canSkipTo(hMap[3]!)).toBe(true)
+  const skippedH = skippedStagesFrom(hMap, HIROSHIMA_STAGE_ID_BASE + 4)
+  expect(skippedH.map((stage) => stage.meta.number)).toEqual([1, 2, 3])
+  expect(skippedH.flatMap((stage) => stage.units.map((unit) => unit.meta.id))).toEqual([
+    'paw-19',
+    'paw-20',
+    'paw-21',
+    'paw-22',
+    'paw-23',
+    'paw-24',
+  ])
+  expect(skippedH.map((stage) => stageSkipExamId(stage))).toEqual([
+    hiroshimaStageExams[0]!.id,
+    hiroshimaStageExams[1]!.id,
+    hiroshimaStageExams[2]!.id,
+  ])
+
+  // 5. Tegami Hiroshima (surat-h3..surat-h9) ikut terbuka saat tahap Paw Hiroshima sepadan selesai
+  const letters = (lettersJson as { letters: LetterScript[] }).letters
+  const afterH3 = {
+    ...viaTicket,
+    lessons: markPawsCompleted(
+      {},
+      ['paw-19', 'paw-20', 'paw-21', 'paw-22', 'paw-23', 'paw-24'],
+      NOW,
+    ),
+  }
+  const unlockedH3 = unlockedLetters(course, afterH3, letters).map((letter) => letter.id)
+  expect(unlockedH3).toContain('surat-h3')
+  expect(unlockedH3).not.toContain('surat-h4')
+
+  // 6. Setelah seluruh 36 Paw selesai: ujian kota Hiroshima, ujian N5, kota Okayama, & semua surat Hiroshima terbuka
+  const all36 = {
+    ...emptyProgress(),
+    lessons: markPawsCompleted(
+      {},
+      allMapPaws.map((paw) => paw.id),
+      NOW,
+    ),
+  }
+  const hMapDone = buildPawMap(all36, hLabels, false, 'hiroshima')
+  expect(hMapDone.at(-1)!.exam?.status).toBe('current')
+  const n5 = levelExamOf(course, all36, 'N5')
+  expect(n5?.unlocked).toBe(true)
+  expect(n5?.examIds).toEqual([
+    ...pawStageExams.map((exam) => exam.id),
+    ...hiroshimaStageExams.map((exam) => exam.id),
+  ])
+  const unlockedAllH = unlockedLetters(course, all36, letters).map((letter) => letter.id)
+  for (const id of [
+    'surat-h3',
+    'surat-h4',
+    'surat-h5',
+    'surat-h6',
+    'surat-h7',
+    'surat-h8',
+    'surat-h9',
+  ])
+    expect(unlockedAllH).toContain(id)
+
+  // 7. Kostum Hiroshima (momiji) terbuka di Toko ketika Hiroshima terbuka lewat Paw/tiket
+  const citiesViaTicket = openCities(course, viaTicket)
+  expect(citiesViaTicket).toContain('hiroshima')
+  expect(inShop(catalogEntry('momiji')!, citiesViaTicket)).toBe(true)
+
+  // 8. Rak Kanji memuat 100/100 Kanji N5 (54 Fukuoka + 46 Hiroshima)
+  const allItems = itemsJson as unknown as Item[]
+  const kanjiItems = allItems.filter((item) => item.type === 'kanji')
+  const library = kanjiLibrary(kanjiItems)
+  const fukKanji = library.find((group) => group.id === 'fukuoka')?.kanji ?? []
+  const hirKanji = library.find((group) => group.id === 'hiroshima')?.kanji ?? []
+  expect(fukKanji).toHaveLength(54)
+  expect(hirKanji).toHaveLength(46)
 })

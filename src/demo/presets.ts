@@ -6,11 +6,18 @@ import { allUnits } from '@/domain/courseView'
 import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
 import { kanaOrder } from '@/domain/kanaSession'
 import { pawCourse } from '@/domain/pawCourse'
-import { mapPaws, PAW_MAP_CITY } from '@/domain/pawMap'
+import {
+  allMapPaws,
+  fukuokaPaws,
+  hiroshimaPaws,
+  mapPaws,
+  markPawsCompleted,
+  PAW_MAP_CITY,
+} from '@/domain/pawMap'
 import { pawTeaching } from '@/domain/pawSteps'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
-import { course, kanaTable } from '@/services/local/contentService'
+import { course, itemList, kanaTable } from '@/services/local/contentService'
 import { CITY_IDS, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
 import { newUser } from '@/services/local/defaults'
 import { initialState } from '@/services/local/store'
@@ -33,6 +40,7 @@ export const PRESETS = [
   'mulaiTahap8',
   'siapTiket',
   'mulaiHiroshima',
+  'tamatHiroshima',
   'mulaiKobe',
   'siapSurat',
   'kafeCerita',
@@ -296,6 +304,81 @@ function arriving(state: AppState, city: string): AppState {
   return { ...state, user: { ...state.user, settings: { ...state.user.settings, arrivals } } }
 }
 
+const BATCH1_DEMO_SETS: SetId[] = [
+  'yatai',
+  'tsuyu',
+  'kissaten',
+  'matcha',
+  'momiji',
+  'hanabi',
+  'kaligrafer-kana',
+]
+const N5_KANJI_IDS = itemList
+  .filter((item) => item.type === 'kanji' && item.jlpt === 'N5')
+  .map((item) => item.id)
+
+/** Fukuoka selesai (18 Paw + unit lama + tiket Hiroshima), siap mulai Paw 19 di peta Hiroshima. */
+function startingHiroshima(now: number): AppState {
+  const state = stagesDone(now, KOTA1_LAST, 1300)
+  state.progress.lessons = markPawsCompleted(
+    state.progress.lessons,
+    fukuokaPaws.map((paw) => paw.id),
+    now - DAY,
+  )
+  state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.92 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed', testScore: 0.9 }
+  if (state.user) {
+    state.user = {
+      ...state.user,
+      settings: { ...state.user.settings, city: 'hiroshima' },
+    }
+  }
+  return arriving(state, 'hiroshima')
+}
+
+const KOTA2_LAST =
+  course.stages.filter((stage) => cityOfStage(course, stage) === 'hiroshima').at(-1)?.id ??
+  KOTA1_LAST
+
+/**
+ * Showcase lengkap Hiroshima: 36 Paw selesai, 100/100 Kanji N5 di Rak Kanji, semua surat Tegami
+ * Hiroshima terbuka (surat-h3..h9), dan seluruh 7 set kostum Batch 1 dimiliki di Lemari.
+ */
+function hiroshimaShowcase(now: number): AppState {
+  const state = stagesDone(now, KOTA2_LAST, 4800)
+  state.progress.lessons = markPawsCompleted(
+    state.progress.lessons,
+    allMapPaws.map((paw) => paw.id),
+    now - DAY,
+  )
+  state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['paw-hiroshima-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed', testScore: 0.95 }
+  // Buka 100/100 kanji N5 di SRS agar Rak Kanji menampilkan capaian penuh Fukuoka + Hiroshima.
+  learnItems(state.srs.items, N5_KANJI_IDS, now, (index) => (index % 3) + 3)
+  // Semua surat Tegami Hiroshima (tahap 3..9) terbuka dan siap dibaca/dicoba.
+  for (const paw of hiroshimaPaws) {
+    state.progress.units[paw.id] = { status: 'completed', testScore: 0.95 }
+  }
+  if (state.user) {
+    state.user = {
+      ...state.user,
+      badges: {
+        ...state.user.badges,
+        'penakluk-kana': now - 20 * DAY,
+        'warga-hiroshima': now - DAY,
+      },
+      settings: { ...state.user.settings, city: 'hiroshima', arrivals: ['fukuoka', 'hiroshima'] },
+    }
+  }
+  const withSets = withCloset(withMascot(state, 'mochi'), BATCH1_DEMO_SETS, now)
+  if (withSets.user?.closet) {
+    withSets.user.closet.wear = 'momiji'
+    withSets.user.closet.owned['kaligrafer-kana'] = { at: now, price: 0, from: 'achievement' }
+  }
+  return withSets
+}
+
 /** Kota 1 selesai kecuali tahap terakhirnya, jadi tes tiket ke Hiroshima yang membukanya. */
 function ticketReady(now: number): AppState {
   const state = stagesDone(now, KOTA1_STAGES.at(-2)?.id ?? KOTA1_LAST, 1100)
@@ -414,7 +497,9 @@ function presetBase(preset: Preset, now: number): AppState {
     case 'siapTiket':
       return withMascot(ticketReady(now), 'miko')
     case 'mulaiHiroshima':
-      return withMascot(arriving(stagesDone(now, KOTA1_LAST, 1300), 'hiroshima'), 'mochi')
+      return withMascot(startingHiroshima(now), 'mochi')
+    case 'tamatHiroshima':
+      return hiroshimaShowcase(now)
     case 'mulaiKobe':
       return withMascot(arriving(stagesDone(now, BEFORE_KOBE, 9600), 'kobe'), 'miko')
     case 'siapSurat':

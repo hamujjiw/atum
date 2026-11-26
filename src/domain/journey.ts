@@ -3,9 +3,8 @@ import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
 import type { DailyGoal } from './goals'
-import { paw01, pawEvidence } from './paw01'
-import { paw02 } from './paw02'
-import { pawCourse } from './pawCourse'
+import { pawEvidence } from './paw01'
+import { pawsOfCity } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -85,7 +84,7 @@ export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city:
     if ((entry.jlptLevel ?? stages.find((stage) => stage.level)?.level) !== level) return []
     const units = stages.flatMap((stage) => stage.units)
     const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
-    const paws = entry.id === 'fukuoka' ? [paw01, paw02, ...pawCourse] : []
+    const paws = pawsOfCity(entry.id)
     const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
     const unitCoverage = units.length ? unitsDone / units.length : 0
     const pawCoverage = paws.length ? pawsDone / paws.length : 0
