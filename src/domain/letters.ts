@@ -1,5 +1,7 @@
+import { cityOfStage, stageNumber } from './city'
 import type { Course, StageMeta } from './content'
 import type { MascotId } from './mascot'
+import { isPawMapCity, pawStageDone } from './pawMap'
 import type { LessonProgress, ProgressDoc } from './progressModel'
 import { toKana } from './romaji'
 
@@ -85,15 +87,22 @@ export const letterKey = (letterId: string) => letterId
 const stageOf = (course: Course, letter: LetterScript): StageMeta | undefined =>
   course.stages.find((stage) => stage.id === letter.stage)
 
-/** Surat terbuka begitu ujian tahapnya lulus (juga lewat lompat tahap dan tes awal, yang menandai ujiannya lulus). */
+/**
+ * Surat terbuka begitu ujian tahapnya lulus (unit lama, lompat tahap, tes awal) atau tahap peta Paw
+ * yang sepadan di kota itu (mis. Hiroshima Tahap 3..9 lewat Paw 24..36) sudah selesai.
+ */
 export function unlockedLetters(
   course: Course,
   progress: ProgressDoc,
   letters: LetterScript[],
 ): LetterScript[] {
   return letters.filter((letter) => {
-    const examId = stageOf(course, letter)?.exam?.id
-    return examId !== undefined && progress.units[examId]?.status === 'completed'
+    const stage = stageOf(course, letter)
+    if (!stage) return false
+    const examId = stage.exam?.id
+    if (examId !== undefined && progress.units[examId]?.status === 'completed') return true
+    const city = cityOfStage(course, stage)
+    return isPawMapCity(city) && pawStageDone(progress, city, stageNumber(stage))
   })
 }
 

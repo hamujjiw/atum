@@ -1,6 +1,6 @@
 import { citiesOf, cityOfStage, ticketPassed } from './city'
 import type { CityMeta, Course, LessonMeta, StageMeta, UnitMeta } from './content'
-import { PAW_MAP_CITY, pawMapDone } from './pawMap'
+import { isPawMapCity, pawMapDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
 export type NodeStatus = 'done' | 'current' | 'locked'
@@ -109,18 +109,18 @@ export function buildCourseView(
 
   const cityList = citiesOf(course)
   const firstStage = new Map(cityList.map((city) => [city.stages[0], city.id]))
-  // Kota sesudah peta Paw juga terbuka setelah Paw terakhir selesai.
-  const afterPaws = cityList[cityList.findIndex((city) => city.id === PAW_MAP_CITY) + 1]?.id
+  const prevCityOf = new Map(cityList.slice(1).map((city, index) => [city.id, cityList[index]!.id]))
   let cityOpen = true
 
   const stages = course.stages.map((stage): StageView => {
     const entering = firstStage.get(stage.id)
     if (entering !== undefined && stage.id !== course.stages[0]?.id) {
-      // Kota berikutnya terbuka lewat tiket atau setelah semua unit kota sebelumnya selesai.
+      const prevCity = prevCityOf.get(entering)
+      // Kota berikutnya terbuka lewat tiket atau setelah semua unit/Paw kota sebelumnya selesai.
       cityOpen =
         previousCompleted ||
         ticketPassed(progress, entering) ||
-        (entering === afterPaws && pawMapDone(progress))
+        (prevCity !== undefined && isPawMapCity(prevCity) && pawMapDone(progress, prevCity))
       previousCompleted = cityOpen
     }
     const gated = previousCompleted && !gateOpen(progress, stage, kanaReady)

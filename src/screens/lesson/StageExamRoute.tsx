@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { citiesOf, cityOfStage, cityStages, stageNumber } from '@/domain/city'
-import { mapPaws, PAW_CITY_EXAM, PAW_CITY_STAGE, PAW_MAP_CITY } from '@/domain/pawMap'
+import { PAW_MAP_CITIES, pawCityExamId, pawCityFinalStage, pawsOfCity } from '@/domain/pawMap'
 import { varyTest } from '@/domain/sessionVariety'
 import { useAsync } from '@/hooks/useAsync'
 import { audioService, progressService } from '@/services'
@@ -22,12 +22,13 @@ const isBadge = (value: string | undefined): value is BadgeId =>
 export function StageExamRoute() {
   const { stageId = '' } = useParams()
   const navigate = useNavigate()
-  const pawFinal = stageId === String(PAW_CITY_STAGE)
-  const legacyFinal = cityStages(course, PAW_MAP_CITY).at(-1)
-  // Ujian kota peta Paw memakai judul dan lencana ujian kota Fukuoka lama, dengan soal dari Paw.
+  const pawCity = PAW_MAP_CITIES.find((city) => stageId === String(pawCityFinalStage(city)))
+  const pawFinal = pawCity !== undefined
+  const legacyFinal = pawCity ? cityStages(course, pawCity).at(-1) : undefined
+  // Ujian kota peta Paw memakai judul dan lencana ujian kota lama, dengan soal dari Paw kota itu.
   const stage =
-    pawFinal && legacyFinal?.exam
-      ? { ...legacyFinal, exam: { ...legacyFinal.exam, id: PAW_CITY_EXAM } }
+    pawCity && legacyFinal?.exam
+      ? { ...legacyFinal, exam: { ...legacyFinal.exam, id: pawCityExamId(pawCity) } }
       : course.stages.find((entry) => String(entry.id) === stageId)
   const examId = stage?.exam?.id ?? ''
   const exam = useAsync(() => loadExam(examId), [examId])
@@ -49,7 +50,7 @@ export function StageExamRoute() {
   const content = exam.data
   const badge = stage.exam.badge
   const cityFinal = cityStages(course, cityOfStage(course, stage)).at(-1)?.id === stage.id
-  const unitCount = pawFinal ? mapPaws.length : stage.units.length
+  const unitCount = pawCity ? pawsOfCity(pawCity).length : stage.units.length
   const city = citiesOf(course).find((city) => city.id === cityOfStage(course, stage))
 
   const finish = async (result: PlayerResult) => {

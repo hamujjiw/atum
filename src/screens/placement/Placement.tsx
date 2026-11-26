@@ -245,10 +245,12 @@ function PlacementTest({ content }: { content: PlacementContent }) {
       : placementStartUnit(scores, cityAt(0).ranks, firstCityCap(scores))
   const startCity = unitCity(rawStartUnitId)
   const fukuokaUnitOrder = cityAt(0).ranks.flatMap((rank) => rank.units)
+  const hiroshimaUnitOrder = cityAt(1).ranks.flatMap((rank) => rank.units)
   const resolved = resolvePlacementOutcome({
     startUnitId: rawStartUnitId,
     startCity,
     fukuokaUnitOrder,
+    hiroshimaUnitOrder,
     allUnitOrder: unitOrder,
   })
   const startUnitId = resolved.startUnit

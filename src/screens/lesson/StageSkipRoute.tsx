@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
 import { stageNumber } from '@/domain/city'
-import { buildPawMap, isPawStageId, pawOfNode } from '@/domain/pawMap'
+import { buildPawMap, pawCityOfStage, pawOfNode } from '@/domain/pawMap'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { varyTest } from '@/domain/sessionVariety'
 import { skippedStagesFrom, stageSkipExamId, stageSkipQuestions } from '@/domain/stageSkip'
@@ -35,18 +35,23 @@ export function StageSkipRoute() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const view = useCourseView()
-  const pawMode = isPawStageId(target)
+  const pawCity = pawCityOfStage(target)
   const stages = useMemo(
     () =>
-      pawMode
-        ? buildPawMap(progress, {
-            paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
-            step: (title) => title[localeService.locale],
-            stage: t.home.pawStages,
-            exam: '',
-          })
+      pawCity
+        ? buildPawMap(
+            progress,
+            {
+              paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
+              step: (title) => title[localeService.locale],
+              stage: pawCity === 'hiroshima' ? t.home.hiroshimaPawStages : t.home.pawStages,
+              exam: '',
+            },
+            false,
+            pawCity,
+          )
         : view.stages,
-    [pawMode, progress, view.stages],
+    [pawCity, progress, view.stages],
   )
   // Tahap yang dilewati dibekukan saat rute dibuka, supaya tetap sama setelah tes lulus mengubah progres.
   const [skipped] = useState(() => skippedStagesFrom(stages, target))

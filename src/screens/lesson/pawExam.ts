@@ -2,7 +2,13 @@ import type { ExamContent, Question } from '@/domain/content'
 import { paw01 } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { pawCourse } from '@/domain/pawCourse'
-import { PAW_CITY_EXAM, pawStageExams } from '@/domain/pawMap'
+import {
+  allPawStageExams,
+  fukuokaPaws,
+  hiroshimaPaws,
+  PAW_CITY_EXAM,
+  PAW_HIROSHIMA_EXAM,
+} from '@/domain/pawMap'
 import { contentService } from '@/services'
 import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
 
@@ -61,11 +67,11 @@ const pools = new Map<string, Pool>([
 
 const bare = (question: Question): Question => ({ ...question, bare: true })
 
-/** Ujian kota: satu soal tiap Paw (dengar dan baca bergantian), lalu satu soal baca tanpa bantuan tiap tiga Paw. */
-function cityExam(): ExamContent {
-  const paws = [...pools.values()]
+/** Ujian kota: satu soal tiap Paw kota itu (dengar dan baca bergantian), lalu satu soal baca tanpa bantuan tiap tiga Paw. */
+function cityExam(id: string, pawIds: readonly string[]): ExamContent {
+  const paws = pawIds.map((pawId) => pools.get(pawId)!)
   return {
-    id: PAW_CITY_EXAM,
+    id,
     passScore: PASS,
     questions: [
       ...paws.map((pool, index) => (index % 2 ? pool.read[0]! : pool.listen.at(-1)!)),
@@ -75,7 +81,7 @@ function cityExam(): ExamContent {
 }
 
 /** Bank ujian tingkat per tahap peta: soal dengar dengan bantuan, soal baca tanpa bantuan. */
-const stageExam = ({ id, paws }: (typeof pawStageExams)[number]): ExamContent => {
+const stageExam = ({ id, paws }: (typeof allPawStageExams)[number]): ExamContent => {
   const own = paws.map((paw) => pools.get(paw)!)
   return {
     id,
@@ -88,7 +94,17 @@ const stageExam = ({ id, paws }: (typeof pawStageExams)[number]): ExamContent =>
 }
 
 export const pawExams: Record<string, ExamContent> = Object.fromEntries(
-  [cityExam(), ...pawStageExams.map(stageExam)].map((exam) => [exam.id, exam]),
+  [
+    cityExam(
+      PAW_CITY_EXAM,
+      fukuokaPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_HIROSHIMA_EXAM,
+      hiroshimaPaws.map((paw) => paw.id),
+    ),
+    ...allPawStageExams.map(stageExam),
+  ].map((exam) => [exam.id, exam]),
 )
 
 export const loadExam = (id: string): Promise<ExamContent | null> =>

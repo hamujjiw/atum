@@ -1,6 +1,16 @@
 import { FIRST_UNIT } from './city'
 import type { KanaScript, Question } from './content'
-import { PAW_MAP_CITY, PAW_STAGES, PAWS_PER_STAGE, isPawId, mapPaws, pawIndexOf } from './pawMap'
+import {
+  PAW_MAP_CITY,
+  PAWS_PER_STAGE,
+  allMapPaws,
+  isPawId,
+  isPawMapCity,
+  mapPaws,
+  pawIndexOf,
+  pawsOfCity,
+  type PawMapCity,
+} from './pawMap'
 
 /**
  * Tes penempatan adaptif yang singkat. Huruf diuji dua putaran per aksara: huruf dasar (gojūon), lalu
@@ -242,27 +252,33 @@ export function unitProbeQuestions(test: Question[], size = UNIT_PROBE_SIZE): Qu
 }
 
 /**
- * Tahap-tahap Paw (masing-masing 2 Paw) untuk tes penempatan kota peta Paw (Fukuoka 18 Paw = 9 tahap).
- * Dihitung dinamis dari `mapPaws` sehingga tetap sinkron bila jumlah Paw bertambah di kota 2+.
+ * Tahap-tahap Paw (masing-masing 2 Paw) untuk tes penempatan kota peta Paw (Fukuoka 18 Paw = 9 tahap,
+ * Hiroshima 18 Paw = 9 tahap). Dihitung dinamis dari `pawsOfCity`.
  */
-export function pawPlacementRanks(): { id: number; units: string[] }[] {
-  return Array.from({ length: PAW_STAGES }, (_, index) => ({
+export function pawPlacementRanks(
+  city: PawMapCity = PAW_MAP_CITY,
+): { id: number; units: string[] }[] {
+  const paws = pawsOfCity(city)
+  const stageCount = Math.ceil(paws.length / PAWS_PER_STAGE)
+  return Array.from({ length: stageCount }, (_, index) => ({
     id: index + 1,
-    units: mapPaws.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE).map((paw) => paw.id),
+    units: paws.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE).map((paw) => paw.id),
   })).filter((stage) => stage.units.length > 0)
 }
 
 /**
  * Pemetaan target hasil tes penempatan ke id jalur aktif:
- * - Di kota peta Paw (`fukuoka`), id unit lama (`f-u1`..`f-u16`) dipetakan secara proporsional ke Paw
- *   aktif (`paw-01`..`paw-18`) dan daftar Paw yang dilewati dihitung dinamis dari `mapPaws`.
- * - Di kota 2+ (`hiroshima`, `okayama`, dst.), semua Paw Fukuoka ikut ditandai dilewati agar gerbang
- *   kota, paket fokus, dan peta Fukuoka tetap konsisten, ditambah unit kota sebelumnya yang dilewati.
+ * - Di kota peta Paw (`fukuoka`, `hiroshima`), id unit lama (`f-u1`..`f-u16`, `h-u1`..`h-u18`)
+ *   dipetakan proporsional ke Paw aktif kotanya (`paw-01`..`paw-18` atau `paw-19`..`paw-36`), dan
+ *   semua Paw kota sebelumnya ikut ditandai dilewati agar gerbang kota & peta tetap konsisten.
+ * - Di kota 3+ (`okayama`, dst.), semua Paw Fukuoka & Hiroshima ikut ditandai dilewati ditambah unit
+ *   kota sebelumnya yang dilewati.
  */
 export function resolvePlacementOutcome(params: {
   startUnitId: string
   startCity: string
   fukuokaUnitOrder: readonly string[]
+  hiroshimaUnitOrder?: readonly string[]
   allUnitOrder: readonly string[]
 }): {
   startUnit: string
@@ -270,12 +286,12 @@ export function resolvePlacementOutcome(params: {
   startPawCode: string
   arrivePath: string
 } {
-  const { startUnitId, startCity, fukuokaUnitOrder, allUnitOrder } = params
+  const { startUnitId, startCity, fukuokaUnitOrder, hiroshimaUnitOrder, allUnitOrder } = params
   if (isPawId(startUnitId)) {
     const pawIdx = Math.max(0, pawIndexOf(startUnitId))
     return {
       startUnit: startUnitId,
-      skippedUnitIds: mapPaws.slice(0, pawIdx).map((paw) => paw.id),
+      skippedUnitIds: allMapPaws.slice(0, pawIdx).map((paw) => paw.id),
       startPawCode: String(pawIdx + 1).padStart(2, '0'),
       arrivePath: `/pelajaran/${startUnitId}`,
     }
@@ -307,10 +323,36 @@ export function resolvePlacementOutcome(params: {
     }
   }
 
-  // Kota 2+ (Hiroshima dst.): semua Paw Fukuoka ikut ditandai selesai + semua unit sebelum startUnitId.
+  if (isPawMapCity(startCity)) {
+    const cityPaws = pawsOfCity(startCity)
+    const legacyOrder = hiroshimaUnitOrder ?? allUnitOrder.filter((id) => id.startsWith('h-u'))
+    const oldIdx = legacyOrder.indexOf(startUnitId)
+    const inCityIdx =
+      oldIdx <= 0 || cityPaws.length === 0
+        ? 0
+        : Math.min(
+            cityPaws.length - 1,
+            Math.max(1, Math.round((oldIdx / Math.max(1, legacyOrder.length)) * cityPaws.length)),
+          )
+    const targetPaw = cityPaws[inCityIdx]!.id
+    const globalIdx = Math.max(0, pawIndexOf(targetPaw))
+    const startIndex = Math.max(0, allUnitOrder.indexOf(startUnitId))
+    const skippedUnits = allUnitOrder.slice(0, startIndex)
+    const skippedWithPaws = Array.from(
+      new Set([...allMapPaws.slice(0, globalIdx).map((paw) => paw.id), ...skippedUnits]),
+    )
+    return {
+      startUnit: targetPaw,
+      skippedUnitIds: skippedWithPaws,
+      startPawCode: String(globalIdx + 1).padStart(2, '0'),
+      arrivePath: `/pelajaran/${targetPaw}`,
+    }
+  }
+
+  // Kota 3+ (Okayama dst.): semua Paw kota peta Paw ikut ditandai selesai + semua unit sebelum startUnitId.
   const startIndex = Math.max(0, allUnitOrder.indexOf(startUnitId))
   const skippedUnits = allUnitOrder.slice(0, startIndex)
-  const skippedWithPaws = Array.from(new Set([...mapPaws.map((paw) => paw.id), ...skippedUnits]))
+  const skippedWithPaws = Array.from(new Set([...allMapPaws.map((paw) => paw.id), ...skippedUnits]))
   const cityOffset = allUnitOrder.findIndex((id) => !fukuokaUnitOrder.includes(id))
   const inCityIndex = cityOffset >= 0 ? Math.max(0, startIndex - cityOffset) : startIndex
   return {
