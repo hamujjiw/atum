@@ -80,7 +80,15 @@ test('Hiroshima: v9 dan v10 hanya meneruskan pelajaran yang sudah diajarkan', ()
     expect(next.user?.onboarding?.startUnit).toBe('h-u1')
     expect(next.user?.stats).toEqual(state.user?.stats)
     expect(next.user?.badges).toEqual(state.user?.badges)
-    expect(next.user?.closet).toEqual(state.user?.closet)
+    // Migrasi Hiroshima tidak memberi koban/hadiah baru; hanya set eksklusif retroaktif Kaligrafer Kana (harga 0)
+    // yang diberikan karena akun sudah lulus kana.
+    expect(next.user?.closet).toEqual({
+      ...state.user!.closet!,
+      owned: {
+        ...state.user!.closet!.owned,
+        'kaligrafer-kana': { at: now, price: 0, from: 'achievement' },
+      },
+    })
     expect(next.user?.history).toEqual(state.user?.history)
     expect(next.srs).toEqual(state.srs)
     expect(migrate(next, now + 100)).toEqual(next)
@@ -110,7 +118,13 @@ for (const start of ['tiket-okayama', 'k2-u1-l1', 'k4-u1']) {
           })
       }
     }
-    expect(next.user?.closet).toEqual(state.user?.closet)
+    expect(next.user?.closet).toEqual({
+      ...state.user!.closet!,
+      owned: {
+        ...state.user!.closet!.owned,
+        'kaligrafer-kana': { at: now, price: 0, from: 'achievement' },
+      },
+    })
     expect(next.progress.placement?.result).toBe('k2-u1')
   })
 }
