@@ -61,7 +61,7 @@ export function drillQuestion(
     case 'L02':
       return { ...base, type: 'L02', audioText: drill.jp!, choices, answer }
     case 'L03':
-      return { ...base, type: 'L03', prompt: { jp: drill.jp! }, showAudio: false, choices, answer }
+      return { ...base, type: 'L03', prompt: { jp: drill.jp! }, choices, answer }
     case 'L04':
       return { ...base, type: 'L04', prompt: { id: meaning }, choices, answer }
     case 'L06':

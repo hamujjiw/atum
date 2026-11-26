@@ -1,6 +1,8 @@
-import { type CSSProperties, type ReactNode } from 'react'
+import { type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { useSentenceTier } from '@/hooks/useLayoutScale'
+import { useAid } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
+import { audioService } from '@/services'
 import { HintText } from './HintText'
 import { ListenButton } from './ListenButton'
 import { SpeakerCat } from './Speech'
@@ -51,7 +53,15 @@ export function Utterance({
   hints,
   kanji = false,
 }: UtteranceProps) {
+  const { audio: aidAudio } = useAid()
   const tier = useSentenceTier(text ?? '', audio !== undefined)
+  const canTapAudio = Boolean(audio && aidAudio)
+  const playPrompt = (event: MouseEvent<HTMLElement>) => {
+    if (!audio || !aidAudio) return
+    // Jangan bentrok dengan tombol speaker (`ListenButton`) atau tombol arti kata (`HintText`).
+    if ((event.target as HTMLElement).closest('button')) return
+    audioService.play(audio)
+  }
   const sentence = text ? (
     <HintText
       text={text}
@@ -82,7 +92,10 @@ export function Utterance({
         {before}
         <div className={styles.speech} style={asVar(cat)}>
           <SpeakerCat />
-          <div className={styles.bubble}>
+          <div
+            className={cx(styles.bubble, canTapAudio && styles.playable)}
+            onClick={canTapAudio ? playPrompt : undefined}
+          >
             {listen}
             <span className={styles.bubbleStack}>
               {note}
@@ -106,7 +119,14 @@ export function Utterance({
       {before}
       <div className={styles.line}>
         {note}
-        <div className={cx(styles.lineText, tier.level === 5 && styles.lineWrap)}>
+        <div
+          className={cx(
+            styles.lineText,
+            tier.level === 5 && styles.lineWrap,
+            canTapAudio && styles.playable,
+          )}
+          onClick={canTapAudio ? playPrompt : undefined}
+        >
           {!inHeader && listen}
           {sentence}
         </div>

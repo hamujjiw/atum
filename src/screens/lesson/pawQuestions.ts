@@ -70,7 +70,6 @@ export function paw01Questions(step: PawStep): Question[] {
           choices,
           answer,
           prompt: { jp: lines.join('。') },
-          showAudio: false,
         }
   })
 }
@@ -114,7 +113,6 @@ export function paw02Questions(step: Paw02Step): Question[] {
         choices: paw02.carriers.map(({ word: key }) => local(paw02Word(key).meaning)),
         answer: local(paw02Word(question.target).meaning),
         prompt: { jp },
-        showAudio: false,
       }
     }
     const choices = question.choices.map((lines) =>
@@ -141,7 +139,6 @@ export function paw02Questions(step: Paw02Step): Question[] {
           type: 'L03',
           instruction: t.paw01.read,
           prompt: { jp: lines.join('。') },
-          showAudio: false,
         }
   })
 }
@@ -185,7 +182,6 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
         choices: question.choices.map((key) => local(courseWord(key).meaning)),
         answer: local(courseWord(question.target).meaning),
         prompt: { jp: carrier.jp },
-        showAudio: false,
       }
     }
     const choices = question.choices.map((lines) =>
@@ -212,7 +208,6 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
           type: 'L03',
           instruction: t.paw01.read,
           prompt: { jp: lines.join('。') },
-          showAudio: false,
         }
   })
 }
