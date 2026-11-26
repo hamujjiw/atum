@@ -88,7 +88,8 @@ class Paw:
             elif kind == ']':
                 out += ')?'
             elif kind == 'text':
-                out += re.escape(hira(value).replace('、', ''))
+                # Tanda baca dan spasi dibuang penilai (normalizePawAnswer, gradeCoursePawWrite) sebelum pola dicocokkan.
+                out += re.escape(re.sub(r'[、,。.!！？?\s]', '', hira(value)))
             else:
                 forms = []
                 for key in value:

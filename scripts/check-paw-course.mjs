@@ -77,7 +77,8 @@ export function checkPawCourse(paw, priorWords, clips, items) {
           )
         need(
           q.accept.some((source) =>
-            new RegExp(source, 'u').test(hira(q.example).replace(/[\s、,]/g, '')),
+            // Sama dengan gradeCoursePawWrite: spasi, koma, dan tanda baca kalimat dibuang dulu.
+            new RegExp(source, 'u').test(hira(q.example).replace(/[\s、,。.!！？?]/gu, '')),
           ),
           `contoh tidak lolos penilaian: ${q.key}`,
         )
