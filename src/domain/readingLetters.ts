@@ -286,3 +286,30 @@ export function kanjiReadingMap(
 export function aidOn(value: unknown): boolean {
   return value !== 'never' && value !== false
 }
+
+/**
+ * Bagian furigana untuk satu segmen teks berkanji:
+ * - Bagian non-kanji dan kelompok kanji yang seluruh kanjinya sudah dipelajari tampil tanpa furigana.
+ * - Kelompok kanji majemuk yang masih memuat kanji belum dipelajari tetap menampilkan furigana utuh
+ *   untuk seluruh kelompok kanjinya (mis. 何時 tetap なん + じ meski 何 sudah dipelajari).
+ */
+export function unreadKanjiPartsFor(
+  { text, gloss }: Segment,
+  isKanjiLearned: (char: string) => boolean,
+  readings: KanjiReadings,
+): { text: string; reading: string | undefined }[] {
+  if (!gloss?.kana || !hasKanji(text)) return [{ text, reading: undefined }]
+  return furiganaParts(text, gloss.kana).flatMap<{ text: string; reading: string | undefined }>(
+    (part) => {
+      if (!part.reading) return [{ text: part.text, reading: undefined }]
+      const chars = [...part.text]
+      const known = (char: string, index: number) =>
+        !hasKanji(char) || isKanjiLearned(char === '々' ? (chars[index - 1] ?? char) : char)
+      if (chars.every(known)) return [{ text: part.text, reading: undefined }]
+      return splitKanjiRun(part.text, part.reading, readings).map(({ text, kana }) => ({
+        text,
+        reading: kana,
+      }))
+    },
+  )
+}

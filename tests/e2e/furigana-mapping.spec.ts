@@ -238,7 +238,7 @@ test('furigana fitting ignores entrance transforms and preserves base spacing', 
   expect((await checkRuby(page)).failures).toEqual([])
 })
 
-test('shared ruby keeps irregular readings whole and hides only learned kanji', async ({
+test('shared ruby keeps irregular and partial-compound readings whole and hides fully learned kanji', async ({
   page,
 }) => {
   await seedAccount(page, accountState('new'))
@@ -253,19 +253,42 @@ test('shared ruby keeps irregular readings whole and hides only learned kanji', 
       )
     return {
       partial: show('何時', 'なんじ', '何'),
+      weekdayPartial: show('何曜日', 'なんようび', '何'),
+      fourOclockPartial: show('四時', 'よじ', '四'),
+      nineOclockPartial: show('九時', 'くじ', '九'),
       learned: show('何時', 'なんじ', '何時'),
+      singleLearned: show('私', 'わたし', '私'),
       irregular: show('今日', 'きょう', '今'),
       irregularLearned: show('今日', 'きょう', '今日'),
       okurigana: show('食べ物', 'たべもの', ''),
+      okuriganaPartial: show('食べ物', 'たべもの', '食'),
       voiced: show('学校', 'がっこう', ''),
     }
   })
   expect(parts).toEqual({
-    partial: [{ text: '何' }, { text: '時', reading: 'じ' }],
+    partial: [
+      { text: '何', reading: 'なん' },
+      { text: '時', reading: 'じ' },
+    ],
+    weekdayPartial: [
+      { text: '何', reading: 'なん' },
+      { text: '曜', reading: 'よう' },
+      { text: '日', reading: 'び' },
+    ],
+    fourOclockPartial: [
+      { text: '四', reading: 'よ' },
+      { text: '時', reading: 'じ' },
+    ],
+    nineOclockPartial: [
+      { text: '九', reading: 'く' },
+      { text: '時', reading: 'じ' },
+    ],
     learned: [{ text: '何時' }],
+    singleLearned: [{ text: '私' }],
     irregular: [{ text: '今日', reading: 'きょう' }],
     irregularLearned: [{ text: '今日' }],
     okurigana: [{ text: '食', reading: 'た' }, { text: 'べ' }, { text: '物', reading: 'もの' }],
+    okuriganaPartial: [{ text: '食' }, { text: 'べ' }, { text: '物', reading: 'もの' }],
     voiced: [
       { text: '学', reading: 'がっ' },
       { text: '校', reading: 'こう' },
