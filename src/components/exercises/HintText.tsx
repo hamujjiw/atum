@@ -73,6 +73,7 @@ function Letters({
   reading: Reading
   ruby: boolean
 }) {
+  if (!ruby) return units.map((unit) => unit.text).join('')
   return units.map((unit, index) => (
     <Letter key={index} unit={unit} reading={reading} ruby={ruby} />
   ))
