@@ -163,7 +163,9 @@ test('Japanese café replies preserve spaces between words', async ({ page }) =>
 for (const account of ['new', 'migrated'] as const)
   for (const romaji of ['always', 'never'] as const)
     for (const width of [360, 375])
-      test(`furigana maps each kanji: ${account}, ${romaji}, ${width}`, async ({ page }) => {
+      test(`furigana groups consecutive unlearned kanji without scaling: ${account}, ${romaji}, ${width}`, async ({
+        page,
+      }) => {
         await page.setViewportSize({ width, height: width === 360 ? 640 : 660 })
         const state = accountState(account)
         state.user!.settings.romaji = romaji
@@ -171,10 +173,10 @@ for (const account of ['new', 'migrated'] as const)
         await seedAccount(page, state)
         await page.goto(`/_soal?say=今何時ですか&romaji=${romaji === 'always' ? 1 : 0}`)
         const ruby = page.locator('ruby').filter({ has: page.locator('rt:not([lang])') })
-        await expect(ruby.locator('rt')).toHaveText(['いま', 'なん', 'じ'])
+        await expect(ruby.locator('rt')).toHaveText(['いま', 'なんじ'])
         expect(
           await ruby.evaluateAll((nodes) => nodes.map((node) => node.firstChild?.textContent)),
-        ).toEqual(['今', '何', '時'])
+        ).toEqual(['今', '何時'])
         await page.evaluate(() => document.fonts.ready)
         for (const rt of await ruby.locator('rt').all()) {
           const size = await rt.evaluate((node) => ({
@@ -187,58 +189,47 @@ for (const account of ['new', 'migrated'] as const)
           expect(size.readingColor).toBe(size.baseColor)
         }
         expect((await checkRuby(page)).failures).toEqual([])
-        const spacing = await page
-          .locator('ruby')
-          .first()
-          .locator('..')
-          .evaluate((word) => {
-            const plain = word.cloneNode(true) as HTMLElement
-            for (const ruby of plain.querySelectorAll('ruby'))
-              ruby.replaceWith(document.createTextNode(ruby.firstChild?.textContent ?? ''))
-            plain.style.position = 'absolute'
-            plain.style.visibility = 'hidden'
-            word.after(plain)
-            const difference =
-              word.getBoundingClientRect().width - plain.getBoundingClientRect().width
-            plain.remove()
-            return difference
-          })
-        expect(Math.abs(spacing)).toBeLessThanOrEqual(0.5)
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
           true,
         )
       })
 
-test('furigana fitting ignores entrance transforms and preserves base spacing', async ({
-  page,
-}) => {
-  await seedAccount(page, accountState('new'))
-  await page.goto('/_soal?say=今何時ですか&romaji=0')
-  await expect(page.locator('ruby rt')).toHaveText(['いま', 'なん', 'じ'])
-  const widths = await page.evaluate(async () => {
-    await document.fonts.ready
-    const path = '/src/lib/fitFurigana.ts'
-    const { fitFurigana } = await import(/* @vite-ignore */ path)
-    const root = document.querySelector<HTMLElement>('[lang="ja"]:has(ruby)')!
-    const read = () =>
-      [...root.querySelectorAll<HTMLElement>('rt > span')].map((node) => {
-        const transform = getComputedStyle(node).transform
-        return transform === 'none' ? 1 : new DOMMatrixReadOnly(transform).a
-      })
-    fitFurigana(root, false)
-    const normal = read()
-    root.style.transform = 'scale(0.6)'
-    root.style.display = 'inline-block'
-    fitFurigana(root, false)
-    const entrance = read()
-    root.style.transform = ''
-    return { normal, entrance }
+for (const viewport of [
+  { width: 360, height: 640 },
+  { width: 1280, height: 800 },
+])
+  test(`compound furigana (月曜日/水曜日) uses one unscaled ruby without overlap at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const state = accountState('new')
+    state.srs.items = {}
+    await seedAccount(page, state)
+    await page.goto('/_soal?k=exams%2Ftahap-3-ujian.json.questions%2F11%20e12&state=wrong&romaji=0')
+    const feedback = page.locator('[class*="fbAnswer"]')
+    await expect(feedback).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const feedbackRubies = await feedback.locator('ruby[data-furigana]').evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        base: node.firstChild?.textContent ?? '',
+        rt: node.querySelector('rt')?.textContent ?? '',
+      })),
+    )
+    expect(feedbackRubies).toEqual([
+      { base: '月曜日', rt: 'げつようび' },
+      { base: '水曜日', rt: 'すいようび' },
+    ])
+    const tileRuby = page
+      .getByRole('group', { name: 'Area jawaban' })
+      .locator('ruby[data-furigana]')
+      .first()
+    await expect(tileRuby.locator('rt')).toHaveText(/げつようび|すいようび/)
+    expect((await checkRuby(page)).failures).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
-  widths.normal.forEach((width, index) => expect(widths.entrance[index]).toBeCloseTo(width, 2))
-  expect((await checkRuby(page)).failures).toEqual([])
-})
 
-test('shared ruby keeps irregular and partial-compound readings whole and hides fully learned kanji', async ({
+test('shared ruby groups consecutive unlearned kanji, hides learned kanji, and keeps irregular compounds whole', async ({
   page,
 }) => {
   await seedAccount(page, accountState('new'))
@@ -252,6 +243,9 @@ test('shared ruby keeps irregular and partial-compound readings whole and hides 
         learned.includes(char),
       )
     return {
+      monday: show('月曜日', 'げつようび', ''),
+      mondayPartial: show('月曜日', 'げつようび', '日'),
+      wednesday: show('水曜日', 'すいようび', ''),
       partial: show('何時', 'なんじ', '何'),
       weekdayPartial: show('何曜日', 'なんようび', '何'),
       fourOclockPartial: show('四時', 'よじ', '四'),
@@ -266,32 +260,19 @@ test('shared ruby keeps irregular and partial-compound readings whole and hides 
     }
   })
   expect(parts).toEqual({
-    partial: [
-      { text: '何', reading: 'なん' },
-      { text: '時', reading: 'じ' },
-    ],
-    weekdayPartial: [
-      { text: '何', reading: 'なん' },
-      { text: '曜', reading: 'よう' },
-      { text: '日', reading: 'び' },
-    ],
-    fourOclockPartial: [
-      { text: '四', reading: 'よ' },
-      { text: '時', reading: 'じ' },
-    ],
-    nineOclockPartial: [
-      { text: '九', reading: 'く' },
-      { text: '時', reading: 'じ' },
-    ],
+    monday: [{ text: '月曜日', reading: 'げつようび' }],
+    mondayPartial: [{ text: '月曜', reading: 'げつよう' }, { text: '日' }],
+    wednesday: [{ text: '水曜日', reading: 'すいようび' }],
+    partial: [{ text: '何' }, { text: '時', reading: 'じ' }],
+    weekdayPartial: [{ text: '何' }, { text: '曜日', reading: 'ようび' }],
+    fourOclockPartial: [{ text: '四' }, { text: '時', reading: 'じ' }],
+    nineOclockPartial: [{ text: '九' }, { text: '時', reading: 'じ' }],
     learned: [{ text: '何時' }],
     singleLearned: [{ text: '私' }],
     irregular: [{ text: '今日', reading: 'きょう' }],
     irregularLearned: [{ text: '今日' }],
     okurigana: [{ text: '食', reading: 'た' }, { text: 'べ' }, { text: '物', reading: 'もの' }],
-    okuriganaPartial: [{ text: '食' }, { text: 'べ' }, { text: '物', reading: 'もの' }],
-    voiced: [
-      { text: '学', reading: 'がっ' },
-      { text: '校', reading: 'こう' },
-    ],
+    okuriganaPartial: [{ text: '食べ' }, { text: '物', reading: 'もの' }],
+    voiced: [{ text: '学校', reading: 'がっこう' }],
   })
 })

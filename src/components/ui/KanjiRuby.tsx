@@ -1,8 +1,6 @@
-import { useLayoutEffect, useRef } from 'react'
 import { hasKanji, pieces, tokenize, type Segment } from '@/domain/hints'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { displayGlossary } from '@/services/local/contentService'
-import { fitFurigana } from '@/lib/fitFurigana'
 import styles from './Jp.module.css'
 
 export function WordRuby({
@@ -13,20 +11,9 @@ export function WordRuby({
   rtClassName?: string
 }) {
   const isKanjiLearned = useKanjiLearned()
-  const root = useRef<HTMLSpanElement>(null)
-  useLayoutEffect(() => {
-    const node = root.current
-    if (!node) return
-    const fit = () => fitFurigana(node.closest<HTMLElement>('[lang="ja"]') ?? node, false)
-    fit()
-    const observer = new ResizeObserver(fit)
-    observer.observe(node)
-    void document.fonts.ready.then(fit)
-    return () => observer.disconnect()
-  }, [text, gloss?.kana, isKanjiLearned])
   if (!hasKanji(text)) return text
   return (
-    <span ref={root} className={styles.rubyWord}>
+    <span className={styles.rubyWord}>
       {unreadKanjiParts({ text, gloss }, isKanjiLearned).map((part, index) =>
         part.reading ? (
           <ruby key={index} className={styles.annotation} data-furigana>

@@ -22,7 +22,6 @@ import { useAppState } from '@/hooks/useAppState'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
 import { cx } from '@/lib/cx'
-import { fitFurigana } from '@/lib/fitFurigana'
 import { audioService, progressService } from '@/services'
 import { course, displayGlossary, itemsById } from '@/services/local/contentService'
 import { allUnits } from '@/domain/courseView'
@@ -62,23 +61,9 @@ function Word({ segment }: { segment: Segment }) {
   const isKanjiLearned = useKanjiLearned()
   const reading = segment.gloss?.kana
   if (!reading || !hasKanji(segment.text)) return <KanjiRuby text={segment.text} />
-  // Kanji berurutan yang semuanya berbacaan (来週 = らい・しゅう) jadi satu ruby utuh: di kertas surat bacaan per kanji
-  // lebih lebar dari kanjinya dan harus dipadatkan sampai sulit dibaca atau menempel ke bacaan sebelahnya.
-  const parts = unreadKanjiParts(segment, isKanjiLearned).reduce<
-    { text: string; reading: string | undefined }[]
-  >((merged, part) => {
-    const last = merged.at(-1)
-    if (last?.reading && part.reading)
-      merged[merged.length - 1] = {
-        text: last.text + part.text,
-        reading: last.reading + part.reading,
-      }
-    else merged.push(part)
-    return merged
-  }, [])
   return (
     <>
-      {parts.map((part, index) =>
+      {unreadKanjiParts(segment, isKanjiLearned).map((part, index) =>
         part.reading ? (
           <span key={index} className={styles.rubyUnit}>
             <ruby>
@@ -231,17 +216,6 @@ export function LetterReader({
     const baseline = probe.getBoundingClientRect().bottom - box.getBoundingClientRect().top
     setRuleShift(Math.round((baseline - 31) * 10) / 10)
   }, [sheetIndex, catName])
-
-  useLayoutEffect(() => {
-    const node = text.current
-    if (!node) return
-    const fit = () => fitFurigana(node)
-    fit()
-    const observer = new ResizeObserver(fit)
-    observer.observe(node)
-    void document.fonts.ready.then(fit)
-    return () => observer.disconnect()
-  }, [tokens])
 
   useEffect(() => {
     if (!pop) return

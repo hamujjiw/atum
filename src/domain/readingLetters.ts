@@ -289,9 +289,12 @@ export function aidOn(value: unknown): boolean {
 
 /**
  * Bagian furigana untuk satu segmen teks berkanji:
- * - Bagian non-kanji dan kelompok kanji yang seluruh kanjinya sudah dipelajari tampil tanpa furigana.
- * - Kelompok kanji majemuk yang masih memuat kanji belum dipelajari tetap menampilkan furigana utuh
- *   untuk seluruh kelompok kanjinya (mis. 何時 tetap なん + じ meski 何 sudah dipelajari).
+ * - Bagian non-kanji dan kanji yang sudah dipelajari tampil tanpa furigana.
+ * - Kanji belum dipelajari yang berurutan digabung menjadi satu ruby utuh (月曜日 → げつようび, 水曜日 → すいようび)
+ *   agar bacaannya berjarak merata dan tidak perlu dipadatkan.
+ * - Bila sebagian kanji dalam kata majemuk sudah dipelajari dan bacaannya dapat dipetakan per kanji, kanji yang
+ *   sudah dipelajari tampil polos dan kanji belum dipelajari yang masih berurutan tetap digabung (月曜日 + 日 dipelajari
+ *   → 月曜(げつよう) + 日). Bacaan tak terpisahkan (mis. 今日 = きょう) tetap utuh selama ada kanjinya yang belum dipelajari.
  */
 export function unreadKanjiPartsFor(
   { text, gloss }: Segment,
@@ -299,17 +302,38 @@ export function unreadKanjiPartsFor(
   readings: KanjiReadings,
 ): { text: string; reading: string | undefined }[] {
   if (!gloss?.kana || !hasKanji(text)) return [{ text, reading: undefined }]
-  return furiganaParts(text, gloss.kana).flatMap<{ text: string; reading: string | undefined }>(
-    (part) => {
-      if (!part.reading) return [{ text: part.text, reading: undefined }]
-      const chars = [...part.text]
-      const known = (char: string, index: number) =>
-        !hasKanji(char) || isKanjiLearned(char === '々' ? (chars[index - 1] ?? char) : char)
-      if (chars.every(known)) return [{ text: part.text, reading: undefined }]
-      return splitKanjiRun(part.text, part.reading, readings).map(({ text, kana }) => ({
-        text,
-        reading: kana,
-      }))
-    },
-  )
+  const raw = furiganaParts(text, gloss.kana).flatMap<{
+    text: string
+    reading: string | undefined
+  }>((part) => {
+    if (!part.reading) return [{ text: part.text, reading: undefined }]
+    const chars = [...part.text]
+    const known = (char: string, index: number) =>
+      !hasKanji(char) || isKanjiLearned(char === '々' ? (chars[index - 1] ?? char) : char)
+    if (chars.every(known)) return [{ text: part.text, reading: undefined }]
+    if (chars.every((char, index) => !known(char, index)))
+      return [{ text: part.text, reading: part.reading }]
+    const split = splitKanjiRun(part.text, part.reading, readings)
+    let offset = 0
+    return split.map(({ text: piece, kana }) => {
+      const pieceChars = [...piece]
+      const pieceKnown = pieceChars.every((char, index) => known(char, offset + index))
+      offset += pieceChars.length
+      return { text: piece, reading: pieceKnown ? undefined : kana }
+    })
+  })
+  return raw.reduce<{ text: string; reading: string | undefined }[]>((merged, part) => {
+    const last = merged.at(-1)
+    if (last?.reading && part.reading) {
+      merged[merged.length - 1] = {
+        text: last.text + part.text,
+        reading: last.reading + part.reading,
+      }
+    } else if (last && !last.reading && !part.reading) {
+      merged[merged.length - 1] = { text: last.text + part.text, reading: undefined }
+    } else {
+      merged.push(part)
+    }
+    return merged
+  }, [])
 }

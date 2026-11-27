@@ -96,6 +96,23 @@ export async function checkRuby(page: Page, scope = 'body', clip?: string): Prom
             }
           }
         }
+        // Furigana tidak boleh dipadatkan (scaleX != 1 atau letter-spacing negatif).
+        for (const el of [ruby, rt, ...rt.querySelectorAll<HTMLElement>('*')]) {
+          const cs = getComputedStyle(el)
+          if (cs.transform !== 'none') {
+            const m = new DOMMatrixReadOnly(cs.transform)
+            if (Math.abs(m.a - 1) > 0.001 || Math.abs(m.d - 1) > 0.001) {
+              out.failures.push(`${label} diskalakan (${m.a.toFixed(2)}x${m.d.toFixed(2)})`)
+              break
+            }
+          }
+        }
+        if (rt.lang !== 'ja-Latn') {
+          const ls = getComputedStyle(rt).letterSpacing
+          if (ls !== 'normal' && parseFloat(ls) < -0.05) {
+            out.failures.push(`${label} jarak huruf dipadatkan (${ls})`)
+          }
+        }
         items.push({ rt, box: rtBox, label })
       }
       for (let i = 0; i < items.length; i += 1)

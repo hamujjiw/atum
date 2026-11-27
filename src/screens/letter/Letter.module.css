@@ -256,8 +256,7 @@
 .text ruby rt {
   display: flex;
   justify-content: center;
-  /* Lebar kanji menentukan jarak huruf, bukan lebar bacaannya. */
-  inline-size: 0;
+  margin-inline: 1px;
   /* Ruang atas dari tinggi baris yang tersisa, tanpa mendorong garis kertas. */
   margin-block-start: calc(var(--ruby-inset) - var(--reading-size));
   font-size: var(--reading-size);
@@ -265,10 +264,6 @@
   line-height: 1;
   letter-spacing: 0;
   color: var(--letter-ink);
-}
-
-.rubyUnit rt > span {
-  transform: scaleX(var(--furigana-scale, 1));
 }
 
 .w {

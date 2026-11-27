@@ -12,32 +12,19 @@ const SIZES = [
 
 const LETTER_TEXT = '[class*="text"][lang="ja"]'
 
-async function expectEvenKanaSpacing(page: Page) {
-  const paragraph = page.locator(LETTER_TEXT).locator('p').filter({ hasText: '毎日' }).first()
-  const gaps = await paragraph.evaluate((p) => {
-    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
-    const range = document.createRange()
-    const chars: { char: string; rect: DOMRect }[] = []
-    while (walker.nextNode() && chars.length < 3) {
-      const node = walker.currentNode
-      if (node.parentElement?.closest('rt')) continue
-      let offset = 0
-      for (const char of node.textContent ?? '') {
-        if (chars.length === 3) break
-        range.setStart(node, offset)
-        offset += char.length
-        range.setEnd(node, offset)
-        chars.push({ char, rect: range.getBoundingClientRect() })
-      }
-    }
-    if (chars.map(({ char }) => char).join('') !== '私は毎') return null
-    const [kanji, kana, next] = chars.map(({ rect }) => rect)
-    return kanji && kana && next
-      ? Math.abs(kana.left - kanji.right - (next.left - kana.right))
-      : null
-  })
-  expect(gaps, 'teks dasar diawali 「私は毎」').not.toBeNull()
-  expect(gaps, 'jarak huruf 「私は毎」 merata').toBeLessThanOrEqual(1)
+/** Kanji yang sudah dipelajari tampil polos sementara kanji belum dipelajari mendapat furigana tanpa pemadatan (Keputusan bagian 1). */
+async function expectGroupedUnscaledLetterRubies(page: Page) {
+  const pairs = await page
+    .locator(LETTER_TEXT)
+    .locator('ruby')
+    .evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        base: node.firstChild?.textContent ?? '',
+        rt: node.querySelector('rt')?.textContent ?? '',
+      })),
+    )
+  expect(pairs).toContainEqual({ base: '週', rt: 'しゅう' })
+  expect(pairs).toContainEqual({ base: '土', rt: 'ど' })
 }
 
 /** Bacaan terlihat dan duduk di baris yang sama dengan teks tanpa furigana. */
@@ -183,8 +170,8 @@ for (const size of SIZES)
                 }, LETTER_TEXT)
                 expect(learnedWithRuby).toEqual([])
                 await expect(readings.first()).toHaveText('わたし')
-                await expectEvenKanaSpacing(page)
               }
+              if (id === 'surat-h3' && sheet === 1) await expectGroupedUnscaledLetterRubies(page)
               const annotations = await readings.count()
               expect(report.rubies, `${id} lembar ${sheet + 1}: semua furigana terukur`).toBe(
                 annotations,
