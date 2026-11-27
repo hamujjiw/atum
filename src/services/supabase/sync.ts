@@ -2,7 +2,7 @@ import type { Session, User } from '@supabase/supabase-js'
 import { mergeClosets, normalizeCloset } from '@/domain/closet'
 import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
-import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
+import { emptyProgress, RESET_BEFORE_VERSION, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
@@ -266,6 +266,16 @@ export function createSync(supabase: SupabaseClient) {
       }
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
+    // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
+    // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres
+    // lokal dipertahankan dan dikirim balik.
+    if (
+      remote &&
+      (remote.user.contentVersion ?? 1) < RESET_BEFORE_VERSION &&
+      local.auth.uid === uid &&
+      (local.user?.contentVersion ?? 1) >= RESET_BEFORE_VERSION
+    )
+      remote = null
     if (remote && !isBlank(remote)) {
       const merged = migrate({
         ...initialState(),

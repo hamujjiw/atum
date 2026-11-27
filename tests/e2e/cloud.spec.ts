@@ -247,6 +247,50 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
 })
 
+test('akun: data versi lama dari perangkat lama tidak me-reset progres versi sekarang', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  const played = {
+    completedAt: Date.now() - 1000,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 3,
+  }
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: { 'paw-01:one': played },
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await expect(page).toHaveURL(/\/belajar/)
+  expect((await localState(page)).progress.lessons['paw-01:one']).toMatchObject(played)
+
+  // Perangkat lama (aplikasi sebelum rilis N5) mendorong data versi 11 ke akun.
+  const profile = server.tables.profiles.get(RINA.id)!
+  profile.content_version = RESET_BEFORE_VERSION - 1
+  profile.stats = { ...(profile.stats as object), xpTotal: 9999 }
+  server.tables.progress.get(RINA.id)!.lessons = { 'k1-u1-l1': played }
+
+  // Perangkat ini menyambung lagi: progres versi sekarang dipertahankan dan dikirim balik, tanpa reset.
+  await page.reload()
+  await expect(page).toHaveURL(/\/belajar/)
+  await expect(page.getByRole('dialog', { name: 'Kurikulum atum diperbarui' })).toHaveCount(0)
+  const kept = await localState(page)
+  expect(kept.user.contentVersion).toBe(CURRICULUM_VERSION)
+  expect(kept.user.stats.xpTotal).toBe(250)
+  expect(kept.progress.lessons['paw-01:one']).toMatchObject(played)
+  await expect
+    .poll(() => server.tables.profiles.get(RINA.id)?.content_version)
+    .toBe(CURRICULUM_VERSION)
+  expect((server.tables.profiles.get(RINA.id)?.stats as { xpTotal: number }).xpTotal).toBe(250)
+  expect(server.tables.progress.get(RINA.id)?.lessons).toMatchObject({ 'paw-01:one': played })
+})
+
 test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke kolom closet', async ({
   page,
 }) => {
