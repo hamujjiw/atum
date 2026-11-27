@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { seedVerifiedKana } from './accounts.ts'
-import { freshStart, settled } from './helpers'
+import { freshStart, settled, toMap } from './helpers'
 import { expectLetterAccount, LETTER_ACCOUNTS, prepareLetterAccount } from './letterAccount'
 
 /**
@@ -226,7 +226,7 @@ async function toMapWithLetter(page: Page) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await expect(page).toHaveURL(/\/belajar$/)
+  await toMap(page)
   await page.addInitScript(() => {
     if (sessionStorage.getItem('atum:test:letter-map')) return
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')

@@ -169,14 +169,20 @@ for (const size of SIZES)
               rubies += report.rubies
               const readings = page.locator(LETTER_TEXT).locator('ruby rt')
               if (id === 'surat-h3' && sheet === 0) {
-                await expect(readings).toHaveText([
-                  'わたし',
-                  'まいにち',
-                  'にちようび',
-                  'い',
-                  'た',
-                  'なに',
-                ])
+                // Aturan kanji (Keputusan bagian 1): hanya kanji yang belum dipelajari berfurigana.
+                const learnedWithRuby = await page.evaluate((selector) => {
+                  const items = JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs?.items ?? {}
+                  return [...document.querySelectorAll(`${selector} ruby`)]
+                    .map((ruby) => ruby.firstChild?.textContent ?? '')
+                    .filter((base) =>
+                      [...base].every(
+                        (char) =>
+                          !/\p{Script=Han}/u.test(char) || (items[`kanji:${char}`]?.lvl ?? 0) > 0,
+                      ),
+                    )
+                }, LETTER_TEXT)
+                expect(learnedWithRuby).toEqual([])
+                await expect(readings.first()).toHaveText('わたし')
                 await expectEvenKanaSpacing(page)
               }
               const annotations = await readings.count()
