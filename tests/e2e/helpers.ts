@@ -191,6 +191,8 @@ export async function summaryNext(page: Page, label = 'Lanjut') {
 /** Ke peta Belajar; sambutan kota (`/tiba`) yang tampil sekali per kota dilewati dulu. */
 export async function toMap(page: Page) {
   await expect(page).toHaveURL(/\/(belajar|tiba)/)
+  // Peta mengalihkan ke sambutan sesudah dimuat, jadi tunggu sebentar sebelum memeriksa alamatnya.
+  await page.waitForTimeout(600)
   // Akun yang sudah sampai kota kedua bisa mendapat dua sambutan berturut-turut.
   for (let round = 0; round < 3 && /\/tiba/.test(page.url()); round++) {
     const skip = page.getByRole('button', { name: 'Lewati', exact: true })
