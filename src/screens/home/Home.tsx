@@ -126,9 +126,11 @@ function HomeMap() {
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
-      const path =
-        pawStepPath(lesson.meta.id) ??
-        `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
+      const paw = pawStepPath(lesson.meta.id)
+      const pick = session === undefined ? '' : `sesi=${session + 1}`
+      const path = paw
+        ? `${paw}${pick ? `${paw.includes('?') ? '&' : '?'}${pick}` : ''}`
+        : `/pelajaran/${lesson.meta.id}${pick ? `?${pick}` : ''}`
       if (guestBlocked) {
         setOpen(null)
         setLoginFor(path)

@@ -4,6 +4,7 @@ import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
 import { kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
+import { toMap } from './helpers.ts'
 import { accountState, passedKana, seedAccount, type Account } from './accounts.ts'
 
 // Server uji kedua memakai Supabase tiruan, jadi akun dan sinkron progres berjalan seperti di produksi.
@@ -108,7 +109,7 @@ for (const account of ['new', 'migrated'] as Account[]) {
     server.seed('srs', { user_id: RINA.id, items: state.srs.items })
     await start(page)
     await signInWithEmail(page, RINA.email, RINA.password)
-    await expect(page).toHaveURL(/\/belajar/)
+    await toMap(page)
     await page.evaluate(async () => {
       const path = '/src/services/local/progressService.ts'
       const { progressService } = await import(path)
@@ -226,7 +227,7 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   await start(page)
   await expect(page.getByText(/disimpan di akun/)).toHaveCount(0)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   const pulled = await localState(page)
   expect(pulled.auth).toMatchObject({ status: 'linked', provider: 'email', uid: RINA.id })
   expect(pulled.user).toMatchObject({
@@ -267,7 +268,7 @@ test('akun: data versi lama dari perangkat lama tidak me-reset progres versi sek
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   expect((await localState(page)).progress.lessons['paw-01:one']).toMatchObject(played)
 
   // Perangkat lama (aplikasi sebelum rilis N5) mendorong data versi 11 ke akun.
@@ -278,7 +279,7 @@ test('akun: data versi lama dari perangkat lama tidak me-reset progres versi sek
 
   // Perangkat ini menyambung lagi: progres versi sekarang dipertahankan dan dikirim balik, tanpa reset.
   await page.reload()
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   await expect(page.getByRole('dialog', { name: 'Kurikulum atum diperbarui' })).toHaveCount(0)
   const kept = await localState(page)
   expect(kept.user.contentVersion).toBe(CURRICULUM_VERSION)
@@ -306,11 +307,12 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
 
   const local = (await localState(page)).user
   expect(local.closet.migrated).toBe(4)
-  expect(local.closet.owned).toEqual({})
+  // Hanya set eksklusif Kaligrafer Kana (retroaktif, kana akun ini lulus; b456ee7), bukan kostum set lama.
+  expect(Object.keys(local.closet.owned)).toEqual(['kaligrafer-kana'])
   expect(local.closet.wear).toBeUndefined()
   expect(local.closet.bonus).toBe(900)
   expect('costume' in local).toBe(false)
@@ -325,7 +327,7 @@ test('akun: kostum set lama dikembalikan jadi koban saat masuk lalu terkirim ke 
     bonus: number
     spent: number
   }
-  expect(sent.owned).toEqual({})
+  expect(Object.keys(sent.owned)).toEqual(['kaligrafer-kana'])
   expect(sent.wear).toBeUndefined()
   expect(sent.bonus).toBe(900)
   expect(sent.spent).toBe(0)
@@ -358,11 +360,12 @@ test('akun: lemari versi 2 (aksesori) diubah jadi satu set, dikembalikan penuh, 
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
 
   const local = (await localState(page)).user
   expect(local.closet.migrated).toBe(4)
-  expect(Object.keys(local.closet.owned)).toEqual(['samurai'])
+  // Set eksklusif Kaligrafer Kana diberikan retroaktif karena kana akun ini sudah lulus (b456ee7).
+  expect(Object.keys(local.closet.owned).sort()).toEqual(['kaligrafer-kana', 'samurai'])
   expect(local.closet.wear).toBeUndefined()
   expect(local.closet.bonus).toBe(600)
   expect(local.closet.spent).toBe(600)
@@ -393,7 +396,7 @@ test('akun: lemari yang sudah ada di akun ditarik apa adanya dan tidak dimigrasi
   })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
 
   // Lemari versi 3 naik ke versi 4: saldo XP dibekukan jadi legacy, bonus dan belanja tetap.
   const local = (await localState(page)).user
@@ -433,14 +436,14 @@ test('akun: lupa kata sandi mengirim tautan, lalu sandi baru dipakai untuk masuk
   // Tautan di email membuka /masuk/sandi-baru dengan sesi pemulihan.
   await page.goto('/mulai')
   await signInWithEmail(page, rina.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   await page.goto('/masuk/sandi-baru')
   await page.getByLabel('Kata sandi baru').fill('pendek')
   await button(page, 'Simpan dan masuk').click()
   await expect(page.getByRole('alert').filter({ hasText: /minimal 8/i })).toBeVisible()
   await page.getByLabel('Kata sandi baru').fill('sandibaru123')
   await button(page, 'Simpan dan masuk').click()
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   expect(rina.password).toBe('sandibaru123')
 })
 
@@ -463,7 +466,7 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   server.seed('admins', { user_id: RINA.id })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   expect((await localState(page)).auth).toMatchObject({ uid: RINA.id, admin: true })
 
   // Pelajaran 3 Unit 1 masih terkunci, tapi admin bisa membukanya dan memilih sesinya.
@@ -481,7 +484,8 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
     .getByRole('dialog')
     .getByRole('button', { name: /^Mulai/ })
     .click()
-  await expect(page).toHaveURL(/\/pelajaran\/f-u1-l3\?sesi=2/)
+  // Peta Fukuoka kini peta Paw: jari ke-3 Paw 1 dengan sesi pilihan admin.
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=three&sesi=2/)
 
   // Pengaturan punya bagian Admin dengan obrolan tiap unit dan menu demo.
   await page.goto('/pengaturan')
@@ -497,7 +501,7 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   await page.goto('/pengaturan')
   const writes = server.writes.length
   await button(page, /^Pelajar aktif/).click()
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   await expect(page.getByText(/Kamu sedang memakai data demo/)).toBeVisible()
   // Simpul terkunci tetap bisa dibuka di data demo.
   await page
@@ -523,7 +527,7 @@ test('akun: admin melihat angka retensi di Pengaturan', async ({ page }) => {
   server.seed('admins', { user_id: RINA.id })
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
 
   await page.goto('/pengaturan')
   await button(page, 'Lihat angka retensi').click()
@@ -540,7 +544,7 @@ test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async
   seedProfile(server, RINA.id, 'Rina')
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
 
   await page.goto('/pelajaran/f-u1-l2')
   // Sesi dibuka dengan kartu huruf baru; lanjut ke soal dulu sebelum melapor.
@@ -581,7 +585,7 @@ test('akun: pengguna biasa tetap melihat pelajaran terkunci dan tidak punya menu
   seedProfile(server, RINA.id, 'Rina')
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   expect((await localState(page)).auth.admin).toBe(false)
   await page
     .getByRole('button', { name: /^Pelajaran 3, .*, terkunci$/ })
@@ -600,7 +604,7 @@ test('akun: penolakan sesaat tepat setelah masuk dicoba lagi, jadi masuk tetap b
   server.rejectNextRead('srs')
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   expect((await localState(page)).auth).toMatchObject({ status: 'linked', uid: RINA.id })
 })
 
@@ -738,7 +742,7 @@ test('akun: hapus akun menghapus data di server dan perangkat', async ({ page })
   seedProfile(server, RINA.id, 'Rina')
   await start(page)
   await signInWithEmail(page, RINA.email, RINA.password)
-  await expect(page).toHaveURL(/\/belajar/)
+  await toMap(page)
   await page.goto('/pengaturan')
   await button(page, 'Hapus akun').click()
   await button(page, 'Hapus permanen').click()

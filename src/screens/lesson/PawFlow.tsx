@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
 import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { finishPawStep } from '@/services/local/progressService'
 import type { Outcome } from '@/services/types'
@@ -66,7 +67,16 @@ export function PawFlow({
     const index = plays.findIndex(({ step }) => step.key === key)
     return index !== -1 && pawEvidence(progress, plays[index]!.step.key, id) ? index : -1
   })
+  const admin = useAdmin()
   const [section, setSection] = useState(() => {
+    // Admin memilih sesi langkah itu sendiri dari kartu pelajaran (?langkah=three&sesi=2).
+    const picked = Number(params.get('sesi'))
+    if (admin && Number.isInteger(picked) && picked >= 1) {
+      const chosen = plays.findIndex(
+        ({ step, index }) => step.key === params.get('langkah') && index === picked - 1,
+      )
+      if (chosen !== -1) return chosen
+    }
     if (replay !== -1) return replay
     const next = plays.findIndex(
       ({ step, index }) => pawSessionsDone(progress, step.key, id) <= index,

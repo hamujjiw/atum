@@ -187,3 +187,18 @@ export async function summaryNext(page: Page, label = 'Lanjut') {
     page.getByText(/pelajaran hari ini|Target hari ini|streak|beruntun/i).first(),
   ).toBeVisible()
 }
+
+/** Ke peta Belajar; sambutan kota (`/tiba`) yang tampil sekali per kota dilewati dulu. */
+export async function toMap(page: Page) {
+  await expect(page).toHaveURL(/\/(belajar|tiba)/)
+  // Akun yang sudah sampai kota kedua bisa mendapat dua sambutan berturut-turut.
+  for (let round = 0; round < 3 && /\/tiba/.test(page.url()); round++) {
+    const skip = page.getByRole('button', { name: 'Lewati', exact: true })
+    await expect(skip).toBeEnabled()
+    await skip.click()
+    await page
+      .waitForURL((url) => !url.pathname.startsWith('/tiba'), { timeout: 5000 })
+      .catch(() => {})
+  }
+  await expect(page).toHaveURL(/\/belajar/)
+}

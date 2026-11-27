@@ -13,6 +13,7 @@ import {
   summaryNext,
   settled,
   type Answerer,
+  toMap,
 } from './helpers.ts'
 
 const button = (page: Page, name: string | RegExp) =>
@@ -145,7 +146,8 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
-  await expect(page).toHaveURL(/\/belajar/)
+  // Sambutan Fukuoka tampil sekali sebelum peta pertama (Keputusan: Sambutan kota).
+  await toMap(page)
   await expect(page.getByRole('button', { name: /^Pelajaran 1, Sebutkan peranmu/ })).toBeVisible()
 })
 
