@@ -364,18 +364,16 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect(model).toHaveText('わたしはがくせいです')
   await expect(model).not.toHaveText(/[\p{Script=Han}々]/u)
   await expect(page.getByRole('status')).toContainText('Saya adalah mahasiswa.')
-  const topBar = (await button(page, 'Keluar dari pelajaran').locator('..').boundingBox())!
-  const title = (await page.getByRole('heading').boundingBox())!
   const markedAnswer = (await wrongRole.locator('..').boundingBox())!
   const sheet = (await page.locator('section[class*="feedback"]').boundingBox())!
-  const questionMidpoint = (title.y + markedAnswer.y + markedAnswer.height) / 2
   const prompt = (await page
     .getByText('わたしはせんせいです', { exact: true })
     .first()
     .boundingBox())!
   expect(markedAnswer.y - (prompt.y + prompt.height)).toBeGreaterThanOrEqual(28)
-  const availableMidpoint = (topBar.y + topBar.height + sheet.y) / 2
-  expect(Math.abs(questionMidpoint - availableMidpoint)).toBeLessThan(16)
+  // Lembar umpan balik menimpa bagian bawah layar dan soal tidak bergeser saat lembar muncul (Keputusan bagian 1,
+  // 8b0ac86), jadi soal tidak lagi ditengahkan ke ruang di atas lembar; jawaban yang ditandai tetap terlihat utuh.
+  expect(markedAnswer.y + markedAnswer.height).toBeLessThanOrEqual(sheet.y)
   await capture('wrong-role')
   await button(page, 'Coba lagi').click()
   await expect(input(page)).toHaveValue('私 は 先 生 です。')
@@ -442,7 +440,8 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({
-      'paw-01:palm': { sessionsDone: 1, bestAccuracy: 11 / 12 },
+      // Telapak Paw 01 berisi 11 soal sejak dibangun ulang dari spesifikasinya (67b7eb2); satu salah.
+      'paw-01:palm': { sessionsDone: 1, bestAccuracy: 10 / 11 },
       'paw-01:four': { sessionsDone: 2, timesCompleted: 1 },
     })
   await page.reload()
