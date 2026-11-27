@@ -121,3 +121,65 @@ test('reset rilis N5: pemberitahuan tampil sekali lalu hilang', async ({ page })
   expect(saved.user.settings.resetNotice).toBeUndefined()
   expect(saved.user.mascot).toBe('miko')
 })
+
+test('reset rilis N5: sesudah klik Mulai lagi, streak, XP, koban, SRS, dan ulangan semua 0 sementara kucing dan pengaturan tetap', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await page.addInitScript((state) => {
+    if (!sessionStorage.getItem('seeded-after-reset')) {
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+      sessionStorage.setItem('seeded-after-reset', '1')
+    }
+  }, fullLegacy(11))
+  await page.goto('/belajar')
+  // Sebelum klik Mulai lagi pun migrasi sudah mengosongkan progres dan membawa ke /onboarding.
+  const notice = page.getByRole('dialog', { name: 'Kurikulum atum diperbarui' })
+  await expect(notice).toBeVisible()
+  await expect(page).toHaveURL(/\/onboarding/)
+  await notice.getByRole('button', { name: 'Mulai lagi' }).click()
+  await expect(notice).toBeHidden()
+
+  // Selesaikan onboarding tanpa mengklaim sudah bisa kana (supaya SRS tidak diisi benih kana).
+  await page.getByRole('radio', { name: 'Budaya dan hiburan' }).click()
+  await page.getByRole('button', { name: 'Lanjut' }).click()
+  await page.getByRole('button', { name: 'Lanjut' }).click()
+  await page.getByRole('radio', { name: 'Belum sama sekali' }).click()
+  await page.getByRole('button', { name: 'Lanjut' }).click()
+  await expect(page).toHaveURL(/\/(persiapan-kana|kana)/)
+
+  // Buka tab Huruf (/kana): 0/104 huruf, tab Ulangan tanpa lencana angka (seperti 99+), dan Miko tetap tampil.
+  await page.goto('/kana')
+  await expect(page.getByText('0 / 104')).toBeVisible()
+  await expect(page.getByRole('status').getByText('Miko', { exact: true })).toBeVisible()
+  const reviewTab = page.getByRole('navigation').getByRole('link', { name: /Ulangan/ })
+  await expect(reviewTab).toBeVisible()
+  await expect(reviewTab).not.toContainText(/\d/)
+
+  // Buka tab Ulangan: tidak ada soal jatuh tempo.
+  await page.goto('/ulangan')
+  await expect(page.getByText(/99\+/)).toHaveCount(0)
+
+  // Buka Profil: streak 0, XP 0, koban 0, N5 0%, nama kucing Kumo & tema gelap tetap.
+  await page.goto('/profil')
+  await expect(page.getByRole('heading', { name: 'Kumo' })).toBeVisible()
+  await expect(page.getByText('0 koban')).toBeVisible()
+  await expect(page.getByRole('button', { name: '0 Hari streak' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '0 Total XP' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'N5 · 0%' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+
+  // Cek data tersimpan: semua statistik, koban, & SRS 0, kucing & pengaturan tetap.
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(saved.user.stats).toMatchObject({ xpTotal: 0, lessonsCompleted: 0, streakCurrent: 0 })
+  expect(saved.user.closet).toEqual(emptyCloset(CLOSET_VERSION))
+  expect(saved.srs).toEqual({ items: {}, words: {}, kanji: {} })
+  expect(saved.user.mascot).toBe('miko')
+  expect(saved.user.settings).toMatchObject({
+    theme: 'dark',
+    voice: 'recorded',
+    catName: 'Kumo',
+    adopted: true,
+  })
+  expect(saved.user.settings.resetNotice).toBeUndefined()
+})
