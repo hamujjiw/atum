@@ -340,27 +340,23 @@ test('surat: preset demo Siap surat menawarkan surat pertama', async ({ page }) 
   })
 })
 
-test('bacaan per huruf: setiap huruf ubin punya romajinya sendiri, furigana hanya di kanji', async ({
-  page,
-}) => {
+test('bacaan ubin: kanji selalu berfurigana kana, romaji hanya di atas kana', async ({ page }) => {
+  // Uraian romaji per huruf dan romaji di atas kanji dihapus dari Keputusan (26 November 2026), digantikan
+  // Batas romaji dan Aturan kanji (Keputusan bagian 2): kanji yang belum dipelajari selalu diberi furigana kana.
   await page.goto('/_komponen')
   const [romaji, furigana] = [page.getByTestId('tiles').first(), page.getByTestId('tiles').nth(1)]
   await expect(romaji.locator('rt').first()).toBeVisible()
   const readings = await romaji
     .locator('rt:not([class*="rtBlank"])')
     .evaluateAll((nodes) => nodes.map((node) => [node.getAttribute('lang'), node.textContent]))
-  expect(readings.map(([, text]) => text)).toEqual([
-    'yo',
-    'ku',
-    'e',
-    'i',
-    'ga',
-    'o',
-    'mi',
-    'ma',
-    'su',
-  ])
-  expect(new Set(readings.map(([lang]) => lang))).toEqual(new Set(['ja-Latn']))
+  const kana = readings.filter(([, text]) =>
+    /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text ?? ''),
+  )
+  const latin = readings.filter(([, text]) => /^[a-z]+$/.test(text ?? ''))
+  expect(kana.map(([, text]) => text)).toEqual(['み'])
+  expect(latin.length + kana.length).toBe(readings.length)
+  expect(latin.length).toBeGreaterThan(0)
+  expect(new Set(latin.map(([lang]) => lang))).toEqual(new Set(['ja-Latn']))
   // Romaji mati: hanya kanji yang diberi furigana kana.
   // Satuan tanpa furigana punya bacaan kosong (rtBlank) supaya garis dasar dan tinggi sama.
   await expect(furigana.locator('rt:not([class*="rtBlank"])')).toHaveText(['み'])
