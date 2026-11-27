@@ -426,6 +426,17 @@
   grid-column: 2;
 }
 
+/* Hanya cincin skor (cerita, tanpa XP dan waktu): satu kolom di sumbu tengah layar. */
+.scoreAwards:has(> .scoreAward:only-child) {
+  grid-template-columns: 160px;
+  justify-content: center;
+  width: auto;
+}
+
+.scoreAwards:has(> .scoreAward:only-child) .scoreAward {
+  grid-column: 1;
+}
+
 .scoreAwards .scoreAward .awardBody {
   min-height: 0;
   padding: 0;
