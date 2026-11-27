@@ -39,7 +39,8 @@ for (const width of [360, 375]) {
       await page.evaluate(() => document.fonts.ready)
       const text = `${lang === 'id' ? 'Selamat siang' : 'Good afternoon'}, ${name}!`
       const greeting = page.getByText(text, { exact: true })
-      await expect(greeting).toBeVisible()
+      // Gelembung bergantian sapaan dan petunjuk elus tiap 5 detik (CYCLE_MS); tunggu sampai satu siklus penuh.
+      await expect(greeting).toBeVisible({ timeout: 12_000 })
       const bubble = await greeting.locator('..').boundingBox()
       expect(bubble).not.toBeNull()
       expect(bubble!.y).toBeGreaterThanOrEqual(0)
@@ -74,7 +75,8 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   await expect(bar).toHaveAttribute('aria-valuenow', '8')
   await expect(bar).toHaveAttribute(
     'aria-valuetext',
-    'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 0 dari 18 unit selesai',
+    // Hiroshima juga kota peta Paw (N5 = 36 Paw, Keputusan bagian 2).
+    'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 0 dari 18 Paw selesai',
   )
   state.user!.settings.city = 'hiroshima'
   state.progress.units['tiket-hiroshima'] = { status: 'completed' }
@@ -120,7 +122,8 @@ test('Profile retains the best city coverage, never adds overlapping Paw and leg
 test('Profile ignores partial, invalid, retired Paw proofs and preserves fully completed legacy cities', () => {
   const state = accountState('new')
   state.progress.lessons['paw-01:words'] = completed
-  state.progress.lessons['paw-02:palm'] = { ...completed, sessionsDone: 0 }
+  // Langkah Paw selesai = completedAt terisi sesudah sesi terakhirnya (6cc31d1); sesi tanpa completedAt belum.
+  state.progress.lessons['paw-02:palm'] = { ...completed, completedAt: null }
   state.progress.lessons['paw-99:palm'] = completed
   expect(cityLevelProgressOf(course, state.progress, 'fukuoka')!.percent).toBe(0)
   for (const stage of course.stages.filter((stage) => stage.level === 'N5')) {
