@@ -10,7 +10,12 @@ import playerStyles from '@/components/player/Player.module.css'
 import { Button, IconButton, ProgressBar } from '@/components/ui'
 import { capitalFirst } from '@/domain/layoutScale'
 import { orderAnswerText } from '@/domain/answers'
-import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/content'
+import {
+  isChoiceQuestion,
+  type ChoiceQuestion,
+  type MatchQuestion,
+  type OrderQuestion,
+} from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { collect } from './sweepData'
@@ -85,7 +90,7 @@ export function QuestionShot() {
           className={cx(
             playerStyles.screen,
             state === 'wrong' && playerStyles.centerExercises,
-            state === 'wrong' && playerStyles.reviewing,
+            state === 'wrong' && isChoiceQuestion(entry.question) && playerStyles.reviewing,
           )}
           data-shot={entry.key}
         >

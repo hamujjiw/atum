@@ -464,7 +464,8 @@ export function LessonPlayer({
         className={cx(
           styles.screen,
           centerExercises && styles.centerExercises,
-          reviewingCorrection && styles.reviewing,
+          // Hanya soal pilihan yang diciutkan saat koreksi; bank ubin dan pasangan tetap utuh di bawah lembar.
+          reviewingCorrection && isChoiceQuestion(question) && styles.reviewing,
         )}
       >
         <div className={styles.top}>
