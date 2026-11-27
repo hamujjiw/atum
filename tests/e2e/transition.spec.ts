@@ -9,14 +9,15 @@ async function startRecording(page: Page) {
     const w = window as unknown as { __frames: number[][][]; __shift: number }
     w.__frames = []
     w.__shift = 0
+    const t0 = performance.now()
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries() as unknown as {
         value: number
+        startTime: number
         hadRecentInput: boolean
       }[])
-        if (!entry.hadRecentInput) w.__shift += entry.value
+        if (!entry.hadRecentInput && entry.startTime >= t0) w.__shift += entry.value
     }).observe({ type: 'layout-shift', buffered: true })
-    const t0 = performance.now()
     const tick = () => {
       const body = document.querySelector('[class*="_body_"]')
       w.__frames.push(
