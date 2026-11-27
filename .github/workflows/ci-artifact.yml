@@ -35,6 +35,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Font Jepang lebar tetap untuk tes e2e tata letak (reading-fit); lihat tests/fontconfig/fonts.conf.
+      - name: Japanese fixed-width font for e2e
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          mkdir -p ~/.config/fontconfig
+          cp tests/fontconfig/fonts.conf ~/.config/fontconfig/fonts.conf
+          fc-match "Noto Sans JP"
+
       - name: Typecheck
         run: npm run typecheck
 

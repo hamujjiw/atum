@@ -30,6 +30,8 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 ```
 
 - Run the e2e specs that cover what you changed (flows, content, progress, layout). Do not push with failing tests.
+- Layout specs assume a fixed-width (1 em) Japanese font. On a machine without Hiragino, Noto Sans JP or Yu Gothic,
+  install one and use `tests/fontconfig/fonts.conf` (copy it to `~/.config/fontconfig/`), or reading-fit fails falsely.
 - Do not weaken, skip or delete a test to get green. A test may change only when the rule it checks has changed;
   write the rule and its source (commit or document) in the commit message.
 - Test progress and screens with a new account, and with an existing account when the change touches saved data.
