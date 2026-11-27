@@ -137,7 +137,8 @@ test.describe('Top bar and wardrobe', () => {
       const state = accountState(account, NOW)
       const user = state.user!
       const migrated = account === 'migrated'
-      expect(user.contentVersion).toBe(migrated ? 9 : CURRICULUM_VERSION)
+      // Akun lama di tes sudah dibawa ke versi kurikulum sekarang (reset v12, c76f7a7).
+      expect(user.contentVersion).toBe(CURRICULUM_VERSION)
       if (migrated) {
         Object.assign(user.stats, {
           xpTotal: 155,
@@ -190,7 +191,8 @@ test.describe('Top bar and wardrobe', () => {
       await expect(page.getByRole('dialog')).not.toBeVisible()
       await profile.click()
       await expect(page).toHaveURL(/\/profil$/)
-      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+      // XP di Profil berupa angka berikon dengan label 'N Total XP' (1f4f001).
+      await expect(page.getByLabel(/ Total XP$/)).toBeVisible()
       await expect(
         page.getByRole('progressbar', {
           name: `Target hari ini: ${migrated ? 1 : 0} dari 2 pelajaran`,
@@ -243,7 +245,8 @@ test.describe('Top bar and wardrobe', () => {
       state.user!.stats.xpTotal = 155
       await seedAccount(page, state)
       await page.goto('/profil')
-      await expect(page.getByText('Total XP', { exact: true })).toBeVisible()
+      // XP di Profil berupa angka berikon dengan label 'N Total XP' (1f4f001).
+      await expect(page.getByLabel(/ Total XP$/)).toBeVisible()
       await page.evaluate(async () => {
         const path = '/src/app/router.tsx'
         const { router } = await import(path)
