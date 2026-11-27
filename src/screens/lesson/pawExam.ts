@@ -124,5 +124,19 @@ export const pawExams: Record<string, ExamContent> = Object.fromEntries(
   ].map((exam) => [exam.id, exam]),
 )
 
+/**
+ * Tes lompat satu Paw dari lembar unit (Keputusan bagian 1, Lompat unit): soal dengar dengan bantuan dan soal baca
+ * tanpa bantuan, hanya dari langkah Paw itu sendiri.
+ */
+export function pawSkipExam(pawId: string): ExamContent | null {
+  const pool = pools.get(pawId)
+  if (!pool) return null
+  return {
+    id: `${pawId}:lompat`,
+    passScore: PASS,
+    questions: onceEach([...pool.listen.slice(0, 6), ...pool.read.slice(0, 6).map(bare)]),
+  }
+}
+
 export const loadExam = (id: string): Promise<ExamContent | null> =>
   pawExams[id] ? Promise.resolve(pawExams[id]) : contentService.getExam(id)

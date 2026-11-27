@@ -128,7 +128,8 @@ test('kota: tamat Fukuoka, peta Hiroshima langsung terbuka', async ({ page }) =>
   await applyPreset(page, /^Mulai Hiroshima/)
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Panduan unit 1', exact: true })).toBeVisible()
+  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 19.
+  await expect(page.getByRole('button', { name: 'Panduan unit 19', exact: true })).toBeVisible()
 })
 
 test('kota: tamat Okayama, peta Kobe sampai Tahap 8 terbuka', async ({ page }) => {

@@ -30,7 +30,8 @@ test('sesi pelajaran tidak lagi memberi keping puzzle dan lembar unit tanpa kart
   page,
 }) => {
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 1').click()
+  // Peta Hiroshima kini peta Paw: lembar unit Paw 19 yang sedang berjalan.
+  await button(page, 'Panduan unit 19').click()
   await expect(page.getByText('Kostum tahap ini')).toHaveCount(0)
   await expect(page.getByText(/keping/)).toHaveCount(0)
 

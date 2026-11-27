@@ -515,6 +515,19 @@ export const progressService: ProgressService = {
       now,
     )
     const previousScore = state.progress.units[result.unitId]?.testScore ?? 0
+    // Paw yang dilompati: semua langkahnya ditandai selesai; Paw tidak punya entri unit sendiri.
+    if (isPawId(result.unitId)) {
+      if (passed && result.skip)
+        store.replace({
+          ...nextState,
+          progress: {
+            ...nextState.progress,
+            lessons: markPawsCompleted(nextState.progress.lessons, [result.unitId], now),
+          },
+        })
+      else store.replace(nextState)
+      return { ...outcome, passed, score: result.score }
+    }
     store.replace({
       ...nextState,
       progress: {

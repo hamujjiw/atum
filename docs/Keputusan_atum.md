@@ -43,7 +43,7 @@ Ulang unit tamat: bantalan paw unit yang ulangan unitnya sudah lulus membuka `/u
 
 ### Lompat unit
 
-Lompat unit: di lembar unit yang sedang berjalan ada "Sudah paham? Lompati unit ini", membuka ulangan unit di `/ulangan-unit/:id?lompat=1`. Lulus 80%: unit selesai dan semua butirnya masuk ulangan di level 3.
+Lompat unit: di lembar unit yang sedang berjalan ada "Sudah paham? Lompati unit ini", membuka ulangan unit di `/ulangan-unit/:id?lompat=1`. Lulus 80%: unit selesai dan semua butirnya masuk ulangan di level 3. Di peta Paw (keputusan pemilik, 27 November 2026), Panduan unit Paw yang sedang berjalan membuka lembar yang sama; tesnya `/ulangan-unit/paw-NN?lompat=1` berisi soal dengar dan baca dari langkah Paw itu saja (`pawSkipExam`), lulus menandai semua langkah Paw selesai (`markPawsCompleted`) dan butirnya masuk ulangan di level 3, gagal tidak mengubah apa pun.
 
 ### Lompat tahap
 

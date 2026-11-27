@@ -210,7 +210,8 @@ function HomeMap() {
   const onGuide = (unit: UnitView) => {
     const paw = pawOfNode(unit.meta.id)
     if (unit.status === 'locked' && !admin) showToast(t.home.nodeLocked)
-    else if (paw) navigate(`/pelajaran/${paw}`)
+    // Paw yang sedang berjalan membuka lembar unit, supaya bisa dilompati lewat tes singkat (Keputusan bagian 1).
+    else if (paw && unit.status !== 'current') navigate(`/pelajaran/${paw}`)
     else setSheetUnit(unit)
   }
 

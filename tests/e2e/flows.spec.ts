@@ -585,12 +585,52 @@ test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => 
   expect(Object.keys(saved.items)).toHaveLength(lessonItems)
 })
 
-test('lompat unit: tes dari lembar unit, gagal kembali ke unit', async ({ page }) => {
+/**
+ * Bank soal lompat Paw diganti soal pasti (jawaban ほん, pengecoh えき), seperti tes lompat tahap lama yang mengganti
+ * JSON ujiannya: penjawab memilih ほん untuk lulus dan えき untuk gagal.
+ */
+const routeSkipExam = (page: Page) =>
+  page.route('**/src/screens/lesson/pawExam.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `const exam = { id: 'paw-19:lompat', passScore: 0.8, questions: [1, 2, 3, 4].map((n) => ({
+        id: 'q' + n, items: [], type: 'L09', prompt: { before: 'これは', after: 'です' }, choices: ['ほん', 'えき'], answer: 'ほん' })) }
+        export const pawExams = {}
+        export const pawSkipExam = () => exam
+        export const loadExam = () => Promise.resolve(null)`,
+    }),
+  )
+
+/** Langkah Paw 19 yang tercatat di progres. */
+const paw19Steps = (page: Page) =>
+  page.evaluate(() =>
+    Object.keys(
+      (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { progress: { lessons: object } })
+        .progress.lessons,
+    ).filter((id) => id.startsWith('paw-19:')),
+  )
+
+test('lompat unit: tes Paw dari lembar unit, gagal tetap di unit itu', async ({ page }) => {
+  await routeSkipExam(page)
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 1').click()
+  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 19.
+  await button(page, 'Panduan unit 19').click()
   await button(page, 'Sudah paham? Lompati unit ini').click()
-  await expect(page).toHaveURL(/\/ulangan-unit\/h-u1\?lompat=1/)
-  await playUntil(page, /Unit 1 selesai|Belum lulus/)
+  await expect(page).toHaveURL(/\/ulangan-unit\/paw-19\?lompat=1/)
+  await playUntil(page, /^Belum lulus$/, async () => 'えき')
+  expect(await paw19Steps(page)).toEqual([])
+})
+
+test('lompat unit: tes Paw lulus menandai semua langkah Paw itu selesai', async ({ page }) => {
+  await routeSkipExam(page)
+  await applyPreset(page, /^Mulai kanji/)
+  await button(page, 'Panduan unit 19').click()
+  await button(page, 'Sudah paham? Lompati unit ini').click()
+  await expect(page).toHaveURL(/\/ulangan-unit\/paw-19\?lompat=1/)
+  await playUntil(page, /Unit 19 selesai/, async () => 'ほん')
+  const steps = await paw19Steps(page)
+  for (const key of ['one', 'two', 'three', 'four', 'palm'])
+    expect(steps).toContain(`paw-19:${key}`)
 })
 
 test('lompat tahap: tes peta Paw memuat bank ujian Paw tahap yang dilewati', async ({ page }) => {
