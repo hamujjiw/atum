@@ -390,22 +390,34 @@ export function ChoiceExercise({
           />
         )}
 
-        {question.type === 'L09' && (
-          <p className={styles.fillSentence}>
-            <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
-            <span
-              className={cx(
-                styles.blank,
-                selected && styles.blankFilled,
-                checked && (selected === question.answer ? styles.blankRight : styles.blankWrong),
-              )}
-              aria-label={selected ?? t.questions.blank}
-            >
-              {selected && <HintText text={selected} hints={false} size={fillSize} />}
-            </span>
-            <HintText text={question.prompt.after} newIds={newIds} size={fillSize} />
-          </p>
-        )}
+        {question.type === 'L09' &&
+          (() => {
+            // Tanda baca langsung sesudah rumpang menempel ke rumpang supaya tidak yatim di awal baris baru.
+            const afterLead = /^[。、？！]+/u.exec(question.prompt.after)?.[0] ?? ''
+            const afterRest = question.prompt.after.slice(afterLead.length)
+            return (
+              <p className={styles.fillSentence}>
+                {question.prompt.before && (
+                  <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
+                )}
+                <span className={styles.blankKeep}>
+                  <span
+                    className={cx(
+                      styles.blank,
+                      selected && styles.blankFilled,
+                      checked &&
+                        (selected === question.answer ? styles.blankRight : styles.blankWrong),
+                    )}
+                    aria-label={selected ?? t.questions.blank}
+                  >
+                    {selected && <HintText text={selected} hints={false} size={fillSize} />}
+                  </span>
+                  {afterLead && <HintText text={afterLead} hints={false} size={fillSize} />}
+                </span>
+                {afterRest && <HintText text={afterRest} newIds={newIds} size={fillSize} />}
+              </p>
+            )
+          })()}
 
         {intro}
       </PromptGroup>
