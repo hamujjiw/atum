@@ -72,9 +72,11 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
   await expect(page.getByRole('button', { name: /^人,/ }).locator('rt')).toHaveText('ひと')
   const host = page.getByRole('button', { name: /Miko/ })
   await expect(host).toBeVisible()
-  const greeting = await page.locator('[class*="bubble"]').innerText()
+  // Lembar Kunci Kana yang tertutup juga memuat gelembung Miko; yang diperiksa gelembung di halaman.
+  const bubble = page.locator('main [class*="bubble"]')
+  const greeting = await bubble.innerText()
   await host.click()
-  await expect(page.locator('[class*="bubble"]')).not.toHaveText(greeting)
+  await expect(bubble).not.toHaveText(greeting)
   await page.goto('/pelajari-kana/hira')
   await expect(page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })).toBeVisible()
   await shot('intro')

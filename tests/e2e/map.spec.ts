@@ -53,11 +53,14 @@ for (const [width, height] of [
     // Bagian bawah jari 1 dulu tertutup kotak tombol bantalan (ulangan unit).
     await tapToe(page, toes.nth(0), 0.85)
     await expectFullyVisible(page)
-    await expect(page.locator('#judul-pelajaran')).toHaveText('Angka')
+    // Judul kartu milik jari yang diketuk; nama tombol jari memuat judul pelajarannya.
+    const title = page.locator('#judul-pelajaran')
+    const titleOf = async (toe: Locator) => (await toe.getAttribute('aria-label'))!.split(', ')[1]!
+    await expect(title).toHaveText(await titleOf(toes.nth(0)))
 
     // Saat kartu terbuka, jari lain langsung membuka pelajarannya dengan satu ketukan.
     await tapToe(page, toes.nth(1))
-    await expect(page.locator('#judul-pelajaran')).toHaveText('Jam berapa?')
+    await expect(title).toHaveText(await titleOf(toes.nth(1)))
     await expectFullyVisible(page)
 
     // Jari yang sama menutup kartunya, dan ketukan di luar kartu juga menutupnya.

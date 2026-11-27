@@ -128,6 +128,28 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
   return user
 }
 
+/**
+ * Peta Paw membaca bukti per langkah Paw, bukan pelajaran unit lama: pelajar aktif sudah menyelesaikan jari 1
+ * Paw pertama Hiroshima dan sedang di jari 2 (setara h-u1-l1 selesai dan h-u1-l2 berjalan).
+ */
+function midPaw(state: AppState, now: number): AppState {
+  const paw = hiroshimaPaws[0]!
+  const [one, two] = paw.steps
+  state.progress.lessons[`${paw.id}:${one!.key}`] = {
+    completedAt: now - DAY,
+    bestAccuracy: 0.85,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  }
+  state.progress.lessons[`${paw.id}:${two!.key}`] = {
+    completedAt: null,
+    bestAccuracy: 0.8,
+    timesCompleted: 0,
+    sessionsDone: 1,
+  }
+  return state
+}
+
 function activeLearner(
   now: number,
   dueNow: boolean,
@@ -483,9 +505,9 @@ function presetBase(preset: Preset, now: number): AppState {
     case 'tamu':
       return guestAfterFirstSession(now)
     case 'aktif':
-      return activeLearner(now, true)
+      return midPaw(activeLearner(now, true), now)
     case 'ulanganKosong':
-      return activeLearner(now, false)
+      return midPaw(activeLearner(now, false), now)
     case 'siapUjian':
       return withCloset(withMascot(readyForExam(now), 'ace'), ['kondektur'], now)
     case 'mulaiKanji':
