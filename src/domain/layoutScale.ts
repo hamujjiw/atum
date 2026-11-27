@@ -81,8 +81,10 @@ export function unitWidth(unit: LetterUnit, size: number, reading: Reading): num
   const base = [...unit.text].length * size
   if (unit.kind === 'space') return 0
   if (unit.kind === 'mark') return base
-  if (reading.furigana && unit.kind === 'kanji' && unit.kana)
-    return Math.max(base, [...unit.kana].length * LATIN_READING + READING_GAP)
+  if (reading.furigana && unit.kind === 'kanji' && unit.kana) {
+    const rtSize = Math.max(11, size * 0.5)
+    return Math.max(base, [...unit.kana].length * rtSize + READING_GAP)
+  }
   if (reading.romaji && unit.romaji) return Math.max(base, romajiWidth(unit.romaji) + READING_GAP)
   return base
 }

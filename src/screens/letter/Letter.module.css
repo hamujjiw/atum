@@ -238,25 +238,33 @@
   opacity: 0.92;
 }
 
-/* Seperti HintText, tiap ruby satu kolom utuh. Ratakan dasarnya ke baris kertas, bukan ke baseline flex. */
+/* Seperti HintText, tiap ruby satu kolom utuh dengan penjajaran jukugo JIS X 4051. */
 .text ruby {
   --base-line: 22px;
   --reading-size: var(--furigana-size);
   --ruby-inset: calc((var(--lh) - var(--base-line)) / 2);
   display: inline-flex;
   flex-direction: column-reverse;
-  align-items: center;
+  align-items: flex-start;
   vertical-align: bottom;
   padding-block-end: var(--ruby-inset);
+  padding-inline: var(--ruby-pad-l, 0px) var(--ruby-pad-r, 0px);
   line-height: var(--base-line);
   text-indent: 0;
+  white-space: nowrap;
+  transition-property: none;
+}
+
+.text ruby [data-ruby-base] {
+  display: inline-flex;
   white-space: nowrap;
 }
 
 .text ruby rt {
   display: flex;
-  justify-content: center;
-  margin-inline: 1px;
+  justify-content: flex-start;
+  inline-size: 0;
+  overflow: visible;
   /* Ruang atas dari tinggi baris yang tersisa, tanpa mendorong garis kertas. */
   margin-block-start: calc(var(--ruby-inset) - var(--reading-size));
   font-size: var(--reading-size);
@@ -264,6 +272,19 @@
   line-height: 1;
   letter-spacing: 0;
   color: var(--letter-ink);
+  white-space: nowrap;
+}
+
+.text ruby [data-ruby-track] {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: max-content;
+  white-space: nowrap;
+  transition-property: none;
+}
+
+.text ruby [data-ruby-part] {
+  transition-property: none;
 }
 
 .w {

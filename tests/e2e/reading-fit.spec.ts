@@ -184,8 +184,30 @@ for (const size of SIZES)
                   const rtRange = document.createRange()
                   rtRange.selectNodeContents(rt)
                   const rtBox = rtRange.getBoundingClientRect()
-                  // 5: romaji di tengah hurufnya
-                  if (Math.abs(rtBox.left + rtBox.width / 2 - (letter.left + letter.width / 2)) > 1)
+                  // 5: romaji/kanji tunggal di tengah hurufnya; jukugo ruby sejajar per kanji (JIS X 4051)
+                  const jukugoChars = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-char]')]
+                  const jukugoParts = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')]
+                  if (jukugoChars.length > 1 && jukugoChars.length === jukugoParts.length) {
+                    const baseEm = px(getComputedStyle(ruby).fontSize) || 16
+                    const cRects = jukugoChars.map((el) => el.getBoundingClientRect())
+                    const pRects = jukugoParts.map((el) => el.getBoundingClientRect())
+                    for (let i = 0; i < cRects.length; i += 1) {
+                      const c = cRects[i]!
+                      const p = pRects[i]!
+                      const dx = Math.abs(p.left + p.width / 2 - (c.left + c.width / 2))
+                      const spilling =
+                        p.width > c.width + 0.5 ||
+                        (i > 0 && pRects[i - 1]!.width > cRects[i - 1]!.width + 0.5) ||
+                        (i < cRects.length - 1 && pRects[i + 1]!.width > cRects[i + 1]!.width + 0.5)
+                      const limit = spilling ? baseEm * 0.6 : Math.max(2, baseEm * 0.25)
+                      if (dx > limit + 0.5)
+                        out.failures.push(
+                          `${key}: 「${jukugoParts[i]!.textContent}」 tidak sejajar 「${jukugoChars[i]!.textContent}」 (${dx.toFixed(1)} px)`,
+                        )
+                    }
+                  } else if (
+                    Math.abs(rtBox.left + rtBox.width / 2 - (letter.left + letter.width / 2)) > 1
+                  )
                     out.failures.push(`${key}: 「${read}」 tidak di tengah 「${base.textContent}」`)
                   // 6: huruf tidak renggang, romaji tidak menempel
                   const wanted = Math.max(letter.width, rtBox.width + 2)
@@ -201,7 +223,7 @@ for (const size of SIZES)
                     if (before && (before.textContent ?? '').trim() && gap < 1.5 && gap > -50)
                       out.failures.push(`${key}: romaji 「${read}」 menempel ke sebelahnya`)
                   }
-                  // 7: hierarki
+                  // 7: hierarki (--furigana-size: max(11px, 0.5em) sesuai CLAUDE.md aturan 6 & Keputusan bagian 6)
                   const rs = getComputedStyle(rt)
                   const baseColor = getComputedStyle(ruby).color
                   const wrongColor =
@@ -209,7 +231,7 @@ for (const size of SIZES)
                   const readingSize =
                     rt.lang === 'ja-Latn'
                       ? 13
-                      : Math.min(13, Math.max(11, px(getComputedStyle(ruby).fontSize) * 0.45))
+                      : Math.max(11, px(getComputedStyle(ruby).fontSize) * 0.5)
                   if (
                     Math.abs(px(rs.fontSize) - readingSize) > 0.1 ||
                     Number(rs.fontWeight) >= 700 ||

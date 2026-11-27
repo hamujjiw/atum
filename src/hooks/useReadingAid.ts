@@ -1,6 +1,6 @@
 import { createContext, use, useCallback } from 'react'
 import { type Segment } from '@/domain/hints'
-import { aidOn, unreadKanjiPartsFor } from '@/domain/readingLetters'
+import { aidOn, unreadKanjiPartsFor, type KanjiPart } from '@/domain/readingLetters'
 import { isKanjiLearned } from '@/domain/srs'
 import { kanjiReadings } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
@@ -32,7 +32,7 @@ export function useKanjiLearned() {
 export function unreadKanjiParts(
   segment: Segment,
   isKanjiLearned: (char: string) => boolean,
-): { text: string; reading: string | undefined }[] {
+): KanjiPart[] {
   return unreadKanjiPartsFor(segment, isKanjiLearned, kanjiReadings)
 }
 
