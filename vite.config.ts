@@ -24,6 +24,9 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: true,
   },
+  optimizeDeps: {
+    entries: ['index.html'],
+  },
   build:
     mode === 'artifact'
       ? {
