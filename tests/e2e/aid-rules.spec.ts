@@ -111,9 +111,25 @@ for (const romaji of ['always', 'auto'] as const)
           [paw ? pawsBefore(paw) : pawsBefore()] as const,
         )
         await page.goto(path)
-        await page.waitForTimeout(800)
+        await page.locator('#root > *').first().waitFor({ timeout: 30_000 })
+        await page
+          .locator('[aria-busy="true"]')
+          .first()
+          .waitFor({ state: 'detached', timeout: 15_000 })
+          .catch(() => {})
+        await page
+          .locator('h1, h2, button')
+          .first()
+          .waitFor({ timeout: 15_000 })
+          .catch(() => {})
+        await page.waitForTimeout(200)
         // Beberapa layar pertama (kartu kenalan dan soal) diperiksa dengan maju lewat tombol Lanjut atau Oke.
         for (let step = 0; step < 12; step++) {
+          await page
+            .locator('[inert]')
+            .first()
+            .waitFor({ state: 'detached', timeout: 2000 })
+            .catch(() => {})
           const found = await scan(page, known)
           for (const key of Object.keys(total) as (keyof Scan)[])
             total[key].push(...found[key].map((value) => `${path}: ${value}`))
@@ -121,7 +137,12 @@ for (const romaji of ['always', 'auto'] as const)
             .getByRole('button', { name: /^(Lanjut|Oke, sudah kenal|Mulai)$/ })
             .first()
           if (!(await next.isVisible().catch(() => false))) break
-          await next.click().catch(() => {})
+          if (!(await next.isEnabled().catch(() => false))) break
+          try {
+            await next.click({ timeout: 2000 })
+          } catch {
+            break
+          }
           await page.waitForTimeout(300)
         }
       }
