@@ -62,9 +62,23 @@ function Word({ segment }: { segment: Segment }) {
   const isKanjiLearned = useKanjiLearned()
   const reading = segment.gloss?.kana
   if (!reading || !hasKanji(segment.text)) return <KanjiRuby text={segment.text} />
+  // Kanji berurutan yang semuanya berbacaan (来週 = らい・しゅう) jadi satu ruby utuh: di kertas surat bacaan per kanji
+  // lebih lebar dari kanjinya dan harus dipadatkan sampai sulit dibaca atau menempel ke bacaan sebelahnya.
+  const parts = unreadKanjiParts(segment, isKanjiLearned).reduce<
+    { text: string; reading: string | undefined }[]
+  >((merged, part) => {
+    const last = merged.at(-1)
+    if (last?.reading && part.reading)
+      merged[merged.length - 1] = {
+        text: last.text + part.text,
+        reading: last.reading + part.reading,
+      }
+    else merged.push(part)
+    return merged
+  }, [])
   return (
     <>
-      {unreadKanjiParts(segment, isKanjiLearned).map((part, index) =>
+      {parts.map((part, index) =>
         part.reading ? (
           <span key={index} className={styles.rubyUnit}>
             <ruby>
