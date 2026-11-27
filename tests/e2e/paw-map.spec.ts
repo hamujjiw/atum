@@ -188,7 +188,13 @@ test('ujian tingkat akun Paw memuat bank dari Paw, bukan hanya Hiroshima', async
   const loaded: string[] = []
   page.on('request', (request) => loaded.push(request.url()))
   await page.goto('/ujian-jlpt/N5')
-  await expect(page.locator('[role="group"][aria-label="Jawabanmu"] button').first()).toBeVisible()
+  await expect(
+    page
+      .locator(
+        '[role="group"][aria-label="Jawabanmu"] button, [role="group"][aria-label="Potongan kata"] button, [class*="matchTile"]',
+      )
+      .first(),
+  ).toBeVisible()
   expect(loaded.some((url) => /content\/exams\/paw-/.test(url))).toBe(false)
 })
 
