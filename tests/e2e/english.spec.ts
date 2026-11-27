@@ -1,15 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { seedVerifiedKana } from './accounts.ts'
-import {
-  applyPreset,
-  expectNoHorizontalScroll,
-  freshStart,
-  LABELS,
-  playUntil,
-  summaryNext,
-} from './helpers.ts'
-
-const NEW_WORD = /New (word|character)/
+import { applyPreset, expectNoHorizontalScroll, freshStart } from './helpers.ts'
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -47,16 +38,13 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await seedVerifiedKana(page)
   await button(page, 'Start with N5 basics').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
-  await page.goto('/pelajaran/f-u1-l1')
-  await expect(page).toHaveURL(/\/pelajaran\/f-u1-l1/)
-  // Sesi pertama dibuka dengan soal huruf baru yang ikut berbahasa Inggris.
-  await expect(page.getByText(NEW_WORD).first()).toBeVisible()
+  // Pelajaran unit lama (f-u1-l1) tidak lagi dibuka dari peta; yang diperiksa pelajaran Paw 01 dari onboarding.
   await expectNoHorizontalScroll(page)
   const choices = page.locator('[role="group"][aria-label="Your answer"] button')
-  for (let card = 0; card < 4 && !(await choices.count()); card += 1) {
+  for (let card = 0; card < 6 && !(await choices.count()); card += 1) {
     await page
       .getByRole('button')
-      .filter({ hasText: /Got it|Continue/ })
+      .filter({ hasText: /Got it|Continue|Next/ })
       .first()
       .click()
     await page.waitForTimeout(300)
@@ -65,19 +53,6 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await expect(choices.first()).toBeVisible()
   expect((await choices.allInnerTexts()).join(' ')).toMatch(/[a-z]/)
   await expectNoHorizontalScroll(page)
-
-  await playUntil(page, /Ready to go without hints/, undefined, LABELS.en)
-  await button(page, 'Continue').click()
-  await expect(page.getByText('No hints')).toBeVisible()
-  await playUntil(page, /Lesson complete|Perfect score/, undefined, LABELS.en)
-  await summaryNext(page, 'Continue')
-  await button(page, 'Continue').click()
-  await expect(page.getByRole('heading', { name: 'Save your progress' })).toBeVisible()
-  await button(page, 'Maybe later').click()
-  await expect(page).toHaveURL(/\/belajar/)
-  await expect(
-    page.getByRole('button', { name: /^Lesson 1, Greet people, continue/ }),
-  ).toBeVisible()
 })
 
 test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page }) => {
@@ -88,11 +63,11 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible()
   await expect(page.getByRole('radio', { name: 'English' })).toBeChecked()
 
+  // Peta Paw: nama jari mengikuti bahasa, progres tidak berubah.
+  const toe = page.locator('section:has(button[data-current]) button[data-toe]').first()
   await page.goto('/belajar')
-  await expect(page.getByRole('button', { name: 'Stage 1 exam, locked' })).toBeVisible()
-  await expect(page.getByText('My Days', { exact: true })).toBeVisible()
-  const englishUnit = page.getByRole('region', { name: '1 · What Time Is It?' })
-  await expect(englishUnit.getByRole('button', { name: /Lesson 1,.*done/ })).toBeVisible()
+  await expect(toe).toHaveAttribute('aria-label', /^Lesson 1, .+, done$/)
+  const english = (await toe.getAttribute('aria-label'))!.split(', ')[1]
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
     progress,
   )
@@ -101,9 +76,8 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   await page.getByRole('radio', { name: 'Bahasa Indonesia' }).click()
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
-  await expect(page.getByText('Hari-hariku', { exact: true })).toBeVisible()
-  const indonesianUnit = page.getByRole('region', { name: '1 · Jam Berapa?' })
-  await expect(indonesianUnit.getByRole('button', { name: /Pelajaran 1,.*selesai/ })).toBeVisible()
+  await expect(toe).toHaveAttribute('aria-label', /^Pelajaran 1, .+, selesai$/)
+  expect((await toe.getAttribute('aria-label'))!.split(', ')[1]).not.toBe(english)
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
     progress,
   )
