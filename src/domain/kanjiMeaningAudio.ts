@@ -97,12 +97,17 @@ export function kanjiMeaningPrompt(
   kana: string | undefined,
   hasRecording: (text: string) => boolean,
 ): { audio?: string; kana?: string | null } {
-  const direct = item.example === item.jp ? item.audioText : kana
-  if (direct && hasRecording(direct)) return { audio: direct, kana: direct }
+  // Kanji yang juga kata utuh (女 = おんな) dibacakan sebagai kata itu.
+  const word = item.example === item.jp ? item.audioText : undefined
+  if (word && hasRecording(word)) return { audio: word, kana: word }
 
+  // Kanji tunggal yang bukan kata (日) punya banyak bacaan: kata contohnya dibacakan tanpa ruby, supaya satu bacaan
+  // (にち) tidak terkesan sebagai satu-satunya.
   const example =
-    item.words?.find((word) => word.jp === meaningExamples[item.jp])?.kana ??
+    item.words?.find((entry) => entry.jp === meaningExamples[item.jp])?.kana ??
     otherMeaningExamples[item.jp]
   if (example && hasRecording(example)) return { audio: example, kana: null }
+  const direct = word ?? kana
+  if (direct && hasRecording(direct)) return { audio: direct, kana: direct }
   return { kana: direct }
 }
