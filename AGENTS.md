@@ -1,0 +1,66 @@
+# Working rules for coding agents (atum)
+
+These rules apply to every agent working in this repository (Gemini/Antigravity, Devin, Codex, Claude and others).
+Product, language, design and curriculum rules live in `CLAUDE.md` and the documents it links (`docs/Keputusan_atum.md`,
+`docs/Pedoman_Kurikulum_atum.md`). Read them before changing code in an area. If this file and `CLAUDE.md` disagree on a
+product rule, `CLAUDE.md` wins; on workflow, this file wins.
+
+## Branches and pull requests
+
+1. Always start a branch from the latest `origin/claude/new-session-2823kr`:
+   `git fetch origin claude/new-session-2823kr && git switch -c <branch> origin/claude/new-session-2823kr`.
+   Never branch from another unmerged branch. Before opening a PR, check
+   `git merge-base HEAD origin/claude/new-session-2823kr` equals the current tip of that branch (rebase if not).
+2. One task = one branch = one small PR, aimed at `claude/new-session-2823kr`. Keep it to one area and roughly fewer
+   than 20 commits. Split unrelated fixes into separate PRs.
+3. Do not merge your own PR. The owner (or the pilot session) reviews and merges.
+
+## Before every push
+
+Run all of these and push only when they pass:
+
+```sh
+npm ci
+npm run typecheck
+npm run lint
+npm run format:check
+npm run check:content
+npm run build
+npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace off
+```
+
+- Run the e2e specs that cover what you changed (flows, content, progress, layout). Do not push with failing tests.
+- Do not weaken, skip or delete a test to get green. A test may change only when the rule it checks has changed;
+  write the rule and its source (commit or document) in the commit message.
+- Test progress and screens with a new account, and with an existing account when the change touches saved data.
+  Run WebKit projects too when the change affects layout or Safari (`tests/playwright.config.ts` lists them).
+
+## Content
+
+- Never edit `content/*.json` by hand. Change the specs in `tools/content-generator/`, then run
+  `python3 tools/content-generator/build.py`, `npm run format` and `npm run check:content`.
+- The generator must stay deterministic: two builds from the same source give the same files. Do not introduce
+  unordered set iteration, randomness or time into generated output.
+- Japanese text changes need new voice clips (`npm run voice`); keep existing clips, never re-record them in bulk.
+- Commit text files with LF line endings (`.gitattributes` enforces this).
+
+## Claims and PR descriptions
+
+- Never claim "100%", "0 missing", "all pass" or similar without pasting the exact command and its output in the PR.
+- Every PR description must contain: root cause, what changed, the test commands with their results, and what was
+  NOT verified.
+
+## Forbidden
+
+- Deploying, or changing Vercel settings or environment variables (including `MAINTENANCE_LOCK`).
+- Changing the production Supabase database (schema, data, policies). Migrations go in `supabase/migrations/` and are
+  applied by the owner.
+- Putting a model or tool name in commit messages (no `Co-Authored-By` lines naming a model).
+- Adding new external services, UI libraries or animation libraries (see `CLAUDE.md`, rules 1 and 7).
+
+## Decision documents
+
+- One rule lives in one place. When a new decision replaces an old one, update that section and delete the replaced
+  text instead of adding a second, conflicting paragraph.
+- Record product and technical decisions in `docs/Keputusan_atum.md` (the right numbered section) and curriculum rules
+  in `docs/Pedoman_Kurikulum_atum.md`.
