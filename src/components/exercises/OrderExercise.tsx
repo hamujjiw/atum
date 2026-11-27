@@ -107,12 +107,15 @@ export function OrderExercise({
       const dy = from.top - to.top
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue
       element.style.zIndex = '2'
-      element.animate(
+      element.style.pointerEvents = 'none'
+      const anim = element.animate(
         [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
         { duration: 380, easing: 'cubic-bezier(0.3, 1.3, 0.5, 1)' },
-      ).onfinish = () => {
+      )
+      void anim.finished.finally(() => {
         element.style.zIndex = ''
-      }
+        element.style.pointerEvents = ''
+      })
     }
   }, [picked])
 
