@@ -19,8 +19,12 @@ interface Report {
 
 test.describe.configure({ mode: 'parallel' })
 
+// Romaji tidak lagi tampil di kalimat, pilihan, atau ubin mana pun (Batas romaji, Keputusan bagian 1, cb63b59);
+// hanya di pengenalan kana dan sesi huruf yang berisi huruf tunggal. Varian romaji nyala dihapus.
+// Perkiraan baris menganggap huruf Jepang selebar 1 em (Hiragino Sans, Noto Sans JP, Yu Gothic). Mesin tanpa
+// font itu yang jatuh ke font proporsional (mis. IPAPGothic) melaporkan 'tampil 2 baris, terhitung 1' palsu.
 for (const size of SIZES)
-  for (const romaji of [true, false])
+  for (const romaji of [false])
     test(`teks Jepang tidak keluar dari kartu, ${size.width}x${size.height}, romaji ${romaji ? 'nyala' : 'mati'}`, async ({
       page,
     }) => {
