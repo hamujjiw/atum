@@ -460,7 +460,13 @@ export function LessonPlayer({
 
   return (
     <AidContext value={silent ? PLACEMENT_AID : aid}>
-      <div className={cx(styles.screen, centerExercises && styles.centerExercises)}>
+      <div
+        className={cx(
+          styles.screen,
+          centerExercises && styles.centerExercises,
+          reviewingCorrection && styles.reviewing,
+        )}
+      >
         <div className={styles.top}>
           <IconButton
             icon="close"

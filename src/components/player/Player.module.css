@@ -689,6 +689,30 @@
   display: contents;
 }
 
+/* Koreksi jawaban salah di HP: lembar umpan balik ikut alur halaman di bawah pilihan yang dikirim, bukan menutupinya,
+   jadi soal dan lembar muat tanpa gulir (CLAUDE.md aturan 9). Hanya di HP pendek; layar lebih tinggi tidak melompat. */
+@media (max-height: 720px) and (max-width: 1023px) {
+  .reviewing > .body {
+    justify-content: safe center;
+  }
+
+  .reviewing > .dock {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-header);
+    display: grid;
+    flex-shrink: 0;
+  }
+
+  .reviewing > .dock > * {
+    grid-area: 1 / 1;
+  }
+
+  .reviewing > .dock > .feedback {
+    position: relative;
+  }
+}
+
 @media (max-width: 1023px) {
   .centerExercises > .body {
     --exercise-answer-margin: 0;
@@ -770,6 +794,13 @@
     align-items: center;
     padding: var(--space-5);
     border-radius: var(--radius-card);
+  }
+
+  /* Koreksi jawaban salah bisa panjang: lembarnya ikut sel yang sama dengan bar bawah dan tumbuh ke bawah, tidak
+     menutupi pilihan di atasnya. */
+  .reviewing > .dock > .feedback {
+    position: relative;
+    inset: auto;
   }
 
   .feedback > button:not(.fbMascot) {

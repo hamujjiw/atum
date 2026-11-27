@@ -109,12 +109,14 @@ for (const viewport of [
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`/_soal?k=${encodeURIComponent(sample.key)}&state=wrong&romaji=0`)
       const answers = page.getByRole('group', { name: 'Jawabanmu', exact: true })
-      // Semua pilihan tetap di tempatnya saat koreksi (8b0ac86: soal tidak melompat), semuanya terkunci.
-      await expect.poll(() => answers.getByRole('button').count()).toBeGreaterThan(1)
-      for (const choice of await answers.getByRole('button').all())
-        await expect(choice).toBeDisabled()
+      // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tampil, supaya muat bersama lembarnya
+      // tanpa gulir (CLAUDE.md aturan 9).
+      await expect(answers.getByRole('button')).toHaveCount(1)
+      await expect(answers.getByRole('button')).toBeDisabled()
       await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
       await page.evaluate(() => document.fonts.ready)
+      // Lembar umpan balik dan ukuran huruf pilihan menetap sesudah satu bingkai tata letak.
+      await page.waitForTimeout(500)
       const metrics = await page.evaluate(() => {
         const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
         const sheet = correction.closest('section')!.getBoundingClientRect()

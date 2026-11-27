@@ -82,7 +82,11 @@ export function QuestionShot() {
     <AidContext value={{ ...FULL_AID, romaji }}>
       <SpeakerMood value={state === 'right' ? 'happy' : state === 'wrong' ? 'sad' : 'idle'}>
         <div
-          className={cx(playerStyles.screen, state === 'wrong' && playerStyles.centerExercises)}
+          className={cx(
+            playerStyles.screen,
+            state === 'wrong' && playerStyles.centerExercises,
+            state === 'wrong' && playerStyles.reviewing,
+          )}
           data-shot={entry.key}
         >
           <div className={playerStyles.top}>

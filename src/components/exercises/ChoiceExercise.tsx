@@ -1,4 +1,12 @@
-import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
 import {
@@ -47,6 +55,20 @@ interface ChoiceExerciseProps {
 }
 
 const isJapanese = isJapaneseChoice
+
+/** HP pendek (tingkat rapat pemutar, `max-height: 720px` di bawah lebar desktop). */
+const SHORT = '(max-height: 720px) and (max-width: 1023px)'
+const subscribeShort = (listener: () => void) => {
+  const query = window.matchMedia(SHORT)
+  query.addEventListener('change', listener)
+  return () => query.removeEventListener('change', listener)
+}
+const useShortScreen = () =>
+  useSyncExternalStore(
+    subscribeShort,
+    () => window.matchMedia(SHORT).matches,
+    () => false,
+  )
 const isKanjiId = (id: string) => id.startsWith('kanji:') || id.startsWith('kanjiword:')
 const isKanaId = (id: string) => id.startsWith('kana:')
 const isKanjiWord = (question: ChoiceQuestion) =>
@@ -108,10 +130,20 @@ export function ChoiceExercise({
   newIds = [],
   openIds = [],
   intro,
+  reviewingCorrection = false,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
   const choices = useMemo(() => shuffle(question.choices), [question])
-  const shownChoices = choices
+  // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tetap tampil; jawaban benarnya ada di
+  // lembar umpan balik. Dengan pilihan panjang, semua pilihan tidak muat bersama lembarnya tanpa gulir (CLAUDE.md
+  // aturan 9). Di HP yang lebih tinggi pilihan tetap di tempatnya supaya soal tidak melompat (8b0ac86).
+  const short = useShortScreen()
+  const { desktop } = useViewport()
+  const review = reviewingCorrection && (short || desktop)
+  const shownChoices =
+    review && checked && selected !== null && selected !== question.answer
+      ? choices.filter((choice) => choice === selected)
+      : choices
   const picture = question.type === 'L04' && question.layout === 'picture'
   const kanjiDrill = question.items.length > 0 && question.items.every(isKanjiId)
   const { audio: meaningAudio, kana: meaningKana } =
@@ -274,7 +306,9 @@ export function ChoiceExercise({
       <HintText
         text={choice}
         hints={false}
-        size={choiceSizeOf(choice)}
+        // Saat koreksi lembar umpan balik menutup bagian bawah, jadi pilihan Jepang memakai --jp-xs (CLAUDE.md
+        // aturan 9: soal dan lembar umpan balik muat tanpa gulir).
+        size={review ? Math.min(choiceSizeOf(choice), 16) : choiceSizeOf(choice)}
         className={styles.rubyBox}
       />
     )
@@ -388,7 +422,11 @@ export function ChoiceExercise({
               align="center"
               shortcut={index + 1}
               state={stateOf(choice)}
-              className={cx(styles.pictureCard, won(choice) && styles.win)}
+              className={cx(
+                styles.pictureCard,
+                review && styles.reviewChoice,
+                won(choice) && styles.win,
+              )}
               onClick={() => choose(choice)}
             >
               <span className={styles.pictureInner}>
@@ -422,7 +460,11 @@ export function ChoiceExercise({
                 shortcut={index + 1}
                 state={stateOf(choice)}
                 lang={jp ? 'ja' : undefined}
-                className={cx(!grid && styles.rowChoice, won(choice) && styles.win)}
+                className={cx(
+                  !grid && styles.rowChoice,
+                  review && styles.reviewChoice,
+                  won(choice) && styles.win,
+                )}
                 onClick={() => choose(choice)}
               >
                 <span
