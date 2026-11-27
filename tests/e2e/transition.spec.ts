@@ -156,7 +156,12 @@ const RECORDER = () => {
     'click',
     (event) => {
       const button = (event.target as Element | null)?.closest('button')
-      if (button?.textContent?.trim() !== 'Lanjut') return
+      const label = button?.textContent?.trim()
+      if (label === 'Periksa') {
+        stop?.()
+        return
+      }
+      if (label !== 'Lanjut') return
       stop?.()
       const kind = kindNow()
       const wrong = /Belum tepat/.test(document.body.textContent ?? '')

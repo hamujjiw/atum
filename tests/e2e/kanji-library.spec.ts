@@ -129,7 +129,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
     if (!['library', 'detail', 'migrated-library'].includes(name))
       await expect(centered).toHaveCount(1)
     if (await centered.count()) {
-      await expect(centered).toHaveCSS('justify-content', 'center')
+      await expect(centered).toHaveCSS('justify-content', /^(safe )?center$/)
       await expect
         .poll(() =>
           centered.evaluate((node) => {
