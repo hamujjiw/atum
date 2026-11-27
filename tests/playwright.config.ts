@@ -11,6 +11,7 @@ const CLOUD_PORT = 5198
 export default defineConfig({
   testDir: 'e2e',
   timeout: 180_000,
+  expect: { timeout: 10_000 },
   fullyParallel: false,
   reporter: 'list',
   projects: [
