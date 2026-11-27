@@ -802,7 +802,8 @@
 
 .popMicro {
   padding-top: 4px;
-  color: color-mix(in srgb, var(--color-on-color) 88%, transparent);
+  /* Putih penuh: di tahap asagi dan kaki, putih 88% turun di bawah 4,5:1. */
+  color: var(--color-on-color);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
@@ -912,7 +913,8 @@
   min-height: 30px;
   padding: 0 12px;
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb, var(--color-on-color) 18%, transparent);
+  /* Lapisan gelap, bukan putih: teks putih 14 px tetap >= 4,5:1 di atas semua warna tahap (aturan 4). */
+  background: color-mix(in srgb, var(--sumi) 14%, transparent);
   color: var(--color-on-color);
   font-size: var(--type-caption);
   font-weight: var(--type-caption-weight);

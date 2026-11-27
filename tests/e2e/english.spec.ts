@@ -67,7 +67,7 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   const toe = page.locator('section:has(button[data-current]) button[data-toe]').first()
   await page.goto('/belajar')
   await expect(toe).toHaveAttribute('aria-label', /^Lesson 1, .+, done$/)
-  const english = (await toe.getAttribute('aria-label'))!.split(', ')[1]
+  const english = (await toe.getAttribute('aria-label'))!.replace(/^Lesson 1, |, done$/g, '')
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
     progress,
   )
@@ -77,7 +77,9 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
   await expect(toe).toHaveAttribute('aria-label', /^Pelajaran 1, .+, selesai$/)
-  expect((await toe.getAttribute('aria-label'))!.split(', ')[1]).not.toBe(english)
+  expect(
+    (await toe.getAttribute('aria-label'))!.replace(/^Pelajaran 1, |, selesai$/g, ''),
+  ).not.toBe(english)
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)).toEqual(
     progress,
   )
