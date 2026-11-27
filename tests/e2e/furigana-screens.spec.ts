@@ -91,8 +91,9 @@ test('furigana glyph besar: posisi native valid, pergeseran bacaan ditolak', asy
     .locator('dialog [class*="sheetKana"] rt')
     .first()
     .evaluate((rt) => {
-      rt.style.display = 'inline-block'
-      rt.style.transform = 'translateY(24px)'
+      // Hanya turun: bacaan tetap di tengah kanjinya, jadi yang diuji kasus vertikal.
+      rt.style.position = 'relative'
+      rt.style.top = '24px'
     })
   expect(
     (await checkRuby(page, 'dialog[open]')).failures.some((failure) =>

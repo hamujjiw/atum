@@ -133,9 +133,11 @@ for (const romaji of ['always', 'auto'] as const) {
     await seedAccount(page, state)
     await page.goto('/cerita/k2-u12')
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-    await expect(page.locator('ruby[data-furigana] rt')).toHaveText('わたし')
+    // Semua kanji yang belum dipelajari berfurigana (店長 dan 九時 juga); yang diperiksa di sini 私.
+    const watashi = page.locator('ruby[data-furigana]').filter({ hasText: '私' })
+    await expect(watashi.locator('rt')).toHaveText('わたし')
     await expectNoRomaji(page)
-    const reading = page.locator('ruby[data-furigana] rt > span')
+    const reading = watashi.locator('rt > span')
     await expect(reading).toBeVisible()
     expect(
       await reading.evaluate((node) => {
@@ -152,7 +154,8 @@ for (const romaji of ['always', 'auto'] as const) {
     })
     await page.reload()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-    await expect(page.locator('ruby[data-furigana]')).toHaveCount(0)
+    await expect(page.locator('ruby[data-furigana]').filter({ hasText: '店' })).not.toHaveCount(0)
+    await expect(page.locator('ruby[data-furigana]').filter({ hasText: '私' })).toHaveCount(0)
     await expectNoRomaji(page)
   })
 }
