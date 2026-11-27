@@ -109,15 +109,20 @@ for (const viewport of [
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`/_soal?k=${encodeURIComponent(sample.key)}&state=wrong&romaji=0`)
       const answers = page.getByRole('group', { name: 'Jawabanmu', exact: true })
-      await expect(answers.getByRole('button')).toHaveCount(1)
-      await expect(answers.getByRole('button')).toBeDisabled()
+      // Semua pilihan tetap di tempatnya saat koreksi (8b0ac86: soal tidak melompat), semuanya terkunci.
+      await expect.poll(() => answers.getByRole('button').count()).toBeGreaterThan(1)
+      for (const choice of await answers.getByRole('button').all())
+        await expect(choice).toBeDisabled()
       await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
       await page.evaluate(() => document.fonts.ready)
       const metrics = await page.evaluate(() => {
         const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
         const sheet = correction.closest('section')!.getBoundingClientRect()
         const box = correction.getBoundingClientRect()
-        const choiceEl = document.querySelector('[role="group"][aria-label="Jawabanmu"] button')!
+        // Pilihan yang dikirim adalah yang membawa ikon status salah.
+        const choiceEl = [
+          ...document.querySelectorAll('[role="group"][aria-label="Jawabanmu"] button'),
+        ].find((button) => button.querySelector('[class*="statusIcon"]'))!
         const choice = choiceEl.getBoundingClientRect()
         const icon = choiceEl.querySelector('[class*="statusIcon"]')!.getBoundingClientRect()
         const submittedText = document.createRange()
