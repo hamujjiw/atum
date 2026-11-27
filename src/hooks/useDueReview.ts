@@ -6,31 +6,53 @@ import { course, itemsById } from '@/services/local/contentService'
 import { useAsync } from './useAsync'
 
 const EMPTY: string[] = []
+const MINUTE = 60_000
+
+async function loadDue(items: Record<string, SrsItem>, taught: readonly string[], now: number) {
+  const ids = practiceUnits('due', items, itemsById, now, course)
+  const units = await Promise.all(ids.map((id) => contentService.getUnit(id)))
+  const pool = units.flatMap(
+    (unit) =>
+      unit?.lessons.flatMap((lesson) => lesson.sessions.flatMap((session) => session.questions)) ??
+      [],
+  )
+  const questions = buildReviewQuestions(
+    dueItemIds(items, now),
+    items,
+    itemsById,
+    audioService.hasVoice,
+    pool,
+    taught,
+  )
+  return questions.map((question) => question.id.slice(2))
+}
+
+// Penyusunan ulangan berat (pengecoh untuk setiap butir jatuh tempo), sedangkan hook ini dipakai banyak komponen
+// sekaligus lewat useStats: hasilnya dipakai bersama untuk hafalan, butir diajarkan, dan menit yang sama.
+let shared: {
+  items: Record<string, SrsItem>
+  taught: readonly string[]
+  minute: number
+  due: Promise<string[]>
+} | null = null
+
+function sharedDue(items: Record<string, SrsItem>, taught: readonly string[], now: number) {
+  const minute = Math.floor(now / MINUTE)
+  if (!shared || shared.items !== items || shared.taught !== taught || shared.minute !== minute) {
+    shared = { items, taught, minute, due: loadDue(items, taught, now) }
+  }
+  return shared.due
+}
 
 export function useDueReview(
   items: Record<string, SrsItem>,
   taught: readonly string[],
   now: number,
 ) {
-  const result = useAsync(async () => {
-    const ids = practiceUnits('due', items, itemsById, now, course)
-    const units = await Promise.all(ids.map((id) => contentService.getUnit(id)))
-    const pool = units.flatMap(
-      (unit) =>
-        unit?.lessons.flatMap((lesson) =>
-          lesson.sessions.flatMap((session) => session.questions),
-        ) ?? [],
-    )
-    const questions = buildReviewQuestions(
-      dueItemIds(items, now),
-      items,
-      itemsById,
-      audioService.hasVoice,
-      pool,
-      taught,
-    )
-    return { items, taught, now, due: questions.map((question) => question.id.slice(2)) }
-  }, [items, taught, now])
+  const result = useAsync(
+    async () => ({ items, taught, now, due: await sharedDue(items, taught, now) }),
+    [items, taught, now],
+  )
   return result.data?.items === items && result.data.taught === taught && result.data.now === now
     ? result.data.due
     : EMPTY

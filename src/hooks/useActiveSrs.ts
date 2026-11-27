@@ -1,4 +1,6 @@
 import { useMemo } from 'react'
+import type { ProgressDoc } from '@/domain/progressModel'
+import type { SrsItem } from '@/domain/srs'
 import { activeSrs, taughtItems } from '@/domain/taught'
 import { course } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
@@ -7,9 +9,30 @@ import { useAppState } from './useAppState'
 export function useActiveSrs() {
   const { srs, progress } = useAppState()
   const items = useMemo(
-    () => activeSrs(course, progress, srs.items, srs.words),
+    () => sharedActive(progress, srs.items, srs.words),
     [srs.items, srs.words, progress],
   )
-  const taught = useMemo(() => [...taughtItems(course, progress)], [progress])
+  const taught = useMemo(() => sharedTaught(progress), [progress])
   return { items, taught }
+}
+
+// Banyak komponen memakai hook ini sekaligus; hasil bersama membuat turunannya (mis. ulangan jatuh tempo di
+// useDueReview) cukup dihitung sekali untuk keadaan yang sama.
+let lastActive: { args: unknown[]; value: ReturnType<typeof activeSrs> } | null = null
+let lastTaught: { progress: unknown; value: string[] } | null = null
+
+function sharedActive(
+  ...args: [ProgressDoc, Record<string, SrsItem>, Record<string, SrsItem> | undefined]
+) {
+  if (!lastActive || lastActive.args.some((value, index) => value !== args[index])) {
+    lastActive = { args, value: activeSrs(course, ...args) }
+  }
+  return lastActive.value
+}
+
+function sharedTaught(progress: ProgressDoc) {
+  if (lastTaught?.progress !== progress) {
+    lastTaught = { progress, value: [...taughtItems(course, progress)] }
+  }
+  return lastTaught.value
 }

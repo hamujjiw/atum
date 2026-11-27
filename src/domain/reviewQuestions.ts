@@ -12,11 +12,22 @@ function scriptOf(item: Item): 'hira' | 'kata' {
   return item.id.startsWith('kana:kata:') ? 'kata' : 'hira'
 }
 
+const normalized = new Map<string, string>()
+const nfkc = (text: string) => {
+  let found = normalized.get(text)
+  if (found === undefined) {
+    found = text.normalize('NFKC')
+    normalized.set(text, found)
+  }
+  return found
+}
+
 function pool(items: Item[], target: Item, learned: Set<string>): Item[] {
+  const targetJp = nfkc(target.jp)
   const same = items.filter(
     (item) =>
       item.id !== target.id &&
-      item.jp.normalize('NFKC') !== target.jp.normalize('NFKC') &&
+      nfkc(item.jp) !== targetJp &&
       item.type === target.type &&
       (target.type !== 'kana' || scriptOf(item) === scriptOf(target)) &&
       (target.meaning === undefined || item.meaning !== target.meaning) &&
@@ -31,18 +42,23 @@ export function distractors(
   learned: Set<string>,
   pick: (item: Item) => string,
   key: (item: Item) => string = pick,
+  ranked?: Map<string, Item[]>,
 ) {
   const confusable = confusablesOf(target.jp)
     .map((jp) => items.find((item) => item.jp === jp && item.type === 'kana'))
     .filter((item): item is Item => Boolean(item))
   const known = confusable.filter((item) => learned.has(item.id))
   const rest = pool(items, target, learned).filter((item) => !known.includes(item))
-  const orderedRest =
-    target.type === 'vocab'
-      ? rankDistractors(rest, (candidate) =>
-          scoreItemDistractor(target, candidate, pick(target) === target.jp ? 'jp' : 'meaning'),
-        )
-      : shuffle(rest)
+  const mode = pick(target) === target.jp ? 'jp' : 'meaning'
+  const rank = () =>
+    rankDistractors(rest, (candidate) => scoreItemDistractor(target, candidate, mode))
+  // Satu butir ulangan memanggil ini beberapa kali (memeriksa cukup pilihan, lalu membuatnya); urutannya sama.
+  const cacheKey = `${target.id}|${mode}`
+  let orderedRest = target.type === 'vocab' ? ranked?.get(cacheKey) : shuffle(rest)
+  if (!orderedRest) {
+    orderedRest = rank()
+    ranked?.set(cacheKey, orderedRest)
+  }
   const chosen = [...sample(known, 2), ...shuffle(known), ...orderedRest]
   const seen = new Set([key(target)])
   return chosen
@@ -130,6 +146,7 @@ export function buildReviewQuestions(
   const items = Object.values(dictionary).filter((item) => learned.has(item.id))
   const used = new Set<Question>()
   const kanji = learnedKanjiOf(srs)
+  const ranked = new Map<string, Item[]>()
 
   const questions = itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
@@ -138,12 +155,19 @@ export function buildReviewQuestions(
     const level = srs[id]?.lvl ?? 1
     const qid = `r-${id}`
     const choices = (pick: (other: Item) => string) =>
-      distractors(items, item, learned, pick, (other) => {
-        const value = pick(other)
-        return other.type === 'vocab' && value === other.jp
-          ? exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji)
-          : value
-      })
+      distractors(
+        items,
+        item,
+        learned,
+        pick,
+        (other) => {
+          const value = pick(other)
+          return other.type === 'vocab' && value === other.jp
+            ? exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji)
+            : value
+        },
+        ranked,
+      )
     const enough = (pick: (other: Item) => string) => choices(pick).length === 3
 
     if (item.type === 'kana') {

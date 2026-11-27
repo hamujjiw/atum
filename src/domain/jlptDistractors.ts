@@ -110,6 +110,44 @@ const endingSignature = (jp: string): string => {
   return clean.slice(-1)
 }
 
+interface JpFeatures {
+  clean: string
+  length: number
+  sentence: boolean
+  lexicalClass: LexicalClass
+  ending: string
+  question: boolean
+  negative: boolean
+  past: boolean
+  particles: Set<string>
+  chars: Set<string>
+}
+
+// Skor dihitung untuk setiap pasangan target dan calon (ulangan bisa ribuan pasangan), jadi ciri tiap teks
+// dihitung sekali saja. Teksnya berasal dari konten yang terbatas.
+const jpCache = new Map<string, JpFeatures>()
+
+function jpFeatures(jp: string): JpFeatures {
+  let found = jpCache.get(jp)
+  if (!found) {
+    const clean = cleanJp(jp)
+    found = {
+      clean,
+      length: [...clean].length,
+      sentence: SENTENCE_MARK_RE.test(jp.trim()) || clean.length >= 8,
+      lexicalClass: lexicalClassOf(jp),
+      ending: endingSignature(jp),
+      question: QUESTION_RE.test(jp),
+      negative: NEGATIVE_RE.test(jp),
+      past: PAST_RE.test(jp),
+      particles: particlesOf(jp),
+      chars: new Set(clean),
+    }
+    jpCache.set(jp, found)
+  }
+  return found
+}
+
 /**
  * Skor kemiripan linguistik antara jawaban target dan calon pengecoh berbahasa Jepang.
  * Skor lebih tinggi berarti pengecoh lebih masuk akal untuk melatih diskriminasi bentuk, partikel, dan struktur:
@@ -125,64 +163,47 @@ export function scoreJpDistractor(
   targetItems: readonly string[] = [],
   candidateItems: readonly string[] = [],
 ): number {
-  const tClean = cleanJp(targetJp)
-  const cClean = cleanJp(candidateJp)
-  if (!tClean || !cClean) return 0
+  const t = jpFeatures(targetJp)
+  const c = jpFeatures(candidateJp)
+  if (!t.clean || !c.clean) return 0
 
   let score = 0
 
   // 1. Kesetaraan satuan: kalimat vs kata/frasa tunggal.
-  const tSentence = SENTENCE_MARK_RE.test(targetJp.trim()) || tClean.length >= 8
-  const cSentence = SENTENCE_MARK_RE.test(candidateJp.trim()) || cClean.length >= 8
-  score += tSentence === cSentence ? 30 : -35
+  score += t.sentence === c.sentence ? 30 : -35
 
   // 2. Kesetaraan panjang (selisih karakter kecil mencegah bocoran visual).
-  const lenDiff = Math.abs([...tClean].length - [...cClean].length)
-  const maxLen = Math.max([...tClean].length, [...cClean].length, 1)
+  const lenDiff = Math.abs(t.length - c.length)
+  const maxLen = Math.max(t.length, c.length, 1)
   const lenRatio = lenDiff / maxLen
   score += Math.round((1 - Math.min(lenRatio, 1)) * 24) - Math.min(lenDiff * 2, 16)
 
   // 3. Kesesuaian kelas kata / pola akhiran (kata kerja -ます, kopula -です, kata sifat, katakana).
-  const tClass = lexicalClassOf(targetJp)
-  const cClass = lexicalClassOf(candidateJp)
-  if (tClass === cClass) score += 16
-
-  const tEnd = endingSignature(targetJp)
-  const cEnd = endingSignature(candidateJp)
-  if (tEnd && tEnd === cEnd) score += 12
+  if (t.lexicalClass === c.lexicalClass) score += 16
+  if (t.ending && t.ending === c.ending) score += 12
 
   // 4. Kesesuaian modalitas dan polaritas (kalimat tanya vs berita, negatif vs positif, lampau).
-  const tQ = QUESTION_RE.test(targetJp)
-  const cQ = QUESTION_RE.test(candidateJp)
-  if (tSentence && cSentence) {
-    score += tQ === cQ ? 12 : -6
-    const tNeg = NEGATIVE_RE.test(targetJp)
-    const cNeg = NEGATIVE_RE.test(candidateJp)
+  if (t.sentence && c.sentence) {
+    score += t.question === c.question ? 12 : -6
     // Kontras positif vs negatif atau sama-sama negatif keduanya kuat sebagai distraktor serius.
-    if (tNeg === cNeg) score += 6
-    else if (tEnd.slice(-2) === cEnd.slice(-2) || tNeg || cNeg) score += 4
-
-    const tPast = PAST_RE.test(targetJp)
-    const cPast = PAST_RE.test(candidateJp)
-    if (tPast === cPast) score += 6
+    if (t.negative === c.negative) score += 6
+    else if (t.ending.slice(-2) === c.ending.slice(-2) || t.negative || c.negative) score += 4
+    if (t.past === c.past) score += 6
   }
 
   // 5. Kontras partikel: kalimat dengan partikel serupa atau kontras partikel pada kerangka mirip.
-  const tParticles = particlesOf(targetJp)
-  const cParticles = particlesOf(candidateJp)
-  if (tParticles.size > 0 && cParticles.size > 0) {
+  if (t.particles.size > 0 && c.particles.size > 0) {
     let sharedParticles = 0
-    for (const p of tParticles) if (cParticles.has(p)) sharedParticles += 1
+    for (const p of t.particles) if (c.particles.has(p)) sharedParticles += 1
     // Berbagi partikel (struktur setara) atau kontras partikel (beda partikel di panjang dekat) sama-sama bernilai.
     if (sharedParticles > 0) score += 8 + Math.min(sharedParticles * 3, 6)
     else if (lenDiff <= 3) score += 10
   }
 
   // 6. Berbagi karakter / stem (mis. せんせい vs がくせい, たなかさんは... vs やまださんは...) → distraktor minimal-pair.
-  const tChars = new Set([...tClean])
   let sharedChars = 0
-  for (const ch of new Set([...cClean])) if (tChars.has(ch)) sharedChars += 1
-  const overlapRatio = sharedChars / Math.max(tChars.size, 1)
+  for (const ch of c.chars) if (t.chars.has(ch)) sharedChars += 1
+  const overlapRatio = sharedChars / Math.max(t.chars.size, 1)
   if (overlapRatio > 0 && overlapRatio < 0.95) score += Math.round(overlapRatio * 14)
 
   // 7. Berbagi pola tata bahasa (pattern:*) atau sebagian kata yang sama → menguji pemahaman bagian yang berbeda.
@@ -201,6 +222,35 @@ export function scoreJpDistractor(
   return score
 }
 
+interface MeaningFeatures {
+  clean: string
+  wordCount: number
+  words: Set<string>
+  sentence: boolean
+  question: boolean
+  negative: boolean
+}
+
+const meaningCache = new Map<string, MeaningFeatures>()
+
+function meaningFeatures(meaning: string): MeaningFeatures {
+  let found = meaningCache.get(meaning)
+  if (!found) {
+    const clean = cleanId(meaning)
+    const words = clean.split(/\s+/).filter(Boolean)
+    found = {
+      clean,
+      wordCount: words.length,
+      words: new Set(words),
+      sentence: words.length >= 3 || /[.?!]$/.test(meaning.trim()),
+      question: ID_QUESTION_RE.test(meaning.trim()),
+      negative: ID_NEGATIVE_RE.test(clean),
+    }
+    meaningCache.set(meaning, found)
+  }
+  return found
+}
+
 /**
  * Skor kemiripan untuk pilihan arti (bahasa Indonesia / Inggris) pada soal L03:
  * menyelaraskan panjang frasa/kalimat, bentuk tanya vs pernyataan, polaritas, serta pola tata bahasa.
@@ -211,39 +261,29 @@ export function scoreMeaningDistractor(
   targetItems: readonly string[] = [],
   candidateItems: readonly string[] = [],
 ): number {
-  const tClean = cleanId(targetMeaning)
-  const cClean = cleanId(candidateMeaning)
-  if (!tClean || !cClean) return 0
+  const t = meaningFeatures(targetMeaning)
+  const c = meaningFeatures(candidateMeaning)
+  if (!t.clean || !c.clean) return 0
 
   let score = 0
-  const tWords = tClean.split(/\s+/).filter(Boolean)
-  const cWords = cClean.split(/\s+/).filter(Boolean)
 
   // 1. Satuan kata tunggal vs kalimat.
-  const tSent = tWords.length >= 3 || /[.?!]$/.test(targetMeaning.trim())
-  const cSent = cWords.length >= 3 || /[.?!]$/.test(candidateMeaning.trim())
-  score += tSent === cSent ? 28 : -32
+  score += t.sentence === c.sentence ? 28 : -32
 
   // 2. Panjang jumlah kata berdekatan.
-  const wordDiff = Math.abs(tWords.length - cWords.length)
+  const wordDiff = Math.abs(t.wordCount - c.wordCount)
   score += Math.max(0, 20 - wordDiff * 5)
 
   // 3. Kalimat tanya vs pernyataan & negatif vs positif.
-  if (tSent && cSent) {
-    const tQ = ID_QUESTION_RE.test(targetMeaning.trim())
-    const cQ = ID_QUESTION_RE.test(candidateMeaning.trim())
-    score += tQ === cQ ? 14 : -8
-
-    const tNeg = ID_NEGATIVE_RE.test(tClean)
-    const cNeg = ID_NEGATIVE_RE.test(cClean)
-    if (tNeg === cNeg) score += 6
+  if (t.sentence && c.sentence) {
+    score += t.question === c.question ? 14 : -8
+    if (t.negative === c.negative) score += 6
   }
 
   // 4. Berbagi kata kunci (mis. "Saya adalah ..." vs "Pak Tanaka adalah ...") → memaksa baca utuh.
-  const tWordSet = new Set(tWords)
   let sharedWords = 0
-  for (const word of new Set(cWords)) if (tWordSet.has(word)) sharedWords += 1
-  if (sharedWords > 0 && sharedWords < tWordSet.size) score += Math.min(sharedWords * 6, 18)
+  for (const word of c.words) if (t.words.has(word)) sharedWords += 1
+  if (sharedWords > 0 && sharedWords < t.words.size) score += Math.min(sharedWords * 6, 18)
 
   // 5. Pola tata bahasa yang sama.
   if (targetItems.length > 0 && candidateItems.length > 0) {
