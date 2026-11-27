@@ -30,6 +30,8 @@ interface UtteranceProps {
   hints?: boolean
   /** Satu kanji besar (soal arti kanji): ukuran dan kucing tetap. */
   kanji?: boolean
+  /** Furigana di atas kanji; dimatikan di soal cara baca kanji. */
+  furigana?: boolean
 }
 
 const asVar = (cat: number) => ({ '--speaker-cat': `${cat}px` }) as CSSProperties
@@ -52,6 +54,7 @@ export function Utterance({
   openIds,
   hints,
   kanji = false,
+  furigana = true,
 }: UtteranceProps) {
   const { audio: aidAudio } = useAid()
   const tier = useSentenceTier(text ?? '', audio !== undefined)
@@ -69,6 +72,7 @@ export function Utterance({
       newIds={newIds}
       openIds={openIds}
       hints={hints}
+      {...(!furigana && { reading: { romaji: false, furigana: false } })}
       size={kanji ? 40 : tier.size}
       balance={tier.level === 5}
       lines={kanji ? 1 : tier.lines}

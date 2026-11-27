@@ -253,6 +253,7 @@ export function ChoiceExercise({
         audio={spoken && !question.reading ? spoken : undefined}
         newIds={newIds}
         hints={!question.reading}
+        furigana={!question.reading}
         kanji={single}
       />
     )
