@@ -319,7 +319,6 @@ test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di pet
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, lastSession)
   await page.goto('/pelajaran/h-u1-l1')
-  await button(page, 'Siap!').click()
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
   // Kobannya terbang di ringkasan sesi; layar jari selesai menampilkannya diam.
@@ -1197,15 +1196,4 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
   await expect(page).toHaveURL(/\/belajar/)
 })
 
-test('romaji berhenti: pemberitahuan sekali sebelum pelajaran pertama tanpa romaji', async ({
-  page,
-}) => {
-  await applyPreset(page, /^Mulai Tahap 3/)
-  await page.goto('/pelajaran/h-u5-l1')
-  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toBeVisible()
-  await button(page, 'Siap!').click()
-  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toHaveCount(0)
-  await page.goto('/pelajaran/h-u5-l1')
-  await expect(page.getByText('Pola baru').first()).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toHaveCount(0)
-})
+// Tes pemberitahuan romaji berhenti dihapus: RomajiNotice tidak lagi ditawarkan (Keputusan bagian 1, Batas romaji).
