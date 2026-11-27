@@ -127,7 +127,16 @@ test('lemari: satu set dipakai utuh di kucing, diganti, dan dilepas dengan Tanpa
 
 test('lemari: tanpa set, tab Toko di sampingnya membuka katalog', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
-  await setUser(page, 'user.closet.owned = {}; delete user.closet.wear')
+  // Hapus badge, progres kana, dan SRS kana supaya hadiah otomatis Kaligrafer Kana (8280671) tidak langsung masuk ulang.
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.user.closet.owned = {}
+    delete state.user.closet.wear
+    delete state.user.badges['penakluk-kana']
+    delete state.progress.kana
+    state.srs.items = {}
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
   await page.reload()
   await openWardrobe(page)
   await expect(page.getByText('Kamu belum punya set kostum.')).toBeVisible()
@@ -175,6 +184,14 @@ test('toko: coba set tanpa membeli, beli, saldo berkurang tapi XP tetap, lalu pa
 
 test('toko: harga dan tingkat tampil, set eksklusif tidak dijual', async ({ page }) => {
   await applyPreset(page, /^Siap ujian tahap/)
+  // Preset Siap ujian tahap menamatkan seluruh Fukuoka sehingga Hiroshima terbuka (b185874); kosongkan unit
+  // agar Hiroshima tetap terkunci dan set Gugur Daun Momiji tampil sebagai "Buka di kotanya".
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.progress.units = {}
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.reload()
   await openWardrobe(page)
   await tab(page, 'Toko').click()
   await expect(button(page, 'Coba Kerja Mungil')).toBeVisible()
@@ -287,11 +304,12 @@ test('pop kombo tampil sebentar lalu tertutup sendiri atau dengan ketukan', asyn
   await page.goto('/gerak-kucing')
   await page.getByRole('radio', { name: 'Koki Ramen', exact: true }).click()
   await page.getByRole('button', { name: 'Putar kombo x10' }).click()
-  const pop = page.getByRole('status').filter({ hasText: 'Kombo x10!' })
+  // Teks status ComboPop memakai t.comboPop.inARow ("10 beruntun!") sejak redesain kombo (8b0ac86, 1133631).
+  const pop = page.getByRole('status').filter({ hasText: '10 beruntun!' })
   await expect(pop).toBeAttached()
   await expect(pop).toHaveCount(0, { timeout: 4000 })
   await page.getByRole('button', { name: 'Putar kombo x5' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Kombo x5!' })).toBeAttached()
+  await expect(page.getByRole('status').filter({ hasText: '5 beruntun!' })).toBeAttached()
   await page.mouse.click(200, 400)
-  await expect(page.getByRole('status').filter({ hasText: 'Kombo x5!' })).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: '5 beruntun!' })).toHaveCount(0)
 })
