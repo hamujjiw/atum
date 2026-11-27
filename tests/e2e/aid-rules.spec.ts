@@ -43,11 +43,19 @@ interface Scan {
 }
 
 /** Romaji (teks Latin berbahasa ja atau ja-Latn) dan furigana di layar sekarang. */
-function scan(page: Page, learned: string[]): Promise<Scan> {
-  return page.evaluate((learned) => {
-    // Hafalan terkini: kartu kanji baru yang dilewati bisa menulis ulang levelnya.
-    const items = JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs?.items ?? {}
-    const known = new Set(learned.filter((char) => (items[`kanji:${char}`]?.lvl ?? 0) > 0))
+function scan(page: Page): Promise<Scan> {
+  return page.evaluate(async () => {
+    // Hafalan terkini dari store (termasuk kanji Paw yang diisi ulang dari bukti progres di store.ts).
+    const storePath = '/src/services/local/store.ts'
+    const { store } = await import(/* @vite-ignore */ storePath)
+    const items = store.getState().srs.items ?? {}
+    const known = new Set(
+      Object.entries(items)
+        .filter(
+          ([id, item]) => id.startsWith('kanji:') && ((item as { lvl?: number })?.lvl ?? 0) > 0,
+        )
+        .map(([id]) => id.slice('kanji:'.length)),
+    )
     const kanji = /\p{Script=Han}/u
     const out: Scan = { latin: [], learnedWithRuby: [], unlearnedBare: [], kanji: [], ruby: [] }
     for (const el of document.querySelectorAll('[lang="ja-Latn"]'))
@@ -81,7 +89,7 @@ function scan(page: Page, learned: string[]): Promise<Scan> {
       }
     }
     return out
-  }, learned)
+  })
 }
 
 for (const romaji of ['always', 'auto'] as const)
@@ -130,7 +138,7 @@ for (const romaji of ['always', 'auto'] as const)
             .first()
             .waitFor({ state: 'detached', timeout: 2000 })
             .catch(() => {})
-          const found = await scan(page, known)
+          const found = await scan(page)
           for (const key of Object.keys(total) as (keyof Scan)[])
             total[key].push(...found[key].map((value) => `${path}: ${value}`))
           const next = page
