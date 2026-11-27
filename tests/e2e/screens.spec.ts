@@ -219,7 +219,7 @@ test('surat: belum terbuka dialihkan ke peta', async ({ page }) => {
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
   await page.goto('/surat/surat-h3')
   // Surat dimuat dulu (kompilasi pertama di server pengembangan bisa lama), baru dialihkan.
-  await expect(page).not.toHaveURL(/\/surat\//, { timeout: 15_000 })
+  await page.waitForURL((url) => !url.pathname.startsWith('/surat/'), { timeout: 30_000 })
 })
 
 /** Peta Belajar sesudah ujian Tahap 3 Hiroshima lulus, supaya popup surat muncul. */
@@ -245,7 +245,7 @@ test('surat: popup amplop muncul sekali dan didahulukan dari ngobrol, titik di t
   await toMapWithLetter(page)
   const popup = page.getByRole('dialog', { name: 'Surat dari Atum' })
   // Popup menunggu animasi pembuka selesai (useSplashDone), sekitar 3 detik.
-  await expect(popup).toBeVisible({ timeout: 15_000 })
+  await expect(popup).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('dialog')).toHaveCount(1)
   await expect(popup.getByText('Dikirim dari Fukuoka')).toBeVisible()
   await expect(page.getByRole('link', { name: /Profil.*ada surat baru/i })).toBeVisible()
@@ -298,7 +298,7 @@ test('surat: kartu Surat di Profil, baca ulang dengan waktu terbaik, daftar lemb
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await toMapWithLetter(page)
-  await expect(button(page, 'Nanti saja')).toBeVisible({ timeout: 15_000 })
+  await expect(button(page, 'Nanti saja')).toBeVisible({ timeout: 30_000 })
   await button(page, 'Nanti saja').click()
   await page
     .getByRole('navigation')
