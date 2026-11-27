@@ -36,8 +36,9 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
     .map(read)
   const allKeys = new Set(files.flatMap(({ words }) => words.map(({ key }) => key)))
   const prior = new Set()
+  const words = new Map(files.flatMap(({ words }) => words.map((word) => [word.key, word])))
   for (const course of files) {
-    problems.push(...checkPawSessions(course, allKeys, prior, pilotClips))
+    problems.push(...checkPawSessions(course, allKeys, prior, pilotClips, (key) => words.get(key)))
     for (const { key } of course.words) prior.add(key)
   }
 }

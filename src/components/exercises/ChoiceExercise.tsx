@@ -3,6 +3,7 @@ import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
 import {
   isJapaneseChoice,
+  mixedParts,
   resolveChoiceAutoAudio,
   resolveChoiceClickAudio,
 } from '@/domain/exerciseAudio'
@@ -261,7 +262,10 @@ export function ChoiceExercise({
 
   const label = (choice: string) => {
     const jp = isJapanese(choice)
-    if (!jp) return choice
+    if (!jp)
+      return mixedParts(choice).map((part, index) =>
+        part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
+      )
     const kanaDrill =
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice

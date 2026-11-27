@@ -29,6 +29,7 @@ import {
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { isJapaneseChoice, mixedParts } from '@/domain/exerciseAudio'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -92,7 +93,7 @@ interface LessonPlayerProps {
 
 type Phase = 'cards' | 'answering' | 'checked' | 'marker'
 
-const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
+const isJapanese = isJapaneseChoice
 
 const AUTO_HINTS = 2
 /** Lama soal bergeser keluar sebelum soal berikutnya masuk. */
@@ -442,7 +443,9 @@ export function LessonPlayer({
           ) : question.type === 'L06' ? (
             capitalFirst(answer)
           ) : (
-            answer
+            mixedParts(answer).map((part, index) =>
+              part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
+            )
           )}
         </div>
         {!kanjiQuestion && glossLine && single && (

@@ -1,7 +1,19 @@
 import type { ChoiceQuestion, MatchQuestion, OrderQuestion, TypeQuestion } from './content'
 import { isOneMora } from './voice'
 
-export const isJapaneseChoice = (text: string): boolean => /[぀-ヿ一-龯]/.test(text)
+/**
+ * Pilihan berbahasa Jepang. Arti Indonesia yang memuat potongan Jepang ("memotret (bentuk て)") bukan pilihan Jepang:
+ * tidak dipecah sebagai kalimat Jepang dan tidak dibacakan. Satu huruf Latin di kata Jepang (Tシャツ) tetap Jepang.
+ */
+export const isJapaneseChoice = (text: string): boolean =>
+  /[぀-ヿ一-龯]/.test(text) && !/[A-Za-z]{2,}/.test(text)
+
+/** Potongan teks campuran: bagian Jepang ditandai supaya bisa diberi `lang="ja"`. */
+export const mixedParts = (text: string): { text: string; jp: boolean }[] =>
+  text
+    .split(/([぀-ヿ一-龯ー]+)/u)
+    .filter(Boolean)
+    .map((part) => ({ text: part, jp: /[぀-ヿ一-龯]/.test(part) }))
 
 export interface ChoiceAudioDecision {
   text: string

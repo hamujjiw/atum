@@ -7,7 +7,7 @@ const typeOf = (q) =>
     ? q.type
     : { write: 'L07', match: 'L05', read: 'L03', carrier: 'L03', listen: 'L02' }[q.kind]
 
-export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
+export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
   const problems = []
   const need = (ok, message) => {
     if (!ok) problems.push(`${paw.id}: ${message}`)
@@ -49,6 +49,15 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips) {
           `${at}: L06/L07 ${build}/${exercises.length}, kurang dari sepertiga`,
         )
         need(writes <= 2, `${at}: ${writes} soal tulis L07, paling banyak 2`)
+      }
+      for (const key of exercises) {
+        const q = byKey.get(key)
+        if (q?.kind !== 'match' || !wordOf) continue
+        const jps = q.words.map((word) => wordOf(word)?.jp)
+        need(
+          new Set(jps).size === jps.length,
+          `${at}: ubin pasangan kembar ${key} (${jps.join(', ')})`,
+        )
       }
       const matches = exercises.filter((key) => byKey.get(key)?.kind === 'match')
       need(

@@ -15,6 +15,7 @@ import os
 import re
 
 from pawkit import KNOWN, TEMPLATES, text
+from pawkit import hira as hira_of
 
 BASE = {'one': 3, 'two': 3, 'three': 3, 'four': 2, 'palm': 1, 'review': 1}
 SIZE = {'palm': 12, 'review': 16}
@@ -558,9 +559,12 @@ class Builder:
     def match(self, pool, ranks, step):
         for rank in ranks:
             keys = [k for k, (w, age) in pool.words.items() if w is not None and age == rank]
-            meanings = set()
+            # G20: ubin pasangan tidak boleh kembar, baik artinya maupun bunyinya (よんで: panggil dan baca).
+            meanings, sounds = set(), set()
             keys = [k for k in keys if not (pool.words[k][0]['meaning']['id'] in meanings
-                                             or meanings.add(pool.words[k][0]['meaning']['id']))]
+                                             or hira_of(pool.words[k][0]['jp']) in sounds
+                                             or meanings.add(pool.words[k][0]['meaning']['id'])
+                                             or sounds.add(hira_of(pool.words[k][0]['jp'])))]
             for start in range(0, max(0, len(keys) - 2)):
                 group = keys[start:start + 4]
                 sig = ('L05', tuple(sorted(group)))
