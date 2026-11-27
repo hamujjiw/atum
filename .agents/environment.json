@@ -1,0 +1,3 @@
+{
+  "install": "npm ci --no-audit --no-fund && npx playwright install chromium && (dpkg -s fonts-noto-cjk >/dev/null 2>&1 || (sudo apt-get update -qq && DEBIAN_FRONTEND=noninteractive sudo apt-get install -y -qq fonts-noto-cjk)) && if [ -f tests/fontconfig/fonts.conf ]; then mkdir -p \"$HOME/.config/fontconfig\" && cp tests/fontconfig/fonts.conf \"$HOME/.config/fontconfig/fonts.conf\" && fc-cache -f; fi"
+}
