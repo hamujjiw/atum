@@ -9,7 +9,7 @@ import {
 import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
 import { JP_TOKEN, capitalFirst, properNames, tileCase, trailingMark } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
-import { useChoiceSize, useChoiceSizes, useViewport } from '@/hooks/useLayoutScale'
+import { useChoiceSize, useChoiceSizes, useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { hasKanji } from '@/domain/hints'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
@@ -25,6 +25,8 @@ interface OrderExerciseProps {
   checked: boolean
   /** Jawaban sudah diperiksa dan benar: ubin memantul bergelombang lalu berubah hijau. */
   correct?: boolean
+  /** Jawaban salah di HP pendek dan desktop: sembunyikan bank ubin agar susunan jawaban tetap terlihat di atas lembar koreksi. */
+  reviewingCorrection?: boolean
   picked: number[]
   onChange: (picked: number[], words: string[]) => void
   autoAudio: boolean
@@ -38,6 +40,7 @@ export function OrderExercise({
   question,
   checked,
   correct = false,
+  reviewingCorrection = false,
   picked,
   onChange,
   autoAudio,
@@ -53,7 +56,9 @@ export function OrderExercise({
       : shuffle(tiles)
   }, [question])
   const { audio } = useAid()
-  const { column } = useViewport()
+  const short = useShortScreen()
+  const { column, desktop } = useViewport()
+  const review = reviewingCorrection && (short || desktop) && checked && !correct
   const reading = useReading()
   const { prompt } = question
   const translating = isTranslateOrder(question)
@@ -180,7 +185,7 @@ export function OrderExercise({
       />
       {intro}
       <div
-        className={cx(styles.answerArea)}
+        className={cx(styles.answerArea, review && styles.answerAreaReview)}
         style={areaStyle}
         aria-label={t.questions.answerArea}
         role="group"
@@ -213,7 +218,13 @@ export function OrderExercise({
           </span>
         )}
       </div>
-      <div className={styles.bank} role="group" aria-label={t.questions.wordBank} style={areaStyle}>
+      <div
+        className={styles.bank}
+        role="group"
+        aria-label={t.questions.wordBank}
+        style={areaStyle}
+        hidden={review}
+      >
         {bank.map((token, index) => {
           const used = picked.includes(index)
           return (

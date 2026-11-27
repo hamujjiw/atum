@@ -193,6 +193,7 @@
 }
 
 .speech {
+  --speaker-cat: 64px;
   display: flex;
   align-items: flex-end;
   gap: 6px;
@@ -453,11 +454,20 @@
     100% 2px;
 }
 
+.answerAreaReview {
+  min-height: calc(var(--tile-h) + 12px);
+  padding-bottom: 6px;
+}
+
 .bank {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--bank-gap, 10px);
+}
+
+.bank[hidden] {
+  display: none;
 }
 
 .token {

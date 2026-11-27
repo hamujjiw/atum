@@ -464,8 +464,11 @@ export function LessonPlayer({
         className={cx(
           styles.screen,
           centerExercises && styles.centerExercises,
-          // Hanya soal pilihan yang diciutkan saat koreksi; bank ubin dan pasangan tetap utuh di bawah lembar.
-          reviewingCorrection && question && isChoiceQuestion(question) && styles.reviewing,
+          // Saat koreksi jawaban salah di HP pendek/desktop, soal pilihan, susun, dan tulis tetap terlihat di atas lembar.
+          reviewingCorrection &&
+            question &&
+            (isChoiceQuestion(question) || question.type === 'L06' || question.type === 'L07') &&
+            styles.reviewing,
         )}
       >
         <div className={styles.top}>
@@ -600,6 +603,7 @@ export function LessonPlayer({
                         question={question}
                         checked={phase === 'checked'}
                         correct={phase === 'checked' && lastCorrect === true}
+                        reviewingCorrection={reviewingCorrection}
                         picked={picked}
                         onChange={(nextPicked, nextWords) => {
                           setPicked(nextPicked)
@@ -617,6 +621,7 @@ export function LessonPlayer({
                         question={question}
                         checked={phase === 'checked'}
                         correct={lastCorrect}
+                        reviewingCorrection={reviewingCorrection}
                         value={typed}
                         onChange={setTyped}
                         autoAudio={autoAudio}

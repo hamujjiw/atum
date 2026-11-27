@@ -34,6 +34,21 @@ export function useViewport() {
   return { width, column: columnWidth(width), desktop: isDesktop(width) }
 }
 
+/** HP pendek (tingkat rapat pemutar, `max-height: 720px` di bawah lebar desktop). */
+const SHORT = '(max-height: 720px) and (max-width: 1023px)'
+const subscribeShort = (listener: () => void) => {
+  const query = window.matchMedia(SHORT)
+  query.addEventListener('change', listener)
+  return () => query.removeEventListener('change', listener)
+}
+export function useShortScreen() {
+  return useSyncExternalStore(
+    subscribeShort,
+    () => window.matchMedia(SHORT).matches,
+    () => false,
+  )
+}
+
 const cache = new Map<string, LetterUnit[][]>()
 
 /** Kelompok kata (kata beserta tanda baca sesudahnya) dengan bacaannya, untuk menghitung lebar. */

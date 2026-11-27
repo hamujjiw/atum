@@ -1,12 +1,4 @@
-import {
-  Fragment,
-  useEffect,
-  useMemo,
-  useRef,
-  useSyncExternalStore,
-  type CSSProperties,
-  type ReactNode,
-} from 'react'
+import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
 import {
@@ -18,7 +10,13 @@ import {
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
-import { useChoiceSize, useChoiceSizes, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
+import {
+  useChoiceSize,
+  useChoiceSizes,
+  useSentenceFit,
+  useShortScreen,
+  useViewport,
+} from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
@@ -56,19 +54,6 @@ interface ChoiceExerciseProps {
 
 const isJapanese = isJapaneseChoice
 
-/** HP pendek (tingkat rapat pemutar, `max-height: 720px` di bawah lebar desktop). */
-const SHORT = '(max-height: 720px) and (max-width: 1023px)'
-const subscribeShort = (listener: () => void) => {
-  const query = window.matchMedia(SHORT)
-  query.addEventListener('change', listener)
-  return () => query.removeEventListener('change', listener)
-}
-const useShortScreen = () =>
-  useSyncExternalStore(
-    subscribeShort,
-    () => window.matchMedia(SHORT).matches,
-    () => false,
-  )
 const isKanjiId = (id: string) => id.startsWith('kanji:') || id.startsWith('kanjiword:')
 const isKanaId = (id: string) => id.startsWith('kana:')
 const isKanjiWord = (question: ChoiceQuestion) =>
