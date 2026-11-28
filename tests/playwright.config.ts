@@ -166,22 +166,29 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `npm run dev -- --port ${PORT} --strictPort`,
+      command:
+        process.env.E2E_PREVIEW === '1'
+          ? `npx vite preview --port ${PORT} --strictPort`
+          : `npm run dev -- --port ${PORT} --strictPort`,
       cwd: ROOT,
       url: `http://localhost:${PORT}`,
       reuseExistingServer: !process.env.CI,
     },
-    {
-      // Akun server dengan Supabase tiruan (tests/e2e/fakeSupabase.ts), dipakai cloud.spec.ts.
-      command: `npm run dev -- --port ${CLOUD_PORT} --strictPort`,
-      cwd: ROOT,
-      url: `http://localhost:${CLOUD_PORT}`,
-      env: {
-        VITE_SUPABASE_URL: 'https://atum-uji.supabase.test',
-        VITE_SUPABASE_PUBLISHABLE_KEY: 'kunci-uji',
-        VITE_GOOGLE_CLIENT_ID: 'klien-uji.apps.googleusercontent.com',
-      },
-      reuseExistingServer: !process.env.CI,
-    },
+    ...(process.env.E2E_PREVIEW === '1'
+      ? []
+      : [
+          {
+            // Akun server dengan Supabase tiruan (tests/e2e/fakeSupabase.ts), dipakai cloud.spec.ts.
+            command: `npm run dev -- --port ${CLOUD_PORT} --strictPort`,
+            cwd: ROOT,
+            url: `http://localhost:${CLOUD_PORT}`,
+            env: {
+              VITE_SUPABASE_URL: 'https://atum-uji.supabase.test',
+              VITE_SUPABASE_PUBLISHABLE_KEY: 'kunci-uji',
+              VITE_GOOGLE_CLIENT_ID: 'klien-uji.apps.googleusercontent.com',
+            },
+            reuseExistingServer: !process.env.CI,
+          },
+        ]),
   ],
 })

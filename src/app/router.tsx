@@ -117,7 +117,7 @@ const routes: RouteObject[] = [
           { path: 'latihan-kata', element: <WordSession mode="practice" /> },
         ],
       },
-      ...(import.meta.env.DEV
+      ...(import.meta.env.DEV || import.meta.env.VITE_E2E === '1'
         ? [
             {
               path: '_komponen',
@@ -140,6 +140,7 @@ const routes: RouteObject[] = [
           ]
         : []),
       ...(import.meta.env.DEV ||
+      import.meta.env.VITE_E2E === '1' ||
       import.meta.env.VITE_DEMO === '1' ||
       import.meta.env.VITE_DEMO_MODE === 'true'
         ? [

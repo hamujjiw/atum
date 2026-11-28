@@ -276,7 +276,14 @@ def compile_letters(units):
             _fail(lid, 'token yang dikenal di bawah 98%')
 
         questions = []
-        for q in lt['questions']:
+        for raw in lt['questions']:
+            # Nama contoh Kuro di soal paham jadi {nama}, sama dengan isi surat.
+            q = {
+                'prompt': _with_name(raw['prompt']),
+                'english': _with_name(raw['english']),
+                'answer': (_with_name(raw['answer'][0]), _with_name(raw['answer'][1])),
+                'wrong': [(_with_name(t), _with_name(e)) for t, e in raw['wrong']],
+            }
             core.en(q['prompt'], q['english'])
             core.en(q['answer'][0], q['answer'][1])
             for text, eng in q['wrong']:

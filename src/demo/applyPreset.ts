@@ -13,6 +13,7 @@ export function clearDemoStatus() {
 
 export const demoEnabled =
   import.meta.env.DEV ||
+  import.meta.env.VITE_E2E === '1' ||
   import.meta.env.VITE_DEMO === '1' ||
   import.meta.env.VITE_DEMO_MODE === 'true' ||
   (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('demo') === '1')
