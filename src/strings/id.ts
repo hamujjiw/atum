@@ -263,6 +263,7 @@ export const t = {
     back: 'Kembali',
     read: 'Pilih audio yang cocok',
     type: 'Dengar, lalu ketik',
+    listen: 'Dengar, lalu pilih tulisannya',
     hear: 'Putar audio',
     playOption: (letter: string) => `Putar pilihan ${letter}`,
     checkGroup: 'Cek bagian ini',

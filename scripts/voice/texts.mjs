@@ -112,6 +112,9 @@ for (const unit of course.stages.flatMap((stage) => stage.units)) {
 
 const placement = read('content/placement.json')
 walk(placement, undefined, PLACEMENT_PACK)
+// Kata tahap kana dan tes bagian kana (diputar di soal baca, dengar, dan ketik).
+for (const banks of Object.values(read('content/kana-stage.json')))
+  for (const [word] of banks.flat()) add(word, false, PLACEMENT_PACK, false, 'fukuoka')
 const cityByStage = new Map(course.stages.map((stage) => [stage.id, stage.city]))
 const cityByUnit = new Map(
   course.stages.flatMap((stage) => stage.units.map((unit) => [unit.id, stage.city])),

@@ -273,8 +273,11 @@ function KanaAttempt({
             <ul className={page.list}>
               {wrong.map(({ entry, typed }, i) => (
                 <li key={i}>
-                  <span className={cx(page.grow, styles.correction)} lang="ja">
-                    <Correction actual={typed} expected={entry.answer} />
+                  {/* Satu anak saja di dalam .grow (flex kolom): kelas lain di elemen yang sama kalah urutan CSS di build produksi, lalu tiap potongan teks jadi baris sendiri. */}
+                  <span className={page.grow}>
+                    <span className={styles.correction} lang="ja" data-correction>
+                      <Correction actual={typed} expected={entry.answer} />
+                    </span>
                   </span>
                   <IconButton
                     icon="volume"
@@ -426,7 +429,11 @@ function KanaPrompt({
       </header>
       <div className={cx(player.body, styles.promptBody)}>
         <h1 id="kana-prompt" className={exercise.title}>
-          {question.kind === 'read' ? copy.read : copy.type}
+          {question.kind === 'read'
+            ? copy.read
+            : question.kind === 'listen'
+              ? copy.listen
+              : copy.type}
         </h1>
         {question.kind === 'read' ? (
           <>
@@ -459,6 +466,33 @@ function KanaPrompt({
                   </ChoiceButton>
                 )
               })}
+            </div>
+          </>
+        ) : question.kind === 'listen' ? (
+          <>
+            <Speech>
+              <ListenButton text={question.answer} label={copy.hear} />
+              <span className={exercise.bubbleText}>
+                {copy.script[question.script]} ·{' '}
+                {question.meaning[localeService.locale === 'en' ? 1 : 0]}
+              </span>
+            </Speech>
+            <div
+              className={cx(exercise.list, styles.answer)}
+              role="group"
+              aria-label={t.questions.yourAnswer}
+            >
+              {question.options.map((option) => (
+                <ChoiceButton
+                  key={option}
+                  align="center"
+                  className={exercise.rowChoice}
+                  state={value === option ? 'selected' : 'idle'}
+                  onClick={() => setValue(option)}
+                >
+                  <Jp>{option}</Jp>
+                </ChoiceButton>
+              ))}
             </div>
           </>
         ) : (

@@ -1,4 +1,23 @@
-"""Voiced words for the kana learning stage and check."""
+"""Voiced words for the kana learning stage and check.
+
+Kata katakana di tahap kana, tes bagian kana, dan tes penempatan kana hanya dari FAMILIAR_LOANWORDS: kata
+serapan yang akrab bagi orang Indonesia dan pendek (paling banyak 5 mora). Untuk bunyi serapan (ティ, ファ,
+フォ, ...) dipakai kata yang paling umum. Diperiksa juga oleh check:content (content/kana-loanwords.json).
+"""
+
+MAX_MORA = 5
+FAMILIAR_LOANWORDS = [
+    'アイス', 'アニメ', 'カップ', 'カフェ', 'カメラ', 'ケーキ', 'コーヒー', 'サッカー', 'サラダ', 'シャツ',
+    'シャワー', 'ジュース', 'スーパー', 'ソファ', 'タクシー', 'チーズ', 'チケット', 'チョコレート', 'テレビ',
+    'トイレ', 'ドア', 'ノート', 'バス', 'パーティー', 'パン', 'ピアノ', 'ピザ', 'フォーク', 'ベッド', 'ペット',
+    'ペン', 'ホテル', 'マスク', 'メニュー', 'メモ', 'ラジオ',
+]
+
+_SMALL = set('ゃゅょぁぃぅぇぉャュョァィゥェォ')
+
+
+def mora(word):
+    return sum(1 for ch in word if ch not in _SMALL)
 
 WORD_BANKS = {
     'hira-basic': [
@@ -78,14 +97,14 @@ WORD_BANKS = {
             ("パン", "roti", "bread"),
             ("ペン", "pena", "pen"),
             ("ピアノ", "piano", "piano"),
-            ("ポスト", "kotak pos", "mailbox"),
+            ("ピザ", "piza", "pizza"),
         ],
     ],
     'kata-long': [
         [
             ("ケーキ", "kue", "cake"),
             ("コーヒー", "kopi", "coffee"),
-            ("テーブル", "meja", "table"),
+            ("タクシー", "taksi", "taxi"),
             ("ノート", "buku catatan", "notebook"),
             ("スーパー", "supermarket", "supermarket"),
         ],
@@ -112,8 +131,17 @@ WORD_BANKS = {
         [
             ("カフェ", "kafe", "café"),
             ("パーティー", "pesta", "party"),
-            ("ボランティア", "relawan", "volunteer"),
-            ("ロープウェー", "kereta gantung", "cable car"),
+            ("ソファ", "sofa", "sofa"),
+            ("フォーク", "garpu", "fork"),
         ],
     ],
 }
+
+
+for _group, _banks in WORD_BANKS.items():
+    for _bank in _banks:
+        for _word, _id, _en in _bank:
+            assert mora(_word) <= MAX_MORA, f'{_group}: {_word} lebih dari {MAX_MORA} mora'
+            assert not _group.startswith('kata-') or _word in FAMILIAR_LOANWORDS, (
+                f'{_group}: {_word} tidak ada di FAMILIAR_LOANWORDS'
+            )
