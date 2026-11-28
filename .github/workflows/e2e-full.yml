@@ -1,0 +1,91 @@
+name: Full E2E (Chromium 6 Shards)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - claude/new-session-2823kr
+  pull_request:
+    branches:
+      - claude/new-session-2823kr
+    types:
+      - labeled
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-full-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  e2e:
+    if: >-
+      github.event_name != 'pull_request' ||
+      contains(github.event.pull_request.labels.*.name, 'full-e2e')
+    name: Chromium shard ${{ matrix.shard }}/6
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Playwright browsers
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium browser and OS dependencies
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
+
+      # Font Jepang lebar tetap untuk tes e2e tata letak (reading-fit); lihat tests/fontconfig/fonts.conf.
+      - name: Japanese fixed-width font for e2e
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          mkdir -p ~/.config/fontconfig
+          cp tests/fontconfig/fonts.conf ~/.config/fontconfig/fonts.conf
+          fc-match "Noto Sans JP"
+
+      - name: Verify 6-shard spec coverage
+        run: node tools/ci/run-e2e-shard.mjs --verify
+
+      - name: Build production preview bundle for E2E
+        if: matrix.shard != 6
+        env:
+          VITE_E2E: '1'
+        run: npm run build
+
+      - name: Run Chromium E2E shard ${{ matrix.shard }}/6
+        run: node tools/ci/run-e2e-shard.mjs ${{ matrix.shard }}
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-shard-${{ matrix.shard }}
+          path: playwright-report/
+          retention-days: 14
+          if-no-files-found: warn
