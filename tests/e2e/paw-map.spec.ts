@@ -220,9 +220,14 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
       ),
     }))
   }, '/src/screens/lesson/pawExam.ts')
-  // Satu bank per tahap Fukuoka dan Hiroshima, ditambah ujian kota masing-masing (b185874).
+  // Satu bank per tahap Fukuoka, Hiroshima, dan Okayama, ditambah ujian kota masing-masing.
   expect(banks.map((bank) => bank.id).sort()).toEqual(
-    [...allPawStageExams.map(({ id }) => id), 'paw-fukuoka-ujian', 'paw-hiroshima-ujian'].sort(),
+    [
+      ...allPawStageExams.map(({ id }) => id),
+      'paw-fukuoka-ujian',
+      'paw-hiroshima-ujian',
+      'paw-okayama-ujian',
+    ].sort(),
   )
   for (const bank of banks) {
     expect(bank.aided, bank.id).toBeGreaterThan(0)
@@ -231,6 +236,7 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
   }
   expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(24)
   expect(banks.find((bank) => bank.id === 'paw-hiroshima-ujian')?.size).toBe(24)
+  expect(banks.find((bank) => bank.id === 'paw-okayama-ujian')?.size).toBe(21)
 })
 
 test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {

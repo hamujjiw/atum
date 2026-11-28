@@ -10,7 +10,12 @@ import { buildCourseView } from '../../src/domain/courseView.ts'
 import { kanjiLibrary } from '../../src/domain/kanjiShelves.ts'
 import { unlockedLetters, type LetterScript } from '../../src/domain/letters.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
-import { coursePaw, coursePawReady, hiroshimaPawCourse } from '../../src/domain/pawCourse.ts'
+import {
+  coursePaw,
+  coursePawReady,
+  hiroshimaPawCourse,
+  okayamaPawCourse,
+} from '../../src/domain/pawCourse.ts'
 import {
   allMapPaws,
   buildPawMap,
@@ -25,8 +30,14 @@ import {
   mapPaws,
   markPawsCompleted,
   nextIncompletePawId,
+  OKAYAMA_CITY_STAGE,
+  OKAYAMA_PAW_STAGES,
+  OKAYAMA_STAGE_ID_BASE,
+  okayamaPaws,
+  okayamaStageExams,
   PAW_HIROSHIMA_EXAM,
   PAW_MAP_CITY,
+  PAW_OKAYAMA_EXAM,
   PAW_STAGE_ID_BASE,
   PAW_STAGES,
   pawItemIds,
@@ -111,16 +122,18 @@ test('T31a placement: pemetaan hasil Fukuoka ke jalur 18 Paw baru dan kota 2+ te
   expect(hiroshima.arrivePath).toBe('/pelajaran/paw-27')
   expect(placementCostumes(course, hiroshima.startUnit)).toEqual(['samurai'])
 
-  // Lolos ke Okayama (kota 3+) -> semua 36 Paw Fukuoka + Hiroshima ditandai dilewati
+  // Lolos ke Okayama -> dipetakan ke Paw Okayama (paw-37), semua 36 Paw Fukuoka + Hiroshima ditandai dilewati
   const okayama = resolvePlacementOutcome({
     startUnitId: 'k2-u1',
     startCity: 'okayama',
     fukuokaUnitOrder: fukuokaUnits,
     allUnitOrder,
   })
-  expect(okayama.startUnit).toBe('k2-u1')
-  for (const paw of allMapPaws) expect(okayama.skippedUnitIds).toContain(paw.id)
-  expect(okayama.arrivePath).toBe('/pelajaran/k2-u1-l1')
+  expect(okayama.startUnit).toBe('paw-37')
+  for (const paw of [...fukuokaPaws, ...hiroshimaPaws])
+    expect(okayama.skippedUnitIds).toContain(paw.id)
+  expect(okayama.skippedUnitIds).not.toContain('paw-37')
+  expect(okayama.arrivePath).toBe('/pelajaran/paw-37')
 
   // Semua pos placement.json hanya merujuk stage & unit yang valid di stages.json
   const stageIds = new Set(course.stages.map((stage) => stage.id))
@@ -448,7 +461,7 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
     ...emptyProgress(),
     lessons: markPawsCompleted(
       {},
-      allMapPaws.map((paw) => paw.id),
+      [...fukuokaPaws, ...hiroshimaPaws].map((paw) => paw.id),
       NOW,
     ),
   }
@@ -485,4 +498,103 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
   const hirKanji = library.find((group) => group.id === 'hiroshima')?.kanji ?? []
   expect(fukKanji).toHaveLength(54)
   expect(hirKanji).toHaveLength(46)
+})
+
+test('Okayama Paw Map 37-52: gerbang tiket, lompat tahap, ujian kota, Tegami, & 96 Kanji N4', () => {
+  // 1. Semua 16 Paw Okayama (paw-37..paw-52) terdaftar di pawCourse & okayamaPaws
+  expect(okayamaPawCourse).toHaveLength(16)
+  expect(okayamaPaws.map((paw) => paw.id)).toEqual(
+    Array.from({ length: 16 }, (_, i) => `paw-${i + 37}`),
+  )
+  for (const paw of okayamaPawCourse) {
+    expect(coursePaw(paw.id)).toBeDefined()
+    expect(isPawId(paw.id)).toBe(true)
+  }
+
+  // 2. Gerbang paw-37: terkunci untuk akun baru, terbuka lewat tiket-okayama ATAU paw-36 selesai
+  const paw37 = coursePaw('paw-37')!
+  const paw38 = coursePaw('paw-38')!
+  expect(coursePawReady(paw37, emptyProgress())).toBe(false)
+  const viaTicket = {
+    ...emptyProgress(),
+    units: { 'tiket-okayama': { status: 'completed' as const } },
+  }
+  expect(coursePawReady(paw37, viaTicket)).toBe(true)
+  expect(coursePawReady(paw38, viaTicket)).toBe(false)
+  const viaHiroshimaDone = {
+    ...emptyProgress(),
+    lessons: markPawsCompleted(
+      {},
+      [...fukuokaPaws, ...hiroshimaPaws].map((paw) => paw.id),
+      NOW,
+    ),
+  }
+  expect(coursePawReady(paw37, viaHiroshimaDone)).toBe(true)
+
+  // 3. buildPawMap untuk Okayama: 8 tahap (3001..3008), paw-37 langsung 'current', ujian paw-okayama-ujian
+  const oLabels = {
+    paw: () => '',
+    step: () => '',
+    stage: Array.from({ length: OKAYAMA_PAW_STAGES }, (_, i) => `Tahap O${i + 1}`),
+    exam: 'Ujian Okayama',
+  }
+  const oMap = buildPawMap(viaTicket, oLabels, false, 'okayama')
+  expect(oMap).toHaveLength(8)
+  expect(oMap[0]!.meta.id).toBe(OKAYAMA_STAGE_ID_BASE + 1)
+  expect(oMap.at(-1)!.meta.id).toBe(OKAYAMA_CITY_STAGE)
+  expect(oMap[0]!.units[0]!.meta.id).toBe('paw-37')
+  expect(oMap[0]!.units[0]!.meta.code).toBe('37')
+  expect(oMap[0]!.units[0]!.status).toBe('current')
+  expect(oMap[0]!.units[1]!.status).toBe('locked')
+  expect(oMap.at(-1)!.exam).toEqual({
+    id: PAW_OKAYAMA_EXAM,
+    title: 'Ujian Okayama',
+    status: 'locked',
+  })
+
+  // 4. Lompat tahap Okayama (ke Tahap 3 = 3003 melewati Paw 37..40 dan exam paw-okayama-tahap-1..2)
+  expect(canSkipTo(oMap[0]!)).toBe(false)
+  expect(canSkipTo(oMap[2]!)).toBe(true)
+  const skippedO = skippedStagesFrom(oMap, OKAYAMA_STAGE_ID_BASE + 3)
+  expect(skippedO.map((stage) => stage.meta.number)).toEqual([1, 2])
+  expect(skippedO.flatMap((stage) => stage.units.map((unit) => unit.meta.id))).toEqual([
+    'paw-37',
+    'paw-38',
+    'paw-39',
+    'paw-40',
+  ])
+  expect(skippedO.map((stage) => stageSkipExamId(stage))).toEqual([
+    okayamaStageExams[0]!.id,
+    okayamaStageExams[1]!.id,
+  ])
+
+  // 5. Tegami Okayama (surat-o1..surat-o8) terbuka mengikuti tahap Paw Okayama
+  const letters = (lettersJson as { letters: LetterScript[] }).letters
+  const afterO1 = {
+    ...viaTicket,
+    lessons: markPawsCompleted({}, ['paw-37', 'paw-38'], NOW),
+  }
+  const unlockedO1 = unlockedLetters(course, afterO1, letters).map((letter) => letter.id)
+  expect(unlockedO1).toContain('surat-o1')
+  expect(unlockedO1).not.toContain('surat-o2')
+
+  const all52 = {
+    ...emptyProgress(),
+    lessons: markPawsCompleted(
+      {},
+      allMapPaws.map((paw) => paw.id),
+      NOW,
+    ),
+  }
+  const oMapDone = buildPawMap(all52, oLabels, false, 'okayama')
+  expect(oMapDone.at(-1)!.exam?.status).toBe('current')
+  const unlockedAllO = unlockedLetters(course, all52, letters).map((letter) => letter.id)
+  for (let i = 1; i <= 8; i++) expect(unlockedAllO).toContain(`surat-o${i}`)
+
+  // 6. Rak Kanji memuat 96 Kanji N4 Okayama
+  const allItems = itemsJson as unknown as Item[]
+  const kanjiItems = allItems.filter((item) => item.type === 'kanji')
+  const library = kanjiLibrary(kanjiItems)
+  const okaKanji = library.find((group) => group.id === 'okayama')?.kanji ?? []
+  expect(okaKanji).toHaveLength(96)
 })
