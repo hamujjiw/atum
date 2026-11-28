@@ -151,14 +151,11 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       const hasLeftNeighbor = textRects.some(
         (r) => sameLine(r) && r.right <= baseRect.left + 3 && r.right >= baseRect.left - 4,
       )
-      const hasRightNeighbor = textRects.some(
-        (r) => sameLine(r) && r.left >= baseRect.right - 3 && r.left <= baseRect.right + 4,
-      )
 
       const maxLeft = hasLeftNeighbor ? Math.min(rtPx, Math.max(0, baseRect.left - clip.left)) : 0
-      const maxRight = hasRightNeighbor
-        ? Math.min(rtPx, Math.max(0, clip.right - baseRect.right))
-        : 0
+      // Di ujung kanan baris (tanpa huruf di kanannya), ruang kosong di dalam batas kartu tetap bisa
+      // dipakai hingga 1 huruf ruby agar padding kanan semu tidak mendorong kata melompat ke baris baru.
+      const maxRight = Math.min(rtPx, Math.max(0, clip.right - baseRect.right))
 
       measured.push({
         ruby,
@@ -334,10 +331,17 @@ export function observeJukugoRuby(scope: HTMLElement): () => void {
   observer.observe(scope)
   void document.fonts.ready.then(schedule)
 
+  const watched: { el: HTMLElement; fn: (event: AnimationEvent) => void }[] = []
   const pending: Promise<unknown>[] = []
   for (let el: HTMLElement | null = scope; el && el !== document.body; el = el.parentElement) {
-    if (typeof el.getAnimations !== 'function') continue
-    for (const anim of el.getAnimations()) {
+    const target = el
+    const fn = (event: AnimationEvent) => {
+      if (event.target === target) schedule()
+    }
+    target.addEventListener('animationend', fn)
+    watched.push({ el: target, fn })
+    if (typeof target.getAnimations !== 'function') continue
+    for (const anim of target.getAnimations()) {
       if (anim.playState === 'running' || anim.pending) {
         pending.push(anim.finished.catch(() => {}))
       }
@@ -351,6 +355,7 @@ export function observeJukugoRuby(scope: HTMLElement): () => void {
       disposed = true
       observer.unobserve(scope)
       pendingScopes.delete(scope)
+      for (const item of watched) item.el.removeEventListener('animationend', item.fn)
     },
   }
   activeScopes.set(scope, entry)
