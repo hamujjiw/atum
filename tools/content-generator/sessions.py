@@ -739,8 +739,9 @@ def split_cards(cards, base, toe):
     items += [(i, None) for i, card in enumerate(cards) if 'carrier' in card]
     count = max(base, min(MAX_TOE_SESSIONS, math.ceil(len(items) / MAX_NEW))) if toe else base
     if any('session' in card for card in cards):
-        # Kartu yang sudah menentukan sesinya sendiri (Paw 01) dipakai apa adanya.
-        groups = [[] for _ in range(count)]
+        # Kartu yang sudah menentukan sesinya sendiri (Paw 01 dan Paw N4 berbatas G10) dipakai apa adanya.
+        need = max((card.get('session', 0) + 1 for card in cards), default=0)
+        groups = [[] for _ in range(max(base, need))]
         for card in cards:
             groups[card.get('session', 0)].append({k: v for k, v in card.items() if k != 'session'})
         return groups

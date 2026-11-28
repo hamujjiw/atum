@@ -1,0 +1,45 @@
+import { expect, test } from './base.ts'
+import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
+
+test('Okayama: peta 8 tahap Paw 37–52 dan mulai pelajaran Paw 37 tanpa gulir samping', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai Okayama/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Okayama/ })).toBeVisible()
+  const later = page.getByRole('button', { name: 'Lain kali', exact: true })
+  if (await later.isVisible({ timeout: 2000 }).catch(() => false)) await later.click()
+
+  await expect(page.getByText('Jalan-jalan di kota')).toBeVisible()
+  await expect(page.getByText('Rendah hati dan pamitan')).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  await page.goto('/pelajaran/paw-37?langkah=one')
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-37\?langkah=one$/)
+  await expectNoHorizontalScroll(page)
+})
+
+test('Okayama: tamat Okayama menampilkan 96 kanji Okayama di Rak Kanji, surat Tegami o1–o8, dan ujian kota', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Tamat Okayama/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Okayama/ })).toBeVisible()
+  const later = page.getByRole('button', { name: 'Lain kali', exact: true })
+  if (await later.isVisible({ timeout: 2000 }).catch(() => false)) await later.click()
+
+  // Rak Kanji memuat Fukuoka (54), Hiroshima (46), dan Okayama (96)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji' }).click()
+  await expect(page.getByRole('heading', { name: 'Okayama 96/96' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  // Surat Tegami Okayama terbuka dan bisa dibuka pembacaannya
+  await page.goto('/surat/surat-o1')
+  await expect(page.getByRole('button', { name: /Buka surat|Tutup|Kembali/ }).first()).toBeVisible()
+  await expectNoHorizontalScroll(page)
+
+  // Ujian kota Okayama (stage 3008) bisa dimuat tanpa galat
+  await page.goto('/ujian-tahap/3008')
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+})

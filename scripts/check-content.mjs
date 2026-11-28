@@ -20,15 +20,36 @@ const problems = checkPaw01(paw)
 const pilotClips = JSON.parse(
   readFileSync(new URL('../src/assets/voice/index.json', import.meta.url), 'utf8'),
 ).clips
-problems.push(...checkPaw02(read('paw-02.json'), paw, pilotClips, byId))
-const pawKeys = new Set([...paw.words, ...read('paw-02.json').words].map(({ key }) => key))
+const paw02 = read('paw-02.json')
+problems.push(...checkPaw02(paw02, paw, pilotClips, byId))
+const pawKeys = new Set([...paw.words, ...paw02.words].map(({ key }) => key))
 pawKeys.add('rina')
+const priorLexicon = { jp: new Map(), spellings: new Map() }
+const registerLexicon = (coursePaw) => {
+  for (const entry of coursePaw.words) {
+    if (!priorLexicon.jp.has(entry.jp))
+      priorLexicon.jp.set(entry.jp, `${coursePaw.id}:${entry.key}`)
+    for (const sp of entry.spellings ?? [])
+      if (!priorLexicon.spellings.has(sp))
+        priorLexicon.spellings.set(sp, `${coursePaw.id}:${entry.key}`)
+  }
+}
+registerLexicon(paw)
+registerLexicon(paw02)
+let g3Checked = 0
+let g3NewSense = 0
 for (const file of readdirSync(new URL('../content/', import.meta.url))
   .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
   .sort()) {
   const course = read(file)
-  problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId))
+  const pawNum = Number(course.id.replace('paw-', ''))
+  problems.push(...checkPawCourse(course, new Set(pawKeys), pilotClips, byId, priorLexicon))
+  if (pawNum >= 37) {
+    g3Checked += course.words.length
+    g3NewSense += course.words.filter((entry) => entry.newSense).length
+  }
   for (const { key } of course.words) pawKeys.add(key)
+  registerLexicon(course)
 }
 {
   const files = readdirSync(new URL('../content/', import.meta.url))
@@ -38,9 +59,38 @@ for (const file of readdirSync(new URL('../content/', import.meta.url))
   const allKeys = new Set(files.flatMap(({ words }) => words.map(({ key }) => key)))
   const prior = new Set()
   const words = new Map(files.flatMap(({ words }) => words.map((word) => [word.key, word])))
+  let g10Sessions = 0
+  let g10WordsTotal = 0
+  let g10MaxNoPat = 0
+  let g10MaxWithPat = 0
+  let g10MaxPats = 0
   for (const course of files) {
     problems.push(...checkPawSessions(course, allKeys, prior, pilotClips, (key) => words.get(key)))
+    const pawNum = Number(course.id.replace('paw-', ''))
+    if (pawNum >= 37) {
+      for (const step of course.steps) {
+        for (const sess of step.sessions ?? []) {
+          g10Sessions += 1
+          const nw = sess.cards.reduce((sum, card) => sum + (card.words?.length ?? 0), 0)
+          const np = sess.cards.filter((card) => 'pattern' in card).length
+          g10WordsTotal += nw
+          g10MaxPats = Math.max(g10MaxPats, np)
+          if (np > 0) g10MaxWithPat = Math.max(g10MaxWithPat, nw)
+          else g10MaxNoPat = Math.max(g10MaxNoPat, nw)
+        }
+      }
+    }
     for (const { key } of course.words) prior.add(key)
+  }
+  if (g3Checked > 0) {
+    console.log(
+      `Pemeriksaan G3 Paw 37–52: ${g3Checked} kata baru diperiksa, ${g3NewSense} arti baru (newSense), ${problems.filter((p) => p.includes('pelanggaran G3')).length} pelanggaran.`,
+    )
+  }
+  if (g10Sessions > 0) {
+    console.log(
+      `Pemeriksaan G10 Paw 37–52: ${g10Sessions} sesi, rata-rata ${(g10WordsTotal / g10Sessions).toFixed(2)} kata/sesi, maks tanpa pola=${g10MaxNoPat}/3, maks dengan pola=${g10MaxWithPat}/2, maks pola=${g10MaxPats}/1, ${problems.filter((p) => p.includes(': G10 ')).length} pelanggaran.`,
+    )
   }
 }
 const pawWords = new Map(paw.words.map(({ key, jp }) => [key, jp]))

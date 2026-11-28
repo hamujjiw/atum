@@ -30,8 +30,13 @@ KNOWN_MIN = 0.98
 QUESTIONS = (2, 3)
 # Nama yang tidak dihitung sebagai kata baru; yang belum ada di kamus pelajaran didaftarkan sebagai nama supaya bisa diketuk.
 CATS = [('ミコ', 'みこ', 'Miko'), ('アトム', 'あとむ', 'Atum'), ('エース', 'えーす', 'Ace'), ('モチ', 'もち', 'Mochi')]
-PLACES = [('ひろしま', 'Hiroshima'), ('ふくおか', 'Fukuoka'), ('おかやま', 'Okayama'), ('くらしき', 'Kurashiki')]
+PLACES = [('ひろしま', 'Hiroshima'), ('ふくおか', 'Fukuoka'), ('おかやま', 'Okayama'), ('くらしき', 'Kurashiki'), ('こうべ', 'Kobe')]
 NAMES = [jp for jp, _, _ in CATS] + [jp for jp, _ in PLACES]
+# Ungkapan Paw Okayama (paw-44 & paw-50) yang sudah diajarkan sebelum surat pemicunya, agar selaras di Tegami.
+OKAYAMA_PAW_TOKENS = [
+    ('k2-u8', 'ちょきんしています', 'ちょきんしています', 'sedang menabung', 'saving money'),
+    ('k2-u14', 'おすわりください', 'おすわりください', 'silakan duduk', 'please have a seat'),
+]
 
 LETTERS = []
 
@@ -82,6 +87,9 @@ def register_names():
     for jp, romaji in PLACES:
         if jp not in core.DICT:
             core.name(jp, jp, romaji, romaji, romaji)
+    for _, jp, kana, meaning, english in OKAYAMA_PAW_TOKENS:
+        if jp not in core.DICT:
+            core.gloss(jp, kana, meaning, english, always=True)
 
 
 # Tahap yang suratnya dinonaktifkan sementara (Hiroshima baru, sampai naskahnya ditulis ulang).
@@ -127,6 +135,9 @@ class Known:
                 if text not in seen:
                     seen.add(text)
                     self.tokens.update(t for t, kind in core.segment(text) if kind == 'w')
+        for since, jp, *_ in OKAYAMA_PAW_TOKENS:
+            if since in core.UNITS and core.UNITS.index(since) <= at:
+                self.tokens.add(jp)
 
 
 def _jp_strings(obj):

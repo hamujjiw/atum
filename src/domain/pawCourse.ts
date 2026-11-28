@@ -33,6 +33,22 @@ import paw33 from '../../content/paw-33.json' with { type: 'json' }
 import paw34 from '../../content/paw-34.json' with { type: 'json' }
 import paw35 from '../../content/paw-35.json' with { type: 'json' }
 import paw36 from '../../content/paw-36.json' with { type: 'json' }
+import paw37 from '../../content/paw-37.json' with { type: 'json' }
+import paw38 from '../../content/paw-38.json' with { type: 'json' }
+import paw39 from '../../content/paw-39.json' with { type: 'json' }
+import paw40 from '../../content/paw-40.json' with { type: 'json' }
+import paw41 from '../../content/paw-41.json' with { type: 'json' }
+import paw42 from '../../content/paw-42.json' with { type: 'json' }
+import paw43 from '../../content/paw-43.json' with { type: 'json' }
+import paw44 from '../../content/paw-44.json' with { type: 'json' }
+import paw45 from '../../content/paw-45.json' with { type: 'json' }
+import paw46 from '../../content/paw-46.json' with { type: 'json' }
+import paw47 from '../../content/paw-47.json' with { type: 'json' }
+import paw48 from '../../content/paw-48.json' with { type: 'json' }
+import paw49 from '../../content/paw-49.json' with { type: 'json' }
+import paw50 from '../../content/paw-50.json' with { type: 'json' }
+import paw51 from '../../content/paw-51.json' with { type: 'json' }
+import paw52 from '../../content/paw-52.json' with { type: 'json' }
 import { ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
@@ -132,9 +148,33 @@ export const hiroshimaPawCourse = [
   paw36,
 ] as CoursePaw[]
 
-export const pawCourse: CoursePaw[] = [...fukuokaPawCourse, ...hiroshimaPawCourse]
+export const okayamaPawCourse = [
+  paw37,
+  paw38,
+  paw39,
+  paw40,
+  paw41,
+  paw42,
+  paw43,
+  paw44,
+  paw45,
+  paw46,
+  paw47,
+  paw48,
+  paw49,
+  paw50,
+  paw51,
+  paw52,
+] as CoursePaw[]
+
+export const pawCourse: CoursePaw[] = [
+  ...fukuokaPawCourse,
+  ...hiroshimaPawCourse,
+  ...okayamaPawCourse,
+]
 
 const HIROSHIMA_FIRST_PAW = hiroshimaPawCourse[0]!.id
+const OKAYAMA_FIRST_PAW = okayamaPawCourse[0]!.id
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -161,9 +201,20 @@ export const hiroshimaPawUnlocked = (progress: ProgressDoc) =>
   ticketPassed(progress, 'hiroshima') ||
   progress.units['f-u16']?.status === 'completed' ||
   Object.keys(progress.units).some((id) => id.startsWith('h-u'))
+/**
+ * Paw pertama Okayama (`paw-37`) terbuka begitu pengguna punya akses ke Okayama (lulus `paw-36`,
+ * lulus tes tiket `tiket-okayama`, selesai unit terakhir Hiroshima lama `h-u18`, atau sudah punya
+ * progres Okayama lama `k2-u*` dari tes penempatan/migrasi).
+ */
+export const okayamaPawUnlocked = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', hiroshimaPawCourse.at(-1)!.id)) ||
+  ticketPassed(progress, 'okayama') ||
+  progress.units['h-u18']?.status === 'completed' ||
+  Object.keys(progress.units).some((id) => id.startsWith('k2-u'))
 export const coursePawReady = (paw: CoursePaw, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
-  (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress))
+  (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
+  (paw.id === OKAYAMA_FIRST_PAW && okayamaPawUnlocked(progress))
 export const coursePawStepItemIds = (step: CoursePawStep) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)
