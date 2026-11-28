@@ -4,7 +4,15 @@ import type { AudioService, CueKind } from '../types'
 import { kanaOf, plainOf, speechGlossary } from './contentService'
 import { createMusic, type Music } from './music'
 import { store } from './store'
-import { clipBuffer, hasClip, preloadVoice, voiceSpeaker, type ClipRef } from './voicePack'
+import {
+  clipBuffer,
+  hasClip,
+  preloadVoice,
+  readyClip,
+  voiceSpeaker,
+  type Clip,
+  type ClipRef,
+} from './voicePack'
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
 let context: AudioContext | null = null
@@ -226,26 +234,33 @@ if (webAudio) {
   })
 }
 
-// Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan.
+// Klip rekaman diputar lewat Web Audio supaya bisa dikeraskan. Klip yang sudah didekode langsung dimulai di dalam
+// ketukan, tanpa menunggu janji apa pun; resume() tidak ditunggu karena start() pada konteks yang belum menyala tetap
+// berbunyi begitu konteksnya jalan (audioContext() sudah memintanya).
 function playClip(text: string, slow: boolean, speaker?: VoiceSpeaker) {
-  const token = playToken
   const ctx = audioContext()
-  const ready = ctx.state === 'running' ? Promise.resolve() : ctx.resume().catch(() => undefined)
-  void Promise.all([clipBuffer(ctx, text, slow, speaker), ready]).then(([buffer]) => {
+  const ready = readyClip(text, slow, speaker)
+  if (ready) {
+    startClip(ctx, ready)
+    return
+  }
+  const token = playToken
+  void clipBuffer(ctx, text, slow, speaker).then((clip) => {
     if (token !== playToken) return
-    if (!buffer) {
-      speak(text, slow, false)
-      return
-    }
-    voiceOut ??= louder(ctx, 1.4, -8)
-    const source = ctx.createBufferSource()
-    source.buffer = buffer
-    source.connect(voiceOut)
-    source.onended = () => currentSource === source && setSpeaking(false)
-    source.start()
-    currentSource = source
-    setSpeaking(true)
+    if (clip) startClip(ctx, clip)
+    else speak(text, slow, false)
   })
+}
+
+function startClip(ctx: AudioContext, { buffer, start }: Clip) {
+  voiceOut ??= louder(ctx, 1.4, -8)
+  const source = ctx.createBufferSource()
+  source.buffer = buffer
+  source.connect(voiceOut)
+  source.onended = () => currentSource === source && setSpeaking(false)
+  source.start(0, start)
+  currentSource = source
+  setSpeaking(true)
 }
 
 /**
@@ -281,6 +296,12 @@ function clipFor(
 
 export function hasRecordedVoice(text: string): boolean {
   return typeof clipFor(text, false) === 'object'
+}
+
+/** Sumber suara untuk teks ini: rekaman, sengaja diam, atau suara perangkat. Untuk pemeriksaan cakupan rekaman. */
+export function voiceSource(text: string, speaker?: VoiceSpeaker): 'clip' | 'silent' | 'device' {
+  const clip = clipFor(text, false, speaker)
+  return typeof clip === 'object' ? 'clip' : clip
 }
 
 export const audioService: AudioService = {

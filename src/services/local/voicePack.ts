@@ -1,4 +1,4 @@
-import { voiceKey, type VoiceSpeaker } from '@/domain/voice'
+import { speechStart, voiceKey, type VoiceSpeaker } from '@/domain/voice'
 
 /** Indeks klip: kunci teks → [nomor paket, posisi byte, panjang byte]. Satu paket per tahap. */
 interface VoiceIndex {
@@ -38,6 +38,8 @@ const packs = new Map<number, Promise<ArrayBuffer | null>>()
 const ready = new Set<number>()
 const bytes = new Map<string, Promise<ArrayBuffer | null>>()
 const decoded = new Map<string, Promise<AudioBuffer | null>>()
+/** Klip yang sudah didekode, beserta detik suara pertamanya, supaya ketukan berikutnya langsung diputar. */
+const playable = new Map<string, Clip>()
 // Klip diambil sendiri lewat HTTP Range selama server mendukungnya. Permintaan pertama menguji dukungannya; yang
 // lain menunggu hasilnya supaya server yang mengabaikan Range tidak mengirim paket utuh berkali-kali.
 let ranges: boolean | null = null
@@ -170,12 +172,23 @@ function packSize(pack: number): number {
   return sizes.get(pack) ?? Infinity
 }
 
+export interface Clip {
+  buffer: AudioBuffer
+  /** Detik mulai diputar: hening di awal rekaman dilewati. */
+  start: number
+}
+
+/** Klip yang sudah siap diputar tanpa menunggu apa pun, atau undefined kalau belum didekode. */
+export function readyClip(text: string, slow = false, speaker?: VoiceSpeaker): Clip | undefined {
+  return playable.get(voiceKey(text, slow, speaker))
+}
+
 export function clipBuffer(
   context: AudioContext,
   text: string,
   slow = false,
   speaker?: VoiceSpeaker,
-): Promise<AudioBuffer | null> {
+): Promise<Clip | null> {
   const key = voiceKey(text, slow, speaker)
   if (!index?.clips[key]) return Promise.resolve(null)
   let buffer = decoded.get(key)
@@ -189,5 +202,13 @@ export function clipBuffer(
       if (!result) decoded.delete(key)
     })
   }
-  return buffer
+  return buffer.then((result) => {
+    if (!result) return null
+    let clip = playable.get(key)
+    if (!clip) {
+      clip = { buffer: result, start: speechStart(result.getChannelData(0), result.sampleRate) }
+      playable.set(key, clip)
+    }
+    return clip
+  })
 }

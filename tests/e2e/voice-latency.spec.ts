@@ -1,0 +1,93 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import { expect, test } from './base.ts'
+import { speechStart } from '../../src/domain/voice.ts'
+import itemsJson from '../../content/items.json' with { type: 'json' }
+
+const RATE = 24_000
+
+test('titik mulai klip melewati hening awal dan menyisakan sedikit jeda', () => {
+  const samples = new Float32Array(RATE)
+  // 0,11 detik hening (seperti rekaman Azure), lalu suara.
+  const onset = Math.round(0.11 * RATE)
+  for (let index = onset; index < samples.length; index += 1) samples[index] = 0.3
+  const start = speechStart(samples, RATE)
+  expect(start).toBeGreaterThan(0.08)
+  expect(start).toBeLessThan(0.11)
+  expect(0.11 - start).toBeGreaterThanOrEqual(0.015)
+  // Desis di bawah -45 dB tetap dihitung hening; klip yang langsung bersuara mulai dari nol.
+  samples.fill(0.003, 0, onset)
+  expect(speechStart(samples, RATE)).toBeCloseTo(start, 5)
+  expect(speechStart(new Float32Array([0.5, 0.5]), RATE)).toBe(0)
+  expect(speechStart(new Float32Array(10), RATE)).toBe(0)
+})
+
+/** Teks yang diputar soal pelajaran dan kartu kata. */
+function playedTexts(): string[] {
+  const texts = new Set<string>()
+  const walk = (value: unknown) => {
+    if (Array.isArray(value)) value.forEach(walk)
+    else if (value && typeof value === 'object')
+      for (const [key, inner] of Object.entries(value)) {
+        if (key === 'audioText' && typeof inner === 'string' && inner) texts.add(inner)
+        else walk(inner)
+      }
+  }
+  for (const file of readdirSync('content/units'))
+    walk(JSON.parse(readFileSync(`content/units/${file}`, 'utf8')))
+  for (const item of itemsJson as { type: string; audioText?: string }[])
+    if (item.type !== 'kana' && item.audioText) texts.add(item.audioText)
+  return [...texts]
+}
+
+test('soal dan kartu kata memakai rekaman, bukan suara perangkat', async ({ page }) => {
+  await page.goto('/')
+  const texts = playedTexts()
+  const device = await page.evaluate(async (texts) => {
+    const path = '/src/services/local/audioService.ts'
+    const { voiceSource } = await import(/* @vite-ignore */ path)
+    return texts.filter((text) => voiceSource(text) === 'device')
+  }, texts)
+  console.log(`${texts.length} teks diputar, ${device.length} jatuh ke suara perangkat`, device)
+  expect(device).toEqual([])
+})
+
+test('klip yang sudah didekode dimulai < 30 ms setelah play, dengan offset melewati hening', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const starts: { at: number; offset: number }[] = []
+    ;(window as unknown as { starts: typeof starts }).starts = starts
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function (when, offset, duration) {
+      // Buffer satu sampel dari pembuka audio tidak dihitung.
+      if ((this.buffer?.length ?? 0) > 1)
+        starts.push({ at: performance.now(), offset: offset ?? 0 })
+      return start.call(this, when, offset, duration)
+    }
+  })
+  await page.goto('/')
+  await page.locator('body').click({ position: { x: 5, y: 5 } })
+  const result = await page.evaluate(async () => {
+    const path = '/src/services/index.ts'
+    const { audioService } = await import(/* @vite-ignore */ path)
+    const starts = (window as unknown as { starts: { at: number; offset: number }[] }).starts
+    const text = 'ありがとうございます'
+    const waitStart = async (count: number) => {
+      for (let tries = 0; tries < 200 && starts.length < count; tries += 1)
+        await new Promise((resolve) => setTimeout(resolve, 25))
+    }
+    audioService.play(text)
+    await waitStart(1)
+    audioService.stop()
+    const tapped = performance.now()
+    audioService.play(text)
+    const second = starts[1]
+    audioService.stop()
+    return { first: starts[0], delay: second ? second.at - tapped : null, offset: second?.offset }
+  })
+  console.log('jeda ketukan kedua (ms)', result.delay, 'offset (s)', result.offset)
+  expect(result.first, 'klip pertama diputar').toBeTruthy()
+  expect(result.delay).not.toBeNull()
+  expect(result.delay!).toBeLessThan(30)
+  expect(result.offset!).toBeGreaterThan(0.05)
+})
