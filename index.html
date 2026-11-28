@@ -13,6 +13,17 @@
     <meta name="color-scheme" content="light" />
     <meta name="description" content="Belajar bahasa Jepang dari nol, 10 menit sehari." />
     <title>atum</title>
+    <script>
+      // Tema tersimpan dipasang sebelum aplikasi dimuat supaya pilihan Gelap atau Ikuti HP tidak berkedip terang.
+      // Bawaan tetap terang; kuncinya sama dengan store (src/services/local/store.ts).
+      try {
+        var theme = JSON.parse(localStorage.getItem('atum:v1') || 'null').user.settings.theme
+        if (theme === 'dark') document.documentElement.dataset.theme = 'dark'
+        else if (theme === 'system') delete document.documentElement.dataset.theme
+      } catch (error) {
+        // Belum ada data atau penyimpanan diblokir: tetap terang.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

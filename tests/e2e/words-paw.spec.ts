@@ -34,7 +34,10 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
   await seedAccount(page, accountState('new'))
   await page.goto('/kata')
   await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
-  await expect(page.getByText('Paw 1 · Kenalkan diri')).toBeVisible()
+  // Judul Paw tidak mengulang nama kota yang sudah ada di judul kotanya.
+  await expect(
+    page.getByRole('heading', { level: 3, name: 'Paw 1 · Kenalkan diri', exact: true }),
+  ).toBeVisible()
   await expect(page.getByText(/Paw 2 · /)).toBeVisible()
   await expect(page.getByText(/Paw 3 · /)).toHaveCount(0)
   await expect(page.getByRole('heading', { name: /Hiroshima/ })).toHaveCount(0)

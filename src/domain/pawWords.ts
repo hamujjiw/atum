@@ -73,3 +73,17 @@ export function visiblePawWordSections(
   const count = active < 0 ? open.length : Math.max(active + 2, lastIntroduced + 1)
   return { shown: open.slice(0, count), hidden: Math.max(0, open.length - count) }
 }
+
+/**
+ * Jumlah kata Paw yang sudah dikenalkan dan seluruh kata Paw di kota yang terbuka. Dipakai tab Kata dan Profil,
+ * jadi kedua angka selalu sama.
+ */
+export function pawWordCount(
+  progress: ProgressDoc,
+  items: Readonly<Record<string, unknown>>,
+): { introduced: number; total: number } {
+  const words = pawWordSections
+    .filter((section) => pawWordCityOpen(section.city, progress))
+    .flatMap((section) => section.words)
+  return { introduced: words.filter((word) => items[word.id]).length, total: words.length }
+}
