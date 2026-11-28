@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from './base.ts'
 import { applyPreset, playUntil } from './helpers.ts'
 
-async function seed(page: Page, account: 'new' | 'migrated', today: number) {
+async function seed(page: Page, today: number) {
   await applyPreset(page, /^Siap ujian tahap/)
   await page.evaluate(
-    ({ account, today }) => {
+    ({ today }) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
       const day = new Date().toLocaleDateString('sv-SE')
       state.progress.units = {}
@@ -19,25 +19,12 @@ async function seed(page: Page, account: 'new' | 'migrated', today: number) {
         legacy: 0,
         earned: today,
         claims: {},
-        migrated: account === 'migrated' ? 3 : 4,
+        migrated: 4,
         today: { d: day, n: today },
-      }
-      if (account === 'migrated') {
-        state.user.contentVersion = 9
-        for (let unit = 1; unit <= 4; unit += 1) {
-          state.progress.units[`k1-u${unit}`] = { status: 'completed' }
-          for (let lesson = 1; lesson <= 4; lesson += 1)
-            state.progress.lessons[`k1-u${unit}-l${lesson}`] = {
-              completedAt: 1,
-              bestAccuracy: 1,
-              timesCompleted: 1,
-              sessionsDone: 3,
-            }
-        }
       }
       localStorage.setItem('atum:v1', JSON.stringify(state))
     },
-    { account, today },
+    { today },
   )
   await page.addInitScript(() => {
     const widths: string[] = []
@@ -57,13 +44,14 @@ async function seed(page: Page, account: 'new' | 'migrated', today: number) {
 const widths = (page: Page) =>
   page.evaluate(() => (window as unknown as { dailyWidths: string[] }).dailyWidths)
 
-for (const account of ['new', 'migrated'] as const) {
+// Akun lama versi 9 kini di-reset total (c76f7a7, reset.spec.ts), jadi tidak ada lagi varian akun migrasi.
+for (const account of ['new'] as const) {
   for (const before of [15, 13]) {
     test(`${account}: exam at ${before}/15 only adds the capped daily reward to the bar`, async ({
       page,
     }, info) => {
       await page.setViewportSize({ width: 390, height: 844 })
-      await seed(page, account, before)
+      await seed(page, before)
       const exam = JSON.parse(readFileSync('content/exams/tahap-1-ujian.json', 'utf8'))
       exam.questions = [
         {
@@ -84,8 +72,18 @@ for (const account of ['new', 'migrated'] as const) {
       await page.goto('/ujian-tahap/1')
       await playUntil(page, /Tahap 1 selesai/)
       const dailyGained = 15 - before
-      await expect(page.getByText(`+${30 + dailyGained} koban`, { exact: true })).toBeVisible()
-      await expect(page.getByText('Pencapaian: +30 koban', { exact: true })).toBeVisible()
+      // Ringkasan bertahap (Keputusan bagian 1): koban ada di langkah terakhir, sesudah nilai, kemampuan, dan streak.
+      const total = page.getByText(`+${30 + dailyGained} koban`, { exact: true })
+      for (let step = 0; step < 4 && !(await total.isVisible()); step += 1) {
+        await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+        await page.waitForTimeout(400)
+      }
+      await expect(total).toBeVisible()
+      // Teks ringkasnya "30 bonus" (804ca9f), dan hanya tampil kalau ada koban harian baru (di 15/15 totalnya
+      // sudah sama dengan bonus); labelnya tetap menyebut pencapaian.
+      await expect(page.getByLabel('Pencapaian: +30 koban', { exact: true })).toHaveCount(
+        dailyGained ? 1 : 0,
+      )
       await expect(page.getByText('15/15 koban hari ini', { exact: true })).toBeVisible()
       const daily = page.locator('[data-koban-daily]')
       await expect(daily).toHaveAttribute('data-koban-daily', dailyGained ? 'play' : 'still')
@@ -99,19 +97,8 @@ for (const account of ['new', 'migrated'] as const) {
       if (!dailyGained) expect(seen).toEqual(['100%'])
       const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}'))
       expect(saved.user.closet.today.n).toBe(15)
-      expect(saved.user.closet.earned).toBe(
-        (account === 'migrated' ? 0 : before) + 30 + dailyGained,
-      )
+      expect(saved.user.closet.earned).toBe(before + 30 + dailyGained)
       expect(saved.user.closet.migrated).toBe(4)
-      if (account === 'migrated') {
-        expect(saved.user.contentVersion).toBeGreaterThanOrEqual(10)
-        expect(saved.progress.lessons['k1-u1-l1']).toBeUndefined()
-        expect(
-          Object.values(saved.progress.lessons).some(
-            (p) => (p as { fromLegacy?: boolean }).fromLegacy,
-          ),
-        ).toBe(true)
-      }
       if (before === 15)
         await page.screenshot({
           path: info.outputPath(`${info.project.name || info.title}-${account}-exam-full.png`),

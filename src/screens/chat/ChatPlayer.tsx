@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { HintText } from '@/components/exercises/HintText'
 import { useChoiceSizes } from '@/hooks/useLayoutScale'
-import exerciseStyles from '@/components/exercises/Exercises.module.css'
+import { ListenButton } from '@/components/exercises/ListenButton'
 import type { PlayerAnswer, PlayerResult } from '@/components/player/LessonPlayer'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
 import playerStyles from '@/components/player/Player.module.css'
@@ -94,11 +94,6 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
     audioService.play(turn.prompt.jp, { speaker: partner })
     return () => audioService.stop()
   }, [turn, autoAudio, entering, partner])
-
-  const say = (who: Speaker, text: string) => {
-    setSpeaker(who)
-    audioService.play(text, { speaker: who === 'me' ? 'me' : partner })
-  }
 
   const choose = useCallback(
     (choice: string) => {
@@ -254,14 +249,15 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
               >
                 <Icon name="close" size={22} strokeWidth={2.6} />
               </button>
-              <ol className={styles.dots} aria-label={t.chat.turn(index + 1, turns.length)}>
-                {turns.map((item, position) => (
-                  <li
-                    key={item.id}
-                    data-state={position < index ? 'done' : position === index ? 'now' : 'next'}
-                  />
-                ))}
-              </ol>
+              <span className={styles.orderTitle}>
+                {name}{' '}
+                <span
+                  className={styles.turnCount}
+                  aria-label={t.chat.turn(index + 1, turns.length)}
+                >
+                  {index + 1}/{turns.length}
+                </span>
+              </span>
               <button
                 type="button"
                 className={styles.round}
@@ -277,37 +273,30 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
           {/* Utas tetap mengambil tempat selama kucingmu masuk, supaya ukuran kucing tidak berubah. */}
           <div className={styles.thread} data-waiting={entering || undefined}>
             <ChatBubble side="them" key={`${turn.id}-${entering}`}>
-              <button
-                type="button"
-                className={exerciseStyles.say}
-                aria-label={t.common.listen}
-                title={t.common.listen}
-                onClick={() => say('them', turn.prompt.jp)}
-              >
-                <Icon name="volume" />
-              </button>
+              <ListenButton text={turn.prompt.jp} options={{ speaker: partner }} />
               <HintText text={turn.prompt.jp} className={styles.line} />
             </ChatBubble>
-            <ChatBubble
-              side="me"
-              key={`${turn.id}-me`}
-              className={cx(
-                !shown && styles.bubbleEmpty,
-                phase === 'checked' &&
-                  (typing
-                    ? grade?.level === 'exact' && styles.bubbleRight
-                    : correct
-                      ? styles.bubbleRight
-                      : styles.bubbleWrong),
-              )}
-              aria-hidden={!shown || undefined}
-            >
-              {shown ? (
-                <HintText text={shown} hints={false} className={styles.line} />
-              ) : (
-                <span className={styles.line}>…</span>
-              )}
-            </ChatBubble>
+            {shown && phase === 'checked' && (
+              <ChatBubble
+                side="me"
+                key={`${turn.id}-me`}
+                className={cx(
+                  !shown && styles.bubbleEmpty,
+                  phase === 'checked' &&
+                    (typing
+                      ? grade?.level === 'exact' && styles.bubbleRight
+                      : correct
+                        ? styles.bubbleRight
+                        : styles.bubbleWrong),
+                )}
+              >
+                {shown ? (
+                  <HintText text={shown} hints={false} className={styles.line} />
+                ) : (
+                  <span className={styles.line}>…</span>
+                )}
+              </ChatBubble>
+            )}
           </div>
 
           <div className={styles.cats}>
@@ -348,47 +337,51 @@ export function ChatPlayer({ turns, partner, startedAt, onExit, onFinish }: Chat
           </div>
         </ChatStage>
 
-        <div className={styles.panel}>
-          {turn.prompt.id && <ChatSituation key={turn.id}>{turn.prompt.id}</ChatSituation>}
-          {typing ? (
-            <ChatTypingField
-              label={t.chat.typeLabel}
-              hint={t.chat.typeHint}
-              ref={input}
-              value={typed}
-              placeholder={t.chat.typePlaceholder}
-              disabled={entering}
-              readOnly={phase === 'checked'}
-              {...kanaInput}
-            />
-          ) : (
-            <div className={styles.choices} role="group" aria-label={t.chat.pick}>
-              {choices.map((choice, position) => (
-                <ChoiceButton
-                  key={choice}
-                  align="center"
-                  lang="ja"
-                  shortcut={position + 1}
-                  state={stateOf(choice)}
-                  disabled={entering}
-                  className={styles.choice}
-                  onClick={() => choose(choice)}
-                >
-                  <HintText text={choice} hints={false} size={choiceSizeOf(choice)} />
-                </ChoiceButton>
-              ))}
-            </div>
-          )}
-        </div>
+        {phase === 'answering' && (
+          <div className={styles.panel}>
+            {turn.prompt.id && <ChatSituation key={turn.id}>{turn.prompt.id}</ChatSituation>}
+            {typing ? (
+              <ChatTypingField
+                label={t.chat.typeLabel}
+                hint={t.chat.typeHint}
+                ref={input}
+                value={typed}
+                placeholder={t.chat.typePlaceholder}
+                disabled={entering}
+                {...kanaInput}
+              />
+            ) : (
+              <div className={styles.choices} role="group" aria-label={t.chat.pick}>
+                {choices.map((choice, position) => (
+                  <ChoiceButton
+                    key={choice}
+                    align="center"
+                    lang="ja"
+                    shortcut={position + 1}
+                    state={stateOf(choice)}
+                    disabled={entering}
+                    className={styles.choice}
+                    onClick={() => choose(choice)}
+                  >
+                    <HintText text={choice} hints={false} size={choiceSizeOf(choice)} />
+                  </ChoiceButton>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Bar bawah tetap di tempatnya di bawah lembar umpan balik, supaya latar tidak ikut memanjang. */}
-        <div className={styles.foot} inert={phase === 'checked'}>
-          <Button block disabled={!canCheck} onClick={check}>
-            {typing ? t.chat.send : t.common.check}
-          </Button>
-        </div>
+        {phase === 'answering' && (
+          <div className={styles.foot}>
+            <Button block disabled={!canCheck} onClick={check}>
+              {typing ? t.chat.send : t.common.check}
+            </Button>
+          </div>
+        )}
         {phase === 'checked' && (
           <FeedbackPanel
+            inline
             correct={fine}
             note={typing && grade?.level !== 'exact'}
             title={feedbackTitle()}

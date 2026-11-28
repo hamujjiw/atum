@@ -356,7 +356,8 @@ for (const account of ['new', 'migrated'] as Account[]) {
     await seedAccount(page, state)
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/pelajaran/f-u1-l2?sesi=2')
-    for (const answer of ['ma', 'ne', 'ri']) {
+    // Soal huruf baru di pelajaran memilih kana yang didengar, tanpa romaji (Batas romaji, Keputusan bagian 1).
+    for (const answer of ['ま', 'ね', 'リ']) {
       await page.getByRole('button', { name: 'Oke, sudah kenal', exact: true }).click()
       await page
         .getByRole('group', { name: 'Jawabanmu', exact: true })

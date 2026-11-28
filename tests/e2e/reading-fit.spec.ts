@@ -19,8 +19,12 @@ interface Report {
 
 test.describe.configure({ mode: 'parallel' })
 
+// Romaji tidak lagi tampil di kalimat, pilihan, atau ubin mana pun (Batas romaji, Keputusan bagian 1, cb63b59);
+// hanya di pengenalan kana dan sesi huruf yang berisi huruf tunggal. Varian romaji nyala dihapus.
+// Perkiraan baris menganggap huruf Jepang selebar 1 em (Hiragino Sans, Noto Sans JP, Yu Gothic). Mesin tanpa
+// font itu yang jatuh ke font proporsional (mis. IPAPGothic) melaporkan 'tampil 2 baris, terhitung 1' palsu.
 for (const size of SIZES)
-  for (const romaji of [true, false])
+  for (const romaji of [false])
     test(`teks Jepang tidak keluar dari kartu, ${size.width}x${size.height}, romaji ${romaji ? 'nyala' : 'mati'}`, async ({
       page,
     }) => {
@@ -180,11 +184,54 @@ for (const size of SIZES)
                   const rtRange = document.createRange()
                   rtRange.selectNodeContents(rt)
                   const rtBox = rtRange.getBoundingClientRect()
-                  // 5: romaji di tengah hurufnya
-                  if (Math.abs(rtBox.left + rtBox.width / 2 - (letter.left + letter.width / 2)) > 1)
+                  // 5: romaji/kanji tunggal di tengah hurufnya; jukugo ruby sejajar per kanji (JIS X 4051)
+                  const jukugoChars = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-char]')]
+                  const jukugoParts = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')]
+                  if (jukugoChars.length > 1 && jukugoChars.length === jukugoParts.length) {
+                    const baseEm = px(getComputedStyle(ruby).fontSize) || 16
+                    const cRects = jukugoChars.map((el) => el.getBoundingClientRect())
+                    const pRects = jukugoParts.map((el) => el.getBoundingClientRect())
+                    const tol = Math.max(2, baseEm * 0.25)
+                    let start = 0
+                    while (start < cRects.length) {
+                      let end = start
+                      while (
+                        end + 1 < cRects.length &&
+                        pRects[end + 1]!.left - pRects[end]!.right <= 1.5
+                      ) {
+                        end += 1
+                      }
+                      const idealShifts: number[] = []
+                      let prefix = 0
+                      for (let i = start; i <= end; i += 1) {
+                        idealShifts.push(
+                          cRects[i]!.left + cRects[i]!.width / 2 - (prefix + pRects[i]!.width / 2),
+                        )
+                        prefix += pRects[i]!.width
+                      }
+                      const minPossible = (Math.max(...idealShifts) - Math.min(...idealShifts)) / 2
+                      const limit = Math.max(tol, minPossible)
+                      for (let i = start; i <= end; i += 1) {
+                        const dx = Math.abs(
+                          pRects[i]!.left +
+                            pRects[i]!.width / 2 -
+                            (cRects[i]!.left + cRects[i]!.width / 2),
+                        )
+                        if (dx > limit + 1)
+                          out.failures.push(
+                            `${key}: 「${jukugoParts[i]!.textContent}」 tidak sejajar 「${jukugoChars[i]!.textContent}」 (${dx.toFixed(1)} px)`,
+                          )
+                      }
+                      start = end + 1
+                    }
+                  } else if (
+                    Math.abs(rtBox.left + rtBox.width / 2 - (letter.left + letter.width / 2)) > 1
+                  )
                     out.failures.push(`${key}: 「${read}」 tidak di tengah 「${base.textContent}」`)
-                  // 6: huruf tidak renggang, romaji tidak menempel
-                  const wanted = Math.max(letter.width, rtBox.width + 2)
+                  // 6: huruf tidak renggang, romaji tidak menempel (lebar gabungan base + rt pada jukugo ruby asimetris)
+                  const unionWidth =
+                    Math.max(letter.right, rtBox.right) - Math.min(letter.left, rtBox.left)
+                  const wanted = Math.max(letter.width, rtBox.width + 2, unionWidth + 2)
                   if (box.width - wanted > 1)
                     out.failures.push(
                       `${key}: satuan 「${base.textContent}」 renggang ${Math.round(box.width - wanted)} px`,
@@ -197,7 +244,7 @@ for (const size of SIZES)
                     if (before && (before.textContent ?? '').trim() && gap < 1.5 && gap > -50)
                       out.failures.push(`${key}: romaji 「${read}」 menempel ke sebelahnya`)
                   }
-                  // 7: hierarki
+                  // 7: hierarki (--furigana-size: max(11px, 0.5em) sesuai CLAUDE.md aturan 6 & Keputusan bagian 6)
                   const rs = getComputedStyle(rt)
                   const baseColor = getComputedStyle(ruby).color
                   const wrongColor =
@@ -205,7 +252,7 @@ for (const size of SIZES)
                   const readingSize =
                     rt.lang === 'ja-Latn'
                       ? 13
-                      : Math.min(13, Math.max(11, px(getComputedStyle(ruby).fontSize) * 0.45))
+                      : Math.max(11, px(getComputedStyle(ruby).fontSize) * 0.5)
                   if (
                     Math.abs(px(rs.fontSize) - readingSize) > 0.1 ||
                     Number(rs.fontWeight) >= 700 ||

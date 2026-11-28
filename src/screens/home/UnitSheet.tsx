@@ -58,7 +58,9 @@ export function UnitSheet({ unit, onClose, onStart, onSkip }: UnitSheetProps) {
     >
       {unit && (
         <div className={styles.sheetBody} data-tahap={stage && tahapOf(stage)}>
-          <p className={styles.muted}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
+          {unit.meta.goal.trim() && (
+            <p className={styles.muted}>{t.unitPassed.willCanDo(unit.meta.goal)}</p>
+          )}
           {showCafe && (
             <>
               <Button block variant="secondary" onClick={() => navigate(CAFE_PATH)}>

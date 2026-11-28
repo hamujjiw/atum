@@ -5,29 +5,46 @@
 .annotation {
   display: inline-flex;
   flex-direction: column-reverse;
-  align-items: center;
+  align-items: flex-start;
   /* Safari belum mendukung baseline-source; ratakan huruf, bukan bacaannya. */
   vertical-align: bottom;
   baseline-source: last;
+  white-space: nowrap;
+  padding-inline: var(--ruby-pad-l, 0px) var(--ruby-pad-r, 0px);
+  /* Pengukuran jukugo ruby harus seketika, tidak boleh tertunda transisi 0.01ms pada prefers-reduced-motion. */
+  transition-property: none;
+}
+
+.rubyBase {
+  display: inline-flex;
   white-space: nowrap;
 }
 
 .annotation rt {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   inline-size: 0;
+  overflow: visible;
+  margin-bottom: 0.15em;
   font-family: var(--font-jp);
   font-size: var(--furigana-size);
   font-weight: var(--font-weight);
   color: inherit;
   line-height: 1;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
-.annotation rt > span {
+.rtTrack {
+  display: inline-flex;
   flex-shrink: 0;
   width: max-content;
-  transform: scaleX(var(--furigana-scale, 1));
+  white-space: nowrap;
+  transition-property: none;
+}
+
+.rtTrack > * {
+  transition-property: none;
 }
 
 .kana {

@@ -2,6 +2,7 @@ import { buildCourseView } from './courseView'
 import type { Course, StageMeta, UnitMeta } from './content'
 import {
   isSet,
+  KANA_MASTERY_SET,
   PLACEMENT_SETS,
   SETS,
   placementCostumes,
@@ -41,7 +42,7 @@ const set = (id: SetId, tier: ItemTier, city?: string): CatalogEntry => ({
   ...(city ? { city } : {}),
 })
 
-/** Katalog peluncuran: 15 set dijual ditambah satu set eksklusif (PRD Bagian 3). */
+/** Katalog kostum set: 21 set dijual (9 Biasa, 8 Spesial, 4 Langka) ditambah 2 set eksklusif prestasi. */
 export const CATALOG: readonly CatalogEntry[] = [
   set('kerja', 'biasa'),
   set('kondektur', 'biasa'),
@@ -49,16 +50,23 @@ export const CATALOG: readonly CatalogEntry[] = [
   set('sekolah', 'biasa'),
   set('piyama', 'biasa'),
   set('pelaut', 'biasa'),
+  set('yatai', 'biasa', 'fukuoka'),
+  set('tsuyu', 'biasa'),
+  set('kissaten', 'biasa'),
   set('kimono', 'spesial'),
   set('ninja', 'spesial'),
   set('yukata', 'spesial'),
   set('dingin', 'spesial'),
   set('parfait', 'spesial'),
   set('penyihir', 'spesial'),
+  set('matcha', 'spesial'),
+  set('momiji', 'spesial', 'hiroshima'),
   set('peri', 'langka'),
   set('kerajaan', 'langka'),
   set('bulan', 'langka'),
+  set('hanabi', 'langka'),
   set('samurai', 'eksklusif'),
+  set('kaligrafer-kana', 'eksklusif'),
 ]
 
 export const catalogEntry = (id: string): CatalogEntry | undefined =>
@@ -68,7 +76,7 @@ export const catalogEntry = (id: string): CatalogEntry | undefined =>
 export const priceOf = (entry: CatalogEntry): number =>
   entry.tier === 'eksklusif' ? 0 : PRICES[entry.tier]
 
-export type OwnedFrom = 'shop' | 'legacy' | 'placement'
+export type OwnedFrom = 'shop' | 'legacy' | 'placement' | 'achievement'
 
 export interface OwnedItem {
   at: number
@@ -438,6 +446,23 @@ export function grantPlacement(closet: Closet, ids: readonly SetId[], now: numbe
   const owned = { ...closet.owned }
   for (const id of ids) owned[id] ??= { at: now, price: 0, from: 'placement' }
   return { ...closet, owned }
+}
+
+/** Set hadiah prestasi langsung masuk lemari sekali tanpa duplikasi. */
+export function grantAchievement(closet: Closet, ids: readonly SetId[], now: number): Closet {
+  let owned: Closet['owned'] | undefined
+  for (const id of ids) {
+    if (closet.owned[id]) continue
+    owned ??= { ...closet.owned }
+    owned[id] = { at: now, price: 0, from: 'achievement' }
+  }
+  return owned ? { ...closet, owned } : closet
+}
+
+/** Memberi set eksklusif `kaligrafer-kana` kalau pengguna sudah menguasai seluruh Hiragana & Katakana. */
+export function grantKanaMasterySet(closet: Closet, hasKanaMastery: boolean, now: number): Closet {
+  if (!hasKanaMastery || closet.owned[KANA_MASTERY_SET]) return closet
+  return grantAchievement(closet, [KANA_MASTERY_SET], now)
 }
 
 /** Id set yang gambarnya ada, sebagai pegangan tes. */

@@ -1,23 +1,33 @@
-import { KobanDaily } from '@/components/app/KobanDaily'
 import type { Outcome } from '@/services/types'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import type { Reward } from '@/components/app/RewardFly'
 import { HintText } from '@/components/exercises/HintText'
-import exercise from '@/components/exercises/Exercises.module.css'
-import { Button, Cat, ChoiceButton, Icon, Jp, type ChoiceState } from '@/components/ui'
+import { ListenButton } from '@/components/exercises/ListenButton'
+import { FeedbackPanel } from '@/components/player/FeedbackPanel'
+import {
+  Button,
+  Cat,
+  ChoiceButton,
+  IconButton,
+  Jp,
+  ProgressBar,
+  type ChoiceState,
+} from '@/components/ui'
 import { hasKanji } from '@/domain/hints'
 import { isWearable } from '@/domain/outfit'
 import { shuffle } from '@/domain/shuffle'
-import type { StoryLine } from '@/domain/story'
+import { unitDone } from '@/domain/pawMap'
+import { storyKey, type StoryLine } from '@/domain/story'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCatName } from '@/hooks/useMascot'
-import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
-import { storyOf } from '@/services/local/contentService'
+import { course, storyOf } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { sceneUrl } from '../chat/scenes'
+import { Loading } from '../lesson/NotReady'
+import { Summary, SummaryButton } from '../lesson/Summary'
 import styles from './Story.module.css'
 
 /** Cerita bergambar unit (tugas 22): panel bergambar, lalu 2-3 pertanyaan pemahaman. */
@@ -27,7 +37,7 @@ export function StoryRoute() {
   const { progress } = useAppState()
   const admin = useAdmin()
   const story = storyOf(unitId)
-  const passed = progress.units[unitId]?.status === 'completed'
+  const passed = unitDone(course, progress, unitId)
   if (!story || (!passed && !admin)) return <Navigate to="/belajar" replace />
   return (
     <StoryReader
@@ -40,17 +50,18 @@ export function StoryRoute() {
 
 function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Reward[]) => void }) {
   const story = storyOf(unitId)
+  const { progress } = useAppState()
+  const [previousAccuracy] = useState(() => progress.lessons[storyKey(unitId)]?.bestAccuracy ?? 0)
   const myName = useCatName()
   const [index, setIndex] = useState(0)
+  const [lineIndex, setLineIndex] = useState(0)
   const [showMeaning, setShowMeaning] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
   const [correct, setCorrect] = useState(0)
   const [rewards, setRewards] = useState<Reward[]>([])
-  const [koban, setKoban] = useState<Pick<
-    Outcome,
-    'kobanGained' | 'kobanCapped' | 'kobanToday' | 'kobanBefore'
-  > | null>(null)
+  const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [choices] = useState(() => story?.questions.map((question) => shuffle(question.choices)))
+  useEffect(() => () => audioService.stop(), [index, lineIndex])
   if (!story || !choices) return null
 
   const panels = story.panels.length
@@ -59,8 +70,15 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
   const panel = story.panels[index]
   const question = story.questions[index - panels]
   const nameOf = (who: StoryLine['who']) => (who === 'me' ? t.story.you : t.mascots[who].name)
+  const line = panel?.lines[lineIndex]
 
   const next = () => {
+    if (panel && lineIndex + 1 < panel.lines.length) {
+      setLineIndex(lineIndex + 1)
+      setShowMeaning(false)
+      return
+    }
+    setLineIndex(0)
     setPicked(null)
     setShowMeaning(false)
     if (index + 1 === total) {
@@ -71,7 +89,7 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
           const earned: Reward[] = []
           if (outcome.streak.increased) earned.push({ kind: 'streak', amount: 1 })
           setRewards(earned)
-          setKoban(outcome)
+          setOutcome(outcome)
         })
     }
     setIndex(index + 1)
@@ -91,33 +109,47 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
     return choice === picked ? 'wrong' : 'disabled'
   }
 
+  if (done) {
+    if (!outcome) return <Loading />
+    return (
+      <Summary
+        title={t.story.doneTitle}
+        outcome={outcome}
+        stats={[
+          { label: t.summary.accuracy, value: `${correct}/${story.questions.length}`, tone: 'acc' },
+        ]}
+        learning={{
+          label: story.title,
+          kind: 'accuracy',
+          before: Math.round(previousAccuracy * 100),
+          done: Math.round(Math.max(previousAccuracy, correct / story.questions.length) * 100),
+          total: 100,
+        }}
+        actions={<SummaryButton onClick={() => onExit(rewards)}>{t.story.back}</SummaryButton>}
+      />
+    )
+  }
+
   return (
-    <div className={styles.screen} data-meaning={showMeaning || undefined}>
+    <main className={styles.screen}>
       <div className={styles.top}>
-        <button
-          type="button"
-          className={styles.round}
-          aria-label={t.common.close}
-          onClick={() => onExit(rewards)}
-        >
-          <Icon name="close" size={22} strokeWidth={2.6} />
-        </button>
+        <IconButton icon="close" label={t.common.close} onClick={() => onExit(rewards)} />
         <span className={styles.title}>{story.title}</span>
-        <ol
-          className={styles.dots}
-          aria-label={t.story.progress(Math.min(index + 1, total), total)}
-        >
-          {Array.from({ length: total }, (_, position) => (
-            <li
-              key={position}
-              data-state={position < index ? 'done' : position === index ? 'now' : 'next'}
-            />
-          ))}
-        </ol>
+        <span className={styles.count}>
+          {Math.min(index + 1, total)}/{total}
+        </span>
+      </div>
+      <div className={styles.progress}>
+        <ProgressBar
+          value={index / total}
+          label={t.story.progress(Math.min(index + 1, total), total)}
+          tone="primary"
+          segments={total}
+        />
       </div>
 
       {panel && (
-        <>
+        <div className={styles.reader}>
           <section key={index} className={styles.panel} aria-label={t.story.panel(index + 1)}>
             <img className={styles.scene} src={sceneUrl(panel.scene)} alt="" />
             <div className={styles.cats} data-count={panel.cats.length}>
@@ -139,33 +171,27 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
             </div>
           </section>
           <p className={styles.caption}>{panel.caption}</p>
-          <ul className={styles.lines}>
-            {panel.lines.map((entry, position) => (
-              <li
-                key={position}
-                className={cx(styles.bubble, entry.who === 'me' && styles.bubbleMe)}
-              >
-                <button
-                  type="button"
-                  className={exercise.say}
-                  aria-label={t.common.listen}
-                  onClick={() => audioService.play(entry.jp, { speaker: entry.who })}
-                >
-                  <Icon name="volume" />
-                </button>
-                <span className={styles.bubbleText}>
-                  <span className={styles.who}>{nameOf(entry.who)}</span>
-                  <HintText text={entry.jp} className={styles.jp} />
-                  {showMeaning && <span className={styles.meaning}>{entry.meaning}</span>}
+          {line && (
+            <div className={styles.dialogue} aria-live="polite">
+              <div className={styles.speaker}>
+                <span>{nameOf(line.who)}</span>
+                <span aria-label={t.story.dialogue(lineIndex + 1, panel.lines.length)}>
+                  {lineIndex + 1}/{panel.lines.length}
                 </span>
-              </li>
-            ))}
-          </ul>
-        </>
+              </div>
+              <div className={styles.bubble} data-side={line.who === 'me' ? 'me' : 'them'}>
+                <ListenButton text={line.jp} options={{ speaker: line.who }} />
+                <HintText text={line.jp} className={styles.jp} />
+              </div>
+              {showMeaning && <p className={styles.meaning}>{line.meaning}</p>}
+            </div>
+          )}
+        </div>
       )}
 
       {question && (
-        <div className={styles.question}>
+        <div className={styles.question} data-checked={picked !== null || undefined}>
+          {picked === null && <Cat mood="idle" size={88} label="" />}
           <span className={styles.kicker}>{t.story.question}</span>
           <h1 className={styles.prompt}>
             {hasKanji(question.prompt) ? <Jp>{question.prompt}</Jp> : question.prompt}
@@ -180,44 +206,31 @@ function StoryReader({ unitId, onExit }: { unitId: string; onExit: (rewards?: Re
         </div>
       )}
 
-      {done && (
-        <div className={styles.done}>
-          <Cat mood="cheer" size={120} label="" />
-          <h1 className={styles.prompt}>{t.story.doneTitle}</h1>
-          <p className={styles.caption}>{t.story.score(correct, story.questions.length)}</p>
-          {koban && (koban.kobanGained > 0 || koban.kobanCapped) && (
-            <KobanDaily
-              compact
-              gained={koban.kobanGained}
-              today={koban.kobanToday}
-              before={koban.kobanBefore}
-              capped={koban.kobanCapped}
-            />
+      {!(question && picked !== null) && (
+        <div className={styles.foot}>
+          {panel && (
+            <Button
+              variant="ghost"
+              aria-pressed={showMeaning}
+              onClick={() => setShowMeaning(!showMeaning)}
+            >
+              {showMeaning ? t.story.hideMeaning : t.story.showMeaning}
+            </Button>
           )}
-        </div>
-      )}
-
-      <div className={styles.foot}>
-        {panel && (
-          <button
-            type="button"
-            className={styles.meaningToggle}
-            aria-pressed={showMeaning}
-            onClick={() => setShowMeaning(!showMeaning)}
-          >
-            {showMeaning ? t.story.hideMeaning : t.story.showMeaning}
-          </button>
-        )}
-        {done ? (
-          <Button block onClick={() => onExit(rewards)} autoFocus>
-            {t.story.back}
-          </Button>
-        ) : (
           <Button block disabled={Boolean(question) && picked === null} onClick={next}>
             {t.common.continue}
           </Button>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+      {question && picked !== null && (
+        <FeedbackPanel
+          inline
+          correct={picked === question.answer}
+          title={picked === question.answer ? t.chat.exact : t.feedback.wrong}
+          detail={picked !== question.answer ? question.answer : undefined}
+          onContinue={next}
+        />
+      )}
+    </main>
   )
 }

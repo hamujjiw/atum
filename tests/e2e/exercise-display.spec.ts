@@ -49,9 +49,7 @@ for (const learned of [false, true]) {
 }
 
 for (const romaji of [false, true]) {
-  test(`kartu penjelasan: unit tanpa romaji tetap mengikuti pengaturan ${romaji}`, async ({
-    page,
-  }) => {
+  test(`kartu penjelasan: tanpa romaji walau pengaturan romaji ${romaji}`, async ({ page }) => {
     const state = accountState('new')
     for (const stage of (stages as unknown as Course).stages) {
       if (stage.kanaGate) state.progress.units[stage.kanaGate] = { status: 'completed' }
@@ -68,8 +66,9 @@ for (const romaji of [false, true]) {
     await page.goto('/pelajaran/h-u1-l3')
     await expect(page.getByRole('heading', { name: 'N1からN2まで', exact: true })).toBeVisible()
     await page.locator('button[aria-haspopup="dialog"]').filter({ hasText: 'ぎんこう' }).click()
-    await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(romaji ? 1 : 0)
-    if (romaji) await expect(page.getByRole('dialog').locator('[lang="ja-Latn"]')).toBeVisible()
+    // Batas romaji (Keputusan bagian 1): kartu penjelasan tanpa romaji, apa pun pengaturan lamanya.
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await expect(page.locator('[lang="ja-Latn"]')).toHaveCount(0)
   })
 }
 

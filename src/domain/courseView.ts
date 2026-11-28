@@ -1,5 +1,6 @@
 import { citiesOf, cityOfStage, ticketPassed } from './city'
 import type { CityMeta, Course, LessonMeta, StageMeta, UnitMeta } from './content'
+import { isPawMapCity, pawMapDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
 export type NodeStatus = 'done' | 'current' | 'locked'
@@ -87,7 +88,7 @@ export function isLessonDone(progress: ProgressDoc, lesson: LessonMeta): boolean
  * pengguna sudah mulai belajar di tahap itu sebelum gerbangnya ada.
  */
 function gateOpen(progress: ProgressDoc, stage: StageMeta, kanaReady: boolean): boolean {
-  if (!stage.kanaGate || kanaReady) return true
+  if (!stage.kanaGate || kanaReady || pawMapDone(progress)) return true
   if (progress.units[stage.kanaGate]?.status === 'completed') return true
   return stage.units.some(
     (unit) =>
@@ -106,14 +107,20 @@ export function buildCourseView(
   // Unit yang sedang berjalan per kota; yang dipakai adalah kota terbuka paling jauh (lewat tiket atau tamat).
   const currentByCity = new Map<string, { unit: string; lesson: string | null }>()
 
-  const firstStage = new Map(citiesOf(course).map((city) => [city.stages[0], city.id]))
+  const cityList = citiesOf(course)
+  const firstStage = new Map(cityList.map((city) => [city.stages[0], city.id]))
+  const prevCityOf = new Map(cityList.slice(1).map((city, index) => [city.id, cityList[index]!.id]))
   let cityOpen = true
 
   const stages = course.stages.map((stage): StageView => {
     const entering = firstStage.get(stage.id)
     if (entering !== undefined && stage.id !== course.stages[0]?.id) {
-      // Kota berikutnya terbuka lewat tiket atau setelah semua unit kota sebelumnya selesai.
-      cityOpen = previousCompleted || ticketPassed(progress, entering)
+      const prevCity = prevCityOf.get(entering)
+      // Kota berikutnya terbuka lewat tiket atau setelah semua unit/Paw kota sebelumnya selesai.
+      cityOpen =
+        previousCompleted ||
+        ticketPassed(progress, entering) ||
+        (prevCity !== undefined && isPawMapCity(prevCity) && pawMapDone(progress, prevCity))
       previousCompleted = cityOpen
     }
     const gated = previousCompleted && !gateOpen(progress, stage, kanaReady)

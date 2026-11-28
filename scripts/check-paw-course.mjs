@@ -66,6 +66,7 @@ export function checkPawCourse(paw, priorWords, clips, items) {
     for (const q of step.exercises) {
       need(!ids.has(q.key), `ID soal kembar: ${q.key}`)
       ids.add(q.key)
+      if (q.kind === 'drill') continue
       if (q.kind === 'write') {
         need(patterns.has(q.target), `target belum dikenalkan: ${q.target}`)
         q.words.forEach(isTaught)
@@ -75,7 +76,10 @@ export function checkPawCourse(paw, priorWords, clips, items) {
             `prompt bocor: ${q.key}`,
           )
         need(
-          q.accept.some((source) => new RegExp(source, 'u').test(hira(q.example))),
+          q.accept.some((source) =>
+            // Sama dengan gradeCoursePawWrite: spasi, koma, dan tanda baca kalimat dibuang dulu.
+            new RegExp(source, 'u').test(hira(q.example).replace(/[\s、,。.!！？?]/gu, '')),
+          ),
           `contoh tidak lolos penilaian: ${q.key}`,
         )
         if (q.context) line(q.context, false)

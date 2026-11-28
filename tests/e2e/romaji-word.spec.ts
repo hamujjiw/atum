@@ -1,9 +1,10 @@
 import { expect, test } from './base'
-import { applyPreset } from './helpers'
 import { readingLetters, romajiUnits } from '../../src/domain/readingLetters'
 import type { Gloss } from '../../src/domain/hints'
 
-test('ReadingWord tanpa romaji memisahkan ん sebelum vokal dan y', async ({ page }) => {
+test('romaji kana memisahkan ん sebelum vokal dan y, ReadingWord di pelajaran tanpa romaji', async ({
+  page,
+}) => {
   const dictionary = new Map<string, Gloss>([
     ['パン屋', { romaji: '', kana: 'ぱんや', meaning: '' }],
   ])
@@ -34,7 +35,9 @@ test('ReadingWord tanpa romaji memisahkan ん sebelum vokal dan y', async ({ pag
       }),
     )
   })
-  await expect(page.locator('#word-regression rt')).toHaveText("pan'ya")
+  // Batas romaji (Keputusan bagian 1): di luar tahap kana ReadingWord hanya memberi furigana, tanpa romaji.
+  await expect(page.locator('#word-regression rt')).toHaveText('ぱんや')
+  await expect(page.locator('#word-regression [lang="ja-Latn"]')).toHaveCount(0)
 })
 
 test('soal baca お金 tidak menampilkan bantuan bacaan', async ({ page }) => {
@@ -108,29 +111,5 @@ test('romaji mengikuti kata, bukan kana atau bagian kanji', () => {
   expect(units('ちょっと').map((unit) => unit.romaji)).toEqual(['chotto'])
 })
 
-for (const legacy of [false, true])
-  test(`Kata dan kartu pola menampilkan romaji utuh (${legacy ? 'migrasi' : 'demo baru'})`, async ({
-    page,
-  }) => {
-    await applyPreset(page, /^Pelajar aktif/)
-    await page.evaluate((legacy) => {
-      const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
-      if (legacy) state.user.contentVersion = 9
-      state.user.settings.romaji = 'always'
-      state.user.settings.romajiNotice = true
-      localStorage.setItem('atum:v1', JSON.stringify(state))
-    }, legacy)
-    await page.goto('/kata')
-    await expect(page.locator('rt').filter({ hasText: /^indoneshia$/ })).toBeVisible()
-    await page.goto('/pelajaran/k2-u1-l2')
-    // Satu contoh per langkah; bacaan lengkap baru dibuka saat kalimat diketuk.
-    for (const reading of ['dokohe iku ndesuka.', 'hai, hajimete nandesu.']) {
-      await expect(page.locator('p[lang="ja-Latn"]:visible')).toHaveCount(0)
-      await page.getByRole('button', { name: /^Petunjuk:/ }).click()
-      const sheet = page.getByRole('dialog', { name: 'Petunjuk', exact: true })
-      await expect(sheet.locator('p[lang="ja-Latn"]')).toHaveText(reading)
-      await sheet.getByRole('button', { name: 'Tutup', exact: true }).click()
-      await expect(sheet).not.toBeVisible()
-      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-    }
-  })
+// Tes 'Kata dan kartu pola menampilkan romaji utuh' dihapus: romaji tidak lagi tampil di Kata dan kartu pola
+// (Batas romaji). Kebalikannya diperiksa aid-rules.spec.ts.

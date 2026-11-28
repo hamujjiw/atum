@@ -1,7 +1,8 @@
 import { confusablesOf } from './confusable'
 import type { Item, Question } from './content'
+import { rankDistractors, scoreItemDistractor } from './jlptDistractors'
 import { hiraganaToKatakana } from './romaji'
-import { isSentence } from './sessionVariety'
+import { challengeTier, isSentence, sharesTargetVocab } from './sessionVariety'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
 import { isOneMora } from './voice'
@@ -11,11 +12,22 @@ function scriptOf(item: Item): 'hira' | 'kata' {
   return item.id.startsWith('kana:kata:') ? 'kata' : 'hira'
 }
 
+const normalized = new Map<string, string>()
+const nfkc = (text: string) => {
+  let found = normalized.get(text)
+  if (found === undefined) {
+    found = text.normalize('NFKC')
+    normalized.set(text, found)
+  }
+  return found
+}
+
 function pool(items: Item[], target: Item, learned: Set<string>): Item[] {
+  const targetJp = nfkc(target.jp)
   const same = items.filter(
     (item) =>
       item.id !== target.id &&
-      item.jp.normalize('NFKC') !== target.jp.normalize('NFKC') &&
+      nfkc(item.jp) !== targetJp &&
       item.type === target.type &&
       (target.type !== 'kana' || scriptOf(item) === scriptOf(target)) &&
       (target.meaning === undefined || item.meaning !== target.meaning) &&
@@ -30,13 +42,24 @@ export function distractors(
   learned: Set<string>,
   pick: (item: Item) => string,
   key: (item: Item) => string = pick,
+  ranked?: Map<string, Item[]>,
 ) {
   const confusable = confusablesOf(target.jp)
     .map((jp) => items.find((item) => item.jp === jp && item.type === 'kana'))
     .filter((item): item is Item => Boolean(item))
   const known = confusable.filter((item) => learned.has(item.id))
   const rest = pool(items, target, learned).filter((item) => !known.includes(item))
-  const chosen = [...sample(known, 2), ...shuffle([...known, ...rest])]
+  const mode = pick(target) === target.jp ? 'jp' : 'meaning'
+  const rank = () =>
+    rankDistractors(rest, (candidate) => scoreItemDistractor(target, candidate, mode))
+  // Satu butir ulangan memanggil ini beberapa kali (memeriksa cukup pilihan, lalu membuatnya); urutannya sama.
+  const cacheKey = `${target.id}|${mode}`
+  let orderedRest = target.type === 'vocab' ? ranked?.get(cacheKey) : shuffle(rest)
+  if (!orderedRest) {
+    orderedRest = rank()
+    ranked?.set(cacheKey, orderedRest)
+  }
+  const chosen = [...sample(known, 2), ...shuffle(known), ...orderedRest]
   const seen = new Set([key(target)])
   return chosen
     .filter((item) => {
@@ -98,6 +121,13 @@ function patternQuestion(
         (question.type !== 'L02' || !voiced || voiced(question.audioText)),
     ),
   )
+  // Eskalasi pola sesuai level SRS: level tinggi mendahulukan rumpang/susun (L09/L06) di atas pilihan pasif.
+  const level = srs[id]?.lvl ?? 1
+  if (level >= 3) {
+    candidates.sort((a, b) => challengeTier(b) - challengeTier(a))
+  } else if (level <= 1) {
+    candidates.sort((a, b) => challengeTier(a) - challengeTier(b))
+  }
   const found = candidates[0]
   if (!found) return []
   used.add(found)
@@ -116,6 +146,7 @@ export function buildReviewQuestions(
   const items = Object.values(dictionary).filter((item) => learned.has(item.id))
   const used = new Set<Question>()
   const kanji = learnedKanjiOf(srs)
+  const ranked = new Map<string, Item[]>()
 
   const questions = itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
@@ -124,12 +155,19 @@ export function buildReviewQuestions(
     const level = srs[id]?.lvl ?? 1
     const qid = `r-${id}`
     const choices = (pick: (other: Item) => string) =>
-      distractors(items, item, learned, pick, (other) => {
-        const value = pick(other)
-        return other.type === 'vocab' && value === other.jp
-          ? exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji)
-          : value
-      })
+      distractors(
+        items,
+        item,
+        learned,
+        pick,
+        (other) => {
+          const value = pick(other)
+          return other.type === 'vocab' && value === other.jp
+            ? exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji)
+            : value
+        },
+        ranked,
+      )
     const enough = (pick: (other: Item) => string) => choices(pick).length === 3
 
     if (item.type === 'kana') {
@@ -240,10 +278,28 @@ export function buildReviewQuestions(
       },
     ]
   })
-  return questions.filter(
+  const valid = questions.filter(
     (question) =>
       question.items.some((id) => dictionary[id]?.type === 'pattern') ||
       !('choices' in question) ||
       (question.choices.length === 4 && new Set(question.choices).size === 4),
   )
+  // Hindari tipe soal identik dan target kata berurutan di sesi ulangan.
+  const remaining = [...valid]
+  const ordered: Question[] = []
+  while (remaining.length > 0) {
+    const last = ordered.at(-1)
+    let best = 0
+    if (last) {
+      const both = remaining.findIndex(
+        (candidate) => candidate.type !== last.type && !sharesTargetVocab(candidate, last),
+      )
+      const diffVocab = remaining.findIndex((candidate) => !sharesTargetVocab(candidate, last))
+      const diffType = remaining.findIndex((candidate) => candidate.type !== last.type)
+      best = both >= 0 ? both : diffVocab >= 0 ? diffVocab : diffType >= 0 ? diffType : 0
+    }
+    const [picked] = remaining.splice(best, 1)
+    if (picked) ordered.push(picked)
+  }
+  return ordered
 }

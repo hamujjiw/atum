@@ -1,98 +1,318 @@
-/* Pop kombo: lencana emas dan kucing yang melompat, di atas soal berikutnya yang sedikit diredupkan. */
+/*
+ * Perayaan milestone kombo bergaya Duolingo:
+ * - Bintang utama: karakter kucing atum (184–196px) dengan fisika squash-and-stretch.
+ * - Tipografi kinetik 3D crisp + gelembung ucapan tajam (nol aura blur / glow kabut).
+ * - 8 garis ledakan radial tajam + konfeti geometris parabolik berputar 3D.
+ * - Selalu pointer-events: none dan menghormati prefers-reduced-motion.
+ */
+
 .overlay {
+  --combo-num: var(--color-streak);
+  --combo-num-edge: var(--color-streak-edge);
+  --combo-accent: var(--color-done);
+  --combo-accent-edge: var(--color-done-edge);
+  --combo-bubble-bg: var(--color-surface);
+  --combo-bubble-border: var(--color-border-strong);
+  --combo-ray-a: var(--color-streak);
+  --combo-ray-b: var(--color-done);
+
   position: fixed;
   inset: 0;
-  z-index: calc(var(--z-header) + 1);
+  z-index: calc(var(--z-header) + 2);
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--color-background) 60%, transparent);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  animation: veil-in var(--duration-fast) ease-out both;
+  padding: var(--space-4);
+  overflow: clip;
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
+  pointer-events: none;
+  animation: veil-in 160ms ease-out both;
+}
+
+.overlay[data-mega] {
+  --combo-num: var(--color-done);
+  --combo-num-edge: var(--color-done-edge);
+  --combo-accent: var(--color-streak);
+  --combo-accent-edge: var(--color-streak-edge);
+  --combo-ray-a: var(--color-done);
+  --combo-ray-b: var(--color-streak);
 }
 
 .overlay[data-leaving] {
-  animation: veil-out var(--duration-base) ease-in forwards;
+  animation: veil-out 200ms ease-in forwards;
 }
 
-.pop {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: var(--space-8);
-}
-
-.overlay[data-leaving] .pop {
-  animation: pop-out var(--duration-base) ease-in forwards;
-}
-
-.badge {
+.stage {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--space-2) var(--space-5) var(--space-3);
-  border: 3px solid var(--color-done-edge);
-  border-radius: var(--radius-card);
-  background: linear-gradient(var(--color-done-light), var(--color-done));
-  box-shadow: 0 5px 0 var(--color-done-edge);
-  color: var(--color-done-ink);
+  gap: var(--space-3);
+  width: min(100%, 360px);
+  pointer-events: none;
+}
+
+.overlay[data-leaving] .stage {
+  animation: stage-out 190ms ease-in forwards;
+}
+
+/* ==========================================================================
+   Gelembung Ucapan + Tipografi Kinetik 3D Crisp (Nol Blur)
+   ========================================================================== */
+.callout {
+  position: relative;
+  z-index: 3;
+  padding: 12px 20px 14px;
+  border: 2.5px solid var(--combo-bubble-border);
+  border-radius: 22px;
+  background: var(--combo-bubble-bg);
+  box-shadow: 0 5px 0 var(--combo-bubble-border);
+  transform-origin: 50% 100%;
+  animation: callout-pop 480ms cubic-bezier(0.22, 1.45, 0.36, 1) 120ms both;
+}
+
+.overlay[data-mega] .callout {
+  border-color: var(--combo-num-edge);
+  box-shadow: 0 6px 0 var(--combo-num-edge);
+}
+
+.calloutRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Angka besar tebal dengan tepi 3D solid (nol blur) + miring playful -4deg. */
+.bigCount {
+  display: inline-block;
+  color: var(--combo-num);
+  font-size: 52px;
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-shadow:
+    0 1px 0 var(--combo-num-edge),
+    0 2px 0 var(--combo-num-edge),
+    0 3px 0 var(--combo-num-edge),
+    0 4px 0 var(--combo-num-edge);
+  transform: rotate(-5deg);
+  animation: count-snap 520ms cubic-bezier(0.2, 1.55, 0.38, 1) 150ms both;
+}
+
+.overlay[data-mega] .bigCount {
+  font-size: 58px;
+  text-shadow:
+    0 1px 0 var(--combo-num-edge),
+    0 2px 0 var(--combo-num-edge),
+    0 3px 0 var(--combo-num-edge),
+    0 4px 0 var(--combo-num-edge),
+    0 5px 0 var(--combo-num-edge);
+}
+
+.calloutCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.jpWord {
+  color: var(--combo-num);
+  font-size: var(--jp-xs);
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.15;
+}
+
+.headline {
+  color: var(--color-text);
   font-size: var(--type-title);
-  font-weight: var(--type-title-weight);
-  line-height: var(--type-title-leading);
-  white-space: nowrap;
-  rotate: -5deg;
-  animation: badge-pop 420ms cubic-bezier(0.34, 1.6, 0.64, 1) 60ms both;
+  font-weight: var(--font-weight-heavy);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
-.overlay[data-page='10'] .badge {
-  font-size: var(--type-display);
-  font-weight: var(--type-display-weight);
-  line-height: var(--type-display-leading);
-  rotate: 4deg;
-}
-
-.overlay[data-page='10'] .cat {
-  --cat-reaction-height: 28%;
-}
-
-.word {
-  font-size: var(--type-body);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-body-leading);
-}
-
-.spark {
+/* Ekor gelembung menunjuk ke kucing di bawahnya. */
+.bubbleTail {
   position: absolute;
-  top: var(--y);
-  left: var(--x);
-  width: 20px;
-  height: 20px;
-  margin: -10px;
-  background: var(--color-done);
-  opacity: 0;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-  animation: spark 640ms ease-out var(--wait) both;
+  bottom: -11px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-right: 2.5px solid var(--combo-bubble-border);
+  border-bottom: 2.5px solid var(--combo-bubble-border);
+  border-bottom-right-radius: 4px;
+  background: var(--combo-bubble-bg);
+  transform: translateX(-50%) rotate(45deg);
 }
 
-.cat {
-  --cat-size: 180px;
-
-  width: var(--cat-size);
-  height: var(--cat-size);
-  margin-top: calc(var(--cat-size) * -0.06);
+.overlay[data-mega] .bubbleTail {
+  border-color: var(--combo-num-edge);
 }
 
-.jump {
+/* ==========================================================================
+   Arena Karakter Kucing + Garis Ledakan + Konfeti Parabolik
+   ========================================================================== */
+.catArena {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 210px;
+}
+
+.catWrap {
+  position: relative;
+  z-index: 2;
   display: block;
-  transform-origin: 50% 90%;
-  animation: cat-in 460ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  width: 184px;
+  height: 184px;
+  transform-origin: 50% 88%;
+  animation: cat-hop-5 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.overlay[data-mega] .catWrap {
+  width: 196px;
+  height: 196px;
+  animation: cat-double-hop-10 1040ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 1024px) {
+  .catWrap {
+    width: 196px;
+    height: 196px;
+  }
+}
+
+.groundShadow {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 1;
+  width: 106px;
+  height: 16px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 16%, transparent);
+  transform: translateX(-50%);
+  animation: shadow-hop-5 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.overlay[data-mega] .groundShadow {
+  animation: shadow-hop-10 1040ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 8 garis sinar tajam meletup cepat di belakang kucing saat puncak lompatan. */
+.impactLines {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  z-index: 1;
+  width: 0;
+  height: 0;
+}
+
+.ray {
+  position: absolute;
+  top: -2.5px;
+  left: 0;
+  width: 26px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--combo-ray-a);
+  transform-origin: 0 50%;
+  animation: impact-burst 420ms cubic-bezier(0.16, 1, 0.3, 1) 130ms both;
+}
+
+.rayAlt {
+  width: 18px;
+  height: 4px;
+  top: -2px;
+  background: var(--combo-ray-b);
+  animation-delay: 165ms;
+}
+
+/* Konfeti geometris berfisika lengkung parabolik + putaran 3D. */
+.confettiField {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  perspective: 420px;
+}
+
+.confetti {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  animation: confetti-arc var(--dur, 940ms) cubic-bezier(0.18, 0.72, 0.34, 1) var(--delay, 120ms)
+    both;
+}
+
+.shape_ribbon {
+  width: 12px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.shape_dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.shape_paw {
+  width: 14px;
+  height: 14px;
+  background: transparent;
+}
+
+.tone_gold {
+  background: var(--color-done);
+  color: var(--color-done);
+}
+
+.tone_streak {
+  background: var(--color-streak);
+  color: var(--color-streak);
+}
+
+.tone_primary {
+  background: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tone_success {
+  background: var(--color-success);
+  color: var(--color-success);
+}
+
+.tone_accent {
+  background: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.shape_paw.tone_gold,
+.shape_paw.tone_streak,
+.shape_paw.tone_primary,
+.shape_paw.tone_success,
+.shape_paw.tone_accent {
+  background: transparent;
+}
+
+/* ==========================================================================
+   Keyframes Fisika Squash-and-Stretch & Parabolik
+   ========================================================================== */
 @keyframes veil-in {
   from {
     opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
@@ -102,64 +322,248 @@
   }
 }
 
-@keyframes pop-out {
+@keyframes stage-out {
   to {
     opacity: 0;
-    transform: scale(0.9);
+    transform: translateY(14px) scale(0.92);
   }
 }
 
-@keyframes badge-pop {
+@keyframes callout-pop {
   0% {
     opacity: 0;
-    transform: scale(0.2);
+    transform: translateY(20px) scale(0.68) rotate(-4deg);
   }
 
-  60% {
+  58% {
     opacity: 1;
-    transform: scale(1.12);
+    transform: translateY(-6px) scale(1.07) rotate(1.5deg);
+  }
+
+  80% {
+    transform: translateY(2px) scale(0.97) rotate(-0.8deg);
   }
 
   100% {
-    transform: scale(1);
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
   }
 }
 
-@keyframes spark {
+@keyframes count-snap {
   0% {
     opacity: 0;
-    transform: scale(0) rotate(0);
+    transform: scale(0.45) rotate(-14deg);
   }
 
-  40% {
+  55% {
     opacity: 1;
-    transform: scale(1.2) rotate(40deg);
+    transform: scale(1.22) rotate(-3deg);
+  }
+
+  80% {
+    transform: scale(0.94) rotate(-6deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-5deg);
+  }
+}
+
+/* 5 beruntun: 1 lompatan squash-and-stretch ceria + sedikit miring penuh semangat. */
+@keyframes cat-hop-5 {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scaleX(0.84) scaleY(0.76);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translateY(14px) scaleX(1.1) scaleY(0.88);
+  }
+
+  44% {
+    transform: translateY(-22px) scaleX(0.91) scaleY(1.11) rotate(-4deg);
+  }
+
+  68% {
+    transform: translateY(5px) scaleX(1.13) scaleY(0.87) rotate(2deg);
+  }
+
+  84% {
+    transform: translateY(-4px) scaleX(0.97) scaleY(1.03) rotate(-1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+}
+
+/* 10+ beruntun: double-hop + celebratory tilt/wiggle yang benar-benar beda fisiknya! */
+@keyframes cat-double-hop-10 {
+  0% {
+    opacity: 0;
+    transform: translateY(64px) scaleX(0.82) scaleY(0.74);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateY(10px) scaleX(1.12) scaleY(0.86);
+  }
+
+  28% {
+    transform: translateY(-24px) scaleX(0.9) scaleY(1.12) rotate(-6deg);
+  }
+
+  42% {
+    transform: translateY(6px) scaleX(1.15) scaleY(0.85) rotate(0deg);
+  }
+
+  58% {
+    transform: translateY(-28px) scaleX(0.9) scaleY(1.13) rotate(7deg);
+  }
+
+  74% {
+    transform: translateY(6px) scaleX(1.13) scaleY(0.87) rotate(-4deg);
+  }
+
+  86% {
+    transform: translateY(-5px) scaleX(0.98) scaleY(1.03) rotate(3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleX(1) scaleY(1) rotate(0deg);
+  }
+}
+
+@keyframes shadow-hop-5 {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.6);
+  }
+
+  16% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.06);
+  }
+
+  44% {
+    opacity: 0.55;
+    transform: translateX(-50%) scaleX(0.74);
+  }
+
+  68% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.14);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes shadow-hop-10 {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.6);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.08);
+  }
+
+  28% {
+    opacity: 0.52;
+    transform: translateX(-50%) scaleX(0.72);
+  }
+
+  42% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.16);
+  }
+
+  58% {
+    opacity: 0.48;
+    transform: translateX(-50%) scaleX(0.68);
+  }
+
+  74% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.14);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
+  }
+}
+
+@keyframes impact-burst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--ang, 0deg)) translateX(48px) scaleX(0.2);
+  }
+
+  28% {
+    opacity: 1;
+    transform: rotate(var(--ang, 0deg)) translateX(74px) scaleX(1.1);
+  }
+
+  78% {
+    opacity: 1;
+    transform: rotate(var(--ang, 0deg)) translateX(104px) scaleX(0.75);
   }
 
   100% {
     opacity: 0;
-    transform: scale(0) rotate(90deg);
+    transform: rotate(var(--ang, 0deg)) translateX(118px) scaleX(0.15);
   }
 }
 
-@keyframes cat-in {
-  from {
+@keyframes confetti-arc {
+  0% {
     opacity: 0;
-    transform: translateY(60%) scale(0.6);
+    transform: translate3d(var(--x0, 0px), 10px, 0) scale(0.35) rotate(0deg) rotateX(0deg);
+  }
+
+  16% {
+    opacity: 1;
+  }
+
+  44% {
+    opacity: 1;
+    transform: translate3d(var(--px, 0px), var(--py, -140px), 0) scale(1.06)
+      rotate(calc(var(--rot, 180deg) * 0.52)) rotateX(calc(var(--flip, 300deg) * 0.5));
+  }
+
+  82% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ex, 0px), var(--ey, 40px), 0) scale(0.78)
+      rotate(var(--rot, 180deg)) rotateX(var(--flip, 300deg)) rotateY(140deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .overlay,
-  .overlay[data-leaving],
-  .overlay[data-leaving] .pop,
-  .badge,
-  .jump,
-  .overlay[data-page='10'] .jump {
+  .stage,
+  .callout,
+  .bigCount,
+  .catWrap,
+  .groundShadow {
     animation: none;
   }
 
-  .spark {
+  .impactLines,
+  .confettiField {
     display: none;
   }
 }

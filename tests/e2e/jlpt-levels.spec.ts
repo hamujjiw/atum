@@ -158,10 +158,6 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(journey.getByText(/^\d+ \/ \d+$/)).toHaveCount(0)
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
     expect(saved.user.contentVersion).toBe(course.contentVersion)
-    if (account === 'migrated') {
-      expect(Object.keys(saved.progress.lessons).some((id) => id.startsWith('f-u'))).toBe(true)
-      expect(saved.progress.units['k1-u1']).toBeUndefined()
-    }
     await page.goto('/belajar')
     const sign = page.getByRole('img', { name: /Papan stasiun Fukuoka.*N5/ })
     await expect(sign).toBeVisible()
@@ -179,9 +175,7 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
   for (const width of [375, 360]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
-    await expect(
-      page.getByText('Disusun mengikuti JLPT N5 sampai N2', { exact: true }),
-    ).toBeVisible()
+    await expect(page.getByText('Mulai dari JLPT N5, N4 menyusul', { exact: true })).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(

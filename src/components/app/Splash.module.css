@@ -1,11 +1,11 @@
-/* Animasi pembuka setiap kali web dibuka: paw dicap di layar biru, huruf atum keluar dari baliknya, lalu memudar. */
+/* Animasi pembuka setiap kali web dibuka: paw dicap di layar washi, huruf atum keluar dari baliknya, lalu memudar. */
 .splash {
   position: fixed;
   z-index: 100;
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--color-on-color);
+  color: var(--color-primary-ink);
   animation: splash-out 320ms var(--ease-out) 1250ms forwards;
 }
 
@@ -22,7 +22,8 @@
 
 .paw {
   display: block;
-  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--color-primary-dark) 60%, transparent));
+  color: var(--color-primary);
+  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--color-primary-border) 55%, transparent));
   animation: paw-stamp 520ms var(--ease-spring) 80ms both;
 }
 
@@ -34,7 +35,7 @@
 
 .word {
   display: flex;
-  text-shadow: 0 5px 0 color-mix(in srgb, var(--color-primary-dark) 60%, transparent);
+  text-shadow: 0 5px 0 color-mix(in srgb, var(--color-primary-border) 55%, transparent);
 }
 
 .word span {

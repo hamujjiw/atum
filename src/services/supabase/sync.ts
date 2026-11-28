@@ -2,7 +2,7 @@ import type { Session, User } from '@supabase/supabase-js'
 import { mergeClosets, normalizeCloset } from '@/domain/closet'
 import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
-import { emptyProgress, type ProgressDoc } from '@/domain/progressModel'
+import { emptyProgress, RESET_BEFORE_VERSION, type ProgressDoc } from '@/domain/progressModel'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
@@ -114,6 +114,7 @@ export function createSync(supabase: SupabaseClient) {
     pulledClosetVersion = Number((row.closet as { migrated?: number } | null)?.migrated ?? 0) || 0
     const base = newUser(Date.parse(row.created_at))
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
+    const settings = { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) }
     return {
       user: {
         ...base,
@@ -121,31 +122,37 @@ export function createSync(supabase: SupabaseClient) {
         provider: row.provider === 'google' || row.provider === 'email' ? row.provider : null,
         contentVersion: row.content_version,
         onboarding,
-        // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi.
-        mascot: onboarding ? (isMascot(row.mascot) ? row.mascot : DEFAULT_MASCOT) : undefined,
+        // Kolom maskot selalu terisi; sebelum onboarding selesai pengguna dianggap belum mengadopsi, kecuali
+        // kucingnya dibawa dari sebelum reset rilis N5 (`adopted`).
+        mascot:
+          onboarding || settings.adopted
+            ? isMascot(row.mascot)
+              ? row.mascot
+              : DEFAULT_MASCOT
+            : undefined,
         // Kolom kosong (`{}`) berarti akun ini belum dimigrasi dari sistem keping: migrate() yang mengisinya.
         closet: normalizeCloset(row.closet),
-        settings: { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) },
+        settings,
         stats: {
           ...base.stats,
           ...fromJson<Partial<UserDoc['stats']>>(row.stats),
         },
-        history: fromJson<UserDoc['history']>(row.history),
-        badges: fromJson<UserDoc['badges']>(row.badges),
+        history: fromJson<UserDoc['history']>(row.history) ?? {},
+        badges: fromJson<UserDoc['badges']>(row.badges) ?? {},
       },
       progress: progress.data
         ? {
-            lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons),
-            units: fromJson<ProgressDoc['units']>(progress.data.units),
+            lessons: fromJson<ProgressDoc['lessons']>(progress.data.lessons) ?? {},
+            units: fromJson<ProgressDoc['units']>(progress.data.units) ?? {},
             ...placementFromRow(progress.data.placement),
-            guestLessonUsed: progress.data.guest_lesson_used,
+            guestLessonUsed: Boolean(progress.data.guest_lesson_used),
             lastAccuracy: progress.data.last_accuracy ?? undefined,
           }
         : emptyProgress(),
       srs: {
-        items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}),
-        words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}),
-        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}),
+        items: fromJson<SrsDoc['items']>(srs.data?.items ?? {}) ?? {},
+        words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}) ?? {},
+        kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}) ?? {},
       },
     }
   }
@@ -259,6 +266,16 @@ export function createSync(supabase: SupabaseClient) {
       }
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
+    // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
+    // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres
+    // lokal dipertahankan dan dikirim balik.
+    if (
+      remote &&
+      (remote.user.contentVersion ?? 1) < RESET_BEFORE_VERSION &&
+      local.auth.uid === uid &&
+      (local.user?.contentVersion ?? 1) >= RESET_BEFORE_VERSION
+    )
+      remote = null
     if (remote && !isBlank(remote)) {
       const merged = migrate({
         ...initialState(),
@@ -294,10 +311,16 @@ export function createSync(supabase: SupabaseClient) {
       connectedUid = uid
       // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
       // kucingnya memakai pilihan lama: kirim balik supaya akun ikut berganti.
+      const sanitizedChanged =
+        next.user?.onboarding?.startUnit !== remote.user.onboarding?.startUnit ||
+        next.progress.placement?.result !== remote.progress.placement?.result ||
+        next.user?.settings.city !== remote.user.settings?.city ||
+        next.user?.closet?.wear !== remote.user.closet?.wear
       const reset =
         next.user?.contentVersion !== remote.user.contentVersion ||
         (next.user?.closet?.migrated ?? 0) !== pulledClosetVersion ||
         next.user?.settings.look !== remote.user.settings?.look ||
+        sanitizedChanged ||
         closetChanged ||
         kanaChanged
       writeMeta({ uid, dirty: reset })
@@ -307,18 +330,20 @@ export function createSync(supabase: SupabaseClient) {
     // Data demo dari akun admin tidak pernah dikirim ke akun: akun kosong mulai dari awal.
     const own = local.demo.admin
       ? { ...initialState(), demo: { homeStatus: 'normal' as const } }
-      : local
+      : migrate(local)
     const user = own.user ?? newUser(Date.now())
-    apply({
-      ...own,
-      auth,
-      user: {
-        ...user,
-        provider: info.provider,
-        email: info.email,
-        displayName: user.displayName ?? info.name,
-      },
-    })
+    apply(
+      migrate({
+        ...own,
+        auth,
+        user: {
+          ...user,
+          provider: info.provider,
+          email: info.email,
+          displayName: user.displayName ?? info.name,
+        },
+      }),
+    )
     connectedUid = uid
     writeMeta({ uid, dirty: true })
     await flush()

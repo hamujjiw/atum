@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { useKanaInput } from '@/hooks/useKanaInput'
+import { useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { useAid } from '@/hooks/useReadingAid'
@@ -18,9 +19,12 @@ interface TypeExerciseProps {
   correct: boolean | null
   value: string
   onChange: (value: string) => void
+  autoAudio?: boolean
   intro?: ReactNode
   fragment?: string
   annotateSubmitted?: boolean
+  /** Jawaban salah di HP pendek dan desktop: sembunyikan petunjuk ketik agar jawaban pengguna tetap terlihat di atas lembar koreksi. */
+  reviewingCorrection?: boolean
 }
 
 const pronounReadings: Record<string, string> = {
@@ -99,11 +103,16 @@ export function TypeExercise({
   correct,
   value,
   onChange,
+  autoAudio = true,
   intro,
   fragment,
   annotateSubmitted = false,
+  reviewingCorrection = false,
 }: TypeExerciseProps) {
   const { audio } = useAid()
+  const short = useShortScreen()
+  const { desktop } = useViewport()
+  const review = reviewingCorrection && (short || desktop) && checked && correct === false
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const katakana = question.script === 'kata'
@@ -111,9 +120,9 @@ export function TypeExercise({
 
   useEffect(() => {
     input.current?.focus({ preventScroll: true })
-    if (question.audioText && audio) audioService.play(question.audioText)
+    if (question.audioText && autoAudio && audio) audioService.play(question.audioText)
     return () => audioService.stop()
-  }, [question, audio])
+  }, [question, autoAudio, audio])
 
   const title = question.instruction
     ? question.instruction
@@ -182,7 +191,7 @@ export function TypeExercise({
             />
           </>
         )}
-        {!question.instruction && (
+        {!question.instruction && !review && (
           <div className={styles.chipRow}>
             <span className={styles.muted}>
               {katakana ? t.questions.typeHintKata : t.questions.typeHint}
@@ -190,7 +199,7 @@ export function TypeExercise({
           </div>
         )}
       </div>
-      {!question.instruction && (
+      {!question.instruction && !review && (
         <div className={styles.note}>
           <Icon name="keyboard" />
           <span>{t.questions.keyboardNote}</span>

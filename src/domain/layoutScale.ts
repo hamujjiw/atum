@@ -81,8 +81,10 @@ export function unitWidth(unit: LetterUnit, size: number, reading: Reading): num
   const base = [...unit.text].length * size
   if (unit.kind === 'space') return 0
   if (unit.kind === 'mark') return base
-  if (reading.furigana && unit.kind === 'kanji' && unit.kana)
-    return Math.max(base, [...unit.kana].length * LATIN_READING + READING_GAP)
+  if (reading.furigana && unit.kind === 'kanji' && unit.kana) {
+    const rtSize = Math.max(11, size * 0.5)
+    return Math.max(base, [...unit.kana].length * rtSize + READING_GAP)
+  }
   if (reading.romaji && unit.romaji) return Math.max(base, romajiWidth(unit.romaji) + READING_GAP)
   return base
 }
@@ -117,6 +119,9 @@ export function lineWidth(
   )
 }
 
+/** Cadangan 2 px untuk pembulatan subpiksel dan kerning positif font 1 em (mis. パ+ン di Noto Sans JP). */
+const LINE_SLACK = 2
+
 /** Jumlah baris terkecil kalau dipatah di antara kata dengan lebar `room` per baris. */
 export function lineCount(
   groups: readonly (readonly LetterUnit[])[],
@@ -124,19 +129,20 @@ export function lineCount(
   reading: Reading,
   room: number,
 ): number {
+  const limit = Math.max(1, room - LINE_SLACK)
   let lines = 1
   let used = 0
   for (const group of groups) {
     const width = groupWidth(group, size, reading)
     const next = used === 0 ? width : used + WORD_GAP + width
-    if (used > 0 && next > room) {
+    if (used > 0 && next > limit) {
       lines += 1
       used = width
     } else used = next
     // Satu kata lebih lebar dari baris dipatah di batas huruf.
-    while (used > room) {
+    while (used > limit) {
       lines += 1
-      used -= room
+      used -= limit
     }
   }
   return lines
@@ -149,7 +155,7 @@ export function fitLine(
   reading: Reading,
   room: number,
 ): number | undefined {
-  return sizes.find((size) => lineWidth(groups, size, reading) <= room)
+  return sizes.find((size) => lineWidth(groups, size, reading) <= room - LINE_SLACK)
 }
 
 /** Ukuran satu teks: ambang jumlah hurufnya sendiri (bagian 4), lalu turun selama teks itu tidak muat di `room`. */

@@ -15,8 +15,10 @@ for (const reduced of [false, true]) {
     await page.emulateMedia({ reducedMotion: reduced ? 'reduce' : 'no-preference' })
     await page.addInitScript(() => {
       document.addEventListener('animationstart', (event) => {
-        const sign = (event.target as Element).closest('[role="img"]')
-        if (!sign?.getAttribute('aria-label')?.startsWith('Papan stasiun')) return
+        const target = event.target as Element
+        const sign = target.parentElement
+        if (sign?.getAttribute('role') !== 'img') return
+        if (!sign.getAttribute('aria-label')?.startsWith('Papan stasiun')) return
         const root = document.documentElement
         root.dataset.stationReveals = String(Number(root.dataset.stationReveals ?? 0) + 1)
       })
@@ -126,7 +128,8 @@ test('kota: tamat Fukuoka, peta Hiroshima langsung terbuka', async ({ page }) =>
   await applyPreset(page, /^Mulai Hiroshima/)
   await expect(page).toHaveURL(/\/belajar/)
   await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Panduan unit 1', exact: true })).toBeVisible()
+  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 19.
+  await expect(page.getByRole('button', { name: 'Panduan unit 19', exact: true })).toBeVisible()
 })
 
 test('kota: tamat Okayama, peta Kobe sampai Tahap 8 terbuka', async ({ page }) => {

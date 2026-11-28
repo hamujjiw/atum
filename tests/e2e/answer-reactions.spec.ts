@@ -109,15 +109,22 @@ for (const viewport of [
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`/_soal?k=${encodeURIComponent(sample.key)}&state=wrong&romaji=0`)
       const answers = page.getByRole('group', { name: 'Jawabanmu', exact: true })
+      // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tampil, supaya muat bersama lembarnya
+      // tanpa gulir (CLAUDE.md aturan 9).
       await expect(answers.getByRole('button')).toHaveCount(1)
       await expect(answers.getByRole('button')).toBeDisabled()
       await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
       await page.evaluate(() => document.fonts.ready)
+      // Lembar umpan balik dan ukuran huruf pilihan menetap sesudah satu bingkai tata letak.
+      await page.waitForTimeout(500)
       const metrics = await page.evaluate(() => {
         const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
         const sheet = correction.closest('section')!.getBoundingClientRect()
         const box = correction.getBoundingClientRect()
-        const choiceEl = document.querySelector('[role="group"][aria-label="Jawabanmu"] button')!
+        // Pilihan yang dikirim adalah yang membawa ikon status salah.
+        const choiceEl = [
+          ...document.querySelectorAll('[role="group"][aria-label="Jawabanmu"] button'),
+        ].find((button) => button.querySelector('[class*="statusIcon"]'))!
         const choice = choiceEl.getBoundingClientRect()
         const icon = choiceEl.querySelector('[class*="statusIcon"]')!.getBoundingClientRect()
         const submittedText = document.createRange()
@@ -163,6 +170,73 @@ for (const viewport of [
       expect(metrics.noScroll, JSON.stringify(metrics)).toBe(true)
     })
   }
+
+  test(`L06 long wrong answer keeps arranged tiles visible above feedback sheet at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/_soal?k=exams%2Ftahap-3-ujian.json.questions%2F9%20e10&state=wrong&romaji=0')
+    const answerArea = page.getByRole('group', { name: 'Area jawaban', exact: true })
+    await expect(answerArea.getByRole('button').first()).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(300)
+    const metrics = await page.evaluate(() => {
+      const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
+      const sheet = correction.closest('section')!.getBoundingClientRect()
+      const area = document
+        .querySelector<HTMLElement>('[role="group"][aria-label="Area jawaban"]')!
+        .getBoundingClientRect()
+      const tiles = [
+        ...document.querySelectorAll<HTMLElement>(
+          '[role="group"][aria-label="Area jawaban"] button',
+        ),
+      ].map((tile) => tile.getBoundingClientRect())
+      const bank = document.querySelector<HTMLElement>('[role="group"][aria-label="Potongan kata"]')
+      return {
+        tileCount: tiles.length,
+        allTilesAboveSheet: tiles.every((t) => t.top >= 0 && t.bottom <= sheet.top + 1),
+        areaAboveSheet: area.top >= 0 && area.bottom <= sheet.top + 1,
+        bankHidden: !bank || getComputedStyle(bank).display === 'none',
+        noScroll:
+          document.documentElement.scrollWidth <= innerWidth &&
+          document.documentElement.scrollHeight <= innerHeight,
+      }
+    })
+    expect(metrics.tileCount).toBeGreaterThanOrEqual(4)
+    expect(metrics.allTilesAboveSheet, JSON.stringify(metrics)).toBe(true)
+    expect(metrics.areaAboveSheet, JSON.stringify(metrics)).toBe(true)
+    expect(metrics.bankHidden, JSON.stringify(metrics)).toBe(true)
+    expect(metrics.noScroll, JSON.stringify(metrics)).toBe(true)
+  })
+
+  test(`L07 wrong answer keeps submitted input visible above feedback sheet at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(
+      '/_soal?type=L07&say=%E3%82%A2%E3%83%AB%E3%83%90%E3%82%A4%E3%83%88%E3%81%AF%E6%9C%88%E6%9B%9C%E6%97%A5%E3%81%A8%E6%B0%B4%E6%9B%9C%E6%97%A5%E3%81%A7%E3%81%99&prompt=Kerja%20paruh%20waktunya%20hari%20Senin%20dan%20Rabu.&state=wrong&romaji=0',
+    )
+    await expect(page.locator('input[lang="ja"]')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeInViewport()
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(300)
+    const metrics = await page.evaluate(() => {
+      const correction = document.querySelector<HTMLElement>('[class*="fbAnswer"]')!
+      const sheet = correction.closest('section')!.getBoundingClientRect()
+      const input = document.querySelector<HTMLElement>('input[lang="ja"]')!.getBoundingClientRect()
+      return {
+        inputAboveSheet: input.top >= 0 && input.bottom <= sheet.top + 1,
+        noScroll:
+          document.documentElement.scrollWidth <= innerWidth &&
+          document.documentElement.scrollHeight <= innerHeight,
+      }
+    })
+    expect(metrics.inputAboveSheet, JSON.stringify(metrics)).toBe(true)
+    expect(metrics.noScroll, JSON.stringify(metrics)).toBe(true)
+  })
 }
 
 test('English feedback uses the same language as the question and Continue', async ({ page }) => {

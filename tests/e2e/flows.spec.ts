@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { resolvePlacementOutcome } from '../../src/domain/placement.ts'
+import type { Course } from '../../src/domain/content.ts'
 import { expect, test, type Page } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
 import placement from '../../content/placement.json' with { type: 'json' }
@@ -13,7 +14,20 @@ import {
   summaryNext,
   settled,
   type Answerer,
+  toMap,
 } from './helpers.ts'
+
+const placementCourse = stages as unknown as Course
+/** Hasil penempatan untuk unit lama tertentu, dari fungsi pemetaan yang sama dengan aplikasi. */
+const placedAt = (startUnitId: string, startCity: string) =>
+  resolvePlacementOutcome({
+    startUnitId,
+    startCity,
+    fukuokaUnitOrder: placementCourse.stages
+      .filter((stage) => stage.city === 'fukuoka')
+      .flatMap((stage) => stage.units.map((unit) => unit.id)),
+    allUnitOrder: placementCourse.stages.flatMap((stage) => stage.units.map((unit) => unit.id)),
+  })
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -145,34 +159,13 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
   await button(page, 'Lanjut').click()
   await expect(page.getByRole('heading', { name: 'Simpan progresmu' })).toBeVisible()
   await button(page, 'Nanti saja').click()
-  await expect(page).toHaveURL(/\/belajar/)
-  await expect(page.getByRole('button', { name: /^Pelajaran 1, Menyapa orang/ })).toBeVisible()
+  // Sambutan Fukuoka tampil sekali sebelum peta pertama (Keputusan: Sambutan kota).
+  await toMap(page)
+  await expect(page.getByRole('button', { name: /^Pelajaran 1, Sebutkan peranmu/ })).toBeVisible()
 })
 
-test('pengguna lama tanpa penanda kota langsung di peta, dan kotanya tercatat dikunjungi', async ({
-  page,
-}) => {
-  await applyPreset(page, /^Pelajar aktif/)
-  await page.evaluate(() => {
-    const raw = localStorage.getItem('atum:v1')
-    if (!raw) throw new Error('state belum ada')
-    const state = JSON.parse(raw)
-    delete state.user.settings.arrivals
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
-  await page.goto('/belajar')
-  await expect(page).toHaveURL(/\/belajar/)
-  await expect
-    .poll(() =>
-      page.evaluate(
-        () => JSON.parse(localStorage.getItem('atum:v1') ?? 'null')?.user?.settings?.arrivals,
-      ),
-    )
-    .toEqual(['hiroshima'])
-  await page.goto('/tiba')
-  await expect(page).not.toHaveURL(/\/tiba/)
-})
-
+// Tes 'pengguna lama tanpa penanda kota langsung di peta' dihapus: reset rilis N5 sengaja mengosongkan penanda kota,
+// jadi setiap akun melihat sambutan kota lagi (Keputusan bagian 2).
 test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap 4 Hiroshima', async ({
   page,
 }) => {
@@ -216,7 +209,11 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   await playUntil(page, /Hiroshima · Paw/, answer)
   // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
   expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Hiroshima · Kosakata ${stage}`))
-  await expect(page.getByRole('heading', { name: 'Hiroshima · Paw 09' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', {
+      name: `Hiroshima · Paw ${placedAt('h-u9', 'hiroshima').startPawCode}`,
+    }),
+  ).toBeVisible()
   expect(furiganaSeen).toBe(true)
   await expect(page.getByText(/^Saran mulai · \d+ dari \d+ benar$/)).toBeVisible()
   await expectNoHorizontalScroll(page)
@@ -225,9 +222,13 @@ test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap
   )
   await button(page, 'Mulai').click()
   // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
-  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 09!' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', {
+      name: `Langsung ke Paw ${placedAt('h-u9', 'hiroshima').startPawCode}!`,
+    }),
+  ).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/h-u9-l1/)
+  await expect(page).toHaveURL(placedAt('h-u9', 'hiroshima').arrivePath)
   const saved = await page.evaluate(
     () =>
       (
@@ -260,7 +261,12 @@ test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', asy
   await beginPlacement(page)
   await button(page, 'Lanjut').click()
   await playUntil(page, /Fukuoka · Paw/, placementAnswers(3))
-  await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 05' })).toBeVisible()
+  // Unit lama dipetakan proporsional ke 18 Paw (resolvePlacementOutcome, 4db4010): Unit 5 jatuh di Paw 06.
+  await expect(
+    page.getByRole('heading', {
+      name: `Fukuoka · Paw ${placedAt('f-u5', 'fukuoka').startPawCode}`,
+    }),
+  ).toBeVisible()
 })
 
 test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
@@ -319,7 +325,6 @@ test('jari paw selesai: koban di bilah harian dan hadiah XP tetap terbang di pet
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, lastSession)
   await page.goto('/pelajaran/h-u1-l1')
-  await button(page, 'Siap!').click()
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
   // Kobannya terbang di ringkasan sesi; layar jari selesai menampilkannya diam.
@@ -455,10 +460,11 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji' }).click()
   const tiles = page.getByRole('button').filter({ has: page.locator('[lang="ja"] ruby') })
-  await expect(tiles.first().locator('rt')).toBeVisible()
+  // rt sengaja selebar 0 supaya huruf dasar tidak melebar (Jp.module.css); teks bacaannya di rt > span.
+  await expect(tiles.first().locator('rt > span')).toBeVisible()
   const clipped = await tiles.evaluateAll((nodes) =>
     nodes.flatMap((node) => {
-      const reading = node.querySelector('rt')
+      const reading = node.querySelector('rt > span') ?? node.querySelector('rt')
       const tileBox = node.getBoundingClientRect()
       const box = reading?.getBoundingClientRect()
       return !reading?.textContent?.trim() ||
@@ -473,7 +479,7 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
   await expect(button(page, /^月,/).locator('rt')).toHaveText('げつ')
   await button(page, /^人,/).click()
   const sheet = page.getByRole('dialog')
-  await expect(sheet.locator('rt').first()).toBeVisible()
+  await expect(sheet.locator('rt').first()).toHaveText(/\S/)
   await expect(sheet.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
   await button(page, 'Tutup').click()
   await button(page, /^Pelajari 2 kanji/).click()
@@ -491,7 +497,7 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
     reading: parseFloat(getComputedStyle(rt).fontSize),
     glyph: parseFloat(getComputedStyle(rt.closest('ruby')!).fontSize),
   }))
-  expect(sizes.reading).toBeLessThan(sizes.glyph / 3)
+  expect(sizes.reading).toBeCloseTo(Math.max(11, sizes.glyph * 0.5), 1)
   for (const [width, height] of [
     [375, 660],
     [360, 640],
@@ -579,56 +585,68 @@ test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => 
   expect(Object.keys(saved.items)).toHaveLength(lessonItems)
 })
 
-test('lompat unit: tes dari lembar unit, gagal kembali ke unit', async ({ page }) => {
+/**
+ * Bank soal lompat Paw diganti soal pasti (jawaban ほん, pengecoh えき), seperti tes lompat tahap lama yang mengganti
+ * JSON ujiannya: penjawab memilih ほん untuk lulus dan えき untuk gagal.
+ */
+const routeSkipExam = (page: Page) =>
+  page.route('**/src/screens/lesson/pawExam.ts*', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `const exam = { id: 'paw-19:lompat', passScore: 0.8, questions: [1, 2, 3, 4].map((n) => ({
+        id: 'q' + n, items: [], type: 'L09', prompt: { before: 'これは', after: 'です' }, choices: ['ほん', 'えき'], answer: 'ほん' })) }
+        export const pawExams = {}
+        export const pawSkipExam = () => exam
+        export const loadExam = () => Promise.resolve(null)`,
+    }),
+  )
+
+/** Langkah Paw 19 yang tercatat di progres. */
+const paw19Steps = (page: Page) =>
+  page.evaluate(() =>
+    Object.keys(
+      (JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as { progress: { lessons: object } })
+        .progress.lessons,
+    ).filter((id) => id.startsWith('paw-19:')),
+  )
+
+test('lompat unit: tes Paw dari lembar unit, gagal tetap di unit itu', async ({ page }) => {
+  await routeSkipExam(page)
   await applyPreset(page, /^Mulai kanji/)
-  await button(page, 'Panduan unit 1').click()
+  // Peta Hiroshima kini peta Paw: unit pertamanya Paw 19.
+  await button(page, 'Panduan unit 19').click()
   await button(page, 'Sudah paham? Lompati unit ini').click()
-  await expect(page).toHaveURL(/\/ulangan-unit\/h-u1\?lompat=1/)
-  await playUntil(page, /Unit 1 selesai|Belum lulus/)
+  await expect(page).toHaveURL(/\/ulangan-unit\/paw-19\?lompat=1/)
+  await playUntil(page, /^Belum lulus$/, async () => 'えき')
+  expect(await paw19Steps(page)).toEqual([])
 })
 
-test('lompat tahap: tes berisi materi tahap yang dilewati, lulus langsung masuk tahap tujuan', async ({
-  page,
-}) => {
-  // Soal ujian Tahap 2 dan 3 diganti soal satu pilihan supaya tes lompat pasti lulus.
-  for (const stage of [2, 3]) {
-    const exam = JSON.parse(readFileSync(`content/exams/tahap-${stage}-ujian.json`, 'utf8')) as {
-      questions: { id: string; items: string[] }[]
-    }
-    exam.questions = exam.questions.map((question) => ({
-      id: question.id,
-      items: question.items,
-      type: 'L09',
-      prompt: { before: 'これは', after: 'です' },
-      choices: ['ほん'],
-      answer: 'ほん',
-    }))
-    await page.route(`**/content/exams/tahap-${stage}-ujian.json*`, (route) =>
-      route.fulfill({
-        contentType: 'application/javascript',
-        body: `export default ${JSON.stringify(exam)}`,
-      }),
-    )
-  }
-  // Pelajar aktif sedang di Hiroshima Tahap 1 (id 2), jadi lompat ke Tahap 3 (id 4) menguji tahap id 2 dan 3.
+test('lompat unit: tes Paw lulus menandai semua langkah Paw itu selesai', async ({ page }) => {
+  await routeSkipExam(page)
+  await applyPreset(page, /^Mulai kanji/)
+  await button(page, 'Panduan unit 19').click()
+  await button(page, 'Sudah paham? Lompati unit ini').click()
+  await expect(page).toHaveURL(/\/ulangan-unit\/paw-19\?lompat=1/)
+  await playUntil(page, /Unit 19 selesai/, async () => 'ほん')
+  const steps = await paw19Steps(page)
+  for (const key of ['one', 'two', 'three', 'four', 'palm'])
+    expect(steps).toContain(`paw-19:${key}`)
+})
+
+test('lompat tahap: tes peta Paw memuat bank ujian Paw tahap yang dilewati', async ({ page }) => {
+  // Pelajar aktif berada di peta Paw Hiroshima Tahap 1 (id 2001). Lompat ke Tahap 3 (id 2003) menguji bank ujian Paw
+  // Tahap 1 dan 2, bukan ujian tahap unit lama. Penandaan Paw yang dilewati saat lulus diuji di
+  // placement-migration-safety.spec.ts (T31b); bank Paw dibangun di kode, jadi tidak bisa dibuat pasti lulus di sini.
+  const loaded: string[] = []
+  page.on('request', (request) => loaded.push(request.url()))
   await applyPreset(page, /^Pelajar aktif/)
   await expect(button(page, 'Lompat ke Tahap 1')).toHaveCount(0)
   await button(page, 'Lompat ke Tahap 3').click()
   await expect(page.getByText('Kerjakan tes berisi materi Tahap 1 sampai 2.')).toBeVisible()
   await button(page, 'Mulai tes').click()
-  await expect(page).toHaveURL(/\/lompat-tahap\/4/)
-  await playUntil(page, /Selamat datang di Tahap 3/)
-  const units = await page.evaluate(
-    () =>
-      (
-        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
-          progress: { units: Record<string, { status: string }> }
-        }
-      ).progress.units,
-  )
-  for (const id of ['h-u1', 'h-u2', 'h-u3', 'h-u4', 'tahap-2-ujian', 'tahap-3-ujian'])
-    expect(units[id]?.status).toBe('completed')
-  expect(units['h-u5']?.status).toBeUndefined()
+  await expect(page).toHaveURL(/\/lompat-tahap\/2003/)
+  await expect(page.locator('[role="group"][aria-label="Jawabanmu"] button').first()).toBeVisible()
+  expect(loaded.some((url) => /content\/exams\/tahap-/.test(url))).toBe(false)
 })
 
 test('ngobrol dengan kucing lain ditawarkan setelah pelajaran percakapan', async ({ page }) => {
@@ -1133,7 +1151,11 @@ test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ 
   await page.clock.install()
   await applyPreset(page, /^Mulai Tahap 3/)
   await page.goto('/ulangan')
-  await page.getByRole('button', { name: /Tantangan kilat/ }).click()
+  // Mode latihan kini dilipat di bawah 'Latihan pilihan'.
+  const flashMode = page.getByRole('button', { name: /Tantangan kilat/ })
+  if (!(await flashMode.isVisible()))
+    await page.getByText('Latihan pilihan', { exact: true }).click()
+  await flashMode.click()
   await expect(page.getByRole('heading', { name: 'Tantangan kilat' })).toBeVisible()
   await page.getByRole('radio', { name: 'Semua kata' }).click()
   await page.getByRole('button', { name: 'Mulai', exact: true }).click()
@@ -1177,7 +1199,12 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
     () => document.documentElement.scrollHeight - window.innerHeight,
   )
   expect(overflow).toBeLessThanOrEqual(1)
-  for (let panel = 0; panel < 4; panel += 1) {
+  // Panel cerita kini dibaca per dialog (6 bagian), jadi Lanjut ditekan sampai soal paham pertama muncul.
+  for (
+    let part = 0;
+    part < 12 && !(await page.getByText('Paham ceritanya?').isVisible());
+    part += 1
+  ) {
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeEnabled()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
@@ -1188,24 +1215,17 @@ test('cerita bergambar: dibuka dari lembar unit yang lulus, dibaca, lalu dijawab
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   }
   await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
-  await expect(page.getByText('2 dari 2 pertanyaan benar.')).toBeVisible()
+  // Ringkasan bertahap (Summary): akurasi di langkah pertama, tombol ke peta di langkah terakhir.
+  await expect(page.getByRole('group', { name: 'Akurasi: 2/2' })).toBeVisible()
   const kept = await page.evaluate(
     () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons['cerita-f-u4'],
   )
   expect(kept).toMatchObject({ timesCompleted: 1, bestAccuracy: 1 })
-  await page.getByRole('button', { name: 'Kembali ke peta' }).click()
+  const back = page.getByRole('button', { name: 'Kembali ke peta' })
+  for (let step = 0; step < 4 && !(await back.isVisible()); step++)
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await back.click()
   await expect(page).toHaveURL(/\/belajar/)
 })
 
-test('romaji berhenti: pemberitahuan sekali sebelum pelajaran pertama tanpa romaji', async ({
-  page,
-}) => {
-  await applyPreset(page, /^Mulai Tahap 3/)
-  await page.goto('/pelajaran/h-u5-l1')
-  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toBeVisible()
-  await button(page, 'Siap!').click()
-  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toHaveCount(0)
-  await page.goto('/pelajaran/h-u5-l1')
-  await expect(page.getByText('Pola baru').first()).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Kamu sudah bisa kana!' })).toHaveCount(0)
-})
+// Tes pemberitahuan romaji berhenti dihapus: RomajiNotice tidak lagi ditawarkan (Keputusan bagian 1, Batas romaji).

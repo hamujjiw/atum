@@ -295,7 +295,7 @@
 .burstLight {
   background: repeating-conic-gradient(
     from 0deg,
-    color-mix(in srgb, var(--color-on-color) 18%, transparent) 0deg 12deg,
+    color-mix(in srgb, var(--color-done) 24%, transparent) 0deg 12deg,
     transparent 12deg 24deg
   );
 }
@@ -422,6 +422,21 @@
   background: none;
 }
 
+.scoreAwards .scoreAward:only-child {
+  grid-column: 2;
+}
+
+/* Hanya cincin skor (cerita, tanpa XP dan waktu): satu kolom di sumbu tengah layar. */
+.scoreAwards:has(> .scoreAward:only-child) {
+  grid-template-columns: 160px;
+  justify-content: center;
+  width: auto;
+}
+
+.scoreAwards:has(> .scoreAward:only-child) .scoreAward {
+  grid-column: 1;
+}
+
 .scoreAwards .scoreAward .awardBody {
   min-height: 0;
   padding: 0;
@@ -456,6 +471,10 @@
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
+}
+
+.scoreNeutral {
+  color: var(--color-primary-ink);
 }
 
 @media (max-height: 760px) {
@@ -570,7 +589,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-2);
-  color: var(--color-streak-ink);
+  color: var(--color-streak-text);
 }
 
 .streakHeading .nextCount {
@@ -835,6 +854,11 @@
 
 .trophyBase {
   fill: var(--yama-800);
+}
+
+.trophySheen {
+  transform: skewX(-18deg) translateX(0);
+  animation: trophy-sheen 4.6s var(--ease-out) infinite;
 }
 
 .trophyCat {
@@ -1122,6 +1146,18 @@
   }
 }
 
+@keyframes trophy-sheen {
+  0%,
+  18% {
+    transform: skewX(-18deg) translateX(0);
+  }
+
+  52%,
+  100% {
+    transform: skewX(-18deg) translateX(104px);
+  }
+}
+
 @keyframes streak-pop {
   0%,
   100% {
@@ -1149,7 +1185,8 @@
   .bannerJump,
   .bannerShine,
   .bannerStar,
-  .letter {
+  .letter,
+  .trophySheen {
     animation: none;
   }
 

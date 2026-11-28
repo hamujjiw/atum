@@ -192,13 +192,7 @@ for (const romaji of ['always', 'never'] as const) {
     await expect(
       page
         .locator('ruby')
-        .filter({ hasText: /^広ひろ$/ })
-        .locator('rt > span'),
-    ).toBeVisible()
-    await expect(
-      page
-        .locator('ruby')
-        .filter({ hasText: /^島しま$/ })
+        .filter({ hasText: /^広島ひろしま$/ })
         .locator('rt > span'),
     ).toBeVisible()
     if (shots) await page.screenshot({ path: `${process.env.ATUM_SHOTS}/noromaji-lesson.png` })

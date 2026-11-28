@@ -5,12 +5,13 @@ import { dueItemIds, REVIEW_SESSION_SIZE, type SrsItem } from './srs'
 import { chunk, sample, shuffle } from './shuffle'
 import { isOneMora } from './voice'
 import { exerciseSpelling, learnedKanjiOf } from './exerciseDisplay'
+import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 
 export const PRACTICE_KINDS = ['due', 'weak', 'listen', 'bare', 'pairs'] as const
 export type PracticeKind = (typeof PRACTICE_KINDS)[number]
 
 const PRACTICE_SIZE = 10
-const PAIRS_PER_ROUND = 5
+const PAIRS_PER_ROUND = MATCH_PAIRS
 const PAIR_ROUNDS = 3
 export const MIN_WORDS = 4
 
@@ -149,17 +150,27 @@ export function buildPractice(
   }
 
   if (kind === 'pairs') {
-    return chunk(
-      sample(matchingWords(uniquePairs(words), srs), PAIR_ROUNDS * PAIRS_PER_ROUND),
-      PAIRS_PER_ROUND,
-    )
+    const candidates = matchingWords(uniquePairs(words), srs)
+    if (candidates.length === 0) return []
+    const kanji = learnedKanjiOf(srs)
+    const keyOf = (item: Item) => ({
+      id: item.id,
+      left: exerciseSpelling(item.jp, item.kana ?? item.audioText, kanji),
+      right: item.meaning ?? '',
+    })
+    const rounds = chunk(sample(candidates, PAIR_ROUNDS * PAIRS_PER_ROUND), PAIRS_PER_ROUND)
       .filter((round) => round.length >= 3)
-      .map((round, index): MatchQuestion => ({
-        id: `p-${index}`,
-        type: 'L05',
-        pairs: round.map((item) => [item.jp, item.meaning ?? '']),
-        items: round.map((item) => item.id),
-      }))
+      .map((round) =>
+        candidates.length >= PAIRS_PER_ROUND && round.length < PAIRS_PER_ROUND
+          ? pickMatchItems(round, candidates, keyOf, PAIRS_PER_ROUND)
+          : round,
+      )
+    return rounds.map((round, index): MatchQuestion => ({
+      id: `p-${index}`,
+      type: 'L05',
+      pairs: round.map((item) => [item.jp, item.meaning ?? '']),
+      items: round.map((item) => item.id),
+    }))
   }
 
   const picks = sample(kind === 'listen' ? listenable(words) : words, PRACTICE_SIZE)

@@ -83,10 +83,12 @@ export type BadgeId = (typeof BADGE_IDS)[number]
  * pindah ke Kota 2 tanpa reset, dan pengguna lama mendapat tiket kotanya (`shiftCities` di store). Versi 9 memecah
  * Unit 3, 4, 6, dan 8 Hiroshima jadi dua paw (`splitUnits` di store). Versi 10 menyusun ulang Fukuoka
  * (`remapFukuoka`), lalu versi 11 menyusun ulang Hiroshima jadi `h-u1` sampai `h-u18` (`remapHiroshima`).
+ * Versi 12 (rilis N5, jalur Paw) memulai semua akun dari nol (`resetCurriculum` di store), jadi pemetaan versi 8
+ * sampai 11 dihapus.
  */
-export const CURRICULUM_VERSION = 11
+export const CURRICULUM_VERSION = 12
 /** Data dari versi sebelum ini diulang dari awal; versi sesudahnya dipindahkan tanpa kehilangan progres. */
-export const RESET_BEFORE_VERSION = 7
+export const RESET_BEFORE_VERSION = 12
 
 export function emptyProgress(): ProgressDoc {
   return { lessons: {}, units: {}, placement: null, guestLessonUsed: false }

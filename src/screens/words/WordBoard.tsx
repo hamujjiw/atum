@@ -142,7 +142,10 @@ export function WordBoard() {
                 <span className={styles.emoji} aria-hidden="true">
                   {item.emoji}
                 </span>
-                <Word item={item} className={styles.word} />
+                <Word
+                  item={item}
+                  className={cx(styles.word, item.jp.length > 6 && styles.wordLong)}
+                />
                 {level(item.id) > 0 && <Level level={level(item.id)} />}
               </button>
             ))}

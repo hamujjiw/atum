@@ -246,10 +246,10 @@ P_REST = R('Apoteker memberi saran terakhir. Dia bilang:', 'The pharmacist gives
 
 lesson(
     lambda: sesi(new=[ie],
-                 sents=[P_DOUSHIMASHITA, P_NODO_NETSU, P_IE_YASUMU, NODO_ITAI, KUSURI_KUDASAI, WASURENAIDE],
+                 sents=[P_DOUSHIMASHITA, P_NODO_NETSU, P_IE_YASUMU, NODO_ITAI, KUSURI_KUDASAI, WASURENAIDE, SHUKUDAI_NAKEREBA, P_ASA_KURU],
                  tasks=[P_TELL_SYMPTOM, P_REST, T_THROAT, T_COLD_MED, T_DONT_FORGET, T_PAY_HERE]),
     lambda: sesi(new=[takusan],
-                 sents=[P_MIZU_TAKUSAN, P_NANKAI_Q, P_SANKAI, P_TAKUSAN_NEMASU, HARAWANAKUTEMO, KAESANAIDE],
+                 sents=[P_MIZU_TAKUSAN, P_NANKAI_Q, P_SANKAI, P_TAKUSAN_NEMASU, HARAWANAKUTEMO, KAESANAIDE, SHUKUDAI_OOI],
                  tasks=[P_HOW_OFTEN, P_DOSAGE, T_NO_FEVER, T_NO_BATH, T_RETURN, T_MUST_GO]),
 )
 end_unit()
@@ -461,10 +461,10 @@ P_CHEER = R('Pak Tanaka tahu kamu ada ujian bahasa Jepang besok. Dia bilang:',
 
 lesson(
     lambda: sesi(new=[wataru],
-                 sents=[P_DENSHA_KIPPU, P_OKANE_IRERU_TO, P_WATARU, P_WATARU_MAE, OSU_TO, MICHI_OSHIETE],
+                 sents=[P_DENSHA_KIPPU, P_OKANE_IRERU_TO, P_WATARU, P_WATARU_MAE, OSU_TO, MICHI_OSHIETE, P_TAKUSAN_NEMASU],
                  tasks=[P_TRAM_HOW, P_TRAM_A, P_CROSS, T_PRESS, T_CAN_COOK, T_BEFORE_BED]),
     lambda: sesi(new=[ganbaru],
-                 sents=[GANBATTE, GANBARIMASU, P_NIHONGO_GANBARU, OYOGU_KOTO, NERU_MAE, MASSUGU_TO],
+                 sents=[GANBATTE, GANBARIMASU, P_NIHONGO_GANBARU, OYOGU_KOTO, NERU_MAE, MASSUGU_TO, SHINGOU_MIGI],
                  tasks=[P_CHEER, T_WAY, T_STRAIGHT, T_CAN_SWIM, T_SEND_LATER, T_READ_KANJI_Q]),
 )
 end_unit()

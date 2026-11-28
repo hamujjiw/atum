@@ -62,6 +62,10 @@ export interface Settings {
   /** Warna bulu dan mata kucingmu, dan namanya. Ada di pengaturan supaya ikut tersinkron tanpa migrasi. */
   look?: CatLook
   catName?: string
+  /** Kucing sudah diadopsi walau onboarding kosong (sesudah reset rilis N5), jadi layar kenalan tidak diulang. */
+  adopted?: boolean
+  /** Waktu progres di-reset untuk rilis N5; pemberitahuan tampil sekali lalu kolom ini dihapus. */
+  resetNotice?: number
 }
 
 export interface Onboarding {
@@ -180,6 +184,8 @@ export interface TestResult {
 export interface TestOutcome extends Outcome {
   passed: boolean
   score: number
+  /** Best recorded score before this attempt; absent on the first attempt. */
+  previousBest?: number
 }
 
 export interface ReviewResult {

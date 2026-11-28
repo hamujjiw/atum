@@ -36,10 +36,17 @@ interface SummaryProps {
   scoreNote?: string
   items?: ReactNode
   learning?: LearningProgress
+  /** Assessment evidence uses the same progress step as lesson completion. */
+  progress?: ReactNode
+  scoreDetail?: ReactNode
+  eyebrow?: ReactNode
+  scoreLabel?: string
+  scoreTone?: 'success' | 'primary'
   /** Kartu tambahan setelah lencana, misalnya ajakan santai. */
   extra?: ReactNode
   mood?: 'cheer' | 'sad'
   perfect?: boolean
+  initialStep?: 'score' | 'progress' | 'streak' | 'rewards'
   actions: ReactNode
 }
 
@@ -66,35 +73,40 @@ function AwardValue({
   wait,
   score,
   label,
+  tone,
 }: {
   value: string
   wait: number
   score: boolean
   label: string
+  tone: 'success' | 'primary'
 }) {
   const percent = /^(\d+)%$/.exec(value)
+  const fraction = /^(\d+)\/(\d+)$/.exec(value)
   const plain = /^(\+?)(\d+)$/.exec(value)
   const time = /^(\d+):(\d{2})$/.exec(value)
   const target = percent
     ? Number(percent[1])
-    : plain
-      ? Number(plain[2])
-      : time
-        ? Number(time[1]) * 60 + Number(time[2])
-        : 0
+    : fraction
+      ? Number(fraction[1])
+      : plain
+        ? Number(plain[2])
+        : time
+          ? Number(time[1]) * 60 + Number(time[2])
+          : 0
   const shown = useCountUp(target, wait, AWARD_DURATION)
-  if (score && percent)
+  if (score && (percent || fraction))
     return (
       <ProgressRing
-        value={target / 100}
+        value={target / (fraction ? Math.max(1, Number(fraction[2])) : 100)}
         reveal={{ delay: wait, duration: AWARD_DURATION }}
         size={160}
         strokeWidth={12}
-        tone="success"
+        tone={tone}
         className={styles.scoreRing}
       >
-        <div className={styles.scoreNumber}>
-          <strong>{shown}%</strong>
+        <div className={cx(styles.scoreNumber, tone === 'primary' && styles.scoreNeutral)}>
+          <strong>{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
           <span>{label}</span>
         </div>
       </ProgressRing>
@@ -112,12 +124,14 @@ export function Award({
   offset = 0,
   wait: start,
   score = false,
+  tone = 'success',
 }: {
   stat: SummaryStat
   index: number
   offset?: number
   wait?: number
   score?: boolean
+  tone?: 'success' | 'primary'
 }) {
   const wait = start ?? AWARD_START + offset + index * AWARD_STEP
   return (
@@ -135,7 +149,13 @@ export function Award({
       )}
       <div className={styles.awardBody} aria-hidden="true">
         {stat.tone === 'xp' && <XpIcon />}
-        <AwardValue value={stat.value} wait={wait + 100} score={score} label={stat.label} />
+        <AwardValue
+          value={stat.value}
+          wait={wait + 100}
+          score={score}
+          label={stat.label}
+          tone={tone}
+        />
       </div>
     </div>
   )
@@ -311,21 +331,30 @@ export function Summary({
   scoreNote,
   items,
   learning,
+  progress,
+  scoreDetail,
+  eyebrow,
+  scoreLabel,
+  scoreTone = 'success',
   extra,
   mood = 'cheer',
   perfect = false,
+  initialStep,
   actions,
 }: SummaryProps) {
   useScrollTop()
-  const [position, setPosition] = useState(0)
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
   const rewards = koban || outcome.badges.length > 0 || extra || (!learning && items)
   const steps = [
     'score',
-    ...(learning ? ['progress'] : []),
+    ...(learning || progress ? ['progress'] : []),
     'streak',
     ...(rewards ? ['rewards'] : []),
   ]
+  const [position, setPosition] = useState(() => {
+    const idx = initialStep ? steps.indexOf(initialStep) : 0
+    return idx >= 0 ? idx : 0
+  })
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (
@@ -367,7 +396,8 @@ export function Summary({
             step === 'streak' && styles.streakBody,
           )}
         >
-          {step === 'progress' && learning && (
+          {step === 'progress' && progress}
+          {step === 'progress' && !progress && learning && (
             <>
               <LearningGain progress={learning} />
               {items && (
@@ -443,6 +473,7 @@ export function Summary({
           </div>
         )}
         <div className={styles.center}>
+          {eyebrow}
           {cheer ? (
             <h1
               className={cx(styles.display, perfect && lettersDone && styles.shine)}
@@ -480,12 +511,13 @@ export function Summary({
                 stat.tone === 'xp' && /^\d+$/.test(stat.value) && Number(stat.value) > 0
                   ? { ...stat, value: `+${stat.value}` }
                   : stat.tone === 'acc'
-                    ? { ...stat, label: t.summary.accuracy }
+                    ? { ...stat, label: scoreLabel ?? t.summary.accuracy }
                     : stat
               }
               index={index}
               wait={stat.tone === 'acc' ? scoreAt : stat.tone === 'xp' ? xpAt : timeAt}
               score={stat.tone === 'acc'}
+              tone={scoreTone}
             />
           ))}
         </div>
@@ -494,6 +526,7 @@ export function Summary({
             {scoreNote}
           </p>
         )}
+        {scoreDetail}
       </div>
       <div className={styles.footer}>{footer}</div>
     </div>

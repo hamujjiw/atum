@@ -10,7 +10,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
+import { fileURLToPath } from 'node:url'
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const target = path.join(root, 'src/components/ui/setArtData.ts')
 const source = fs.readFileSync(target, 'utf8')
 
@@ -22,16 +24,23 @@ const ORDER = [
   'sekolah',
   'piyama',
   'pelaut',
+  'yatai',
+  'tsuyu',
+  'kissaten',
   'kimono',
   'ninja',
   'yukata',
   'dingin',
   'parfait',
   'penyihir',
+  'matcha',
+  'momiji',
   'peri',
   'kerajaan',
   'bulan',
+  'hanabi',
   'samurai',
+  'kaligrafer-kana',
 ]
 
 function readFinal(id) {
@@ -205,9 +214,10 @@ const NEW = {
         3.6,
       ) +
       shape('M95 50 Q120 56 145 50 Q147 56 145 61 Q120 67 95 61 Q93 56 95 50 Z', '#F2E6D6') +
-      line('M108 32 Q111 41 110 50', '#E3D3BE', 1.6) +
-      line('M132 32 Q129 41 130 50', '#E3D3BE', 1.6) +
-      dot(120, 56, 3.2, C.coral, 1.8) +
+      line('M108 28 Q111 39 110 50', '#D9C4AA', 1.8) +
+      line('M120 24 V51', '#D9C4AA', 1.6) +
+      line('M132 28 Q129 39 130 50', '#D9C4AA', 1.8) +
+      dot(120, 56, 3.4, C.coral, 1.8) +
       shine(104, 26, 5, 2.6, -25),
     body: body({
       base: C.cream,
@@ -365,12 +375,12 @@ const NEW = {
     top: 8,
     head:
       shape('M88 60 C85 36 102 26 120 26 C138 26 155 36 152 60 Z', C.mint, 3.6) +
-      line('M104 31 Q101 44 102 55', '#A5DDBA', 1.6) +
-      line('M120 27 V56', '#A5DDBA', 1.6) +
-      line('M136 31 Q139 44 138 55', '#A5DDBA', 1.6) +
+      line('M104 31 Q101 44 102 55', '#96D6AE', 1.8) +
+      line('M120 27 V56', '#96D6AE', 1.8) +
+      line('M136 31 Q139 44 138 55', '#96D6AE', 1.8) +
       shape('M85 52 Q120 60 155 52 Q158 59 154 65 Q120 73 86 65 Q82 59 85 52 Z', C.mint, 2.4) +
       [94, 102, 110, 118, 126, 134, 142, 150]
-        .map((x) => line(`M${x} ${57 + Math.abs(x - 120) * 0.05} v6`, '#A5DDBA', 1.6))
+        .map((x) => line(`M${x} ${57 + Math.abs(x - 120) * 0.05} v6`, '#96D6AE', 1.6))
         .join('') +
       dot(120, 19, 10, C.cream, 2.4) +
       shine(116, 15, 3.4, 1.8, -25) +
@@ -386,8 +396,9 @@ const NEW = {
           C.mint,
         ) +
         shape('M97 184 Q92 196 94 208 Q99 211 105 208 Q103 196 107 186 Z', C.mint) +
-        line('M95.5 196 Q100 197.5 104.5 196', C.white, 1.6) +
-        line('M95 202 Q100 203.5 105 202', C.white, 1.6) +
+        line('M95.5 196 Q100 197.5 104.5 196', C.white, 1.8) +
+        line('M95 202 Q100 203.5 105 202', C.white, 1.8) +
+        line('M96 208 v4 M100 209 v4 M104 208 v4', '#93D3AE', 1.6) +
         `<rect x="128" y="193" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
         `<rect x="128" y="204" width="12" height="5.4" rx="2.7" fill="#D4B392" stroke="${INK}" stroke-width="1.8"/>` +
         line(
@@ -422,6 +433,8 @@ const NEW = {
         2.4,
       ) +
       line('M110 34 Q120 36 130 33', '#EAD9C0', 1.4) +
+      shape('M114 25 C109 21 112 17 118 21 Z', C.mint, 1.6) +
+      shape('M127 25 C132 21 129 17 123 21 Z', C.mint, 1.6) +
       line('M121 21 Q123 13 129 10', INK, 2) +
       dot(121, 20, 5.6, '#EF6F7A', 2.2) +
       shine(119, 18, 1.8, 1, -30, '.7'),
@@ -549,6 +562,301 @@ const NEW = {
       front: moon(124, 197, 12.5, -25, true) + line('M68 208 Q120 219 172 208', C.butter, 2.6),
     }),
   },
+
+  // Penjaga Yatai Hakata: topi casquette kedai bundar berpin mangkuk; happi indigo kerah krem & ombak seigaiha.
+  yatai: {
+    top: 30,
+    head:
+      shape('M89 58 C86 42 101 33 120 33 C139 33 154 42 151 58 Q120 64 89 58 Z', '#6E85A8', 3.6) +
+      shape('M92 52 Q120 57 148 52 Q151 58 148 61 Q120 67 92 61 Q89 58 92 52 Z', '#F7EFE2', 2.2) +
+      shape('M90 59 Q120 66 150 59 Q145 67 120 68.5 Q95 67 90 59 Z', '#5E7599', 2.4) +
+      dot(120, 33, 3.2, '#E07A73', 1.8) +
+      // Pin mangkuk ramen bulat di depan topi.
+      shape(
+        'M113 47 Q120 49 127 47 C127 52.5 124 55 120 55 C116 55 113 52.5 113 47 Z',
+        '#E07A73',
+        1.8,
+      ) +
+      line('M115 49.5 Q120 51 125 49.5', '#F7EFE2', 1.3) +
+      line(
+        'M117 44 Q118 41.5 117 39.5 M120 43.5 Q121 41 120 39 M123 44 Q124 41.5 123 39.5',
+        '#F7EFE2',
+        1.3,
+      ) +
+      shine(103, 41, 4.4, 2.1, -20),
+    body: body({
+      base: '#6E85A8',
+      cuff: '#F7EFE2',
+      seam: '#52688C',
+      front:
+        // Kerah happi lipat krem.
+        shape(
+          'M102 171 Q107 188 120 198 Q133 188 138 171 L147 171 Q141 190 120 207 Q99 190 93 171 Z',
+          '#F7EFE2',
+          2.2,
+        ) +
+        // Kancing tali silang merah lentera di dada.
+        line('M112 195 Q120 198 128 195', '#E07A73', 2.6) +
+        dot(112, 195, 2.2, '#E07A73', 1.4) +
+        dot(128, 195, 2.2, '#E07A73', 1.4) +
+        // Ombak seigaiha sederhana di kelim bawah.
+        line(
+          'M72 211 Q79 203 86 211 Q93 203 100 211 Q107 203 114 211 Q121 203 128 211 Q135 203 142 211 Q149 203 156 211 Q163 203 169 211',
+          '#F7EFE2',
+          2,
+        ) +
+        line(
+          'M76 214 Q83 208 90 214 Q97 208 104 214 Q111 208 118 214 Q125 208 132 214 Q139 208 146 214 Q153 208 160 214',
+          '#E07A73',
+          1.4,
+        ) +
+        shine(84, 190, 4.8, 2.2, -55),
+    }),
+  },
+
+  // Hari Hujan Tsuyu: topi sou'wester kuning membulat; jas hujan kuning berkancing besar, capelet bergelombang, kelim biru.
+  tsuyu: {
+    top: 26,
+    head:
+      shape('M94 56 C93 37 105 29 120 29 C135 29 147 37 146 56 Z', '#F6D879', 3.6) +
+      shape('M95 49 Q120 53.5 145 49 L146 55 Q120 59.5 94 55 Z', '#9BC3E4', 2) +
+      shape(
+        'M79 58 Q120 49 161 58 Q166 65 154 67.5 Q120 73 86 67.5 Q74 65 79 58 Z',
+        '#F6D879',
+        3.6,
+      ) +
+      // Tali dagu dekoratif pendek di pinggir topi (tidak menutup pipi).
+      line('M87 65 Q85 70 88 73', '#9BC3E4', 2.2) +
+      line('M153 65 Q155 70 152 73', '#9BC3E4', 2.2) +
+      dot(120, 40, 2.4, '#FAF9F5', 0) +
+      shine(107, 37, 4.6, 2.2, -22),
+    body: body({
+      base: '#F6D879',
+      cuff: '#9BC3E4',
+      seam: '#D8B452',
+      front:
+        // Kerah capelet bergelombang seperti tetes hujan.
+        shape(
+          'M72 175 Q120 185 168 175 Q170 183 162 187 Q154 191 146 187 Q137 193 128 188 Q120 194 112 188 Q103 193 94 187 Q86 191 78 187 Q70 183 72 175 Z',
+          '#FCE494',
+          2.2,
+        ) +
+        // Kancing bulat besar biru awan & saku bundar.
+        line('M120 191 V216', '#D8B452', 1.5) +
+        dot(120, 197, 3.8, '#9BC3E4', 2) +
+        dot(120, 208, 3.8, '#9BC3E4', 2) +
+        shape(
+          'M84 199 Q91 201 98 199 L98 206 C98 210 94 212 91 212 C88 212 84 210 84 206 Z',
+          '#FAF9F5',
+          1.8,
+        ) +
+        shape(
+          'M142 199 Q149 201 156 199 L156 206 C156 210 152 212 149 212 C146 212 142 210 142 206 Z',
+          '#FAF9F5',
+          1.8,
+        ) +
+        // Kelim biru awan.
+        line('M68 212 Q120 220 172 212', '#9BC3E4', 4.4),
+    }),
+  },
+
+  // Barista Kissaten Retro: topi pelayan kafe moka bergaris krem; kemeja putih, rompi moka, dasi kupu-kupu ceri & celemek.
+  kissaten: {
+    top: 31,
+    head:
+      shape('M92 59 C90 42 103 34 120 34 C137 34 150 42 148 59 Q120 65 92 59 Z', '#A8846D', 3.6) +
+      shape('M91 52 Q120 57.5 149 52 L149.5 59 Q120 65 90.5 59 Z', '#FAF5ED', 2.2) +
+      line('M94 55.5 Q120 61 146 55.5', '#DB7B7C', 1.6) +
+      dot(120, 44, 3.2, '#DB7B7C', 1.8) +
+      shine(105, 42, 4.4, 2, -18),
+    body: body({
+      base: '#FAF5ED',
+      cuff: '#EFE4D6',
+      seam: '#C9B3A1',
+      front:
+        // Rompi kafe moka.
+        shape(
+          'M88 172 Q103 177 120 190 Q137 177 152 172 L156 202 Q120 209 84 202 Z',
+          '#A8846D',
+          2.2,
+        ) +
+        // Kerah kemeja putih di bawah dagu.
+        shape('M103 172 Q112 178 120 185 Q111 186 104 181 Z', '#FAF5ED', 1.8) +
+        shape('M137 172 Q128 178 120 185 Q129 186 136 181 Z', '#FAF5ED', 1.8) +
+        // Dasi kupu-kupu ceri tepat di y: 185.
+        bow(120, 185, 0.72, '#DB7B7C', '#C46466') +
+        // Kancing rompi & celemek pinggang putih susu.
+        dot(120, 195, 2.4, '#FAF5ED', 1.6) +
+        shape('M72 201 Q120 208 168 201 L170 214 Q120 220 70 214 Z', '#FAF5ED', 2.2) +
+        line('M74 202 Q120 209 166 202', '#DB7B7C', 2),
+    }),
+  },
+
+  // Peracik Matcha: baret hijau matcha miring lembut berkuncup daun teh; samue hijau matcha berlapis krem & obi hojicha.
+  matcha: {
+    top: 24,
+    head:
+      '<g transform="rotate(8 120 56)">' +
+      shape('M86 57 C80 42 98 33 120 33 C142 33 160 42 154 57 Q120 65 86 57 Z', '#95B88F', 3.6) +
+      line('M90 53 Q120 60 150 53', '#7A9E74', 1.8) +
+      // Kuncup daun teh bundar mungil di puncak.
+      line('M120 33 Q121 27 123 25', INK, 2) +
+      shape('M120 31 C112 29 109 22 115 21 C120 21 122 27 120 31 Z', '#B7D6AE', 1.8) +
+      shape('M122 30 C128 24 135 24 134 30 C131 33 125 32 122 30 Z', '#7EA578', 1.8) +
+      shine(103, 42, 4.8, 2.2, -16) +
+      '</g>',
+    body: body({
+      base: '#95B88F',
+      cuff: '#84A87E',
+      seam: '#6E9168',
+      front:
+        // Lapis dalam krem susu & kerah silang samue.
+        shape('M102 171 Q120 183 138 171 Q128 190 120 197 Q112 190 102 171 Z', '#F9F4E8', 2) +
+        shape('M137 171 Q130 185 117 195 Q113 192 112 188 Q124 181 129 171 Z', '#84A87E', 2) +
+        shape('M103 171 Q111 188 128 201 Q132 199 134 195 Q119 186 111 171 Z', '#95B88F', 2) +
+        // Obi kain tipis cokelat hojicha.
+        shape(
+          'M65 198 Q120 206 175 198 Q176 202.5 175 207 Q120 215 65 207 Q64 202.5 65 198 Z',
+          '#C7A282',
+          2.2,
+        ) +
+        line('M67 202.5 Q120 210.5 173 202.5', '#F9F4E8', 1.8) +
+        dot(140, 205, 3.2, '#F9F4E8', 1.8) +
+        shine(84, 190, 4.6, 2.2, -55),
+    }),
+  },
+
+  // Gugur Daun Momiji (Hiroshima): baret rajut merah maple berpin daun momiji emas; kardigan maple, syal ginkgo.
+  momiji: {
+    top: 28,
+    head:
+      shape('M86 58 C80 42 98 32 120 32 C142 32 160 42 154 58 Q120 66 86 58 Z', '#DA7B6B', 3.6) +
+      line('M104 36 Q102 47 104 56', '#C26657', 1.6) +
+      line('M120 33 V58', '#C26657', 1.6) +
+      line('M136 36 Q138 47 136 56', '#C26657', 1.6) +
+      shape('M87 53 Q120 60 153 53 Q154 58 152 61 Q120 68 88 61 Q86 58 87 53 Z', '#C96D5E', 2.2) +
+      // Pin daun momiji bulat warna emas ginkgo.
+      shape(
+        'M138 46 C135 40 140 37 142 42 C145 37 150 40 146 45 C151 45 151 50 145 50 C145 53 141 53 141 49 C136 51 134 47 138 46 Z',
+        '#F0C674',
+        1.8,
+      ) +
+      shine(103, 41, 4.6, 2.2, -20),
+    body: body({
+      base: '#DA7B6B',
+      cuff: '#F8EFE2',
+      seam: '#B95E4F',
+      front:
+        // Belahan tengah krem kardigan dengan kancing kayu bulat.
+        shape('M112 184 H128 L129 216 Q120 217 111 216 Z', '#F8EFE2', 2) +
+        dot(120, 194, 3.2, '#F0C674', 1.8) +
+        dot(120, 204, 3.2, '#F0C674', 1.8) +
+        dot(120, 212, 3.2, '#F0C674', 1.8) +
+        // Syal lilit pendek emas ginkgo di bawah dagu (y: 180–188).
+        shape(
+          'M85 178 Q120 187 155 178 Q157 183 153 187 Q120 195 87 187 Q83 183 85 178 Z',
+          '#F0C674',
+          2.2,
+        ) +
+        line('M91 183.5 Q120 190.5 149 183.5', '#F8EFE2', 1.6) +
+        // Motif titik daun kecil di kelim bawah.
+        dot(82, 209, 2.2, '#F0C674', 0) +
+        dot(95, 211, 2.2, '#F8EFE2', 0) +
+        dot(145, 211, 2.2, '#F8EFE2', 0) +
+        dot(158, 209, 2.2, '#F0C674', 0),
+    }),
+  },
+
+  // Malam Kembang Api: boater malam indigo berpita emas & percikan kembang api; yukata indigo berpercikan & pita obi besar belakang.
+  hanabi: {
+    top: 26,
+    head:
+      shape('M98 55 C97 41 107 34 120 34 C133 34 143 41 142 55 Z', '#546894', 3.6) +
+      shape('M98 48 Q120 52 142 48 L142.5 54 Q120 58 97.5 54 Z', '#F7D782', 2) +
+      shape('M83 56 Q120 49 157 56 Q161 62 152 64 Q120 69 88 64 Q79 62 83 56 Z', '#546894', 3.6) +
+      line('M91 59.5 Q120 56 149 59.5', '#F7D782', 1.5) +
+      // Bola kembang api kecil (titik kelopak membulat emas & koral).
+      [0, 60, 120, 180, 240, 300]
+        .map((a) => {
+          const t = (a * Math.PI) / 180
+          return dot(fmt(135 + 5.2 * Math.cos(t)), fmt(42 + 5.2 * Math.sin(t)), 2.2, '#F0928E', 1.2)
+        })
+        .join('') +
+      dot(135, 42, 2.6, '#F7D782', 1.4) +
+      star(108, 43, 3.2, '#F7D782', 1.2) +
+      shine(105, 38, 3.8, 1.8, -20),
+    body: body({
+      base: '#546894',
+      cuff: '#475B87',
+      seam: '#3A4C73',
+      motif: {
+        size: 20,
+        tile:
+          '<circle cx="5" cy="5" r="2.2" fill="#F7D782"/>' +
+          '<circle cx="15" cy="14" r="2" fill="#F0928E"/>' +
+          '<circle cx="15" cy="5" r="1.1" fill="#FFFFFF"/>' +
+          '<circle cx="5" cy="14" r="1.1" fill="#F7D782"/>',
+      },
+      front:
+        // Kerah yukata putih bersih.
+        shape('M140 171 Q133 186 121 195 Q117 193 115 189 Q127 182 132 171 Z', C.white, 2) +
+        shape('M100 171 Q108 189 126 201 Q130 199 132 195 Q117 187 109 171 Z', C.white, 2) +
+        // Obi koral berbusur besar.
+        shape(
+          'M64 197 Q120 206 176 197 Q178 202.5 176 208 Q120 217 64 208 Q62 202.5 64 197 Z',
+          '#F0928E',
+          2.4,
+        ) +
+        line('M66 203 Q120 212 174 203', '#F7D782', 2.4) +
+        bow(120, 205, 0.85, '#F0928E', '#F7D782'),
+    }),
+    back:
+      // Pita obi kupu-kupu besar membulat mengintip di kiri & kanan pinggang belakang.
+      shape('M75 196 C57 184 44 193 48 204 C51 214 64 214 75 206 Z', '#F0928E', 3.4) +
+      shape('M165 196 C183 184 196 193 192 204 C189 214 176 214 165 206 Z', '#F0928E', 3.4) +
+      line('M53 200 Q61 201 70 201', '#F7D782', 2) +
+      line('M187 200 Q179 201 170 201', '#F7D782', 2) +
+      shine(56, 195, 3.2, 1.6, -25) +
+      shine(184, 195, 3.2, 1.6, 25),
+  },
+
+  // Kaligrafer Kana (Eksklusif): baret tinta abu lembut berpin ume; haori washi krem, lapis abu tinta, obi merah hanko & enso.
+  'kaligrafer-kana': {
+    top: 28,
+    head:
+      shape('M86 58 C80 42 98 32 120 32 C142 32 160 42 154 58 Q120 66 86 58 Z', '#6D717D', 3.6) +
+      line('M90 53 Q120 60 150 53', '#565A66', 1.8) +
+      dot(120, 31, 3.2, '#6D717D', 2) +
+      // Pin bunga ume 5 kelopak putih berinti merah stempel hanko.
+      [0, 72, 144, 216, 288]
+        .map((a) => {
+          const t = ((a - 90) * Math.PI) / 180
+          return dot(fmt(139 + 3.6 * Math.cos(t)), fmt(47 + 3.6 * Math.sin(t)), 2.7, '#F7F0E2', 1.4)
+        })
+        .join('') +
+      dot(139, 47, 2.3, '#D96F6C', 0) +
+      shine(103, 41, 4.8, 2.2, -18),
+    body: body({
+      base: '#F7F0E2',
+      cuff: '#6D717D',
+      seam: '#C9BEA8',
+      front:
+        // Rompi/lapis haori abu tinta di kiri & kanan dada.
+        shape('M84 171 Q98 175 108 188 L104 215 Q85 215 74 210 Z', '#6D717D', 2.2) +
+        shape('M156 171 Q142 175 132 188 L136 215 Q155 215 166 210 Z', '#6D717D', 2.2) +
+        // Motif lingkaran kuas enso kecil membulat di dada washi.
+        line('M124 184 A6.5 6.5 0 1 0 125.5 190', '#6D717D', 2.6) +
+        // Obi merah stempel hanko.
+        shape(
+          'M66 199 Q120 207 174 199 Q175 203.5 174 208 Q120 216 66 208 Q65 203.5 66 199 Z',
+          '#D96F6C',
+          2.2,
+        ) +
+        line('M68 203.5 Q120 211.5 172 203.5', '#F7F0E2', 1.6) +
+        `<rect x="115" y="200" width="10" height="10" rx="2.5" fill="#F7F0E2" stroke="${INK}" stroke-width="1.8"/>` +
+        dot(120, 205, 2.1, '#D96F6C', 0),
+    }),
+  },
 }
 
 // Kimono: topi final dari lembar gaya; badan dibangun ulang dari kerangka dengan warna dan detail depan yang sama,
@@ -642,6 +950,7 @@ const HAT_VARIANTS = {
           '#7F8ACF',
           3.6,
         ) +
+        line('M90 63.5 Q120 67.5 150 63.5', C.butter, 2) +
         moon(131, 45, 8.4, -25) +
         star(112, 44, 3, C.butter, 1.4) +
         star(122, 33, 2.4, C.butter, 1.2) +
@@ -674,10 +983,11 @@ for (const id of ORDER) ART[id] = FINAL.includes(id) ? readFinal(id) : NEW[id]
 ART.kimono = { ...ART.kimono, body: KIMONO_BODY }
 
 const esc = (s) => s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+const propKey = (id) => (/^[a-zA-Z_$][\w$]*$/.test(id) ? id : `'${id}'`)
 const entries = ORDER.map((id) => {
   const a = ART[id]
   return [
-    `  ${id}: {`,
+    `  ${propKey(id)}: {`,
     `    top: ${a.top},`,
     `    head: '${esc(a.head)}',`,
     `    body: '${esc(a.body)}',`,

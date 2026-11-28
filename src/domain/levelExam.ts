@@ -1,5 +1,6 @@
 import { cityOfStage, HIDDEN_CITIES } from './city'
 import type { Course, ExamContent, Question } from './content'
+import { isPawMapCity, pawMapDone, pawStageExamsOf, unitDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 import { sample, shuffle } from './shuffle'
 
@@ -20,10 +21,26 @@ export function levelExamOf(course: Course, progress: ProgressDoc, level: string
     level,
     city,
     stageId: last.id,
-    examIds: stages.flatMap((stage) => (stage.exam ? [stage.exam.id] : [])),
+    // Kota peta Paw diuji dari Paw-nya kalau Paw kota itu tuntas; ujian tahap lamanya dipakai untuk akun unit lama.
+    examIds: stages.flatMap((stage) => {
+      if (!stage.exam) return []
+      const stageCity = cityOfStage(course, stage)
+      if (!isPawMapCity(stageCity)) return [stage.exam.id]
+      const cityExamStages = stages.filter(
+        (entry) => entry.exam && cityOfStage(course, entry) === stageCity,
+      )
+      if (pawMapDone(progress, stageCity)) {
+        return stage === cityExamStages.at(-1)
+          ? pawStageExamsOf(stageCity).map((exam) => exam.id)
+          : []
+      }
+      return stage.units.every((unit) => progress.units[unit.id]?.status === 'completed')
+        ? [stage.exam.id]
+        : []
+    }),
     unlocked:
       Boolean(saved) ||
-      (units.length > 0 && units.every((unit) => progress.units[unit.id]?.status === 'completed')),
+      (units.length > 0 && units.every((unit) => unitDone(course, progress, unit.id))),
     passed: saved?.status === 'completed',
   }
 }

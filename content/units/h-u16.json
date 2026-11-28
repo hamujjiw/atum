@@ -1111,7 +1111,21 @@
             {
               "id": "q3",
               "type": "L02",
-              "audioText": "えきまでのみちをおしえてください",
+              "audioText": "きょうはたくさんねます",
+              "choices": [
+                "今日はたくさんねます。",
+                "今日はそうじしなくてもいいです。",
+                "今日はどこも行きたくないです。"
+              ],
+              "answer": "今日はたくさんねます。",
+              "items": ["vocab:kyou", "vocab:takusan", "vocab:nemasu"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Tolong beri tahu jalan ke stasiun."
+              },
               "choices": [
                 "駅までの道をおしえてください。",
                 "日本のうたをおしえてください。",
@@ -1121,45 +1135,43 @@
               "items": ["pattern:te-kudasai", "vocab:eki", "vocab:michi", "vocab:oshiemasu"]
             },
             {
-              "id": "q4",
-              "type": "L04",
-              "prompt": {
-                "id": "Tombol yang mana yang ditekan?"
-              },
-              "choices": [
-                "どのボタンをおしますか。",
-                "ねるまえに、何をしますか。",
-                "何時にうちを出ますか。"
-              ],
-              "answer": "どのボタンをおしますか。",
-              "items": ["vocab:botan", "vocab:oshimasu"]
-            },
-            {
               "id": "q5",
               "type": "L09",
               "prompt": {
-                "id": "Tolong tekan tombol ini.",
-                "before": "このボタンを",
-                "after": "ください。"
+                "id": "Tombol yang mana yang ditekan?",
+                "before": "どの",
+                "after": "をおしますか。"
               },
-              "choices": ["おして", "おくって", "ならって"],
-              "answer": "おして",
+              "choices": ["ボタン", "パソコン", "しんごう"],
+              "answer": "ボタン",
+              "items": ["vocab:botan", "vocab:oshimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Jangan tekan tombol ini."
+              },
+              "tokens": ["この", "ボタン", "は", "おさないで", "ください"],
+              "distractors": ["出ます", "や"],
               "items": [
                 "pattern:kono",
-                "pattern:te-kudasai",
+                "pattern:naide-kudasai",
                 "vocab:kono",
                 "vocab:botan",
                 "vocab:oshimasu"
               ]
             },
             {
-              "id": "q6",
-              "type": "L06",
+              "id": "q7",
+              "type": "L09",
               "prompt": {
-                "id": "Kalau menekan tombol ini, tiketnya keluar."
+                "id": "Kalau menekan tombol ini, tiketnya keluar.",
+                "before": "このボタンを",
+                "after": "と、きっぷが出ます。"
               },
-              "tokens": ["この", "ボタン", "を", "おす", "と", "きっぷ", "が", "出ます"],
-              "distractors": ["ならいます", "や"],
+              "choices": ["おす", "出る", "わたる"],
+              "answer": "おす",
               "items": [
                 "pattern:kono",
                 "pattern:to-jouken",
@@ -1169,18 +1181,6 @@
                 "vocab:kippu",
                 "vocab:demasu"
               ]
-            },
-            {
-              "id": "q7",
-              "type": "L09",
-              "prompt": {
-                "id": "Saya keluar rumah jam delapan.",
-                "before": "八時にいえを",
-                "after": "。"
-              },
-              "choices": ["出ます", "おくります", "おします"],
-              "answer": "出ます",
-              "items": ["vocab:ie", "vocab:demasu"]
             },
             {
               "id": "q8",
@@ -1291,6 +1291,116 @@
             {
               "id": "q1",
               "type": "L04",
+              "layout": "picture",
+              "prompt": {
+                "id": "berusaha, semangat"
+              },
+              "choices": ["がんばります", "できます", "出ます", "とります"],
+              "answer": "がんばります",
+              "items": ["vocab:ganbarimasu"]
+            },
+            {
+              "id": "q2",
+              "type": "L02",
+              "audioText": "にほんごをがんばります",
+              "choices": [
+                "日本語をがんばります。",
+                "毎週日本語をならっています。",
+                "日本へ来るまえに、日本語をならいました。"
+              ],
+              "answer": "日本語をがんばります。",
+              "items": ["vocab:nihongo", "vocab:ganbarimasu"]
+            },
+            {
+              "id": "q3",
+              "type": "L02",
+              "audioText": "しんごうをみぎへまがってください",
+              "choices": [
+                "しんごうを右へまがってください。",
+                "わたるまえに、右と左を見てください。",
+                "駅までの道をおしえてください。"
+              ],
+              "answer": "しんごうを右へまがってください。",
+              "items": ["pattern:te-kudasai", "vocab:shingou", "vocab:migi"]
+            },
+            {
+              "id": "q4",
+              "type": "L04",
+              "prompt": {
+                "id": "Semangat, ya."
+              },
+              "choices": [
+                "がんばってください。",
+                "日本のうたをおしえてください。",
+                "道をわたってください。"
+              ],
+              "answer": "がんばってください。",
+              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
+            },
+            {
+              "id": "q5",
+              "type": "L09",
+              "prompt": {
+                "id": "Sebelum tidur, saya membaca buku.",
+                "before": "ねるまえに、本を",
+                "after": "。"
+              },
+              "choices": ["読みます", "わたります", "出ます"],
+              "answer": "読みます",
+              "items": ["pattern:mae-ni", "vocab:nemasu", "vocab:hon", "vocab:yomimasu"]
+            },
+            {
+              "id": "q6",
+              "type": "L06",
+              "prompt": {
+                "id": "Tolong seberangi jalannya."
+              },
+              "tokens": ["道", "を", "わたって", "ください"],
+              "distractors": ["おしえます", "と"],
+              "items": ["pattern:te-kudasai", "vocab:michi", "vocab:watarimasu"]
+            },
+            {
+              "id": "q7",
+              "type": "L09",
+              "prompt": {
+                "id": "Kamu belajar dari siapa?",
+                "before": "だれに",
+                "after": "か。"
+              },
+              "choices": ["ならいました", "おくりました", "がんばりました"],
+              "answer": "ならいました",
+              "items": ["vocab:dare", "vocab:naraimasu"]
+            },
+            {
+              "id": "q8",
+              "type": "L04",
+              "instruction": "Pilih jawaban yang pas",
+              "prompt": {
+                "id": "Pak Tanaka tahu kamu ada ujian bahasa Jepang besok. Dia bilang:",
+                "jp": "がんばってください。"
+              },
+              "choices": ["はい、がんばります。", "日本語をがんばります。", "少しできます。"],
+              "answer": "はい、がんばります。",
+              "items": ["vocab:hai", "vocab:ganbarimasu"]
+            },
+            {
+              "id": "q9",
+              "type": "L04",
+              "instruction": "Pilih kalimat yang pas",
+              "prompt": {
+                "id": "Kamu tersesat dan tidak tahu jalan ke stasiun. Kamu bertanya ke orang di jalan ..."
+              },
+              "choices": [
+                "駅までの道をおしえてください。",
+                "道がわかりません。",
+                "まっすぐ行くと、駅があります。"
+              ],
+              "answer": "駅までの道をおしえてください。",
+              "items": ["pattern:te-kudasai", "vocab:eki", "vocab:michi", "vocab:oshiemasu"]
+            },
+            {
+              "id": "q10",
+              "type": "L04",
               "instruction": "Pilih jawaban yang pas",
               "prompt": {
                 "id": "Turis bertanya jalan ke stasiun. Stasiunnya lurus saja:",
@@ -1309,122 +1419,6 @@
                 "vocab:eki",
                 "vocab:arimasu"
               ]
-            },
-            {
-              "id": "q2",
-              "type": "L06",
-              "prompt": {
-                "id": "Kamu belajar dari siapa?"
-              },
-              "tokens": ["だれ", "に", "ならいました", "か"],
-              "distractors": ["できます", "へ"],
-              "items": ["vocab:dare", "vocab:naraimasu"]
-            },
-            {
-              "id": "q3",
-              "type": "L04",
-              "prompt": {
-                "id": "Sebelum tidur, saya membaca buku."
-              },
-              "choices": [
-                "ねるまえに、本を読みます。",
-                "ねるまえに、何をしますか。",
-                "毎日本を読みます。"
-              ],
-              "answer": "ねるまえに、本を読みます。",
-              "items": ["pattern:mae-ni", "vocab:nemasu", "vocab:hon", "vocab:yomimasu"]
-            },
-            {
-              "id": "q4",
-              "type": "L04",
-              "instruction": "Pilih kalimat yang pas",
-              "prompt": {
-                "id": "Kamu tersesat dan tidak tahu jalan ke stasiun. Kamu bertanya ke orang di jalan ..."
-              },
-              "choices": [
-                "駅までの道をおしえてください。",
-                "道がわかりません。",
-                "まっすぐ行くと、駅があります。"
-              ],
-              "answer": "駅までの道をおしえてください。",
-              "items": ["pattern:te-kudasai", "vocab:eki", "vocab:michi", "vocab:oshiemasu"]
-            },
-            {
-              "id": "q5",
-              "type": "L09",
-              "prompt": {
-                "id": "Kalau jalan lurus, ada stasiun.",
-                "before": "",
-                "after": "行くと、駅があります。"
-              },
-              "choices": ["まっすぐ", "ぜんぶ", "よく"],
-              "answer": "まっすぐ",
-              "items": [
-                "pattern:to-jouken",
-                "vocab:massugu",
-                "vocab:ikimasu",
-                "vocab:eki",
-                "vocab:arimasu"
-              ]
-            },
-            {
-              "id": "q6",
-              "type": "L09",
-              "prompt": {
-                "id": "Tolong seberangi jalannya.",
-                "before": "",
-                "after": "をわたってください。"
-              },
-              "choices": ["道", "てがみ", "うた"],
-              "answer": "道",
-              "items": ["pattern:te-kudasai", "vocab:michi", "vocab:watarimasu"]
-            },
-            {
-              "id": "q7",
-              "type": "L04",
-              "layout": "picture",
-              "prompt": {
-                "id": "berusaha, semangat"
-              },
-              "choices": ["がんばります", "できます", "出ます", "見ます"],
-              "answer": "がんばります",
-              "items": ["vocab:ganbarimasu"]
-            },
-            {
-              "id": "q8",
-              "type": "L02",
-              "audioText": "がんばってください",
-              "choices": [
-                "がんばってください。",
-                "このボタンをおしてください。",
-                "このボタンはおさないでください。"
-              ],
-              "answer": "がんばってください。",
-              "items": ["pattern:te-kudasai", "vocab:ganbarimasu"]
-            },
-            {
-              "id": "q9",
-              "type": "L04",
-              "instruction": "Pilih jawaban yang pas",
-              "prompt": {
-                "id": "Pak Tanaka tahu kamu ada ujian bahasa Jepang besok. Dia bilang:",
-                "jp": "がんばってください。"
-              },
-              "choices": ["はい、がんばります。", "日本語をがんばります。", "少しできます。"],
-              "answer": "はい、がんばります。",
-              "items": ["vocab:hai", "vocab:ganbarimasu"]
-            },
-            {
-              "id": "q10",
-              "type": "L02",
-              "audioText": "にほんごをがんばります",
-              "choices": [
-                "日本語をがんばります。",
-                "日本へ来るまえに、日本語をならいました。",
-                "毎週日本語をならっています。"
-              ],
-              "answer": "日本語をがんばります。",
-              "items": ["vocab:nihongo", "vocab:ganbarimasu"]
             },
             {
               "id": "q11",

@@ -3,9 +3,8 @@ import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
 import type { DailyGoal } from './goals'
-import { paw01, pawEvidence } from './paw01'
-import { paw02 } from './paw02'
-import { pawCourse } from './pawCourse'
+import { pawEvidence } from './paw01'
+import { pawsOfCity } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -85,7 +84,7 @@ export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city:
     if ((entry.jlptLevel ?? stages.find((stage) => stage.level)?.level) !== level) return []
     const units = stages.flatMap((stage) => stage.units)
     const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
-    const paws = entry.id === 'fukuoka' ? [paw01, paw02, ...pawCourse] : []
+    const paws = pawsOfCity(entry.id)
     const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
     const unitCoverage = units.length ? unitsDone / units.length : 0
     const pawCoverage = paws.length ? pawsDone / paws.length : 0
@@ -115,17 +114,61 @@ export function cityLevelProgressOf(course: Course, progress: ProgressDoc, city:
   }
 }
 
+function itemTypeOf(id: string, dictionary: Record<string, Item>): Item['type'] | undefined {
+  const type = dictionary[id]?.type
+  if (type) return type
+  // Butir kurikulum lama yang sudah tidak ada di kamus sekarang tetap tercatat di SRS dengan awalan jenisnya.
+  if (id.startsWith('vocab:')) return 'vocab'
+  if (id.startsWith('kana:')) return 'kana'
+  if (id.startsWith('kanji:')) return 'kanji'
+  if (id.startsWith('pattern:')) return 'pattern'
+  return undefined
+}
+
+/**
+ * Gabungkan seluruh hafalan SRS untuk tampilan Profil (pelajaran, kurikulum lama yang diistirahatkan dari
+ * antrean ulangan aktif, dan kosakata tab Kata). Jika sebuah butir ada di keduanya, statistik benar/salahnya
+ * ikut digabungkan tanpa menggandakan jumlah kata.
+ */
+export function learnedSrsOf(
+  srs: Record<string, SrsItem>,
+  wordsSrs?: Record<string, SrsItem>,
+): Record<string, SrsItem> {
+  if (!wordsSrs) return srs
+  const merged: Record<string, SrsItem> = { ...srs }
+  for (const [id, entry] of Object.entries(wordsSrs)) {
+    const existing = merged[id]
+    merged[id] = existing
+      ? {
+          ...existing,
+          lvl: Math.max(existing.lvl, entry.lvl),
+          due: Math.min(existing.due, entry.due),
+          ok: existing.ok + entry.ok,
+          ng: existing.ng + entry.ng,
+          last: Math.max(existing.last, entry.last),
+        }
+      : entry
+  }
+  return merged
+}
+
+/**
+ * Hitung total capaian belajar di Profil dari seluruh hafalan SRS (termasuk kosakata tab Kata dan butir kurikulum
+ * lama yang diistirahatkan dari antrean ulangan aktif).
+ */
 export function learningCounts(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
+  wordsSrs?: Record<string, SrsItem>,
 ): LearningCounts {
+  const merged = learnedSrsOf(srs, wordsSrs)
   let words = 0
   let kana = 0
   let kanji = 0
   let ok = 0
   let ng = 0
-  for (const [id, entry] of Object.entries(srs)) {
-    const type = dictionary[id]?.type
+  for (const [id, entry] of Object.entries(merged)) {
+    const type = itemTypeOf(id, dictionary)
     if (type === 'vocab') words += 1
     if (type === 'kana') kana += 1
     if (type === 'kanji') kanji += 1

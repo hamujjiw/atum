@@ -73,8 +73,8 @@ export const t = {
     },
   },
   maintenance: {
-    title: 'Atum lagi di perbaiki...',
-    body: 'Ada perbaikan dan pembaruan nih, sabar sebentar yaa, atum akan kembali secepatnya :>',
+    title: 'atum sedang diperbaiki sebentar',
+    body: 'Kami sedang merapikan beberapa hal di balik layar. Tunggu sebentar ya, atum dan para kucing segera kembali.',
   },
   app: {
     name: 'atum',
@@ -99,6 +99,11 @@ export const t = {
     thanks: 'Makasih, laporanmu sudah masuk. Soal ini tetap bisa kamu lanjutkan.',
     needsAccount: 'Masuk ke akunmu dulu untuk mengirim laporan.',
     failed: 'Laporan belum terkirim. Coba lagi sebentar.',
+  },
+  resetNotice: {
+    title: 'Kurikulum atum diperbarui',
+    body: 'Progresmu dimulai lagi dari awal supaya pelajarannya runtut. Kucingmu dan pengaturanmu tetap ada.',
+    action: 'Mulai lagi',
   },
   common: {
     continue: 'Lanjut',
@@ -192,7 +197,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Disusun mengikuti JLPT N5 sampai N2',
+    jlpt: 'Mulai dari JLPT N5, N4 menyusul',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -239,9 +244,17 @@ export const t = {
     learn: 'Belajar kana',
     test: 'Tes kana',
     testDetail: (count: number) => `${count} soal baca dan ketik kana`,
+    onboardingTestTitle: 'Cek hiragana dan katakana dulu',
+    onboardingTestDetail: (count: number) =>
+      `${count} soal baca dan ketik. Lulus untuk langsung buka Paw.`,
+    startTest: 'Mulai tes kana',
+    learnInstead: 'Belajar kana dulu saja',
+    learnFirst: 'Belajar kana dulu',
     tryAgain: 'Tes ulang bagian ini',
     passed: 'Kana lulus',
     notYet: 'Latih bagian ini lagi',
+    notYetNote:
+      'Tidak apa-apa! Latih dulu bagian yang masih ragu di tab Huruf, atau coba tes lagi kapan saja.',
     retryScore: (correct: number, total: number) => `${correct} dari ${total} soal benar`,
     mastered: (count: number) => `${count} dari ${count} bagian dikuasai`,
     basics: 'Mulai dari dasar N5',
@@ -357,8 +370,11 @@ export const t = {
   },
 
   comboPop: {
-    /** Seruan Jepang di lencana kombo. */
+    /** Seruan Jepang & headline beruntun pada perayaan kombo bergaya Duolingo. */
     word: { 5: 'すごい！', 10: 'さいこう！' } satisfies Record<ComboPage, string>,
+    tierWord: { 1: 'いいね！', 2: 'すごい！', 3: 'さいこう！' },
+    tierTag: { 1: 'Langkah hangat', 2: 'Rentetan menyala', 3: 'Kilau koban' },
+    inARow: (count: number) => `${count} beruntun!`,
   },
 
   questions: {
@@ -512,10 +528,13 @@ export const t = {
 
   cityArrival: {
     title: 'Sampai juga!',
+    returnTitle: 'Selamat datang kembali!',
     stamp: 'Cap kota didapat',
+    returnStamp: 'Cap sudah di paspor',
     skip: 'Lewati',
     greet: 'Sapa kucingmu',
     start: (city: string) => `Jelajahi ${city}`,
+    returnStart: (city: string) => `Lanjut di ${city}`,
     error: 'Belum tersimpan. Coba lagi, yuk.',
   },
 
@@ -623,7 +642,12 @@ export const t = {
     bestShort: (time: string) => `Terbaik ${time}`,
   },
 
+  activities: {
+    title: 'Kafe & cerita',
+    locked: 'Terbuka setelah semua Paw Fukuoka selesai.',
+  },
   story: {
+    dialogue: (now: number, total: number) => `Dialog ${now} dari ${total}`,
     open: 'Baca cerita unit ini',
     progress: (now: number, total: number) => `Bagian ${now} dari ${total}`,
     panel: (n: number) => `Panel ${n}`,
@@ -638,18 +662,17 @@ export const t = {
   cafe: {
     practiceTitle: 'Pesan di kafe',
     delayedTitle: 'Cek pesanan di tempat baru',
-    practiceGoal: 'Kamu di kafe. Pesan teh dalam bahasa Jepang.',
-    delayedGoal: 'Kamu mampir ke kios minuman di stasiun. Pesan air dalam bahasa Jepang.',
+    practiceGoal: 'Pesan teh dalam bahasa Jepang.',
+    delayedGoal: 'Pesan air di kios stasiun.',
     typeOrder: 'Ketik pesananmu',
     inputHelp: 'Bisa pakai kana atau ketik dengan huruf Latin.',
     send: 'Kirim pesanan',
     served: 'Pesananmu sesuai',
-    otherDrink: (drink: string, target: string) =>
-      `Kamu memesan ${drink}, tapi kali ini kamu ingin ${target}.`,
+    otherDrink: (drink: string, target: string) => `Pesan ${target}, bukan ${drink}.`,
     exampleTitle: 'Contoh pesanan',
     exampleBody:
       'Aku belum bisa memastikan maksud pesananmu. Coba sebut nama minuman, lalu tambahkan ungkapan untuk meminta.',
-    dueLater: 'Cek lagi setelah tujuh hari, di tempat dan dengan pesanan yang berbeda.',
+    dueLater: 'Cek pesanan baru tujuh hari lagi.',
     firstMatched: 'Pesanan kafe sesuai pada percobaan pertama.',
     firstUnconfirmed: 'Pesanan kafe belum terkonfirmasi pada percobaan pertama.',
     delayedMatched: 'Pesanan di tempat baru sesuai pada percobaan pertama.',
@@ -679,6 +702,30 @@ export const t = {
     exitBody: 'Obrolan ini tidak tersimpan kalau kamu keluar sekarang.',
     exitStay: 'Lanjut ngobrol',
     exitLeave: 'Keluar',
+  },
+
+  assessment: {
+    passed: 'Tes lulus!',
+    cityPassed: (city: string) => `${city} tuntas!`,
+    finished: 'Ujian selesai!',
+    notYet: 'Belum lulus',
+    skills: 'Kemampuanmu',
+    skill: { listening: 'Menyimak', reading: 'Membaca', sentences: 'Pola & kalimat' },
+    correct: (correct: number, total: number) => `${correct}/${total} benar`,
+    target: (percent: number) => `Target ${percent}%`,
+    first: 'Catatan pertamamu',
+    newBest: (points: number) =>
+      points < 0.05
+        ? 'Rekor baru'
+        : `Rekor baru · +${Number(points.toFixed(1)).toLocaleString('id-ID')} poin`,
+    best: (score: number) => `Rekor tetap ${score}%`,
+    sameBest: 'Rekor tetap',
+    review: (count: number) => `Tinjau ${count} kesalahan`,
+    reviewed: 'Latihan kesalahan selesai',
+    practice: 'Latihan kesalahan',
+    lessons: (count: number) => `${count} pelajaran diuji`,
+    units: (count: number) => `${count} unit diuji`,
+    paws: (count: number) => `${count} Paw diuji`,
   },
 
   unitPassed: {
@@ -816,6 +863,28 @@ export const t = {
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
     catLabel: (name: string) => name,
     stageBanner: (id: number) => `Tahap ${id}`,
+    pawStages: [
+      'Kenalan',
+      'Benda dan angka',
+      'Makan',
+      'Sekitarmu',
+      'Tempat dan waktu',
+      'Hari-harimu',
+      'Ciri dan arah',
+      'Jalan bareng',
+      'Kemarin',
+    ],
+    hiroshimaPawStages: [
+      'Kesukaan dan perasaan',
+      'Belajar dan keahlian',
+      'Minta tolong dan izin',
+      'Sedang berlangsung dan keinginan',
+      'Bandingkan dan aturan',
+      'Kemampuan dan pengalaman',
+      'Bentuk biasa dan penjelas',
+      'Waktu dan saling bantu',
+      'Pendapat dan rencana',
+    ],
     unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
@@ -1200,6 +1269,8 @@ export const t = {
       'Preset demo hanya mengganti data di perangkat ini. Muat ulang halaman untuk kembali ke akunmu.',
     demo: 'Mode demo',
     catLab: 'Lihat gerak kucing',
+    animShowcase: 'Pratinjau animasi pasca-sesi',
+    animShowcaseDetail: 'Uji semua animasi selesai sesi, streak, paw, lencana, ujian, & kota',
     demoBody: 'Ganti status pengguna untuk mencoba alur lain.',
     demoNote: 'Hanya tampil di versi pengembangan atau dengan\u00a0?demo=1',
     aboutTitle: 'Tentang atum',
@@ -1243,15 +1314,27 @@ export const t = {
       },
       mulaiHiroshima: {
         name: 'Mulai Hiroshima',
-        detail: 'Semua unit Fukuoka selesai, kucingmu baru tiba di Hiroshima',
+        detail: '18 Paw Fukuoka & tiket Hiroshima selesai, siap mulai Paw 19 di Hiroshima',
+      },
+      tamatHiroshima: {
+        name: 'Tamat Hiroshima',
+        detail: '36 Paw selesai, 100 Kanji dasar, surat Hiroshima, & 7 set kostum baru di Lemari',
       },
       siapPaw: {
         name: 'Siap Paw terbaru',
         detail: 'Kana lulus, semua Paw sebelum yang terbaru selesai',
       },
+      pawSelesai: {
+        name: 'Paw selesai',
+        detail: 'Semua Paw dan unit Hiroshima selesai, ujian Fukuoka dan ujian tingkat terbuka',
+      },
       mulaiKobe: {
         name: 'Mulai Kobe',
         detail: 'Semua unit sampai Okayama selesai, kucingmu baru tiba di Kobe',
+      },
+      kafeCerita: {
+        name: 'Kafe & cerita',
+        detail: 'Pesan minuman dan baca cerita Fukuoka.',
       },
       siapSurat: {
         name: 'Siap surat',
@@ -1558,6 +1641,97 @@ export const t = {
     comboPlay: (count: number) => `Putar kombo x${count}`,
   },
 
+  animShowcase: {
+    title: 'Pratinjau Animasi',
+    chip: 'Demo',
+    body: 'Uji semua animasi pasca-sesi, perayaan, ekspresi kucing, lencana JLPT, kombo, dan kedatangan kota tanpa mengerjakan soal.',
+    replay: 'Putar ulang',
+    close: 'Tutup pratinjau',
+    catTitle: 'Ekspresi & Reaksi Kucing',
+    catBody: 'Ketuk ekspresi atau reaksi jawaban untuk memeriksa gerak karakter Atum.',
+    reactions: {
+      none: 'Normal',
+      correct: 'Benar',
+      wrong: 'Salah',
+      combo: 'Kombo',
+    },
+    comboTitle: 'Animasi Kombo Gaya Duolingo',
+    comboBody:
+      'Uji bilah kemajuan glossy + percikan ujung bar (hijau 1–4, oranye-emas 5–9, emas berkilau 10+) serta perayaan lompatan kucing atum.',
+    comboStepBtn: '+1 Benar',
+    comboResetBtn: 'Reset',
+    comboPopTrigger: (count: number) => `${count} beruntun`,
+    comboTierNames: {
+      idle: 'Siap mulai (0)',
+      t1: 'Hijau segar (1–4)',
+      t2: 'Oranye-emas panas (5–9)',
+      t3: 'Emas koban berkilau (10+)',
+    },
+    comboBarPreview: 'Simulasi progress bar langsung',
+    comboCountNow: (count: number) => `Rentetan saat ini: ${count}`,
+    jlptTitle: 'Kilau Lencana JLPT N5',
+    jlptBody: 'Efek kaca berkilau lambat pada lencana tingkat dan kartu perjalanan.',
+    jlptBadge: 'Tingkat N5',
+    jlptJourney: 'Fukuoka · Persiapan N5',
+    scenesTitle: 'Layar Selesai Sesi & Perayaan',
+    scenesBody:
+      'Pilih satu adegan untuk memutar komponen asli layar penuh beserta tombol Putar ulang.',
+    openScene: 'Putar',
+    scenes: {
+      session: {
+        title: 'Selesai Sesi Latihan',
+        detail: 'Spanduk selesai, cincin akurasi, hitung naik XP, dan waktu',
+      },
+      perfect: {
+        title: 'Sesi Sempurna 100%',
+        detail: 'Judul berkilau emas, bintang berkelip, konfeti, dan bonus penuh',
+      },
+      pawStep: {
+        title: 'Progres Paw Bertambah',
+        detail: 'Bilah segmen langkah paw naik dengan tanda centang selesai',
+      },
+      fingerDone: {
+        title: 'Jari Paw Selesai',
+        detail: 'Layar perantara setelah satu jari paw tuntas dan koban harian didapat',
+      },
+      streak: {
+        title: 'Streak Harian & Milestone',
+        detail: 'Api streak menyala, angka naik ke 7 hari, dan cincin target penuh',
+      },
+      badges: {
+        title: 'Lencana Baru & Koban',
+        detail: 'Lencana baru muncul beserta animasi koban harian terbang',
+      },
+      unitPassed: {
+        title: 'Lulus Ulangan / Ujian (Piala)',
+        detail: 'Piala berkilau, ledakan bintang, kucing bersorak, dan kartu unit berikutnya',
+      },
+      examN5: {
+        title: 'Lulus Ujian Tingkat N5',
+        detail: 'Ringkasan ujian berlencana emas N5 dengan rincian kemahiran',
+      },
+      skipStage: {
+        title: 'Lompat Tahap (Kostum Langka)',
+        detail: 'Sinar berputar, kucing terjun memakai kostum Samurai, dan konfeti',
+      },
+      cityFirst: {
+        title: 'Tiba di Kota Pertama Kali',
+        detail: 'Sambutan stasiun Fukuoka pertama kali dengan cap kota baru',
+      },
+      cityReturn: {
+        title: 'Kembali ke Kota Sebelumnya',
+        detail: 'Sambutan hangat saat kembali ke kota yang capnya sudah di paspor',
+      },
+      storyLetter: {
+        title: 'Surat & Cerita Selesai',
+        detail: 'Amplop bersegel lilin terbuka dan ringkasan cerita unit selesai',
+      },
+    },
+    envelopeReplay: 'Buka amplop lagi',
+    storySwitch: 'Lihat ringkasan cerita',
+    envelopeSwitch: 'Lihat animasi amplop',
+  },
+
   mascots: {
     atum: {
       name: 'Atum',
@@ -1600,6 +1774,18 @@ export const t = {
       line: 'Bintang dan bulan di kain empuk. Waktunya mimpi indah.',
     },
     pelaut: { name: 'Pelaut', line: 'Kerah bergaris dan pita koral. Siap berlayar.' },
+    yatai: {
+      name: 'Penjaga Yatai Hakata',
+      line: 'Topi kedai dan happi indigo berombak. Kuah hangat siap disajikan.',
+    },
+    tsuyu: {
+      name: 'Hari Hujan Tsuyu',
+      line: 'Topi kuning dan jas hujan berkancing bulat. Gerimis pun terasa ceria.',
+    },
+    kissaten: {
+      name: 'Barista Kissaten Retro',
+      line: 'Topi kafe moka dan dasi kupu-kupu ceri. Kopi susu siap dituang.',
+    },
     kimono: { name: 'Kimono', line: 'Sakura di kain, obi bersimpul. Anggun tapi tetap empuk.' },
     ninja: { name: 'Ninja', line: 'Tudung bulat dan syal berkibar. Diam-diam menggemaskan.' },
     yukata: {
@@ -1615,6 +1801,14 @@ export const t = {
       name: 'Penyihir Mungil',
       line: 'Topi terkulai dan jubah berbintang. Mantranya masih belajar.',
     },
+    matcha: {
+      name: 'Peracik Matcha',
+      line: 'Baret daun teh dan samue hijau lembut. Teh hangat dikocok pelan.',
+    },
+    momiji: {
+      name: 'Gugur Daun Momiji',
+      line: 'Baret maple berpin daun dan syal ginkgo. Musim gugur di Hiroshima.',
+    },
     peri: { name: 'Peri', line: 'Mahkota bunga dan sayap bulat. Terbang pelan, mendarat empuk.' },
     kerajaan: {
       name: 'Kerajaan',
@@ -1624,9 +1818,17 @@ export const t = {
       name: 'Bulan dan Bintang',
       line: 'Topi bulan sabit dan jubah bertabur bintang. Jaga malam dimulai.',
     },
+    hanabi: {
+      name: 'Malam Kembang Api',
+      line: 'Topi festival malam, yukata percikan emas, dan pita obi besar. Langit musim panas menyala.',
+    },
     samurai: {
       name: 'Samurai',
       line: 'Kabuto bersabit dan kimono kotak. Hadiah buat yang lolos tes awal melewati Tahap 1.',
+    },
+    'kaligrafer-kana': {
+      name: 'Kaligrafer Kana',
+      line: 'Baret tinta berpin ume dan haori washi. Hadiah buat yang menguasai seluruh Hiragana dan Katakana.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 
@@ -1639,6 +1841,7 @@ export const t = {
     nothing: 'Tanpa kostum',
     takeOff: 'Lepas kostum',
     placement: 'Lolos tes awal',
+    kanaMastery: 'Kuasai Hiragana & Katakana',
     wear: (name: string) => `Pakai ${name}`,
     wearing: (name: string) => `${name}, sedang dipakai`,
     entry: 'Lemari kostum',

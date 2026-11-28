@@ -11,6 +11,7 @@ import type {
 } from './content'
 import { hasKanji } from './hints'
 import { SHELF_THEMES } from './kanjiShelves'
+import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sample, shuffle } from './shuffle'
 import { isKanjiLearned, type SrsItem } from './srs'
 
@@ -297,7 +298,12 @@ export function planKanjiSession(
       questions.push(pickKanji(kanji, pool, 2))
     }
     for (const kanji of warm) questions.push(meaning(kanji, pool, 3))
-    const matchSet = [...fresh, ...warm]
+    const matchSet = pickMatchItems(
+      [...fresh, ...warm],
+      known,
+      (item) => ({ id: item.id, left: item.jp, right: meaningOf(item) }),
+      MATCH_PAIRS,
+    )
     if (matchSet.length >= 3) questions.push(match(matchSet))
     const built = fresh
       .flatMap(wordsOf)
@@ -345,7 +351,13 @@ export function planKanjiSession(
       )
     }
   })
-  if (weakest.length >= 3) questions.splice(3, 0, match(sample(weakest, 4)))
+  const practiceMatch = pickMatchItems(
+    sample(weakest, MATCH_PAIRS),
+    learned,
+    (item) => ({ id: item.id, left: item.jp, right: meaningOf(item) }),
+    MATCH_PAIRS,
+  )
+  if (practiceMatch.length >= 3) questions.splice(3, 0, match(practiceMatch))
   const built = shuffle(weakest.flatMap(wordsOf))
     .map((word) => build(word, byChar(learned), pool))
     .find(Boolean)

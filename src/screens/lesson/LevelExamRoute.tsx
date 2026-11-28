@@ -1,19 +1,18 @@
 import { useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { Button } from '@/components/ui'
 import { LEVEL_EXAM_PASS, levelExamOf, levelExamQuestions } from '@/domain/levelExam'
 import { varyTest } from '@/domain/sessionVariety'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
-import { audioService, contentService, progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
-import { formatDuration } from './format'
+import { loadExam } from './pawExam'
 import { Loading, NotReady } from './NotReady'
-import { Summary } from './Summary'
+import { AssessmentSummary } from './AssessmentSummary'
 
 export function LevelExamRoute() {
   const { level = '' } = useParams()
@@ -21,13 +20,10 @@ export function LevelExamRoute() {
   const { progress, auth } = useAppState()
   const checkpoint = levelExamOf(course, progress, level)
   const ids = checkpoint?.examIds ?? []
-  const exams = useAsync(
-    () => Promise.all(ids.map((id) => contentService.getExam(id))),
-    [ids.join()],
-  )
+  const exams = useAsync(() => Promise.all(ids.map((id) => loadExam(id))), [ids.join()])
   const [attempt, setAttempt] = useState(0)
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
-  const [duration, setDuration] = useState(0)
+  const [result, setResult] = useState<PlayerResult | null>(null)
   const questions = useMemo(
     () =>
       exams.data?.every((exam) => exam !== null)
@@ -64,16 +60,17 @@ export function LevelExamRoute() {
         correct: answer.correct,
       })),
     })
-    setDuration(result.durationMs)
+    setResult(result)
     setOutcome(next)
   }
-  if (!outcome)
+  if (!outcome || !result)
     return (
       <LessonPlayer
         key={attempt}
         questions={questions}
         items={itemsById}
         mode="test"
+        muteChoiceAudio
         label={t.jlpt.exam(level)}
         labelTone="gold"
         onExit={() => navigate('/belajar')}
@@ -82,26 +79,17 @@ export function LevelExamRoute() {
     )
 
   return (
-    <Summary
-      title={outcome.passed ? t.jlpt.complete : t.summary.testFailed}
-      subtitle={t.jlpt.exam(level)}
+    <AssessmentSummary
+      label={t.jlpt.exam(level)}
+      title={t.assessment.finished}
+      coverage={t.jlpt.exam(level)}
+      gold
       outcome={outcome}
-      mood={outcome.passed ? 'cheer' : 'sad'}
-      stats={[
-        { label: t.summary.xp, value: String(outcome.xpGained), tone: 'xp' },
-        { label: t.summary.score, value: `${Math.round(outcome.score * 100)}%`, tone: 'acc' },
-        { label: t.summary.time, value: formatDuration(duration), tone: 'time' },
-      ]}
-      actions={
-        <>
-          <Button block autoFocus onClick={retry}>
-            {t.summary.retryTest}
-          </Button>
-          <Button block variant="ghost" onClick={() => navigate('/belajar')}>
-            {t.summary.backToMap}
-          </Button>
-        </>
-      }
+      result={result}
+      questions={questions}
+      passScore={LEVEL_EXAM_PASS}
+      onRetry={retry}
+      onMap={() => navigate('/belajar')}
     />
   )
 }

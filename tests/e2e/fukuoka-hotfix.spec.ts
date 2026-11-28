@@ -47,7 +47,6 @@ async function seed(page: Page, plan: Seed) {
           if (u <= plan.legacyUnits) for (const item of list) state.srs.items[item] = srsItem
         }
       } else {
-        state.user.contentVersion = 10
         if (plan.kind === 'srsPenuh') {
           for (const id of allItems as string[]) state.srs.items[id] = srsItem
           for (const lesson of plan.played) {
@@ -77,49 +76,7 @@ test('A: pengguna baru tidak mendapat ajakan ngobrol', async ({ page }) => {
   await expect(offer(page)).toHaveCount(0)
 })
 
-for (const n of [4, 8]) {
-  test(`A: progres Fukuoka lama (${n} unit) yang dimigrasi tidak mendapat ajakan ngobrol`, async ({
-    page,
-  }) => {
-    await seed(page, { kind: 'migrasi', legacyUnits: n })
-    await page.setViewportSize({ width: 375, height: 660 })
-    await page.goto('/belajar')
-    await expect(page.getByRole('heading').first()).toBeVisible()
-    await page.waitForTimeout(1500)
-    await expect(offer(page)).toHaveCount(0)
-    await page.screenshot({ path: `/tmp/claude-0/peta-migrasi-${n}-375x660.png` })
-    const lessons = await page.evaluate(() =>
-      Object.entries(
-        JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons as Record<
-          string,
-          { fromLegacy?: boolean }
-        >,
-      ).filter(([id]) => id.startsWith('f-u')),
-    )
-    expect(lessons.length).toBeGreaterThan(0)
-    for (const [, lesson] of lessons) expect(lesson.fromLegacy).toBe(true)
-  })
-}
-
-test('A: akun yang sudah dimigrasi sebelum penanda ada tetap tidak mendapat ajakan', async ({
-  page,
-}) => {
-  await seed(page, { kind: 'migrasi', legacyUnits: 8 })
-  // Simulasikan penyimpanan hasil migrasi lama: versi 10, entri pelajaran tanpa fromLegacy dan tanpa xpEarned.
-  await page.goto('/belajar')
-  await page.evaluate(() => {
-    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    for (const lesson of Object.values(
-      state.progress.lessons as Record<string, { fromLegacy?: boolean }>,
-    ))
-      delete lesson.fromLegacy
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  })
-  await page.reload()
-  await page.waitForTimeout(1500)
-  await expect(offer(page)).toHaveCount(0)
-})
-
+// Tes akun Fukuoka lama yang dimigrasi (v9) dihapus: data versi lama kini di-reset (reset.spec.ts).
 test('A: ajakan ngobrol tetap muncul untuk unit yang benar-benar dimainkan sampai pelajaran terakhir', async ({
   page,
 }) => {
@@ -150,12 +107,3 @@ for (const kind of ['baru', 'srsPenuh'] as const) {
     }
   })
 }
-
-test('B: pengguna migrasi melihat pengenalan di pelajaran pertama f-u1', async ({ page }) => {
-  await seed(page, { kind: 'migrasi', legacyUnits: 8 })
-  await page.setViewportSize({ width: 375, height: 660 })
-  await page.goto('/pelajaran/f-u1-l1')
-  await expect(page.getByText(/^(Kata|Huruf) baru$/i).first()).toBeVisible()
-  await page.waitForTimeout(1200)
-  await page.screenshot({ path: '/tmp/claude-0/f-u1-l1-migrasi-375x660.png' })
-})

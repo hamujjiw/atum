@@ -7,7 +7,6 @@ import { Button, Cat, IconButton } from '@/components/ui'
 import { CatLooks } from '@/components/app/CatLooks'
 import { colorLabel, patternLabel } from '@/components/app/catLookLabels'
 import { colorOptions, DEFAULT_LOOK, eyeOptions, PATTERN_IDS, type CatLook } from '@/domain/catLook'
-import type { ComboPage } from '@/domain/combo'
 import { SETS, type SetId } from '@/domain/costume'
 import { MASCOTS, type CatMood } from '@/domain/mascot'
 import { reducedMotion } from '@/lib/motion'
@@ -27,7 +26,7 @@ export function CatLab() {
   const [autoplay, setAutoplay] = useState(true)
   const [petted, setPetted] = useState(false)
   const [still] = useState(reducedMotion)
-  const [combo, setCombo] = useState<{ page: ComboPage; key: number } | null>(null)
+  const [combo, setCombo] = useState<{ page: number; key: number } | null>(null)
   const timer = useRef(0)
   const closeCombo = useCallback(() => setCombo(null), [])
 
@@ -160,7 +159,7 @@ export function CatLab() {
       <h2 className={page.section}>{t.catLab.combo}</h2>
       <p className={page.small}>{t.catLab.comboBody}</p>
       <div className={styles.comboButtons}>
-        {([5, 10] as const).map((value) => (
+        {([3, 5, 10] as const).map((value) => (
           <Button
             key={value}
             variant="secondary"

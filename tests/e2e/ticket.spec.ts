@@ -2,7 +2,6 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from './base'
 import { applyPreset, LABELS, playUntil, summaryNext, type Answerer } from './helpers'
 import type { Page } from '@playwright/test'
-import map from '../../content/migrations/fukuoka-v10.json' with { type: 'json' }
 import items from '../../content/items.json' with { type: 'json' }
 
 /**
@@ -66,30 +65,6 @@ async function easyExams(page: Page) {
   }
 }
 
-/** Akun lama di kurikulum Fukuoka versi 9: empat unit lama tamat, migrasi versi 10 berjalan saat dibuka. */
-async function migrated(page: Page) {
-  await page.evaluate((oldLessons) => {
-    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-    const ago = Date.now() - 1000
-    state.user.contentVersion = 9
-    for (let u = 1; u <= 4; u++) {
-      state.progress.units[`k1-u${u}`] = { status: 'completed' }
-      for (let l = 1; l <= 4; l++)
-        state.progress.lessons[`k1-u${u}-l${l}`] = {
-          completedAt: ago,
-          bestAccuracy: 0.9,
-          timesCompleted: 1,
-          sessionsDone: 3,
-        }
-    }
-    for (const [id, list] of Object.entries(oldLessons as Record<string, string[]>))
-      if (Number(id.slice(4, id.indexOf('-l'))) <= 4)
-        for (const item of list)
-          state.srs.items[item] ??= { lvl: 2, due: 1, ok: 3, ng: 0, last: ago }
-    localStorage.setItem('atum:v1', JSON.stringify(state))
-  }, map.oldLessons)
-}
-
 const SIZES = [
   { width: 360, height: 640 },
   { width: 375, height: 660 },
@@ -131,13 +106,13 @@ async function titleLayout(page: Page) {
   })
 }
 
-for (const account of ['baru', 'migrasi'] as const) {
+// Varian akun Fukuoka lama (v9) dihapus: data versi lama kini di-reset (reset.spec.ts).
+for (const account of ['baru'] as const) {
   test(`tes tiket lulus (akun ${account}): layar hasil dengan koban, lalu naik ke Hiroshima`, async ({
     page,
   }) => {
     await easyExams(page)
     await applyPreset(page, /^Siap tes tiket/)
-    if (account === 'migrasi') await migrated(page)
     await page.goto('/tiket/hiroshima')
     await expect(page.getByText('Tes tiket ke Hiroshima')).toBeVisible()
     await playUntil(page, /Tiket ke Hiroshima sudah di tangan!/, choose, LABELS.id, type)

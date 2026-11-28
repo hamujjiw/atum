@@ -3,6 +3,7 @@ import {
   buy,
   CLOSET_VERSION,
   emptyCloset,
+  grantKanaMasterySet,
   grantPlacement,
   openCities,
   markShopNudged,
@@ -38,7 +39,8 @@ import {
   type DayHistory,
 } from '@/domain/goals'
 import { kanaOrder } from '@/domain/kanaSession'
-import { pawEvidence, pawReviewReady, pawStepId } from '@/domain/paw01'
+import { pawReviewReady, pawSessionsDone, pawStepId } from '@/domain/paw01'
+import { isPawId, markPawsCompleted, pawItemIds } from '@/domain/pawMap'
 import type { BadgeId, LessonProgress } from '@/domain/progressModel'
 import { HOUR } from '@/domain/dates'
 import { applyAnswers, markDue, newSrsItem, type SrsItem } from '@/domain/srs'
@@ -98,11 +100,12 @@ export function completeKanaPreparation(state: AppState, now: number): AppState 
   const user = state.user ?? newUser(now)
   const badge = 'penakluk-kana'
   const badges = user.badges[badge] === undefined ? { ...user.badges, [badge]: now } : user.badges
-  const { closet } = awardKoban(
+  const awarded = awardKoban(
     user.closet ?? emptyCloset(CLOSET_VERSION),
     KANA_AWARDS,
     localDate(now),
-  )
+  ).closet
+  const closet = grantKanaMasterySet(awarded, true, now)
   if (items === state.srs.items && badges === user.badges && closet === user.closet) return state
   return {
     ...state,
@@ -119,12 +122,16 @@ function kanaBadge(items: Record<string, SrsItem>): BadgeId[] {
 }
 
 async function unitItemIds(unitIds: string[]): Promise<string[]> {
-  const units = await Promise.all(unitIds.map((id) => contentService.getUnit(id)))
-  const ids = new Set<string>()
-  for (const unit of units) {
-    for (const lesson of unit?.lessons ?? []) {
-      for (const session of lesson.sessions) {
-        for (const question of session.questions) question.items.forEach((id) => ids.add(id))
+  const pawIds = unitIds.filter(isPawId)
+  const legacyIds = unitIds.filter((id) => !isPawId(id))
+  const ids = new Set<string>(pawItemIds(pawIds))
+  if (legacyIds.length > 0) {
+    const units = await Promise.all(legacyIds.map((id) => contentService.getUnit(id)))
+    for (const unit of units) {
+      for (const lesson of unit?.lessons ?? []) {
+        for (const session of lesson.sessions) {
+          for (const question of session.questions) question.items.forEach((id) => ids.add(id))
+        }
       }
     }
   }
@@ -184,6 +191,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
   if (newBadges.includes('penakluk-kana')) awards.push(...KANA_AWARDS)
   const closetNow = user.closet ?? emptyCloset(CLOSET_VERSION)
   const given = awardKoban(closetNow, awards, today)
+  const nextCloset = grantKanaMasterySet(given.closet, Boolean(badges['penakluk-kana']), now)
 
   const nextState: AppState = {
     ...state,
@@ -192,7 +200,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       stats,
       badges,
       history,
-      ...(given.closet === closetNow && user.closet ? {} : { closet: given.closet }),
+      ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
   }
@@ -206,7 +214,7 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
     badges: newBadges,
     kobanGained: given.gained,
     kobanCapped: given.capped,
-    kobanToday: kobanToday(given.closet, today),
+    kobanToday: kobanToday(nextCloset, today),
     kobanBefore: kobanToday(closetNow, today),
   }
   return { nextState, outcome }
@@ -215,12 +223,15 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
 export function finishPawStep(
   pawId: string,
   step: { key: string; exercises: { key: string; kind: string; words?: string[] }[] },
+  session: { index: number; total: number },
   newItemIds: string[],
   result: {
     answers: { questionId: string; itemIds: string[]; correct: boolean; itemResults?: boolean[] }[]
     accuracy: number
     perfect: boolean
   },
+  /** Langkah yang sudah lulus boleh diulang: XP dan SRS tetap dihitung, bukti lulusnya tidak berubah. */
+  replay = false,
 ): Outcome | null {
   const finalAnswers = new Map(result.answers.map((answer) => [answer.questionId, answer.correct]))
   const correct = step.exercises.map((question) => finalAnswers.get(question.key) === true)
@@ -237,11 +248,15 @@ export function finishPawStep(
   if (
     (review && !pawReviewReady(progress, undefined, pawId)) ||
     !passed ||
-    pawEvidence(progress, step.key, pawId)
+    (!replay && pawSessionsDone(progress, step.key, pawId) > session.index)
   )
     return null
 
   const lessonId = pawStepId(step.key, pawId)
+  const sessionsDone = session.index + 1
+  const last = sessionsDone >= session.total
+  const before = progress.lessons[lessonId]
+  const previous = replay ? before : undefined
   const weights = step.exercises.map((question) =>
     question.kind === 'match' ? (question.words?.length ?? 1) : 1,
   )
@@ -264,7 +279,9 @@ export function finishPawStep(
       reviews: review ? reviewed : 0,
       newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
-      koban: review ? [] : [{ key: `sesi:${lessonId}:1`, amount: KOBAN.sesi, daily: true }],
+      koban: review
+        ? []
+        : [{ key: `sesi:${lessonId}:${sessionsDone}`, amount: KOBAN.sesi, daily: true }],
     },
     now,
   )
@@ -275,13 +292,19 @@ export function finishPawStep(
       ...nextState.progress,
       lessons: {
         ...nextState.progress.lessons,
-        [lessonId]: {
-          sessionsDone: 1,
-          timesCompleted: 1,
-          completedAt: now,
-          bestAccuracy: result.accuracy,
-          xpEarned: outcome.xpGained,
-        },
+        [lessonId]: previous
+          ? {
+              ...previous,
+              timesCompleted: previous.timesCompleted + 1,
+              bestAccuracy: Math.max(previous.bestAccuracy, result.accuracy),
+            }
+          : {
+              sessionsDone,
+              timesCompleted: last ? 1 : 0,
+              completedAt: last ? now : null,
+              bestAccuracy: Math.max(before?.bestAccuracy ?? 0, result.accuracy),
+              xpEarned: (before?.xpEarned ?? 0) + outcome.xpGained,
+            },
       },
     },
   })
@@ -334,10 +357,12 @@ export const progressService: ProgressService = {
   async applyPlacement({ startUnit, skippedUnitIds, knownScripts, knownKanaIds }) {
     const now = Date.now()
     const learned = await unitItemIds(skippedUnitIds)
+    const skippedPaws = skippedUnitIds.filter(isPawId)
     store.setState((state) => {
       const user = state.user ?? newUser(now)
       const units = { ...state.progress.units }
       for (const id of skippedUnitIds) units[id] = { status: 'completed' }
+      const lessons = markPawsCompleted(state.progress.lessons, skippedPaws, now)
       const srsItems = { ...state.srs.items }
       const kanaIds = knownScripts.flatMap((script) =>
         kanaOrder(kanaTable, script).map((cell) => cell.id),
@@ -352,10 +377,14 @@ export const progressService: ProgressService = {
       })
       const badges = { ...user.badges }
       for (const badge of kanaBadge(srsItems)) badges[badge] ??= now
-      // Set hadiah tes awal (Samurai) langsung masuk lemari.
-      const closet = grantPlacement(
-        user.closet ?? emptyCloset(CLOSET_VERSION),
-        placementCostumes(course, startUnit),
+      // Set hadiah tes awal (Samurai) dan prestasi kana (Kaligrafer Kana) langsung masuk lemari.
+      const closet = grantKanaMasterySet(
+        grantPlacement(
+          user.closet ?? emptyCloset(CLOSET_VERSION),
+          placementCostumes(course, startUnit),
+          now,
+        ),
+        Boolean(badges['penakluk-kana']),
         now,
       )
       return {
@@ -368,6 +397,7 @@ export const progressService: ProgressService = {
         },
         progress: {
           ...state.progress,
+          lessons,
           units,
           placement: { result: startUnit, takenAt: now },
         },
@@ -485,6 +515,19 @@ export const progressService: ProgressService = {
       now,
     )
     const previousScore = state.progress.units[result.unitId]?.testScore ?? 0
+    // Paw yang dilompati: semua langkahnya ditandai selesai; Paw tidak punya entri unit sendiri.
+    if (isPawId(result.unitId)) {
+      if (passed && result.skip)
+        store.replace({
+          ...nextState,
+          progress: {
+            ...nextState.progress,
+            lessons: markPawsCompleted(nextState.progress.lessons, [result.unitId], now),
+          },
+        })
+      else store.replace(nextState)
+      return { ...outcome, passed, score: result.score }
+    }
     store.replace({
       ...nextState,
       progress: {
@@ -498,7 +541,12 @@ export const progressService: ProgressService = {
         },
       },
     })
-    return { ...outcome, passed, score: result.score }
+    return {
+      ...outcome,
+      passed,
+      score: result.score,
+      previousBest: state.progress.units[result.unitId]?.testScore,
+    }
   },
 
   async completeReview(result) {
@@ -877,7 +925,12 @@ export const progressService: ProgressService = {
         },
       },
     })
-    return { ...outcome, passed, score: result.score }
+    return {
+      ...outcome,
+      passed,
+      score: result.score,
+      previousBest: state.progress.units[result.examId]?.testScore,
+    }
   },
 
   async completeStageSkip(result) {
@@ -916,12 +969,15 @@ export const progressService: ProgressService = {
       now,
     )
     const units = { ...nextState.progress.units }
+    let lessons = nextState.progress.lessons
     if (passed) {
+      const skippedPaws = result.unitIds.filter(isPawId)
+      lessons = markPawsCompleted(lessons, skippedPaws, now)
       for (const id of [...result.unitIds, ...result.examIds]) {
         units[id] = { ...units[id], status: 'completed' }
       }
     }
-    store.replace({ ...nextState, progress: { ...nextState.progress, units } })
+    store.replace({ ...nextState, progress: { ...nextState.progress, lessons, units } })
     return { ...outcome, passed, score: result.score }
   },
 

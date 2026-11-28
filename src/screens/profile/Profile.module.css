@@ -10,7 +10,7 @@
   position: relative;
   flex-shrink: 0;
   height: calc(var(--space-8) * 5);
-  animation: drift 9s linear infinite;
+  border-bottom: 2px solid var(--color-border);
 }
 
 .settings,
@@ -18,7 +18,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  color: var(--color-on-color);
+  color: var(--color-text-2);
 }
 
 .closetButton {
@@ -37,7 +37,7 @@
   position: absolute;
   bottom: -28px;
   left: calc(6% + var(--i) * 16%);
-  color: color-mix(in srgb, var(--color-on-color) 26%, transparent);
+  color: color-mix(in srgb, var(--color-primary-ink) 22%, transparent);
   font-family: var(--font-jp);
   font-size: var(--jp-base);
   animation: float-up 7s linear infinite;
@@ -143,7 +143,7 @@
 }
 
 .petCat:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-on-color);
+  box-shadow: 0 0 0 2px var(--color-primary-ink);
 }
 
 .catWrap {
@@ -382,6 +382,28 @@
   color: var(--color-text-2);
 }
 
+/* Lencana yang baru diraih: aksen emas hangat dan kilau halus yang melintas berkala. */
+.badgeFresh {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--color-done-border);
+}
+
+.badgeFresh::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    color-mix(in srgb, var(--color-done) 28%, transparent) 50%,
+    transparent 66%
+  );
+  transform: translateX(-140%);
+  animation: badge-sheen 4600ms ease-in-out 600ms infinite;
+  content: '';
+  pointer-events: none;
+}
+
 .menu {
   margin-top: var(--space-2);
 }
@@ -528,15 +550,6 @@
   opacity: 0.4;
 }
 
-@keyframes drift {
-  to {
-    background-position:
-      60px 60px,
-      90px 90px,
-      0 0;
-  }
-}
-
 @keyframes float-up {
   0% {
     opacity: 0;
@@ -593,10 +606,22 @@
   }
 }
 
+@keyframes badge-sheen {
+  0%,
+  12% {
+    transform: translateX(-140%);
+  }
+
+  34%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .band,
   .bubble,
-  .squish {
+  .squish,
+  .badgeFresh::after {
     animation: none;
   }
 

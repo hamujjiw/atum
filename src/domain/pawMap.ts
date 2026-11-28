@@ -1,0 +1,347 @@
+import paw01Json from '../../content/paw-01.json' with { type: 'json' }
+import { cityOfStage } from './city'
+import type { Course } from './content'
+import type { LessonView, StageView, UnitView } from './courseView'
+import { paw01, pawEvidence, pawReviewReady, pawStepId } from './paw01'
+import { paw02 } from './paw02'
+import { fukuokaPawCourse, hiroshimaPawCourse } from './pawCourse'
+import { pawTeaching } from './pawSteps'
+import type { LessonProgress, ProgressDoc } from './progressModel'
+
+type Text = { id: string; en: string }
+type MapStep = { key: string; title: Text; sessions?: unknown[] }
+type MapPaw = { id: string; title?: Text; steps: MapStep[] }
+
+/** Kota pertama yang petanya memakai Paw kurikulum baru (dipakai juga oleh tes lama). */
+export const PAW_MAP_CITY = 'fukuoka'
+/** Semua kota yang petanya memakai Paw kurikulum baru, bukan unit lama. */
+export const PAW_MAP_CITIES = ['fukuoka', 'hiroshima'] as const
+export type PawMapCity = (typeof PAW_MAP_CITIES)[number]
+
+export const isPawMapCity = (city: string): city is PawMapCity =>
+  (PAW_MAP_CITIES as readonly string[]).includes(city)
+
+export const PAW_TOES = ['one', 'two', 'three', 'four'] as const
+export const PAWS_PER_STAGE = 2
+export const PAW_STAGE_ID_BASE = 1000
+export const HIROSHIMA_STAGE_ID_BASE = 2000
+const TOES = PAW_TOES
+const STAGE_ID_BASE = PAW_STAGE_ID_BASE
+
+export const fukuokaPaws: MapPaw[] = [
+  { id: paw01.id, steps: paw01Json.steps },
+  paw02,
+  ...fukuokaPawCourse,
+]
+export const hiroshimaPaws: MapPaw[] = [...hiroshimaPawCourse]
+export const pawCityPaws: Record<PawMapCity, MapPaw[]> = {
+  fukuoka: fukuokaPaws,
+  hiroshima: hiroshimaPaws,
+}
+/** Daftar Paw Fukuoka (18 Paw), dipertahankan untuk pemanggil dan tes yang sudah ada. */
+export const mapPaws: MapPaw[] = fukuokaPaws
+/** Semua Paw yang terdaftar lintas kota peta Paw (Fukuoka 1..18 + Hiroshima 19..36). */
+export const allMapPaws: MapPaw[] = [...fukuokaPaws, ...hiroshimaPaws]
+
+export const pawsOfCity = (city: string): MapPaw[] => (isPawMapCity(city) ? pawCityPaws[city] : [])
+
+export const pawCityOf = (pawId: string): PawMapCity | null => {
+  if (fukuokaPaws.some((entry) => entry.id === pawId)) return 'fukuoka'
+  if (hiroshimaPaws.some((entry) => entry.id === pawId)) return 'hiroshima'
+  return null
+}
+
+export const pawStageIdBase = (city: PawMapCity): number =>
+  city === 'hiroshima' ? HIROSHIMA_STAGE_ID_BASE : PAW_STAGE_ID_BASE
+
+export const pawMapDone = (progress: ProgressDoc, city: PawMapCity = PAW_MAP_CITY) => {
+  const last = pawCityPaws[city].at(-1)
+  return Boolean(last && pawEvidence(progress, 'palm', last.id))
+}
+
+export const PAW_STAGES = Math.ceil(fukuokaPaws.length / PAWS_PER_STAGE)
+export const HIROSHIMA_PAW_STAGES = Math.ceil(hiroshimaPaws.length / PAWS_PER_STAGE)
+/** Tahap terakhir peta Paw Fukuoka, tempat ujian kota Fukuoka. */
+export const PAW_CITY_STAGE = STAGE_ID_BASE + PAW_STAGES
+/** Tahap terakhir peta Paw Hiroshima, tempat ujian kota Hiroshima. */
+export const HIROSHIMA_CITY_STAGE = HIROSHIMA_STAGE_ID_BASE + HIROSHIMA_PAW_STAGES
+export const PAW_CITY_EXAM = 'paw-fukuoka-ujian'
+export const PAW_HIROSHIMA_EXAM = 'paw-hiroshima-ujian'
+
+export const pawCityExamId = (city: PawMapCity): string =>
+  city === 'hiroshima' ? PAW_HIROSHIMA_EXAM : PAW_CITY_EXAM
+
+export const pawCityFinalStage = (city: PawMapCity): number =>
+  city === 'hiroshima' ? HIROSHIMA_CITY_STAGE : PAW_CITY_STAGE
+
+/** Bank ujian tingkat per tahap peta Paw Fukuoka, masing-masing dari dua Paw. */
+export const pawStageExams = Array.from({ length: PAW_STAGES }, (_, index) => ({
+  id: `paw-tahap-${index + 1}-ujian`,
+  paws: fukuokaPaws
+    .slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE)
+    .map((paw) => paw.id),
+}))
+
+/** Bank ujian tingkat per tahap peta Paw Hiroshima, masing-masing dari dua Paw. */
+export const hiroshimaStageExams = Array.from({ length: HIROSHIMA_PAW_STAGES }, (_, index) => ({
+  id: `paw-hiroshima-tahap-${index + 1}-ujian`,
+  paws: hiroshimaPaws
+    .slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE)
+    .map((paw) => paw.id),
+}))
+
+export const allPawStageExams = [...pawStageExams, ...hiroshimaStageExams]
+
+export const pawStageExamsOf = (city: PawMapCity) =>
+  city === 'hiroshima' ? hiroshimaStageExams : pawStageExams
+
+/** Cek apakah id adalah Paw yang terdaftar di peta Paw (Fukuoka maupun Hiroshima). */
+export const isPawId = (id: string): boolean => allMapPaws.some((entry) => entry.id === id)
+
+/** Urutan Paw (0-based) di seluruh jalur Paw, atau -1 kalau bukan id Paw. */
+export const pawIndexOf = (id: string): number => allMapPaws.findIndex((entry) => entry.id === id)
+
+/** Kota pemilik id tahap peta Paw (1001..1009 untuk Fukuoka, 2001..2009 untuk Hiroshima), atau null. */
+export const pawCityOfStage = (stageId: number): PawMapCity | null => {
+  if (!Number.isInteger(stageId)) return null
+  if (stageId > PAW_STAGE_ID_BASE && stageId <= PAW_STAGE_ID_BASE + PAW_STAGES) return 'fukuoka'
+  if (
+    stageId > HIROSHIMA_STAGE_ID_BASE &&
+    stageId <= HIROSHIMA_STAGE_ID_BASE + HIROSHIMA_PAW_STAGES
+  )
+    return 'hiroshima'
+  return null
+}
+
+/** Cek apakah id tahap milik peta Paw (1001..1009 Fukuoka atau 2001..2009 Hiroshima). */
+export const isPawStageId = (stageId: number): boolean => pawCityOfStage(stageId) !== null
+
+/** Nomor tahap (1-based) di kotanya dari id tahap peta Paw, atau null kalau bukan tahap Paw. */
+export const pawStageNumberOf = (stageId: number): number | null => {
+  const city = pawCityOfStage(stageId)
+  return city ? stageId - pawStageIdBase(city) : null
+}
+
+/** Id ujian tahap peta Paw (1-based), dihitung dinamis dari `pawStageExamsOf(city)`. */
+export const pawStageExamId = (stageId: number): string | null => {
+  const city = pawCityOfStage(stageId)
+  const num = pawStageNumberOf(stageId)
+  return city && num ? (pawStageExamsOf(city)[num - 1]?.id ?? null) : null
+}
+
+/** Cek apakah tahap `stageNumber` (1-based) di kota peta Paw sudah tuntas lewat Paw atau lompat tahap. */
+export function pawStageDone(progress: ProgressDoc, city: PawMapCity, stageNum: number): boolean {
+  const exam = pawStageExamsOf(city)[stageNum - 1]
+  if (!exam) return false
+  if (progress.units[exam.id]?.status === 'completed') return true
+  const lastPaw = exam.paws.at(-1)
+  if (lastPaw && pawEvidence(progress, 'palm', lastPaw)) return true
+  if (stageNum === pawStageExamsOf(city).length) {
+    return progress.units[pawCityExamId(city)]?.status === 'completed'
+  }
+  return false
+}
+
+/** Semua butir ajar (kosakata & kanji) dari daftar Paw, berurutan dan tanpa duplikat. */
+export function pawItemIds(pawIds: readonly string[]): string[] {
+  const wanted = new Set(pawIds)
+  const ids = new Set<string>()
+  for (const entry of pawTeaching) {
+    if (!wanted.has(entry.id)) continue
+    for (const itemId of entry.items) ids.add(itemId)
+  }
+  return [...ids]
+}
+
+/**
+ * Tandai semua langkah Paw yang dilewati (jari, telapak, dan ulasan) sebagai selesai tanpa menimpa
+ * bukti langkah yang sudah pernah dikerjakan pengguna.
+ */
+export function markPawsCompleted(
+  lessons: Record<string, LessonProgress>,
+  pawIds: readonly string[],
+  now: number,
+): Record<string, LessonProgress> {
+  if (pawIds.length === 0) return lessons
+  let next: Record<string, LessonProgress> | null = null
+  for (const pawId of pawIds) {
+    const paw = allMapPaws.find((entry) => entry.id === pawId)
+    if (!paw) continue
+    for (const step of paw.steps) {
+      const lessonId = pawStepId(step.key, paw.id)
+      const sessions = pawStepSessions(step)
+      const existing = lessons[lessonId]
+      if (existing?.completedAt != null && existing.sessionsDone >= sessions) continue
+      next ??= { ...lessons }
+      next[lessonId] = {
+        ...existing,
+        completedAt: existing?.completedAt ?? now,
+        bestAccuracy: Math.max(existing?.bestAccuracy ?? 0, 1),
+        timesCompleted: Math.max(existing?.timesCompleted ?? 0, 1),
+        sessionsDone: Math.max(existing?.sessionsDone ?? 0, sessions),
+      }
+    }
+  }
+  return next ?? lessons
+}
+
+/** Paw pertama yang belum lulus telapaknya, atau null kalau semua Paw sudah selesai. */
+export function nextIncompletePawId(progress: ProgressDoc, city?: PawMapCity): string | null {
+  const list = city ? pawCityPaws[city] : allMapPaws
+  return list.find((paw) => !pawEvidence(progress, 'palm', paw.id))?.id ?? null
+}
+
+/** Id Paw dari id langkah di peta (`paw-03:two`, `paw-19:one`), atau null untuk pelajaran lama. */
+export function pawOfNode(id: string): string | null {
+  const paw = id.split(':')[0]!
+  return allMapPaws.some((entry) => entry.id === paw) ? paw : null
+}
+
+/** Rute satu langkah Paw: jari, telapak, atau ulang membuka langkahnya sendiri. */
+export function pawStepPath(id: string): string | null {
+  const paw = pawOfNode(id)
+  const step = id.split(':')[1]
+  return paw ? `/pelajaran/${paw}${step ? `?langkah=${step}` : ''}` : null
+}
+
+/** Jumlah sesi satu langkah Paw; langkah tanpa daftar sesi berisi satu sesi. */
+export const pawStepSessions = (step: MapStep) => Math.max(1, step.sessions?.length ?? 0)
+
+/** Unit lama di kota peta Paw (Fukuoka atau Hiroshima) tidak tampil lagi di peta utama. */
+export function inPawMapCity(course: Course, unitId: string) {
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  return stage !== undefined && isPawMapCity(cityOfStage(course, stage))
+}
+
+export const unitDone = (course: Course, progress: ProgressDoc, unitId: string) => {
+  if (progress.units[unitId]?.status === 'completed') return true
+  const stage = course.stages.find((entry) => entry.units.some((unit) => unit.id === unitId))
+  if (!stage) return false
+  const city = cityOfStage(course, stage)
+  return isPawMapCity(city) && pawMapDone(progress, city)
+}
+
+const pawNumberOf = (id: string, fallback: number): number => {
+  const parsed = Number(id.replace('paw-', ''))
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
+}
+
+/**
+ * Peta kota dari Paw kurikulum baru (Fukuoka: Paw 1–18, Hiroshima: Paw 19–36): tiap Paw satu unit,
+ * empat langkah pertama jadi jari kaki dan telapak jadi bantalan. Paw pertama kota langsung terbuka
+ * begitu pengguna masuk ke peta kotanya (mis. lewat tiket/penempatan), tanpa terkunci Paw terakhir
+ * kota sebelumnya.
+ */
+export function buildPawMap(
+  progress: ProgressDoc,
+  labels: {
+    paw: (paw: MapPaw) => string
+    step: (title: Text) => string
+    stage: readonly string[]
+    exam: string
+  },
+  openAll = false,
+  city: PawMapCity = PAW_MAP_CITY,
+  legacyCityDone = false,
+): StageView[] {
+  const paws = pawCityPaws[city]
+  const base = pawStageIdBase(city)
+  const cityExam = pawCityExamId(city)
+  let ready = true
+  const units = paws.map((paw, index): UnitView => {
+    const unlocked = ready || openAll
+    const completed = Boolean(pawEvidence(progress, 'palm', paw.id))
+    ready = completed
+    const status = completed ? 'completed' : unlocked ? 'current' : 'locked'
+    let currentFound = false
+    const lessons = TOES.map((key, toe): LessonView => {
+      const step = paw.steps.find((entry) => entry.key === key)!
+      const sessions = pawStepSessions(step)
+      const evidence = progress.lessons[pawStepId(key, paw.id)]
+      // Bukti lama satu sesi punya completedAt, jadi jari yang sudah lulus tetap selesai walau sesinya bertambah.
+      const done =
+        completed || evidence?.completedAt != null || (evidence?.sessionsDone ?? 0) >= sessions
+      let lessonStatus: LessonView['status'] = 'locked'
+      if (done) lessonStatus = 'done'
+      else if (status === 'current' && !currentFound) {
+        lessonStatus = 'current'
+        currentFound = true
+      }
+      return {
+        meta: {
+          id: pawStepId(key, paw.id),
+          title: labels.step(step.title),
+          kind: 'pola',
+          sessions,
+          playableSessions: sessions,
+        },
+        index: toe,
+        status: lessonStatus,
+        sessionsDone: done ? sessions : Math.min(evidence?.sessionsDone ?? 0, sessions),
+      }
+    })
+    const lessonsDone = lessons.filter((lesson) => lesson.status === 'done').length
+    // Setelah telapak lulus, bantalan menjadi langkah ulang esok hari sampai ulangnya selesai.
+    const review = completed && !pawEvidence(progress, 'review', paw.id)
+    const pad = paw.steps.find((step) => step.key === (review ? 'review' : 'palm'))!
+    const pawNo = pawNumberOf(paw.id, index + 1)
+    return {
+      meta: {
+        id: paw.id,
+        stage: base + Math.floor(index / PAWS_PER_STAGE) + 1,
+        order: pawNo,
+        code: String(pawNo),
+        title: labels.paw(paw),
+        goal: '',
+        romajiMode: 'never',
+        items: [],
+        lessons: lessons.map((lesson) => lesson.meta),
+        test: { id: pawStepId(pad.key, paw.id), title: labels.step(pad.title), playable: true },
+      },
+      status,
+      lessons,
+      lessonsDone,
+      test: {
+        status: review
+          ? pawReviewReady(progress, undefined, paw.id)
+            ? 'current'
+            : 'locked'
+          : completed
+            ? 'done'
+            : status === 'current' && lessonsDone === lessons.length
+              ? 'current'
+              : 'locked',
+      },
+      gated: false,
+    }
+  })
+
+  return labels.stage.map((title, index): StageView => {
+    const own = units.slice(index * PAWS_PER_STAGE, (index + 1) * PAWS_PER_STAGE)
+    return {
+      meta: {
+        id: base + index + 1,
+        city,
+        number: index + 1,
+        title,
+        units: own.map((unit) => unit.meta),
+      },
+      city,
+      units: own,
+      unitsDone: own.filter((unit) => unit.status === 'completed').length,
+      exam:
+        index === labels.stage.length - 1
+          ? {
+              id: cityExam,
+              title: labels.exam,
+              status:
+                progress.units[cityExam]?.status === 'completed'
+                  ? 'done'
+                  : pawMapDone(progress, city) || legacyCityDone
+                    ? 'current'
+                    : 'locked',
+            }
+          : null,
+    }
+  })
+}

@@ -1,6 +1,6 @@
 import { createContext, use, useCallback } from 'react'
-import { furiganaParts, hasKanji, type Segment } from '@/domain/hints'
-import { aidOn, splitKanjiRun } from '@/domain/readingLetters'
+import { type Segment } from '@/domain/hints'
+import { aidOn, unreadKanjiPartsFor, type KanjiPart } from '@/domain/readingLetters'
 import { isKanjiLearned } from '@/domain/srs'
 import { kanjiReadings } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
@@ -30,21 +30,10 @@ export function useKanjiLearned() {
 }
 
 export function unreadKanjiParts(
-  { text, gloss }: Segment,
+  segment: Segment,
   isKanjiLearned: (char: string) => boolean,
-) {
-  if (!gloss?.kana || !hasKanji(text)) return [{ text, reading: undefined }]
-  return furiganaParts(text, gloss.kana).flatMap((part) => {
-    if (!part.reading) return [{ text: part.text, reading: undefined }]
-    const chars = [...part.text]
-    const known = (char: string, index: number) =>
-      !hasKanji(char) || isKanjiLearned(char === '々' ? (chars[index - 1] ?? char) : char)
-    if (chars.every(known)) return [{ text: part.text, reading: undefined }]
-    return splitKanjiRun(part.text, part.reading, kanjiReadings).map(({ text, kana }, index) => ({
-      text,
-      reading: text.length === 1 && known(text, index) ? undefined : kana,
-    }))
-  })
+): KanjiPart[] {
+  return unreadKanjiPartsFor(segment, isKanjiLearned, kanjiReadings)
 }
 
 export interface Reading {

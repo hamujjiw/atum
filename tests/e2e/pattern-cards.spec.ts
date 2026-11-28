@@ -98,7 +98,7 @@ for (const account of ['new', 'migrated'] as const) {
           ).toBeLessThanOrEqual(1)
           await expect(sentence.locator('rt[lang="ja-Latn"]')).toHaveCount(0)
           await expect(sentence.locator('rt')).toHaveText(
-            meaning === meanings[0] ? ['く', 'じ', 'さん', 'じ'] : ['じゅう', 'じ', 'はち', 'じ'],
+            meaning === meanings[0] ? ['くじ', 'さんじ'] : ['じゅうじ', 'はちじ'],
           )
           const readingOffsets = await sentence.locator('ruby').evaluateAll((rubies) =>
             rubies.map((ruby) => {
@@ -143,10 +143,8 @@ for (const account of ['new', 'migrated'] as const) {
             if (browserName === 'webkit') await hint.tap()
             else await hint.click()
             const sheet = page.getByRole('dialog', { name: 'Petunjuk', exact: true })
-            await expect(sheet.locator('p[lang="ja-Latn"]')).toHaveCount(
-              romaji === 'always' ? 1 : 0,
-            )
-            if (romaji === 'always') await expect(sheet.locator('p[lang="ja-Latn"]')).toBeVisible()
+            // Batas romaji: kartu pola tanpa romaji, apa pun pengaturan lamanya.
+            await expect(sheet.locator('p[lang="ja-Latn"]')).toHaveCount(0)
             await expect(sheet.getByText('bank', { exact: true })).toBeVisible()
             await expect(sheet.locator('dt', { hasText: 'ぎんこう' })).toBeVisible()
             const close = sheet.getByRole('button', { name: 'Tutup', exact: true })

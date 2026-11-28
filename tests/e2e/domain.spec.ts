@@ -132,7 +132,7 @@ import unitFU9 from '../../content/units/f-u9.json' with { type: 'json' }
 import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice.ts'
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
-import { BADGE_IDS } from '../../src/domain/progressModel.ts'
+import { BADGE_IDS, CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 import { applyStudied, displayStreak, type Stats } from '../../src/domain/goals.ts'
 import {
   aidOn,
@@ -140,7 +140,7 @@ import {
   missingReadings,
   readingLetters,
 } from '../../src/domain/readingLetters.ts'
-import { comboPageFor } from '../../src/domain/combo.ts'
+import { comboPageFor, comboTierFor } from '../../src/domain/combo.ts'
 import { diversifyLesson, isSentence, MAX_REPEAT } from '../../src/domain/sessionVariety.ts'
 import { placementCostumes } from '../../src/domain/costume.ts'
 import {
@@ -156,6 +156,8 @@ import {
   CLOSET_VERSION,
   DAILY_CAP,
   emptyCloset,
+  grantAchievement,
+  grantKanaMasterySet,
   grantPlacement,
   inShop,
   KOBAN,
@@ -179,7 +181,8 @@ import {
   setWear,
   shopReady,
 } from '../../src/domain/closet.ts'
-import { SETS, isSet } from '../../src/domain/costume.ts'
+import { KANA_MASTERY_SET, SETS, isSet } from '../../src/domain/costume.ts'
+import { SET_ART } from '../../src/components/ui/setArtData.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import { chatFor, chatKey, migrateChatCounter, nextChat } from '../../src/domain/chat.ts'
 import type { LessonProgress } from '../../src/domain/progressModel.ts'
@@ -428,27 +431,99 @@ test('koban: saldo dihitung dari koban lama, koban baru, bonus, dan yang dibelan
   expect(balance(emptyCloset())).toBe(0)
 })
 
-test('katalog set: 16 set, tingkat, dan harga', () => {
+test('katalog set: 23 set, tingkat, kota, dan harga', () => {
   const ids = CATALOG.map((entry) => entry.id)
-  expect(ids).toHaveLength(16)
-  expect(new Set(ids).size).toBe(16)
+  expect(ids).toHaveLength(23)
+  expect(new Set(ids).size).toBe(23)
   expect([...ids].sort()).toEqual([...SETS].sort())
   for (const entry of CATALOG) expect(isSet(entry.id) && entry.available).toBe(true)
-  expect(availableIds()).toHaveLength(16)
+  expect(availableIds()).toHaveLength(23)
   expect(priceOf(catalogEntry('kerja')!)).toBe(150)
+  expect(priceOf(catalogEntry('yatai')!)).toBe(150)
+  expect(priceOf(catalogEntry('tsuyu')!)).toBe(150)
+  expect(priceOf(catalogEntry('kissaten')!)).toBe(150)
   expect(priceOf(catalogEntry('kimono')!)).toBe(300)
+  expect(priceOf(catalogEntry('matcha')!)).toBe(300)
+  expect(priceOf(catalogEntry('momiji')!)).toBe(300)
   expect(priceOf(catalogEntry('peri')!)).toBe(600)
+  expect(priceOf(catalogEntry('hanabi')!)).toBe(600)
   expect(priceOf(catalogEntry('samurai')!)).toBe(0)
-  // 15 set dijual dengan total 4.500 koban: 6 Biasa, 6 Spesial, 3 Langka.
+  expect(priceOf(catalogEntry('kaligrafer-kana')!)).toBe(0)
+  // 21 set dijual dengan total 6.150 koban: 9 Biasa (1.350), 8 Spesial (2.400), 4 Langka (2.400).
   const sold = CATALOG.filter((entry) => entry.tier !== 'eksklusif')
-  expect(sold).toHaveLength(15)
-  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(4500)
-  // Toko menampilkan semua yang dijual, tanpa set eksklusif.
+  expect(sold).toHaveLength(21)
+  expect(sold.reduce((sum, entry) => sum + priceOf(entry), 0)).toBe(6150)
+  // Toko menampilkan set umum + kota yang sudah terbuka, tanpa set eksklusif.
   const shop = (cities: string[]) =>
     CATALOG.filter((entry) => inShop(entry, cities)).map((entry) => entry.id)
-  expect(shop(['fukuoka'])).toHaveLength(15)
+  expect(shop(['fukuoka'])).toHaveLength(20)
+  expect(shop(['fukuoka'])).toContain('yatai')
+  expect(shop(['fukuoka'])).not.toContain('momiji')
   expect(shop(['fukuoka'])).not.toContain('samurai')
+  expect(shop(['fukuoka'])).not.toContain('kaligrafer-kana')
+  expect(shop(['fukuoka', 'hiroshima'])).toHaveLength(21)
+  expect(shop(['fukuoka', 'hiroshima'])).toContain('momiji')
+  expect(catalogEntry('yatai')).toMatchObject({ tier: 'biasa', city: 'fukuoka' })
+  expect(catalogEntry('momiji')).toMatchObject({ tier: 'spesial', city: 'hiroshima' })
   expect(catalogEntry('samurai')).toMatchObject({ tier: 'eksklusif' })
+  expect(catalogEntry('kaligrafer-kana')).toMatchObject({ tier: 'eksklusif' })
+})
+
+test('batch 1 kostum: kunci kota fukuoka/hiroshima, eksklusif kaligrafer-kana, dan SVG set valid', () => {
+  const rich = { ...emptyCloset(CLOSET_VERSION), earned: 1000 }
+  // Set kota Fukuoka terbuka di Fukuoka; set Hiroshima terkunci sampai Hiroshima terbuka.
+  expect(canBuy(rich, 'yatai', [])).toEqual({ ok: false, reason: 'locked' })
+  expect(canBuy(rich, 'yatai', ['fukuoka'])).toEqual({ ok: true, price: 150 })
+  expect(canBuy(rich, 'momiji', ['fukuoka'])).toEqual({ ok: false, reason: 'locked' })
+  expect(canBuy(rich, 'momiji', ['fukuoka', 'hiroshima'])).toEqual({ ok: true, price: 300 })
+  // Eksklusif Kaligrafer Kana tidak dijual, tetapi terbuka otomatis & tanpa duplikasi saat kana dikuasai.
+  expect(canBuy(rich, 'kaligrafer-kana', ['fukuoka', 'hiroshima'])).toEqual({
+    ok: false,
+    reason: 'notForSale',
+  })
+  expect(grantKanaMasterySet(rich, false, 100)).toBe(rich)
+  const unlocked = grantKanaMasterySet(rich, true, 100)
+  expect(unlocked.owned[KANA_MASTERY_SET]).toEqual({ at: 100, price: 0, from: 'achievement' })
+  expect(grantKanaMasterySet(unlocked, true, 200)).toBe(unlocked)
+  expect(grantAchievement(unlocked, [KANA_MASTERY_SET], 300)).toBe(unlocked)
+
+  // Retroaktif via migrate() untuk pengguna lama yang sudah menguasai Hiragana + Katakana.
+  const legacyKanaUser = initialState()
+  legacyKanaUser.user = {
+    ...newUser(1),
+    badges: { 'penakluk-kana': 555 },
+    closet: emptyCloset(CLOSET_VERSION),
+  }
+  const migrated = migrate(legacyKanaUser, 999)
+  expect(migrated.user?.closet?.owned['kaligrafer-kana']).toEqual({
+    at: 555,
+    price: 0,
+    from: 'achievement',
+  })
+  expect(migrate(migrated, 1000).user?.closet).toEqual(migrated.user?.closet)
+
+  // Semua 7 set Batch 1 punya seni SVG lengkap, stroke #4B4146, top valid, dan back khusus hanabi.
+  const batch1 = [
+    'yatai',
+    'tsuyu',
+    'kissaten',
+    'matcha',
+    'momiji',
+    'hanabi',
+    'kaligrafer-kana',
+  ] as const
+  for (const id of batch1) {
+    const art = SET_ART[id]
+    expect(art).toBeDefined()
+    expect(Number.isFinite(art.top)).toBe(true)
+    expect(art.head.length).toBeGreaterThan(20)
+    expect(art.body).toContain('data-arm="l"')
+    expect(art.body).toContain('data-arm="r"')
+    expect(art.head).toContain('#4B4146')
+    expect(art.body).toContain('#4B4146')
+  }
+  expect(SET_ART.hanabi.back).toBeTruthy()
+  expect(SET_ART.hanabi.back).toContain('#4B4146')
 })
 
 test('beli set: saldo kurang, sudah dimiliki, eksklusif, dan tidak dikenal', () => {
@@ -528,8 +603,8 @@ test('titik merah Toko: saldo pertama kali cukup untuk set termurah yang belum d
   }
   // Semua yang Biasa dimiliki: acuan naik ke Spesial (300) dan saldo harus mencukupinya.
   expect(cheapestBuyable(closet, cities)?.tier).toBe('spesial')
-  expect(shopReady(rich(closet, 900 + 299), cities)).toBe(false)
-  expect(shopReady(rich(closet, 900 + 300), cities)).toBe(true)
+  expect(shopReady(rich(closet, closet.spent + 299), cities)).toBe(false)
+  expect(shopReady(rich(closet, closet.spent + 300), cities)).toBe(true)
   // Penanda sekali pakai.
   expect(markShopSeen(markShopSeen(empty)).shopSeen).toBe(1)
   expect(markShopNudged(empty).shopNudged).toBe(1)
@@ -639,7 +714,7 @@ test('migrasi lemari saat dimuat: dari kepemilikan sistem keping, sekali per ver
     course.stages.find((stage) => stage.id === stageId)!.units.map((unit) => unit.id)
   const base = () => {
     const state = initialState()
-    state.user = { ...newUser(1111), contentVersion: 11, closet: undefined }
+    state.user = { ...newUser(1111), contentVersion: CURRICULUM_VERSION, closet: undefined }
     // Tahap 1 dan tahap 2 tamat: enam kostum set lama.
     for (const id of [...unitsOf(1), ...unitsOf(2)])
       state.progress.units[id] = { status: 'completed', testScore: 0.9 }
@@ -712,7 +787,7 @@ test('kucing tidak tumbuh: data lama dengan catStage dan lencana anak-kucing dim
     user: {
       displayName: null,
       provider: null,
-      contentVersion: 1,
+      contentVersion: CURRICULUM_VERSION,
       onboarding: null,
       settings: {},
       stats: {
@@ -927,8 +1002,9 @@ test('sesi: satu kata tidak diulang terus, sisanya diganti soal kalimat', () => 
   expect(new Set(out.map((question) => question.id)).size).toBe(out.length)
 })
 
-test('kombo: pop hanya di 5 dan 10', () => {
+test('kombo: pop di 5 dan 10, eskalasi 3 tier akurat', () => {
   expect([1, 4, 5, 6, 10, 15].map(comboPageFor)).toEqual([null, null, 5, null, 10, null])
+  expect([0, 1, 2, 4, 5, 9, 10, 18].map(comboTierFor)).toEqual([null, null, 1, 1, 2, 2, 3, 3])
 })
 
 test.describe('menulis goresan', () => {

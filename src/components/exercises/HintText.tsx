@@ -73,6 +73,7 @@ function Letters({
   reading: Reading
   ruby: boolean
 }) {
+  if (!ruby) return units.map((unit) => unit.text).join('')
   return units.map((unit, index) => (
     <Letter key={index} unit={unit} reading={reading} ruby={ruby} />
   ))
@@ -107,7 +108,7 @@ function contextualWords(text: string, kana: string | null | undefined): WordLet
       (part) => part.reading && (part.start < start || part.end > wordEnd),
     )
     const reading = missing
-      ? undefined
+      ? gloss.kana
       : overlaps
           .map(
             (part) =>
@@ -181,9 +182,12 @@ export function HintText({
   const reading = readingOverride ?? shownReading
   const isKanjiLearned = useKanjiLearned()
   const words = useMemo(() => contextualWords(text, kana), [text, kana])
-  const hasKanjiReading = words.some(({ segment }) =>
-    unreadKanjiParts(segment, isKanjiLearned).some((part) => part.reading),
-  )
+  // Soal cara baca kanji mematikan furigana (`reading.furigana`), supaya bacaannya tidak bocor.
+  const hasKanjiReading =
+    reading.furigana &&
+    words.some(({ segment }) =>
+      unreadKanjiParts(segment, isKanjiLearned).some((part) => part.reading),
+    )
   const showRuby = reading.romaji || hasKanjiReading
   const compactRuby = !reading.romaji && hasKanjiReading
   const [open, setOpen] = useState<number | null>(() => {
@@ -231,7 +235,11 @@ export function HintText({
 
   const body = (word: WordLetters) =>
     hasKanji(word.segment.text) ? (
-      <WordRuby segment={word.segment} />
+      reading.furigana ? (
+        <WordRuby segment={word.segment} />
+      ) : (
+        word.segment.text
+      )
     ) : (
       <Letters
         units={displayedUnits(word, reading.romaji)}

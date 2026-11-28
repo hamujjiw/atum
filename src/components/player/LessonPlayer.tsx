@@ -1,13 +1,4 @@
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { HintBox } from '@/components/exercises/HintBox'
@@ -38,6 +29,7 @@ import {
 import { useAppState } from '@/hooks/useAppState'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { AidContext, EXERCISE_AID, NO_AID, PLACEMENT_AID } from '@/hooks/useReadingAid'
+import { isJapaneseChoice, mixedParts } from '@/domain/exerciseAudio'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { audioService } from '@/services'
@@ -89,6 +81,8 @@ interface LessonPlayerProps {
   labelTone?: 'gold'
   romajiMode?: RomajiMode
   kanaStage?: boolean
+  /** Bisukan suara saat mengetuk pilihan bahasa Jepang (misalnya mode tes JLPT). */
+  muteChoiceAudio?: boolean
   onExit: () => void
   onFinish: (result: PlayerResult) => void
   /** Rentang bilah kemajuan untuk rangkaian yang dibagi beberapa sesi, misalnya tes penempatan. */
@@ -99,13 +93,11 @@ interface LessonPlayerProps {
 
 type Phase = 'cards' | 'answering' | 'checked' | 'marker'
 
-const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
+const isJapanese = isJapaneseChoice
 
 const AUTO_HINTS = 2
 /** Lama soal bergeser keluar sebelum soal berikutnya masuk. */
 const LEAVE_MS = 240
-/** Kombo mulai tampil di atas bilah kemajuan, lalu bilahnya berubah emas. */
-const COMBO_SHOWN = 2
 const COMBO_HOT = 5
 const NO_CARDS: Card[] = []
 
@@ -133,6 +125,7 @@ export function LessonPlayer({
   labelTone,
   romajiMode = 'never',
   kanaStage = false,
+  muteChoiceAudio = false,
   onExit,
   onFinish,
   progressRange,
@@ -147,10 +140,11 @@ export function LessonPlayer({
   )
   const { user, srs } = useAppState()
   const active = useActiveSrs()
-  const autoAudio = !fixedTeaching && (user?.settings.autoAudio ?? true)
+  const autoAudio = user?.settings.autoAudio ?? true
   const repeatable = retryMistakes && (mode === 'lesson' || mode === 'learn' || mode === 'review')
   const teaches = !fixedTeaching && (mode === 'lesson' || mode === 'learn')
   const silent = mode === 'placement'
+  const cardAutoAudio = !silent && autoAudio
   const aid = fixedTeaching ? { ...EXERCISE_AID, taps: false } : EXERCISE_AID
   // Halaman kombo hanya di sesi belajar dan latihan, tidak di ulangan unit, ujian tahap, dan tes awal.
   const comboPages = mode === 'lesson' || mode === 'learn' || mode === 'review'
@@ -194,8 +188,13 @@ export function LessonPlayer({
   const finished = useRef(false)
 
   useEffect(() => {
-    audioService.preload(textsOf([questions, cards]))
-  }, [questions, cards])
+    const cardTexts = cards.flatMap((card) => {
+      if (card.kind !== 'word' && card.kind !== 'kana') return []
+      const item = items[card.itemId]
+      return item ? [item.type === 'kana' ? item.jp : item.audioText] : []
+    })
+    audioService.preload([...cardTexts, ...textsOf([questions, cards])])
+  }, [questions, cards, items])
 
   const entry = currentEntry(run)
   const question = entry ? questions[entry.index] : undefined
@@ -400,17 +399,9 @@ export function LessonPlayer({
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  // Kombo hilang diam-diam saat salah. Setiap kelipatan 5 ada ledakan kecil di bawah bilah kemajuan.
+  // Kombo hilang diam-diam saat salah; progres bar memanas mulai 5× dan 10×.
   const hot = !silent && combo >= COMBO_HOT
-  const burst =
-    hot &&
-    phase === 'checked' &&
-    lastCorrect &&
-    combo % COMBO_HOT === 0 &&
-    pageAhead === null &&
-    !pop
-      ? combo
-      : 0
+  const activeCombo = silent ? 0 : combo
   const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
 
   const progress = useMemo(() => {
@@ -452,7 +443,9 @@ export function LessonPlayer({
           ) : question.type === 'L06' ? (
             capitalFirst(answer)
           ) : (
-            answer
+            mixedParts(answer).map((part, index) =>
+              part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
+            )
           )}
         </div>
         {!kanjiQuestion && glossLine && single && (
@@ -470,7 +463,12 @@ export function LessonPlayer({
       <div
         className={cx(
           styles.screen,
-          (centerExercises || reviewingCorrection) && styles.centerExercises,
+          centerExercises && styles.centerExercises,
+          // Saat koreksi jawaban salah di HP pendek/desktop, soal pilihan, susun, dan tulis tetap terlihat di atas lembar.
+          reviewingCorrection &&
+            question &&
+            (isChoiceQuestion(question) || question.type === 'L06' || question.type === 'L07') &&
+            styles.reviewing,
         )}
       >
         <div className={styles.top}>
@@ -484,18 +482,9 @@ export function LessonPlayer({
               value={progress}
               label={t.lesson.progressLabel}
               tone={hot ? 'gold' : 'success'}
-              flash={silent ? 0 : combo}
+              flash={activeCombo}
+              combo={activeCombo}
             />
-            {!silent && combo >= COMBO_SHOWN && (
-              <span
-                key={combo}
-                className={cx(styles.combo, hot && styles.comboHot)}
-                style={{ '--at': `${Math.round(progress * 100)}%` } as CSSProperties}
-                aria-label={t.lesson.combo(combo)}
-              >
-                {t.lesson.comboLabel(combo)}
-              </span>
-            )}
           </div>
           {label && (
             <span className={cx(styles.topLabel, labelTone === 'gold' && styles.goldLabel)}>
@@ -505,16 +494,6 @@ export function LessonPlayer({
           {question && !silent && (phase === 'answering' || phase === 'checked') && (
             <IconButton icon="flag" label={t.report.open} onClick={() => setReportOpen(true)} />
           )}
-          {burst > 0 && (
-            <span key={burst} className={styles.burst} role="status">
-              <span className={styles.burstSparks} aria-hidden="true">
-                {Array.from({ length: 8 }, (_, index) => (
-                  <span key={index} style={{ '--angle': `${index * 45}deg` } as CSSProperties} />
-                ))}
-              </span>
-              <span className={styles.burstText}>{t.lesson.comboBurst(burst)}</span>
-            </span>
-          )}
         </div>
 
         {phase === 'cards' && (
@@ -523,6 +502,7 @@ export function LessonPlayer({
             index={cardIndex}
             romajiMode={romajiMode}
             items={items}
+            autoAudio={cardAutoAudio}
             onNext={() =>
               cardIndex + 1 < cards.length
                 ? setCardIndex((value) => value + 1)
@@ -547,7 +527,7 @@ export function LessonPlayer({
               showRomaji={romajiMode !== 'never'}
               key={toTeach}
               item={items[toTeach]}
-              autoAudio={autoAudio}
+              autoAudio={cardAutoAudio && !question.bare}
               onContinue={() => setTaught((previous) => new Set([...previous, toTeach]))}
             />
           </AidContext>
@@ -598,6 +578,7 @@ export function LessonPlayer({
                         selected={choice}
                         onSelect={(value) => phase === 'answering' && setChoice(value)}
                         autoAudio={autoAudio}
+                        muteChoiceAudio={muteChoiceAudio}
                         hintIds={hintIds}
                         newIds={newWordIds}
                         openIds={freshWordIds}
@@ -608,6 +589,7 @@ export function LessonPlayer({
                       <MatchExercise
                         question={question}
                         showHint={!fixedTeaching}
+                        muteChoiceAudio={muteChoiceAudio}
                         onDone={(hadMistake, itemResults) =>
                           onMatchDone(hadMistake, false, fixedTeaching ? itemResults : undefined)
                         }
@@ -621,12 +603,14 @@ export function LessonPlayer({
                         question={question}
                         checked={phase === 'checked'}
                         correct={phase === 'checked' && lastCorrect === true}
+                        reviewingCorrection={reviewingCorrection}
                         picked={picked}
                         onChange={(nextPicked, nextWords) => {
                           setPicked(nextPicked)
                           setWords(nextWords)
                         }}
                         autoAudio={autoAudio}
+                        muteChoiceAudio={muteChoiceAudio}
                         newIds={newWordIds}
                         openIds={freshWordIds}
                         intro={intro}
@@ -637,8 +621,10 @@ export function LessonPlayer({
                         question={question}
                         checked={phase === 'checked'}
                         correct={lastCorrect}
+                        reviewingCorrection={reviewingCorrection}
                         value={typed}
                         onChange={setTyped}
+                        autoAudio={autoAudio}
                         fragment={typedGrade?.fragment}
                         annotateSubmitted={fixedTeaching}
                         intro={intro}

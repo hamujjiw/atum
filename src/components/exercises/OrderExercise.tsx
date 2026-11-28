@@ -9,7 +9,7 @@ import {
 import { isTranslateOrder, type OrderQuestion } from '@/domain/content'
 import { JP_TOKEN, capitalFirst, properNames, tileCase, trailingMark } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
-import { useChoiceSize, useChoiceSizes, useViewport } from '@/hooks/useLayoutScale'
+import { useChoiceSize, useChoiceSizes, useShortScreen, useViewport } from '@/hooks/useLayoutScale'
 import { hasKanji } from '@/domain/hints'
 import { useAid, useReading } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
@@ -25,9 +25,12 @@ interface OrderExerciseProps {
   checked: boolean
   /** Jawaban sudah diperiksa dan benar: ubin memantul bergelombang lalu berubah hijau. */
   correct?: boolean
+  /** Jawaban salah di HP pendek dan desktop: sembunyikan bank ubin agar susunan jawaban tetap terlihat di atas lembar koreksi. */
+  reviewingCorrection?: boolean
   picked: number[]
   onChange: (picked: number[], words: string[]) => void
   autoAudio: boolean
+  muteChoiceAudio?: boolean
   newIds?: string[]
   openIds?: string[]
   intro?: ReactNode
@@ -37,9 +40,11 @@ export function OrderExercise({
   question,
   checked,
   correct = false,
+  reviewingCorrection = false,
   picked,
   onChange,
   autoAudio,
+  muteChoiceAudio = false,
   newIds = [],
   openIds = [],
   intro,
@@ -51,7 +56,9 @@ export function OrderExercise({
       : shuffle(tiles)
   }, [question])
   const { audio } = useAid()
-  const { column } = useViewport()
+  const short = useShortScreen()
+  const { column, desktop } = useViewport()
+  const review = reviewingCorrection && (short || desktop) && checked && !correct
   const reading = useReading()
   const { prompt } = question
   const translating = isTranslateOrder(question)
@@ -78,7 +85,7 @@ export function OrderExercise({
   useEffect(() => {
     if (sentence && autoAudio && audio) audioService.play(sentence)
     return () => audioService.stop()
-  }, [sentence, autoAudio, audio])
+  }, [question.id, sentence, autoAudio, audio])
 
   // Ubin terbang (FLIP): posisi semua ubin dicatat sebelum berpindah, lalu setiap ubin yang tempatnya
   // berubah digerakkan dari posisi lama ke posisi barunya dan mendarat dengan pantulan kecil.
@@ -105,12 +112,15 @@ export function OrderExercise({
       const dy = from.top - to.top
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue
       element.style.zIndex = '2'
-      element.animate(
+      element.style.pointerEvents = 'none'
+      const anim = element.animate(
         [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
         { duration: 380, easing: 'cubic-bezier(0.3, 1.3, 0.5, 1)' },
-      ).onfinish = () => {
+      )
+      void anim.finished.finally(() => {
         element.style.zIndex = ''
-      }
+        element.style.pointerEvents = ''
+      })
     }
   }, [picked])
 
@@ -175,7 +185,7 @@ export function OrderExercise({
       />
       {intro}
       <div
-        className={cx(styles.answerArea)}
+        className={cx(styles.answerArea, review && styles.answerAreaReview)}
         style={areaStyle}
         aria-label={t.questions.answerArea}
         role="group"
@@ -208,7 +218,13 @@ export function OrderExercise({
           </span>
         )}
       </div>
-      <div className={styles.bank} role="group" aria-label={t.questions.wordBank} style={areaStyle}>
+      <div
+        className={styles.bank}
+        role="group"
+        aria-label={t.questions.wordBank}
+        style={areaStyle}
+        hidden={review}
+      >
         {bank.map((token, index) => {
           const used = picked.includes(index)
           return (
@@ -227,7 +243,8 @@ export function OrderExercise({
               aria-hidden={used || undefined}
               tabIndex={used ? -1 : undefined}
               onClick={() => {
-                if (!translating && !question.kana && audio) audioService.play(token)
+                if (!translating && !question.kana && audio && !muteChoiceAudio)
+                  audioService.play(token)
                 update([...picked, index])
               }}
             >

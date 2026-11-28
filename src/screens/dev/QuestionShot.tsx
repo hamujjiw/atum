@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
+import { TypeExercise } from '@/components/exercises/TypeExercise'
 import { SpeakerMood } from '@/components/exercises/speakerMood'
 import { FeedbackAnswer } from '@/components/player/FeedbackAnswer'
 import { FeedbackPanel } from '@/components/player/FeedbackPanel'
@@ -10,7 +11,13 @@ import playerStyles from '@/components/player/Player.module.css'
 import { Button, IconButton, ProgressBar } from '@/components/ui'
 import { capitalFirst } from '@/domain/layoutScale'
 import { orderAnswerText } from '@/domain/answers'
-import type { ChoiceQuestion, MatchQuestion, OrderQuestion } from '@/domain/content'
+import {
+  isChoiceQuestion,
+  type ChoiceQuestion,
+  type MatchQuestion,
+  type OrderQuestion,
+  type TypeQuestion,
+} from '@/domain/content'
 import { cx } from '@/lib/cx'
 import { AidContext, FULL_AID } from '@/hooks/useReadingAid'
 import { collect } from './sweepData'
@@ -39,27 +46,38 @@ export function QuestionShot() {
   const entry = say
     ? {
         key: `say ${say}`,
-        question: {
-          id: 'say',
-          type: 'L03',
-          prompt: { jp: say, audioText: params.get('kana') ?? say },
-          choices: ['Arti pertama', 'Arti kedua'],
-          answer: 'Arti pertama',
-          items: params.getAll('item'),
-        } as unknown as ChoiceQuestion,
+        question:
+          type === 'L07'
+            ? ({
+                id: 'say',
+                type: 'L07',
+                prompt: { id: params.get('prompt') ?? 'Saya adalah guru.' },
+                accept: [say],
+                items: params.getAll('item'),
+              } as TypeQuestion)
+            : ({
+                id: 'say',
+                type: 'L03',
+                prompt: { jp: say, audioText: params.get('kana') ?? say },
+                choices: ['Arti pertama', 'Arti kedua'],
+                answer: 'Arti pertama',
+                items: params.getAll('item'),
+              } as unknown as ChoiceQuestion),
       }
     : matches[Number(params.get('n') ?? 0)]
   const state = params.get('state') ?? 'idle'
   const romaji = params.get('romaji') !== '0'
   if (!entry) return <p data-missing>tidak ada soal</p>
   const { question } = entry
-  const choice =
-    question.type !== 'L05' && question.type !== 'L06' ? (question as ChoiceQuestion) : null
+  const choice = isChoiceQuestion(question) ? question : null
+  const typed = question.type === 'L07' ? (question as TypeQuestion) : null
   const answer = choice
     ? choice.answer
     : question.type === 'L06'
       ? orderAnswerText(question as OrderQuestion)
-      : ''
+      : typed
+        ? (typed.accept[0] ?? '')
+        : ''
   const wrongPick = choice?.choices.find((c) => c !== choice.answer) ?? null
   const checked = state === 'right' || state === 'wrong'
   const selected = choice
@@ -82,7 +100,15 @@ export function QuestionShot() {
     <AidContext value={{ ...FULL_AID, romaji }}>
       <SpeakerMood value={state === 'right' ? 'happy' : state === 'wrong' ? 'sad' : 'idle'}>
         <div
-          className={cx(playerStyles.screen, state === 'wrong' && playerStyles.centerExercises)}
+          className={cx(
+            playerStyles.screen,
+            state === 'wrong' && playerStyles.centerExercises,
+            state === 'wrong' &&
+              (isChoiceQuestion(entry.question) ||
+                entry.question.type === 'L06' ||
+                entry.question.type === 'L07') &&
+              playerStyles.reviewing,
+          )}
           data-shot={entry.key}
         >
           <div className={playerStyles.top}>
@@ -108,7 +134,18 @@ export function QuestionShot() {
                 question={order}
                 checked={checked}
                 correct={state === 'right'}
+                reviewingCorrection={state === 'wrong'}
                 picked={picked}
+                onChange={noop}
+                autoAudio={false}
+              />
+            ) : typed ? (
+              <TypeExercise
+                question={typed}
+                checked={checked}
+                correct={checked ? state === 'right' : null}
+                reviewingCorrection={state === 'wrong'}
+                value={state === 'right' ? answer : state === 'wrong' ? 'あいうえお' : ''}
                 onChange={noop}
                 autoAudio={false}
               />

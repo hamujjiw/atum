@@ -1,0 +1,129 @@
+.label {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  text-align: center;
+}
+
+.gold {
+  composes: glass from '../../styles/Jlpt.module.css';
+}
+
+.scoreDetail {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.scoreDetail strong {
+  color: var(--color-text);
+}
+
+.evidence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-primary-ink);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+}
+
+.record {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.record strong {
+  color: var(--color-primary-ink);
+  font-size: var(--type-display);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-leading);
+}
+
+.record span,
+.coverage,
+.goal,
+.change {
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.change {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.record span,
+.coverage {
+  color: var(--color-text-muted);
+}
+
+.improved {
+  color: var(--color-success-strong);
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  text-align: left;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skillHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.goal {
+  margin: 0;
+}
+
+.destination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: left;
+}
+
+@media (max-height: 760px) {
+  .evidence {
+    gap: var(--space-3);
+  }
+
+  .skills {
+    gap: var(--space-3);
+  }
+}

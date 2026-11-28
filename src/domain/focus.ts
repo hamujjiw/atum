@@ -1,5 +1,6 @@
 import type { Course, UnitMeta } from './content'
 import type { DailyGoal } from './goals'
+import { unitDone } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
 export type Reason = 'budaya' | 'kerja' | 'studi' | 'penasaran'
@@ -36,6 +37,6 @@ export function focusFor(course: Course, reason: Reason | undefined): FocusMeta 
   return course.focus?.find((focus) => focus.reason === reason) ?? null
 }
 
-export function focusUnlocked(progress: ProgressDoc, focus: FocusMeta): boolean {
-  return progress.units[focus.requires]?.status === 'completed'
+export function focusUnlocked(course: Course, progress: ProgressDoc, focus: FocusMeta): boolean {
+  return unitDone(course, progress, focus.requires)
 }

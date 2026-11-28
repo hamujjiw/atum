@@ -68,6 +68,7 @@ export function DesktopNav() {
           beforeProfile={
             <NavLink
               to="/lemari?tab=toko"
+              data-tab="shop"
               className={cx(styles.item, onShop && styles.itemActive)}
               onClick={(event) => jelly(event.currentTarget)}
               onAnimationEnd={(event) => {
@@ -76,7 +77,7 @@ export function DesktopNav() {
               }}
             >
               <span className={styles.shopIcon}>
-                <ShopIcon size={28} />
+                <ShopIcon size={28} className={styles.shopGlyph} />
                 {dot && <span className={styles.shopDot} aria-hidden="true" />}
               </span>
               {t.shopButton.nav}
@@ -87,6 +88,7 @@ export function DesktopNav() {
       </div>
       <NavLink
         to="/pengaturan"
+        data-tab="settings"
         className={({ isActive }) => cx(styles.item, isActive && styles.itemActive)}
         onClick={(event) => jelly(event.currentTarget)}
         onAnimationEnd={(event) => {

@@ -1,10 +1,19 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
-import { cityLevelProgressOf, journeyOf } from '../../src/domain/journey.ts'
-import type { Course } from '../../src/domain/content.ts'
+import {
+  cityLevelProgressOf,
+  journeyOf,
+  learnedSrsOf,
+  learningCounts,
+} from '../../src/domain/journey.ts'
+import { activeSrs } from '../../src/domain/taught.ts'
+import type { Course, Item } from '../../src/domain/content.ts'
+import { migrate } from '../../src/services/local/store.ts'
 import courseJson from '../../content/stages.json' with { type: 'json' }
+import itemsJson from '../../content/items.json' with { type: 'json' }
 
 const course = courseJson as Course
+const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
 const completed = {
   sessionsDone: 1,
   completedAt: Date.now(),
@@ -30,7 +39,8 @@ for (const width of [360, 375]) {
       await page.evaluate(() => document.fonts.ready)
       const text = `${lang === 'id' ? 'Selamat siang' : 'Good afternoon'}, ${name}!`
       const greeting = page.getByText(text, { exact: true })
-      await expect(greeting).toBeVisible()
+      // Gelembung bergantian sapaan dan petunjuk elus tiap 5 detik (CYCLE_MS); tunggu sampai satu siklus penuh.
+      await expect(greeting).toBeVisible({ timeout: 12_000 })
       const bubble = await greeting.locator('..').boundingBox()
       expect(bubble).not.toBeNull()
       expect(bubble!.y).toBeGreaterThanOrEqual(0)
@@ -65,7 +75,8 @@ test('Profile N5 includes Paw-only progress across Fukuoka and Hiroshima', async
   await expect(bar).toHaveAttribute('aria-valuenow', '8')
   await expect(bar).toHaveAttribute(
     'aria-valuetext',
-    'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 0 dari 18 unit selesai',
+    // Hiroshima juga kota peta Paw (N5 = 36 Paw, Keputusan bagian 2).
+    'Fukuoka: 3 dari 18 Paw selesai; Hiroshima: 0 dari 18 Paw selesai',
   )
   state.user!.settings.city = 'hiroshima'
   state.progress.units['tiket-hiroshima'] = { status: 'completed' }
@@ -111,7 +122,8 @@ test('Profile retains the best city coverage, never adds overlapping Paw and leg
 test('Profile ignores partial, invalid, retired Paw proofs and preserves fully completed legacy cities', () => {
   const state = accountState('new')
   state.progress.lessons['paw-01:words'] = completed
-  state.progress.lessons['paw-02:palm'] = { ...completed, sessionsDone: 0 }
+  // Langkah Paw selesai = completedAt terisi sesudah sesi terakhirnya (6cc31d1); sesi tanpa completedAt belum.
+  state.progress.lessons['paw-02:palm'] = { ...completed, completedAt: null }
   state.progress.lessons['paw-99:palm'] = completed
   expect(cityLevelProgressOf(course, state.progress, 'fukuoka')!.percent).toBe(0)
   for (const stage of course.stages.filter((stage) => stage.level === 'N5')) {
@@ -153,6 +165,109 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(page).toHaveURL(/\/lemari$/)
   })
 }
+
+test('Profile counts learned words and kanji accurately for new, v11, migrated, and placement accounts', () => {
+  const now = 1_800_000_000_000
+  const item = { lvl: 2, due: now - 1, ok: 3, ng: 1, last: now - 86_400_000 }
+
+  // 1. Akun baru: 0 kata, 0 kanji.
+  const fresh = accountState('new', now)
+  expect(learningCounts(fresh.srs.items, dictionary, fresh.srs.words)).toEqual({
+    words: 0,
+    kana: 0,
+    kanji: 0,
+    accuracy: null,
+  })
+
+  // 2. Akun aktif v11: gabungan srs.items dan srs.words terhitung tanpa ganda, dan statistik ok/ng terakumulasi.
+  const active = accountState('new', now)
+  active.progress.lessons['f-u1-l1'] = { ...completed, sessionsDone: 2, xpEarned: 20 }
+  active.srs.items = {
+    'vocab:ohayou': item,
+    'vocab:konnichiwa': { lvl: 3, due: now + 1000, ok: 4, ng: 0, last: now - 1000 },
+    'pattern:wa-desu': item,
+    'kanji:人': item,
+    'kana:hira:a': item,
+  }
+  active.srs.words = {
+    'vocab:konnichiwa': { lvl: 1, due: now - 100, ok: 1, ng: 1, last: now },
+    'vocab:mizu': item,
+  }
+  const merged = learnedSrsOf(active.srs.items, active.srs.words)
+  expect(merged['vocab:konnichiwa']).toMatchObject({
+    lvl: 3,
+    due: now - 100,
+    ok: 5,
+    ng: 1,
+    last: now,
+  })
+  expect(learningCounts(active.srs.items, dictionary, active.srs.words)).toMatchObject({
+    words: 3,
+    kana: 1,
+    kanji: 1,
+  })
+  // 5. Akun dengan Paw selesai: kata paw-01 di srs.items terhitung walau tidak di items.json statis.
+  const pawOnly = accountState('new', now)
+  pawOnly.progress.lessons['paw-01:one'] = completed
+  pawOnly.progress.lessons['paw-01:palm'] = completed
+  const migratedPaw = migrate(pawOnly, now)
+  expect(
+    learningCounts(migratedPaw.srs.items, dictionary, migratedPaw.srs.words).words,
+  ).toBeGreaterThan(0)
+
+  // 3. Akun lama hasil migrasi (fromLegacy: true): kata lama & butir kurikulum pensiun tetap dihitung di Profil,
+  //    sedangkan antrean ulangan activeSrs tetap menyaringnya agar tidak membanjiri ulangan.
+  const migrated = migrate(accountState('migrated', now), now)
+  migrated.srs.items['vocab:dokomo'] = item // kata Hiroshima lama yang sudah pensiun dari items.json
+  migrated.srs.items['kanji:京'] = item // kanji Hiroshima lama yang sudah pensiun dari items.json
+  migrated.srs.words = { 'vocab:mizu': item, 'vocab:ocha': item }
+  const expectedVocab = new Set(
+    [...Object.keys(migrated.srs.items), ...Object.keys(migrated.srs.words)].filter((id) =>
+      id.startsWith('vocab:'),
+    ),
+  ).size
+  expect(expectedVocab).toBeGreaterThan(100)
+  const migratedCounts = learningCounts(migrated.srs.items, dictionary, migrated.srs.words)
+  expect(migratedCounts.words).toBe(expectedVocab)
+  expect(migratedCounts.kanji).toBe(1)
+  // activeSrs tetap aman: hanya memuat kata tab Kata & kanji, bukan seluruh kata legacy dari pelajaran fromLegacy.
+  const queue = activeSrs(course, migrated.progress, migrated.srs.items, migrated.srs.words)
+  expect(Object.keys(queue).sort()).toEqual(['kanji:京', 'vocab:mizu', 'vocab:ocha'])
+
+  // 4. Akun dengan tes penempatan / lompat tahap (skipped units without fromLegacy).
+  const placed = accountState('new', now)
+  const skipped = course.stages[0]!.units.slice(0, 2)
+  for (const unit of skipped) {
+    placed.progress.units[unit.id] = { status: 'completed' }
+    for (const id of unit.items) placed.srs.items[id] = item
+  }
+  const placedVocab = new Set(
+    skipped.flatMap((unit) => unit.items).filter((id) => id.startsWith('vocab:')),
+  ).size
+  expect(learningCounts(placed.srs.items, dictionary, placed.srs.words).words).toBe(placedVocab)
+  expect(Object.keys(activeSrs(course, placed.progress, placed.srs.items))).toHaveLength(
+    Object.keys(placed.srs.items).length,
+  )
+})
+
+test('Profile UI displays legacy learned word count for migrated accounts without flooding Review', async ({
+  page,
+}) => {
+  const now = 1_800_000_000_000
+  const state = accountState('migrated', now)
+  state.srs.items['vocab:dokomo'] = { lvl: 2, due: now - 1, ok: 3, ng: 0, last: now - 86_400_000 }
+  const expectedWords = Object.keys(state.srs.items).filter((id) => id.startsWith('vocab:')).length
+  expect(expectedWords).toBeGreaterThan(100)
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const learned = page.locator('dl', { hasText: 'Paw selesai' })
+  await expect(
+    learned
+      .locator('div')
+      .filter({ has: page.getByText('Kata', { exact: true }) })
+      .locator('dd'),
+  ).toHaveText(String(expectedWords))
+})
 
 for (const city of ['hiroshima', 'okayama']) {
   test(`Profile follows the active city level after direct entry: ${city}`, async ({ page }) => {

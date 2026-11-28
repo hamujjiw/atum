@@ -69,29 +69,45 @@ html:has(dialog[open]) {
   }
 }
 
-/* Mizutama: bintik air bergaya Jepang, besar dan kecil berselang, di atas biru ai yang sedikit bergradasi. */
+/* Latar kertas hangat washi khas atum dengan jejak nikukyū (肉球), titik rute perjalanan, & kilau bintang halus (adaptif terang & gelap). */
 .mizutama {
-  background-color: var(--ai-600);
+  --_mizutama-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%233a5bc7' stroke-opacity='0.06' stroke-width='1' stroke-linecap='round' stroke-dasharray='2 5'%3E%3Cpath d='M36 24Q46 42 54 52M94 86Q104 102 114 112M-6 86Q4 102 14 112'/%3E%3C/g%3E%3Cg fill='%233a5bc7' fill-opacity='0.072'%3E%3Cg transform='translate(28 28) rotate(-18)'%3E%3Cellipse cx='-5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(-30 -5.4 -3.2)'/%3E%3Cellipse cx='-2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(-10 -2 -6.2)'/%3E%3Cellipse cx='2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(10 2 -6.2)'/%3E%3Cellipse cx='5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(30 5.4 -3.2)'/%3E%3Cpath d='M0 -2.2C2.2 -2.2 4 -1 5.2 0.8 6 2 6.6 3 6.6 4.4 6.6 6 5.5 7 4.2 7 3.2 7 2.6 6.4 1.8 6.4 1.3 7 0.7 7.4 0 7.4S-1.3 7 -1.8 6.4C-2.6 6.4 -3.2 7 -4.2 7 -5.5 7 -6.6 6 -6.6 4.4 -6.6 3 -6 2 -5.2 0.8 -4 -1 -2.2 -2.2 0 -2.2Z'/%3E%3C/g%3E%3Cg transform='translate(88 88) rotate(16)'%3E%3Cellipse cx='-5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(-30 -5.4 -3.2)'/%3E%3Cellipse cx='-2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(-10 -2 -6.2)'/%3E%3Cellipse cx='2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(10 2 -6.2)'/%3E%3Cellipse cx='5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(30 5.4 -3.2)'/%3E%3Cpath d='M0 -2.2C2.2 -2.2 4 -1 5.2 0.8 6 2 6.6 3 6.6 4.4 6.6 6 5.5 7 4.2 7 3.2 7 2.6 6.4 1.8 6.4 1.3 7 0.7 7.4 0 7.4S-1.3 7 -1.8 6.4C-2.6 6.4 -3.2 7 -4.2 7 -5.5 7 -6.6 6 -6.6 4.4 -6.6 3 -6 2 -5.2 0.8 -4 -1 -2.2 -2.2 0 -2.2Z'/%3E%3C/g%3E%3Cpath d='M88 24.5Q88 28 91.5 28Q88 28 88 31.5Q88 28 84.5 28Q88 28 88 24.5ZM28 85Q28 88 31 88Q28 88 28 91Q28 88 25 88Q28 88 28 85Z'/%3E%3Ccircle cx='58' cy='58' r='1.4'/%3E%3Ccircle cx='118' cy='118' r='1.4'/%3E%3Ccircle cx='58' cy='14' r='1.1'/%3E%3Ccircle cx='14' cy='58' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-color: var(--color-background);
   background-image:
+    var(--_mizutama-tile),
     radial-gradient(
-      circle,
-      color-mix(in srgb, var(--ai-300) 24%, transparent) 0 7px,
-      transparent 7.5px
+      ellipse 78% 55% at 50% -4%,
+      color-mix(in srgb, var(--color-primary) 15%, transparent),
+      transparent 72%
     ),
     radial-gradient(
-      circle,
-      color-mix(in srgb, var(--ai-300) 16%, transparent) 0 3.5px,
-      transparent 4px
+      ellipse 58% 46% at 12% 100%,
+      color-mix(in srgb, var(--color-done) 9%, transparent),
+      transparent 70%
     ),
-    linear-gradient(180deg, var(--ai-500), var(--ai-600) 75%);
-  background-position:
-    0 0,
-    30px 30px,
-    0 0;
+    radial-gradient(
+      ellipse 54% 44% at 90% 94%,
+      color-mix(in srgb, var(--color-accent) 8%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--color-background) 0%, var(--color-background-2) 100%);
   background-size:
-    60px 60px,
-    60px 60px,
-    100% 100%;
+    120px 120px,
+    auto,
+    auto,
+    auto,
+    auto;
+  color: var(--color-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .mizutama {
+    --_mizutama-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239fb7ff' stroke-opacity='0.065' stroke-width='1' stroke-linecap='round' stroke-dasharray='2 5'%3E%3Cpath d='M36 24Q46 42 54 52M94 86Q104 102 114 112M-6 86Q4 102 14 112'/%3E%3C/g%3E%3Cg fill='%239fb7ff' fill-opacity='0.075'%3E%3Cg transform='translate(28 28) rotate(-18)'%3E%3Cellipse cx='-5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(-30 -5.4 -3.2)'/%3E%3Cellipse cx='-2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(-10 -2 -6.2)'/%3E%3Cellipse cx='2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(10 2 -6.2)'/%3E%3Cellipse cx='5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(30 5.4 -3.2)'/%3E%3Cpath d='M0 -2.2C2.2 -2.2 4 -1 5.2 0.8 6 2 6.6 3 6.6 4.4 6.6 6 5.5 7 4.2 7 3.2 7 2.6 6.4 1.8 6.4 1.3 7 0.7 7.4 0 7.4S-1.3 7 -1.8 6.4C-2.6 6.4 -3.2 7 -4.2 7 -5.5 7 -6.6 6 -6.6 4.4 -6.6 3 -6 2 -5.2 0.8 -4 -1 -2.2 -2.2 0 -2.2Z'/%3E%3C/g%3E%3Cg transform='translate(88 88) rotate(16)'%3E%3Cellipse cx='-5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(-30 -5.4 -3.2)'/%3E%3Cellipse cx='-2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(-10 -2 -6.2)'/%3E%3Cellipse cx='2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(10 2 -6.2)'/%3E%3Cellipse cx='5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(30 5.4 -3.2)'/%3E%3Cpath d='M0 -2.2C2.2 -2.2 4 -1 5.2 0.8 6 2 6.6 3 6.6 4.4 6.6 6 5.5 7 4.2 7 3.2 7 2.6 6.4 1.8 6.4 1.3 7 0.7 7.4 0 7.4S-1.3 7 -1.8 6.4C-2.6 6.4 -3.2 7 -4.2 7 -5.5 7 -6.6 6 -6.6 4.4 -6.6 3 -6 2 -5.2 0.8 -4 -1 -2.2 -2.2 0 -2.2Z'/%3E%3C/g%3E%3Cpath d='M88 24.5Q88 28 91.5 28Q88 28 88 31.5Q88 28 84.5 28Q88 28 88 24.5ZM28 85Q28 88 31 88Q28 88 28 91Q28 88 25 88Q28 88 28 85Z'/%3E%3Ccircle cx='58' cy='58' r='1.4'/%3E%3Ccircle cx='118' cy='118' r='1.4'/%3E%3Ccircle cx='58' cy='14' r='1.1'/%3E%3Ccircle cx='14' cy='58' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+:root[data-theme='dark'] .mizutama {
+  --_mizutama-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239fb7ff' stroke-opacity='0.065' stroke-width='1' stroke-linecap='round' stroke-dasharray='2 5'%3E%3Cpath d='M36 24Q46 42 54 52M94 86Q104 102 114 112M-6 86Q4 102 14 112'/%3E%3C/g%3E%3Cg fill='%239fb7ff' fill-opacity='0.075'%3E%3Cg transform='translate(28 28) rotate(-18)'%3E%3Cellipse cx='-5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(-30 -5.4 -3.2)'/%3E%3Cellipse cx='-2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(-10 -2 -6.2)'/%3E%3Cellipse cx='2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(10 2 -6.2)'/%3E%3Cellipse cx='5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(30 5.4 -3.2)'/%3E%3Cpath d='M0 -2.2C2.2 -2.2 4 -1 5.2 0.8 6 2 6.6 3 6.6 4.4 6.6 6 5.5 7 4.2 7 3.2 7 2.6 6.4 1.8 6.4 1.3 7 0.7 7.4 0 7.4S-1.3 7 -1.8 6.4C-2.6 6.4 -3.2 7 -4.2 7 -5.5 7 -6.6 6 -6.6 4.4 -6.6 3 -6 2 -5.2 0.8 -4 -1 -2.2 -2.2 0 -2.2Z'/%3E%3C/g%3E%3Cg transform='translate(88 88) rotate(16)'%3E%3Cellipse cx='-5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(-30 -5.4 -3.2)'/%3E%3Cellipse cx='-2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(-10 -2 -6.2)'/%3E%3Cellipse cx='2' cy='-6.2' rx='1.6' ry='2.2' transform='rotate(10 2 -6.2)'/%3E%3Cellipse cx='5.4' cy='-3.2' rx='1.5' ry='2' transform='rotate(30 5.4 -3.2)'/%3E%3Cpath d='M0 -2.2C2.2 -2.2 4 -1 5.2 0.8 6 2 6.6 3 6.6 4.4 6.6 6 5.5 7 4.2 7 3.2 7 2.6 6.4 1.8 6.4 1.3 7 0.7 7.4 0 7.4S-1.3 7 -1.8 6.4C-2.6 6.4 -3.2 7 -4.2 7 -5.5 7 -6.6 6 -6.6 4.4 -6.6 3 -6 2 -5.2 0.8 -4 -1 -2.2 -2.2 0 -2.2Z'/%3E%3C/g%3E%3Cpath d='M88 24.5Q88 28 91.5 28Q88 28 88 31.5Q88 28 84.5 28Q88 28 88 24.5ZM28 85Q28 88 31 88Q28 88 28 91Q28 88 25 88Q28 88 28 85Z'/%3E%3Ccircle cx='58' cy='58' r='1.4'/%3E%3Ccircle cx='118' cy='118' r='1.4'/%3E%3Ccircle cx='58' cy='14' r='1.1'/%3E%3Ccircle cx='14' cy='58' r='1.1'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* Desktop: sisakan ruang scrollbar supaya kolom tengah tidak bergeser saat scrollbar muncul (misalnya saat lembar umpan di pemutar pelajaran membuat halaman sedikit lebih tinggi). */

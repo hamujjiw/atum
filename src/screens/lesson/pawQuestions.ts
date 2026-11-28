@@ -1,0 +1,219 @@
+import type { Question } from '@/domain/content'
+import { pawLine, pawWordId, pawWords, type PawStep } from '@/domain/paw01'
+import { paw02, paw02Carriers, paw02WordId, paw02Words, type Paw02Step } from '@/domain/paw02'
+import {
+  coursePawWordId,
+  coursePawWords,
+  type CoursePaw,
+  type CoursePawStep,
+} from '@/domain/pawCourse'
+import { drillQuestion } from '@/domain/pawDrill'
+import { localeService } from '@/services/local/localeService'
+import { t } from '@/strings'
+
+const local = (text: { id: string; en: string }) => text[localeService.locale]
+const paw02Word = (key: string) => paw02Words[key]!
+const courseWord = (key: string) => coursePawWords[key]!
+/** Baris dialog digabung dengan 。, kecuali baris yang sudah berakhir dengan tanda akhir (？ tidak jadi ？。). */
+const joinLines = (lines: string[]) =>
+  lines
+    .map((line, at) => (at < lines.length - 1 && !/[。？！]$/u.test(line) ? `${line}。` : line))
+    .join('')
+
+export const paw02CarrierId = (key: string) => `kanji:${paw02Carriers[key]!.char}`
+export const pawMeaning = (line: Parameters<typeof pawLine>[0]) =>
+  t.paw01[line.pattern](local(pawWords[line.predicate]!.meaning))
+
+export function paw01Questions(step: PawStep): Question[] {
+  return step.exercises.map((question): Question => {
+    const id = question.key
+    if (question.kind === 'drill')
+      return drillQuestion(
+        question,
+        local,
+        question.words.filter((key) => pawWords[key]).map(pawWordId),
+      )
+    if (question.kind === 'write') {
+      const prompt = local(question.prompt)
+      return {
+        id,
+        items: [],
+        type: 'L07',
+        instruction: prompt,
+        prompt: { id: prompt },
+        speakerLine: question.npc && pawLine(question.npc),
+        accept: [],
+      }
+    }
+    if (question.kind === 'match') {
+      return {
+        id,
+        type: 'L05',
+        items: question.words.map(pawWordId),
+        pairs: question.words.map((key) => [pawWords[key]!.jp, local(pawWords[key]!.meaning)]),
+      }
+    }
+    const choices = question.choices.map((lines) => lines.map(pawMeaning).join(' / '))
+    const answer = choices[question.answer]!
+    const lines = question.lines.map(pawLine)
+    const items = [...new Set(question.lines.map((line) => pawWordId(line.predicate)))]
+    return question.kind === 'listen'
+      ? {
+          id,
+          items,
+          type: 'L02',
+          instruction: t.paw01.listen,
+          choices,
+          answer,
+          audioText: joinLines(lines),
+          audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
+        }
+      : {
+          id,
+          items,
+          type: 'L03',
+          instruction: t.paw01.read,
+          choices,
+          answer,
+          prompt: { jp: joinLines(lines) },
+        }
+  })
+}
+
+export function paw02Questions(step: Paw02Step): Question[] {
+  return step.exercises.map((question): Question => {
+    const id = question.key
+    if (question.kind === 'drill')
+      return drillQuestion(
+        question,
+        local,
+        question.words.filter((key) => paw02Words[key]).map(paw02WordId),
+      )
+    if (question.kind === 'write') {
+      const instruction = local(question.prompt)
+      return {
+        id,
+        items: [],
+        type: 'L07',
+        instruction,
+        prompt: { id: instruction, hint: question.cue && local(question.cue) },
+        speakerLine: question.context?.jp,
+        accept: [],
+      }
+    }
+    if (question.kind === 'match') {
+      return {
+        id,
+        type: 'L05',
+        items: question.words.map(paw02WordId),
+        pairs: question.words.map((key) => [paw02Word(key).jp, local(paw02Word(key).meaning)]),
+      }
+    }
+    if (question.kind === 'carrier') {
+      const { jp } = paw02Carriers[question.target]!
+      return {
+        id,
+        type: 'L03',
+        instruction: t.paw01.read,
+        items: [paw02CarrierId(question.target)],
+        choices: paw02.carriers.map(({ word: key }) => local(paw02Word(key).meaning)),
+        answer: local(paw02Word(question.target).meaning),
+        prompt: { jp },
+      }
+    }
+    const choices = question.choices.map((lines) =>
+      lines.map(({ meaning }) => local(meaning)).join(' / '),
+    )
+    const words = [...new Set(question.lines.flatMap(({ words }) => words))]
+    const common = {
+      id,
+      items: words.filter((key) => paw02Words[key]).map(paw02WordId),
+      choices,
+      answer: choices[0]!,
+    }
+    const lines = question.lines.map(({ jp }) => jp)
+    return question.kind === 'listen'
+      ? {
+          ...common,
+          type: 'L02',
+          instruction: question.focus === 'first' ? t.paw02.listenFirst : t.paw01.listen,
+          audioText: joinLines(lines),
+          audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
+        }
+      : {
+          ...common,
+          type: 'L03',
+          instruction: t.paw01.read,
+          prompt: { jp: joinLines(lines) },
+        }
+  })
+}
+
+export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Question[] {
+  return step.exercises.map((question): Question => {
+    const id = question.key
+    if (question.kind === 'drill')
+      return drillQuestion(
+        question,
+        local,
+        question.words.filter((key) => coursePawWords[key]).map(coursePawWordId),
+      )
+    if (question.kind === 'write') {
+      const instruction = local(question.prompt)
+      return {
+        id,
+        items: [],
+        type: 'L07',
+        instruction,
+        prompt: { id: instruction, hint: question.cue && local(question.cue) },
+        speakerLine: question.context?.jp,
+        accept: [],
+      }
+    }
+    if (question.kind === 'match') {
+      return {
+        id,
+        type: 'L05',
+        items: question.words.map(coursePawWordId),
+        pairs: question.words.map((key) => [courseWord(key).jp, local(courseWord(key).meaning)]),
+      }
+    }
+    if (question.kind === 'carrier') {
+      const carrier = paw.carriers.find(({ char }) => char === question.chars[0])!
+      return {
+        id,
+        type: 'L03',
+        instruction: t.paw01.read,
+        items: question.chars.map((char) => `kanji:${char}`),
+        choices: question.choices.map((key) => local(courseWord(key).meaning)),
+        answer: local(courseWord(question.target).meaning),
+        prompt: { jp: carrier.jp },
+      }
+    }
+    const choices = question.choices.map((lines) =>
+      lines.map(({ meaning }) => local(meaning)).join(' / '),
+    )
+    const words = [...new Set(question.lines.flatMap(({ words }) => words))]
+    const common = {
+      id,
+      items: words.filter((key) => coursePawWords[key]).map(coursePawWordId),
+      choices,
+      answer: choices[0]!,
+    }
+    const lines = question.lines.map(({ jp }) => jp)
+    return question.kind === 'listen'
+      ? {
+          ...common,
+          type: 'L02',
+          instruction: question.focus === 'first' ? t.paw02.listenFirst : t.paw01.listen,
+          audioText: joinLines(lines),
+          audioParts: lines.map((text, index) => ({ text, label: t.paw01.audioLine(index + 1) })),
+        }
+      : {
+          ...common,
+          type: 'L03',
+          instruction: t.paw01.read,
+          prompt: { jp: joinLines(lines) },
+        }
+  })
+}

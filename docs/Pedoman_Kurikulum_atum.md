@@ -166,7 +166,7 @@ Angka di bawah menggabungkan riset (1.1) dengan keluhan pengguna. Riset mendukun
 | Ulangan unit | 0 sampai 15% | 25 sampai 35% | 20 sampai 30% | minimal 30% |
 
 Batas tambahan:
-- L06 susun kalimat tidak pernah menjadi soal pertama untuk pola baru, dan paling banyak 3 per sesi; buktinya sebagai latihan tata bahasa belum ada (Landasan bagian 6 **[P]**).
+- L06 susun kalimat tidak pernah menjadi soal pertama untuk pola baru, dan paling banyak 3 per sesi; buktinya sebagai latihan tata bahasa belum ada (Landasan bagian 6 **[P]**). Pengecualian sesi Paw (keputusan pemilik, 23 November 2026, diubah 26 November 2026): di jari 1 sampai 3, sesi 2 dan sesudahnya minimal sepertiganya soal susun (L06) atau tulis (L07), jadi L06 boleh lebih dari 3, tetapi tidak pernah berturut-turut dan tiap soal susun membawa satu ubin pengecoh. Soal tulis (L07) paling banyak 2 per sesi di jari 1 sampai 3. Jari 4 (praktik) dikecualikan dan mengikuti baris Paw 4 praktik di tabel di atas. Dijaga `sessions.py` (`FINGERS`, `MAX_WRITES`) dan `scripts/check-paw-sessions.mjs`.
 - L05 pasangkan paling banyak 1 per sesi, hanya mulai sesi kedua kata itu, satu topik.
 - Soal huruf tidak dihitung dalam proporsi di atas dan paling banyak 3 per sesi (G16).
 - Seperempat sampai sepertiga soal pemahaman memakai suara (dengar), supaya jalur dengar tidak kalah dari baca.

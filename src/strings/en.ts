@@ -83,6 +83,11 @@ export const t: Strings = {
     needsAccount: 'Sign in to your account first to send a report.',
     failed: 'The report didn’t go through. Try again in a moment.',
   },
+  resetNotice: {
+    title: 'atum has a new curriculum',
+    body: 'Your progress starts over so the lessons build in order. Your cat and your settings are still here.',
+    action: 'Start again',
+  },
   common: {
     continue: 'Continue',
     check: 'Check',
@@ -176,7 +181,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Following JLPT levels N5 to N2',
+    jlpt: 'Starts at JLPT N5, with N4 coming next',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -223,9 +228,17 @@ export const t: Strings = {
     learn: 'Learn kana',
     test: 'Kana test',
     testDetail: (count: number) => `${count} kana reading and typing questions`,
+    onboardingTestTitle: 'Quick kana check first',
+    onboardingTestDetail: (count: number) =>
+      `${count} reading and typing questions. Pass to unlock Paws right away.`,
+    startTest: 'Start kana test',
+    learnInstead: 'Learn kana first instead',
+    learnFirst: 'Learn kana first',
     tryAgain: 'Retest this section',
     passed: 'Kana passed',
     notYet: 'Practice these sections again',
+    notYetNote:
+      'No worries! Practice the tricky sections in the Characters tab, or try the test again anytime.',
     retryScore: (correct: number, total: number) => `${correct} of ${total} questions correct`,
     mastered: (count: number) => `${count} of ${count} sections mastered`,
     basics: 'Start with N5 basics',
@@ -341,6 +354,9 @@ export const t: Strings = {
 
   comboPop: {
     word: { 5: 'すごい！', 10: 'さいこう！' },
+    tierWord: { 1: 'いいね！', 2: 'すごい！', 3: 'さいこう！' },
+    tierTag: { 1: 'Warm pace', 2: 'Blazing streak', 3: 'Golden koban' },
+    inARow: (count: number) => `${count} in a row!`,
   },
 
   questions: {
@@ -489,10 +505,13 @@ export const t: Strings = {
 
   cityArrival: {
     title: 'You made it!',
+    returnTitle: 'Welcome back!',
     stamp: 'City stamp collected',
+    returnStamp: 'City stamp in passport',
     skip: 'Skip',
     greet: 'Say hi to your cat',
     start: (city: string) => `Explore ${city}`,
+    returnStart: (city: string) => `Continue in ${city}`,
     error: 'Not saved yet. Try again.',
   },
 
@@ -601,7 +620,12 @@ export const t: Strings = {
     bestShort: (time: string) => `Best ${time}`,
   },
 
+  activities: {
+    title: 'Café & stories',
+    locked: 'Finish all Fukuoka Paws to unlock.',
+  },
   story: {
+    dialogue: (now: number, total: number) => `Line ${now} of ${total}`,
     open: 'Read this unit’s story',
     progress: (now: number, total: number) => `Part ${now} of ${total}`,
     panel: (n: number) => `Panel ${n}`,
@@ -622,12 +646,11 @@ export const t: Strings = {
     inputHelp: 'Use kana or type with Latin letters.',
     send: 'Send order',
     served: 'You ordered the right drink',
-    otherDrink: (drink: string, target: string) =>
-      `You ordered ${drink}, but this time you wanted ${target}.`,
+    otherDrink: (drink: string, target: string) => `Order ${target}, not ${drink}.`,
     exampleTitle: 'An example order',
     exampleBody:
       'I couldn’t confirm what you meant. Try naming the drink and adding a polite request.',
-    dueLater: 'Check again after seven days, in a new place with a different order.',
+    dueLater: 'Try a new order in seven days.',
     firstMatched: 'Café order matched on the first attempt.',
     firstUnconfirmed: 'Café order wasn’t confirmed on the first attempt.',
     delayedMatched: 'Order in a new place matched on the first attempt.',
@@ -657,6 +680,30 @@ export const t: Strings = {
     exitBody: "This chat won't be saved if you leave now.",
     exitStay: 'Keep chatting',
     exitLeave: 'Leave',
+  },
+
+  assessment: {
+    passed: 'Test passed!',
+    cityPassed: (city: string) => `${city} complete!`,
+    finished: 'Exam complete!',
+    notYet: 'Not passed yet',
+    skills: 'Your skills',
+    skill: { listening: 'Listening', reading: 'Reading', sentences: 'Patterns & sentences' },
+    correct: (correct: number, total: number) => `${correct}/${total} correct`,
+    target: (percent: number) => `Target ${percent}%`,
+    first: 'Your first result',
+    newBest: (points: number) =>
+      points < 0.05
+        ? 'New best'
+        : `New best · +${Number(points.toFixed(1)).toLocaleString('en-US')} points`,
+    best: (score: number) => `Best stays at ${score}%`,
+    sameBest: 'Best unchanged',
+    review: (count: number) => `Review ${count} mistakes`,
+    reviewed: 'Mistake practice complete',
+    practice: 'Mistake practice',
+    lessons: (count: number) => `${count} lessons tested`,
+    units: (count: number) => `${count} units tested`,
+    paws: (count: number) => `${count} Paws tested`,
   },
 
   unitPassed: {
@@ -785,6 +832,28 @@ export const t: Strings = {
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
     catLabel: (name: string) => name,
     stageBanner: (id: number) => `Stage ${id}`,
+    pawStages: [
+      'Introductions',
+      'Things and numbers',
+      'Eating out',
+      'Around you',
+      'Places and times',
+      'Your days',
+      'Looks and directions',
+      'Going out',
+      'Yesterday',
+    ],
+    hiroshimaPawStages: [
+      'Likes and feelings',
+      'Learning and skills',
+      'Requests and permissions',
+      'Actions and desires',
+      'Comparisons and rules',
+      'Abilities and experiences',
+      'Plain form and modifiers',
+      'Timing and helping out',
+      'Opinions and plans',
+    ],
     unitBarKicker: (stage: number, code: string) => `Stage ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Open the unit ${code} guide`,
     jumpToCurrent: 'Back to your lesson',
@@ -1174,6 +1243,8 @@ export const t: Strings = {
       'Demo presets only replace the data on this device. Reload the page to get back to your account.',
     demo: 'Demo mode',
     catLab: 'See cat animations',
+    animShowcase: 'Post-session animation showcase',
+    animShowcaseDetail: 'Preview all session results, streaks, paws, badges, exams, & cities',
     demoBody: 'Switch user state to try other flows.',
     demoNote: 'Only shown in development builds or with ?demo=1',
     aboutTitle: 'About atum',
@@ -1217,15 +1288,27 @@ export const t: Strings = {
       },
       mulaiHiroshima: {
         name: 'Start Hiroshima',
-        detail: 'Every Fukuoka unit done, your cat just arrived in Hiroshima',
+        detail: '18 Fukuoka Paws and Hiroshima ticket done, ready for Paw 19 in Hiroshima',
+      },
+      tamatHiroshima: {
+        name: 'Hiroshima complete',
+        detail: '36 Paws done, 100 core kanji, Hiroshima letters, and 7 new costume sets in Closet',
       },
       siapPaw: {
         name: 'Newest Paw ready',
         detail: 'Kana passed, every Paw before the newest one done',
       },
+      pawSelesai: {
+        name: 'Paws done',
+        detail: 'Every Paw and Hiroshima unit done, Fukuoka exam and level exam open',
+      },
       mulaiKobe: {
         name: 'Start Kobe',
         detail: 'Every unit through Okayama done, your cat just arrived in Kobe',
+      },
+      kafeCerita: {
+        name: 'Café & stories',
+        detail: 'Order a drink and read Fukuoka stories.',
       },
       siapSurat: {
         name: 'Letter ready',
@@ -1527,6 +1610,96 @@ export const t: Strings = {
     comboPlay: (count: number) => `Play combo x${count}`,
   },
 
+  animShowcase: {
+    title: 'Animation Showcase',
+    chip: 'Demo',
+    body: 'Test all post-session animations, celebrations, cat expressions, JLPT badge sheen, combos, and city arrivals without answering questions.',
+    replay: 'Replay',
+    close: 'Close preview',
+    catTitle: 'Cat Expressions & Reactions',
+    catBody: 'Tap an expression or answer reaction to inspect Atum character motion.',
+    reactions: {
+      none: 'Normal',
+      correct: 'Correct',
+      wrong: 'Wrong',
+      combo: 'Combo',
+    },
+    comboTitle: 'Duolingo-Style Combo Animations',
+    comboBody:
+      'Test the glossy progress bar with tip sparks (green 1–4, orange-gold 5–9, shining gold 10+) and full Atum cat milestone celebrations.',
+    comboStepBtn: '+1 Correct',
+    comboResetBtn: 'Reset',
+    comboPopTrigger: (count: number) => `${count} in a row`,
+    comboTierNames: {
+      idle: 'Ready (0)',
+      t1: 'Fresh green (1–4)',
+      t2: 'Orange-gold streak (5–9)',
+      t3: 'Shining gold (10+)',
+    },
+    comboBarPreview: 'Live progress bar simulation',
+    comboCountNow: (count: number) => `Current streak: ${count}`,
+    jlptTitle: 'JLPT N5 Slow Sheen',
+    jlptBody: 'Gentle glass sheen across level badges and journey cards.',
+    jlptBadge: 'JLPT N5',
+    jlptJourney: 'Fukuoka · N5 Journey',
+    scenesTitle: 'Post-Session & Celebration Screens',
+    scenesBody: 'Pick any scene to launch the real full-screen component with a Replay control.',
+    openScene: 'Play',
+    scenes: {
+      session: {
+        title: 'Lesson Session Complete',
+        detail: 'Finish banner, accuracy ring sweep, XP count-up, and duration',
+      },
+      perfect: {
+        title: 'Perfect 100% Session',
+        detail: 'Gold-shimmer title, twinkling stars, confetti, and full bonus',
+      },
+      pawStep: {
+        title: 'Paw Step Progress',
+        detail: 'Segmented paw bar advances with a completion checkmark',
+      },
+      fingerDone: {
+        title: 'Paw Toe Finished',
+        detail: 'Interstitial screen after finishing one paw toe with daily koban',
+      },
+      streak: {
+        title: 'Daily Streak & Milestone',
+        detail: 'Streak flame ignites, counter ticks up to 7 days, and daily ring completes',
+      },
+      badges: {
+        title: 'New Badge & Koban Rewards',
+        detail: 'Unlocked badge chips pop in alongside live daily koban progress',
+      },
+      unitPassed: {
+        title: 'Unit / Stage Passed (Trophy)',
+        detail: 'Gleaming trophy, sparkburst, cheering cat, and next unit card',
+      },
+      examN5: {
+        title: 'JLPT N5 Exam Passed',
+        detail: 'Gold-badged N5 exam summary with skill breakdown',
+      },
+      skipStage: {
+        title: 'Stage Skip (Rare Costume)',
+        detail: 'Spinning rays, Samurai cat drop-in with dust puff, and confetti',
+      },
+      cityFirst: {
+        title: 'First City Arrival',
+        detail: 'First-time Fukuoka station welcome with newly collected stamp',
+      },
+      cityReturn: {
+        title: 'Returning to Previous City',
+        detail: 'Warm welcome back copy when revisiting an already stamped city',
+      },
+      storyLetter: {
+        title: 'Letter & Story Complete',
+        detail: 'Wax-sealed envelope opening sequence and completed story summary',
+      },
+    },
+    envelopeReplay: 'Reopen envelope',
+    storySwitch: 'View story summary',
+    envelopeSwitch: 'View envelope animation',
+  },
+
   mascots: {
     atum: {
       name: 'Atum',
@@ -1572,6 +1745,18 @@ export const t: Strings = {
       line: 'Stars and moons on soft fabric. Time for sweet dreams.',
     },
     pelaut: { name: 'Sailor', line: 'A striped collar and a coral bow. Ready to sail.' },
+    yatai: {
+      name: 'Hakata Yatai Keeper',
+      line: 'A round stall cap and a wave-hem indigo happi. Warm broth ready to serve.',
+    },
+    tsuyu: {
+      name: 'Rainy Tsuyu',
+      line: 'A sunny rain hat and a big-button raincoat. Even drizzle feels cheerful.',
+    },
+    kissaten: {
+      name: 'Retro Kissaten Barista',
+      line: 'A mocha cafe cap and a cherry bow tie. Milk coffee ready to pour.',
+    },
     kimono: {
       name: 'Kimono',
       line: 'Sakura on the fabric, a knotted obi. Elegant and still fluffy.',
@@ -1587,15 +1772,31 @@ export const t: Strings = {
       name: 'Tiny Witch',
       line: 'A drooping hat and a starry cape. Still learning the spells.',
     },
+    matcha: {
+      name: 'Matcha Master',
+      line: 'A tea-leaf beret and a soft green samue. Whisking warm tea gently.',
+    },
+    momiji: {
+      name: 'Autumn Momiji',
+      line: 'A maple beret with a leaf pin and a ginkgo scarf. Autumn in Hiroshima.',
+    },
     peri: { name: 'Fairy', line: 'A flower crown and round wings. Floats gently, lands softly.' },
     kerajaan: { name: 'Royal', line: 'A round crown and a furry cape. The most honored cat.' },
     bulan: {
       name: 'Moon and Stars',
       line: 'A crescent moon hat and a starry night cape. The night watch begins.',
     },
+    hanabi: {
+      name: 'Summer Hanabi',
+      line: 'A night festival boater, gold-spark yukata, and a big obi bow. The summer sky lights up.',
+    },
     samurai: {
       name: 'Samurai',
       line: 'A crescent kabuto and a checkered kimono. A reward for passing the placement test through Stage 1.',
+    },
+    'kaligrafer-kana': {
+      name: 'Kana Calligrapher',
+      line: 'An ink beret with an ume pin and a washi haori. A reward for mastering all Hiragana and Katakana.',
     },
   } satisfies Record<SetId, { name: string; line: string }>,
 
@@ -1608,6 +1809,7 @@ export const t: Strings = {
     nothing: 'No costume',
     takeOff: 'Take off the costume',
     placement: 'Passed the placement test',
+    kanaMastery: 'Mastered Hiragana & Katakana',
     wear: (name: string) => `Wear ${name}`,
     wearing: (name: string) => `${name}, currently worn`,
     entry: 'Costume wardrobe',

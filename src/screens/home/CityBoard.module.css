@@ -47,7 +47,9 @@
 .skySea,
 .skyHill,
 .skyStone,
-.skyTorii {
+.skyTorii,
+.skyCloud,
+.skyWindow {
   fill: currentcolor;
 }
 
@@ -79,6 +81,56 @@
 
 .skyTorii {
   color: var(--skyline-torii);
+}
+
+/* Awan senja lembut yang mengapung pelan di belakang bangunan tanpa menyentuh teks tengah. */
+.skyCloud {
+  color: var(--skyline-cloud);
+  opacity: var(--skyline-cloud-opacity);
+  animation: skyline-cloud-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.skyCloudSlow {
+  animation-duration: 24s;
+  animation-delay: -7s;
+  animation-direction: alternate-reverse;
+}
+
+/* Lampu jendela hangat di siluet gedung; makin manis saat malam/mode gelap. */
+.skyWindow {
+  color: var(--skyline-window);
+  opacity: var(--skyline-window-opacity);
+  animation: skyline-window-twinkle 4.6s ease-in-out infinite;
+}
+
+.skyWindowAlt {
+  animation-duration: 6.2s;
+  animation-delay: -2.4s;
+}
+
+.skyWindowCalm {
+  animation-duration: 7.8s;
+  animation-delay: -4.1s;
+}
+
+@keyframes skyline-cloud-drift {
+  from {
+    transform: translateX(-3px);
+  }
+  to {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes skyline-window-twinkle {
+  0%,
+  100% {
+    opacity: var(--skyline-window-opacity);
+  }
+  50% {
+    opacity: var(--skyline-window-dim);
+  }
 }
 
 .skyLeft,
@@ -191,7 +243,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header[data-arriving] .skyline {
+  .header[data-arriving] .skyline,
+  .skyCloud,
+  .skyWindow {
     animation: none;
   }
 }
@@ -223,14 +277,41 @@
   gap: 6px;
   min-height: var(--tap-min);
   padding: 0 var(--space-3);
-  border: 2px solid var(--color-border);
+  border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
+  box-shadow: 0 2px 0 var(--color-border);
   color: var(--color-primary-ink);
   font-size: var(--type-caption);
   font-weight: var(--font-weight-strong);
   line-height: var(--type-caption-leading);
   cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .change:hover {
+    background: var(--color-primary-faint);
+    border-color: var(--color-primary-border);
+  }
+}
+
+.change:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 var(--color-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .change {
+    transition: none;
+  }
+
+  .change:active {
+    transform: none;
+  }
 }
 
 .change:focus-visible {

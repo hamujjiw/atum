@@ -22,6 +22,9 @@ NAME_TAG = '{nama}'
 NAMEHOLDER_JP = 'クロ'
 NAMEHOLDER_ID = 'Kuro'
 SHEET_MAX = 110
+# Kertas surat di HP 360 px memuat sekitar 14 huruf per baris dan 11 baris isi; tiap paragraf mulai di baris baru.
+LINE_CHARS = 14
+SHEET_LINES = 11
 NEW_MAX = 5
 KNOWN_MIN = 0.98
 QUESTIONS = (2, 3)
@@ -175,15 +178,17 @@ def _sheets(lid, paras):
     for p in paras:
         if _chars(p['jp']) > SHEET_MAX:
             _fail(lid, f'paragraf {_chars(p["jp"])} karakter, lebih dari {SHEET_MAX}: {p["jp"]}')
-    sheets, cur, size = [], [], 0
+    sheets, cur, size, lines = [], [], 0, 0
     last = paras[-1]
     for p in paras:
         n = _chars(p['jp'])
-        if cur and size + n > SHEET_MAX:
+        rows = -(-len(p['jp']) // LINE_CHARS)
+        if cur and (size + n > SHEET_MAX or lines + rows > SHEET_LINES):
             sheets.append(cur)
-            cur, size = [], 0
+            cur, size, lines = [], 0, 0
         cur.append(p)
         size += n
+        lines += rows
     sheets.append(cur)
     # Tanda tangan selalu di lembar terakhir; kalau lembar itu melebihi batas, paragraf terakhir sebelumnya pindah ke
     # lembar baru bersama tanda tangan.

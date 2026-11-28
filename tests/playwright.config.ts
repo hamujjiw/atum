@@ -11,10 +11,38 @@ const CLOUD_PORT = 5198
 export default defineConfig({
   testDir: 'e2e',
   timeout: 180_000,
+  expect: { timeout: 10_000 },
   fullyParallel: false,
   reporter: 'list',
   projects: [
+    {
+      name: 'webkit-cafe-story',
+      testMatch: 'cafe-story.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
     { name: 'chromium', use: { browserName: 'chromium' } },
+    {
+      name: 'webkit-assessment',
+      testMatch: 'assessment-results.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
+      name: 'webkit-paw-map',
+      testMatch: 'paw-map.spec.ts',
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
     {
       name: 'webkit-streak',
       testMatch: 'streak-sheet.spec.ts',

@@ -21,4 +21,18 @@ export const test = base.extend<{ defaultLang: 'id' | 'en' | null }>({
     }
     await provide(context)
   },
+  page: async ({ page, context, browserName }, provide) => {
+    if (browserName === 'chromium') {
+      // Di Linux dengan ulimit -Hn 4096, Chromium menahan FD shared-memory modul ESM Vite lintas page.goto()
+      // sampai GC berjalan; bersihkan tiap beberapa navigasi supaya tes banyak-halaman tidak macet di muatan ke-10.
+      const cdp = await context.newCDPSession(page)
+      const originalGoto = page.goto.bind(page)
+      let navs = 0
+      page.goto = (async (...args: Parameters<typeof originalGoto>) => {
+        if (++navs % 4 === 0) await cdp.send('HeapProfiler.collectGarbage').catch(() => {})
+        return originalGoto(...args)
+      }) as typeof page.goto
+    }
+    await provide(page)
+  },
 })

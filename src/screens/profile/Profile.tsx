@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
 import { CatLooks } from '@/components/app/CatLooks'
@@ -12,7 +12,13 @@ import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
-import { calendarDays, cityLevelProgressOf, journeyOf, learningCounts } from '@/domain/journey'
+import {
+  calendarDays,
+  cityLevelProgressOf,
+  journeyOf,
+  learnedSrsOf,
+  learningCounts,
+} from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
@@ -21,7 +27,6 @@ import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
-import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useKoban } from '@/hooks/useCloset'
 import { useCatLook, useCatName, useMascot } from '@/hooks/useMascot'
 import { useStats } from '@/hooks/useStats'
@@ -36,6 +41,8 @@ import { StreakSheet } from '../home/StreakSheet'
 
 /** Lencana yang tampil di kartu; sisanya di lembar "Lihat semua lencana". */
 const BADGE_PREVIEW = 3
+/** Lencana yang diraih dalam 24 jam terakhir tampil dengan kilau halus. */
+const FRESH_BADGE_MS = 24 * 60 * 60 * 1000
 
 function CalendarGrid({
   days,
@@ -75,10 +82,10 @@ function CalendarGrid({
   )
 }
 
-function BadgeChip({ id, got }: { id: BadgeId; got: boolean }) {
+function BadgeChip({ id, got, fresh }: { id: BadgeId; got: boolean; fresh: boolean }) {
   return (
     <li
-      className={cx(styles.badge, !got && styles.badgeLocked)}
+      className={cx(styles.badge, !got && styles.badgeLocked, fresh && styles.badgeFresh)}
       aria-label={`${t.badges[id].name}, ${got ? t.badges[id].requirement : t.profile.badgeLocked}`}
     >
       <span className={styles.badgeIcon} aria-hidden="true">
@@ -96,8 +103,7 @@ export function Profile() {
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
   const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | null>(null)
-  const { auth, user, progress } = useAppState()
-  const activeItems = useActiveSrs()
+  const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
   const koban = useKoban()
   const mascot = useMascot()
@@ -127,7 +133,8 @@ export function Profile() {
   const levelProgress = cityLevelProgressOf(course, progress, city.meta.id)
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level) : null
   const visited = user?.settings.arrivals ?? []
-  const counts = learningCounts(activeItems.items, itemsById)
+  const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
+  const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
     pawEvidence(progress, 'palm', paw.id),
   ).length
@@ -136,6 +143,10 @@ export function Profile() {
     (user?.history[day]?.lessons ?? 0) + (user?.history[day]?.reviews ?? 0) > 0
   const activeDays = calendar.filter(active).length
   const earned = BADGE_IDS.filter((id) => user?.badges[id] !== undefined)
+  const isFreshBadge = (id: BadgeId) => {
+    const earnedAt = user?.badges[id]
+    return earnedAt !== undefined && stats.now - earnedAt < FRESH_BADGE_MS
+  }
   const badges = [...earned, ...BADGE_IDS.filter((id) => !earned.includes(id))]
   const week = calendar.slice(-7)
 
@@ -146,7 +157,7 @@ export function Profile() {
         name={guest ? null : (user?.displayName ?? null)}
         now={stats.now}
         goalDone={stats.goalDone >= stats.goal}
-        srs={activeItems.items}
+        srs={learnedSrs}
       />
 
       <div className={styles.identity}>
@@ -346,7 +357,7 @@ export function Profile() {
           </div>
           <ul className={styles.badgeGrid}>
             {badges.slice(0, BADGE_PREVIEW).map((id) => (
-              <BadgeChip key={id} id={id} got={earned.includes(id)} />
+              <BadgeChip key={id} id={id} got={earned.includes(id)} fresh={isFreshBadge(id)} />
             ))}
           </ul>
           <Button variant="ghost" onClick={() => setSheet('badges')}>
@@ -440,8 +451,16 @@ export function Profile() {
         <ul className={styles.badgeList}>
           {badges.map((id) => {
             const got = earned.includes(id)
+            const fresh = isFreshBadge(id)
             return (
-              <li key={id} className={cx(styles.badgeRow, !got && styles.badgeLocked)}>
+              <li
+                key={id}
+                className={cx(
+                  styles.badgeRow,
+                  !got && styles.badgeLocked,
+                  fresh && styles.badgeFresh,
+                )}
+              >
                 <span className={styles.badgeIcon} aria-hidden="true">
                   {got ? (
                     <Icon name="star" size={14} strokeWidth={2.6} />

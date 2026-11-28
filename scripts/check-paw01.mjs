@@ -67,8 +67,8 @@ export function checkPaw01(paw) {
         if (card.pattern === 'identity')
           for (const language of ['id', 'en'])
             need(
-              /^(?=[^\n]{1,32}$).*は.*\bwa\b.*\bha\b/.test(card.body[language]),
-              'jelaskan は dibaca wa, diketik ha',
+              /^(?=[^\n]{1,32}$)(?!.*\b(?:wa|ha)\b).*は.*わ/.test(card.body[language]),
+              'jelaskan は dibaca わ, tanpa romaji',
             )
         for (const example of card.examples) checkLine(example, `kartu ${card.pattern}`)
       }
@@ -76,6 +76,7 @@ export function checkPaw01(paw) {
     for (const q of step.exercises) {
       need(!exerciseIds.has(q.key), `ID soal kembar: ${q.key}`)
       exerciseIds.add(q.key)
+      if (q.kind === 'drill') continue
       if (q.kind === 'write') {
         need(
           keysOnly(q, ['key', 'kind', 'target', 'prompt', 'role', 'npc']),

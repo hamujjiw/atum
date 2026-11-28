@@ -1,11 +1,22 @@
 import { Fragment, useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { ChoiceButton, Jp, type ChoiceState } from '@/components/ui'
 import type { ChoiceQuestion, ChoiceQuestionL03 } from '@/domain/content'
+import {
+  isJapaneseChoice,
+  mixedParts,
+  resolveChoiceAutoAudio,
+  resolveChoiceClickAudio,
+} from '@/domain/exerciseAudio'
 import { kanjiMeaningPrompt } from '@/domain/kanjiMeaningAudio'
 import { JP_TOKEN } from '@/domain/layoutScale'
 import { shuffle } from '@/domain/shuffle'
-import { isOneMora } from '@/domain/voice'
-import { useChoiceSize, useChoiceSizes, useSentenceFit, useViewport } from '@/hooks/useLayoutScale'
+import {
+  useChoiceSize,
+  useChoiceSizes,
+  useSentenceFit,
+  useShortScreen,
+  useViewport,
+} from '@/hooks/useLayoutScale'
 import { useAid } from '@/hooks/useReadingAid'
 import { SpeakerCat } from './Speech'
 import { cx } from '@/lib/cx'
@@ -32,6 +43,7 @@ interface ChoiceExerciseProps {
   selected: string | null
   onSelect: (choice: string) => void
   autoAudio: boolean
+  muteChoiceAudio?: boolean
   hintIds?: string[]
   newIds?: string[]
   openIds?: string[]
@@ -40,7 +52,8 @@ interface ChoiceExerciseProps {
   reviewingCorrection?: boolean
 }
 
-const isJapanese = (text: string) => /[぀-ヿ一-龯]/.test(text)
+const isJapanese = isJapaneseChoice
+
 const isKanjiId = (id: string) => id.startsWith('kanji:') || id.startsWith('kanjiword:')
 const isKanaId = (id: string) => id.startsWith('kana:')
 const isKanjiWord = (question: ChoiceQuestion) =>
@@ -97,6 +110,7 @@ export function ChoiceExercise({
   selected,
   onSelect,
   autoAudio,
+  muteChoiceAudio = false,
   hintIds = [],
   newIds = [],
   openIds = [],
@@ -104,10 +118,15 @@ export function ChoiceExercise({
   reviewingCorrection = false,
 }: ChoiceExerciseProps) {
   const { audio } = useAid()
-  const sound = autoAudio && audio
   const choices = useMemo(() => shuffle(question.choices), [question])
+  // Di HP pendek dan desktop, saat koreksi hanya pilihan yang dikirim yang tetap tampil; jawaban benarnya ada di
+  // lembar umpan balik. Dengan pilihan panjang, semua pilihan tidak muat bersama lembarnya tanpa gulir (CLAUDE.md
+  // aturan 9). Di HP yang lebih tinggi pilihan tetap di tempatnya supaya soal tidak melompat (8b0ac86).
+  const short = useShortScreen()
+  const { desktop } = useViewport()
+  const review = reviewingCorrection && (short || desktop)
   const shownChoices =
-    reviewingCorrection && checked && selected !== null && selected !== question.answer
+    review && checked && selected !== null && selected !== question.answer
       ? choices.filter((choice) => choice === selected)
       : choices
   const picture = question.type === 'L04' && question.layout === 'picture'
@@ -138,8 +157,6 @@ export function ChoiceExercise({
   const fillSize = useSentenceFit(fillText, column - 84).size
   // Arti kata baru terbuka di bawah kalimat soal, jadi pilihan perlu diberi jarak supaya tidak tertimpa.
   const roomy = question.type === 'L03' && openIds.length > 0
-  const speaksChoices =
-    question.type === 'L04' || question.type === 'L09' || question.type === 'L10'
   const word = question.type === 'L10' ? itemsById[question.items[0] ?? ''] : undefined
 
   // Suara otomatis diputar saat soal tampil saja. `introducing` bisa berubah sesaat sesudahnya, jadi dibaca
@@ -150,36 +167,37 @@ export function ChoiceExercise({
   })
   useEffect(() => {
     const { introducing, kanaDrill, word, letterAudio } = autoState.current
-    if (question.type === 'L01' && sound && introducing && !kanaDrill)
-      audioService.play(question.prompt.jp)
-    if (question.type === 'L02' && sound)
-      audioService.play(question.audioText, letterAudio ? { speaker: 'kana' } : undefined)
-    // Papan kota tidak dibacakan, seperti papan sungguhan.
-    if (sound && meaningAudio) audioService.play(meaningAudio)
-    // Soal balasan dan ubah bentuk membacakan kalimatnya; soal cara baca kanji sengaja tanpa suara.
-    if (question.type === 'L04' && question.prompt.jp && !question.reading && sound)
-      audioService.play(question.prompt.jp)
-    // Kartu emoji tidak bersuara: suaranya akan membocorkan jawaban.
-    if (question.type === 'L10' && question.face !== 'emoji' && sound && word)
-      audioService.play(word.audioText)
+    const decision = resolveChoiceAutoAudio({
+      question,
+      autoAudio,
+      aidAudio: audio,
+      introducing,
+      kanaDrill,
+      letterAudio,
+      meaningAudio,
+      wordAudioText: word?.audioText,
+      hasVoice: audioService.hasVoice,
+    })
+    if (decision) {
+      audioService.play(decision.text, decision.speaker ? { speaker: decision.speaker } : undefined)
+    }
     return () => audioService.stop()
-  }, [question, sound, meaningAudio])
+  }, [question, autoAudio, audio, meaningAudio])
 
   // Pilihan dibacakan saat diketuk. Soal dengar dikecualikan karena suaranya akan membocorkan jawaban,
-  // dan pilihan romaji di soal baca huruf dibacakan lewat hurufnya.
-  // Soal pilih partikel: semua pilihannya satu suku kata, dan は dibacakan sebagai "wa", bukan "ha".
-  const particleDrill = question.type === 'L09' && question.choices.every((c) => isOneMora(c))
+  // soal tanpa bantuan (`NO_AID`) dan tes JLPT (`muteChoiceAudio`) juga dibisukan.
   const choose = (choice: string) => {
     if (checked) return
-    if (sound && question.type !== 'L02') {
-      if (isJapanese(choice)) {
-        if (particleDrill) audioService.play(choice)
-        else if (kanaTexts.has(choice)) audioService.play(choice, { speaker: 'kana' })
-        else if (speaksChoices || question.type === 'L01') audioService.play(choice)
-      } else if (question.type === 'L01' && kanaTexts.has(question.prompt.jp)) {
-        const kana = kanaOfRomaji(choice, question.prompt.jp)
-        if (kana) audioService.play(kana, { speaker: 'kana' })
-      }
+    const decision = resolveChoiceClickAudio({
+      question,
+      choice,
+      aidAudio: audio,
+      muteChoiceAudio,
+      isKanaText: (text) => kanaTexts.has(text),
+      kanaOfRomaji,
+    })
+    if (decision) {
+      audioService.play(decision.text, decision.speaker ? { speaker: decision.speaker } : undefined)
     }
     onSelect(choice)
   }
@@ -190,11 +208,11 @@ export function ChoiceExercise({
       if (event.target instanceof HTMLInputElement) return
       const index = Number(event.key) - 1
       const choice = choices[index]
-      if (choice !== undefined) onSelect(choice)
+      if (choice !== undefined) choose(choice)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [checked, choices, onSelect])
+  })
 
   const won = (choice: string) => checked && choice === selected && choice === question.answer
 
@@ -252,6 +270,7 @@ export function ChoiceExercise({
         audio={spoken && !question.reading ? spoken : undefined}
         newIds={newIds}
         hints={!question.reading}
+        furigana={!question.reading}
         kanji={single}
       />
     )
@@ -261,7 +280,10 @@ export function ChoiceExercise({
 
   const label = (choice: string) => {
     const jp = isJapanese(choice)
-    if (!jp) return choice
+    if (!jp)
+      return mixedParts(choice).map((part, index) =>
+        part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
+      )
     const kanaDrill =
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice
@@ -269,7 +291,9 @@ export function ChoiceExercise({
       <HintText
         text={choice}
         hints={false}
-        size={choiceSizeOf(choice)}
+        // Saat koreksi lembar umpan balik menutup bagian bawah, jadi pilihan Jepang memakai --jp-xs (CLAUDE.md
+        // aturan 9: soal dan lembar umpan balik muat tanpa gulir).
+        size={review ? Math.min(choiceSizeOf(choice), 16) : choiceSizeOf(choice)}
         className={styles.rubyBox}
       />
     )
@@ -351,22 +375,34 @@ export function ChoiceExercise({
           />
         )}
 
-        {question.type === 'L09' && (
-          <p className={styles.fillSentence}>
-            <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
-            <span
-              className={cx(
-                styles.blank,
-                selected && styles.blankFilled,
-                checked && (selected === question.answer ? styles.blankRight : styles.blankWrong),
-              )}
-              aria-label={selected ?? t.questions.blank}
-            >
-              {selected && <HintText text={selected} hints={false} size={fillSize} />}
-            </span>
-            <HintText text={question.prompt.after} newIds={newIds} size={fillSize} />
-          </p>
-        )}
+        {question.type === 'L09' &&
+          (() => {
+            // Tanda baca langsung sesudah rumpang menempel ke rumpang supaya tidak yatim di awal baris baru.
+            const afterLead = /^[。、？！]+/u.exec(question.prompt.after)?.[0] ?? ''
+            const afterRest = question.prompt.after.slice(afterLead.length)
+            return (
+              <p className={styles.fillSentence}>
+                {question.prompt.before && (
+                  <HintText text={question.prompt.before} newIds={newIds} size={fillSize} />
+                )}
+                <span className={styles.blankKeep}>
+                  <span
+                    className={cx(
+                      styles.blank,
+                      selected && styles.blankFilled,
+                      checked &&
+                        (selected === question.answer ? styles.blankRight : styles.blankWrong),
+                    )}
+                    aria-label={selected ?? t.questions.blank}
+                  >
+                    {selected && <HintText text={selected} hints={false} size={fillSize} />}
+                  </span>
+                  {afterLead && <HintText text={afterLead} hints={false} size={fillSize} />}
+                </span>
+                {afterRest && <HintText text={afterRest} newIds={newIds} size={fillSize} />}
+              </p>
+            )
+          })()}
 
         {intro}
       </PromptGroup>
@@ -385,7 +421,7 @@ export function ChoiceExercise({
               state={stateOf(choice)}
               className={cx(
                 styles.pictureCard,
-                reviewingCorrection && styles.reviewChoice,
+                review && styles.reviewChoice,
                 won(choice) && styles.win,
               )}
               onClick={() => choose(choice)}
@@ -423,7 +459,7 @@ export function ChoiceExercise({
                 lang={jp ? 'ja' : undefined}
                 className={cx(
                   !grid && styles.rowChoice,
-                  reviewingCorrection && styles.reviewChoice,
+                  review && styles.reviewChoice,
                   won(choice) && styles.win,
                 )}
                 onClick={() => choose(choice)}

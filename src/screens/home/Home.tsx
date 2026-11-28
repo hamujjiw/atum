@@ -10,7 +10,17 @@ import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
 import { focusFor } from '@/domain/focus'
-import { skippedStages } from '@/domain/stageSkip'
+import {
+  buildPawMap,
+  inPawMapCity,
+  isPawMapCity,
+  mapPaws,
+  PAW_MAP_CITY,
+  pawCityFinalStage,
+  pawOfNode,
+  pawStepPath,
+} from '@/domain/pawMap'
+import { skippedStagesFrom } from '@/domain/stageSkip'
 import { clearDemoStatus } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -21,6 +31,7 @@ import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
 import { reducedMotion } from '@/lib/motion'
+import { localeService } from '@/services/local/localeService'
 import { chatUnitIds, course } from '@/services/local/contentService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -36,6 +47,7 @@ import { SkipStageSheet } from './SkipStageSheet'
 import { StreakSheet } from './StreakSheet'
 import { TicketSheet } from './TicketSheet'
 import { UnitSheet } from './UnitSheet'
+import { ActivitiesSheet } from './ActivitiesSheet'
 import styles from './Home.module.css'
 
 type Status = 'ready' | 'loading' | 'failed'
@@ -73,6 +85,7 @@ function HomeMap() {
   const [ticketTo, setTicketTo] = useState<CityView | null>(null)
   const [loginFor, setLoginFor] = useState<string | null>(null)
   const [examSheet, setExamSheet] = useState(false)
+  const [activitiesOpen, setActivitiesOpen] = useState(false)
   const levelExam = levelExamOf(course, state.progress, city.meta.jlptLevel ?? '')
   const cityLevelExam = levelExam?.city === city.meta.id ? levelExam : null
   const splashDone = useSplashDone()
@@ -113,7 +126,11 @@ function HomeMap() {
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
-      const path = `/pelajaran/${lesson.meta.id}${session === undefined ? '' : `?sesi=${session + 1}`}`
+      const paw = pawStepPath(lesson.meta.id)
+      const pick = session === undefined ? '' : `sesi=${session + 1}`
+      const path = paw
+        ? `${paw}${pick ? `${paw.includes('?') ? '&' : '?'}${pick}` : ''}`
+        : `/pelajaran/${lesson.meta.id}${pick ? `?${pick}` : ''}`
       if (guestBlocked) {
         setOpen(null)
         setLoginFor(path)
@@ -145,12 +162,20 @@ function HomeMap() {
           ? t.home.kanaGate
           : unit.status === 'locked'
             ? t.home.nodeLocked
-            : t.home.testLocked,
+            : unit.status === 'completed'
+              ? t.paw01.wait
+              : t.home.testLocked,
       )
       return
     }
     if (!unit.meta.test.playable) {
       showToast(t.lessonCard.notReady)
+      return
+    }
+    const pawPath = pawStepPath(unit.meta.test.id)
+    if (pawPath) {
+      if (guestBlocked) setLoginFor(pawPath)
+      else navigate(pawPath)
       return
     }
     // Unit yang sudah lulus diulang lewat soal ulang dari isinya, bukan ulangan unit yang sama lagi.
@@ -163,7 +188,11 @@ function HomeMap() {
   }
 
   const onExam = (stage: StageView) => {
-    if (cityLevelExam?.stageId === stage.meta.id) {
+    const levelStageId =
+      cityLevelExam && isPawMapCity(city.meta.id)
+        ? pawCityFinalStage(city.meta.id)
+        : cityLevelExam?.stageId
+    if (levelStageId === stage.meta.id) {
       setExamSheet(true)
       return
     }
@@ -179,7 +208,10 @@ function HomeMap() {
   const onSkipStage = (stage: StageView) => setSkipTarget(stage)
 
   const onGuide = (unit: UnitView) => {
+    const paw = pawOfNode(unit.meta.id)
     if (unit.status === 'locked' && !admin) showToast(t.home.nodeLocked)
+    // Paw yang sedang berjalan membuka lembar unit, supaya bisa dilompati lewat tes singkat (Keputusan bagian 1).
+    else if (paw && unit.status !== 'current') navigate(`/pelajaran/${paw}`)
     else setSheetUnit(unit)
   }
 
@@ -222,7 +254,11 @@ function HomeMap() {
   const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
   const slots: Partial<Record<string, ReactNode>> = {}
   if (focusRequires)
-    slots[focusRequires] = (
+    slots[
+      city.meta.id === PAW_MAP_CITY && inPawMapCity(course, focusRequires)
+        ? mapPaws.at(-1)!.id
+        : focusRequires
+    ] = (
       <FocusCard
         onStart={(lessonId) => {
           const path = `/pelajaran/${lessonId}`
@@ -232,12 +268,39 @@ function HomeMap() {
       />
     )
 
-  const cityStages = view.stages.filter((stage) => stage.city === city.meta.id)
+  const pawCity = isPawMapCity(city.meta.id) ? city.meta.id : null
+  const legacyCityStages = view.stages.filter((stage) => stage.city === city.meta.id)
+  const legacyCityUnits = legacyCityStages.flatMap((stage) => stage.units)
+  const legacyCityDone =
+    legacyCityUnits.length > 0 && legacyCityUnits.every((unit) => unit.status === 'completed')
+  const cityStages = pawCity
+    ? buildPawMap(
+        state.progress,
+        {
+          paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
+          step: (title) => title[localeService.locale],
+          stage: pawCity === 'hiroshima' ? t.home.hiroshimaPawStages : t.home.pawStages,
+          exam: legacyCityStages.at(-1)?.exam?.title ?? '',
+        },
+        admin,
+        pawCity,
+        legacyCityDone,
+      )
+    : legacyCityStages
+  const levelExamStageId =
+    cityLevelExam && pawCity ? pawCityFinalStage(pawCity) : cityLevelExam?.stageId
+  const cityUnits = cityStages.flatMap((stage) => stage.units)
+  const header = pawCity
+    ? {
+        ...city,
+        stages: cityStages,
+        unitsDone: cityUnits.filter((unit) => unit.status === 'completed').length,
+        unitsTotal: cityUnits.length,
+      }
+    : city
   // Atum menyapa tepat di bawah unit yang sedang berjalan, karena peta langsung digulir ke sana.
   // Kalau semua unit di kota ini sudah selesai, ia menunggu di bawah peta.
-  const currentUnit = cityStages
-    .flatMap((stage) => stage.units)
-    .find((unit) => unit.status === 'current')
+  const currentUnit = cityUnits.find((unit) => unit.status === 'current')
   const host = (
     <TabHost tab="belajar" lines={stats.streak > 0 ? [t.hosts.streak(stats.streak)] : []} />
   )
@@ -265,6 +328,7 @@ function HomeMap() {
     skipTarget === null &&
     ticketTo === null &&
     !streakOpen &&
+    !activitiesOpen &&
     loginFor === null &&
     splashDone
 
@@ -283,11 +347,20 @@ function HomeMap() {
         <div className={styles.cityHead}>
           <CityHeader
             key={city.meta.id}
-            city={city}
+            city={header}
             index={cityIndex}
             total={view.cities.length}
             onChange={() => navigate('/kota')}
           />
+          {city.meta.id === PAW_MAP_CITY && (
+            <Button
+              variant="secondary"
+              icon={<Icon name="book" size={18} />}
+              onClick={() => setActivitiesOpen(true)}
+            >
+              {t.activities.title}
+            </Button>
+          )}
           {chatOffer && (
             <Button
               variant="secondary"
@@ -299,12 +372,13 @@ function HomeMap() {
             </Button>
           )}
         </div>
+        <ActivitiesSheet open={activitiesOpen} onClose={() => setActivitiesOpen(false)} />
         <PawMap
           stages={cityStages}
           levelExam={
-            cityLevelExam
+            cityLevelExam && levelExamStageId !== undefined
               ? {
-                  stageId: cityLevelExam.stageId,
+                  stageId: levelExamStageId,
                   title: t.jlpt.exam(cityLevelExam.level),
                   status: cityLevelExam.passed
                     ? 'done'
@@ -369,7 +443,7 @@ function HomeMap() {
       />
       <SkipStageSheet
         stage={skipTarget}
-        skipped={skipTarget ? skippedStages(view, skipTarget.meta.id) : []}
+        skipped={skipTarget ? skippedStagesFrom(cityStages, skipTarget.meta.id) : []}
         onClose={() => setSkipTarget(null)}
         onStart={(stage) => {
           setSkipTarget(null)
@@ -411,7 +485,8 @@ function HomeMap() {
             disabled={cityStages.at(-1)?.exam?.status === 'locked'}
             onClick={() => {
               setExamSheet(false)
-              const path = `/ujian-tahap/${cityLevelExam.stageId}`
+              const targetStageId = cityStages.at(-1)?.meta.id ?? cityLevelExam.stageId
+              const path = `/ujian-tahap/${targetStageId}`
               if (guestBlocked) setLoginFor(path)
               else navigate(path)
             }}

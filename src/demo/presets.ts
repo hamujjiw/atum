@@ -6,10 +6,18 @@ import { allUnits } from '@/domain/courseView'
 import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
 import { kanaOrder } from '@/domain/kanaSession'
 import { pawCourse } from '@/domain/pawCourse'
+import {
+  allMapPaws,
+  fukuokaPaws,
+  hiroshimaPaws,
+  mapPaws,
+  markPawsCompleted,
+  PAW_MAP_CITY,
+} from '@/domain/pawMap'
 import { pawTeaching } from '@/domain/pawSteps'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
-import { course, kanaTable } from '@/services/local/contentService'
+import { course, itemList, kanaTable } from '@/services/local/contentService'
 import { CITY_IDS, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
 import { newUser } from '@/services/local/defaults'
 import { initialState } from '@/services/local/store'
@@ -22,6 +30,7 @@ export const PRESETS = [
   'kana',
   'tibaFukuoka',
   'siapPaw',
+  'pawSelesai',
   'tamu',
   'aktif',
   'ulanganKosong',
@@ -31,8 +40,10 @@ export const PRESETS = [
   'mulaiTahap8',
   'siapTiket',
   'mulaiHiroshima',
+  'tamatHiroshima',
   'mulaiKobe',
   'siapSurat',
+  'kafeCerita',
   'ujiStatus',
 ] as const
 export type Preset = (typeof PRESETS)[number]
@@ -115,6 +126,28 @@ function linkedUser(now: number, name: string, provider: Provider, xp: number): 
     lastGoalDate: addDays(today, -1),
   }
   return user
+}
+
+/**
+ * Peta Paw membaca bukti per langkah Paw, bukan pelajaran unit lama: pelajar aktif sudah menyelesaikan jari 1
+ * Paw pertama Hiroshima dan sedang di jari 2 (setara h-u1-l1 selesai dan h-u1-l2 berjalan).
+ */
+function midPaw(state: AppState, now: number): AppState {
+  const paw = hiroshimaPaws[0]!
+  const [one, two] = paw.steps
+  state.progress.lessons[`${paw.id}:${one!.key}`] = {
+    completedAt: now - DAY,
+    bestAccuracy: 0.85,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  }
+  state.progress.lessons[`${paw.id}:${two!.key}`] = {
+    completedAt: null,
+    bestAccuracy: 0.8,
+    timesCompleted: 0,
+    sessionsDone: 1,
+  }
+  return state
 }
 
 function activeLearner(
@@ -293,6 +326,81 @@ function arriving(state: AppState, city: string): AppState {
   return { ...state, user: { ...state.user, settings: { ...state.user.settings, arrivals } } }
 }
 
+const BATCH1_DEMO_SETS: SetId[] = [
+  'yatai',
+  'tsuyu',
+  'kissaten',
+  'matcha',
+  'momiji',
+  'hanabi',
+  'kaligrafer-kana',
+]
+const N5_KANJI_IDS = itemList
+  .filter((item) => item.type === 'kanji' && item.jlpt === 'N5')
+  .map((item) => item.id)
+
+/** Fukuoka selesai (18 Paw + unit lama + tiket Hiroshima), siap mulai Paw 19 di peta Hiroshima. */
+function startingHiroshima(now: number): AppState {
+  const state = stagesDone(now, KOTA1_LAST, 1300)
+  state.progress.lessons = markPawsCompleted(
+    state.progress.lessons,
+    fukuokaPaws.map((paw) => paw.id),
+    now - DAY,
+  )
+  state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.92 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed', testScore: 0.9 }
+  if (state.user) {
+    state.user = {
+      ...state.user,
+      settings: { ...state.user.settings, city: 'hiroshima' },
+    }
+  }
+  return arriving(state, 'hiroshima')
+}
+
+const KOTA2_LAST =
+  course.stages.filter((stage) => cityOfStage(course, stage) === 'hiroshima').at(-1)?.id ??
+  KOTA1_LAST
+
+/**
+ * Showcase lengkap Hiroshima: 36 Paw selesai, 100/100 Kanji N5 di Rak Kanji, semua surat Tegami
+ * Hiroshima terbuka (surat-h3..h9), dan seluruh 7 set kostum Batch 1 dimiliki di Lemari.
+ */
+function hiroshimaShowcase(now: number): AppState {
+  const state = stagesDone(now, KOTA2_LAST, 4800)
+  state.progress.lessons = markPawsCompleted(
+    state.progress.lessons,
+    allMapPaws.map((paw) => paw.id),
+    now - DAY,
+  )
+  state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['paw-hiroshima-ujian'] = { status: 'completed', testScore: 0.95 }
+  state.progress.units['tiket-hiroshima'] = { status: 'completed', testScore: 0.95 }
+  // Buka 100/100 kanji N5 di SRS agar Rak Kanji menampilkan capaian penuh Fukuoka + Hiroshima.
+  learnItems(state.srs.items, N5_KANJI_IDS, now, (index) => (index % 3) + 3)
+  // Semua surat Tegami Hiroshima (tahap 3..9) terbuka dan siap dibaca/dicoba.
+  for (const paw of hiroshimaPaws) {
+    state.progress.units[paw.id] = { status: 'completed', testScore: 0.95 }
+  }
+  if (state.user) {
+    state.user = {
+      ...state.user,
+      badges: {
+        ...state.user.badges,
+        'penakluk-kana': now - 20 * DAY,
+        'warga-hiroshima': now - DAY,
+      },
+      settings: { ...state.user.settings, city: 'hiroshima', arrivals: ['fukuoka', 'hiroshima'] },
+    }
+  }
+  const withSets = withCloset(withMascot(state, 'mochi'), BATCH1_DEMO_SETS, now)
+  if (withSets.user?.closet) {
+    withSets.user.closet.wear = 'momiji'
+    withSets.user.closet.owned['kaligrafer-kana'] = { at: now, price: 0, from: 'achievement' }
+  }
+  return withSets
+}
+
 /** Kota 1 selesai kecuali tahap terakhirnya, jadi tes tiket ke Hiroshima yang membukanya. */
 function ticketReady(now: number): AppState {
   const state = stagesDone(now, KOTA1_STAGES.at(-2)?.id ?? KOTA1_LAST, 1100)
@@ -376,14 +484,30 @@ function presetBase(preset: Preset, now: number): AppState {
           }
       return state
     }
+    case 'pawSelesai': {
+      // Semua Paw lulus dan unit N5 kota sesudahnya selesai: ujian Fukuoka dan ujian tingkat bisa dicoba.
+      const state = presetBase('kana', now)
+      for (const paw of mapPaws)
+        for (const { key } of paw.steps)
+          state.progress.lessons[`${paw.id}:${key}`] = {
+            completedAt: now - DAY,
+            sessionsDone: 1,
+            timesCompleted: 1,
+            bestAccuracy: 1,
+          }
+      for (const stage of course.stages)
+        if (stage.level === 'N5' && cityOfStage(course, stage) !== PAW_MAP_CITY)
+          for (const unit of stage.units) state.progress.units[unit.id] = { status: 'completed' }
+      return state
+    }
     case 'tibaFukuoka':
       return arriving(presetBase('kana', now), FIRST_CITY)
     case 'tamu':
       return guestAfterFirstSession(now)
     case 'aktif':
-      return activeLearner(now, true)
+      return midPaw(activeLearner(now, true), now)
     case 'ulanganKosong':
-      return activeLearner(now, false)
+      return midPaw(activeLearner(now, false), now)
     case 'siapUjian':
       return withCloset(withMascot(readyForExam(now), 'ace'), ['kondektur'], now)
     case 'mulaiKanji':
@@ -395,12 +519,21 @@ function presetBase(preset: Preset, now: number): AppState {
     case 'siapTiket':
       return withMascot(ticketReady(now), 'miko')
     case 'mulaiHiroshima':
-      return withMascot(arriving(stagesDone(now, KOTA1_LAST, 1300), 'hiroshima'), 'mochi')
+      return withMascot(startingHiroshima(now), 'mochi')
+    case 'tamatHiroshima':
+      return hiroshimaShowcase(now)
     case 'mulaiKobe':
       return withMascot(arriving(stagesDone(now, BEFORE_KOBE, 9600), 'kobe'), 'miko')
     case 'siapSurat':
       // Ujian tahap pemicu surat-h3 lulus, tapi suratnya belum dibuka.
       return withMascot(stagesDone(now, 4, 900), 'atum')
+    case 'kafeCerita': {
+      const state = stagesDone(now, 3, 720)
+      state.user!.settings.city = 'fukuoka'
+      const prepared = state.progress.lessons['f-u5-l4']
+      if (prepared) prepared.cafePrepared = true
+      return state
+    }
     case 'ujiStatus':
       return { ...activeLearner(now, true), demo: { homeStatus: 'test' } }
   }

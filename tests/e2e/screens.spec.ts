@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { seedVerifiedKana } from './accounts.ts'
-import { freshStart, settled } from './helpers'
+import { freshStart, settled, toMap } from './helpers'
 import { expectLetterAccount, LETTER_ACCOUNTS, prepareLetterAccount } from './letterAccount'
 
 /**
@@ -218,7 +218,8 @@ test('surat: belum terbuka dialihkan ke peta', async ({ page }) => {
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
   await page.goto('/surat/surat-h3')
-  await expect(page).not.toHaveURL(/\/surat\//)
+  // Surat dimuat dulu (kompilasi pertama di server pengembangan bisa lama), baru dialihkan.
+  await page.waitForURL((url) => !url.pathname.startsWith('/surat/'), { timeout: 30_000 })
 })
 
 /** Peta Belajar sesudah ujian Tahap 3 Hiroshima lulus, supaya popup surat muncul. */
@@ -226,7 +227,7 @@ async function toMapWithLetter(page: Page) {
   await freshStart(page)
   await page.getByRole('button', { name: 'Coba mode demo' }).click()
   await page.getByRole('button', { name: /Mulai Hiroshima/ }).click()
-  await expect(page).toHaveURL(/\/belajar$/)
+  await toMap(page)
   await page.addInitScript(() => {
     if (sessionStorage.getItem('atum:test:letter-map')) return
     const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
@@ -243,7 +244,8 @@ test('surat: popup amplop muncul sekali dan didahulukan dari ngobrol, titik di t
   await page.setViewportSize({ width: 375, height: 660 })
   await toMapWithLetter(page)
   const popup = page.getByRole('dialog', { name: 'Surat dari Atum' })
-  await expect(popup).toBeVisible()
+  // Popup menunggu animasi pembuka selesai (useSplashDone), sekitar 3 detik.
+  await expect(popup).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('dialog')).toHaveCount(1)
   await expect(popup.getByText('Dikirim dari Fukuoka')).toBeVisible()
   await expect(page.getByRole('link', { name: /Profil.*ada surat baru/i })).toBeVisible()
@@ -276,7 +278,9 @@ test('surat: popup amplop muat tanpa gulir di semua ukuran', async ({ page }) =>
   await toMapWithLetter(page)
   for (const [width, height] of SIZES) {
     await page.setViewportSize({ width, height })
-    await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toBeVisible()
+    await expect(page.getByRole('dialog', { name: 'Surat dari Atum' })).toBeVisible({
+      timeout: 15_000,
+    })
     const box = await page.getByRole('dialog', { name: 'Surat dari Atum' }).boundingBox()
     expect(box?.y, `${width}x${height}: popup terpotong di atas`).toBeGreaterThanOrEqual(0)
     expect(
@@ -294,6 +298,7 @@ test('surat: kartu Surat di Profil, baca ulang dengan waktu terbaik, daftar lemb
 }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await toMapWithLetter(page)
+  await expect(button(page, 'Nanti saja')).toBeVisible({ timeout: 30_000 })
   await button(page, 'Nanti saja').click()
   await page
     .getByRole('navigation')
@@ -335,27 +340,23 @@ test('surat: preset demo Siap surat menawarkan surat pertama', async ({ page }) 
   })
 })
 
-test('bacaan per huruf: setiap huruf ubin punya romajinya sendiri, furigana hanya di kanji', async ({
-  page,
-}) => {
+test('bacaan ubin: kanji selalu berfurigana kana, romaji hanya di atas kana', async ({ page }) => {
+  // Uraian romaji per huruf dan romaji di atas kanji dihapus dari Keputusan (26 November 2026), digantikan
+  // Batas romaji dan Aturan kanji (Keputusan bagian 2): kanji yang belum dipelajari selalu diberi furigana kana.
   await page.goto('/_komponen')
   const [romaji, furigana] = [page.getByTestId('tiles').first(), page.getByTestId('tiles').nth(1)]
   await expect(romaji.locator('rt').first()).toBeVisible()
   const readings = await romaji
     .locator('rt:not([class*="rtBlank"])')
     .evaluateAll((nodes) => nodes.map((node) => [node.getAttribute('lang'), node.textContent]))
-  expect(readings.map(([, text]) => text)).toEqual([
-    'yo',
-    'ku',
-    'e',
-    'i',
-    'ga',
-    'o',
-    'mi',
-    'ma',
-    'su',
-  ])
-  expect(new Set(readings.map(([lang]) => lang))).toEqual(new Set(['ja-Latn']))
+  const kana = readings.filter(([, text]) =>
+    /[\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text ?? ''),
+  )
+  const latin = readings.filter(([, text]) => /^[a-z]+$/.test(text ?? ''))
+  expect(kana.map(([, text]) => text)).toEqual(['み'])
+  expect(latin.length + kana.length).toBe(readings.length)
+  expect(latin.length).toBeGreaterThan(0)
+  expect(new Set(latin.map(([lang]) => lang))).toEqual(new Set(['ja-Latn']))
   // Romaji mati: hanya kanji yang diberi furigana kana.
   // Satuan tanpa furigana punya bacaan kosong (rtBlank) supaya garis dasar dan tinggi sama.
   await expect(furigana.locator('rt:not([class*="rtBlank"])')).toHaveText(['み'])

@@ -2,7 +2,6 @@ import { expect, test, type Page, type TestInfo } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
 import { applyPreset, settled, playUntil } from './helpers.ts'
 import { accountState, seedAccount } from './accounts.ts'
-import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
@@ -19,9 +18,9 @@ test('kanji: detail menampilkan kanji utuh dan furigana hanya untuk yang belum d
   await expect(dialog.getByText('Ada di kota', { exact: true })).toBeVisible()
   const signs = dialog.locator('[class*="signList"]')
   await expect(signs).toContainText('pintu keluar')
-  await expect(signs).toContainText('ぐち')
+  await expect(signs).toContainText('出')
   await expect(signs).toContainText('口')
-  await expect(signs.locator('rt').first()).toHaveText('ぐち')
+  await expect(signs.locator('rt')).toHaveText(['ぐち'])
   await expect(dialog.locator('[class*="sheetKana"] rt')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^出,/ }).locator('rt')).toHaveCount(0)
   await expect(dialog.getByText('Bacaan on', { exact: true })).toBeVisible()
@@ -71,9 +70,11 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
   await expect(page.getByRole('button', { name: /^人,/ }).locator('rt')).toHaveText('ひと')
   const host = page.getByRole('button', { name: /Miko/ })
   await expect(host).toBeVisible()
-  const greeting = await page.locator('[class*="bubble"]').innerText()
+  // Lembar Kunci Kana yang tertutup juga memuat gelembung Miko; yang diperiksa gelembung di halaman.
+  const bubble = page.locator('main [class*="bubble"]')
+  const greeting = await bubble.innerText()
   await host.click()
-  await expect(page.locator('[class*="bubble"]')).not.toHaveText(greeting)
+  await expect(bubble).not.toHaveText(greeting)
   await page.goto('/pelajari-kana/hira')
   await expect(page.getByRole('button', { name: 'Oke, sudah kenal', exact: true })).toBeVisible()
   await shot('intro')
@@ -126,7 +127,7 @@ async function capture(page: Page, info: TestInfo, name: string) {
     if (!['library', 'detail', 'migrated-library'].includes(name))
       await expect(centered).toHaveCount(1)
     if (await centered.count()) {
-      await expect(centered).toHaveCSS('justify-content', 'center')
+      await expect(centered).toHaveCSS('justify-content', /^(safe )?center$/)
       await expect
         .poll(() =>
           centered.evaluate((node) => {
@@ -385,93 +386,4 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   )
 })
 
-test('migrasi kanji: level 1–6 dan progres lama tetap tersimpan, hitungan kota tepat', async ({
-  page,
-}, info) => {
-  const now = Date.now()
-  const state = accountState('migrated', now)
-  const oldKanji = items.filter(
-    (item) => item.type === 'kanji' && !'百千万白赤青目東西北南川魚'.includes(item.jp),
-  )
-  const groups = [
-    {
-      title: 'Fukuoka',
-      items: oldKanji.filter(
-        (item) => 'jlpt' in item && item.jlpt === 'N5' && 'paw' in item && Number(item.paw) <= 18,
-      ),
-      total: 54,
-    },
-    {
-      title: 'Hiroshima',
-      items: oldKanji.filter(
-        (item) => 'jlpt' in item && item.jlpt === 'N5' && 'paw' in item && Number(item.paw) > 18,
-      ),
-      total: 46,
-    },
-    {
-      title: 'Berikutnya',
-      items: oldKanji.filter((item) => !('jlpt' in item) || item.jlpt !== 'N5'),
-      total: items.filter(
-        (item) => item.type === 'kanji' && (!('jlpt' in item) || item.jlpt !== 'N5'),
-      ).length,
-    },
-  ]
-  const preserved: typeof state.srs.items = {}
-  for (const group of groups) {
-    expect(group.items.length).toBeGreaterThanOrEqual(6)
-    for (const [index, item] of group.items.slice(0, 6).entries()) {
-      preserved[item.id] = {
-        lvl: index + 1,
-        due: now + (index + 1) * 86_400_000,
-        ok: index + 2,
-        ng: index % 2,
-        last: now - 86_400_000,
-      }
-      state.srs.items[item.id] = preserved[item.id]!
-    }
-  }
-  const snapshot = async () => page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
-  await seedAccount(page, state)
-  await page.goto('/kana')
-  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
-  await expect(page.getByText('12/100', { exact: true })).toBeVisible()
-  await expect(page.getByRole('progressbar', { name: '12 / 100 tercap' })).toHaveAttribute(
-    'aria-valuenow',
-    '12',
-  )
-  for (const group of groups) {
-    const section = page.locator('section').filter({
-      has: page.getByRole('heading', { name: `${group.title} 6/${group.total}`, exact: true }),
-    })
-    await expect(section.getByText(`6/${group.total}`, { exact: true })).toBeAttached()
-    await expect(
-      section.getByRole('progressbar', { name: group.title, exact: true }),
-    ).toHaveAttribute('aria-valuenow', String(Math.round((6 / group.total) * 100)))
-    for (const item of group.items.slice(0, 6))
-      await expect(
-        section.getByRole('button', { name: new RegExp(`^${item.jp},`) }).locator('svg'),
-      ).toHaveCount(1)
-  }
-  await expect(page.getByRole('button', { name: 'Latihan', exact: true })).toBeVisible()
-  await page.goto('/pengaturan')
-  await page.getByRole('switch', { name: 'Efek suara', exact: true }).click()
-  const migrated = await snapshot()
-  expect(migrated.user.contentVersion).toBe(CURRICULUM_VERSION)
-  expect(Object.keys(migrated.progress.lessons).some((id) => id.startsWith('f-u'))).toBe(true)
-  expect(migrated.progress.lessons['k1-u1-l1']).toBeUndefined()
-  for (const [id, expected] of Object.entries(preserved))
-    expect(migrated.srs.items[id]).toEqual(expected)
-  await page.goto('/kana')
-  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
-  await page.screenshot({
-    path: info.outputPath('migrated-library-375x660.png'),
-    animations: 'disabled',
-  })
-  await page.reload()
-  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
-  await expect(page.getByText('12/100', { exact: true })).toBeVisible()
-  const reloaded = await snapshot()
-  expect(reloaded.progress).toEqual(migrated.progress)
-  for (const [id, expected] of Object.entries(preserved))
-    expect(reloaded.srs.items[id]).toEqual(expected)
-})
+// Tes migrasi akun lama dihapus: data versi lama kini di-reset rilis N5 (reset.spec.ts).

@@ -46,7 +46,6 @@ const anim = (page: Page, mode: 'play' | 'still') => page.locator(`[data-koban-a
 /** Menyelesaikan pelajaran sampai layar jari selesai; mengembalikan apakah ringkasan sesi memutar animasi koban. */
 async function finishLesson(page: Page, fitSummary = false) {
   await page.goto('/pelajaran/h-u1-l1')
-  await button(page, 'Siap!').click()
   await playUntil(page, /Pelajaran selesai|Nilai sempurna/)
   await summaryNext(page)
   const played = (await anim(page, 'play').count()) === 1
@@ -218,6 +217,9 @@ test('ujian tahap lulus: animasi koban di layar lulus dan layar tetap muat', asy
   await applyPreset(page, /^Siap ujian tahap/)
   await page.goto('/ujian-tahap/1')
   await playUntil(page, /Tahap 1 selesai/)
+  // Ringkasan ujian bertahap (skor, bukti, streak, hadiah): koban terbang di langkah hadiah.
+  for (let step = 0; step < 4 && !(await anim(page, 'play').count()); step++)
+    await button(page, 'Lanjut').click()
   await expect(anim(page, 'play')).toHaveCount(1)
   await expect(page.getByText(/^\+\d+ koban$/)).toBeVisible()
   await fitsEverywhere(page, 'ujian tahap lulus')
@@ -229,21 +231,33 @@ test('cerita: animasi koban di layar selesai, tidak tampil saat diulang tanpa ko
   await applyPreset(page, /^Mulai kanji/)
   for (const round of [1, 2]) {
     await page.goto('/cerita/f-u4')
-    for (let panel = 0; panel < 4; panel += 1) await button(page, 'Lanjut').click()
+    // Panel cerita kini dibaca per dialog, jadi Lanjut ditekan sampai soal paham pertama tampil.
+    for (let part = 0; part < 12 && !(await button(page, 'Ace').isVisible()); part += 1)
+      await button(page, 'Lanjut').click()
     for (const answer of ['Ace', 'Sedikit']) {
       await button(page, answer).click()
       await button(page, 'Lanjut').click()
     }
     await expect(page.getByRole('heading', { name: 'Cerita selesai!' })).toBeVisible()
+    // Ringkasan bertahap: koban di langkah hadiah, tombol ke peta di langkah terakhir.
+    const back = button(page, 'Kembali ke peta')
+    let played = 0
+    for (let step = 0; step < 4 && !(await back.isVisible()); step++) {
+      played += await anim(page, 'play').count()
+      if (played) break
+      await button(page, 'Lanjut').click()
+    }
     if (round === 1) {
       await expect(anim(page, 'play')).toHaveCount(1)
       await expect(page.getByText('+5 koban', { exact: true })).toBeVisible()
       await fitsEverywhere(page, 'cerita selesai')
       await page.setViewportSize({ width: 1280, height: 800 })
     } else {
-      await expect(anim(page, 'play')).toHaveCount(0)
+      expect(played).toBe(0)
     }
-    await button(page, 'Kembali ke peta').click()
+    for (let step = 0; step < 4 && !(await back.isVisible()); step++)
+      await button(page, 'Lanjut').click()
+    await back.click()
     await expect(page).toHaveURL(/\/belajar/)
     // Koban tidak ikut terbang ke peta: animasinya sudah di layar selesai.
     await expect(page.getByRole('status').filter({ hasText: /koban/ })).toHaveCount(0)

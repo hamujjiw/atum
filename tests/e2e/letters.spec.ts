@@ -82,13 +82,12 @@ async function openLetter(page: Page, letterId: string, stage = 4) {
 test('surat: penutup surat Hiroshima terakhir dapat dibaca di HP kecil', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 })
   await openLetter(page, 'surat-h9', 21)
+  // Lembar dibagi per baris (letters.py SHEET_LINES), jadi penutupnya ada di lembar 2 dan terbaca tanpa gulir.
+  await page.getByRole('button', { name: 'Ke lembar 2' }).click()
   const body = page.locator('[class*="sheetBody"]')
-  const ending = body.locator('p').last()
-  await expect(ending).toContainText(/また会.*いましょう。/)
-  await body.hover()
-  await page.mouse.wheel(0, 500)
+  const ending = body.locator('p').filter({ hasText: /また会.*いましょう。/ })
+  await expect(ending).toBeVisible()
   await expect(ending.locator('span').last()).toBeInViewport({ ratio: 1 })
-  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   await expect(body).toHaveJSProperty('scrollTop', 0)
 })
 

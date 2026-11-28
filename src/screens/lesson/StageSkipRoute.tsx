@@ -3,17 +3,21 @@ import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
 import { stageNumber } from '@/domain/city'
+import { buildPawMap, pawCityOfStage, pawOfNode } from '@/domain/pawMap'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
 import { varyTest } from '@/domain/sessionVariety'
-import { skippedStages, stageSkipQuestions } from '@/domain/stageSkip'
+import { skippedStagesFrom, stageSkipExamId, stageSkipQuestions } from '@/domain/stageSkip'
+import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useCourseView } from '@/hooks/useCourseView'
-import { audioService, contentService, progressService } from '@/services'
+import { audioService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
+import { localeService } from '@/services/local/localeService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
+import { loadExam } from './pawExam'
 import { Summary } from './Summary'
 import { UnitPassed } from './UnitPassed'
 
@@ -29,14 +33,34 @@ export function StageSkipRoute() {
   const { stageId = '' } = useParams()
   const target = Number(stageId)
   const navigate = useNavigate()
+  const { progress } = useAppState()
   const view = useCourseView()
-  // Tahap yang dilewati dibekukan saat rute dibuka, supaya tetap sama setelah tes lulus mengubah progres.
-  const [skipped] = useState(() => skippedStages(view, target))
-  const examIds = skipped.flatMap((stage) => (stage.meta.exam ? [stage.meta.exam.id] : []))
-  const exams = useAsync(
-    () => Promise.all(examIds.map((id) => contentService.getExam(id))),
-    [examIds.join()],
+  const pawCity = pawCityOfStage(target)
+  const stages = useMemo(
+    () =>
+      pawCity
+        ? buildPawMap(
+            progress,
+            {
+              paw: (paw) => (paw.title ? paw.title[localeService.locale] : t.paw01.title),
+              step: (title) => title[localeService.locale],
+              stage: pawCity === 'hiroshima' ? t.home.hiroshimaPawStages : t.home.pawStages,
+              exam: '',
+            },
+            false,
+            pawCity,
+          )
+        : view.stages,
+    [pawCity, progress, view.stages],
   )
+  // Tahap yang dilewati dibekukan saat rute dibuka, supaya tetap sama setelah tes lulus mengubah progres.
+  const [skipped] = useState(() => skippedStagesFrom(stages, target))
+  const [goalView] = useState(() => stages.find((stage) => stage.meta.id === target))
+  const examIds = skipped.flatMap((stage) => {
+    const id = stageSkipExamId(stage)
+    return id ? [id] : []
+  })
+  const exams = useAsync(() => Promise.all(examIds.map((id) => loadExam(id))), [examIds.join()])
   const [attempt, setAttempt] = useState(0)
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
@@ -49,12 +73,14 @@ export function StageSkipRoute() {
     [exams.data, attempt],
   )
 
-  const goal = course.stages.find((stage) => stage.id === target)
+  const goal = goalView?.meta ?? course.stages.find((stage) => stage.id === target)
   const shown = goal ? stageNumber(goal) : target
   if (!goal || skipped.length === 0) return <NotReady />
   if (exams.status === 'loading') return <Loading />
-  if (!loaded || loaded.length !== examIds.length) return <NotReady />
+  if (!loaded || loaded.length !== examIds.length || questions.length === 0) return <NotReady />
   const units = skipped.flatMap((stage) => stage.units.map((unit) => unit.meta.id))
+  const nextUnit = goal.units[0] ?? null
+  const nextPath = nextUnit && pawOfNode(nextUnit.id) ? `/pelajaran/${nextUnit.id}` : '/belajar'
 
   const finish = async (result: PlayerResult) => {
     const next = await progressService.completeStageSkip({
@@ -98,10 +124,10 @@ export function StageSkipRoute() {
         label={t.skipStage.passedLabel}
         title={t.skipStage.passedTitle(shown)}
         count={{ label: t.unitPassed.units, value: units.length }}
-        next={goal.units[0] ?? null}
+        next={nextUnit}
         nextLabel={t.common.continue}
         outcome={outcome}
-        onNext={() => navigate('/belajar')}
+        onNext={() => navigate(nextPath)}
         onMap={() => navigate('/belajar')}
       />
     )

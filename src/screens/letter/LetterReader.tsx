@@ -21,8 +21,8 @@ import {
 import { useAppState } from '@/hooks/useAppState'
 import { unreadKanjiParts, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useCatName } from '@/hooks/useMascot'
+import { alignJukugoRuby } from '@/lib/alignJukugoRuby'
 import { cx } from '@/lib/cx'
-import { fitFurigana } from '@/lib/fitFurigana'
 import { audioService, progressService } from '@/services'
 import { course, displayGlossary, itemsById } from '@/services/local/contentService'
 import { allUnits } from '@/domain/courseView'
@@ -64,20 +64,32 @@ function Word({ segment }: { segment: Segment }) {
   if (!reading || !hasKanji(segment.text)) return <KanjiRuby text={segment.text} />
   return (
     <>
-      {unreadKanjiParts(segment, isKanjiLearned).map((part, index) =>
-        part.reading ? (
+      {unreadKanjiParts(segment, isKanjiLearned).map((part, index) => {
+        if (!part.reading) return <span key={index}>{part.text}</span>
+        const spans = part.spans ?? [{ text: part.text, reading: part.reading }]
+        return (
           <span key={index} className={styles.rubyUnit}>
-            <ruby>
-              {part.text}
+            <ruby data-furigana data-jukugo={spans.length > 1 ? 'true' : undefined}>
+              <span data-ruby-base>
+                {spans.map((span, spanIndex) => (
+                  <span key={spanIndex} data-ruby-char>
+                    {span.text}
+                  </span>
+                ))}
+              </span>
               <rt>
-                <span>{part.reading}</span>
+                <span data-ruby-track>
+                  {spans.map((span, spanIndex) => (
+                    <span key={spanIndex} data-ruby-part>
+                      {span.reading}
+                    </span>
+                  ))}
+                </span>
               </rt>
             </ruby>
           </span>
-        ) : (
-          <span key={index}>{part.text}</span>
-        ),
-      )}
+        )
+      })}
     </>
   )
 }
@@ -214,20 +226,17 @@ export function LetterReader({
     const probe = text.current?.querySelector<HTMLElement>('[data-probe]')
     const box = text.current
     if (!probe || !box) return
-    const baseline = probe.getBoundingClientRect().bottom - box.getBoundingClientRect().top
-    setRuleShift(Math.round((baseline - 31) * 10) / 10)
-  }, [sheetIndex, catName])
-
-  useLayoutEffect(() => {
-    const node = text.current
-    if (!node) return
-    const fit = () => fitFurigana(node)
-    fit()
-    const observer = new ResizeObserver(fit)
-    observer.observe(node)
-    void document.fonts.ready.then(fit)
+    const run = () => {
+      alignJukugoRuby(box)
+      const baseline = probe.getBoundingClientRect().bottom - box.getBoundingClientRect().top
+      setRuleShift(Math.round((baseline - 31) * 10) / 10)
+    }
+    run()
+    const observer = new ResizeObserver(run)
+    observer.observe(box)
+    void document.fonts.ready.then(run)
     return () => observer.disconnect()
-  }, [tokens])
+  }, [sheetIndex, catName, srs.items])
 
   useEffect(() => {
     if (!pop) return
@@ -374,6 +383,7 @@ export function LetterReader({
       <div className={styles.paperWrap} ref={wrap}>
         <div
           className={styles.paper}
+          data-letter-paper
           data-paper={letter.paper}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}

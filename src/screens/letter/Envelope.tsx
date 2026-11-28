@@ -36,7 +36,10 @@ export function Envelope({
   className,
 }: EnvelopeProps) {
   const clip = useId()
-  const band = `var(--letter-band-${sender === 'bersama' ? 'atum' : sender})`
+  const band =
+    sender === 'mochi'
+      ? 'var(--letter-band-edge-mochi)'
+      : `var(--letter-band-${sender === 'bersama' ? 'atum' : sender})`
   return (
     <span
       className={cx(

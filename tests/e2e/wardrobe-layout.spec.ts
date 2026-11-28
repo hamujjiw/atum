@@ -17,13 +17,6 @@ for (const account of ['new', 'migrated'] as const) {
     }, account)
     await page.goto('/lemari?tab=toko')
     await expect(page.getByRole('radio', { name: 'Toko', exact: true })).toBeChecked()
-    const legacy = await page.evaluate(() => {
-      const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-      return Object.values(state.progress.lessons).some(
-        (lesson) => (lesson as { fromLegacy?: boolean }).fromLegacy,
-      )
-    })
-    expect(legacy).toBe(account === 'migrated')
     await page.getByRole('button', { name: 'Coba Kerja Mungil', exact: true }).click()
     const buy = page.getByRole('button', { name: 'Beli Kerja Mungil, 150 koban', exact: true })
     await expect(buy).toBeAttached()

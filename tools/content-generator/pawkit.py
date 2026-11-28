@@ -38,6 +38,8 @@ KNOWN_SPELLINGS = {
     'country': ['国'],
     'child': ['子供', '子ども'],
 }
+# Templat tiap kalimat contoh, dipakai sessions.py untuk soal tulis tambahan.
+TEMPLATES = {}
 _TOKEN = re.compile(r'\{([^}]+)\}|\[|\]|[^{}\[\]]+')
 
 
@@ -86,18 +88,20 @@ class Paw:
             elif kind == ']':
                 out += ')?'
             elif kind == 'text':
-                out += re.escape(hira(value))
+                # Tanda baca dan spasi dibuang penilai (normalizePawAnswer, gradeCoursePawWrite) sebelum pola dicocokkan.
+                out += re.escape(re.sub(r'[、,。.!！？?\s]', '', hira(value)))
             else:
                 forms = []
                 for key in value:
                     entry = KNOWN[key]
                     forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
-                forms = sorted({hira(f) for f in forms}, key=len, reverse=True)
+                forms = sorted({hira(f) for f in forms}, key=lambda f: (-len(f), f))
                 out += '(?:' + '|'.join(re.escape(f) for f in forms) + ')'
         return f'^{out}$'
 
     def line(self, template, id, en, pattern):
         first = re.sub(r'\[[^\]]*\]', '', template)
+        TEMPLATES.setdefault(self.render(template), (self, template))
         return {'pattern': pattern, 'words': list(dict.fromkeys(self._keys(first))),
                 'jp': self.render(template), 'meaning': text(id, en)}
 

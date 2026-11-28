@@ -1,9 +1,7 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from 'react'
 import exerciseStyles from '@/components/exercises/Exercises.module.css'
-import { Icon } from '@/components/ui'
 import type { SceneId } from '@/domain/scene'
 import { cx } from '@/lib/cx'
-import { t } from '@/strings'
 import styles from './Chat.module.css'
 import { sceneUrl } from './scenes'
 
@@ -21,11 +19,13 @@ export function ChatStage({
   children: ReactNode
 }) {
   return (
-    <section className={cx(styles.stage, className)} aria-label={label}>
-      <img key={scene} className={styles.scene} src={sceneUrl(scene)} alt="" />
-      <div className={styles.topBar}>{controls}</div>
-      {children}
-    </section>
+    <>
+      <header className={styles.topBar}>{controls}</header>
+      <section className={cx(styles.stage, className)} aria-label={label}>
+        <img key={scene} className={styles.scene} src={sceneUrl(scene)} alt="" />
+        {children}
+      </section>
+    </>
   )
 }
 
@@ -43,15 +43,7 @@ export function ChatBubble({
 }
 
 export function ChatSituation({ children }: { children: ReactNode }) {
-  return (
-    <p className={styles.situation}>
-      <span className={styles.situationLabel}>
-        <Icon name="info" size={16} strokeWidth={2.6} />
-        {t.chat.situation}
-      </span>
-      {children}
-    </p>
-  )
+  return <p className={styles.situation}>{children}</p>
 }
 
 export function ChatTypingField({
@@ -78,7 +70,7 @@ export function ChatTypingField({
         enterKeyHint="send"
         {...props}
       />
-      <span id={help} className={exerciseStyles.muted}>
+      <span id={help} className="sr-only">
         {hint}
       </span>
     </div>

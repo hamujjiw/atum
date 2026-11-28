@@ -1,3 +1,4 @@
+import type { PawDrill, PawSession } from './pawDrill'
 import data from '../../content/paw-01.json' with { type: 'json' }
 import { localDate } from './dates'
 import type { ProgressDoc } from './progressModel'
@@ -21,12 +22,14 @@ export type Exercise =
   | Write
   | { key: string; kind: 'match'; words: string[] }
   | { key: string; kind: 'read' | 'listen'; lines: Line[]; choices: Line[][]; answer: number }
+  | PawDrill
 
 export type PawStep = {
   key: string
   title: Text
   cards: Card[]
   exercises: Exercise[]
+  sessions?: PawSession<Card>[]
 }
 
 export const paw01 = data as {
@@ -47,9 +50,16 @@ export function pawLine({ pattern, topic, predicate }: Line): string {
   return `${pawWords[topic]?.jp}${particle}${pawWords[predicate]?.jp}${ending}`
 }
 
+/** Bukti langkah Paw selesai: waktu selesai baru diisi setelah sesi terakhirnya. */
 export function pawEvidence(progress: ProgressDoc, step: string, id = paw01.id) {
   const evidence = progress.lessons[pawStepId(step, id)]
-  return evidence?.sessionsDone === 1 ? evidence : undefined
+  return evidence?.completedAt != null ? evidence : undefined
+}
+
+/** Jumlah sesi langkah Paw yang sudah dimainkan; langkah yang selesai dihitung semua sesinya. */
+export function pawSessionsDone(progress: ProgressDoc, step: string, id = paw01.id) {
+  const evidence = progress.lessons[pawStepId(step, id)]
+  return evidence?.completedAt != null ? Infinity : (evidence?.sessionsDone ?? 0)
 }
 
 export function pawReviewReady(progress: ProgressDoc, today = localDate(), id = paw01.id): boolean {
@@ -74,6 +84,10 @@ const pawKana = /^[\p{Script=Hiragana}\p{Script=Katakana}ー・]+$/u
 const roles: Record<string, readonly string[]> = {
   student: ['がくせい', '学生', 'だいがくせい', '大学生'],
   teacher: ['せんせい', '先生', 'きょうし', '教師'],
+  pupil: ['せいと', '生徒'],
+  exchange: ['りゅうがくせい', '留学生'],
+  japanese: ['にほんじん', '日本人'],
+  indonesian: ['いんどねしあじん', 'いんどねしあ人'],
 }
 
 const knownRole = (noun: string) =>

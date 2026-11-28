@@ -18,13 +18,14 @@ for (const size of [
     test.setTimeout(1_200_000)
     await page.setViewportSize(size)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/_soal?type=L06&n=0&state=idle')
+    // Romaji tidak lagi tampil di soal susun kalimat (Batas romaji, Keputusan bagian 1, cb63b59).
+    await page.goto('/_soal?type=L06&n=0&state=idle&romaji=0')
     await page.waitForSelector('[data-shot]', { timeout: 120_000 })
     const result = await page.evaluate(
       async ({ from, to }) => {
         const rows: { key: string; gap: number; scroll: number }[] = []
         for (let n = from; n < to; n += 1) {
-          history.pushState({}, '', `/_soal?type=L06&n=${n}&state=idle`)
+          history.pushState({}, '', `/_soal?type=L06&n=${n}&state=idle&romaji=0`)
           dispatchEvent(new PopStateEvent('popstate'))
           await new Promise((resolve) => setTimeout(resolve, 200))
           if (document.querySelector('[data-missing]')) break

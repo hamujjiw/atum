@@ -20,6 +20,7 @@ const { spokenSentence } = await server.ssrLoadModule('/src/domain/letters.ts')
 const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
+const { pawPlayedTexts } = await server.ssrLoadModule('/scripts/voice/pawPlayed.ts')
 await server.close()
 
 const files = (dir) =>
@@ -118,7 +119,7 @@ const cityByUnit = new Map(
 for (const checkpoint of placement.kosakata)
   walk(checkpoint, undefined, PLACEMENT_PACK, false, cityByStage.get(checkpoint.stage))
 for (const file of files('content/units')) {
-  const unit = file.replace(/^.*\/|\.json$/g, '')
+  const unit = file.replace(/^.*[\\/]|\.json$/g, '')
   walk(read(file), undefined, unitPack.get(unit) ?? 1, false, cityByUnit.get(unit))
 }
 for (const file of files('content/exams')) {
@@ -129,17 +130,60 @@ for (const chat of read('content/chats.json').chats)
   walk(chat.turns, undefined, unitPack.get(chat.unit) ?? 1, false, cityByUnit.get(chat.unit))
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
-// Paw 03 ke atas: kata, contoh kartu, dan kalimat simakan (beserta versi pelannya).
-for (const file of readdirSync('content').filter((name) =>
-  /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name),
-)) {
+// Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
+// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18).
+for (const file of readdirSync('content')
+  .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
+  .sort()) {
+  const pawNum = Number(file.slice(4, 6))
+  const isHiroshima = pawNum >= 19
+  const city = isHiroshima ? 'hiroshima' : 'fukuoka'
+  const pack = isHiroshima ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1) : 1
   const paw = read(join('content', file))
-  const line = (jp) => [false, true].forEach((slow) => add(jp, slow, 1, false, 'fukuoka'))
-  for (const { jp } of paw.words) add(jp, false, 1, false, 'fukuoka')
+  const line = (jp) => [false, true].forEach((slow) => add(jp, slow, pack, false, city))
+  for (const { jp } of paw.words) add(jp, false, pack, false, city)
+  if (isHiroshima) {
+    for (const carrier of paw.carriers ?? []) {
+      if (carrier.example?.kana) add(carrier.example.kana, false, pack, false, city)
+      if (carrier.example?.jp) add(carrier.example.jp, false, pack, false, city)
+    }
+  }
   for (const step of paw.steps) {
     for (const card of step.cards) for (const { jp } of card.examples ?? []) line(jp)
-    for (const q of step.exercises) if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
+    for (const q of step.exercises) {
+      if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
+      else if (isHiroshima && q.kind === 'read') for (const { jp } of q.lines) line(jp)
+      else if (isHiroshima && q.kind === 'write') {
+        if (q.example) line(q.example)
+        if (q.context?.jp) line(q.context.jp)
+      }
+    }
   }
+}
+// Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
+{
+  const paw = read('content/paw-01.json')
+  const jp = Object.fromEntries(paw.words.map((word) => [word.key, word.jp]))
+  const say = ({ pattern, topic, predicate }) =>
+    jp[topic] + paw.patterns[pattern].topic + jp[predicate] + paw.patterns[pattern].ending
+  const line = (entry) =>
+    [false, true].forEach((slow) => add(say(entry), slow, 1, false, 'fukuoka'))
+  for (const word of paw.words) add(word.jp, false, 1, false, 'fukuoka')
+  for (const topic of ['self', 'you'])
+    for (const predicate of ['student', 'teacher', 'pupil', 'exchange', 'japanese', 'indonesian'])
+      for (const pattern of ['identity', 'deny']) line({ pattern, topic, predicate })
+  for (const step of paw.steps) {
+    for (const card of step.cards) (card.examples ?? []).forEach(line)
+    for (const q of step.exercises)
+      if (q.kind === 'read' || q.kind === 'listen') [...q.lines, ...q.choices.flat()].forEach(line)
+  }
+}
+// Semua teks Paw yang benar-benar diputar pemutar (soal sesi buatan generator, dialog beberapa kalimat, versi pelan
+// kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak jatuh ke suara perangkat.
+for (const { paw, text, slow } of pawPlayedTexts()) {
+  const hiroshima = paw >= 19
+  const pack = hiroshima ? (unitPack.get(`h-u${paw - 18}`) ?? unitPack.get('h-u1') ?? 1) : 1
+  add(text, slow, pack, false, hiroshima ? 'hiroshima' : 'fukuoka')
 }
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {

@@ -9,7 +9,14 @@ import styles from './Splash.module.css'
  * Halaman yang tidak memakai animasi pembuka: sambutan punya pembukanya sendiri, kembali dari login harus langsung
  * lanjut, dan halaman pengembangan.
  */
-const SKIP = ['/mulai', '/masuk/lanjut', '/masuk/sandi-baru', '/_komponen', '/gerak-kucing']
+const SKIP = [
+  '/mulai',
+  '/masuk/lanjut',
+  '/masuk/sandi-baru',
+  '/_komponen',
+  '/gerak-kucing',
+  '/demo/animasi',
+]
 
 let played = false
 
