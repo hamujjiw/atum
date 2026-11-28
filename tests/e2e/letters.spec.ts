@@ -91,6 +91,30 @@ test('surat: penutup surat Hiroshima terakhir dapat dibaca di HP kecil', async (
   await expect(body).toHaveJSProperty('scrollTop', 0)
 })
 
+// Nama contoh Kuro di soal paham dulu tampil apa adanya (surat-h9 di aplikasi live); kini {nama} diganti nama kucingmu.
+test('surat: soal paham menyebut nama kucingmu, bukan Kuro', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await openLetter(page, 'surat-h9', 21)
+  const name = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+    return state.user.settings?.catName ?? ''
+  })
+  await page.getByRole('button', { name: 'Ke lembar 2' }).click()
+  await page.getByRole('button', { name: 'Selesai membaca', exact: true }).click()
+  const progress = page.getByRole('progressbar', { name: 'Paham suratnya?' })
+  const total = Number((await progress.getAttribute('aria-valuetext'))!.match(/dari (\d+)/)![1])
+  let named = false
+  for (let index = 0; index < total; index += 1) {
+    const quiz = page.locator('body')
+    await expect(quiz).not.toContainText('Kuro')
+    await expect(quiz).not.toContainText('{nama}')
+    if (name && (await quiz.textContent())!.includes(name)) named = true
+    await page.getByRole('group').last().getByRole('button').first().click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  if (name) expect(named).toBe(true)
+})
+
 test('surat: arti kata dapat didengar dan disimpan lewat papan ketik di kertas panjang', async ({
   page,
 }) => {
