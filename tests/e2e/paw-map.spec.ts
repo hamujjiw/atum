@@ -328,3 +328,52 @@ for (const size of [
     expect(await atBottom()).toBe(false)
     await expect(toe).toBeInViewport()
   })
+
+// Akun admin membuka semua Paw, jadi tiap Paw punya jari berjalan. Dulu ref jari aktif dan [data-current] jatuh ke
+// Paw terakhir sehingga peta tergulir ke dasar saat dibuka, sepulang pelajaran, dan kembali dari tab lain
+// (laporan pemilik 28 November 2026, akun admin di iPhone).
+for (const admin of [false, true])
+  test(`peta dibuka, sepulang pelajaran, dan kembali dari tab: jari aktif terlihat${admin ? ', admin' : ''}`, async ({
+    page,
+  }) => {
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width: 390, height: 844 })
+    const state = accountState('new')
+    if (admin) state.demo.admin = true
+    await seedAccount(page, state)
+    const toe = toes(page).and(page.locator('[data-current]'))
+    const nav = (path: string) => page.locator(`a[href="${path}"]:visible`).last()
+    const check = async () => {
+      await page.waitForTimeout(600)
+      await expect(page.locator('[data-current]')).toHaveCount(1)
+      await expect(toe).toBeInViewport()
+      expect(
+        await page.evaluate(
+          () => scrollY < document.documentElement.scrollHeight - innerHeight - 80,
+        ),
+      ).toBe(true)
+    }
+    // Buka aplikasi.
+    await page.goto('/belajar')
+    await page.keyboard.press('Escape')
+    await expect(toe).toHaveAccessibleName(/Sebutkan peranmu/)
+    await check()
+    // Selesai pelajaran: satu sesi jari pertama, lalu kembali ke peta.
+    await toe.click()
+    await page.locator('[data-start]').click()
+    await expect(page).toHaveURL(/\/pelajaran\/paw-01\?langkah=one/)
+    const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+    await teach01(page, 'one', 0)
+    await next.click()
+    await play01(page, 'one', 0)
+    for (let round = 0; round < 8 && !page.url().endsWith('/belajar'); round++)
+      await next.click({ timeout: 3000 }).catch(() => {})
+    await expect(page).toHaveURL(/\/belajar$/)
+    await check()
+    // Kembali dari tab lain.
+    await nav('/kata').click()
+    await expect(page).toHaveURL(/\/kata/)
+    await nav('/belajar').click()
+    await expect(page).toHaveURL(/\/belajar/)
+    await check()
+  })
