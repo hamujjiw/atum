@@ -176,7 +176,7 @@ dict(id='surat-o4', limit='k2-u8', stage=12, after='Okayama Tahap 4 (Kalau dan S
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
   ('私は今、りょうりが上手になるように、毎日練習しています。', 'Sekarang, supaya pandai memasak, saya berlatih setiap hari.', 'I practice every day now so I can get good at cooking.'),
   ('おかやまなら、ももがおいしいですね。ももがあれば、ももケーキを作ります。', 'Kalau Okayama, persiknya enak, ya. Kalau ada persik, saya akan membuat kue persik.', 'Okayama has delicious peaches, right? If I have peaches, I will make a peach cake.'),
-  ('時間があれば、私もおかやまへ行きたいです。りょこうのために、お金をためています。', 'Kalau ada waktu, saya juga ingin pergi ke Okayama. Saya menabung untuk perjalanan.', 'If I have time, I want to go to Okayama too. I am saving money for the trip.'),
+  ('時間があれば、私もおかやまへ行きたいです。りょこうのために、ちょきんしています。', 'Kalau ada waktu, saya juga ingin pergi ke Okayama. Saya menabung untuk perjalanan.', 'If I have time, I want to go to Okayama too. I am saving money for the trip.'),
   ('またね。', 'Sampai nanti.', 'See you.'),
  ],
  sign='モチより', new=[],
@@ -221,7 +221,7 @@ dict(id='surat-o7', limit='k2-u14', stage=15, after='Okayama Tahap 7 (Sopan untu
  title=('Pekerjaan baru Mochi', "Mochi's new job"),
  paras=[
   ('こんにちは。モチです。', 'Halo. Saya Mochi.', 'Hello. It is Mochi.'),
-  ('私は今、ホテルではたらいています。ホテルのしごとははじめてなので、よくわかりません。「どうぞ、おかけください」は、まだむずかしいです。', 'Sekarang saya bekerja di hotel. Karena ini pertama kali saya bekerja di hotel, saya belum terlalu paham. "Silakan duduk" masih sulit bagi saya.', 'I work at a hotel now. It is my first hotel job, so I do not understand much yet. Saying "Please have a seat" is still hard.'),
+  ('私は今、ホテルではたらいています。ホテルのしごとははじめてなので、よくわかりません。「どうぞ、おすわりください」は、まだむずかしいです。', 'Sekarang saya bekerja di hotel. Karena ini pertama kali saya bekerja di hotel, saya belum terlalu paham. "Silakan duduk" masih sulit bagi saya.', 'I work at a hotel now. It is my first hotel job, so I do not understand much yet. Saying "Please have a seat" is still hard.'),
   ('店長は、毎朝早くいらっしゃいます。', 'Manajer datang pagi-pagi setiap hari.', 'The manager comes in early every morning.'),
   ('らいしゅう、私はおかやまへ行くので、クロさんに会いたいです。クロさんがひまかどうか、おしえてください。またね。', 'Minggu depan saya pergi ke Okayama, jadi saya ingin bertemu Kuro. Tolong beri tahu saya apakah kamu senggang. Sampai nanti.', 'I am going to Okayama next week, so I want to see you. Please tell me whether you are free. See you.'),
  ],
@@ -233,20 +233,20 @@ dict(id='surat-o7', limit='k2-u14', stage=15, after='Okayama Tahap 7 (Sopan untu
         'らいしゅうはひまです。', ['ひまなので、会いましょう。', 'らいしゅうはいそがしいです。'])),
 
 dict(id='surat-o8', limit='k2-u16', stage=16, after='Okayama Tahap 8 (Sampai Jumpa, Okayama)', sender='bersama', place='Fukuoka',
- title=('Kami menunggumu', 'We are waiting for you'),
+ title=('Semangat di Kobe', 'All the best in Kobe'),
  paras=[
   ('こんにちは。アトムとミコとエースとモチです。', 'Halo. Kami Atum, Miko, Ace, dan Mochi.', 'Hello. It is Atum, Miko, Ace, and Mochi.'),
   ('クロさんは、今からおかやまを出るところですね。', 'Kuro sekarang mau berangkat dari Okayama, ya.', 'You are about to leave Okayama now, right?'),
   ('クロさんがいないあいだに、ふくおかはさむくなりました。エースさんのやたいは、今もにぎやかです。ミコさんは、カフェで毎日がんばっています。', 'Selama Kuro tidak ada, Fukuoka sudah jadi dingin. Yatai Ace masih ramai. Miko berusaha keras setiap hari di kafe.', "While you were away, it got cold in Fukuoka. Ace's yatai is still busy. Miko works hard at the cafe every day."),
-  ('ふくおかでまっています。', 'Kami menunggu di Fukuoka.', 'We are waiting in Fukuoka.'),
+  ('つぎは、こうべですね。こうべでもがんばってください。', 'Berikutnya ke Kobe, ya. Semangat juga di Kobe, ya.', 'Next is Kobe, right? Do your best in Kobe too.'),
   ('いろいろおせわになりました。また会いましょう。', 'Terima kasih atas semuanya. Sampai bertemu lagi.', 'Thank you for everything. Let us meet again.'),
  ],
  sign='アトムとミコとエースとモチより', new=[],
  ask=[('Kuro sekarang mau apa?', 'What is Kuro about to do?', ['Berangkat dari Okayama', 'Bekerja di hotel', 'Pergi ke Hiroshima', 'Menonton festival'], ['Leave Okayama', 'Working at a hotel', 'Going to Hiroshima', 'Watching a festival']),
       ('Bagaimana yatai Ace sekarang?', "How is Ace's yatai now?", ['Masih ramai', 'Sudah tutup', 'Pindah ke Okayama', 'Sepi'], ['Still busy', 'Closed', 'Moved to Okayama', 'Empty']),
-      ('Di mana mereka menunggu Kuro?', 'Where are they waiting for Kuro?', ['Di Fukuoka', 'Di Okayama', 'Di Hiroshima', 'Di Kurashiki'], ['In Fukuoka', 'In Okayama', 'In Hiroshima', 'In Kurashiki'])],
- reply=('アトムさんへ', 'Jawab: tulis bahwa kamu akan segera datang ke Fukuoka.', 'Answer: say that you will come to Fukuoka.',
-        'ふくおかへ行きます。また会いましょう。', ['ありがとうございます。また会いましょう。', 'いろいろおせわになりました。']))
+      ('Ke kota mana Kuro pergi berikutnya?', 'Which city is Kuro heading to next?', ['Kobe', 'Fukuoka', 'Hiroshima', 'Kurashiki'], ['Kobe', 'Fukuoka', 'Hiroshima', 'Kurashiki'])],
+ reply=('アトムさんへ', 'Jawab: tulis bahwa kamu akan berangkat ke Kobe dan semangat di sana.', 'Answer: say that you are heading to Kobe and will do your best there.',
+        'こうべへ行きます。がんばります。', ['こうべでもがんばります。また会いましょう。', 'ありがとうございます。また会いましょう。']))
 ]
 
 # Kobe (B13): pengirim tinggal di Hiroshima (Atum, Ace) dan Okayama (Miko, Mochi); kucingmu tinggal di Kobe.
