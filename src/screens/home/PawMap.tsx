@@ -142,6 +142,10 @@ export function PawMap({
   // Di atas unit pertama kartu belum tampil, karena banner tahap di bawahnya sudah memberi tahu tempatnya.
   const active = units.find(({ unit }) => unit.meta.id === activeId)
   const shown = active ?? units[0]
+  // Hanya satu tujuan "sedang berjalan" di seluruh peta: unit pertama yang punya jari atau bantalan berjalan. Admin
+  // membuka semua Paw sehingga tiap Paw punya jari berjalan; tanpa ini ref dan [data-current] jatuh ke Paw terakhir
+  // dan peta tergulir ke dasar.
+  const targetUnit = units.find(({ unit }) => unitTarget(unit))?.unit.meta.id
 
   return (
     <div ref={mapRef} className={styles.map}>
@@ -169,6 +173,7 @@ export function PawMap({
                   openLessonId={openLessonId}
                   popover={popover}
                   currentRef={currentRef}
+                  target={unit.meta.id === targetUnit}
                   {...handlers}
                 />
                 {slots?.[unit.meta.id] && <div className={styles.slot}>{slots[unit.meta.id]}</div>}
@@ -312,6 +317,14 @@ interface UnitBlockProps extends MapHandlers {
   openLessonId: string | null
   popover: ReactNode
   currentRef: Ref<HTMLButtonElement>
+  /** Unit ini memuat satu-satunya jari atau bantalan berjalan di peta. */
+  target: boolean
+}
+
+/** Jari berjalan pertama unit, atau bantalannya kalau semua jari selesai. */
+function unitTarget(unit: UnitView) {
+  const current = unit.lessons.find((lesson) => lesson.status === 'current')
+  return current ?? (unit.test.status === 'current' && unit.status !== 'completed' ? 'pad' : null)
 }
 
 function UnitBlock({
@@ -321,6 +334,7 @@ function UnitBlock({
   openLessonId,
   popover,
   currentRef,
+  target,
   onToe,
   onPad,
   onGuide,
@@ -328,9 +342,9 @@ function UnitBlock({
   const { meta } = unit
   const done = unit.status === 'completed'
   const locked = unit.status === 'locked'
-  const current = unit.lessons.find((lesson) => lesson.status === 'current')
+  const current = target ? unit.lessons.find((lesson) => lesson.status === 'current') : undefined
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
-  const padCurrent = unit.test.status === 'current' && !done && !current
+  const padCurrent = target && unit.test.status === 'current' && !done && !current
   const padTitle =
     pawOfNode(meta.id) && unit.status === 'completed' ? meta.test.title : t.home.padTitle
 
@@ -351,7 +365,7 @@ function UnitBlock({
         style={openHere ? { zIndex: 3 } : undefined}
       >
         {unit.lessons.map((lesson) => {
-          const isCurrent = lesson.status === 'current'
+          const isCurrent = lesson === current
           const isOpen = lesson.meta.id === openLessonId
           return (
             <button
