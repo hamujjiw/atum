@@ -139,3 +139,19 @@ test('kota: tamat Okayama, peta Kobe sampai Tahap 8 terbuka', async ({ page }) =
   await expect(page.getByRole('img', { name: /Papan stasiun Kobe/ })).toBeVisible()
   await expect(page.getByText('Sampai Jumpa, Kobe').first()).toBeAttached()
 })
+
+// Okayama disembunyikan sampai Paw 37-52 masuk (PR #77): kurikulum lama k2 tidak boleh terjangkau.
+test('kota: tamat Hiroshima (Paw 36) tidak melihat Okayama maupun unit k2 lama', async ({
+  page,
+}) => {
+  test.skip(!HIDDEN_CITIES.includes('okayama'), 'Okayama sudah dibuka')
+  await applyPreset(page, /^Tamat Hiroshima/)
+  await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
+  await expect(page.getByRole('img', { name: /Papan stasiun Okayama/ })).toHaveCount(0)
+  await expect(page.locator('a[href*="k2-u"]')).toHaveCount(0)
+  await expect(page.getByText('Jalan-jalan di Kota', { exact: true })).toHaveCount(0)
+  await page.goto('/kota')
+  await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Papan stasiun Okayama/ })).toHaveCount(0)
+  await expect(page.getByText(/Okayama/)).toHaveCount(0)
+})

@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.join(HERE, 'kota1'))
 sys.path.insert(0, os.path.join(HERE, 'kota2h'))
 
 import core  # noqa: E402
-from kana_stage import WORD_BANKS  # noqa: E402
+from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
 from paw01 import PAW01  # noqa: E402
 from paw02 import PAW02  # noqa: E402
@@ -322,6 +322,7 @@ def write(root):
              + [core.ITEMS[k] for k in kanji_order])
     dump(f'{root}/items.json', items)
     dump(f'{root}/kana-stage.json', WORD_BANKS)
+    dump(f'{root}/kana-loanwords.json', {'maxMora': MAX_MORA, 'words': FAMILIAR_LOANWORDS})
 
     # Butir kata dari surat (へ, より) tidak menggantikan petunjuk ketuk partikel yang sama di pelajaran.
     item_jp = {i['jp'] for i in core.ITEMS.values() if i['type'] == 'vocab' and not i.get('letter')}

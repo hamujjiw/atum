@@ -12,6 +12,8 @@ interface Group {
 }
 
 export const KANA_STAGE_VERSION = 1
+/** Kata katakana sepanjang ini atau kurang tetap diketik; yang lebih panjang jadi dengar lalu pilih. */
+export const KATA_TYPE_MAX = 3
 export const KANA_STAGE_PATH = '/persiapan-kana'
 export const BEGINNER_PAW_PATH = '/pelajaran/paw-01'
 
@@ -69,6 +71,14 @@ export type KanaQuestion =
   | { group: KanaGroupId; kind: 'read'; answer: string; options: string[] }
   | {
       group: KanaGroupId
+      kind: 'listen'
+      answer: string
+      options: string[]
+      script: KanaScript
+      meaning: readonly [string, string]
+    }
+  | {
+      group: KanaGroupId
       kind: 'type'
       answer: string
       script: KanaScript
@@ -90,20 +100,38 @@ export function kanaQuestions(
         (KANA_GROUPS.findIndex((entry) => entry.id === group.id) + attempt + slot + 1) % 3
       options.splice(position, 0, read)
       result.push({ group: group.id, kind: 'read', answer: read, options })
-      result.push({
-        group: group.id,
-        kind: 'type',
-        answer: type,
-        script: group.script,
-        meaning: [id, en],
-      })
+      // Pemula belum lancar keyboard katakana: hanya kata katakana sangat pendek yang diketik, sisanya dengar
+      // lalu pilih tulisannya.
+      if (group.script === 'kata' && [...type].length > KATA_TYPE_MAX) {
+        const choices = Array.from(
+          { length: 3 },
+          (_, i) => bank[(attempt + 1 + i) % bank.length]![0],
+        )
+        const at = (position + 1) % 3
+        const listen = [...choices.slice(1, 1 + at), type, ...choices.slice(1 + at)]
+        result.push({
+          group: group.id,
+          kind: 'listen',
+          answer: type,
+          options: listen,
+          script: group.script,
+          meaning: [id, en],
+        })
+      } else
+        result.push({
+          group: group.id,
+          kind: 'type',
+          answer: type,
+          script: group.script,
+          meaning: [id, en],
+        })
     }
     return result
   })
 }
 
 export function kanaAnswerCorrect(question: KanaQuestion, answer: string): boolean {
-  if (question.kind === 'read') return answer === question.answer
+  if (question.kind !== 'type') return answer === question.answer
   return isTypedCorrect(
     {
       id: question.group,

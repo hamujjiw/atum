@@ -46,6 +46,14 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 - Japanese text changes need new voice clips (`npm run voice`); keep existing clips, never re-record them in bulk.
 - Commit text files with LF line endings (`.gitattributes` enforces this).
 
+## New cities
+
+- A new city (Okayama, Kobe, ...) must follow `docs/Cetak_Biru_Kota_atum.md`: its metrics stay inside the
+  Fukuoka + Hiroshima baseline unless a named exception approved by the owner is listed in
+  `scripts/city-blueprint-exceptions.json`. `npm run check:content` fails otherwise.
+- Paste the full table from `node scripts/city-metrics.mjs` (all cities side by side) into every PR that adds or
+  changes a city's content.
+
 ## Claims and PR descriptions
 
 - Never claim "100%", "0 missing", "all pass" or similar without pasting the exact command and its output in the PR.

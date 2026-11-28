@@ -9,6 +9,7 @@ import {
   KANA_GROUPS,
 } from '../../src/domain/kanaGate.ts'
 import voice from '../../src/assets/voice/index.json' with { type: 'json' }
+import loanwords from '../../content/kana-loanwords.json' with { type: 'json' }
 import type { AppState } from '../../src/services/types.ts'
 
 const tap = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -60,9 +61,22 @@ test('kana evidence requires correct reading and spelling in every family', () =
   expect(kanaAnswerCorrect({ ...type, answer: 'は' }, 'ha')).toBe(true)
   expect(kanaAnswerCorrect({ ...type, script: 'kata', answer: 'ホテル' }, 'hoteru')).toBe(true)
   expect(kanaAnswerCorrect({ ...type, script: 'kata', answer: 'ホテル' }, 'ほてる')).toBe(false)
-  const loan = questions.find((q) => q.group === 'kata-loan' && q.kind === 'type')!
+  // Katakana panjang jadi dengar lalu pilih (keputusan pemilik 28 November 2026, Pedoman G24); ketik ティ tetap
+  // dinilai lewat isTypedCorrect.
+  const loan = { ...type, script: 'kata' as const, answer: 'パーティー' }
   expect(kanaAnswerCorrect(loan, 'pa-thi-')).toBe(true)
   expect(kanaAnswerCorrect(loan, 'pa-chi-')).toBe(false)
+  const listen = questions.find((q) => q.group === 'kata-loan' && q.kind === 'listen')
+  if (listen?.kind !== 'listen') throw new Error('kata-loan needs a listen question')
+  expect(new Set(listen.options).size).toBe(3)
+  expect(listen.options).toContain(listen.answer)
+  expect(kanaAnswerCorrect(listen, listen.answer)).toBe(true)
+  expect(
+    kanaAnswerCorrect(
+      listen,
+      listen.options.find((o) => o !== listen.answer)!,
+    ),
+  ).toBe(false)
 })
 
 test('new learner studies a section, then completes the independent kana test', async ({
@@ -238,6 +252,52 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await tap(page, 'Lanjut').click()
 }
 
+// Hotfix iPhone: baris koreksi salah -> benar di layar "Latih bagian ini lagi" harus satu baris, bukan satu
+// potongan huruf per baris (kelas flex kolom .grow menang urutan CSS di build produksi).
+test('kana retry screen shows each correction on one line at 375 × 667', async ({ page }) => {
+  const state = accountState('new')
+  delete state.progress.kana
+  delete state.user!.settings.arrivals
+  await seedAccount(page, state)
+  await page.setViewportSize({ width: 375, height: 667 })
+  const group = KANA_GROUPS.find(({ id }) => id === 'kata-small')!
+  const questions = kanaQuestions([group])
+  const listen = questions.findIndex((q) => q.kind === 'listen')
+  expect(listen).toBeGreaterThan(-1)
+  await page.goto(`/persiapan-kana/belajar/${group.id}`)
+  await tap(page, 'Cek bagian ini').click()
+  await tap(page, 'Lanjut').click()
+  await answerQuestions(page, [group], undefined, listen)
+  await expect(heading(page, 'Latih bagian ini lagi')).toBeVisible()
+  const rows = page.locator('[data-correction]')
+  await expect(rows).toHaveCount(1)
+  await expect(rows.first()).toContainText(`→ ${questions[listen]!.answer}`)
+  const tops = await rows.first().evaluate((el) => {
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    return [...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))
+  })
+  expect(new Set(tops).size).toBe(1)
+  await expect(rows.first().locator('strong').first()).toHaveCSS(
+    'text-decoration-line',
+    'underline',
+  )
+})
+
+test('kana words are short and katakana words are familiar loanwords', () => {
+  for (const group of KANA_GROUPS)
+    for (const bank of group.banks)
+      for (const [word] of bank) {
+        expect([...word.replace(/[ゃゅょャュョァィゥェォ]/gu, '')].length).toBeLessThanOrEqual(
+          loanwords.maxMora,
+        )
+        if (group.script === 'kata') expect(loanwords.words).toContain(word)
+      }
+  for (const q of kanaQuestions(KANA_GROUPS))
+    if (q.kind === 'type' && q.script === 'kata')
+      expect([...q.answer].length).toBeLessThanOrEqual(3)
+})
+
 test('new learner choosing Hiragana dan katakana goes straight to kana test, then chooses Paw 1 or placement', async ({
   page,
 }) => {
@@ -294,6 +354,10 @@ async function answerQuestions(
       const choice = 'ABC'[q.options.indexOf(q.answer)]
       await expect(page.getByText(q.answer, { exact: true })).toBeVisible()
       await tap(page, `Putar pilihan ${choice}`).click()
+    } else if (q.kind === 'listen') {
+      await expect(heading(page, 'Dengar, lalu pilih tulisannya')).toBeVisible()
+      const pick = index === failAt ? q.options.find((option) => option !== q.answer)! : q.answer
+      await tap(page, pick).click()
     } else {
       await expectTypingLayout(page)
       await tap(page, 'Putar audio').click()

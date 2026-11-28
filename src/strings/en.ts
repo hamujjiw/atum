@@ -247,6 +247,7 @@ export const t: Strings = {
     back: 'Back',
     read: 'Choose the matching audio',
     type: 'Listen and type',
+    listen: 'Listen, then pick the spelling',
     hear: 'Play audio',
     playOption: (letter: string) => `Play option ${letter}`,
     checkGroup: 'Check this section',

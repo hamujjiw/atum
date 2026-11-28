@@ -8,6 +8,7 @@ Dokumen acuan (baca bila perlu detail):
 - `docs/Master_Konsep_Kurikulum_V1_Manabi.md`: konsep produk, kurikulum, jenis latihan.
 - `docs/Landasan_Kurikulum_atum.md`: landasan kurikulum berbasis riset (prinsip, aturan per sesi, pelajaran, unit, dan kota) yang diikuti semua spesifikasi konten.
 - `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G43, berlaku sejak 14 November 2026); kalau berbeda dengan Landasan, Pedoman yang berlaku.
+- `docs/Cetak_Biru_Kota_atum.md`: patokan bentuk, kepadatan, dan alur kota baru (diukur `node scripts/city-metrics.mjs`, diperiksa `check:content`) beserta pengecualian bernama dan daftar periksa PR kota baru.
 - `docs/Pemetaan_Kota1_atum.md`: kurikulum Kota 1 sekarang, 16 unit dalam 8 tahap, beserta keputusan bentuk soalnya.
 - `docs/Silabus_N5_atum.md`: silabus N5 lama (56 unit). Kurikulumnya sudah diganti, tapi ritme sesi dan algoritma soal di sana masih jadi latar.
 - `docs/Catatan_Sistem_Fase2_Manabi.md`: **hanya konteks**, supaya kode siap untuk Fase 2. Jangan dikerjakan.
@@ -24,7 +25,8 @@ npm run typecheck
 npm run lint
 npm run format        # rapikan dengan Prettier
 npm run format:check
-npm run check:content   # periksa struktur soal dan aturan "kenalkan dulu, baru uji"
+npm run check:content   # periksa struktur soal, aturan "kenalkan dulu, baru uji", dan cetak biru kota
+node scripts/city-metrics.mjs   # tabel metrik kota berdampingan (Cetak Biru Kota)
 npm run test:e2e        # tes Playwright di tests/e2e (menjalankan server pengembangan sendiri)
 npm run build:artifact  # satu berkas pratinjau di dist-artifact/atum.html untuk artifact claude.ai (https://claude.ai/artifact/Fsibo8Jz6EfMsHNhWRAuJL, "Mockup atum")
 npm run voice           # klip suara Azure Speech (AZURE_SPEECH_KEY dan AZURE_SPEECH_REGION) ke src/assets/voice

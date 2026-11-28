@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { accountState, seedAccount } from './accounts.ts'
 import { expect, test } from './base.ts'
 import type { Course, ExamContent } from '../../src/domain/content.ts'
+import { HIDDEN_CITIES } from '../../src/domain/city.ts'
 import { levelProgressOf } from '../../src/domain/journey.ts'
 import { levelExamOf, levelExamQuestions } from '../../src/domain/levelExam.ts'
 
@@ -133,7 +134,10 @@ test('JLPT: progress counts completed units across cities, not exam readiness or
   }
   expect(levelProgressOf(course, progress)).toEqual([
     { level: 'N5', done: 17, total: 34, percent: 50 },
-    { level: 'N4', done: 8, total: 16, percent: 50 },
+    // Okayama tersembunyi (HIDDEN_CITIES, keputusan pemilik 28 November 2026): unit k2 lama tidak dihitung.
+    ...(HIDDEN_CITIES.includes('okayama')
+      ? []
+      : [{ level: 'N4', done: 8, total: 16, percent: 50 }]),
   ])
   for (const unit of n5) progress.units[unit.id] = { status: 'completed' }
   expect(levelProgressOf(course, progress)[0]!.percent).toBe(100)

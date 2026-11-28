@@ -74,7 +74,7 @@ Kalau aturan atum memakai angka yang tidak berasal langsung dari riset (misalnya
 | 3 Okayama | A2 awal | memahami kalimat dan ungkapan yang sering dipakai di bidang yang paling dekat; tugas rutin yang butuh tukar informasi sederhana | menjelaskan keadaan dan alasan; berbicara sopan di toko dan penginapan; menceritakan rencana dan pengalaman singkat |
 | 4 Kobe | A2 penuh menuju B1 | menggambarkan latar, lingkungan, dan kebutuhan langsung; mulai menangkap pokok pembicaraan yang jelas tentang hal yang akrab | menceritakan keputusan dan kebiasaan; mengikuti aturan lingkungan dan minta tolong ke tetangga; menjelaskan gejala ke dokter; ngobrol santai dengan teman |
 
-**G2. Kota dirancang mundur.** Urutan kerja untuk kota baru: (1) can-do kota, (2) tugas penutup kota (tes tiket) yang membuktikan can-do itu, (3) can-do per unit yang menyusun tugas penutup, (4) baru kosakata, pola, dan soal. (UbD **[K]**, analisis kebutuhan Long **[K]**)
+**G2. Kota dirancang mundur.** Urutan kerja untuk kota baru: (1) can-do kota, (2) tugas penutup kota (tes tiket) yang membuktikan can-do itu, (3) can-do per unit yang menyusun tugas penutup, (4) baru kosakata, pola, dan soal. (UbD **[K]**, analisis kebutuhan Long **[K]**) Bentuk, kepadatan, dan alur kota baru diukur terhadap kota yang sudah ada menurut `docs/Cetak_Biru_Kota_atum.md`.
 
 **G3. Topik diulang secara spiral.** Topik yang sama (diri sendiri, makanan, belanja, kota, transportasi) muncul lagi di kota berikutnya dengan bahasa yang lebih kaya, seperti JF Standard dan Marugoto mengulang 15 topiknya di setiap level. **[K]** Kota baru tidak mengenalkan ulang butir lama sebagai baru; ia memakainya dalam situasi baru.
 
@@ -296,6 +296,8 @@ Bukti jarak dan mengingat di bagian 1.1 (Kim dan Webb, Cepeda dkk., Rawson dan D
 ## 14. Hiragana dan katakana
 
 **G24. Urutan dan ukuran kelompok.** Hiragana dulu, lalu katakana; di dalam aksara: huruf dasar (gojūon) per baris tabel, lalu dakuten dan handakuten, lalu huruf gabungan (yōon), lalu っ dan bunyi panjang. Tab Huruf mengenalkan **satu baris (paling banyak 5 huruf)** per sesi, seperti sekarang (`nextKanaToLearn`). Di pelajaran kota pemula paling banyak **4 huruf baru per sesi** dan huruf diambil dari kata paw (G11). **(pilihan desain**, Nakata dan Webb **[E]**: ukuran set bukan penentu; batasnya untuk rasa mampu)
+
+**G24, kata kana (keputusan pemilik, 28 November 2026).** Kata contoh dan soal di tahap kana, tes bagian kana, dan tes penempatan kana paling banyak 5 mora. Kata katakana hanya dari daftar kata serapan yang akrab bagi orang Indonesia (`FAMILIAR_LOANWORDS` di `tools/content-generator/kana_stage.py`, seperti コーヒー, ジュース, テレビ, ホテル, パーティー); bunyi serapan (ティ, ファ, フォ, ウェ) memakai kata yang paling umum (パーティー, カフェ, ソファ, フォーク). Pemula belum lancar keyboard katakana, jadi soal katakana lebih dari 3 huruf berupa dengar lalu pilih tulisannya, bukan ketik (`KATA_TYPE_MAX` di `src/domain/kanaGate.ts`). Diperiksa `check:content`.
 
 **G25. Mnemonik gambar sebagai petunjuk, bukan inti.** Kartu huruf baru boleh memberi satu petunjuk bentuk singkat ("し seperti kail pancing") yang bisa diketuk, tidak dibacakan, dan tidak diuji. Mnemonik diutamakan untuk huruf yang masuk pasangan mirip (G27). Inti hafalan tetap soal mengingat berjarak. (Quackenbush dkk. **[E]** positif, Matsunaga dan Kondo **[E]** nihil: bukti campuran, jadi biayanya harus kecil)
 
