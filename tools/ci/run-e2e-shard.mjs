@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, rmSync } from 'node:fs'
 import path from 'node:path'
 
 const E2E_DIR = 'tests/e2e'
@@ -152,17 +152,21 @@ if (shard.ranges) {
   // Tiap rentang bagian (P0..P1) dijalankan dengan 2 worker supaya tiap tes jauh di bawah batas 580 detik pada
   // runner 2 vCPU, lalu laporannya digabung jadi satu HTML report.
   const ranges = shard.ranges
+  const BLOB_DIR = path.resolve('blob-report-parts')
+  rmSync(BLOB_DIR, { recursive: true, force: true })
   let exitCode = 0
   for (let i = 0; i < ranges.length; i++) {
     const [p0, p1] = ranges[i]
     const status = runPlaywright(['--reporter=list,blob'], {
       P0: p0,
       P1: p1,
-      PLAYWRIGHT_BLOB_OUTPUT_NAME: `shard${arg}-part${i + 1}.zip`,
+      // Berkas eksplisit per rentang: blob reporter tidak membersihkan folder bersama, jadi semua rentang ikut
+      // tergabung di laporan HTML (dengan PLAYWRIGHT_BLOB_OUTPUT_NAME hanya rentang terakhir yang tersisa).
+      PLAYWRIGHT_BLOB_OUTPUT_FILE: path.resolve(BLOB_DIR, `shard${arg}-part${i + 1}.zip`),
     })
     if (status !== 0 && exitCode === 0) exitCode = status
   }
-  spawnSync('npx', ['playwright', 'merge-reports', '--reporter=html', 'blob-report'], {
+  spawnSync('npx', ['playwright', 'merge-reports', '--reporter=html', BLOB_DIR], {
     stdio: 'inherit',
     env: baseEnv,
   })

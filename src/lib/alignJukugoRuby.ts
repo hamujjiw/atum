@@ -127,10 +127,13 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       }
     }
 
-    // Bacaan ruby lain (romaji di atas kana) tidak ikut dijajarkan, tapi luberan furigana tidak boleh menumpuknya.
+    // Romaji di atas kana (rt lang ja-Latn) tidak ikut dijajarkan, tapi luberan furigana tidak boleh menumpuknya.
     const foreignRts: DOMRect[] = []
-    for (const rt of scope.querySelectorAll<HTMLElement>('ruby:not([data-furigana]) > rt')) {
+    for (const rt of scope.querySelectorAll<HTMLElement>(
+      'ruby:not([data-furigana]) > rt[lang="ja-Latn"]',
+    )) {
       if (!rt.textContent?.trim() || rt.closest('ruby[data-furigana]')) continue
+      if (getComputedStyle(rt).visibility === 'hidden') continue
       const rect = rt.getBoundingClientRect()
       if (rect.width > 0 && rect.height > 0) foreignRts.push(rect)
     }
@@ -263,8 +266,17 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
     []
   for (const group of prepared) {
     // Padding fase 3 bisa memindah kata ke baris lain, jadi romaji tetangga diukur ulang di posisi akhirnya.
-    const foreign = [...group.scope.querySelectorAll<HTMLElement>('ruby:not([data-furigana]) > rt')]
-      .filter((rt) => rt.textContent?.trim() && !rt.closest('ruby[data-furigana]'))
+    const foreign = [
+      ...group.scope.querySelectorAll<HTMLElement>(
+        'ruby:not([data-furigana]) > rt[lang="ja-Latn"]',
+      ),
+    ]
+      .filter(
+        (rt) =>
+          rt.textContent?.trim() &&
+          !rt.closest('ruby[data-furigana]') &&
+          getComputedStyle(rt).visibility !== 'hidden',
+      )
       .map((rt) => rt.getBoundingClientRect())
       .filter((r) => r.width > 0 && r.height > 0)
     for (const item of group.measured) {
