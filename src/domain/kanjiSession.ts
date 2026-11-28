@@ -30,13 +30,15 @@ export function kanjiOrder(dictionary: Record<string, Item>): Item[] {
     const index = SHELF_THEMES.findIndex((theme) => theme.chars.includes(item.jp))
     return index < 0 ? SHELF_THEMES.length : index
   }
+  const tier = (item: Item) =>
+    item.jlpt === 'N5' ? 0 : item.jlpt === 'N4' && item.paw !== undefined ? 1 : 2
   return all
     .map((item, index) => ({ item, index }))
     .sort((a, b) => {
-      const left = a.item.jlpt === 'N5'
-      const right = b.item.jlpt === 'N5'
-      if (left !== right) return left ? -1 : 1
-      if (left)
+      const left = tier(a.item)
+      const right = tier(b.item)
+      if (left !== right) return left - right
+      if (left < 2)
         return (
           (a.item.paw ?? 0) - (b.item.paw ?? 0) ||
           (a.item.coverageOrder ?? a.index) - (b.item.coverageOrder ?? b.index)

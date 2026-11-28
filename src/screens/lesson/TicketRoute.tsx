@@ -13,6 +13,8 @@ import { audioService, contentService, progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
+import tiketKobeJson from '../../../content/tiket-kobe.json' with { type: 'json' }
+import type { Question } from '@/domain/content'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
 import { Summary } from './Summary'
@@ -31,9 +33,16 @@ export function TicketRoute() {
   const from = index > 0 ? view.cities[index - 1] : undefined
   const stages = from ? cityStages(course, from.meta.id) : []
   const examIds = stages.flatMap((stage) => (stage.exam ? [stage.exam.id] : []))
+  const staticTicket =
+    target === 'kobe'
+      ? (tiketKobeJson as unknown as { passScore: number; questions: Question[] })
+      : null
   const exams = useAsync(
-    () => Promise.all(examIds.map((id) => contentService.getExam(id))),
-    [examIds.join()],
+    () =>
+      staticTicket
+        ? Promise.resolve([])
+        : Promise.all(examIds.map((id) => contentService.getExam(id))),
+    [staticTicket ? 'static' : examIds.join()],
   )
   const itemIds = stages.flatMap((stage) => stage.units.flatMap((unit) => unit.items))
   const [phase, setPhase] = useState<Phase>('play')
@@ -44,22 +53,25 @@ export function TicketRoute() {
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
   const questions = useMemo(
     () =>
-      loaded
-        ? varyTest(
-            ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
-            audioService.hasVoice,
-          )
-        : [],
+      staticTicket
+        ? varyTest(staticTicket.questions, audioService.hasVoice)
+        : loaded
+          ? varyTest(
+              ticketQuestions(loaded, itemsById, itemIds, undefined, srs.items),
+              audioService.hasVoice,
+            )
+          : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [exams.data],
+    [exams.data, staticTicket],
   )
 
   if (!to || !from) return <NotReady />
   // Penjaga hanya menahan mulai tes: lulus membuka kota tujuan, dan layar hasilnya tetap harus tampil.
   if (!outcome) {
     if (to.unlocked || wait > 0) return <NotReady />
-    if (exams.status === 'loading') return <Loading />
-    if (!loaded || loaded.length !== examIds.length || questions.length === 0) return <NotReady />
+    if (!staticTicket && exams.status === 'loading') return <Loading />
+    if ((!staticTicket && (!loaded || loaded.length !== examIds.length)) || questions.length === 0)
+      return <NotReady />
   }
 
   const finish = async (result: PlayerResult) => {

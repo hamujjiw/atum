@@ -325,7 +325,10 @@ export function resolvePlacementOutcome(params: {
 
   if (isPawMapCity(startCity)) {
     const cityPaws = pawsOfCity(startCity)
-    const legacyOrder = hiroshimaUnitOrder ?? allUnitOrder.filter((id) => id.startsWith('h-u'))
+    const legacyOrder =
+      startCity === 'okayama'
+        ? allUnitOrder.filter((id) => id.startsWith('k2-u'))
+        : (hiroshimaUnitOrder ?? allUnitOrder.filter((id) => id.startsWith('h-u')))
     const oldIdx = legacyOrder.indexOf(startUnitId)
     const inCityIdx =
       oldIdx <= 0 || cityPaws.length === 0

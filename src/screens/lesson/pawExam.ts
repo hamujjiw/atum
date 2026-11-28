@@ -6,8 +6,10 @@ import {
   allPawStageExams,
   fukuokaPaws,
   hiroshimaPaws,
+  okayamaPaws,
   PAW_CITY_EXAM,
   PAW_HIROSHIMA_EXAM,
+  PAW_OKAYAMA_EXAM,
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
 import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
@@ -119,6 +121,10 @@ export const pawExams: Record<string, ExamContent> = Object.fromEntries(
     cityExam(
       PAW_HIROSHIMA_EXAM,
       hiroshimaPaws.map((paw) => paw.id),
+    ),
+    cityExam(
+      PAW_OKAYAMA_EXAM,
+      okayamaPaws.map((paw) => paw.id),
     ),
     ...allPawStageExams.map(stageExam),
   ].map((exam) => [exam.id, exam]),

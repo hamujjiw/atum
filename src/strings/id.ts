@@ -885,6 +885,16 @@ export const t = {
       'Waktu dan saling bantu',
       'Pendapat dan rencana',
     ],
+    okayamaPawStages: [
+      'Jalan-jalan di kota',
+      'Sambil dan persiapan',
+      'Rencana dan saran',
+      'Kalau dan supaya',
+      'Kelihatannya dan katanya',
+      'Kena dan izin kerja',
+      'Bertanya dan hormat',
+      'Rendah hati dan pamitan',
+    ],
     unitBarKicker: (stage: number, code: string) => `Tahap ${stage} · Unit ${code}`,
     unitBarGuide: (code: string) => `Buka panduan unit ${code}`,
     jumpToCurrent: 'Kembali ke pelajaranmu',
@@ -1183,7 +1193,12 @@ export const t = {
     practiceCount: (count: number) => `${count} soal latihan`,
     learnKanjiDone: 'Kanji baru dipelajari!',
     kanjiTitle: 'Kanji',
-    library: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', later: 'Berikutnya' },
+    library: {
+      fukuoka: 'Fukuoka',
+      hiroshima: 'Hiroshima',
+      okayama: 'Okayama',
+      later: 'Berikutnya',
+    },
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
     masteredCount: (count: number) => `${count} dikuasai`,
     stamped: (count: number, total: number) => `${count} / ${total} tercap`,
@@ -1319,6 +1334,15 @@ export const t = {
       tamatHiroshima: {
         name: 'Tamat Hiroshima',
         detail: '36 Paw selesai, 100 Kanji dasar, surat Hiroshima, & 7 set kostum baru di Lemari',
+      },
+      mulaiOkayama: {
+        name: 'Mulai Okayama',
+        detail: '36 Paw Fukuoka & Hiroshima selesai + tiket Okayama, siap mulai Paw 37 di Okayama',
+      },
+      tamatOkayama: {
+        name: 'Tamat Okayama',
+        detail:
+          '52 Paw selesai, 196 Kanji (Fukuoka–Okayama), semua surat Okayama, & siap menuju Kobe',
       },
       siapPaw: {
         name: 'Siap Paw terbaru',

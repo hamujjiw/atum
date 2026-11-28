@@ -131,18 +131,34 @@ for (const chat of read('content/chats.json').chats)
 for (const item of read('content/items.json')) walk(item, undefined, itemPack.get(item.id) ?? 1)
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
 // Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
-// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18).
+// Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18);
+// Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16).
+const pawCityAndPack = (pawNum) => {
+  if (pawNum >= 37 && pawNum <= 52) {
+    return {
+      city: 'okayama',
+      pack: unitPack.get(`k2-u${pawNum - 36}`) ?? unitPack.get('k2-u1') ?? 1,
+      extended: true,
+    }
+  }
+  if (pawNum >= 19) {
+    return {
+      city: 'hiroshima',
+      pack: unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1,
+      extended: true,
+    }
+  }
+  return { city: 'fukuoka', pack: 1, extended: false }
+}
 for (const file of readdirSync('content')
   .filter((name) => /^paw-(0[3-9]|[1-9]\d)\.json$/.test(name))
   .sort()) {
   const pawNum = Number(file.slice(4, 6))
-  const isHiroshima = pawNum >= 19
-  const city = isHiroshima ? 'hiroshima' : 'fukuoka'
-  const pack = isHiroshima ? (unitPack.get(`h-u${pawNum - 18}`) ?? unitPack.get('h-u1') ?? 1) : 1
+  const { city, pack, extended } = pawCityAndPack(pawNum)
   const paw = read(join('content', file))
   const line = (jp) => [false, true].forEach((slow) => add(jp, slow, pack, false, city))
   for (const { jp } of paw.words) add(jp, false, pack, false, city)
-  if (isHiroshima) {
+  if (extended) {
     for (const carrier of paw.carriers ?? []) {
       if (carrier.example?.kana) add(carrier.example.kana, false, pack, false, city)
       if (carrier.example?.jp) add(carrier.example.jp, false, pack, false, city)
@@ -152,13 +168,18 @@ for (const file of readdirSync('content')
     for (const card of step.cards) for (const { jp } of card.examples ?? []) line(jp)
     for (const q of step.exercises) {
       if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
-      else if (isHiroshima && q.kind === 'read') for (const { jp } of q.lines) line(jp)
-      else if (isHiroshima && q.kind === 'write') {
+      else if (extended && q.kind === 'read') for (const { jp } of q.lines) line(jp)
+      else if (extended && q.kind === 'write') {
         if (q.example) line(q.example)
         if (q.context?.jp) line(q.context.jp)
       }
     }
   }
+}
+// Tes tiket Okayama → Kobe: daftarkan seluruh teks Jepang ke pack ujian terakhir Okayama.
+{
+  const ticketPack = EXAM_PACK + 16
+  walk(read('content/tiket-kobe.json'), undefined, ticketPack, false, 'okayama')
 }
 // Paw 01: kalimat peran disusun dari topik, pola, dan predikat.
 {
@@ -181,9 +202,8 @@ for (const file of readdirSync('content')
 // Semua teks Paw yang benar-benar diputar pemutar (soal sesi buatan generator, dialog beberapa kalimat, versi pelan
 // kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak jatuh ke suara perangkat.
 for (const { paw, text, slow } of pawPlayedTexts()) {
-  const hiroshima = paw >= 19
-  const pack = hiroshima ? (unitPack.get(`h-u${paw - 18}`) ?? unitPack.get('h-u1') ?? 1) : 1
-  add(text, slow, pack, false, hiroshima ? 'hiroshima' : 'fukuoka')
+  const { city, pack } = pawCityAndPack(paw)
+  add(text, slow, pack, false, city)
 }
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {

@@ -45,22 +45,27 @@ export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
 }
 
 export function kanjiLibrary(kanji: Item[]) {
-  return (['fukuoka', 'hiroshima', 'later'] as const)
+  const shelfOf = (item: Item): 'fukuoka' | 'hiroshima' | 'okayama' | 'later' => {
+    if (item.jlpt === 'N5') return (item.paw ?? 0) <= 18 ? 'fukuoka' : 'hiroshima'
+    if (item.jlpt === 'N4' && item.paw !== undefined && item.paw >= 37 && item.paw <= 52)
+      return 'okayama'
+    return 'later'
+  }
+  const pawOf = (item: Item) =>
+    item.jlpt === 'N5' ||
+    (item.jlpt === 'N4' && item.paw !== undefined && item.paw >= 37 && item.paw <= 52)
+      ? item.paw
+      : undefined
+  return (['fukuoka', 'hiroshima', 'okayama', 'later'] as const)
     .map((id) => {
-      const items = kanji.filter((item) =>
-        item.jlpt === 'N5'
-          ? (item.paw ?? 0) <= 18
-            ? id === 'fukuoka'
-            : id === 'hiroshima'
-          : id === 'later',
-      )
-      const paws = [...new Set(items.map((item) => (item.jlpt === 'N5' ? item.paw : undefined)))]
+      const items = kanji.filter((item) => shelfOf(item) === id)
+      const paws = [...new Set(items.map(pawOf))]
       return {
         id,
         kanji: items,
         paws: paws.map((paw) => ({
           paw,
-          kanji: items.filter((item) => (item.jlpt === 'N5' ? item.paw : undefined) === paw),
+          kanji: items.filter((item) => pawOf(item) === paw),
         })),
       }
     })
