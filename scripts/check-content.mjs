@@ -505,6 +505,28 @@ console.log(
   `Bacaan per huruf: ${sweep.texts} teks, ${sweep.letters} huruf, ${sweep.failures.length} tanpa bacaan.`,
 )
 
+// Kata soal kana (tahap kana, tes bagian, tes penempatan): pendek, dan katakana hanya kata serapan yang akrab
+// (Pedoman G24a; daftar di tools/content-generator/kana_stage.py).
+{
+  const familiar = read('kana-loanwords.json')
+  const small = /[ゃゅょぁぃぅぇぉャュョァィゥェォ]/gu
+  const mora = (word) => [...word.replace(small, '')].length
+  const kanaWords = [
+    ...Object.entries(read('kana-stage.json')).flatMap(([group, banks]) =>
+      banks.flat().map(([word]) => [group, word]),
+    ),
+    ...Object.entries(read('placement.json').readingWords).flatMap(([script, words]) =>
+      words.map((word) => [`penempatan-${script}`, word]),
+    ),
+  ]
+  for (const [group, word] of kanaWords) {
+    if (mora(word) > familiar.maxMora)
+      problems.push(`${group}: kata kana ${word} lebih dari ${familiar.maxMora} mora`)
+    if (/^(kata|penempatan-kata)/.test(group) && !familiar.words.includes(word))
+      problems.push(`${group}: ${word} bukan kata serapan akrab (kana-loanwords.json)`)
+  }
+}
+
 // Cetak Biru Kota (docs/Cetak_Biru_Kota_atum.md): kota baru di dalam patokan Fukuoka dan Hiroshima.
 const blueprint = checkCities()
 for (const problem of blueprint.problems) problems.push(`Cetak biru kota: ${problem}`)
@@ -715,7 +737,12 @@ if (existsSync(voiceIndex)) {
           key === 'audioText' ? undefined : value,
         ),
       )
-    else if (!file.endsWith('kana.json') && !file.endsWith('paw-01.json'))
+    // Daftar kata serapan hanya acuan pemeriksa, tidak diputar.
+    else if (
+      !file.endsWith('kana.json') &&
+      !file.endsWith('paw-01.json') &&
+      !file.endsWith('kana-loanwords.json')
+    )
       walk(JSON.parse(readFileSync(file, 'utf8')))
   if (letterMissing.length) {
     console.error(

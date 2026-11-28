@@ -1,4 +1,5 @@
 import { expect, test } from './base.ts'
+import { HIDDEN_CITIES } from '../../src/domain/city.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import {
   cityLevelProgressOf,
@@ -116,7 +117,10 @@ test('Profile retains the best city coverage, never adds overlapping Paw and leg
   expect(after.cities[0]).toMatchObject({ kind: 'paws', done: 18, total: 18 })
   for (const unit of hiroshima) state.progress.units[unit.id] = { status: 'completed' }
   expect(cityLevelProgressOf(course, state.progress, 'hiroshima')!.percent).toBe(100)
-  expect(cityLevelProgressOf(course, state.progress, 'okayama')!.percent).toBe(0)
+  // Kota tersembunyi (HIDDEN_CITIES) tidak punya kemajuan tingkat.
+  if (HIDDEN_CITIES.includes('okayama'))
+    expect(cityLevelProgressOf(course, state.progress, 'okayama')).toBeNull()
+  else expect(cityLevelProgressOf(course, state.progress, 'okayama')!.percent).toBe(0)
 })
 
 test('Profile ignores partial, invalid, retired Paw proofs and preserves fully completed legacy cities', () => {
@@ -269,7 +273,7 @@ test('Profile UI displays legacy learned word count for migrated accounts withou
   ).toHaveText(String(expectedWords))
 })
 
-for (const city of ['hiroshima', 'okayama']) {
+for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includes(id))) {
   test(`Profile follows the active city level after direct entry: ${city}`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 660 })
     const state = accountState('new')
