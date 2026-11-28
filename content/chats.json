@@ -1229,7 +1229,7 @@
     {
       "unit": "k2-u1",
       "scene": "stasiun",
-      "intro": "Kamu baru tiba di Hiroshima dan bingung mencari trem. {nama} petugas di halte.",
+      "intro": "Kamu baru tiba di Stasiun Okayama dan bingung mencari halte bus. {nama} petugas di stasiun.",
       "outfits": {
         "them": "petugas"
       },
@@ -1249,47 +1249,41 @@
           "id": "t2",
           "type": "L04",
           "prompt": {
-            "id": "Kamu mau ke pulau.",
-            "jp": "どこへ行くんですか。"
+            "id": "Kamu membenarkan bahwa kamu tersesat.",
+            "jp": "道にまよったんですか。"
           },
-          "choices": ["島へ行くんです。", "十時に出るんです。", "ろめんでんしゃは安いんです。"],
-          "answer": "島へ行くんです。",
-          "items": ["pattern:ndesu", "vocab:shima", "vocab:ikimasu"],
-          "typed": true
+          "choices": ["はい、そうなんです。", "アニメが好きなんです。", "ええ、近いですよ。"],
+          "answer": "はい、そうなんです。",
+          "items": ["pattern:nandesu", "vocab:hai"],
+          "typed": true,
+          "accept": ["はい、はじめてなんです。"]
         },
         {
           "id": "t3",
           "type": "L04",
           "prompt": {
-            "id": "Ini pertama kalinya kamu ke Hiroshima.",
-            "jp": "広島ははじめてなんですか。"
+            "id": "Kamu mau naik bus lalu turun di halte bus.",
+            "jp": "どこへ行くんですか。"
           },
-          "choices": ["はい、はじめてなんです。", "アニメが好きなんです。", "ええ、近いですよ。"],
-          "answer": "はい、はじめてなんです。",
-          "items": ["pattern:nandesu", "vocab:hai", "vocab:hajimete"],
-          "typed": true,
-          "accept": ["はい、そうなんです。"]
+          "choices": ["バスていで降りるんです。", "十時に出るんです。", "こうばんへ行くんです。"],
+          "answer": "バスていで降りるんです。",
+          "items": ["pattern:ndesu", "vocab:basutei", "vocab:orimasu"],
+          "typed": true
         },
         {
           "id": "t4",
           "type": "L04",
           "prompt": {
-            "id": "Kamu perlu naik trem dulu ke dermaga.",
-            "jp": "ふねで島へ行くんです。"
+            "id": "Kamu ingin beli tiket bus dan bertanya caranya.",
+            "jp": "駅は近いですか。"
           },
           "choices": [
-            "ろめんでんしゃに乗りたいんですが、乗り場はどこですか。",
+            "きっぷを買いたいんですが、どうやって買いますか。",
             "ケータイをなくしたんです。",
             "つぎの駅で降ります。"
           ],
-          "answer": "ろめんでんしゃに乗りたいんですが、乗り場はどこですか。",
-          "items": [
-            "pattern:ndesuga",
-            "vocab:romendensha",
-            "vocab:norimasu",
-            "vocab:noriba",
-            "vocab:doko"
-          ]
+          "answer": "きっぷを買いたいんですが、どうやって買いますか。",
+          "items": ["pattern:ndesuga", "vocab:kippu", "vocab:kaimasu", "vocab:douyatte"]
         },
         {
           "id": "t5",
