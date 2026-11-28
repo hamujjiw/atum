@@ -497,7 +497,7 @@ test('huruf: kanji baru tetap berfurigana dengan bantuan baca mati', async ({ pa
     reading: parseFloat(getComputedStyle(rt).fontSize),
     glyph: parseFloat(getComputedStyle(rt.closest('ruby')!).fontSize),
   }))
-  expect(sizes.reading).toBeLessThan(sizes.glyph / 3)
+  expect(sizes.reading).toBeCloseTo(Math.max(11, sizes.glyph * 0.5), 1)
   for (const [width, height] of [
     [375, 660],
     [360, 640],
