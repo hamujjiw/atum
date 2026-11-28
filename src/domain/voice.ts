@@ -48,3 +48,21 @@ export function moraLetter(reading: string, particle: boolean): string {
   const clean = reading.replace(/[。、？！?!\s]/g, '')
   return particle ? (PARTICLE_SOUND[clean] ?? clean) : clean
 }
+
+/** Ambang hening awal klip, sekitar -45 dB. */
+const SILENCE_LEVEL = 10 ** (-45 / 20)
+/** Sisa hening sebelum suara pertama supaya serangan konsonan tidak terpotong. */
+const LEAD_PAD = 0.018
+
+/**
+ * Detik pertama yang perlu diputar dari klip: hening di awal (rekaman Azure punya sekitar 0,1 detik, ditambah jeda
+ * pengode MP3 yang tidak selalu dibuang Safari) dilewati, dengan sisa `LEAD_PAD` sebelum sampel pertama yang terdengar.
+ */
+export function speechStart(samples: ArrayLike<number>, sampleRate: number): number {
+  for (let index = 0; index < samples.length; index += 1) {
+    const value = samples[index] as number
+    if (value > SILENCE_LEVEL || value < -SILENCE_LEVEL)
+      return Math.max(0, index / sampleRate - LEAD_PAD)
+  }
+  return 0
+}
