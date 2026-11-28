@@ -1165,6 +1165,12 @@ export const t: Strings = {
     practiceDone: 'Practice done!',
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     learnKanjiDone: 'New kanji learned!',
+    kanjiLevel: (level: string) => `${level} kanji`,
+    kanjiLevelLocked: (total: number) => `Locked · ${total} kanji`,
+    kanjiLevelLabel: (level: string, done: number, total: number, unlocked: boolean) =>
+      unlocked
+        ? `${level} kanji: ${done} of ${total} stamped`
+        : `${level} kanji locked, ${total} kanji`,
     kanjiTitle: 'Kanji',
     library: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama', later: 'Later' },
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
