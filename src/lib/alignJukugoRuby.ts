@@ -1,6 +1,7 @@
 import { allocateNeighborOverhang, solveJukugoSpans, type JukugoLayout } from '@/domain/jukugoRuby'
 
 const MIN_RUBY_GAP = 2
+const BLOCK_PARENTS = new Set(['P', 'DIV', 'LI', 'DD', 'BLOCKQUOTE'])
 
 /** Mengembalikan wadah teks Jepang terluar yang menampung ruby di baris yang sama. */
 export function rubyScopeOf(el: HTMLElement): HTMLElement {
@@ -14,13 +15,30 @@ export function rubyScopeOf(el: HTMLElement): HTMLElement {
     top = parentJa
     cur = parentJa
   }
+  // Pada kalimat campuran (mis. soal isian L09 dengan tanda baca di luar HintText), naik satu tingkat
+  // ke elemen blok pembungkus agar kana/tanda baca tetangga di baris yang sama ikut terbaca.
+  if (top && top.parentElement && getComputedStyle(top).display.startsWith('inline')) {
+    const parent = top.parentElement
+    if (
+      parent !== document.body &&
+      !parent.hasAttribute('data-q') &&
+      BLOCK_PARENTS.has(parent.tagName)
+    ) {
+      return parent
+    }
+  }
   return top ?? el.parentElement ?? el
 }
 
-function clipBoundsOf(ruby: HTMLElement): { left: number; right: number } {
-  let left = 1
-  let right = window.innerWidth - 1
-  for (let el = ruby.parentElement; el && el !== document.body; el = el.parentElement) {
+function clipBoundsBetween(
+  start: HTMLElement | null,
+  stop: HTMLElement | null,
+  baseLeft: number,
+  baseRight: number,
+): { left: number; right: number } {
+  let left = baseLeft
+  let right = baseRight
+  for (let el = start; el && el !== stop; el = el.parentElement) {
     const cs = getComputedStyle(el)
     const isOverflowClip = cs.overflowX !== 'visible' || cs.overflowY !== 'visible'
     const isWordButton =
@@ -47,14 +65,201 @@ function clipBoundsOf(ruby: HTMLElement): { left: number; right: number } {
 
 interface MeasuredRuby {
   ruby: HTMLElement
+  track: HTMLElement | null
   parts: HTMLElement[]
   baseRect: DOMRect
   rtPx: number
   layout: JukugoLayout
+  clip: { left: number; right: number }
   maxLeft: number
   maxRight: number
   padL: number
   padR: number
+}
+
+interface PreparedScope {
+  scope: HTMLElement
+  rubies: HTMLElement[]
+  measured: MeasuredRuby[]
+}
+
+/**
+ * Menjajarkan banyak wadah ruby sekaligus dalam 4 fase terkelompok (reset → ukur → terapkan → cek tepi)
+ * agar halaman berisi ratusan kalimat tidak memicu forced reflow berulang kali.
+ */
+function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
+  const prepared: PreparedScope[] = []
+  for (const scope of scopes) {
+    if (!scope.isConnected) continue
+    const rubies = [...scope.querySelectorAll<HTMLElement>('ruby[data-furigana]')]
+    if (rubies.length > 0) prepared.push({ scope, rubies, measured: [] })
+  }
+  if (prepared.length === 0) return
+
+  // Fase 1 (TULIS): reset padding dan margin bacaan seluruh wadah sebelum pengukuran.
+  for (const group of prepared) {
+    for (const ruby of group.rubies) {
+      ruby.style.setProperty('--ruby-pad-l', '0px')
+      ruby.style.setProperty('--ruby-pad-r', '0px')
+      const track = ruby.querySelector<HTMLElement>('[data-ruby-track]')
+      if (track) track.style.marginInlineStart = '0px'
+      for (const part of ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')) {
+        part.style.marginInlineStart = '0px'
+      }
+    }
+  }
+
+  // Fase 2 (BACA): satu kali reflow untuk seluruh wadah; hitung posisi jukugo ruby & batas luberan.
+  const vw = window.innerWidth - 1
+  for (const group of prepared) {
+    const { scope, rubies, measured } = group
+    const textRects: DOMRect[] = []
+    const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent?.trim()) continue
+      const parent = node.parentElement
+      if (!parent || parent.closest('ruby, rt, [role="tooltip"]')) continue
+      if (getComputedStyle(parent).visibility === 'hidden') continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      for (const rect of range.getClientRects()) {
+        if (rect.width > 0 && rect.height > 0) textRects.push(rect)
+      }
+    }
+
+    const scopeClip = clipBoundsBetween(scope, document.body, 1, vw)
+    for (const ruby of rubies) {
+      if (getComputedStyle(ruby).visibility === 'hidden') continue
+      const baseEl = ruby.querySelector<HTMLElement>('[data-ruby-base]')
+      const rt = ruby.querySelector<HTMLElement>('rt')
+      const track = ruby.querySelector<HTMLElement>('[data-ruby-track]')
+      const chars = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-char]')]
+      const parts = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')]
+      if (!baseEl || !rt || chars.length === 0 || chars.length !== parts.length) continue
+      const baseRect = baseEl.getBoundingClientRect()
+      if (baseRect.width <= 0) continue
+
+      const baseWidths = chars.map((el) => el.getBoundingClientRect().width)
+      const rubyWidths = parts.map((el) => el.getBoundingClientRect().width)
+      const rtPx = parseFloat(getComputedStyle(rt).fontSize) || 11
+      const layout = solveJukugoSpans(baseWidths, rubyWidths)
+      const clip = clipBoundsBetween(ruby.parentElement, scope, scopeClip.left, scopeClip.right)
+      const midY = baseRect.top + baseRect.height / 2
+      const lineTol = Math.max(baseRect.height * 0.7, 10)
+      const sameLine = (r: DOMRect) => Math.abs(r.top + r.height / 2 - midY) < lineTol
+
+      const hasLeftNeighbor = textRects.some(
+        (r) => sameLine(r) && r.right <= baseRect.left + 3 && r.right >= baseRect.left - 4,
+      )
+      const hasRightNeighbor = textRects.some(
+        (r) => sameLine(r) && r.left >= baseRect.right - 3 && r.left <= baseRect.right + 4,
+      )
+
+      const maxLeft = hasLeftNeighbor ? Math.min(rtPx, Math.max(0, baseRect.left - clip.left)) : 0
+      const maxRight = hasRightNeighbor
+        ? Math.min(rtPx, Math.max(0, clip.right - baseRect.right))
+        : 0
+
+      measured.push({
+        ruby,
+        track,
+        parts,
+        baseRect,
+        rtPx,
+        layout,
+        clip,
+        maxLeft,
+        maxRight,
+        padL: 0,
+        padR: 0,
+      })
+    }
+    if (measured.length === 0) continue
+
+    const lines: MeasuredRuby[][] = []
+    for (const item of measured) {
+      const midY = item.baseRect.top + item.baseRect.height / 2
+      const tol = Math.max(item.baseRect.height * 0.7, 10)
+      const line = lines.find((l) => {
+        const first = l[0]!
+        const firstMid = first.baseRect.top + first.baseRect.height / 2
+        return Math.abs(firstMid - midY) < tol
+      })
+      if (line) line.push(item)
+      else lines.push([item])
+    }
+
+    for (const line of lines) {
+      line.sort((a, b) => a.baseRect.left - b.baseRect.left)
+      for (let i = 0; i < line.length - 1; i += 1) {
+        const left = line[i]!
+        const right = line[i + 1]!
+        const gap = Math.max(0, right.baseRect.left - left.baseRect.right)
+        const wantA = Math.min(left.layout.overRight, left.maxRight)
+        const wantB = Math.min(right.layout.overLeft, right.maxLeft)
+        const { grantA, grantB } = allocateNeighborOverhang(gap, wantA, wantB, MIN_RUBY_GAP)
+        left.maxRight = Math.min(left.maxRight, grantA)
+        right.maxLeft = Math.min(right.maxLeft, grantB)
+      }
+    }
+
+    for (const item of measured) {
+      item.padL = Math.max(0, item.layout.overLeft - item.maxLeft)
+      item.padR = Math.max(0, item.layout.overRight - item.maxRight)
+    }
+
+    for (const line of lines) {
+      for (let i = 0; i < line.length - 1; i += 1) {
+        const left = line[i]!
+        const right = line[i + 1]!
+        const gap = Math.max(0, right.baseRect.left - left.baseRect.right)
+        const leftTail = left.layout.totalBase - (left.layout.ends.at(-1) ?? left.layout.totalBase)
+        const rightHead = right.layout.starts[0] ?? 0
+        const rtGap = leftTail + left.padR + gap + right.padL + rightHead
+        if (rtGap < MIN_RUBY_GAP) {
+          const extra = (MIN_RUBY_GAP - rtGap) / 2
+          left.padR += extra
+          right.padL += extra
+        }
+      }
+    }
+  }
+
+  // Fase 3 (TULIS): terapkan padding dan posisi tiap bagian bacaan di seluruh wadah.
+  for (const group of prepared) {
+    for (const item of group.measured) {
+      item.ruby.style.setProperty('--ruby-pad-l', `${item.padL.toFixed(2)}px`)
+      item.ruby.style.setProperty('--ruby-pad-r', `${item.padR.toFixed(2)}px`)
+      const { starts, ends } = item.layout
+      if (item.track) item.track.style.marginInlineStart = `${(starts[0] ?? 0).toFixed(2)}px`
+      for (let i = 0; i < item.parts.length; i += 1) {
+        const margin = i === 0 ? 0 : (starts[i] ?? 0) - (ends[i - 1] ?? 0)
+        item.parts[i]!.style.marginInlineStart = `${margin.toFixed(2)}px`
+      }
+    }
+  }
+
+  // Fase 4 (BACA lalu TULIS): pemeriksaan tepi akhir agar luberan tidak pernah menyentuh tepi kartu/kertas.
+  const clipFixes: { ruby: HTMLElement; prop: '--ruby-pad-l' | '--ruby-pad-r'; value: number }[] =
+    []
+  for (const group of prepared) {
+    for (const item of group.measured) {
+      if (!item.track) continue
+      if (item.padL >= item.layout.overLeft && item.padR >= item.layout.overRight) continue
+      const tr = item.track.getBoundingClientRect()
+      if (tr.left < item.clip.left && item.padL < item.layout.overLeft) {
+        const padL = Math.min(item.layout.overLeft, item.padL + (item.clip.left - tr.left))
+        clipFixes.push({ ruby: item.ruby, prop: '--ruby-pad-l', value: padL })
+      }
+      if (tr.right > item.clip.right && item.padR < item.layout.overRight) {
+        const padR = Math.min(item.layout.overRight, item.padR + (tr.right - item.clip.right))
+        clipFixes.push({ ruby: item.ruby, prop: '--ruby-pad-r', value: padR })
+      }
+    }
+  }
+  for (const fix of clipFixes) {
+    fix.ruby.style.setProperty(fix.prop, `${fix.value.toFixed(2)}px`)
+  }
 }
 
 /**
@@ -65,173 +270,69 @@ interface MeasuredRuby {
  * - Base kanji hanya melebar (`--ruby-pad-l` / `--ruby-pad-r`) bila ruang luberan tidak cukup.
  */
 export function alignJukugoRuby(scope: HTMLElement): void {
-  const rubies = [...scope.querySelectorAll<HTMLElement>('ruby[data-furigana]')]
-  if (rubies.length === 0) return
+  alignJukugoRubyBatch([scope])
+}
 
-  // 1. Reset padding dan margin bacaan agar pengukuran memakai posisi dan lebar alami.
-  for (const ruby of rubies) {
-    ruby.style.setProperty('--ruby-pad-l', '0px')
-    ruby.style.setProperty('--ruby-pad-r', '0px')
-    const track = ruby.querySelector<HTMLElement>('[data-ruby-track]')
-    if (track) track.style.marginInlineStart = '0px'
-    for (const part of ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')) {
-      part.style.marginInlineStart = '0px'
-    }
-  }
+const pendingScopes = new Set<HTMLElement>()
+let flushScheduled = false
 
-  // 2. Kumpulkan kotak teks non-ruby di dalam wadah untuk mendeteksi kana/okurigana tetangga.
-  const textRects: DOMRect[] = []
-  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT)
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    if (!node.textContent?.trim()) continue
-    const parent = node.parentElement
-    if (!parent || parent.closest('ruby, rt, [role="tooltip"]')) continue
-    if (getComputedStyle(parent).visibility === 'hidden') continue
-    const range = document.createRange()
-    range.selectNodeContents(node)
-    for (const rect of range.getClientRects()) {
-      if (rect.width > 0 && rect.height > 0) textRects.push(rect)
-    }
-  }
+function enqueueAlign(scope: HTMLElement): void {
+  pendingScopes.add(scope)
+  if (flushScheduled) return
+  flushScheduled = true
+  queueMicrotask(() => {
+    flushScheduled = false
+    const batch = [...pendingScopes]
+    pendingScopes.clear()
+    alignJukugoRubyBatch(batch)
+  })
+}
 
-  // 3. Ukur setiap ruby dan hitung batas luberan maksimal (1 huruf ruby per sisi ke tetangga non-ruby).
-  const measured: MeasuredRuby[] = []
-  for (const ruby of rubies) {
-    if (getComputedStyle(ruby).visibility === 'hidden') continue
-    const baseEl = ruby.querySelector<HTMLElement>('[data-ruby-base]')
-    const rt = ruby.querySelector<HTMLElement>('rt')
-    const chars = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-char]')]
-    const parts = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')]
-    if (!baseEl || !rt || chars.length === 0 || chars.length !== parts.length) continue
-    const baseRect = baseEl.getBoundingClientRect()
-    if (baseRect.width <= 0) continue
+interface ScopeEntry {
+  count: number
+  stop: () => void
+}
 
-    const baseWidths = chars.map((el) => el.getBoundingClientRect().width)
-    const rubyWidths = parts.map((el) => el.getBoundingClientRect().width)
-    const rtPx = parseFloat(getComputedStyle(rt).fontSize) || 11
-    const layout = solveJukugoSpans(baseWidths, rubyWidths)
-    const clip = clipBoundsOf(ruby)
-    const midY = baseRect.top + baseRect.height / 2
-    const lineTol = Math.max(baseRect.height * 0.7, 10)
-    const sameLine = (r: DOMRect) => Math.abs(r.top + r.height / 2 - midY) < lineTol
+const activeScopes = new WeakMap<HTMLElement, ScopeEntry>()
+let sharedResizeObserver: ResizeObserver | null = null
 
-    const hasLeftNeighbor = textRects.some(
-      (r) => sameLine(r) && r.right <= baseRect.left + 3 && r.right >= baseRect.left - 4,
-    )
-    const hasRightNeighbor = textRects.some(
-      (r) => sameLine(r) && r.left >= baseRect.right - 3 && r.left <= baseRect.right + 4,
-    )
-
-    const maxLeft = hasLeftNeighbor ? Math.min(rtPx, Math.max(0, baseRect.left - clip.left)) : 0
-    const maxRight = hasRightNeighbor ? Math.min(rtPx, Math.max(0, clip.right - baseRect.right)) : 0
-
-    measured.push({
-      ruby,
-      parts,
-      baseRect,
-      rtPx,
-      layout,
-      maxLeft,
-      maxRight,
-      padL: 0,
-      padR: 0,
+function getResizeObserver(): ResizeObserver {
+  if (!sharedResizeObserver) {
+    sharedResizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target instanceof HTMLElement) enqueueAlign(entry.target)
+      }
     })
   }
-  if (measured.length === 0) return
+  return sharedResizeObserver
+}
 
-  // 4. Kelompokkan ruby per baris visual dan pastikan ruby bersebelahan tidak pernah bersentuhan.
-  const lines: MeasuredRuby[][] = []
-  for (const item of measured) {
-    const midY = item.baseRect.top + item.baseRect.height / 2
-    const tol = Math.max(item.baseRect.height * 0.7, 10)
-    const line = lines.find((group) => {
-      const first = group[0]!
-      const firstMid = first.baseRect.top + first.baseRect.height / 2
-      return Math.abs(firstMid - midY) < tol
-    })
-    if (line) line.push(item)
-    else lines.push([item])
-  }
-
-  for (const line of lines) {
-    line.sort((a, b) => a.baseRect.left - b.baseRect.left)
-    for (let i = 0; i < line.length - 1; i += 1) {
-      const left = line[i]!
-      const right = line[i + 1]!
-      const gap = Math.max(0, right.baseRect.left - left.baseRect.right)
-      const wantA = Math.min(left.layout.overRight, left.maxRight)
-      const wantB = Math.min(right.layout.overLeft, right.maxLeft)
-      const { grantA, grantB } = allocateNeighborOverhang(gap, wantA, wantB, MIN_RUBY_GAP)
-      left.maxRight = Math.min(left.maxRight, grantA)
-      right.maxLeft = Math.min(right.maxLeft, grantB)
-    }
-  }
-
-  for (const item of measured) {
-    item.padL = Math.max(0, item.layout.overLeft - item.maxLeft)
-    item.padR = Math.max(0, item.layout.overRight - item.maxRight)
-  }
-
-  // Jaga jarak bacaan minimal 2 px bila dua ruby sangat berdekatan atau bersentuhan langsung.
-  for (const line of lines) {
-    for (let i = 0; i < line.length - 1; i += 1) {
-      const left = line[i]!
-      const right = line[i + 1]!
-      const gap = Math.max(0, right.baseRect.left - left.baseRect.right)
-      const leftTail = left.layout.totalBase - (left.layout.ends.at(-1) ?? left.layout.totalBase)
-      const rightHead = right.layout.starts[0] ?? 0
-      const rtGap = leftTail + left.padR + gap + right.padL + rightHead
-      if (rtGap < MIN_RUBY_GAP) {
-        const extra = (MIN_RUBY_GAP - rtGap) / 2
-        left.padR += extra
-        right.padL += extra
+/**
+ * Menjajarkan ruby dalam satu microtask terkelompok lalu mengulang bila ukuran berubah, fon selesai dimuat,
+ * atau animasi masuk pada wadah/leluhur (seperti kartu jawaban berbalik) selesai. Dideduplikasi per wadah.
+ */
+export function observeJukugoRuby(scope: HTMLElement): () => void {
+  const existing = activeScopes.get(scope)
+  if (existing) {
+    existing.count += 1
+    enqueueAlign(scope)
+    return () => {
+      existing.count -= 1
+      if (existing.count <= 0) {
+        activeScopes.delete(scope)
+        existing.stop()
       }
     }
   }
 
-  // 5. Terapkan padding dan posisi tiap bagian bacaan (starts[0] di track agar kotak rt pas dengan hurufnya).
-  for (const item of measured) {
-    item.ruby.style.setProperty('--ruby-pad-l', `${item.padL.toFixed(2)}px`)
-    item.ruby.style.setProperty('--ruby-pad-r', `${item.padR.toFixed(2)}px`)
-    const { starts, ends } = item.layout
-    const track = item.ruby.querySelector<HTMLElement>('[data-ruby-track]')
-    if (track) track.style.marginInlineStart = `${(starts[0] ?? 0).toFixed(2)}px`
-    for (let i = 0; i < item.parts.length; i += 1) {
-      const margin = i === 0 ? 0 : (starts[i] ?? 0) - (ends[i - 1] ?? 0)
-      item.parts[i]!.style.marginInlineStart = `${margin.toFixed(2)}px`
-    }
-  }
-
-  // 6. Pemeriksaan akhir: bila luberan menyentuh tepi kartu/kertas, tarik kembali hingga maksimal overLeft/overRight.
-  for (const item of measured) {
-    const track = item.ruby.querySelector<HTMLElement>('[data-ruby-track]')
-    if (!track) continue
-    const tr = track.getBoundingClientRect()
-    const clip = clipBoundsOf(item.ruby)
-    if (tr.left < clip.left && item.padL < item.layout.overLeft) {
-      item.padL = Math.min(item.layout.overLeft, item.padL + (clip.left - tr.left))
-      item.ruby.style.setProperty('--ruby-pad-l', `${item.padL.toFixed(2)}px`)
-    }
-    if (tr.right > clip.right && item.padR < item.layout.overRight) {
-      item.padR = Math.min(item.layout.overRight, item.padR + (tr.right - clip.right))
-      item.ruby.style.setProperty('--ruby-pad-r', `${item.padR.toFixed(2)}px`)
-    }
-  }
-}
-
-/**
- * Menjajarkan ruby seketika lalu mengulang bila ukuran berubah, fon selesai dimuat, atau animasi masuk
- * pada wadah/leluhur (seperti kartu jawaban berbalik) selesai.
- */
-export function observeJukugoRuby(scope: HTMLElement): () => void {
   let disposed = false
-  const run = () => {
-    if (!disposed) alignJukugoRuby(scope)
+  const schedule = () => {
+    if (!disposed) enqueueAlign(scope)
   }
-  run()
-  const observer = new ResizeObserver(run)
+  schedule()
+  const observer = getResizeObserver()
   observer.observe(scope)
-  void document.fonts.ready.then(run)
+  void document.fonts.ready.then(schedule)
 
   const pending: Promise<unknown>[] = []
   for (let el: HTMLElement | null = scope; el && el !== document.body; el = el.parentElement) {
@@ -242,10 +343,22 @@ export function observeJukugoRuby(scope: HTMLElement): () => void {
       }
     }
   }
-  if (pending.length > 0) void Promise.all(pending).then(run)
+  if (pending.length > 0) void Promise.all(pending).then(schedule)
 
+  const entry: ScopeEntry = {
+    count: 1,
+    stop: () => {
+      disposed = true
+      observer.unobserve(scope)
+      pendingScopes.delete(scope)
+    },
+  }
+  activeScopes.set(scope, entry)
   return () => {
-    disposed = true
-    observer.disconnect()
+    entry.count -= 1
+    if (entry.count <= 0) {
+      activeScopes.delete(scope)
+      entry.stop()
+    }
   }
 }

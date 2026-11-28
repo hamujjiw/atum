@@ -191,26 +191,47 @@ for (const size of SIZES)
                     const baseEm = px(getComputedStyle(ruby).fontSize) || 16
                     const cRects = jukugoChars.map((el) => el.getBoundingClientRect())
                     const pRects = jukugoParts.map((el) => el.getBoundingClientRect())
-                    for (let i = 0; i < cRects.length; i += 1) {
-                      const c = cRects[i]!
-                      const p = pRects[i]!
-                      const dx = Math.abs(p.left + p.width / 2 - (c.left + c.width / 2))
-                      const spilling =
-                        p.width > c.width + 0.5 ||
-                        (i > 0 && pRects[i - 1]!.width > cRects[i - 1]!.width + 0.5) ||
-                        (i < cRects.length - 1 && pRects[i + 1]!.width > cRects[i + 1]!.width + 0.5)
-                      const limit = spilling ? baseEm * 0.6 : Math.max(2, baseEm * 0.25)
-                      if (dx > limit + 0.5)
-                        out.failures.push(
-                          `${key}: 「${jukugoParts[i]!.textContent}」 tidak sejajar 「${jukugoChars[i]!.textContent}」 (${dx.toFixed(1)} px)`,
+                    const tol = Math.max(2, baseEm * 0.25)
+                    let start = 0
+                    while (start < cRects.length) {
+                      let end = start
+                      while (
+                        end + 1 < cRects.length &&
+                        pRects[end + 1]!.left - pRects[end]!.right <= 1.5
+                      ) {
+                        end += 1
+                      }
+                      const idealShifts: number[] = []
+                      let prefix = 0
+                      for (let i = start; i <= end; i += 1) {
+                        idealShifts.push(
+                          cRects[i]!.left + cRects[i]!.width / 2 - (prefix + pRects[i]!.width / 2),
                         )
+                        prefix += pRects[i]!.width
+                      }
+                      const minPossible = (Math.max(...idealShifts) - Math.min(...idealShifts)) / 2
+                      const limit = Math.max(tol, minPossible)
+                      for (let i = start; i <= end; i += 1) {
+                        const dx = Math.abs(
+                          pRects[i]!.left +
+                            pRects[i]!.width / 2 -
+                            (cRects[i]!.left + cRects[i]!.width / 2),
+                        )
+                        if (dx > limit + 1)
+                          out.failures.push(
+                            `${key}: 「${jukugoParts[i]!.textContent}」 tidak sejajar 「${jukugoChars[i]!.textContent}」 (${dx.toFixed(1)} px)`,
+                          )
+                      }
+                      start = end + 1
                     }
                   } else if (
                     Math.abs(rtBox.left + rtBox.width / 2 - (letter.left + letter.width / 2)) > 1
                   )
                     out.failures.push(`${key}: 「${read}」 tidak di tengah 「${base.textContent}」`)
-                  // 6: huruf tidak renggang, romaji tidak menempel
-                  const wanted = Math.max(letter.width, rtBox.width + 2)
+                  // 6: huruf tidak renggang, romaji tidak menempel (lebar gabungan base + rt pada jukugo ruby asimetris)
+                  const unionWidth =
+                    Math.max(letter.right, rtBox.right) - Math.min(letter.left, rtBox.left)
+                  const wanted = Math.max(letter.width, rtBox.width + 2, unionWidth + 2)
                   if (box.width - wanted > 1)
                     out.failures.push(
                       `${key}: satuan 「${base.textContent}」 renggang ${Math.round(box.width - wanted)} px`,
