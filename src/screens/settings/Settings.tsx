@@ -163,7 +163,7 @@ export function Settings() {
             <span className={page.grow}>{t.settings.theme}</span>
             <Segmented<ThemeMode>
               label={t.settings.theme}
-              value={settings?.theme ?? 'system'}
+              value={settings?.theme ?? 'light'}
               options={THEME_OPTIONS.map((value) => ({
                 value,
                 label: t.settings.themeModes[value],
