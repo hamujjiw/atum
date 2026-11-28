@@ -7,6 +7,7 @@ import { checkPaw01 } from './check-paw01.mjs'
 import { checkPaw02 } from './check-paw02.mjs'
 import { checkPawCourse } from './check-paw-course.mjs'
 import { checkPawSessions } from './check-paw-sessions.mjs'
+import { checkCities } from './city-metrics.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
 
 const read = (path) =>
@@ -503,6 +504,11 @@ for (const failure of sweep.failures)
 console.log(
   `Bacaan per huruf: ${sweep.texts} teks, ${sweep.letters} huruf, ${sweep.failures.length} tanpa bacaan.`,
 )
+
+// Cetak Biru Kota (docs/Cetak_Biru_Kota_atum.md): kota baru di dalam patokan Fukuoka dan Hiroshima.
+const blueprint = checkCities()
+for (const problem of blueprint.problems) problems.push(`Cetak biru kota: ${problem}`)
+console.log(`Cetak biru kota: ${blueprint.problems.length} pelanggaran.`)
 
 if (problems.length) {
   console.error(problems.join('\n'))
