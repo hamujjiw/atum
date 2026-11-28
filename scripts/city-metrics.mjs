@@ -274,7 +274,7 @@ const valueOf = (city, key) =>
 const flat = (v) => (Array.isArray(v) ? v : [v])
 
 const oneOf = (metric) => (x) =>
-  metric.pct ? `${Math.round(x * 100)}%` : metric.digits ? x.toFixed(metric.digits) : String(x)
+  metric.pct ? `${(x * 100).toFixed(1)}%` : metric.digits ? x.toFixed(metric.digits) : String(x)
 
 const fmtRange = (metric, [lo, hi]) => {
   const one = oneOf(metric)
