@@ -3,7 +3,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
 const E2E_DIR = 'tests/e2e'
-const DEV_IMPORT_RE = /import\(\s*\/\*\s*@vite-ignore\s*\*\/|['"]\/src\/|\/node_modules\//
+// Spec yang mengimpor modul `/src/`, menyentuh server uji port 5198 (fakeSupabase),
+// memintas aset/JSON lewat `page.route()`, atau mencocokkan nama berkas aset mentah (`src*=`)
+// wajib berjalan di Vite dev server (bukan bundle produksi `vite preview`).
+const DEV_ONLY_RE =
+  /import\(\s*\/\*\s*@vite-ignore\s*\*\/|['"]\/src\/|\/node_modules\/|localhost:5198|fakeSupabase|page\.route\(|src\*=/
 const SPECIAL_PREVIEW = new Set([
   'tests/e2e/paw-course.spec.ts',
   'tests/e2e/furigana-sweep.spec.ts',
@@ -23,47 +27,45 @@ function buildShards() {
   for (const spec of allSpecs) {
     if (SPECIAL_PREVIEW.has(spec)) continue
     const text = readFileSync(spec, 'utf8')
-    if (DEV_IMPORT_RE.test(text)) devSpecs.push(spec)
+    if (DEV_ONLY_RE.test(text)) devSpecs.push(spec)
     else previewGeneral.push(spec)
   }
 
-  const split = Math.ceil(previewGeneral.length / 2)
-  const previewHalf1 = previewGeneral.slice(0, split)
-  const previewHalf2 = previewGeneral.slice(split)
-
   const shards = {
     1: {
-      name: 'preview-main-1 + bank-gap',
+      name: 'preview-main + bank-gap',
       preview: true,
-      specs: [...previewHalf1, 'tests/e2e/bank-gap.spec.ts'],
+      specs: [...previewGeneral, 'tests/e2e/bank-gap.spec.ts'],
       extraArgs: ['--fully-parallel'],
     },
     2: {
-      name: 'preview-main-2',
-      preview: true,
-      specs: previewHalf2,
-      extraArgs: ['--fully-parallel'],
-    },
-    3: {
       name: 'preview-paw-course 1/2',
       preview: true,
       specs: ['tests/e2e/paw-course.spec.ts'],
       extraArgs: ['--fully-parallel', '--shard=1/2'],
     },
-    4: {
+    3: {
       name: 'preview-paw-course 2/2',
       preview: true,
       specs: ['tests/e2e/paw-course.spec.ts'],
       extraArgs: ['--fully-parallel', '--shard=2/2'],
     },
-    5: {
-      name: 'preview-sweeps (furigana-sweep + reading-fit)',
+    4: {
+      name: 'preview-furigana-sweep',
       preview: true,
-      specs: ['tests/e2e/furigana-sweep.spec.ts', 'tests/e2e/reading-fit.spec.ts'],
+      specs: ['tests/e2e/furigana-sweep.spec.ts'],
       extraArgs: ['--fully-parallel'],
+      sliced: true,
+    },
+    5: {
+      name: 'preview-reading-fit',
+      preview: true,
+      specs: ['tests/e2e/reading-fit.spec.ts'],
+      extraArgs: ['--fully-parallel'],
+      sliced: true,
     },
     6: {
-      name: 'dev-src-imports',
+      name: 'dev-server-specs',
       preview: false,
       specs: devSpecs,
       extraArgs: ['--fully-parallel'],
@@ -98,7 +100,7 @@ if (!shard) {
   process.exit(2)
 }
 
-const workers = process.env.E2E_WORKERS ?? '3'
+const workers = process.env.E2E_WORKERS ?? (shard.sliced ? '2' : '3')
 const retries = process.env.E2E_RETRIES ?? '1'
 const baseEnv = {
   ...process.env,
@@ -108,7 +110,7 @@ const baseEnv = {
 }
 
 console.log(
-  `[e2e-shard ${arg}] ${shard.name} | mode=${shard.preview ? 'preview' : 'dev'} | files=${shard.specs.length}`,
+  `[e2e-shard ${arg}] ${shard.name} | mode=${shard.preview ? 'preview' : 'dev'} | workers=${workers} | files=${shard.specs.length}`,
 )
 
 function runPlaywright(extraArgs, envPatch = {}) {
@@ -130,24 +132,30 @@ function runPlaywright(extraArgs, envPatch = {}) {
   return res.status ?? 1
 }
 
-if (Number(arg) === 5) {
-  // Pecah 40 bagian menjadi 0..20 dan 20..40 agar tidak mendekati batas 580 detik per tes di furigana-sweep,
-  // lalu gabungkan blob report menjadi satu laporan HTML Playwright.
-  const s1 = runPlaywright(['--reporter=list,blob'], {
-    P0: '0',
-    P1: '20',
-    PLAYWRIGHT_BLOB_OUTPUT_NAME: 'shard5-part1.zip',
-  })
-  const s2 = runPlaywright(['--reporter=list,blob'], {
-    P0: '20',
-    P1: '40',
-    PLAYWRIGHT_BLOB_OUTPUT_NAME: 'shard5-part2.zip',
-  })
+if (shard.sliced) {
+  // Pecah 40 bagian menjadi 4 potongan (0..10, 10..20, 20..30, 30..40) dengan 2 worker
+  // agar tiap tes jauh di bawah batas 580 detik pada runner 2 vCPU, lalu gabungkan jadi satu HTML report.
+  const ranges = [
+    ['0', '10'],
+    ['10', '20'],
+    ['20', '30'],
+    ['30', '40'],
+  ]
+  let exitCode = 0
+  for (let i = 0; i < ranges.length; i++) {
+    const [p0, p1] = ranges[i]
+    const status = runPlaywright(['--reporter=list,blob'], {
+      P0: p0,
+      P1: p1,
+      PLAYWRIGHT_BLOB_OUTPUT_NAME: `shard${arg}-part${i + 1}.zip`,
+    })
+    if (status !== 0 && exitCode === 0) exitCode = status
+  }
   spawnSync('npx', ['playwright', 'merge-reports', '--reporter=html', 'blob-report'], {
     stdio: 'inherit',
     env: baseEnv,
   })
-  process.exit(s1 !== 0 ? s1 : s2)
+  process.exit(exitCode)
 }
 
 process.exit(runPlaywright(['--reporter=list,html']))
