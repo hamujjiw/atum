@@ -970,6 +970,28 @@ test('tema bawaan terang walau HP gelap; Ikuti HP dan Gelap tetap bisa dipilih',
   expect(await background()).toBe('rgb(255, 249, 242)')
 })
 
+test('tema tersimpan dipasang sejak dokumen dimuat, sebelum aplikasi', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await applyPreset(page, /^Pelajar aktif/)
+  for (const [theme, expected] of [
+    ['dark', 'dark'],
+    ['system', null],
+    ['light', 'light'],
+  ] as const) {
+    await page.evaluate((value) => {
+      const state = JSON.parse(localStorage.getItem('atum:v1')!)
+      state.user.settings.theme = value
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    }, theme)
+    // Aplikasi tidak dimuat sama sekali: atributnya hanya bisa dari skrip awal di index.html.
+    await page.route('**/src/main.tsx', (route) => route.abort())
+    await page.reload()
+    await expect(page.locator('#root')).toBeEmpty()
+    expect(await page.locator('html').getAttribute('data-theme')).toBe(expected)
+    await page.unroute('**/src/main.tsx')
+  }
+})
+
 test('akun baru di HP gelap: halaman dimuat terang tanpa kedipan gelap', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/')
