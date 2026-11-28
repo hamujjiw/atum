@@ -1122,23 +1122,20 @@ export const t: Strings = {
   words: {
     heading: 'Word collection',
     subtitle:
-      'Picture words from every unit. Progress here is separate from the lessons on the map.',
-    count: (count: number, total: number) => `${count} of ${total} words learned`,
-    learn: 'Learn words',
-    practice: 'Practice',
-    section: (code: string, title: string) => `Unit ${code} · ${title}`,
+      'Words from every Paw on the map. New words are introduced on the map, then show up here.',
+    count: (count: number, total: number) => `${count} of ${total} words introduced`,
+    practice: 'Word practice',
+    section: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     cellLabel: (word: string, meaning: string, status: string) => `${word}, ${meaning}, ${status}`,
-    notLearned: 'Not learned yet',
+    notLearned: 'Not introduced yet',
+    introduced: 'Just introduced',
     level: (level: number) => (level >= 6 ? 'Mastered' : `Level ${level} of 6`),
     flip: 'Flip the card',
     flipBack: 'Show the front',
-    learnLabel: 'Learn words',
     practiceLabel: 'Word practice',
-    learnDone: 'New words collected!',
     practiceDone: 'Practice done!',
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
-    showMore: (units: number) =>
-      units === 1 ? 'Show the next unit' : `Show the next ${units} units`,
+    showMore: (paws: number) => (paws === 1 ? 'Show the next Paw' : `Show the next ${paws} Paws`),
   },
 
   kana: {

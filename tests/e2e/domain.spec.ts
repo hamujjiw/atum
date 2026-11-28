@@ -1048,28 +1048,18 @@ test.describe('menulis goresan', () => {
   })
 })
 
-test('ajakan santai: Ace untuk jawaban keliru, lalu Miko untuk kanji, lalu Mochi untuk kata', () => {
-  const unit = { items: ['vocab:hon', 'kanji:日'], words: ['vocab:hon', 'vocab:kasa'] }
+// Ajakan Mochi ke "Pelajari kata" dihapus: kata baru hanya dikenalkan di peta Paw (pilot, 28 November 2026).
+test('ajakan santai: Ace untuk jawaban keliru, lalu Miko untuk kanji, tanpa ajakan kata', () => {
+  const unit = { items: ['vocab:hon', 'kanji:日'] }
   const done = { lvl: 1, due: 0, seen: 1, wrong: 0 } as never
-  expect(pickInvite({ mistakes: 2, unit, items: {}, words: {} })).toMatchObject({
+  expect(pickInvite({ mistakes: 2, unit, items: {} })).toMatchObject({
     host: 'ace',
     count: 2,
     path: '/ulangan/sesi?jenis=weak',
   })
-  expect(pickInvite({ mistakes: 0, unit, items: {}, words: {} })).toMatchObject({ host: 'miko' })
-  expect(pickInvite({ mistakes: 0, unit, items: { 'kanji:日': done }, words: {} })).toMatchObject({
-    host: 'mochi',
-    count: 2,
-  })
+  expect(pickInvite({ mistakes: 0, unit, items: {} })).toMatchObject({ host: 'miko' })
   // Tidak ada yang relevan: tidak ada ajakan.
-  expect(
-    pickInvite({
-      mistakes: 0,
-      unit,
-      items: { 'kanji:日': done },
-      words: { 'vocab:hon': done, 'vocab:kasa': done },
-    }),
-  ).toBeNull()
+  expect(pickInvite({ mistakes: 0, unit, items: { 'kanji:日': done } })).toBeNull()
 })
 
 test('kanji di jalan: sesi kanji melatih kata, susun kata, dan papan kota', async () => {

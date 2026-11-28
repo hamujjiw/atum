@@ -9,7 +9,7 @@ for (const account of ['new', 'migrated'] as const) {
       state.user!.settings.romaji = 'always'
       await seedAccount(page, state)
       await page.goto('/kata')
-      await page.getByRole('button', { name: /^Lihat \d+ unit berikutnya$/ }).click()
+      await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
       await page.evaluate(() => document.fonts.ready)
 
       const words = page.locator('button[aria-label] > [lang="ja"]')

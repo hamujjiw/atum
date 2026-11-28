@@ -129,9 +129,11 @@ for (const config of CONFIGS) {
     await page.goto('/kata')
     await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
     const cards = page.locator('main button, [role="main"] button').filter({ hasText: /[一-龯]/ })
-    const showMore = page.getByRole('button', { name: /^Lihat \d+ unit berikutnya$/ })
+    const showMore = page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ })
     if (await showMore.isVisible()) await showMore.click()
-    await expect(cards.first()).toBeVisible()
+    // Tab Kata memakai kata Paw: ejaan kanji baru tampil setelah kanjinya dipelajari, jadi akun tanpa kanji
+    // yang dipelajari hanya menampilkan kana (aturan tab Kata 28 November 2026).
+    await expect(page.getByRole('button', { name: /^わたし, / })).toBeVisible()
     await sweep(page, tally, 'kata')
     for (let index = 0; index < Math.min(await cards.count(), 4); index += 1) {
       await cards.nth(index).click()

@@ -4,20 +4,20 @@ import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlaye
 import { planWordSession } from '@/domain/wordSession'
 import { useAppState } from '@/hooks/useAppState'
 import { progressService } from '@/services'
-import { itemsById } from '@/services/local/contentService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
-import { newItemsText, resultStats } from '../lesson/format'
+import { resultStats } from '../lesson/format'
 import { Summary, SummaryButton } from '../lesson/Summary'
-import { wordOrder } from './words'
+import { wordItems, wordOrder } from './words'
 
-type Mode = 'learn' | 'practice'
-
-/** Sesi tab Kata: kartu kata bergambar yang berbalik, progresnya dicatat terpisah dari pelajaran. */
-export function WordSession({ mode }: { mode: Mode }) {
+/**
+ * Latihan tab Kata: kata Paw yang sudah dikenalkan di peta. Jawabannya dicatat di SRS yang sama dengan peta; kata
+ * baru tidak dikenalkan di sini.
+ */
+export function WordSession() {
   const navigate = useNavigate()
   const { srs } = useAppState()
-  const [plan] = useState(() => planWordSession(mode, srs.words ?? {}, wordOrder))
+  const [plan] = useState(() => planWordSession('practice', srs.items, wordOrder))
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
 
   const back = () => navigate('/kata', { replace: true })
@@ -26,7 +26,7 @@ export function WordSession({ mode }: { mode: Mode }) {
 
   const finish = async (result: PlayerResult) => {
     const outcome = await progressService.completeWordSession({
-      newItemIds: plan.freshIds,
+      newItemIds: [],
       answers: result.answers.map((answer) => ({
         itemIds: answer.itemIds,
         correct: answer.correct,
@@ -36,30 +36,22 @@ export function WordSession({ mode }: { mode: Mode }) {
     setDone({ outcome, result })
   }
 
-  if (!done) {
-    // Mode ulangan: kata baru dikenalkan kartunya sendiri, jadi pemutar tidak menandai kata baru dari pelajaran.
+  if (!done)
     return (
       <LessonPlayer
         questions={plan.questions}
-        items={itemsById}
+        items={wordItems}
         mode="review"
-        label={mode === 'learn' ? t.words.learnLabel : t.words.practiceLabel}
+        label={t.words.practiceLabel}
         onExit={back}
         onFinish={finish}
       />
     )
-  }
 
   const { outcome, result } = done
   return (
     <Summary
-      title={
-        result.perfect
-          ? t.summary.perfectTitle
-          : mode === 'learn'
-            ? t.words.learnDone
-            : t.words.practiceDone
-      }
+      title={result.perfect ? t.summary.perfectTitle : t.words.practiceDone}
       subtitle={result.perfect ? t.summary.perfectBody : undefined}
       outcome={outcome}
       perfect={result.perfect}
@@ -69,11 +61,7 @@ export function WordSession({ mode }: { mode: Mode }) {
         durationMs: result.durationMs,
         questions: plan.questions.length,
       })}
-      items={
-        mode === 'learn'
-          ? newItemsText(outcome.newItems)
-          : t.words.practiceCount(plan.questions.length)
-      }
+      items={t.words.practiceCount(plan.questions.length)}
       actions={<SummaryButton onClick={back} />}
     />
   )

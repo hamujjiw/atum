@@ -29,7 +29,6 @@ const SCREENS = [
   '/ulangan/sesi',
   '/ulangan/kilat',
   '/kata',
-  '/pelajari-kata',
   '/pelajari-kana/kanji',
   '/ngobrol/kafe',
 ]

@@ -364,7 +364,7 @@ export interface ProgressService {
   /** Tantangan kilat: jawaban masuk SRS seperti latihan, skor terbaik di `progress.lessons.kilat`. */
   completeFlash(result: FlashResult): Promise<FlashOutcome>
   completeKanaSession(result: KanaSessionResult): Promise<Outcome>
-  /** Sesi tab Kata: jawabannya dicatat di `srs.words`, terpisah dari butir pelajaran. */
+  /** Latihan tab Kata: jawabannya dicatat di `srs.items`, SRS yang sama dengan kata Paw di peta. */
   completeWordSession(result: KanaSessionResult): Promise<Outcome>
   completeStageExam(result: ExamResult): Promise<TestOutcome>
   completeStageSkip(result: StageSkipResult): Promise<TestOutcome>

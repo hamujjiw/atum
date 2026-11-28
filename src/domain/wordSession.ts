@@ -1,5 +1,4 @@
-import { cityOfStage } from './city'
-import type { ChoiceQuestionL10, Course, Item, MatchQuestion, Question } from './content'
+import type { ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -10,32 +9,6 @@ const PRACTICE_SIZE = 8
 
 let counter = 0
 const nextId = () => `kt${(counter += 1)}`
-
-interface WordSection {
-  id: string
-  /** Kota tempat unit ini, untuk judul kota di papan kata. */
-  city: string
-  code: string
-  title: string
-  words: Item[]
-}
-
-/** Kata di tab Kata: kata benda bergambar per unit, urut sesuai kurikulum. */
-export function wordSections(course: Course, dictionary: Record<string, Item>): WordSection[] {
-  return course.stages.flatMap((stage) =>
-    stage.units
-      .map((unit) => ({
-        id: unit.id,
-        city: cityOfStage(course, stage),
-        code: unit.code,
-        title: unit.title,
-        words: (unit.words ?? [])
-          .map((id) => dictionary[id])
-          .filter((item): item is Item => Boolean(item?.emoji)),
-      }))
-      .filter((section) => section.words.length > 0),
-  )
-}
 
 export function nextWordsToLearn(order: Item[], progress: Record<string, SrsItem>): Item[] {
   return order.filter((item) => !progress[item.id]).slice(0, WORD_BATCH)
@@ -63,11 +36,13 @@ function card(
   count: number,
   fresh = false,
 ): ChoiceQuestionL10 {
-  const key = face === 'emoji' ? wordOf : meaningOf
+  // Kata tanpa gambar tidak bisa ditebak dari gambarnya, jadi ditanya lewat katanya.
+  const shown = face === 'emoji' && !word.emoji ? 'word' : face
+  const key = shown === 'emoji' ? wordOf : meaningOf
   return {
     id: nextId(),
     type: 'L10',
-    face,
+    face: shown,
     ...(fresh ? { fresh: true } : {}),
     choices: [key(word), ...others(pool, word, count, key)],
     answer: key(word),

@@ -160,22 +160,16 @@ for (const romaji of ['always', 'auto'] as const) {
   })
 }
 
-test('Words list, detail and both card faces contain no romaji', async ({ page }) => {
+test('Words list and detail contain no romaji', async ({ page }) => {
   const state = accountState('new')
   state.user!.settings.romaji = 'always'
   await seedAccount(page, state)
   await page.goto('/kata')
-  const word = page.getByRole('button', { name: /アメリカ/ }).first()
+  const word = page.getByRole('button', { name: /^がくせい, / }).first()
   await expect(word).toBeVisible()
   await expectNoRomaji(page)
   await word.click()
   await expect(page.locator('dialog[open]')).toBeVisible()
-  await expectNoRomaji(page)
-  await page.goto('/pelajari-kata')
-  await expect(page.getByText('Kata baru', { exact: true })).toBeVisible()
-  await expectNoRomaji(page)
-  await page.getByRole('button', { name: 'Balik kartu', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Lihat depan', exact: true })).toBeVisible()
   await expectNoRomaji(page)
 })
 
