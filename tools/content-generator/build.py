@@ -63,6 +63,8 @@ from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
 from sessions import add_sessions  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
+from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
+from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
@@ -299,9 +301,15 @@ def write(root):
     add_sessions(paws)
     for paw in paws:
         dump(f"{root}/{paw['id']}.json", paw)
+    okayama_paws = build_okayama_all(with_sessions=True, assume_clips=True)
+    for paw in okayama_paws:
+        dump(f"{root}/{paw['id']}.json", paw)
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)
+    # Untuk kartu N4 Okayama, hanya daftarkan terjemahan Inggris bila teks Indonesia belum ada di kamus core.EN
+    # (menghindari bentrok ejaan minor dengan kamus lama seperti "dekat": "near, nearby" vs "near").
+    apply_n4_okayama_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v), offset=100)
     letters_data = letters.compile_letters(units)
     if core.KANJI_CARRY:
         last = core.UNITS[-1]
@@ -336,6 +344,17 @@ def write(root):
             kana = carrier['kana'].split('・')[0]
             glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
             known_words.add(carrier['jp'])
+    for entry in N4_OKAYAMA_KANJI:
+        carrier = entry['carrier']
+        if carrier['jp'] not in known_words:
+            kana = carrier['kana'].split('・')[0]
+            glossary.append({
+                'jp': carrier['jp'],
+                'kana': kana,
+                'romaji': core.romaji_of(kana),
+                'meaning': carrier['meaning'],
+            })
+            known_words.add(carrier['jp'])
     dump(f'{root}/glossary.json', glossary)
 
     units_dir = f'{root}/units'
@@ -355,6 +374,8 @@ def write(root):
         os.remove(f'{exams_dir}/{name}')
     for exam_id, data in exams.items():
         dump(f'{exams_dir}/{exam_id}.json', data)
+    ticket_kobe = build_ticket_kobe()
+    dump(f"{root}/{ticket_kobe['id']}.json", ticket_kobe)
 
     placement = json.load(open(f'{root}/placement.json'))
     placement['kosakata'] = checkpoints
