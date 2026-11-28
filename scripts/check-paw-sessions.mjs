@@ -34,7 +34,20 @@ export function checkPawSessions(paw, pawWordKeys, priorWords, clips, wordOf) {
     if (!step.sessions) continue
     sessions.forEach(({ cards, exercises }, index) => {
       const at = `${step.key} sesi ${index + 1}`
+      const pawNum = Number(paw.id.replace('paw-', ''))
       for (const card of cards) for (const key of card.words ?? []) taught.add(key)
+      // G10 (Pedoman): paling banyak 3 kata/ungkapan baru dan 1 pola baru per sesi;
+      // sesi yang mengenalkan pola baru paling banyak 2 kata baru.
+      if (pawNum >= 37) {
+        const newWords = cards.reduce((sum, card) => sum + (card.words?.length ?? 0), 0)
+        const newPatterns = cards.filter((card) => 'pattern' in card).length
+        need(newPatterns <= 1, `${at}: G10 ${newPatterns} pola baru (maks 1)`)
+        need(newWords <= 3, `${at}: G10 ${newWords} kata baru (maks 3)`)
+        need(
+          newPatterns === 0 || newWords <= 2,
+          `${at}: G10 ${newWords} kata baru pada sesi pola baru (maks 2)`,
+        )
+      }
       need(exercises.length >= 4 && exercises.length <= 18, `${at}: ${exercises.length} soal`)
       let last
       const said = new Map()

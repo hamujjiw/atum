@@ -14,13 +14,9 @@ def _build():
     words = [
         # --- Kosakata baru khusus paw-50 ---
         n4_word('okyakusama', 'おきゃくさま', 'tamu, pelanggan (hormat)', 'guest, customer (honorific)', 'お客様'),
-        n4_word('seki-seat', 'せき', 'tempat duduk, kursi', 'seat', '席'),
-        n4_word('suwaru-v', 'すわる', 'duduk', 'to sit down', '座る'),
-        n4_word('sama-suffix', 'さま', 'Tuan/Nyonya (sapaan hormat)', 'Mr./Ms. (honorific suffix)', '様'),
+        n4_word('seki-seat', 'せき', 'tempat duduk, kursi', 'seat', '席', new_sense=True),
         n4_word('irassharu-v', 'いらっしゃる', 'ada, datang, pergi (hormat)', 'to be, to come, to go (honorific)'),
         n4_word('meshiagaru-v', 'めしあがる', 'makan, minum (hormat)', 'to eat, to drink (honorific)', '召し上がる'),
-        n4_word('ossharu-v', 'おっしゃる', 'berkata (hormat)', 'to say (honorific)'),
-        n4_word('goranninaru-v', 'ごらんになる', 'melihat (hormat)', 'to look, to see (honorific)', 'ご覧になる'),
         n4_word('oagarikudasai', 'おあがりください', 'silakan masuk ke dalam rumah/penginapan', 'please come inside', 'お上がりください'),
         n4_word('oshibori', 'おしぼり', 'handuk basah untuk tangan', 'hot/wet hand towel', 'お絞り'),
         n4_word('zabuton', 'ざぶとん', 'bantal duduk tatami', 'floor cushion', '座布団'),
@@ -28,12 +24,9 @@ def _build():
         n4_word('annai', 'あんない', 'panduan, memandu', 'guidance, showing around', '案内'),
         n4_word('chekkuin', 'チェックイン', 'check-in penginapan', 'check-in'),
         n4_word('chekkuauto', 'チェックアウト', 'check-out penginapan', 'check-out'),
-        n4_word('onsen-n4', 'おんせん', 'pemandian air panas', 'hot spring', '温泉'),
         n4_word('yukata', 'ゆかた', 'yukata (kimono santai penginapan)', 'yukata', '浴衣'),
         n4_word('choushoku', 'ちょうしょく', 'sarapan (formal/penginapan)', 'breakfast (formal)', '朝食'),
         n4_word('yuushoku', 'ゆうしょく', 'makan malam (formal/penginapan)', 'dinner (formal)', '夕食'),
-        n4_word('shachou', 'しゃちょう', 'direktur, pimpinan perusahaan', 'company president', '社長'),
-        n4_word('tenin', 'てんいん', 'pegawai toko/penginapan', 'shop clerk, staff', '店員'),
         n4_word('kochira', 'こちら', 'sebelah sini (sopan)', 'this way, here (polite)'),
         n4_word('shoushou', 'しょうしょう', 'sebentar, sedikit (sopan)', 'a moment, a little (polite)', '少々'),
         n4_word('kashikomarimashita', 'かしこまりました', 'baik, segera saya laksanakan (hormat)', 'certainly, right away (honorific)'),
@@ -41,7 +34,6 @@ def _build():
         # --- Bentuk kata kerja hormat untuk templat kalimat ---
         form('irasshaimasu', 'いらっしゃいます', 'ada / datang / pergi (hormat sopan)', 'is / comes / goes (honorific)', 'いらっしゃいます'),
         form('irasshaimashita', 'いらっしゃいました', 'telah datang / tiba (hormat lampau)', 'came / arrived (honorific)'),
-        form('meshiagarimasu', 'めしあがります', 'makan / minum (hormat sopan)', 'eats / drinks (honorific)', '召し上がります'),
         form('meshiagarimasuka', 'めしあがりますか', 'apakah Anda berkenan makan/minum? (hormat)', 'would you like to eat/drink? (honorific)', '召し上がりますか'),
         form('osshaimashita', 'おっしゃいました', 'berkata (hormat lampau)', 'said (honorific)'),
         form('goranninarimashita', 'ごらんになりました', 'melihat (hormat lampau)', 'looked at / saw (honorific)', 'ご覧になりました'),
@@ -57,7 +49,7 @@ def _build():
 
     p = N4Paw(
         50,
-        text('Bahasa hormat (Sonkeigo)', 'Respectful language (Sonkeigo)'),
+        text('Melayani tamu dengan sopan', 'Serving guests politely'),
         words,
         [],
         {
@@ -90,9 +82,9 @@ def _build():
         p.make_carrier('客', 'okyakusama', 'きゃく'),
         p.make_carrier('席', 'seki-seat', 'せき'),
         p.make_carrier('待', 'wait-v', 'ま', 'omachikudasai'),
-        p.make_carrier('座', 'suwaru-v', 'すわ', 'osuwarikudasai'),
+        p.make_carrier('座', 'sit-v', 'すわ', 'osuwarikudasai'),
         p.make_carrier('茶', 'tea', 'ちゃ'),
-        p.make_carrier('様', 'okyakusama', 'さま', 'sama-suffix'),
+        p.make_carrier('様', 'okyakusama', 'さま'),
     ]
 
     # --- Langkah 1: sonkeigo-tokushu (menyambut tamu & guru di Okayama) ---
@@ -102,7 +94,7 @@ def _build():
     OKYAKU_TEA = L('{okyakusama}、{tea}を{meshiagarimasuka}',
                    'Tamu yang terhormat, apakah Anda berkenan minum teh?',
                    'Dear guest, would you like some tea?', 'sonkeigo-tokushu')
-    SHACHOU_IRASSHAI = L('{shachou}は{ryokan}に{irasshaimashita}',
+    SHACHOU_IRASSHAI = L('{boss}は{ryokan}に{irasshaimashita}',
                          'Pak Direktur telah tiba di penginapan tradisional.',
                          'The company president has arrived at the ryokan.', 'sonkeigo-tokushu')
     SENSEI_OSSHARU = L('{teacher}は{kibidango}がおいしいと{osshaimashita}',
@@ -125,10 +117,10 @@ def _build():
     DOUZO_AGARU = L('{please}{oagarikudasai}、{oshibori}と{tea}です',
                     'Silakan masuk ke dalam; ini handuk hangat dan tehnya.',
                     'Please come inside; here is a warm towel and tea.', 'o-kudasai')
-    ONSEN_HAIRU = L('{yukata}で{onsen-n4}に{ohairikudasai}',
+    ONSEN_HAIRU = L('{yukata}で{onsen}に{ohairikudasai}',
                     'Silakan masuk ke pemandian air panas dengan mengenakan yukata.',
                     'Please enter the hot spring wearing a yukata.', 'o-kudasai')
-    SHACHOU_KAERU = L('{shachou}は{tomorrow}{okaerininarimasu}',
+    SHACHOU_KAERU = L('{boss}は{tomorrow}{okaerininarimasu}',
                       'Pak Direktur akan pulang besok (hormat).',
                       'The company president will return home tomorrow (honorific).', 'o-ni-narimasu')
     SENSEI_YOMU = L('{teacher}は{ryokan}の{annai}を{oyomininarimasu}',
@@ -151,18 +143,18 @@ def _build():
     SENSEI_KAKU = L('{teacher}は{name}を{okakininarimashita}',
                     'Guru telah menuliskan namanya (hormat).',
                     'The teacher wrote their name (honorific).', 'o-ni-narimasu')
-    TENIN_ANNAI = L('{tenin}は{kochira}へ{okyakusama}を{annai}します',
+    TENIN_ANNAI = L('{clerk}は{kochira}へ{okyakusama}を{annai}します',
                     'Pegawai memandu tamu ke sebelah sini.',
                     'The staff guides the guest this way.', 'sonkeigo-tokushu')
 
     groups = {
-        'guest': ['okyakusama', 'seki-seat', 'suwaru-v', 'sama-suffix', 'youkoso'],
-        'honorifics': ['irassharu-v', 'meshiagaru-v', 'ossharu-v', 'goranninaru-v', 'oagarikudasai'],
+        'guest': ['okyakusama', 'seki-seat', 'youkoso'],
+        'honorifics': ['irassharu-v', 'meshiagaru-v', 'oagarikudasai'],
         'ryokan-a': ['oshibori', 'zabuton', 'furonto', 'annai', 'kochira'],
-        'ryokan-b': ['chekkuin', 'chekkuauto', 'onsen-n4', 'yukata', 'choushoku', 'yuushoku'],
-        'staff': ['shachou', 'tenin', 'shoushou', 'kashikomarimashita'],
-        'forms-a': ['irasshaimasu', 'irasshaimashita', 'meshiagarimasu', 'meshiagarimasuka', 'osshaimashita', 'goranninarimashita'],
-        'forms-b': ['osuwarikudasai', 'omachikudasai', 'ohairikudasai', 'gorankudasai', 'oyomininarimasu', 'okaerininarimasu', 'okakininarimashita', 'oyasumininarimasu'],
+        'ryokan-b': ['chekkuin', 'chekkuauto', 'yukata', 'choushoku', 'yuushoku', 'shoushou', 'kashikomarimashita'],
+        'forms-a': ['irasshaimasu', 'irasshaimashita', 'meshiagarimasuka', 'osshaimashita', 'goranninarimashita'],
+        'forms-b': ['osuwarikudasai', 'omachikudasai', 'ohairikudasai', 'gorankudasai'],
+        'forms-c': ['oyomininarimasu', 'okaerininarimasu', 'okakininarimashita', 'oyasumininarimasu'],
     }
 
     steps = [
@@ -171,7 +163,7 @@ def _build():
             'Menyambut tamu',
             'Welcoming guests',
             [
-                {'words': [*groups['guest'], *groups['honorifics'], *groups['forms-a'], 'shachou', 'tenin', 'annai', 'kochira']},
+                {'words': [*groups['guest'], *groups['honorifics'], *groups['forms-a']]},
                 p.pattern(
                     'sonkeigo-tokushu',
                     'Pakai kata kerja hormat khusus untuk tindakan tamu, guru, atau pimpinan: いらっしゃいます (ada/datang/pergi), めしあがります (makan/minum), おっしゃいます (berkata), ごらんになります (melihat).',
@@ -187,9 +179,9 @@ def _build():
             [
                 understand('s1-listen-sensei', 'listen', [SENSEI_OKAYAMA], [OKYAKU_TEA], [SHACHOU_IRASSHAI]),
                 understand('s1-read-ossharu', 'read', [SENSEI_OSSHARU], [OKYAKU_GORAN], [YOKOSO_OKAYAMA]),
-                p.carrier_q('s1-carrier-okyaku', 'okyakusama', ['okyakusama', 'shachou', 'tenin']),
-                p.carrier_q('s1-carrier-seki', 'seki-seat', ['seki-seat', 'annai', 'kochira']),
-                p.carrier_q('s1-carrier-matsu', 'wait-v', ['wait-v', 'suwaru-v', 'irassharu-v']),
+                p.carrier_q('s1-carrier-okyaku', 'okyakusama', ['okyakusama', 'boss', 'clerk']),
+                p.carrier_q('s1-carrier-seki', 'seki-seat', ['seki-seat', 'okyakusama', 'youkoso']),
+                p.carrier_q('s1-carrier-matsu', 'wait-v', ['wait-v', 'sit-v', 'irassharu-v']),
                 p.write(
                     's1-write-sensei',
                     'sonkeigo-tokushu',
@@ -213,7 +205,7 @@ def _build():
             'Silakan duduk & menunggu',
             'Please sit and wait',
             [
-                {'words': [*groups['ryokan-a'], *groups['ryokan-b'], 'shoushou', 'kashikomarimashita', *groups['forms-b']]},
+                {'words': [*groups['ryokan-a'], 'yukata', 'shoushou', 'kashikomarimashita', *groups['forms-b']]},
                 p.pattern(
                     'o-kudasai',
                     'Persilakan tamu dengan sangat sopan memakai お + pangkal ます + ください: おすわりください (silakan duduk), おまちください (mohon tunggu).',
@@ -221,20 +213,13 @@ def _build():
                     DOUZO_SUWARU,
                     SHOUSHOU_MATSU,
                 ),
-                p.pattern(
-                    'o-ni-narimasu',
-                    'Untuk kata kerja lain, bentuk hormat teratur memakai お + pangkal ます + になります: おかえりになります (beliau pulang), およみになります (beliau membaca).',
-                    'For other verbs, form the regular honorific with お + masu-stem + になります: おかえりになります (they go home), およみになります (they read).',
-                    SHACHOU_KAERU,
-                    SENSEI_YOMU,
-                ),
                 {'carrier': '座'},
                 {'carrier': '茶'},
             ],
             [
                 understand('s2-listen-suwaru', 'listen', [DOUZO_SUWARU], [SHOUSHOU_MATSU], [DOUZO_AGARU]),
-                understand('s2-read-kaeru', 'read', [SHACHOU_KAERU], [SENSEI_YOMU], [ONSEN_HAIRU]),
-                p.carrier_q('s2-carrier-suwaru', 'suwaru-v', ['suwaru-v', 'wait-v', 'meshiagaru-v']),
+                understand('s2-read-onsen', 'read', [ONSEN_HAIRU], [ZABUTON_SUWARU], [DOUZO_AGARU]),
+                p.carrier_q('s2-carrier-suwaru', 'sit-v', ['sit-v', 'wait-v', 'meshiagaru-v']),
                 p.carrier_q('s2-carrier-tea', 'tea', ['tea', 'oshibori', 'kibidango']),
                 p.write(
                     's2-write-suwaru',
@@ -251,24 +236,41 @@ def _build():
                     'Say politely: please wait a moment at the front desk.',
                 ),
                 p.write(
-                    's2-write-kaeru',
-                    'o-ni-narimasu',
-                    '{shachou}は{tomorrow}{okaerininarimasu}',
-                    'Sampaikan dengan hormat: Pak Direktur akan pulang besok.',
-                    'Say respectfully: the company president will return home tomorrow.',
+                    's3-write-agaru',
+                    'o-kudasai',
+                    '{please}{oagarikudasai}、{oshibori}と{tea}です',
+                    'Sambut tamu: silakan masuk ke dalam; ini handuk hangat dan tehnya.',
+                    'Welcome the guest: please come inside; here is a warm towel and tea.',
                 ),
                 match('s2-match-ryokan-a', groups['ryokan-a']),
-                match('s2-match-ryokan-b', groups['ryokan-b']),
+                match('s2-match-forms-b', groups['forms-b']),
             ],
         ),
         step(
             'three',
-            'Biasa, sopan & hormat',
-            'Plain, polite & honorific',
-            [],
+            'Tindakan hormat di penginapan',
+            'Respectful actions at the ryokan',
             [
+                {'words': ['chekkuin', 'chekkuauto', 'choushoku', 'yuushoku', *groups['forms-c']]},
+                p.pattern(
+                    'o-ni-narimasu',
+                    'Untuk kata kerja lain, bentuk hormat teratur memakai お + pangkal ます + になります: おかえりになります (beliau pulang), およみになります (beliau membaca).',
+                    'For other verbs, form the regular honorific with お + masu-stem + になります: おかえりになります (they go home), およみになります (they read).',
+                    SHACHOU_KAERU,
+                    SENSEI_YOMU,
+                ),
+            ],
+            [
+                understand('s2-read-kaeru', 'read', [SHACHOU_KAERU], [SENSEI_YOMU], [ONSEN_HAIRU]),
                 understand('s3-listen-zabuton', 'listen', [ZABUTON_SUWARU], [CHECKIN_KASHIKO], [CHOKK_YASUMU]),
                 understand('s3-read-checkout', 'read', [CHECKOUT_KAERU], [SENSEI_KAKU], [TENIN_ANNAI]),
+                p.write(
+                    's2-write-kaeru',
+                    'o-ni-narimasu',
+                    '{boss}は{tomorrow}{okaerininarimasu}',
+                    'Sampaikan dengan hormat: Pak Direktur akan pulang besok.',
+                    'Say respectfully: the company president will return home tomorrow.',
+                ),
                 p.write(
                     's3-write-yomu',
                     'o-ni-narimasu',
@@ -276,16 +278,9 @@ def _build():
                     'Katakan dengan hormat: guru membaca panduan penginapan.',
                     'Say respectfully: the teacher reads the ryokan guide.',
                 ),
-                p.write(
-                    's3-write-agaru',
-                    'o-kudasai',
-                    '{please}{oagarikudasai}、{oshibori}と{tea}です',
-                    'Sambut tamu: silakan masuk ke dalam; ini handuk hangat dan tehnya.',
-                    'Welcome the guest: please come inside; here is a warm towel and tea.',
-                ),
-                match('s3-match-staff', groups['staff']),
+                match('s2-match-ryokan-b', groups['ryokan-b']),
                 match('s3-match-forms-a', groups['forms-a']),
-                match('s3-match-forms-b', groups['forms-b']),
+                match('s3-match-forms-c', groups['forms-c']),
             ],
         ),
         step(
@@ -335,7 +330,7 @@ def _build():
                 p.write(
                     'palm-oninaru',
                     'o-ni-narimasu',
-                    '{shachou}は{tomorrow}{okaerininarimasu}',
+                    '{boss}は{tomorrow}{okaerininarimasu}',
                     'Sampaikan dengan hormat: Pak Direktur akan pulang besok.',
                     'Say respectfully: the company president will return home tomorrow.',
                 ),

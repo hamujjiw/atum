@@ -13,11 +13,8 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-42 ---
-        n4_word('kusuri', 'くすり', 'obat', 'medicine', '薬'),
-        n4_word('karada', 'からだ', 'tubuh, badan', 'body', '体'),
-        n4_word('netsu', 'ねつ', 'demam', 'fever', '熱'),
         n4_word('hareru-v', 'はれる', 'menjadi cerah', 'to clear up (weather)', '晴れる'),
-        n4_word('kaze-cold', 'かぜ', 'masuk angin, flu ringan', 'a cold', '風邪'),
+        n4_word('kaze-cold', 'かぜ', 'masuk angin, flu ringan', 'a cold', '風邪', new_sense=True),
         n4_word('seki', 'せき', 'batuk', 'cough', '咳'),
         n4_word('nodo-itai', 'のどがいたい', 'sakit tenggorokan', 'sore throat', '喉が痛い'),
         n4_word('onaka-itai', 'おなかがいたい', 'sakit perut', 'stomachache', 'お腹が痛い'),
@@ -27,27 +24,18 @@ def _build():
         n4_word('shinsatsu', 'しんさつ', 'pemeriksaan dokter', 'medical exam', '診察'),
         n4_word('hokenshou', 'ほけんしょう', 'kartu asuransi kesehatan', 'health insurance card', '保険証'),
         n4_word('taionkei', 'たいおんけい', 'termometer', 'thermometer', '体温計'),
-        n4_word('yukkuri', 'ゆっくり', 'pelan-pelan, dengan santai', 'slowly, comfortably'),
-        n4_word('muri-suru', 'むりをする', 'memaksakan diri', 'to overdo it', '無理をする'),
         n4_word('naoru-v', 'なおる', 'sembuh', 'to recover, to heal', '治る'),
         n4_word('chuushi', 'ちゅうし', 'batal, dibatalkan', 'cancellation', '中止'),
         n4_word('enki', 'えんき', 'ditunda', 'postponement', '延期'),
         n4_word('tashikani', 'たしかに', 'betul juga, memang', 'indeed, certainly', '確かに'),
-        n4_word('tabun', 'たぶん', 'mungkin, barangkali', 'probably, perhaps', '多分'),
         n4_word('kitto', 'きっと', 'pasti', 'surely, certainly'),
         n4_word('moshikashitara', 'もしかしたら', 'jangan-jangan, bisa jadi', 'maybe, by any chance'),
-        n4_word('kooto', 'コート', 'mantel, jaket tebal', 'coat'),
         n4_word('atatakaku-suru', 'あたたかくする', 'menghangatkan diri', 'to keep warm', '暖かくする'),
         # --- Bentuk -ta dan -nai untuk pola saran & dugaan ---
-        form('nonda', 'のんだ', 'minum (bentuk -ta)', 'drank / took (medicine)', '飲んだ'),
         form('yasunda', 'やすんだ', 'beristirahat (bentuk -ta)', 'rested', '休んだ'),
-        form('itta-v', 'いった', 'pergi (bentuk -ta)', 'went', '行った'),
         form('motta', 'もった', 'membawa (bentuk -ta)', 'carried / brought', '持った'),
-        form('shita-v', 'した', 'melakukan (bentuk -ta)', 'did'),
         form('murishinai', 'むりしない', 'tidak memaksakan diri', 'not overdo it', '無理しない'),
         form('dekakenai', 'でかけない', 'tidak keluar rumah', 'not go out', '出かけない'),
-        form('nomanai', 'のまない', 'tidak minum', 'not drink', '飲まない'),
-        form('furu-v', 'ふる', 'turun (hujan/salju)', 'to fall (rain/snow)', '降る'),
     ]
 
     p = N4Paw(
@@ -84,31 +72,31 @@ def _build():
     p.carriers += [
         p.make_carrier('病', 'hospital', 'びょう'),
         p.make_carrier('院', 'hospital', 'いん'),
-        p.make_carrier('薬', 'kusuri', 'くすり'),
-        p.make_carrier('体', 'karada', 'からだ'),
-        p.make_carrier('熱', 'netsu', 'ねつ'),
+        p.make_carrier('薬', 'medicine', 'くすり'),
+        p.make_carrier('体', 'body', 'からだ'),
+        p.make_carrier('熱', 'fever', 'ねつ'),
         p.make_carrier('晴', 'hareru-v', 'は'),
     ]
 
     # --- Langkah 1: ta-hou-ga-ii ---
-    KUSURI_HOU = L('{kusuri}を{nonda}ほうがいいです', 'Sebaiknya minum obat.', "You'd better take medicine.", 'ta-hou-ga-ii')
-    YASUNDA_HOU = L('{today}は{yukkuri}{yasunda}ほうがいいです', 'Hari ini sebaiknya beristirahat pelan-pelan.', "You'd better rest well today.", 'ta-hou-ga-ii')
-    BYOUIN_HOU = L('{hospital}へ{itta-v}ほうがいいです', 'Sebaiknya pergi ke rumah sakit.', "You'd better go to the hospital.", 'ta-hou-ga-ii')
+    KUSURI_HOU = L('{medicine}を{drink-ta}ほうがいいです', 'Sebaiknya minum obat.', "You'd better take medicine.", 'ta-hou-ga-ii')
+    YASUNDA_HOU = L('{today}は{slowly}{yasunda}ほうがいいです', 'Hari ini sebaiknya beristirahat pelan-pelan.', "You'd better rest well today.", 'ta-hou-ga-ii')
+    BYOUIN_HOU = L('{hospital}へ{go-ta}ほうがいいです', 'Sebaiknya pergi ke rumah sakit.', "You'd better go to the hospital.", 'ta-hou-ga-ii')
     KURINIKKU_HOU = L('{hokenshou}を{motta}ほうがいいです', 'Sebaiknya membawa kartu asuransi.', "You'd better bring your health insurance card.", 'ta-hou-ga-ii')
-    KOOTO_HOU = L('{kooto}を{motta}ほうがいいです', 'Sebaiknya membawa mantel.', "You'd better bring a coat.", 'ta-hou-ga-ii')
+    KOOTO_HOU = L('{coat-n}を{motta}ほうがいいです', 'Sebaiknya membawa mantel.', "You'd better bring a coat.", 'ta-hou-ga-ii')
     KASA_HOU = L('{umbrella}を{motta}ほうがいいです', 'Sebaiknya membawa payung.', "You'd better bring an umbrella.", 'ta-hou-ga-ii')
-    ATATAKAKU_HOU = L('{karada}を{atatakaku-suru}ほうがいいです', 'Sebaiknya menghangatkan tubuh.', "You'd better keep your body warm.", 'ta-hou-ga-ii')
-    SHINSATSU_HOU = L('{kurinikku}で{shinsatsu}を{shita-v}ほうがいいです', 'Sebaiknya periksa ke klinik.', "You'd better get examined at the clinic.", 'ta-hou-ga-ii')
+    ATATAKAKU_HOU = L('{body}を{atatakaku-suru}ほうがいいです', 'Sebaiknya menghangatkan tubuh.', "You'd better keep your body warm.", 'ta-hou-ga-ii')
+    SHINSATSU_HOU = L('{kurinikku}で{shinsatsu}を{do-ta}ほうがいいです', 'Sebaiknya periksa ke klinik.', "You'd better get examined at the clinic.", 'ta-hou-ga-ii')
 
     # --- Langkah 2: nai-hou-ga-ii ---
-    MURI_HOU = L('{netsu}が{aru-masu}から、{murishinai}ほうがいいです',
+    MURI_HOU = L('{fever}が{aru-masu}から、{murishinai}ほうがいいです',
                  'Karena demam, sebaiknya jangan memaksakan diri.',
                  "Since you have a fever, you'd better not overdo it.", 'nai-hou-ga-ii')
     DEKAKENAI_HOU = L('{today}は{dekakenai}ほうがいいです', 'Hari ini sebaiknya jangan keluar rumah.', "You'd better not go out today.", 'nai-hou-ga-ii')
-    COFFEE_NAI = L('{onaka-itai}から、{coffee}は{nomanai}ほうがいいです',
+    COFFEE_NAI = L('{onaka-itai}から、{coffee}は{drink-nai}ほうがいいです',
                    'Karena sakit perut, sebaiknya jangan minum kopi.',
                    "Since your stomach hurts, you'd better not drink coffee.", 'nai-hou-ga-ii')
-    KURASHIKI_NAI = L('{kaze-cold}だから、{kurashiki}へ{ikanai}ほうがいいです',
+    KURASHIKI_NAI = L('{kaze-cold}だから、{kurashiki}へ{go-nai}ほうがいいです',
                       'Karena masuk angin, sebaiknya jangan pergi ke Kurashiki.',
                       "Since you have a cold, you'd better not go to Kurashiki.", 'nai-hou-ga-ii')
     SEKI_NAI = L('{seki}と{nodo-itai}から、{murishinai}ほうがいいです',
@@ -119,23 +107,21 @@ def _build():
                  "Since you feel unwell, you'd better not go out.", 'nai-hou-ga-ii')
 
     # --- Langkah 3: deshou-kamo ---
-    ASHITA_HARERU = L('{tomorrow}は{tabun}{hareru-v}でしょう', 'Besok kemungkinan besar akan cerah.', 'Tomorrow it will probably clear up.', 'deshou-kamo')
-    KITTO_NAORU = L('{kusuri}を{nonda}ら、{kitto}{naoru-v}でしょう', 'Kalau minum obat, pasti akan sembuh.', "If you take medicine, you'll surely recover.", 'deshou-kamo')
-    AME_KAMO = L('{moshikashitara}{rain}が{furu-v}かもしれません', 'Jangan-jangan nanti turun hujan.', 'It might rain by any chance.', 'deshou-kamo')
+    ASHITA_HARERU = L('{tomorrow}は{probably}{hareru-v}でしょう', 'Besok kemungkinan besar akan cerah.', 'Tomorrow it will probably clear up.', 'deshou-kamo')
+    KITTO_NAORU = L('{medicine}を{drink-ta}ら、{kitto}{naoru-v}でしょう', 'Kalau minum obat, pasti akan sembuh.', "If you take medicine, you'll surely recover.", 'deshou-kamo')
+    AME_KAMO = L('{moshikashitara}{rain}が{fall-v}かもしれません', 'Jangan-jangan nanti turun hujan.', 'It might rain by any chance.', 'deshou-kamo')
     ENKI_KAMO = L('{travel}は{enki}かもしれません', 'Perjalanannya mungkin ditunda.', 'The trip might be postponed.', 'deshou-kamo')
     CHUUSHI_KAMO = L('{rain}だから、{chuushi}かもしれません', 'Karena hujan, mungkin dibatalkan.', 'Because of the rain, it might be canceled.', 'deshou-kamo')
-    TASHIKANI_SOU = L('{tashikani}、{yukkuri}{yasunda}ほうがいいです', 'Betul juga, sebaiknya istirahat pelan-pelan.', "Indeed, I'd better rest comfortably.", 'deshou-kamo')
-    ISHA_TAION = L('{isha}が{taionkei}で{netsu}を{watch-masu}', 'Dokter mengecek demam dengan termometer.', 'The doctor checks the fever with a thermometer.', 'ta-hou-ga-ii')
+    TASHIKANI_SOU = L('{tashikani}、{slowly}{yasunda}ほうがいいです', 'Betul juga, sebaiknya istirahat pelan-pelan.', "Indeed, I'd better rest comfortably.", 'deshou-kamo')
+    ISHA_TAION = L('{isha}が{taionkei}で{fever}を{watch-masu}', 'Dokter mengecek demam dengan termometer.', 'The doctor checks the fever with a thermometer.', 'ta-hou-ga-ii')
 
     groups = {
-        'clinic': ['kusuri', 'isha', 'kurinikku', 'shinsatsu', 'hokenshou'],
-        'body': ['karada', 'netsu', 'kaze-cold', 'seki', 'taionkei'],
+        'clinic': ['isha', 'kurinikku', 'shinsatsu', 'hokenshou'],
+        'body': ['kaze-cold', 'seki', 'taionkei', 'murishinai', 'dekakenai'],
         'symptoms': ['nodo-itai', 'onaka-itai', 'guai-warui', 'naoru-v'],
-        'care': ['yukkuri', 'muri-suru', 'atatakaku-suru', 'kooto'],
-        'weather-p': ['hareru-v', 'chuushi', 'enki', 'furu-v'],
-        'guess': ['tashikani', 'tabun', 'kitto', 'moshikashitara'],
-        'ta-f': ['nonda', 'yasunda', 'itta-v', 'motta', 'shita-v'],
-        'nai-f': ['murishinai', 'dekakenai', 'nomanai'],
+        'care': ['atatakaku-suru', 'yasunda', 'motta'],
+        'weather-p': ['hareru-v', 'chuushi', 'enki'],
+        'guess': ['tashikani', 'kitto', 'moshikashitara'],
     }
 
     steps = [
@@ -144,7 +130,7 @@ def _build():
             'Sebaiknya lakukan...',
             "You'd better...",
             [
-                {'words': [*groups['clinic'], *groups['care'], *groups['ta-f'], 'karada']},
+                {'words': [*groups['clinic'], *groups['care']]},
                 p.pattern(
                     'ta-hou-ga-ii',
                     'Pakai Vたほうがいいです untuk memberi saran yang baik: くすりをのんだほうがいいです (sebaiknya minum obat).',
@@ -161,24 +147,23 @@ def _build():
                 understand('s1-read-hoken', 'read', [KURINIKKU_HOU], [KOOTO_HOU], [SHINSATSU_HOU]),
                 understand('s1-read-atata', 'read', [ATATAKAKU_HOU], [KASA_HOU], [KUSURI_HOU]),
                 p.carrier_q('s1-carrier-byouin', 'hospital', ['hospital', 'kurinikku', 'shinsatsu']),
-                p.carrier_q('s1-carrier-kusuri', 'kusuri', ['kusuri', 'hokenshou', 'isha']),
+                p.carrier_q('s1-carrier-kusuri', 'medicine', ['medicine', 'hokenshou', 'isha']),
                 p.write(
                     's1-write-kusuri',
                     'ta-hou-ga-ii',
-                    '{kusuri}を{nonda}ほうがいいです',
+                    '{medicine}を{drink-ta}ほうがいいです',
                     'Beri saran kepada temanmu: sebaiknya minum obat.',
                     'Advise your friend to take medicine.',
                 ),
                 p.write(
                     's1-write-byouin',
                     'ta-hou-ga-ii',
-                    '{hospital}へ{itta-v}ほうがいいです',
+                    '{hospital}へ{go-ta}ほうがいいです',
                     'Beri saran: sebaiknya pergi ke rumah sakit.',
                     'Advise them to go to the hospital.',
                 ),
                 match('s1-match-clinic', groups['clinic']),
                 match('s1-match-care', groups['care']),
-                match('s1-match-ta', groups['ta-f']),
             ],
         ),
         step(
@@ -186,7 +171,7 @@ def _build():
             'Sebaiknya jangan...',
             'Better not...',
             [
-                {'words': ['netsu', 'kaze-cold', 'seki', 'taionkei', *groups['symptoms'], *groups['nai-f'], 'hareru-v']},
+                {'words': [*groups['body'], *groups['symptoms'], 'hareru-v']},
                 p.pattern(
                     'nai-hou-ga-ii',
                     'Pakai Vないほうがいいです untuk larangan halus: むりしないほうがいいです (sebaiknya jangan memaksakan diri).',
@@ -201,8 +186,8 @@ def _build():
             [
                 understand('s2-listen-muri', 'listen', [MURI_HOU], [DEKAKENAI_HOU], [COFFEE_NAI]),
                 understand('s2-read-kurashiki', 'read', [KURASHIKI_NAI], [SEKI_NAI], [GUAI_NAI]),
-                p.carrier_q('s2-carrier-karada', 'karada', ['karada', 'netsu', 'seki']),
-                p.carrier_q('s2-carrier-netsu', 'netsu', ['netsu', 'kaze-cold', 'karada']),
+                p.carrier_q('s2-carrier-karada', 'body', ['body', 'fever', 'seki']),
+                p.carrier_q('s2-carrier-netsu', 'fever', ['fever', 'kaze-cold', 'body']),
                 p.carrier_q('s2-carrier-hareru', 'hareru-v', ['hareru-v', 'naoru-v', 'kaze-cold']),
                 p.write(
                     's2-write-dekakenai',
@@ -214,13 +199,12 @@ def _build():
                 p.write(
                     's2-write-muri',
                     'nai-hou-ga-ii',
-                    '{netsu}が{aru-masu}から、{murishinai}ほうがいいです',
+                    '{fever}が{aru-masu}から、{murishinai}ほうがいいです',
                     'Bilang karena demam, sebaiknya jangan memaksakan diri.',
                     "Say that since they have a fever, they'd better not overdo it.",
                 ),
                 match('s2-match-body', groups['body']),
                 match('s2-match-symptoms', groups['symptoms']),
-                match('s2-match-nai', groups['nai-f']),
             ],
         ),
         step(
@@ -228,7 +212,7 @@ def _build():
             'Mungkin & sepertinya',
             'Maybe & probably',
             [
-                {'words': ['chuushi', 'enki', 'furu-v', *groups['guess']]},
+                {'words': ['chuushi', 'enki', *groups['guess']]},
                 p.pattern(
                     'deshou-kamo',
                     '〜でしょう untuk dugaan cukup yakin (たぶん・きっと); 〜かもしれません untuk kemungkinan (もしかしたら).',
@@ -243,14 +227,14 @@ def _build():
                 p.write(
                     's3-write-hareru',
                     'deshou-kamo',
-                    '{tomorrow}は{tabun}{hareru-v}でしょう',
+                    '{tomorrow}は{probably}{hareru-v}でしょう',
                     'Tebak cuaca: besok kemungkinan besar akan cerah.',
                     'Guess the weather: tomorrow it will probably clear up.',
                 ),
                 p.write(
                     's3-write-ame',
                     'deshou-kamo',
-                    '{moshikashitara}{rain}が{furu-v}かもしれません',
+                    '{moshikashitara}{rain}が{fall-v}かもしれません',
                     'Bilang jangan-jangan nanti turun hujan.',
                     'Say it might rain by any chance.',
                 ),
@@ -269,7 +253,7 @@ def _build():
                 p.write(
                     's4-write-tashikani',
                     'deshou-kamo',
-                    '{tashikani}、{yukkuri}{yasunda}ほうがいいです',
+                    '{tashikani}、{slowly}{yasunda}ほうがいいです',
                     'Setujui saran dokter: betul juga, sebaiknya istirahat pelan-pelan.',
                     "Agree with the doctor: indeed, I'd better rest comfortably.",
                 ),
@@ -291,14 +275,14 @@ def _build():
                 p.write(
                     'palm-ta-hou',
                     'ta-hou-ga-ii',
-                    '{today}は{yukkuri}{yasunda}ほうがいいです',
+                    '{today}は{slowly}{yasunda}ほうがいいです',
                     'Beri saran: hari ini sebaiknya beristirahat pelan-pelan.',
                     "Advise: today you'd better rest well.",
                 ),
                 p.write(
                     'palm-nai-hou',
                     'nai-hou-ga-ii',
-                    '{kaze-cold}だから、{kurashiki}へ{ikanai}ほうがいいです',
+                    '{kaze-cold}だから、{kurashiki}へ{go-nai}ほうがいいです',
                     'Beri saran: karena masuk angin, sebaiknya jangan pergi ke Kurashiki.',
                     "Advise: since you have a cold, you'd better not go to Kurashiki.",
                 ),
@@ -328,14 +312,14 @@ def _build():
                 p.write(
                     'rev-nai-hou',
                     'nai-hou-ga-ii',
-                    '{onaka-itai}から、{coffee}は{nomanai}ほうがいいです',
+                    '{onaka-itai}から、{coffee}は{drink-nai}ほうがいいです',
                     'Beri saran: karena sakit perut, sebaiknya jangan minum kopi.',
                     "Advise: since your stomach hurts, you'd better not drink coffee.",
                 ),
                 p.write(
                     'rev-kamo',
                     'deshou-kamo',
-                    '{kusuri}を{nonda}ら、{kitto}{naoru-v}でしょう',
+                    '{medicine}を{drink-ta}ら、{kitto}{naoru-v}でしょう',
                     'Tenangkan temanmu: kalau minum obat, pasti akan sembuh.',
                     "Reassure your friend: if you take medicine, you'll surely recover.",
                 ),

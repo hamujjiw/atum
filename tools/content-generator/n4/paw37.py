@@ -12,25 +12,14 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-37 (menggenapi 28 target kosakata kunci bersama kata N5; `okayama` sudah ada di paw-36) ---
-        n4_word('onaka', 'おなか', 'perut', 'stomach', 'お腹'),
         n4_word('suku-v', 'すく', 'kosong (perut)', 'to get empty (stomach)', '空く'),
-        n4_word('nodo', 'のど', 'tenggorokan', 'throat', '喉'),
-        n4_word('kawaku-v', 'かわく', 'kering (haus)', 'to get dry (thirsty)', '乾く'),
-        n4_word('atama', 'あたま', 'kepala', 'head', '頭'),
-        n4_word('tsukareru-v', 'つかれる', 'lelah', 'to get tired', '疲れる'),
-        n4_word('nakusu-v', 'なくす', 'menghilangkan', 'to lose (something)', '無くす'),
         n4_word('mayou-v', 'まよう', 'tersesat', 'to get lost', '迷う'),
-        n4_word('wasureru-v', 'わすれる', 'lupa', 'to forget', '忘れる'),
         n4_word('hajimete', 'はじめて', 'pertama kali', 'for the first time', '初めて'),
         n4_word('noriba', 'のりば', 'tempat naik kendaraan', 'boarding stop', '乗り場'),
         n4_word('tsugi', 'つぎ', 'berikutnya', 'next', '次'),
-        n4_word('annaijo', 'あんないじょ', 'pusat informasi', 'information desk', '案内所'),
         n4_word('ekiin', 'えきいん', 'petugas stasiun', 'station staff', '駅員'),
-        n4_word('oshieru-v', 'おしえる', 'memberi tahu', 'to tell, to teach', '教える'),
         n4_word('sou-adv', 'そう', 'begitu', 'so, like that'),
-        n4_word('chotto-n4', 'ちょっと', 'sebentar, agak', 'a little, a moment'),
         n4_word('korakuen', 'こうらくえん', 'Taman Korakuen', 'Korakuen Garden', '後楽園'),
-        n4_word('itai-a', 'いたい', 'sakit, nyeri', 'painful, sore', '痛い'),
         # --- Kata bentukan untuk pola 〜んです / 〜んですか / 〜んですが ---
         form('suita', 'すいた', 'lapar (lampau)', 'got hungry', '空いた'),
         form('kawaita', 'かわいた', 'haus (lampau)', 'got thirsty', '乾いた'),
@@ -39,10 +28,8 @@ def _build():
         form('mayotta', 'まよった', 'tersesat (lampau)', 'got lost', '迷った'),
         form('wasureta', 'わすれた', 'lupa (lampau)', 'forgot', '忘れた'),
         form('doushita', 'どうした', 'kenapa, terjadi apa', 'what happened'),
-        form('ikitai', 'いきたい', 'ingin pergi', 'want to go', '行きたい'),
         form('noritai', 'のりたい', 'ingin naik', 'want to ride', '乗りたい'),
         form('oritai', 'おりたい', 'ingin turun', 'want to get off', '降りたい'),
-        form('kaitai', 'かいたい', 'ingin membeli', 'want to buy', '買いたい'),
         form('oshiete-kudasai', 'おしえてください', 'tolong beri tahu', 'please tell me', '教えてください'),
     ]
 
@@ -87,10 +74,10 @@ def _build():
     ]
 
     # --- Langkah 1: ndesu (kondisi fisik & masalah di Stasiun Okayama) ---
-    ONAKA_SUITA = L('{onaka}が{suita}んです', 'Saya lapar.', "I'm hungry.", 'ndesu')
-    NODO_KAWAITA = L('{nodo}が{kawaita}んです', 'Saya haus.', "I'm thirsty.", 'ndesu')
-    ATAMA_ITAI = L('{atama}が{itai-a}んです', 'Kepala saya sakit.', 'I have a headache.', 'ndesu')
-    CHOTTO_TSUKARETA = L('{chotto-n4}{tsukareta}んです', 'Saya agak lelah.', "I'm a bit tired.", 'ndesu')
+    ONAKA_SUITA = L('{stomach}が{suita}んです', 'Saya lapar.', "I'm hungry.", 'ndesu')
+    NODO_KAWAITA = L('{throat}が{kawaita}んです', 'Saya haus.', "I'm thirsty.", 'ndesu')
+    ATAMA_ITAI = L('{head}が{painful}んです', 'Kepala saya sakit.', 'I have a headache.', 'ndesu')
+    CHOTTO_TSUKARETA = L('{chotto}{tsukareta}んです', 'Saya agak lelah.', "I'm a bit tired.", 'ndesu')
     MICHI_MAYOTTA = L('{road}に{mayotta}んです', 'Saya tersesat di jalan.', 'I got lost on the way.', 'ndesu')
     SAIFU_NAKUSHITA = L('{wallet}を{nakushita}んです', 'Dompet saya hilang.', 'I lost my wallet.', 'ndesu')
     KIPPU_WASURETA = L('{ticket}を{wasureta}んです', 'Tiket saya ketinggalan.', 'I forgot my ticket.', 'ndesu')
@@ -107,10 +94,10 @@ def _build():
     MACHI_CHIZU_Q = L('{town}の{map}を{watch-v}んですか', 'Kamu sedang melihat peta kota?', 'Are you looking at a map of the town?', 'ndesuka')
 
     # --- Langkah 3: ndesuga (membuka permintaan halus di loket/pusat informasi) ---
-    KORAKUEN_GA = L('{korakuen}へ{ikitai}んですが、{noriba}は{where}ですか',
+    KORAKUEN_GA = L('{korakuen}へ{go-tai}んですが、{noriba}は{where}ですか',
                     'Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?',
                     "Excuse me, I'd like to go to Korakuen; where is the boarding stop?", 'ndesuga')
-    KIPPU_GA = L('{ticket}を{kaitai}んですが、{oshiete-kudasai}',
+    KIPPU_GA = L('{ticket}を{buy-tai}んですが、{oshiete-kudasai}',
                  'Permisi, saya mau beli tiket, tolong beri tahu caranya.',
                  "Excuse me, I'd like to buy a ticket; please show me how.", 'ndesuga')
     MAYOTTA_GA = L('{road}に{mayotta}んですが、{map}を{oshiete-kudasai}',
@@ -119,7 +106,7 @@ def _build():
     ORITAI_GA = L('{korakuen}で{oritai}んですが、{tsugi}ですか',
                   'Permisi, saya mau turun di Korakuen, apakah di halte berikutnya?',
                   "Excuse me, I'd like to get off at Korakuen; is it the next stop?", 'ndesuga')
-    ANNAIJO_GA = L('{annaijo}へ{ikitai}んですが、{near-a}ですか',
+    ANNAIJO_GA = L('{info-desk}へ{go-tai}んですが、{near-a}ですか',
                    'Permisi, saya mau ke pusat informasi, apakah dekat?',
                    "Excuse me, I'd like to go to the info desk; is it nearby?", 'ndesuga')
     EKIIN_GA = L('{bus}に{noritai}んですが、{ekiin}は{where}ですか',
@@ -128,14 +115,11 @@ def _build():
     SOU_Q = L('{sou-adv}なんですか', 'Oh, begitu ya?', 'Oh, is that so?', 'ndesuka')
 
     groups = {
-        'body': ['onaka', 'suku-v', 'nodo', 'kawaku-v'],
-        'trouble': ['atama', 'itai-a', 'tsukareru-v', 'nakusu-v'],
-        'lost': ['mayou-v', 'wasureru-v', 'hajimete'],
-        'transit': ['korakuen', 'noriba', 'tsugi', 'chotto-n4'],
-        'desk': ['annaijo', 'ekiin', 'oshieru-v', 'sou-adv'],
+        'lost': ['suku-v', 'mayou-v', 'hajimete'],
+        'transit': ['korakuen', 'noriba', 'tsugi'],
         'forms-1': ['suita', 'kawaita', 'tsukareta', 'nakushita'],
-        'forms-2': ['mayotta', 'wasureta', 'doushita', 'ikitai'],
-        'forms-3': ['noritai', 'oritai', 'kaitai', 'oshiete-kudasai'],
+        'forms-2': ['mayotta', 'wasureta', 'doushita'],
+        'forms-3': ['ekiin', 'sou-adv', 'noritai', 'oritai', 'oshiete-kudasai'],
     }
 
     steps = [
@@ -144,7 +128,7 @@ def _build():
             'Ada apa?',
             "What's wrong?",
             [
-                {'words': [*groups['body'], *groups['trouble'], *groups['lost'], *groups['forms-1'], 'mayotta', 'wasureta', 'chotto-n4', 'sou-adv']},
+                {'words': [*groups['lost'], *groups['forms-1'], 'mayotta', 'wasureta']},
                 p.pattern(
                     'ndesu',
                     'Tambahkan んです sesudah bentuk biasa (atau なんです sesudah kata benda) untuk menjelaskan alasan/keadaan: おなかがすいたんです.',
@@ -159,14 +143,14 @@ def _build():
             [
                 understand('s1-listen-onaka', 'listen', [ONAKA_SUITA], [NODO_KAWAITA], [ATAMA_ITAI]),
                 understand('s1-read-mayotta', 'read', [MICHI_MAYOTTA], [SAIFU_NAKUSHITA], [KIPPU_WASURETA]),
-                understand('s1-read-okayama', 'read', [OKAYAMA_HAJIMETE], [CHOTTO_TSUKARETA], [SOU_NANDESU]),
-                p.carrier_q('s1-carrier-oka', 'okayama', ['okayama', 'onaka', 'nodo']),
-                p.carrier_q('s1-carrier-michi', 'road', ['road', 'okayama', 'atama']),
-                p.carrier_q('s1-carrier-chika', 'near-a', ['near-a', 'itai-a', 'hajimete']),
+                understand('s1-read-okayama', 'read', [OKAYAMA_HAJIMETE], [CHOTTO_TSUKARETA], [NODO_KAWAITA]),
+                p.carrier_q('s1-carrier-oka', 'okayama', ['okayama', 'stomach', 'throat']),
+                p.carrier_q('s1-carrier-michi', 'road', ['road', 'okayama', 'head']),
+                p.carrier_q('s1-carrier-chika', 'near-a', ['near-a', 'painful', 'hajimete']),
                 p.write(
                     's1-write-onaka',
                     'ndesu',
-                    '{onaka}が{suita}んです',
+                    '{stomach}が{suita}んです',
                     'Jelaskan dengan lembut bahwa kamu lapar.',
                     "Softly explain that you're hungry.",
                 ),
@@ -177,8 +161,6 @@ def _build():
                     'Jelaskan bahwa kamu tersesat di jalan.',
                     'Explain that you got lost on the way.',
                 ),
-                match('s1-match-body', groups['body']),
-                match('s1-match-trouble', groups['trouble']),
                 match('s1-match-lost', groups['lost']),
                 match('s1-match-forms1', groups['forms-1']),
             ],
@@ -188,7 +170,7 @@ def _build():
             'Mau ke mana?',
             'Where are you headed?',
             [
-                {'words': ['korakuen', 'noriba', 'tsugi', 'doushita', 'ikitai']},
+                {'words': ['korakuen', 'noriba', 'tsugi', 'doushita']},
                 p.pattern(
                     'ndesuka',
                     'Pakai んですか untuk bertanya keadaan atau alasan yang menarik perhatianmu, seperti どうしたんですか (ada apa?).',
@@ -230,7 +212,7 @@ def _build():
             'Permisi, saya mau...',
             "Excuse me, I'd like...",
             [
-                {'words': ['annaijo', 'ekiin', 'oshieru-v', *groups['forms-3']]},
+                {'words': groups['forms-3']},
                 p.pattern(
                     'ndesuga',
                     'Buka permintaan atau pertanyaan secara halus dengan 〜んですが lalu lanjutkan pertanyaanmu.',
@@ -246,18 +228,17 @@ def _build():
                 p.write(
                     's3-write-kippu',
                     'ndesuga',
-                    '{ticket}を{kaitai}んですが、{oshiete-kudasai}',
+                    '{ticket}を{buy-tai}んですが、{oshiete-kudasai}',
                     'Buka dengan halus bahwa kamu mau beli tiket dan minta diberi tahu caranya.',
                     "Softly say you want to buy a ticket and ask to be shown how.",
                 ),
                 p.write(
                     's3-write-korakuen',
                     'ndesuga',
-                    '{korakuen}へ{ikitai}んですが、{noriba}は{where}ですか',
+                    '{korakuen}へ{go-tai}んですが、{noriba}は{where}ですか',
                     'Tanya dengan halus di mana tempat naik bus menuju Korakuen.',
                     'Politely ask where the boarding stop for Korakuen is.',
                 ),
-                match('s3-match-desk', groups['desk']),
                 match('s3-match-forms3', groups['forms-3']),
             ],
         ),
@@ -295,7 +276,7 @@ def _build():
                 p.write(
                     'palm-ndesu',
                     'ndesu',
-                    '{nodo}が{kawaita}んです',
+                    '{throat}が{kawaita}んです',
                     'Jelaskan dengan lembut bahwa kamu haus.',
                     "Softly explain that you're thirsty.",
                 ),
@@ -309,7 +290,7 @@ def _build():
                 p.write(
                     'palm-ndesuga',
                     'ndesuga',
-                    '{annaijo}へ{ikitai}んですが、{near-a}ですか',
+                    '{info-desk}へ{go-tai}んですが、{near-a}ですか',
                     'Tanya dengan halus apakah pusat informasi dekat.',
                     'Softly ask whether the information desk is nearby.',
                 ),
@@ -325,7 +306,7 @@ def _build():
                 p.write(
                     'rev-ndesu',
                     'ndesu',
-                    '{chotto-n4}{tsukareta}んです',
+                    '{chotto}{tsukareta}んです',
                     'Jelaskan bahwa kamu agak lelah.',
                     "Explain that you're a bit tired.",
                 ),

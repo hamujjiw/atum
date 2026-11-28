@@ -14,16 +14,11 @@ def _build():
     words = [
         # --- Kosakata baru khusus paw-51 ---
         n4_word('mousu-v', 'もうす', 'bernama, berkata (rendah hati)', 'to be called, to say (humble)', '申す'),
-        n4_word('mairu-v', 'まいる', 'pergi, datang (rendah hati)', 'to go, to come (humble)', '参る'),
         n4_word('todoku-v', 'とどく', 'tiba, sampai (paket/pesan)', 'to arrive, to reach (package/message)', '届く'),
         n4_word('todokeru-v', 'とどける', 'mengantarkan, menyampaikan', 'to deliver, to hand over', '届ける'),
-        n4_word('okuru-v', 'おくる', 'mengirim, mengantar', 'to send, to see off', '送る'),
         n4_word('tasukeru-v', 'たすける', 'menolong, menyelamatkan', 'to help, to rescue', '助ける'),
         n4_word('orei', 'おれい', 'ucapan terima kasih, tanda terima kasih', 'thanks, expression of gratitude', 'お礼'),
-        n4_word('oru-v', 'おる', 'ada, tinggal (rendah hati)', 'to be (humble)'),
-        n4_word('itasu-v', 'いたす', 'melakukan (rendah hati)', 'to do (humble)', '致す'),
         n4_word('ukagau-v', 'うかがう', 'bertanya, berkunjung (rendah hati)', 'to ask, to visit (humble)', '伺う'),
-        n4_word('haikensuru-v', 'はいけんする', 'melihat (rendah hati)', 'to look at, to inspect (humble)', '拝見する'),
         n4_word('goenryonaku', 'ごえんりょなく', 'jangan sungkan, silakan tanpa ragu', 'without hesitation, please feel free', 'ご遠慮なく'),
         n4_word('aisatsu', 'あいさつ', 'salam, sambutan', 'greeting, address', '挨拶'),
         n4_word('shoukai', 'しょうかい', 'perkenalan, memperkenalkan', 'introduction', '紹介'),
@@ -31,7 +26,6 @@ def _build():
         n4_word('osewaninaru', 'おせわになる', 'menerima bantuan, merepotkan dengan hormat', 'to be in someone\'s care', 'お世話になる'),
         n4_word('meishi', 'めいし', 'kartu nama', 'business card', '名刺'),
         n4_word('renrakusaki', 'れんらくさき', 'info kontak', 'contact details', '連絡先'),
-        n4_word('meeru', 'メール', 'surel, email', 'email'),
         n4_word('denwabangou', 'でんわばんごう', 'nomor telepon', 'phone number', '電話番号'),
         n4_word('nimotsu-motsu', 'にもつをもつ', 'membawakan barang', 'to carry luggage', '荷物を持つ'),
         n4_word('makotoni', 'まことに', 'sungguh-sungguh, dengan tulus (formal)', 'truly, sincerely (formal)', '誠に'),
@@ -41,7 +35,7 @@ def _build():
         form('moushimasu', 'もうします', 'bernama / berkata (rendah hati sopan)', 'am called / say (humble)', '申します'),
         form('mairimasu', 'まいります', 'pergi / datang (rendah hati sopan)', 'go / come (humble)', '参ります'),
         form('mairimashita', 'まいりました', 'telah datang / pergi (rendah hati lampau)', 'came / went (humble)', '参りました'),
-        form('orimasu', 'おります', 'ada / tinggal (rendah hati sopan)', 'am / stay (humble)'),
+        form('orimasu', 'おります', 'ada / tinggal (rendah hati sopan)', 'am / stay (humble)', new_sense=True),
         form('itashimasu', 'いたします', 'melakukan (rendah hati sopan)', 'do (humble)', '致します'),
         form('itadakimasu-n4', 'いただきます', 'menerima / makan / minum (rendah hati)', 'receive / eat / drink (humble)'),
         form('ukagaimasu', 'うかがいます', 'bertanya / berkunjung (rendah hati)', 'ask / visit (humble)', '伺います'),
@@ -59,7 +53,7 @@ def _build():
 
     p = N4Paw(
         51,
-        text('Bahasa rendah hati (Kenjougo)', 'Humble language (Kenjougo)'),
+        text('Berbicara sopan tentang diri sendiri', 'Speaking modestly about yourself'),
         words,
         [],
         {
@@ -90,9 +84,9 @@ def _build():
     L = p.line
     p.carriers += [
         p.make_carrier('申', 'moushimasu', 'もう', 'mousu-v'),
-        p.make_carrier('参', 'mairimasu', 'まい', 'mairu-v'),
+        p.make_carrier('参', 'mairimasu', 'まい'),
         p.make_carrier('届', 'todokeru-v', 'とど', 'todoku-v'),
-        p.make_carrier('送', 'okuru-v', 'おく', 'ookurishimasu'),
+        p.make_carrier('送', 'send-v', 'おく', 'ookurishimasu'),
         p.make_carrier('助', 'tasukeru-v', 'たす'),
         p.make_carrier('礼', 'orei', 'れい'),
     ]
@@ -127,7 +121,7 @@ def _build():
     OOKURI_LINE = L('{station}まで{ookurishimasu}、{goenryonaku}{please}',
                     'Biar saya antarkan sampai stasiun; jangan sungkan, silakan.',
                     'Let me see you off to the station; please do not hesitate.', 'o-shimasu')
-    OTODOKE_LINE = L('{meeru}で{renrakusaki}を{otodokeshimasu}',
+    OTODOKE_LINE = L('{email}で{renrakusaki}を{otodokeshimasu}',
                      'Saya akan menyampaikan info kontak melalui surel.',
                      'I will deliver the contact details by email.', 'o-shimasu')
     OSHIETE_ITADAKU = L('{denwabangou}を{oshiete-itadakemasenka}',
@@ -137,8 +131,8 @@ def _build():
                          'Mohon maaf merepotkan, sudikah Anda membantu membawakan barang ini?',
                          'Excuse me, could you kindly help carry the luggage?', 'te-itadakemasenka')
 
-    # --- Langkah 3: Sonkeigo vs Kenjougo & acara ramah-tamah warga Okayama ---
-    OKUTTE_ITADAKU = L('{photo}を{meeru}で{okutte-itadakemasenka}',
+    # --- Langkah 3: membedakan hormat & rendah hati di acara ramah-tamah warga Okayama ---
+    OKUTTE_ITADAKU = L('{photo}を{email}で{okutte-itadakemasenka}',
                        'Sudikah Anda mengirimkan fotonya lewat surel?',
                        'Could you kindly send the photos by email?', 'te-itadakemasenka')
     TODOITA_OREI = L('{momo}が{todokimashita}ので、{orei}の{aisatsu}を{itashimasu}',
@@ -155,13 +149,13 @@ def _build():
                     'Please do not hesitate, would you like tea? I will bring it for you.', 'o-shimasu')
 
     groups = {
-        'humble-v': ['mousu-v', 'mairu-v', 'oru-v', 'itasu-v', 'ukagau-v', 'haikensuru-v'],
-        'send-help': ['todoku-v', 'todokeru-v', 'okuru-v', 'tasukeru-v', 'orei', 'nimotsu-motsu'],
-        'greeting': ['aisatsu', 'shoukai', 'jikoshoukai', 'osewaninaru', 'goenryonaku'],
-        'contact': ['meishi', 'renrakusaki', 'meeru', 'denwabangou'],
-        'phrases': ['makotoni', 'okagesamade', 'douzoyoroshiku'],
-        'forms-a': ['moushimasu', 'mairimasu', 'mairimashita', 'orimasu', 'itashimasu', 'itadakimasu-n4', 'ukagaimasu', 'haikenshimashita'],
-        'forms-b': ['omochishimasu', 'goannaishimasu', 'ookurishimasu', 'otodokeshimasu', 'oshiete-itadakemasenka', 'tetsudatte-itadakemasenka', 'okutte-itadakemasenka', 'todokimashita', 'tasukete-itadakimashita'],
+        'intro': ['aisatsu', 'jikoshoukai', 'makotoni', 'douzoyoroshiku', 'orei'],
+        'forms-a': ['moushimasu', 'mairimasu', 'mairimashita', 'orimasu', 'itashimasu', 'itadakimasu-n4', 'ukagaimasu'],
+        'send-help': ['mousu-v', 'ukagau-v', 'goenryonaku', 'todoku-v', 'todokeru-v', 'tasukeru-v'],
+        'forms-b': ['omochishimasu', 'goannaishimasu', 'ookurishimasu', 'otodokeshimasu'],
+        'contact': ['meishi', 'renrakusaki', 'denwabangou', 'nimotsu-motsu'],
+        'greeting': ['shoukai', 'osewaninaru', 'okagesamade', 'haikenshimashita'],
+        'forms-c': ['oshiete-itadakemasenka', 'tetsudatte-itadakemasenka', 'okutte-itadakemasenka', 'todokimashita', 'tasukete-itadakimashita'],
     }
 
     steps = [
@@ -170,7 +164,7 @@ def _build():
             'Perkenalan & merendahkan diri',
             'Formal intro & humble verbs',
             [
-                {'words': [*groups['humble-v'], *groups['greeting'], *groups['phrases'], *groups['forms-a'], 'todoku-v', 'todokeru-v', 'orei', 'meishi', 'tasukete-itadakimashita']},
+                {'words': [*groups['intro'], *groups['forms-a']]},
                 p.pattern(
                     'kenjougo-tokushu',
                     'Gunakan kata kerja rendah hati khusus untuk tindakan diri sendiri: もうします (bernama/berkata), まいります (pergi/datang), おります (ada), いたします (melakukan), いただきます (menerima).',
@@ -180,14 +174,14 @@ def _build():
                 ),
                 {'carrier': '申'},
                 {'carrier': '参'},
-                {'carrier': '届'},
+                {'carrier': '礼'},
             ],
             [
                 understand('s1-listen-mousu', 'listen', [MOUSHIMASU_LINE], [ORIMASU_LINE], [ITADAKIMASU_LINE]),
-                understand('s1-read-ukagau', 'read', [UKAGAU_LINE], [HAIKEN_LINE], [AISATSU_MAIRU]),
+                understand('s1-read-ukagau', 'read', [UKAGAU_LINE], [AISATSU_MAIRU], [MOUSHIMASU_LINE]),
                 p.carrier_q('s1-carrier-mousu', 'moushimasu', ['moushimasu', 'mairimasu', 'itashimasu']),
                 p.carrier_q('s1-carrier-mairu', 'mairimasu', ['mairimasu', 'moushimasu', 'orimasu']),
-                p.carrier_q('s1-carrier-todokeru', 'todokeru-v', ['todokeru-v', 'todoku-v', 'ukagau-v']),
+                p.carrier_q('s2-carrier-orei', 'orei', ['orei', 'aisatsu', 'jikoshoukai']),
                 p.write(
                     's1-write-orimasu',
                     'kenjougo-tokushu',
@@ -202,16 +196,16 @@ def _build():
                     'Katakan dengan rendah hati: besok saya akan berkunjung ke rumah guru.',
                     'Say humbly: tomorrow I will visit the teacher\'s home.',
                 ),
-                match('s1-match-humble', groups['humble-v']),
-                match('s1-match-greeting', groups['greeting']),
+                match('s1-match-intro', groups['intro']),
+                match('s3-match-forms-a', groups['forms-a']),
             ],
         ),
         step(
             'two',
-            'Biar saya bawakan & mohon bantuannya',
-            'Let me carry that & polite requests',
+            'Biar saya bawakan & antar',
+            'Let me carry & guide you',
             [
-                {'words': ['okuru-v', 'tasukeru-v', 'nimotsu-motsu', *groups['contact'], *groups['forms-b']]},
+                {'words': [*groups['send-help'], 'renrakusaki', *groups['forms-b']]},
                 p.pattern(
                     'o-shimasu',
                     'Tawarkan bantuan dengan rendah hati memakai お + pangkal ます + します (おもちします = biar saya bawakan) atau ご + kata benda + します (ごあんないします = biar saya pandu).',
@@ -219,23 +213,16 @@ def _build():
                     OMOCHI_LINE,
                     GOANNAI_LINE,
                 ),
-                p.pattern(
-                    'te-itadakemasenka',
-                    'Minta tolong secara sangat sopan memakai 〜ていただけませんか: でんわばんごうをおしえていただけませんか (sudikah Anda memberitahu nomor teleponnya?).',
-                    'Ask a favor very politely with 〜ていただけませんか: でんわばんごうをおしえていただけませんか (could you kindly tell me the phone number?).',
-                    OSHIETE_ITADAKU,
-                    OKUTTE_ITADAKU,
-                ),
+                {'carrier': '届'},
                 {'carrier': '送'},
                 {'carrier': '助'},
-                {'carrier': '礼'},
             ],
             [
                 understand('s2-listen-omochi', 'listen', [OMOCHI_LINE], [GOANNAI_LINE], [OOKURI_LINE]),
-                understand('s2-read-itadaku', 'read', [OSHIETE_ITADAKU], [TETSUDAU_ITADAKU], [OTODOKE_LINE]),
-                p.carrier_q('s2-carrier-okuru', 'okuru-v', ['okuru-v', 'todokeru-v', 'tasukeru-v']),
-                p.carrier_q('s2-carrier-tasukeru', 'tasukeru-v', ['tasukeru-v', 'okuru-v', 'mousu-v']),
-                p.carrier_q('s2-carrier-orei', 'orei', ['orei', 'aisatsu', 'meishi']),
+                understand('s2-read-otodoke', 'read', [OTODOKE_LINE], [GOENRYO_TEA], [OOKURI_LINE]),
+                p.carrier_q('s1-carrier-todokeru', 'todokeru-v', ['todokeru-v', 'todoku-v', 'ukagau-v']),
+                p.carrier_q('s2-carrier-okuru', 'send-v', ['send-v', 'todokeru-v', 'tasukeru-v']),
+                p.carrier_q('s2-carrier-tasukeru', 'tasukeru-v', ['tasukeru-v', 'send-v', 'mousu-v']),
                 p.write(
                     's2-write-omochi',
                     'o-shimasu',
@@ -244,41 +231,51 @@ def _build():
                     'Offer humbly: let me carry your luggage for you.',
                 ),
                 p.write(
-                    's2-write-oshiete',
-                    'te-itadakemasenka',
-                    '{denwabangou}を{oshiete-itadakemasenka}',
-                    'Minta dengan sangat sopan: sudikah Anda memberitahu nomor teleponnya?',
-                    'Ask very politely: could you kindly tell me the phone number?',
-                ),
-                match('s2-match-send-help', groups['send-help']),
-                match('s2-match-contact', groups['contact']),
-            ],
-        ),
-        step(
-            'three',
-            'Sonkeigo vs Kenjougo',
-            'Honorific vs Humble',
-            [],
-            [
-                understand('s3-listen-kontras', 'listen', [KONTRAST_LINE], [GOENRYO_TEA], [TODOITA_OREI]),
-                understand('s3-read-shoukai', 'read', [SHOUKAI_LINE], [OKUTTE_ITADAKU], [OOKURI_LINE]),
-                p.write(
                     's3-write-goannai',
                     'o-shimasu',
                     '{kochira}の{room}へ{goannaishimasu}',
                     'Tawarkan dengan rendah hati: biar saya pandu Anda ke kamar sebelah sini.',
                     'Offer humbly: let me show you to the room this way.',
                 ),
+                match('s2-match-send-help', groups['send-help']),
+                match('s2-match-forms-b', groups['forms-b']),
+            ],
+        ),
+        step(
+            'three',
+            'Meminta tolong & membedakan sopan santun',
+            'Polite requests & respect levels',
+            [
+                {'words': ['meishi', 'denwabangou', 'nimotsu-motsu', *groups['greeting'], *groups['forms-c']]},
+                p.pattern(
+                    'te-itadakemasenka',
+                    'Minta tolong secara sangat sopan memakai 〜ていただけませんか: でんわばんごうをおしえていただけませんか (sudikah Anda memberitahu nomor teleponnya?).',
+                    'Ask a favor very politely with 〜ていただけませんか: でんわばんごうをおしえていただけませんか (could you kindly tell me the phone number?).',
+                    OSHIETE_ITADAKU,
+                    OKUTTE_ITADAKU,
+                ),
+            ],
+            [
+                understand('s2-read-itadaku', 'read', [OSHIETE_ITADAKU], [TETSUDAU_ITADAKU], [HAIKEN_LINE]),
+                understand('s3-listen-kontras', 'listen', [KONTRAST_LINE], [GOENRYO_TEA], [TODOITA_OREI]),
+                understand('s3-read-shoukai', 'read', [SHOUKAI_LINE], [OKUTTE_ITADAKU], [HAIKEN_LINE]),
+                p.write(
+                    's2-write-oshiete',
+                    'te-itadakemasenka',
+                    '{denwabangou}を{oshiete-itadakemasenka}',
+                    'Minta dengan sangat sopan: sudikah Anda memberitahu nomor teleponnya?',
+                    'Ask very politely: could you kindly tell me the phone number?',
+                ),
                 p.write(
                     's3-write-okutte',
                     'te-itadakemasenka',
-                    '{photo}を{meeru}で{okutte-itadakemasenka}',
+                    '{photo}を{email}で{okutte-itadakemasenka}',
                     'Minta dengan sangat sopan: sudikah Anda mengirimkan fotonya lewat surel?',
                     'Ask very politely: could you kindly send the photos by email?',
                 ),
-                match('s3-match-phrases', groups['phrases']),
-                match('s3-match-forms-a', groups['forms-a']),
-                match('s3-match-forms-b', groups['forms-b']),
+                match('s2-match-contact', groups['contact']),
+                match('s1-match-greeting', groups['greeting']),
+                match('s3-match-forms-c', groups['forms-c']),
             ],
         ),
         step(
@@ -358,7 +355,7 @@ def _build():
                 p.write(
                     'rev-itadakemasenka',
                     'te-itadakemasenka',
-                    '{photo}を{meeru}で{okutte-itadakemasenka}',
+                    '{photo}を{email}で{okutte-itadakemasenka}',
                     'Minta dengan sangat sopan: sudikah Anda mengirimkan fotonya lewat surel?',
                     'Ask very politely: could you kindly send the photos by email?',
                 ),

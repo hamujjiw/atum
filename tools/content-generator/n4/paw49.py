@@ -12,17 +12,13 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-49 ---
-        n4_word('shiru-v', 'しる', 'mengetahui, mengenal', 'to know', '知る'),
         n4_word('kangaeru-v', 'かんがえる', 'berpikir, memikirkan', 'to think, to consider', '考える'),
-        n4_word('shitsumon', 'しつもん', 'pertanyaan', 'question', '質問'),
         n4_word('mondai', 'もんだい', 'masalah, soal', 'problem, question', '問題'),
         n4_word('shiraberu-v', 'しらべる', 'memeriksa, mencari tahu', 'to look up, to check', '調べる'),
         n4_word('tenji', 'てんじ', 'pameran', 'exhibition', '展示'),
         n4_word('sakuhin', 'さくひん', 'karya seni', 'artwork, piece of work', '作品'),
-        n4_word('e-art', 'え', 'lukisan, gambar', 'painting, picture', '絵'),
         n4_word('gaido', 'ガイド', 'pemandu wisata/museum', 'guide'),
         n4_word('satsuei', 'さつえい', 'pemotretan, mengambil foto', 'photography, filming', '撮影'),
-        n4_word('kinshi', 'きんし', 'dilarang, larangan', 'prohibited, forbidden', '禁止'),
         n4_word('uketsuke', 'うけつけ', 'meja resepsionis, loket informasi', 'reception desk', '受付'),
         n4_word('kaijou', 'かいじょう', 'tempat acara, ruang pameran', 'venue, hall', '会場'),
         n4_word('junban', 'じゅんばん', 'urutan, giliran', 'order, turn', '順番'),
@@ -38,20 +34,14 @@ def _build():
         n4_word('subarashii', 'すばらしい', 'luar biasa, mengagumkan', 'wonderful, splendid', '素晴らしい'),
         n4_word('igaito', 'いがいと', 'ternyata, di luar dugaan', 'surprisingly, unexpectedly', '意外と'),
         # --- Bentuk kata kerja & frasa untuk templat kalimat ---
-        form('shitteimasu', 'しっています', 'mengetahui, tahu (sopan)', 'know (polite)', '知っています'),
         form('shitteimasuka', 'しっていますか', 'apakah kamu tahu?', 'do you know?', '知っていますか'),
-        form('wakarimasen', 'わかりません', 'tidak tahu, tidak mengerti', 'do not know', '分かりません'),
         form('shirabemasu', 'しらべます', 'mencari tahu, memeriksa (sopan)', 'will check (polite)', '調べます'),
         form('tashikamemasu', 'たしかめます', 'memastikan (sopan)', 'will confirm (polite)', '確かめます'),
         form('kangaemasu', 'かんがえます', 'memikirkan (sopan)', 'will think about (polite)', '考えます'),
         form('aiteiru', 'あいている', 'sedang buka (biasa)', 'is open (plain)', '開いている'),
-        form('suki-n4', 'すき', 'suka', 'like, fond of', '好き'),
-        form('jouzu-n4', 'じょうず', 'pandai, mahir', 'good at, skillful', '上手'),
         form('oohara', 'おおはらびじゅつかん', 'Museum Seni Ohara', 'Ohara Museum of Art', '大原美術館'),
         form('toreru-n4', 'とれる', 'bisa mengambil (foto)', 'can take (a photo)', '撮れる'),
         form('kikemasu', 'きけます', 'bisa mendengarkan', 'can listen to', '聞けます'),
-        form('arimasu-n4', 'あります', 'ada (sopan)', 'there is (polite)', 'あります'),
-        form('kimashita-n4', 'きました', 'datang (lampau sopan)', 'came (polite)', '来ました'),
     ]
 
     p = N4Paw(
@@ -86,16 +76,16 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('知', 'shiru-v', 'し'),
+        p.make_carrier('知', 'know-v', 'し'),
         p.make_carrier('考', 'kangaeru-v', 'かんが'),
-        p.make_carrier('質', 'shitsumon', 'しつ'),
-        p.make_carrier('問', 'shitsumon', 'もん', 'mondai'),
+        p.make_carrier('質', 'question-n', 'しつ'),
+        p.make_carrier('問', 'question-n', 'もん', 'mondai'),
         p.make_carrier('調', 'shiraberu-v', 'しら'),
         p.make_carrier('美', 'bijutsukan', 'び', 'oohara'),
     ]
 
     # --- Langkah 1: ka-dou-ka (pertanyaan sisipan di Museum Seni Kurashiki) ---
-    FUNE_NANJI = L('{fune}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
+    FUNE_NANJI = L('{boat}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
                    'Apakah kamu tahu kapalnya berangkat jam berapa?',
                    'Do you know what time the boat leaves?', 'ka-dou-ka')
     AITE_KADOUKA = L('{tomorrow}、{bijutsukan}が{aiteiru}かどうか、{shirabemasu}',
@@ -104,33 +94,33 @@ def _build():
     SATSUEI_KADOUKA = L('{kaijou}で{photo}が{toreru-n4}かどうか、{uketsuke}で{tashikamemasu}',
                         'Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.',
                         'I will confirm at reception whether photos can be taken in the venue.', 'ka-dou-ka')
-    GAIDO_WAKARANAI = L('{gaido}の{setsumei}が{when-q}か、{wakarimasen}',
+    GAIDO_WAKARANAI = L('{gaido}の{setsumei}が{when-q}か、{understand-masen}',
                         'Saya tidak tahu kapan penjelasan pemandunya dimulai.',
                         'I do not know when the guide explanation is.', 'ka-dou-ka')
     RIYUU_KANGAERU = L('{mondai}の{riyuu}を{kangaemasu}',
                        'Saya memikirkan alasan dari masalah itu.',
                        'I think about the reason for the problem.', 'ka-dou-ka')
-    SHITSUMON_SHIRU = L('{shitsumon}の{junban}を{shitteimasu}',
+    SHITSUMON_SHIRU = L('{question-n}の{junban}を{know-te-imasu}',
                         'Saya tahu urutan pertanyaannya.',
                         'I know the order of the questions.', 'ka-dou-ka')
 
     # --- Langkah 2: no-wa-ga & node (nominalisasi kegiatan & alasan halus) ---
-    E_MIRU_SUKI = L('{bijutsukan}で{e-art}を{watch-v}のが{suki-n4}です',
+    E_MIRU_SUKI = L('{bijutsukan}で{picture-n}を{watch-v}のが{like-na}です',
                     'Saya suka melihat lukisan di museum seni.',
                     'I like looking at paintings at the art museum.', 'no-wa-ga')
     SAKUHIN_TANOSHII = L('{oohara}の{sakuhin}を{watch-v}のは{fun-a}です',
                          'Melihat karya seni di Museum Seni Ohara itu menyenangkan.',
                          'Viewing artworks at the Ohara Museum of Art is fun.', 'no-wa-ga')
-    GAIDO_JOUZU = L('{gaido}は{tenji}を{setsumei}するのが{jouzu-n4}です',
+    GAIDO_JOUZU = L('{gaido}は{tenji}を{setsumei}するのが{skilled}です',
                     'Pemandunya pandai menjelaskan pameran.',
                     'The guide is good at explaining the exhibition.', 'no-wa-ga')
-    SATSUEI_KINSHI = L('{satsuei}は{kinshi}なので、{photo}を{watch-masen}',
+    SATSUEI_KINSHI = L('{satsuei}は{prohibited}なので、{photo}を{watch-masen}',
                        'Karena pemotretan dilarang, saya tidak memotret di sini.',
                        'Since photography is prohibited, I do not take photos here.', 'node')
-    AME_NODE = L('{rain}なので、{oohara}へ{kimashita-n4}',
+    AME_NODE = L('{rain}なので、{oohara}へ{come-mashita}',
                  'Karena hujan, saya datang ke Museum Seni Ohara.',
                  'Since it is raining, I came to the Ohara Museum of Art.', 'node')
-    KYOU_NODE = L('{tenji}に{kyoumi}が{arimasu-n4}ので、{kurashiki}へ{kimashita-n4}',
+    KYOU_NODE = L('{tenji}に{kyoumi}が{aru-masu}ので、{kurashiki}へ{come-mashita}',
                   'Karena tertarik pada pamerannya, saya datang ke Kurashiki.',
                   'Since I am interested in the exhibition, I came to Kurashiki.', 'node')
 
@@ -147,18 +137,18 @@ def _build():
     MACHIGAINAI_LINE = L('{oohara}が{subarashii}のは{machigainai}です',
                          'Bahwa Museum Seni Ohara luar biasa itu tidak salah lagi.',
                          'There is no doubt that the Ohara Museum of Art is wonderful.', 'no-wa-ga')
-    GAIDO_KIKU = L('{uketsuke}で{setsumei}が{kikemasu}ので、{shitsumon}します',
+    GAIDO_KIKU = L('{uketsuke}で{setsumei}が{kikemasu}ので、{question-n}します',
                    'Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.',
                    'Since we can hear an explanation at reception, I will ask a question.', 'node')
 
     groups = {
-        'info': ['shiru-v', 'kangaeru-v', 'shitsumon', 'mondai', 'shiraberu-v'],
-        'museum': ['oohara', 'tenji', 'sakuhin', 'e-art', 'gaido'],
-        'rules': ['satsuei', 'kinshi', 'uketsuke', 'kaijou', 'junban'],
+        'info': ['kangaeru-v', 'mondai', 'shiraberu-v'],
+        'museum': ['oohara', 'tenji', 'sakuhin', 'gaido'],
+        'rules': ['satsuei', 'uketsuke', 'kaijou', 'junban'],
         'reason': ['setsumei', 'riyuu', 'tashikameru-v', 'kizuku-v', 'machigainai'],
         'visit': ['ojamashimasu', 'temiyage', 'kyoumi', 'kansou', 'subarashii', 'igaito'],
-        'forms-a': ['shitteimasu', 'shitteimasuka', 'wakarimasen', 'shirabemasu', 'tashikamemasu', 'kangaemasu'],
-        'forms-b': ['aiteiru', 'suki-n4', 'jouzu-n4', 'toreru-n4', 'kikemasu', 'arimasu-n4', 'kimashita-n4'],
+        'forms-a': ['shitteimasuka', 'shirabemasu', 'tashikamemasu', 'kangaemasu'],
+        'forms-b': ['aiteiru', 'toreru-n4', 'kikemasu'],
     }
 
     steps = [
@@ -182,12 +172,12 @@ def _build():
             [
                 understand('s1-listen-fune', 'listen', [FUNE_NANJI], [AITE_KADOUKA], [GAIDO_WAKARANAI]),
                 understand('s1-read-satsuei', 'read', [SATSUEI_KADOUKA], [RIYUU_KANGAERU], [SHITSUMON_SHIRU]),
-                p.carrier_q('s1-carrier-shiru', 'shiru-v', ['shiru-v', 'kangaeru-v', 'shiraberu-v']),
-                p.carrier_q('s1-carrier-kangaeru', 'kangaeru-v', ['kangaeru-v', 'shiru-v', 'shitsumon']),
+                p.carrier_q('s1-carrier-shiru', 'know-v', ['know-v', 'kangaeru-v', 'shiraberu-v']),
+                p.carrier_q('s1-carrier-kangaeru', 'kangaeru-v', ['kangaeru-v', 'know-v', 'question-n']),
                 p.write(
                     's1-write-fune',
                     'ka-dou-ka',
-                    '{fune}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
+                    '{boat}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
                     'Tanyakan secara tidak langsung: apakah kamu tahu kapalnya berangkat jam berapa?',
                     'Ask indirectly: do you know what time the boat leaves?',
                 ),
@@ -204,10 +194,10 @@ def _build():
         ),
         step(
             'two',
-            'Melakukan itu seru & karena...',
-            'Doing X is fun & since...',
+            'Melakukan itu seru',
+            'Doing X is fun',
             [
-                {'words': ['oohara', 'tenji', 'sakuhin', 'e-art', 'satsuei', 'kinshi', 'kyoumi', 'suki-n4', 'jouzu-n4', 'kikemasu', 'arimasu-n4', 'kimashita-n4']},
+                {'words': ['oohara', 'tenji', 'sakuhin', 'kizuku-v', 'machigainai', 'subarashii']},
                 p.pattern(
                     'no-wa-ga',
                     'Tambahkan の pada bentuk kamus kata kerja untuk menyebut kegiatan sebagai benda: えをみるのがすきです (suka melihat lukisan).',
@@ -215,57 +205,22 @@ def _build():
                     E_MIRU_SUKI,
                     SAKUHIN_TANOSHII,
                 ),
-                p.pattern(
-                    'node',
-                    'Pakai ので (atau なので untuk kata benda/sifat-na) untuk memberi alasan yang sopan dan halus: あめなので、おおはらびじゅつかんへきました.',
-                    'Use ので (or なので for nouns/na-adjectives) to give a polite, gentle reason: あめなので、おおはらびじゅつかんへきました.',
-                    AME_NODE,
-                    KYOU_NODE,
-                ),
                 {'carrier': '問'},
                 {'carrier': '調'},
                 {'carrier': '美'},
             ],
             [
                 understand('s2-listen-suki', 'listen', [E_MIRU_SUKI], [SAKUHIN_TANOSHII], [GAIDO_JOUZU]),
-                understand('s2-read-node', 'read', [AME_NODE], [KYOU_NODE], [SATSUEI_KINSHI]),
-                p.carrier_q('s2-carrier-shitsumon', 'shitsumon', ['shitsumon', 'mondai', 'setsumei']),
-                p.carrier_q('s2-carrier-shiraberu', 'shiraberu-v', ['shiraberu-v', 'shiru-v', 'tashikameru-v']),
+                understand('s3-read-kizuku', 'read', [KIZUKU_MACHIGAI], [MACHIGAINAI_LINE], [GAIDO_JOUZU]),
+                p.carrier_q('s2-carrier-shitsumon', 'question-n', ['question-n', 'mondai', 'setsumei']),
+                p.carrier_q('s2-carrier-shiraberu', 'shiraberu-v', ['shiraberu-v', 'know-v', 'tashikameru-v']),
                 p.carrier_q('s2-carrier-bijutsukan', 'bijutsukan', ['bijutsukan', 'oohara', 'kaijou']),
                 p.write(
                     's2-write-suki',
                     'no-wa-ga',
-                    '{bijutsukan}で{e-art}を{watch-v}のが{suki-n4}です',
+                    '{bijutsukan}で{picture-n}を{watch-v}のが{like-na}です',
                     'Ceritakan hobi: saya suka melihat lukisan di museum seni.',
                     'Talk about a hobby: I like looking at paintings at the art museum.',
-                ),
-                p.write(
-                    's2-write-ame',
-                    'node',
-                    '{rain}なので、{oohara}へ{kimashita-n4}',
-                    'Beri alasan halus: karena hujan, saya datang ke Museum Seni Ohara.',
-                    'Give a polite reason: since it is raining, I came to the Ohara Museum of Art.',
-                ),
-                match('s2-match-museum', groups['museum']),
-                match('s2-match-rules', groups['rules']),
-            ],
-        ),
-        step(
-            'three',
-            'Alasan halus & bertamu',
-            'Polite reasons & visiting',
-            [
-                {'words': ['kizuku-v', 'machigainai', 'ojamashimasu', 'temiyage', 'kansou', 'subarashii', 'igaito']},
-            ],
-            [
-                understand('s3-listen-ojama', 'listen', [OJAMA_LINE], [SUBARASHII_KANSOU], [GAIDO_KIKU]),
-                understand('s3-read-kizuku', 'read', [KIZUKU_MACHIGAI], [MACHIGAINAI_LINE], [GAIDO_JOUZU]),
-                p.write(
-                    's3-write-ojama',
-                    'node',
-                    '{tenji}は{igaito}{subarashii}ので、{kansou}を{write-masu}',
-                    'Katakan: karena pamerannya ternyata luar biasa, saya menulis kesan saya.',
-                    'Say: since the exhibition is surprisingly wonderful, I will write my impressions.',
                 ),
                 p.write(
                     's3-write-sakuhin',
@@ -274,7 +229,42 @@ def _build():
                     'Ceritakan: melihat karya seni di Museum Seni Ohara itu menyenangkan.',
                     'Say: viewing artworks at the Ohara Museum of Art is fun.',
                 ),
+                match('s2-match-museum', groups['museum']),
                 match('s3-match-reason', groups['reason']),
+            ],
+        ),
+        step(
+            'three',
+            'Alasan halus & bertamu',
+            'Polite reasons & visiting',
+            [
+                {'words': ['satsuei', 'kyoumi', 'kikemasu', 'ojamashimasu', 'temiyage', 'kansou', 'igaito']},
+                p.pattern(
+                    'node',
+                    'Pakai ので (atau なので untuk kata benda/sifat-na) untuk memberi alasan yang sopan dan halus: あめなので、おおはらびじゅつかんへきました.',
+                    'Use ので (or なので for nouns/na-adjectives) to give a polite, gentle reason: あめなので、おおはらびじゅつかんへきました.',
+                    AME_NODE,
+                    KYOU_NODE,
+                ),
+            ],
+            [
+                understand('s2-read-node', 'read', [AME_NODE], [KYOU_NODE], [SATSUEI_KINSHI]),
+                understand('s3-listen-ojama', 'listen', [OJAMA_LINE], [SUBARASHII_KANSOU], [GAIDO_KIKU]),
+                p.write(
+                    's2-write-ame',
+                    'node',
+                    '{rain}なので、{oohara}へ{come-mashita}',
+                    'Beri alasan halus: karena hujan, saya datang ke Museum Seni Ohara.',
+                    'Give a polite reason: since it is raining, I came to the Ohara Museum of Art.',
+                ),
+                p.write(
+                    's3-write-ojama',
+                    'node',
+                    '{tenji}は{igaito}{subarashii}ので、{kansou}を{write-masu}',
+                    'Katakan: karena pamerannya ternyata luar biasa, saya menulis kesan saya.',
+                    'Say: since the exhibition is surprisingly wonderful, I will write my impressions.',
+                ),
+                match('s2-match-rules', groups['rules']),
                 match('s3-match-visit', groups['visit']),
                 match('s3-match-forms-b', groups['forms-b']),
             ],
@@ -297,7 +287,7 @@ def _build():
                 p.write(
                     's4-write-kyoumi',
                     'node',
-                    '{tenji}に{kyoumi}が{arimasu-n4}ので、{kurashiki}へ{kimashita-n4}',
+                    '{tenji}に{kyoumi}が{aru-masu}ので、{kurashiki}へ{come-mashita}',
                     'Beri alasan halus: karena tertarik pada pamerannya, saya datang ke Kurashiki.',
                     'Give a polite reason: since I am interested in the exhibition, I came to Kurashiki.',
                 ),
@@ -319,14 +309,14 @@ def _build():
                 p.write(
                     'palm-nowaga',
                     'no-wa-ga',
-                    '{bijutsukan}で{e-art}を{watch-v}のが{suki-n4}です',
+                    '{bijutsukan}で{picture-n}を{watch-v}のが{like-na}です',
                     'Ceritakan: saya suka melihat lukisan di museum seni.',
                     'Say: I like looking at paintings at the art museum.',
                 ),
                 p.write(
                     'palm-node',
                     'node',
-                    '{rain}なので、{oohara}へ{kimashita-n4}',
+                    '{rain}なので、{oohara}へ{come-mashita}',
                     'Beri alasan halus: karena hujan, saya datang ke Museum Seni Ohara.',
                     'Give a polite reason: since it is raining, I came to the Ohara Museum of Art.',
                 ),
@@ -342,7 +332,7 @@ def _build():
                 p.write(
                     'rev-kadouka',
                     'ka-dou-ka',
-                    '{fune}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
+                    '{boat}が{what}{hour-o}に{leave-v}か、{shitteimasuka}',
                     'Tanyakan secara tidak langsung: apakah kamu tahu kapalnya berangkat jam berapa?',
                     'Ask indirectly: do you know what time the boat leaves?',
                 ),
@@ -356,7 +346,7 @@ def _build():
                 p.write(
                     'rev-node',
                     'node',
-                    '{tenji}に{kyoumi}が{arimasu-n4}ので、{kurashiki}へ{kimashita-n4}',
+                    '{tenji}に{kyoumi}が{aru-masu}ので、{kurashiki}へ{come-mashita}',
                     'Beri alasan halus: karena tertarik pada pamerannya, saya datang ke Kurashiki.',
                     'Give a polite reason: since I am interested in the exhibition, I came to Kurashiki.',
                 ),

@@ -293,6 +293,7 @@ class OkayamaBatch3AndConsolidatedTest(unittest.TestCase):
             with open(prior_b1b2_path, 'w', encoding='utf-8') as f:
                 json.dump(sorted(prior_b1b2), f, ensure_ascii=False)
 
+            content_dir = os.path.join(REPO_ROOT, 'content').replace('\\', '/')
             runner = os.path.join(tmpdir, 'run-validators.mjs')
             course_mod = os.path.join(REPO_ROOT, 'scripts', 'check-paw-course.mjs').replace('\\', '/')
             sessions_mod = os.path.join(REPO_ROOT, 'scripts', 'check-paw-sessions.mjs').replace('\\', '/')
@@ -305,7 +306,20 @@ const {{ checkPawSessions }} = await import(pathToFileURL({json.dumps(sessions_m
 
 const clips = new Proxy({{}}, {{ get: (_, prop) => typeof prop === 'string' && prop.length > 0 }})
 
-function validateSet(label, files, priorBase) {{
+function buildPriorLexicon(upTo) {{
+  const lex = {{ jp: new Map(), spellings: new Map() }}
+  for (let n = 1; n <= upTo; n += 1) {{
+    const p = JSON.parse(readFileSync(`${{{json.dumps(content_dir)}}}/paw-${{String(n).padStart(2, '0')}}.json`, 'utf8'))
+    for (const entry of p.words) {{
+      if (!lex.jp.has(entry.jp)) lex.jp.set(entry.jp, `${{p.id}}:${{entry.key}}`)
+      for (const sp of entry.spellings ?? [])
+        if (!lex.spellings.has(sp)) lex.spellings.set(sp, `${{p.id}}:${{entry.key}}`)
+    }}
+  }}
+  return lex
+}}
+
+function validateSet(label, files, priorBase, priorUpTo) {{
   const paws = files.map((p) => JSON.parse(readFileSync(p, 'utf8')))
   const items = new Map()
   for (const paw of paws) {{
@@ -322,9 +336,15 @@ function validateSet(label, files, priorBase) {{
 
   const problems = []
   const priorCourse = new Set(priorBase)
+  const priorLexicon = buildPriorLexicon(priorUpTo)
   for (const paw of paws) {{
-    problems.push(...checkPawCourse(paw, new Set(priorCourse), clips, items))
-    for (const {{ key }} of paw.words) priorCourse.add(key)
+    problems.push(...checkPawCourse(paw, new Set(priorCourse), clips, items, priorLexicon))
+    for (const entry of paw.words) {{
+      priorCourse.add(entry.key)
+      if (!priorLexicon.jp.has(entry.jp)) priorLexicon.jp.set(entry.jp, `${{paw.id}}:${{entry.key}}`)
+      for (const sp of entry.spellings ?? [])
+        if (!priorLexicon.spellings.has(sp)) priorLexicon.spellings.set(sp, `${{paw.id}}:${{entry.key}}`)
+    }}
   }}
 
   const allKeys = new Set([...priorBase, ...paws.flatMap((p) => p.words.map((w) => w.key))])
@@ -341,8 +361,8 @@ function validateSet(label, files, priorBase) {{
   console.log(`OK [${{label}}]: ${{paws.length}} paws validated (0 problems)`)
 }}
 
-validateSet('batch3', {json.dumps(b3_files)}, JSON.parse(readFileSync({json.dumps(prior_b1b2_path)}, 'utf8')))
-validateSet('all16', {json.dumps(all_files)}, JSON.parse(readFileSync({json.dumps(prior_n5_path)}, 'utf8')))
+validateSet('batch3', {json.dumps(b3_files)}, JSON.parse(readFileSync({json.dumps(prior_b1b2_path)}, 'utf8')), 48)
+validateSet('all16', {json.dumps(all_files)}, JSON.parse(readFileSync({json.dumps(prior_n5_path)}, 'utf8')), 36)
 """
             with open(runner, 'w', encoding='utf-8') as f:
                 f.write(runner_code)

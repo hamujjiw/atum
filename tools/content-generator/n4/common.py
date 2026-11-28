@@ -40,14 +40,20 @@ def _js_escape(value):
     return _JS_REGEX_SPECIAL.sub(r'\\\1', value)
 
 
-def form(key, jp, id, en, *spellings):
+def form(key, jp, id, en, *spellings, new_sense=False):
     """Kata bentukan/konjugasi yang dipakai di templat kalimat (tidak jadi entri kamus utama)."""
-    return {**word(key, jp, id, en, *spellings), 'form': True}
+    out = {**word(key, jp, id, en, *spellings), 'form': True}
+    if new_sense:
+        out['newSense'] = True
+    return out
 
 
-def n4_word(key, jp, id, en, *spellings, extension=False):
+def n4_word(key, jp, id, en, *spellings, extension=False, new_sense=False):
     """Kata baru khusus Kota 3 Okayama (memastikan kana murni pada field `jp`)."""
-    return word(key, jp, id, en, *spellings, extension=extension)
+    out = word(key, jp, id, en, *spellings, extension=extension)
+    if new_sense:
+        out['newSense'] = True
+    return out
 
 
 def reset_n4_registry():
@@ -214,6 +220,62 @@ def _seed_n5_pool(sessions_mod, builder):
     return pool
 
 
+def pack_n4_sessions_g10(paw):
+    """Susun kartu tiap jari (`one`, `two`, `three`) sesuai batas G10 Pedoman:
+    paling banyak 3 kata baru per sesi, paling banyak 1 pola baru per sesi,
+    dan sesi yang mengenalkan pola baru paling banyak 2 kata baru.
+    """
+    carrier_word_of = {c['char']: c['word'] for c in paw.get('carriers', [])}
+    for step_entry in paw['steps']:
+        if step_entry['key'] not in ('one', 'two', 'three'):
+            continue
+        cards = step_entry['cards']
+        word_keys = []
+        carriers = []
+        patterns = []
+        for card in cards:
+            if 'words' in card:
+                word_keys.extend(card['words'])
+            elif 'carrier' in card:
+                carriers.append(card)
+            elif 'pattern' in card:
+                patterns.append(card)
+        assert len(patterns) <= 1, f"{paw['id']} {step_entry['key']}: {len(patterns)} pola di satu jari (maks 1)"
+
+        if patterns:
+            pat = patterns[0]
+            needed_set = {k for ex in pat.get('examples', []) for k in ex.get('words', [])}
+            first_part = [k for k in word_keys if k in needed_set]
+            rest_part = [k for k in word_keys if k not in needed_set]
+            ordered = first_part + rest_part
+            n_needed = len(first_part)
+            pat_sess = 0 if n_needed <= 2 else (n_needed - 2 + 2) // 3
+        else:
+            pat = None
+            ordered = list(word_keys)
+            pat_sess = -1
+
+        new_cards = []
+        word_sess = {}
+        idx = 0
+        s = 0
+        while idx < len(ordered):
+            cap = 2 if s == pat_sess else 3
+            chunk = ordered[idx:idx + cap]
+            idx += len(chunk)
+            for k in chunk:
+                word_sess[k] = s
+            new_cards.append({'words': chunk, 'session': s})
+            s += 1
+        if pat is not None:
+            new_cards.append({**pat, 'session': pat_sess})
+        for c_card in carriers:
+            cw = carrier_word_of.get(c_card['carrier'])
+            cs = word_sess.get(cw, 0)
+            new_cards.append({**c_card, 'session': cs})
+        step_entry['cards'] = new_cards
+
+
 def attach_n4_sessions(paws, assume_clips=True, prior_paws=()):
     """Jalankan `sessions.Builder` pada daftar Paw N4 tanpa mengubah file `sessions.py`.
 
@@ -259,6 +321,7 @@ def attach_n4_sessions(paws, assume_clips=True, prior_paws=()):
                         pool.lines[line['jp']] = (line, 2)
             pool.bump()
         for paw in paws:
+            pack_n4_sessions_g10(paw)
             builder.paw(paw, pool)
             pool.age(2)
     finally:

@@ -17,19 +17,10 @@ def _build():
         n4_word('dezaato', 'デザート', 'hidangan penutup', 'dessert'),
         n4_word('pafe', 'パフェ', 'parfait buah Okayama', 'fruit parfait'),
         n4_word('waifai', 'ワイファイ', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi'),
-        n4_word('hiroi-a', 'ひろい', 'luas', 'spacious, wide', '広い'),
-        n4_word('semai-a', 'せまい', 'sempit', 'narrow, cramped', '狭い'),
-        n4_word('akarui-a', 'あかるい', 'terang', 'bright', '明るい'),
-        n4_word('kurai-a', 'くらい', 'gelap', 'dark', '暗い'),
-        n4_word('shinsetsu', 'しんせつ', 'ramah, baik hati', 'kind, friendly', '親切'),
         n4_word('saabisu', 'サービス', 'pelayanan', 'service'),
         n4_word('soreni', 'それに', 'lagipula, selain itu', 'besides, moreover'),
         n4_word('sounanda', 'そうなんだ', 'oh begitu ya (santai)', 'oh, I see (casual)'),
-        n4_word('hataraku-v', 'はたらく', 'bekerja', 'to work', '働く'),
-        n4_word('arubaito', 'アルバイト', 'kerja paruh waktu', 'part-time job'),
-        n4_word('memosuru-v', 'メモする', 'mencatat', 'to take notes'),
         n4_word('rajio', 'ラジオ', 'radio', 'radio'),
-        n4_word('keshiki', 'けしき', 'pemandangan', 'scenery, view', '景色'),
         n4_word('ochitsuku-v', 'おちつく', 'nyaman, menenangkan', 'to feel calm, relaxing', '落ち着く'),
         # --- Kata bentukan untuk pola ながら / し / から ---
         form('kikinagara', 'ききながら', 'sambil mendengarkan', 'while listening', '聞きながら'),
@@ -39,7 +30,6 @@ def _build():
         form('shinagara', 'しながら', 'sambil melakukan', 'while doing'),
         form('memoshinagara', 'メモしながら', 'sambil mencatat', 'while taking notes'),
         form('benkyoushiteimasu', 'べんきょうしています', 'sedang belajar', 'am studying', '勉強しています'),
-        form('hanashimasu', 'はなします', 'berbicara', 'to speak', '話します'),
     ]
 
     p = N4Paw(
@@ -85,34 +75,32 @@ def _build():
     # --- Langkah 1: nagara ---
     ONGAKU_STUDY = L('{music}を{kikinagara}、{study-masu}', 'Saya belajar sambil mendengarkan musik.', 'I study while listening to music.', 'nagara')
     COFFEE_READ = L('{kafe}で{coffee}を{nominagara}、{book}を{read-masu}', 'Di kafe saya membaca buku sambil minum kopi.', 'At the café I read a book while drinking coffee.', 'nagara')
-    PAFE_TALK = L('{pafe}を{tabenagara}、{friend}と{hanashimasu}', 'Saya mengobrol dengan teman sambil makan parfait.', 'I chat with my friend while eating a parfait.', 'nagara')
+    PAFE_TALK = L('{pafe}を{tabenagara}、{friend}と{speak-masu}', 'Saya mengobrol dengan teman sambil makan parfait.', 'I chat with my friend while eating a parfait.', 'nagara')
     RAJIO_STUDY = L('{rajio}を{kikinagara}、{study-masu}', 'Saya belajar sambil mendengarkan radio.', 'I study while listening to the radio.', 'nagara')
-    KESHIKI_TEA = L('{keshiki}を{minagara}、{tea}を{drink-masu}', 'Saya minum teh sambil melihat pemandangan.', 'I drink tea while enjoying the view.', 'nagara')
-    BAITO_STUDY = L('{arubaito}を{shinagara}、{japanese}を{benkyoushiteimasu}', 'Saya belajar bahasa Jepang sambil kerja paruh waktu.', "I'm studying Japanese while working part-time.", 'nagara')
+    KESHIKI_TEA = L('{scenery}を{minagara}、{tea}を{drink-masu}', 'Saya minum teh sambil melihat pemandangan.', 'I drink tea while enjoying the view.', 'nagara')
+    BAITO_STUDY = L('{part-time}を{shinagara}、{japanese}を{benkyoushiteimasu}', 'Saya belajar bahasa Jepang sambil kerja paruh waktu.', "I'm studying Japanese while working part-time.", 'nagara')
     CLASS_MEMO = L('{classroom}で{memoshinagara}{listen-v}', 'Di ruang kelas saya mendengarkan sambil mencatat.', 'In the classroom I listen while taking notes.', 'nagara')
 
     # --- Langkah 2: shi-shi ---
     KAFE_SHI = L('{this-n}{kafe}は{quiet}だし、{waifai}も{aru-masu}し', 'Kafe ini tenang, ada Wi-Fi juga.', 'This café is quiet, and it has Wi-Fi too.', 'shi-shi')
-    HEYA_SHI = L('{room}は{hiroi-a}し、{akarui-a}し、{ochitsuku-v}', 'Kamarnya luas, terang, dan menenangkan.', 'The room is spacious, bright, and relaxing.', 'shi-shi')
+    HEYA_SHI = L('{room}は{wide-a}し、{bright-a}し、{ochitsuku-v}', 'Kamarnya luas, terang, dan menenangkan.', 'The room is spacious, bright, and relaxing.', 'shi-shi')
     HOTEL_SHI = L('{station}から{near-a}し、{convenient}だし', 'Dekat dari stasiun, praktis pula.', "It's close to the station, and convenient too.", 'shi-shi')
-    SERVICE_SHI = L('{saabisu}も{good}し、{shinsetsu}だし', 'Pelayanannya bagus, ramah pula.', 'The service is good, and the staff are kind too.', 'shi-shi')
+    SERVICE_SHI = L('{saabisu}も{good}し、{kind-na}だし', 'Pelayanannya bagus, ramah pula.', 'The service is good, and the staff are kind too.', 'shi-shi')
     KISSATEN_SHI = L('{kissaten}は{dezaato}も{delicious}し、{cheap}し', 'Di kedai kopi itu dessert-nya enak dan murah juga.', 'At that coffee shop the desserts are tasty and cheap too.', 'shi-shi')
-    SEMAI_SHI = L('{this-n}{room}は{semai-a}し、{kurai-a}し、{fuben}です', 'Kamar ini sempit, gelap, dan tidak praktis.', 'This room is cramped, dark, and inconvenient.', 'shi-shi')
+    SEMAI_SHI = L('{this-n}{room}は{narrow-a}し、{dark-a}し、{fuben}です', 'Kamar ini sempit, gelap, dan tidak praktis.', 'This room is cramped, dark, and inconvenient.', 'shi-shi')
 
     # --- Langkah 3: soreni-kara ---
     SORENI_QUIET = L('{station}から{near-a}です、{soreni}{quiet}です', 'Dekat dari stasiun, lagipula tenang.', "It's near the station, and besides it's quiet.", 'soreni-kara')
-    SORENI_PAFE = L('{this-n}{kafe}は{hiroi-a}です、{soreni}{pafe}が{delicious}です', 'Kafe ini luas, lagipula parfait-nya enak.', 'This café is spacious, and besides the parfait is delicious.', 'soreni-kara')
+    SORENI_PAFE = L('{this-n}{kafe}は{wide-a}です、{soreni}{pafe}が{delicious}です', 'Kafe ini luas, lagipula parfait-nya enak.', 'This café is spacious, and besides the parfait is delicious.', 'soreni-kara')
     KARA_CAFE = L('{quiet}だから、{this-n}{kafe}で{study-masu}', 'Karena tenang, saya belajar di kafe ini.', "Because it's quiet, I study at this café.", 'soreni-kara')
     KARA_NIGIYAKA = L('{lively}だから、{friend}と{go-masu}', 'Karena ramai, saya pergi bersama teman.', "Because it's lively, I go with my friend.", 'soreni-kara')
-    SOUNANDA_REPLY = L('{sounanda}、{kafe}で{hataraku-v}んですか', 'Oh gitu, kamu bekerja di kafe ya?', 'Oh I see, you work at a café?', 'soreni-kara')
-    KARA_OCHITSUKU = L('{keshiki}が{good}から、{ochitsuku-v}', 'Karena pemandangannya bagus, rasanya menenangkan.', 'Because the view is nice, it feels relaxing.', 'soreni-kara')
+    SOUNANDA_REPLY = L('{sounanda}、{kafe}で{work-v}んですか', 'Oh gitu, kamu bekerja di kafe ya?', 'Oh I see, you work at a café?', 'soreni-kara')
+    KARA_OCHITSUKU = L('{scenery}が{good}から、{ochitsuku-v}', 'Karena pemandangannya bagus, rasanya menenangkan.', 'Because the view is nice, it feels relaxing.', 'soreni-kara')
 
     groups = {
-        'cafe': ['kafe', 'dezaato', 'pafe', 'waifai'],
-        'space': ['hiroi-a', 'semai-a', 'akarui-a', 'kurai-a'],
-        'vibe': ['fuben', 'shinsetsu', 'saabisu', 'ochitsuku-v'],
-        'life': ['hataraku-v', 'arubaito', 'memosuru-v', 'rajio', 'keshiki'],
-        'conn': ['soreni', 'sounanda', 'benkyoushiteimasu', 'hanashimasu'],
+        'cafe': ['kafe', 'dezaato', 'pafe', 'waifai', 'rajio'],
+        'vibe': ['fuben', 'saabisu', 'ochitsuku-v'],
+        'conn': ['soreni', 'sounanda', 'benkyoushiteimasu'],
         'nagara-f': ['kikinagara', 'nominagara', 'tabenagara', 'minagara', 'shinagara', 'memoshinagara'],
     }
 
@@ -122,7 +110,7 @@ def _build():
             'Sambil melakukan sesuatu',
             'Doing two things at once',
             [
-                {'words': [*groups['cafe'], *groups['life'], *groups['nagara-f'], 'benkyoushiteimasu', 'hanashimasu']},
+                {'words': [*groups['cafe'], *groups['nagara-f'], 'benkyoushiteimasu']},
                 p.pattern(
                     'nagara',
                     'Pakai V(pangkal ます)ながら untuk kegiatan sampingan, lalu taruh kegiatan utamanya di akhir: おんがくをききながら、べんきょうします.',
@@ -138,7 +126,7 @@ def _build():
                 understand('s1-listen-ongaku', 'listen', [ONGAKU_STUDY], [RAJIO_STUDY], [COFFEE_READ]),
                 understand('s1-read-pafe', 'read', [PAFE_TALK], [KESHIKI_TEA], [BAITO_STUDY]),
                 understand('s1-read-memo', 'read', [CLASS_MEMO], [ONGAKU_STUDY], [COFFEE_READ]),
-                p.carrier_q('s1-carrier-ongaku', 'music', ['music', 'rajio', 'keshiki']),
+                p.carrier_q('s1-carrier-ongaku', 'music', ['music', 'rajio', 'scenery']),
                 p.carrier_q('s1-carrier-shizuka', 'quiet', ['quiet', 'kafe', 'pafe']),
                 p.write(
                     's1-write-ongaku',
@@ -155,7 +143,6 @@ def _build():
                     'Say you read a book while drinking coffee at a café.',
                 ),
                 match('s1-match-cafe', groups['cafe']),
-                match('s1-match-life', groups['life']),
                 match('s1-match-nagara', groups['nagara-f']),
             ],
         ),
@@ -164,7 +151,7 @@ def _build():
             'Sudah begitu, ini juga',
             'Not only that...',
             [
-                {'words': [*groups['space'], *groups['vibe']]},
+                {'words': [*groups['vibe']]},
                 p.pattern(
                     'shi-shi',
                     'Sebut beberapa alasan sekaligus dengan 〜し、〜し (kata benda & sifat な memakai だし): ひろいし、あかるいし.',
@@ -179,8 +166,8 @@ def _build():
             [
                 understand('s2-listen-kafe', 'listen', [KAFE_SHI], [HOTEL_SHI], [SERVICE_SHI]),
                 understand('s2-read-heya', 'read', [HEYA_SHI], [SEMAI_SHI], [KISSATEN_SHI]),
-                p.carrier_q('s2-carrier-benri', 'convenient', ['convenient', 'fuben', 'shinsetsu']),
-                p.carrier_q('s2-carrier-shitsu', 'classroom', ['classroom', 'hiroi-a', 'semai-a']),
+                p.carrier_q('s2-carrier-benri', 'convenient', ['convenient', 'fuben', 'kind-na']),
+                p.carrier_q('s2-carrier-shitsu', 'classroom', ['classroom', 'wide-a', 'narrow-a']),
                 p.write(
                     's2-write-hotel',
                     'shi-shi',
@@ -191,11 +178,10 @@ def _build():
                 p.write(
                     's2-write-heya',
                     'shi-shi',
-                    '{room}は{hiroi-a}し、{akarui-a}し、{ochitsuku-v}',
+                    '{room}は{wide-a}し、{bright-a}し、{ochitsuku-v}',
                     'Bilang kamarnya luas, terang, dan menenangkan.',
                     'Say the room is spacious, bright, and relaxing.',
                 ),
-                match('s2-match-space', groups['space']),
                 match('s2-match-vibe', groups['vibe']),
             ],
         ),
@@ -244,14 +230,14 @@ def _build():
                 p.write(
                     's4-write-baito',
                     'nagara',
-                    '{arubaito}を{shinagara}、{japanese}を{benkyoushiteimasu}',
+                    '{part-time}を{shinagara}、{japanese}を{benkyoushiteimasu}',
                     'Ceritakan bahwa kamu belajar bahasa Jepang sambil kerja paruh waktu.',
                     "Say you're studying Japanese while working part-time.",
                 ),
                 p.write(
                     's4-write-pafe',
                     'soreni-kara',
-                    '{this-n}{kafe}は{hiroi-a}です、{soreni}{pafe}が{delicious}です',
+                    '{this-n}{kafe}は{wide-a}です、{soreni}{pafe}が{delicious}です',
                     'Rekomendasikan kafe ini: luas, lagipula parfait-nya enak.',
                     'Recommend this café: spacious, and besides the parfait is delicious.',
                 ),
@@ -266,21 +252,21 @@ def _build():
                 p.write(
                     'palm-nagara',
                     'nagara',
-                    '{keshiki}を{minagara}、{tea}を{drink-masu}',
+                    '{scenery}を{minagara}、{tea}を{drink-masu}',
                     'Bilang kamu minum teh sambil melihat pemandangan.',
                     'Say you drink tea while enjoying the view.',
                 ),
                 p.write(
                     'palm-shi',
                     'shi-shi',
-                    '{saabisu}も{good}し、{shinsetsu}だし',
+                    '{saabisu}も{good}し、{kind-na}だし',
                     'Puji tempat itu: pelayanannya bagus dan ramah pula.',
                     'Praise the place: the service is good and the staff are kind too.',
                 ),
                 p.write(
                     'palm-soreni',
                     'soreni-kara',
-                    '{keshiki}が{good}から、{ochitsuku-v}',
+                    '{scenery}が{good}から、{ochitsuku-v}',
                     'Bilang karena pemandangannya bagus, tempatnya menenangkan.',
                     'Say that because the view is nice, it feels relaxing.',
                 ),

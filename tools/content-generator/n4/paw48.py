@@ -14,28 +14,22 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-48 ---
-        n4_word('hayai-early', 'はやい', 'lebih awal, cepat (waktu)', 'early', '早い'),
+        n4_word('hayai-early', 'はやい', 'lebih awal, cepat (waktu)', 'early', '早い', new_sense=True),
         n4_word('yurusu-v', 'ゆるす', 'mengizinkan, memaafkan', 'to allow, to forgive', '許す'),
         n4_word('hakobu-v', 'はこぶ', 'mengangkut, membawa', 'to carry, to transport', '運ぶ'),
-        n4_word('tenchou', 'てんちょう', 'manajer toko', 'shop manager', '店長'),
         n4_word('sutaffu', 'スタッフ', 'staf, karyawan', 'staff'),
         n4_word('shifuto', 'シフト', 'jadwal shift kerja', 'work shift'),
-        n4_word('kyuukei', 'きゅうけい', 'istirahat kerja', 'break (at work)', '休憩'),
         n4_word('zangyou', 'ざんぎょう', 'lembur', 'overtime work', '残業'),
-        n4_word('epuron', 'エプロン', 'celemek', 'apron'),
         n4_word('reji', 'レジ', 'kasir', 'cash register'),
         n4_word('zaiko', 'ざいこ', 'stok barang', 'inventory, stock', '在庫'),
         n4_word('souji', 'そうじ', 'bersih-bersih', 'cleaning', '掃除'),
-        n4_word('tetsudau-v', 'てつだう', 'membantu', 'to help', '手伝う'),
         n4_word('makaseru-v', 'まかせる', 'mempercayakan, menyerahkan tugas', 'to entrust, to leave to someone', '任せる'),
         n4_word('jiyuuni', 'じゆうに', 'dengan bebas', 'freely', '自由に'),
         n4_word('hayabiki', 'はやびき', 'pulang lebih awal (izin kerja)', 'leaving work early', '早退'),
         n4_word('chikoku', 'ちこく', 'terlambat', 'being late, tardiness', '遅刻'),
-        n4_word('renraku', 'れんらく', 'menghubungi, kabar', 'contact, notice', '連絡'),
         n4_word('kyouryoku', 'きょうりょく', 'kerja sama', 'cooperation', '協力'),
         n4_word('otsukaresama', 'おつかれさま', 'terima kasih atas kerja kerasnya', 'good work today', 'お疲れ様'),
         n4_word('shitsureishimasu', 'しつれいします', 'permisi (masuk/pamit)', 'excuse me', '失礼します'),
-        n4_word('tasukaru-v', 'たすかる', 'sangat terbantu', 'to be helped, to be a big help', '助かる'),
         n4_word('shouchishimashita', 'しょうちしました', 'baik, dimengerti (sopan kerja)', 'understood, certainly', '承知しました'),
         # --- Bentuk kausatif & minta izin untuk templat kalimat ---
         form('hayaku', 'はやく', 'lebih awal, cepat-cepat', 'early (adverb)', '早く'),
@@ -86,7 +80,7 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('働', 'hataraku-v', 'はたら'),
+        p.make_carrier('働', 'work-v', 'はたら'),
         p.make_carrier('早', 'hayai-early', 'はや', 'hayaku'),
         p.make_carrier('帰', 'return-v', 'かえ'),
         p.make_carrier('許', 'yurusu-v', 'ゆる'),
@@ -95,30 +89,30 @@ def _build():
     ]
 
     # --- Langkah 1: shieki (menyuruh di tempat kerja paruh waktu) ---
-    TENCHOU_HAKOBU = L('{tenchou}は{sutaffu}に{box}を{hakobasemashita}',
+    TENCHOU_HAKOBU = L('{manager}は{sutaffu}に{box}を{hakobasemashita}',
                        'Manajer toko menyuruh staf mengangkut kotak.',
                        'The shop manager had the staff carry the boxes.', 'shieki')
-    TENCHOU_SOUJI = L('{tenchou}は{sutaffu}に{shop}を{soujisaseru}',
+    TENCHOU_SOUJI = L('{manager}は{sutaffu}に{shop}を{soujisaseru}',
                       'Manajer toko menyuruh staf membersihkan toko.',
                       'The shop manager has the staff clean the shop.', 'shieki')
-    TENCHOU_TETSUDAU = L('{tenchou}は{self}に{reji}を{tetsudawasemashita}',
+    TENCHOU_TETSUDAU = L('{manager}は{self}に{reji}を{tetsudawasemashita}',
                          'Manajer toko menyuruh saya membantu di kasir.',
                          'The shop manager had me help at the register.', 'shieki')
     ZANGYOU_HATARAKU = L('{zangyou}で{sutaffu}を{hatarakasemasu}',
                          'Membuat staf bekerja saat lembur.',
                          'Making the staff work overtime.', 'shieki')
-    EPURON_ZAIKO = L('{tenchou}は{sutaffu}に{zaiko}を{hakobasemashita}',
+    EPURON_ZAIKO = L('{manager}は{sutaffu}に{zaiko}を{hakobasemashita}',
                      'Manajer toko menyuruh staf mengangkut stok barang.',
                      'The shop manager had the staff carry the stock.', 'shieki')
-    SHIFUTO_MAKASERU = L('{tenchou}は{sutaffu}に{shifuto}の{kyouryoku}を{makasemasu}',
+    SHIFUTO_MAKASERU = L('{manager}は{sutaffu}に{shifuto}の{kyouryoku}を{makasemasu}',
                          'Manajer mempercayakan kerja sama jadwal shift kepada staf.',
                          'The manager entrusts shift cooperation to the staff.', 'shieki')
 
     # --- Langkah 2: shieki-kyoka & sasete-kudasai ---
-    TENCHOU_YASUMU = L('{tenchou}は{sutaffu}を{kyuukei}で{yasumasemashita}',
+    TENCHOU_YASUMU = L('{manager}は{sutaffu}を{break-n}で{yasumasemashita}',
                        'Manajer toko mengizinkan staf beristirahat saat jam istirahat.',
                        'The shop manager let the staff rest during the break.', 'shieki-kyoka')
-    JIYUU_ERABU = L('{tenchou}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
+    JIYUU_ERABU = L('{manager}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
                     'Manajer membiarkan staf memilih jadwal shift dengan bebas.',
                     'The manager lets the staff choose their shifts freely.', 'shieki-kyoka')
     HAYAKU_KAERU = L('{today}は{hayaku}{kaerasete-kudasai}',
@@ -127,13 +121,13 @@ def _build():
     HAYAKU_POLITE = L('{tomorrow}、{hayaku}{kaerasete-itadakemasenka}',
                       'Besok, bolehkah saya meminta izin pulang lebih awal?',
                       'Tomorrow, could you please let me leave early?', 'sasete-kudasai')
-    ASHITA_YASUMU = L('{tomorrow}の{arubaito}を{yasumasete-kudasai}',
+    ASHITA_YASUMU = L('{tomorrow}の{part-time}を{yasumasete-kudasai}',
                       'Izinkan saya libur dari kerja paruh waktu besok.',
                       'Please let me take tomorrow off from my part-time job.', 'sasete-kudasai')
     TETSUDAU_IZIN = L('{zaiko}の{souji}を{tetsudawasete-kudasai}',
                       'Izinkan saya membantu membersihkan stok barang.',
                       'Please let me help clean the stock area.', 'sasete-kudasai')
-    SHOUCHI_LINE = L('{shouchishimashita}、{renraku}してくれて{tasukarimasu}',
+    SHOUCHI_LINE = L('{shouchishimashita}、{contact-n}してくれて{tasukarimasu}',
                      'Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.',
                      'Understood; thank you for letting me know—that really helps.', 'sasete-kudasai')
 
@@ -141,7 +135,7 @@ def _build():
     MATASARETA = L('{reji}で{little}{matasaremashita}',
                    'Di kasir saya sempat dibuat menunggu sebentar.',
                    'I was made to wait a little at the register.', 'shieki')
-    CHIKOKU_YURUSU = L('{chikoku}と{hayabiki}は{renraku}すれば{yurusu-v}',
+    CHIKOKU_YURUSU = L('{chikoku}と{hayabiki}は{contact-n}すれば{yurusu-v}',
                        'Terlambat dan pulang awal diizinkan kalau memberi kabar.',
                        'Being late or leaving early is allowed if you give notice.', 'shieki-kyoka')
     OTSUKARE_LINE = L('{otsukaresama}、{shitsureishimasu}',
@@ -152,10 +146,10 @@ def _build():
                       'Please let me help; cooperating will really help.', 'sasete-kudasai')
 
     groups = {
-        'workplace': ['tenchou', 'sutaffu', 'shifuto', 'kyuukei', 'zangyou'],
-        'shop-duty': ['epuron', 'reji', 'zaiko', 'souji', 'hakobu-v'],
-        'perm-vocab': ['hayai-early', 'yurusu-v', 'tetsudau-v', 'makaseru-v', 'jiyuuni'],
-        'etiquette': ['hayabiki', 'chikoku', 'renraku', 'kyouryoku', 'tasukaru-v'],
+        'workplace': ['sutaffu', 'shifuto', 'zangyou'],
+        'shop-duty': ['reji', 'zaiko', 'souji', 'hakobu-v'],
+        'perm-vocab': ['hayai-early', 'yurusu-v', 'makaseru-v', 'jiyuuni'],
+        'etiquette': ['hayabiki', 'chikoku', 'kyouryoku'],
         'greetings': ['otsukaresama', 'shitsureishimasu', 'shouchishimashita', 'hayaku', 'tasukarimasu', 'makasemasu'],
         'shieki-f': ['hakobasemashita', 'tetsudawasemashita', 'soujisaseru', 'hatarakasemasu', 'yasumasemashita', 'erabasemasu'],
         'izin-f': ['kaerasete-kudasai', 'kaerasete-itadakemasenka', 'yasumasete-kudasai', 'tetsudawasete-kudasai', 'matasaremashita'],
@@ -167,7 +161,7 @@ def _build():
             'Kerja & disuruh manajer',
             'Work & told by the manager',
             [
-                {'words': [*groups['workplace'], *groups['shop-duty'], 'hayai-early', 'hayaku', 'hakobasemashita', 'tetsudawasemashita', 'soujisaseru', 'hatarakasemasu', 'makaseru-v', 'makasemasu', 'kyouryoku']},
+                {'words': [*groups['workplace'], *groups['shop-duty'], 'hayai-early', 'hakobasemashita', 'tetsudawasemashita', 'soujisaseru', 'hatarakasemasu', 'makaseru-v', 'makasemasu', 'kyouryoku']},
                 p.pattern(
                     'shieki',
                     'Ubah kata kerja ke kausatif (〜させます / 〜せます) untuk menyatakan menyuruh seseorang melakukan tugas: はこばせました (menyuruh mengangkut).',
@@ -182,20 +176,20 @@ def _build():
             [
                 understand('s1-listen-hakobu', 'listen', [TENCHOU_HAKOBU], [TENCHOU_SOUJI], [TENCHOU_TETSUDAU]),
                 understand('s1-read-zangyou', 'read', [ZANGYOU_HATARAKU], [EPURON_ZAIKO], [SHIFUTO_MAKASERU]),
-                p.carrier_q('s1-carrier-hataraku', 'hataraku-v', ['hataraku-v', 'hakobu-v', 'return-v']),
-                p.carrier_q('s1-carrier-hayai', 'hayai-early', ['hayai-early', 'zangyou', 'kyuukei']),
-                p.carrier_q('s1-carrier-kaeru', 'return-v', ['return-v', 'hataraku-v', 'hakobu-v']),
+                p.carrier_q('s1-carrier-hataraku', 'work-v', ['work-v', 'hakobu-v', 'return-v']),
+                p.carrier_q('s1-carrier-hayai', 'hayai-early', ['hayai-early', 'zangyou', 'break-n']),
+                p.carrier_q('s1-carrier-kaeru', 'return-v', ['return-v', 'work-v', 'hakobu-v']),
                 p.write(
                     's1-write-hakobu',
                     'shieki',
-                    '{tenchou}は{sutaffu}に{box}を{hakobasemashita}',
+                    '{manager}は{sutaffu}に{box}を{hakobasemashita}',
                     'Ceritakan tugas toko: manajer toko menyuruh staf mengangkut kotak.',
                     'Describe a shop task: the shop manager had the staff carry the boxes.',
                 ),
                 p.write(
                     's1-write-reji',
                     'shieki',
-                    '{tenchou}は{self}に{reji}を{tetsudawasemashita}',
+                    '{manager}は{self}に{reji}を{tetsudawasemashita}',
                     'Ceritakan: manajer toko menyuruh saya membantu di kasir.',
                     'Say: the shop manager had me help at the register.',
                 ),
@@ -205,10 +199,10 @@ def _build():
         ),
         step(
             'two',
-            'Mengizinkan & minta izin',
-            'Letting & asking permission',
+            'Mengizinkan & membiarkan',
+            'Letting & allowing',
             [
-                {'words': ['yurusu-v', 'tetsudau-v', 'jiyuuni', 'yasumasemashita', 'erabasemasu', 'kaerasete-kudasai', 'kaerasete-itadakemasenka', 'yasumasete-kudasai', 'tetsudawasete-kudasai', 'shouchishimashita', 'renraku', 'tasukarimasu']},
+                {'words': ['yurusu-v', 'jiyuuni', 'yasumasemashita', 'erabasemasu', 'matasaremashita']},
                 p.pattern(
                     'shieki-kyoka',
                     'Kausatif juga dipakai untuk membiarkan atau mengizinkan: てんちょうはスタッフをやすませました (manajer mengizinkan staf beristirahat).',
@@ -216,6 +210,33 @@ def _build():
                     TENCHOU_YASUMU,
                     JIYUU_ERABU,
                 ),
+                {'carrier': '許'},
+                {'carrier': '頼'},
+                {'carrier': '運'},
+            ],
+            [
+                understand('s2-listen-kyoka', 'listen', [TENCHOU_YASUMU], [JIYUU_ERABU], [MATASARETA]),
+                understand('s2-read-erabu', 'read', [JIYUU_ERABU], [MATASARETA], [TENCHOU_YASUMU]),
+                p.carrier_q('s2-carrier-yurusu', 'yurusu-v', ['yurusu-v', 'help-v', 'makaseru-v']),
+                p.carrier_q('s2-carrier-tanomu', 'tanomu-v', ['tanomu-v', 'yurusu-v', 'hakobu-v']),
+                p.carrier_q('s2-carrier-hakobu', 'hakobu-v', ['hakobu-v', 'help-v', 'yurusu-v']),
+                p.write(
+                    's3-write-erabu',
+                    'shieki-kyoka',
+                    '{manager}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
+                    'Ceritakan: manajer membiarkan staf memilih jadwal shift dengan bebas.',
+                    'Say: the manager lets the staff choose their shifts freely.',
+                ),
+                match('s2-match-perm', groups['perm-vocab']),
+                match('s2-match-shieki', groups['shieki-f']),
+            ],
+        ),
+        step(
+            'three',
+            'Minta izin dengan sopan',
+            'Asking permission politely',
+            [
+                {'words': ['hayaku', 'kaerasete-kudasai', 'kaerasete-itadakemasenka', 'yasumasete-kudasai', 'tetsudawasete-kudasai', 'shouchishimashita', 'tasukarimasu', 'hayabiki', 'chikoku', 'otsukaresama', 'shitsureishimasu']},
                 p.pattern(
                     'sasete-kudasai',
                     'Pakai 〜させてください atau 〜させていただけませんか untuk meminta izin sopan: はやくかえらせていただけませんか (bolehkah saya izin pulang lebih awal?).',
@@ -223,17 +244,12 @@ def _build():
                     HAYAKU_KAERU,
                     HAYAKU_POLITE,
                 ),
-                {'carrier': '許'},
-                {'carrier': '頼'},
-                {'carrier': '運'},
             ],
             [
-                understand('s2-listen-kyoka', 'listen', [TENCHOU_YASUMU], [JIYUU_ERABU], [HAYAKU_KAERU]),
                 understand('s2-read-izin', 'read', [HAYAKU_POLITE], [ASHITA_YASUMU], [TETSUDAU_IZIN]),
                 understand('s2-read-shouchi', 'read', [SHOUCHI_LINE], [HAYAKU_KAERU], [TENCHOU_YASUMU]),
-                p.carrier_q('s2-carrier-yurusu', 'yurusu-v', ['yurusu-v', 'tetsudau-v', 'makaseru-v']),
-                p.carrier_q('s2-carrier-tanomu', 'tanomu-v', ['tanomu-v', 'yurusu-v', 'hakobu-v']),
-                p.carrier_q('s2-carrier-hakobu', 'hakobu-v', ['hakobu-v', 'tetsudau-v', 'yurusu-v']),
+                understand('s3-listen-contrast', 'listen', [MATASARETA], [CHIKOKU_YURUSU], [OTSUKARE_LINE]),
+                understand('s3-read-tasukaru', 'read', [TASUKARU_LINE], [MATASARETA], [CHIKOKU_YURUSU]),
                 p.write(
                     's2-write-kaeru',
                     'sasete-kudasai',
@@ -248,33 +264,12 @@ def _build():
                     'Minta izin dengan sangat sopan: besok, bolehkah saya izin pulang lebih awal?',
                     'Ask very politely: tomorrow, could you please let me leave early?',
                 ),
-                match('s2-match-perm', groups['perm-vocab']),
-                match('s2-match-shieki', groups['shieki-f']),
-            ],
-        ),
-        step(
-            'three',
-            'Bedanya pasif vs kausatif',
-            'Passive vs Causative',
-            [
-                {'words': ['hayabiki', 'chikoku', 'tasukaru-v', 'otsukaresama', 'shitsureishimasu', 'matasaremashita']},
-            ],
-            [
-                understand('s3-listen-contrast', 'listen', [MATASARETA], [CHIKOKU_YURUSU], [OTSUKARE_LINE]),
-                understand('s3-read-tasukaru', 'read', [TASUKARU_LINE], [MATASARETA], [CHIKOKU_YURUSU]),
                 p.write(
                     's3-write-yasumu',
                     'sasete-kudasai',
-                    '{tomorrow}の{arubaito}を{yasumasete-kudasai}',
+                    '{tomorrow}の{part-time}を{yasumasete-kudasai}',
                     'Minta izin libur: izinkan saya libur dari kerja paruh waktu besok.',
                     'Ask for time off: please let me take tomorrow off from my part-time job.',
-                ),
-                p.write(
-                    's3-write-erabu',
-                    'shieki-kyoka',
-                    '{tenchou}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
-                    'Ceritakan: manajer membiarkan staf memilih jadwal shift dengan bebas.',
-                    'Say: the manager lets the staff choose their shifts freely.',
                 ),
                 match('s3-match-etiquette', groups['etiquette']),
                 match('s3-match-greetings', groups['greetings']),
@@ -299,7 +294,7 @@ def _build():
                 p.write(
                     's4-write-yasumasu',
                     'shieki-kyoka',
-                    '{tenchou}は{sutaffu}を{kyuukei}で{yasumasemashita}',
+                    '{manager}は{sutaffu}を{break-n}で{yasumasemashita}',
                     'Ceritakan: manajer toko mengizinkan staf beristirahat saat jam istirahat.',
                     'Say: the shop manager let the staff rest during the break.',
                 ),
@@ -314,14 +309,14 @@ def _build():
                 p.write(
                     'palm-shieki',
                     'shieki',
-                    '{tenchou}は{sutaffu}に{shop}を{soujisaseru}',
+                    '{manager}は{sutaffu}に{shop}を{soujisaseru}',
                     'Ceritakan: manajer toko menyuruh staf membersihkan toko.',
                     'Say: the shop manager has the staff clean the shop.',
                 ),
                 p.write(
                     'palm-kyoka',
                     'shieki-kyoka',
-                    '{tenchou}は{sutaffu}を{kyuukei}で{yasumasemashita}',
+                    '{manager}は{sutaffu}を{break-n}で{yasumasemashita}',
                     'Ceritakan: manajer toko mengizinkan staf beristirahat saat jam istirahat.',
                     'Say: the shop manager let the staff rest during the break.',
                 ),
@@ -344,14 +339,14 @@ def _build():
                 p.write(
                     'rev-shieki',
                     'shieki',
-                    '{tenchou}は{sutaffu}に{box}を{hakobasemashita}',
+                    '{manager}は{sutaffu}に{box}を{hakobasemashita}',
                     'Ceritakan: manajer toko menyuruh staf mengangkut kotak.',
                     'Say: the shop manager had the staff carry the boxes.',
                 ),
                 p.write(
                     'rev-kyoka',
                     'shieki-kyoka',
-                    '{tenchou}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
+                    '{manager}は{sutaffu}に{jiyuuni}{shifuto}を{erabasemasu}',
                     'Ceritakan: manajer membiarkan staf memilih jadwal shift dengan bebas.',
                     'Say: the manager lets the staff choose their shifts freely.',
                 ),

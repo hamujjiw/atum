@@ -200,9 +200,23 @@ for (const paw of paws) {{
 
 const problems = []
 const priorCourse = new Set(priorBase)
+const priorLexicon = {{ jp: new Map(), spellings: new Map() }}
+for (let n = 1; n <= 42; n += 1) {{
+  const p = JSON.parse(readFileSync(`${{{json.dumps(os.path.join(REPO_ROOT, 'content').replace(chr(92), '/'))}}}/paw-${{String(n).padStart(2, '0')}}.json`, 'utf8'))
+  for (const entry of p.words) {{
+    if (!priorLexicon.jp.has(entry.jp)) priorLexicon.jp.set(entry.jp, `${{p.id}}:${{entry.key}}`)
+    for (const sp of entry.spellings ?? [])
+      if (!priorLexicon.spellings.has(sp)) priorLexicon.spellings.set(sp, `${{p.id}}:${{entry.key}}`)
+  }}
+}}
 for (const paw of paws) {{
-  problems.push(...checkPawCourse(paw, new Set(priorCourse), clips, items))
-  for (const {{ key }} of paw.words) priorCourse.add(key)
+  problems.push(...checkPawCourse(paw, new Set(priorCourse), clips, items, priorLexicon))
+  for (const entry of paw.words) {{
+    priorCourse.add(entry.key)
+    if (!priorLexicon.jp.has(entry.jp)) priorLexicon.jp.set(entry.jp, `${{paw.id}}:${{entry.key}}`)
+    for (const sp of entry.spellings ?? [])
+      if (!priorLexicon.spellings.has(sp)) priorLexicon.spellings.set(sp, `${{paw.id}}:${{entry.key}}`)
+  }}
 }}
 
 const allKeys = new Set([...priorBase, ...paws.flatMap((p) => p.words.map((w) => w.key))])

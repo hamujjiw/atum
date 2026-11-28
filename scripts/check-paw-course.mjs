@@ -7,7 +7,32 @@ const oneMora = (text) =>
 const hira = (text) =>
   text.replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
 
-export function checkPawCourse(paw, priorWords, clips, items) {
+// Kata N5 lama (Paw 01–36) yang memang homofon/arti berbeda sebelum penanda `newSense` ditambahkan.
+// Paw 37 ke atas (Okayama, Kobe, dst.) tidak boleh memakai daftar ini: arti baru wajib ditandai `newSense: true`.
+const LEGACY_N5_G3_ALLOW = new Set([
+  'paw-04:three',
+  'paw-04:too',
+  'paw-04:hon-counter',
+  'paw-04:hai-counter',
+  'paw-17:stay-v',
+  'paw-18:hot-weather',
+  'paw-23:read-te',
+  'paw-29:play-inst',
+  'paw-30:toki',
+  'paw-30:wear-ta',
+  'paw-31:do-ta',
+  'paw-33:come-out-v',
+  'paw-33:come-out-masu',
+  'paw-33:change-money',
+  'paw-33:bridge-n',
+  'paw-33:park-lot-v',
+  'paw-33:stop-masu-intr',
+  'paw-33:turn-right-v',
+  'paw-35:true-na',
+  'paw-35:rain-fall-plain',
+])
+
+export function checkPawCourse(paw, priorWords, clips, items, priorLexicon) {
   const problems = []
   const need = (ok, message) => {
     if (!ok) problems.push(`${paw.id}: ${message}`)
@@ -29,10 +54,45 @@ export function checkPawCourse(paw, priorWords, clips, items) {
     if (audio) need(clips[entry.jp], `klip latihan/kartu tidak ada: ${entry.jp}`)
   }
   need(words.size === paw.words.length, 'kunci kata kembar')
-  for (const { key, jp } of paw.words) {
+  const localJp = new Map()
+  const localSpell = new Map()
+  for (const entry of paw.words) {
+    const { key, jp, spellings = [], newSense } = entry
     need(!priorWords.has(key), `kata sudah ada di paw lain: ${key}`)
     need(kana.test(jp), `kosakata dikenalkan dalam kana: ${jp}`)
     need(oneMora(jp) || clips[jp], `klip kata tidak ada: ${jp}`)
+    if (priorLexicon) {
+      const hitJp =
+        priorLexicon.jp.get(jp) ??
+        priorLexicon.spellings.get(jp) ??
+        localJp.get(jp) ??
+        localSpell.get(jp)
+      const hitSp = spellings
+        .map((sp) => [
+          sp,
+          priorLexicon.spellings.get(sp) ??
+            priorLexicon.jp.get(sp) ??
+            localSpell.get(sp) ??
+            localJp.get(sp),
+        ])
+        .find(([, who]) => Boolean(who))
+      const legacyOk = number <= 36 && LEGACY_N5_G3_ALLOW.has(`${paw.id}:${key}`)
+      if ((hitJp || hitSp) && !newSense && !legacyOk) {
+        const why = hitJp
+          ? `jp "${jp}" sudah ada di ${hitJp}`
+          : `ejaan "${hitSp[0]}" sudah ada di ${hitSp[1]}`
+        problems.push(
+          `${paw.id}: pelanggaran G3 kata "${key}": ${why} (pakai key lama atau tandai newSense: true jika arti baru)`,
+        )
+      }
+      if (newSense && !hitJp && !hitSp) {
+        problems.push(
+          `${paw.id}: kata "${key}" ditandai newSense padahal jp/ejaannya belum pernah ada sebelumnya`,
+        )
+      }
+      if (!localJp.has(jp)) localJp.set(jp, `${paw.id}:${key}`)
+      for (const sp of spellings) if (!localSpell.has(sp)) localSpell.set(sp, `${paw.id}:${key}`)
+    }
   }
   for (const { char, jp } of paw.carriers) {
     const item = items.get(`kanji:${char}`)

@@ -13,22 +13,16 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-43 ---
-        n4_word('isogu-v', 'いそぐ', 'terburu-buru', 'to hurry', '急ぐ'),
-        n4_word('shiro', 'しろ', 'kastel, benteng', 'castle', '城'),
+        n4_word('shiro', 'しろ', 'kastel, benteng', 'castle', '城', new_sense=True),
         n4_word('okayamajou', 'おかやまじょう', 'Kastel Okayama', 'Okayama Castle', '岡山城'),
-        n4_word('hashi-bridge', 'はし', 'jembatan', 'bridge', '橋'),
-        n4_word('kousaten', 'こうさてん', 'persimpangan', 'intersection', '交差点'),
-        n4_word('shingou', 'しんごう', 'lampu lalu lintas', 'traffic light', '信号'),
         n4_word('tsukiatari', 'つきあたり', 'ujung jalan', 'end of the street', '突き当たり'),
         n4_word('nyuujouryou', 'にゅうじょうりょう', 'tiket masuk, biaya masuk', 'admission fee', '入場料'),
         n4_word('panfuretto', 'パンフレット', 'brosur, pamflet', 'brochure, pamphlet'),
         n4_word('koinrokkaa', 'コインロッカー', 'loker koin', 'coin locker'),
         n4_word('osusume', 'おすすめ', 'rekomendasi', 'recommendation', 'お勧め'),
-        n4_word('yuumei', 'ゆうめい', 'terkenal', 'famous', '有名'),
         n4_word('rekishi', 'れきし', 'sejarah', 'history', '歴史'),
         n4_word('teien', 'ていえん', 'taman tradisional Jepang', 'traditional garden', '庭園'),
         n4_word('rentasaikuru', 'レンタサイクル', 'sewa sepeda', 'rental bicycle'),
-        n4_word('maniau-v', 'まにあう', 'sempat, tepat waktu', 'to make it in time', '間に合う'),
         n4_word('atari', 'あたり', 'sekitar sini, daerah sekitar', 'around here, vicinity', '辺り'),
         n4_word('setooohashi', 'せとおおはし', 'Jembatan Seto Ohashi', 'Seto Ohashi Bridge', '瀬戸大橋'),
         # --- Bentuk -ba / -nakereba untuk pola syarat & saran rute ---
@@ -40,12 +34,9 @@ def _build():
         form('ikeba', 'いけば', 'kalau pergi', 'if you go', '行けば'),
         form('noreba', 'のれば', 'kalau naik', 'if you ride', '乗れば'),
         form('kaeba', 'かえば', 'kalau membeli', 'if you buy', '買えば'),
-        form('ireba', 'いれば', 'kalau memasukkan / menaruh', 'if you put in', '入れれば'),
-        form('tsukimasu', 'つきます', 'tiba, sampai', 'to arrive', '着きます'),
         form('maniamasu', 'まにあいます', 'sempat, tepat waktu (sopan)', 'will make it in time', '間に合います'),
         form('maniaimasen', 'まにあいません', 'tidak sempat (sopan)', "won't make it in time", '間に合いません'),
         form('miemasu', 'みえます', 'terlihat', 'is visible', '見えます'),
-        form('arimasu-v', 'あります', 'ada (benda)', 'there is', '有ります'),
         form('irereba', 'いれれば', 'kalau menaruh di dalam', 'if you put it in', '入れれば'),
     ]
 
@@ -81,9 +72,9 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('急', 'isogu-v', 'いそ'),
+        p.make_carrier('急', 'hurry-v', 'いそ'),
         p.make_carrier('城', 'okayamajou', 'じょう', 'shiro'),
-        p.make_carrier('橋', 'hashi-bridge', 'はし', 'setooohashi'),
+        p.make_carrier('橋', 'bridge-n', 'はし', 'setooohashi'),
         p.make_carrier('歩', 'walk-v', 'ある'),
         p.make_carrier('渡', 'cross-v', 'わた'),
         p.make_carrier('園', 'korakuen', 'えん', 'park'),
@@ -92,15 +83,15 @@ def _build():
     # --- Langkah 1: ba (syarat umum & petunjuk jalan Okayama) ---
     ISOGEBA_MANIAU = L('{isogeba}、{train}に{maniamasu}', 'Kalau buru-buru, masih sempat naik kereta.', 'If we hurry, we will make the train.', 'ba')
     ISOGANAKEREBA_NG = L('{isoganakereba}、{hours-time}に{maniaimasen}', 'Kalau tidak buru-buru, tidak akan tepat waktu.', "If we don't hurry, we won't make it on time.", 'ba')
-    MASSUGU_ARUKU = L('{straight}{arukeba}、{korakuen}に{tsukimasu}', 'Kalau jalan lurus terus, akan sampai di Taman Korakuen.', 'If you walk straight, you will reach Korakuen Garden.', 'ba')
-    HASHI_WATARU = L('{hashi-bridge}を{watareba}、{okayamajou}が{miemasu}', 'Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.', 'If you cross the bridge, you will see Okayama Castle.', 'ba')
-    SHINGOU_MAGARU = L('{shingou}を{right}へ{magareba}、{park}が{arimasu-v}', 'Kalau belok kanan di lampu lalu lintas, ada taman.', 'If you turn right at the traffic light, there is a park.', 'ba')
-    KADO_MAGARU = L('{kousaten}の{corner}を{left}へ{magareba}、{near}です', 'Kalau belok kiri di tikungan persimpangan, sudah dekat.', 'If you turn left at the intersection corner, it is close.', 'ba')
+    MASSUGU_ARUKU = L('{straight}{arukeba}、{korakuen}に{arrive-masu}', 'Kalau jalan lurus terus, akan sampai di Taman Korakuen.', 'If you walk straight, you will reach Korakuen Garden.', 'ba')
+    HASHI_WATARU = L('{bridge-n}を{watareba}、{okayamajou}が{miemasu}', 'Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.', 'If you cross the bridge, you will see Okayama Castle.', 'ba')
+    SHINGOU_MAGARU = L('{traffic-light}を{right}へ{magareba}、{park}が{aru-masu}', 'Kalau belok kanan di lampu lalu lintas, ada taman.', 'If you turn right at the traffic light, there is a park.', 'ba')
+    KADO_MAGARU = L('{intersection}の{corner}を{left}へ{magareba}、{near}です', 'Kalau belok kiri di tikungan persimpangan, sudah dekat.', 'If you turn left at the intersection corner, it is close.', 'ba')
     TSUKIATARI_BA = L('{tsukiatari}を{right}へ{magareba}、{shiro}が{miemasu}', 'Kalau belok kanan di ujung jalan, kastelnya terlihat.', 'If you turn right at the end of the street, the castle comes into view.', 'ba')
 
     # --- Langkah 2: ba-ii (bertanya rute & cara terbaik) ---
     DOU_IKEBA = L('{okayamajou}へ{dou}{ikeba}{good}ですか', 'Sebaiknya bagaimana cara pergi ke Kastel Okayama?', 'How should I get to Okayama Castle?', 'ba-ii')
-    DOKO_WATAREBA = L('{which-n}{hashi-bridge}を{watareba}{good}ですか', 'Sebaiknya menyeberangi jembatan yang mana?', 'Which bridge should I cross?', 'ba-ii')
+    DOKO_WATAREBA = L('{which-n}{bridge-n}を{watareba}{good}ですか', 'Sebaiknya menyeberangi jembatan yang mana?', 'Which bridge should I cross?', 'ba-ii')
     DOKO_KAEBA = L('{nyuujouryou}の{ticket}は{where}で{kaeba}{good}ですか', 'Sebaiknya beli tiket masuk di mana?', 'Where should I buy the admission ticket?', 'ba-ii')
     DOKO_IREREBA = L('{suutsukeesu}は{where}の{koinrokkaa}に{irereba}{good}ですか', 'Sebaiknya koper ditaruh di loker koin sebelah mana?', 'Which coin locker should I put my suitcase in?', 'ba-ii')
     NANI_NOREBA = L('{korakuen}へ{what}に{noreba}{good}ですか', 'Sebaiknya naik apa untuk pergi ke Korakuen?', 'What should I take to go to Korakuen?', 'ba-ii')
@@ -108,20 +99,19 @@ def _build():
 
     # --- Langkah 3: nara (rekomendasi berdasarkan topik lawan bicara) ---
     OMIYAGE_NARA = L('{souvenir}なら、{kibidango}が{osusume}です', 'Kalau soal oleh-oleh, rekomendasinya kibidango.', 'If it is souvenirs, I recommend kibidango.', 'nara')
-    TEIEN_NARA = L('{teien}なら、{korakuen}が{yuumei}です', 'Kalau soal taman tradisional, Korakuen yang terkenal.', 'If it is a traditional garden, Korakuen is famous.', 'nara')
+    TEIEN_NARA = L('{teien}なら、{korakuen}が{famous}です', 'Kalau soal taman tradisional, Korakuen yang terkenal.', 'If it is a traditional garden, Korakuen is famous.', 'nara')
     REKISHI_NARA = L('{rekishi}なら、{okayamajou}へ{ikeba}{good}です', 'Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.', 'If you like history, you should go to Okayama Castle.', 'nara')
     ATARI_NARA = L('{this-n}{atari}なら、{rentasaikuru}が{convenient}です', 'Kalau di sekitar sini, sewa sepeda sangat praktis.', 'Around this area, a rental bicycle is convenient.', 'nara')
-    SETO_NARA = L('{umi}の{keshiki}なら、{setooohashi}が{osusume}です', 'Kalau soal pemandangan laut, rekomendasinya Jembatan Seto Ohashi.', 'For ocean views, Seto Ohashi Bridge is recommended.', 'nara')
-    KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{hashi-bridge}を{watareba}{near}です', 'Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.', 'If you are going to Okayama Castle, crossing the bridge is closer.', 'nara')
+    SETO_NARA = L('{sea}の{scenery}なら、{setooohashi}が{osusume}です', 'Kalau soal pemandangan laut, rekomendasinya Jembatan Seto Ohashi.', 'For ocean views, Seto Ohashi Bridge is recommended.', 'nara')
+    KAWAI_NARA = L('{okayamajou}へ{go-v}なら、{bridge-n}を{watareba}{near}です', 'Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.', 'If you are going to Okayama Castle, crossing the bridge is closer.', 'nara')
 
     groups = {
-        'landmarks': ['shiro', 'okayamajou', 'hashi-bridge', 'teien', 'setooohashi'],
-        'street': ['kousaten', 'shingou', 'tsukiatari', 'atari', 'isogu-v'],
-        'tourist': ['nyuujouryou', 'panfuretto', 'koinrokkaa', 'rentasaikuru', 'maniau-v'],
-        'recommend': ['osusume', 'yuumei', 'rekishi'],
+        'landmarks': ['shiro', 'okayamajou', 'teien', 'setooohashi', 'tsukiatari', 'atari'],
+        'tourist': ['nyuujouryou', 'panfuretto', 'koinrokkaa', 'rentasaikuru'],
+        'recommend': ['osusume', 'rekishi', 'teien'],
         'ba-f': ['isogeba', 'isoganakereba', 'arukeba', 'watareba', 'magareba'],
-        'ba-ask': ['ikeba', 'noreba', 'kaeba', 'ireba', 'irereba'],
-        'result-f': ['tsukimasu', 'maniamasu', 'maniaimasen', 'miemasu', 'arimasu-v'],
+        'ba-ask': ['ikeba', 'noreba', 'kaeba', 'irereba'],
+        'result-f': ['maniamasu', 'maniaimasen', 'miemasu'],
     }
 
     steps = [
@@ -130,7 +120,7 @@ def _build():
             'Kalau berjalan terus...',
             'If you keep going...',
             [
-                {'words': [*groups['landmarks'], *groups['street'], *groups['ba-f'], *groups['result-f']]},
+                {'words': [*groups['landmarks'], *groups['ba-f'], *groups['result-f']]},
                 p.pattern(
                     'ba',
                     'Ubah kata kerja ke bentuk ば untuk syarat umum: あるけば (kalau berjalan), わたれば (kalau menyeberang); negatifnya いそがなければ (kalau tidak buru-buru).',
@@ -146,13 +136,13 @@ def _build():
                 understand('s1-listen-aruku', 'listen', [MASSUGU_ARUKU], [HASHI_WATARU], [SHINGOU_MAGARU]),
                 understand('s1-read-isogu', 'read', [ISOGEBA_MANIAU], [ISOGANAKEREBA_NG], [KADO_MAGARU]),
                 understand('s1-read-tsukiatari', 'read', [TSUKIATARI_BA], [HASHI_WATARU], [SHINGOU_MAGARU]),
-                p.carrier_q('s1-carrier-isogu', 'isogu-v', ['isogu-v', 'walk-v', 'cross-v']),
+                p.carrier_q('s1-carrier-isogu', 'hurry-v', ['hurry-v', 'walk-v', 'cross-v']),
                 p.carrier_q('s1-carrier-shiro', 'okayamajou', ['okayamajou', 'shiro', 'teien']),
-                p.carrier_q('s1-carrier-hashi', 'hashi-bridge', ['hashi-bridge', 'kousaten', 'shingou']),
+                p.carrier_q('s1-carrier-hashi', 'bridge-n', ['bridge-n', 'intersection', 'traffic-light']),
                 p.write(
                     's1-write-aruku',
                     'ba',
-                    '{straight}{arukeba}、{korakuen}に{tsukimasu}',
+                    '{straight}{arukeba}、{korakuen}に{arrive-masu}',
                     'Jelaskan arah: kalau jalan lurus terus, akan sampai di Taman Korakuen.',
                     'Give directions: if you walk straight, you will reach Korakuen Garden.',
                 ),
@@ -164,7 +154,6 @@ def _build():
                     'Say that if we hurry, we will make the train.',
                 ),
                 match('s1-match-landmarks', groups['landmarks']),
-                match('s1-match-street', groups['street']),
                 match('s1-match-ba', groups['ba-f']),
                 match('s1-match-result', groups['result-f']),
             ],
@@ -189,7 +178,7 @@ def _build():
             [
                 understand('s2-listen-dou', 'listen', [DOU_IKEBA], [DOKO_WATAREBA], [NANI_NOREBA]),
                 understand('s2-read-ticket', 'read', [DOKO_KAEBA], [DOKO_IREREBA], [PANFU_DOKO]),
-                p.carrier_q('s2-carrier-aruku', 'walk-v', ['walk-v', 'isogu-v', 'cross-v']),
+                p.carrier_q('s2-carrier-aruku', 'walk-v', ['walk-v', 'hurry-v', 'cross-v']),
                 p.carrier_q('s2-carrier-wataru', 'cross-v', ['cross-v', 'walk-v', 'turn-v']),
                 p.carrier_q('s2-carrier-en', 'korakuen', ['korakuen', 'park', 'teien']),
                 p.write(
@@ -215,7 +204,7 @@ def _build():
             'Kalau soal oleh-oleh...',
             'If it is souvenirs...',
             [
-                {'words': groups['recommend']},
+                {'words': ['osusume', 'rekishi']},
                 p.pattern(
                     'nara',
                     'Pakai Nなら untuk menanggapi topik lawan bicara dan memberi saran: おみやげなら、きびだんごがおすすめです (kalau soal oleh-oleh, rekomendasinya kibidango).',
@@ -255,14 +244,14 @@ def _build():
                 p.write(
                     's4-write-bridge',
                     'ba',
-                    '{hashi-bridge}を{watareba}、{okayamajou}が{miemasu}',
+                    '{bridge-n}を{watareba}、{okayamajou}が{miemasu}',
                     'Jelaskan rute: kalau menyeberangi jembatan, Kastel Okayama akan terlihat.',
                     'Explain the route: if you cross the bridge, you will see Okayama Castle.',
                 ),
                 p.write(
                     's4-write-teien',
                     'nara',
-                    '{teien}なら、{korakuen}が{yuumei}です',
+                    '{teien}なら、{korakuen}が{famous}です',
                     'Tanggapi temanmu: kalau soal taman tradisional, Korakuen yang terkenal.',
                     'Reply to your friend: for traditional gardens, Korakuen is famous.',
                 ),
@@ -284,14 +273,14 @@ def _build():
                 p.write(
                     'palm-ba-ii',
                     'ba-ii',
-                    '{which-n}{hashi-bridge}を{watareba}{good}ですか',
+                    '{which-n}{bridge-n}を{watareba}{good}ですか',
                     'Tanyakan sebaiknya menyeberangi jembatan yang mana.',
                     'Ask which bridge you should cross.',
                 ),
                 p.write(
                     'palm-nara',
                     'nara',
-                    '{umi}の{keshiki}なら、{setooohashi}が{osusume}です',
+                    '{sea}の{scenery}なら、{setooohashi}が{osusume}です',
                     'Beri saran: kalau soal pemandangan laut, rekomendasinya Jembatan Seto Ohashi.',
                     'Recommend: for ocean views, Seto Ohashi Bridge is recommended.',
                 ),
@@ -307,7 +296,7 @@ def _build():
                 p.write(
                     'rev-ba',
                     'ba',
-                    '{shingou}を{right}へ{magareba}、{park}が{arimasu-v}',
+                    '{traffic-light}を{right}へ{magareba}、{park}が{aru-masu}',
                     'Jelaskan arah: kalau belok kanan di lampu lalu lintas, ada taman.',
                     'Give directions: if you turn right at the traffic light, there is a park.',
                 ),

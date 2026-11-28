@@ -13,20 +13,14 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-52 ---
-        n4_word('hajimaru-v', 'はじまる', 'dimulai (intransitif)', 'to begin, to start (intransitive)', '始まる'),
         n4_word('hajimeru-v', 'はじめる', 'memulai (transitif)', 'to begin, to start (transitive)', '始める'),
-        n4_word('owaru-v', 'おわる', 'berakhir, selesai', 'to end, to finish', '終わる'),
-        n4_word('tsuku-v', 'つく', 'tiba, sampai', 'to arrive, to reach', '着く'),
         n4_word('shuppatsu', 'しゅっぱつ', 'keberangkatan', 'departure', '出発'),
         n4_word('wakareru-v', 'わかれる', 'berpisah', 'to part, to say farewell', '別れる'),
-        n4_word('hoomu', 'ホーム', 'peron stasiun', 'station platform'),
-        n4_word('kaisatsu', 'かいさつ', 'gerbang tiket stasiun', 'ticket gate', '改札'),
         n4_word('shiteiseki', 'していせき', 'kursi reservasi', 'reserved seat', '指定席'),
         n4_word('jiyuuseki', 'じゆうせき', 'kursi bebas', 'non-reserved seat', '自由席'),
         n4_word('madogawa', 'まどがわ', 'kursi dekat jendela', 'window seat', '窓側'),
         n4_word('nizukuri', 'にづくり', 'berkemas, mengepak barang', 'packing luggage', '荷造り'),
         n4_word('hikkoshi', 'ひっこし', 'pindahan rumah/kota', 'moving house', '引っ越し'),
-        n4_word('omoide', 'おもいで', 'kenangan', 'memories', '思い出'),
         n4_word('osewaninarimashita', 'おせわになりました', 'terima kasih atas bantuan Anda selama ini', 'thank you for everything you have done for me', 'お世話になりました'),
         n4_word('ogenkide', 'おげんきで', 'jaga kesehatan, semoga sehat selalu', 'take care, stay well', 'お元気で'),
         n4_word('mataaimashou', 'またあいましょう', 'sampai jumpa lagi', 'let us meet again', 'また会いましょう'),
@@ -38,13 +32,13 @@ def _build():
         n4_word('aida', 'あいだ', 'selama, rentang waktu', 'while, during', '間'),
         n4_word('miokuru-v', 'みおくる', 'mengantar keberangkatan', 'to see someone off', '見送る'),
         # --- Bentuk kata kerja untuk templat kalimat tokoro / ta-bakari / aida-ni ---
-        form('tokoro', 'ところ', 'saat/titik waktu (baru akan/sedang/baru saja)', 'just about to / in the middle of / just finished'),
+        form('tokoro', 'ところ', 'saat/titik waktu (baru akan/sedang/baru saja)', 'just about to / in the middle of / just finished', new_sense=True),
         form('bakari', 'ばかり', 'baru saja (secara psikologis)', 'just recently'),
         form('noru-tokoro', 'のるところ', 'baru akan naik', 'just about to board', '乗るところ'),
         form('tsuita', 'ついた', 'telah tiba (bentuk -ta)', 'arrived (plain past)', '着いた'),
         form('owatta', 'おわった', 'telah selesai (bentuk -ta)', 'finished (plain past)', '終わった'),
         form('hajimatta', 'はじまった', 'telah dimulai (bentuk -ta)', 'started (plain past)', '始まった'),
-        form('kita-plain', 'きた', 'telah datang (bentuk -ta)', 'came (plain past)', '来た'),
+        form('kita-plain', 'きた', 'telah datang (bentuk -ta)', 'came (plain past)', '来た', new_sense=True),
         form('nizukurishiteiru', 'にづくりしている', 'sedang berkemas (biasa)', 'is packing (plain)', '荷造りしている'),
         form('matteiru', 'まっている', 'sedang menunggu (biasa)', 'is waiting (plain)', '待っている'),
         form('notteiru', 'のっている', 'sedang naik (biasa)', 'is riding (plain)', '乗っている'),
@@ -86,9 +80,9 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('始', 'hajimaru-v', 'はじ', 'hajimeru-v'),
-        p.make_carrier('終', 'owaru-v', 'お', 'owatta'),
-        p.make_carrier('着', 'tsuku-v', 'つ', 'tsuita'),
+        p.make_carrier('始', 'begin-v', 'はじ', 'hajimeru-v'),
+        p.make_carrier('終', 'end-v', 'お', 'owatta'),
+        p.make_carrier('着', 'arrive-v', 'つ', 'tsuita'),
         p.make_carrier('発', 'shuppatsu', 'はつ', 'shuppatsushimasu'),
         p.make_carrier('次', 'tsugi', 'つぎ'),
         p.make_carrier('別', 'wakareru-v', 'わか', 'wakaremashita'),
@@ -98,7 +92,7 @@ def _build():
     IMA_NORU = L('{now-t}、{shinkansen}に{noru-tokoro}です',
                  'Sekarang saya baru akan naik Shinkansen.',
                  'I am just about to board the Shinkansen right now.', 'tokoro')
-    CHOUDO_TSUITA = L('{choudo}{hoomu}に{tsuita}{tokoro}です',
+    CHOUDO_TSUITA = L('{choudo}{platform}に{tsuita}{tokoro}です',
                       'Saya pas baru saja tiba di peron.',
                       'I have just arrived at the platform.', 'tokoro')
     NIZUKURI_TOKORO = L('{now-t}、{hikkoshi}の{nizukurishiteiru}{tokoro}です',
@@ -124,16 +118,16 @@ def _build():
     HAJIMATTA_BAKARI = L('{okyakusama}との{kaiwa}は{hajimatta}{bakari}です',
                          'Obrolan dengan tamu baru saja dimulai.',
                          'The conversation with the guest just started.', 'ta-bakari')
-    KAI_TSUITA_BAKARI = L('{kaisatsu}を{tsuita}{bakari}の{friend}が{miokurimashita}',
+    KAI_TSUITA_BAKARI = L('{ticket-gate}を{tsuita}{bakari}の{friend}が{miokurimashita}',
                           'Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.',
                           'My friend who just arrived at the ticket gate saw me off.', 'ta-bakari')
-    MATSU_AIDANI = L('{hoomu}で{matteiru}{aida}に、{kibidango}を{katte}おきました',
+    MATSU_AIDANI = L('{platform}で{matteiru}{aida}に、{kibidango}を{buy-te}おきました',
                      'Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.',
                      'While waiting on the platform, I bought kibidango in advance.', 'aida-ni')
-    NIZUKURI_AIDANI = L('{nizukurishiteiru}{aida}に、{omoide}の{photo}が{miemasu}',
+    NIZUKURI_AIDANI = L('{nizukurishiteiru}{aida}に、{memory-n}の{photo}が{miemasu}',
                         'Selama berkemas, foto-foto kenangan terlihat lagi.',
                         'While packing, photos full of memories come into view.', 'aida-ni')
-    NORU_AIDANI = L('{shinkansen}に{notteiru}{aida}に、{madogawa}の{shiteiseki}で{yukkuri}します',
+    NORU_AIDANI = L('{shinkansen}に{notteiru}{aida}に、{madogawa}の{shiteiseki}で{slowly}します',
                     'Selama naik Shinkansen, saya bersantai di kursi reservasi dekat jendela.',
                     'While riding the Shinkansen, I relax in the reserved window seat.', 'aida-ni')
 
@@ -141,27 +135,27 @@ def _build():
     OSEWA_LINE = L('{okayama}では{osewaninarimashita}、{ogenkide}',
                    'Terima kasih atas segala bantuan selama di Okayama; semoga sehat selalu.',
                    'Thank you for everything in Okayama; please stay well.', 'aida-ni')
-    MATA_KOBE = L('{kaisatsu}で{friend}と{wakaremashita}、{mataaimashou}',
+    MATA_KOBE = L('{ticket-gate}で{friend}と{wakaremashita}、{mataaimashou}',
                   'Saya berpisah dengan teman di gerbang tiket; sampai jumpa lagi.',
                   'I parted ways with my friend at the ticket gate; let us meet again.', 'tokoro')
     JIYUUSEKI_LINE = L('{shiteiseki}ではなく{jiyuuseki}ですが、{choushi}は{good}です',
                        'Bukan kursi reservasi melainkan kursi bebas, tapi kondisinya nyaman.',
                        'It is a non-reserved seat rather than reserved, but it feels good.', 'ta-bakari')
-    OMOIDE_OKAYAMA = L('{okayama}の{omoide}は{sakki}{hajimatta}{bakari}のようです',
+    OMOIDE_OKAYAMA = L('{okayama}の{memory-n}は{sakki}{hajimatta}{bakari}のようです',
                        'Kenangan di Okayama rasanya seperti baru saja dimulai tadi.',
                        'My memories of Okayama feel as if they just began a moment ago.', 'ta-bakari')
-    SHUPPATSU_AIDANI = L('{shuppatsu}の{aida}に、{friend}が{hoomu}で{miokurimashita}',
+    SHUPPATSU_AIDANI = L('{shuppatsu}の{aida}に、{friend}が{platform}で{miokurimashita}',
                          'Saat keberangkatan, teman mengantar saya dari peron.',
                          'During departure, my friend saw me off from the platform.', 'aida-ni')
 
     groups = {
-        'timing': ['hajimaru-v', 'hajimeru-v', 'owaru-v', 'tsuku-v', 'shuppatsu', 'wakareru-v'],
-        'station': ['hoomu', 'kaisatsu', 'shiteiseki', 'jiyuuseki', 'madogawa'],
-        'moving': ['nizukuri', 'hikkoshi', 'omoide', 'kobe', 'miokuru-v'],
-        'farewell': ['osewaninarimashita', 'ogenkide', 'mataaimashou', 'choushi'],
-        'adverbs': ['choudo', 'sakki', 'mamonaku', 'aida'],
-        'forms-a': ['tokoro', 'bakari', 'noru-tokoro', 'tsuita', 'owatta', 'hajimatta', 'kita-plain'],
-        'forms-b': ['nizukurishiteiru', 'matteiru', 'notteiru', 'shuppatsushimasu', 'miokurimashita', 'wakaremashita', 'hajimemasu'],
+        'timing': ['hajimeru-v', 'choudo', 'sakki', 'mamonaku'],
+        'moving': ['nizukuri', 'hikkoshi', 'kobe', 'nizukurishiteiru', 'shuppatsushimasu', 'hajimemasu'],
+        'forms-a': ['tokoro', 'noru-tokoro', 'tsuita', 'owatta'],
+        'station': ['shuppatsu', 'shiteiseki', 'jiyuuseki', 'choushi'],
+        'bakari-g': ['bakari', 'hajimatta', 'kita-plain', 'miokuru-v', 'miokurimashita'],
+        'farewell': ['wakareru-v', 'osewaninarimashita', 'ogenkide', 'mataaimashou'],
+        'forms-b': ['aida', 'madogawa', 'matteiru', 'notteiru', 'wakaremashita'],
     }
 
     steps = [
@@ -170,7 +164,7 @@ def _build():
             'Baru akan, sedang & baru selesai',
             'About to, in the middle of, just finished',
             [
-                {'words': [*groups['timing'], *groups['adverbs'], *groups['forms-a'], 'hoomu', 'nizukuri', 'hikkoshi', 'kobe', 'nizukurishiteiru', 'shuppatsushimasu', 'hajimemasu']},
+                {'words': [*groups['timing'], *groups['moving'], *groups['forms-a']]},
                 p.pattern(
                     'tokoro',
                     'Pakai ところです untuk titik waktu kegiatan: のるところです (baru akan naik), にづくりしているところです (sedang berkemas), ついたところです (baru saja tiba detik ini).',
@@ -185,9 +179,9 @@ def _build():
             [
                 understand('s1-listen-noru', 'listen', [IMA_NORU], [CHOUDO_TSUITA], [NIZUKURI_TOKORO]),
                 understand('s1-read-owatta', 'read', [OWATTA_TOKORO], [MAMONAKU_SHUPPATSU], [HAJIMARU_KOBE]),
-                p.carrier_q('s1-carrier-hajimaru', 'hajimaru-v', ['hajimaru-v', 'owaru-v', 'tsuku-v']),
-                p.carrier_q('s1-carrier-owaru', 'owaru-v', ['owaru-v', 'hajimaru-v', 'wakareru-v']),
-                p.carrier_q('s1-carrier-tsuku', 'tsuku-v', ['tsuku-v', 'hajimeru-v', 'owaru-v']),
+                p.carrier_q('s1-carrier-hajimaru', 'begin-v', ['begin-v', 'end-v', 'arrive-v']),
+                p.carrier_q('s1-carrier-owaru', 'end-v', ['end-v', 'begin-v', 'hajimeru-v']),
+                p.carrier_q('s1-carrier-tsuku', 'arrive-v', ['arrive-v', 'hajimeru-v', 'end-v']),
                 p.write(
                     's1-write-noru',
                     'tokoro',
@@ -198,20 +192,21 @@ def _build():
                 p.write(
                     's1-write-tsuita',
                     'tokoro',
-                    '{choudo}{hoomu}に{tsuita}{tokoro}です',
+                    '{choudo}{platform}に{tsuita}{tokoro}です',
                     'Katakan: saya pas baru saja tiba di peron.',
                     'Say: I have just arrived at the platform.',
                 ),
                 match('s1-match-timing', groups['timing']),
-                match('s1-match-adverbs', groups['adverbs']),
+                match('s2-match-moving', groups['moving']),
+                match('s3-match-forms-a', groups['forms-a']),
             ],
         ),
         step(
             'two',
-            'Baru saja & selama...',
-            'Just recently & while...',
+            'Baru saja di Okayama',
+            'Just recently in Okayama',
             [
-                {'words': ['kaisatsu', 'shiteiseki', 'jiyuuseki', 'madogawa', 'omoide', 'miokuru-v', *groups['farewell'], 'matteiru', 'notteiru', 'miokurimashita', 'wakaremashita']},
+                {'words': [*groups['station'], *groups['bakari-g']]},
                 p.pattern(
                     'ta-bakari',
                     'Pakai Vたばかりです untuk \"baru saja\" secara perasaan, meskipun sudah lewat berminggu-minggu atau berbulan-bulan: せんげつきたばかりです.',
@@ -219,23 +214,14 @@ def _build():
                     SENGETSU_BAKARI,
                     HAJIMATTA_BAKARI,
                 ),
-                p.pattern(
-                    'aida-ni',
-                    'Pakai 〜あいだに saat suatu hal terjadi di tengah kegiatan yang sedang berlangsung: ホームでまっているあいだに、きびだんごをかっておきました.',
-                    'Use 〜あいだに when something happens during another ongoing period: ホームでまっているあいだに、きびだんごをかっておきました.',
-                    MATSU_AIDANI,
-                    NIZUKURI_AIDANI,
-                ),
                 {'carrier': '発'},
                 {'carrier': '次'},
-                {'carrier': '別'},
             ],
             [
                 understand('s2-listen-bakari', 'listen', [SENGETSU_BAKARI], [HAJIMATTA_BAKARI], [KAI_TSUITA_BAKARI]),
-                understand('s2-read-aidani', 'read', [MATSU_AIDANI], [NIZUKURI_AIDANI], [NORU_AIDANI]),
-                p.carrier_q('s2-carrier-shuppatsu', 'shuppatsu', ['shuppatsu', 'kaisatsu', 'hikkoshi']),
-                p.carrier_q('s2-carrier-tsugi', 'tsugi', ['tsugi', 'aida', 'omoide']),
-                p.carrier_q('s2-carrier-wakareru', 'wakareru-v', ['wakareru-v', 'miokuru-v', 'tsuku-v']),
+                understand('s3-read-omoide', 'read', [OMOIDE_OKAYAMA], [JIYUUSEKI_LINE], [SENGETSU_BAKARI]),
+                p.carrier_q('s2-carrier-shuppatsu', 'shuppatsu', ['shuppatsu', 'ticket-gate', 'hikkoshi']),
+                p.carrier_q('s2-carrier-tsugi', 'tsugi', ['tsugi', 'bakari', 'memory-n']),
                 p.write(
                     's2-write-bakari',
                     'ta-bakari',
@@ -244,24 +230,42 @@ def _build():
                     'Express: it feels like I just came to Okayama last month.',
                 ),
                 p.write(
-                    's2-write-aidani',
-                    'aida-ni',
-                    '{hoomu}で{matteiru}{aida}に、{kibidango}を{katte}おきました',
-                    'Ceritakan: selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.',
-                    'Say: while waiting on the platform, I bought kibidango in advance.',
+                    's3-write-nizukuri',
+                    'tokoro',
+                    '{sakki}{nizukuri}が{owatta}{tokoro}です',
+                    'Katakan: tadi berkemasnya baru saja selesai.',
+                    'Say: packing just finished a moment ago.',
                 ),
                 match('s2-match-station', groups['station']),
-                match('s2-match-moving', groups['moving']),
+                match('s2-match-bakari', groups['bakari-g']),
             ],
         ),
         step(
             'three',
-            'たところ vs たばかり & pamitan',
-            'Just finished vs recently & farewells',
-            [],
+            'Selama menunggu & pamitan',
+            'While waiting & farewells',
             [
+                {'words': [*groups['farewell'], *groups['forms-b']]},
+                p.pattern(
+                    'aida-ni',
+                    'Pakai 〜あいだに saat suatu hal terjadi di tengah kegiatan yang sedang berlangsung: ホームでまっているあいだに、きびだんごをかっておきました.',
+                    'Use 〜あいだに when something happens during another ongoing period: ホームでまっているあいだに、きびだんごをかっておきました.',
+                    MATSU_AIDANI,
+                    NIZUKURI_AIDANI,
+                ),
+                {'carrier': '別'},
+            ],
+            [
+                understand('s2-read-aidani', 'read', [MATSU_AIDANI], [NIZUKURI_AIDANI], [NORU_AIDANI]),
                 understand('s3-listen-osewa', 'listen', [OSEWA_LINE], [MATA_KOBE], [SHUPPATSU_AIDANI]),
-                understand('s3-read-omoide', 'read', [OMOIDE_OKAYAMA], [JIYUUSEKI_LINE], [NORU_AIDANI]),
+                p.carrier_q('s2-carrier-wakareru', 'wakareru-v', ['wakareru-v', 'miokuru-v', 'arrive-v']),
+                p.write(
+                    's2-write-aidani',
+                    'aida-ni',
+                    '{platform}で{matteiru}{aida}に、{kibidango}を{buy-te}おきました',
+                    'Ceritakan: selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.',
+                    'Say: while waiting on the platform, I bought kibidango in advance.',
+                ),
                 p.write(
                     's3-write-osewa',
                     'aida-ni',
@@ -269,15 +273,7 @@ def _build():
                     'Berpamitan hangat: terima kasih atas segala bantuan selama di Okayama; semoga sehat selalu.',
                     'Say a warm farewell: thank you for everything in Okayama; please stay well.',
                 ),
-                p.write(
-                    's3-write-nizukuri',
-                    'tokoro',
-                    '{sakki}{nizukuri}が{owatta}{tokoro}です',
-                    'Katakan: tadi berkemasnya baru saja selesai.',
-                    'Say: packing just finished a moment ago.',
-                ),
                 match('s3-match-farewell', groups['farewell']),
-                match('s3-match-forms-a', groups['forms-a']),
                 match('s3-match-forms-b', groups['forms-b']),
             ],
         ),
@@ -299,7 +295,7 @@ def _build():
                 p.write(
                     's4-write-mata',
                     'tokoro',
-                    '{kaisatsu}で{friend}と{wakaremashita}、{mataaimashou}',
+                    '{ticket-gate}で{friend}と{wakaremashita}、{mataaimashou}',
                     'Ceritakan: saya berpisah dengan teman di gerbang tiket; sampai jumpa lagi.',
                     'Say: I parted ways with my friend at the ticket gate; let us meet again.',
                 ),
@@ -328,7 +324,7 @@ def _build():
                 p.write(
                     'palm-aidani',
                     'aida-ni',
-                    '{hoomu}で{matteiru}{aida}に、{kibidango}を{katte}おきました',
+                    '{platform}で{matteiru}{aida}に、{kibidango}を{buy-te}おきました',
                     'Ceritakan: selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.',
                     'Say: while waiting on the platform, I bought kibidango in advance.',
                 ),
@@ -344,7 +340,7 @@ def _build():
                 p.write(
                     'rev-tokoro',
                     'tokoro',
-                    '{choudo}{hoomu}に{tsuita}{tokoro}です',
+                    '{choudo}{platform}に{tsuita}{tokoro}です',
                     'Katakan: saya pas baru saja tiba di peron.',
                     'Say: I have just arrived at the platform.',
                 ),
@@ -358,7 +354,7 @@ def _build():
                 p.write(
                     'rev-aidani',
                     'aida-ni',
-                    '{nizukurishiteiru}{aida}に、{omoide}の{photo}が{miemasu}',
+                    '{nizukurishiteiru}{aida}に、{memory-n}の{photo}が{miemasu}',
                     'Ceritakan: selama berkemas, foto-foto kenangan terlihat lagi.',
                     'Say: while packing, photos full of memories come into view.',
                 ),

@@ -13,8 +13,6 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-45 ---
-        n4_word('omoi-a', 'おもい', 'berat', 'heavy', '重い'),
-        n4_word('karui-a', 'かるい', 'ringan', 'light (weight)', '軽い'),
         n4_word('shinamono', 'しなもの', 'barang dagangan', 'goods, merchandise', '品物'),
         n4_word('erabu-v', 'えらぶ', 'memilih', 'to choose, to select', '選ぶ'),
         n4_word('masukatto', 'マスカット', 'anggur muscat khas Okayama', 'Okayama muscat grapes'),
@@ -23,7 +21,6 @@ def _build():
         n4_word('bizenyaki', 'びぜんやき', 'keramik Bizen khas Okayama', 'Bizen pottery', '備前焼'),
         n4_word('jiinzu', 'ジーンズ', 'celana jin, denim Kojima', 'jeans, Kojima denim'),
         n4_word('saizu', 'サイズ', 'ukuran', 'size'),
-        n4_word('dezain', 'デザイン', 'desain', 'design'),
         n4_word('katai-a', 'かたい', 'keras', 'hard, firm', '硬い'),
         n4_word('yawarakai-a', 'やわらかい', 'lembut, empuk', 'soft, tender', '柔らかい'),
         n4_word('suppai-a', 'すっぱい', 'asam', 'sour', '酸っぱい'),
@@ -33,8 +30,6 @@ def _build():
         n4_word('wareyasui', 'われやすい', 'mudah pecah', 'fragile, easy to break', '割れやすい'),
         n4_word('hakiyasui', 'はきやすい', 'nyaman / mudah dipakai (celana/sepatu)', 'comfortable to wear (pants/shoes)', '履きやすい'),
         n4_word('pittari', 'ぴったり', 'pas sekali', 'perfect fit, exact'),
-        n4_word('nedan', 'ねだん', 'harga', 'price', '値段'),
-        n4_word('kiniiru-v', 'きにいる', 'menyukai, cocok di hati', 'to like, to be pleased with', '気に入る'),
         # --- Pangkal & bentukan untuk pola そう / すぎる / やすい・にくい ---
         form('amasou', 'あまそう', 'kelihatannya manis', 'looks sweet', '甘そう'),
         form('oishisou', 'おいしそう', 'kelihatannya enak', 'looks delicious', '美味しそう'),
@@ -84,8 +79,8 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('重', 'omoi-a', 'おも'),
-        p.make_carrier('軽', 'karui-a', 'かる'),
+        p.make_carrier('重', 'heavy-a', 'おも'),
+        p.make_carrier('軽', 'light-a', 'かる'),
         p.make_carrier('甘', 'sweet', 'あま'),
         p.make_carrier('買', 'shopping', 'か', 'buy-v'),
         p.make_carrier('物', 'shopping', 'もの', 'shinamono'),
@@ -98,19 +93,19 @@ def _build():
     JAMU_OISHISOU = L('{momo}の{jamu}も{zerii}も{oishisou}です', 'Selai persik maupun jelinya kelihatannya enak.', 'Both the peach jam and jelly look delicious.', 'sou-mitame')
     HAKO_OMOSOU = L('{that-n}{box}は{omosasou}です', 'Kotak itu kelihatannya berat.', 'That box looks heavy.', 'sou-mitame')
     FUKURO_KARUSOU = L('{this-n}{fukuro}は{karusou}です', 'Kantong ini kelihatannya ringan.', 'This bag looks light.', 'sou-mitame')
-    DEZAIN_YOSASOU = L('{bizenyaki}の{dezain}が{yosasou}です', 'Desain keramik Bizen itu kelihatannya bagus.', 'The design of that Bizen pottery looks good.', 'sou-mitame')
+    DEZAIN_YOSASOU = L('{bizenyaki}の{design-n}が{yosasou}です', 'Desain keramik Bizen itu kelihatannya bagus.', 'The design of that Bizen pottery looks good.', 'sou-mitame')
     YAWARAKAI_LINE = L('{kibidango}は{yawarakai-a}し、{amasou}です', 'Kibidango-nya empuk dan kelihatannya manis.', 'The kibidango is soft and looks sweet.', 'sou-mitame')
 
     # --- Langkah 2: sugimasu & yasui-nikui ---
-    NEDAN_TAKASUGI = L('{this-n}{shinamono}は{nedan}が{takasugimasu}', 'Barang ini harganya terlalu mahal.', 'This item is too expensive.', 'sugimasu')
+    NEDAN_TAKASUGI = L('{this-n}{shinamono}は{price-n}が{takasugimasu}', 'Barang ini harganya terlalu mahal.', 'This item is too expensive.', 'sugimasu')
     SAIZU_OOKISUGI = L('{this-n}{jiinzu}は{saizu}が{ookisugimasu}', 'Celana jin ini ukurannya terlalu besar.', 'These jeans are too big.', 'sugimasu')
     HAKO_OMOSUGI = L('{suutsukeesu}は{omosugimasu}', 'Kopernya terlalu berat.', 'The suitcase is too heavy.', 'sugimasu')
-    ZERII_AMASUGI = L('{this-n}{zerii}は{chotto-n4}{amasugimasu}', 'Jeli ini agak terlalu manis.', 'This jelly is a bit too sweet.', 'sugimasu')
+    ZERII_AMASUGI = L('{this-n}{zerii}は{chotto}{amasugimasu}', 'Jeli ini agak terlalu manis.', 'This jelly is a bit too sweet.', 'sugimasu')
     TABESUGI = L('{kibidango}を{tabesugimashita}', 'Saya terlalu banyak makan kibidango.', 'I ate too much kibidango.', 'sugimasu')
-    HAKO_MOCHIYASUI = L('{this-n}{box}は{karui-a}し、{mochiyasui}です', 'Kotak ini ringan dan mudah dibawa.', 'This box is light and easy to carry.', 'yasui-nikui')
+    HAKO_MOCHIYASUI = L('{this-n}{box}は{light-a}し、{mochiyasui}です', 'Kotak ini ringan dan mudah dibawa.', 'This box is light and easy to carry.', 'yasui-nikui')
     BIZEN_WAREYASUI = L('{bizenyaki}は{wareyasui}から、{fukuro}に{oite}あります', 'Karena keramik Bizen mudah pecah, sudah ditaruh di kantong.', 'Because Bizen pottery is fragile, it has been put in a bag.', 'yasui-nikui')
     JIINZU_HAKIYASUI = L('{this-n}{jiinzu}は{sturdy}で{hakiyasui}です', 'Celana jin ini kuat dan nyaman dipakai.', 'These jeans are sturdy and comfortable to wear.', 'yasui-nikui')
-    OMOI_MOCHINIKUI = L('{omoi-a}{box}は{mochinikui}です', 'Kotak yang berat sulit dibawa.', 'A heavy box is hard to carry.', 'yasui-nikui')
+    OMOI_MOCHINIKUI = L('{heavy-a}{box}は{mochinikui}です', 'Kotak yang berat sulit dibawa.', 'A heavy box is hard to carry.', 'yasui-nikui')
     SHOP_ERABIYASUI = L('{this-n}{shop}は{souvenir}が{erabiyasui}です', 'Toko ini oleh-olehnya mudah dipilih.', 'Souvenirs are easy to choose at this shop.', 'yasui-nikui')
 
     # --- Langkah 3: perbandingan rasa & belanja ---
@@ -128,10 +123,10 @@ def _build():
                      'The size is a perfect fit and comfortable to wear.', 'yasui-nikui')
 
     groups = {
-        'weight': ['omoi-a', 'karui-a', 'katai-a', 'yawarakai-a', 'pittari'],
+        'weight': ['katai-a', 'yawarakai-a', 'pittari'],
         'okayama-goods': ['masukatto', 'jamu', 'zerii', 'bizenyaki', 'jiinzu'],
-        'shop-terms': ['shinamono', 'erabu-v', 'saizu', 'dezain', 'nedan'],
-        'tastes': ['suppai-a', 'nigai-a', 'shoppai-a', 'kiniiru-v', 'kiniirimashita'],
+        'shop-terms': ['shinamono', 'erabu-v', 'saizu'],
+        'tastes': ['suppai-a', 'nigai-a', 'shoppai-a', 'kiniirimashita'],
         'sou-f': ['amasou', 'oishisou', 'yosasou', 'omosasou', 'karusou'],
         'sugi-f': ['takasugimasu', 'omosugimasu', 'amasugimasu', 'ookisugimasu', 'tabesugimashita'],
         'yasui-f': ['mochiyasui', 'wareyasui', 'hakiyasui', 'mochinikui', 'erabiyasui', 'tsukaiyasui'],
@@ -143,7 +138,7 @@ def _build():
             'Kelihatannya manis & enak',
             'Looks sweet and tasty',
             [
-                {'words': [*groups['weight'], *groups['okayama-goods'], *groups['sou-f'], 'dezain']},
+                {'words': [*groups['weight'], *groups['okayama-goods'], *groups['sou-f']]},
                 p.pattern(
                     'sou-mitame',
                     'Buang い di akhir kata sifat い lalu tambah そうです: あまい → あまそうです (kelihatannya manis). Untuk いい jadi よさそうです.',
@@ -159,9 +154,9 @@ def _build():
                 understand('s1-listen-amasou', 'listen', [MOMO_AMASOU], [MASUKATTO_OISHISOU], [JAMU_OISHISOU]),
                 understand('s1-read-hako', 'read', [HAKO_OMOSOU], [FUKURO_KARUSOU], [DEZAIN_YOSASOU]),
                 understand('s1-read-yawaraka', 'read', [YAWARAKAI_LINE], [MOMO_AMASOU], [HAKO_OMOSOU]),
-                p.carrier_q('s1-carrier-omoi', 'omoi-a', ['omoi-a', 'karui-a', 'katai-a']),
-                p.carrier_q('s1-carrier-karui', 'karui-a', ['karui-a', 'omoi-a', 'yawarakai-a']),
-                p.carrier_q('s1-carrier-amai', 'sweet', ['sweet', 'omoi-a', 'karui-a']),
+                p.carrier_q('s1-carrier-omoi', 'heavy-a', ['heavy-a', 'light-a', 'katai-a']),
+                p.carrier_q('s1-carrier-karui', 'light-a', ['light-a', 'heavy-a', 'yawarakai-a']),
+                p.carrier_q('s1-carrier-amai', 'sweet', ['sweet', 'heavy-a', 'light-a']),
                 p.write(
                     's1-write-amasou',
                     'sou-mitame',
@@ -172,7 +167,7 @@ def _build():
                 p.write(
                     's1-write-yosasou',
                     'sou-mitame',
-                    '{bizenyaki}の{dezain}が{yosasou}です',
+                    '{bizenyaki}の{design-n}が{yosasou}です',
                     'Puji keramik Bizen: desain keramik Bizen itu kelihatannya bagus.',
                     'Compliment the Bizen pottery: its design looks good.',
                 ),
@@ -183,10 +178,10 @@ def _build():
         ),
         step(
             'two',
-            'Terlalu berat & mudah dibawa',
-            'Too heavy & easy to carry',
+            'Terlalu mahal & terlalu berat',
+            'Too pricey & too heavy',
             [
-                {'words': ['shinamono', 'erabu-v', 'saizu', 'nedan', *groups['sugi-f'], *groups['yasui-f']]},
+                {'words': [*groups['shop-terms'], *groups['sugi-f']]},
                 p.pattern(
                     'sugimasu',
                     'Pakai pangkal + すぎます saat sesuatu berlebihan: たかすぎます (terlalu mahal), おもすぎます (terlalu berat), たべすぎました (terlalu banyak makan).',
@@ -194,6 +189,39 @@ def _build():
                     NEDAN_TAKASUGI,
                     TABESUGI,
                 ),
+                {'carrier': '買'},
+                {'carrier': '物'},
+                {'carrier': '選'},
+            ],
+            [
+                understand('s2-listen-sugi', 'listen', [NEDAN_TAKASUGI], [SAIZU_OOKISUGI], [HAKO_OMOSUGI]),
+                understand('s2-read-sugi', 'read', [ZERII_AMASUGI], [TABESUGI], [NEDAN_TAKASUGI]),
+                p.carrier_q('s2-carrier-kaimono', 'shopping', ['shopping', 'shinamono', 'price-n']),
+                p.carrier_q('s2-carrier-erabu', 'erabu-v', ['erabu-v', 'shopping', 'shinamono']),
+                p.write(
+                    's2-write-sugi',
+                    'sugimasu',
+                    '{this-n}{shinamono}は{price-n}が{takasugimasu}',
+                    'Komentari harga: barang ini harganya terlalu mahal.',
+                    'Comment on the price: this item is too expensive.',
+                ),
+                p.write(
+                    's3-write-amasugi',
+                    'sugimasu',
+                    '{this-n}{zerii}は{chotto}{amasugimasu}',
+                    'Bilang jeli ini agak terlalu manis.',
+                    'Say this jelly is a bit too sweet.',
+                ),
+                match('s2-match-shop', groups['shop-terms']),
+                match('s2-match-sugi', groups['sugi-f']),
+            ],
+        ),
+        step(
+            'three',
+            'Mudah dibawa & bandingkan rasa',
+            'Easy to carry & compare',
+            [
+                {'words': [*groups['yasui-f'], *groups['tastes']]},
                 p.pattern(
                     'yasui-nikui',
                     'Pakai pangkal ます + やすい (mudah) atau にくい (sulit): もちやすい (mudah dibawa), われやすい (mudah pecah), もちにくい (sulit dibawa).',
@@ -201,44 +229,18 @@ def _build():
                     HAKO_MOCHIYASUI,
                     OMOI_MOCHINIKUI,
                 ),
-                {'carrier': '買'},
-                {'carrier': '物'},
-                {'carrier': '選'},
             ],
             [
-                understand('s2-listen-sugi', 'listen', [NEDAN_TAKASUGI], [SAIZU_OOKISUGI], [HAKO_OMOSUGI]),
                 understand('s2-read-yasui', 'read', [HAKO_MOCHIYASUI], [BIZEN_WAREYASUI], [JIINZU_HAKIYASUI]),
-                p.carrier_q('s2-carrier-kaimono', 'shopping', ['shopping', 'shinamono', 'nedan']),
-                p.carrier_q('s2-carrier-erabu', 'erabu-v', ['erabu-v', 'shopping', 'shinamono']),
-                p.write(
-                    's2-write-sugi',
-                    'sugimasu',
-                    '{this-n}{shinamono}は{nedan}が{takasugimasu}',
-                    'Komentari harga: barang ini harganya terlalu mahal.',
-                    'Comment on the price: this item is too expensive.',
-                ),
+                understand('s3-listen-compare', 'listen', [TASTE_COMPARE], [NIGAI_SHOPPAI], [ZERII_AMASUGI]),
+                understand('s3-read-pittari', 'read', [PITTARI_LINE], [KATAI_TSUKAI], [SHOP_ERABIYASUI]),
                 p.write(
                     's2-write-yasui',
                     'yasui-nikui',
-                    '{this-n}{box}は{karui-a}し、{mochiyasui}です',
+                    '{this-n}{box}は{light-a}し、{mochiyasui}です',
                     'Bilang kotak ini ringan dan mudah dibawa.',
                     'Say this box is light and easy to carry.',
                 ),
-                match('s2-match-shop', groups['shop-terms']),
-                match('s2-match-sugi', groups['sugi-f']),
-                match('s2-match-yasui', groups['yasui-f']),
-            ],
-        ),
-        step(
-            'three',
-            'Bandingkan sebelum beli',
-            'Compare before buying',
-            [
-                {'words': groups['tastes']},
-            ],
-            [
-                understand('s3-listen-compare', 'listen', [TASTE_COMPARE], [NIGAI_SHOPPAI], [ZERII_AMASUGI]),
-                understand('s3-read-pittari', 'read', [PITTARI_LINE], [KATAI_TSUKAI], [SHOP_ERABIYASUI]),
                 p.write(
                     's3-write-pittari',
                     'yasui-nikui',
@@ -246,13 +248,7 @@ def _build():
                     'Puji celana jin yang dicoba: ukurannya pas sekali dan nyaman dipakai.',
                     'Praise the jeans you tried on: the size is a perfect fit and comfortable to wear.',
                 ),
-                p.write(
-                    's3-write-amasugi',
-                    'sugimasu',
-                    '{this-n}{zerii}は{chotto-n4}{amasugimasu}',
-                    'Bilang jeli ini agak terlalu manis.',
-                    'Say this jelly is a bit too sweet.',
-                ),
+                match('s2-match-yasui', groups['yasui-f']),
                 match('s3-match-tastes', groups['tastes']),
             ],
         ),
@@ -274,7 +270,7 @@ def _build():
                 p.write(
                     's4-write-nikui',
                     'yasui-nikui',
-                    '{omoi-a}{box}は{mochinikui}です',
+                    '{heavy-a}{box}は{mochinikui}です',
                     'Bilang kotak yang berat sulit dibawa.',
                     'Say a heavy box is hard to carry.',
                 ),

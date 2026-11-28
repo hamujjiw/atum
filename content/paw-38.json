@@ -52,68 +52,6 @@
       "spellings": ["山葵"]
     },
     {
-      "key": "kanji",
-      "jp": "かんじ",
-      "meaning": {
-        "id": "kanji",
-        "en": "kanji"
-      },
-      "spellings": ["漢字"]
-    },
-    {
-      "key": "hiragana",
-      "jp": "ひらがな",
-      "meaning": {
-        "id": "hiragana",
-        "en": "hiragana"
-      },
-      "spellings": ["平仮名"]
-    },
-    {
-      "key": "katakana",
-      "jp": "カタカナ",
-      "meaning": {
-        "id": "katakana",
-        "en": "katakana"
-      },
-      "spellings": ["片仮名"]
-    },
-    {
-      "key": "utau-v",
-      "jp": "うたう",
-      "meaning": {
-        "id": "menyanyi",
-        "en": "to sing"
-      },
-      "spellings": ["歌う"]
-    },
-    {
-      "key": "untensuru-v",
-      "jp": "うんてんする",
-      "meaning": {
-        "id": "menyetir",
-        "en": "to drive"
-      },
-      "spellings": ["運転する"]
-    },
-    {
-      "key": "hiku-piano",
-      "jp": "ひく",
-      "meaning": {
-        "id": "memainkan (piano/gitar)",
-        "en": "to play (piano/guitar)"
-      },
-      "spellings": ["弾く"]
-    },
-    {
-      "key": "piano-n4",
-      "jp": "ピアノ",
-      "meaning": {
-        "id": "piano",
-        "en": "piano"
-      }
-    },
-    {
       "key": "yokattara",
       "jp": "よかったら",
       "meaning": {
@@ -130,31 +68,6 @@
         "en": "completely full"
       },
       "spellings": ["お腹いっぱい"]
-    },
-    {
-      "key": "mada-n4",
-      "jp": "まだ",
-      "meaning": {
-        "id": "masih, belum",
-        "en": "still, not yet"
-      }
-    },
-    {
-      "key": "mou-n4",
-      "jp": "もう",
-      "meaning": {
-        "id": "sudah",
-        "en": "already, anymore"
-      }
-    },
-    {
-      "key": "zenzen-n4",
-      "jp": "ぜんぜん",
-      "meaning": {
-        "id": "sama sekali tidak",
-        "en": "not at all"
-      },
-      "spellings": ["全然"]
     },
     {
       "key": "taberaremasu",
@@ -347,25 +260,13 @@
       },
       "cards": [
         {
-          "words": [
-            "kanji",
-            "hiragana",
-            "katakana",
-            "mada-n4",
-            "utau-v",
-            "untensuru-v",
-            "hiku-piano",
-            "piano-n4",
-            "mou-n4",
-            "taberaremasu",
-            "taberaremasen",
-            "yomemasu",
-            "yomemasen",
-            "tsukuremasu",
-            "oyogemasu",
-            "utaemasu",
-            "hikemasu"
-          ]
+          "words": ["yomemasu", "tsukuremasu"]
+        },
+        {
+          "words": ["taberaremasu", "taberaremasen", "yomemasen"]
+        },
+        {
+          "words": ["oyogemasu", "utaemasu", "hikemasu"]
         },
         {
           "pattern": "kanou",
@@ -377,7 +278,7 @@
           "examples": [
             {
               "pattern": "kanou",
-              "words": ["kanji", "little", "yomemasu"],
+              "words": ["kanji-n", "little", "yomemasu"],
               "jp": "かんじがすこしよめます",
               "meaning": {
                 "id": "Saya bisa membaca sedikit kanji.",
@@ -412,7 +313,7 @@
           "lines": [
             {
               "pattern": "kanou",
-              "words": ["kanji", "little", "yomemasu"],
+              "words": ["kanji-n", "little", "yomemasu"],
               "jp": "かんじがすこしよめます",
               "meaning": {
                 "id": "Saya bisa membaca sedikit kanji.",
@@ -424,7 +325,7 @@
             [
               {
                 "pattern": "kanou",
-                "words": ["kanji", "little", "yomemasu"],
+                "words": ["kanji-n", "little", "yomemasu"],
                 "jp": "かんじがすこしよめます",
                 "meaning": {
                   "id": "Saya bisa membaca sedikit kanji.",
@@ -435,7 +336,7 @@
             [
               {
                 "pattern": "kanou",
-                "words": ["hiragana", "katakana", "yomemasu"],
+                "words": ["hiragana-n", "katakana-n", "yomemasu"],
                 "jp": "ひらがなとカタカナがよめます",
                 "meaning": {
                   "id": "Saya bisa membaca hiragana dan katakana.",
@@ -462,7 +363,7 @@
           "lines": [
             {
               "pattern": "kanou",
-              "words": ["piano-n4", "hikemasu"],
+              "words": ["piano", "hikemasu"],
               "jp": "ピアノがひけます",
               "meaning": {
                 "id": "Saya bisa bermain piano.",
@@ -474,7 +375,7 @@
             [
               {
                 "pattern": "kanou",
-                "words": ["piano-n4", "hikemasu"],
+                "words": ["piano", "hikemasu"],
                 "jp": "ピアノがひけます",
                 "meaning": {
                   "id": "Saya bisa bermain piano.",
@@ -511,14 +412,14 @@
           "kind": "carrier",
           "target": "make-v",
           "chars": ["作"],
-          "choices": ["make-v", "utau-v", "hiku-piano"]
+          "choices": ["make-v", "sing-v", "play-inst"]
         },
         {
           "key": "s1-carrier-ryouri",
           "kind": "carrier",
           "target": "cooking",
           "chars": ["料", "理"],
-          "choices": ["cooking", "kanji", "piano-n4"]
+          "choices": ["cooking", "kanji-n", "piano"]
         },
         {
           "key": "s1-write-kanji",
@@ -530,7 +431,7 @@
           },
           "accept": ["^(?:かんじ|漢字)が(?:すこし|少し)(?:よめます|読めます)$"],
           "example": "かんじがすこしよめます",
-          "words": ["kanji", "little", "yomemasu"]
+          "words": ["kanji-n", "little", "yomemasu"]
         },
         {
           "key": "s1-write-ryouri",
@@ -545,16 +446,6 @@
           "words": ["japan", "cooking", "tsukuremasu"]
         },
         {
-          "key": "s1-match-scripts",
-          "kind": "match",
-          "words": ["kanji", "hiragana", "katakana", "mada-n4"]
-        },
-        {
-          "key": "s1-match-skills",
-          "kind": "match",
-          "words": ["utau-v", "untensuru-v", "hiku-piano", "piano-n4", "mou-n4"]
-        },
-        {
           "key": "s1-match-pot1",
           "kind": "match",
           "words": ["taberaremasu", "taberaremasen", "yomemasu", "yomemasen"]
@@ -565,212 +456,9 @@
           "words": ["tsukuremasu", "oyogemasu", "utaemasu", "hikemasu"]
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
-            },
-            {
-              "id": "Dompet saya hilang.",
-              "en": "I lost my wallet."
-            },
-            {
-              "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
-              "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
-            }
-          ],
-          "answer": 0,
-          "key": "one-01-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanji"],
-          "jp": "かんじ",
-          "choices": [
-            {
-              "id": "kanji",
-              "en": "kanji"
-            },
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "ingin membeli",
-              "en": "want to buy"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["あなた"],
-          "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "before": "わたし",
-          "after": "りゅうがくせいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
-            },
-            {
-              "id": "Dompet saya hilang.",
-              "en": "I lost my wallet."
-            },
-            {
-              "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
-              "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kanji"],
-          "jp": "かんじ",
-          "choices": [
-            {
-              "id": "kanji",
-              "en": "kanji"
-            },
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "ingin membeli",
-              "en": "want to buy"
-            }
-          ],
-          "answer": 0,
-          "key": "one-06-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "before": "あなた",
-          "after": "せいとです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-32-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hiragana"],
-          "jp": "ひらがな",
-          "choices": [
-            {
-              "id": "hiragana",
-              "en": "hiragana"
-            },
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "masih, belum",
-              "en": "still, not yet"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["katakana"],
-          "jp": "カタカナ",
-          "choices": [
-            {
-              "id": "katakana",
-              "en": "katakana"
-            },
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "kanji",
-              "en": "kanji"
-            }
-          ],
-          "answer": 0,
-          "key": "one-20-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "before": "あなた",
-          "after": "りゅうがくせいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-39-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["mada-n4"],
-          "jp": "まだ",
-          "choices": [
-            {
-              "id": "masih, belum",
-              "en": "still, not yet"
-            },
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "tolong beri tahu",
-              "en": "please tell me"
-            }
-          ],
-          "answer": 0,
-          "key": "one-28-l02"
+          "key": "one-05-l05",
+          "kind": "match",
+          "words": ["hello", "pleased", "regards", "please"]
         },
         {
           "kind": "drill",
@@ -781,340 +469,22 @@
             "en": "I am a college student."
           },
           "tokens": ["わたし", "は", "がくせい", "です"],
-          "distractors": ["かんじ"],
-          "key": "one-42-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "decoys": [
-            {
-              "id": "menyetir",
-              "en": "to drive"
-            }
-          ],
-          "key": "one-43-l06j"
+          "distractors": ["よめます"],
+          "key": "one-16-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "before": "あなた",
-          "after": "にほんじんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["まだ"],
-          "key": "one-44-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "choices": [
-            "わたしはがくせいです",
-            "さいふをなくしたんです",
-            "こうらくえんへいきたいんですが、のりばはどこですか"
-          ],
-          "answer": 0,
-          "key": "one-50-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "decoys": [
-            {
-              "id": "katakana",
-              "en": "katakana"
-            }
-          ],
-          "key": "one-49-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "before": "あなた",
-          "after": "インドネシアじんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-56-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanji"],
-          "meaning": {
-            "id": "kanji",
-            "en": "kanji"
-          },
-          "choices": ["かんじ", "たべられます", "うたう"],
-          "answer": 0,
-          "key": "one-53-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["ひらがな"],
-          "key": "one-59-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hiragana"],
-          "meaning": {
-            "id": "hiragana",
-            "en": "hiragana"
-          },
-          "choices": ["ひらがな", "たべられます", "もう"],
-          "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["japan", "cooking", "tsukuremasu"],
-          "meaning": {
-            "id": "Saya bisa membuat masakan Jepang.",
-            "en": "I can cook Japanese food."
-          },
-          "tokens": ["にほん", "の", "りょうり", "が", "つくれます"],
-          "distractors": ["かんじ"],
-          "key": "one-93-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["うんてんする"],
-          "key": "one-95-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["self", "teacher"],
           "meaning": {
             "id": "Saya adalah guru.",
             "en": "I am a teacher."
           },
-          "choices": [
-            "わたしはせんせいです",
-            "にほんのりょうりがつくれます",
-            "かんじがすこしよめます"
-          ],
+          "before": "わたし",
+          "after": "せんせいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-101-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hiragana"],
-          "jp": "ひらがな",
-          "choices": [
-            {
-              "id": "hiragana",
-              "en": "hiragana"
-            },
-            {
-              "id": "bisa berenang",
-              "en": "can swim"
-            },
-            {
-              "id": "bisa membuat",
-              "en": "can make"
-            }
-          ],
-          "answer": 0,
-          "key": "one-104-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "friend", "rina"],
-          "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
-          },
-          "before": "リナさんはわたし",
-          "after": "ともだちです",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "one-111-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self"],
-          "meaning": {
-            "id": "saya",
-            "en": "I"
-          },
-          "choices": ["わたし", "およげます", "たべられます"],
-          "answer": 0,
-          "key": "one-105-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["katakana"],
-          "jp": "カタカナ",
-          "choices": [
-            {
-              "id": "katakana",
-              "en": "katakana"
-            },
-            {
-              "id": "bisa berenang",
-              "en": "can swim"
-            },
-            {
-              "id": "bisa membaca",
-              "en": "can read"
-            }
-          ],
-          "answer": 0,
-          "key": "one-106-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mada-n4"],
-          "jp": "まだ",
-          "choices": [
-            {
-              "id": "masih, belum",
-              "en": "still, not yet"
-            },
-            {
-              "id": "bisa berenang",
-              "en": "can swim"
-            },
-            {
-              "id": "tidak bisa makan",
-              "en": "can't eat"
-            }
-          ],
-          "answer": 0,
-          "key": "one-122-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanji", "little", "yomemasu"],
-          "meaning": {
-            "id": "Saya bisa membaca sedikit kanji.",
-            "en": "I can read a little kanji."
-          },
-          "tokens": ["かんじ", "が", "すこし", "よめます"],
-          "distractors": ["うたう"],
-          "key": "one-131-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["japan", "cooking", "tsukuremasu"],
-          "jp": "にほんのりょうりがつくれます",
-          "meaning": {
-            "id": "Saya bisa membuat masakan Jepang.",
-            "en": "I can cook Japanese food."
-          },
-          "decoys": [
-            {
-              "id": "kanji",
-              "en": "kanji"
-            }
-          ],
-          "key": "one-134-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanji", "little", "yomemasu"],
-          "jp": "かんじがすこしよめます",
-          "meaning": {
-            "id": "Saya bisa membaca sedikit kanji.",
-            "en": "I can read a little kanji."
-          },
-          "decoys": [
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            }
-          ],
-          "key": "one-132-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "choices": [
-            "わたしはせいとです",
-            "ピアノがひけます",
-            "みちにまよったんですが、ちずをおしえてください"
-          ],
-          "answer": 0,
-          "key": "one-141-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["piano-n4", "hikemasu"],
-          "meaning": {
-            "id": "Saya bisa bermain piano.",
-            "en": "I can play the piano."
-          },
-          "tokens": ["ピアノ", "が", "ひけます"],
-          "distractors": ["うたう"],
-          "key": "one-133-l06"
+          "key": "one-18-l09"
         },
         {
           "kind": "drill",
@@ -1127,90 +497,367 @@
               "en": "I can cook Japanese food."
             },
             {
-              "id": "Saya bisa bermain piano.",
-              "en": "I can play the piano."
-            },
-            {
               "id": "Saya bisa membaca sedikit kanji.",
               "en": "I can read a little kanji."
+            },
+            {
+              "id": "Dompet saya hilang.",
+              "en": "I lost my wallet."
             }
           ],
           "answer": 0,
-          "key": "one-140-l02"
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "です"],
+          "distractors": ["よめます"],
+          "key": "one-23-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "older-sister"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Dia adalah kakak perempuan saya.",
-            "en": "They are my older sister."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
           "before": "わたし",
-          "after": "あねです",
-          "choices": ["の", "は", "も"],
+          "after": "にほんじんです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-151-l09"
+          "key": "one-25-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yomemasu"],
+          "jp": "よめます",
+          "choices": [
+            {
+              "id": "bisa membaca",
+              "en": "can read"
+            },
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            },
+            {
+              "id": "begitu",
+              "en": "so, like that"
+            }
+          ],
+          "answer": 0,
+          "key": "one-06-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "little", "yomemasu"],
+          "meaning": {
+            "id": "Saya bisa membaca sedikit kanji.",
+            "en": "I can read a little kanji."
+          },
+          "tokens": ["かんじ", "が", "すこし", "よめます"],
+          "distractors": ["よめません"],
+          "key": "one-30-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japan", "cooking", "tsukuremasu"],
+          "meaning": {
+            "id": "Saya bisa membuat masakan Jepang.",
+            "en": "I can cook Japanese food."
+          },
+          "tokens": ["にほん", "の", "りょうり", "が", "つくれます"],
+          "distractors": ["よめます"],
+          "key": "one-32-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "before": "わたし",
+          "after": "インドネシアじんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-40-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "little", "yomemasu"],
+          "jp": "かんじがすこしよめます",
+          "meaning": {
+            "id": "Saya bisa membaca sedikit kanji.",
+            "en": "I can read a little kanji."
+          },
+          "decoys": [
+            {
+              "id": "tidak bisa membaca",
+              "en": "can't read"
+            }
+          ],
+          "key": "one-31-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you"],
+          "words": ["yomemasu"],
           "meaning": {
-            "id": "kamu",
-            "en": "you"
+            "id": "bisa membaca",
+            "en": "can read"
           },
-          "choices": ["あなた", "ひけます", "およげます"],
+          "choices": ["よめます", "よめません", "つくれます"],
           "answer": 0,
-          "key": "one-145-l04"
+          "key": "one-41-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japan", "cooking", "tsukuremasu"],
+          "jp": "にほんのりょうりがつくれます",
+          "meaning": {
+            "id": "Saya bisa membuat masakan Jepang.",
+            "en": "I can cook Japanese food."
+          },
+          "decoys": [
+            {
+              "id": "bisa membaca",
+              "en": "can read"
+            }
+          ],
+          "key": "one-33-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
+          },
+          "before": "あなた",
+          "after": "がくせいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-44-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsukuremasu"],
+          "meaning": {
+            "id": "bisa membuat",
+            "en": "can make"
+          },
+          "choices": ["つくれます", "よめません", "のりたい"],
+          "answer": 0,
+          "key": "one-45-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["たべられません"],
+          "key": "one-34-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "before": "あなた",
+          "after": "せんせいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-48-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "choices": [
+            "わたしはがくせいです",
+            "にほんのりょうりがつくれます",
+            "みちにまよったんですが、ちずをおしえてください"
+          ],
+          "answer": 0,
+          "key": "one-46-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["piano", "hikemasu"],
+          "meaning": {
+            "id": "Saya bisa bermain piano.",
+            "en": "I can play the piano."
+          },
+          "tokens": ["ピアノ", "が", "ひけます"],
+          "distractors": ["よめません"],
+          "key": "one-79-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["およげます"],
+          "key": "one-81-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": ["わたしはせんせいです", "ピアノがひけます", "にほんのりょうりがつくれます"],
+          "answer": 0,
+          "key": "one-89-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["よめません"],
+          "key": "one-83-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
+          },
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["たべられます"],
+          "key": "one-87-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yomemasu"],
+          "jp": "よめます",
+          "choices": [
+            {
+              "id": "bisa membaca",
+              "en": "can read"
+            },
+            {
+              "id": "bisa memainkan",
+              "en": "can play (instrument)"
+            },
+            {
+              "id": "tidak bisa membaca",
+              "en": "can't read"
+            }
+          ],
+          "answer": 0,
+          "key": "one-94-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
+          },
+          "before": "あなた",
+          "after": "がくせいじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-99-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsukuremasu"],
+          "jp": "つくれます",
+          "choices": [
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            },
+            {
+              "id": "bisa memainkan",
+              "en": "can play (instrument)"
+            },
+            {
+              "id": "bisa makan",
+              "en": "can eat"
+            }
+          ],
+          "answer": 0,
+          "key": "one-92-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanji-n", "little", "yomemasu"],
+          "meaning": {
+            "id": "Saya bisa membaca sedikit kanji.",
+            "en": "I can read a little kanji."
+          },
+          "choices": ["かんじがすこしよめます", "ピアノがひけます", "そうなんですか"],
+          "answer": 0,
+          "key": "one-98-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
+          },
+          "before": "あなた",
+          "after": "せんせいじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-108-l09"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["kanji", "hiragana", "katakana", "mada-n4", "utau-v"]
-            }
-          ],
-          "exercises": [
-            "s1-match-scripts",
-            "one-01-l03",
-            "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
-            "one-03-l02",
-            "one-06-l03",
-            "one-32-l09",
-            "one-14-l02",
-            "one-20-l03",
-            "one-39-l09",
-            "one-28-l02"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["untensuru-v", "hiku-piano", "piano-n4", "mou-n4", "taberaremasu"]
-            }
-          ],
-          "exercises": [
-            "one-42-l06",
-            "s1-match-skills",
-            "one-43-l06j",
-            "one-52-l09",
-            "one-44-l06",
-            "one-50-l04",
-            "one-49-l06j",
-            "one-56-l09",
-            "one-53-l04",
-            "one-59-l06",
-            "one-57-l04"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["taberaremasen", "yomemasu", "yomemasen", "tsukuremasu", "oyogemasu"]
+              "words": ["yomemasu", "tsukuremasu"]
             },
             {
               "pattern": "kanou",
@@ -1222,7 +869,7 @@
               "examples": [
                 {
                   "pattern": "kanou",
-                  "words": ["kanji", "little", "yomemasu"],
+                  "words": ["kanji-n", "little", "yomemasu"],
                   "jp": "かんじがすこしよめます",
                   "meaning": {
                     "id": "Saya bisa membaca sedikit kanji.",
@@ -1239,27 +886,6 @@
                   }
                 }
               ]
-            }
-          ],
-          "exercises": [
-            "s1-write-kanji",
-            "one-93-l06",
-            "s1-match-pot1",
-            "one-95-l06",
-            "s1-listen-kanji",
-            "s1-write-ryouri",
-            "one-101-l04",
-            "one-104-l03",
-            "one-111-l09",
-            "one-105-l04",
-            "one-106-l02",
-            "one-122-l03"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["utaemasu", "hikemasu"]
             },
             {
               "carrier": "作"
@@ -1272,18 +898,60 @@
             }
           ],
           "exercises": [
-            "one-131-l06",
-            "s1-read-piano",
-            "one-134-l06j",
-            "s1-match-pot2",
-            "one-132-l06j",
-            "one-141-l04",
-            "one-133-l06",
+            "s1-listen-kanji",
             "s1-carrier-tsukuru",
-            "one-140-l02",
+            "s1-write-ryouri",
+            "one-05-l05",
+            "one-16-l06",
+            "one-18-l09",
             "s1-carrier-ryouri",
-            "one-151-l09",
-            "one-145-l04"
+            "s1-write-kanji",
+            "one-03-l02",
+            "one-23-l06",
+            "one-25-l09",
+            "one-06-l03"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["taberaremasu", "taberaremasen", "yomemasen"]
+            }
+          ],
+          "exercises": [
+            "one-30-l06",
+            "s1-match-pot1",
+            "one-32-l06",
+            "one-40-l09",
+            "one-31-l06j",
+            "one-41-l04",
+            "one-33-l06j",
+            "one-44-l09",
+            "one-45-l04",
+            "one-34-l06",
+            "one-48-l09",
+            "one-46-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["oyogemasu", "utaemasu", "hikemasu"]
+            }
+          ],
+          "exercises": [
+            "one-79-l06",
+            "s1-match-pot2",
+            "one-81-l06",
+            "one-89-l04",
+            "one-83-l06",
+            "s1-read-piano",
+            "one-87-l06",
+            "one-94-l02",
+            "one-99-l09",
+            "one-92-l03",
+            "one-98-l04",
+            "one-108-l09"
           ]
         }
       ]
@@ -1296,20 +964,16 @@
       },
       "cards": [
         {
-          "words": [
-            "nattou",
-            "wasabi",
-            "onaka-ippai",
-            "zenzen-n4",
-            "momo",
-            "kibidango",
-            "aji",
-            "yokattara",
-            "untendekimasu",
-            "untendekimasen",
-            "kaemasu",
-            "koraremasu"
-          ]
+          "words": ["nattou", "wasabi"]
+        },
+        {
+          "words": ["onaka-ippai", "momo", "kibidango"]
+        },
+        {
+          "words": ["aji", "yokattara", "untendekimasu"]
+        },
+        {
+          "words": ["untendekimasen", "kaemasu", "koraremasu"]
         },
         {
           "pattern": "kanou-neg",
@@ -1330,7 +994,7 @@
             },
             {
               "pattern": "kanou-neg",
-              "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+              "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
               "jp": "からいりょうりがぜんぜんたべられません",
               "meaning": {
                 "id": "Saya sama sekali tidak bisa makan masakan pedas.",
@@ -1379,7 +1043,7 @@
             [
               {
                 "pattern": "kanou-neg",
-                "words": ["nattou", "mada-n4", "taberaremasen"],
+                "words": ["nattou", "not-yet", "taberaremasen"],
                 "jp": "なっとうがまだたべられません",
                 "meaning": {
                   "id": "Saya belum bisa makan natto.",
@@ -1406,7 +1070,7 @@
           "lines": [
             {
               "pattern": "kanou-neg",
-              "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+              "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
               "jp": "からいりょうりがぜんぜんたべられません",
               "meaning": {
                 "id": "Saya sama sekali tidak bisa makan masakan pedas.",
@@ -1418,7 +1082,7 @@
             [
               {
                 "pattern": "kanou-neg",
-                "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+                "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
                 "jp": "からいりょうりがぜんぜんたべられません",
                 "meaning": {
                   "id": "Saya sama sekali tidak bisa makan masakan pedas.",
@@ -1440,7 +1104,7 @@
             [
               {
                 "pattern": "kanou-neg",
-                "words": ["kanji", "mada-n4", "yomemasen"],
+                "words": ["kanji-n", "not-yet", "yomemasen"],
                 "jp": "かんじがまだよめません",
                 "meaning": {
                   "id": "Saya belum bisa membaca kanji.",
@@ -1543,12 +1207,12 @@
           },
           "accept": ["^(?:なっとう|納豆)が(?:まだ)(?:たべられません|食べられません)$"],
           "example": "なっとうがまだたべられません",
-          "words": ["nattou", "mada-n4", "taberaremasen"]
+          "words": ["nattou", "not-yet", "taberaremasen"]
         },
         {
           "key": "s2-match-diet",
           "kind": "match",
-          "words": ["nattou", "wasabi", "onaka-ippai", "zenzen-n4"]
+          "words": ["nattou", "wasabi", "onaka-ippai"]
         },
         {
           "key": "s2-match-okayama-food",
@@ -1561,74 +1225,9 @@
           "words": ["untendekimasu", "untendekimasen", "kaemasu", "koraremasu"]
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["もも"],
-          "key": "two-186-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
-          "meaning": {
-            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
-            "en": "I can't eat spicy food at all."
-          },
-          "before": "からいりょうり",
-          "after": "ぜんぜんたべられません",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "two-181-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nattou"],
-          "jp": "なっとう",
-          "choices": [
-            {
-              "id": "natto (kedelai fermentasi)",
-              "en": "natto (fermented soybeans)"
-            },
-            {
-              "id": "buah persik",
-              "en": "peach"
-            },
-            {
-              "id": "kenyang sekali",
-              "en": "completely full"
-            }
-          ],
-          "answer": 0,
-          "key": "two-176-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["piano-n4", "hikemasu"],
-          "jp": "ピアノがひけます",
-          "choices": [
-            {
-              "id": "Saya bisa bermain piano.",
-              "en": "I can play the piano."
-            },
-            {
-              "id": "Saya bisa membuat masakan Jepang.",
-              "en": "I can cook Japanese food."
-            },
-            {
-              "id": "Saya bisa membaca sedikit kanji.",
-              "en": "I can read a little kanji."
-            }
-          ],
-          "answer": 0,
-          "key": "two-180-l02"
+          "key": "two-129-l05",
+          "kind": "match",
+          "words": ["taberaremasu", "taberaremasen", "yomemasen", "oyogemasu"]
         },
         {
           "kind": "drill",
@@ -1639,27 +1238,75 @@
             "en": "I am an Indonesian person."
           },
           "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["かんじ"],
-          "key": "two-193-l06"
+          "distractors": ["たべられません"],
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "student"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "before": "わたし",
-          "after": "がくせいです",
-          "choices": ["も", "の", "が"],
+          "before": "あなた",
+          "after": "せいとじゃないです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-195-l09"
+          "key": "two-142-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nattou"],
+          "jp": "なっとう",
+          "choices": [
+            {
+              "id": "natto (kedelai fermentasi)",
+              "en": "natto (fermented soybeans)"
+            },
+            {
+              "id": "wasabi",
+              "en": "wasabi"
+            },
+            {
+              "id": "bisa menyanyi",
+              "en": "can sing"
+            }
+          ],
+          "answer": 0,
+          "key": "two-131-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["わさび"],
+          "key": "two-147-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
+          },
+          "before": "あなた",
+          "after": "りゅうがくせいじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-149-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kanji", "little", "yomemasu"],
+          "words": ["kanji-n", "little", "yomemasu"],
           "jp": "かんじがすこしよめます",
           "choices": [
             {
@@ -1676,7 +1323,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-178-l03"
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
@@ -1688,31 +1335,33 @@
           },
           "tokens": ["ぶたにく", "が", "たべられません"],
           "distractors": ["なっとう"],
-          "key": "two-200-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kanou-neg",
-          "prompt": {
-            "id": "Tulis: “Saya tidak bisa menyetir mobil.”",
-            "en": "Write: “I can't drive a car.”"
-          },
-          "accept": ["^(?:くるま|車)は(?:うんてんできません|運転できません)$"],
-          "example": "くるまはうんてんできません",
-          "words": ["car", "untendekimasen"],
-          "key": "two-201-l07"
+          "key": "two-154-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
           "meaning": {
             "id": "Saya sama sekali tidak bisa makan masakan pedas.",
             "en": "I can't eat spicy food at all."
           },
           "tokens": ["からい", "りょうり", "が", "ぜんぜん", "たべられません"],
           "distractors": ["なっとう"],
-          "key": "two-203-l06"
+          "key": "two-156-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "before": "あなた",
+          "after": "にほんじんじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-164-l09"
         },
         {
           "kind": "drill",
@@ -1729,21 +1378,7 @@
               "en": "wasabi"
             }
           ],
-          "key": "two-202-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["car", "untendekimasen"],
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "before": "くるま",
-          "after": "うんてんできません",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-210-l09"
+          "key": "two-155-l06j"
         },
         {
           "kind": "drill",
@@ -1753,14 +1388,14 @@
             "id": "natto (kedelai fermentasi)",
             "en": "natto (fermented soybeans)"
           },
-          "choices": ["なっとう", "うんてんできません", "よかったら"],
+          "choices": ["なっとう", "きびだんご", "おなかいっぱい"],
           "answer": 0,
-          "key": "two-211-l04"
+          "key": "two-165-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
           "jp": "からいりょうりがぜんぜんたべられません",
           "meaning": {
             "id": "Saya sama sekali tidak bisa makan masakan pedas.",
@@ -1772,21 +1407,21 @@
               "en": "wasabi"
             }
           ],
-          "key": "two-204-l06j"
+          "key": "two-157-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "pencil"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "before": "それ",
-          "after": "えんぴつです",
+          "before": "あなた",
+          "after": "インドネシアじんじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-214-l09"
+          "key": "two-168-l09"
         },
         {
           "kind": "drill",
@@ -1796,47 +1431,9 @@
             "id": "wasabi",
             "en": "wasabi"
           },
-          "choices": ["わさび", "うんてんできません", "あじ"],
+          "choices": ["わさび", "きびだんご", "なっとう"],
           "answer": 0,
-          "key": "two-215-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["おなかいっぱい"],
-          "key": "two-207-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["over", "notebook"],
-          "meaning": {
-            "id": "Yang di sana adalah buku tulis.",
-            "en": "That one over there is a notebook."
-          },
-          "before": "あれ",
-          "after": "ノートです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-218-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["car", "untendekimasen"],
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "tokens": ["くるま", "は", "うんてんできません"],
-          "distractors": ["わさび"],
-          "key": "two-249-l06"
+          "key": "two-169-l04"
         },
         {
           "kind": "drill",
@@ -1847,25 +1444,34 @@
             "en": "You are a pupil."
           },
           "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["きびだんご"],
-          "key": "two-251-l06"
+          "distractors": ["よめます"],
+          "key": "two-158-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["piano-n4", "hikemasu"],
-          "jp": "ピアノがひけます",
+          "type": "L09",
+          "words": ["self", "older-sister"],
           "meaning": {
-            "id": "Saya bisa bermain piano.",
-            "en": "I can play the piano."
+            "id": "Dia adalah kakak perempuan saya.",
+            "en": "They are my older sister."
           },
-          "decoys": [
-            {
-              "id": "rasa",
-              "en": "taste, flavor"
-            }
-          ],
-          "key": "two-252-l06j"
+          "before": "わたし",
+          "after": "あねです",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "two-172-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["japan", "cooking", "tsukuremasu"],
+          "meaning": {
+            "id": "Saya bisa membuat masakan Jepang.",
+            "en": "I can cook Japanese food."
+          },
+          "choices": ["にほんのりょうりがつくれます", "ピアノがひけます", "かんじがすこしよめます"],
+          "answer": 0,
+          "key": "two-170-l04"
         },
         {
           "kind": "drill",
@@ -1877,12 +1483,41 @@
           },
           "tokens": ["あなた", "は", "りゅうがくせい", "です"],
           "distractors": ["わさび"],
-          "key": "two-253-l06"
+          "key": "two-203-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["piano", "hikemasu"],
+          "jp": "ピアノがひけます",
+          "meaning": {
+            "id": "Saya bisa bermain piano.",
+            "en": "I can play the piano."
+          },
+          "decoys": [
+            {
+              "id": "kalau mau, silakan",
+              "en": "if you like"
+            }
+          ],
+          "key": "two-204-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["なっとう"],
+          "key": "two-205-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
           "jp": "からいりょうりがぜんぜんたべられません",
           "choices": [
             {
@@ -1890,16 +1525,121 @@
               "en": "I can't eat spicy food at all."
             },
             {
-              "id": "Saya tidak bisa menyetir mobil.",
-              "en": "I can't drive a car."
+              "id": "Saya tidak bisa makan daging babi.",
+              "en": "I can't eat pork."
             },
             {
-              "id": "Dompet saya hilang.",
-              "en": "I lost my wallet."
+              "id": "Permisi, saya tersesat, tolong tunjukkan di peta.",
+              "en": "Excuse me, I'm lost; please point it out on the map."
             }
           ],
           "answer": 0,
-          "key": "two-258-l02"
+          "key": "two-212-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "decoys": [
+            {
+              "id": "bisa menyetir",
+              "en": "can drive"
+            }
+          ],
+          "key": "two-206-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "choices": [
+            "わたしはせいとです",
+            "からいりょうりがぜんぜんたべられません",
+            "かんじがすこしよめます"
+          ],
+          "answer": 0,
+          "key": "two-213-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["over-n", "person", "teacher"],
+          "meaning": {
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
+          },
+          "before": "あのひと",
+          "after": "せんせいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-214-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "うんてんできます", "おなかいっぱい"],
+          "answer": 0,
+          "key": "two-217-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wasabi"],
+          "jp": "わさび",
+          "choices": [
+            {
+              "id": "wasabi",
+              "en": "wasabi"
+            },
+            {
+              "id": "bisa menyetir",
+              "en": "can drive"
+            },
+            {
+              "id": "kibidango (kue khas Okayama)",
+              "en": "kibidango (Okayama sweet)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-218-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["car", "untendekimasen"],
+          "meaning": {
+            "id": "Saya tidak bisa menyetir mobil.",
+            "en": "I can't drive a car."
+          },
+          "tokens": ["くるま", "は", "うんてんできません"],
+          "distractors": ["わさび"],
+          "key": "two-246-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["わさび"],
+          "key": "two-249-l06"
         },
         {
           "kind": "drill",
@@ -1915,28 +1655,135 @@
             "ピアノがひけます"
           ],
           "answer": 0,
-          "key": "two-259-l04"
+          "key": "two-256-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんです",
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "decoys": [
+            {
+              "id": "kalau mau, silakan",
+              "en": "if you like"
+            }
+          ],
+          "key": "two-250-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["おなかいっぱい"],
+          "key": "two-251-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["onaka-ippai"],
+          "jp": "おなかいっぱい",
+          "choices": [
+            {
+              "id": "kenyang sekali",
+              "en": "completely full"
+            },
+            {
+              "id": "bisa datang",
+              "en": "can come"
+            },
+            {
+              "id": "rasa",
+              "en": "taste, flavor"
+            }
+          ],
+          "answer": 0,
+          "key": "two-261-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["student", "futari"],
+          "words": ["friend", "three", "nin"],
           "meaning": {
-            "id": "Mahasiswanya dua orang.",
-            "en": "There are two students."
+            "id": "Temannya tiga orang.",
+            "en": "There are three friends."
           },
-          "before": "がくせい",
-          "after": "ふたりです",
+          "before": "ともだち",
+          "after": "さんにんです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-260-l09"
+          "key": "two-266-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            },
+            {
+              "id": "Saya tidak bisa menyetir mobil.",
+              "en": "I can't drive a car."
+            },
+            {
+              "id": "Saya bisa bermain piano.",
+              "en": "I can play the piano."
+            }
+          ],
+          "answer": 0,
+          "key": "two-258-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you"],
+          "meaning": {
+            "id": "kamu",
+            "en": "you"
+          },
+          "choices": ["あなた", "こられます", "うんてんできません"],
+          "answer": 0,
+          "key": "two-260-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["piano", "hikemasu"],
+          "jp": "ピアノがひけます",
+          "choices": [
+            {
+              "id": "Saya bisa bermain piano.",
+              "en": "I can play the piano."
+            },
+            {
+              "id": "Saya bisa membuat masakan Jepang.",
+              "en": "I can cook Japanese food."
+            },
+            {
+              "id": "Saya bisa membaca sedikit kanji.",
+              "en": "I can read a little kanji."
+            }
+          ],
+          "answer": 0,
+          "key": "two-273-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["nattou", "wasabi", "onaka-ippai", "zenzen-n4", "momo"]
+              "words": ["nattou", "wasabi"]
             },
             {
               "pattern": "kanou-neg",
@@ -1957,7 +1804,7 @@
                 },
                 {
                   "pattern": "kanou-neg",
-                  "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"],
+                  "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
                   "jp": "からいりょうりがぜんぜんたべられません",
                   "meaning": {
                     "id": "Saya sama sekali tidak bisa makan masakan pedas.",
@@ -1965,72 +1812,93 @@
                   }
                 }
               ]
+            },
+            {
+              "carrier": "肉"
             }
           ],
           "exercises": [
             "s2-listen-pork",
             "s2-read-karai",
             "s2-write-nattou",
-            "s2-match-diet",
-            "two-186-l06",
-            "two-181-l09",
+            "two-129-l05",
+            "two-140-l06",
+            "two-142-l09",
+            "s2-carrier-niku",
             "s2-write-pork",
-            "two-176-l03",
-            "two-180-l02",
-            "two-193-l06",
-            "two-195-l09",
-            "two-178-l03"
+            "two-131-l02",
+            "two-147-l06",
+            "two-149-l09",
+            "two-132-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kibidango", "aji", "yokattara", "untendekimasu", "untendekimasen"]
-            }
-          ],
-          "exercises": [
-            "two-200-l06",
-            "two-201-l07",
-            "two-203-l06",
-            "s2-match-okayama-food",
-            "two-202-l06j",
-            "two-210-l09",
-            "two-211-l04",
-            "two-204-l06j",
-            "two-214-l09",
-            "two-215-l04",
-            "two-207-l06",
-            "two-218-l09"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["kaemasu", "koraremasu"]
-            },
-            {
-              "carrier": "味"
-            },
-            {
-              "carrier": "肉"
+              "words": ["onaka-ippai", "momo", "kibidango"]
             },
             {
               "carrier": "桃"
             }
           ],
           "exercises": [
-            "two-249-l06",
+            "two-154-l06",
+            "s2-match-diet",
+            "two-156-l06",
+            "two-164-l09",
+            "two-155-l06j",
+            "two-165-l04",
+            "two-157-l06j",
+            "two-168-l09",
+            "two-169-l04",
+            "two-158-l06",
+            "two-172-l09",
+            "two-170-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["aji", "yokattara", "untendekimasu"]
+            },
+            {
+              "carrier": "味"
+            }
+          ],
+          "exercises": [
+            "two-203-l06",
             "s2-carrier-aji",
-            "two-251-l06",
-            "s2-match-pot3",
-            "two-252-l06j",
-            "s2-read-unten",
-            "two-253-l06",
-            "s2-carrier-niku",
-            "two-258-l02",
+            "two-204-l06j",
+            "s2-match-okayama-food",
+            "two-205-l06",
+            "two-212-l02",
+            "two-206-l06j",
+            "two-213-l04",
+            "two-214-l09",
             "s2-carrier-momo",
-            "two-259-l04",
-            "two-260-l09"
+            "two-217-l04",
+            "two-218-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["untendekimasen", "kaemasu", "koraremasu"]
+            }
+          ],
+          "exercises": [
+            "two-246-l06",
+            "s2-match-pot3",
+            "two-249-l06",
+            "two-256-l04",
+            "two-250-l06j",
+            "s2-read-unten",
+            "two-251-l06",
+            "two-261-l02",
+            "two-266-l09",
+            "two-258-l03",
+            "two-260-l04",
+            "two-273-l02"
           ]
         }
       ]
@@ -2052,7 +1920,7 @@
           "examples": [
             {
               "pattern": "mou-kanou-neg",
-              "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+              "words": ["onaka-ippai", "already", "taberaremasen"],
               "jp": "おなかいっぱいです、もうたべられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -2078,7 +1946,7 @@
           "lines": [
             {
               "pattern": "mou-kanou-neg",
-              "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+              "words": ["onaka-ippai", "already", "taberaremasen"],
               "jp": "おなかいっぱいです、もうたべられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -2090,7 +1958,7 @@
             [
               {
                 "pattern": "mou-kanou-neg",
-                "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+                "words": ["onaka-ippai", "already", "taberaremasen"],
                 "jp": "おなかいっぱいです、もうたべられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -2184,7 +2052,7 @@
             "^(?:おなかいっぱい|お腹いっぱい)です(?:もう)(?:たべられません|食べられません)$"
           ],
           "example": "おなかいっぱいです、もうたべられません",
-          "words": ["onaka-ippai", "mou-n4", "taberaremasen"]
+          "words": ["onaka-ippai", "already", "taberaremasen"]
         },
         {
           "key": "s3-write-station",
@@ -2210,297 +2078,24 @@
           "after": "たべられますよ",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "three-289-l09"
+          "key": "three-295-l09"
         },
         {
-          "key": "three-290-l05",
+          "key": "three-296-l05",
           "kind": "match",
-          "words": ["hiku-piano", "piano-n4", "mou-n4", "taberaremasu"]
+          "words": ["oyogemasu", "utaemasu", "hikemasu", "nattou"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["かんじ"],
-          "key": "three-308-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["utau-v"],
-          "jp": "うたう",
-          "choices": [
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "bisa datang",
-              "en": "can come"
-            },
-            {
-              "id": "rasa",
-              "en": "taste, flavor"
-            }
-          ],
-          "answer": 0,
-          "key": "three-291-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["untensuru-v"],
-          "jp": "うんてんする",
-          "choices": [
-            {
-              "id": "menyetir",
-              "en": "to drive"
-            },
-            {
-              "id": "bisa datang",
-              "en": "can come"
-            },
-            {
-              "id": "bisa menyetir",
-              "en": "can drive"
-            }
-          ],
-          "answer": 0,
-          "key": "three-299-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["pencil", "sanbon"],
-          "meaning": {
-            "id": "Pensilnya tiga batang.",
-            "en": "There are three pencils."
-          },
-          "before": "えんぴつ",
-          "after": "さんぼんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-303-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["ひらがな"],
-          "key": "three-315-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["utau-v"],
-          "jp": "うたう",
-          "choices": [
-            {
-              "id": "menyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "bisa datang",
-              "en": "can come"
-            },
-            {
-              "id": "rasa",
-              "en": "taste, flavor"
-            }
-          ],
-          "answer": 0,
-          "key": "three-292-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
-          "meaning": {
-            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-            "en": "I'm completely full, I can't eat anymore."
-          },
-          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
-          "distractors": ["うんてんする"],
-          "key": "three-318-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["box", "yottsu"],
-          "meaning": {
-            "id": "Kotaknya empat.",
-            "en": "There are four boxes."
-          },
-          "before": "はこ",
-          "after": "よっつです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-328-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokattara", "kibidango", "taberaremasu"],
-          "meaning": {
-            "id": "Kalau mau, kamu bisa makan kibidango lho.",
-            "en": "If you like, you can have some kibidango."
-          },
-          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
-          "distractors": ["ひらがな"],
-          "key": "three-320-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["katakana"],
-          "meaning": {
-            "id": "katakana",
-            "en": "katakana"
-          },
-          "choices": ["カタカナ", "こられます", "うんてんできます"],
-          "answer": 0,
-          "key": "three-329-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
-          "jp": "おなかいっぱいです、もうたべられません",
-          "meaning": {
-            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-            "en": "I'm completely full, I can't eat anymore."
-          },
-          "decoys": [
-            {
-              "id": "menyetir",
-              "en": "to drive"
-            }
-          ],
-          "key": "three-319-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["wallet", "thousand", "yen"],
-          "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
-          },
-          "before": "さいふ",
-          "after": "せんえんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-332-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokattara", "kibidango", "taberaremasu"],
-          "jp": "よかったらきびだんごがたべられますよ",
-          "meaning": {
-            "id": "Kalau mau, kamu bisa makan kibidango lho.",
-            "en": "If you like, you can have some kibidango."
-          },
-          "decoys": [
-            {
-              "id": "hiragana",
-              "en": "hiragana"
-            }
-          ],
-          "key": "three-321-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mada-n4"],
-          "meaning": {
-            "id": "masih, belum",
-            "en": "still, not yet"
-          },
-          "choices": ["まだ", "こられます", "よかったら"],
-          "answer": 0,
-          "key": "three-333-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cup-k", "five", "hundred", "yen"],
-          "meaning": {
-            "id": "Cangkirnya lima ratus yen.",
-            "en": "The cup is five hundred yen."
-          },
-          "before": "カップ",
-          "after": "ごひゃくえんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-336-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "kibidango", "momo", "kaemasu"],
-          "meaning": {
-            "id": "Di stasiun bisa beli kibidango dan buah persik.",
-            "en": "You can buy kibidango and peaches at the station."
-          },
-          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
-          "distractors": ["ひらがな"],
-          "alternatives": [
-            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
-            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
-            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
-            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
-            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
-          ],
-          "key": "three-322-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["utau-v"],
-          "meaning": {
-            "id": "menyanyi",
-            "en": "to sing"
-          },
-          "choices": ["うたう", "こられます", "あじ"],
-          "answer": 0,
-          "key": "three-337-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["coffee", "futatsu"],
-          "meaning": {
-            "id": "Minta kopi dua.",
-            "en": "Two coffees, please."
-          },
-          "before": "コーヒー",
-          "after": "ふたつください",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-340-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["カタカナ"],
-          "key": "three-370-l06"
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["よめます"],
+          "key": "three-314-l06"
         },
         {
           "kind": "drill",
@@ -2522,24 +2117,290 @@
             }
           ],
           "answer": 0,
-          "key": "three-379-l02"
+          "key": "three-294-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["taberaremasen"],
+          "jp": "たべられません",
+          "choices": [
+            {
+              "id": "tidak bisa makan",
+              "en": "can't eat"
+            },
+            {
+              "id": "bisa datang",
+              "en": "can come"
+            },
+            {
+              "id": "kalau mau, silakan",
+              "en": "if you like"
+            }
+          ],
+          "answer": 0,
+          "key": "three-304-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["teacher", "hitori"],
+          "meaning": {
+            "id": "Gurunya satu orang.",
+            "en": "There is one teacher."
+          },
+          "before": "せんせい",
+          "after": "ひとりです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-309-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["たべられます"],
+          "key": "three-321-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsukuremasu"],
+          "jp": "つくれます",
+          "choices": [
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            },
+            {
+              "id": "bisa datang",
+              "en": "can come"
+            },
+            {
+              "id": "rasa",
+              "en": "taste, flavor"
+            }
+          ],
+          "answer": 0,
+          "key": "three-298-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["onaka-ippai", "already", "taberaremasen"],
+          "meaning": {
+            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
+            "en": "I'm completely full, I can't eat anymore."
+          },
+          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
+          "distractors": ["うたえます"],
+          "key": "three-324-l06"
+        },
+        {
+          "kind": "write",
+          "target": "kanou-neg",
+          "prompt": {
+            "id": "Tulis: “Saya tidak bisa menyetir mobil.”",
+            "en": "Write: “I can't drive a car.”"
+          },
+          "accept": ["^(?:くるま|車)は(?:うんてんできません|運転できません)$"],
+          "example": "くるまはうんてんできません",
+          "words": ["car", "untendekimasen"],
+          "key": "three-325-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokattara", "kibidango", "taberaremasu"],
+          "meaning": {
+            "id": "Kalau mau, kamu bisa makan kibidango lho.",
+            "en": "If you like, you can have some kibidango."
+          },
+          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
+          "distractors": ["つくれます"],
+          "key": "three-327-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["wallet", "how-much"],
+          "meaning": {
+            "id": "Dompetnya berapa?",
+            "en": "How much is the wallet?"
+          },
+          "before": "さいふ",
+          "after": "いくらですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-334-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["onaka-ippai", "already", "taberaremasen"],
+          "jp": "おなかいっぱいです、もうたべられません",
+          "meaning": {
+            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
+            "en": "I'm completely full, I can't eat anymore."
+          },
+          "decoys": [
+            {
+              "id": "bisa memainkan",
+              "en": "can play (instrument)"
+            }
+          ],
+          "key": "three-326-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taberaremasu"],
+          "meaning": {
+            "id": "bisa makan",
+            "en": "can eat"
+          },
+          "choices": ["たべられます", "こられます", "うんてんできません"],
+          "answer": 0,
+          "key": "three-335-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["wallet", "thousand", "yen"],
+          "meaning": {
+            "id": "Dompetnya seribu yen.",
+            "en": "The wallet is a thousand yen."
+          },
+          "before": "さいふ",
+          "after": "せんえんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-338-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokattara", "kibidango", "taberaremasu"],
+          "jp": "よかったらきびだんごがたべられますよ",
+          "meaning": {
+            "id": "Kalau mau, kamu bisa makan kibidango lho.",
+            "en": "If you like, you can have some kibidango."
+          },
+          "decoys": [
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            }
+          ],
+          "key": "three-328-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["taberaremasen"],
+          "meaning": {
+            "id": "tidak bisa makan",
+            "en": "can't eat"
+          },
+          "choices": ["たべられません", "こられます", "よかったら"],
+          "answer": 0,
+          "key": "three-339-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["juice", "mittsu"],
+          "meaning": {
+            "id": "Minta jus tiga.",
+            "en": "Three juices, please."
+          },
+          "before": "ジュース",
+          "after": "みっつください",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "three-342-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "kibidango", "momo", "kaemasu"],
-          "jp": "えきできびだんごとももがかえます",
           "meaning": {
             "id": "Di stasiun bisa beli kibidango dan buah persik.",
             "en": "You can buy kibidango and peaches at the station."
           },
-          "decoys": [
+          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
+          "distractors": ["つくれます"],
+          "alternatives": [
+            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
+            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
+            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
+            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
+            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
+          ],
+          "key": "three-329-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yomemasen"],
+          "meaning": {
+            "id": "tidak bisa membaca",
+            "en": "can't read"
+          },
+          "choices": ["よめません", "こられます", "あじ"],
+          "answer": 0,
+          "key": "three-343-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["つくれます"],
+          "key": "three-376-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["station", "kibidango", "momo", "kaemasu"],
+          "jp": "えきできびだんごとももがかえます",
+          "choices": [
             {
-              "id": "hiragana",
-              "en": "hiragana"
+              "id": "Di stasiun bisa beli kibidango dan buah persik.",
+              "en": "You can buy kibidango and peaches at the station."
+            },
+            {
+              "id": "Saya bisa bermain piano.",
+              "en": "I can play the piano."
+            },
+            {
+              "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
+              "en": "I'm completely full, I can't eat anymore."
             }
           ],
-          "key": "three-371-l06j"
+          "answer": 0,
+          "key": "three-385-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["たべられます"],
+          "key": "three-378-l06"
         },
         {
           "kind": "drill",
@@ -2555,33 +2416,7 @@
             "からいりょうりがぜんぜんたべられません"
           ],
           "answer": 0,
-          "key": "three-380-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["かんじ"],
-          "key": "three-372-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["meat", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan daging.",
-            "en": "I eat meat."
-          },
-          "before": "にく",
-          "after": "たべます",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-381-l09"
+          "key": "three-386-l04"
         },
         {
           "kind": "drill",
@@ -2594,11 +2429,42 @@
           },
           "decoys": [
             {
-              "id": "hiragana",
-              "en": "hiragana"
+              "id": "bisa membuat",
+              "en": "can make"
             }
           ],
-          "key": "three-373-l06j"
+          "key": "three-379-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["curry", "eat-masu"],
+          "meaning": {
+            "id": "Apakah kamu makan kari?",
+            "en": "Do you eat curry?"
+          },
+          "before": "カレー",
+          "after": "たべますか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "three-387-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "kibidango", "momo", "kaemasu"],
+          "jp": "えきできびだんごとももがかえます",
+          "meaning": {
+            "id": "Di stasiun bisa beli kibidango dan buah persik.",
+            "en": "You can buy kibidango and peaches at the station."
+          },
+          "decoys": [
+            {
+              "id": "bisa membuat",
+              "en": "can make"
+            }
+          ],
+          "key": "three-377-l06j"
         },
         {
           "kind": "drill",
@@ -2620,12 +2486,12 @@
             }
           ],
           "answer": 0,
-          "key": "three-382-l03"
+          "key": "three-388-l03"
         },
         {
-          "key": "three-386-l05",
+          "key": "three-392-l05",
           "kind": "match",
-          "words": ["sorry", "who", "who-polite", "yes"]
+          "words": ["yes", "no", "friend", "family"]
         },
         {
           "kind": "drill",
@@ -2637,51 +2503,43 @@
           },
           "choices": ["がくせい", "こられます", "うんてんできません"],
           "answer": 0,
-          "key": "three-384-l04"
+          "key": "three-390-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["untensuru-v"],
-          "jp": "うんてんする",
+          "words": ["taberaremasu"],
+          "jp": "たべられます",
           "choices": [
             {
-              "id": "menyetir",
-              "en": "to drive"
+              "id": "bisa makan",
+              "en": "can eat"
             },
             {
               "id": "bisa datang",
               "en": "can come"
             },
             {
-              "id": "bisa menyetir",
-              "en": "can drive"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             }
           ],
           "answer": 0,
-          "key": "three-383-l03"
+          "key": "three-389-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["hiku-piano"],
-          "jp": "ひく",
-          "choices": [
-            {
-              "id": "memainkan (piano/gitar)",
-              "en": "to play (piano/guitar)"
-            },
-            {
-              "id": "bisa datang",
-              "en": "can come"
-            },
-            {
-              "id": "rasa",
-              "en": "taste, flavor"
-            }
-          ],
+          "type": "L09",
+          "words": ["ramen", "eat-masu"],
+          "meaning": {
+            "id": "Apakah kamu makan ramen?",
+            "en": "Do you eat ramen?"
+          },
+          "before": "ラーメン",
+          "after": "たべますか",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "three-385-l02"
+          "key": "three-396-l09"
         }
       ],
       "sessions": [
@@ -2697,7 +2555,7 @@
               "examples": [
                 {
                   "pattern": "mou-kanou-neg",
-                  "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+                  "words": ["onaka-ippai", "already", "taberaremasen"],
                   "jp": "おなかいっぱいです、もうたべられません",
                   "meaning": {
                     "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -2719,50 +2577,50 @@
           "exercises": [
             "s3-listen-full",
             "s3-read-station",
-            "three-289-l09",
-            "three-290-l05",
+            "three-295-l09",
+            "three-296-l05",
             "s3-write-full",
-            "three-308-l06",
-            "three-291-l03",
+            "three-314-l06",
+            "three-294-l02",
             "s3-write-station",
-            "three-299-l02",
-            "three-303-l09",
-            "three-315-l06",
-            "three-292-l02"
+            "three-304-l03",
+            "three-309-l09",
+            "three-321-l06",
+            "three-298-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-318-l06",
-            "three-328-l09",
-            "three-320-l06",
-            "three-329-l04",
-            "three-319-l06j",
-            "three-332-l09",
-            "three-321-l06j",
-            "three-333-l04",
-            "three-336-l09",
-            "three-322-l06",
-            "three-337-l04",
-            "three-340-l09"
+            "three-324-l06",
+            "three-325-l07",
+            "three-327-l06",
+            "three-334-l09",
+            "three-326-l06j",
+            "three-335-l04",
+            "three-338-l09",
+            "three-328-l06j",
+            "three-339-l04",
+            "three-342-l09",
+            "three-329-l06",
+            "three-343-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-370-l06",
-            "three-379-l02",
-            "three-371-l06j",
-            "three-380-l04",
-            "three-372-l06",
-            "three-381-l09",
-            "three-373-l06j",
-            "three-382-l03",
-            "three-386-l05",
-            "three-384-l04",
-            "three-383-l03",
-            "three-385-l02"
+            "three-376-l06",
+            "three-385-l02",
+            "three-378-l06",
+            "three-386-l04",
+            "three-379-l06j",
+            "three-387-l09",
+            "three-377-l06j",
+            "three-388-l03",
+            "three-392-l05",
+            "three-390-l04",
+            "three-389-l03",
+            "three-396-l09"
           ]
         }
       ]
@@ -2851,7 +2709,7 @@
               },
               {
                 "pattern": "mou-kanou-neg",
-                "words": ["mou-n4", "taberaremasen"],
+                "words": ["already", "taberaremasen"],
                 "jp": "もうたべられません",
                 "meaning": {
                   "id": "Saya sudah tidak sanggup makan lagi.",
@@ -2876,7 +2734,7 @@
             },
             {
               "pattern": "mou-kanou-neg",
-              "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+              "words": ["onaka-ippai", "already", "taberaremasen"],
               "jp": "おなかいっぱいです、もうたべられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -2897,7 +2755,7 @@
               },
               {
                 "pattern": "mou-kanou-neg",
-                "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+                "words": ["onaka-ippai", "already", "taberaremasen"],
                 "jp": "おなかいっぱいです、もうたべられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -2969,7 +2827,7 @@
           },
           "accept": ["^(?:もう)(?:たべられません|食べられません)$"],
           "example": "もうたべられません",
-          "words": ["mou-n4", "taberaremasen"]
+          "words": ["already", "taberaremasen"]
         },
         {
           "kind": "drill",
@@ -2980,28 +2838,28 @@
             "en": "Is there pork in this dish?"
           },
           "tokens": ["この", "りょうり", "に", "ぶたにく", "が", "あります", "か"],
-          "distractors": ["うたう"],
+          "distractors": ["よめません"],
           "alternatives": [["ぶたにく", "が", "この", "りょうり", "に", "あります", "か"]],
-          "key": "four-423-l06"
+          "key": "four-429-l06"
         },
         {
-          "key": "four-426-l05",
+          "key": "four-432-l05",
           "kind": "match",
-          "words": ["oyogemasu", "utaemasu", "hikemasu", "nattou"]
+          "words": ["untendekimasen", "kaemasu", "koraremasu"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bento", "eat-masu"],
+          "words": ["ramen", "delicious"],
           "meaning": {
-            "id": "Apakah kamu makan bekal?",
-            "en": "Do you eat a boxed lunch?"
+            "id": "Ramennya enak.",
+            "en": "The ramen is tasty."
           },
-          "before": "おべんとう",
-          "after": "たべますか",
-          "choices": ["を", "も", "の"],
+          "before": "ラーメン",
+          "after": "おいしいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-432-l09"
+          "key": "four-438-l09"
         },
         {
           "kind": "drill",
@@ -3023,29 +2881,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-422-l03"
+          "key": "four-428-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["piano-n4"],
-          "jp": "ピアノ",
+          "words": ["taberaremasu"],
+          "jp": "たべられます",
           "choices": [
             {
-              "id": "piano",
-              "en": "piano"
+              "id": "bisa makan",
+              "en": "can eat"
             },
             {
               "id": "bisa datang",
               "en": "can come"
             },
             {
-              "id": "rasa",
-              "en": "taste, flavor"
+              "id": "tidak bisa menyetir",
+              "en": "can't drive"
             }
           ],
           "answer": 0,
-          "key": "four-428-l02"
+          "key": "four-434-l02"
         },
         {
           "kind": "drill",
@@ -3056,32 +2914,32 @@
             "en": "No, it's chicken so you can eat it."
           },
           "tokens": ["いいえ、", "とりにく", "ですから", "たべられます"],
-          "distractors": ["まだ"],
-          "key": "four-430-l06"
+          "distractors": ["よめません"],
+          "key": "four-436-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["coffee", "drink-masu"],
+          "words": ["curry", "spicy"],
           "meaning": {
-            "id": "Apakah kamu minum kopi?",
-            "en": "Do you drink coffee?"
+            "id": "Karinya pedas.",
+            "en": "The curry is spicy."
           },
-          "before": "コーヒー",
-          "after": "のみますか",
-          "choices": ["を", "も", "の"],
+          "before": "カレー",
+          "after": "からいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-439-l09"
+          "key": "four-445-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hiku-piano"],
-          "jp": "ひく",
+          "words": ["yomemasen"],
+          "jp": "よめません",
           "choices": [
             {
-              "id": "memainkan (piano/gitar)",
-              "en": "to play (piano/guitar)"
+              "id": "tidak bisa membaca",
+              "en": "can't read"
             },
             {
               "id": "bisa datang",
@@ -3093,7 +2951,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-427-l03"
+          "key": "four-433-l03"
         },
         {
           "kind": "drill",
@@ -3109,33 +2967,33 @@
             "いいえ、とりにくですからたべられます"
           ],
           "answer": 0,
-          "key": "four-454-l04"
+          "key": "four-460-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["カタカナ"],
-          "key": "four-455-l06"
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["たべられません"],
+          "key": "four-461-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["curry", "spicy"],
+          "words": ["this-n", "bread", "bad-taste"],
           "meaning": {
-            "id": "Karinya pedas.",
-            "en": "The curry is spicy."
+            "id": "Roti ini tidak enak.",
+            "en": "This bread tastes bad."
           },
-          "before": "カレー",
-          "after": "からいです",
+          "before": "このパン",
+          "after": "まずいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-456-l09"
+          "key": "four-462-l09"
         },
         {
           "kind": "write",
@@ -3147,31 +3005,31 @@
           "accept": ["^(?:いいえ)(?:とりにく|鳥肉|鶏肉)ですから(?:たべられます|食べられます)$"],
           "example": "いいえ、とりにくですからたべられます",
           "words": ["no", "chicken", "taberaremasu"],
-          "key": "four-462-l07"
+          "key": "four-468-l07"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["untensuru-v"],
+          "words": ["oyogemasu"],
           "meaning": {
-            "id": "menyetir",
-            "en": "to drive"
+            "id": "bisa berenang",
+            "en": "can swim"
           },
-          "choices": ["うんてんする", "こられます", "うんてんできます"],
+          "choices": ["およげます", "こられます", "うんてんできます"],
           "answer": 0,
-          "key": "four-458-l04"
+          "key": "four-464-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["ひらがな"],
-          "key": "four-460-l06"
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["およげます"],
+          "key": "four-466-l06"
         },
         {
           "kind": "write",
@@ -3185,21 +3043,21 @@
           ],
           "example": "このりょうりにぶたにくがありますか",
           "words": ["this-n", "cooking", "pork", "aru-masu"],
-          "key": "four-457-l07"
+          "key": "four-463-l07"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["coffee", "hot"],
+          "words": ["this-n", "bag", "big"],
           "meaning": {
-            "id": "Kopinya panas.",
-            "en": "The coffee is hot."
+            "id": "Tas ini besar.",
+            "en": "This bag is big."
           },
-          "before": "コーヒー",
-          "after": "あついです",
+          "before": "このかばん",
+          "after": "おおきいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-461-l09"
+          "key": "four-467-l09"
         },
         {
           "kind": "drill",
@@ -3215,45 +3073,45 @@
             "くるまはうんてんできません"
           ],
           "answer": 0,
-          "key": "four-459-l04"
+          "key": "four-465-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["カタカナ"],
-          "key": "four-465-l06"
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["よめません"],
+          "key": "four-471-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "bread", "bad-taste"],
+          "words": ["classroom", "quiet"],
           "meaning": {
-            "id": "Roti ini tidak enak.",
-            "en": "This bread tastes bad."
+            "id": "Kelasnya tenang.",
+            "en": "The classroom is quiet."
           },
-          "before": "このパン",
-          "after": "まずいです",
+          "before": "きょうしつ",
+          "after": "しずかです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-466-l09"
+          "key": "four-476-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hiku-piano"],
+          "words": ["utaemasu"],
           "meaning": {
-            "id": "memainkan (piano/gitar)",
-            "en": "to play (piano/guitar)"
+            "id": "bisa menyanyi",
+            "en": "can sing"
           },
-          "choices": ["ひく", "こられます", "あじ"],
+          "choices": ["うたえます", "こられます", "うんてんできます"],
           "answer": 0,
-          "key": "four-463-l04"
+          "key": "four-469-l04"
         }
       ],
       "sessions": [
@@ -3263,32 +3121,32 @@
             "s4-listen-diner1",
             "s4-read-diner2",
             "s4-write-diner1",
-            "four-423-l06",
-            "four-426-l05",
-            "four-432-l09",
+            "four-429-l06",
+            "four-432-l05",
+            "four-438-l09",
             "s4-write-diner2",
-            "four-422-l03",
-            "four-428-l02",
-            "four-430-l06",
-            "four-439-l09",
-            "four-427-l03"
+            "four-428-l03",
+            "four-434-l02",
+            "four-436-l06",
+            "four-445-l09",
+            "four-433-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-454-l04",
-            "four-455-l06",
-            "four-456-l09",
-            "four-462-l07",
-            "four-458-l04",
-            "four-460-l06",
-            "four-457-l07",
-            "four-461-l09",
-            "four-459-l04",
-            "four-465-l06",
-            "four-466-l09",
-            "four-463-l04"
+            "four-460-l04",
+            "four-461-l06",
+            "four-462-l09",
+            "four-468-l07",
+            "four-464-l04",
+            "four-466-l06",
+            "four-463-l07",
+            "four-467-l09",
+            "four-465-l04",
+            "four-471-l06",
+            "four-476-l09",
+            "four-469-l04"
           ]
         }
       ]
@@ -3311,7 +3169,7 @@
           },
           "accept": ["^(?:ぴあの)が(?:ひけます|弾けます)$"],
           "example": "ピアノがひけます",
-          "words": ["piano-n4", "hikemasu"]
+          "words": ["piano", "hikemasu"]
         },
         {
           "key": "palm-kanou-neg",
@@ -3325,7 +3183,7 @@
             "^(?:からい|辛い)(?:りょうり|料理)が(?:ぜんぜん|全然)(?:たべられません|食べられません)$"
           ],
           "example": "からいりょうりがぜんぜんたべられません",
-          "words": ["spicy", "cooking", "zenzen-n4", "taberaremasen"]
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"]
         },
         {
           "key": "palm-mou-neg",
@@ -3397,7 +3255,7 @@
               },
               {
                 "pattern": "mou-kanou-neg",
-                "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+                "words": ["onaka-ippai", "already", "taberaremasen"],
                 "jp": "おなかいっぱいです、もうたべられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -3430,44 +3288,44 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["まだ"],
-          "key": "palm-498-l06"
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["たべられます"],
+          "key": "palm-504-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that-n", "shop", "what-kind"],
+          "words": ["supermarket", "fruit", "cheap"],
           "meaning": {
-            "id": "Toko itu toko seperti apa?",
-            "en": "What kind of shop is that?"
+            "id": "Buah di supermarket murah.",
+            "en": "Fruit is cheap at the supermarket."
           },
-          "before": "そのみせ",
-          "after": "どんなみせですか",
+          "before": "スーパー",
+          "after": "くだものがやすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "palm-500-l09"
+          "key": "palm-506-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanji", "little", "yomemasu"],
+          "words": ["piano", "hikemasu"],
           "meaning": {
-            "id": "Saya bisa membaca sedikit kanji.",
-            "en": "I can read a little kanji."
+            "id": "Saya bisa bermain piano.",
+            "en": "I can play the piano."
           },
           "choices": [
-            "かんじがすこしよめます",
+            "ピアノがひけます",
             "いいえ、とりにくですからたべられます",
-            "おなかいっぱいです、もうたべられません"
+            "えきできびだんごとももがかえます"
           ],
           "answer": 0,
-          "key": "palm-501-l04"
+          "key": "palm-507-l04"
         },
         {
           "kind": "drill",
@@ -3489,7 +3347,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-502-l03"
+          "key": "palm-508-l03"
         },
         {
           "kind": "drill",
@@ -3511,49 +3369,49 @@
             }
           ],
           "answer": 0,
-          "key": "palm-499-l02"
+          "key": "palm-505-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["うんてんする"],
-          "key": "palm-503-l06"
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["よめません"],
+          "key": "palm-509-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "shop", "ramen", "delicious"],
+          "words": ["indonesia", "cooking", "what-kind"],
           "meaning": {
-            "id": "Ramen di toko ini enak.",
-            "en": "This shop's ramen is tasty."
+            "id": "Masakan Indonesia seperti apa?",
+            "en": "What is Indonesian food like?"
           },
-          "before": "このみせ",
-          "after": "ラーメンがおいしいです",
+          "before": "インドネシアりょうり",
+          "after": "どんなりょうりですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "palm-505-l09"
+          "key": "palm-511-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["japan", "cooking", "tsukuremasu"],
+          "words": ["pork", "taberaremasen"],
           "meaning": {
-            "id": "Saya bisa membuat masakan Jepang.",
-            "en": "I can cook Japanese food."
+            "id": "Saya tidak bisa makan daging babi.",
+            "en": "I can't eat pork."
           },
           "choices": [
-            "にほんのりょうりがつくれます",
-            "いいえ、とりにくですからたべられます",
-            "えきできびだんごとももがかえます"
+            "ぶたにくがたべられません",
+            "このりょうりにぶたにくがありますか",
+            "よかったらきびだんごがたべられますよ"
           ],
           "answer": 0,
-          "key": "palm-506-l04"
+          "key": "palm-512-l04"
         }
       ],
       "sessions": [
@@ -3562,16 +3420,16 @@
           "exercises": [
             "palm-kanou",
             "palm-listen",
-            "palm-498-l06",
-            "palm-500-l09",
-            "palm-501-l04",
-            "palm-502-l03",
+            "palm-504-l06",
+            "palm-506-l09",
+            "palm-507-l04",
+            "palm-508-l03",
             "palm-kanou-neg",
-            "palm-499-l02",
-            "palm-503-l06",
+            "palm-505-l02",
+            "palm-509-l06",
             "palm-mou-neg",
-            "palm-505-l09",
-            "palm-506-l04"
+            "palm-511-l09",
+            "palm-512-l04"
           ]
         }
       ]
@@ -3608,7 +3466,7 @@
           },
           "accept": ["^(?:かんじ|漢字)が(?:まだ)(?:よめません|読めません)$"],
           "example": "かんじがまだよめません",
-          "words": ["kanji", "mada-n4", "yomemasen"]
+          "words": ["kanji-n", "not-yet", "yomemasen"]
         },
         {
           "key": "rev-mou-neg",
@@ -3622,7 +3480,7 @@
             "^(?:おなかいっぱい|お腹いっぱい)です(?:もう)(?:たべられません|食べられません)$"
           ],
           "example": "おなかいっぱいです、もうたべられません",
-          "words": ["onaka-ippai", "mou-n4", "taberaremasen"]
+          "words": ["onaka-ippai", "already", "taberaremasen"]
         },
         {
           "key": "rev-listen",
@@ -3639,7 +3497,7 @@
             },
             {
               "pattern": "mou-kanou-neg",
-              "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+              "words": ["onaka-ippai", "already", "taberaremasen"],
               "jp": "おなかいっぱいです、もうたべられません",
               "meaning": {
                 "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -3660,7 +3518,7 @@
               },
               {
                 "pattern": "mou-kanou-neg",
-                "words": ["onaka-ippai", "mou-n4", "taberaremasen"],
+                "words": ["onaka-ippai", "already", "taberaremasen"],
                 "jp": "おなかいっぱいです、もうたべられません",
                 "meaning": {
                   "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -3691,7 +3549,7 @@
             [
               {
                 "pattern": "kanou",
-                "words": ["kanji", "little", "yomemasu"],
+                "words": ["kanji-n", "little", "yomemasu"],
                 "jp": "かんじがすこしよめます",
                 "meaning": {
                   "id": "Saya bisa membaca sedikit kanji.",
@@ -3700,7 +3558,7 @@
               },
               {
                 "pattern": "kanou-neg",
-                "words": ["kanji", "mada-n4", "yomemasen"],
+                "words": ["kanji-n", "not-yet", "yomemasen"],
                 "jp": "かんじがまだよめません",
                 "meaning": {
                   "id": "Saya belum bisa membaca kanji.",
@@ -3718,17 +3576,7 @@
         {
           "key": "rev-match-diet",
           "kind": "match",
-          "words": ["nattou", "wasabi", "onaka-ippai", "zenzen-n4"]
-        },
-        {
-          "key": "rev-match-scripts",
-          "kind": "match",
-          "words": ["kanji", "hiragana", "katakana", "mada-n4"]
-        },
-        {
-          "key": "rev-match-skills",
-          "kind": "match",
-          "words": ["utau-v", "untensuru-v", "hiku-piano", "piano-n4", "mou-n4"]
+          "words": ["nattou", "wasabi", "onaka-ippai"]
         },
         {
           "key": "rev-match-pot-1",
@@ -3748,30 +3596,30 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["piano-n4", "hikemasu"],
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
           "meaning": {
-            "id": "Saya bisa bermain piano.",
-            "en": "I can play the piano."
+            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
+            "en": "I can't eat spicy food at all."
           },
           "choices": [
-            "ピアノがひけます",
-            "いいえ、とりにくですからたべられます",
-            "えきできびだんごとももがかえます"
+            "からいりょうりがぜんぜんたべられません",
+            "このりょうりにぶたにくがありますか",
+            "おなかいっぱいです、もうたべられません"
           ],
           "answer": 0,
-          "key": "review-530-l04"
+          "key": "review-536-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["うたう"],
-          "key": "review-532-l06"
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["たべられません"],
+          "key": "review-538-l06"
         },
         {
           "kind": "drill",
@@ -3793,43 +3641,77 @@
             }
           ],
           "answer": 0,
-          "key": "review-533-l03"
+          "key": "review-539-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "dictionary", "what-kind"],
+          "words": ["bed", "aru-masu"],
           "meaning": {
-            "id": "Kamus ini kamus seperti apa?",
-            "en": "What kind of dictionary is this?"
+            "id": "Ada kasur.",
+            "en": "There's a bed."
           },
-          "before": "このじしょ",
-          "after": "どんなじしょですか",
-          "choices": ["は", "の", "に"],
+          "before": "ベッド",
+          "after": "あります",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "review-534-l09"
+          "key": "review-540-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["station", "kibidango", "momo", "kaemasu"],
-          "jp": "えきできびだんごとももがかえます",
+          "words": ["this-n", "cooking", "pork", "aru-masu"],
+          "jp": "このりょうりにぶたにくがありますか",
           "choices": [
             {
-              "id": "Di stasiun bisa beli kibidango dan buah persik.",
-              "en": "You can buy kibidango and peaches at the station."
+              "id": "Apakah di masakan ini ada daging babi?",
+              "en": "Is there pork in this dish?"
+            },
+            {
+              "id": "Saya tidak bisa menyetir mobil.",
+              "en": "I can't drive a car."
             },
             {
               "id": "Tidak, karena ini daging ayam, kamu bisa memakannya.",
               "en": "No, it's chicken so you can eat it."
-            },
-            {
-              "id": "Kalau mau, kamu bisa makan kibidango lho.",
-              "en": "If you like, you can have some kibidango."
             }
           ],
           "answer": 0,
-          "key": "review-531-l02"
+          "key": "review-537-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikemasu"],
+          "meaning": {
+            "id": "bisa memainkan",
+            "en": "can play (instrument)"
+          },
+          "choices": ["ひけます", "こられます", "うんてんできます"],
+          "answer": 0,
+          "key": "review-541-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oyogemasu"],
+          "jp": "およげます",
+          "choices": [
+            {
+              "id": "bisa berenang",
+              "en": "can swim"
+            },
+            {
+              "id": "bisa datang",
+              "en": "can come"
+            },
+            {
+              "id": "bisa menyetir",
+              "en": "can drive"
+            }
+          ],
+          "answer": 0,
+          "key": "review-542-l03"
         }
       ],
       "sessions": [
@@ -3837,21 +3719,21 @@
           "cards": [],
           "exercises": [
             "rev-kanou",
-            "rev-match-okayama-food",
             "rev-listen",
+            "rev-match-okayama-food",
+            "review-536-l04",
+            "review-538-l06",
+            "review-539-l03",
+            "review-540-l09",
             "rev-match-diet",
-            "review-530-l04",
-            "rev-match-scripts",
-            "review-532-l06",
-            "rev-match-skills",
-            "review-533-l03",
-            "rev-match-pot-1",
-            "review-534-l09",
             "rev-kanou-neg",
+            "rev-match-pot-1",
+            "review-537-l02",
             "rev-match-pot-2",
+            "review-541-l04",
             "rev-mou-neg",
             "rev-match-pot-3",
-            "review-531-l02"
+            "review-542-l03"
           ]
         }
       ]

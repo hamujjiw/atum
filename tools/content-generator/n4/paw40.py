@@ -12,35 +12,25 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-40 ---
-        n4_word('akeru-v', 'あける', 'membuka (transitif)', 'to open (something)', '開ける'),
-        n4_word('shimeru-v', 'しめる', 'menutup (transitif)', 'to close (something)', '閉める'),
         n4_word('ryokan', 'りょかん', 'penginapan tradisional Jepang', 'traditional Japanese inn', '旅館'),
         n4_word('oku-v', 'おく', 'meletakkan', 'to place, to put', '置く'),
         n4_word('kagi', 'かぎ', 'kunci', 'key', '鍵'),
         n4_word('denki', 'でんき', 'lampu, listrik', 'light, electricity', '電気'),
         n4_word('eakon', 'エアコン', 'AC (pendingin ruangan)', 'air conditioner'),
-        n4_word('yoyaku', 'よやく', 'reservasi', 'reservation', '予約'),
-        n4_word('junbi', 'じゅんび', 'persiapan', 'preparation', '準備'),
         n4_word('suutsukeesu', 'スーツケース', 'koper', 'suitcase'),
         n4_word('taoru', 'タオル', 'handuk', 'towel'),
         n4_word('futon', 'ふとん', 'futon (kasur lipat Jepang)', 'futon', '布団'),
         n4_word('katazukeru-v', 'かたづける', 'membereskan', 'to tidy up', '片付ける'),
         n4_word('naraberu-v', 'ならべる', 'menata, menyusun berjajar', 'to arrange, to line up', '並べる'),
         n4_word('shimau-v', 'しまう', 'menyimpan, membereskan', 'to put away'),
-        n4_word('kowareru-v', 'こわれる', 'rusak', 'to break (intransitive)', '壊れる'),
         n4_word('otosu-v', 'おとす', 'menjatuhkan', 'to drop', '落とす'),
-        n4_word('machigaeru-v', 'まちがえる', 'salah, keliru', 'to make a mistake', '間違える'),
-        n4_word('zenbu', 'ぜんぶ', 'semuanya', 'all, everything', '全部'),
         n4_word('sonomama', 'そのまま', 'biarkan begitu saja', 'as it is'),
         n4_word('arakajime', 'あらかじめ', 'sebelumnya, terlebih dahulu', 'in advance'),
         # --- Bentuk -te untuk pola てあります / ておきます / てしまいました ---
-        form('akete', 'あけて', 'membuka (bentuk -te)', 'open (-te)', '開けて'),
-        form('shimete', 'しめて', 'menutup (bentuk -te)', 'close (-te)', '閉めて'),
         form('oite', 'おいて', 'meletakkan (bentuk -te)', 'put (-te)', '置いて'),
         form('narabete', 'ならべて', 'menata (bentuk -te)', 'arrange (-te)', '並べて'),
         form('katazukete', 'かたづけて', 'membereskan (bentuk -te)', 'tidy up (-te)', '片付けて'),
         form('yoyakushite', 'よやくして', 'memesan reservasi (bentuk -te)', 'reserve (-te)', '予約して'),
-        form('katte', 'かって', 'membeli (bentuk -te)', 'buy (-te)', '買って'),
         form('shimatte', 'しまって', 'menyimpan (bentuk -te)', 'put away (-te)'),
         form('wasurete', 'わすれて', 'lupa (bentuk -te)', 'forget (-te)', '忘れて'),
         form('kowarete', 'こわれて', 'rusak (bentuk -te)', 'break (-te)', '壊れて'),
@@ -82,26 +72,26 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('開', 'akeru-v', 'あ'),
-        p.make_carrier('閉', 'shimeru-v', 'し'),
+        p.make_carrier('開', 'open-tr', 'あ'),
+        p.make_carrier('閉', 'close-tr', 'し'),
         p.make_carrier('旅', 'ryokan', 'りょ'),
         p.make_carrier('館', 'ryokan', 'かん'),
         p.make_carrier('置', 'oku-v', 'お'),
-        p.make_carrier('忘', 'wasureru-v', 'わす'),
+        p.make_carrier('忘', 'forget-v', 'わす'),
     ]
 
     # --- Langkah 1: te-arimasu ---
-    MADO_ARU = L('{window}が{akete}あります', 'Jendelanya sudah dibuka (sengaja).', 'The window has been left open.', 'te-arimasu')
-    DOA_ARU = L('{door}が{shimete}あります', 'Pintunya sudah ditutup.', 'The door has been closed.', 'te-arimasu')
+    MADO_ARU = L('{window}が{open-te}あります', 'Jendelanya sudah dibuka (sengaja).', 'The window has been left open.', 'te-arimasu')
+    DOA_ARU = L('{door}が{close-te}あります', 'Pintunya sudah ditutup.', 'The door has been closed.', 'te-arimasu')
     TAORU_ARU = L('{room}に{taoru}が{oite}あります', 'Di kamar sudah ditaruh handuk.', 'Towels have been placed in the room.', 'te-arimasu')
     FUTON_ARU = L('{ryokan}に{futon}が{narabete}あります', 'Di ryokan futon-nya sudah ditata.', 'Futons have been laid out at the ryokan.', 'te-arimasu')
     RYOKAN_YOYAKU_ARU = L('{ryokan}は{yoyakushite}あります', 'Ryokan-nya sudah dipesan.', 'The ryokan has already been reserved.', 'te-arimasu')
     HEYA_KATAZUKETE = L('{room}が{katazukete}あります', 'Kamarnya sudah dibereskan.', 'The room has been tidied up.', 'te-arimasu')
 
     # --- Langkah 2: te-okimasu ---
-    KIPPU_OKU = L('{arakajime}{ticket}を{katte}おきます', 'Saya beli tiket terlebih dahulu.', "I'll buy the ticket in advance.", 'te-okimasu')
+    KIPPU_OKU = L('{arakajime}{ticket}を{buy-te}おきます', 'Saya beli tiket terlebih dahulu.', "I'll buy the ticket in advance.", 'te-okimasu')
     YOYAKU_OKU = L('{ryokan}を{yoyakushite}おきます', 'Saya pesan ryokan dulu sebagai persiapan.', "I'll reserve the ryokan in advance.", 'te-okimasu')
-    HEYA_OKU = L('{junbi}の{room}を{katazukete}おきます', 'Saya bereskan kamar untuk persiapan.', "I'll tidy up the room to get ready.", 'te-okimasu')
+    HEYA_OKU = L('{prep-n}の{room}を{katazukete}おきます', 'Saya bereskan kamar untuk persiapan.', "I'll tidy up the room to get ready.", 'te-okimasu')
     DENKI_OKU = L('{denki}と{eakon}は{sonomama}にしておきます', 'Lampu dan AC-nya saya biarkan begitu saja.', "I'll leave the lights and AC as they are.", 'te-okimasu')
     SUITCASE_OKU = L('{suutsukeesu}に{luggage}を{shimatte}おきます', 'Saya simpan barang bawaan di koper dulu.', "I'll pack the luggage into the suitcase ahead of time.", 'te-okimasu')
     TAORU_OKU = L('{taoru}をここに{oite}おきます', 'Saya taruh handuknya di sini dulu.', "I'll put the towels here in advance.", 'te-okimasu')
@@ -112,17 +102,15 @@ def _build():
     KIPPU_NAKUSHITA = L('{ticket}を{nakushite}しまいました', 'Yah, tiket saya hilang.', 'Oh no, I lost my ticket.', 'te-shimaimashita')
     SAIFU_OTOSHITA = L('{wallet}を{otoshite}しまいました', 'Aduh, dompet saya terjatuh.', 'Oh no, I dropped my wallet.', 'te-shimaimashita')
     MICHI_MACHIGAETA = L('{road}を{machigaete}しまいました', 'Yah, saya salah jalan.', 'Oh no, I took the wrong road.', 'te-shimaimashita')
-    ZENBU_TABETA = L('{kibidango}を{zenbu}{tabete}しまいました', 'Saya sudah menghabiskan semua kibidango.', 'I finished eating all the kibidango.', 'te-shimaimashita')
+    ZENBU_TABETA = L('{kibidango}を{all-n}{tabete}しまいました', 'Saya sudah menghabiskan semua kibidango.', 'I finished eating all the kibidango.', 'te-shimaimashita')
 
     groups = {
-        'inn': ['akeru-v', 'shimeru-v', 'ryokan', 'oku-v'],
-        'room-it': ['kagi', 'denki', 'eakon', 'futon'],
-        'prep': ['yoyaku', 'junbi', 'suutsukeesu', 'taoru', 'arakajime'],
+        'room-it': ['ryokan', 'oku-v', 'kagi', 'denki', 'eakon', 'futon'],
+        'prep': ['suutsukeesu', 'taoru', 'arakajime'],
         'arrange': ['katazukeru-v', 'naraberu-v', 'shimau-v', 'sonomama'],
-        'oops': ['kowareru-v', 'otosu-v', 'machigaeru-v', 'zenbu'],
-        'te-1': ['akete', 'shimete', 'oite', 'narabete', 'katazukete'],
-        'te-2': ['yoyakushite', 'katte', 'shimatte', 'tabete'],
-        'te-3': ['wasurete', 'kowarete', 'otoshite', 'machigaete', 'nakushite'],
+        'te-1': ['oite', 'narabete', 'katazukete'],
+        'te-2': ['yoyakushite', 'shimatte', 'tabete'],
+        'te-3': ['otosu-v', 'wasurete', 'kowarete', 'otoshite', 'machigaete', 'nakushite'],
     }
 
     steps = [
@@ -131,7 +119,7 @@ def _build():
             'Sudah dalam keadaan...',
             'Already set up',
             [
-                {'words': [*groups['inn'], *groups['room-it'], *groups['te-1'], 'yoyakushite', 'taoru']},
+                {'words': [*groups['room-it'], *groups['te-1'], 'yoyakushite', 'taoru']},
                 p.pattern(
                     'te-arimasu',
                     'Pakai NがV(transitif)てあります untuk keadaan benda yang sengaja sudah disiapkan: まどがあけてあります.',
@@ -146,12 +134,12 @@ def _build():
             [
                 understand('s1-listen-mado', 'listen', [MADO_ARU], [DOA_ARU], [HEYA_KATAZUKETE]),
                 understand('s1-read-futon', 'read', [FUTON_ARU], [RYOKAN_YOYAKU_ARU], [MADO_ARU]),
-                p.carrier_q('s1-carrier-akeru', 'akeru-v', ['akeru-v', 'shimeru-v', 'oku-v']),
-                p.carrier_q('s1-carrier-shimeru', 'shimeru-v', ['shimeru-v', 'akeru-v', 'oku-v']),
+                p.carrier_q('s1-carrier-akeru', 'open-tr', ['open-tr', 'close-tr', 'oku-v']),
+                p.carrier_q('s1-carrier-shimeru', 'close-tr', ['close-tr', 'open-tr', 'oku-v']),
                 p.write(
                     's1-write-mado',
                     'te-arimasu',
-                    '{window}が{akete}あります',
+                    '{window}が{open-te}あります',
                     'Bilang jendelanya sudah dibuka (sengaja disiapkan).',
                     'Say the window has been left open.',
                 ),
@@ -162,7 +150,6 @@ def _build():
                     'Bilang di ryokan futon-nya sudah ditata.',
                     'Say futons have been arranged at the ryokan.',
                 ),
-                match('s1-match-inn', groups['inn']),
                 match('s1-match-room', groups['room-it']),
                 match('s1-match-te1', groups['te-1']),
             ],
@@ -172,7 +159,7 @@ def _build():
             'Siapkan dulu',
             'Prepare in advance',
             [
-                {'words': ['yoyaku', 'junbi', 'suutsukeesu', 'arakajime', *groups['arrange'], 'katte', 'shimatte', 'tabete']},
+                {'words': ['suutsukeesu', 'arakajime', *groups['arrange'], 'shimatte', 'tabete']},
                 p.pattern(
                     'te-okimasu',
                     'Pakai Vておきます untuk melakukan persiapan lebih dulu sebelum acara/perjalanan: きっぷをかっておきます.',
@@ -189,11 +176,11 @@ def _build():
                 understand('s2-read-denki', 'read', [DENKI_OKU], [SUITCASE_OKU], [HEYA_OKU]),
                 p.carrier_q('s2-carrier-ryokan', 'ryokan', ['ryokan', 'futon', 'kagi']),
                 p.carrier_q('s2-carrier-oku', 'oku-v', ['oku-v', 'katazukeru-v', 'naraberu-v']),
-                p.carrier_q('s2-carrier-wasure', 'wasureru-v', ['wasureru-v', 'oku-v', 'shimau-v']),
+                p.carrier_q('s2-carrier-wasure', 'forget-v', ['forget-v', 'oku-v', 'shimau-v']),
                 p.write(
                     's2-write-kippu',
                     'te-okimasu',
-                    '{arakajime}{ticket}を{katte}おきます',
+                    '{arakajime}{ticket}を{buy-te}おきます',
                     'Bilang kamu membeli tiket terlebih dahulu.',
                     "Say you'll buy the ticket in advance.",
                 ),
@@ -214,7 +201,7 @@ def _build():
             'Yah, telanjur...',
             'Oops, ended up...',
             [
-                {'words': [*groups['oops'], *groups['te-3']]},
+                {'words': [*groups['te-3']]},
                 p.pattern(
                     'te-shimaimashita',
                     'Pakai Vてしまいました saat menyesal sesuatu telanjur terjadi, atau saat sesuatu selesai tuntas.',
@@ -236,11 +223,10 @@ def _build():
                 p.write(
                     's3-write-zenbu',
                     'te-shimaimashita',
-                    '{kibidango}を{zenbu}{tabete}しまいました',
+                    '{kibidango}を{all-n}{tabete}しまいました',
                     'Bilang kamu sudah menghabiskan semua kibidango.',
                     'Say you ate up all the kibidango.',
                 ),
-                match('s3-match-oops', groups['oops']),
                 match('s3-match-te3', groups['te-3']),
             ],
         ),
@@ -277,7 +263,7 @@ def _build():
                 p.write(
                     'palm-te-aru',
                     'te-arimasu',
-                    '{door}が{shimete}あります',
+                    '{door}が{close-te}あります',
                     'Bilang pintunya sudah ditutup.',
                     'Say the door has been closed.',
                 ),

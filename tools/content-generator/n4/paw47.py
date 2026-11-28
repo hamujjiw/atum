@@ -18,18 +18,11 @@ def _build():
         n4_word('kowasu-v', 'こわす', 'merusak (transitif)', 'to break (something)', '壊す'),
         n4_word('waru-v', 'わる', 'memecahkan (transitif)', 'to crack, to break (glass/plate)', '割る'),
         n4_word('fumu-v', 'ふむ', 'menginjak', 'to step on', '踏む'),
-        n4_word('osu-v', 'おす', 'mendorong, menekan', 'to push, to press', '押す'),
-        n4_word('warau-v', 'わらう', 'tertawa, menertawakan', 'to laugh', '笑う'),
         n4_word('sasou-v', 'さそう', 'mengajak', 'to invite', '誘う'),
         n4_word('tanomu-v', 'たのむ', 'meminta tolong, memesan', 'to ask a favor, to order', '頼む'),
         n4_word('shikaru-v', 'しかる', 'menegur, memarahi', 'to scold', '叱る'),
-        n4_word('naku-v', 'なく', 'menangis', 'to cry', '泣く'),
-        n4_word('nureru-v', 'ぬれる', 'basah kuyup', 'to get wet', '濡れる'),
-        n4_word('ashi', 'あし', 'kaki', 'foot, leg', '足'),
         n4_word('manindensha', 'まんいんでんしゃ', 'kereta penuh sesak', 'packed train', '満員電車'),
-        n4_word('osara', 'おさら', 'piring', 'plate, dish', 'お皿'),
         n4_word('bijutsukan', 'びじゅつかん', 'museum seni', 'art museum', '美術館'),
-        n4_word('hiraku-v', 'ひらく', 'mengadakan, membuka', 'to hold (an event), to open', '開く'),
         n4_word('sekaijuu', 'せかいじゅう', 'di seluruh dunia', 'around the world', '世界中'),
         n4_word('saiaku', 'さいあく', 'parah sekali, sial banget', 'the worst', '最悪'),
         n4_word('bikkuri-suru', 'びっくりする', 'kaget, terkejut', 'to be surprised'),
@@ -107,11 +100,11 @@ def _build():
 
     # --- Langkah 2: ukemi-meiwaku (pasif merugikan) ---
     AME_FURARETA = L('{road}で{rain}に{furaremashita}', 'Saya kehujanan di jalan.', 'I got caught in the rain on the road.', 'ukemi-meiwaku')
-    AME_NURETA = L('{rain}に{furaremashita}から、{zenbu}{nuremashita}', 'Karena kehujanan, semuanya basah kuyup.', 'Because I got rained on, everything got soaked.', 'ukemi-meiwaku')
-    ASHI_FUMARETA = L('{manindensha}で{person}に{ashi}を{fumaremashita}', 'Di kereta penuh sesak, kaki saya terinjak orang.', 'On the packed train, someone stepped on my foot.', 'ukemi-meiwaku')
+    AME_NURETA = L('{rain}に{furaremashita}から、{all-n}{nuremashita}', 'Karena kehujanan, semuanya basah kuyup.', 'Because I got rained on, everything got soaked.', 'ukemi-meiwaku')
+    ASHI_FUMARETA = L('{manindensha}で{person}に{foot}を{fumaremashita}', 'Di kereta penuh sesak, kaki saya terinjak orang.', 'On the packed train, someone stepped on my foot.', 'ukemi-meiwaku')
     MANIN_OSARETA = L('{manindensha}で{osaremashita}、{hidoi-a}です', 'Di kereta penuh saya terdorong, parah sekali.', 'I got pushed on the packed train; it was awful.', 'ukemi-meiwaku')
     JITENSHA_NUSUMU = L('{station}の{near}で{bicycle}を{nusumaremashita}', 'Di dekat stasiun sepeda saya dicuri.', 'My bicycle was stolen near the station.', 'ukemi-meiwaku')
-    KOPPU_WARARETA = L('{child}に{cup}と{osara}を{wararemashita}', 'Gelas dan piring saya dipecahkan anak-anak.', 'My glass and plate were broken by a child.', 'ukemi-meiwaku')
+    KOPPU_WARARETA = L('{child}に{cup}とお{plate}を{wararemashita}', 'Gelas dan piring saya dipecahkan anak-anak.', 'My glass and plate were broken by a child.', 'ukemi-meiwaku')
     BAG_KOWASARETA = L('{bag}を{kowasaremashita}、{saiaku}です', 'Tas saya dirusak, sial banget.', 'My bag got broken; it is the worst.', 'ukemi-meiwaku')
     CHILD_NAKARETA = L('{bus}で{child}に{nakaremashita}、{meiwaku}でした', 'Di bus saya terganggu anak yang menangis, merepotkan.', 'A child cried next to me on the bus; it was troublesome.', 'ukemi-meiwaku')
 
@@ -130,10 +123,9 @@ def _build():
                      'I dropped my wallet and was surprised.', 'ukemi')
 
     groups = {
-        'actions1': ['nusumu-v', 'kowasu-v', 'waru-v', 'fumu-v', 'osu-v'],
-        'actions2': ['okoru-v', 'homeru-v', 'warau-v', 'sasou-v', 'tanomu-v', 'shikaru-v'],
-        'incident': ['naku-v', 'nureru-v', 'ashi', 'manindensha', 'osara', 'nuremashita'],
-        'culture': ['bijutsukan', 'hiraku-v', 'sekaijuu', 'tsukurareteimasu', 'hirakareteimasu', 'aishite-rarete'],
+        'actions1': ['nusumu-v', 'kowasu-v', 'waru-v', 'fumu-v', 'manindensha', 'nuremashita'],
+        'actions2': ['okoru-v', 'homeru-v', 'sasou-v', 'tanomu-v', 'shikaru-v'],
+        'culture': ['bijutsukan', 'sekaijuu', 'tsukurareteimasu', 'hirakareteimasu', 'aishite-rarete'],
         'feelings': ['saiaku', 'bikkuri-suru', 'hotto-suru', 'hidoi-a', 'meiwaku'],
         'ukemi1': ['homeraremashita', 'okoraremashita', 'shikararemashita', 'sasowaremashita', 'tanomaremashita', 'warawaremashita'],
         'ukemi2': ['furaremashita', 'fumaremashita', 'osaremashita', 'nusumaremashita', 'kowasaremashita', 'wararemashita', 'nakaremashita'],
@@ -145,7 +137,7 @@ def _build():
             'Dimarahi dan dipuji',
             'Scolded and praised',
             [
-                {'words': ['okoru-v', 'homeru-v', 'warau-v', 'sasou-v', 'tanomu-v', 'shikaru-v', *groups['ukemi1'], 'hotto-suru', 'bikkuri-suru']},
+                {'words': ['okoru-v', 'homeru-v', 'sasou-v', 'tanomu-v', 'shikaru-v', *groups['ukemi1'], 'hotto-suru', 'bikkuri-suru']},
                 p.pattern(
                     'ukemi',
                     'Ubah kata kerja ke pasif (〜られる / 〜れる) dan tandai pelakunya dengan に: せんせいにほめられました (dipuji guru).',
@@ -187,7 +179,7 @@ def _build():
             'Kehujanan & barang rusak',
             'Caught in the rain & broken',
             [
-                {'words': ['nusumu-v', 'kowasu-v', 'waru-v', 'fumu-v', 'osu-v', *groups['incident'], *groups['ukemi2'], 'saiaku', 'hidoi-a', 'meiwaku']},
+                {'words': [*groups['actions1'], *groups['ukemi2'], 'saiaku', 'hidoi-a', 'meiwaku']},
                 p.pattern(
                     'ukemi-meiwaku',
                     'Pasif merugikan memakai に untuk sumber gangguan dan を untuk milikmu yang terkena: あめにふられました (kehujanan), あしをふまれました (kaki terinjak).',
@@ -216,12 +208,11 @@ def _build():
                 p.write(
                     's2-write-ashi',
                     'ukemi-meiwaku',
-                    '{manindensha}で{person}に{ashi}を{fumaremashita}',
+                    '{manindensha}で{person}に{foot}を{fumaremashita}',
                     'Ceritakan: di kereta penuh sesak, kaki saya terinjak orang.',
                     'Say: on the packed train, someone stepped on my foot.',
                 ),
                 match('s2-match-actions1', groups['actions1']),
-                match('s2-match-incident', groups['incident']),
                 match('s2-match-ukemi2', groups['ukemi2']),
             ],
         ),
@@ -300,7 +291,7 @@ def _build():
                 p.write(
                     'palm-meiwaku',
                     'ukemi-meiwaku',
-                    '{child}に{cup}と{osara}を{wararemashita}',
+                    ['{child}に{cup}とお{plate}を{wararemashita}', '{child}に{cup}と{plate}を{wararemashita}'],
                     'Ceritakan: gelas dan piring saya dipecahkan anak-anak.',
                     'Say: my glass and plate were broken by a child.',
                 ),
@@ -330,7 +321,7 @@ def _build():
                 p.write(
                     'rev-meiwaku',
                     'ukemi-meiwaku',
-                    '{rain}に{furaremashita}から、{zenbu}{nuremashita}',
+                    '{rain}に{furaremashita}から、{all-n}{nuremashita}',
                     'Ceritakan: karena kehujanan, semuanya basah kuyup.',
                     'Say: because I got rained on, everything got soaked.',
                 ),

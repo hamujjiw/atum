@@ -12,16 +12,12 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 def _build():
     words = [
         # --- Kosakata baru khusus paw-41 ---
-        n4_word('kimeru-v', 'きめる', 'memutuskan', 'to decide', '決める'),
         n4_word('kimaru-v', 'きまる', 'diputuskan', 'to be decided', '決まる'),
         n4_word('keikaku', 'けいかく', 'rencana', 'plan', '計画'),
-        n4_word('shima', 'しま', 'pulau', 'island', '島'),
-        n4_word('fune', 'ふね', 'kapal, feri', 'boat, ship, ferry', '船'),
         n4_word('tamesu-v', 'ためす', 'mencoba, menguji', 'to try out, to test', '試す'),
         n4_word('kurashiki', 'くらしき', 'Kurashiki', 'Kurashiki', '倉敷'),
         n4_word('naoshima', 'なおしま', 'Naoshima', 'Naoshima', '直島'),
         n4_word('minato', 'みなと', 'pelabuhan', 'port, harbor', '港'),
-        n4_word('umi', 'うみ', 'laut', 'sea, ocean', '海'),
         n4_word('renkyuu', 'れんきゅう', 'libur panjang', 'long holiday weekend', '連休'),
         n4_word('yotei', 'よてい', 'jadwal, rencana', 'schedule, plan', '予定'),
         n4_word('gaidobukku', 'ガイドブック', 'buku panduan wisata', 'guidebook'),
@@ -43,10 +39,7 @@ def _build():
         form('torou-v', 'とろう', 'ayo foto (volisional)', "let's take (a photo)", '撮ろう'),
         form('norou-v', 'のろう', 'ayo naik (volisional)', "let's ride", '乗ろう'),
         form('omotteimasu', 'おもっています', 'sedang berpikir/berniat', 'am thinking of', '思っています'),
-        form('ikanai', 'いかない', 'tidak pergi (bentuk -nai)', 'not go', '行かない'),
-        form('tsukutte', 'つくって', 'membuat (bentuk -te)', 'make (-te)', '作って'),
         form('notte', 'のって', 'naik (bentuk -te)', 'ride (-te)', '乗って'),
-        form('itte', 'いって', 'pergi (bentuk -te)', 'go (-te)', '行って'),
     ]
 
     p = N4Paw(
@@ -81,11 +74,11 @@ def _build():
     )
     L = p.line
     p.carriers += [
-        p.make_carrier('決', 'kimeru-v', 'き'),
+        p.make_carrier('決', 'decide-v', 'き'),
         p.make_carrier('計', 'keikaku', 'けい'),
         p.make_carrier('画', 'keikaku', 'かく'),
-        p.make_carrier('島', 'shima', 'しま'),
-        p.make_carrier('船', 'fune', 'ふね'),
+        p.make_carrier('島', 'island', 'しま'),
+        p.make_carrier('船', 'boat', 'ふね'),
         p.make_carrier('試', 'tamesu-v', 'ため'),
     ]
 
@@ -99,11 +92,11 @@ def _build():
     KEIKAKU_OMOU = L('{renkyuu}の{keikaku}を{kimeyou-v}と{omotteimasu}',
                      'Saya berniat menentukan rencana libur panjang.',
                      "I'm thinking of deciding our holiday plans.", 'ikou')
-    SHASHIN_TOROU = L('{umi}の{near}で{photo}を{torou-v}', 'Ayo foto-foto di dekat laut.', "Let's take photos near the sea.", 'ikou')
+    SHASHIN_TOROU = L('{sea}の{near}で{photo}を{torou-v}', 'Ayo foto-foto di dekat laut.', "Let's take photos near the sea.", 'ikou')
     SOROSORO_IKOU = L('{sorosoro}{minato}へ{ikou-v}', 'Sebentar lagi ayo kita ke pelabuhan.', "Let's head to the port soon.", 'ikou')
 
     # --- Langkah 2: tsumori ---
-    FUNE_TSUMORI = L('{minato}から{fune}で{shima}へ{go-v}つもりです',
+    FUNE_TSUMORI = L('{minato}から{boat}で{island}へ{go-v}つもりです',
                      'Saya berencana pergi ke pulau naik kapal dari pelabuhan.',
                      'I plan to take a boat from the port to the island.', 'tsumori')
     HIGAERI_TSUMORI = L('{kurashiki}は{train}で{higaeri}にするつもりです',
@@ -112,7 +105,7 @@ def _build():
     RYOKAN_TOMARU = L('{naoshima}で{ryokan}に{stay-v}つもりです',
                       'Saya berencana menginap di ryokan di Naoshima.',
                       'I plan to stay at a ryokan on Naoshima.', 'tsumori')
-    IKANAI_TSUMORI = L('{tomorrow}は{where}へも{ikanai}つもりです',
+    IKANAI_TSUMORI = L('{tomorrow}は{where}へも{go-nai}つもりです',
                        'Besok saya berencana tidak pergi ke mana-mana.',
                        "Tomorrow I don't plan to go anywhere.", 'tsumori')
     MAZU_TSUGINI = L('{mazu}{kurashiki}で{sanpo-n}して、{tsugini}{souvenir}を{buy-v}つもりです',
@@ -126,27 +119,25 @@ def _build():
     SEKKAKU_TABE = L('{sekkaku}{okayama}へ来たから、{pafe}を{tabete}みます',
                      'Mumpung ke Okayama, saya akan mencoba makan parfait.',
                      "Since I came to Okayama, I'll try eating a parfait.", 'te-mimasu')
-    KIBI_TSUKUTTE = L('{kibidango}を{tsukutte}みます', 'Saya akan mencoba membuat kibidango.', "I'll try making kibidango.", 'te-mimasu')
-    FUNE_NOTTE = L('{zettai}{fune}に{notte}みます', 'Saya pasti akan mencoba naik kapal.', "I'll definitely try riding the ferry.", 'te-mimasu')
+    KIBI_TSUKUTTE = L('{kibidango}を{make-te}みます', 'Saya akan mencoba membuat kibidango.', "I'll try making kibidango.", 'te-mimasu')
+    FUNE_NOTTE = L('{zettai}{boat}に{notte}みます', 'Saya pasti akan mencoba naik kapal.', "I'll definitely try riding the ferry.", 'te-mimasu')
     TAMESU_SHASHIN = L('{kurashiki}で{shashin-toru}のを{tamesu-v}',
                        'Saya mencoba memotret di Kurashiki.',
                        'I try taking photos in Kurashiki.', 'te-mimasu')
-    NAOSHIMA_ITTE = L('{sekkaku}だから、{naoshima}へ{itte}みます',
+    NAOSHIMA_ITTE = L('{sekkaku}だから、{naoshima}へ{go-te}みます',
                       'Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.',
                       "Since we're here, I'll try going to Naoshima.", 'te-mimasu')
-    FUNE_NOROU = L('{fune}に{norou-v}', 'Ayo naik kapal.', "Let's get on the boat.", 'ikou')
+    FUNE_NOROU = L('{boat}に{norou-v}', 'Ayo naik kapal.', "Let's get on the boat.", 'ikou')
     SOU_SHIYOU = L('{sou-adv}{shiyou-v}', 'Ayo lakukan begitu saja.', "Let's do that.", 'ikou')
 
     groups = {
-        'plan': ['kimeru-v', 'kimaru-v', 'keikaku', 'yotei'],
-        'seto': ['shima', 'fune', 'minato', 'umi'],
+        'plan': ['kimaru-v', 'keikaku', 'yotei'],
         'places': ['kurashiki', 'naoshima', 'gaidobukku', 'koosu'],
-        'holiday': ['renkyuu', 'higaeri', 'sanpo-n', 'tanoshimi'],
-        'try': ['tamesu-v', 'sekkaku', 'zettai', 'sorosoro'],
+        'holiday': ['minato', 'renkyuu', 'higaeri', 'sanpo-n', 'tanoshimi'],
+        'try': ['tamesu-v', 'sekkaku', 'zettai', 'sorosoro', 'notte'],
         'order': ['mazu', 'tsugini', 'shashin-toru'],
         'vol-1': ['ikou-v', 'tabeyou-v', 'kimeyou-v', 'shiyou-v'],
-        'vol-2': ['torou-v', 'norou-v', 'omotteimasu', 'ikanai'],
-        'te-try': ['tsukutte', 'notte', 'itte'],
+        'vol-2': ['torou-v', 'norou-v', 'omotteimasu'],
     }
 
     steps = [
@@ -170,7 +161,7 @@ def _build():
             [
                 understand('s1-listen-kurashiki', 'listen', [KURASHIKI_IKOU], [KIBI_TABEYOU], [KOOSU_KIMEYOU]),
                 understand('s1-read-naoshima', 'read', [NAOSHIMA_OMOU], [KEIKAKU_OMOU], [SOU_SHIYOU]),
-                p.carrier_q('s1-carrier-kimeru', 'kimeru-v', ['kimeru-v', 'kimaru-v', 'keikaku']),
+                p.carrier_q('s1-carrier-kimeru', 'decide-v', ['decide-v', 'kimaru-v', 'keikaku']),
                 p.carrier_q('s1-carrier-keikaku', 'keikaku', ['keikaku', 'yotei', 'koosu']),
                 p.write(
                     's1-write-kurashiki',
@@ -196,7 +187,7 @@ def _build():
             'Berencana ke pulau',
             'Planning a trip',
             [
-                {'words': [*groups['seto'], 'higaeri', 'sanpo-n', 'tanoshimi', *groups['order'], 'ikanai', 'tamesu-v']},
+                {'words': ['minato', 'higaeri', 'sanpo-n', 'tanoshimi', *groups['order'], 'tamesu-v']},
                 p.pattern(
                     'tsumori',
                     'Pakai V(kamus/ない)つもりです untuk menyatakan rencana yang lebih mantap: ふねでしまへいくつもりです.',
@@ -211,24 +202,23 @@ def _build():
             [
                 understand('s2-listen-fune', 'listen', [FUNE_TSUMORI], [HIGAERI_TSUMORI], [RYOKAN_TOMARU]),
                 understand('s2-read-ikanai', 'read', [IKANAI_TSUMORI], [MAZU_TSUGINI], [YOTEI_KIMARU]),
-                p.carrier_q('s2-carrier-shima', 'shima', ['shima', 'fune', 'umi']),
-                p.carrier_q('s2-carrier-fune', 'fune', ['fune', 'minato', 'shima']),
-                p.carrier_q('s2-carrier-tamesu', 'tamesu-v', ['tamesu-v', 'kimeru-v', 'kimaru-v']),
+                p.carrier_q('s2-carrier-shima', 'island', ['island', 'boat', 'sea']),
+                p.carrier_q('s2-carrier-fune', 'boat', ['boat', 'minato', 'island']),
+                p.carrier_q('s2-carrier-tamesu', 'tamesu-v', ['tamesu-v', 'decide-v', 'kimaru-v']),
                 p.write(
                     's2-write-fune',
                     'tsumori',
-                    '{minato}から{fune}で{shima}へ{go-v}つもりです',
+                    '{minato}から{boat}で{island}へ{go-v}つもりです',
                     'Bilang kamu berencana pergi ke pulau naik kapal dari pelabuhan.',
                     'Say you plan to take a boat from the port to the island.',
                 ),
                 p.write(
                     's2-write-ikanai',
                     'tsumori',
-                    '{tomorrow}は{where}へも{ikanai}つもりです',
+                    '{tomorrow}は{where}へも{go-nai}つもりです',
                     'Bilang besok kamu berencana tidak pergi ke mana-mana.',
                     "Say tomorrow you don't plan to go anywhere.",
                 ),
-                match('s2-match-seto', groups['seto']),
                 match('s2-match-holiday', groups['holiday']),
                 match('s2-match-order', groups['order']),
                 match('s2-match-vol2', groups['vol-2']),
@@ -239,7 +229,7 @@ def _build():
             'Mumpung di sini, coba yuk',
             "Since we're here, let's try",
             [
-                {'words': ['sekkaku', 'zettai', 'sorosoro', *groups['te-try']]},
+                {'words': ['sekkaku', 'zettai', 'sorosoro', 'notte']},
                 p.pattern(
                     'te-mimasu',
                     'Pakai Vてみます untuk mencoba sesuatu. せっかく artinya "mumpung" saat tidak mau menyia-nyiakan kesempatan.',
@@ -254,19 +244,18 @@ def _build():
                 p.write(
                     's3-write-kibi',
                     'te-mimasu',
-                    '{kibidango}を{tsukutte}みます',
+                    '{kibidango}を{make-te}みます',
                     'Bilang kamu akan mencoba membuat kibidango.',
                     "Say you'll try making kibidango.",
                 ),
                 p.write(
                     's3-write-fune',
                     'te-mimasu',
-                    '{zettai}{fune}に{notte}みます',
+                    '{zettai}{boat}に{notte}みます',
                     'Bilang kamu pasti akan mencoba naik kapal.',
                     "Say you'll definitely try riding the boat.",
                 ),
                 match('s3-match-try', groups['try']),
-                match('s3-match-te-try', groups['te-try']),
             ],
         ),
         step(
@@ -287,7 +276,7 @@ def _build():
                 p.write(
                     's4-write-naoshima',
                     'te-mimasu',
-                    '{sekkaku}だから、{naoshima}へ{itte}みます',
+                    '{sekkaku}だから、{naoshima}へ{go-te}みます',
                     'Bilang mumpung ada kesempatan, kamu akan mencoba pergi ke Naoshima.',
                     "Say since you're here, you'll try going to Naoshima.",
                 ),
@@ -316,7 +305,7 @@ def _build():
                 p.write(
                     'palm-temimasu',
                     'te-mimasu',
-                    '{kibidango}を{tsukutte}みます',
+                    '{kibidango}を{make-te}みます',
                     'Bilang kamu akan mencoba membuat kibidango.',
                     "Say you'll try making kibidango.",
                 ),
@@ -346,7 +335,7 @@ def _build():
                 p.write(
                     'rev-temimasu',
                     'te-mimasu',
-                    '{zettai}{fune}に{notte}みます',
+                    '{zettai}{boat}に{notte}みます',
                     'Bilang kamu pasti akan mencoba naik kapal.',
                     "Say you'll definitely try riding the boat.",
                 ),

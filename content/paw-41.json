@@ -7,15 +7,6 @@
   },
   "words": [
     {
-      "key": "kimeru-v",
-      "jp": "きめる",
-      "meaning": {
-        "id": "memutuskan",
-        "en": "to decide"
-      },
-      "spellings": ["決める"]
-    },
-    {
       "key": "kimaru-v",
       "jp": "きまる",
       "meaning": {
@@ -32,24 +23,6 @@
         "en": "plan"
       },
       "spellings": ["計画"]
-    },
-    {
-      "key": "shima",
-      "jp": "しま",
-      "meaning": {
-        "id": "pulau",
-        "en": "island"
-      },
-      "spellings": ["島"]
-    },
-    {
-      "key": "fune",
-      "jp": "ふね",
-      "meaning": {
-        "id": "kapal, feri",
-        "en": "boat, ship, ferry"
-      },
-      "spellings": ["船"]
     },
     {
       "key": "tamesu-v",
@@ -86,15 +59,6 @@
         "en": "port, harbor"
       },
       "spellings": ["港"]
-    },
-    {
-      "key": "umi",
-      "jp": "うみ",
-      "meaning": {
-        "id": "laut",
-        "en": "sea, ocean"
-      },
-      "spellings": ["海"]
     },
     {
       "key": "renkyuu",
@@ -278,26 +242,6 @@
       "form": true
     },
     {
-      "key": "ikanai",
-      "jp": "いかない",
-      "meaning": {
-        "id": "tidak pergi (bentuk -nai)",
-        "en": "not go"
-      },
-      "spellings": ["行かない"],
-      "form": true
-    },
-    {
-      "key": "tsukutte",
-      "jp": "つくって",
-      "meaning": {
-        "id": "membuat (bentuk -te)",
-        "en": "make (-te)"
-      },
-      "spellings": ["作って"],
-      "form": true
-    },
-    {
       "key": "notte",
       "jp": "のって",
       "meaning": {
@@ -306,22 +250,12 @@
       },
       "spellings": ["乗って"],
       "form": true
-    },
-    {
-      "key": "itte",
-      "jp": "いって",
-      "meaning": {
-        "id": "pergi (bentuk -te)",
-        "en": "go (-te)"
-      },
-      "spellings": ["行って"],
-      "form": true
     }
   ],
   "carriers": [
     {
       "char": "決",
-      "word": "kimeru-v",
+      "word": "decide-v",
       "jp": "決める",
       "reading": "き"
     },
@@ -339,13 +273,13 @@
     },
     {
       "char": "島",
-      "word": "shima",
+      "word": "island",
       "jp": "島",
       "reading": "しま"
     },
     {
       "char": "船",
-      "word": "fune",
+      "word": "boat",
       "jp": "船",
       "reading": "ふね"
     },
@@ -388,24 +322,22 @@
       },
       "cards": [
         {
-          "words": [
-            "kimeru-v",
-            "kimaru-v",
-            "keikaku",
-            "yotei",
-            "kurashiki",
-            "naoshima",
-            "gaidobukku",
-            "koosu",
-            "ikou-v",
-            "tabeyou-v",
-            "kimeyou-v",
-            "shiyou-v",
-            "torou-v",
-            "norou-v",
-            "omotteimasu",
-            "renkyuu"
-          ]
+          "words": ["kurashiki", "naoshima", "ikou-v"]
+        },
+        {
+          "words": ["omotteimasu", "kimaru-v"]
+        },
+        {
+          "words": ["keikaku", "yotei", "gaidobukku"]
+        },
+        {
+          "words": ["koosu", "tabeyou-v", "kimeyou-v"]
+        },
+        {
+          "words": ["shiyou-v", "torou-v", "norou-v"]
+        },
+        {
+          "words": ["renkyuu"]
         },
         {
           "pattern": "ikou",
@@ -549,9 +481,9 @@
         {
           "key": "s1-carrier-kimeru",
           "kind": "carrier",
-          "target": "kimeru-v",
+          "target": "decide-v",
           "chars": ["決"],
-          "choices": ["kimeru-v", "kimaru-v", "keikaku"]
+          "choices": ["decide-v", "kimaru-v", "keikaku"]
         },
         {
           "key": "s1-carrier-keikaku",
@@ -589,7 +521,7 @@
         {
           "key": "s1-match-plan",
           "kind": "match",
-          "words": ["kimeru-v", "kimaru-v", "keikaku", "yotei"]
+          "words": ["kimaru-v", "keikaku", "yotei"]
         },
         {
           "key": "s1-match-places",
@@ -625,17 +557,36 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
+          },
+          "before": "わたし",
+          "after": "せいとじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-04-l09"
+        },
+        {
+          "key": "one-05-l05",
+          "kind": "match",
+          "words": ["kurashiki", "naoshima", "ikou-v"]
+        },
+        {
+          "kind": "drill",
           "type": "L02",
-          "words": ["kimeru-v"],
-          "jp": "きめる",
+          "words": ["kurashiki"],
+          "jp": "くらしき",
           "choices": [
-            {
-              "id": "memutuskan",
-              "en": "to decide"
-            },
             {
               "id": "Kurashiki",
               "en": "Kurashiki"
+            },
+            {
+              "id": "ayo pergi (volisional)",
+              "en": "let's go"
             },
             {
               "id": "keliru (bentuk -te)",
@@ -648,408 +599,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["きめる"],
-          "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "before": "わたし",
-          "after": "せいとじゃないです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
-            },
-            {
-              "id": "Yah, tiket saya hilang.",
-              "en": "Oh no, I lost my ticket."
-            },
-            {
-              "id": "Yah, saya salah jalan.",
-              "en": "Oh no, I took the wrong road."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kimeru-v"],
-          "jp": "きめる",
-          "choices": [
-            {
-              "id": "memutuskan",
-              "en": "to decide"
-            },
-            {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
-            },
-            {
-              "id": "keliru (bentuk -te)",
-              "en": "mistake (-te)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-06-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this", "what"],
-          "meaning": {
-            "id": "Ini apa?",
-            "en": "What is this?"
-          },
-          "before": "これ",
-          "after": "なんですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-25-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kimaru-v"],
-          "jp": "きまる",
-          "choices": [
-            {
-              "id": "diputuskan",
-              "en": "to be decided"
-            },
-            {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
-            },
-            {
-              "id": "rencana",
-              "en": "plan"
-            }
-          ],
-          "answer": 0,
-          "key": "one-14-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keikaku"],
-          "jp": "けいかく",
-          "choices": [
-            {
-              "id": "rencana",
-              "en": "plan"
-            },
-            {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
-            },
-            {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
-            }
-          ],
-          "answer": 0,
-          "key": "one-20-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["milk", "how-much"],
-          "meaning": {
-            "id": "Susunya berapa?",
-            "en": "How much is the milk?"
-          },
-          "before": "ぎゅうにゅう",
-          "after": "いくらですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-32-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yotei"],
-          "jp": "よてい",
-          "choices": [
-            {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
-            },
-            {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
-            },
-            {
-              "id": "rencana",
-              "en": "plan"
-            }
-          ],
-          "answer": 0,
-          "key": "one-28-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["self", "student"],
           "meaning": {
             "id": "Saya adalah mahasiswa.",
             "en": "I am a college student."
           },
           "tokens": ["わたし", "は", "がくせい", "です"],
-          "distractors": ["きめる"],
-          "key": "one-42-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "jp": "あなたはインドネシアじんです",
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "decoys": [
-            {
-              "id": "diputuskan",
-              "en": "to be decided"
-            }
-          ],
-          "key": "one-43-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan.",
-            "en": "I eat."
-          },
-          "before": "わたし",
-          "after": "たべます",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["よてい"],
-          "key": "one-44-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "choices": [
-            "わたしはがくせいです",
-            "きっぷをなくしてしまいました",
-            "みちをまちがえてしまいました"
-          ],
-          "answer": 0,
-          "key": "one-50-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["けいかく"],
-          "key": "one-55-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["fish", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan ikan.",
-            "en": "I eat fish."
-          },
-          "before": "さかな",
-          "after": "たべます",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-56-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kimeru-v"],
-          "meaning": {
-            "id": "memutuskan",
-            "en": "to decide"
-          },
-          "choices": ["きめる", "たべよう", "くらしき"],
-          "answer": 0,
-          "key": "one-53-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["きまる"],
-          "key": "one-59-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["banana", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan pisang.",
-            "en": "I eat a banana."
-          },
-          "before": "バナナ",
-          "after": "たべます",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-60-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kimaru-v"],
-          "meaning": {
-            "id": "diputuskan",
-            "en": "to be decided"
-          },
-          "choices": ["きまる", "たべよう", "コース"],
-          "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
-          "meaning": {
-            "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
-            "en": "I'm thinking of going to Naoshima over summer break."
-          },
-          "tokens": ["なつやすみ", "に", "なおしま", "へ", "いこう", "と", "おもっています"],
-          "distractors": ["よてい"],
-          "alternatives": [
-            ["なつやすみ", "に", "いこう", "と", "なおしま", "へ", "おもっています"],
-            ["なおしま", "へ", "なつやすみ", "に", "いこう", "と", "おもっています"],
-            ["なおしま", "へ", "いこう", "と", "なつやすみ", "に", "おもっています"],
-            ["いこう", "と", "なつやすみ", "に", "なおしま", "へ", "おもっています"],
-            ["いこう", "と", "なおしま", "へ", "なつやすみ", "に", "おもっています"]
-          ],
-          "key": "one-93-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["なおしま"],
-          "key": "one-95-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "なつやすみになおしまへいこうとおもっています",
-            "あしたくらしきへいこう"
-          ],
-          "answer": 0,
-          "key": "one-101-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kimaru-v"],
-          "jp": "きまる",
-          "choices": [
-            {
-              "id": "diputuskan",
-              "en": "to be decided"
-            },
-            {
-              "id": "sedang berpikir/berniat",
-              "en": "am thinking of"
-            },
-            {
-              "id": "ayo foto (volisional)",
-              "en": "let's take (a photo)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-104-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["table", "aru-masu"],
-          "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
-          },
-          "before": "テーブル",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-111-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self"],
-          "meaning": {
-            "id": "saya",
-            "en": "I"
-          },
-          "choices": ["わたし", "おもっています", "たべよう"],
-          "answer": 0,
-          "key": "one-105-l04"
+          "distractors": ["くらしき"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -1062,38 +619,264 @@
               "en": "I am a teacher."
             },
             {
-              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
-              "en": "I'm thinking of going to Naoshima over summer break."
+              "id": "Yah, tiket saya hilang.",
+              "en": "Oh no, I lost my ticket."
             },
             {
-              "id": "Besok ayo pergi ke Kurashiki.",
-              "en": "Let's go to Kurashiki tomorrow."
+              "id": "Saya simpan barang bawaan di koper dulu.",
+              "en": "I'll pack the luggage into the suitcase ahead of time."
             }
           ],
           "answer": 0,
-          "key": "one-103-l03"
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["keikaku"],
-          "jp": "けいかく",
+          "words": ["naoshima"],
+          "jp": "なおしま",
           "choices": [
             {
-              "id": "rencana",
-              "en": "plan"
+              "id": "Naoshima",
+              "en": "Naoshima"
             },
             {
-              "id": "sedang berpikir/berniat",
-              "en": "am thinking of"
+              "id": "ayo pergi (volisional)",
+              "en": "let's go"
             },
             {
-              "id": "ayo naik (volisional)",
-              "en": "let's ride"
+              "id": "Kurashiki",
+              "en": "Kurashiki"
             }
           ],
           "answer": 0,
-          "key": "one-106-l02"
+          "key": "one-14-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this", "dictionary"],
+          "meaning": {
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
+          },
+          "before": "これ",
+          "after": "じしょです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-18-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
+          },
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["いこう"],
+          "key": "one-44-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kurashiki"],
+          "jp": "くらしき",
+          "choices": [
+            {
+              "id": "Kurashiki",
+              "en": "Kurashiki"
+            },
+            {
+              "id": "ayo pergi (volisional)",
+              "en": "let's go"
+            },
+            {
+              "id": "keliru (bentuk -te)",
+              "en": "mistake (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-06-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ikou-v"],
+          "jp": "いこう",
+          "choices": [
+            {
+              "id": "ayo pergi (volisional)",
+              "en": "let's go"
+            },
+            {
+              "id": "Naoshima",
+              "en": "Naoshima"
+            },
+            {
+              "id": "Kurashiki",
+              "en": "Kurashiki"
+            }
+          ],
+          "answer": 0,
+          "key": "one-21-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["eraser", "which"],
+          "meaning": {
+            "id": "Penghapusnya yang mana?",
+            "en": "Which one is the eraser?"
+          },
+          "before": "けしゴム",
+          "after": "どれですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-25-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
+          "meaning": {
+            "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+            "en": "I'm thinking of going to Naoshima over summer break."
+          },
+          "tokens": ["なつやすみ", "に", "なおしま", "へ", "いこう", "と", "おもっています"],
+          "distractors": ["あなた"],
+          "alternatives": [
+            ["なつやすみ", "に", "いこう", "と", "なおしま", "へ", "おもっています"],
+            ["なおしま", "へ", "なつやすみ", "に", "いこう", "と", "おもっています"],
+            ["なおしま", "へ", "いこう", "と", "なつやすみ", "に", "おもっています"],
+            ["いこう", "と", "なつやすみ", "に", "なおしま", "へ", "おもっています"],
+            ["いこう", "と", "なおしま", "へ", "なつやすみ", "に", "おもっています"]
+          ],
+          "key": "one-47-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kurashiki"],
+          "meaning": {
+            "id": "Kurashiki",
+            "en": "Kurashiki"
+          },
+          "choices": ["くらしき", "きまる", "なおしま"],
+          "answer": 0,
+          "key": "one-56-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "です"],
+          "distractors": ["くらしき"],
+          "key": "one-49-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tomorrow", "kurashiki", "ikou-v"],
+          "meaning": {
+            "id": "Besok ayo pergi ke Kurashiki.",
+            "en": "Let's go to Kurashiki tomorrow."
+          },
+          "before": "あしたくらしき",
+          "after": "いこう",
+          "choices": ["へ", "は", "も"],
+          "answer": 0,
+          "key": "one-55-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["naoshima"],
+          "meaning": {
+            "id": "Naoshima",
+            "en": "Naoshima"
+          },
+          "choices": ["なおしま", "きまる", "おもっています"],
+          "answer": 0,
+          "key": "one-60-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["box", "how-many"],
+          "meaning": {
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
+          },
+          "before": "はこ",
+          "after": "いくつですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-63-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんじゃないです",
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "decoys": [
+            {
+              "id": "Naoshima",
+              "en": "Naoshima"
+            }
+          ],
+          "key": "one-50-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "choices": [
+            "わたしはがくせいです",
+            "なつやすみになおしまへいこうとおもっています",
+            "スーツケースににもつをしまっておきます"
+          ],
+          "answer": 0,
+          "key": "one-61-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["pencil", "sanbon"],
+          "meaning": {
+            "id": "Pensilnya tiga batang.",
+            "en": "There are three pencils."
+          },
+          "before": "えんぴつ",
+          "after": "さんぼんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-67-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["おもっています"],
+          "key": "one-51-l06"
         },
         {
           "kind": "drill",
@@ -1104,36 +887,20 @@
             "en": "Let's go to Kurashiki tomorrow."
           },
           "tokens": ["あした", "くらしき", "へ", "いこう"],
-          "distractors": ["よてい"],
-          "key": "one-131-l06"
+          "distractors": ["けいかく"],
+          "key": "one-91-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["くらしき"],
-          "key": "one-133-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "choices": [
-            "わたしはせいとです",
-            "なつやすみになおしまへいこうとおもっています",
-            "りょかんはよやくしてあります"
-          ],
-          "answer": 0,
-          "key": "one-141-l04"
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["けいかく"],
+          "key": "one-93-l06"
         },
         {
           "kind": "drill",
@@ -1146,11 +913,11 @@
           },
           "decoys": [
             {
-              "id": "jadwal, rencana",
-              "en": "schedule, plan"
+              "id": "rencana",
+              "en": "plan"
             }
           ],
-          "key": "one-132-l06j"
+          "key": "one-92-l06j"
         },
         {
           "kind": "drill",
@@ -1172,7 +939,107 @@
             }
           ],
           "answer": 0,
-          "key": "one-140-l02"
+          "key": "one-100-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["きまる"],
+          "key": "one-95-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": [
+            "わたしはせんせいです",
+            "なつやすみになおしまへいこうとおもっています",
+            "あしたくらしきへいこう"
+          ],
+          "answer": 0,
+          "key": "one-101-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["coffee", "hot"],
+          "meaning": {
+            "id": "Kopinya panas.",
+            "en": "The coffee is hot."
+          },
+          "before": "コーヒー",
+          "after": "あついです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-102-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
+          "choices": [
+            {
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
+            },
+            {
+              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+              "en": "I'm thinking of going to Naoshima over summer break."
+            },
+            {
+              "id": "Ryokan-nya sudah dipesan.",
+              "en": "The ryokan has already been reserved."
+            }
+          ],
+          "answer": 0,
+          "key": "one-103-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["omotteimasu"],
+          "jp": "おもっています",
+          "choices": [
+            {
+              "id": "sedang berpikir/berniat",
+              "en": "am thinking of"
+            },
+            {
+              "id": "buku panduan wisata",
+              "en": "guidebook"
+            },
+            {
+              "id": "Naoshima",
+              "en": "Naoshima"
+            }
+          ],
+          "answer": 0,
+          "key": "one-106-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kitchen", "aru-masu"],
+          "meaning": {
+            "id": "Ada dapur.",
+            "en": "There's a kitchen."
+          },
+          "before": "だいどころ",
+          "after": "あります",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-111-l09"
         },
         {
           "kind": "drill",
@@ -1183,88 +1050,530 @@
             "en": "I am an Indonesian person."
           },
           "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["なおしま"],
-          "key": "one-135-l06"
-        },
-        {
-          "key": "one-147-l05",
-          "kind": "match",
-          "words": ["which", "dictionary", "paper", "eraser"]
+          "distractors": ["けいかく"],
+          "key": "one-137-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["dog", "iru-masu"],
+          "type": "L06",
+          "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
+          "jp": "なつやすみになおしまへいこうとおもっています",
           "meaning": {
-            "id": "Apakah ada anjing?",
-            "en": "Is there a dog?"
+            "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+            "en": "I'm thinking of going to Naoshima over summer break."
           },
-          "before": "いぬ",
-          "after": "いますか",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-151-l09"
+          "decoys": [
+            {
+              "id": "jadwal, rencana",
+              "en": "schedule, plan"
+            }
+          ],
+          "key": "one-138-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["なおしま"],
+          "key": "one-139-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "jp": "わたしはインドネシアじんじゃないです",
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "decoys": [
+            {
+              "id": "sedang berpikir/berniat",
+              "en": "am thinking of"
+            }
+          ],
+          "key": "one-140-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "kamu",
-            "en": "you"
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
-          "choices": ["あなた", "れんきゅう", "のろう"],
+          "choices": [
+            "わたしはせいとです",
+            "なつやすみになおしまへいこうとおもっています",
+            "りょかんはよやくしてあります"
+          ],
           "answer": 0,
-          "key": "one-145-l04"
+          "key": "one-147-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["cat", "iru-masu"],
+          "meaning": {
+            "id": "Ada kucing.",
+            "en": "There's a cat."
+          },
+          "before": "ねこ",
+          "after": "います",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-148-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            },
+            {
+              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+              "en": "I'm thinking of going to Naoshima over summer break."
+            },
+            {
+              "id": "Saya simpan barang bawaan di koper dulu.",
+              "en": "I'll pack the luggage into the suitcase ahead of time."
+            }
+          ],
+          "answer": 0,
+          "key": "one-146-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["naoshima"],
+          "jp": "なおしま",
+          "choices": [
+            {
+              "id": "Naoshima",
+              "en": "Naoshima"
+            },
+            {
+              "id": "ayo putuskan (volisional)",
+              "en": "let's decide"
+            },
+            {
+              "id": "ayo makan (volisional)",
+              "en": "let's eat"
+            }
+          ],
+          "answer": 0,
+          "key": "one-150-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tomorrow", "kurashiki", "ikou-v"],
+          "meaning": {
+            "id": "Besok ayo pergi ke Kurashiki.",
+            "en": "Let's go to Kurashiki tomorrow."
+          },
+          "choices": [
+            "あしたくらしきへいこう",
+            "なつやすみになおしまへいこうとおもっています",
+            "りょかんはよやくしてあります"
+          ],
+          "answer": 0,
+          "key": "one-156-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["けいかく"],
+          "key": "one-180-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいじゃないです",
+          "meaning": {
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
+          },
+          "decoys": [
+            {
+              "id": "diputuskan",
+              "en": "to be decided"
+            }
+          ],
+          "key": "one-181-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+              "en": "I'm thinking of going to Naoshima over summer break."
+            },
+            {
+              "id": "Besok ayo pergi ke Kurashiki.",
+              "en": "Let's go to Kurashiki tomorrow."
+            }
+          ],
+          "answer": 0,
+          "key": "one-189-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["なおしま"],
+          "key": "one-182-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "choices": [
+            "わたしはりゅうがくせいです",
+            "なつやすみになおしまへいこうとおもっています",
+            "スーツケースににもつをしまっておきます"
+          ],
+          "answer": 0,
+          "key": "one-190-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいじゃないです",
+          "meaning": {
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
+          },
+          "decoys": [
+            {
+              "id": "jadwal, rencana",
+              "en": "schedule, plan"
+            }
+          ],
+          "key": "one-183-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "room", "window", "aru-masu"],
+          "meaning": {
+            "id": "Kamar ini ada jendelanya.",
+            "en": "This room has a window."
+          },
+          "before": "このへや",
+          "after": "まどがあります",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-191-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ikou-v"],
+          "jp": "いこう",
+          "choices": [
+            {
+              "id": "ayo pergi (volisional)",
+              "en": "let's go"
+            },
+            {
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
+            },
+            {
+              "id": "ayo foto (volisional)",
+              "en": "let's take (a photo)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-193-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "のろう", "コース"],
+          "answer": 0,
+          "key": "one-194-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kimaru-v"],
+          "jp": "きまる",
+          "choices": [
+            {
+              "id": "diputuskan",
+              "en": "to be decided"
+            },
+            {
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
+            },
+            {
+              "id": "ayo lakukan (volisional)",
+              "en": "let's do"
+            }
+          ],
+          "answer": 0,
+          "key": "one-195-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["cat", "iru-masu"],
+          "meaning": {
+            "id": "Apakah ada kucing?",
+            "en": "Is there a cat?"
+          },
+          "before": "ねこ",
+          "after": "いますか",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-200-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["くらしき"],
+          "key": "one-229-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "jp": "あなたはせんせいじゃないです",
+          "meaning": {
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
+          },
+          "decoys": [
+            {
+              "id": "rencana",
+              "en": "plan"
+            }
+          ],
+          "key": "one-230-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
+          "choices": [
+            {
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
+            },
+            {
+              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+              "en": "I'm thinking of going to Naoshima over summer break."
+            },
+            {
+              "id": "Ryokan-nya sudah dipesan.",
+              "en": "The ryokan has already been reserved."
+            }
+          ],
+          "answer": 0,
+          "key": "one-238-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["なおしま"],
+          "key": "one-231-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "choices": [
+            "わたしはにほんじんです",
+            "なつやすみになおしまへいこうとおもっています",
+            "りょかんはよやくしてあります"
+          ],
+          "answer": 0,
+          "key": "one-239-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "jp": "あなたはせいとじゃないです",
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "decoys": [
+            {
+              "id": "sedang berpikir/berniat",
+              "en": "am thinking of"
+            }
+          ],
+          "key": "one-232-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["six", "hour-o", "eat-masu"],
+          "meaning": {
+            "id": "Saya makan jam enam.",
+            "en": "I eat at six."
+          },
+          "before": "ろくじ",
+          "after": "たべます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-240-l09"
+        },
+        {
+          "key": "one-245-l05",
+          "kind": "match",
+          "words": ["nine", "ten", "how-many", "box"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
+            },
+            {
+              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+              "en": "I'm thinking of going to Naoshima over summer break."
+            },
+            {
+              "id": "Saya simpan barang bawaan di koper dulu.",
+              "en": "I'll pack the luggage into the suitcase ahead of time."
+            }
+          ],
+          "answer": 0,
+          "key": "one-241-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keikaku"],
+          "jp": "けいかく",
+          "choices": [
+            {
+              "id": "rencana",
+              "en": "plan"
+            },
+            {
+              "id": "libur panjang",
+              "en": "long holiday weekend"
+            },
+            {
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
+            }
+          ],
+          "answer": 0,
+          "key": "one-244-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
+          "meaning": {
+            "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
+            "en": "I'm thinking of going to Naoshima over summer break."
+          },
+          "choices": [
+            "なつやすみになおしまへいこうとおもっています",
+            "あしたくらしきへいこう",
+            "みちをまちがえてしまいました"
+          ],
+          "answer": 0,
+          "key": "one-248-l04"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["kimeru-v", "kimaru-v", "keikaku", "yotei", "kurashiki"]
+              "words": ["kurashiki", "naoshima", "ikou-v"]
+            },
+            {
+              "carrier": "決"
             }
           ],
           "exercises": [
-            "s1-match-plan",
             "one-01-l03",
+            "one-04-l09",
+            "one-05-l05",
             "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
-            "one-03-l02",
-            "one-06-l03",
-            "one-25-l09",
+            "one-02-l06",
+            "one-08-l03",
             "one-14-l02",
-            "one-20-l03",
-            "one-32-l09",
-            "one-28-l02"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["naoshima", "gaidobukku", "koosu", "ikou-v", "tabeyou-v"]
-            }
-          ],
-          "exercises": [
-            "one-42-l06",
-            "s1-match-places",
-            "one-43-l06j",
-            "one-52-l09",
+            "one-18-l09",
             "one-44-l06",
-            "one-50-l04",
-            "one-55-l06",
-            "one-56-l09",
-            "one-53-l04",
-            "one-59-l06",
-            "one-60-l09",
-            "one-57-l04"
+            "one-06-l03",
+            "one-21-l02",
+            "one-25-l09"
           ]
         },
         {
           "cards": [
             {
-              "words": ["kimeyou-v", "shiyou-v", "torou-v", "norou-v", "omotteimasu"]
+              "words": ["omotteimasu", "kimaru-v"]
             },
             {
               "pattern": "ikou",
@@ -1297,26 +1606,23 @@
           ],
           "exercises": [
             "s1-write-kurashiki",
-            "one-93-l06",
-            "s1-match-vol1",
-            "one-95-l06",
-            "s1-listen-kurashiki",
+            "one-47-l06",
+            "one-56-l04",
+            "one-49-l06",
+            "one-55-l09",
             "s1-write-naoshima",
-            "one-101-l04",
-            "one-104-l03",
-            "one-111-l09",
-            "one-105-l04",
-            "one-103-l03",
-            "one-106-l02"
+            "one-60-l04",
+            "one-63-l09",
+            "one-50-l06j",
+            "one-61-l04",
+            "one-67-l09",
+            "one-51-l06"
           ]
         },
         {
           "cards": [
             {
-              "words": ["renkyuu"]
-            },
-            {
-              "carrier": "決"
+              "words": ["keikaku", "yotei", "gaidobukku"]
             },
             {
               "carrier": "計"
@@ -1326,18 +1632,81 @@
             }
           ],
           "exercises": [
-            "one-131-l06",
-            "s1-read-naoshima",
-            "one-133-l06",
-            "one-141-l04",
-            "one-132-l06j",
-            "one-140-l02",
-            "one-135-l06",
+            "one-91-l06",
             "s1-carrier-kimeru",
-            "one-147-l05",
+            "one-93-l06",
+            "s1-match-plan",
+            "one-92-l06j",
+            "one-100-l02",
+            "one-95-l06",
+            "one-101-l04",
+            "one-102-l09",
+            "one-103-l03",
+            "one-106-l02",
+            "one-111-l09"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["koosu", "tabeyou-v", "kimeyou-v"]
+            }
+          ],
+          "exercises": [
+            "one-137-l06",
+            "s1-listen-kurashiki",
+            "one-138-l06j",
             "s1-carrier-keikaku",
-            "one-151-l09",
-            "one-145-l04"
+            "one-139-l06",
+            "s1-match-places",
+            "one-140-l06j",
+            "one-147-l04",
+            "one-148-l09",
+            "one-146-l02",
+            "one-150-l03",
+            "one-156-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["shiyou-v", "torou-v", "norou-v"]
+            }
+          ],
+          "exercises": [
+            "one-180-l06",
+            "s1-match-vol1",
+            "one-181-l06j",
+            "one-189-l02",
+            "one-182-l06",
+            "one-190-l04",
+            "one-183-l06j",
+            "one-191-l09",
+            "one-193-l03",
+            "one-194-l04",
+            "one-195-l02",
+            "one-200-l09"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["renkyuu"]
+            }
+          ],
+          "exercises": [
+            "one-229-l06",
+            "s1-read-naoshima",
+            "one-230-l06j",
+            "one-238-l02",
+            "one-231-l06",
+            "one-239-l04",
+            "one-232-l06j",
+            "one-240-l09",
+            "one-245-l05",
+            "one-241-l03",
+            "one-244-l02",
+            "one-248-l04"
           ]
         }
       ]
@@ -1350,20 +1719,13 @@
       },
       "cards": [
         {
-          "words": [
-            "shima",
-            "fune",
-            "minato",
-            "umi",
-            "higaeri",
-            "sanpo-n",
-            "tanoshimi",
-            "mazu",
-            "tsugini",
-            "shashin-toru",
-            "ikanai",
-            "tamesu-v"
-          ]
+          "words": ["minato", "higaeri"]
+        },
+        {
+          "words": ["sanpo-n", "tanoshimi", "mazu"]
+        },
+        {
+          "words": ["tsugini", "shashin-toru", "tamesu-v"]
         },
         {
           "pattern": "tsumori",
@@ -1375,7 +1737,7 @@
           "examples": [
             {
               "pattern": "tsumori",
-              "words": ["minato", "fune", "shima", "go-v"],
+              "words": ["minato", "boat", "island", "go-v"],
               "jp": "みなとからふねでしまへいくつもりです",
               "meaning": {
                 "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
@@ -1410,7 +1772,7 @@
           "lines": [
             {
               "pattern": "tsumori",
-              "words": ["minato", "fune", "shima", "go-v"],
+              "words": ["minato", "boat", "island", "go-v"],
               "jp": "みなとからふねでしまへいくつもりです",
               "meaning": {
                 "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
@@ -1422,7 +1784,7 @@
             [
               {
                 "pattern": "tsumori",
-                "words": ["minato", "fune", "shima", "go-v"],
+                "words": ["minato", "boat", "island", "go-v"],
                 "jp": "みなとからふねでしまへいくつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
@@ -1460,7 +1822,7 @@
           "lines": [
             {
               "pattern": "tsumori",
-              "words": ["tomorrow", "where", "ikanai"],
+              "words": ["tomorrow", "where", "go-nai"],
               "jp": "あしたはどこへもいかないつもりです",
               "meaning": {
                 "id": "Besok saya berencana tidak pergi ke mana-mana.",
@@ -1472,7 +1834,7 @@
             [
               {
                 "pattern": "tsumori",
-                "words": ["tomorrow", "where", "ikanai"],
+                "words": ["tomorrow", "where", "go-nai"],
                 "jp": "あしたはどこへもいかないつもりです",
                 "meaning": {
                   "id": "Besok saya berencana tidak pergi ke mana-mana.",
@@ -1507,23 +1869,23 @@
         {
           "key": "s2-carrier-shima",
           "kind": "carrier",
-          "target": "shima",
+          "target": "island",
           "chars": ["島"],
-          "choices": ["shima", "fune", "umi"]
+          "choices": ["island", "boat", "sea"]
         },
         {
           "key": "s2-carrier-fune",
           "kind": "carrier",
-          "target": "fune",
+          "target": "boat",
           "chars": ["船"],
-          "choices": ["fune", "minato", "shima"]
+          "choices": ["boat", "minato", "island"]
         },
         {
           "key": "s2-carrier-tamesu",
           "kind": "carrier",
           "target": "tamesu-v",
           "chars": ["試"],
-          "choices": ["tamesu-v", "kimeru-v", "kimaru-v"]
+          "choices": ["tamesu-v", "decide-v", "kimaru-v"]
         },
         {
           "key": "s2-write-fune",
@@ -1535,7 +1897,7 @@
           },
           "accept": ["^(?:みなと|港)から(?:ふね|船)で(?:しま|島)へ(?:いく|行く)つもりです$"],
           "example": "みなとからふねでしまへいくつもりです",
-          "words": ["minato", "fune", "shima", "go-v"]
+          "words": ["minato", "boat", "island", "go-v"]
         },
         {
           "key": "s2-write-ikanai",
@@ -1547,17 +1909,12 @@
           },
           "accept": ["^(?:あした|明日)は(?:どこ)へも(?:いかない|行かない)つもりです$"],
           "example": "あしたはどこへもいかないつもりです",
-          "words": ["tomorrow", "where", "ikanai"]
-        },
-        {
-          "key": "s2-match-seto",
-          "kind": "match",
-          "words": ["shima", "fune", "minato", "umi"]
+          "words": ["tomorrow", "where", "go-nai"]
         },
         {
           "key": "s2-match-holiday",
           "kind": "match",
-          "words": ["renkyuu", "higaeri", "sanpo-n", "tanoshimi"]
+          "words": ["minato", "renkyuu", "higaeri", "sanpo-n", "tanoshimi"]
         },
         {
           "key": "s2-match-order",
@@ -1567,29 +1924,7 @@
         {
           "key": "s2-match-vol2",
           "kind": "match",
-          "words": ["torou-v", "norou-v", "omotteimasu", "ikanai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shima"],
-          "jp": "しま",
-          "choices": [
-            {
-              "id": "pulau",
-              "en": "island"
-            },
-            {
-              "id": "perjalanan pulang-pergi sehari",
-              "en": "day trip"
-            },
-            {
-              "id": "sedang berpikir/berniat",
-              "en": "am thinking of"
-            }
-          ],
-          "answer": 0,
-          "key": "two-179-l03"
+          "words": ["torou-v", "norou-v", "omotteimasu"]
         },
         {
           "kind": "drill",
@@ -1602,335 +1937,21 @@
           "tokens": ["なおしま", "で", "りょかん", "に", "とまる", "つもりです"],
           "distractors": ["きまる"],
           "alternatives": [["りょかん", "に", "なおしま", "で", "とまる", "つもりです"]],
-          "key": "two-182-l06"
+          "key": "two-286-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["cat", "room", "iru-masu"],
+          "words": ["birthday", "nangatsu"],
           "meaning": {
-            "id": "Kucingnya ada di kamar.",
-            "en": "The cat is in the room."
+            "id": "Ulang tahunmu bulan apa?",
+            "en": "Which month is your birthday?"
           },
-          "before": "ねこ",
-          "after": "へやにいます",
+          "before": "たんじょうび",
+          "after": "なんがつですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-191-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
-          "choices": [
-            {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Saya berencana menginap di ryokan di Naoshima.",
-              "en": "I plan to stay at a ryokan on Naoshima."
-            },
-            {
-              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-              "en": "I plan to take a boat from the port to the island."
-            }
-          ],
-          "answer": 0,
-          "key": "two-183-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["naoshima", "ryokan", "stay-v"],
-          "jp": "なおしまでりょかんにとまるつもりです",
-          "choices": [
-            {
-              "id": "Saya berencana menginap di ryokan di Naoshima.",
-              "en": "I plan to stay at a ryokan on Naoshima."
-            },
-            {
-              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-              "en": "I plan to take a boat from the port to the island."
-            },
-            {
-              "id": "Besok ayo pergi ke Kurashiki.",
-              "en": "Let's go to Kurashiki tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "two-181-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["きめる"],
-          "key": "two-189-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["toilet", "left", "aru-masu"],
-          "meaning": {
-            "id": "Toiletnya ada di kiri.",
-            "en": "The toilet is on the left."
-          },
-          "before": "トイレ",
-          "after": "ひだりにあります",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-198-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["fune"],
-          "jp": "ふね",
-          "choices": [
-            {
-              "id": "kapal, feri",
-              "en": "boat, ship, ferry"
-            },
-            {
-              "id": "perjalanan pulang-pergi sehari",
-              "en": "day trip"
-            },
-            {
-              "id": "pulau",
-              "en": "island"
-            }
-          ],
-          "answer": 0,
-          "key": "two-186-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Saya berencana menginap di ryokan di Naoshima.",
-              "en": "I plan to stay at a ryokan on Naoshima."
-            },
-            {
-              "id": "Yah, tiket saya hilang.",
-              "en": "Oh no, I lost my ticket."
-            }
-          ],
-          "answer": 0,
-          "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["minato", "fune", "shima", "go-v"],
-          "meaning": {
-            "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-            "en": "I plan to take a boat from the port to the island."
-          },
-          "tokens": ["みなと", "から", "ふね", "で", "しま", "へ", "いく", "つもりです"],
-          "distractors": ["まず"],
-          "alternatives": [
-            ["みなと", "から", "しま", "へ", "ふね", "で", "いく", "つもりです"],
-            ["ふね", "で", "みなと", "から", "しま", "へ", "いく", "つもりです"],
-            ["ふね", "で", "しま", "へ", "みなと", "から", "いく", "つもりです"],
-            ["しま", "へ", "みなと", "から", "ふね", "で", "いく", "つもりです"],
-            ["しま", "へ", "ふね", "で", "みなと", "から", "いく", "つもりです"]
-          ],
-          "key": "two-209-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["ふね"],
-          "key": "two-211-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kitchen", "right", "aru-masu"],
-          "meaning": {
-            "id": "Dapurnya ada di kanan.",
-            "en": "The kitchen is on the right."
-          },
-          "before": "だいどころ",
-          "after": "みぎにあります",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-219-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["minato", "fune", "shima", "go-v"],
-          "jp": "みなとからふねでしまへいくつもりです",
-          "meaning": {
-            "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-            "en": "I plan to take a boat from the port to the island."
-          },
-          "decoys": [
-            {
-              "id": "pertama-tama",
-              "en": "first of all"
-            }
-          ],
-          "key": "two-210-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shima"],
-          "meaning": {
-            "id": "pulau",
-            "en": "island"
-          },
-          "choices": ["しま", "しゃしんをとる", "ひがえり"],
-          "answer": 0,
-          "key": "two-220-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["naoshima", "ryokan", "stay-v"],
-          "jp": "なおしまでりょかんにとまるつもりです",
-          "meaning": {
-            "id": "Saya berencana menginap di ryokan di Naoshima.",
-            "en": "I plan to stay at a ryokan on Naoshima."
-          },
-          "decoys": [
-            {
-              "id": "jalan-jalan santai",
-              "en": "a stroll, walk"
-            }
-          ],
-          "key": "two-212-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["toilet", "where"],
-          "meaning": {
-            "id": "Toiletnya di mana?",
-            "en": "Where is the toilet?"
-          },
-          "before": "トイレ",
-          "after": "どこですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-223-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fune"],
-          "meaning": {
-            "id": "kapal, feri",
-            "en": "boat, ship, ferry"
-          },
-          "choices": ["ふね", "しゃしんをとる", "たのしみ"],
-          "answer": 0,
-          "key": "two-224-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["しま"],
-          "key": "two-213-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["way-out", "where"],
-          "meaning": {
-            "id": "Pintu keluarnya di mana?",
-            "en": "Where is the exit?"
-          },
-          "before": "でぐち",
-          "after": "どこですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-227-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["naoshima", "ryokan", "stay-v"],
-          "meaning": {
-            "id": "Saya berencana menginap di ryokan di Naoshima.",
-            "en": "I plan to stay at a ryokan on Naoshima."
-          },
-          "choices": [
-            "なおしまでりょかんにとまるつもりです",
-            "みなとからふねでしまへいくつもりです",
-            "あしたくらしきへいこう"
-          ],
-          "answer": 0,
-          "key": "two-221-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["ふね"],
-          "key": "two-260-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
-          "jp": "なつやすみになおしまへいこうとおもっています",
-          "meaning": {
-            "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
-            "en": "I'm thinking of going to Naoshima over summer break."
-          },
-          "decoys": [
-            {
-              "id": "laut",
-              "en": "sea, ocean"
-            }
-          ],
-          "key": "two-261-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["みなと"],
-          "key": "two-262-l06"
+          "key": "two-302-l09"
         },
         {
           "kind": "drill",
@@ -1952,181 +1973,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-267-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "choices": [
-            "わたしはりゅうがくせいです",
-            "あしたはどこへもいかないつもりです",
-            "なつやすみになおしまへいこうとおもっています"
-          ],
-          "answer": 0,
-          "key": "two-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "twenty-age"],
-          "meaning": {
-            "id": "Umurku dua puluh tahun.",
-            "en": "I'm twenty."
-          },
-          "before": "わたし",
-          "after": "はたちです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-278-l09"
+          "key": "two-280-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "where", "ikanai"],
+          "words": ["tomorrow", "where", "go-nai"],
           "meaning": {
             "id": "Besok saya berencana tidak pergi ke mana-mana.",
             "en": "Tomorrow I don't plan to go anywhere."
           },
           "tokens": ["あした", "は", "どこ", "へも", "いかない", "つもりです"],
-          "distractors": ["しま"],
-          "key": "two-292-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["しま"],
-          "key": "two-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "choices": [
-            "わたしはにほんじんです",
-            "あしたはどこへもいかないつもりです",
-            "あしたくらしきへいこう"
-          ],
-          "answer": 0,
-          "key": "two-302-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "where", "ikanai"],
-          "jp": "あしたはどこへもいかないつもりです",
-          "meaning": {
-            "id": "Besok saya berencana tidak pergi ke mana-mana.",
-            "en": "Tomorrow I don't plan to go anywhere."
-          },
-          "decoys": [
-            {
-              "id": "pulau",
-              "en": "island"
-            }
-          ],
-          "key": "two-293-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["child", "five", "age-o"],
-          "meaning": {
-            "id": "Anak itu umur lima tahun.",
-            "en": "The child is five."
-          },
-          "before": "こども",
-          "after": "ごさいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-303-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいじゃないです",
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "decoys": [
-            {
-              "id": "pelabuhan",
-              "en": "port, harbor"
-            }
-          ],
-          "key": "two-295-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Besok saya berencana tidak pergi ke mana-mana.",
-              "en": "Tomorrow I don't plan to go anywhere."
-            },
-            {
-              "id": "Besok ayo pergi ke Kurashiki.",
-              "en": "Let's go to Kurashiki tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "two-304-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shima"],
-          "jp": "しま",
-          "choices": [
-            {
-              "id": "pulau",
-              "en": "island"
-            },
-            {
-              "id": "mencoba, menguji",
-              "en": "to try out, to test"
-            },
-            {
-              "id": "menantikan, tidak sabar",
-              "en": "looking forward to"
-            }
-          ],
-          "answer": 0,
-          "key": "two-307-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["student"],
-          "meaning": {
-            "id": "mahasiswa",
-            "en": "college student"
-          },
-          "choices": ["がくせい", "ためす", "しゃしんをとる"],
-          "answer": 0,
-          "key": "two-306-l04"
+          "distractors": ["みなと"],
+          "key": "two-293-l06"
         },
         {
           "kind": "drill",
@@ -2139,16 +1998,129 @@
               "en": "port, harbor"
             },
             {
-              "id": "mencoba, menguji",
-              "en": "to try out, to test"
+              "id": "perjalanan pulang-pergi sehari",
+              "en": "day trip"
             },
             {
-              "id": "memotret",
-              "en": "to take photos"
+              "id": "ayo naik (volisional)",
+              "en": "let's ride"
             }
           ],
           "answer": 0,
-          "key": "two-305-l03"
+          "key": "two-283-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["higaeri"],
+          "jp": "ひがえり",
+          "choices": [
+            {
+              "id": "perjalanan pulang-pergi sehari",
+              "en": "day trip"
+            },
+            {
+              "id": "pelabuhan",
+              "en": "port, harbor"
+            },
+            {
+              "id": "ayo foto (volisional)",
+              "en": "let's take (a photo)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-291-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minato", "boat", "island", "go-v"],
+          "meaning": {
+            "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
+            "en": "I plan to take a boat from the port to the island."
+          },
+          "tokens": ["みなと", "から", "ふね", "で", "しま", "へ", "いく", "つもりです"],
+          "distractors": ["くらしき"],
+          "alternatives": [
+            ["みなと", "から", "しま", "へ", "ふね", "で", "いく", "つもりです"],
+            ["ふね", "で", "みなと", "から", "しま", "へ", "いく", "つもりです"],
+            ["ふね", "で", "しま", "へ", "みなと", "から", "いく", "つもりです"],
+            ["しま", "へ", "みなと", "から", "ふね", "で", "いく", "つもりです"],
+            ["しま", "へ", "ふね", "で", "みなと", "から", "いく", "つもりです"]
+          ],
+          "key": "two-304-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["さんぽ"],
+          "key": "two-306-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["birthday", "ten", "month-o"],
+          "meaning": {
+            "id": "Ulang tahunku bulan Oktober.",
+            "en": "My birthday is in October."
+          },
+          "before": "たんじょうび",
+          "after": "じゅうがつです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-314-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["minato", "boat", "island", "go-v"],
+          "jp": "みなとからふねでしまへいくつもりです",
+          "meaning": {
+            "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
+            "en": "I plan to take a boat from the port to the island."
+          },
+          "decoys": [
+            {
+              "id": "Kurashiki",
+              "en": "Kurashiki"
+            }
+          ],
+          "key": "two-305-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["minato"],
+          "meaning": {
+            "id": "pelabuhan",
+            "en": "port, harbor"
+          },
+          "choices": ["みなと", "まず", "さんぽ"],
+          "answer": 0,
+          "key": "two-315-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["naoshima", "ryokan", "stay-v"],
+          "jp": "なおしまでりょかんにとまるつもりです",
+          "meaning": {
+            "id": "Saya berencana menginap di ryokan di Naoshima.",
+            "en": "I plan to stay at a ryokan on Naoshima."
+          },
+          "decoys": [
+            {
+              "id": "Kurashiki",
+              "en": "Kurashiki"
+            }
+          ],
+          "key": "two-307-l06j"
         },
         {
           "kind": "drill",
@@ -2162,14 +2134,207 @@
           "after": "たべますか",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-312-l09"
+          "key": "two-318-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["higaeri"],
+          "meaning": {
+            "id": "perjalanan pulang-pergi sehari",
+            "en": "day trip"
+          },
+          "choices": ["ひがえり", "まず", "みなと"],
+          "answer": 0,
+          "key": "two-319-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["みなと"],
+          "key": "two-308-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["every-night", "ten", "hour-o", "sleep-masu"],
+          "meaning": {
+            "id": "Setiap malam saya tidur jam sepuluh.",
+            "en": "I go to bed at ten every night."
+          },
+          "before": "まいばんじゅうじ",
+          "after": "ねます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-322-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["naoshima", "ryokan", "stay-v"],
+          "meaning": {
+            "id": "Saya berencana menginap di ryokan di Naoshima.",
+            "en": "I plan to stay at a ryokan on Naoshima."
+          },
+          "choices": [
+            "なおしまでりょかんにとまるつもりです",
+            "あしたはどこへもいかないつもりです",
+            "なつやすみになおしまへいこうとおもっています"
+          ],
+          "answer": 0,
+          "key": "two-316-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["さんぽ"],
+          "key": "two-353-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["ひがえり"],
+          "key": "two-355-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "jp": "あなたはりゅうがくせいじゃないです",
+          "meaning": {
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
+          },
+          "decoys": [
+            {
+              "id": "pertama-tama",
+              "en": "first of all"
+            }
+          ],
+          "key": "two-356-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tomorrow", "where", "go-nai"],
+          "jp": "あしたはどこへもいかないつもりです",
+          "choices": [
+            {
+              "id": "Besok saya berencana tidak pergi ke mana-mana.",
+              "en": "Tomorrow I don't plan to go anywhere."
+            },
+            {
+              "id": "Saya berencana menginap di ryokan di Naoshima.",
+              "en": "I plan to stay at a ryokan on Naoshima."
+            },
+            {
+              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
+              "en": "I plan to take a boat from the port to the island."
+            }
+          ],
+          "answer": 0,
+          "key": "two-362-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["さんぽ"],
+          "key": "two-357-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "choices": [
+            "わたしはインドネシアじんです",
+            "あしたはどこへもいかないつもりです",
+            "あしたくらしきへいこう"
+          ],
+          "answer": 0,
+          "key": "two-363-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["always", "six", "hour-o", "wake-masu"],
+          "meaning": {
+            "id": "Saya selalu bangun jam enam.",
+            "en": "I always get up at six."
+          },
+          "before": "いつもろくじ",
+          "after": "おきます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-364-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you"],
+          "meaning": {
+            "id": "kamu",
+            "en": "you"
+          },
+          "choices": ["あなた", "ためす", "つぎに"],
+          "answer": 0,
+          "key": "two-367-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["minato"],
+          "jp": "みなと",
+          "choices": [
+            {
+              "id": "pelabuhan",
+              "en": "port, harbor"
+            },
+            {
+              "id": "mencoba, menguji",
+              "en": "to try out, to test"
+            },
+            {
+              "id": "selanjutnya",
+              "en": "next, after that"
+            }
+          ],
+          "answer": 0,
+          "key": "two-368-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["shima", "fune", "minato", "umi", "higaeri"]
+              "words": ["minato", "higaeri"]
             },
             {
               "pattern": "tsumori",
@@ -2181,7 +2346,7 @@
               "examples": [
                 {
                   "pattern": "tsumori",
-                  "words": ["minato", "fune", "shima", "go-v"],
+                  "words": ["minato", "boat", "island", "go-v"],
                   "jp": "みなとからふねでしまへいくつもりです",
                   "meaning": {
                     "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
@@ -2198,89 +2363,72 @@
                   }
                 }
               ]
-            }
-          ],
-          "exercises": [
-            "s2-listen-fune",
-            "s2-match-seto",
-            "two-179-l03",
-            "two-182-l06",
-            "s2-write-fune",
-            "two-191-l09",
-            "two-183-l02",
-            "two-181-l03",
-            "two-189-l06",
-            "two-198-l09",
-            "two-186-l03",
-            "two-190-l02"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["sanpo-n", "tanoshimi", "mazu", "tsugini", "shashin-toru"]
-            }
-          ],
-          "exercises": [
-            "two-209-l06",
-            "s2-match-holiday",
-            "two-211-l06",
-            "two-219-l09",
-            "two-210-l06j",
-            "two-220-l04",
-            "two-212-l06j",
-            "two-223-l09",
-            "two-224-l04",
-            "two-213-l06",
-            "two-227-l09",
-            "two-221-l04"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["ikanai", "tamesu-v"]
             },
             {
               "carrier": "島"
             },
             {
               "carrier": "船"
+            }
+          ],
+          "exercises": [
+            "s2-listen-fune",
+            "s2-carrier-shima",
+            "s2-write-ikanai",
+            "s2-match-vol2",
+            "two-286-l06",
+            "two-302-l09",
+            "s2-carrier-fune",
+            "s2-write-fune",
+            "two-280-l02",
+            "two-293-l06",
+            "two-283-l03",
+            "two-291-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["sanpo-n", "tanoshimi", "mazu"]
+            }
+          ],
+          "exercises": [
+            "two-304-l06",
+            "s2-match-holiday",
+            "two-306-l06",
+            "two-314-l09",
+            "two-305-l06j",
+            "two-315-l04",
+            "two-307-l06j",
+            "two-318-l09",
+            "two-319-l04",
+            "two-308-l06",
+            "two-322-l09",
+            "two-316-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["tsugini", "shashin-toru", "tamesu-v"]
             },
             {
               "carrier": "試"
             }
           ],
           "exercises": [
-            "s2-write-ikanai",
-            "two-260-l06",
-            "s2-carrier-shima",
-            "two-261-l06j",
-            "s2-match-order",
-            "two-262-l06",
+            "two-353-l06",
             "s2-read-ikanai",
-            "two-267-l02",
-            "s2-carrier-fune",
-            "two-268-l04",
+            "two-355-l06",
+            "s2-match-order",
+            "two-356-l06j",
+            "two-362-l02",
+            "two-357-l06",
+            "two-363-l04",
+            "two-364-l09",
             "s2-carrier-tamesu",
-            "two-278-l09"
-          ]
-        },
-        {
-          "cards": [],
-          "exercises": [
-            "two-292-l06",
-            "s2-match-vol2",
-            "two-294-l06",
-            "two-302-l04",
-            "two-293-l06j",
-            "two-303-l09",
-            "two-295-l06j",
-            "two-304-l03",
-            "two-307-l02",
-            "two-306-l04",
-            "two-305-l03",
-            "two-312-l09"
+            "two-367-l04",
+            "two-368-l02"
           ]
         }
       ]
@@ -2293,7 +2441,10 @@
       },
       "cards": [
         {
-          "words": ["sekkaku", "zettai", "sorosoro", "tsukutte", "notte", "itte"]
+          "words": ["sekkaku", "zettai"]
+        },
+        {
+          "words": ["sorosoro", "notte"]
         },
         {
           "pattern": "te-mimasu",
@@ -2305,7 +2456,7 @@
           "examples": [
             {
               "pattern": "te-mimasu",
-              "words": ["kibidango", "tsukutte"],
+              "words": ["kibidango", "make-te"],
               "jp": "きびだんごをつくってみます",
               "meaning": {
                 "id": "Saya akan mencoba membuat kibidango.",
@@ -2314,7 +2465,7 @@
             },
             {
               "pattern": "te-mimasu",
-              "words": ["sekkaku", "naoshima", "itte"],
+              "words": ["sekkaku", "naoshima", "go-te"],
               "jp": "せっかくだから、なおしまへいってみます",
               "meaning": {
                 "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -2331,7 +2482,7 @@
           "lines": [
             {
               "pattern": "te-mimasu",
-              "words": ["kibidango", "tsukutte"],
+              "words": ["kibidango", "make-te"],
               "jp": "きびだんごをつくってみます",
               "meaning": {
                 "id": "Saya akan mencoba membuat kibidango.",
@@ -2343,7 +2494,7 @@
             [
               {
                 "pattern": "te-mimasu",
-                "words": ["kibidango", "tsukutte"],
+                "words": ["kibidango", "make-te"],
                 "jp": "きびだんごをつくってみます",
                 "meaning": {
                   "id": "Saya akan mencoba membuat kibidango.",
@@ -2354,7 +2505,7 @@
             [
               {
                 "pattern": "te-mimasu",
-                "words": ["zettai", "fune", "notte"],
+                "words": ["zettai", "boat", "notte"],
                 "jp": "ぜったいふねにのってみます",
                 "meaning": {
                   "id": "Saya pasti akan mencoba naik kapal.",
@@ -2365,7 +2516,7 @@
             [
               {
                 "pattern": "te-mimasu",
-                "words": ["sekkaku", "naoshima", "itte"],
+                "words": ["sekkaku", "naoshima", "go-te"],
                 "jp": "せっかくだから、なおしまへいってみます",
                 "meaning": {
                   "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -2381,7 +2532,7 @@
           "lines": [
             {
               "pattern": "te-mimasu",
-              "words": ["sekkaku", "naoshima", "itte"],
+              "words": ["sekkaku", "naoshima", "go-te"],
               "jp": "せっかくだから、なおしまへいってみます",
               "meaning": {
                 "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -2393,7 +2544,7 @@
             [
               {
                 "pattern": "te-mimasu",
-                "words": ["sekkaku", "naoshima", "itte"],
+                "words": ["sekkaku", "naoshima", "go-te"],
                 "jp": "せっかくだから、なおしまへいってみます",
                 "meaning": {
                   "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -2415,7 +2566,7 @@
             [
               {
                 "pattern": "ikou",
-                "words": ["fune", "norou-v"],
+                "words": ["boat", "norou-v"],
                 "jp": "ふねにのろう",
                 "meaning": {
                   "id": "Ayo naik kapal.",
@@ -2435,7 +2586,7 @@
           },
           "accept": ["^(?:きびだんご|吉備団子)を(?:つくって|作って)みます$"],
           "example": "きびだんごをつくってみます",
-          "words": ["kibidango", "tsukutte"]
+          "words": ["kibidango", "make-te"]
         },
         {
           "key": "s3-write-fune",
@@ -2447,17 +2598,65 @@
           },
           "accept": ["^(?:ぜったい|絶対)(?:ふね|船)に(?:のって|乗って)みます$"],
           "example": "ぜったいふねにのってみます",
-          "words": ["zettai", "fune", "notte"]
+          "words": ["zettai", "boat", "notte"]
         },
         {
           "key": "s3-match-try",
           "kind": "match",
-          "words": ["tamesu-v", "sekkaku", "zettai", "sorosoro"]
+          "words": ["tamesu-v", "sekkaku", "zettai", "sorosoro", "notte"]
         },
         {
-          "key": "s3-match-te-try",
+          "key": "three-400-l05",
           "kind": "match",
-          "words": ["tsukutte", "notte", "itte"]
+          "words": ["shiyou-v", "torou-v", "norou-v", "renkyuu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sekkaku"],
+          "jp": "せっかく",
+          "choices": [
+            {
+              "id": "mumpung, susah-susah",
+              "en": "with much effort, since we are here"
+            },
+            {
+              "id": "pasti, harus",
+              "en": "definitely, absolutely"
+            },
+            {
+              "id": "memotret",
+              "en": "to take photos"
+            }
+          ],
+          "answer": 0,
+          "key": "three-402-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sekkaku", "naoshima", "go-te"],
+          "meaning": {
+            "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
+            "en": "Since we're here, I'll try going to Naoshima."
+          },
+          "tokens": ["せっかく", "だから、", "なおしま", "へ", "いって", "みます"],
+          "distractors": ["くらしき"],
+          "key": "three-404-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kibidango", "make-te"],
+          "meaning": {
+            "id": "Saya akan mencoba membuat kibidango.",
+            "en": "I'll try making kibidango."
+          },
+          "before": "きびだんご",
+          "after": "つくってみます",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "three-399-l09"
         },
         {
           "kind": "drill",
@@ -2474,94 +2673,12 @@
               "en": "I'm thinking of going to Naoshima over summer break."
             },
             {
-              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-              "en": "I plan to take a boat from the port to the island."
-            }
-          ],
-          "answer": 0,
-          "key": "three-341-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["そろそろ"],
-          "key": "three-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tomorrow", "where", "ikanai"],
-          "jp": "あしたはどこへもいかないつもりです",
-          "choices": [
-            {
               "id": "Besok saya berencana tidak pergi ke mana-mana.",
               "en": "Tomorrow I don't plan to go anywhere."
-            },
-            {
-              "id": "Saya berencana menginap di ryokan di Naoshima.",
-              "en": "I plan to stay at a ryokan on Naoshima."
-            },
-            {
-              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-              "en": "I plan to take a boat from the port to the island."
             }
           ],
           "answer": 0,
-          "key": "three-343-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["coffee", "drink-masen"],
-          "meaning": {
-            "id": "Saya tidak minum kopi.",
-            "en": "I don't drink coffee."
-          },
-          "before": "コーヒー",
-          "after": "のみません",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-344-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sekkaku"],
-          "jp": "せっかく",
-          "choices": [
-            {
-              "id": "mumpung, susah-susah",
-              "en": "with much effort, since we are here"
-            },
-            {
-              "id": "naik (bentuk -te)",
-              "en": "ride (-te)"
-            },
-            {
-              "id": "sebentar lagi, sudah waktunya",
-              "en": "soon, about time"
-            }
-          ],
-          "answer": 0,
-          "key": "three-346-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["ぜったい"],
-          "key": "three-349-l06"
+          "key": "three-403-l03"
         },
         {
           "kind": "drill",
@@ -2574,98 +2691,16 @@
               "en": "I am a foreign student."
             },
             {
-              "id": "Besok saya berencana tidak pergi ke mana-mana.",
-              "en": "Tomorrow I don't plan to go anywhere."
+              "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
+              "en": "Since we're here, I'll try going to Naoshima."
             },
             {
-              "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
-              "en": "I'm thinking of going to Naoshima over summer break."
+              "id": "Saya berencana menginap di ryokan di Naoshima.",
+              "en": "I plan to stay at a ryokan on Naoshima."
             }
           ],
           "answer": 0,
-          "key": "three-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tv", "watch-masen"],
-          "meaning": {
-            "id": "Saya tidak menonton TV.",
-            "en": "I don't watch TV."
-          },
-          "before": "テレビ",
-          "after": "みません",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-351-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["minato", "fune", "shima", "go-v"],
-          "jp": "みなとからふねでしまへいくつもりです",
-          "choices": [
-            {
-              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
-              "en": "I plan to take a boat from the port to the island."
-            },
-            {
-              "id": "Besok saya berencana tidak pergi ke mana-mana.",
-              "en": "Tomorrow I don't plan to go anywhere."
-            },
-            {
-              "id": "Besok ayo pergi ke Kurashiki.",
-              "en": "Let's go to Kurashiki tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "three-348-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sekkaku"],
-          "jp": "せっかく",
-          "choices": [
-            {
-              "id": "mumpung, susah-susah",
-              "en": "with much effort, since we are here"
-            },
-            {
-              "id": "naik (bentuk -te)",
-              "en": "ride (-te)"
-            },
-            {
-              "id": "sebentar lagi, sudah waktunya",
-              "en": "soon, about time"
-            }
-          ],
-          "answer": 0,
-          "key": "three-347-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["そろそろ"],
-          "key": "three-356-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sekkaku", "naoshima", "itte"],
-          "meaning": {
-            "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
-            "en": "Since we're here, I'll try going to Naoshima."
-          },
-          "tokens": ["せっかく", "だから、", "なおしま", "へ", "いって", "みます"],
-          "distractors": ["そろそろ"],
-          "key": "three-384-l06"
+          "key": "three-405-l02"
         },
         {
           "kind": "drill",
@@ -2676,8 +2711,121 @@
             "en": "I’m not a college student."
           },
           "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["つくって"],
-          "key": "three-386-l06"
+          "distractors": ["なおしま"],
+          "key": "three-411-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "meaning": {
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
+          },
+          "before": "みせ",
+          "after": "ごごはちじごろしまります",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-413-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sekkaku"],
+          "jp": "せっかく",
+          "choices": [
+            {
+              "id": "mumpung, susah-susah",
+              "en": "with much effort, since we are here"
+            },
+            {
+              "id": "pasti, harus",
+              "en": "definitely, absolutely"
+            },
+            {
+              "id": "memotret",
+              "en": "to take photos"
+            }
+          ],
+          "answer": 0,
+          "key": "three-401-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["zettai"],
+          "jp": "ぜったい",
+          "choices": [
+            {
+              "id": "pasti, harus",
+              "en": "definitely, absolutely"
+            },
+            {
+              "id": "mumpung, susah-susah",
+              "en": "with much effort, since we are here"
+            },
+            {
+              "id": "memotret",
+              "en": "to take photos"
+            }
+          ],
+          "answer": 0,
+          "key": "three-409-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kibidango", "make-te"],
+          "meaning": {
+            "id": "Saya akan mencoba membuat kibidango.",
+            "en": "I'll try making kibidango."
+          },
+          "tokens": ["きびだんご", "を", "つくって", "みます"],
+          "distractors": ["ぜったい"],
+          "key": "three-434-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
+          },
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["なおしま"],
+          "key": "three-436-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["summer-break", "when-q"],
+          "meaning": {
+            "id": "Libur musim panas mulai kapan?",
+            "en": "When does summer break start?"
+          },
+          "before": "なつやすみ",
+          "after": "いつからですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-444-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sekkaku", "naoshima", "go-te"],
+          "jp": "せっかくだから、なおしまへいってみます",
+          "meaning": {
+            "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
+            "en": "Since we're here, I'll try going to Naoshima."
+          },
+          "decoys": [
+            {
+              "id": "sebentar lagi, sudah waktunya",
+              "en": "soon, about time"
+            }
+          ],
+          "key": "three-437-l06j"
         },
         {
           "kind": "drill",
@@ -2687,40 +2835,35 @@
             "id": "mumpung, susah-susah",
             "en": "with much effort, since we are here"
           },
-          "choices": ["せっかく", "いって", "つくって"],
+          "choices": ["せっかく", "のって", "ぜったい"],
           "answer": 0,
-          "key": "three-393-l04"
+          "key": "three-445-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "book", "read-masen"],
+          "words": ["summer-break", "eight", "month-o"],
           "meaning": {
-            "id": "Saya jarang membaca buku.",
-            "en": "I don't read much."
+            "id": "Libur musim panas mulai bulan Agustus.",
+            "en": "Summer break starts in August."
           },
-          "before": "あまりほん",
-          "after": "よみません",
-          "choices": ["を", "も", "の"],
+          "before": "なつやすみ",
+          "after": "はちがつからです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-400-l09"
+          "key": "three-448-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとじゃないです",
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "decoys": [
-            {
-              "id": "mumpung, susah-susah",
-              "en": "with much effort, since we are here"
-            }
-          ],
-          "key": "three-387-l06j"
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["くらしき"],
+          "key": "three-438-l06"
         },
         {
           "kind": "drill",
@@ -2730,40 +2873,40 @@
             "id": "pasti, harus",
             "en": "definitely, absolutely"
           },
-          "choices": ["ぜったい", "いって", "つくって"],
+          "choices": ["ぜったい", "のって", "せっかく"],
           "answer": 0,
-          "key": "three-397-l04"
+          "key": "three-449-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sometimes", "tv", "watch-masu"],
+          "words": ["this", "red-a", "shirt"],
           "meaning": {
-            "id": "Kadang-kadang saya menonton TV.",
-            "en": "I sometimes watch TV."
+            "id": "Ini kemeja merah.",
+            "en": "It's a red shirt."
           },
-          "before": "ときどきテレビ",
-          "after": "みます",
-          "choices": ["を", "も", "の"],
+          "before": "これ",
+          "after": "あかいシャツです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-404-l09"
+          "key": "three-452-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kibidango", "tsukutte"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya akan mencoba membuat kibidango.",
-            "en": "I'll try making kibidango."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "tokens": ["きびだんご", "を", "つくって", "みます"],
-          "distractors": ["ぜったい"],
-          "key": "three-419-l06"
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["そろそろ"],
+          "key": "three-477-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sekkaku", "naoshima", "itte"],
+          "words": ["sekkaku", "naoshima", "go-te"],
           "jp": "せっかくだから、なおしまへいってみます",
           "choices": [
             {
@@ -2780,40 +2923,12 @@
             }
           ],
           "answer": 0,
-          "key": "three-428-l02"
+          "key": "three-486-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["いって"],
-          "key": "three-421-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "choices": [
-            "わたしはインドネシアじんです",
-            "せっかくだから、なおしまへいってみます",
-            "みなとからふねでしまへいくつもりです"
-          ],
-          "answer": 0,
-          "key": "three-429-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kibidango", "tsukutte"],
+          "words": ["kibidango", "make-te"],
           "jp": "きびだんごをつくってみます",
           "meaning": {
             "id": "Saya akan mencoba membuat kibidango.",
@@ -2825,103 +2940,70 @@
               "en": "definitely, absolutely"
             }
           ],
-          "key": "three-420-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tue", "thu", "rest-masu"],
-          "meaning": {
-            "id": "Saya libur dari Selasa sampai Kamis.",
-            "en": "I rest from Tuesday to Thursday."
-          },
-          "before": "かようび",
-          "after": "もくようびまでやすみます",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "three-430-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sekkaku", "naoshima", "itte"],
-          "jp": "せっかくだから、なおしまへいってみます",
-          "meaning": {
-            "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
-            "en": "Since we're here, I'll try going to Naoshima."
-          },
-          "decoys": [
-            {
-              "id": "sebentar lagi, sudah waktunya",
-              "en": "soon, about time"
-            }
-          ],
-          "key": "three-422-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
-            },
-            {
-              "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
-              "en": "Since we're here, I'll try going to Naoshima."
-            },
-            {
-              "id": "Saya berencana menginap di ryokan di Naoshima.",
-              "en": "I plan to stay at a ryokan on Naoshima."
-            }
-          ],
-          "answer": 0,
-          "key": "three-431-l03"
-        },
-        {
-          "key": "three-435-l05",
-          "kind": "match",
-          "words": ["this-n", "that-n", "over-n", "which-n"]
+          "key": "three-478-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teacher"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "guru",
-            "en": "teacher"
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
-          "choices": ["せんせい", "いって", "せっかく"],
+          "choices": [
+            "あなたはがくせいです",
+            "せっかくだから、なおしまへいってみます",
+            "なつやすみになおしまへいこうとおもっています"
+          ],
           "answer": 0,
-          "key": "three-433-l04"
+          "key": "three-487-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["くらしき"],
+          "key": "three-479-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["that", "long", "skirt"],
+          "meaning": {
+            "id": "Itu rok panjang.",
+            "en": "That's a long skirt."
+          },
+          "before": "それ",
+          "after": "ながいスカートです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-488-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "where", "go-nai"],
+          "jp": "あしたはどこへもいかないつもりです",
+          "meaning": {
+            "id": "Besok saya berencana tidak pergi ke mana-mana.",
+            "en": "Tomorrow I don't plan to go anywhere."
+          },
+          "decoys": [
+            {
+              "id": "mumpung, susah-susah",
+              "en": "with much effort, since we are here"
+            }
+          ],
+          "key": "three-480-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["zettai"],
-          "jp": "ぜったい",
-          "choices": [
-            {
-              "id": "pasti, harus",
-              "en": "definitely, absolutely"
-            },
-            {
-              "id": "pergi (bentuk -te)",
-              "en": "go (-te)"
-            },
-            {
-              "id": "membuat (bentuk -te)",
-              "en": "make (-te)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-432-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["self", "japanese"],
           "jp": "わたしはにほんじんです",
           "choices": [
@@ -2939,35 +3021,75 @@
             }
           ],
           "answer": 0,
-          "key": "three-437-l02"
+          "key": "three-489-l03"
+        },
+        {
+          "key": "three-493-l05",
+          "kind": "match",
+          "words": ["cup", "plate", "hitotsu", "futatsu"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["student"],
+          "meaning": {
+            "id": "mahasiswa",
+            "en": "college student"
+          },
+          "choices": ["がくせい", "のって", "ぜったい"],
+          "answer": 0,
+          "key": "three-491-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["zettai"],
+          "jp": "ぜったい",
+          "choices": [
+            {
+              "id": "pasti, harus",
+              "en": "definitely, absolutely"
+            },
+            {
+              "id": "naik (bentuk -te)",
+              "en": "ride (-te)"
+            },
+            {
+              "id": "mumpung, susah-susah",
+              "en": "with much effort, since we are here"
+            }
+          ],
+          "answer": 0,
+          "key": "three-490-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sorosoro"],
+          "jp": "そろそろ",
+          "choices": [
+            {
+              "id": "sebentar lagi, sudah waktunya",
+              "en": "soon, about time"
+            },
+            {
+              "id": "naik (bentuk -te)",
+              "en": "ride (-te)"
+            },
+            {
+              "id": "pasti, harus",
+              "en": "definitely, absolutely"
+            }
+          ],
+          "answer": 0,
+          "key": "three-492-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["sekkaku", "zettai", "sorosoro", "tsukutte", "notte"]
-            }
-          ],
-          "exercises": [
-            "s3-match-try",
-            "three-341-l03",
-            "three-342-l06",
-            "three-343-l02",
-            "three-344-l09",
-            "three-346-l03",
-            "three-349-l06",
-            "three-350-l02",
-            "three-351-l09",
-            "three-348-l03",
-            "three-347-l02",
-            "three-356-l06"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["itte"]
+              "words": ["sekkaku", "zettai"]
             },
             {
               "pattern": "te-mimasu",
@@ -2979,7 +3101,7 @@
               "examples": [
                 {
                   "pattern": "te-mimasu",
-                  "words": ["kibidango", "tsukutte"],
+                  "words": ["kibidango", "make-te"],
                   "jp": "きびだんごをつくってみます",
                   "meaning": {
                     "id": "Saya akan mencoba membuat kibidango.",
@@ -2988,7 +3110,7 @@
                 },
                 {
                   "pattern": "te-mimasu",
-                  "words": ["sekkaku", "naoshima", "itte"],
+                  "words": ["sekkaku", "naoshima", "go-te"],
                   "jp": "せっかくだから、なおしまへいってみます",
                   "meaning": {
                     "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -2999,35 +3121,56 @@
             }
           ],
           "exercises": [
-            "s3-write-kibi",
-            "three-384-l06",
-            "s3-write-fune",
-            "three-386-l06",
-            "s3-listen-kibi",
             "s3-read-sekkaku",
-            "s3-match-te-try",
-            "three-393-l04",
-            "three-400-l09",
-            "three-387-l06j",
-            "three-397-l04",
-            "three-404-l09"
+            "s3-write-kibi",
+            "three-400-l05",
+            "three-402-l02",
+            "three-404-l06",
+            "three-399-l09",
+            "three-403-l03",
+            "three-405-l02",
+            "three-411-l06",
+            "three-413-l09",
+            "three-401-l03",
+            "three-409-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["sorosoro", "notte"]
+            }
+          ],
+          "exercises": [
+            "s3-write-fune",
+            "three-434-l06",
+            "s3-match-try",
+            "three-436-l06",
+            "three-444-l09",
+            "three-437-l06j",
+            "s3-listen-kibi",
+            "three-445-l04",
+            "three-448-l09",
+            "three-438-l06",
+            "three-449-l04",
+            "three-452-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-419-l06",
-            "three-428-l02",
-            "three-421-l06",
-            "three-429-l04",
-            "three-420-l06j",
-            "three-430-l09",
-            "three-422-l06j",
-            "three-431-l03",
-            "three-435-l05",
-            "three-433-l04",
-            "three-432-l03",
-            "three-437-l02"
+            "three-477-l06",
+            "three-486-l02",
+            "three-478-l06j",
+            "three-487-l04",
+            "three-479-l06",
+            "three-488-l09",
+            "three-480-l06j",
+            "three-489-l03",
+            "three-493-l05",
+            "three-491-l04",
+            "three-490-l03",
+            "three-492-l02"
           ]
         }
       ]
@@ -3096,7 +3239,7 @@
               },
               {
                 "pattern": "ikou",
-                "words": ["fune", "norou-v"],
+                "words": ["boat", "norou-v"],
                 "jp": "ふねにのろう",
                 "meaning": {
                   "id": "Ayo naik kapal.",
@@ -3141,7 +3284,7 @@
             },
             {
               "pattern": "te-mimasu",
-              "words": ["sekkaku", "naoshima", "itte"],
+              "words": ["sekkaku", "naoshima", "go-te"],
               "jp": "せっかくだから、なおしまへいってみます",
               "meaning": {
                 "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -3162,7 +3305,7 @@
               },
               {
                 "pattern": "te-mimasu",
-                "words": ["sekkaku", "naoshima", "itte"],
+                "words": ["sekkaku", "naoshima", "go-te"],
                 "jp": "せっかくだから、なおしまへいってみます",
                 "meaning": {
                   "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -3182,7 +3325,7 @@
               },
               {
                 "pattern": "te-mimasu",
-                "words": ["kibidango", "tsukutte"],
+                "words": ["kibidango", "make-te"],
                 "jp": "きびだんごをつくってみます",
                 "meaning": {
                   "id": "Saya akan mencoba membuat kibidango.",
@@ -3193,7 +3336,7 @@
             [
               {
                 "pattern": "tsumori",
-                "words": ["minato", "fune", "shima", "go-v"],
+                "words": ["minato", "boat", "island", "go-v"],
                 "jp": "みなとからふねでしまへいくつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
@@ -3202,7 +3345,7 @@
               },
               {
                 "pattern": "ikou",
-                "words": ["umi", "near", "photo", "torou-v"],
+                "words": ["sea", "near", "photo", "torou-v"],
                 "jp": "うみのちかくでしゃしんをとろう",
                 "meaning": {
                   "id": "Ayo foto-foto di dekat laut.",
@@ -3234,7 +3377,7 @@
           },
           "accept": ["^(?:せっかく)だから(?:なおしま|直島)へ(?:いって|行って)みます$"],
           "example": "せっかくだから、なおしまへいってみます",
-          "words": ["sekkaku", "naoshima", "itte"]
+          "words": ["sekkaku", "naoshima", "go-te"]
         },
         {
           "kind": "drill",
@@ -3245,27 +3388,27 @@
             "en": "I plan to make Kurashiki a day trip by train."
           },
           "tokens": ["くらしき", "は", "でんしゃ", "で", "ひがえり", "にするつもりです"],
-          "distractors": ["ガイドブック"],
-          "key": "four-472-l06"
+          "distractors": ["よてい"],
+          "key": "four-530-l06"
         },
         {
-          "key": "four-475-l05",
+          "key": "four-533-l05",
           "kind": "match",
-          "words": ["norou-v", "omotteimasu", "renkyuu", "shima"]
+          "words": ["sanpo-n", "tanoshimi", "mazu", "tsugini"]
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["summer-break", "when-q"],
+          "words": ["color", "what"],
           "meaning": {
-            "id": "Libur musim panas mulai kapan?",
-            "en": "When does summer break start?"
+            "id": "Warnanya apa?",
+            "en": "What color is it?"
           },
-          "before": "なつやすみ",
-          "after": "いつからですか",
+          "before": "いろ",
+          "after": "なんですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-481-l09"
+          "key": "four-539-l09"
         },
         {
           "kind": "drill",
@@ -3287,7 +3430,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-471-l03"
+          "key": "four-529-l03"
         },
         {
           "kind": "drill",
@@ -3301,45 +3444,11 @@
           "after": "でんしゃでひがえりにするつもりです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-474-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["くらしき"],
-          "key": "four-479-l06"
+          "key": "four-532-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["naoshima"],
-          "jp": "なおしま",
-          "choices": [
-            {
-              "id": "Naoshima",
-              "en": "Naoshima"
-            },
-            {
-              "id": "pergi (bentuk -te)",
-              "en": "go (-te)"
-            },
-            {
-              "id": "naik (bentuk -te)",
-              "en": "ride (-te)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-484-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["yotei"],
           "jp": "よてい",
           "choices": [
@@ -3348,16 +3457,50 @@
               "en": "schedule, plan"
             },
             {
-              "id": "pergi (bentuk -te)",
-              "en": "go (-te)"
+              "id": "naik (bentuk -te)",
+              "en": "ride (-te)"
+            },
+            {
+              "id": "sebentar lagi, sudah waktunya",
+              "en": "soon, about time"
+            }
+          ],
+          "answer": 0,
+          "key": "four-535-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["おもっています"],
+          "key": "four-537-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["omotteimasu"],
+          "jp": "おもっています",
+          "choices": [
+            {
+              "id": "sedang berpikir/berniat",
+              "en": "am thinking of"
             },
             {
               "id": "naik (bentuk -te)",
               "en": "ride (-te)"
+            },
+            {
+              "id": "memotret",
+              "en": "to take photos"
             }
           ],
           "answer": 0,
-          "key": "four-476-l03"
+          "key": "four-534-l03"
         },
         {
           "kind": "drill",
@@ -3373,71 +3516,71 @@
             "きびだんごをつくってみます"
           ],
           "answer": 0,
-          "key": "four-503-l04"
+          "key": "four-561-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["けいかく"],
-          "key": "four-504-l06"
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["きまる"],
+          "key": "four-562-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "white-a", "hat"],
+          "words": ["tomorrow", "station", "go-masu"],
           "meaning": {
-            "id": "Ini topi putih.",
-            "en": "It's a white hat."
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
           },
-          "before": "これ",
-          "after": "しろいぼうしです",
-          "choices": ["は", "の", "に"],
+          "before": "あしたえき",
+          "after": "いきます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "four-505-l09"
+          "key": "four-563-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["keikaku"],
+          "words": ["ikou-v"],
           "meaning": {
-            "id": "rencana",
-            "en": "plan"
+            "id": "ayo pergi (volisional)",
+            "en": "let's go"
           },
-          "choices": ["けいかく", "いって", "のって"],
+          "choices": ["いこう", "のって", "そろそろ"],
           "answer": 0,
-          "key": "four-506-l04"
+          "key": "four-564-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["student", "yes"],
           "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["くらしき"],
-          "key": "four-508-l06"
+          "tokens": ["はい、", "がくせい", "です"],
+          "distractors": ["いこう"],
+          "key": "four-566-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "blue-a", "shirt"],
+          "words": ["today", "bank", "go-masu"],
           "meaning": {
-            "id": "Itu kemeja biru.",
-            "en": "That's a blue shirt."
+            "id": "Hari ini saya pergi ke bank.",
+            "en": "I'm going to the bank today."
           },
-          "before": "それ",
-          "after": "あおいシャツです",
-          "choices": ["は", "の", "に"],
+          "before": "きょうぎんこう",
+          "after": "いきます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "four-509-l09"
+          "key": "four-567-l09"
         },
         {
           "kind": "drill",
@@ -3453,71 +3596,71 @@
             "せっかくだから、なおしまへいってみます"
           ],
           "answer": 0,
-          "key": "four-507-l04"
+          "key": "four-565-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["self", "friend", "rina"],
           "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
           },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "distractors": ["よてい"],
-          "key": "four-512-l06"
+          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "distractors": ["おもっています"],
+          "key": "four-570-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "black-a", "shoes", "expensive"],
+          "words": ["library", "go-masu"],
           "meaning": {
-            "id": "Sepatu hitam ini mahal.",
-            "en": "These black shoes are expensive."
+            "id": "Saya pergi ke perpustakaan.",
+            "en": "I'm going to the library."
           },
-          "before": "このくろいくつ",
-          "after": "たかいです",
-          "choices": ["は", "の", "に"],
+          "before": "としょかん",
+          "after": "いきます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "four-513-l09"
+          "key": "four-571-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yotei"],
+          "words": ["omotteimasu"],
           "meaning": {
-            "id": "jadwal, rencana",
-            "en": "schedule, plan"
+            "id": "sedang berpikir/berniat",
+            "en": "am thinking of"
           },
-          "choices": ["よてい", "いって", "のって"],
+          "choices": ["おもっています", "のって", "しゃしんをとる"],
           "answer": 0,
-          "key": "four-510-l04"
+          "key": "four-568-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["rina", "friend"],
           "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
+            "id": "Dia adalah teman Rina.",
+            "en": "They are Rina’s friend."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["くらしき"],
-          "key": "four-516-l06"
+          "tokens": ["リナさんの", "ともだち", "です"],
+          "distractors": ["けいかく"],
+          "key": "four-574-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "pretty", "clothes"],
+          "words": ["post-office", "go-masu"],
           "meaning": {
-            "id": "Ini baju cantik.",
-            "en": "These are pretty clothes."
+            "id": "Saya pergi ke kantor pos.",
+            "en": "I'm going to the post office."
           },
-          "before": "これ",
-          "after": "きれいなふくです",
-          "choices": ["は", "の", "に"],
+          "before": "ゆうびんきょく",
+          "after": "いきます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "four-517-l09"
+          "key": "four-575-l09"
         }
       ],
       "sessions": [
@@ -3527,32 +3670,32 @@
             "s4-listen-plan1",
             "s4-read-plan2",
             "s4-write-sou",
-            "four-472-l06",
-            "four-475-l05",
-            "four-481-l09",
+            "four-530-l06",
+            "four-533-l05",
+            "four-539-l09",
             "s4-write-naoshima",
-            "four-471-l03",
-            "four-474-l09",
-            "four-479-l06",
-            "four-484-l02",
-            "four-476-l03"
+            "four-529-l03",
+            "four-532-l09",
+            "four-535-l02",
+            "four-537-l06",
+            "four-534-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-503-l04",
-            "four-504-l06",
-            "four-505-l09",
-            "four-506-l04",
-            "four-508-l06",
-            "four-509-l09",
-            "four-507-l04",
-            "four-512-l06",
-            "four-513-l09",
-            "four-510-l04",
-            "four-516-l06",
-            "four-517-l09"
+            "four-561-l04",
+            "four-562-l06",
+            "four-563-l09",
+            "four-564-l04",
+            "four-566-l06",
+            "four-567-l09",
+            "four-565-l04",
+            "four-570-l06",
+            "four-571-l09",
+            "four-568-l04",
+            "four-574-l06",
+            "four-575-l09"
           ]
         }
       ]
@@ -3599,7 +3742,7 @@
           },
           "accept": ["^(?:きびだんご|吉備団子)を(?:つくって|作って)みます$"],
           "example": "きびだんごをつくってみます",
-          "words": ["kibidango", "tsukutte"]
+          "words": ["kibidango", "make-te"]
         },
         {
           "key": "palm-listen",
@@ -3648,7 +3791,7 @@
             [
               {
                 "pattern": "tsumori",
-                "words": ["minato", "fune", "shima", "go-v"],
+                "words": ["minato", "boat", "island", "go-v"],
                 "jp": "みなとからふねでしまへいくつもりです",
                 "meaning": {
                   "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
@@ -3657,7 +3800,7 @@
               },
               {
                 "pattern": "te-mimasu",
-                "words": ["zettai", "fune", "notte"],
+                "words": ["zettai", "boat", "notte"],
                 "jp": "ぜったいふねにのってみます",
                 "meaning": {
                   "id": "Saya pasti akan mencoba naik kapal.",
@@ -3677,7 +3820,7 @@
               },
               {
                 "pattern": "ikou",
-                "words": ["umi", "near", "photo", "torou-v"],
+                "words": ["sea", "near", "photo", "torou-v"],
                 "jp": "うみのちかくでしゃしんをとろう",
                 "meaning": {
                   "id": "Ayo foto-foto di dekat laut.",
@@ -3690,62 +3833,66 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["student", "yes"],
+          "words": ["self", "older-sister"],
           "meaning": {
-            "id": "Ya, saya adalah mahasiswa.",
-            "en": "Yes, I am a college student."
+            "id": "Dia adalah kakak perempuan saya.",
+            "en": "They are my older sister."
           },
-          "tokens": ["はい、", "がくせい", "です"],
-          "distractors": ["けいかく"],
-          "key": "palm-547-l06"
+          "tokens": ["わたし", "の", "あね", "です"],
+          "distractors": ["きまる"],
+          "key": "palm-605-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "brown", "shoes"],
+          "words": ["friend", "station", "come-masu"],
           "meaning": {
-            "id": "Ini sepatu cokelat.",
-            "en": "These are brown shoes."
+            "id": "Teman saya datang dari stasiun.",
+            "en": "My friend is coming from the station."
           },
-          "before": "これ",
-          "after": "ちゃいろのくつです",
+          "before": "ともだち",
+          "after": "えきからきます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "palm-549-l09"
+          "key": "palm-607-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tomorrow", "kurashiki", "ikou-v"],
+          "words": ["minato", "boat", "island", "go-v"],
           "meaning": {
-            "id": "Besok ayo pergi ke Kurashiki.",
-            "en": "Let's go to Kurashiki tomorrow."
+            "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
+            "en": "I plan to take a boat from the port to the island."
           },
-          "choices": ["あしたくらしきへいこう", "そうしよう", "きびだんごをつくってみます"],
+          "choices": [
+            "みなとからふねでしまへいくつもりです",
+            "くらしきはでんしゃでひがえりにするつもりです",
+            "そうしよう"
+          ],
           "answer": 0,
-          "key": "palm-550-l04"
+          "key": "palm-608-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kibidango", "tsukutte"],
-          "jp": "きびだんごをつくってみます",
+          "words": ["naoshima", "ryokan", "stay-v"],
+          "jp": "なおしまでりょかんにとまるつもりです",
           "choices": [
             {
-              "id": "Saya akan mencoba membuat kibidango.",
-              "en": "I'll try making kibidango."
+              "id": "Saya berencana menginap di ryokan di Naoshima.",
+              "en": "I plan to stay at a ryokan on Naoshima."
             },
             {
-              "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
-              "en": "Since we're here, I'll try going to Naoshima."
+              "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
+              "en": "I plan to make Kurashiki a day trip by train."
             },
             {
-              "id": "Ayo lakukan begitu saja.",
-              "en": "Let's do that."
+              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
+              "en": "I plan to take a boat from the port to the island."
             }
           ],
           "answer": 0,
-          "key": "palm-551-l03"
+          "key": "palm-614-l03"
         },
         {
           "kind": "drill",
@@ -3767,49 +3914,55 @@
             }
           ],
           "answer": 0,
-          "key": "palm-548-l02"
+          "key": "palm-606-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["minato", "boat", "island", "go-v"],
+          "jp": "みなとからふねでしまへいくつもりです",
+          "choices": [
+            {
+              "id": "Saya berencana pergi ke pulau naik kapal dari pelabuhan.",
+              "en": "I plan to take a boat from the port to the island."
+            },
+            {
+              "id": "Untuk Kurashiki saya berencana perjalanan pulang-pergi sehari naik kereta.",
+              "en": "I plan to make Kurashiki a day trip by train."
+            },
+            {
+              "id": "Ayo lakukan begitu saja.",
+              "en": "Let's do that."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-609-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "friend", "rina"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
           },
-          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
-          "distractors": ["よてい"],
-          "key": "palm-552-l06"
+          "tokens": ["わたし", "も", "がくせい", "です"],
+          "distractors": ["なおしま"],
+          "key": "palm-610-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "ookina", "black-a", "bag"],
+          "words": ["where", "come-masu"],
           "meaning": {
-            "id": "Itu tas hitam besar.",
-            "en": "That's a big black bag."
+            "id": "Datang dari mana?",
+            "en": "Where are you coming from?"
           },
-          "before": "それ",
-          "after": "おおきなくろいかばんです",
-          "choices": ["は", "の", "に"],
+          "before": "どこ",
+          "after": "きますか",
+          "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "palm-554-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["summer-break", "naoshima", "ikou-v", "omotteimasu"],
-          "meaning": {
-            "id": "Saat libur musim panas saya berniat pergi ke Naoshima.",
-            "en": "I'm thinking of going to Naoshima over summer break."
-          },
-          "choices": [
-            "なつやすみになおしまへいこうとおもっています",
-            "そうしよう",
-            "あしたはどこへもいかないつもりです"
-          ],
-          "answer": 0,
-          "key": "palm-555-l04"
+          "key": "palm-612-l09"
         }
       ],
       "sessions": [
@@ -3818,16 +3971,16 @@
           "exercises": [
             "palm-ikou",
             "palm-listen",
-            "palm-547-l06",
-            "palm-549-l09",
-            "palm-550-l04",
-            "palm-551-l03",
-            "palm-tsumori",
-            "palm-548-l02",
-            "palm-552-l06",
+            "palm-605-l06",
+            "palm-607-l09",
+            "palm-608-l04",
+            "palm-614-l03",
             "palm-temimasu",
-            "palm-554-l09",
-            "palm-555-l04"
+            "palm-606-l02",
+            "palm-609-l03",
+            "palm-tsumori",
+            "palm-610-l06",
+            "palm-612-l09"
           ]
         }
       ]
@@ -3874,7 +4027,7 @@
           },
           "accept": ["^(?:ぜったい|絶対)(?:ふね|船)に(?:のって|乗って)みます$"],
           "example": "ぜったいふねにのってみます",
-          "words": ["zettai", "fune", "notte"]
+          "words": ["zettai", "boat", "notte"]
         },
         {
           "key": "rev-listen",
@@ -3952,7 +4105,7 @@
               },
               {
                 "pattern": "te-mimasu",
-                "words": ["sekkaku", "naoshima", "itte"],
+                "words": ["sekkaku", "naoshima", "go-te"],
                 "jp": "せっかくだから、なおしまへいってみます",
                 "meaning": {
                   "id": "Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.",
@@ -3965,12 +4118,7 @@
         {
           "key": "rev-match-plan",
           "kind": "match",
-          "words": ["kimeru-v", "kimaru-v", "keikaku", "yotei"]
-        },
-        {
-          "key": "rev-match-seto",
-          "kind": "match",
-          "words": ["shima", "fune", "minato", "umi"]
+          "words": ["kimaru-v", "keikaku", "yotei"]
         },
         {
           "key": "rev-match-places",
@@ -3980,12 +4128,12 @@
         {
           "key": "rev-match-holiday",
           "kind": "match",
-          "words": ["renkyuu", "higaeri", "sanpo-n", "tanoshimi"]
+          "words": ["minato", "renkyuu", "higaeri", "sanpo-n", "tanoshimi"]
         },
         {
           "key": "rev-match-try",
           "kind": "match",
-          "words": ["tamesu-v", "sekkaku", "zettai", "sorosoro"]
+          "words": ["tamesu-v", "sekkaku", "zettai", "sorosoro", "notte"]
         },
         {
           "key": "rev-match-order",
@@ -4000,12 +4148,7 @@
         {
           "key": "rev-match-vol-2",
           "kind": "match",
-          "words": ["torou-v", "norou-v", "omotteimasu", "ikanai"]
-        },
-        {
-          "key": "rev-match-te-try",
-          "kind": "match",
-          "words": ["tsukutte", "notte", "itte"]
+          "words": ["torou-v", "norou-v", "omotteimasu"]
         },
         {
           "kind": "drill",
@@ -4021,78 +4164,89 @@
             "なおしまでりょかんにとまるつもりです"
           ],
           "answer": 0,
-          "key": "review-579-l04"
+          "key": "review-637-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kurashiki"],
-          "jp": "くらしき",
+          "words": ["kimaru-v"],
+          "jp": "きまる",
           "choices": [
             {
-              "id": "Kurashiki",
-              "en": "Kurashiki"
+              "id": "diputuskan",
+              "en": "to be decided"
             },
             {
-              "id": "pergi (bentuk -te)",
-              "en": "go (-te)"
+              "id": "naik (bentuk -te)",
+              "en": "ride (-te)"
             },
             {
-              "id": "sebentar lagi, sudah waktunya",
-              "en": "soon, about time"
+              "id": "pasti, harus",
+              "en": "definitely, absolutely"
             }
           ],
           "answer": 0,
-          "key": "review-585-l03"
+          "key": "review-643-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rina", "friend"],
+          "words": ["friend", "student"],
           "meaning": {
-            "id": "Dia adalah teman Rina.",
-            "en": "They are Rina’s friend."
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
           },
-          "tokens": ["リナさんの", "ともだち", "です"],
+          "tokens": ["ともだち", "も", "がくせい", "です"],
           "distractors": ["なおしま"],
-          "key": "review-589-l06"
+          "key": "review-647-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["post-office", "go-masu"],
+          "words": ["eight", "hour-o", "station", "arrive-masu"],
           "meaning": {
-            "id": "Saya pergi ke kantor pos.",
-            "en": "I'm going to the post office."
+            "id": "Saya tiba di stasiun jam delapan.",
+            "en": "I arrive at the station at eight."
           },
-          "before": "ゆうびんきょく",
-          "after": "いきます",
+          "before": "はちじ",
+          "after": "えきにつきます",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "review-591-l09"
+          "key": "review-649-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kimaru-v"],
+          "meaning": {
+            "id": "diputuskan",
+            "en": "to be decided"
+          },
+          "choices": ["きまる", "のって", "ぜったい"],
+          "answer": 0,
+          "key": "review-642-l04"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "rev-match-plan",
             "rev-ikou",
-            "rev-match-seto",
-            "rev-tsumori",
-            "rev-match-places",
+            "rev-match-plan",
             "rev-listen",
+            "rev-match-places",
+            "review-637-l04",
             "rev-match-holiday",
-            "rev-temimasu",
+            "review-643-l03",
             "rev-match-try",
-            "review-579-l04",
+            "review-647-l06",
             "rev-match-order",
-            "review-585-l03",
+            "review-649-l09",
+            "rev-tsumori",
             "rev-match-vol-1",
-            "review-589-l06",
+            "rev-temimasu",
             "rev-match-vol-2",
-            "review-591-l09",
-            "rev-match-te-try"
+            "review-642-l04"
           ]
         }
       ]

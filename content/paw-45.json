@@ -7,24 +7,6 @@
   },
   "words": [
     {
-      "key": "omoi-a",
-      "jp": "おもい",
-      "meaning": {
-        "id": "berat",
-        "en": "heavy"
-      },
-      "spellings": ["重い"]
-    },
-    {
-      "key": "karui-a",
-      "jp": "かるい",
-      "meaning": {
-        "id": "ringan",
-        "en": "light (weight)"
-      },
-      "spellings": ["軽い"]
-    },
-    {
       "key": "shinamono",
       "jp": "しなもの",
       "meaning": {
@@ -89,14 +71,6 @@
       "meaning": {
         "id": "ukuran",
         "en": "size"
-      }
-    },
-    {
-      "key": "dezain",
-      "jp": "デザイン",
-      "meaning": {
-        "id": "desain",
-        "en": "design"
       }
     },
     {
@@ -177,24 +151,6 @@
         "id": "pas sekali",
         "en": "perfect fit, exact"
       }
-    },
-    {
-      "key": "nedan",
-      "jp": "ねだん",
-      "meaning": {
-        "id": "harga",
-        "en": "price"
-      },
-      "spellings": ["値段"]
-    },
-    {
-      "key": "kiniiru-v",
-      "jp": "きにいる",
-      "meaning": {
-        "id": "menyukai, cocok di hati",
-        "en": "to like, to be pleased with"
-      },
-      "spellings": ["気に入る"]
     },
     {
       "key": "amasou",
@@ -340,13 +296,13 @@
   "carriers": [
     {
       "char": "重",
-      "word": "omoi-a",
+      "word": "heavy-a",
       "jp": "重い",
       "reading": "おも"
     },
     {
       "char": "軽",
-      "word": "karui-a",
+      "word": "light-a",
       "jp": "軽い",
       "reading": "かる"
     },
@@ -423,24 +379,19 @@
       },
       "cards": [
         {
-          "words": [
-            "omoi-a",
-            "karui-a",
-            "katai-a",
-            "yawarakai-a",
-            "pittari",
-            "masukatto",
-            "jamu",
-            "zerii",
-            "bizenyaki",
-            "jiinzu",
-            "amasou",
-            "oishisou",
-            "yosasou",
-            "omosasou",
-            "karusou",
-            "dezain"
-          ]
+          "words": ["bizenyaki", "amasou", "yosasou"]
+        },
+        {
+          "words": ["katai-a", "yawarakai-a"]
+        },
+        {
+          "words": ["pittari", "masukatto", "jamu"]
+        },
+        {
+          "words": ["zerii", "jiinzu", "oishisou"]
+        },
+        {
+          "words": ["omosasou", "karusou"]
         },
         {
           "pattern": "sou-mitame",
@@ -461,7 +412,7 @@
             },
             {
               "pattern": "sou-mitame",
-              "words": ["bizenyaki", "dezain", "yosasou"],
+              "words": ["bizenyaki", "design-n", "yosasou"],
               "jp": "びぜんやきのデザインがよさそうです",
               "meaning": {
                 "id": "Desain keramik Bizen itu kelihatannya bagus.",
@@ -571,7 +522,7 @@
             [
               {
                 "pattern": "sou-mitame",
-                "words": ["bizenyaki", "dezain", "yosasou"],
+                "words": ["bizenyaki", "design-n", "yosasou"],
                 "jp": "びぜんやきのデザインがよさそうです",
                 "meaning": {
                   "id": "Desain keramik Bizen itu kelihatannya bagus.",
@@ -634,23 +585,23 @@
         {
           "key": "s1-carrier-omoi",
           "kind": "carrier",
-          "target": "omoi-a",
+          "target": "heavy-a",
           "chars": ["重"],
-          "choices": ["omoi-a", "karui-a", "katai-a"]
+          "choices": ["heavy-a", "light-a", "katai-a"]
         },
         {
           "key": "s1-carrier-karui",
           "kind": "carrier",
-          "target": "karui-a",
+          "target": "light-a",
           "chars": ["軽"],
-          "choices": ["karui-a", "omoi-a", "yawarakai-a"]
+          "choices": ["light-a", "heavy-a", "yawarakai-a"]
         },
         {
           "key": "s1-carrier-amai",
           "kind": "carrier",
           "target": "sweet",
           "chars": ["甘"],
-          "choices": ["sweet", "omoi-a", "karui-a"]
+          "choices": ["sweet", "heavy-a", "light-a"]
         },
         {
           "key": "s1-write-amasou",
@@ -674,12 +625,12 @@
           },
           "accept": ["^(?:びぜんやき|備前焼)の(?:でざいん)が(?:よさそう|良さそう)です$"],
           "example": "びぜんやきのデザインがよさそうです",
-          "words": ["bizenyaki", "dezain", "yosasou"]
+          "words": ["bizenyaki", "design-n", "yosasou"]
         },
         {
           "key": "s1-match-weight",
           "kind": "match",
-          "words": ["omoi-a", "karui-a", "katai-a", "yawarakai-a", "pittari"]
+          "words": ["katai-a", "yawarakai-a", "pittari"]
         },
         {
           "key": "s1-match-goods",
@@ -690,6 +641,59 @@
           "key": "s1-match-sou",
           "kind": "match",
           "words": ["amasou", "oishisou", "yosasou", "omosasou", "karusou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "tokens": ["わたし", "は", "がくせい", "です"],
+          "distractors": ["びぜんやき"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["birthday", "three", "month-o"],
+          "meaning": {
+            "id": "Ulang tahunku bulan Maret.",
+            "en": "My birthday is in March."
+          },
+          "before": "たんじょうび",
+          "after": "さんがつです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-04-l09"
+        },
+        {
+          "key": "one-05-l05",
+          "kind": "match",
+          "words": ["bizenyaki", "amasou", "yosasou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bizenyaki"],
+          "jp": "びぜんやき",
+          "choices": [
+            {
+              "id": "keramik Bizen khas Okayama",
+              "en": "Bizen pottery"
+            },
+            {
+              "id": "kelihatannya bagus",
+              "en": "looks good"
+            },
+            {
+              "id": "target, tujuan",
+              "en": "goal, target"
+            }
+          ],
+          "answer": 0,
+          "key": "one-07-l02"
         },
         {
           "kind": "drill",
@@ -715,28 +719,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["omoi-a"],
-          "jp": "おもい",
-          "choices": [
-            {
-              "id": "berat",
-              "en": "heavy"
-            },
-            {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
-            },
-            {
-              "id": "keras",
-              "en": "hard, firm"
-            }
-          ],
-          "answer": 0,
-          "key": "one-07-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["self", "teacher"],
           "meaning": {
@@ -744,19 +726,19 @@
             "en": "I am a teacher."
           },
           "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["おもい"],
+          "distractors": ["びぜんやき"],
           "key": "one-09-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "tv", "watch-masen"],
+          "words": ["coffee", "drink-masen"],
           "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
+            "id": "Saya tidak minum kopi.",
+            "en": "I don't drink coffee."
           },
-          "before": "あまりテレビ",
-          "after": "みません",
+          "before": "コーヒー",
+          "after": "のみません",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-11-l09"
@@ -764,42 +746,42 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
+          "words": ["amasou"],
+          "jp": "あまそう",
           "choices": [
             {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
+              "id": "kelihatannya manis",
+              "en": "looks sweet"
             },
             {
-              "id": "Demi target masa depan, saya sedang menabung.",
-              "en": "I am saving money for my future goal."
+              "id": "kelihatannya bagus",
+              "en": "looks good"
             },
             {
-              "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
-              "en": "I use an app so that I can read difficult kanji."
+              "id": "masa depan",
+              "en": "future"
             }
           ],
           "answer": 0,
-          "key": "one-03-l02"
+          "key": "one-14-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["omoi-a"],
-          "jp": "おもい",
+          "words": ["bizenyaki"],
+          "jp": "びぜんやき",
           "choices": [
             {
-              "id": "berat",
-              "en": "heavy"
+              "id": "keramik Bizen khas Okayama",
+              "en": "Bizen pottery"
             },
             {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
+              "id": "kelihatannya bagus",
+              "en": "looks good"
             },
             {
-              "id": "keras",
-              "en": "hard, firm"
+              "id": "target, tujuan",
+              "en": "goal, target"
             }
           ],
           "answer": 0,
@@ -814,424 +796,34 @@
             "en": "I am a pupil."
           },
           "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["やわらかい"],
+          "distractors": ["がくせい"],
           "key": "one-16-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["day-off", "when-q"],
+          "words": ["sat", "sun"],
           "meaning": {
-            "id": "Liburnya kapan?",
-            "en": "When is your day off?"
+            "id": "Dari Sabtu sampai Minggu.",
+            "en": "From Saturday to Sunday."
           },
-          "before": "やすみ",
-          "after": "いつですか",
-          "choices": ["は", "の", "に"],
+          "before": "どようび",
+          "after": "にちようびまでです",
+          "choices": ["から", "は", "も"],
           "answer": 0,
           "key": "one-18-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["karui-a"],
-          "jp": "かるい",
-          "choices": [
-            {
-              "id": "ringan",
-              "en": "light (weight)"
-            },
-            {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
-            },
-            {
-              "id": "keras",
-              "en": "hard, firm"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["katai-a"],
-          "jp": "かたい",
-          "choices": [
-            {
-              "id": "keras",
-              "en": "hard, firm"
-            },
-            {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
-            },
-            {
-              "id": "berat",
-              "en": "heavy"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that", "long", "skirt"],
-          "meaning": {
-            "id": "Itu rok panjang.",
-            "en": "That's a long skirt."
-          },
-          "before": "それ",
-          "after": "ながいスカートです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-25-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "tokens": ["わたし", "は", "がくせい", "です"],
-          "distractors": ["おもい"],
-          "key": "one-42-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "jp": "あなたはりゅうがくせいじゃないです",
-          "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
-          },
-          "decoys": [
-            {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
-            }
-          ],
-          "key": "one-43-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["today", "bank", "go-masu"],
-          "meaning": {
-            "id": "Hari ini saya pergi ke bank.",
-            "en": "I'm going to the bank today."
-          },
-          "before": "きょうぎんこう",
-          "after": "いきます",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["マスカット"],
-          "key": "one-44-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "choices": [
-            "わたしはがくせいです",
-            "しょうらいのもくひょうのために、ちょきんしています",
-            "むずかしいかんじがよめるように、アプリをつかいます"
-          ],
-          "answer": 0,
-          "key": "one-50-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "jp": "あなたはにほんじんじゃないです",
-          "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
-          },
-          "decoys": [
-            {
-              "id": "lembut, empuk",
-              "en": "soft, tender"
-            }
-          ],
-          "key": "one-45-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["library", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke perpustakaan.",
-            "en": "I'm going to the library."
-          },
-          "before": "としょかん",
-          "after": "いきます",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-56-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["omoi-a"],
-          "meaning": {
-            "id": "berat",
-            "en": "heavy"
-          },
-          "choices": ["おもい", "ジーンズ", "ゼリー"],
-          "answer": 0,
-          "key": "one-53-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["ぴったり"],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tomorrow", "embassy", "go-masu"],
-          "meaning": {
-            "id": "Besok saya pergi ke kedutaan.",
-            "en": "I'm going to the embassy tomorrow."
-          },
-          "before": "あしたたいしかん",
-          "after": "いきます",
-          "choices": ["へ", "は", "も"],
-          "answer": 0,
-          "key": "one-60-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["karui-a"],
-          "meaning": {
-            "id": "ringan",
-            "en": "light (weight)"
-          },
-          "choices": ["かるい", "ジーンズ", "ゼリー"],
-          "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["マスカット"],
-          "key": "one-91-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "indonesian"],
-          "jp": "あなたはインドネシアじんじゃないです",
-          "meaning": {
-            "id": "Kamu bukan orang Indonesia.",
-            "en": "You aren’t an Indonesian person."
-          },
-          "decoys": [
-            {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
-            }
-          ],
-          "key": "one-92-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
-          "choices": [
-            {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Demi target masa depan, saya sedang menabung.",
-              "en": "I am saving money for my future goal."
-            },
-            {
-              "id": "Oh begitu ya, aplikasi berguna untuk berlatih.",
-              "en": "I see, an app is useful for practicing."
-            }
-          ],
-          "answer": 0,
-          "key": "one-100-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["かたい"],
-          "key": "one-93-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["movie", "watch-mashou"],
-          "meaning": {
-            "id": "Ayo nonton film.",
-            "en": "Let's watch a movie."
-          },
-          "before": "えいが",
-          "after": "みましょう",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-102-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student"],
-          "jp": "がくせいですか",
-          "meaning": {
-            "id": "Apakah kamu mahasiswa?",
-            "en": "Are you a college student?"
-          },
-          "decoys": [
-            {
-              "id": "anggur muscat khas Okayama",
-              "en": "Okayama muscat grapes"
-            }
-          ],
-          "key": "one-94-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "しょうらいのもくひょうのために、ちょきんしています",
-            "なるほどね、アプリはれんしゅうするのにやくにたちます"
-          ],
-          "answer": 0,
-          "key": "one-101-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["katai-a"],
-          "jp": "かたい",
-          "choices": [
-            {
-              "id": "keras",
-              "en": "hard, firm"
-            },
-            {
-              "id": "kelihatannya ringan",
-              "en": "looks light"
-            },
-            {
-              "id": "kelihatannya enak",
-              "en": "looks delicious"
-            }
-          ],
-          "answer": 0,
-          "key": "one-104-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["karui-a"],
-          "jp": "かるい",
-          "choices": [
-            {
-              "id": "ringan",
-              "en": "light (weight)"
-            },
-            {
-              "id": "kelihatannya ringan",
-              "en": "looks light"
-            },
-            {
-              "id": "kelihatannya bagus",
-              "en": "looks good"
-            }
-          ],
-          "answer": 0,
-          "key": "one-106-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self"],
-          "meaning": {
-            "id": "saya",
-            "en": "I"
-          },
-          "choices": ["わたし", "かるそう", "ジーンズ"],
-          "answer": 0,
-          "key": "one-105-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["together", "eat-mashou"],
-          "meaning": {
-            "id": "Ayo makan bersama.",
-            "en": "Let's eat together."
-          },
-          "before": "いっしょ",
-          "after": "たべましょう",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-111-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bizenyaki", "dezain", "yosasou"],
+          "words": ["bizenyaki", "design-n", "yosasou"],
           "meaning": {
             "id": "Desain keramik Bizen itu kelihatannya bagus.",
             "en": "The design of that Bizen pottery looks good."
           },
           "tokens": ["びぜんやき", "の", "デザイン", "が", "よさそう", "です"],
-          "distractors": ["かるい"],
-          "key": "one-143-l06"
+          "distractors": ["かたい"],
+          "key": "one-45-l06"
         },
         {
           "kind": "drill",
@@ -1243,7 +835,477 @@
           },
           "tokens": ["きびだんご", "は", "やわらかい", "し、", "あまそう", "です"],
           "distractors": ["かたい"],
-          "key": "one-147-l06"
+          "key": "one-47-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "momo", "amasou"],
+          "meaning": {
+            "id": "Buah persik ini kelihatannya manis.",
+            "en": "This peach looks sweet."
+          },
+          "choices": [
+            "このももはあまそうです",
+            "きびだんごはやわらかいし、あまそうです",
+            "むずかしいかんじがよめるように、アプリをつかいます"
+          ],
+          "answer": 0,
+          "key": "one-50-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["green", "shirt"],
+          "meaning": {
+            "id": "Kemeja hijau.",
+            "en": "It's a green shirt."
+          },
+          "before": "みどり",
+          "after": "シャツです",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "one-64-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bizenyaki"],
+          "meaning": {
+            "id": "keramik Bizen khas Okayama",
+            "en": "Bizen pottery"
+          },
+          "choices": ["びぜんやき", "やわらかい", "やくにたちます"],
+          "answer": 0,
+          "key": "one-53-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "meaning": {
+            "id": "Kibidango-nya empuk dan kelihatannya manis.",
+            "en": "The kibidango is soft and looks sweet."
+          },
+          "before": "きびだんご",
+          "after": "やわらかいし、あまそうです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-60-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["びぜんやき"],
+          "key": "one-49-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yosasou"],
+          "meaning": {
+            "id": "kelihatannya bagus",
+            "en": "looks good"
+          },
+          "choices": ["よさそう", "やわらかい", "あまそう"],
+          "answer": 0,
+          "key": "one-61-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "momo", "amasou"],
+          "meaning": {
+            "id": "Buah persik ini kelihatannya manis.",
+            "en": "This peach looks sweet."
+          },
+          "tokens": ["この", "もも", "は", "あまそう", "です"],
+          "distractors": ["よさそう"],
+          "key": "one-82-l06"
+        },
+        {
+          "kind": "write",
+          "target": "sou-mitame",
+          "prompt": {
+            "id": "Tulis: “Kibidango-nya empuk dan kelihatannya manis.”",
+            "en": "Write: “The kibidango is soft and looks sweet.”"
+          },
+          "accept": ["^(?:きびだんご|吉備団子)は(?:やわらかい|柔らかい)し(?:あまそう|甘そう)です$"],
+          "example": "きびだんごはやわらかいし、あまそうです",
+          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "key": "one-83-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["やわらかい"],
+          "key": "one-85-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "momo", "amasou"],
+          "jp": "このももはあまそうです",
+          "meaning": {
+            "id": "Buah persik ini kelihatannya manis.",
+            "en": "This peach looks sweet."
+          },
+          "decoys": [
+            {
+              "id": "kelihatannya bagus",
+              "en": "looks good"
+            }
+          ],
+          "key": "one-84-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bizenyaki", "design-n", "yosasou"],
+          "jp": "びぜんやきのデザインがよさそうです",
+          "choices": [
+            {
+              "id": "Desain keramik Bizen itu kelihatannya bagus.",
+              "en": "The design of that Bizen pottery looks good."
+            },
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            },
+            {
+              "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
+              "en": "I use an app so that I can read difficult kanji."
+            }
+          ],
+          "answer": 0,
+          "key": "one-91-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "meaning": {
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
+          },
+          "choices": [
+            "わたしはがくせいです",
+            "きびだんごはやわらかいし、あまそうです",
+            "しょうらいのもくひょうのために、ちょきんしています"
+          ],
+          "answer": 0,
+          "key": "one-92-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["bicycle", "park", "go-masu"],
+          "meaning": {
+            "id": "Saya pergi ke taman naik sepeda.",
+            "en": "I go to the park by bike."
+          },
+          "before": "じてんしゃ",
+          "after": "こうえんにいきます",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-93-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            },
+            {
+              "id": "Desain keramik Bizen itu kelihatannya bagus.",
+              "en": "The design of that Bizen pottery looks good."
+            }
+          ],
+          "answer": 0,
+          "key": "one-94-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self"],
+          "meaning": {
+            "id": "saya",
+            "en": "I"
+          },
+          "choices": ["わたし", "ジャム", "よさそう"],
+          "answer": 0,
+          "key": "one-96-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yosasou"],
+          "jp": "よさそう",
+          "choices": [
+            {
+              "id": "kelihatannya bagus",
+              "en": "looks good"
+            },
+            {
+              "id": "selai",
+              "en": "jam"
+            },
+            {
+              "id": "pas sekali",
+              "en": "perfect fit, exact"
+            }
+          ],
+          "answer": 0,
+          "key": "one-97-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["amasou"],
+          "jp": "あまそう",
+          "choices": [
+            {
+              "id": "kelihatannya manis",
+              "en": "looks sweet"
+            },
+            {
+              "id": "selai",
+              "en": "jam"
+            },
+            {
+              "id": "lembut, empuk",
+              "en": "soft, tender"
+            }
+          ],
+          "answer": 0,
+          "key": "one-95-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["ぴったり"],
+          "key": "one-131-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bizenyaki", "design-n", "yosasou"],
+          "jp": "びぜんやきのデザインがよさそうです",
+          "meaning": {
+            "id": "Desain keramik Bizen itu kelihatannya bagus.",
+            "en": "The design of that Bizen pottery looks good."
+          },
+          "decoys": [
+            {
+              "id": "keras",
+              "en": "hard, firm"
+            }
+          ],
+          "key": "one-132-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "student"],
+          "meaning": {
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
+          },
+          "tokens": ["あなた", "は", "がくせい", "です"],
+          "distractors": ["よさそう"],
+          "key": "one-133-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": [
+            "わたしはせんせいです",
+            "きびだんごはやわらかいし、あまそうです",
+            "びぜんやきのデザインがよさそうです"
+          ],
+          "answer": 0,
+          "key": "one-141-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "jp": "きびだんごはやわらかいし、あまそうです",
+          "meaning": {
+            "id": "Kibidango-nya empuk dan kelihatannya manis.",
+            "en": "The kibidango is soft and looks sweet."
+          },
+          "decoys": [
+            {
+              "id": "keras",
+              "en": "hard, firm"
+            }
+          ],
+          "key": "one-134-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["family", "go-masu"],
+          "meaning": {
+            "id": "Dengan keluarga.",
+            "en": "With my family."
+          },
+          "before": "かぞく",
+          "after": "いきます",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "one-142-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
+          "choices": [
+            {
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
+            },
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            },
+            {
+              "id": "Oh begitu ya, aplikasi berguna untuk berlatih.",
+              "en": "I see, an app is useful for practicing."
+            }
+          ],
+          "answer": 0,
+          "key": "one-143-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you"],
+          "meaning": {
+            "id": "kamu",
+            "en": "you"
+          },
+          "choices": ["あなた", "おいしそう", "ゼリー"],
+          "answer": 0,
+          "key": "one-145-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "jp": "きびだんごはやわらかいし、あまそうです",
+          "choices": [
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            },
+            {
+              "id": "Desain keramik Bizen itu kelihatannya bagus.",
+              "en": "The design of that Bizen pottery looks good."
+            },
+            {
+              "id": "Oh begitu ya, aplikasi berguna untuk berlatih.",
+              "en": "I see, an app is useful for practicing."
+            }
+          ],
+          "answer": 0,
+          "key": "one-140-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yosasou"],
+          "jp": "よさそう",
+          "choices": [
+            {
+              "id": "kelihatannya bagus",
+              "en": "looks good"
+            },
+            {
+              "id": "kelihatannya enak",
+              "en": "looks delicious"
+            },
+            {
+              "id": "jeli (buah)",
+              "en": "jelly"
+            }
+          ],
+          "answer": 0,
+          "key": "one-144-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "box", "omosasou"],
+          "meaning": {
+            "id": "Kotak itu kelihatannya berat.",
+            "en": "That box looks heavy."
+          },
+          "tokens": ["その", "はこ", "は", "おもそう", "です"],
+          "distractors": ["ぴったり"],
+          "key": "one-177-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "です"],
+          "distractors": ["あまそう"],
+          "key": "one-179-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this", "book"],
+          "jp": "これはほんです",
+          "meaning": {
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
+          },
+          "decoys": [
+            {
+              "id": "lembut, empuk",
+              "en": "soft, tender"
+            }
+          ],
+          "key": "one-180-l06j"
         },
         {
           "kind": "drill",
@@ -1255,86 +1317,100 @@
           },
           "choices": [
             "わたしはせいとです",
-            "きびだんごはやわらかいし、あまそうです",
+            "そのはこはおもそうです",
             "しょうらいのもくひょうのために、ちょきんしています"
           ],
           "answer": 0,
-          "key": "one-150-l04"
+          "key": "one-187-l04"
         },
         {
-          "key": "one-156-l05",
-          "kind": "match",
-          "words": ["nin", "hitori", "futari", "hundred"]
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["ぴったり"],
+          "key": "one-181-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["katai-a"],
+          "jp": "かたい",
+          "choices": [
+            {
+              "id": "keras",
+              "en": "hard, firm"
+            },
+            {
+              "id": "kelihatannya ringan",
+              "en": "looks light"
+            },
+            {
+              "id": "celana jin, denim Kojima",
+              "en": "jeans, Kojima denim"
+            }
+          ],
+          "answer": 0,
+          "key": "one-192-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["dochira", "buy-mashouka"],
+          "meaning": {
+            "id": "Kita beli yang mana?",
+            "en": "Which one shall we buy?"
+          },
+          "before": "どちら",
+          "after": "かいましょうか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-197-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["student"],
+          "meaning": {
+            "id": "mahasiswa",
+            "en": "college student"
+          },
+          "choices": ["がくせい", "かるそう", "おいしそう"],
+          "answer": 0,
+          "key": "one-191-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
+          "choices": [
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            },
+            {
+              "id": "Kotak itu kelihatannya berat.",
+              "en": "That box looks heavy."
+            },
+            {
+              "id": "Buah persik ini kelihatannya manis.",
+              "en": "This peach looks sweet."
+            }
+          ],
+          "answer": 0,
+          "key": "one-195-l02"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["omoi-a", "karui-a", "katai-a", "yawarakai-a", "pittari"]
-            }
-          ],
-          "exercises": [
-            "s1-match-weight",
-            "one-01-l03",
-            "one-07-l02",
-            "one-09-l06",
-            "one-11-l09",
-            "one-03-l02",
-            "one-06-l03",
-            "one-16-l06",
-            "one-18-l09",
-            "one-13-l03",
-            "one-21-l02",
-            "one-25-l09"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["masukatto", "jamu", "zerii", "bizenyaki", "jiinzu"]
-            }
-          ],
-          "exercises": [
-            "one-42-l06",
-            "s1-match-goods",
-            "one-43-l06j",
-            "one-52-l09",
-            "one-44-l06",
-            "one-50-l04",
-            "one-45-l06j",
-            "one-56-l09",
-            "one-53-l04",
-            "one-46-l06",
-            "one-60-l09",
-            "one-57-l04"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["amasou", "oishisou", "yosasou", "omosasou", "karusou"]
-            }
-          ],
-          "exercises": [
-            "one-91-l06",
-            "s1-match-sou",
-            "one-92-l06j",
-            "one-100-l02",
-            "one-93-l06",
-            "one-102-l09",
-            "one-94-l06j",
-            "one-101-l04",
-            "one-104-l03",
-            "one-106-l02",
-            "one-105-l04",
-            "one-111-l09"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["dezain"]
+              "words": ["bizenyaki", "amasou", "yosasou"]
             },
             {
               "carrier": "重"
@@ -1344,6 +1420,27 @@
             },
             {
               "carrier": "甘"
+            }
+          ],
+          "exercises": [
+            "s1-carrier-amai",
+            "one-02-l06",
+            "one-04-l09",
+            "one-05-l05",
+            "one-07-l02",
+            "one-01-l03",
+            "one-09-l06",
+            "one-11-l09",
+            "one-14-l02",
+            "one-06-l03",
+            "one-16-l06",
+            "one-18-l09"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["katai-a", "yawarakai-a"]
             },
             {
               "pattern": "sou-mitame",
@@ -1364,7 +1461,7 @@
                 },
                 {
                   "pattern": "sou-mitame",
-                  "words": ["bizenyaki", "dezain", "yosasou"],
+                  "words": ["bizenyaki", "design-n", "yosasou"],
                   "jp": "びぜんやきのデザインがよさそうです",
                   "meaning": {
                     "id": "Desain keramik Bizen itu kelihatannya bagus.",
@@ -1376,17 +1473,80 @@
           ],
           "exercises": [
             "s1-write-amasou",
-            "one-143-l06",
-            "s1-read-hako",
-            "one-147-l06",
+            "one-45-l06",
             "s1-carrier-omoi",
+            "one-47-l06",
+            "one-50-l04",
             "s1-write-yosasou",
+            "one-64-l09",
             "s1-carrier-karui",
+            "one-53-l04",
+            "one-60-l09",
+            "one-49-l06",
+            "one-61-l04"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["pittari", "masukatto", "jamu"]
+            }
+          ],
+          "exercises": [
+            "one-82-l06",
+            "one-83-l07",
+            "one-85-l06",
+            "s1-match-weight",
+            "one-84-l06j",
+            "one-91-l02",
+            "one-92-l04",
+            "one-93-l09",
+            "one-94-l03",
+            "one-96-l04",
+            "one-97-l02",
+            "one-95-l03"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["zerii", "jiinzu", "oishisou"]
+            }
+          ],
+          "exercises": [
+            "one-131-l06",
             "s1-listen-amasou",
+            "one-132-l06j",
+            "s1-match-goods",
+            "one-133-l06",
+            "one-141-l04",
+            "one-134-l06j",
+            "one-142-l09",
+            "one-143-l03",
+            "one-145-l04",
+            "one-140-l02",
+            "one-144-l03"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["omosasou", "karusou"]
+            }
+          ],
+          "exercises": [
+            "one-177-l06",
             "s1-read-yawaraka",
-            "one-150-l04",
-            "s1-carrier-amai",
-            "one-156-l05"
+            "one-179-l06",
+            "s1-match-sou",
+            "one-180-l06j",
+            "one-187-l04",
+            "one-181-l06",
+            "one-192-l02",
+            "one-197-l09",
+            "s1-read-hako",
+            "one-191-l04",
+            "one-195-l02"
           ]
         }
       ]
@@ -1394,28 +1554,18 @@
     {
       "key": "two",
       "title": {
-        "id": "Terlalu berat & mudah dibawa",
-        "en": "Too heavy & easy to carry"
+        "id": "Terlalu mahal & terlalu berat",
+        "en": "Too pricey & too heavy"
       },
       "cards": [
         {
-          "words": [
-            "shinamono",
-            "erabu-v",
-            "saizu",
-            "nedan",
-            "takasugimasu",
-            "omosugimasu",
-            "amasugimasu",
-            "ookisugimasu",
-            "tabesugimashita",
-            "mochiyasui",
-            "wareyasui",
-            "hakiyasui",
-            "mochinikui",
-            "erabiyasui",
-            "tsukaiyasui"
-          ]
+          "words": ["shinamono", "takasugimasu", "tabesugimashita"]
+        },
+        {
+          "words": ["erabu-v", "saizu"]
+        },
+        {
+          "words": ["omosugimasu", "amasugimasu", "ookisugimasu"]
         },
         {
           "pattern": "sugimasu",
@@ -1427,7 +1577,7 @@
           "examples": [
             {
               "pattern": "sugimasu",
-              "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
+              "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
               "jp": "このしなものはねだんがたかすぎます",
               "meaning": {
                 "id": "Barang ini harganya terlalu mahal.",
@@ -1441,34 +1591,6 @@
               "meaning": {
                 "id": "Saya terlalu banyak makan kibidango.",
                 "en": "I ate too much kibidango."
-              }
-            }
-          ]
-        },
-        {
-          "pattern": "yasui-nikui",
-          "title": "V(pangkal ます)やすい・にくい",
-          "body": {
-            "id": "Pakai pangkal ます + やすい (mudah) atau にくい (sulit): もちやすい (mudah dibawa), われやすい (mudah pecah), もちにくい (sulit dibawa).",
-            "en": "Use ます-stem + やすい (easy) or にくい (hard): もちやすい (easy to carry), われやすい (fragile), もちにくい (hard to carry)."
-          },
-          "examples": [
-            {
-              "pattern": "yasui-nikui",
-              "words": ["this-n", "box", "karui-a", "mochiyasui"],
-              "jp": "このはこはかるいし、もちやすいです",
-              "meaning": {
-                "id": "Kotak ini ringan dan mudah dibawa.",
-                "en": "This box is light and easy to carry."
-              }
-            },
-            {
-              "pattern": "yasui-nikui",
-              "words": ["omoi-a", "box", "mochinikui"],
-              "jp": "おもいはこはもちにくいです",
-              "meaning": {
-                "id": "Kotak yang berat sulit dibawa.",
-                "en": "A heavy box is hard to carry."
               }
             }
           ]
@@ -1490,7 +1612,7 @@
           "lines": [
             {
               "pattern": "sugimasu",
-              "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
+              "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
               "jp": "このしなものはねだんがたかすぎます",
               "meaning": {
                 "id": "Barang ini harganya terlalu mahal.",
@@ -1502,7 +1624,7 @@
             [
               {
                 "pattern": "sugimasu",
-                "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
+                "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
                 "jp": "このしなものはねだんがたかすぎます",
                 "meaning": {
                   "id": "Barang ini harganya terlalu mahal.",
@@ -1535,12 +1657,695 @@
           ]
         },
         {
+          "key": "s2-read-sugi",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "sugimasu",
+              "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+              "jp": "このゼリーはちょっとあますぎます",
+              "meaning": {
+                "id": "Jeli ini agak terlalu manis.",
+                "en": "This jelly is a bit too sweet."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "sugimasu",
+                "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+                "jp": "このゼリーはちょっとあますぎます",
+                "meaning": {
+                  "id": "Jeli ini agak terlalu manis.",
+                  "en": "This jelly is a bit too sweet."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sugimasu",
+                "words": ["kibidango", "tabesugimashita"],
+                "jp": "きびだんごをたべすぎました",
+                "meaning": {
+                  "id": "Saya terlalu banyak makan kibidango.",
+                  "en": "I ate too much kibidango."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sugimasu",
+                "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
+                "jp": "このしなものはねだんがたかすぎます",
+                "meaning": {
+                  "id": "Barang ini harganya terlalu mahal.",
+                  "en": "This item is too expensive."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "s2-carrier-kaimono",
+          "kind": "carrier",
+          "target": "shopping",
+          "chars": ["買", "物"],
+          "choices": ["shopping", "shinamono", "price-n"]
+        },
+        {
+          "key": "s2-carrier-erabu",
+          "kind": "carrier",
+          "target": "erabu-v",
+          "chars": ["選"],
+          "choices": ["erabu-v", "shopping", "shinamono"]
+        },
+        {
+          "key": "s2-write-sugi",
+          "kind": "write",
+          "target": "sugimasu",
+          "prompt": {
+            "id": "Komentari harga: barang ini harganya terlalu mahal.",
+            "en": "Comment on the price: this item is too expensive."
+          },
+          "accept": ["^(?:この)(?:しなもの|品物)は(?:ねだん|値段)が(?:たかすぎます|高すぎます)$"],
+          "example": "このしなものはねだんがたかすぎます",
+          "words": ["this-n", "shinamono", "price-n", "takasugimasu"]
+        },
+        {
+          "key": "s3-write-amasugi",
+          "kind": "write",
+          "target": "sugimasu",
+          "prompt": {
+            "id": "Bilang jeli ini agak terlalu manis.",
+            "en": "Say this jelly is a bit too sweet."
+          },
+          "accept": ["^(?:この)(?:ぜりー)は(?:ちょっと)(?:あますぎます|甘すぎます)$"],
+          "example": "このゼリーはちょっとあますぎます",
+          "words": ["this-n", "zerii", "chotto", "amasugimasu"]
+        },
+        {
+          "key": "s2-match-shop",
+          "kind": "match",
+          "words": ["shinamono", "erabu-v", "saizu"]
+        },
+        {
+          "key": "s2-match-sugi",
+          "kind": "match",
+          "words": ["takasugimasu", "omosugimasu", "amasugimasu", "ookisugimasu", "tabesugimashita"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["たかすぎます"],
+          "key": "two-221-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["that-n", "box", "omosasou"],
+          "jp": "そのはこはおもそうです",
+          "choices": [
+            {
+              "id": "Kotak itu kelihatannya berat.",
+              "en": "That box looks heavy."
+            },
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            },
+            {
+              "id": "Desain keramik Bizen itu kelihatannya bagus.",
+              "en": "The design of that Bizen pottery looks good."
+            }
+          ],
+          "answer": 0,
+          "key": "two-222-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["bread", "egg", "eat-masu"],
+          "meaning": {
+            "id": "Saya makan roti dan telur.",
+            "en": "I eat bread and eggs."
+          },
+          "before": "パン",
+          "after": "たまごをたべます",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "two-223-l09"
+        },
+        {
+          "key": "two-224-l05",
+          "kind": "match",
+          "words": ["shinamono", "takasugimasu", "tabesugimashita"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["this-n", "momo", "amasou"],
+          "jp": "このももはあまそうです",
+          "choices": [
+            {
+              "id": "Buah persik ini kelihatannya manis.",
+              "en": "This peach looks sweet."
+            },
+            {
+              "id": "Kotak itu kelihatannya berat.",
+              "en": "That box looks heavy."
+            },
+            {
+              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
+              "en": "I use a notebook for practicing difficult studies."
+            }
+          ],
+          "answer": 0,
+          "key": "two-220-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shinamono"],
+          "jp": "しなもの",
+          "choices": [
+            {
+              "id": "barang dagangan",
+              "en": "goods, merchandise"
+            },
+            {
+              "id": "terlalu banyak makan",
+              "en": "ate too much"
+            },
+            {
+              "id": "terlalu mahal",
+              "en": "too expensive"
+            }
+          ],
+          "answer": 0,
+          "key": "two-226-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "japanese"],
+          "meaning": {
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
+          },
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["しなもの"],
+          "key": "two-228-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["sweets", "juice"],
+          "meaning": {
+            "id": "Kue dan jus.",
+            "en": "Sweets and juice."
+          },
+          "before": "おかし",
+          "after": "ジュースです",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "two-230-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bizenyaki", "design-n", "yosasou"],
+          "jp": "びぜんやきのデザインがよさそうです",
+          "choices": [
+            {
+              "id": "Desain keramik Bizen itu kelihatannya bagus.",
+              "en": "The design of that Bizen pottery looks good."
+            },
+            {
+              "id": "Kotak itu kelihatannya berat.",
+              "en": "That box looks heavy."
+            },
+            {
+              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
+              "en": "I use a notebook for practicing difficult studies."
+            }
+          ],
+          "answer": 0,
+          "key": "two-227-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Kotak itu kelihatannya berat.",
+              "en": "That box looks heavy."
+            },
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            }
+          ],
+          "answer": 0,
+          "key": "two-229-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["たかすぎます"],
+          "key": "two-235-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kibidango", "tabesugimashita"],
+          "meaning": {
+            "id": "Saya terlalu banyak makan kibidango.",
+            "en": "I ate too much kibidango."
+          },
+          "tokens": ["きびだんご", "を", "たべすぎました"],
+          "distractors": ["しなもの"],
+          "key": "two-263-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["たべすぎました"],
+          "key": "two-265-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
+          "meaning": {
+            "id": "Barang ini harganya terlalu mahal.",
+            "en": "This item is too expensive."
+          },
+          "tokens": ["この", "しなもの", "は", "ねだん", "が", "たかすぎます"],
+          "distractors": ["えらぶ"],
+          "key": "two-261-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kibidango", "tabesugimashita"],
+          "meaning": {
+            "id": "Saya terlalu banyak makan kibidango.",
+            "en": "I ate too much kibidango."
+          },
+          "choices": [
+            "きびだんごをたべすぎました",
+            "このしなものはねだんがたかすぎます",
+            "そのはこはおもそうです"
+          ],
+          "answer": 0,
+          "key": "two-273-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["breakfast", "eat-masendeshita"],
+          "meaning": {
+            "id": "Saya tidak sarapan.",
+            "en": "I didn't have breakfast."
+          },
+          "before": "あさごはん",
+          "after": "たべませんでした",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-279-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "box", "omosasou"],
+          "jp": "そのはこはおもそうです",
+          "meaning": {
+            "id": "Kotak itu kelihatannya berat.",
+            "en": "That box looks heavy."
+          },
+          "decoys": [
+            {
+              "id": "keramik Bizen khas Okayama",
+              "en": "Bizen pottery"
+            }
+          ],
+          "key": "two-266-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["takasugimasu"],
+          "meaning": {
+            "id": "terlalu mahal",
+            "en": "too expensive"
+          },
+          "choices": ["たかすぎます", "サイズ", "えらぶ"],
+          "answer": 0,
+          "key": "two-276-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["hotel", "dou"],
+          "meaning": {
+            "id": "Hotelnya bagaimana?",
+            "en": "How's the hotel?"
+          },
+          "before": "ホテル",
+          "after": "どうですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-283-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "pupil"],
+          "meaning": {
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
+          },
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["しなもの"],
+          "key": "two-267-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
+          "jp": "このしなものはねだんがたかすぎます",
+          "meaning": {
+            "id": "Barang ini harganya terlalu mahal.",
+            "en": "This item is too expensive."
+          },
+          "decoys": [
+            {
+              "id": "memilih",
+              "en": "to choose, to select"
+            }
+          ],
+          "key": "two-305-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["たべすぎました"],
+          "key": "two-306-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kibidango", "tabesugimashita"],
+          "jp": "きびだんごをたべすぎました",
+          "meaning": {
+            "id": "Saya terlalu banyak makan kibidango.",
+            "en": "I ate too much kibidango."
+          },
+          "decoys": [
+            {
+              "id": "barang dagangan",
+              "en": "goods, merchandise"
+            }
+          ],
+          "key": "two-307-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "choices": [
+            "わたしはりゅうがくせいです",
+            "このゼリーはちょっとあますぎます",
+            "そのはこはおもそうです"
+          ],
+          "answer": 0,
+          "key": "two-314-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tenki", "sunny"],
+          "meaning": {
+            "id": "Cuacanya tidak cerah.",
+            "en": "The weather wasn't sunny."
+          },
+          "before": "てんき",
+          "after": "はれじゃなかったです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-324-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kibidango", "tabesugimashita"],
+          "jp": "きびだんごをたべすぎました",
+          "choices": [
+            {
+              "id": "Saya terlalu banyak makan kibidango.",
+              "en": "I ate too much kibidango."
+            },
+            {
+              "id": "Jeli ini agak terlalu manis.",
+              "en": "This jelly is a bit too sweet."
+            },
+            {
+              "id": "Barang ini harganya terlalu mahal.",
+              "en": "This item is too expensive."
+            }
+          ],
+          "answer": 0,
+          "key": "two-313-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shinamono"],
+          "jp": "しなもの",
+          "choices": [
+            {
+              "id": "barang dagangan",
+              "en": "goods, merchandise"
+            },
+            {
+              "id": "terlalu besar",
+              "en": "too big"
+            },
+            {
+              "id": "terlalu manis",
+              "en": "too sweet"
+            }
+          ],
+          "answer": 0,
+          "key": "two-317-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teacher"],
+          "meaning": {
+            "id": "guru",
+            "en": "teacher"
+          },
+          "choices": ["せんせい", "おおきすぎます", "たべすぎました"],
+          "answer": 0,
+          "key": "two-318-l04"
+        }
+      ],
+      "sessions": [
+        {
+          "cards": [
+            {
+              "words": ["shinamono", "takasugimasu", "tabesugimashita"]
+            },
+            {
+              "carrier": "買"
+            },
+            {
+              "carrier": "物"
+            }
+          ],
+          "exercises": [
+            "s2-carrier-kaimono",
+            "two-221-l06",
+            "two-222-l02",
+            "two-223-l09",
+            "two-224-l05",
+            "two-220-l03",
+            "two-226-l02",
+            "two-228-l06",
+            "two-230-l09",
+            "two-227-l03",
+            "two-229-l02",
+            "two-235-l06"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["erabu-v", "saizu"]
+            },
+            {
+              "pattern": "sugimasu",
+              "title": "A(pangkal) / V(pangkal ます)すぎます",
+              "body": {
+                "id": "Pakai pangkal + すぎます saat sesuatu berlebihan: たかすぎます (terlalu mahal), おもすぎます (terlalu berat), たべすぎました (terlalu banyak makan).",
+                "en": "Use stem + すぎます when something is excessive: たかすぎます (too expensive), おもすぎます (too heavy), たべすぎました (ate too much)."
+              },
+              "examples": [
+                {
+                  "pattern": "sugimasu",
+                  "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
+                  "jp": "このしなものはねだんがたかすぎます",
+                  "meaning": {
+                    "id": "Barang ini harganya terlalu mahal.",
+                    "en": "This item is too expensive."
+                  }
+                },
+                {
+                  "pattern": "sugimasu",
+                  "words": ["kibidango", "tabesugimashita"],
+                  "jp": "きびだんごをたべすぎました",
+                  "meaning": {
+                    "id": "Saya terlalu banyak makan kibidango.",
+                    "en": "I ate too much kibidango."
+                  }
+                }
+              ]
+            },
+            {
+              "carrier": "選"
+            }
+          ],
+          "exercises": [
+            "s2-write-sugi",
+            "two-263-l06",
+            "s2-carrier-erabu",
+            "two-265-l06",
+            "s2-match-shop",
+            "two-261-l06",
+            "two-273-l04",
+            "two-279-l09",
+            "two-266-l06j",
+            "two-276-l04",
+            "two-283-l09",
+            "two-267-l06"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["omosugimasu", "amasugimasu", "ookisugimasu"]
+            }
+          ],
+          "exercises": [
+            "s3-write-amasugi",
+            "two-305-l06j",
+            "s2-match-sugi",
+            "two-306-l06",
+            "s2-read-sugi",
+            "two-307-l06j",
+            "s2-listen-sugi",
+            "two-314-l04",
+            "two-324-l09",
+            "two-313-l02",
+            "two-317-l03",
+            "two-318-l04"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "three",
+      "title": {
+        "id": "Mudah dibawa & bandingkan rasa",
+        "en": "Easy to carry & compare"
+      },
+      "cards": [
+        {
+          "words": ["mochiyasui", "mochinikui"]
+        },
+        {
+          "words": ["wareyasui", "hakiyasui", "erabiyasui"]
+        },
+        {
+          "words": ["tsukaiyasui", "suppai-a", "nigai-a"]
+        },
+        {
+          "words": ["shoppai-a", "kiniirimashita"]
+        },
+        {
+          "pattern": "yasui-nikui",
+          "title": "V(pangkal ます)やすい・にくい",
+          "body": {
+            "id": "Pakai pangkal ます + やすい (mudah) atau にくい (sulit): もちやすい (mudah dibawa), われやすい (mudah pecah), もちにくい (sulit dibawa).",
+            "en": "Use ます-stem + やすい (easy) or にくい (hard): もちやすい (easy to carry), われやすい (fragile), もちにくい (hard to carry)."
+          },
+          "examples": [
+            {
+              "pattern": "yasui-nikui",
+              "words": ["this-n", "box", "light-a", "mochiyasui"],
+              "jp": "このはこはかるいし、もちやすいです",
+              "meaning": {
+                "id": "Kotak ini ringan dan mudah dibawa.",
+                "en": "This box is light and easy to carry."
+              }
+            },
+            {
+              "pattern": "yasui-nikui",
+              "words": ["heavy-a", "box", "mochinikui"],
+              "jp": "おもいはこはもちにくいです",
+              "meaning": {
+                "id": "Kotak yang berat sulit dibawa.",
+                "en": "A heavy box is hard to carry."
+              }
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
           "key": "s2-read-yasui",
           "kind": "read",
           "lines": [
             {
               "pattern": "yasui-nikui",
-              "words": ["this-n", "box", "karui-a", "mochiyasui"],
+              "words": ["this-n", "box", "light-a", "mochiyasui"],
               "jp": "このはこはかるいし、もちやすいです",
               "meaning": {
                 "id": "Kotak ini ringan dan mudah dibawa.",
@@ -1552,7 +2357,7 @@
             [
               {
                 "pattern": "yasui-nikui",
-                "words": ["this-n", "box", "karui-a", "mochiyasui"],
+                "words": ["this-n", "box", "light-a", "mochiyasui"],
                 "jp": "このはこはかるいし、もちやすいです",
                 "meaning": {
                   "id": "Kotak ini ringan dan mudah dibawa.",
@@ -1584,850 +2389,6 @@
             ]
           ]
         },
-        {
-          "key": "s2-carrier-kaimono",
-          "kind": "carrier",
-          "target": "shopping",
-          "chars": ["買", "物"],
-          "choices": ["shopping", "shinamono", "nedan"]
-        },
-        {
-          "key": "s2-carrier-erabu",
-          "kind": "carrier",
-          "target": "erabu-v",
-          "chars": ["選"],
-          "choices": ["erabu-v", "shopping", "shinamono"]
-        },
-        {
-          "key": "s2-write-sugi",
-          "kind": "write",
-          "target": "sugimasu",
-          "prompt": {
-            "id": "Komentari harga: barang ini harganya terlalu mahal.",
-            "en": "Comment on the price: this item is too expensive."
-          },
-          "accept": ["^(?:この)(?:しなもの|品物)は(?:ねだん|値段)が(?:たかすぎます|高すぎます)$"],
-          "example": "このしなものはねだんがたかすぎます",
-          "words": ["this-n", "shinamono", "nedan", "takasugimasu"]
-        },
-        {
-          "key": "s2-write-yasui",
-          "kind": "write",
-          "target": "yasui-nikui",
-          "prompt": {
-            "id": "Bilang kotak ini ringan dan mudah dibawa.",
-            "en": "Say this box is light and easy to carry."
-          },
-          "accept": ["^(?:この)(?:はこ|箱)は(?:かるい|軽い)し(?:もちやすい|持ちやすい)です$"],
-          "example": "このはこはかるいし、もちやすいです",
-          "words": ["this-n", "box", "karui-a", "mochiyasui"]
-        },
-        {
-          "key": "s2-match-shop",
-          "kind": "match",
-          "words": ["shinamono", "erabu-v", "saizu", "dezain", "nedan"]
-        },
-        {
-          "key": "s2-match-sugi",
-          "kind": "match",
-          "words": ["takasugimasu", "omosugimasu", "amasugimasu", "ookisugimasu", "tabesugimashita"]
-        },
-        {
-          "key": "s2-match-yasui",
-          "kind": "match",
-          "words": [
-            "mochiyasui",
-            "wareyasui",
-            "hakiyasui",
-            "mochinikui",
-            "erabiyasui",
-            "tsukaiyasui"
-          ]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this-n", "momo", "amasou"],
-          "jp": "このももはあまそうです",
-          "choices": [
-            {
-              "id": "Buah persik ini kelihatannya manis.",
-              "en": "This peach looks sweet."
-            },
-            {
-              "id": "Kibidango-nya empuk dan kelihatannya manis.",
-              "en": "The kibidango is soft and looks sweet."
-            },
-            {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
-            }
-          ],
-          "answer": 0,
-          "key": "two-168-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bizenyaki", "dezain", "yosasou"],
-          "jp": "びぜんやきのデザインがよさそうです",
-          "choices": [
-            {
-              "id": "Desain keramik Bizen itu kelihatannya bagus.",
-              "en": "The design of that Bizen pottery looks good."
-            },
-            {
-              "id": "Kibidango-nya empuk dan kelihatannya manis.",
-              "en": "The kibidango is soft and looks sweet."
-            },
-            {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
-            }
-          ],
-          "answer": 0,
-          "key": "two-170-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "box", "omosasou"],
-          "meaning": {
-            "id": "Kotak itu kelihatannya berat.",
-            "en": "That box looks heavy."
-          },
-          "tokens": ["その", "はこ", "は", "おもそう", "です"],
-          "distractors": ["おもい"],
-          "key": "two-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kibidango", "yawarakai-a", "amasou"],
-          "meaning": {
-            "id": "Kibidango-nya empuk dan kelihatannya manis.",
-            "en": "The kibidango is soft and looks sweet."
-          },
-          "before": "きびだんご",
-          "after": "やわらかいし、あまそうです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-192-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinamono"],
-          "jp": "しなもの",
-          "choices": [
-            {
-              "id": "barang dagangan",
-              "en": "goods, merchandise"
-            },
-            {
-              "id": "terlalu mahal",
-              "en": "too expensive"
-            },
-            {
-              "id": "harga",
-              "en": "price"
-            }
-          ],
-          "answer": 0,
-          "key": "two-173-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "momo", "amasou"],
-          "meaning": {
-            "id": "Buah persik ini kelihatannya manis.",
-            "en": "This peach looks sweet."
-          },
-          "tokens": ["この", "もも", "は", "あまそう", "です"],
-          "distractors": ["えらぶ"],
-          "key": "two-169-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["that-n", "box", "omosasou"],
-          "jp": "そのはこはおもそうです",
-          "choices": [
-            {
-              "id": "Kotak itu kelihatannya berat.",
-              "en": "That box looks heavy."
-            },
-            {
-              "id": "Kibidango-nya empuk dan kelihatannya manis.",
-              "en": "The kibidango is soft and looks sweet."
-            },
-            {
-              "id": "Desain keramik Bizen itu kelihatannya bagus.",
-              "en": "The design of that Bizen pottery looks good."
-            }
-          ],
-          "answer": 0,
-          "key": "two-177-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["bizenyaki", "dezain", "yosasou"],
-          "meaning": {
-            "id": "Desain keramik Bizen itu kelihatannya bagus.",
-            "en": "The design of that Bizen pottery looks good."
-          },
-          "before": "びぜんやき",
-          "after": "デザインがよさそうです",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "two-178-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["erabu-v"],
-          "jp": "えらぶ",
-          "choices": [
-            {
-              "id": "memilih",
-              "en": "to choose, to select"
-            },
-            {
-              "id": "terlalu mahal",
-              "en": "too expensive"
-            },
-            {
-              "id": "ukuran",
-              "en": "size"
-            }
-          ],
-          "answer": 0,
-          "key": "two-180-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinamono"],
-          "jp": "しなもの",
-          "choices": [
-            {
-              "id": "barang dagangan",
-              "en": "goods, merchandise"
-            },
-            {
-              "id": "terlalu mahal",
-              "en": "too expensive"
-            },
-            {
-              "id": "harga",
-              "en": "price"
-            }
-          ],
-          "answer": 0,
-          "key": "two-174-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["えらぶ"],
-          "key": "two-183-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kibidango", "tabesugimashita"],
-          "meaning": {
-            "id": "Saya terlalu banyak makan kibidango.",
-            "en": "I ate too much kibidango."
-          },
-          "tokens": ["きびだんご", "を", "たべすぎました"],
-          "distractors": ["しなもの"],
-          "key": "two-212-l06"
-        },
-        {
-          "kind": "write",
-          "target": "sou-mitame",
-          "prompt": {
-            "id": "Tulis: “Kibidango-nya empuk dan kelihatannya manis.”",
-            "en": "Write: “The kibidango is soft and looks sweet.”"
-          },
-          "accept": ["^(?:きびだんご|吉備団子)は(?:やわらかい|柔らかい)し(?:あまそう|甘そう)です$"],
-          "example": "きびだんごはやわらかいし、あまそうです",
-          "words": ["kibidango", "yawarakai-a", "amasou"],
-          "key": "two-210-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["おもすぎます"],
-          "key": "two-214-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shinamono"],
-          "meaning": {
-            "id": "barang dagangan",
-            "en": "goods, merchandise"
-          },
-          "choices": ["しなもの", "もちやすい", "たべすぎました"],
-          "answer": 0,
-          "key": "two-220-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["kibidango", "tabesugimashita"],
-          "meaning": {
-            "id": "Saya terlalu banyak makan kibidango.",
-            "en": "I ate too much kibidango."
-          },
-          "before": "きびだんご",
-          "after": "たべすぎました",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-223-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "momo", "amasou"],
-          "jp": "このももはあまそうです",
-          "meaning": {
-            "id": "Buah persik ini kelihatannya manis.",
-            "en": "This peach looks sweet."
-          },
-          "decoys": [
-            {
-              "id": "memilih",
-              "en": "to choose, to select"
-            }
-          ],
-          "key": "two-215-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["erabu-v"],
-          "meaning": {
-            "id": "memilih",
-            "en": "to choose, to select"
-          },
-          "choices": ["えらぶ", "もちやすい", "おおきすぎます"],
-          "answer": 0,
-          "key": "two-224-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["bread", "egg"],
-          "meaning": {
-            "id": "Roti, telur, dan lain-lain.",
-            "en": "Bread, eggs and so on."
-          },
-          "before": "パン",
-          "after": "たまごです",
-          "choices": ["や", "は", "も"],
-          "answer": 0,
-          "key": "two-227-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["えらぶ"],
-          "key": "two-216-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
-          "meaning": {
-            "id": "Barang ini harganya terlalu mahal.",
-            "en": "This item is too expensive."
-          },
-          "tokens": ["この", "しなもの", "は", "ねだん", "が", "たかすぎます"],
-          "distractors": ["サイズ"],
-          "key": "two-252-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kibidango", "tabesugimashita"],
-          "jp": "きびだんごをたべすぎました",
-          "meaning": {
-            "id": "Saya terlalu banyak makan kibidango.",
-            "en": "I ate too much kibidango."
-          },
-          "decoys": [
-            {
-              "id": "barang dagangan",
-              "en": "goods, merchandise"
-            }
-          ],
-          "key": "two-255-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
-          "jp": "このしなものはねだんがたかすぎます",
-          "meaning": {
-            "id": "Barang ini harganya terlalu mahal.",
-            "en": "This item is too expensive."
-          },
-          "decoys": [
-            {
-              "id": "ukuran",
-              "en": "size"
-            }
-          ],
-          "key": "two-253-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "choices": [
-            "わたしはりゅうがくせいです",
-            "おもいはこはもちにくいです",
-            "このしなものはねだんがたかすぎます"
-          ],
-          "answer": 0,
-          "key": "two-262-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kibidango", "tabesugimashita"],
-          "jp": "きびだんごをたべすぎました",
-          "choices": [
-            {
-              "id": "Saya terlalu banyak makan kibidango.",
-              "en": "I ate too much kibidango."
-            },
-            {
-              "id": "Barang ini harganya terlalu mahal.",
-              "en": "This item is too expensive."
-            },
-            {
-              "id": "Kotak yang berat sulit dibawa.",
-              "en": "A heavy box is hard to carry."
-            }
-          ],
-          "answer": 0,
-          "key": "two-261-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["homework", "do-mashita"],
-          "meaning": {
-            "id": "Apakah kamu sudah mengerjakan PR?",
-            "en": "Did you do your homework?"
-          },
-          "before": "しゅくだい",
-          "after": "しましたか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-272-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
-          "choices": [
-            {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Kotak yang berat sulit dibawa.",
-              "en": "A heavy box is hard to carry."
-            },
-            {
-              "id": "Kotak ini ringan dan mudah dibawa.",
-              "en": "This box is light and easy to carry."
-            }
-          ],
-          "answer": 0,
-          "key": "two-264-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you"],
-          "meaning": {
-            "id": "kamu",
-            "en": "you"
-          },
-          "choices": ["あなた", "つかいやすい", "もちにくい"],
-          "answer": 0,
-          "key": "two-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["erabu-v"],
-          "jp": "えらぶ",
-          "choices": [
-            {
-              "id": "memilih",
-              "en": "to choose, to select"
-            },
-            {
-              "id": "mudah dipakai",
-              "en": "easy to use"
-            },
-            {
-              "id": "sulit dibawa / dipegang",
-              "en": "hard to carry / hold"
-            }
-          ],
-          "answer": 0,
-          "key": "two-267-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "box", "karui-a", "mochiyasui"],
-          "meaning": {
-            "id": "Kotak ini ringan dan mudah dibawa.",
-            "en": "This box is light and easy to carry."
-          },
-          "tokens": ["この", "はこ", "は", "かるい", "し、", "もちやすい", "です"],
-          "distractors": ["たかすぎます"],
-          "key": "two-295-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["omoi-a", "box", "mochinikui"],
-          "meaning": {
-            "id": "Kotak yang berat sulit dibawa.",
-            "en": "A heavy box is hard to carry."
-          },
-          "tokens": ["おもい", "はこ", "は", "もちにくい", "です"],
-          "distractors": ["サイズ"],
-          "key": "two-297-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "choices": [
-            "わたしはにほんじんです",
-            "おもいはこはもちにくいです",
-            "きびだんごはやわらかいし、あまそうです"
-          ],
-          "answer": 0,
-          "key": "two-305-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "box", "karui-a", "mochiyasui"],
-          "jp": "このはこはかるいし、もちやすいです",
-          "meaning": {
-            "id": "Kotak ini ringan dan mudah dibawa.",
-            "en": "This box is light and easy to carry."
-          },
-          "decoys": [
-            {
-              "id": "terlalu mahal",
-              "en": "too expensive"
-            }
-          ],
-          "key": "two-296-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saizu"],
-          "jp": "サイズ",
-          "choices": [
-            {
-              "id": "ukuran",
-              "en": "size"
-            },
-            {
-              "id": "mudah dipakai",
-              "en": "easy to use"
-            },
-            {
-              "id": "mudah dipilih",
-              "en": "easy to choose"
-            }
-          ],
-          "answer": 0,
-          "key": "two-310-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["omoi-a", "box", "mochinikui"],
-          "jp": "おもいはこはもちにくいです",
-          "meaning": {
-            "id": "Kotak yang berat sulit dibawa.",
-            "en": "A heavy box is hard to carry."
-          },
-          "decoys": [
-            {
-              "id": "ukuran",
-              "en": "size"
-            }
-          ],
-          "key": "two-298-l06j"
-        },
-        {
-          "key": "two-311-l05",
-          "kind": "match",
-          "words": ["hundred", "thousand", "ten-thousand", "half"]
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["indonesia", "come-mashita"],
-          "meaning": {
-            "id": "Saya datang dari Indonesia.",
-            "en": "I came from Indonesia."
-          },
-          "before": "インドネシア",
-          "after": "きました",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "two-315-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["student"],
-          "meaning": {
-            "id": "mahasiswa",
-            "en": "college student"
-          },
-          "choices": ["がくせい", "つかいやすい", "もちにくい"],
-          "answer": 0,
-          "key": "two-309-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Kotak yang berat sulit dibawa.",
-              "en": "A heavy box is hard to carry."
-            },
-            {
-              "id": "Kibidango-nya empuk dan kelihatannya manis.",
-              "en": "The kibidango is soft and looks sweet."
-            }
-          ],
-          "answer": 0,
-          "key": "two-313-l02"
-        }
-      ],
-      "sessions": [
-        {
-          "cards": [
-            {
-              "words": ["shinamono", "erabu-v", "saizu", "nedan", "takasugimasu"]
-            }
-          ],
-          "exercises": [
-            "s2-match-shop",
-            "two-168-l03",
-            "two-170-l02",
-            "two-176-l06",
-            "two-192-l09",
-            "two-173-l03",
-            "two-169-l06",
-            "two-177-l02",
-            "two-178-l09",
-            "two-180-l03",
-            "two-174-l02",
-            "two-183-l06"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": [
-                "omosugimasu",
-                "amasugimasu",
-                "ookisugimasu",
-                "tabesugimashita",
-                "mochiyasui"
-              ]
-            },
-            {
-              "pattern": "sugimasu",
-              "title": "A(pangkal) / V(pangkal ます)すぎます",
-              "body": {
-                "id": "Pakai pangkal + すぎます saat sesuatu berlebihan: たかすぎます (terlalu mahal), おもすぎます (terlalu berat), たべすぎました (terlalu banyak makan).",
-                "en": "Use stem + すぎます when something is excessive: たかすぎます (too expensive), おもすぎます (too heavy), たべすぎました (ate too much)."
-              },
-              "examples": [
-                {
-                  "pattern": "sugimasu",
-                  "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
-                  "jp": "このしなものはねだんがたかすぎます",
-                  "meaning": {
-                    "id": "Barang ini harganya terlalu mahal.",
-                    "en": "This item is too expensive."
-                  }
-                },
-                {
-                  "pattern": "sugimasu",
-                  "words": ["kibidango", "tabesugimashita"],
-                  "jp": "きびだんごをたべすぎました",
-                  "meaning": {
-                    "id": "Saya terlalu banyak makan kibidango.",
-                    "en": "I ate too much kibidango."
-                  }
-                }
-              ]
-            }
-          ],
-          "exercises": [
-            "s2-write-sugi",
-            "two-212-l06",
-            "two-210-l07",
-            "two-214-l06",
-            "s2-listen-sugi",
-            "s2-match-sugi",
-            "two-220-l04",
-            "two-223-l09",
-            "two-215-l06j",
-            "two-224-l04",
-            "two-227-l09",
-            "two-216-l06"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "words": ["wareyasui", "hakiyasui", "mochinikui", "erabiyasui", "tsukaiyasui"]
-            },
-            {
-              "pattern": "yasui-nikui",
-              "title": "V(pangkal ます)やすい・にくい",
-              "body": {
-                "id": "Pakai pangkal ます + やすい (mudah) atau にくい (sulit): もちやすい (mudah dibawa), われやすい (mudah pecah), もちにくい (sulit dibawa).",
-                "en": "Use ます-stem + やすい (easy) or にくい (hard): もちやすい (easy to carry), われやすい (fragile), もちにくい (hard to carry)."
-              },
-              "examples": [
-                {
-                  "pattern": "yasui-nikui",
-                  "words": ["this-n", "box", "karui-a", "mochiyasui"],
-                  "jp": "このはこはかるいし、もちやすいです",
-                  "meaning": {
-                    "id": "Kotak ini ringan dan mudah dibawa.",
-                    "en": "This box is light and easy to carry."
-                  }
-                },
-                {
-                  "pattern": "yasui-nikui",
-                  "words": ["omoi-a", "box", "mochinikui"],
-                  "jp": "おもいはこはもちにくいです",
-                  "meaning": {
-                    "id": "Kotak yang berat sulit dibawa.",
-                    "en": "A heavy box is hard to carry."
-                  }
-                }
-              ]
-            }
-          ],
-          "exercises": [
-            "s2-write-yasui",
-            "two-252-l06",
-            "s2-match-yasui",
-            "two-255-l06j",
-            "s2-read-yasui",
-            "two-253-l06j",
-            "two-262-l04",
-            "two-261-l02",
-            "two-272-l09",
-            "two-264-l03",
-            "two-266-l04",
-            "two-267-l02"
-          ]
-        },
-        {
-          "cards": [
-            {
-              "carrier": "買"
-            },
-            {
-              "carrier": "物"
-            },
-            {
-              "carrier": "選"
-            }
-          ],
-          "exercises": [
-            "two-295-l06",
-            "s2-carrier-kaimono",
-            "two-297-l06",
-            "two-305-l04",
-            "two-296-l06j",
-            "two-310-l02",
-            "two-298-l06j",
-            "two-311-l05",
-            "two-315-l09",
-            "s2-carrier-erabu",
-            "two-309-l04",
-            "two-313-l02"
-          ]
-        }
-      ]
-    },
-    {
-      "key": "three",
-      "title": {
-        "id": "Bandingkan sebelum beli",
-        "en": "Compare before buying"
-      },
-      "cards": [
-        {
-          "words": ["suppai-a", "nigai-a", "shoppai-a", "kiniiru-v", "kiniirimashita"]
-        }
-      ],
-      "exercises": [
         {
           "key": "s3-listen-compare",
           "kind": "listen",
@@ -2468,7 +2429,7 @@
             [
               {
                 "pattern": "sugimasu",
-                "words": ["this-n", "zerii", "chotto-n4", "amasugimasu"],
+                "words": ["this-n", "zerii", "chotto", "amasugimasu"],
                 "jp": "このゼリーはちょっとあますぎます",
                 "meaning": {
                   "id": "Jeli ini agak terlalu manis.",
@@ -2529,6 +2490,18 @@
           ]
         },
         {
+          "key": "s2-write-yasui",
+          "kind": "write",
+          "target": "yasui-nikui",
+          "prompt": {
+            "id": "Bilang kotak ini ringan dan mudah dibawa.",
+            "en": "Say this box is light and easy to carry."
+          },
+          "accept": ["^(?:この)(?:はこ|箱)は(?:かるい|軽い)し(?:もちやすい|持ちやすい)です$"],
+          "example": "このはこはかるいし、もちやすいです",
+          "words": ["this-n", "box", "light-a", "mochiyasui"]
+        },
+        {
           "key": "s3-write-pittari",
           "kind": "write",
           "target": "yasui-nikui",
@@ -2541,87 +2514,66 @@
           "words": ["saizu", "pittari", "hakiyasui"]
         },
         {
-          "key": "s3-write-amasugi",
-          "kind": "write",
-          "target": "sugimasu",
-          "prompt": {
-            "id": "Bilang jeli ini agak terlalu manis.",
-            "en": "Say this jelly is a bit too sweet."
-          },
-          "accept": ["^(?:この)(?:ぜりー)は(?:ちょっと)(?:あますぎます|甘すぎます)$"],
-          "example": "このゼリーはちょっとあますぎます",
-          "words": ["this-n", "zerii", "chotto-n4", "amasugimasu"]
+          "key": "s2-match-yasui",
+          "kind": "match",
+          "words": [
+            "mochiyasui",
+            "wareyasui",
+            "hakiyasui",
+            "mochinikui",
+            "erabiyasui",
+            "tsukaiyasui"
+          ]
         },
         {
           "key": "s3-match-tastes",
           "kind": "match",
-          "words": ["suppai-a", "nigai-a", "shoppai-a", "kiniiru-v", "kiniirimashita"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
-          "meaning": {
-            "id": "Saya lebih suka selai manis daripada selai asam.",
-            "en": "I liked the sweet jam better than the sour jam."
-          },
-          "tokens": ["すっぱい", "ジャム", "より", "あまい", "ジャム", "が", "きにいりました"],
-          "distractors": ["しょっぱい"],
-          "key": "three-342-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "rain"],
-          "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It rained yesterday."
-          },
-          "before": "きのう",
-          "after": "あめでした",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-358-l09"
+          "words": ["suppai-a", "nigai-a", "shoppai-a", "kiniirimashita"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["suppai-a"],
-          "jp": "すっぱい",
+          "words": ["heavy-a", "box", "mochinikui"],
+          "jp": "おもいはこはもちにくいです",
           "choices": [
             {
-              "id": "asam",
-              "en": "sour"
-            },
-            {
-              "id": "suka, cocok (lampau)",
-              "en": "liked it"
-            },
-            {
-              "id": "asin",
-              "en": "salty"
-            }
-          ],
-          "answer": 0,
-          "key": "three-346-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kibidango", "yawarakai-a", "amasou"],
-          "jp": "きびだんごはやわらかいし、あまそうです",
-          "choices": [
-            {
-              "id": "Kibidango-nya empuk dan kelihatannya manis.",
-              "en": "The kibidango is soft and looks sweet."
-            },
-            {
-              "id": "Ukurannya pas sekali dan nyaman dipakai.",
-              "en": "The size is a perfect fit and comfortable to wear."
+              "id": "Kotak yang berat sulit dibawa.",
+              "en": "A heavy box is hard to carry."
             },
             {
               "id": "Kotak ini ringan dan mudah dibawa.",
               "en": "This box is light and easy to carry."
+            },
+            {
+              "id": "Kibidango-nya empuk dan kelihatannya manis.",
+              "en": "The kibidango is soft and looks sweet."
+            }
+          ],
+          "answer": 0,
+          "key": "three-344-l03"
+        },
+        {
+          "key": "three-348-l05",
+          "kind": "match",
+          "words": ["oishisou", "omosasou", "karusou", "shinamono"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mochiyasui"],
+          "jp": "もちやすい",
+          "choices": [
+            {
+              "id": "mudah dibawa / dipegang",
+              "en": "easy to carry / hold"
+            },
+            {
+              "id": "sulit dibawa / dipegang",
+              "en": "hard to carry / hold"
+            },
+            {
+              "id": "terlalu manis",
+              "en": "too sweet"
             }
           ],
           "answer": 0,
@@ -2630,50 +2582,282 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["this-n", "box", "light-a", "mochiyasui"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Kotak ini ringan dan mudah dibawa.",
+            "en": "This box is light and easy to carry."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["すっぱい"],
-          "key": "three-356-l06"
+          "tokens": ["この", "はこ", "は", "かるい", "し、", "もちやすい", "です"],
+          "distractors": ["かたい"],
+          "key": "three-345-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["yesterday", "day-off"],
+          "words": ["heavy-a", "box", "mochinikui"],
           "meaning": {
-            "id": "Kemarin hari libur.",
-            "en": "Yesterday was a day off."
+            "id": "Kotak yang berat sulit dibawa.",
+            "en": "A heavy box is hard to carry."
           },
-          "before": "きのう",
-          "after": "やすみでした",
+          "before": "おもいはこ",
+          "after": "もちにくいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-365-l09"
+          "key": "three-354-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bizenyaki", "dezain", "yosasou"],
-          "jp": "びぜんやきのデザインがよさそうです",
+          "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
+          "jp": "このしなものはねだんがたかすぎます",
           "choices": [
-            {
-              "id": "Desain keramik Bizen itu kelihatannya bagus.",
-              "en": "The design of that Bizen pottery looks good."
-            },
-            {
-              "id": "Ukurannya pas sekali dan nyaman dipakai.",
-              "en": "The size is a perfect fit and comfortable to wear."
-            },
             {
               "id": "Barang ini harganya terlalu mahal.",
               "en": "This item is too expensive."
+            },
+            {
+              "id": "Jeli ini agak terlalu manis.",
+              "en": "This jelly is a bit too sweet."
+            },
+            {
+              "id": "Kotak itu kelihatannya berat.",
+              "en": "That box looks heavy."
             }
           ],
           "answer": 0,
-          "key": "three-348-l03"
+          "key": "three-351-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["mochinikui"],
+          "jp": "もちにくい",
+          "choices": [
+            {
+              "id": "sulit dibawa / dipegang",
+              "en": "hard to carry / hold"
+            },
+            {
+              "id": "mudah dibawa / dipegang",
+              "en": "easy to carry / hold"
+            },
+            {
+              "id": "terlalu manis",
+              "en": "too sweet"
+            }
+          ],
+          "answer": 0,
+          "key": "three-357-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+          "meaning": {
+            "id": "Jeli ini agak terlalu manis.",
+            "en": "This jelly is a bit too sweet."
+          },
+          "tokens": ["この", "ゼリー", "は", "ちょっと", "あますぎます"],
+          "distractors": ["もちにくい"],
+          "key": "three-359-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["yesterday", "sunny"],
+          "meaning": {
+            "id": "Kemarin cerah.",
+            "en": "It was sunny yesterday."
+          },
+          "before": "きのう",
+          "after": "はれでした",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-361-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mochiyasui"],
+          "jp": "もちやすい",
+          "choices": [
+            {
+              "id": "mudah dibawa / dipegang",
+              "en": "easy to carry / hold"
+            },
+            {
+              "id": "sulit dibawa / dipegang",
+              "en": "hard to carry / hold"
+            },
+            {
+              "id": "terlalu manis",
+              "en": "too sweet"
+            }
+          ],
+          "answer": 0,
+          "key": "three-349-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yawarakai-a"],
+          "jp": "やわらかい",
+          "choices": [
+            {
+              "id": "lembut, empuk",
+              "en": "soft, tender"
+            },
+            {
+              "id": "sulit dibawa / dipegang",
+              "en": "hard to carry / hold"
+            },
+            {
+              "id": "mudah dibawa / dipegang",
+              "en": "easy to carry / hold"
+            }
+          ],
+          "answer": 0,
+          "key": "three-364-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["heavy-a", "box", "mochinikui"],
+          "meaning": {
+            "id": "Kotak yang berat sulit dibawa.",
+            "en": "A heavy box is hard to carry."
+          },
+          "tokens": ["おもい", "はこ", "は", "もちにくい", "です"],
+          "distractors": ["はきやすい"],
+          "key": "three-385-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["もちにくい"],
+          "key": "three-389-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["saizu", "pittari", "hakiyasui"],
+          "meaning": {
+            "id": "Ukurannya pas sekali dan nyaman dipakai.",
+            "en": "The size is a perfect fit and comfortable to wear."
+          },
+          "before": "サイズ",
+          "after": "ぴったりで、はきやすいです",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "three-395-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["heavy-a", "box", "mochinikui"],
+          "jp": "おもいはこはもちにくいです",
+          "meaning": {
+            "id": "Kotak yang berat sulit dibawa.",
+            "en": "A heavy box is hard to carry."
+          },
+          "decoys": [
+            {
+              "id": "mudah dipilih",
+              "en": "easy to choose"
+            }
+          ],
+          "key": "three-388-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "box", "light-a", "mochiyasui"],
+          "meaning": {
+            "id": "Kotak ini ringan dan mudah dibawa.",
+            "en": "This box is light and easy to carry."
+          },
+          "choices": [
+            "このはこはかるいし、もちやすいです",
+            "サイズがぴったりで、はきやすいです",
+            "きびだんごをたべすぎました"
+          ],
+          "answer": 0,
+          "key": "three-393-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["park", "tree", "leaf", "aru-masu"],
+          "meaning": {
+            "id": "Di taman ada pohon dan daun.",
+            "en": "There are trees and leaves in the park."
+          },
+          "before": "こうえん",
+          "after": "きとはっぱがあります",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "three-399-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["われやすい"],
+          "key": "three-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mochiyasui"],
+          "meaning": {
+            "id": "mudah dibawa / dipegang",
+            "en": "easy to carry / hold"
+          },
+          "choices": ["もちやすい", "えらびやすい", "われやすい"],
+          "answer": 0,
+          "key": "three-396-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "town", "not-quiet"],
+          "meaning": {
+            "id": "Kota ini tidak sepi.",
+            "en": "This town is not quiet."
+          },
+          "before": "このまち",
+          "after": "しずかじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-403-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+          "jp": "このゼリーはちょっとあますぎます",
+          "meaning": {
+            "id": "Jeli ini agak terlalu manis.",
+            "en": "This jelly is a bit too sweet."
+          },
+          "decoys": [
+            {
+              "id": "sulit dibawa / dipegang",
+              "en": "hard to carry / hold"
+            }
+          ],
+          "key": "three-392-l06j"
         },
         {
           "kind": "drill",
@@ -2684,282 +2868,75 @@
             "en": "The size is a perfect fit and comfortable to wear."
           },
           "tokens": ["サイズ", "が", "ぴったり", "で、", "はきやすい", "です"],
-          "distractors": ["きにいりました"],
-          "key": "three-370-l06"
-        },
-        {
-          "kind": "write",
-          "target": "yasui-nikui",
-          "prompt": {
-            "id": "Tulis: “Saya lebih suka selai manis daripada selai asam.”",
-            "en": "Write: “I liked the sweet jam better than the sour jam.”"
-          },
-          "accept": [
-            "^(?:すっぱい|酸っぱい)(?:じゃむ)より(?:あまい|甘い)(?:じゃむ)が(?:きにいりました|気に入りました)$"
-          ],
-          "example": "すっぱいジャムよりあまいジャムがきにいりました",
-          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
-          "key": "three-371-l07"
+          "distractors": ["つかいやすい"],
+          "key": "three-431-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["this-n", "box", "light-a", "mochiyasui"],
+          "jp": "このはこはかるいし、もちやすいです",
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
-          },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["にがい"],
-          "key": "three-373-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "snow"],
-          "meaning": {
-            "id": "Kemarin turun salju.",
-            "en": "It snowed yesterday."
-          },
-          "before": "きのう",
-          "after": "ゆきでした",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-380-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saizu", "pittari", "hakiyasui"],
-          "jp": "サイズがぴったりで、はきやすいです",
-          "meaning": {
-            "id": "Ukurannya pas sekali dan nyaman dipakai.",
-            "en": "The size is a perfect fit and comfortable to wear."
+            "id": "Kotak ini ringan dan mudah dibawa.",
+            "en": "This box is light and easy to carry."
           },
           "decoys": [
             {
-              "id": "berat",
-              "en": "heavy"
+              "id": "asam",
+              "en": "sour"
             }
           ],
-          "key": "three-374-l06j"
+          "key": "three-432-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya lebih suka selai manis daripada selai asam.",
-            "en": "I liked the sweet jam better than the sour jam."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
           "choices": [
-            "すっぱいジャムよりあまいジャムがきにいりました",
-            "サイズがぴったりで、はきやすいです",
-            "このはこはかるいし、もちやすいです"
-          ],
-          "answer": 0,
-          "key": "three-378-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "tenki", "rain"],
-          "meaning": {
-            "id": "Cuaca kemarin hujan.",
-            "en": "Yesterday's weather was rain."
-          },
-          "before": "きのう",
-          "after": "てんきはあめでした",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-384-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["しょっぱい"],
-          "key": "three-375-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["suppai-a"],
-          "meaning": {
-            "id": "asam",
-            "en": "sour"
-          },
-          "choices": ["すっぱい", "きにいりました", "しょっぱい"],
-          "answer": 0,
-          "key": "three-381-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "rain"],
-          "meaning": {
-            "id": "Apakah kemarin hujan?",
-            "en": "Did it rain yesterday?"
-          },
-          "before": "きのう",
-          "after": "あめでしたか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-388-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bizenyaki", "dezain", "yosasou"],
-          "jp": "びぜんやきのデザインがよさそうです",
-          "meaning": {
-            "id": "Desain keramik Bizen itu kelihatannya bagus.",
-            "en": "The design of that Bizen pottery looks good."
-          },
-          "decoys": [
-            {
-              "id": "pahit",
-              "en": "bitter"
-            }
-          ],
-          "key": "three-376-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nigai-a"],
-          "meaning": {
-            "id": "pahit",
-            "en": "bitter"
-          },
-          "choices": ["にがい", "きにいりました", "きにいる"],
-          "answer": 0,
-          "key": "three-385-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "pupil"],
-          "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
-          },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["すっぱい"],
-          "key": "three-422-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["saizu", "pittari", "hakiyasui"],
-          "jp": "サイズがぴったりで、はきやすいです",
-          "choices": [
-            {
-              "id": "Ukurannya pas sekali dan nyaman dipakai.",
-              "en": "The size is a perfect fit and comfortable to wear."
-            },
-            {
-              "id": "Saya lebih suka selai manis daripada selai asam.",
-              "en": "I liked the sweet jam better than the sour jam."
-            },
-            {
-              "id": "Kibidango-nya empuk dan kelihatannya manis.",
-              "en": "The kibidango is soft and looks sweet."
-            }
-          ],
-          "answer": 0,
-          "key": "three-431-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
-          "jp": "すっぱいジャムよりあまいジャムがきにいりました",
-          "meaning": {
-            "id": "Saya lebih suka selai manis daripada selai asam.",
-            "en": "I liked the sweet jam better than the sour jam."
-          },
-          "decoys": [
-            {
-              "id": "asin",
-              "en": "salty"
-            }
-          ],
-          "key": "three-423-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "choices": [
-            "わたしはインドネシアじんです",
+            "わたしはにほんじんです",
             "サイズがぴったりで、はきやすいです",
             "きびだんごをたべすぎました"
           ],
           "answer": 0,
-          "key": "three-432-l04"
+          "key": "three-441-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["しょっぱい"],
-          "key": "three-424-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "curry", "not-spicy"],
-          "meaning": {
-            "id": "Kari ini tidak pedas.",
-            "en": "This curry is not spicy."
-          },
-          "before": "このカレー",
-          "after": "からくないです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-433-l09"
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["はきやすい"],
+          "key": "three-433-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that-n", "box", "omosasou"],
-          "jp": "そのはこはおもそうです",
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Kotak itu kelihatannya berat.",
-            "en": "That box looks heavy."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
-          "decoys": [
-            {
-              "id": "keras",
-              "en": "hard, firm"
-            }
-          ],
-          "key": "three-425-l06j"
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["つかいやすい"],
+          "key": "three-435-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
+          "type": "L02",
+          "words": ["this-n", "box", "light-a", "mochiyasui"],
+          "jp": "このはこはかるいし、もちやすいです",
           "choices": [
             {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
+              "id": "Kotak ini ringan dan mudah dibawa.",
+              "en": "This box is light and easy to carry."
             },
             {
               "id": "Ukurannya pas sekali dan nyaman dipakai.",
@@ -2971,124 +2948,351 @@
             }
           ],
           "answer": 0,
-          "key": "three-434-l03"
-        },
-        {
-          "key": "three-438-l05",
-          "kind": "match",
-          "words": ["ten-thousand", "half", "many", "little"]
+          "key": "three-440-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["teacher"],
+          "type": "L09",
+          "words": ["woods", "boat", "separate"],
           "meaning": {
-            "id": "guru",
-            "en": "teacher"
+            "id": "Perahu di hutan itu berbeda.",
+            "en": "The boat by the woods is a different one."
           },
-          "choices": ["せんせい", "きにいりました", "つかいやすい"],
+          "before": "もり",
+          "after": "ふねはべつです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "three-436-l04"
+          "key": "three-442-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nigai-a"],
-          "jp": "にがい",
+          "words": ["self", "exchange"],
+          "jp": "わたしはりゅうがくせいです",
           "choices": [
+            {
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
+            },
+            {
+              "id": "Ukurannya pas sekali dan nyaman dipakai.",
+              "en": "The size is a perfect fit and comfortable to wear."
+            },
+            {
+              "id": "Jeli ini agak terlalu manis.",
+              "en": "This jelly is a bit too sweet."
+            }
+          ],
+          "answer": 0,
+          "key": "three-443-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pupil"],
+          "meaning": {
+            "id": "murid",
+            "en": "pupil"
+          },
+          "choices": ["せいと", "にがい", "えらびやすい"],
+          "answer": 0,
+          "key": "three-445-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wareyasui"],
+          "jp": "われやすい",
+          "choices": [
+            {
+              "id": "mudah pecah",
+              "en": "fragile, easy to break"
+            },
             {
               "id": "pahit",
               "en": "bitter"
             },
             {
-              "id": "suka, cocok (lampau)",
-              "en": "liked it"
-            },
-            {
-              "id": "menyukai, cocok di hati",
-              "en": "to like, to be pleased with"
+              "id": "mudah dipilih",
+              "en": "easy to choose"
             }
           ],
           "answer": 0,
-          "key": "three-435-l03"
+          "key": "three-446-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
+          "meaning": {
+            "id": "Saya lebih suka selai manis daripada selai asam.",
+            "en": "I liked the sweet jam better than the sour jam."
+          },
+          "tokens": ["すっぱい", "ジャム", "より", "あまい", "ジャム", "が", "きにいりました"],
+          "distractors": ["もちにくい"],
+          "key": "three-477-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saizu", "pittari", "hakiyasui"],
+          "jp": "サイズがぴったりで、はきやすいです",
+          "meaning": {
+            "id": "Ukurannya pas sekali dan nyaman dipakai.",
+            "en": "The size is a perfect fit and comfortable to wear."
+          },
+          "decoys": [
+            {
+              "id": "mudah dipakai",
+              "en": "easy to use"
+            }
+          ],
+          "key": "three-479-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["suppai-a"],
-          "jp": "すっぱい",
+          "words": ["heavy-a", "box", "mochinikui"],
+          "jp": "おもいはこはもちにくいです",
           "choices": [
             {
-              "id": "asam",
-              "en": "sour"
+              "id": "Kotak yang berat sulit dibawa.",
+              "en": "A heavy box is hard to carry."
+            },
+            {
+              "id": "Saya lebih suka selai manis daripada selai asam.",
+              "en": "I liked the sweet jam better than the sour jam."
+            },
+            {
+              "id": "Barang ini harganya terlalu mahal.",
+              "en": "This item is too expensive."
+            }
+          ],
+          "answer": 0,
+          "key": "three-486-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
+          },
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["えらびやすい"],
+          "key": "three-480-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "choices": [
+            "わたしはインドネシアじんです",
+            "すっぱいジャムよりあまいジャムがきにいりました",
+            "このゼリーはちょっとあますぎます"
+          ],
+          "answer": 0,
+          "key": "three-487-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["われやすい"],
+          "key": "three-482-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "japanese"],
+          "jp": "わたしはにほんじんです",
+          "choices": [
+            {
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
+            },
+            {
+              "id": "Saya lebih suka selai manis daripada selai asam.",
+              "en": "I liked the sweet jam better than the sour jam."
+            },
+            {
+              "id": "Jeli ini agak terlalu manis.",
+              "en": "This jelly is a bit too sweet."
+            }
+          ],
+          "answer": 0,
+          "key": "three-489-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["throat", "painful"],
+          "meaning": {
+            "id": "Tenggorokan saya sakit.",
+            "en": "My throat hurts."
+          },
+          "before": "のど",
+          "after": "いたいです",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "three-497-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mochinikui"],
+          "jp": "もちにくい",
+          "choices": [
+            {
+              "id": "sulit dibawa / dipegang",
+              "en": "hard to carry / hold"
             },
             {
               "id": "suka, cocok (lampau)",
               "en": "liked it"
             },
             {
-              "id": "asin",
-              "en": "salty"
+              "id": "pahit",
+              "en": "bitter"
             }
           ],
           "answer": 0,
-          "key": "three-437-l02"
+          "key": "three-490-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["exchange"],
+          "meaning": {
+            "id": "pelajar asing",
+            "en": "foreign student"
+          },
+          "choices": ["りゅうがくせい", "きにいりました", "にがい"],
+          "answer": 0,
+          "key": "three-491-l04"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["suppai-a", "nigai-a", "shoppai-a", "kiniiru-v", "kiniirimashita"]
+              "words": ["mochiyasui", "mochinikui"]
+            },
+            {
+              "pattern": "yasui-nikui",
+              "title": "V(pangkal ます)やすい・にくい",
+              "body": {
+                "id": "Pakai pangkal ます + やすい (mudah) atau にくい (sulit): もちやすい (mudah dibawa), われやすい (mudah pecah), もちにくい (sulit dibawa).",
+                "en": "Use ます-stem + やすい (easy) or にくい (hard): もちやすい (easy to carry), われやすい (fragile), もちにくい (hard to carry)."
+              },
+              "examples": [
+                {
+                  "pattern": "yasui-nikui",
+                  "words": ["this-n", "box", "light-a", "mochiyasui"],
+                  "jp": "このはこはかるいし、もちやすいです",
+                  "meaning": {
+                    "id": "Kotak ini ringan dan mudah dibawa.",
+                    "en": "This box is light and easy to carry."
+                  }
+                },
+                {
+                  "pattern": "yasui-nikui",
+                  "words": ["heavy-a", "box", "mochinikui"],
+                  "jp": "おもいはこはもちにくいです",
+                  "meaning": {
+                    "id": "Kotak yang berat sulit dibawa.",
+                    "en": "A heavy box is hard to carry."
+                  }
+                }
+              ]
             }
           ],
           "exercises": [
-            "s3-listen-compare",
-            "s3-read-pittari",
-            "s3-write-amasugi",
-            "s3-match-tastes",
-            "three-342-l06",
-            "three-358-l09",
-            "s3-write-pittari",
-            "three-346-l03",
+            "s2-write-yasui",
+            "three-344-l03",
+            "three-348-l05",
             "three-350-l02",
-            "three-356-l06",
-            "three-365-l09",
-            "three-348-l03"
+            "three-345-l06",
+            "three-354-l09",
+            "three-351-l03",
+            "three-357-l02",
+            "three-359-l06",
+            "three-361-l09",
+            "three-349-l03",
+            "three-364-l02"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["wareyasui", "hakiyasui", "erabiyasui"]
+            }
+          ],
           "exercises": [
-            "three-370-l06",
-            "three-371-l07",
-            "three-373-l06",
-            "three-380-l09",
-            "three-374-l06j",
-            "three-378-l04",
-            "three-384-l09",
-            "three-375-l06",
-            "three-381-l04",
-            "three-388-l09",
-            "three-376-l06j",
-            "three-385-l04"
+            "s3-write-pittari",
+            "three-385-l06",
+            "s2-read-yasui",
+            "three-389-l06",
+            "three-395-l09",
+            "three-388-l06j",
+            "three-393-l04",
+            "three-399-l09",
+            "three-391-l06",
+            "three-396-l04",
+            "three-403-l09",
+            "three-392-l06j"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["tsukaiyasui", "suppai-a", "nigai-a"]
+            }
+          ],
           "exercises": [
-            "three-422-l06",
-            "three-431-l02",
-            "three-423-l06j",
-            "three-432-l04",
-            "three-424-l06",
-            "three-433-l09",
-            "three-425-l06j",
-            "three-434-l03",
-            "three-438-l05",
-            "three-436-l04",
-            "three-435-l03",
-            "three-437-l02"
+            "three-431-l06",
+            "s2-match-yasui",
+            "three-432-l06j",
+            "three-441-l04",
+            "three-433-l06",
+            "s3-read-pittari",
+            "three-435-l06",
+            "three-440-l02",
+            "three-442-l09",
+            "three-443-l03",
+            "three-445-l04",
+            "three-446-l02"
+          ]
+        },
+        {
+          "cards": [
+            {
+              "words": ["shoppai-a", "kiniirimashita"]
+            }
+          ],
+          "exercises": [
+            "three-477-l06",
+            "s3-match-tastes",
+            "three-479-l06j",
+            "three-486-l02",
+            "three-480-l06",
+            "three-487-l04",
+            "three-482-l06",
+            "three-489-l03",
+            "three-497-l09",
+            "s3-listen-compare",
+            "three-490-l03",
+            "three-491-l04"
           ]
         }
       ]
@@ -3116,7 +3320,7 @@
             },
             {
               "pattern": "yasui-nikui",
-              "words": ["this-n", "box", "karui-a", "mochiyasui"],
+              "words": ["this-n", "box", "light-a", "mochiyasui"],
               "jp": "このはこはかるいし、もちやすいです",
               "meaning": {
                 "id": "Kotak ini ringan dan mudah dibawa.",
@@ -3137,7 +3341,7 @@
               },
               {
                 "pattern": "yasui-nikui",
-                "words": ["this-n", "box", "karui-a", "mochiyasui"],
+                "words": ["this-n", "box", "light-a", "mochiyasui"],
                 "jp": "このはこはかるいし、もちやすいです",
                 "meaning": {
                   "id": "Kotak ini ringan dan mudah dibawa.",
@@ -3157,7 +3361,7 @@
               },
               {
                 "pattern": "sugimasu",
-                "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
+                "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
                 "jp": "このしなものはねだんがたかすぎます",
                 "meaning": {
                   "id": "Barang ini harganya terlalu mahal.",
@@ -3168,7 +3372,7 @@
             [
               {
                 "pattern": "sou-mitame",
-                "words": ["bizenyaki", "dezain", "yosasou"],
+                "words": ["bizenyaki", "design-n", "yosasou"],
                 "jp": "びぜんやきのデザインがよさそうです",
                 "meaning": {
                   "id": "Desain keramik Bizen itu kelihatannya bagus.",
@@ -3243,7 +3447,7 @@
               },
               {
                 "pattern": "yasui-nikui",
-                "words": ["omoi-a", "box", "mochinikui"],
+                "words": ["heavy-a", "box", "mochinikui"],
                 "jp": "おもいはこはもちにくいです",
                 "meaning": {
                   "id": "Kotak yang berat sulit dibawa.",
@@ -3295,12 +3499,12 @@
           },
           "accept": ["^(?:おもい|重い)(?:はこ|箱)は(?:もちにくい|持ちにくい)です$"],
           "example": "おもいはこはもちにくいです",
-          "words": ["omoi-a", "box", "mochinikui"]
+          "words": ["heavy-a", "box", "mochinikui"]
         },
         {
-          "key": "four-478-l05",
+          "key": "four-527-l05",
           "kind": "match",
-          "words": ["oishisou", "yosasou", "omosasou", "karusou"]
+          "words": ["saizu", "omosugimasu", "amasugimasu", "ookisugimasu"]
         },
         {
           "kind": "drill",
@@ -3311,22 +3515,22 @@
             "en": "These jeans are sturdy and comfortable to wear."
           },
           "tokens": ["この", "ジーンズ", "は", "じょうぶ", "で", "はきやすい", "です"],
-          "distractors": ["おもい"],
-          "key": "four-482-l06"
+          "distractors": ["びぜんやき"],
+          "key": "four-531-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sea", "like-na"],
+          "words": ["eye", "painful"],
           "meaning": {
-            "id": "Saya suka laut.",
-            "en": "I like the sea."
+            "id": "Mata saya sakit.",
+            "en": "My eye hurts."
           },
-          "before": "うみ",
-          "after": "すきです",
+          "before": "め",
+          "after": "いたいです",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "four-491-l09"
+          "key": "four-540-l09"
         },
         {
           "kind": "drill",
@@ -3343,34 +3547,34 @@
               "en": "These jeans are sturdy and comfortable to wear."
             },
             {
-              "id": "Saya terlalu banyak makan kibidango.",
-              "en": "I ate too much kibidango."
+              "id": "Jeli ini agak terlalu manis.",
+              "en": "This jelly is a bit too sweet."
             }
           ],
           "answer": 0,
-          "key": "four-474-l03"
+          "key": "four-523-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yawarakai-a"],
-          "jp": "やわらかい",
+          "words": ["pittari"],
+          "jp": "ぴったり",
           "choices": [
             {
-              "id": "lembut, empuk",
-              "en": "soft, tender"
+              "id": "pas sekali",
+              "en": "perfect fit, exact"
             },
             {
               "id": "suka, cocok (lampau)",
               "en": "liked it"
             },
             {
-              "id": "menyukai, cocok di hati",
-              "en": "to like, to be pleased with"
+              "id": "asin",
+              "en": "salty"
             }
           ],
           "answer": 0,
-          "key": "four-480-l02"
+          "key": "four-529-l02"
         },
         {
           "kind": "drill",
@@ -3384,41 +3588,41 @@
           "after": "じょうぶではきやすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-484-l09"
+          "key": "four-533-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["かるい"],
-          "key": "four-489-l06"
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["やわらかい"],
+          "key": "four-538-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pittari"],
-          "jp": "ぴったり",
+          "words": ["katai-a"],
+          "jp": "かたい",
           "choices": [
             {
-              "id": "pas sekali",
-              "en": "perfect fit, exact"
+              "id": "keras",
+              "en": "hard, firm"
             },
             {
               "id": "suka, cocok (lampau)",
               "en": "liked it"
             },
             {
-              "id": "menyukai, cocok di hati",
-              "en": "to like, to be pleased with"
+              "id": "asam",
+              "en": "sour"
             }
           ],
           "answer": 0,
-          "key": "four-486-l03"
+          "key": "four-528-l03"
         },
         {
           "kind": "drill",
@@ -3431,62 +3635,76 @@
           "choices": [
             "おかやまのマスカットはおいしそうです",
             "このジーンズはじょうぶではきやすいです",
-            "きびだんごをたべすぎました"
+            "このゼリーはちょっとあますぎます"
           ],
           "answer": 0,
-          "key": "four-506-l04"
+          "key": "four-555-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["delicious", "okonomiyaki", "like-na"],
+          "words": ["yesterday", "hot-past"],
           "meaning": {
-            "id": "Karena enak, saya suka okonomiyaki.",
-            "en": "Because it is tasty, I like okonomiyaki."
+            "id": "Kemarin panas.",
+            "en": "Yesterday was hot."
           },
-          "before": "おいしいですから、おこのみやき",
-          "after": "すきです",
-          "choices": ["が", "も", "の"],
+          "before": "きのう",
+          "after": "あつかったです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-508-l09"
+          "key": "four-557-l09"
+        },
+        {
+          "kind": "write",
+          "target": "yasui-nikui",
+          "prompt": {
+            "id": "Tulis: “Saya lebih suka selai manis daripada selai asam.”",
+            "en": "Write: “I liked the sweet jam better than the sour jam.”"
+          },
+          "accept": [
+            "^(?:すっぱい|酸っぱい)(?:じゃむ)より(?:あまい|甘い)(?:じゃむ)が(?:きにいりました|気に入りました)$"
+          ],
+          "example": "すっぱいジャムよりあまいジャムがきにいりました",
+          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
+          "key": "four-558-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
           "distractors": ["かたい"],
-          "key": "four-511-l06"
+          "key": "four-561-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["katai-a"],
+          "words": ["amasou"],
           "meaning": {
-            "id": "keras",
-            "en": "hard, firm"
+            "id": "kelihatannya manis",
+            "en": "looks sweet"
           },
-          "choices": ["かたい", "きにいりました", "にがい"],
+          "choices": ["あまそう", "きにいりました", "すっぱい"],
           "answer": 0,
-          "key": "four-509-l04"
+          "key": "four-559-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["woods", "boat", "separate"],
+          "words": ["yesterday", "not-cold-past"],
           "meaning": {
-            "id": "Perahu di hutan itu berbeda.",
-            "en": "The boat by the woods is a different one."
+            "id": "Kemarin tidak dingin.",
+            "en": "Yesterday was not cold."
           },
-          "before": "もり",
-          "after": "ふねはべつです",
-          "choices": ["の", "は", "も"],
+          "before": "きのう",
+          "after": "さむくなかったです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-512-l09"
+          "key": "four-562-l09"
         },
         {
           "kind": "drill",
@@ -3497,8 +3715,8 @@
             "en": "Okayama muscat grapes look delicious."
           },
           "tokens": ["おかやま", "の", "マスカット", "は", "おいしそう", "です"],
-          "distractors": ["かるい"],
-          "key": "four-507-l06"
+          "distractors": ["あまそう"],
+          "key": "four-556-l06"
         },
         {
           "kind": "drill",
@@ -3510,75 +3728,63 @@
           },
           "choices": [
             "このジーンズはじょうぶではきやすいです",
-            "サイズがぴったりで、はきやすいです",
-            "きびだんごをたべすぎました"
+            "すっぱいジャムよりあまいジャムがきにいりました",
+            "このゼリーはちょっとあますぎます"
           ],
           "answer": 0,
-          "key": "four-510-l04"
+          "key": "four-560-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["island", "lovely", "ferry", "go-masu"],
+          "words": ["travel", "very", "fun-past"],
           "meaning": {
-            "id": "Karena pulaunya indah, saya pergi naik feri.",
-            "en": "Because the island is lovely, I go by ferry."
+            "id": "Perjalanannya sangat menyenangkan.",
+            "en": "The trip was very fun."
           },
-          "before": "しま",
-          "after": "すてきですから、フェリーでいきます",
+          "before": "りょこう",
+          "after": "とてもたのしかったです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-516-l09"
+          "key": "four-566-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
           "distractors": ["やわらかい"],
-          "key": "four-515-l06"
+          "key": "four-565-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yawarakai-a"],
+          "words": ["katai-a"],
           "meaning": {
-            "id": "lembut, empuk",
-            "en": "soft, tender"
+            "id": "keras",
+            "en": "hard, firm"
           },
-          "choices": ["やわらかい", "きにいりました", "きにいる"],
+          "choices": ["かたい", "きにいりました", "すっぱい"],
           "answer": 0,
-          "key": "four-513-l04"
+          "key": "four-563-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["head", "painful"],
+          "words": ["today", "very", "tired-mashita"],
           "meaning": {
-            "id": "Kepala saya sakit.",
-            "en": "My head hurts."
+            "id": "Hari ini saya sangat lelah.",
+            "en": "Today I got very tired."
           },
-          "before": "あたま",
-          "after": "いたいです",
-          "choices": ["が", "も", "の"],
+          "before": "きょう",
+          "after": "とてもつかれました",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-520-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["マスカット"],
-          "key": "four-519-l06"
+          "key": "four-570-l09"
         }
       ],
       "sessions": [
@@ -3588,32 +3794,32 @@
             "s4-listen-shop1",
             "s4-read-shop2",
             "s4-write-masukatto",
-            "four-478-l05",
-            "four-482-l06",
-            "four-491-l09",
+            "four-527-l05",
+            "four-531-l06",
+            "four-540-l09",
             "s4-write-nikui",
-            "four-474-l03",
-            "four-480-l02",
-            "four-484-l09",
-            "four-489-l06",
-            "four-486-l03"
+            "four-523-l03",
+            "four-529-l02",
+            "four-533-l09",
+            "four-538-l06",
+            "four-528-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-506-l04",
-            "four-508-l09",
-            "four-511-l06",
-            "four-509-l04",
-            "four-512-l09",
-            "four-507-l06",
-            "four-510-l04",
-            "four-516-l09",
-            "four-515-l06",
-            "four-513-l04",
-            "four-520-l09",
-            "four-519-l06"
+            "four-555-l04",
+            "four-557-l09",
+            "four-558-l07",
+            "four-561-l06",
+            "four-559-l04",
+            "four-562-l09",
+            "four-556-l06",
+            "four-560-l04",
+            "four-566-l09",
+            "four-565-l06",
+            "four-563-l04",
+            "four-570-l09"
           ]
         }
       ]
@@ -3679,7 +3885,7 @@
             },
             {
               "pattern": "yasui-nikui",
-              "words": ["this-n", "box", "karui-a", "mochiyasui"],
+              "words": ["this-n", "box", "light-a", "mochiyasui"],
               "jp": "このはこはかるいし、もちやすいです",
               "meaning": {
                 "id": "Kotak ini ringan dan mudah dibawa.",
@@ -3700,7 +3906,7 @@
               },
               {
                 "pattern": "yasui-nikui",
-                "words": ["this-n", "box", "karui-a", "mochiyasui"],
+                "words": ["this-n", "box", "light-a", "mochiyasui"],
                 "jp": "このはこはかるいし、もちやすいです",
                 "meaning": {
                   "id": "Kotak ini ringan dan mudah dibawa.",
@@ -3731,7 +3937,7 @@
             [
               {
                 "pattern": "sugimasu",
-                "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
+                "words": ["this-n", "shinamono", "price-n", "takasugimasu"],
                 "jp": "このしなものはねだんがたかすぎます",
                 "meaning": {
                   "id": "Barang ini harganya terlalu mahal.",
@@ -3753,119 +3959,33 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["student", "yes"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["ぴったり"],
-          "key": "palm-550-l06"
+          "tokens": ["はい、", "がくせい", "です"],
+          "distractors": ["よさそう"],
+          "key": "palm-599-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["travel", "very", "fun-past"],
+          "words": ["friend", "english-lang", "speak-masu"],
           "meaning": {
-            "id": "Perjalanannya sangat menyenangkan.",
-            "en": "The trip was very fun."
+            "id": "Saya berbicara bahasa Inggris dengan teman.",
+            "en": "I speak in English with my friend."
           },
-          "before": "りょこう",
-          "after": "とてもたのしかったです",
-          "choices": ["は", "の", "に"],
+          "before": "ともだち",
+          "after": "えいごではなします",
+          "choices": ["と", "は", "も"],
           "answer": 0,
-          "key": "palm-552-l09"
+          "key": "palm-601-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n", "momo", "amasou"],
-          "meaning": {
-            "id": "Buah persik ini kelihatannya manis.",
-            "en": "This peach looks sweet."
-          },
-          "choices": [
-            "このももはあまそうです",
-            "おかやまのマスカットはおいしそうです",
-            "このはこはかるいし、もちやすいです"
-          ],
-          "answer": 0,
-          "key": "palm-553-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this-n", "shinamono", "nedan", "takasugimasu"],
-          "jp": "このしなものはねだんがたかすぎます",
-          "choices": [
-            {
-              "id": "Barang ini harganya terlalu mahal.",
-              "en": "This item is too expensive."
-            },
-            {
-              "id": "Celana jin ini kuat dan nyaman dipakai.",
-              "en": "These jeans are sturdy and comfortable to wear."
-            },
-            {
-              "id": "Kotak yang berat sulit dibawa.",
-              "en": "A heavy box is hard to carry."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-554-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["this-n", "box", "karui-a", "mochiyasui"],
-          "jp": "このはこはかるいし、もちやすいです",
-          "choices": [
-            {
-              "id": "Kotak ini ringan dan mudah dibawa.",
-              "en": "This box is light and easy to carry."
-            },
-            {
-              "id": "Celana jin ini kuat dan nyaman dipakai.",
-              "en": "These jeans are sturdy and comfortable to wear."
-            },
-            {
-              "id": "Kotak yang berat sulit dibawa.",
-              "en": "A heavy box is hard to carry."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-551-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["かたい"],
-          "key": "palm-555-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["today", "very", "tired-mashita"],
-          "meaning": {
-            "id": "Hari ini saya sangat lelah.",
-            "en": "Today I got very tired."
-          },
-          "before": "きょう",
-          "after": "とてもつかれました",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "palm-557-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bizenyaki", "dezain", "yosasou"],
+          "words": ["bizenyaki", "design-n", "yosasou"],
           "meaning": {
             "id": "Desain keramik Bizen itu kelihatannya bagus.",
             "en": "The design of that Bizen pottery looks good."
@@ -3876,7 +3996,93 @@
             "このはこはかるいし、もちやすいです"
           ],
           "answer": 0,
-          "key": "palm-558-l04"
+          "key": "palm-602-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kibidango", "tabesugimashita"],
+          "jp": "きびだんごをたべすぎました",
+          "choices": [
+            {
+              "id": "Saya terlalu banyak makan kibidango.",
+              "en": "I ate too much kibidango."
+            },
+            {
+              "id": "Celana jin ini kuat dan nyaman dipakai.",
+              "en": "These jeans are sturdy and comfortable to wear."
+            },
+            {
+              "id": "Anggur muscat Okayama kelihatannya enak.",
+              "en": "Okayama muscat grapes look delicious."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-603-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this-n", "zerii", "chotto", "amasugimasu"],
+          "jp": "このゼリーはちょっとあますぎます",
+          "choices": [
+            {
+              "id": "Jeli ini agak terlalu manis.",
+              "en": "This jelly is a bit too sweet."
+            },
+            {
+              "id": "Celana jin ini kuat dan nyaman dipakai.",
+              "en": "These jeans are sturdy and comfortable to wear."
+            },
+            {
+              "id": "Anggur muscat Okayama kelihatannya enak.",
+              "en": "Okayama muscat grapes look delicious."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-600-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "friend", "rina"],
+          "meaning": {
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
+          },
+          "tokens": ["リナさんは", "わたし", "の", "ともだち", "です"],
+          "distractors": ["かたい"],
+          "key": "palm-604-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["hiragana-n", "name", "write-masu"],
+          "meaning": {
+            "id": "Saya menulis nama dengan hiragana.",
+            "en": "I write my name in hiragana."
+          },
+          "before": "ひらがな",
+          "after": "なまえをかきます",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "palm-606-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kibidango", "yawarakai-a", "amasou"],
+          "meaning": {
+            "id": "Kibidango-nya empuk dan kelihatannya manis.",
+            "en": "The kibidango is soft and looks sweet."
+          },
+          "choices": [
+            "きびだんごはやわらかいし、あまそうです",
+            "おかやまのマスカットはおいしそうです",
+            "サイズがぴったりで、はきやすいです"
+          ],
+          "answer": 0,
+          "key": "palm-607-l04"
         }
       ],
       "sessions": [
@@ -3885,16 +4091,16 @@
           "exercises": [
             "palm-sou",
             "palm-listen",
-            "palm-550-l06",
-            "palm-552-l09",
-            "palm-553-l04",
-            "palm-554-l03",
-            "palm-sugi",
-            "palm-551-l02",
-            "palm-555-l06",
+            "palm-599-l06",
+            "palm-601-l09",
+            "palm-602-l04",
+            "palm-603-l03",
             "palm-yasui",
-            "palm-557-l09",
-            "palm-558-l04"
+            "palm-600-l02",
+            "palm-604-l06",
+            "palm-sugi",
+            "palm-606-l09",
+            "palm-607-l04"
           ]
         }
       ]
@@ -3949,7 +4155,7 @@
           "lines": [
             {
               "pattern": "sou-mitame",
-              "words": ["bizenyaki", "dezain", "yosasou"],
+              "words": ["bizenyaki", "design-n", "yosasou"],
               "jp": "びぜんやきのデザインがよさそうです",
               "meaning": {
                 "id": "Desain keramik Bizen itu kelihatannya bagus.",
@@ -3970,7 +4176,7 @@
             [
               {
                 "pattern": "sou-mitame",
-                "words": ["bizenyaki", "dezain", "yosasou"],
+                "words": ["bizenyaki", "design-n", "yosasou"],
                 "jp": "びぜんやきのデザインがよさそうです",
                 "meaning": {
                   "id": "Desain keramik Bizen itu kelihatannya bagus.",
@@ -3999,7 +4205,7 @@
               },
               {
                 "pattern": "sugimasu",
-                "words": ["this-n", "zerii", "chotto-n4", "amasugimasu"],
+                "words": ["this-n", "zerii", "chotto", "amasugimasu"],
                 "jp": "このゼリーはちょっとあますぎます",
                 "meaning": {
                   "id": "Jeli ini agak terlalu manis.",
@@ -4032,7 +4238,7 @@
         {
           "key": "rev-match-weight",
           "kind": "match",
-          "words": ["omoi-a", "karui-a", "katai-a", "yawarakai-a", "pittari"]
+          "words": ["katai-a", "yawarakai-a", "pittari"]
         },
         {
           "key": "rev-match-okayama-goods",
@@ -4042,12 +4248,12 @@
         {
           "key": "rev-match-shop-terms",
           "kind": "match",
-          "words": ["shinamono", "erabu-v", "saizu", "dezain", "nedan"]
+          "words": ["shinamono", "erabu-v", "saizu"]
         },
         {
           "key": "rev-match-tastes",
           "kind": "match",
-          "words": ["suppai-a", "nigai-a", "shoppai-a", "kiniiru-v", "kiniirimashita"]
+          "words": ["suppai-a", "nigai-a", "shoppai-a", "kiniirimashita"]
         },
         {
           "key": "rev-match-sou-f",
@@ -4082,10 +4288,10 @@
           "choices": [
             "びぜんやきはわれやすいから、ふくろにおいてあります",
             "このジーンズはじょうぶではきやすいです",
-            "すっぱいジャムよりあまいジャムがきにいりました"
+            "サイズがぴったりで、はきやすいです"
           ],
           "answer": 0,
-          "key": "review-582-l04"
+          "key": "review-631-l04"
         },
         {
           "kind": "drill",
@@ -4102,12 +4308,12 @@
               "en": "liked it"
             },
             {
-              "id": "menyukai, cocok di hati",
-              "en": "to like, to be pleased with"
+              "id": "asin",
+              "en": "salty"
             }
           ],
           "answer": 0,
-          "key": "review-589-l03"
+          "key": "review-638-l03"
         },
         {
           "kind": "drill",
@@ -4128,33 +4334,33 @@
             "あります"
           ],
           "distractors": ["ぴったり"],
-          "key": "review-584-l06"
+          "key": "review-633-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that-n", "town", "famous", "lively"],
+          "words": ["friend", "english-lang", "teach-masu"],
           "meaning": {
-            "id": "Kota itu terkenal dan ramai.",
-            "en": "That town is famous and lively."
+            "id": "Saya mengajar bahasa Inggris kepada teman.",
+            "en": "I teach English to my friend."
           },
-          "before": "そのまち",
-          "after": "ゆうめいでにぎやかです",
-          "choices": ["は", "の", "に"],
+          "before": "ともだち",
+          "after": "えいごをおしえます",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "review-595-l09"
+          "key": "review-644-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pittari"],
+          "words": ["yawarakai-a"],
           "meaning": {
-            "id": "pas sekali",
-            "en": "perfect fit, exact"
+            "id": "lembut, empuk",
+            "en": "soft, tender"
           },
-          "choices": ["ぴったり", "きにいりました", "きにいる"],
+          "choices": ["やわらかい", "きにいりました", "しょっぱい"],
           "answer": 0,
-          "key": "review-588-l04"
+          "key": "review-637-l04"
         }
       ],
       "sessions": [
@@ -4165,18 +4371,18 @@
             "rev-match-weight",
             "rev-listen",
             "rev-match-okayama-goods",
-            "review-582-l04",
+            "review-631-l04",
             "rev-match-shop-terms",
-            "review-589-l03",
+            "review-638-l03",
             "rev-match-tastes",
-            "review-584-l06",
+            "review-633-l06",
             "rev-match-sou-f",
-            "review-595-l09",
+            "review-644-l09",
             "rev-sugi",
             "rev-match-sugi-f",
             "rev-yasui",
             "rev-match-yasui-f",
-            "review-588-l04"
+            "review-637-l04"
           ]
         }
       ]

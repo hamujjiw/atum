@@ -17,18 +17,8 @@ def _build():
         n4_word('aji', 'あじ', 'rasa', 'taste, flavor', '味'),
         n4_word('nattou', 'なっとう', 'natto (kedelai fermentasi)', 'natto (fermented soybeans)', '納豆'),
         n4_word('wasabi', 'わさび', 'wasabi', 'wasabi', '山葵'),
-        n4_word('kanji', 'かんじ', 'kanji', 'kanji', '漢字'),
-        n4_word('hiragana', 'ひらがな', 'hiragana', 'hiragana', '平仮名'),
-        n4_word('katakana', 'カタカナ', 'katakana', 'katakana', '片仮名'),
-        n4_word('utau-v', 'うたう', 'menyanyi', 'to sing', '歌う'),
-        n4_word('untensuru-v', 'うんてんする', 'menyetir', 'to drive', '運転する'),
-        n4_word('hiku-piano', 'ひく', 'memainkan (piano/gitar)', 'to play (piano/guitar)', '弾く'),
-        n4_word('piano-n4', 'ピアノ', 'piano', 'piano'),
         n4_word('yokattara', 'よかったら', 'kalau mau, silakan', 'if you like', '良かったら'),
         n4_word('onaka-ippai', 'おなかいっぱい', 'kenyang sekali', 'completely full', 'お腹いっぱい'),
-        n4_word('mada-n4', 'まだ', 'masih, belum', 'still, not yet'),
-        n4_word('mou-n4', 'もう', 'sudah', 'already, anymore'),
-        n4_word('zenzen-n4', 'ぜんぜん', 'sama sekali tidak', 'not at all', '全然'),
         # --- Bentuk potensial untuk latihan pola kanou / kanou-neg / mou-kanou-neg ---
         form('taberaremasu', 'たべられます', 'bisa makan', 'can eat', '食べられます'),
         form('taberaremasen', 'たべられません', 'tidak bisa makan', "can't eat", '食べられません'),
@@ -85,10 +75,10 @@ def _build():
     ]
 
     # --- Langkah 1: kanou ---
-    KANJI_YOMEMASU = L('{kanji}が{little}{yomemasu}', 'Saya bisa membaca sedikit kanji.', 'I can read a little kanji.', 'kanou')
-    HIRAGANA_YOMEMASU = L('{hiragana}と{katakana}が{yomemasu}', 'Saya bisa membaca hiragana dan katakana.', 'I can read hiragana and katakana.', 'kanou')
+    KANJI_YOMEMASU = L('{kanji-n}が{little}{yomemasu}', 'Saya bisa membaca sedikit kanji.', 'I can read a little kanji.', 'kanou')
+    HIRAGANA_YOMEMASU = L('{hiragana-n}と{katakana-n}が{yomemasu}', 'Saya bisa membaca hiragana dan katakana.', 'I can read hiragana and katakana.', 'kanou')
     RYOURI_TSUKUREMASU = L('{japan}の{cooking}が{tsukuremasu}', 'Saya bisa membuat masakan Jepang.', 'I can cook Japanese food.', 'kanou')
-    PIANO_HIKEMASU = L('{piano-n4}が{hikemasu}', 'Saya bisa bermain piano.', 'I can play the piano.', 'kanou')
+    PIANO_HIKEMASU = L('{piano}が{hikemasu}', 'Saya bisa bermain piano.', 'I can play the piano.', 'kanou')
     OYOGEMASU = L('{self}は{oyogemasu}', 'Saya bisa berenang.', 'I can swim.', 'kanou')
     UTAEMASU = L('{japanese}で{utaemasu}', 'Saya bisa menyanyi dalam bahasa Jepang.', 'I can sing in Japanese.', 'kanou')
     UNTEN_DEKIMASU = L('{car}が{untendekimasu}', 'Saya bisa menyetir mobil.', 'I can drive a car.', 'kanou')
@@ -96,28 +86,26 @@ def _build():
 
     # --- Langkah 2: kanou-neg ---
     BUTANIKU_NG = L('{pork}が{taberaremasen}', 'Saya tidak bisa makan daging babi.', "I can't eat pork.", 'kanou-neg')
-    KARAI_NG = L('{spicy}{cooking}が{zenzen-n4}{taberaremasen}', 'Saya sama sekali tidak bisa makan masakan pedas.', "I can't eat spicy food at all.", 'kanou-neg')
-    NATTOU_NG = L('{nattou}が{mada-n4}{taberaremasen}', 'Saya belum bisa makan natto.', "I still can't eat natto.", 'kanou-neg')
+    KARAI_NG = L('{spicy}{cooking}が{not-at-all}{taberaremasen}', 'Saya sama sekali tidak bisa makan masakan pedas.', "I can't eat spicy food at all.", 'kanou-neg')
+    NATTOU_NG = L('{nattou}が{not-yet}{taberaremasen}', 'Saya belum bisa makan natto.', "I still can't eat natto.", 'kanou-neg')
     WASABI_NG = L('{wasabi}が{taberaremasen}', 'Saya tidak bisa makan wasabi.', "I can't eat wasabi.", 'kanou-neg')
     TORINIKU_OK = L('{chicken}と{beef}は{taberaremasu}', 'Kalau daging ayam dan sapi, saya bisa makan.', 'As for chicken and beef, I can eat them.', 'kanou')
-    KANJI_NG = L('{kanji}が{mada-n4}{yomemasen}', 'Saya belum bisa membaca kanji.', "I can't read kanji yet.", 'kanou-neg')
+    KANJI_NG = L('{kanji-n}が{not-yet}{yomemasen}', 'Saya belum bisa membaca kanji.', "I can't read kanji yet.", 'kanou-neg')
     UNTEN_NG = L('{car}は{untendekimasen}', 'Saya tidak bisa menyetir mobil.', "I can't drive a car.", 'kanou-neg')
     AJI_GOOD = L('{momo}の{aji}は{delicious}です', 'Rasa buah persiknya enak.', 'The peach flavor is delicious.', 'kanou')
 
     # --- Langkah 3: mou-kanou-neg & tempat ---
-    MOU_TABE_NG = L('{onaka-ippai}です、{mou-n4}{taberaremasen}', 'Saya sudah kenyang sekali, sudah tidak bisa makan lagi.', "I'm completely full, I can't eat anymore.", 'mou-kanou-neg')
+    MOU_TABE_NG = L('{onaka-ippai}です、{already}{taberaremasen}', 'Saya sudah kenyang sekali, sudah tidak bisa makan lagi.', "I'm completely full, I can't eat anymore.", 'mou-kanou-neg')
     YOKATTARA_KIBI = L('{yokattara}{kibidango}が{taberaremasu}よ', 'Kalau mau, kamu bisa makan kibidango lho.', 'If you like, you can have some kibidango.', 'mou-kanou-neg')
     EKI_KAEMASU = L('{station}で{kibidango}と{momo}が{kaemasu}', 'Di stasiun bisa beli kibidango dan buah persik.', 'You can buy kibidango and peaches at the station.', 'kanou')
-    MOU_NOMI_NG = L('{mou-n4}{taberaremasen}', 'Saya sudah tidak sanggup makan lagi.', "I can't eat anymore.", 'mou-kanou-neg')
+    MOU_NOMI_NG = L('{already}{taberaremasen}', 'Saya sudah tidak sanggup makan lagi.', "I can't eat anymore.", 'mou-kanou-neg')
     RYOKOU_MOMO = L('{travel}で{okayama}の{momo}が{taberaremasu}', 'Dalam perjalanan ini kita bisa makan persik Okayama.', 'On this trip we can eat Okayama peaches.', 'kanou')
     ASK_PORK = L('{this-n}{cooking}に{pork}が{aru-masu}か', 'Apakah di masakan ini ada daging babi?', 'Is there pork in this dish?', 'kanou-neg')
     NO_PORK_OK = L('{no}、{chicken}ですから{taberaremasu}', 'Tidak, karena ini daging ayam, kamu bisa memakannya.', "No, it's chicken so you can eat it.", 'kanou')
 
     groups = {
         'okayama-food': ['momo', 'kibidango', 'aji', 'yokattara'],
-        'diet': ['nattou', 'wasabi', 'onaka-ippai', 'zenzen-n4'],
-        'scripts': ['kanji', 'hiragana', 'katakana', 'mada-n4'],
-        'skills': ['utau-v', 'untensuru-v', 'hiku-piano', 'piano-n4', 'mou-n4'],
+        'diet': ['nattou', 'wasabi', 'onaka-ippai'],
         'pot-1': ['taberaremasu', 'taberaremasen', 'yomemasu', 'yomemasen'],
         'pot-2': ['tsukuremasu', 'oyogemasu', 'utaemasu', 'hikemasu'],
         'pot-3': ['untendekimasu', 'untendekimasen', 'kaemasu', 'koraremasu'],
@@ -129,7 +117,7 @@ def _build():
             'Bisa baca dan makan',
             'Can read and eat',
             [
-                {'words': [*groups['scripts'], *groups['skills'], *groups['pot-1'], *groups['pot-2']]},
+                {'words': [*groups['pot-1'], *groups['pot-2']]},
                 p.pattern(
                     'kanou',
                     'Bentuk potensial menyatakan kemampuan: 食べます→食べられます, 読みます→読めます, 作ります→作れます. Objeknya pakai が.',
@@ -144,12 +132,12 @@ def _build():
             [
                 understand('s1-listen-kanji', 'listen', [KANJI_YOMEMASU], [HIRAGANA_YOMEMASU], [RYOURI_TSUKUREMASU]),
                 understand('s1-read-piano', 'read', [PIANO_HIKEMASU], [OYOGEMASU], [UTAEMASU]),
-                p.carrier_q('s1-carrier-tsukuru', 'make-v', ['make-v', 'utau-v', 'hiku-piano']),
-                p.carrier_q('s1-carrier-ryouri', 'cooking', ['cooking', 'kanji', 'piano-n4']),
+                p.carrier_q('s1-carrier-tsukuru', 'make-v', ['make-v', 'sing-v', 'play-inst']),
+                p.carrier_q('s1-carrier-ryouri', 'cooking', ['cooking', 'kanji-n', 'piano']),
                 p.write(
                     's1-write-kanji',
                     'kanou',
-                    '{kanji}が{little}{yomemasu}',
+                    '{kanji-n}が{little}{yomemasu}',
                     'Bilang kamu bisa membaca sedikit kanji.',
                     'Say you can read a little kanji.',
                 ),
@@ -160,8 +148,6 @@ def _build():
                     'Bilang kamu bisa membuat masakan Jepang.',
                     'Say you can cook Japanese food.',
                 ),
-                match('s1-match-scripts', groups['scripts']),
-                match('s1-match-skills', groups['skills']),
                 match('s1-match-pot1', groups['pot-1']),
                 match('s1-match-pot2', groups['pot-2']),
             ],
@@ -200,7 +186,7 @@ def _build():
                 p.write(
                     's2-write-nattou',
                     'kanou-neg',
-                    '{nattou}が{mada-n4}{taberaremasen}',
+                    '{nattou}が{not-yet}{taberaremasen}',
                     'Bilang kamu belum bisa makan natto.',
                     "Say you still can't eat natto.",
                 ),
@@ -228,7 +214,7 @@ def _build():
                 p.write(
                     's3-write-full',
                     'mou-kanou-neg',
-                    '{onaka-ippai}です、{mou-n4}{taberaremasen}',
+                    '{onaka-ippai}です、{already}{taberaremasen}',
                     'Bilang kamu sudah kenyang sekali dan tidak bisa makan lagi.',
                     "Say you're completely full and can't eat anymore.",
                 ),
@@ -259,7 +245,7 @@ def _build():
                 p.write(
                     's4-write-diner2',
                     'mou-kanou-neg',
-                    '{mou-n4}{taberaremasen}',
+                    '{already}{taberaremasen}',
                     'Tolak tambah makan dengan bilang kamu sudah tidak sanggup makan lagi.',
                     "Politely decline more food by saying you can't eat anymore.",
                 ),
@@ -274,14 +260,14 @@ def _build():
                 p.write(
                     'palm-kanou',
                     'kanou',
-                    '{piano-n4}が{hikemasu}',
+                    '{piano}が{hikemasu}',
                     'Bilang kamu bisa bermain piano.',
                     'Say you can play the piano.',
                 ),
                 p.write(
                     'palm-kanou-neg',
                     'kanou-neg',
-                    '{spicy}{cooking}が{zenzen-n4}{taberaremasen}',
+                    '{spicy}{cooking}が{not-at-all}{taberaremasen}',
                     'Bilang kamu sama sekali tidak bisa makan masakan pedas.',
                     "Say you can't eat spicy food at all.",
                 ),
@@ -311,14 +297,14 @@ def _build():
                 p.write(
                     'rev-kanou-neg',
                     'kanou-neg',
-                    '{kanji}が{mada-n4}{yomemasen}',
+                    '{kanji-n}が{not-yet}{yomemasen}',
                     'Bilang kamu belum bisa membaca kanji.',
                     "Say you can't read kanji yet.",
                 ),
                 p.write(
                     'rev-mou-neg',
                     'mou-kanou-neg',
-                    '{onaka-ippai}です、{mou-n4}{taberaremasen}',
+                    '{onaka-ippai}です、{already}{taberaremasen}',
                     'Bilang kamu sudah kenyang sekali, tidak bisa makan lagi.',
                     "Say you're completely full and can't eat anymore.",
                 ),
