@@ -33,6 +33,7 @@ import { useStats } from '@/hooks/useStats'
 import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
+import { pawWordCount } from '@/domain/pawWords'
 import { formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
 import { LettersCard } from './LettersCard'
@@ -135,6 +136,8 @@ export function Profile() {
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
+  // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
+  const wordCount = pawWordCount(progress, srs.items).introduced
   const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
     pawEvidence(progress, 'palm', paw.id),
   ).length
@@ -209,7 +212,7 @@ export function Profile() {
         <dl className={styles.learningStats} aria-label={t.profile.learnedTitle}>
           {[
             { label: t.profile.pawsDone, value: pawsDone, icon: <Paw size={22} /> },
-            { label: t.profile.words, value: counts.words, icon: <Icon name="cards" size={22} /> },
+            { label: t.profile.words, value: wordCount, icon: <Icon name="cards" size={22} /> },
             { label: t.profile.kanji, value: counts.kanji, icon: <Icon name="blocks" size={22} /> },
           ].map(({ label, value, icon }) => (
             <div className={styles.learningStat} key={label}>

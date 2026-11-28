@@ -5,12 +5,7 @@ import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { citiesOf } from '@/domain/city'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
-import {
-  pawWordCityOpen,
-  pawWordSections,
-  visiblePawWordSections,
-  type PawWord,
-} from '@/domain/pawWords'
+import { pawWordCount, visiblePawWordSections, type PawWord } from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -52,10 +47,7 @@ export function WordBoard() {
   const introduced = (id: string) => Boolean(srs.items[id])
   const learnedKanji = useMemo(() => learnedKanjiOf(srs.items), [srs.items])
   const { shown, hidden } = visiblePawWordSections(progress, introduced, showAll)
-  const openWords = pawWordSections
-    .filter((section) => pawWordCityOpen(section.city, progress))
-    .flatMap((section) => section.words)
-  const learned = openWords.filter((word) => introduced(word.id)).length
+  const { introduced: learned, total } = pawWordCount(progress, srs.items)
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()
@@ -89,12 +81,12 @@ export function WordBoard() {
         <p className={page.small}>{t.words.subtitle}</p>
         <div className={styles.heroProgress}>
           <ProgressBar
-            value={learned / Math.max(1, openWords.length)}
+            value={learned / Math.max(1, total)}
             tone="primary"
-            label={t.words.count(learned, openWords.length)}
+            label={t.words.count(learned, total)}
           />
           <span className={page.micro} aria-hidden="true">
-            {learned} / {openWords.length}
+            {learned} / {total}
           </span>
         </div>
         {learned > 0 && (
@@ -116,11 +108,7 @@ export function WordBoard() {
                 {city.name}
               </h2>
             )}
-            <h3 className={page.sectionLabel}>
-              {city && <Jp>{city.kanji}</Jp>}
-              {city && ' · '}
-              {t.words.section(section.number, title)}
-            </h3>
+            <h3 className={page.sectionLabel}>{t.words.section(section.number, title)}</h3>
             <div className={styles.grid}>
               {section.words.map((word) => {
                 const item = record(word.id)

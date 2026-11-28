@@ -1,5 +1,6 @@
 import { expect, test } from './base.ts'
 import { HIDDEN_CITIES } from '../../src/domain/city.ts'
+import { pawWordCount, pawWordSections } from '../../src/domain/pawWords.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import {
   cityLevelProgressOf,
@@ -254,24 +255,32 @@ test('Profile counts learned words and kanji accurately for new, v11, migrated, 
   )
 })
 
-test('Profile UI displays legacy learned word count for migrated accounts without flooding Review', async ({
-  page,
-}) => {
-  const now = 1_800_000_000_000
-  const state = accountState('migrated', now)
-  state.srs.items['vocab:dokomo'] = { lvl: 2, due: now - 1, ok: 3, ng: 0, last: now - 86_400_000 }
-  const expectedWords = Object.keys(state.srs.items).filter((id) => id.startsWith('vocab:')).length
-  expect(expectedWords).toBeGreaterThan(100)
-  await seedAccount(page, state)
-  await page.goto('/profil')
-  const learned = page.locator('dl', { hasText: 'Paw selesai' })
-  await expect(
-    learned
-      .locator('div')
-      .filter({ has: page.getByText('Kata', { exact: true }) })
-      .locator('dd'),
-  ).toHaveText(String(expectedWords))
-})
+// Angka Kata di Profil sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta (pilot, 28 November 2026),
+// bukan lagi gabungan kata kurikulum lama dan srs.words.
+for (const account of ['new', 'migrated'] as const)
+  test(`Profile word count equals the Kata tab: ${account}`, async ({ page }) => {
+    const now = Date.now()
+    const state = accountState(account, now)
+    state.srs.items['vocab:dokomo'] = { lvl: 2, due: now - 1, ok: 3, ng: 0, last: now - 86_400_000 }
+    state.srs.words = { 'vocab:mizu': { lvl: 2, due: now - 1, ok: 3, ng: 0, last: now } }
+    for (const word of pawWordSections[0]!.words.slice(0, 5))
+      state.srs.items[word.id] = { lvl: 1, due: now + 1e9, ok: 1, ng: 0, last: now }
+    const expected = pawWordCount(state.progress, state.srs.items).introduced
+    expect(expected).toBeGreaterThanOrEqual(5)
+    await seedAccount(page, state)
+    await page.goto('/profil')
+    const learned = page.locator('dl', { hasText: 'Paw selesai' })
+    await expect(
+      learned
+        .locator('div')
+        .filter({ has: page.getByText('Kata', { exact: true }) })
+        .locator('dd'),
+    ).toHaveText(String(expected))
+    await page.goto('/kata')
+    await expect(
+      page.getByRole('progressbar', { name: new RegExp(`^${expected} dari \\d+ kata`) }),
+    ).toBeVisible()
+  })
 
 for (const city of ['hiroshima', 'okayama'].filter((id) => !HIDDEN_CITIES.includes(id))) {
   test(`Profile follows the active city level after direct entry: ${city}`, async ({ page }) => {
