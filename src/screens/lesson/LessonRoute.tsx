@@ -210,9 +210,7 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
   // Ajakan santai tampil di setiap sesi yang memenuhi syarat, tapi hanya kalau sesudah ringkasan langsung
   // kembali ke peta, supaya layar jari selesai dan ajakan masuk tidak terlewat.
   const quiet = !outcome.lessonCompleted && !outcome.askToSignIn
-  const invite = quiet
-    ? pickInvite({ mistakes, unit: found.unit, items: srs.items, words: srs.words })
-    : null
+  const invite = quiet ? pickInvite({ mistakes, unit: found.unit, items: srs.items }) : null
   const repeated = (start.lesson?.sessionsDone ?? 0) >= outcome.sessionsTotal
 
   return (

@@ -562,29 +562,6 @@ for (const [char, reading] of [
   })
 }
 
-test('kata: koleksi kata bergambar dengan progres sendiri', async ({ page }) => {
-  await applyPreset(page, /^Pelajar aktif/)
-  const lessonItems = await page.evaluate(
-    () => Object.keys(JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs.items).length,
-  )
-  await tab(page, 'Kata').click()
-  await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
-  await expect(page.getByRole('progressbar', { name: /^0 dari \d+ kata dipelajari/ })).toBeVisible()
-  await button(page, /^Pelajari kata/).click()
-  // Kartu kata baru bisa dibalik untuk melihat artinya sebelum menjawab.
-  await expect(page.getByText('Kata baru').first()).toBeVisible()
-  await button(page, 'Balik kartu').click()
-  await expect(button(page, 'Lihat depan')).toBeVisible()
-  await playUntil(page, /Kata baru terkumpul|Nilai sempurna/)
-  for (let step = 0; step < 3 && !page.url().endsWith('/kata'); step += 1)
-    await button(page, 'Lanjut').click()
-  await expect(page.getByRole('progressbar', { name: /^3 dari \d+ kata dipelajari/ })).toBeVisible()
-  // Progres tab Kata disimpan terpisah dan tidak menambah butir pelajaran.
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs)
-  expect(Object.keys(saved.words)).toHaveLength(3)
-  expect(Object.keys(saved.items)).toHaveLength(lessonItems)
-})
-
 /**
  * Bank soal lompat Paw diganti soal pasti (jawaban ほん, pengecoh えき), seperti tes lompat tahap lama yang mengganti
  * JSON ujiannya: penjawab memilih ほん untuk lulus dan えき untuk gagal.
@@ -933,8 +910,6 @@ test('soal muat satu layar di HP kecil tanpa perlu digulir', async ({ page }) =>
     await settled(page)
     return page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)
   }
-  await page.goto('/pelajari-kata')
-  expect(await fits()).toBe(true)
   await page.goto('/pelajaran/h-u1-l1')
   expect(await fits()).toBe(true)
 })

@@ -113,8 +113,7 @@ const routes: RouteObject[] = [
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
-          { path: 'pelajari-kata', element: <WordSession mode="learn" /> },
-          { path: 'latihan-kata', element: <WordSession mode="practice" /> },
+          { path: 'latihan-kata', element: <WordSession /> },
         ],
       },
       ...(import.meta.env.DEV || import.meta.env.VITE_E2E === '1'

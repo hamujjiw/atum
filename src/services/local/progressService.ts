@@ -698,10 +698,11 @@ export const progressService: ProgressService = {
   async completeWordSession(result) {
     const now = Date.now()
     const state = store.getState()
-    const words = applyAnswers(state.srs.words ?? {}, result.answers, now).items
-    for (const id of result.newItemIds) words[id] ??= newSrsItem(now)
+    // Latihan tab Kata memakai kata Paw yang sudah dikenalkan di peta, jadi dicatat di SRS yang sama.
+    const items = applyAnswers(state.srs.items, result.answers, now).items
+    for (const id of result.newItemIds) items[id] ??= newSrsItem(now)
     const { nextState, outcome } = applyActivity(
-      { ...state, srs: { ...state.srs, words } },
+      { ...state, srs: { ...state.srs, items } },
       { xp: lessonXp(result.perfect), lessons: 1, reviews: 0, newItemIds: [] },
       now,
     )

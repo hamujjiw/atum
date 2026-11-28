@@ -14,7 +14,7 @@ export const TAB_HOST: Record<HostTab, MascotId> = {
 
 export interface Invite {
   host: MascotId
-  kind: 'mistakes' | 'kanji' | 'words'
+  kind: 'mistakes' | 'kanji'
   path: string
   count: number
 }
@@ -23,31 +23,22 @@ const learned = (srs: Record<string, SrsItem> | undefined, id: string) => (srs?.
 
 /**
  * Ajakan santai sesudah sesi pelajaran, dari tuan rumah yang paling relevan: Ace kalau ada jawaban yang
- * keliru, Miko kalau unit ini punya kanji yang belum dipelajari, Mochi kalau ada kata bergambar baru.
+ * keliru, Miko kalau unit ini punya kanji yang belum dipelajari. Kata baru hanya dikenalkan di peta, jadi tidak ada
+ * ajakan ke tab Kata.
  */
 export function pickInvite({
   mistakes,
   unit,
   items,
-  words,
 }: {
   mistakes: number
-  unit: Pick<UnitMeta, 'items' | 'words'>
+  unit: Pick<UnitMeta, 'items'>
   items: Record<string, SrsItem>
-  words: Record<string, SrsItem> | undefined
 }): Invite | null {
   if (mistakes > 0)
     return { host: 'ace', kind: 'mistakes', path: '/ulangan/sesi?jenis=weak', count: mistakes }
   const kanji = unit.items.filter((id) => id.startsWith('kanji:') && !learned(items, id))
   if (kanji.length > 0)
     return { host: 'miko', kind: 'kanji', path: '/pelajari-kana/kanji', count: kanji.length }
-  const fresh = (unit.words ?? []).filter((id) => !learned(words, id))
-  if (fresh.length > 0)
-    return {
-      host: 'mochi',
-      kind: 'words',
-      path: '/pelajari-kata',
-      count: Math.min(3, fresh.length),
-    }
   return null
 }
