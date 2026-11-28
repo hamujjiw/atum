@@ -127,6 +127,17 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       }
     }
 
+    // Romaji di atas kana (rt lang ja-Latn) tidak ikut dijajarkan, tapi luberan furigana tidak boleh menumpuknya.
+    const foreignRts: DOMRect[] = []
+    for (const rt of scope.querySelectorAll<HTMLElement>(
+      'ruby:not([data-furigana]) > rt[lang="ja-Latn"]',
+    )) {
+      if (!rt.textContent?.trim() || rt.closest('ruby[data-furigana]')) continue
+      if (getComputedStyle(rt).visibility === 'hidden') continue
+      const rect = rt.getBoundingClientRect()
+      if (rect.width > 0 && rect.height > 0) foreignRts.push(rect)
+    }
+
     const scopeClip = clipBoundsBetween(scope, document.body, 1, vw)
     for (const ruby of rubies) {
       if (getComputedStyle(ruby).visibility === 'hidden') continue
@@ -155,7 +166,21 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       const maxLeft = hasLeftNeighbor ? Math.min(rtPx, Math.max(0, baseRect.left - clip.left)) : 0
       // Di ujung kanan baris (tanpa huruf di kanannya), ruang kosong di dalam batas kartu tetap bisa
       // dipakai hingga 1 huruf ruby agar padding kanan semu tidak mendorong kata melompat ke baris baru.
-      const maxRight = Math.min(rtPx, Math.max(0, clip.right - baseRect.right))
+      let maxRight = Math.min(rtPx, Math.max(0, clip.right - baseRect.right))
+      let maxLeftFinal = maxLeft
+      if (foreignRts.length > 0) {
+        const rtRect = rt.getBoundingClientRect()
+        const rtMid = rtRect.top + rtRect.height / 2
+        for (const r of foreignRts) {
+          if (Math.abs(r.top + r.height / 2 - rtMid) >= Math.max(rtRect.height, rtPx)) continue
+          const cx = r.left + r.width / 2
+          // Batas bisa negatif bila romaji tetangga sendiri meluber ke arah kanji: base lalu melebar.
+          if (cx >= baseRect.right)
+            maxRight = Math.min(maxRight, r.left - baseRect.right - MIN_RUBY_GAP)
+          else if (cx <= baseRect.left)
+            maxLeftFinal = Math.min(maxLeftFinal, baseRect.left - r.right - MIN_RUBY_GAP)
+        }
+      }
 
       measured.push({
         ruby,
@@ -165,7 +190,7 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
         rtPx,
         layout,
         clip,
-        maxLeft,
+        maxLeft: maxLeftFinal,
         maxRight,
         padL: 0,
         padR: 0,
@@ -192,8 +217,8 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
         const left = line[i]!
         const right = line[i + 1]!
         const gap = Math.max(0, right.baseRect.left - left.baseRect.right)
-        const wantA = Math.min(left.layout.overRight, left.maxRight)
-        const wantB = Math.min(right.layout.overLeft, right.maxLeft)
+        const wantA = Math.max(0, Math.min(left.layout.overRight, left.maxRight))
+        const wantB = Math.max(0, Math.min(right.layout.overLeft, right.maxLeft))
         const { grantA, grantB } = allocateNeighborOverhang(gap, wantA, wantB, MIN_RUBY_GAP)
         left.maxRight = Math.min(left.maxRight, grantA)
         right.maxLeft = Math.min(right.maxLeft, grantB)
@@ -240,18 +265,41 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
   const clipFixes: { ruby: HTMLElement; prop: '--ruby-pad-l' | '--ruby-pad-r'; value: number }[] =
     []
   for (const group of prepared) {
+    // Padding fase 3 bisa memindah kata ke baris lain, jadi romaji tetangga diukur ulang di posisi akhirnya.
+    const foreign = [
+      ...group.scope.querySelectorAll<HTMLElement>(
+        'ruby:not([data-furigana]) > rt[lang="ja-Latn"]',
+      ),
+    ]
+      .filter(
+        (rt) =>
+          rt.textContent?.trim() &&
+          !rt.closest('ruby[data-furigana]') &&
+          getComputedStyle(rt).visibility !== 'hidden',
+      )
+      .map((rt) => rt.getBoundingClientRect())
+      .filter((r) => r.width > 0 && r.height > 0)
     for (const item of group.measured) {
       if (!item.track) continue
-      if (item.padL >= item.layout.overLeft && item.padR >= item.layout.overRight) continue
       const tr = item.track.getBoundingClientRect()
-      if (tr.left < item.clip.left && item.padL < item.layout.overLeft) {
-        const padL = Math.min(item.layout.overLeft, item.padL + (item.clip.left - tr.left))
-        clipFixes.push({ ruby: item.ruby, prop: '--ruby-pad-l', value: padL })
+      let padL = item.padL
+      let padR = item.padR
+      if (tr.left < item.clip.left && padL < item.layout.overLeft)
+        padL = Math.min(item.layout.overLeft, padL + (item.clip.left - tr.left))
+      if (tr.right > item.clip.right && padR < item.layout.overRight)
+        padR = Math.min(item.layout.overRight, padR + (tr.right - item.clip.right))
+      for (const r of foreign) {
+        if (Math.min(r.bottom, tr.bottom) - Math.max(r.top, tr.top) <= 1) continue
+        if (r.left + r.width / 2 >= tr.left + tr.width / 2) {
+          const over = tr.right + MIN_RUBY_GAP - r.left
+          if (over > 0) padR = Math.max(padR, item.padR + over)
+        } else {
+          const over = r.right + MIN_RUBY_GAP - tr.left
+          if (over > 0) padL = Math.max(padL, item.padL + over)
+        }
       }
-      if (tr.right > item.clip.right && item.padR < item.layout.overRight) {
-        const padR = Math.min(item.layout.overRight, item.padR + (tr.right - item.clip.right))
-        clipFixes.push({ ruby: item.ruby, prop: '--ruby-pad-r', value: padR })
-      }
+      if (padL !== item.padL) clipFixes.push({ ruby: item.ruby, prop: '--ruby-pad-l', value: padL })
+      if (padR !== item.padR) clipFixes.push({ ruby: item.ruby, prop: '--ruby-pad-r', value: padR })
     }
   }
   for (const fix of clipFixes) {

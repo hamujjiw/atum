@@ -17,7 +17,7 @@ product rule, `CLAUDE.md` wins; on workflow, this file wins.
 
 ## Before every push
 
-Run all of these and push only when they pass:
+Run all of these and push only when they pass (target < 15 minutes per PR):
 
 ```sh
 npm ci
@@ -29,7 +29,15 @@ npm run build
 npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace off
 ```
 
-- Run the e2e specs that cover what you changed (flows, content, progress, layout). Do not push with failing tests.
+- Run only the fast e2e specs that cover what you changed (flows, content, progress, layout). Do not push with failing
+  tests.
+- Heavy suites (`paw-course.spec.ts` / teach, `furigana-sweep.spec.ts`, `reading-fit.spec.ts`, `bank-gap.spec.ts`,
+  `aid-rules.spec.ts`) run in the parallel 9-shard GitHub Actions workflow (`.github/workflows/e2e-full.yml`), NOT
+  locally on every PR. Agents must NOT sit waiting on the full suite locally.
+- The full GitHub Actions workflow runs automatically in the background on `push` to `claude/new-session-2823kr`,
+  manually via `workflow_dispatch`, or on PRs carrying the `full-e2e` label. It MUST be green before the owner lifts
+  `MAINTENANCE_LOCK` or before releasing a new city. If a full-suite shard goes red later, fix it in a small follow-up
+  PR.
 - Layout specs assume a fixed-width (1 em) Japanese font. On a machine without Hiragino, Noto Sans JP or Yu Gothic,
   install one and use `tests/fontconfig/fonts.conf` (copy it to `~/.config/fontconfig/`), or reading-fit fails falsely.
 - Do not weaken, skip or delete a test to get green. A test may change only when the rule it checks has changed;
