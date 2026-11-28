@@ -1,7 +1,6 @@
-import { HIDDEN_CITIES } from './city'
 import { paw01, pawEvidence } from './paw01'
 import { paw02 } from './paw02'
-import { coursePawWordId, hiroshimaPawUnlocked, okayamaPawUnlocked, pawCourse } from './pawCourse'
+import { coursePawWordId, pawCourse } from './pawCourse'
 import { pawCityOf, type PawMapCity } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
@@ -45,33 +44,30 @@ export const pawWordSections: PawWordSection[] = sources.map((paw) => ({
   })),
 }))
 
-const CITY_OPEN: Record<PawMapCity, (progress: ProgressDoc) => boolean> = {
-  fukuoka: () => true,
-  hiroshima: hiroshimaPawUnlocked,
-  okayama: okayamaPawUnlocked,
-}
-
-/** Kota yang tampil di tab Kata: sudah terbuka di peta dan tidak disembunyikan. */
-export const pawWordCityOpen = (city: PawMapCity, progress: ProgressDoc) =>
-  !HIDDEN_CITIES.includes(city) && CITY_OPEN[city](progress)
-
 /**
- * Paw yang tampil tanpa "tampilkan semua": semua Paw kota yang terbuka sampai satu Paw sesudah Paw aktif (Paw
- * pertama yang telapaknya belum lulus), dan tidak pernah memotong Paw yang katanya sudah dikenalkan.
+ * Paw yang tampil tanpa "tampilkan semua": Paw dari kota yang terbuka (`open`, aturan yang sama dengan pemilih kota
+ * dan peta), kota yang sedang dipilih di peta paling atas. Sampai satu Paw sesudah Paw aktif (Paw pertama yang
+ * telapaknya belum lulus), tidak pernah memotong Paw yang katanya sudah dikenalkan.
  */
 export function visiblePawWordSections(
   progress: ProgressDoc,
   introduced: (id: string) => boolean,
+  open: ReadonlySet<string>,
+  current?: string,
   showAll = false,
 ): { shown: PawWordSection[]; hidden: number } {
-  const open = pawWordSections.filter((section) => pawWordCityOpen(section.city, progress))
-  if (showAll) return { shown: open, hidden: 0 }
-  const active = open.findIndex((section) => !pawEvidence(progress, 'palm', section.pawId))
-  const lastIntroduced = open.findLastIndex((section) =>
+  const opened = pawWordSections.filter((section) => open.has(section.city))
+  const ordered = [
+    ...opened.filter((section) => section.city === current),
+    ...opened.filter((section) => section.city !== current),
+  ]
+  if (showAll) return { shown: ordered, hidden: 0 }
+  const active = ordered.findIndex((section) => !pawEvidence(progress, 'palm', section.pawId))
+  const lastIntroduced = ordered.findLastIndex((section) =>
     section.words.some((word) => introduced(word.id)),
   )
-  const count = active < 0 ? open.length : Math.max(active + 2, lastIntroduced + 1)
-  return { shown: open.slice(0, count), hidden: Math.max(0, open.length - count) }
+  const count = active < 0 ? ordered.length : Math.max(active + 2, lastIntroduced + 1)
+  return { shown: ordered.slice(0, count), hidden: Math.max(0, ordered.length - count) }
 }
 
 /**
@@ -79,11 +75,11 @@ export function visiblePawWordSections(
  * jadi kedua angka selalu sama.
  */
 export function pawWordCount(
-  progress: ProgressDoc,
+  open: ReadonlySet<string>,
   items: Readonly<Record<string, unknown>>,
 ): { introduced: number; total: number } {
   const words = pawWordSections
-    .filter((section) => pawWordCityOpen(section.city, progress))
+    .filter((section) => open.has(section.city))
     .flatMap((section) => section.words)
   return { introduced: words.filter((word) => items[word.id]).length, total: words.length }
 }

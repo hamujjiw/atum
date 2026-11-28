@@ -334,10 +334,9 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
   await expect(page.getByText('0/54', { exact: true })).toBeVisible()
   await expect(page.getByText('0/100', { exact: true })).toBeVisible()
-  await expect(page.getByRole('progressbar', { name: '0 / 100 tercap' })).toHaveAttribute(
-    'aria-valuenow',
-    '0',
-  )
+  await expect(
+    page.getByRole('progressbar', { name: 'Kanji N5: 0 dari 100 tercap' }),
+  ).toHaveAttribute('aria-valuenow', '0')
   await capture(page, info, 'library')
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()

@@ -7,12 +7,13 @@ import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
-import { kanjiLibrary } from '@/domain/kanjiShelves'
+import { kanjiLevels, kanjiLibrary } from '@/domain/kanjiShelves'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { cx } from '@/lib/cx'
 import { useCourseView } from '@/hooks/useCourseView'
+import { useOpenCities } from '@/hooks/useOpenCities'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
@@ -22,7 +23,6 @@ import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
-const introductory = kanji.filter((item) => item.jlpt === 'N5')
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
@@ -53,7 +53,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
-  const introductoryLearned = introductory.filter((item) => level(item.id) > 0).length
+  const { open: openCities } = useOpenCities()
+  const levels = kanjiLevels(kanji, course, openCities)
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   const signs = open ? citySigns.filter((sign) => sign.kanji.includes(open.id)) : []
@@ -76,16 +77,34 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     <AidContext value={PLACEMENT_AID}>
       <section className={styles.hero}>
         <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
-        <div className={styles.heroProgress}>
-          <ProgressBar
-            value={introductoryLearned / introductory.length}
-            tone="primary"
-            label={t.kana.stamped(introductoryLearned, introductory.length)}
-          />
-          <span className={page.micro} aria-hidden="true">
-            {introductoryLearned}/{introductory.length}
-          </span>
-        </div>
+        {levels.map((entry) => {
+          const done = entry.kanji.filter((item) => level(item.id) > 0).length
+          return (
+            <div
+              key={entry.level}
+              className={cx(styles.levelCard, !entry.unlocked && styles.levelLocked)}
+            >
+              <span className={styles.levelHead}>
+                <span className={styles.levelTitle}>{t.kana.kanjiLevel(entry.level)}</span>
+                <span className={page.micro}>
+                  {entry.unlocked
+                    ? `${done}/${entry.kanji.length}`
+                    : t.kana.kanjiLevelLocked(entry.kanji.length)}
+                </span>
+              </span>
+              <ProgressBar
+                value={done / entry.kanji.length}
+                tone="primary"
+                label={t.kana.kanjiLevelLabel(
+                  entry.level,
+                  done,
+                  entry.kanji.length,
+                  entry.unlocked,
+                )}
+              />
+            </div>
+          )
+        })}
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
             {t.kana.learnNextKanji(upcoming.length)}

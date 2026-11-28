@@ -34,6 +34,7 @@ import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { pawWordCount } from '@/domain/pawWords'
+import { useOpenCities } from '@/hooks/useOpenCities'
 import { formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
 import { LettersCard } from './LettersCard'
@@ -137,7 +138,8 @@ export function Profile() {
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
-  const wordCount = pawWordCount(progress, srs.items).introduced
+  const { open: openCities } = useOpenCities()
+  const wordCount = pawWordCount(openCities, srs.items).introduced
   const pawsDone = [paw01, paw02, ...pawCourse].filter((paw) =>
     pawEvidence(progress, 'palm', paw.id),
   ).length

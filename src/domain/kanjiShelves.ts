@@ -1,3 +1,4 @@
+import { cityOfStage } from './city'
 import type { Course, Item } from './content'
 
 /**
@@ -70,4 +71,34 @@ export function kanjiLibrary(kanji: Item[]) {
       }
     })
     .filter((group) => group.kanji.length > 0)
+}
+
+export interface KanjiLevel {
+  /** Tingkat dari data kanji (`jlpt`), misalnya N5. */
+  level: string
+  kanji: Item[]
+  /** Ada kota terbuka yang tahapnya di tingkat ini (aturan kota terbuka yang sama dengan peta). */
+  unlocked: boolean
+}
+
+/**
+ * Kartu tingkat di tab Huruf bagian Kanji: satu kartu per tingkat yang ada di data, dari tingkat termudah. Totalnya
+ * dihitung dari data kanji, jadi bertambah sendiri saat kota baru menambah kanji. Tingkat yang kotanya belum terbuka
+ * tetap tampil sebagai kartu terkunci.
+ */
+export function kanjiLevels(
+  kanji: Item[],
+  course: Course,
+  open: ReadonlySet<string>,
+): KanjiLevel[] {
+  const levels = [...new Set(kanji.flatMap((item) => (item.jlpt ? [item.jlpt] : [])))].sort(
+    (a, b) => Number(b.slice(1)) - Number(a.slice(1)),
+  )
+  return levels.map((level) => ({
+    level,
+    kanji: kanji.filter((item) => item.jlpt === level),
+    unlocked: course.stages.some(
+      (stage) => stage.level === level && open.has(cityOfStage(course, stage)),
+    ),
+  }))
 }
