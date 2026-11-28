@@ -286,3 +286,45 @@ test('jari bersesi banyak: tetap jari sekarang sampai semua sesinya selesai, buk
     step.sessions = original
   }
 })
+
+for (const size of [
+  { width: 375, height: 667 },
+  { width: 1280, height: 800 },
+])
+  test(`kembali ke tab peta: jari aktif di tengah layar, bukan dasar peta (${size.width}x${size.height})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(size)
+    await openMap(page, 'new')
+    const toe = toes(page).and(page.locator('[data-current]'))
+    const nav = (path: string) => page.locator(`a[href="${path}"]:visible`).last()
+    const atBottom = () =>
+      page.evaluate(() => scrollY >= document.documentElement.scrollHeight - innerHeight - 80)
+    await expect(toe).toBeInViewport()
+    for (const path of ['/kata', '/ulangan', '/profil']) {
+      await nav(path).click()
+      await expect(page).toHaveURL(new RegExp(path))
+      await page.mouse.wheel(0, 20_000)
+      await nav('/belajar').click()
+      await expect(page).toHaveURL(/\/belajar/)
+      await page.waitForTimeout(600)
+      await expect(toe).toBeInViewport()
+      expect(await atBottom()).toBe(false)
+    }
+    // Gulir sendiri di peta lalu pindah tab: posisinya dipulihkan, kecuali dasar peta.
+    await page.mouse.move(size.width / 2, size.height / 2)
+    await page.mouse.wheel(0, 600)
+    await page.waitForTimeout(300)
+    const kept = await page.evaluate(() => scrollY)
+    await nav('/kata').click()
+    await nav('/belajar').click()
+    await page.waitForTimeout(600)
+    expect(Math.abs((await page.evaluate(() => scrollY)) - kept)).toBeLessThan(4)
+    await page.mouse.wheel(0, 50_000)
+    await page.waitForTimeout(300)
+    await nav('/kata').click()
+    await nav('/belajar').click()
+    await page.waitForTimeout(600)
+    expect(await atBottom()).toBe(false)
+    await expect(toe).toBeInViewport()
+  })

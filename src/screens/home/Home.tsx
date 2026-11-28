@@ -37,6 +37,7 @@ import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { LetterOffer } from './LetterOffer'
+import { mapScrollPlan } from './mapLayout'
 import { CityGate, CityHeader } from './CityBoard'
 import { offerLetterAgain } from './letterOfferState'
 import { FocusCard } from './FocusCard'
@@ -51,6 +52,13 @@ import { ActivitiesSheet } from './ActivitiesSheet'
 import styles from './Home.module.css'
 
 type Status = 'ready' | 'loading' | 'failed'
+
+/** Posisi gulir peta per kota yang digulir pengguna sendiri, selama aplikasi terbuka. */
+const mapScrollMemory = new Map<string, number>()
+/** Bar statistik dan kartu unit menutupi bagian atas layar; bar tab menutupi bagian bawah. */
+const MAP_TOP_INSET = 120
+const MAP_BOTTOM_INSET = 120
+const MAP_SETTLE_MS = 400
 
 export function Home() {
   const { user } = useAppState()
@@ -110,22 +118,58 @@ function HomeMap() {
     return () => window.clearTimeout(timer)
   }, [status])
 
-  // Gulir ke pelajaran yang sedang berjalan sebelum peta digambar, supaya peta tidak melompat setelah tampil.
-  // Lewat requestAnimationFrame (masih sebelum gambar pertama) karena AppShell mengembalikan gulir ke atas
-  // sesudah efek halaman ini.
+  // Saat peta dibuka: pulihkan posisi kalau pengguna sendiri tadi menggulirnya, selain itu taruh jari aktif di tengah.
+  // Lewat requestAnimationFrame (masih sebelum gambar pertama) karena AppShell mengembalikan gulir ke atas sesudah
+  // efek halaman ini. Diperiksa lagi sesudah peta tenang, kalau browser (Safari) memulihkan gulir sendiri belakangan,
+  // selama pengguna belum menyentuh peta.
   useLayoutEffect(() => {
     if (status !== 'ready' || showCafeCheck) return
-    const frame = requestAnimationFrame(() => {
-      const target = currentRef.current
-      if (target && target.getBoundingClientRect().bottom > window.innerHeight - 120) {
-        target.scrollIntoView({ block: 'center' })
+    const key = city.meta.id
+    let touched = false
+    let restored = false
+    const place = (saved: number | null) => {
+      const target = currentRef.current?.getBoundingClientRect()
+      const plan = mapScrollPlan({
+        saved,
+        max: document.documentElement.scrollHeight - window.innerHeight,
+        target: target ? { top: target.top, bottom: target.bottom } : null,
+        top: MAP_TOP_INSET,
+        bottom: window.innerHeight - MAP_BOTTOM_INSET,
+      })
+      if (plan === 'center') currentRef.current?.scrollIntoView({ block: 'center' })
+      else if (plan) {
+        restored = true
+        window.scrollTo(0, plan.restore)
       }
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [status, showCafeCheck])
+    }
+    const frame = requestAnimationFrame(() => place(mapScrollMemory.get(key) ?? null))
+    const settle = window.setTimeout(() => {
+      if (!touched && !restored) place(null)
+    }, MAP_SETTLE_MS)
+    // Posisi dicatat saat digulir, karena saat halaman ditutup gulirnya sudah dikembalikan ke atas.
+    let lastY = window.scrollY
+    const onInput = () => {
+      touched = true
+    }
+    const onScroll = () => {
+      lastY = window.scrollY
+    }
+    const inputs = ['wheel', 'touchmove', 'keydown'] as const
+    for (const type of inputs) window.addEventListener(type, onInput, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
+      for (const type of inputs) window.removeEventListener(type, onInput)
+      window.removeEventListener('scroll', onScroll)
+      if (touched) mapScrollMemory.set(key, lastY)
+    }
+  }, [status, showCafeCheck, city.meta.id])
 
   const startLesson = useCallback(
     (lesson: LessonView, session?: number) => {
+      // Sesudah pelajaran, peta kembali ke jari aktif yang baru, bukan ke posisi gulir lama.
+      mapScrollMemory.clear()
       const paw = pawStepPath(lesson.meta.id)
       const pick = session === undefined ? '' : `sesi=${session + 1}`
       const path = paw
