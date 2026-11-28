@@ -17,6 +17,7 @@ import { letterProgress, readVerdict, type LetterScript } from '@/domain/letters
 import { toKana } from '@/domain/romaji'
 import { useAppState } from '@/hooks/useAppState'
 import { useKanaInput } from '@/hooks/useKanaInput'
+import { useCatName } from '@/hooks/useMascot'
 import { audioService, contentService, progressService, type Outcome } from '@/services'
 import { randomPraise, t } from '@/strings'
 import { Summary as ActivitySummary } from '../lesson/Summary'
@@ -186,7 +187,14 @@ function Quiz({
   onClose: () => void
   onDone: (correct: number) => void
 }) {
-  const questions = letter.questions
+  const catName = useCatName()
+  // Soal paham menyebut kucing pengguna lewat {nama} (dulu nama contoh Kuro tampil apa adanya).
+  const named = (text: string) => text.replaceAll('{nama}', catName)
+  const questions = letter.questions.map((entry) => ({
+    ...entry,
+    prompt: named(entry.prompt),
+    choices: entry.choices.map(named),
+  }))
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [right, setRight] = useState(0)
