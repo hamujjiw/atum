@@ -74,7 +74,7 @@ Kalau aturan atum memakai angka yang tidak berasal langsung dari riset (misalnya
 | 3 Okayama | A2 awal | memahami kalimat dan ungkapan yang sering dipakai di bidang yang paling dekat; tugas rutin yang butuh tukar informasi sederhana | menjelaskan keadaan dan alasan; berbicara sopan di toko dan penginapan; menceritakan rencana dan pengalaman singkat |
 | 4 Kobe | A2 penuh menuju B1 | menggambarkan latar, lingkungan, dan kebutuhan langsung; mulai menangkap pokok pembicaraan yang jelas tentang hal yang akrab | menceritakan keputusan dan kebiasaan; mengikuti aturan lingkungan dan minta tolong ke tetangga; menjelaskan gejala ke dokter; ngobrol santai dengan teman |
 
-**G2. Kota dirancang mundur.** Urutan kerja untuk kota baru: (1) can-do kota, (2) tugas penutup kota (tes tiket) yang membuktikan can-do itu, (3) can-do per unit yang menyusun tugas penutup, (4) baru kosakata, pola, dan soal. (UbD **[K]**, analisis kebutuhan Long **[K]**)
+**G2. Kota dirancang mundur.** Urutan kerja untuk kota baru: (1) can-do kota, (2) tugas penutup kota (tes tiket) yang membuktikan can-do itu, (3) can-do per unit yang menyusun tugas penutup, (4) baru kosakata, pola, dan soal. (UbD **[K]**, analisis kebutuhan Long **[K]**) Bentuk, kepadatan, dan alur kota baru diukur terhadap kota yang sudah ada menurut `docs/Cetak_Biru_Kota_atum.md`.
 
 **G3. Topik diulang secara spiral.** Topik yang sama (diri sendiri, makanan, belanja, kota, transportasi) muncul lagi di kota berikutnya dengan bahasa yang lebih kaya, seperti JF Standard dan Marugoto mengulang 15 topiknya di setiap level. **[K]** Kota baru tidak mengenalkan ulang butir lama sebagai baru; ia memakainya dalam situasi baru.
 
