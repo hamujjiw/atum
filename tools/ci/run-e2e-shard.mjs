@@ -31,48 +31,57 @@ function buildShards() {
     else previewGeneral.push(spec)
   }
 
-  const shards = {
-    1: {
+  // furigana-sweep paling berat (5 ukuran x 40 bagian): dipecah jadi 4 job paralel, satu rentang 10 bagian
+  // per job, supaya tiap job jauh di bawah 30 menit. reading-fit cukup satu job dengan 4 rentang berurutan.
+  const SWEEP_RANGES = [
+    ['0', '10'],
+    ['10', '20'],
+    ['20', '30'],
+    ['30', '40'],
+  ]
+  const list = [
+    {
       name: 'preview-main + bank-gap',
       preview: true,
       specs: [...previewGeneral, 'tests/e2e/bank-gap.spec.ts'],
       extraArgs: ['--fully-parallel'],
     },
-    2: {
+    {
       name: 'preview-paw-course 1/2',
       preview: true,
       specs: ['tests/e2e/paw-course.spec.ts'],
       extraArgs: ['--fully-parallel', '--shard=1/2'],
     },
-    3: {
+    {
       name: 'preview-paw-course 2/2',
       preview: true,
       specs: ['tests/e2e/paw-course.spec.ts'],
       extraArgs: ['--fully-parallel', '--shard=2/2'],
     },
-    4: {
-      name: 'preview-furigana-sweep',
+    ...SWEEP_RANGES.map((range, i) => ({
+      name: `preview-furigana-sweep ${i + 1}/${SWEEP_RANGES.length} (bagian ${range[0]}..${range[1]})`,
       preview: true,
       specs: ['tests/e2e/furigana-sweep.spec.ts'],
       extraArgs: ['--fully-parallel'],
-      sliced: true,
-    },
-    5: {
+      ranges: [range],
+    })),
+    {
       name: 'preview-reading-fit',
       preview: true,
       specs: ['tests/e2e/reading-fit.spec.ts'],
       extraArgs: ['--fully-parallel'],
-      sliced: true,
+      ranges: SWEEP_RANGES,
     },
-    6: {
+    {
       name: 'dev-server-specs',
       preview: false,
       specs: devSpecs,
       extraArgs: ['--fully-parallel'],
     },
-  }
+  ]
+  const shards = Object.fromEntries(list.map((shard, i) => [i + 1, shard]))
 
-  // Pastikan seluruh file spec di tests/e2e/ masuk tepat ke rencana 6 shard tanpa ada yang tercecer.
+  // Pastikan seluruh file spec di tests/e2e/ masuk tepat ke rencana shard tanpa ada yang tercecer.
   const covered = new Set(Object.values(shards).flatMap((shard) => shard.specs))
   const missing = allSpecs.filter((spec) => !covered.has(spec))
   if (missing.length > 0) {
@@ -83,6 +92,11 @@ function buildShards() {
 
 const arg = process.argv[2]
 const { allSpecs, shards } = buildShards()
+
+if (arg === '--count') {
+  console.log(Object.keys(shards).length)
+  process.exit(0)
+}
 
 if (arg === '--verify') {
   console.log(`Total spec: ${allSpecs.length}`)
@@ -96,11 +110,13 @@ if (arg === '--verify') {
 
 const shard = shards[Number(arg)]
 if (!shard) {
-  console.error('Gunakan: node tools/ci/run-e2e-shard.mjs <1..6|--verify>')
+  console.error(
+    `Gunakan: node tools/ci/run-e2e-shard.mjs <1..${Object.keys(shards).length}|--verify|--count>`,
+  )
   process.exit(2)
 }
 
-const workers = process.env.E2E_WORKERS ?? (shard.sliced ? '2' : '3')
+const workers = process.env.E2E_WORKERS ?? (shard.ranges ? '2' : '3')
 const retries = process.env.E2E_RETRIES ?? '1'
 const baseEnv = {
   ...process.env,
@@ -132,15 +148,10 @@ function runPlaywright(extraArgs, envPatch = {}) {
   return res.status ?? 1
 }
 
-if (shard.sliced) {
-  // Pecah 40 bagian menjadi 4 potongan (0..10, 10..20, 20..30, 30..40) dengan 2 worker
-  // agar tiap tes jauh di bawah batas 580 detik pada runner 2 vCPU, lalu gabungkan jadi satu HTML report.
-  const ranges = [
-    ['0', '10'],
-    ['10', '20'],
-    ['20', '30'],
-    ['30', '40'],
-  ]
+if (shard.ranges) {
+  // Tiap rentang bagian (P0..P1) dijalankan dengan 2 worker supaya tiap tes jauh di bawah batas 580 detik pada
+  // runner 2 vCPU, lalu laporannya digabung jadi satu HTML report.
+  const ranges = shard.ranges
   let exitCode = 0
   for (let i = 0; i < ranges.length; i++) {
     const [p0, p1] = ranges[i]

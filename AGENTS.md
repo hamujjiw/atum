@@ -32,7 +32,7 @@ npx playwright test -c tests/playwright.config.ts <relevant spec files> --trace 
 - Run only the fast e2e specs that cover what you changed (flows, content, progress, layout). Do not push with failing
   tests.
 - Heavy suites (`paw-course.spec.ts` / teach, `furigana-sweep.spec.ts`, `reading-fit.spec.ts`, `bank-gap.spec.ts`,
-  `aid-rules.spec.ts`) run in the parallel 6-shard GitHub Actions workflow (`.github/workflows/e2e-full.yml`), NOT
+  `aid-rules.spec.ts`) run in the parallel 9-shard GitHub Actions workflow (`.github/workflows/e2e-full.yml`), NOT
   locally on every PR. Agents must NOT sit waiting on the full suite locally.
 - The full GitHub Actions workflow runs automatically in the background on `push` to `claude/new-session-2823kr`,
   manually via `workflow_dispatch`, or on PRs carrying the `full-e2e` label. It MUST be green before the owner lifts
