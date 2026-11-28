@@ -948,17 +948,38 @@ test('tidak ada gulir ke samping di layar 360 px', async ({ page }) => {
   }
 })
 
-test('mode gelap mengikuti HP dan bisa diatur di pengaturan', async ({ page }) => {
+test('tema bawaan terang walau HP gelap; Ikuti HP dan Gelap tetap bisa dipilih', async ({
+  page,
+}) => {
   await page.emulateMedia({ colorScheme: 'dark' })
   await applyPreset(page, /^Pelajar aktif/)
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  expect(await background()).toBe('rgb(15, 28, 36)')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  expect(await background()).toBe('rgb(255, 249, 242)')
   await page.goto('/pengaturan')
+  await expect(page.getByRole('radio', { name: 'Terang' })).toBeChecked()
+  await page.getByRole('radio', { name: 'Ikuti HP' }).click()
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme')
+  expect(await background()).toBe('rgb(15, 28, 36)')
+  await page.reload()
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme')
+  await page.getByRole('radio', { name: 'Gelap' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   await page.getByRole('radio', { name: 'Terang' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
   expect(await background()).toBe('rgb(255, 249, 242)')
-  await page.getByRole('radio', { name: 'Ikuti HP' }).click()
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme')
+})
+
+test('akun baru di HP gelap: halaman dimuat terang tanpa kedipan gelap', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  // Sebelum aplikasi terpasang pun atributnya sudah terang (dipasang di index.html).
+  const html = await (await page.request.get('/')).text()
+  expect(html).toContain('data-theme="light"')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+    'rgb(255, 249, 242)',
+  )
 })
 
 test('ulangan: latihan pilihan dan daftar kosakata', async ({ page }) => {
