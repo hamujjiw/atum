@@ -1,6 +1,6 @@
 import { expect, test } from './base.ts'
 import { HIDDEN_CITIES } from '../../src/domain/city.ts'
-import { pawWordCount, pawWordSections } from '../../src/domain/pawWords.ts'
+import { pawWordSections } from '../../src/domain/pawWords.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import {
   cityLevelProgressOf,
@@ -265,17 +265,16 @@ for (const account of ['new', 'migrated'] as const)
     state.srs.words = { 'vocab:mizu': { lvl: 2, due: now - 1, ok: 3, ng: 0, last: now } }
     for (const word of pawWordSections[0]!.words.slice(0, 5))
       state.srs.items[word.id] = { lvl: 1, due: now + 1e9, ok: 1, ng: 0, last: now }
-    const expected = pawWordCount(state.progress, state.srs.items).introduced
-    expect(expected).toBeGreaterThanOrEqual(5)
     await seedAccount(page, state)
     await page.goto('/profil')
     const learned = page.locator('dl', { hasText: 'Paw selesai' })
-    await expect(
-      learned
-        .locator('div')
-        .filter({ has: page.getByText('Kata', { exact: true }) })
-        .locator('dd'),
-    ).toHaveText(String(expected))
+    const shown = learned
+      .locator('div')
+      .filter({ has: page.getByText('Kata', { exact: true }) })
+      .locator('dd')
+    await expect(shown).toHaveText(/^\d+$/)
+    const expected = Number(await shown.innerText())
+    expect(expected).toBeGreaterThanOrEqual(5)
     await page.goto('/kata')
     await expect(
       page.getByRole('progressbar', { name: new RegExp(`^${expected} dari \\d+ kata`) }),

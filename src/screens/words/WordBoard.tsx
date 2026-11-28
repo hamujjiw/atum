@@ -8,6 +8,7 @@ import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
 import { pawWordCount, visiblePawWordSections, type PawWord } from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
+import { useOpenCities } from '@/hooks/useOpenCities'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
 import { course } from '@/services/local/contentService'
@@ -46,8 +47,15 @@ export function WordBoard() {
   const record = (id: string) => srs.items[id]
   const introduced = (id: string) => Boolean(srs.items[id])
   const learnedKanji = useMemo(() => learnedKanjiOf(srs.items), [srs.items])
-  const { shown, hidden } = visiblePawWordSections(progress, introduced, showAll)
-  const { introduced: learned, total } = pawWordCount(progress, srs.items)
+  const { open: openCities, current } = useOpenCities()
+  const { shown, hidden } = visiblePawWordSections(
+    progress,
+    introduced,
+    openCities,
+    current,
+    showAll,
+  )
+  const { introduced: learned, total } = pawWordCount(openCities, srs.items)
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()

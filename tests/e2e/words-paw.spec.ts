@@ -21,7 +21,12 @@ test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama de
     for (const word of section.words) expect(word.id).toBe(coursePawWordId(word.key))
   // Akun baru: Paw aktif (1) dan satu sesudahnya; Hiroshima dan Okayama belum terbuka.
   const { progress } = initialState()
-  const { shown, hidden } = visiblePawWordSections(progress, () => false)
+  const { shown, hidden } = visiblePawWordSections(
+    progress,
+    () => false,
+    new Set(['fukuoka']),
+    'fukuoka',
+  )
   expect(shown.map((section) => section.pawId)).toEqual(['paw-01', 'paw-02'])
   expect(hidden).toBe(16)
 })
@@ -122,3 +127,58 @@ for (const size of [
     await expectNoHorizontalScroll(page)
     await expect(page.locator('main rt[lang="ja-Latn"]')).toHaveCount(0)
   })
+
+// Kota terbuka di tab Kata memakai aturan yang sama dengan pemilih kota: admin dan tes tiket membuka Hiroshima
+// (laporan pemilik 28 November 2026: Hiroshima dibuka lewat Ganti kota, tab Kata tetap Fukuoka).
+test('Hiroshima yang terbuka di pemilih kota juga tampil di tab Kata, kota pilihan paling atas', async ({
+  page,
+}) => {
+  const admin = accountState('new')
+  admin.demo.admin = true
+  admin.user!.settings.city = 'hiroshima'
+  await seedAccount(page, admin)
+  await page.goto('/kota')
+  await expect(page.getByRole('button', { name: /Hiroshima/ }).first()).toBeVisible()
+  await page.goto('/kata')
+  await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(/Hiroshima/)
+  await expect(page.getByText(/^Paw 19 · /)).toBeVisible()
+})
+
+test('Hiroshima yang terbuka lewat tes tiket tampil di tab Kata', async ({ page }) => {
+  const ticket = accountState('new')
+  ticket.progress.units['tiket-hiroshima'] = { status: 'completed' }
+  await seedAccount(page, ticket)
+  await page.goto('/kata')
+  const more = page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ })
+  if (await more.isVisible()) await more.click()
+  await expect(page.getByRole('heading', { level: 2, name: /Hiroshima/ })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: /Okayama/ })).toHaveCount(0)
+})
+
+test('tab Huruf Kanji: kartu per tingkat dari data, N4 terkunci sampai kotanya terbuka', async ({
+  page,
+}) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/kana')
+  await page
+    .getByRole('radio', { name: 'Kanji' })
+    .or(page.getByRole('tab', { name: 'Kanji' }))
+    .first()
+    .click()
+  await expect(page.getByRole('progressbar', { name: 'Kanji N5: 0 dari 100 tercap' })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'Kanji N4 terkunci, 96 kanji' })).toBeVisible()
+})
+
+test('tab Huruf Kanji: kartu N4 terbuka setelah Okayama terbuka', async ({ page }) => {
+  const okayama = accountState('new')
+  for (let paw = 1; paw <= 36; paw += 1)
+    okayama.progress.lessons[`paw-${String(paw).padStart(2, '0')}:palm`] = evidence
+  await seedAccount(page, okayama)
+  await page.goto('/kana')
+  await page
+    .getByRole('radio', { name: 'Kanji' })
+    .or(page.getByRole('tab', { name: 'Kanji' }))
+    .first()
+    .click()
+  await expect(page.getByRole('progressbar', { name: 'Kanji N4: 0 dari 96 tercap' })).toBeVisible()
+})

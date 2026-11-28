@@ -437,7 +437,7 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await summaryNext(page)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByRole('progressbar', { name: /^2 \/ \d+ tercap$/ })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'Kanji N5: 2 dari 100 tercap' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Fukuoka 2/54', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Hiroshima 0/46', exact: true })).toBeAttached()
   await expect(page.getByText('2/54', { exact: true })).toBeVisible()

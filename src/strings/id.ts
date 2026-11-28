@@ -1191,6 +1191,12 @@ export const t = {
     practiceDone: 'Latihan selesai!',
     practiceCount: (count: number) => `${count} soal latihan`,
     learnKanjiDone: 'Kanji baru dipelajari!',
+    kanjiLevel: (level: string) => `Kanji ${level}`,
+    kanjiLevelLocked: (total: number) => `Terkunci · ${total} kanji`,
+    kanjiLevelLabel: (level: string, done: number, total: number, unlocked: boolean) =>
+      unlocked
+        ? `Kanji ${level}: ${done} dari ${total} tercap`
+        : `Kanji ${level} terkunci, ${total} kanji`,
     kanjiTitle: 'Kanji',
     library: {
       fukuoka: 'Fukuoka',
