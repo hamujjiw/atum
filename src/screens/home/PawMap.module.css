@@ -473,7 +473,7 @@
 
 .toeCurrent::after {
   position: absolute;
-  inset: -4px;
+  inset: 0;
   border: 2.5px solid color-mix(in srgb, var(--tahap) 42%, var(--color-surface));
   border-radius: 50%;
   opacity: 0;
@@ -581,7 +581,6 @@
   padding: calc(var(--u) * 26) 20px 0;
   color: var(--color-on-color);
   text-align: center;
-  clip-path: ellipse(52% 52% at 50% 54%);
 }
 
 .padShape {
@@ -947,19 +946,16 @@
 }
 
 @keyframes paw-halo {
+  /* Cincin hanya melebar sedikit dari tepi jari supaya tidak menimpa jari sebelah. */
   0% {
     opacity: 0.72;
-    transform: scale(0.96);
+    transform: scale(1);
   }
 
-  70% {
-    opacity: 0;
-    transform: scale(1.22);
-  }
-
+  70%,
   100% {
     opacity: 0;
-    transform: scale(1.22);
+    transform: scale(1.08);
   }
 }
 
