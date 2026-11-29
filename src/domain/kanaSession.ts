@@ -221,7 +221,10 @@ function kanaPracticeQuestions(
     if (question) questions.push(question)
   }
   for (const word of rest) questions.push(buildWord(word, pool))
-  for (const item of focus.slice(0, 2)) questions.push(...trace(item, false))
+  const traceable = [...new Set([...focus, ...shuffle(pool)])].filter(
+    (kana) => [...kana.jp].length === 1,
+  )
+  for (const item of traceable.slice(0, 2)) questions.push(...trace(item, false))
   return withBareEnding(questions)
 }
 

@@ -1414,6 +1414,7 @@ test('latihan huruf sesudah lulus kana: huruf bergiliran ke semua huruf, yang le
     const { questions } = planKanaSession('practice', table, 'hira', srs, dictionary)
     const focus = practised(questions)
     expect(focus.size).toBeGreaterThanOrEqual(5)
+    expect(questions.filter((q) => q.type === 'L08')).toHaveLength(2)
     expect([...focus].filter((id) => previous.has(id)).length).toBeLessThan(focus.size)
     for (const id of questions.flatMap((q) => q.items)) if (ids.includes(id)) seen.add(id)
     previous = focus
