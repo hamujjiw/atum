@@ -16,7 +16,9 @@ import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestio
 
 const PASS = 0.8
 
-type Pool = { listen: Question[]; read: Question[] }
+type Pool = { listen: Question[]; read: Question[]; kanji: Question[] }
+
+const isKanjiCard = (question: Question) => question.items.some((id) => id.startsWith('kanji:'))
 
 const sentenceOf = (question: Question) =>
   question.type === 'L02'
@@ -43,9 +45,11 @@ function poolOf(id: string, steps: { key: string; questions: Question[] }[]): Po
     .flatMap((step) => step.questions)
     .map((question) => ({ ...question, id: `${id}:${question.id}` }))
   const unique = onceEach(questions)
+  const read = unique.filter((question) => question.type === 'L03')
   return {
     listen: unique.filter((question) => question.type === 'L02'),
-    read: unique.filter((question) => question.type === 'L03'),
+    read,
+    kanji: read.filter(isKanjiCard),
   }
 }
 
@@ -75,7 +79,10 @@ const pools = new Map<string, Pool>([
 
 const bare = (question: Question): Question => ({ ...question, bare: true })
 
-/** Ujian kota: satu soal tiap Paw kota itu (dengar dan baca bergantian), lalu satu soal baca tanpa bantuan tiap tiga Paw. */
+/**
+ * Ujian kota: satu soal tiap Paw kota itu (dengar dan baca bergantian), lalu satu soal baca tanpa bantuan dan satu
+ * soal kanji tanpa bantuan tiap tiga Paw.
+ */
 function cityExam(id: string, pawIds: readonly string[]): ExamContent {
   const paws = pawIds.map((pawId) => pools.get(pawId)!)
   // Paw yang berdekatan bisa berbagi kalimat, jadi tiap soal memakai kalimat yang belum dipakai soal lain.
@@ -94,6 +101,13 @@ function cityExam(id: string, pawIds: readonly string[]): ExamContent {
       ...paws.flatMap((pool, index) =>
         index % 3 === 2 ? [bare(pick([...pool.read].reverse()))] : [],
       ),
+      // Kalimat Paw ditulis dengan kana, jadi kanji kota itu hanya teruji lewat kartu kanji Paw-nya.
+      ...paws.flatMap((_, index) => {
+        if (index % 3 !== 2) return []
+        const group = paws.slice(index - 2, index + 1).reverse()
+        const kanji = group.find((pool) => pool.kanji.some((q) => !said.has(sentenceOf(q))))
+        return kanji ? [bare(pick(kanji.kanji))] : []
+      }),
     ],
   }
 }
