@@ -532,7 +532,14 @@
 
   .streakDigit {
     display: inline-block;
-    animation: count-arrive 650ms var(--ease-spring) both;
+    animation: count-arrive 900ms var(--ease-spring) both;
+  }
+
+  .countChanged::before {
+    position: absolute;
+    inset: 0;
+    content: attr(data-previous);
+    animation: count-leave 600ms var(--ease-out) both;
   }
 }
 
@@ -620,15 +627,30 @@
 @keyframes count-arrive {
   0% {
     opacity: 0;
-    transform: translateY(40%) scale(0.5, 1.4);
+    transform: perspective(300px) translateY(65%) rotateX(-70deg) scale(0.65);
   }
-  55% {
+  35% {
     opacity: 1;
-    transform: translateY(-12%) scale(1.2, 0.85);
+    transform: translateY(-18%) scale(1.45, 1.25) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(6%) scale(1.1, 0.85) rotate(5deg);
   }
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes count-leave {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(300px) translateY(-90%) rotateX(65deg) scale(0.6);
   }
 }
 
@@ -748,6 +770,9 @@
 }
 
 .streakHeading .nextCount {
+  position: relative;
+  min-width: 2ch;
+  text-align: center;
   font-size: var(--type-hero);
   font-weight: var(--type-hero-weight);
   line-height: var(--type-hero-leading);

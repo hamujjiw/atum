@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Icon } from '@/components/ui'
 import { weekDates } from '@/domain/closet'
 import { localDate, weekday } from '@/domain/dates'
@@ -22,22 +23,31 @@ export function StreakWeek({
   const completed = days.filter((day) => day <= today && studied.has(day))
   return (
     <div className={styles.week} role="list" aria-label={t.streak.heading}>
-      {days.map((day) => {
+      {days.map((day, index) => {
         const met = day <= today && studied.has(day)
         const isToday = day === today
-        const wait = 1550 + completed.indexOf(day) * 110 + (isToday && increased ? 250 : 0)
+        const newDay = isToday && increased && met
+        const wait = newDay ? 3200 : (increased ? 2200 : 850) + completed.indexOf(day) * 110
         return (
           <div
             key={day}
             role="listitem"
             aria-current={isToday ? 'date' : undefined}
             aria-label={`${t.streak.week[weekday(day)]}: ${met ? t.streak.met : t.streak.notMet}`}
-            className={cx(styles.day, isToday && styles.today)}
+            className={cx(styles.day, isToday && styles.today, newDay && styles.newDay)}
             data-streak-day={day}
             data-studied={met}
           >
             <span aria-hidden="true">{t.streak.week[weekday(day)]}</span>
             <span className={styles.mark} aria-hidden="true">
+              {newDay && (
+                <span
+                  className={styles.delivery}
+                  style={{ '--origin-x': `${(3 - index) * 100}%` } as CSSProperties}
+                >
+                  <Icon name="flame" size={24} />
+                </span>
+              )}
               {met ? (
                 <span className={styles.check} style={delay(wait)}>
                   <Icon name="check" size={20} />

@@ -289,9 +289,13 @@ export function BadgeRow({
 }
 
 function StreakCount({ current, increased }: { current: number; increased: boolean }) {
-  const count = useCountUp(current, 1050, 450, increased ? Math.max(0, current - 1) : current)
+  const count = useCountUp(current, 1700, 450, increased ? Math.max(0, current - 1) : current)
   return (
-    <span className={styles.nextCount} aria-label={t.summary.streakUp(current)}>
+    <span
+      className={cx(styles.nextCount, increased && count === current && styles.countChanged)}
+      data-previous={formatNumber(Math.max(0, current - 1))}
+      aria-label={t.summary.streakUp(current)}
+    >
       <span className={cx(increased && count === current && styles.streakDigit)} key={count}>
         {formatNumber(count)}
       </span>
@@ -454,8 +458,15 @@ export function Summary({
                 </div>
               )}
               <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
-              <Card className={cx(styles.goalCard, styles.rise)} style={delay(2600)}>
-                <DailyGoalRing {...outcome.goal} size={56} wait={650} />
+              <Card
+                className={cx(styles.goalCard, styles.rise)}
+                style={delay(outcome.streak.increased ? 3650 : 1500)}
+              >
+                <DailyGoalRing
+                  {...outcome.goal}
+                  size={56}
+                  wait={outcome.streak.increased ? 3700 : 1550}
+                />
                 <div className={styles.goalText}>
                   <strong className={styles.habitValue}>
                     {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}

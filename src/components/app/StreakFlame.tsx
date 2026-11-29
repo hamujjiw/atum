@@ -53,6 +53,18 @@ export function StreakFlame({
         {!still && celebrate && (increased || replay > 0) && (
           <g fill="none" stroke="currentColor" strokeWidth=".6" className={styles.burst}>
             <circle cx="12" cy="14" r="7" className={styles.wave} />
+            <g className={styles.orbit}>
+              <circle cx="12" cy="13" r="9" strokeDasharray="10 47" strokeWidth="1.2" />
+              <circle cx="12" cy="13" r="6.5" strokeDasharray="5 36" strokeWidth=".8" />
+            </g>
+            <g className={styles.spray} fill="currentColor" stroke="none">
+              {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+                <g key={angle} transform={`rotate(${angle} 12 14)`}>
+                  <ellipse cx="12" cy="10" rx=".35" ry=".9" />
+                  <circle cx="12.8" cy="8" r=".25" />
+                </g>
+              ))}
+            </g>
             <g strokeLinecap="round" className={styles.rays}>
               <line x1="12" y1="1" x2="12" y2="4" />
               <line x1="22" y1="8" x2="19" y2="9" />
