@@ -74,6 +74,13 @@ export function matchesSamples(
   return cover <= COVER_TOLERANCE * scale
 }
 
+/** Jarak titik awal dan akhir goresan dari ujung-ujung jalur contoh: makin kecil, makin pas. */
+function endpointGap(samples: Point[], drawn: Point[]) {
+  const [first, last, start, end] = [drawn[0], drawn.at(-1), samples[0], samples.at(-1)]
+  if (!first || !last || !start || !end) return Infinity
+  return distance(first, start) + distance(last, end)
+}
+
 export interface StrokeSample {
   samples: Point[]
   total: number
@@ -91,9 +98,14 @@ export function classifyStroke(
   const fits = (stroke: StrokeSample | undefined) =>
     !!stroke && matchesSamples(stroke.samples, stroke.total, drawn, strokes.length)
   if (fits(strokes[current])) return 'match'
+  const later = strokes.slice(current + 1).filter(fits)
+  if (later.length === 0) return 'miss'
+  // Goresan sekarang yang digambar terbalik tetap meleset, kecuali goresan berikutnya lebih pas.
   const target = strokes[current]
-  // Goresan yang sekarang tapi digambar terbalik tetap meleset, walau mirip goresan lain.
-  if (target && matchesSamples(target.samples, target.total, [...drawn].reverse(), strokes.length))
-    return 'miss'
-  return strokes.slice(current + 1).some(fits) ? 'order' : 'miss'
+  const reversed = [...drawn].reverse()
+  if (target && matchesSamples(target.samples, target.total, reversed, strokes.length)) {
+    const backward = endpointGap(target.samples, reversed)
+    if (later.every((stroke) => endpointGap(stroke.samples, drawn) >= backward)) return 'miss'
+  }
+  return 'order'
 }

@@ -1063,6 +1063,9 @@ test.describe('menulis goresan', () => {
     expect(classifyStroke(strokes, 1, along(10, 90, 20))).toBe('miss')
     const backwardTwin = [at(20), { samples: [...at(20).samples].reverse(), total: 80 }]
     expect(classifyStroke(backwardTwin, 0, along(90, 10, 20))).toBe('miss')
+    const nearTwin = [at(20), { samples: [...at(28).samples].reverse(), total: 80 }]
+    expect(classifyStroke(nearTwin, 0, along(90, 10, 28))).toBe('order')
+    expect(classifyStroke(nearTwin, 0, along(90, 10, 20))).toBe('miss')
     expect(classifyStroke(strokes, 0, along(90, 10, 50))).toBe('miss')
     expect(classifyStroke(strokes, 2, along(10, 90, 80))).toBe('match')
   })
