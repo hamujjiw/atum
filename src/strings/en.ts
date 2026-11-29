@@ -439,7 +439,7 @@ export const t: Strings = {
     choiceWrong: 'Wrong answer',
     matchDone: 'All pairs matched!',
     traceDone: 'Stroke order is right.',
-    traceOrderFixed: 'Correct. Remember that stroke order.',
+    traceOrderFixed: 'Remember that stroke order.',
     traceRetry: 'The character works, but some strokes went off track. We’ll practice it again.',
   },
 

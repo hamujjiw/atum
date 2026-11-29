@@ -1099,7 +1099,7 @@ test('kana: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async 
   await expect(page.getByText('Belum goresan itu. Mulai dari titik biru.')).toBeVisible()
   for (const index of [0, 1, 2]) await drawStroke(page, index)
   await expect(page.getByText('Rapi!')).toBeVisible()
-  await expect(page.getByText('Hurufnya benar. Ingat urutan goresan tadi.')).toBeVisible()
+  await expect(page.getByText('Ingat urutan goresan tadi.')).toBeVisible()
   await expect(page.getByText(/Hurufnya jadi, tapi/)).toHaveCount(0)
 })
 

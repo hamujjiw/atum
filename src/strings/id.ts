@@ -458,7 +458,7 @@ export const t = {
     choiceWrong: 'Jawaban salah',
     matchDone: 'Semua pasangan cocok!',
     traceDone: 'Urutan goresannya sudah benar.',
-    traceOrderFixed: 'Hurufnya benar. Ingat urutan goresan tadi.',
+    traceOrderFixed: 'Ingat urutan goresan tadi.',
     traceRetry: 'Hurufnya jadi, tapi ada goresan yang meleset. Nanti kita latih lagi.',
   },
 
