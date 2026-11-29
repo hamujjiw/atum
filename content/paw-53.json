@@ -79,6 +79,114 @@
       },
       "spellings": ["自炊する"],
       "form": true
+    },
+    {
+      "key": "yachin",
+      "jp": "やちん",
+      "meaning": {
+        "id": "uang sewa rumah",
+        "en": "rent"
+      },
+      "spellings": ["家賃"]
+    },
+    {
+      "key": "shikikin",
+      "jp": "しききん",
+      "meaning": {
+        "id": "uang jaminan sewa",
+        "en": "security deposit"
+      },
+      "spellings": ["敷金"]
+    },
+    {
+      "key": "fudousanya",
+      "jp": "ふどうさんや",
+      "meaning": {
+        "id": "agen properti",
+        "en": "real estate agent"
+      },
+      "spellings": ["不動産屋"]
+    },
+    {
+      "key": "madori",
+      "jp": "まどり",
+      "meaning": {
+        "id": "denah ruangan",
+        "en": "floor plan"
+      },
+      "spellings": ["間取り"]
+    },
+    {
+      "key": "kagu",
+      "jp": "かぐ",
+      "meaning": {
+        "id": "perabot",
+        "en": "furniture"
+      },
+      "spellings": ["家具"]
+    },
+    {
+      "key": "kaden",
+      "jp": "かでん",
+      "meaning": {
+        "id": "alat elektronik rumah",
+        "en": "home appliances"
+      },
+      "spellings": ["家電"]
+    },
+    {
+      "key": "hiatari",
+      "jp": "ひあたり",
+      "meaning": {
+        "id": "masuknya sinar matahari",
+        "en": "sunlight (in a room)"
+      },
+      "spellings": ["日当たり"]
+    },
+    {
+      "key": "hitorigurashi",
+      "jp": "ひとりぐらし",
+      "meaning": {
+        "id": "hidup sendiri",
+        "en": "living alone"
+      },
+      "spellings": ["一人暮らし"]
+    },
+    {
+      "key": "tetsuzuki",
+      "jp": "てつづき",
+      "meaning": {
+        "id": "prosedur, urusan administrasi",
+        "en": "procedure, paperwork"
+      },
+      "spellings": ["手続き"]
+    },
+    {
+      "key": "yakusho",
+      "jp": "やくしょ",
+      "meaning": {
+        "id": "kantor pemerintah kota",
+        "en": "city office"
+      },
+      "spellings": ["役所"]
+    },
+    {
+      "key": "juusho",
+      "jp": "じゅうしょ",
+      "meaning": {
+        "id": "alamat",
+        "en": "address"
+      },
+      "spellings": ["住所"]
+    },
+    {
+      "key": "hikkoshiya",
+      "jp": "ひっこしや",
+      "meaning": {
+        "id": "jasa pindahan",
+        "en": "moving company"
+      },
+      "spellings": ["引っ越し屋"]
     }
   ],
   "carriers": [
@@ -150,7 +258,10 @@
           "words": ["kotonishimashita", "hikkosu-v"]
         },
         {
-          "words": ["tenkin", "shinkyo"]
+          "words": ["tenkin", "shinkyo", "yachin"]
+        },
+        {
+          "words": ["shikikin", "fudousanya", "madori"]
         },
         {
           "pattern": "koto-ni-suru",
@@ -332,6 +443,11 @@
           "words": ["hikkosu-v", "tenkin", "shinkyo", "kotonishimashita"]
         },
         {
+          "key": "s1-match-rent",
+          "kind": "match",
+          "words": ["yachin", "shikikin", "fudousanya", "madori"]
+        },
+        {
           "kind": "drill",
           "type": "L02",
           "words": ["apartment", "borrow-v", "kotonishimashita"],
@@ -493,7 +609,7 @@
             "en": "I decided to live in Kobe."
           },
           "tokens": ["こうべ", "に", "すむ", "ことにしました"],
-          "distractors": ["わたし"],
+          "distractors": ["やちん"],
           "key": "one-36-l06"
         },
         {
@@ -545,7 +661,7 @@
             "id": "pindah rumah",
             "en": "to move house"
           },
-          "choices": ["ひっこす", "しんきょ", "わかれました"],
+          "choices": ["ひっこす", "やちん", "ことにしました"],
           "answer": 0,
           "key": "one-51-l04"
         },
@@ -571,7 +687,7 @@
             "id": "pindah tugas kerja",
             "en": "job transfer"
           },
-          "choices": ["てんきん", "しんきょ", "ひっこす"],
+          "choices": ["てんきん", "やちん", "しんきょ"],
           "answer": 0,
           "key": "one-55-l04"
         },
@@ -598,9 +714,26 @@
             "en": "I decided to live in a new home near the station."
           },
           "tokens": ["えき", "から", "ちかい", "しんきょ", "に", "すむ", "ことにしました"],
-          "distractors": ["わたし"],
+          "distractors": ["やちん"],
           "alternatives": [["ちかい", "しんきょ", "に", "えき", "から", "すむ", "ことにしました"]],
           "key": "one-76-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kobe", "live-v", "kotonishimashita"],
+          "jp": "こうべにすむことにしました",
+          "meaning": {
+            "id": "Saya memutuskan untuk tinggal di Kobe.",
+            "en": "I decided to live in Kobe."
+          },
+          "decoys": [
+            {
+              "id": "uang sewa rumah",
+              "en": "rent"
+            }
+          ],
+          "key": "one-77-l06j"
         },
         {
           "kind": "drill",
@@ -621,44 +754,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kobe", "live-v", "kotonishimashita"],
-          "jp": "こうべにすむことにしました",
-          "meaning": {
-            "id": "Saya memutuskan untuk tinggal di Kobe.",
-            "en": "I decided to live in Kobe."
-          },
-          "decoys": [
-            {
-              "id": "kamu",
-              "en": "you"
-            }
-          ],
-          "key": "one-77-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "before": "あなた",
-          "after": "せいとです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-87-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["self", "exchange"],
           "meaning": {
             "id": "Saya adalah pelajar asing.",
             "en": "I am a foreign student."
           },
           "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["せんせい"],
+          "distractors": ["しききん"],
           "key": "one-78-l06"
         },
         {
@@ -702,6 +804,20 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "before": "あなた",
+          "after": "せいとです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-87-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
           "words": ["self", "student"],
           "jp": "わたしはがくせいです",
@@ -723,11 +839,6 @@
           "key": "one-88-l03"
         },
         {
-          "key": "one-92-l05",
-          "kind": "match",
-          "words": ["exchange", "japanese", "indonesian", "person"]
-        },
-        {
           "kind": "drill",
           "type": "L04",
           "words": ["self"],
@@ -735,7 +846,7 @@
             "id": "saya",
             "en": "I"
           },
-          "choices": ["わたし", "しんきょ", "のっている"],
+          "choices": ["わたし", "まどり", "てんきん"],
           "answer": 0,
           "key": "one-90-l04"
         },
@@ -764,12 +875,12 @@
               "en": "job transfer"
             },
             {
-              "id": "rumah baru",
-              "en": "new home"
+              "id": "denah ruangan",
+              "en": "floor plan"
             },
             {
-              "id": "pindah rumah",
-              "en": "to move house"
+              "id": "agen properti",
+              "en": "real estate agent"
             }
           ],
           "answer": 0,
@@ -835,7 +946,7 @@
         {
           "cards": [
             {
-              "words": ["tenkin", "shinkyo"]
+              "words": ["tenkin", "shinkyo", "yachin"]
             }
           ],
           "exercises": [
@@ -854,17 +965,21 @@
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["shikikin", "fudousanya", "madori"]
+            }
+          ],
           "exercises": [
             "one-76-l06",
-            "one-86-l04",
+            "s1-match-rent",
             "one-77-l06j",
-            "one-87-l09",
+            "one-86-l04",
             "one-78-l06",
             "one-85-l02",
             "one-79-l06j",
+            "one-87-l09",
             "one-88-l03",
-            "one-92-l05",
             "one-90-l04",
             "one-96-l09",
             "one-107-l03"
@@ -881,6 +996,12 @@
       "cards": [
         {
           "words": ["ooya", "keiyaku-suru", "kotoninarimashita"]
+        },
+        {
+          "words": ["kagu", "kaden"]
+        },
+        {
+          "words": ["hiatari", "hitorigurashi"]
         },
         {
           "pattern": "koto-ni-naru",
@@ -1057,6 +1178,61 @@
           "words": ["ooya", "keiyaku-suru", "kotoninarimashita"]
         },
         {
+          "key": "s2-match-home",
+          "kind": "match",
+          "words": ["kagu", "kaden", "hiatari", "hitorigurashi"]
+        },
+        {
+          "key": "s2-listen-hitori",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "koto-ni-suru",
+              "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+              "jp": "こうべでひとりぐらしをすることにしました",
+              "meaning": {
+                "id": "Saya memutuskan hidup sendiri di Kobe.",
+                "en": "I decided to live alone in Kobe."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+                "jp": "こうべでひとりぐらしをすることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan hidup sendiri di Kobe.",
+                  "en": "I decided to live alone in Kobe."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+                "jp": "ふどうさんやでアパートをかりることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+                  "en": "I decided to rent an apartment through a real estate agent."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["kobe", "live-v", "kotonishimashita"],
+                "jp": "こうべにすむことにしました",
+                "meaning": {
+                  "id": "Saya memutuskan untuk tinggal di Kobe.",
+                  "en": "I decided to live in Kobe."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "japanese"],
@@ -1066,7 +1242,7 @@
           },
           "tokens": ["わたし", "は", "にほんじん", "です"],
           "distractors": ["ひっこす"],
-          "key": "two-129-l06"
+          "key": "two-126-l06"
         },
         {
           "kind": "drill",
@@ -1088,7 +1264,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-130-l02"
+          "key": "two-127-l02"
         },
         {
           "kind": "drill",
@@ -1102,7 +1278,7 @@
           "after": "せんせいじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-131-l09"
+          "key": "two-128-l09"
         },
         {
           "kind": "drill",
@@ -1124,7 +1300,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
+          "key": "two-125-l03"
         },
         {
           "kind": "drill",
@@ -1141,12 +1317,12 @@
               "en": "it has been decided that"
             },
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "agen properti",
+              "en": "real estate agent"
             }
           ],
           "answer": 0,
-          "key": "two-134-l02"
+          "key": "two-131-l02"
         },
         {
           "kind": "drill",
@@ -1158,7 +1334,7 @@
           },
           "tokens": ["わたし", "は", "インドネシアじん", "です"],
           "distractors": ["てんきん"],
-          "key": "two-136-l06"
+          "key": "two-133-l06"
         },
         {
           "kind": "drill",
@@ -1180,7 +1356,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-135-l03"
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
@@ -1197,12 +1373,12 @@
               "en": "it has been decided that"
             },
             {
-              "id": "rumah baru",
-              "en": "new home"
+              "id": "denah ruangan",
+              "en": "floor plan"
             }
           ],
           "answer": 0,
-          "key": "two-141-l02"
+          "key": "two-138-l02"
         },
         {
           "kind": "drill",
@@ -1214,7 +1390,7 @@
           },
           "tokens": ["あなた", "は", "がくせい", "です"],
           "distractors": ["ことになりました"],
-          "key": "two-143-l06"
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
@@ -1231,12 +1407,12 @@
               "en": "it has been decided that"
             },
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "agen properti",
+              "en": "real estate agent"
             }
           ],
           "answer": 0,
-          "key": "two-133-l03"
+          "key": "two-130-l03"
         },
         {
           "kind": "drill",
@@ -1247,8 +1423,8 @@
             "en": "It has been decided that I work at a company in Kobe."
           },
           "tokens": ["こうべ", "の", "かいしゃ", "で", "はたらく", "ことになりました"],
-          "distractors": ["てんきん"],
-          "key": "two-170-l06"
+          "distractors": ["ことにしました"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
@@ -1260,7 +1436,7 @@
           },
           "tokens": ["あなた", "は", "せんせい", "です"],
           "distractors": ["けいやくする"],
-          "key": "two-172-l06"
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
@@ -1270,9 +1446,9 @@
             "id": "pemilik rumah sewa",
             "en": "landlord"
           },
-          "choices": ["おおやさん", "ことになりました", "てんきん"],
+          "choices": ["おおやさん", "かでん", "けいやくする"],
           "answer": 0,
-          "key": "two-177-l04"
+          "key": "two-174-l04"
         },
         {
           "kind": "drill",
@@ -1286,7 +1462,7 @@
           "after": "インドネシアじんじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-188-l09"
+          "key": "two-185-l09"
         },
         {
           "kind": "drill",
@@ -1296,9 +1472,9 @@
             "id": "membuat kontrak",
             "en": "to sign a contract"
           },
-          "choices": ["けいやくする", "ことになりました", "しんきょ"],
+          "choices": ["けいやくする", "かでん", "ことになりました"],
           "answer": 0,
-          "key": "two-181-l04"
+          "key": "two-178-l04"
         },
         {
           "kind": "drill",
@@ -1315,7 +1491,7 @@
               "en": "it has been decided that"
             }
           ],
-          "key": "two-173-l06j"
+          "key": "two-170-l06j"
         },
         {
           "kind": "drill",
@@ -1329,19 +1505,19 @@
           "after": "がくせいじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-192-l09"
+          "key": "two-189-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kotonishimashita"],
+          "words": ["kagu"],
           "meaning": {
-            "id": "memutuskan untuk",
-            "en": "decided to"
+            "id": "perabot",
+            "en": "furniture"
           },
-          "choices": ["ことにしました", "ことになりました", "けいやくする"],
+          "choices": ["かぐ", "かでん", "けいやくする"],
           "answer": 0,
-          "key": "two-189-l04"
+          "key": "two-186-l04"
         },
         {
           "kind": "drill",
@@ -1352,9 +1528,102 @@
             "en": "Because of a job transfer, I am moving to Kobe."
           },
           "tokens": ["てんきん", "で", "こうべ", "へ", "ひっこす", "ことになりました"],
-          "distractors": ["あなた"],
+          "distractors": ["ひとりぐらし"],
           "alternatives": [["こうべ", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
+          "key": "two-203-l06"
+        },
+        {
+          "kind": "write",
+          "target": "koto-ni-suru",
+          "prompt": {
+            "id": "Tulis: “Saya memutuskan hidup sendiri di Kobe.”",
+            "en": "Write: “I decided to live alone in Kobe.”"
+          },
+          "accept": ["^(?:こうべ|神戸)で(?:ひとりぐらし|一人暮らし)を(?:する)(?:ことにしました)$"],
+          "example": "こうべでひとりぐらしをすることにしました",
+          "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+          "key": "two-204-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "meaning": {
+            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+            "en": "It has been decided that I sign a contract with the landlord."
+          },
+          "tokens": ["おおやさん", "と", "けいやくする", "ことになりました"],
+          "distractors": ["ことにしました"],
           "key": "two-206-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
+          "jp": "てんきんでこうべへひっこすことになりました",
+          "meaning": {
+            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+            "en": "Because of a job transfer, I am moving to Kobe."
+          },
+          "decoys": [
+            {
+              "id": "hidup sendiri",
+              "en": "living alone"
+            }
+          ],
+          "key": "two-205-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": [
+            "わたしはせんせいです",
+            "こうべでひとりぐらしをすることにしました",
+            "こうべのかいしゃではたらくことになりました"
+          ],
+          "answer": 0,
+          "key": "two-213-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keiyaku-suru"],
+          "jp": "けいやくする",
+          "choices": [
+            {
+              "id": "membuat kontrak",
+              "en": "to sign a contract"
+            },
+            {
+              "id": "hidup sendiri",
+              "en": "living alone"
+            },
+            {
+              "id": "alat elektronik rumah",
+              "en": "home appliances"
+            }
+          ],
+          "answer": 0,
+          "key": "two-216-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "before": "あなた",
+          "after": "せいとじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-223-l09"
         },
         {
           "kind": "drill",
@@ -1376,78 +1645,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-215-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["てんきん"],
-          "key": "two-210-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "こうべのかいしゃではたらくことになりました",
-            "おおやさんとけいやくすることになりました"
-          ],
-          "answer": 0,
-          "key": "two-216-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
-          "jp": "てんきんでこうべへひっこすことになりました",
-          "meaning": {
-            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-            "en": "Because of a job transfer, I am moving to Kobe."
-          },
-          "decoys": [
-            {
-              "id": "mahasiswa",
-              "en": "college student"
-            }
-          ],
-          "key": "two-207-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
-          },
-          "before": "あなた",
-          "after": "せいとじゃないです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-217-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "meaning": {
-            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-            "en": "It has been decided that I sign a contract with the landlord."
-          },
-          "tokens": ["おおやさん", "と", "けいやくする", "ことになりました"],
-          "distractors": ["わたし"],
-          "key": "two-208-l06"
+          "key": "two-212-l02"
         },
         {
           "kind": "drill",
@@ -1460,21 +1658,16 @@
               "en": "I am a teacher."
             },
             {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             },
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
             }
           ],
           "answer": 0,
-          "key": "two-218-l03"
-        },
-        {
-          "key": "two-222-l05",
-          "kind": "match",
-          "words": ["country", "hello", "pleased", "regards"]
+          "key": "two-215-l03"
         },
         {
           "kind": "drill",
@@ -1484,53 +1677,9 @@
             "id": "kamu",
             "en": "you"
           },
-          "choices": ["あなた", "ことになりました", "おおやさん"],
+          "choices": ["あなた", "ひとりぐらし", "かでん"],
           "answer": 0,
-          "key": "two-220-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keiyaku-suru"],
-          "jp": "けいやくする",
-          "choices": [
-            {
-              "id": "membuat kontrak",
-              "en": "to sign a contract"
-            },
-            {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
-            },
-            {
-              "id": "rumah baru",
-              "en": "new home"
-            }
-          ],
-          "answer": 0,
-          "key": "two-219-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
-          "choices": [
-            {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
-            },
-            {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
-            },
-            {
-              "id": "Saya memutuskan menyewa apartemen.",
-              "en": "I decided to rent an apartment."
-            }
-          ],
-          "answer": 0,
-          "key": "two-224-l02"
+          "key": "two-217-l04"
         }
       ],
       "sessions": [
@@ -1549,20 +1698,23 @@
           "exercises": [
             "s2-carrier-heya",
             "s2-match-contract",
-            "two-129-l06",
-            "two-130-l02",
-            "two-131-l09",
-            "two-128-l03",
-            "two-134-l02",
-            "two-136-l06",
-            "two-135-l03",
-            "two-141-l02",
-            "two-143-l06",
-            "two-133-l03"
+            "two-126-l06",
+            "two-127-l02",
+            "two-128-l09",
+            "two-125-l03",
+            "two-131-l02",
+            "two-133-l06",
+            "two-132-l03",
+            "two-138-l02",
+            "two-140-l06",
+            "two-130-l03"
           ]
         },
         {
           "cards": [
+            {
+              "words": ["kagu", "kaden"]
+            },
             {
               "pattern": "koto-ni-naru",
               "title": "V(kamus)ことになる",
@@ -1594,34 +1746,38 @@
           ],
           "exercises": [
             "s2-write-keiyaku",
-            "two-170-l06",
+            "two-167-l06",
             "s2-write-tenkin",
-            "two-172-l06",
-            "two-177-l04",
+            "two-169-l06",
+            "two-174-l04",
             "s2-read-kaisha",
             "s2-listen-tenkin",
-            "two-188-l09",
-            "two-181-l04",
-            "two-173-l06j",
-            "two-192-l09",
-            "two-189-l04"
+            "two-185-l09",
+            "two-178-l04",
+            "two-170-l06j",
+            "two-189-l09",
+            "two-186-l04"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["hiatari", "hitorigurashi"]
+            }
+          ],
           "exercises": [
+            "two-203-l06",
+            "two-204-l07",
             "two-206-l06",
-            "two-215-l02",
-            "two-210-l06",
-            "two-216-l04",
-            "two-207-l06j",
-            "two-217-l09",
-            "two-208-l06",
-            "two-218-l03",
-            "two-222-l05",
-            "two-220-l04",
-            "two-219-l03",
-            "two-224-l02"
+            "s2-match-home",
+            "two-205-l06j",
+            "s2-listen-hitori",
+            "two-213-l04",
+            "two-216-l03",
+            "two-223-l09",
+            "two-212-l02",
+            "two-215-l03",
+            "two-217-l04"
           ]
         }
       ]
@@ -1634,7 +1790,10 @@
       },
       "cards": [
         {
-          "words": ["jisui-suru"]
+          "words": ["jisui-suru", "tetsuzuki"]
+        },
+        {
+          "words": ["yakusho", "juusho", "hikkoshiya"]
         },
         {
           "pattern": "yotei-da",
@@ -1798,30 +1957,73 @@
           "words": ["jisui-suru", "yotei", "hikkoshi"]
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "friend", "rina"],
-          "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
-          },
-          "before": "リナさんはわたし",
-          "after": "ともだちです",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-268-l09"
+          "key": "s3-match-office",
+          "kind": "match",
+          "words": ["tetsuzuki", "yakusho", "juusho", "hikkoshiya"]
+        },
+        {
+          "key": "s3-listen-kagu",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "yotei-da",
+              "words": ["sat", "kagu", "buy-v", "yotei"],
+              "jp": "どようびにかぐをかうよていです",
+              "meaning": {
+                "id": "Hari Sabtu saya berencana membeli perabot.",
+                "en": "On Saturday I plan to buy furniture."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["sat", "kagu", "buy-v", "yotei"],
+                "jp": "どようびにかぐをかうよていです",
+                "meaning": {
+                  "id": "Hari Sabtu saya berencana membeli perabot.",
+                  "en": "On Saturday I plan to buy furniture."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+                "jp": "あしたやくしょでてつづきをするよていです",
+                "meaning": {
+                  "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+                  "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["next-week", "hikkosu-v", "yotei"],
+                "jp": "らいしゅうひっこすよていです",
+                "meaning": {
+                  "id": "Saya dijadwalkan pindah minggu depan.",
+                  "en": "I am scheduled to move next week."
+                }
+              }
+            ]
+          ]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["you", "exchange"],
+          "type": "L09",
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["ことにしました"],
-          "key": "three-280-l06"
+          "before": "あなた",
+          "after": "にほんじんじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-266-l09"
         },
         {
           "kind": "drill",
@@ -1834,52 +2036,52 @@
               "en": "to cook for oneself"
             },
             {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             },
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "perabot",
+              "en": "furniture"
             }
           ],
           "answer": 0,
-          "key": "three-263-l03"
+          "key": "three-254-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kotonishimashita"],
-          "jp": "ことにしました",
+          "words": ["tetsuzuki"],
+          "jp": "てつづき",
           "choices": [
             {
-              "id": "memutuskan untuk",
-              "en": "decided to"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             },
             {
               "id": "memasak sendiri",
               "en": "to cook for oneself"
             },
             {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
+              "id": "alat elektronik rumah",
+              "en": "home appliances"
             }
           ],
           "answer": 0,
-          "key": "three-271-l02"
+          "key": "three-262-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "older-sister"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Dia adalah kakak perempuan saya.",
-            "en": "They are my older sister."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "before": "わたし",
-          "after": "あねです",
-          "choices": ["の", "は", "も"],
+          "before": "あなた",
+          "after": "インドネシアじんじゃないです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-275-l09"
+          "key": "three-273-l09"
         },
         {
           "kind": "drill",
@@ -1896,12 +2098,12 @@
               "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-              "en": "I decided to live in a new home near the station."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             }
           ],
           "answer": 0,
-          "key": "three-272-l03"
+          "key": "three-263-l03"
         },
         {
           "kind": "drill",
@@ -1914,16 +2116,38 @@
               "en": "to cook for oneself"
             },
             {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             },
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "perabot",
+              "en": "furniture"
             }
           ],
           "answer": 0,
-          "key": "three-264-l02"
+          "key": "three-255-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tetsuzuki"],
+          "jp": "てつづき",
+          "choices": [
+            {
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
+            },
+            {
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
+            },
+            {
+              "id": "alat elektronik rumah",
+              "en": "home appliances"
+            }
+          ],
+          "answer": 0,
+          "key": "three-261-l03"
         },
         {
           "kind": "drill",
@@ -1934,22 +2158,20 @@
             "en": "At the new home I plan to cook for myself every day."
           },
           "tokens": ["しんきょ", "では", "まいにち", "じすいする", "よてい", "です"],
-          "distractors": ["ひっこす"],
-          "key": "three-287-l06"
+          "distractors": ["やくしょ"],
+          "key": "three-278-l06"
         },
         {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya juga mahasiswa.",
-            "en": "I am a college student too."
+          "kind": "write",
+          "target": "yotei-da",
+          "prompt": {
+            "id": "Tulis: “Hari Sabtu saya berencana membeli perabot.”",
+            "en": "Write: “On Saturday I plan to buy furniture.”"
           },
-          "before": "わたし",
-          "after": "がくせいです",
-          "choices": ["も", "の", "が"],
-          "answer": 0,
-          "key": "three-297-l09"
+          "accept": ["^(?:どようび|土曜日|土曜)に(?:かぐ|家具)を(?:かう|買う)(?:よてい|予定)です$"],
+          "example": "どようびにかぐをかうよていです",
+          "words": ["sat", "kagu", "buy-v", "yotei"],
+          "key": "three-279-l07"
         },
         {
           "kind": "drill",
@@ -1960,20 +2182,8 @@
             "en": "I am scheduled to move next week."
           },
           "tokens": ["らいしゅう", "ひっこす", "よてい", "です"],
-          "distractors": ["おおやさん"],
-          "key": "three-289-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jisui-suru"],
-          "meaning": {
-            "id": "memasak sendiri",
-            "en": "to cook for oneself"
-          },
-          "choices": ["じすいする", "ことになりました", "てんきん"],
-          "answer": 0,
-          "key": "three-298-l04"
+          "distractors": ["ひっこしや"],
+          "key": "three-281-l06"
         },
         {
           "kind": "drill",
@@ -1986,106 +2196,88 @@
           },
           "decoys": [
             {
-              "id": "pindah rumah",
-              "en": "to move house"
+              "id": "kantor pemerintah kota",
+              "en": "city office"
             }
           ],
-          "key": "three-288-l06j"
+          "key": "three-280-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["friend", "student"],
+          "words": ["self", "friend", "rina"],
           "meaning": {
-            "id": "Teman saya juga mahasiswa.",
-            "en": "My friend is a college student too."
+            "id": "Rina adalah teman saya.",
+            "en": "Rina is my friend."
           },
-          "before": "ともだち",
-          "after": "がくせいです",
-          "choices": ["も", "の", "が"],
+          "before": "リナさんはわたし",
+          "after": "ともだちです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "three-301-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["next-week", "hikkosu-v", "yotei"],
-          "jp": "らいしゅうひっこすよていです",
-          "meaning": {
-            "id": "Saya dijadwalkan pindah minggu depan.",
-            "en": "I am scheduled to move next week."
-          },
-          "decoys": [
-            {
-              "id": "pemilik rumah sewa",
-              "en": "landlord"
-            }
-          ],
-          "key": "three-290-l06j"
+          "key": "three-288-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkyo"],
+          "words": ["jisui-suru"],
           "meaning": {
-            "id": "rumah baru",
-            "en": "new home"
+            "id": "memasak sendiri",
+            "en": "to cook for oneself"
           },
-          "choices": ["しんきょ", "じすいする", "てんきん"],
+          "choices": ["じすいする", "ひっこしや", "ひとりぐらし"],
           "answer": 0,
-          "key": "three-302-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this", "book"],
-          "meaning": {
-            "id": "Ini adalah buku.",
-            "en": "This is a book."
-          },
-          "before": "これ",
-          "after": "ほんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-305-l09"
+          "key": "three-289-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Saya memutuskan hidup sendiri di Kobe.",
+            "en": "I decided to live alone in Kobe."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "tokens": ["こうべ", "で", "ひとりぐらし", "を", "する", "ことにしました"],
           "distractors": ["じすいする"],
-          "key": "three-293-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kotoninarimashita"],
-          "meaning": {
-            "id": "sudah diputuskan bahwa",
-            "en": "it has been decided that"
-          },
-          "choices": ["ことになりました", "じすいする", "けいやくする"],
-          "answer": 0,
-          "key": "three-306-l04"
+          "alternatives": [["ひとりぐらし", "を", "こうべ", "で", "する", "ことにしました"]],
+          "key": "three-287-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "pencil"],
+          "words": ["self", "older-sister"],
           "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
+            "id": "Dia adalah kakak perempuan saya.",
+            "en": "They are my older sister."
           },
-          "before": "それ",
-          "after": "えんぴつです",
-          "choices": ["は", "の", "に"],
+          "before": "わたし",
+          "after": "あねです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "three-309-l09"
+          "key": "three-292-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tetsuzuki"],
+          "meaning": {
+            "id": "prosedur, urusan administrasi",
+            "en": "procedure, paperwork"
+          },
+          "choices": ["てつづき", "ひっこしや", "じすいする"],
+          "answer": 0,
+          "key": "three-293-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["ことにしました"],
+          "key": "three-291-l06"
         },
         {
           "kind": "drill",
@@ -2096,11 +2288,11 @@
             "en": "On Saturday I am scheduled to sign a contract with the landlord."
           },
           "tokens": ["どようび", "に", "おおやさん", "と", "けいやくする", "よてい", "です"],
-          "distractors": ["てんきん"],
+          "distractors": ["じゅうしょ"],
           "alternatives": [
             ["おおやさん", "と", "どようび", "に", "けいやくする", "よてい", "です"]
           ],
-          "key": "three-339-l06"
+          "key": "three-324-l06"
         },
         {
           "kind": "drill",
@@ -2113,28 +2305,29 @@
               "en": "I am scheduled to move next week."
             },
             {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
             },
             {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
             }
           ],
           "answer": 0,
-          "key": "three-348-l02"
+          "key": "three-333-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["sat", "kagu", "buy-v", "yotei"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Hari Sabtu saya berencana membeli perabot.",
+            "en": "On Saturday I plan to buy furniture."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["ことにしました"],
-          "key": "three-341-l06"
+          "tokens": ["どようび", "に", "かぐ", "を", "かう", "よてい", "です"],
+          "distractors": ["てつづき"],
+          "alternatives": [["かぐ", "を", "どようび", "に", "かう", "よてい", "です"]],
+          "key": "three-326-l06"
         },
         {
           "kind": "drill",
@@ -2146,11 +2339,11 @@
           },
           "choices": [
             "わたしはせいとです",
-            "どようびにおおやさんとけいやくするよていです",
-            "おおやさんとけいやくすることになりました"
+            "どようびにかぐをかうよていです",
+            "こうべでひとりぐらしをすることにしました"
           ],
           "answer": 0,
-          "key": "three-349-l04"
+          "key": "three-334-l04"
         },
         {
           "kind": "drill",
@@ -2163,42 +2356,37 @@
           },
           "decoys": [
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "alamat",
+              "en": "address"
             }
           ],
-          "key": "three-340-l06j"
+          "key": "three-327-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["over-n", "person", "teacher"],
+          "words": ["dictionary", "which"],
           "meaning": {
-            "id": "Orang di sana itu adalah guru.",
-            "en": "That person over there is a teacher."
+            "id": "Kamusnya yang mana?",
+            "en": "Which one is the dictionary?"
           },
-          "before": "あのひと",
-          "after": "せんせいです",
+          "before": "じしょ",
+          "after": "どれですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-350-l09"
+          "key": "three-335-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "jp": "おおやさんとけいやくすることになりました",
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-            "en": "It has been decided that I sign a contract with the landlord."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
-          "decoys": [
-            {
-              "id": "rumah baru",
-              "en": "new home"
-            }
-          ],
-          "key": "three-342-l06j"
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["てつづき"],
+          "key": "three-328-l06"
         },
         {
           "kind": "drill",
@@ -2211,21 +2399,21 @@
               "en": "I am a pupil."
             },
             {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
             },
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             }
           ],
           "answer": 0,
-          "key": "three-351-l03"
+          "key": "three-336-l03"
         },
         {
-          "key": "three-355-l05",
+          "key": "three-340-l05",
           "kind": "match",
-          "words": ["morning", "evening", "thanks", "sorry"]
+          "words": ["indonesia", "country", "hello", "pleased"]
         },
         {
           "kind": "drill",
@@ -2235,60 +2423,52 @@
             "id": "mahasiswa",
             "en": "college student"
           },
-          "choices": ["がくせい", "じすいする", "けいやくする"],
+          "choices": ["がくせい", "ひっこしや", "やくしょ"],
           "answer": 0,
-          "key": "three-353-l04"
+          "key": "three-338-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kotonishimashita"],
-          "jp": "ことにしました",
+          "words": ["yakusho"],
+          "jp": "やくしょ",
           "choices": [
             {
-              "id": "memutuskan untuk",
-              "en": "decided to"
+              "id": "kantor pemerintah kota",
+              "en": "city office"
             },
             {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
+              "id": "jasa pindahan",
+              "en": "moving company"
             },
             {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
+              "id": "alamat",
+              "en": "address"
             }
           ],
           "answer": 0,
-          "key": "three-352-l03"
+          "key": "three-337-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["tenkin"],
-          "jp": "てんきん",
-          "choices": [
-            {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
-            },
-            {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
-            },
-            {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
-            }
-          ],
+          "type": "L09",
+          "words": ["this", "dictionary"],
+          "meaning": {
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
+          },
+          "before": "これ",
+          "after": "じしょです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-354-l02"
+          "key": "three-344-l09"
         }
       ],
       "sessions": [
         {
           "cards": [
             {
-              "words": ["jisui-suru"]
+              "words": ["jisui-suru", "tetsuzuki"]
             },
             {
               "pattern": "yotei-da",
@@ -2324,48 +2504,52 @@
             "s3-read-keiyaku",
             "s3-write-hikkosu",
             "s3-match-plan",
-            "three-268-l09",
-            "three-280-l06",
+            "three-266-l09",
             "s3-write-keiyaku",
+            "three-254-l03",
+            "three-262-l02",
+            "three-273-l09",
             "three-263-l03",
-            "three-271-l02",
-            "three-275-l09",
-            "three-272-l03",
-            "three-264-l02"
+            "three-255-l02",
+            "three-261-l03"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "words": ["yakusho", "juusho", "hikkoshiya"]
+            }
+          ],
           "exercises": [
+            "three-278-l06",
+            "three-279-l07",
+            "three-281-l06",
+            "s3-match-office",
+            "three-280-l06j",
+            "s3-listen-kagu",
+            "three-288-l09",
+            "three-289-l04",
             "three-287-l06",
-            "three-297-l09",
-            "three-289-l06",
-            "three-298-l04",
-            "three-288-l06j",
-            "three-301-l09",
-            "three-290-l06j",
-            "three-302-l04",
-            "three-305-l09",
-            "three-293-l06",
-            "three-306-l04",
-            "three-309-l09"
+            "three-292-l09",
+            "three-293-l04",
+            "three-291-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-339-l06",
-            "three-348-l02",
-            "three-341-l06",
-            "three-349-l04",
-            "three-340-l06j",
-            "three-350-l09",
-            "three-342-l06j",
-            "three-351-l03",
-            "three-355-l05",
-            "three-353-l04",
-            "three-352-l03",
-            "three-354-l02"
+            "three-324-l06",
+            "three-333-l02",
+            "three-326-l06",
+            "three-334-l04",
+            "three-327-l06j",
+            "three-335-l09",
+            "three-328-l06",
+            "three-336-l03",
+            "three-340-l05",
+            "three-338-l04",
+            "three-337-l03",
+            "three-344-l09"
           ]
         }
       ]
@@ -2556,6 +2740,56 @@
           "words": ["tenkin", "ooya", "jisui-suru", "shinkyo"]
         },
         {
+          "key": "s4-read-tetsuzuki",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "yotei-da",
+              "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+              "jp": "あしたやくしょでてつづきをするよていです",
+              "meaning": {
+                "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+                "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+                "jp": "あしたやくしょでてつづきをするよていです",
+                "meaning": {
+                  "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+                  "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["sat", "kagu", "buy-v", "yotei"],
+                "jp": "どようびにかぐをかうよていです",
+                "meaning": {
+                  "id": "Hari Sabtu saya berencana membeli perabot.",
+                  "en": "On Saturday I plan to buy furniture."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+                "jp": "ふどうさんやでアパートをかりることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+                  "en": "I decided to rent an apartment through a real estate agent."
+                }
+              }
+            ]
+          ]
+        },
+        {
           "key": "s4-write-kaisha",
           "kind": "write",
           "target": "koto-ni-naru",
@@ -2604,103 +2838,91 @@
           "alternatives": [
             ["こうべ", "の", "かいしゃ", "で", "らいげつ", "から", "はたらく", "よてい", "です"]
           ],
-          "key": "four-392-l06"
+          "key": "four-377-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["box", "mittsu"],
+          "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+            "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
-          "before": "はこ",
-          "after": "みっつです",
-          "choices": ["は", "の", "に"],
+          "before": "あしたやくしょ",
+          "after": "てつづきをするよていです",
+          "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "four-401-l09"
+          "key": "four-386-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "jp": "おおやさんとけいやくすることになりました",
+          "words": ["kotonishimashita"],
+          "jp": "ことにしました",
           "choices": [
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "memutuskan untuk",
+              "en": "decided to"
             },
             {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
+              "id": "jasa pindahan",
+              "en": "moving company"
             },
             {
-              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-              "en": "Because of a job transfer, I am moving to Kobe."
+              "id": "alamat",
+              "en": "address"
             }
           ],
           "answer": 0,
-          "key": "four-398-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["てんきん"],
-          "key": "four-399-l06"
+          "key": "four-381-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kotoninarimashita"],
-          "jp": "ことになりました",
+          "words": ["tenkin"],
+          "jp": "てんきん",
           "choices": [
             {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
+              "id": "pindah tugas kerja",
+              "en": "job transfer"
             },
             {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
+              "id": "jasa pindahan",
+              "en": "moving company"
             },
             {
-              "id": "membuat kontrak",
-              "en": "to sign a contract"
+              "id": "alamat",
+              "en": "address"
             }
           ],
           "answer": 0,
-          "key": "four-404-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cup", "how-many"],
-          "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
-          },
-          "before": "コップ",
-          "after": "いくつですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "four-408-l09"
+          "key": "four-389-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "tokens": ["あなた", "は", "にほんじん", "です"],
           "distractors": ["ことにしました"],
-          "key": "four-406-l06"
+          "key": "four-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["over-n", "person", "teacher"],
+          "meaning": {
+            "id": "Orang di sana itu adalah guru.",
+            "en": "That person over there is a teacher."
+          },
+          "before": "あのひと",
+          "after": "せんせいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "four-393-l09"
         },
         {
           "kind": "drill",
@@ -2712,75 +2934,130 @@
           },
           "choices": [
             "らいげつからこうべのかいしゃではたらくよていです",
-            "どようびにおおやさんとけいやくするよていです",
-            "てんきんでこうべへひっこすことになりました"
+            "あしたやくしょでてつづきをするよていです",
+            "こうべでひとりぐらしをすることにしました"
           ],
           "answer": 0,
-          "key": "four-420-l04"
+          "key": "four-402-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+            "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "tokens": ["あした", "やくしょ", "で", "てつづき", "を", "する", "よてい", "です"],
           "distractors": ["てんきん"],
-          "key": "four-421-l06"
+          "alternatives": [
+            ["てつづき", "を", "あした", "やくしょ", "で", "する", "よてい", "です"]
+          ],
+          "key": "four-403-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["cup", "futatsu"],
+          "words": ["that-n", "pen", "ballpoint"],
           "meaning": {
-            "id": "Gelasnya dua.",
-            "en": "There are two glasses."
+            "id": "Pena itu adalah bolpoin.",
+            "en": "That pen is a ballpoint pen."
           },
-          "before": "コップ",
-          "after": "ふたつです",
+          "before": "そのペン",
+          "after": "ボールペンです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-422-l09"
+          "key": "four-404-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teacher"],
+          "words": ["kotonishimashita"],
           "meaning": {
-            "id": "guru",
-            "en": "teacher"
+            "id": "memutuskan untuk",
+            "en": "decided to"
           },
-          "choices": ["せんせい", "じすいする", "てんきん"],
+          "choices": ["ことにしました", "ひっこしや", "じゅうしょ"],
           "answer": 0,
-          "key": "four-423-l04"
+          "key": "four-406-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
           "distractors": ["ひっこす"],
-          "key": "four-425-l06"
+          "key": "four-408-l06"
+        },
+        {
+          "kind": "write",
+          "target": "yotei-da",
+          "prompt": {
+            "id": "Tulis: “Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.”",
+            "en": "Write: “Tomorrow I am scheduled to do the paperwork at the city office.”"
+          },
+          "accept": [
+            "^(?:あした|明日)(?:やくしょ|役所)で(?:てつづき|手続き)を(?:する)(?:よてい|予定)です$"
+          ],
+          "example": "あしたやくしょでてつづきをするよていです",
+          "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+          "key": "four-405-l07"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["plate", "itsutsu"],
+          "words": ["this", "what"],
           "meaning": {
-            "id": "Piringnya lima.",
-            "en": "There are five plates."
+            "id": "Ini apa?",
+            "en": "What is this?"
           },
-          "before": "さら",
-          "after": "いつつです",
+          "before": "これ",
+          "after": "なんですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-426-l09"
+          "key": "four-409-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinkyo"],
+          "meaning": {
+            "id": "rumah baru",
+            "en": "new home"
+          },
+          "choices": ["しんきょ", "ひっこしや", "じすいする"],
+          "answer": 0,
+          "key": "four-410-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
+          },
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["てんきん"],
+          "key": "four-412-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["box", "how-many"],
+          "meaning": {
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
+          },
+          "before": "はこ",
+          "after": "いくつですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "four-413-l09"
         },
         {
           "kind": "drill",
@@ -2792,75 +3069,23 @@
           },
           "choices": [
             "こうべにすむことにしました",
-            "らいげつからこうべのかいしゃではたらくよていです",
-            "らいしゅうひっこすよていです"
+            "あしたやくしょでてつづきをするよていです",
+            "どようびにかぐをかうよていです"
           ],
           "answer": 0,
-          "key": "four-424-l04"
+          "key": "four-411-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["てんきん"],
-          "key": "four-429-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["paper", "two", "mai"],
-          "meaning": {
-            "id": "Kertasnya dua lembar.",
-            "en": "There are two sheets of paper."
-          },
-          "before": "かみ",
-          "after": "にまいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "four-430-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["pupil"],
-          "meaning": {
-            "id": "murid",
-            "en": "pupil"
-          },
-          "choices": ["せいと", "じすいする", "おおやさん"],
-          "answer": 0,
-          "key": "four-427-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
-          },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["しんきょ"],
-          "key": "four-433-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["pen", "ippon"],
-          "meaning": {
-            "id": "Penanya satu batang.",
-            "en": "There is one pen."
-          },
-          "before": "ペン",
-          "after": "いっぽんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "four-434-l09"
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["ことにしました"],
+          "key": "four-416-l06"
         }
       ],
       "sessions": [
@@ -2871,31 +3096,31 @@
             "s4-read-jadwal",
             "s4-match-mix",
             "s4-write-kaisha",
-            "four-392-l06",
-            "four-401-l09",
+            "four-377-l06",
+            "four-386-l09",
             "s4-write-jisui",
-            "four-398-l03",
-            "four-399-l06",
-            "four-404-l02",
-            "four-408-l09",
-            "four-406-l06"
+            "four-381-l03",
+            "four-389-l02",
+            "s4-read-tetsuzuki",
+            "four-391-l06",
+            "four-393-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-420-l04",
-            "four-421-l06",
-            "four-422-l09",
-            "four-423-l04",
-            "four-425-l06",
-            "four-426-l09",
-            "four-424-l04",
-            "four-429-l06",
-            "four-430-l09",
-            "four-427-l04",
-            "four-433-l06",
-            "four-434-l09"
+            "four-402-l04",
+            "four-403-l06",
+            "four-404-l09",
+            "four-406-l04",
+            "four-408-l06",
+            "four-405-l07",
+            "four-409-l09",
+            "four-410-l04",
+            "four-412-l06",
+            "four-413-l09",
+            "four-411-l04",
+            "four-416-l06"
           ]
         }
       ]
@@ -2947,6 +3172,92 @@
           ],
           "example": "らいげつからこうべのかいしゃではたらくよていです",
           "words": ["next-month", "kobe", "company", "work-v", "yotei"]
+        },
+        {
+          "key": "palm-read-hitori",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "koto-ni-suru",
+              "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+              "jp": "こうべでひとりぐらしをすることにしました",
+              "meaning": {
+                "id": "Saya memutuskan hidup sendiri di Kobe.",
+                "en": "I decided to live alone in Kobe."
+              }
+            },
+            {
+              "pattern": "yotei-da",
+              "words": ["sat", "kagu", "buy-v", "yotei"],
+              "jp": "どようびにかぐをかうよていです",
+              "meaning": {
+                "id": "Hari Sabtu saya berencana membeli perabot.",
+                "en": "On Saturday I plan to buy furniture."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+                "jp": "こうべでひとりぐらしをすることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan hidup sendiri di Kobe.",
+                  "en": "I decided to live alone in Kobe."
+                }
+              },
+              {
+                "pattern": "yotei-da",
+                "words": ["sat", "kagu", "buy-v", "yotei"],
+                "jp": "どようびにかぐをかうよていです",
+                "meaning": {
+                  "id": "Hari Sabtu saya berencana membeli perabot.",
+                  "en": "On Saturday I plan to buy furniture."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+                "jp": "ふどうさんやでアパートをかりることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+                  "en": "I decided to rent an apartment through a real estate agent."
+                }
+              },
+              {
+                "pattern": "yotei-da",
+                "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+                "jp": "あしたやくしょでてつづきをするよていです",
+                "meaning": {
+                  "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+                  "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["kobe", "live-v", "kotonishimashita"],
+                "jp": "こうべにすむことにしました",
+                "meaning": {
+                  "id": "Saya memutuskan untuk tinggal di Kobe.",
+                  "en": "I decided to live in Kobe."
+                }
+              },
+              {
+                "pattern": "yotei-da",
+                "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
+                "jp": "しんきょではまいにちじすいするよていです",
+                "meaning": {
+                  "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
+                  "en": "At the new home I plan to cook for myself every day."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "palm-listen",
@@ -3047,129 +3358,107 @@
           "alternatives": [
             ["こうべ", "の", "まち", "を", "ともだち", "と", "あるく", "ことにしました"]
           ],
-          "key": "palm-464-l06"
+          "key": "palm-446-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["wallet", "thousand", "yen"],
+          "words": ["friend", "three", "nin"],
           "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
+            "id": "Temannya tiga orang.",
+            "en": "There are three friends."
           },
-          "before": "さいふ",
-          "after": "せんえんです",
+          "before": "ともだち",
+          "after": "さんにんです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "palm-471-l09"
+          "key": "palm-453-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
           "meaning": {
-            "id": "Saya memutuskan menyewa apartemen.",
-            "en": "I decided to rent an apartment."
+            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+            "en": "Because of a job transfer, I am moving to Kobe."
           },
           "choices": [
-            "アパートをかりることにしました",
+            "てんきんでこうべへひっこすことになりました",
             "ともだちとこうべのまちをあるくことにしました",
-            "らいげつからこうべのかいしゃではたらくよていです"
+            "らいしゅうひっこすよていです"
           ],
           "answer": 0,
-          "key": "palm-472-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-          "jp": "しんきょではまいにちじすいするよていです",
-          "choices": [
-            {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
-            },
-            {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
-            },
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-473-l03"
+          "key": "palm-464-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["けいやくする"],
-          "key": "palm-469-l06"
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["てんきん"],
+          "key": "palm-451-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "jp": "こうべのかいしゃではたらくことになりました",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "jp": "どようびにおおやさんとけいやくするよていです",
           "choices": [
             {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
             },
+            {
+              "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+              "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+            },
+            {
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-457-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "jp": "おおやさんとけいやくすることになりました",
+          "choices": [
             {
               "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
               "en": "It has been decided that I sign a contract with the landlord."
             },
             {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
+              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+              "en": "I decided to walk around Kobe with a friend."
+            },
+            {
+              "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+              "en": "Tomorrow I am scheduled to do the paperwork at the city office."
             }
           ],
           "answer": 0,
-          "key": "palm-470-l02"
+          "key": "palm-455-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["cup-k", "five", "hundred", "yen"],
+          "words": ["pencil", "sanbon"],
           "meaning": {
-            "id": "Cangkirnya lima ratus yen.",
-            "en": "The cup is five hundred yen."
+            "id": "Pensilnya tiga batang.",
+            "en": "There are three pencils."
           },
-          "before": "カップ",
-          "after": "ごひゃくえんです",
+          "before": "えんぴつ",
+          "after": "さんぼんです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "palm-476-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["next-week", "hikkosu-v", "yotei"],
-          "jp": "らいしゅうひっこすよていです",
-          "choices": [
-            {
-              "id": "Saya dijadwalkan pindah minggu depan.",
-              "en": "I am scheduled to move next week."
-            },
-            {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
-            },
-            {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-478-l03"
+          "key": "palm-458-l09"
         }
       ],
       "sessions": [
@@ -3177,17 +3466,17 @@
           "cards": [],
           "exercises": [
             "palm-suru",
+            "palm-read-hitori",
             "palm-listen",
-            "palm-464-l06",
-            "palm-471-l09",
-            "palm-472-l04",
-            "palm-473-l03",
+            "palm-446-l06",
+            "palm-453-l09",
+            "palm-464-l04",
             "palm-naru",
-            "palm-469-l06",
-            "palm-470-l02",
+            "palm-451-l06",
+            "palm-457-l02",
             "palm-yotei",
-            "palm-476-l09",
-            "palm-478-l03"
+            "palm-455-l03",
+            "palm-458-l09"
           ]
         }
       ]
@@ -3239,6 +3528,106 @@
           "accept": ["^(?:らいしゅう|来週)(?:ひっこす|引っ越す)(?:よてい|予定)です$"],
           "example": "らいしゅうひっこすよていです",
           "words": ["next-week", "hikkosu-v", "yotei"]
+        },
+        {
+          "key": "rev-read-kagu",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": "yotei-da",
+              "words": ["sat", "kagu", "buy-v", "yotei"],
+              "jp": "どようびにかぐをかうよていです",
+              "meaning": {
+                "id": "Hari Sabtu saya berencana membeli perabot.",
+                "en": "On Saturday I plan to buy furniture."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["sat", "kagu", "buy-v", "yotei"],
+                "jp": "どようびにかぐをかうよていです",
+                "meaning": {
+                  "id": "Hari Sabtu saya berencana membeli perabot.",
+                  "en": "On Saturday I plan to buy furniture."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+                "jp": "あしたやくしょでてつづきをするよていです",
+                "meaning": {
+                  "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+                  "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+                "jp": "こうべでひとりぐらしをすることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan hidup sendiri di Kobe.",
+                  "en": "I decided to live alone in Kobe."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "rev-listen-fudousan",
+          "kind": "listen",
+          "lines": [
+            {
+              "pattern": "koto-ni-suru",
+              "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+              "jp": "ふどうさんやでアパートをかりることにしました",
+              "meaning": {
+                "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+                "en": "I decided to rent an apartment through a real estate agent."
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+                "jp": "ふどうさんやでアパートをかりることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+                  "en": "I decided to rent an apartment through a real estate agent."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+                "jp": "こうべでひとりぐらしをすることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan hidup sendiri di Kobe.",
+                  "en": "I decided to live alone in Kobe."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-ni-suru",
+                "words": ["apartment", "borrow-v", "kotonishimashita"],
+                "jp": "アパートをかりることにしました",
+                "meaning": {
+                  "id": "Saya memutuskan menyewa apartemen.",
+                  "en": "I decided to rent an apartment."
+                }
+              }
+            ]
+          ]
         },
         {
           "key": "rev-listen",
@@ -3327,6 +3716,21 @@
           ]
         },
         {
+          "key": "rev-match-rent",
+          "kind": "match",
+          "words": ["yachin", "shikikin", "fudousanya", "madori"]
+        },
+        {
+          "key": "rev-match-home",
+          "kind": "match",
+          "words": ["kagu", "kaden", "hiatari", "hitorigurashi"]
+        },
+        {
+          "key": "rev-match-office",
+          "kind": "match",
+          "words": ["tetsuzuki", "yakusho", "juusho", "hikkoshiya"]
+        },
+        {
           "key": "rev-match-move",
           "kind": "match",
           "words": ["hikkosu-v", "tenkin", "shinkyo", "kotonishimashita"]
@@ -3344,100 +3748,41 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "words": ["yachin"],
           "meaning": {
-            "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-            "en": "I decided to live in a new home near the station."
+            "id": "uang sewa rumah",
+            "en": "rent"
           },
-          "choices": [
-            "えきからちかいしんきょにすむことにしました",
-            "ともだちとこうべのまちをあるくことにしました",
-            "しんきょではまいにちじすいするよていです"
-          ],
+          "choices": ["やちん", "ひっこしや", "じゅうしょ"],
           "answer": 0,
-          "key": "review-496-l04"
+          "key": "review-481-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["おおやさん"],
-          "key": "review-498-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-          "jp": "らいげつからこうべのかいしゃではたらくよていです",
-          "choices": [
-            {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
-            },
-            {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
-            },
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            }
-          ],
-          "answer": 0,
-          "key": "review-499-l03"
+          "tokens": ["ふどうさんや", "で", "アパート", "を", "かりる", "ことにしました"],
+          "distractors": ["やちん"],
+          "alternatives": [["アパート", "を", "ふどうさんや", "で", "かりる", "ことにしました"]],
+          "key": "review-477-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["milk", "how-much"],
+          "words": ["wallet", "how-much"],
           "meaning": {
-            "id": "Susunya berapa?",
-            "en": "How much is the milk?"
+            "id": "Dompetnya berapa?",
+            "en": "How much is the wallet?"
           },
-          "before": "ぎゅうにゅう",
+          "before": "さいふ",
           "after": "いくらですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "review-500-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
-          "jp": "どようびにおおやさんとけいやくするよていです",
-          "choices": [
-            {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
-            },
-            {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
-            },
-            {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
-            }
-          ],
-          "answer": 0,
-          "key": "review-497-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["exchange"],
-          "meaning": {
-            "id": "pelajar asing",
-            "en": "foreign student"
-          },
-          "choices": ["りゅうがくせい", "じすいする", "けいやくする"],
-          "answer": 0,
-          "key": "review-501-l04"
+          "key": "review-488-l09"
         },
         {
           "kind": "drill",
@@ -3450,42 +3795,16 @@
               "en": "new home"
             },
             {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
+              "id": "jasa pindahan",
+              "en": "moving company"
             },
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
             }
           ],
           "answer": 0,
-          "key": "review-502-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
-          "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
-          },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["てんきん"],
-          "key": "review-506-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan.",
-            "en": "I eat."
-          },
-          "before": "わたし",
-          "after": "たべます",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "review-508-l09"
+          "key": "review-482-l03"
         }
       ],
       "sessions": [
@@ -3493,21 +3812,21 @@
           "cards": [],
           "exercises": [
             "rev-suru",
-            "rev-listen",
+            "rev-read-kagu",
+            "rev-listen-fudousan",
+            "rev-match-rent",
+            "review-481-l04",
+            "rev-match-home",
+            "review-477-l06",
+            "rev-match-office",
+            "review-488-l09",
             "rev-match-move",
-            "review-496-l04",
-            "review-498-l06",
-            "review-499-l03",
-            "review-500-l09",
             "rev-naru",
             "rev-match-contract",
-            "review-497-l02",
-            "review-501-l04",
-            "review-502-l03",
-            "review-506-l06",
+            "rev-listen",
             "rev-yotei",
             "rev-match-plan",
-            "review-508-l09"
+            "review-482-l03"
           ]
         }
       ]

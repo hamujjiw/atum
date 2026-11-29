@@ -18,6 +18,18 @@ def _build():
         form('kurenai', 'くれない', 'mau ... nggak? (minta tolong santai)', 'will you ...? (casual request)'),
         form('moraenai', 'もらえない', 'bisa ... nggak? (minta tolong santai)', 'could you ...? (casual request)'),
         form('youni-iwaremashita', 'ようにいわれました', 'diminta untuk', 'was told to', 'ように言われました'),
+        n4_word('osusowake', 'おすそわけ', 'berbagi kelebihan (makanan dll.)', 'sharing extras with others', 'お裾分け'),
+        n4_word('okaeshi', 'おかえし', 'balasan hadiah', 'return gift', 'お返し'),
+        n4_word('moushiwakenai', 'もうしわけない', 'merasa sungkan, mohon maaf', 'sorry, inexcusable', '申し訳ない'),
+        n4_word('otagaisama', 'おたがいさま', 'sama-sama saling membantu', 'we are in the same boat', 'お互い様'),
+        n4_word('dougu', 'どうぐ', 'alat, perkakas', 'tool', '道具'),
+        n4_word('hashigo', 'はしご', 'tangga lipat', 'ladder'),
+        n4_word('urusai', 'うるさい', 'berisik', 'noisy'),
+        n4_word('chuui-suru', 'ちゅういする', 'menegur, memperingatkan', 'to warn, to caution', '注意する'),
+        n4_word('rusu', 'るす', 'tidak ada di rumah', 'being away from home', '留守'),
+        n4_word('takuhaibin', 'たくはいびん', 'paket kiriman kurir', 'home delivery parcel', '宅配便'),
+        n4_word('kozutsumi', 'こづつみ', 'paket kecil', 'small package', '小包'),
+        n4_word('azukaru-v', 'あずかる', 'menyimpankan (barang orang)', 'to look after (something)', '預かる'),
     ]
 
     p = N4Paw(
@@ -93,7 +105,20 @@ def _build():
                   'Orang sebelah baik hati.',
                   'The person next door is kind.', 'te-kurenai')
 
+    DOUGU_HOSHII = L('{dougu}を{lend-te}{hoshii-te}です',
+                     'Saya ingin dipinjami alatnya.',
+                     'I would like you to lend me the tool.', 'te-hoshii')
+    HASHIGO_KURENAI = L('{hashigo}を{lend-te}{kurenai}',
+                        'Bisa pinjamin tangga lipatnya?',
+                        'Can you lend me the ladder?', 'te-kurenai')
+    KOZUTSUMI_IWARETA = L('{rusu}の{aida}に{kozutsumi}を{azukaru-v}{youni-iwaremashita}',
+                          'Saya diminta menyimpankan paket kecil selama dia tidak di rumah.',
+                          'I was asked to look after a package while they were away.', 'youni-iwareta')
+
     groups = {
+        'gift': ['osusowake', 'okaeshi', 'moushiwakenai', 'otagaisama'],
+        'tools': ['dougu', 'hashigo', 'urusai', 'chuui-suru'],
+        'parcel': ['rusu', 'takuhaibin', 'kozutsumi', 'azukaru-v'],
         'hoshii-g': ['hoshii-te', 'kaeshite', 'shinaide'],
         'kurenai-g': ['kurenai', 'moraenai', 'kaeshite'],
         'iwareta-g': ['tsutaeru-v', 'dengon', 'youni-iwaremashita'],
@@ -105,7 +130,7 @@ def _build():
             'Aku ingin kamu',
             'I want you to',
             [
-                {'words': groups['hoshii-g']},
+                {'words': [*groups['hoshii-g'], *groups['gift']]},
                 p.pattern(
                     'te-hoshii',
                     'Pakai てほしいです untuk harapan pada orang lain, dan ないでほしいです untuk larangan halus: かさをかしてほしいです.',
@@ -136,6 +161,7 @@ def _build():
                     'Say: at night I want you not to call.',
                 ),
                 match('s1-match-hoshii', groups['hoshii-g']),
+                match('s1-match-gift', groups['gift']),
             ],
         ),
         step(
@@ -143,7 +169,7 @@ def _build():
             'Minta tolong santai',
             'Asking casually',
             [
-                {'words': ['kurenai', 'moraenai']},
+                {'words': ['kurenai', 'moraenai', *groups['tools']]},
                 p.pattern(
                     'te-kurenai',
                     'Pakai てくれない? atau てもらえない? untuk minta tolong santai: ちょっとてつだってくれない?',
@@ -174,6 +200,8 @@ def _build():
                     'Ask casually: can you give the key back?',
                 ),
                 match('s2-match-kurenai', groups['kurenai-g']),
+                match('s2-match-tools', groups['tools']),
+                understand('s2-listen-hashigo', 'listen', [HASHIGO_KURENAI], [DOUGU_HOSHII], [KAGI_KURENAI]),
             ],
         ),
         step(
@@ -181,7 +209,7 @@ def _build():
             'Meneruskan pesan',
             'Passing on a message',
             [
-                {'words': groups['iwareta-g']},
+                {'words': [*groups['iwareta-g'], *groups['parcel']]},
                 p.pattern(
                     'youni-iwareta',
                     'Pakai ようにいわれました untuk meneruskan permintaan orang lain: おおやさんにきまりをまもるようにいわれました.',
@@ -212,6 +240,8 @@ def _build():
                     'Pass it on: the person next door told me to return the book.',
                 ),
                 match('s3-match-iwareta', groups['iwareta-g']),
+                match('s3-match-parcel', groups['parcel']),
+                understand('s3-listen-kozutsumi', 'listen', [KOZUTSUMI_IWARETA], [DENGON_IWARETA], [HASHIGO_KURENAI]),
             ],
         ),
         step(
@@ -223,6 +253,7 @@ def _build():
                 understand('s4-listen-tonari', 'listen', [SHINSETSU, TETSUDAI_KURENAI], [HON_IWARETA, KASA_HOSHII], [DENGON_IWARETA, DENWA_HOSHII]),
                 understand('s4-read-dengon', 'read', [DENGON_IWARETA, HON_HOSHII], [RULE_IWARETA, KAGI_KURENAI], [JITENSHA_MORAENAI, SHINSETSU]),
                 match('s4-match-mix', ['dengon', 'tsutaeru-v', 'kurenai', 'shinaide']),
+                understand('s4-read-kozutsumi', 'read', [KOZUTSUMI_IWARETA], [DOUGU_HOSHII], [HASHIGO_KURENAI]),
                 p.write(
                     's4-write-dengon',
                     'youni-iwareta',
@@ -266,6 +297,7 @@ def _build():
                     'Teruskan pesannya: saya diminta menyampaikan pesan titipan ke pemilik rumah.',
                     'Pass it on: I was told to pass the message on to the landlord.',
                 ),
+                understand('palm-read-dougu', 'read', [DOUGU_HOSHII, KOZUTSUMI_IWARETA], [HASHIGO_KURENAI, DENGON_IWARETA], [KASA_HOSHII, SHINSETSU]),
                 understand('palm-listen', 'listen', [DENWA_HOSHII, RULE_IWARETA], [KASA_HOSHII, HON_IWARETA], [KAGI_KURENAI, SHINSETSU]),
             ],
         ),
@@ -296,6 +328,8 @@ def _build():
                     'Teruskan pesannya: saya diminta pemilik rumah menaati peraturan.',
                     'Pass it on: the landlord told me to follow the rules.',
                 ),
+                understand('rev-read-hashigo', 'read', [HASHIGO_KURENAI], [DOUGU_HOSHII], [KAGI_KURENAI]),
+                understand('rev-listen-kozutsumi', 'listen', [KOZUTSUMI_IWARETA], [RULE_IWARETA], [HASHIGO_KURENAI]),
                 understand('rev-listen', 'listen', [HON_HOSHII, DENGON_IWARETA], [KASA_HOSHII, RULE_IWARETA], [JITENSHA_MORAENAI, SHINSETSU]),
                 *(match(f'rev-match-{name}', keys) for name, keys in groups.items()),
             ],
