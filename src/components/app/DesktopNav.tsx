@@ -104,7 +104,7 @@ export function DesktopNav() {
 }
 
 /** Panel kanan di desktop: statistik, target harian, ulangan, dan kucing (kecuali di Profil yang sudah memuatnya). */
-export function DesktopRail() {
+export function DesktopRail({ showStats = true }: { showStats?: boolean }) {
   const [streakOpen, setStreakOpen] = useState(false)
   const navigate = useNavigate()
   const { pathname } = useLocation()
@@ -117,7 +117,7 @@ export function DesktopRail() {
   return (
     <>
       <aside className={styles.rail}>
-        <StatRow onStreak={() => setStreakOpen(true)} />
+        {showStats && <StatRow onStreak={() => setStreakOpen(true)} />}
         {!pathname.startsWith('/profil') && (
           <section className={styles.card}>
             <ProgressRing
@@ -159,7 +159,7 @@ export function DesktopRail() {
           </section>
         )}
       </aside>
-      <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />
+      {showStats && <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />}
     </>
   )
 }

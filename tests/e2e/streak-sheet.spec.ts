@@ -128,7 +128,8 @@ test('streak: api hidup dan target bergerak tanpa mengubah progres; semua pintu 
   await sheet(page).getByRole('button', { name: 'Lanjut belajar' }).click()
   await expect(page).toHaveURL(/\/belajar$/)
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.getByRole('complementary').getByRole('button', { name: 'Streak 3 hari' }).click()
+  // Bar statistik kini berada di atas tab juga di desktop (permintaan pemilik, 29 November 2026).
+  await page.getByRole('banner').getByRole('button', { name: 'Streak 3 hari' }).click()
   await expect(sheet(page)).toBeVisible()
   await expect(sheet(page).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '50')
   await page.setViewportSize({ width: 375, height: 660 })

@@ -1,24 +1,32 @@
+import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { DesktopNav, DesktopRail } from '@/components/app/DesktopNav'
+import { StatsBar } from '@/components/app/StatsBar'
 import { TabBar } from '@/components/app/TabBar'
 import { KanaLockProvider } from '@/components/app/KanaLock'
+import { StreakSheet } from '@/screens/home/StreakSheet'
 import styles from './AppShell.module.css'
 
 export function TabLayout() {
   const { pathname } = useLocation()
+  const [streakOpen, setStreakOpen] = useState(false)
   const fullContent = pathname.startsWith('/lemari')
+  const tabStats = ['/ulangan', '/kana', '/kata'].includes(pathname)
+  const railStats = !tabStats && pathname !== '/belajar' && pathname !== '/profil'
   return (
     <KanaLockProvider>
       <div className={styles.desk}>
         <DesktopNav />
         <div className={styles.main}>
           <div className={styles.content} data-full-content={fullContent || undefined}>
+            {tabStats && <StatsBar onStreak={() => setStreakOpen(true)} />}
             <Outlet />
           </div>
-          {!fullContent && <DesktopRail />}
+          {!fullContent && <DesktopRail showStats={railStats} />}
         </div>
         <TabBar />
       </div>
+      {tabStats && <StreakSheet open={streakOpen} onClose={() => setStreakOpen(false)} />}
     </KanaLockProvider>
   )
 }

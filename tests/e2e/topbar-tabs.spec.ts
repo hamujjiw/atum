@@ -1,0 +1,67 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount, type Account } from './accounts'
+import { expectNoHorizontalScroll } from './helpers'
+
+const NOW = Date.parse('2026-11-29T12:00:00Z')
+
+test.use({ timezoneId: 'UTC' })
+
+for (const account of ['new', 'migrated'] satisfies Account[]) {
+  for (const size of [
+    { width: 375, height: 660 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`bar tab ${account}: ${size.width}, kecuali Profil`, async ({ page }) => {
+      await page.setViewportSize(size)
+      await page.clock.setFixedTime(NOW)
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      const state = accountState(account, NOW)
+      Object.assign(state.user!.stats, {
+        xpTotal: 155,
+        streakCurrent: 3,
+        streakLongest: 3,
+        lastGoalDate: '2026-11-29',
+      })
+      state.user!.closet!.earned = 24
+      await seedAccount(page, state)
+      await page.goto('/belajar')
+
+      for (const tab of ['learn', 'review', 'kana', 'words']) {
+        if (tab !== 'learn') await page.locator(`a[data-tab="${tab}"]:visible`).click()
+        const header = page.getByRole('banner')
+        await expect(header).toBeVisible()
+        const streak = header.getByRole('button', { name: 'Streak 3 hari', exact: true })
+        await expect(streak).toBeVisible()
+        await expect(header.getByLabel('155 XP', { exact: true })).toHaveText('155')
+        await expect(
+          header.getByRole('link', { name: 'Toko, 24 koban', exact: true }),
+        ).toBeVisible()
+        await expect(page.locator('[data-reward-target="xp"]:visible')).toHaveCount(1)
+        await expect(page.locator('[data-reward-target="streak"]:visible')).toHaveCount(1)
+        await expectNoHorizontalScroll(page)
+
+        await streak.click()
+        const sheet = page.getByRole('dialog', { name: 'Streak', exact: true })
+        await expect(sheet).toBeVisible()
+        await sheet.getByRole('button', { name: 'Tutup', exact: true }).click()
+        await expect(sheet).not.toBeVisible()
+        await expect(streak).toBeFocused()
+
+        if (tab === 'words') {
+          await header.getByRole('link', { name: 'Toko, 24 koban', exact: true }).click()
+          await expect(page).toHaveURL(/\/lemari\?tab=toko$/)
+          await page.goBack()
+          await expect(header).toBeVisible()
+          await header.getByRole('link', { name: /^Profil, / }).click()
+        }
+      }
+
+      await expect(page).toHaveURL(/\/profil$/)
+      await expect(page.locator('[data-reward-target="xp"]:visible')).toHaveCount(0)
+      await expect(page.getByRole('button', { name: 'Streak 3 hari', exact: true })).toHaveCount(0)
+      await expect(page.getByLabel('155 Total XP', { exact: true })).toBeVisible()
+      await expect(page.getByRole('button', { name: '3 Hari streak', exact: true })).toBeVisible()
+      await expectNoHorizontalScroll(page)
+    })
+  }
+}
