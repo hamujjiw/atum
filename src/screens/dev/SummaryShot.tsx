@@ -3,13 +3,16 @@ import { Summary, SummaryButton } from '@/screens/lesson/Summary'
 import { newItemsText, resultStats } from '@/screens/lesson/format'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
+import { addDays, localDate } from '@/domain/dates'
 
 /** Pratinjau komponen ringkasan, tanpa menulis progres; hanya tersedia di dev/demo. */
 export function SummaryShot() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const mode = params.get('mode') ?? 'paw'
-  const perfect = mode === 'perfect' || mode === 'repeat' || mode === 'unchanged' || mode === 'paw'
+  const celebration = mode === 'celebration'
+  const perfect =
+    celebration || mode === 'perfect' || mode === 'repeat' || mode === 'unchanged' || mode === 'paw'
   const capped = mode === 'capped'
   const repeat = mode === 'repeat' || mode === 'unchanged'
   const review = mode === 'review' || mode === 'empty'
@@ -54,6 +57,11 @@ export function SummaryShot() {
             }
       }
       perfect={perfect}
+      combo={celebration ? 13 : undefined}
+      activityDays={
+        celebration ? Array.from({ length: 7 }, (_, i) => addDays(localDate(), -i)) : undefined
+      }
+      initialStep={params.get('step') === 'streak' ? 'streak' : undefined}
       stats={resultStats({
         xp: outcome.xpGained,
         accuracy: perfect ? 1 : mode === 'low' ? 0.6 : 0.85,

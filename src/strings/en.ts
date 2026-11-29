@@ -468,6 +468,7 @@ export const t: Strings = {
     perfectTitle: 'Perfect score!',
     perfectBody: 'Not a single mistake',
     xp: 'Total XP',
+    combo: 'Combo',
     accuracy: 'Accuracy',
     accuracyPerfect: 'Amazing',
     accuracyGood: 'Good',

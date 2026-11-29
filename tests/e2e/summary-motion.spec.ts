@@ -1,7 +1,70 @@
 import { expect, test, type Page } from './base.ts'
+import { accountState, seedAccount } from './accounts'
+import { bestCombo } from '../../src/domain/combo'
 
 const next = (page: Page) => page.getByRole('button', { name: 'Lanjut', exact: true })
 const goal = (page: Page) => page.getByRole('progressbar', { name: /pelajaran hari ini/ })
+
+test('perayaan: kombo terbaik putus saat salah, bukan jumlah jawaban benar', () => {
+  expect(bestCombo([])).toBe(0)
+  expect(
+    bestCombo([false, true, true, false, true, true, true, false].map((correct) => ({ correct }))),
+  ).toBe(3)
+})
+
+test('perayaan: XP, kombo dan waktu muncul berurutan, akurasi tetap ada', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/_ringkasan?mode=celebration')
+  const tiles = page.locator('[data-summary-stat]')
+  await expect(tiles).toHaveCount(3)
+  const delays = await tiles.evaluateAll((elements) =>
+    elements.map((el) => parseFloat(getComputedStyle(el).animationDelay)),
+  )
+  expect(delays[0]).toBeLessThan(delays[1]!)
+  expect(delays[1]).toBeLessThan(delays[2]!)
+  await expect(page.getByRole('group', { name: 'Total XP: +15' })).toContainText('+15')
+  await expect(page.getByRole('group', { name: 'Kombo: ×13' })).toContainText('×13')
+  await expect(page.getByText('Akurasi 100%', { exact: true })).toBeVisible()
+  await next(page).click()
+  await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
+})
+
+test('perayaan: pekan mengikuti hari belajar, termasuk jeda dan pergantian bulan', async ({
+  page,
+}) => {
+  const now = Date.parse('2026-12-02T12:00:00Z')
+  await page.clock.setFixedTime(now)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const state = accountState('migrated', now)
+  state.user!.history = {
+    '2026-11-30': { xp: 3, lessons: 0, reviews: 3 },
+    '2026-12-02': { xp: 10, lessons: 1, reviews: 0 },
+    '2026-12-03': { xp: 10, lessons: 1, reviews: 0 },
+  }
+  await seedAccount(page, state)
+  await page.goto('/_ringkasan?mode=review&step=streak&days=1')
+  const saved = await page.evaluate(() => localStorage.getItem('atum:v1'))
+  await expect(page.locator('[data-streak-day]')).toHaveCount(7)
+  await expect(page.locator('[data-streak-day="2026-11-30"]')).toHaveAttribute(
+    'data-studied',
+    'true',
+  )
+  await expect(page.locator('[data-streak-day="2026-12-01"]')).toHaveAttribute(
+    'data-studied',
+    'false',
+  )
+  await expect(page.locator('[data-streak-day="2026-12-02"]')).toHaveAttribute(
+    'aria-current',
+    'date',
+  )
+  await expect(page.locator('[data-streak-day="2026-12-03"]')).toHaveAttribute(
+    'data-studied',
+    'false',
+  )
+  await expect(page.locator('[data-studied="true"]')).toHaveCount(2)
+  await fits(page)
+  expect(await page.evaluate(() => localStorage.getItem('atum:v1'))).toBe(saved)
+})
 
 async function fits(page: Page) {
   await expect

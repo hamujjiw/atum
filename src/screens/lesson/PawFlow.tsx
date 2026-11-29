@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
+import { bestCombo } from '@/domain/combo'
 import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -118,6 +119,7 @@ export function PawFlow({
         title={play.perfect ? t.summary.perfectTitle : t.summary.title}
         subtitle={copy.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
         perfect={play.perfect}
+        combo={bestCombo(play.answers)}
         outcome={outcome}
         learning={{
           label: title,

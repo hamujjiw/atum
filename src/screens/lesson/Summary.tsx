@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } fro
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { DailyGoalRing } from '@/components/app/DailyGoalRing'
 import { StreakFlame } from '@/components/app/StreakFlame'
+import { StreakWeek } from '@/components/app/StreakWeek'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
@@ -33,6 +34,8 @@ interface SummaryProps {
   subtitle?: string
   outcome: Outcome
   stats: SummaryStat[]
+  combo?: number
+  activityDays?: readonly string[]
   scoreNote?: string
   items?: ReactNode
   learning?: LearningProgress
@@ -83,7 +86,7 @@ function AwardValue({
 }) {
   const percent = /^(\d+)%$/.exec(value)
   const fraction = /^(\d+)\/(\d+)$/.exec(value)
-  const plain = /^(\+?)(\d+)$/.exec(value)
+  const plain = /^([+×]?)(\d+)$/.exec(value)
   const time = /^(\d+):(\d{2})$/.exec(value)
   const target = percent
     ? Number(percent[1])
@@ -259,7 +262,7 @@ export function BadgeRow({
 }
 
 function StreakCount({ current, increased }: { current: number; increased: boolean }) {
-  const count = useCountUp(current, 350, 700, increased ? Math.max(0, current - 1) : current)
+  const count = useCountUp(current, 650, 450, increased ? Math.max(0, current - 1) : current)
   return (
     <span className={styles.nextCount} aria-label={t.summary.streakUp(current)}>
       {formatNumber(count)}
@@ -328,6 +331,8 @@ export function Summary({
   subtitle,
   outcome,
   stats,
+  combo,
+  activityDays,
   scoreNote,
   items,
   learning,
@@ -369,8 +374,8 @@ export function Summary({
   // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
   const letterStep = Math.min(LETTER_STEP, 720 / Math.max(1, title.length))
   const scoreAt = cheer ? LETTERS_START + title.length * letterStep + 250 : 420
-  const xpAt = scoreAt + 800
-  const timeAt = xpAt + 180
+  const xpAt = combo === undefined ? scoreAt + 800 : scoreAt
+  const timeAt = xpAt + (combo === undefined ? 180 : 900)
   // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
   const [lettersDone, setLettersDone] = useState(still)
   useEffect(() => {
@@ -418,7 +423,8 @@ export function Summary({
                   </h1>
                 </div>
               )}
-              <Card className={cx(styles.goalCard, styles.rise)} style={delay(500)}>
+              <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
+              <Card className={cx(styles.goalCard, styles.rise)} style={delay(1500)}>
                 <DailyGoalRing {...outcome.goal} size={56} wait={650} />
                 <div className={styles.goalText}>
                   <strong className={styles.habitValue}>
@@ -503,24 +509,45 @@ export function Summary({
             </p>
           )}
         </div>
-        <div className={cx(styles.awards, styles.scoreAwards)}>
+        <div
+          className={cx(
+            styles.awards,
+            combo === undefined ? styles.scoreAwards : styles.comboAwards,
+          )}
+        >
           {stats.map((stat, index) => (
             <Award
               key={stat.label}
               stat={
                 stat.tone === 'xp' && /^\d+$/.test(stat.value) && Number(stat.value) > 0
                   ? { ...stat, value: `+${stat.value}` }
-                  : stat.tone === 'acc'
-                    ? { ...stat, label: scoreLabel ?? t.summary.accuracy }
-                    : stat
+                  : stat.tone === 'acc' && combo !== undefined
+                    ? { label: t.summary.combo, value: `×${combo}`, tone: 'acc' }
+                    : stat.tone === 'acc'
+                      ? { ...stat, label: scoreLabel ?? t.summary.accuracy }
+                      : stat
               }
               index={index}
-              wait={stat.tone === 'acc' ? scoreAt : stat.tone === 'xp' ? xpAt : timeAt}
-              score={stat.tone === 'acc'}
+              wait={
+                stat.tone === 'acc'
+                  ? combo === undefined
+                    ? scoreAt
+                    : xpAt + 450
+                  : stat.tone === 'xp'
+                    ? xpAt
+                    : timeAt
+              }
+              score={stat.tone === 'acc' && combo === undefined}
               tone={scoreTone}
             />
           ))}
         </div>
+        {combo !== undefined && stats.find((stat) => stat.tone === 'acc') && (
+          <p className={cx(styles.accuracyNote, styles.rise)} style={delay(timeAt + 250)}>
+            <Icon name="check" size={18} />
+            {t.summary.accuracy} {stats.find((stat) => stat.tone === 'acc')!.value}
+          </p>
+        )}
         {scoreNote && (
           <p className={cx(styles.muted, styles.rise)} style={delay(timeAt)}>
             {scoreNote}

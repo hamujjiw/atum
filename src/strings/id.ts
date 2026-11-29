@@ -487,6 +487,7 @@ export const t = {
     perfectTitle: 'Nilai sempurna!',
     perfectBody: 'Tidak ada satu pun yang salah',
     xp: 'Total XP',
+    combo: 'Kombo',
     accuracy: 'Akurasi',
     accuracyPerfect: 'Luar biasa',
     accuracyGood: 'Bagus',

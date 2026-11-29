@@ -1,3 +1,13 @@
+export function bestCombo(answers: readonly { correct: boolean }[]): number {
+  let best = 0
+  let current = 0
+  for (const answer of answers) {
+    current = answer.correct ? current + 1 : 0
+    best = Math.max(best, current)
+  }
+  return best
+}
+
 /**
  * Sistem eskalasi kombo bertingkat (tiered combo):
  * - Tier 1 (2–4×): hangat & ceria (aksen coral/amber lembut, ikon nikukyū).
