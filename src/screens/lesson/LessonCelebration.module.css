@@ -1,0 +1,118 @@
+.greetingBody.greetingBody {
+  justify-content: center;
+  gap: var(--space-4);
+  overflow: hidden;
+}
+
+.praise {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  color: var(--color-primary-ink);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.window {
+  position: relative;
+  width: 100%;
+  height: min(55dvh, 360px);
+  overflow: hidden;
+}
+
+.mascot {
+  position: absolute;
+  bottom: -4%;
+  left: 50%;
+  width: min(118vw, 520px);
+  transform: translateX(-50%);
+  animation: greeting-in 360ms var(--ease-out) both;
+}
+
+.mascot [data-mood] :global(.whole),
+.mascot [data-mood] :global(.shadow) {
+  animation: none !important;
+}
+
+.mascot [data-mood] :global(.eyes-open) {
+  animation: greeting-blink 1600ms linear both !important;
+}
+
+.mascot [data-mood] :global(.arm-r) {
+  transform: var(--arm-wave-r);
+}
+
+.mascot [data-mood] :global(.arm-r-move) {
+  animation: greeting-wave 700ms ease-in-out 500ms 2 !important;
+}
+
+.mascot [data-mood] :global(.head-move) {
+  animation-duration: 640ms;
+}
+
+.hiding .mascot {
+  animation: greeting-out 300ms var(--ease-out) both;
+}
+
+.hiding .praise {
+  animation: praise-out 180ms ease both;
+}
+
+@keyframes greeting-in {
+  from {
+    transform: translate(-50%, 75%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes greeting-out {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, 105%);
+  }
+}
+
+@keyframes greeting-blink {
+  0%,
+  40%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  49% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes greeting-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-16deg);
+  }
+  68% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes praise-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-height: 680px) {
+  .window {
+    height: min(52dvh, 330px);
+  }
+}

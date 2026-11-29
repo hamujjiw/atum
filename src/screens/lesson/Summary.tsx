@@ -13,6 +13,7 @@ import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
+import { LessonCelebration } from './LessonCelebration'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -35,6 +36,7 @@ interface SummaryProps {
   outcome: Outcome
   stats: SummaryStat[]
   combo?: number
+  accuracy?: number
   activityDays?: readonly string[]
   scoreNote?: string
   items?: ReactNode
@@ -164,7 +166,7 @@ export function Award({
   return (
     <div
       className={cx(styles.award, styles[stat.tone], styles.popIn, score && styles.scoreAward)}
-      style={delay(wait)}
+      style={{ ...delay(wait), '--appear': `${220 + index * 70}ms` } as CSSProperties}
       role="group"
       aria-label={`${stat.label}: ${stat.value}`}
       data-summary-stat={stat.tone}
@@ -200,10 +202,6 @@ export function Confetti() {
   )
 }
 
-/**
- * Spanduk selesai: pita biru miring dengan ujung terlipat menyapu masuk dari kiri sambil membawa kucing,
- * kucingnya melompat saat pita berhenti, lalu pita disapu kilau dan bintang berkelip di ujungnya.
- */
 function Banner({ celebrate = false }: { celebrate?: boolean }) {
   return (
     <div className={styles.banner} aria-hidden="true">
@@ -220,11 +218,18 @@ function Banner({ celebrate = false }: { celebrate?: boolean }) {
         </span>
         <span className={styles.bannerStar} />
         <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
-        <span className={styles.bannerRider}>
-          <span className={styles.bannerJump}>
-            {celebrate && <Sparkburst />}
-            <Cat mood="cheer" size="100%" label="" />
-          </span>
+        <span className={cx(styles.bannerRider, celebrate && styles.ribbonRider)}>
+          {celebrate ? (
+            <span className={styles.ribbonReveal} data-cat-ribbon>
+              <span className={styles.ribbonCat}>
+                <Cat mood="happy" size="100%" label="" />
+              </span>
+            </span>
+          ) : (
+            <span className={styles.bannerJump}>
+              <Cat mood="cheer" size="100%" label="" />
+            </span>
+          )}
         </span>
       </div>
     </div>
@@ -365,6 +370,7 @@ export function Summary({
   outcome,
   stats,
   combo,
+  accuracy,
   activityDays,
   scoreNote,
   items,
@@ -393,6 +399,7 @@ export function Summary({
     const idx = initialStep ? steps.indexOf(initialStep) : 0
     return idx >= 0 ? idx : 0
   })
+  const [welcomed, setWelcomed] = useState(() => combo === undefined || reducedMotion())
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (
@@ -407,9 +414,10 @@ export function Summary({
   // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
   const letterStep = Math.min(LETTER_STEP, 720 / Math.max(1, title.length))
   const lettersAt = combo === undefined ? LETTERS_START : 1100
-  const scoreAt = cheer ? lettersAt + title.length * letterStep + 250 : 420
-  const xpAt = scoreAt + 800
-  const timeAt = xpAt + (combo === undefined ? 180 : 900)
+  const scoreAt =
+    combo !== undefined ? 700 : cheer ? lettersAt + title.length * letterStep + 250 : 420
+  const xpAt = scoreAt + (combo === undefined ? 800 : 250)
+  const timeAt = xpAt + (combo === undefined ? 180 : 650)
   // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
   const [lettersDone, setLettersDone] = useState(still)
   useEffect(() => {
@@ -419,6 +427,16 @@ export function Summary({
   }, [scoreAt, still])
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
+
+  if (step === 'score' && cheer && combo !== undefined && !welcomed) {
+    return (
+      <LessonCelebration
+        accuracy={accuracy ?? 0}
+        perfect={perfect}
+        onDone={() => setWelcomed(true)}
+      />
+    )
+  }
 
   if (step !== 'score') {
     return (
@@ -460,12 +478,12 @@ export function Summary({
               <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
               <Card
                 className={cx(styles.goalCard, styles.rise)}
-                style={delay(outcome.streak.increased ? 3650 : 1500)}
+                style={delay(outcome.streak.increased ? 3100 : 1500)}
               >
                 <DailyGoalRing
                   {...outcome.goal}
                   size={56}
-                  wait={outcome.streak.increased ? 3700 : 1550}
+                  wait={outcome.streak.increased ? 3150 : 1550}
                 />
                 <div className={styles.goalText}>
                   <strong className={styles.habitValue}>
@@ -510,7 +528,7 @@ export function Summary({
       data-summary-final="false"
     >
       <div className={cx(styles.summaryBody, styles.scoreBody)}>
-        {cheer && <Confetti />}
+        {cheer && combo === undefined && <Confetti />}
         {cheer ? (
           <Banner celebrate={combo !== undefined} />
         ) : (
@@ -523,17 +541,24 @@ export function Summary({
           {eyebrow}
           {cheer ? (
             <h1
-              className={cx(styles.display, perfect && lettersDone && styles.shine)}
+              className={cx(
+                styles.display,
+                combo === undefined && perfect && lettersDone && styles.shine,
+              )}
               aria-label={title}
             >
-              {lettersDone ? title : <Letters text={title} start={lettersAt} step={letterStep} />}
+              {combo !== undefined || lettersDone ? (
+                title
+              ) : (
+                <Letters text={title} start={lettersAt} step={letterStep} />
+              )}
             </h1>
           ) : (
             <h1 className={cx(styles.display, styles.rise)} style={delay(200)}>
               {title}
             </h1>
           )}
-          {perfect && (
+          {perfect && combo === undefined && (
             <span className={styles.twinkles} aria-hidden="true">
               <Icon name="star" size={22} strokeWidth={2.4} />
               <Icon name="star" size={16} strokeWidth={2.4} />
@@ -573,7 +598,9 @@ export function Summary({
         )}
         {scoreDetail}
       </div>
-      <div className={styles.footer}>{footer}</div>
+      <div className={styles.footer} data-summary-footer>
+        {footer}
+      </div>
     </div>
   )
 }

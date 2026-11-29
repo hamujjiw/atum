@@ -12,7 +12,7 @@ test('perayaan: kombo terbaik putus saat salah, bukan jumlah jawaban benar', () 
   ).toBe(3)
 })
 
-test('perayaan: lingkaran akurasi tetap ada, XP, kombo dan waktu masuk berurutan', async ({
+test('perayaan: kartu hasil diam, lingkaran tetap ada dan angka menghitung berurutan', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -25,11 +25,23 @@ test('perayaan: lingkaran akurasi tetap ada, XP, kombo dan waktu masuk berurutan
   const accuracy = page.getByRole('group', { name: 'Akurasi: 100%', exact: true })
   const delays = await Promise.all(
     [xp, combo, time].map((stat) =>
-      stat.evaluate((el) => parseFloat(getComputedStyle(el).animationDelay)),
+      stat.evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--delay'))),
     ),
   )
   expect(delays[0]).toBeLessThan(delays[1]!)
   expect(delays[1]).toBeLessThan(delays[2]!)
+  for (const card of [xp, combo, time, accuracy]) {
+    expect(
+      await card.evaluate((el) =>
+        el
+          .getAnimations()
+          .every((animation) =>
+            (animation.effect as KeyframeEffect).getKeyframes().every((frame) => !frame.transform),
+          ),
+      ),
+    ).toBe(true)
+    expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
+  }
   await expect(accuracy.locator('circle[stroke-linecap="round"]')).toBeVisible()
   await expect(accuracy).toContainText('100%')
   await expect(xp).toContainText('+15')
@@ -39,11 +51,74 @@ test('perayaan: lingkaran akurasi tetap ada, XP, kombo dan waktu masuk berurutan
   await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
 })
 
+test('perayaan: Atum menyapa dan sembunyi sebelum nilai muncul, lalu naik dari bawah pita', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.clock.install()
+  await page.goto('/_ringkasan?mode=celebration')
+  const greeting = page.locator('[data-summary-step="praise"]')
+  await expect(greeting).toBeVisible()
+  await expect(greeting.getByRole('heading')).toHaveText('Wow, kamu benar semua!')
+  await expect(page.locator('[data-summary-stat]')).toHaveCount(0)
+  expect(
+    await page
+      .locator('[data-cat-greeting]')
+      .evaluate((el) => el.getAnimations({ subtree: true }).some((a) => a.playState === 'running')),
+  ).toBe(true)
+  await page.clock.runFor(1850)
+  await expect(greeting).toHaveAttribute('data-summary-phase', 'hide')
+  await expect(page.locator('[data-summary-stat]')).toHaveCount(0)
+  const hiddenBy = await page.locator('[data-cat-greeting]').evaluate((el) => {
+    const animation = el.getAnimations()[0]
+    animation.pause()
+    animation.currentTime = 0
+    const start = el.getBoundingClientRect().y
+    animation.currentTime = 300
+    return el.getBoundingClientRect().y - start
+  })
+  expect(hiddenBy).toBeGreaterThan(100)
+  await page.clock.runFor(300)
+  await expect(greeting).toHaveCount(0)
+  await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+  const rise = await page.locator('[data-cat-ribbon]').evaluate((el) => {
+    const animation = el.getAnimations()[0]
+    animation.pause()
+    animation.currentTime = 100
+    const start = el.getBoundingClientRect()
+    animation.currentTime = 580
+    const end = el.getBoundingClientRect()
+    return { dx: end.x - start.x, dy: end.y - start.y, width: end.width - start.width }
+  })
+  expect(Math.abs(rise.dx)).toBeLessThan(1)
+  expect(Math.abs(rise.width)).toBeLessThan(1)
+  expect(rise.dy).toBeLessThan(-30)
+  await fits(page)
+})
+
+for (const [result, praise] of [
+  ['', 'Wow, kamu benar semua!'],
+  ['strong', 'Keren, banyak yang sudah benar!'],
+  ['effort', 'Makasih udah berusaha!'],
+]) {
+  test(`perayaan: pujian sesuai hasil ${result || 'perfect'} dan bisa langsung dilanjutkan`, async ({
+    page,
+  }) => {
+    await page.goto(`/_ringkasan?mode=celebration&result=${result}`)
+    await expect(page.getByRole('heading', { name: praise, exact: true })).toBeVisible()
+    await next(page).click()
+    await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+    await expect(page.locator('[data-summary-step="praise"]')).toHaveCount(0)
+  })
+}
+
 test('perayaan: gerak dikurangi tetap memperlihatkan lingkaran dan kombo tanpa animasi', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/_ringkasan?mode=celebration')
+  await expect(page.locator('[data-summary-step="praise"]')).toHaveCount(0)
   await expect(page.getByRole('group', { name: 'Akurasi: 100%', exact: true })).toContainText(
     '100%',
   )
@@ -314,6 +389,49 @@ test('ringkasan: 90% ditahan sebelum angka dan bilah bergerak bersama ke 100%', 
   await expect(bar).toHaveAttribute('aria-valuenow', '100')
   await expect(skill.locator('strong')).toHaveText('100%')
   await expect(skill.getByText('90%', { exact: true })).toBeVisible()
+})
+
+test('ringkasan: api tumbuh di tempat dengan pangkal terkunci dan tidak keluar kotak', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/_ringkasan?mode=celebration&step=streak')
+  const flame = page.getByRole('button', { name: 'Ulangi animasi api streak' })
+  const samples = await flame.evaluate((button) => {
+    const group = button.querySelector('g')!
+    const animation = group.getAnimations()[0]
+    animation.pause()
+    const area = button.getBoundingClientRect()
+    return [0, 400, 800, 1200, 1800].map((time) => {
+      animation.currentTime = time
+      const box = group.getBoundingClientRect()
+      const matrix = new DOMMatrix(getComputedStyle(group).transform)
+      return {
+        left: box.left - area.left,
+        top: box.top - area.top,
+        right: area.right - box.right,
+        bottom: box.bottom,
+        below: area.bottom - box.bottom,
+        width: box.width,
+        rotation: matrix.b,
+        skew: matrix.c,
+      }
+    })
+  })
+  let previous = 0
+  for (const sample of samples) {
+    expect(sample.left).toBeGreaterThanOrEqual(0)
+    expect(sample.top).toBeGreaterThanOrEqual(0)
+    expect(sample.right).toBeGreaterThanOrEqual(0)
+    expect(sample.below).toBeGreaterThanOrEqual(0)
+    expect(sample.bottom).toBeCloseTo(samples[0].bottom, 0)
+    expect(sample.rotation).toBe(0)
+    expect(sample.skew).toBe(0)
+    expect(sample.width).toBeGreaterThanOrEqual(previous)
+    previous = sample.width
+  }
+  expect(samples[0].width).toBeLessThan(samples.at(-1)!.width * 0.3)
 })
 
 test('ringkasan: ketuk api hanya mengulang gerak, bukan menambah streak atau hadiah', async ({

@@ -48,69 +48,6 @@
   animation: stamp 450ms var(--ease-spring) var(--delay) both;
 }
 
-.delivery {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .newDay .delivery {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    color: var(--color-streak);
-    animation: deliver-flame 750ms var(--ease-out) 2500ms both;
-  }
-
-  .newDay .mark::after {
-    position: absolute;
-    inset: -2px;
-    border: 2px solid var(--color-streak);
-    border-radius: var(--radius-pill);
-    content: '';
-    animation: day-impact 800ms var(--ease-out) 3200ms both;
-  }
-
-  .newDay .check {
-    animation-duration: 650ms;
-  }
-}
-
-@keyframes deliver-flame {
-  0% {
-    opacity: 0;
-    transform: translate(var(--origin-x), calc(var(--space-8) * -4)) scale(0.4) rotate(-25deg);
-  }
-  20% {
-    opacity: 1;
-    transform: translate(calc(var(--origin-x) * 0.85), calc(var(--space-8) * -3)) scale(1.3)
-      rotate(10deg);
-  }
-  80% {
-    opacity: 1;
-    transform: translateY(calc(var(--space-2) * -1)) scale(1) rotate(-8deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.3);
-  }
-}
-
-@keyframes day-impact {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  12% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.8);
-  }
-}
-
 @keyframes stamp {
   0% {
     opacity: 0;

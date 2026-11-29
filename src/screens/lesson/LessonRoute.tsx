@@ -218,6 +218,7 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
     <>
       <Summary
         combo={bestCombo(result.answers)}
+        accuracy={result.accuracy}
         title={result.perfect ? t.summary.perfectTitle : t.summary.title}
         subtitle={
           result.perfect

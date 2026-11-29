@@ -120,6 +120,7 @@ export function PawFlow({
         subtitle={copy.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
         perfect={play.perfect}
         combo={bestCombo(play.answers)}
+        accuracy={play.accuracy}
         outcome={outcome}
         learning={{
           label: title,
