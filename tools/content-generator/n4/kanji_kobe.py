@@ -32,6 +32,12 @@ _DATA = """
 57|消|ショウ|け.す・き.える|memadamkan|to extinguish|消す|けす|mematikan|to turn off
 57|寝|シン|ね.る|tidur|to sleep|寝る|ねる|tidur|to sleep
 57|窓|ソウ|まど|jendela|window|窓|まど|jendela|window
+58|医|イ||pengobatan|medicine (field)|医者|いしゃ|dokter|doctor
+58|者|シャ|もの|orang|person|医者|いしゃ|dokter|doctor
+58|痛|ツウ|いた.い|sakit|pain|痛い|いたい|sakit, nyeri|painful, sore
+58|悪|アク|わる.い|buruk|bad|悪い|わるい|buruk|bad
+58|元|ゲン|もと|asal; awal|origin|元気|げんき|sehat|well
+58|心|シン|こころ|hati|heart, mind|心配|しんぱい|khawatir|worry, concern
 """
 
 KANJI = parse(_DATA)
