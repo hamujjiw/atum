@@ -108,7 +108,8 @@ test.describe('Top bar and wardrobe', () => {
         const name = lang === 'id' ? 'Toko' : 'Shop'
         for (const width of [360, 1280]) {
           await page.setViewportSize({ width, height: 850 })
-          const parent = width === 360 ? page.locator('header') : page.locator('aside')
+          // Bar atas dipakai di HP dan desktop (permintaan pemilik, 29 November 2026).
+          const parent = page.getByRole('banner')
           const shop = parent.getByRole('link', { name: new RegExp(`^${name}, ${full} koban`) })
           const amount = shop.getByTitle(`${full} koban`)
           await expect(amount).toBeVisible()

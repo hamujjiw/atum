@@ -43,7 +43,7 @@ const holdOf = (rewards: Reward[]) => ({
   koban: rewards.filter((reward) => reward.kind === 'koban').reduce((sum, r) => sum + r.amount, 0),
 })
 
-/** Penghitung yang sedang terlihat: bar atas di HP, panel kanan di desktop. */
+/** Penghitung yang sedang terlihat di bar atas. */
 function counterOf(kind: Reward['kind']): HTMLElement | null {
   const all = document.querySelectorAll<HTMLElement>(`[data-reward-target="${kind}"]`)
   return [...all].find((element) => element.getClientRects().length > 0) ?? null
