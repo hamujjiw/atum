@@ -212,12 +212,6 @@ export const t: Strings = {
 
   focus: {
     reasons: { budaya: 'Culture', kerja: 'Work', studi: 'Study', penasaran: 'Travel' },
-    chip: (reason: string) => `Focus pack · ${reason}`,
-    progress: (done: number, total: number) => `${done} of ${total} focus pack sessions`,
-    locked: (code: string, title: string) => `Unlocks after Unit ${code} ${title}`,
-    start: 'Start pack',
-    continue: 'Continue pack',
-    done: 'Focus pack done!',
     settingTitle: 'Learning goal',
   },
 

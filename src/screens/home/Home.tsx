@@ -9,12 +9,9 @@ import { nextChat } from '@/domain/chat'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
 import { CAFE_CHECK_PATH, cafeAvailable, cafeCheckReady } from '@/domain/cafe'
 import type { CityView } from '@/domain/courseView'
-import { focusFor } from '@/domain/focus'
 import {
   buildPawMap,
-  inPawMapCity,
   isPawMapCity,
-  mapPaws,
   PAW_MAP_CITY,
   pawCityFinalStage,
   pawOfNode,
@@ -40,7 +37,6 @@ import { LetterOffer } from './LetterOffer'
 import { mapScrollPlan } from './mapLayout'
 import { CityGate, CityHeader } from './CityBoard'
 import { offerLetterAgain } from './letterOfferState'
-import { FocusCard } from './FocusCard'
 import { LessonPopover } from './LessonPopover'
 import { nextSessionIndex } from './mapLayout'
 import { PawMap } from './PawMap'
@@ -295,22 +291,7 @@ function HomeMap() {
     )
   }
 
-  const focusRequires = focusFor(course, state.user?.onboarding?.reason)?.requires
   const slots: Partial<Record<string, ReactNode>> = {}
-  if (focusRequires)
-    slots[
-      city.meta.id === PAW_MAP_CITY && inPawMapCity(course, focusRequires)
-        ? mapPaws.at(-1)!.id
-        : focusRequires
-    ] = (
-      <FocusCard
-        onStart={(lessonId) => {
-          const path = `/pelajaran/${lessonId}`
-          if (guestBlocked) setLoginFor(path)
-          else navigate(path)
-        }}
-      />
-    )
 
   const pawCity = isPawMapCity(city.meta.id) ? city.meta.id : null
   const legacyCityStages = view.stages.filter((stage) => stage.city === city.meta.id)

@@ -2,7 +2,7 @@ import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount, type Account } from './accounts.ts'
 import stages from '../../content/stages.json' with { type: 'json' }
 import type { Course, ExamContent } from '../../src/domain/content.ts'
-import { focusFor, focusUnlocked } from '../../src/domain/focus.ts'
+import { REASONS, SUGGESTED_GOAL } from '../../src/domain/focus.ts'
 import { levelExamOf } from '../../src/domain/levelExam.ts'
 import {
   allPawStageExams,
@@ -116,15 +116,13 @@ test('jari selesai diputar ulang: langkahnya sendiri, bukti lulus tetap, lalu ke
   })
 })
 
-test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu unit lama Fukuoka', () => {
+test('semua Paw lulus membuka ujian tingkat yang dulu menunggu unit lama Fukuoka', () => {
   const course = stages as unknown as Course
   const { progress } = initialState()
-  const focus = focusFor(course, 'kerja')!
   for (const stage of course.stages.filter(
     (stage) => stage.level === 'N5' && stage.city !== 'fukuoka',
   ))
     for (const unit of stage.units) progress.units[unit.id] = { status: 'completed' }
-  expect(focusUnlocked(course, progress, focus)).toBe(false)
   expect(levelExamOf(course, progress, 'N5')?.unlocked).toBe(false)
   progress.lessons[`${mapPaws.at(-1)!.id}:palm`] = {
     completedAt: Date.now(),
@@ -132,7 +130,6 @@ test('semua Paw lulus membuka paket fokus dan ujian tingkat yang dulu menunggu u
     timesCompleted: 1,
     sessionsDone: 1,
   }
-  expect(focusUnlocked(course, progress, focus)).toBe(true)
   expect(levelExamOf(course, progress, 'N5')?.unlocked).toBe(true)
   const fukuokaExams = course.stages
     .filter((stage) => stage.city === 'fukuoka')
@@ -377,3 +374,58 @@ for (const admin of [false, true])
     await expect(page).toHaveURL(/\/belajar/)
     await check()
   })
+
+// Paket fokus disembunyikan sampai dibangun ulang per kota (Keputusan bagian 2, Tujuan belajar): tujuan hanya
+// menyarankan target harian.
+const reasonLabel = {
+  budaya: 'Budaya dan hiburan',
+  kerja: 'Kerja atau magang di Jepang',
+  studi: 'Studi',
+  penasaran: 'Cuma penasaran',
+} as const
+const goalLabel = { 1: 'Santai', 2: 'Normal', 4: 'Serius' } as const
+
+for (const reason of REASONS)
+  test(`onboarding tujuan ${reason}: target harian disarankan dan tujuan tersimpan`, async ({
+    page,
+  }) => {
+    const state = accountState('new')
+    state.user!.onboarding = null
+    state.user!.mascot = 'atum'
+    await seedAccount(page, state)
+    await page.goto('/onboarding')
+    await page.getByRole('radio', { name: reasonLabel[reason], exact: true }).click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    const recommended = page.getByRole('radio').filter({ hasText: 'Disarankan' })
+    await expect(recommended).toHaveCount(1)
+    await expect(recommended).toContainText(goalLabel[SUGGESTED_GOAL[reason]])
+    await expect(recommended).toHaveAttribute('aria-checked', 'true')
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await page.getByRole('radio', { name: 'Hiragana dan katakana' }).click()
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page).not.toHaveURL(/\/onboarding/)
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+    expect(saved.user.onboarding).toMatchObject({ reason, dailyGoal: SUGGESTED_GOAL[reason] })
+  })
+
+for (const admin of [false, true])
+  for (const reason of REASONS)
+    test(`peta tanpa paket fokus untuk tujuan ${reason}${admin ? ', admin' : ''}`, async ({
+      page,
+    }) => {
+      const state = accountState('new')
+      state.user!.onboarding!.reason = reason
+      Object.assign(state.progress.lessons, allPaws)
+      if (admin) state.demo.admin = true
+      state.user!.settings.city = 'fukuoka'
+      await seedAccount(page, state)
+      await page.goto('/belajar')
+      await page.keyboard.press('Escape')
+      await expect(page.locator('[data-unit="paw-18"]')).toBeVisible()
+      await expect(page.locator('[aria-labelledby="fokus-judul"]')).toHaveCount(0)
+      await expect(page.getByText(/paket fokus/i)).toHaveCount(0)
+      await page.goto(`/pelajaran/fokus-${reason}-l1`)
+      await expect(
+        page.getByRole('heading', { name: 'Konten pelajaran ini sedang disiapkan' }),
+      ).toBeVisible()
+    })

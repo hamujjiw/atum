@@ -228,12 +228,6 @@ export const t = {
 
   focus: {
     reasons: { budaya: 'Budaya', kerja: 'Kerja', studi: 'Studi', penasaran: 'Jalan-jalan' },
-    chip: (reason: string) => `Paket fokus · ${reason}`,
-    progress: (done: number, total: number) => `${done} dari ${total} sesi paket fokus`,
-    locked: (code: string, title: string) => `Terbuka setelah Unit ${code} ${title} selesai`,
-    start: 'Mulai paket',
-    continue: 'Lanjutkan paket',
-    done: 'Paket fokus beres!',
     settingTitle: 'Tujuan belajar',
   },
 
