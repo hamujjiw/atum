@@ -195,6 +195,7 @@ export function kanaLearnQuestions(
 function kanaPracticeQuestions(
   focus: Item[],
   pool: Item[],
+  srs: Record<string, SrsItem>,
   words: ReadingWord[] = [],
   voiced?: Voiced,
 ): Question[] {
@@ -221,9 +222,13 @@ function kanaPracticeQuestions(
     if (question) questions.push(question)
   }
   for (const word of rest) questions.push(buildWord(word, pool))
-  const traceable = [...new Set([...focus, ...shuffle(pool)])].filter(
-    (kana) => [...kana.jp].length === 1,
-  )
+  // Menulis dari ingatan hanya untuk huruf level 2 ke atas (G26) yang juga ditanya di soal lain, supaya Lewati
+  // tidak menjadi satu-satunya jawaban huruf itu.
+  const byId = new Map(pool.map((item) => [item.id, item]))
+  const asked = new Set([...focus.map((item) => item.id), ...questions.flatMap((q) => q.items)])
+  const traceable = [...asked]
+    .flatMap((id) => byId.get(id) ?? [])
+    .filter((kana) => [...kana.jp].length === 1 && (srs[kana.id]?.lvl ?? 0) >= 2)
   for (const item of traceable.slice(0, 2)) questions.push(...trace(item, false))
   return withBareEnding(questions)
 }
@@ -296,7 +301,7 @@ export function planKanaSession(
     }
   }
   return {
-    questions: kanaPracticeQuestions(practiceFocus(learned, srs), learned, words, voiced),
+    questions: kanaPracticeQuestions(practiceFocus(learned, srs), learned, srs, words, voiced),
     freshIds: [],
   }
 }
