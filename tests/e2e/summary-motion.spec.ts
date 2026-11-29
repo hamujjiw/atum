@@ -12,21 +12,50 @@ test('perayaan: kombo terbaik putus saat salah, bukan jumlah jawaban benar', () 
   ).toBe(3)
 })
 
-test('perayaan: XP, kombo dan waktu muncul berurutan, akurasi tetap ada', async ({ page }) => {
+test('perayaan: lingkaran akurasi tetap ada, XP, kombo dan waktu masuk berurutan', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/_ringkasan?mode=celebration')
   const tiles = page.locator('[data-summary-stat]')
   await expect(tiles).toHaveCount(3)
-  const delays = await tiles.evaluateAll((elements) =>
-    elements.map((el) => parseFloat(getComputedStyle(el).animationDelay)),
+  const xp = page.getByRole('group', { name: 'Total XP: +15', exact: true })
+  const combo = page.getByRole('group', { name: 'Kombo: ×13', exact: true })
+  const time = page.getByRole('group', { name: 'Waktu: 3:18', exact: true })
+  const accuracy = page.getByRole('group', { name: 'Akurasi: 100%', exact: true })
+  const delays = await Promise.all(
+    [xp, combo, time].map((stat) =>
+      stat.evaluate((el) => parseFloat(getComputedStyle(el).animationDelay)),
+    ),
   )
   expect(delays[0]).toBeLessThan(delays[1]!)
   expect(delays[1]).toBeLessThan(delays[2]!)
-  await expect(page.getByRole('group', { name: 'Total XP: +15' })).toContainText('+15')
-  await expect(page.getByRole('group', { name: 'Kombo: ×13' })).toContainText('×13')
-  await expect(page.getByText('Akurasi 100%', { exact: true })).toBeVisible()
+  await expect(accuracy.locator('circle[stroke-linecap="round"]')).toBeVisible()
+  await expect(accuracy).toContainText('100%')
+  await expect(xp).toContainText('+15')
+  await expect(combo).toContainText('×13')
+  await fits(page)
   await next(page).click()
   await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
+})
+
+test('perayaan: gerak dikurangi tetap memperlihatkan lingkaran dan kombo tanpa animasi', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/_ringkasan?mode=celebration')
+  await expect(page.getByRole('group', { name: 'Akurasi: 100%', exact: true })).toContainText(
+    '100%',
+  )
+  await expect(page.getByRole('group', { name: 'Kombo: ×13', exact: true })).toContainText('×13')
+  expect(
+    await page
+      .locator('[data-summary-step]')
+      .evaluate(
+        (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length,
+      ),
+  ).toBe(0)
+  await fits(page)
 })
 
 test('perayaan: pekan mengikuti hari belajar, termasuk jeda dan pergantian bulan', async ({

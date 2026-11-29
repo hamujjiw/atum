@@ -18,10 +18,12 @@ export function StreakFlame({
   increased = false,
   active = true,
   size = 144,
+  celebrate = false,
 }: {
   increased?: boolean
   active?: boolean
   size?: number
+  celebrate?: boolean
 }) {
   const [replay, setReplay] = useState(0)
   const [still, setStill] = useState(reducedMotion)
@@ -41,13 +43,33 @@ export function StreakFlame({
       disabled={still || !active}
     >
       <svg
+        key={replay}
         viewBox="0 0 24 24"
         width={size}
         height={size}
         aria-hidden="true"
         className={cx(styles.flame, !active && styles.off)}
       >
-        <g key={replay} className={cx(!still && (increased || replay > 0) && styles.ignite)}>
+        {!still && celebrate && (increased || replay > 0) && (
+          <g fill="none" stroke="currentColor" strokeWidth=".6" className={styles.burst}>
+            <circle cx="12" cy="14" r="7" className={styles.wave} />
+            <g strokeLinecap="round" className={styles.rays}>
+              <line x1="12" y1="1" x2="12" y2="4" />
+              <line x1="22" y1="8" x2="19" y2="9" />
+              <line x1="23" y1="18" x2="20" y2="17" />
+              <line x1="2" y1="8" x2="5" y2="9" />
+              <line x1="1" y1="18" x2="4" y2="17" />
+              <line x1="5" y1="2" x2="7" y2="5" />
+              <line x1="19" y1="2" x2="17" y2="5" />
+            </g>
+          </g>
+        )}
+        <g
+          className={cx(
+            !still && (increased || replay > 0) && styles.ignite,
+            celebrate && styles.heroIgnite,
+          )}
+        >
           <path
             d={flamePath}
             fillRule="evenodd"

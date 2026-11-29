@@ -25,7 +25,7 @@ export function StreakWeek({
       {days.map((day) => {
         const met = day <= today && studied.has(day)
         const isToday = day === today
-        const wait = 850 + completed.indexOf(day) * 100 + (isToday && increased ? 250 : 0)
+        const wait = 1550 + completed.indexOf(day) * 110 + (isToday && increased ? 250 : 0)
         return (
           <div
             key={day}

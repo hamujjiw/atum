@@ -477,34 +477,159 @@
   color: var(--color-primary-ink);
 }
 
-.comboAwards {
-  align-items: center;
-  gap: var(--space-3);
-  max-width: 420px;
-}
-
-.comboAwards .award {
-  border-radius: var(--radius-card);
-}
-
-.comboAwards .awardBody {
-  min-height: 72px;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.comboAwards .xp .awardBody > svg {
-  display: none;
-}
-
-.accuracyNote {
+.scoreNumber .comboBadge {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  color: var(--color-success-strong);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-ink);
+}
+
+.comboBadge b {
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.bannerJump > .sparkburst {
+  inset: -15%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celebration .bannerRider {
+    z-index: 1;
+    animation: cat-arrival 1250ms var(--ease-out) both;
+  }
+
+  .celebration .bannerJump {
+    animation: cat-cheer 1050ms var(--ease-out) 140ms both;
+  }
+
+  .celebration .bannerBand,
+  .celebration .bannerTail {
+    animation-delay: 760ms;
+  }
+
+  .celebration .bannerLines {
+    animation-delay: 760ms;
+  }
+
+  .celebration .sparkburst > span {
+    animation-delay: 940ms;
+  }
+
+  .celebration .xp,
+  .celebration .time {
+    transform-origin: 50% 100%;
+    animation-name: award-flip;
+    animation-duration: 650ms;
+  }
+
+  .comboBadge {
+    animation: combo-land 700ms var(--ease-spring) var(--delay) both;
+  }
+
+  .streakDigit {
+    display: inline-block;
+    animation: count-arrive 650ms var(--ease-spring) both;
+  }
+}
+
+@keyframes cat-arrival {
+  0% {
+    opacity: 0;
+    transform: translateY(60%) scale(0.3) rotate(-18deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(28%) scale(2.2) rotate(8deg);
+  }
+  46% {
+    transform: translateY(12%) scale(2) rotate(-6deg);
+  }
+  72% {
+    transform: translateY(-28%) scale(1.15) rotate(4deg);
+  }
+  88% {
+    transform: translateY(4%) scale(1.08, 0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cat-cheer {
+  0%,
+  100% {
+    transform: none;
+  }
+  24% {
+    transform: scale(0.88, 1.14);
+  }
+  46% {
+    transform: scale(1.12, 0.9) rotate(-7deg);
+  }
+  68% {
+    transform: scale(0.92, 1.12) rotate(7deg);
+  }
+  87% {
+    transform: scale(1.08, 0.92);
+  }
+}
+
+@keyframes award-flip {
+  0% {
+    opacity: 0;
+    transform: perspective(400px) translateY(var(--space-5)) rotateX(-80deg) rotate(-9deg)
+      scale(0.5);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(400px) translateY(calc(var(--space-2) * -1)) rotateX(12deg) rotate(5deg)
+      scale(1.12);
+  }
+  78% {
+    transform: rotate(-3deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes combo-land {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--space-6)) scale(0.2) rotate(-20deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(calc(var(--space-2) * -1)) scale(1.3) rotate(8deg);
+  }
+  78% {
+    transform: scale(0.94) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes count-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(40%) scale(0.5, 1.4);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-12%) scale(1.2, 0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-height: 760px) {
