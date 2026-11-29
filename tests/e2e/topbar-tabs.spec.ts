@@ -65,3 +65,25 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
     })
   }
 }
+
+for (const admin of [false, true]) {
+  test(`panduan peta tidak tertutup bar desktop${admin ? ', admin' : ''}`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const state = accountState('new')
+    if (admin) state.demo.admin = true
+    await seedAccount(page, state)
+    await page.goto('/belajar')
+    await page.keyboard.press('Escape')
+    const guide = page.getByRole('button', { name: /^Buka panduan unit/ })
+    await expect(guide).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, 350))
+    await expect.poll(async () => {
+      const button = await guide.boundingBox()
+      const header = await page.getByRole('banner').boundingBox()
+      return button !== null && header !== null && button.y >= header.y + header.height
+    }).toBe(true)
+    await guide.click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+  })
+}
