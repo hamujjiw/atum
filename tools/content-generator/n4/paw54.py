@@ -18,6 +18,18 @@ def _build():
         form('youni-shiteimasu', 'ようにしています', 'berusaha untuk (rutin)', 'try to (make a point of)'),
         form('youni-shitekudasai', 'ようにしてください', 'tolong usahakan untuk', 'please make sure to'),
         form('bunbetsu-suru', 'ぶんべつする', 'memilah sampah', 'to sort garbage', '分別する'),
+        n4_word('moeru-gomi', 'もえるごみ', 'sampah yang bisa dibakar', 'burnable garbage', '燃えるごみ'),
+        n4_word('moenai-gomi', 'もえないごみ', 'sampah yang tidak bisa dibakar', 'non-burnable garbage', '燃えないごみ'),
+        n4_word('shigen-gomi', 'しげんごみ', 'sampah daur ulang', 'recyclable garbage', '資源ごみ'),
+        n4_word('sodai-gomi', 'そだいごみ', 'sampah barang besar', 'bulky garbage', '粗大ごみ'),
+        n4_word('kan-can', 'かん', 'kaleng', 'can', '缶'),
+        n4_word('bin-bottle', 'びん', 'botol kaca', 'glass bottle', '瓶'),
+        n4_word('petto-botoru', 'ペットボトル', 'botol plastik', 'plastic bottle'),
+        n4_word('gomibukuro', 'ごみぶくろ', 'kantong sampah', 'garbage bag', 'ごみ袋'),
+        n4_word('shuushuubi', 'しゅうしゅうび', 'hari pengambilan sampah', 'collection day', '収集日'),
+        n4_word('kairanban', 'かいらんばん', 'papan edaran warga', 'neighborhood circular', '回覧板'),
+        n4_word('jichikai', 'じちかい', 'perkumpulan warga', 'residents association', '自治会'),
+        n4_word('souon', 'そうおん', 'kebisingan', 'noise', '騒音'),
     ]
 
     p = N4Paw(
@@ -89,7 +101,20 @@ def _build():
                    'Saya berusaha memilah sampah paling lambat besok pagi.',
                    'I try to sort the garbage by tomorrow morning.', 'made-ni')
 
+    MOERU_KUDASAI = L('{moeru-gomi}は{mon}に{put-out-v}{youni-shitekudasai}',
+                      'Tolong keluarkan sampah yang bisa dibakar hari Senin.',
+                      'Please put out burnable garbage on Monday.', 'youni-shitekudasai')
+    KAN_SHITEIRU = L('{kan-can}と{bin-bottle}は{bunbetsu-suru}{youni-shiteimasu}',
+                     'Saya berusaha memilah kaleng dan botol kaca.',
+                     'I try to sort cans and glass bottles.', 'youni-shiteiru')
+    SODAI_MADENI = L('{sodai-gomi}は{shuushuubi}の{morning-t}{by-time}{put-out-v}{youni-shitekudasai}',
+                     'Tolong keluarkan sampah barang besar paling lambat pagi hari pengambilan.',
+                     'Please put out bulky garbage by the morning of collection day.', 'made-ni')
+
     groups = {
+        'kinds': ['moeru-gomi', 'moenai-gomi', 'shigen-gomi', 'sodai-gomi'],
+        'items': ['kan-can', 'bin-bottle', 'petto-botoru', 'gomibukuro'],
+        'local': ['shuushuubi', 'kairanban', 'jichikai', 'souon'],
         'gomi-g': ['gomi', 'kimari', 'youni-shiteimasu'],
         'sort': ['bunbetsu', 'bunbetsu-suru', 'youni-shitekudasai'],
         'throw': ['basho', 'suteru-v', 'by-time'],
@@ -101,7 +126,7 @@ def _build():
             'Aku berusaha',
             'I try to',
             [
-                {'words': groups['gomi-g']},
+                {'words': [*groups['gomi-g'], *groups['kinds']]},
                 p.pattern(
                     'youni-shiteiru',
                     'Pakai ようにしています untuk usaha yang kamu jaga: まいあさごみをだすようにしています.',
@@ -132,6 +157,7 @@ def _build():
                     'Say: I try to go to bed early at night.',
                 ),
                 match('s1-match-gomi', groups['gomi-g']),
+                match('s1-match-kinds', groups['kinds']),
             ],
         ),
         step(
@@ -139,7 +165,7 @@ def _build():
             'Tolong usahakan',
             'Please make sure to',
             [
-                {'words': groups['sort']},
+                {'words': [*groups['sort'], *groups['items']]},
                 p.pattern(
                     'youni-shitekudasai',
                     'Pakai ようにしてください untuk meminta orang lain membiasakan sesuatu: ごみはぶんべつするようにしてください.',
@@ -168,6 +194,8 @@ def _build():
                     'Ask politely: please make sure to close the window at night.',
                 ),
                 match('s2-match-sort', groups['sort']),
+                match('s2-match-items', groups['items']),
+                understand('s2-listen-kan', 'listen', [KAN_SHITEIRU], [MOERU_KUDASAI], [ASA_DASU]),
             ],
         ),
         step(
@@ -175,7 +203,7 @@ def _build():
             'Paling lambat',
             'By the deadline',
             [
-                {'words': ['basho', 'suteru-v']},
+                {'words': ['basho', 'suteru-v', *groups['local']]},
                 p.pattern(
                     'made-ni',
                     'Pakai までに untuk batas waktu: ごみはげつようびのあさまでにだすようにしてください.',
@@ -207,6 +235,8 @@ def _build():
                     'Give the deadline: please leave your bicycle at this place by night.',
                 ),
                 match('s3-match-throw', groups['throw']),
+                match('s3-match-local', groups['local']),
+                understand('s3-listen-sodai', 'listen', [SODAI_MADENI], [GETSU_MADENI], [KAN_SHITEIRU]),
             ],
         ),
         step(
@@ -218,6 +248,7 @@ def _build():
                 understand('s4-listen-board', 'listen', [GETSU_MADENI, BUNBETSU_KUDASAI], [ASU_MADENI, MADO_KUDASAI], [JITENSHA_MADENI, ASA_DASU]),
                 understand('s4-read-board', 'read', [BASHO_KUDASAI, RULE_MAMORU], [MADO_KUDASAI, HAYAKU_NERU], [BUNBETSU_KUDASAI, ASA_DASU]),
                 match('s4-match-mix', ['gomi', 'bunbetsu', 'basho', 'kimari']),
+                understand('s4-read-sodai', 'read', [SODAI_MADENI], [MOERU_KUDASAI], [KAN_SHITEIRU]),
                 p.write(
                     's4-write-basho',
                     'youni-shitekudasai',
@@ -261,6 +292,7 @@ def _build():
                     'Sampaikan batas waktunya: tolong keluarkan sampah paling lambat Senin pagi.',
                     'Give the deadline: please put the garbage out by Monday morning.',
                 ),
+                understand('palm-read-kan', 'read', [KAN_SHITEIRU, SODAI_MADENI], [MOERU_KUDASAI, GETSU_MADENI], [ASA_DASU, BASHO_KUDASAI]),
                 understand('palm-listen', 'listen', [RULE_MAMORU, BASHO_KUDASAI], [HAYAKU_NERU, MADO_KUDASAI], [ASU_MADENI, JITENSHA_MADENI]),
             ],
         ),
@@ -291,6 +323,8 @@ def _build():
                     'Sampaikan batas waktunya: tolong taruh sepeda di tempat ini sebelum malam.',
                     'Give the deadline: please leave your bicycle at this place by night.',
                 ),
+                understand('rev-read-moeru', 'read', [MOERU_KUDASAI], [SODAI_MADENI], [KAN_SHITEIRU]),
+                understand('rev-listen-sodai', 'listen', [SODAI_MADENI], [KAN_SHITEIRU], [GETSU_MADENI]),
                 understand('rev-listen', 'listen', [ASA_DASU, GETSU_MADENI], [HAYAKU_NERU, BUNBETSU_KUDASAI], [RULE_MAMORU, JITENSHA_MADENI]),
                 *(match(f'rev-match-{name}', keys) for name, keys in groups.items()),
             ],

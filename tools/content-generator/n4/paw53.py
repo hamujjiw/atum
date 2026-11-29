@@ -19,6 +19,18 @@ def _build():
         form('kotoninarimashita', 'ことになりました', 'sudah diputuskan bahwa', 'it has been decided that'),
         form('keiyaku-suru', 'けいやくする', 'membuat kontrak', 'to sign a contract', '契約する'),
         form('jisui-suru', 'じすいする', 'memasak sendiri', 'to cook for oneself', '自炊する'),
+        n4_word('yachin', 'やちん', 'uang sewa rumah', 'rent', '家賃'),
+        n4_word('shikikin', 'しききん', 'uang jaminan sewa', 'security deposit', '敷金'),
+        n4_word('fudousanya', 'ふどうさんや', 'agen properti', 'real estate agent', '不動産屋'),
+        n4_word('madori', 'まどり', 'denah ruangan', 'floor plan', '間取り'),
+        n4_word('kagu', 'かぐ', 'perabot', 'furniture', '家具'),
+        n4_word('kaden', 'かでん', 'alat elektronik rumah', 'home appliances', '家電'),
+        n4_word('hiatari', 'ひあたり', 'masuknya sinar matahari', 'sunlight (in a room)', '日当たり'),
+        n4_word('hitorigurashi', 'ひとりぐらし', 'hidup sendiri', 'living alone', '一人暮らし'),
+        n4_word('tetsuzuki', 'てつづき', 'prosedur, urusan administrasi', 'procedure, paperwork', '手続き'),
+        n4_word('yakusho', 'やくしょ', 'kantor pemerintah kota', 'city office', '役所'),
+        n4_word('juusho', 'じゅうしょ', 'alamat', 'address', '住所'),
+        n4_word('hikkoshiya', 'ひっこしや', 'jasa pindahan', 'moving company', '引っ越し屋'),
     ]
 
     p = N4Paw(
@@ -95,7 +107,23 @@ def _build():
                     'Di rumah baru saya berencana masak sendiri setiap hari.',
                     'At the new home I plan to cook for myself every day.', 'yotei-da')
 
+    FUDOUSAN_SURU = L('{fudousanya}で{apartment}を{borrow-v}{kotonishimashita}',
+                      'Saya memutuskan menyewa apartemen lewat agen properti.',
+                      'I decided to rent an apartment through a real estate agent.', 'koto-ni-suru')
+    HITORI_SURU = L('{kobe}で{hitorigurashi}を{do-v}{kotonishimashita}',
+                    'Saya memutuskan hidup sendiri di Kobe.',
+                    'I decided to live alone in Kobe.', 'koto-ni-suru')
+    KAGU_YOTEI = L('{sat}に{kagu}を{buy-v}{yotei}です',
+                   'Hari Sabtu saya berencana membeli perabot.',
+                   'On Saturday I plan to buy furniture.', 'yotei-da')
+    TETSUZUKI_YOTEI = L('{tomorrow}{yakusho}で{tetsuzuki}を{do-v}{yotei}です',
+                        'Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.',
+                        'Tomorrow I am scheduled to do the paperwork at the city office.', 'yotei-da')
+
     groups = {
+        'rent': ['yachin', 'shikikin', 'fudousanya', 'madori'],
+        'home': ['kagu', 'kaden', 'hiatari', 'hitorigurashi'],
+        'office': ['tetsuzuki', 'yakusho', 'juusho', 'hikkoshiya'],
         'move': ['hikkosu-v', 'tenkin', 'shinkyo', 'kotonishimashita'],
         'contract': ['ooya', 'keiyaku-suru', 'kotoninarimashita'],
         'plan': ['jisui-suru', 'yotei', 'hikkoshi'],
@@ -107,7 +135,7 @@ def _build():
             'Aku memutuskan',
             'I decided',
             [
-                {'words': groups['move']},
+                {'words': [*groups['move'], *groups['rent']]},
                 p.pattern(
                     'koto-ni-suru',
                     'Pakai ことにしました sesudah kata kerja bentuk kamus untuk keputusanmu sendiri: こうべにすむことにしました.',
@@ -138,6 +166,7 @@ def _build():
                     'Say: I decided to rent an apartment.',
                 ),
                 match('s1-match-move', groups['move']),
+                match('s1-match-rent', groups['rent']),
             ],
         ),
         step(
@@ -145,7 +174,7 @@ def _build():
             'Sudah diputuskan',
             'It has been decided',
             [
-                {'words': groups['contract']},
+                {'words': [*groups['contract'], *groups['home']]},
                 p.pattern(
                     'koto-ni-naru',
                     'Pakai ことになりました kalau keputusannya datang dari luar dirimu: てんきんでこうべへひっこすことになりました.',
@@ -175,6 +204,8 @@ def _build():
                     'Say: because of a job transfer, I am moving to Kobe.',
                 ),
                 match('s2-match-contract', groups['contract']),
+                match('s2-match-home', groups['home']),
+                understand('s2-listen-hitori', 'listen', [HITORI_SURU], [FUDOUSAN_SURU], [KOBE_SUMU]),
             ],
         ),
         step(
@@ -182,7 +213,7 @@ def _build():
             'Jadwal pindahan',
             'Moving schedule',
             [
-                {'words': ['jisui-suru']},
+                {'words': ['jisui-suru', *groups['office']]},
                 p.pattern(
                     'yotei-da',
                     'Pakai よていです sesudah kata kerja bentuk kamus atau Nの untuk jadwal: らいしゅうひっこすよていです.',
@@ -209,6 +240,8 @@ def _build():
                     'Say: on Saturday I am scheduled to sign a contract with the landlord.',
                 ),
                 match('s3-match-plan', groups['plan']),
+                match('s3-match-office', groups['office']),
+                understand('s3-listen-kagu', 'listen', [KAGU_YOTEI], [TETSUZUKI_YOTEI], [HIKKOSU_YOTEI]),
             ],
         ),
         step(
@@ -220,6 +253,7 @@ def _build():
                 understand('s4-listen-heya', 'listen', [TENKIN_NARU, SHINKYO_SUMU], [KOBE_SUMU, KAISHA_NARU], [KEIYAKU_NARU, MACHI_ARUKU]),
                 understand('s4-read-jadwal', 'read', [APATO_KARIRU, KAISHA_YOTEI], [SHINKYO_SUMU, JISUI_YOTEI], [KEIYAKU_YOTEI, HIKKOSU_YOTEI]),
                 match('s4-match-mix', ['tenkin', 'ooya', 'jisui-suru', 'shinkyo']),
+                understand('s4-read-tetsuzuki', 'read', [TETSUZUKI_YOTEI], [KAGU_YOTEI], [FUDOUSAN_SURU]),
                 p.write(
                     's4-write-kaisha',
                     'koto-ni-naru',
@@ -263,6 +297,7 @@ def _build():
                     'Katakan: mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.',
                     'Say: from next month I am scheduled to work at a company in Kobe.',
                 ),
+                understand('palm-read-hitori', 'read', [HITORI_SURU, KAGU_YOTEI], [FUDOUSAN_SURU, TETSUZUKI_YOTEI], [KOBE_SUMU, JISUI_YOTEI]),
                 understand('palm-listen', 'listen', [MACHI_ARUKU, KEIYAKU_YOTEI], [KOBE_SUMU, HIKKOSU_YOTEI], [TENKIN_NARU, KAISHA_YOTEI]),
             ],
         ),
@@ -293,6 +328,8 @@ def _build():
                     'Katakan: saya dijadwalkan pindah minggu depan.',
                     'Say: I am scheduled to move next week.',
                 ),
+                understand('rev-read-kagu', 'read', [KAGU_YOTEI], [TETSUZUKI_YOTEI], [HITORI_SURU]),
+                understand('rev-listen-fudousan', 'listen', [FUDOUSAN_SURU], [HITORI_SURU], [APATO_KARIRU]),
                 understand('rev-listen', 'listen', [KOBE_SUMU, JISUI_YOTEI], [APATO_KARIRU, KEIYAKU_YOTEI], [KEIYAKU_NARU, HIKKOSU_YOTEI]),
                 *(match(f'rev-match-{name}', keys) for name, keys in groups.items()),
             ],
