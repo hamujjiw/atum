@@ -91,5 +91,9 @@ export function classifyStroke(
   const fits = (stroke: StrokeSample | undefined) =>
     !!stroke && matchesSamples(stroke.samples, stroke.total, drawn, strokes.length)
   if (fits(strokes[current])) return 'match'
+  const target = strokes[current]
+  // Goresan yang sekarang tapi digambar terbalik tetap meleset, walau mirip goresan lain.
+  if (target && matchesSamples(target.samples, target.total, [...drawn].reverse(), strokes.length))
+    return 'miss'
   return strokes.slice(current + 1).some(fits) ? 'order' : 'miss'
 }
