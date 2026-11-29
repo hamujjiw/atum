@@ -1,8 +1,5 @@
-import { resolvePlacementOutcome } from '../../src/domain/placement.ts'
-import type { Course } from '../../src/domain/content.ts'
 import { expect, test, type Page } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
-import placement from '../../content/placement.json' with { type: 'json' }
 import stages from '../../content/stages.json' with { type: 'json' }
 import { accountState, seedAccount, seedVerifiedKana } from './accounts.ts'
 import {
@@ -16,18 +13,6 @@ import {
   type Answerer,
   toMap,
 } from './helpers.ts'
-
-const placementCourse = stages as unknown as Course
-/** Hasil penempatan untuk unit lama tertentu, dari fungsi pemetaan yang sama dengan aplikasi. */
-const placedAt = (startUnitId: string, startCity: string) =>
-  resolvePlacementOutcome({
-    startUnitId,
-    startCity,
-    fukuokaUnitOrder: placementCourse.stages
-      .filter((stage) => stage.city === 'fukuoka')
-      .flatMap((stage) => stage.units.map((unit) => unit.id)),
-    allUnitOrder: placementCourse.stages.flatMap((stage) => stage.units.map((unit) => unit.id)),
-  })
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: typeof name === 'string' })
@@ -57,87 +42,24 @@ async function beginPlacement(page: Page) {
   await seedVerifiedKana(page)
   await button(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(page.getByRole('heading', { name: 'Cek kosakata' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Tes Fukuoka' })).toBeVisible()
 }
 
-const stagesById = new Map(stages.stages.map((stage) => [stage.id, stage.number]))
-const vocab = placement.kosakata.flatMap((group) =>
-  group.questions.map((question) => ({ ...question, stage: stagesById.get(group.stage)! })),
-)
-
-/** Mencatat teks yang diucapkan supaya soal dengar bisa dijawab. */
-async function recordSpeech(page: Page) {
-  await page.addInitScript(() => {
-    const record = (text: string) => ((window as unknown as { spoken: string }).spoken = text)
-    Object.defineProperty(window, 'speechSynthesis', {
-      configurable: true,
-      value: {
-        speak: (utterance: SpeechSynthesisUtterance) => record(utterance.text),
-        getVoices: () => [],
-        cancel() {},
-      },
-    })
-    // Tanpa Web Audio, klip rekaman tidak dipakai dan semua suara lewat speechSynthesis yang dicatat di atas.
-    delete (window as { AudioContext?: unknown }).AudioContext
-  })
-}
-
-/** Menjawab benar semua soal, kecuali soal kosakata dari tahap `failFrom` ke atas. */
-function placementAnswers(failFrom?: number): Answerer {
-  return async (page: Page) => {
-    const screen = page.locator('main, [class*="screen"]').first()
-    const text = await screen.innerText()
-    // Teks Jepang dibaca tanpa furigana supaya kata berkanji bisa dicocokkan.
-    const japanese = await screen.evaluate((element) => {
-      const copy = element.cloneNode(true) as HTMLElement
-      copy.querySelectorAll('rt').forEach((node) => node.remove())
-      return copy.textContent ?? ''
-    })
-    const playback = page.getByRole('button', { name: 'Putar suara', exact: true })
-    const listening = await playback.count()
-    if (listening > 0) await playback.first().click()
-    const spoken = await page.evaluate(() => (window as unknown as { spoken?: string }).spoken)
-    const promptOf = (question: (typeof vocab)[number]) =>
-      ('prompt' in question ? question.prompt : undefined) as
-        { jp?: string; id?: string; before?: string; after?: string } | undefined
-    const word = (meaning: string) =>
-      new RegExp(`(^|[^\\p{L}])${meaning.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\p{L}]|$)`, 'u')
-    // Soal dengar dikenali dari suaranya, karena pilihannya bisa sama dengan kalimat soal lain. Sisanya dari
-    // yang paling khas: kalimat Jepang, kalimat rumpang, lalu arti satu kata (arti bisa muncul di pilihan soal
-    // lain, jadi dicocokkan sebagai kata utuh dan paling akhir).
-    const match =
-      (listening > 0
-        ? vocab.find(
-            (question) =>
-              !promptOf(question) && 'audioText' in question && question.audioText === spoken,
-          )
-        : undefined) ??
-      vocab.find((question) => {
-        const prompt = promptOf(question)
-        return prompt?.jp !== undefined && japanese.includes(prompt.jp)
-      }) ??
-      vocab.find((question) => {
-        const prompt = promptOf(question)
-        return (
-          prompt?.after !== undefined &&
-          japanese.includes(prompt.before ?? '') &&
-          japanese.includes(prompt.after) &&
-          (!prompt.id || text.includes(prompt.id))
-        )
-      }) ??
-      vocab.find((question) => {
-        const prompt = promptOf(question)
-        return (
-          prompt?.id !== undefined &&
-          prompt.jp === undefined &&
-          prompt.after === undefined &&
-          word(prompt.id).test(text)
-        )
-      })
-    if (match && failFrom && match.stage >= failFrom) return DONT_KNOW
-    if (match) return match.answer
-    return listening > 0 ? (spoken ?? null) : null
-  }
+/** Answers come from the live Paw city bank, not the legacy unit checkpoints. */
+async function cityAnswers(page: Page, city: string, missFrom = Infinity): Promise<Answerer> {
+  const answers = (await page.evaluate(async (city) => {
+    const path = '/src/screens/lesson/pawExam.ts'
+    const { pawExams } = await import(/* @vite-ignore */ path)
+    const ids: Record<string, string> = {
+      fukuoka: 'paw-fukuoka-ujian',
+      hiroshima: 'paw-hiroshima-ujian',
+      okayama: 'paw-okayama-ujian',
+    }
+    const exam = pawExams[ids[city]!]
+    return exam.questions.map((q: { answer: string }) => q.answer)
+  }, city)) as string[]
+  let index = 0
+  return async () => (index >= missFrom ? (index++, DONT_KNOW) : answers[index++]!)
 }
 
 test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ page }) => {
@@ -166,129 +88,144 @@ test('pengguna baru: pelajaran pertama, ringkasan, lalu ajakan login', async ({ 
 
 // Tes 'pengguna lama tanpa penanda kota langsung di peta' dihapus: reset rilis N5 sengaja mengosongkan penanda kota,
 // jadi setiap akun melihat sambutan kota lagi (Keputusan bagian 2).
-test('tes penempatan: Fukuoka sempurna, tawaran tes Hiroshima, paling jauh Tahap 4 Hiroshima', async ({
+test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiroshima', async ({
   page,
 }) => {
-  await recordSpeech(page)
+  await beginPlacement(page)
+  const answer = await cityAnswers(page, 'fukuoka')
+  await button(page, 'Lanjut').click()
+  await expect(page.getByText('Fukuoka · 1/24', { exact: true })).toBeVisible()
+  await playUntil(page, /Kamu lulus Fukuoka!/, answer)
+  await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
+  await expect(page.getByText('24 dari 24 benar', { exact: true })).toBeVisible()
+  await expectNoHorizontalScroll(page)
+  await button(page, 'Mulai awal Hiroshima').click()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 19!' })).toBeVisible()
+  await button(page, 'Pakai Samurai dan mulai').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-19$/)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
+  expect(saved.placement.result).toBe('paw-19')
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(18)
+  expect(saved.units['paw-19']).toBeUndefined()
+})
+
+test('tes penempatan: gagal Fukuoka tetap Paw 01 meski sebagian besar benar', async ({ page }) => {
+  await beginPlacement(page)
+  const answer = await cityAnswers(page, 'fukuoka', 19)
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Mulai dari awal Fukuoka/, answer)
+  await expect(page.getByText(/Setara N/)).toHaveCount(0)
+  await button(page, 'Mulai Fukuoka').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
+  expect(saved.units).toEqual({})
+  expect(saved.lessons).toEqual({})
+})
+
+test('tes penempatan: lanjut sampai Okayama, gagal mulai Paw 37; kota gagal tidak diselesaikan', async ({
+  page,
+}) => {
+  await beginPlacement(page)
+  await button(page, 'Lanjut').click()
+  for (const city of ['Fukuoka', 'Hiroshima']) {
+    await playUntil(
+      page,
+      new RegExp('Kamu lulus ' + city + '!'),
+      await cityAnswers(page, city.toLowerCase()),
+    )
+    await expect(
+      page.getByText(city === 'Fukuoka' ? 'Setara N5 awal' : 'Setara N5', { exact: true }),
+    ).toBeVisible()
+    await button(page, city === 'Fukuoka' ? 'Lanjut tes Hiroshima' : 'Lanjut tes Okayama').click()
+  }
+  await playUntil(page, /Mulai dari awal Okayama/, async () => DONT_KNOW)
+  await button(page, 'Mulai Okayama').click()
+  await button(page, 'Mulai tanpa aksesori').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-37$/)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
+  expect(saved.placement.result).toBe('paw-37')
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(36)
+  expect(saved.units['paw-37']).toBeUndefined()
+})
+
+test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ page }) => {
+  await beginPlacement(page)
+  await button(page, 'Lanjut').click()
+  for (const city of ['Fukuoka', 'Hiroshima', 'Okayama']) {
+    await playUntil(
+      page,
+      new RegExp('Kamu lulus ' + city + '!'),
+      await cityAnswers(page, city.toLowerCase()),
+    )
+    if (city !== 'Okayama')
+      await button(page, city === 'Fukuoka' ? 'Lanjut tes Hiroshima' : 'Lanjut tes Okayama').click()
+  }
+  await expect(page.getByText('Setara N4 awal', { exact: true })).toBeVisible()
+  await expect(page.getByText(/Kobe/)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Lanjut tes/ })).toHaveCount(0)
+  await page.setViewportSize({ width: 360, height: 640 })
+  await button(page, 'Mulai belajar').click()
+  await expect(page.getByRole('heading', { name: 'Kamu lulus Okayama!' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 52!' })).toHaveCount(0)
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
+    .toBeLessThanOrEqual(1)
+  await button(page, 'Mulai tanpa aksesori').click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(52)
+  expect(saved.units['paw-53']).toBeUndefined()
+})
+
+test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai Paw 19', async ({
+  page,
+}) => {
   const state = accountState('new')
-  Object.assign(state.user!.settings, { romaji: 'always', furigana: 'never' })
-  state.srs.items['kanji:月'] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+  state.auth = { ...state.auth, admin: true }
+  state.progress.units['paw-50'] = { status: 'completed' }
+  state.progress.lessons['paw-50:toe1'] = {
+    completedAt: 123,
+    bestAccuracy: 0.9,
+    timesCompleted: 1,
+    sessionsDone: 3,
+  }
   await seedAccount(page, state)
   await page.goto('/tes')
   await button(page, 'Lanjut').click()
-  const checkpoints = new Set<string>()
-  let furiganaSeen = false
-  const answer: Answerer = async (current) => {
-    const readings = await current.locator('rt').allTextContents()
-    const visibleReadings = readings.filter(Boolean)
-    furiganaSeen ||= visibleReadings.length > 0
-    const annotatedChars = await current.locator('ruby').evaluateAll((nodes) =>
-      nodes.map((node) =>
-        Array.from(node.childNodes)
-          .filter((child) => child.nodeType === Node.TEXT_NODE)
-          .map((child) => child.textContent)
-          .join(''),
-      ),
+  await playUntil(page, /Kamu lulus Fukuoka!/, await cityAnswers(page, 'fukuoka'))
+  await button(page, 'Lanjut tes Hiroshima').click()
+  await playUntil(page, /Mulai dari awal Hiroshima/, async () => DONT_KNOW)
+  await button(page, 'Mulai Hiroshima').click()
+  await button(page, 'Mulai tanpa aksesori').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-19$/)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
+  expect(saved.units['paw-19']).toBeUndefined()
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(19)
+  expect(saved.units['paw-50']).toEqual(state.progress.units['paw-50'])
+  expect(saved.lessons['paw-50:toe1']).toEqual(state.progress.lessons['paw-50:toe1'])
+})
+
+test('tes penempatan: bank setiap kota menguji semua Paw kota itu saja', async ({ page }) => {
+  await seedAccount(page, accountState('new'))
+  await page.goto('/tes')
+  const banks = (await page.evaluate(async () => {
+    const path = '/src/screens/lesson/pawExam.ts'
+    const { pawExams } = await import(/* @vite-ignore */ path)
+    return ['fukuoka', 'hiroshima', 'okayama'].map((city) => {
+      const exam = pawExams['paw-' + city + '-ujian']
+      return { city, ids: exam.questions.map((q: { id: string }) => q.id.split(':')[0]) }
+    })
+  })) as { city: string; ids: string[] }[]
+  for (const [index, bank] of banks.entries()) {
+    const [first, count] = [
+      [1, 18],
+      [19, 18],
+      [37, 16],
+    ][index]!
+    expect([...new Set(bank.ids)].sort()).toEqual(
+      Array.from({ length: count! }, (_, n) => 'paw-' + String(first! + n).padStart(2, '0')).sort(),
     )
-    expect(annotatedChars).not.toContain('月')
-    expect(
-      visibleReadings.every((text) => /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u.test(text)),
-    ).toBe(true)
-    for (const label of await current
-      .getByText(/^(Fukuoka|Hiroshima) · Kosakata \d$/)
-      .allTextContents())
-      checkpoints.add(label)
-    return placementAnswers()(current)
   }
-  await playUntil(page, /Cek kosakata Hiroshima/, answer)
-  // Lulus melompat dua tahap: 1, 3, lalu 4, dan semua pos Fukuoka hampir sempurna, jadi tes Hiroshima ditawarkan.
-  expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Fukuoka · Kosakata ${stage}`))
-  await expect(page.getByRole('heading', { name: 'Cek kosakata Hiroshima?' })).toBeVisible()
-  checkpoints.clear()
-  await button(page, 'Coba Hiroshima').click()
-  await playUntil(page, /Hiroshima · Paw/, answer)
-  // Bagian Hiroshima juga paling jauh melewati Tahap 4, jadi nilai sempurna mulai di Tahap 5 Hiroshima (Unit 9).
-  expect([...checkpoints]).toEqual([1, 3, 4].map((stage) => `Hiroshima · Kosakata ${stage}`))
-  await expect(
-    page.getByRole('heading', {
-      name: `Hiroshima · Paw ${placedAt('h-u9', 'hiroshima').startPawCode}`,
-    }),
-  ).toBeVisible()
-  expect(furiganaSeen).toBe(true)
-  await expect(page.getByText(/^Saran mulai · \d+ dari \d+ benar$/)).toBeVisible()
-  await expectNoHorizontalScroll(page)
-  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
-    page.viewportSize()!.height,
-  )
-  await button(page, 'Mulai').click()
-  // Lolos melewati Tahap 1: perayaan dengan set eksklusif Samurai.
-  await expect(
-    page.getByRole('heading', {
-      name: `Langsung ke Paw ${placedAt('h-u9', 'hiroshima').startPawCode}!`,
-    }),
-  ).toBeVisible()
-  await button(page, 'Pakai Samurai dan mulai').click()
-  await expect(page).toHaveURL(placedAt('h-u9', 'hiroshima').arrivePath)
-  const saved = await page.evaluate(
-    () =>
-      (
-        JSON.parse(localStorage.getItem('atum:v1') ?? '{}') as {
-          user?: { closet?: { wear?: string } }
-        }
-      ).user?.closet?.wear,
-  )
-  expect(saved).toBe('samurai')
-})
-
-test('tes penempatan: tawaran Hiroshima ditolak, mulai dari awal Fukuoka', async ({ page }) => {
-  await recordSpeech(page)
-  await beginPlacement(page)
-  await button(page, 'Lanjut').click()
-  await playUntil(page, /Cek kosakata Hiroshima/, placementAnswers())
-  await button(page, 'Mulai dari Fukuoka').click()
-  await expect(page.getByRole('heading', { name: 'Fukuoka · Paw 01' })).toBeVisible()
-  await expect(page.getByText('18 dari 18 benar', { exact: true })).toBeVisible()
-  await expect(page.getByText('Saran mulai', { exact: false })).toHaveCount(0)
-  await button(page, 'Mulai').click()
-  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
-  expect(
-    await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.units),
-  ).toEqual({})
-})
-
-test('tes penempatan: gagal di Tahap 3, mundur ke Tahap 2, mulai di Unit 5', async ({ page }) => {
-  await recordSpeech(page)
-  await beginPlacement(page)
-  await button(page, 'Lanjut').click()
-  await playUntil(page, /Fukuoka · Paw/, placementAnswers(3))
-  // Unit lama dipetakan proporsional ke 18 Paw (resolvePlacementOutcome, 4db4010): Unit 5 jatuh di Paw 06.
-  await expect(
-    page.getByRole('heading', {
-      name: `Fukuoka · Paw ${placedAt('f-u5', 'fukuoka').startPawCode}`,
-    }),
-  ).toBeVisible()
-})
-
-test('tes penempatan: Tahap 2 setengah benar, unit di tahap itu diuji', async ({ page }) => {
-  await recordSpeech(page)
-  await beginPlacement(page)
-  await button(page, 'Lanjut').click()
-  // Tahap 1 benar semua, Tahap 2 hanya dua soal pertama yang benar, Tahap 3 tidak tahu.
-  let stageTwo = 0
-  let probedUnitThree = false
-  const base = placementAnswers(3)
-  await playUntil(page, /Fukuoka · Paw/, async (current) => {
-    if (await current.getByText('Kalimat · Unit 3', { exact: true }).count()) probedUnitThree = true
-    const label = await current.getByText('Fukuoka · Kosakata 2', { exact: true }).count()
-    if (label > 0) {
-      stageTwo += 1
-      if (stageTwo > 2) return DONT_KNOW
-    }
-    return base(current)
-  })
-  // Tahap 2 berisi Unit 3 dan 4: Unit 3 yang diuji lebih dulu.
-  expect(probedUnitThree).toBe(true)
-  await expect(page.getByRole('heading', { name: /Fukuoka · Paw 0[34]$/ })).toBeVisible()
 })
 
 test('tes penempatan: merasa bisa hiragana belum cukup untuk membuka paw', async ({ page }) => {

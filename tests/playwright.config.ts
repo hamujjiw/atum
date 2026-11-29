@@ -26,6 +26,16 @@ export default defineConfig({
     },
     { name: 'chromium', use: { browserName: 'chromium' } },
     {
+      name: 'webkit-placement',
+      testMatch: 'flows.spec.ts',
+      grep: /tes penempatan/,
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-assessment',
       testMatch: 'assessment-results.spec.ts',
       use: {
