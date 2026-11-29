@@ -115,8 +115,8 @@ function AwardValue({
         className={styles.scoreRing}
       >
         <div className={cx(styles.scoreNumber, tone === 'primary' && styles.scoreNeutral)}>
-          <strong>{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
-          <span>{label}</span>
+          <strong aria-hidden="true">{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
+          <span aria-hidden="true">{label}</span>
           {combo !== undefined && <ComboBadge value={combo} wait={comboAt} />}
         </div>
       </ProgressRing>
@@ -137,7 +137,8 @@ function ComboBadge({ value, wait }: { value: number; wait: number }) {
       aria-label={`${t.summary.combo}: ×${value}`}
       data-summary-combo
     >
-      {t.summary.combo} <b>×{count}</b>
+      <span aria-hidden="true">{t.summary.combo}</span>
+      <b aria-hidden="true">×{count}</b>
     </span>
   )
 }

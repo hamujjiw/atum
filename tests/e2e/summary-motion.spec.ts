@@ -43,9 +43,17 @@ test('perayaan: kartu hasil diam, lingkaran tetap ada dan angka menghitung berur
     expect(await card.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
   }
   await expect(accuracy.locator('circle[stroke-linecap="round"]')).toBeVisible()
+  await expect(accuracy).toMatchAriaSnapshot(`
+    - 'group "Akurasi: 100%"':
+      - 'group "Kombo: ×13"'
+  `)
   await expect(accuracy).toContainText('100%')
   await expect(xp).toContainText('+15')
   await expect(combo).toContainText('×13')
+  await expect(accuracy).toMatchAriaSnapshot(`
+    - 'group "Akurasi: 100%"':
+      - 'group "Kombo: ×13"'
+  `)
   await fits(page)
   await next(page).click()
   await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
