@@ -2,7 +2,6 @@ import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { BottomSheet, Button, ProgressBar } from '@/components/ui'
 import { KANA_GROUPS, KANA_STAGE_PATH, kanaProgress } from '@/domain/kanaGate'
-import { nextKanaToLearn } from '@/domain/kanaSession'
 import { useAppState } from '@/hooks/useAppState'
 import { KanaLockContext } from '@/hooks/useKanaLock'
 import { kanaTable } from '@/services/local/contentService'
@@ -19,8 +18,11 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
   const next = remaining[0]
   const learned = KANA_GROUPS.length - remaining.length
   const progressText = t.kanaGate.finishProgress(learned, KANA_GROUPS.length)
+  const needsBasicLetters =
+    next?.family === 'basic' &&
+    kanaTable[next.script].gojuon.some((row) => row.some((cell) => cell && !srs.items[cell.id]))
   const nextPath = next
-    ? nextKanaToLearn(kanaTable, next.script, srs.items).length > 0
+    ? needsBasicLetters
       ? `/pelajari-kana/${next.script}`
       : `${KANA_STAGE_PATH}/belajar/${next.id}`
     : KANA_STAGE_PATH

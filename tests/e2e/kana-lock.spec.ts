@@ -5,10 +5,12 @@ import kanaTable from '../../content/kana.json' with { type: 'json' }
 
 for (const admin of [false, true]) {
   for (const scenario of [
-    { passed: 4, learned: false, path: '/pelajari-kana/hira' },
+    { passed: 4, learned: false, path: '/persiapan-kana/belajar/hira-long' },
     { passed: 5, learned: false, path: '/pelajari-kana/kata' },
     { passed: 4, learned: true, path: '/persiapan-kana/belajar/hira-long' },
+    { passed: 10, learned: false, path: '/persiapan-kana/belajar/kata-loan' },
     { passed: 10, learned: true, path: '/persiapan-kana/belajar/kata-loan' },
+    { passed: 0, learned: 'basic', path: '/persiapan-kana/belajar/hira-basic' },
   ]) {
     test(`measured gate: ${scenario.passed} sections, letters ${scenario.learned}, admin ${admin}`, async ({
       page,
@@ -20,7 +22,8 @@ for (const admin of [false, true]) {
       )
       if (scenario.learned) {
         for (const script of Object.values(kanaTable)) {
-          for (const cell of Object.values(script).flat(2)) {
+          const rows = scenario.learned === 'basic' ? [script.gojuon] : Object.values(script)
+          for (const cell of rows.flat(2)) {
             if (cell) state.srs.items[cell.id] = { lvl: 1, due: 0, ok: 1, ng: 0, last: Date.now() }
           }
         }
