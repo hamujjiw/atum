@@ -1,6 +1,6 @@
 # atum assets and content: all rights reserved
 
-Copyright (c) 2026 hamujjiw. All rights reserved.
+Copyright (c) 2026 Tim atum. All rights reserved.
 
 The [MIT License](LICENSE) covers the **source code** of atum only. It does **not** cover the atum brand, characters, artwork, audio, or learning content listed below. These remain the exclusive property of the author and may not be copied, modified, redistributed, or used in other products, commercial or not, without written permission.
 

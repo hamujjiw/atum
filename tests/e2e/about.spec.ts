@@ -38,6 +38,7 @@ for (const locale of ['id', 'en'] as const) {
 
       await page.getByRole('link', { name: labels.sources, exact: true }).click()
       await expect(page.getByRole('heading', { level: 1, name: labels.sources })).toBeVisible()
+      await expect(page.locator('body')).not.toContainText('hamujjiw')
       const kanjivg = page.getByRole('listitem').filter({
         has: page.getByRole('heading', { name: 'KanjiVG', exact: true }),
       })
@@ -47,6 +48,9 @@ for (const locale of ['id', 'en'] as const) {
         has: page.getByRole('heading', { name: labels.code, exact: true }),
       })
       await expect(code).toContainText('MIT')
+      await expect(code).toContainText(
+        locale === 'id' ? 'Tim atum dan kontributor' : 'The atum team and contributors',
+      )
       await expect(code.getByRole('link')).toHaveAttribute('href', '/licenses/atum-code.txt')
       for (const [filename, path] of [
         ['LICENSE', '/licenses/atum-code.txt'],
@@ -55,9 +59,10 @@ for (const locale of ['id', 'en'] as const) {
         const response = await page.request.get(path)
         expect(response.ok()).toBe(true)
         expect(response.headers()['content-type']).toContain('text/plain')
-        expect(await response.text()).toBe(
-          readFileSync(new URL(`../../${filename}`, import.meta.url), 'utf8'),
-        )
+        const license = await response.text()
+        expect(license).toContain('Copyright (c) 2026 Tim atum')
+        expect(license).not.toContain('hamujjiw')
+        expect(license).toBe(readFileSync(new URL(`../../${filename}`, import.meta.url), 'utf8'))
         await expect(page.locator(`a[href="${path}"]`).first()).toBeAttached()
       }
       for (const link of await page.locator('a[target="_blank"]').all()) {
