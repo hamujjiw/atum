@@ -27,6 +27,11 @@ _DATA = """
 56|違|イ|ちが.う|berbeda|to differ|違う|ちがう|berbeda, salah|to differ, to be wrong
 56|必|ヒツ|かなら.ず|pasti|certain|必ず|かならず|pasti, selalu|surely
 56|方|ホウ|かた|arah; sisi; cara|direction; side; way|方|ほう|sisi, yang lebih ...|side (in comparisons)
+57|冷|レイ|つめ.たい・ひ.える|dingin|cold|冷たい|つめたい|dingin|cold (to touch)
+57|温|オン|あたた.かい|hangat|warm|温泉|おんせん|pemandian air panas|hot spring
+57|消|ショウ|け.す・き.える|memadamkan|to extinguish|消す|けす|mematikan|to turn off
+57|寝|シン|ね.る|tidur|to sleep|寝る|ねる|tidur|to sleep
+57|窓|ソウ|まど|jendela|window|窓|まど|jendela|window
 """
 
 KANJI = parse(_DATA)

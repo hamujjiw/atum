@@ -1,10 +1,11 @@
-"""Agregator Kota 4 Kobe N4 tahap awal: `paw-53` s.d. `paw-56` (tahap 1 dan 2)."""
+"""Agregator Kota 4 Kobe N4 tahap awal: `paw-53` s.d. `paw-57` (tahap 1 sampai 3)."""
 from n4.batch3 import build_okayama_all
 from n4.common import attach_n4_sessions
 from n4.paw53 import build_paw53
 from n4.paw54 import build_paw54
 from n4.paw55 import build_paw55
 from n4.paw56 import build_paw56
+from n4.paw57 import build_paw57
 
 # Kobe: L04 (pilih kalimat Jepang dari artinya) didahulukan supaya porsinya per Paw paling sedikit 12%
 # (pengecualian N4-lebih-banyak-membaca, keputusan pemilik 29 November 2026).
@@ -23,10 +24,11 @@ def build_kobe_batch1(with_sessions=True, assume_clips=True):
         build_paw54(),
         build_paw55(),
         build_paw56(),
+        build_paw57(),
     ]
     if with_sessions:
         attach_n4_sessions(paws, assume_clips=assume_clips, prior_paws=okayama, roles=KOBE_ROLES)
     return paws
 
 
-__all__ = ['build_kobe_batch1', 'build_paw53', 'build_paw54', 'build_paw55', 'build_paw56']
+__all__ = ['build_kobe_batch1', 'build_paw53', 'build_paw54', 'build_paw55', 'build_paw56', 'build_paw57']
