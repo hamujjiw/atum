@@ -76,8 +76,8 @@ for (const admin of [false, true]) {
     await page.goto('/belajar')
     await page.keyboard.press('Escape')
     const guide = page.getByRole('button', { name: /^Buka panduan unit/ })
-    await expect(guide).toBeVisible()
     await page.evaluate(() => window.scrollTo(0, 350))
+    await expect(guide).toBeVisible()
     await expect.poll(async () => {
       const button = await guide.boundingBox()
       const header = await page.getByRole('banner').boundingBox()
