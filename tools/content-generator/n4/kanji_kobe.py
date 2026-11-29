@@ -38,6 +38,12 @@ _DATA = """
 58|悪|アク|わる.い|buruk|bad|悪い|わるい|buruk|bad
 58|元|ゲン|もと|asal; awal|origin|元気|げんき|sehat|well
 58|心|シン|こころ|hati|heart, mind|心配|しんぱい|khawatir|worry, concern
+59|海|カイ|うみ|laut|sea|海|うみ|laut|sea
+59|港|コウ|みなと|pelabuhan|harbor|港|みなと|pelabuhan|harbor
+59|景|ケイ||pemandangan|view|景色|けしき|pemandangan|scenery
+59|登|トウ|のぼ.る|mendaki|to climb|登る|のぼる|mendaki|to climb
+59|色|ショク|いろ|warna|color|色|いろ|warna|color
+59|寒|カン|さむ.い|dingin|cold|寒い|さむい|dingin (cuaca)|cold (weather)
 """
 
 KANJI = parse(_DATA)
