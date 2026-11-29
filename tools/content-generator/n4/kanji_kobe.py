@@ -1,4 +1,4 @@
-"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 53–56 (21 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
+"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 53–60 (44 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
 
 Format baris sama dengan `kanji_okayama.py`. Setiap kanji punya kata pembawa yang sudah dikenal
 (N5, Okayama, atau dikenalkan lebih dulu di Paw yang sama) sesuai G31–G33.
@@ -44,11 +44,17 @@ _DATA = """
 59|登|トウ|のぼ.る|mendaki|to climb|登る|のぼる|mendaki|to climb
 59|色|ショク|いろ|warna|color|色|いろ|warna|color
 59|寒|カン|さむ.い|dingin|cold|寒い|さむい|dingin (cuaca)|cold (weather)
+60|暑|ショ|あつ.い|panas|hot|暑い|あつい|panas (cuaca)|hot (weather)
+60|続|ゾク|つづ.く・つづ.ける|berlanjut|to continue|手続き|てつづき|prosedur, urusan administrasi|procedure
+60|動|ドウ|うご.く|bergerak|to move|動く|うごく|bergerak, beroperasi|to move
+60|止|シ|と.まる・と.める|berhenti|to stop|止まる|とまる|berhenti|to stop
+60|変|ヘン|か.わる・か.える|berubah; aneh|to change; strange|大変|たいへん|berat, repot|tough
+60|暗|アン|くら.い|gelap|dark|暗い|くらい|gelap|dark
 """
 
 KANJI = parse(_DATA)
 
 
 def apply(items, en, offset=196):
-    """Daftarkan atau perbarui kartu kanji Kobe Paw 53–56 ke kamus ``items`` dan ``en``."""
+    """Daftarkan atau perbarui kartu kanji Kobe Paw 53–60 ke kamus ``items`` dan ``en``."""
     apply_entries(KANJI, items, en, offset)
