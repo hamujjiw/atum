@@ -276,11 +276,12 @@ def pack_n4_sessions_g10(paw):
         step_entry['cards'] = new_cards
 
 
-def attach_n4_sessions(paws, assume_clips=True, prior_paws=()):
+def attach_n4_sessions(paws, assume_clips=True, prior_paws=(), roles=None):
     """Jalankan `sessions.Builder` pada daftar Paw N4 tanpa mengubah file `sessions.py`.
 
     Pool diawali secara read-only dari Paw 01..36 (plus `prior_paws` bila ada) sehingga Paw 37..52
     mewarisi kosakata dan kalimat N5 untuk latihan ulang & susun kalimat (G19).
+    `roles` mengganti urutan jenis soal per peran sesi hanya untuk `paws` ini (kota lain tidak berubah).
     """
     import warnings
     with warnings.catch_warnings():
@@ -291,7 +292,9 @@ def attach_n4_sessions(paws, assume_clips=True, prior_paws=()):
     saved_templates = dict(pawkit.TEMPLATES)
     saved_has_clip = sessions.has_clip
     saved_has_slow = sessions.has_slow_clip
+    saved_roles = dict(sessions.ROLES)
     try:
+        sessions.ROLES.update(roles or {})
         pawkit.KNOWN.update(N4_KNOWN)
         pawkit.TEMPLATES.update(N4_TEMPLATES)
         sessions._TOKENS_CACHE.clear()
@@ -332,6 +335,8 @@ def attach_n4_sessions(paws, assume_clips=True, prior_paws=()):
         sessions._TOKENS_CACHE.clear()
         sessions.has_clip = saved_has_clip
         sessions.has_slow_clip = saved_has_slow
+        sessions.ROLES.clear()
+        sessions.ROLES.update(saved_roles)
     return paws
 
 

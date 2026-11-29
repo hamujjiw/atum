@@ -11,6 +11,7 @@ import { kanjiLevels, kanjiLibrary } from '@/domain/kanjiShelves'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { MASTERED_LEVEL } from '@/domain/srs'
+import { pawCourse } from '@/domain/pawCourse'
 import { cx } from '@/lib/cx'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useOpenCities } from '@/hooks/useOpenCities'
@@ -23,6 +24,9 @@ import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
+const lastShownPaw = Math.max(...pawCourse.map((paw) => Number(paw.id.slice(4))))
+// Kanji Paw kota tersembunyi (Kobe) belum dihitung di kartu tingkat.
+const leveled = kanji.filter((item) => item.paw === undefined || item.paw <= lastShownPaw)
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
@@ -54,7 +58,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
   const { open: openCities } = useOpenCities()
-  const levels = kanjiLevels(kanji, course, openCities)
+  const levels = kanjiLevels(leveled, course, openCities)
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   const signs = open ? citySigns.filter((sign) => sign.kanji.includes(open.id)) : []

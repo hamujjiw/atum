@@ -177,30 +177,35 @@ def _romaji_of(kana):
     return res
 
 
-KANJI = []
-for _line in _DATA.strip().splitlines():
-    (_paw, _char, _on, _kun, _meaning, _english,
-     _jp, _kana, _carrier_meaning, _carrier_english) = _line.split('|')
-    _romaji = _romaji_of(_kana)
-    _carrier = {
-        'jp': _jp,
-        'kana': _kana,
-        'romaji': _romaji,
-        'id': _carrier_meaning,
-        'meaning': _carrier_meaning,
-        'english': _carrier_english,
-    }
-    KANJI.append({
-        'paw': int(_paw),
-        'pawId': f'paw-{int(_paw):02d}',
-        'char': _char,
-        'on': _on,
-        'kun': _kun,
-        'meaning': _meaning,
-        'english': _english,
-        'carrier': _carrier,
-        'words': [dict(_carrier)],
-    })
+def parse(data):
+    """Ubah baris `paw|kanji|on|kun|arti|english|kata|kana|arti kata|english kata` jadi entri kanji."""
+    entries = []
+    for line in data.strip().splitlines():
+        (paw, char, on, kun, meaning, english,
+         jp, kana, carrier_meaning, carrier_english) = line.split('|')
+        carrier = {
+            'jp': jp,
+            'kana': kana,
+            'romaji': _romaji_of(kana),
+            'id': carrier_meaning,
+            'meaning': carrier_meaning,
+            'english': carrier_english,
+        }
+        entries.append({
+            'paw': int(paw),
+            'pawId': f'paw-{int(paw):02d}',
+            'char': char,
+            'on': on,
+            'kun': kun,
+            'meaning': meaning,
+            'english': english,
+            'carrier': carrier,
+            'words': [dict(carrier)],
+        })
+    return entries
+
+
+KANJI = parse(_DATA)
 
 PAW_KANJI = {
     paw: [entry for entry in KANJI if entry['paw'] == paw]
@@ -234,7 +239,12 @@ def spell(jp, kana, paw):
 
 def apply(items, en, offset=100):
     """Daftarkan atau perbarui 96 kartu kanji N4 Okayama ke kamus ``items`` dan ``en``."""
-    for index, entry in enumerate(KANJI):
+    apply_entries(KANJI, items, en, offset)
+
+
+def apply_entries(entries, items, en, offset):
+    """Daftarkan atau perbarui kartu kanji N4 ``entries`` ke kamus ``items`` dan ``en``."""
+    for index, entry in enumerate(entries):
         char = entry['char']
         carrier = {
             'jp': entry['carrier']['jp'],
