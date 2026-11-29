@@ -389,6 +389,7 @@ export const t: Strings = {
     traceOrder: 'Write in stroke order.',
     traceStroke: (current: number, total: number) => `Stroke ${current} of ${total}`,
     traceHint: 'Follow the dashed line from the blue dot.',
+    traceWrongOrder: 'Not that stroke yet. Start at the blue dot.',
     traceDone: 'Neat!',
     traceArea: (kana: string) => `Writing area for ${kana}`,
     traceSkip: 'Skip',
@@ -438,7 +439,8 @@ export const t: Strings = {
     choiceWrong: 'Wrong answer',
     matchDone: 'All pairs matched!',
     traceDone: 'Stroke order is right.',
-    traceRetry: 'The character works, but some strokes were out of order. We’ll practice it again.',
+    traceOrderFixed: 'Correct. Remember that stroke order.',
+    traceRetry: 'The character works, but some strokes went off track. We’ll practice it again.',
   },
 
   summary: {

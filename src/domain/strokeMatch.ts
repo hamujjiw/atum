@@ -73,3 +73,23 @@ export function matchesSamples(
     samples.reduce((sum, point) => sum + distanceToLine(point, drawn), 0) / samples.length
   return cover <= COVER_TOLERANCE * scale
 }
+
+export interface StrokeSample {
+  samples: Point[]
+  total: number
+}
+
+/**
+ * Menilai satu goresan terhadap goresan ke-`current`: `match` kalau cocok, `order` kalau ternyata cocok dengan
+ * goresan yang seharusnya digambar nanti (urutannya keliru, bentuknya benar), `miss` kalau tidak cocok sama sekali.
+ */
+export function classifyStroke(
+  strokes: StrokeSample[],
+  current: number,
+  drawn: Point[],
+): 'match' | 'order' | 'miss' {
+  const fits = (stroke: StrokeSample | undefined) =>
+    !!stroke && matchesSamples(stroke.samples, stroke.total, drawn, strokes.length)
+  if (fits(strokes[current])) return 'match'
+  return strokes.slice(current + 1).some(fits) ? 'order' : 'miss'
+}

@@ -172,6 +172,7 @@ export function LessonPlayer({
   const [words, setWords] = useState<string[]>([])
   const [typed, setTyped] = useState('')
   const [lastCorrect, setLastCorrect] = useState<boolean | null>(null)
+  const [traceSlip, setTraceSlip] = useState(false)
   const [typedGrade, setTypedGrade] = useState<ReturnType<NonNullable<typeof gradeTyped>>>()
   const [combo, setCombo] = useState(0)
   const [pop, setPop] = useState<ComboPage | null>(null)
@@ -417,7 +418,12 @@ export function LessonPlayer({
     if (kanjiQuestion && (lastCorrect || question.type === 'L08' || question.type === 'L05'))
       return undefined
     if (question.type === 'L05') return lastCorrect ? t.feedback.matchDone : undefined
-    if (question.type === 'L08') return lastCorrect ? t.feedback.traceDone : t.feedback.traceRetry
+    if (question.type === 'L08')
+      return lastCorrect
+        ? traceSlip
+          ? t.feedback.traceOrderFixed
+          : t.feedback.traceDone
+        : t.feedback.traceRetry
     if (lastCorrect) return combo >= 3 ? t.lesson.combo(combo) : undefined
     if (typedGrade) return typedGrade.detail
     const answer = isChoiceQuestion(question)
@@ -596,7 +602,13 @@ export function LessonPlayer({
                       />
                     )}
                     {question.type === 'L08' && (
-                      <TraceExercise question={question} onDone={onMatchDone} />
+                      <TraceExercise
+                        question={question}
+                        onDone={(hadMistake, orderSlip) => {
+                          setTraceSlip(orderSlip)
+                          onMatchDone(hadMistake)
+                        }}
+                      />
                     )}
                     {question.type === 'L06' && (
                       <OrderExercise

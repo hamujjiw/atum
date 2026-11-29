@@ -1,6 +1,6 @@
 import { Fragment, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { Jp, Skeleton } from '@/components/ui'
-import { matchesSamples, type Point } from '@/domain/strokeMatch'
+import { classifyStroke, type Point } from '@/domain/strokeMatch'
 import type { TraceQuestion } from '@/domain/content'
 import { useAsync } from '@/hooks/useAsync'
 import { cx } from '@/lib/cx'
@@ -29,7 +29,7 @@ interface TracerProps {
   paths: string[]
   viewBox: string
   guided: boolean
-  onDone: (hadMistake: boolean) => void
+  onDone: (hadMistake: boolean, orderSlip: boolean) => void
 }
 
 function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
@@ -40,10 +40,12 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
   const stroke = useRef<Point[] | null>(null)
   const [misses, setMisses] = useState(0)
   const [mistakes, setMistakes] = useState(0)
+  const [wrongOrder, setWrongOrder] = useState(false)
+  const [orderSlip, setOrderSlip] = useState(false)
   const [shake, setShake] = useState(false)
   const [start, setStart] = useState<Point | null>(null)
   const finished = done >= paths.length
-  const showGuide = !finished && (guided || misses >= HINT_AFTER_MISSES)
+  const showGuide = !finished && (guided || wrongOrder || misses >= HINT_AFTER_MISSES)
 
   useLayoutEffect(() => {
     const path = refs.current[done]
@@ -79,17 +81,30 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
     stroke.current = null
     if (!points || !path) return
     setDrawn(null)
-    const { samples, total } = sampleOf(path)
-    if (matchesSamples(samples, total, points, paths.length)) {
+    const strokes = refs.current.map((element) =>
+      element ? sampleOf(element) : { samples: [], total: 0 },
+    )
+    const result = classifyStroke(strokes, done, points)
+    if (result === 'match') {
       const next = done + 1
       setDone(next)
       setMisses(0)
+      setWrongOrder(false)
       if (next >= paths.length)
-        window.setTimeout(() => onDone(guided ? mistakes > MISTAKE_LIMIT : mistakes > 0), 300)
+        window.setTimeout(
+          () => onDone(guided ? mistakes > MISTAKE_LIMIT : mistakes > 0, orderSlip),
+          300,
+        )
       return
     }
-    setMisses(misses + 1)
-    setMistakes(mistakes + 1)
+    // Urutan keliru tidak membuat jawaban salah, tapi goresannya tidak diterima: urutan yang benar langsung ditunjukkan.
+    if (result === 'order') {
+      setWrongOrder(true)
+      setOrderSlip(true)
+    } else {
+      setMisses(misses + 1)
+      setMistakes(mistakes + 1)
+    }
     setShake(true)
     window.setTimeout(() => setShake(false), 250)
   }
@@ -139,9 +154,11 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
       <p className={styles.traceStatus} aria-live="polite">
         {finished
           ? t.questions.traceDone
-          : misses >= HINT_AFTER_MISSES && !guided
-            ? t.questions.traceHint
-            : t.questions.traceStroke(done + 1, paths.length)}
+          : wrongOrder
+            ? t.questions.traceWrongOrder
+            : misses >= HINT_AFTER_MISSES && !guided
+              ? t.questions.traceHint
+              : t.questions.traceStroke(done + 1, paths.length)}
       </p>
     </div>
   )
@@ -149,7 +166,7 @@ function Tracer({ kana, paths, viewBox, guided, onDone }: TracerProps) {
 
 interface TraceExerciseProps {
   question: TraceQuestion
-  onDone: (hadMistake: boolean) => void
+  onDone: (hadMistake: boolean, orderSlip: boolean) => void
 }
 
 export function TraceExercise({ question, onDone }: TraceExerciseProps) {

@@ -407,6 +407,7 @@ export const t = {
     traceOrder: 'Tulis sesuai urutan goresan.',
     traceStroke: (current: number, total: number) => `Goresan ${current} dari ${total}`,
     traceHint: 'Ikuti garis putus-putus dari titik biru.',
+    traceWrongOrder: 'Belum goresan itu. Mulai dari titik biru.',
     traceDone: 'Rapi!',
     traceArea: (kana: string) => `Area menulis huruf ${kana}`,
     traceSkip: 'Lewati',
@@ -457,8 +458,8 @@ export const t = {
     choiceWrong: 'Jawaban salah',
     matchDone: 'Semua pasangan cocok!',
     traceDone: 'Urutan goresannya sudah benar.',
-    traceRetry:
-      'Hurufnya jadi, tapi urutan goresannya masih ada yang keliru. Nanti kita latih lagi.',
+    traceOrderFixed: 'Hurufnya benar. Ingat urutan goresan tadi.',
+    traceRetry: 'Hurufnya jadi, tapi ada goresan yang meleset. Nanti kita latih lagi.',
   },
 
   summary: {

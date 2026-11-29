@@ -1078,6 +1078,31 @@ test('kana: menulis huruf mengikuti urutan goresan', async ({ page }) => {
   await expect.poll(sounds).toBeGreaterThan(before)
 })
 
+test('kana: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async ({ page }) => {
+  await applyPreset(page, /^Tamu setelah sesi pertama/)
+  await tab(page, 'Huruf').click()
+  await button(page, /^Pelajari huruf/).click()
+  for (let step = 0; step < 40; step += 1) {
+    await settled(page)
+    if (await page.getByRole('heading', { name: 'Tulis huruf ini' }).isVisible()) break
+    if (await button(page, 'Oke, sudah kenal').isVisible())
+      await button(page, 'Oke, sudah kenal').click()
+    else if (await button(page, 'Lanjut').isVisible()) await button(page, 'Lanjut').click()
+    else if (await page.locator('[role="group"][aria-label="Jawabanmu"] button').count()) {
+      await page.locator('[role="group"][aria-label="Jawabanmu"] button').first().click()
+      await button(page, 'Periksa').click()
+    } else await page.waitForTimeout(200)
+  }
+  await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
+  await page.waitForTimeout(600) // soal masuk dengan gerak; menggores sebelum selesai meleset dari jalurnya
+  await drawStroke(page, 2)
+  await expect(page.getByText('Belum goresan itu. Mulai dari titik biru.')).toBeVisible()
+  for (const index of [0, 1, 2]) await drawStroke(page, index)
+  await expect(page.getByText('Rapi!')).toBeVisible()
+  await expect(page.getByText('Hurufnya benar. Ingat urutan goresan tadi.')).toBeVisible()
+  await expect(page.getByText(/Hurufnya jadi, tapi/)).toHaveCount(0)
+})
+
 test('kanji: menulis kanji mengikuti urutan goresan dan memperlihatkan artinya', async ({
   page,
 }) => {
@@ -1164,6 +1189,38 @@ for (const mistake of [false, true]) {
     expect(item.ng).toBe(mistake ? 1 : 0)
   })
 }
+
+// Pemilik, 29 November 2026: urutan goresan yang keliru tetap dianggap benar, tapi urutan yang benar ditunjukkan
+// dan goresannya baru diterima sesuai urutan.
+test('kanji: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await applyPreset(page, /^Mulai kanji/)
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
+    state.srs.items['kanji:人'] = { lvl: 5, due: 0, ok: 4, ng: 0, last: 0 }
+    localStorage.setItem('atum:v1', JSON.stringify(state))
+  })
+  await page.goto('/latihan-kana/kanji')
+  await expect(page.getByRole('heading', { name: 'Tulis dari ingatan' })).toBeVisible()
+  const canvas = page.locator('svg[aria-label^="Area menulis"]')
+  await page.waitForTimeout(600)
+  await drawStroke(page, 1)
+  await expect(page.getByText('Belum goresan itu. Mulai dari titik biru.')).toBeVisible()
+  await expect(canvas.locator('[class*="traceDone"]')).toHaveCount(0)
+  await expect(canvas.locator('[class*="traceGuide"]')).toHaveCount(1)
+  await drawStroke(page, 0)
+  await expect(page.getByText('Goresan 2 dari 2')).toBeVisible()
+  await expect(canvas.locator('[class*="traceGuide"]')).toHaveCount(0)
+  await drawStroke(page, 1)
+  await expect(button(page, 'Lanjut')).toBeVisible()
+  await expect(page.getByText(/Hurufnya jadi, tapi/)).toHaveCount(0)
+  await playUntil(page, /Latihan selesai|Nilai sempurna/)
+  const item = await page.evaluate(
+    () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').srs.items['kanji:人'],
+  )
+  expect(item.lvl).toBe(6)
+  expect(item.ng).toBe(0)
+})
 
 test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ page }) => {
   await page.clock.install()
