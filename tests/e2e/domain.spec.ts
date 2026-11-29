@@ -220,7 +220,7 @@ import { kanjiLibrary } from '../../src/domain/kanjiShelves.ts'
 import lettersJson from '../../content/letters.json' with { type: 'json' }
 import { pickInvite } from '../../src/domain/hosts.ts'
 import { createRun, recordAnswer } from '../../src/domain/lessonQueue.ts'
-import { matchesSamples, toleranceScale } from '../../src/domain/strokeMatch.ts'
+import { classifyStroke, matchesSamples, toleranceScale } from '../../src/domain/strokeMatch.ts'
 import {
   canTakeVocab,
   nextCheckpoint,
@@ -1051,6 +1051,23 @@ test.describe('menulis goresan', () => {
     expect(matchesSamples(dot, 8.5, far, 3)).toBe(false)
     // Goresan panjang tidak dilonggarkan: awal yang meleset 20 satuan ditolak.
     expect(matchesSamples(line(80), 80, along(30, 90))).toBe(false)
+  })
+
+  // Pemilik, 29 November 2026: urutan goresan yang keliru tidak membuat jawaban salah, tapi tetap tidak diterima.
+  test('goresan yang cocok dengan goresan berikutnya dinilai urutan keliru, bukan meleset', () => {
+    const at = (y: number) => ({ samples: line(80).map((p) => ({ ...p, y })), total: 80 })
+    const strokes = [at(20), at(50), at(80)]
+    expect(classifyStroke(strokes, 0, along(10, 90, 20))).toBe('match')
+    expect(classifyStroke(strokes, 0, along(10, 90, 50))).toBe('order')
+    expect(classifyStroke(strokes, 0, along(10, 90, 80))).toBe('order')
+    expect(classifyStroke(strokes, 1, along(10, 90, 20))).toBe('miss')
+    const backwardTwin = [at(20), { samples: [...at(20).samples].reverse(), total: 80 }]
+    expect(classifyStroke(backwardTwin, 0, along(90, 10, 20))).toBe('miss')
+    const nearTwin = [at(20), { samples: [...at(28).samples].reverse(), total: 80 }]
+    expect(classifyStroke(nearTwin, 0, along(90, 10, 28))).toBe('order')
+    expect(classifyStroke(nearTwin, 0, along(90, 10, 20))).toBe('miss')
+    expect(classifyStroke(strokes, 0, along(90, 10, 50))).toBe('miss')
+    expect(classifyStroke(strokes, 2, along(10, 90, 80))).toBe('match')
   })
 })
 
