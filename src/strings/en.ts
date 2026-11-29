@@ -537,6 +537,7 @@ export const t: Strings = {
     numberLevel: (n: number, level: string) => `City ${n} · ${level}`,
     canDoTitle: 'After this city you can',
     units: (done: number, total: number) => `${done} of ${total} units`,
+    paws: (done: number, total: number) => `${done} of ${total} Paws`,
     here: "You're here",
     done: 'Done',
     enter: (name: string) => `Go to ${name}`,

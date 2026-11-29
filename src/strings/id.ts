@@ -559,6 +559,7 @@ export const t = {
     numberLevel: (n: number, level: string) => `Kota ${n} · ${level}`,
     canDoTitle: 'Setelah kota ini kamu bisa',
     units: (done: number, total: number) => `${done} dari ${total} unit`,
+    paws: (done: number, total: number) => `${done} dari ${total} Paw`,
     here: 'Kamu di sini',
     done: 'Selesai',
     enter: (name: string) => `Masuk ke ${name}`,

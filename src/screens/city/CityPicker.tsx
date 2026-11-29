@@ -4,6 +4,8 @@ import page from '@/components/app/Page.module.css'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
+import { pawEvidence } from '@/domain/paw01'
+import { pawsOfCity } from '@/domain/pawMap'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -57,9 +59,16 @@ export function CityPicker() {
           const here = city.meta.id === current.meta.id
           const wait = ticketWait(user?.settings.ticketFailedAt?.[city.meta.id], now)
           const open = openId === city.meta.id
-          const fraction = city.unitsDone / Math.max(1, city.unitsTotal)
+          const paws = pawsOfCity(city.meta.id)
+          const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
+          const usePaws =
+            paws.length > 0 &&
+            pawsDone / paws.length >= city.unitsDone / Math.max(1, city.unitsTotal)
+          const total = usePaws ? paws.length : city.unitsTotal
+          const completed = usePaws ? pawsDone : city.unitsDone
+          const fraction = completed / Math.max(1, total)
           const goals = (city.meta.canDo ?? []).slice(0, 3)
-          const done = city.unitsTotal > 0 && city.unitsDone === city.unitsTotal
+          const done = total > 0 && completed === total
           return (
             <section
               key={city.meta.id}
@@ -108,7 +117,7 @@ export function CityPicker() {
                         />
                       </span>
                       <span className={styles.micro}>
-                        {t.city.units(city.unitsDone, city.unitsTotal)}
+                        {usePaws ? t.city.paws(completed, total) : t.city.units(completed, total)}
                       </span>
                     </div>
                     {goals.length > 0 ? (

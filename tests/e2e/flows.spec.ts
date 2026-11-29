@@ -107,6 +107,21 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
   expect(saved.placement.result).toBe('paw-19')
   expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(18)
   expect(saved.units['paw-19']).toBeUndefined()
+  await page.goto('/kota')
+  const fukuoka = page.getByRole('button', { name: /Papan stasiun Fukuoka/ })
+  await expect(fukuoka).toContainText('Selesai')
+  await fukuoka.click()
+  await expect(page.locator('#kota-fukuoka')).toContainText('18 dari 18 Paw')
+  await button(page, /Papan stasiun Hiroshima/).click()
+  await expect(page.locator('#kota-hiroshima')).toContainText('0 dari 18 Paw')
+})
+
+test('tes penempatan: daftar kota mempertahankan cakupan unit akun lama', async ({ page }) => {
+  const state = accountState('new')
+  state.progress.units['f-u1'] = { status: 'completed' }
+  await seedAccount(page, state)
+  await page.goto('/kota')
+  await expect(page.locator('#kota-fukuoka')).toContainText('1 dari 16 unit')
 })
 
 test('tes penempatan: gagal Fukuoka tetap Paw 01 meski sebagian besar benar', async ({ page }) => {
@@ -175,6 +190,17 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
   expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(52)
   expect(saved.units['paw-53']).toBeUndefined()
+  await page.goto('/kota')
+  for (const [name, id, total] of [
+    ['Fukuoka', 'fukuoka', 18],
+    ['Hiroshima', 'hiroshima', 18],
+    ['Okayama', 'okayama', 16],
+  ] as const) {
+    const card = page.getByRole('button', { name: new RegExp('Papan stasiun ' + name) })
+    await expect(card).toContainText('Selesai')
+    if ((await card.getAttribute('aria-expanded')) !== 'true') await card.click()
+    await expect(page.locator('#kota-' + id)).toContainText(`${total} dari ${total} Paw`)
+  }
 })
 
 test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai Paw 19', async ({
