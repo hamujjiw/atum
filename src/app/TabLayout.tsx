@@ -8,7 +8,8 @@ import { StreakSheet } from '@/screens/home/StreakSheet'
 import styles from './AppShell.module.css'
 
 export function TabLayout() {
-  const { pathname } = useLocation()
+  const { pathname: rawPathname } = useLocation()
+  const pathname = rawPathname.replace(/\/+$/, '').toLowerCase()
   const [streakOpen, setStreakOpen] = useState(false)
   const fullContent = pathname.startsWith('/lemari')
   const tabStats = ['/ulangan', '/kana', '/kata'].includes(pathname)

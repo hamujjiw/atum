@@ -75,15 +75,41 @@ for (const admin of [false, true]) {
     await seedAccount(page, state)
     await page.goto('/belajar')
     await page.keyboard.press('Escape')
+    await expect(page.locator('[data-current]')).toBeInViewport()
+    // Tunggu pemulihan posisi peta sesudah 400 ms (MAP_SETTLE_MS di Home).
+    await page.waitForTimeout(450)
     const guide = page.getByRole('button', { name: /^Buka panduan unit/ })
-    await page.evaluate(() => window.scrollTo(0, 350))
+    await page.locator('[data-unit="paw-01"]').evaluate((unit) => {
+      window.scrollTo(0, scrollY + unit.getBoundingClientRect().top + 100)
+    })
     await expect(guide).toBeVisible()
-    await expect.poll(async () => {
-      const button = await guide.boundingBox()
-      const header = await page.getByRole('banner').boundingBox()
-      return button !== null && header !== null && button.y >= header.y + header.height
-    }).toBe(true)
+    await expect
+      .poll(async () => {
+        const button = await guide.boundingBox()
+        const header = await page.getByRole('banner').boundingBox()
+        return button !== null && header !== null && button.y >= header.y + header.height
+      })
+      .toBe(true)
     await guide.click()
     await expect(page.getByRole('dialog')).toBeVisible()
+  })
+}
+
+for (const size of [
+  { width: 375, height: 660 },
+  { width: 1440, height: 900 },
+]) {
+  test(`bar tab tetap konsisten pada variasi URL: ${size.width}`, async ({ page }) => {
+    await page.setViewportSize(size)
+    await seedAccount(page, accountState('new'))
+    for (const path of ['/belajar/', '/ulangan/', '/kana/', '/kata/', '/ULANGAN/']) {
+      await page.goto(path)
+      await expect(page.getByRole('banner')).toBeVisible()
+      await expect(page.locator('[data-reward-target="xp"]:visible')).toHaveCount(1)
+    }
+    await page.goto('/profil/')
+    await expect(page.getByRole('banner')).toHaveCount(0)
+    await expect(page.locator('[data-reward-target="xp"]:visible')).toHaveCount(0)
+    await expect(page.getByLabel('0 Total XP', { exact: true })).toBeVisible()
   })
 }
