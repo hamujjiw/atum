@@ -132,7 +132,7 @@ def _build():
                 {'carrier': '温'},
             ],
             [
-                understand('s1-listen-heya', 'listen', [HEYA_ATATAKAKU], [YORU_SHIZUKA], [MADO_AKETA]),
+                understand('s1-listen-heya', 'listen', [HEYA_ATATAKAKU], [YORU_SHIZUKA], [DANBOU_ATATAKAKU]),
                 understand('s1-read-danbou', 'read', [DANBOU_ATATAKAKU], [EAKON_ATATAKAKU], [YORU_SHIZUKA]),
                 p.carrier_q('s1-carrier-tsumetai', 'cold', ['cold', 'warm', 'cold-weather']),
                 p.carrier_q('s1-carrier-onsen', 'onsen', ['onsen', 'room', 'eakon']),
