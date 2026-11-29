@@ -182,7 +182,7 @@ for (const [viewportWidth, viewportHeight] of [
     }
     await page.goto('/persiapan-kana/tes')
     await expect(
-      page.getByText(`${kanaQuestions(KANA_GROUPS).length} soal baca dan ketik kana`),
+      page.getByText(`±3 menit · ${kanaQuestions(KANA_GROUPS).length} soal baca & ketik`),
     ).toBeVisible()
     await fits()
     await tap(page, 'Lanjut').click()

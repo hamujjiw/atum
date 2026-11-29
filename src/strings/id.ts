@@ -233,10 +233,16 @@ export const t = {
 
   kanaGate: {
     title: 'Kana dulu',
-    lockedDetail: 'Kuasai kana dulu, baru Paw dan Kanji terbuka.',
+    lockedDetail: 'Di kota nggak ada romaji, jadi kuasai kana dulu ya.',
+    finish: 'Menuju Fukuoka',
+    finishProgress: (done: number, total: number) => `${done} / ${total} bagian kana lulus`,
+    nextLesson: 'Lanjut belajar',
     unlockDetail: 'Baca dan ketik kana untuk buka Paw.',
     learn: 'Belajar kana',
     test: 'Tes kana',
+    testTitle: 'Uji Bebas Romaji',
+    testEstimate: (count: number) =>
+      `±${Math.max(1, Math.ceil(count / 10))} menit · ${count} soal baca & ketik`,
     testDetail: (count: number) => `${count} soal baca dan ketik kana`,
     onboardingTestTitle: 'Cek hiragana dan katakana dulu',
     onboardingTestDetail: (count: number) =>

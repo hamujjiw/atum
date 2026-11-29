@@ -77,6 +77,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
         back={script || fromOnboarding ? '/kana' : KANA_STAGE_PATH}
         script={script}
         fromOnboarding={fromOnboarding}
+        verification
       />
     )
   }
@@ -190,11 +191,13 @@ function KanaAttempt({
   back,
   script,
   fromOnboarding = false,
+  verification = false,
 }: {
   groups: readonly KanaGroup[]
   back: string
   script?: ReturnType<typeof scriptOf>
   fromOnboarding?: boolean
+  verification?: boolean
 }) {
   const { progress } = useAppState()
   const navigate = useNavigate()
@@ -324,11 +327,15 @@ function KanaAttempt({
   if (!started)
     return (
       <LearningHandoff
-        title={fromOnboarding ? copy.onboardingTestTitle : copy.test}
+        title={
+          fromOnboarding ? copy.onboardingTestTitle : verification ? copy.testTitle : copy.test
+        }
         detail={
           fromOnboarding
             ? copy.onboardingTestDetail(questions.length)
-            : copy.testDetail(questions.length)
+            : verification
+              ? copy.testEstimate(questions.length)
+              : copy.testDetail(questions.length)
         }
         mood="idle"
       >

@@ -217,10 +217,16 @@ export const t: Strings = {
 
   kanaGate: {
     title: 'Kana first',
-    lockedDetail: 'Master kana to unlock Paw and Kanji.',
+    lockedDetail: 'City lessons have no romaji, so learn kana first.',
+    finish: 'Next stop: Fukuoka',
+    finishProgress: (done: number, total: number) => `${done} / ${total} kana sections passed`,
+    nextLesson: 'Keep learning',
     unlockDetail: 'Read and type kana to unlock Paw.',
     learn: 'Learn kana',
     test: 'Kana test',
+    testTitle: 'Romaji-free Check',
+    testEstimate: (count: number) =>
+      `±${Math.max(1, Math.ceil(count / 10))} min · ${count} reading & typing questions`,
     testDetail: (count: number) => `${count} kana reading and typing questions`,
     onboardingTestTitle: 'Quick kana check first',
     onboardingTestDetail: (count: number) =>

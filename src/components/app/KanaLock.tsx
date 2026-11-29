@@ -1,14 +1,31 @@
 import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
-import { BottomSheet, Button } from '@/components/ui'
-import { KANA_STAGE_PATH } from '@/domain/kanaGate'
+import { BottomSheet, Button, ProgressBar } from '@/components/ui'
+import { KANA_GROUPS, KANA_STAGE_PATH, kanaProgress } from '@/domain/kanaGate'
+import { useAppState } from '@/hooks/useAppState'
 import { KanaLockContext } from '@/hooks/useKanaLock'
+import { kanaTable } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { TabHost } from './TabHost'
+import styles from './KanaLock.module.css'
 
 export function KanaLockProvider({ children }: { children: ReactNode }) {
   const location = useLocation()
   const navigate = useNavigate()
+  const { progress, srs } = useAppState()
+  const evidence = kanaProgress(progress.kana)
+  const remaining = KANA_GROUPS.filter((group) => !evidence.passed[group.id])
+  const next = remaining[0]
+  const learned = KANA_GROUPS.length - remaining.length
+  const progressText = t.kanaGate.finishProgress(learned, KANA_GROUPS.length)
+  const needsBasicLetters =
+    next?.family === 'basic' &&
+    kanaTable[next.script].gojuon.some((row) => row.some((cell) => cell && !srs.items[cell.id]))
+  const nextPath = next
+    ? needsBasicLetters
+      ? `/pelajari-kana/${next.script}`
+      : `${KANA_STAGE_PATH}/belajar/${next.id}`
+    : KANA_STAGE_PATH
   const [open, setOpen] = useState(location.state?.kanaLocked === true)
   const go = (path: string) => {
     setOpen(false)
@@ -21,11 +38,11 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
       <BottomSheet
         open={open}
         onClose={() => setOpen(false)}
-        title={t.kanaGate.title}
+        title={t.kanaGate.finish}
         footer={
           <>
-            <Button block onClick={() => go('/kana')}>
-              {t.kanaGate.learn}
+            <Button block onClick={() => go(nextPath)}>
+              {t.kanaGate.nextLesson}
             </Button>
             <Button block variant="secondary" onClick={() => go(`${KANA_STAGE_PATH}/tes`)}>
               {t.kanaGate.test}
@@ -33,7 +50,18 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
           </>
         }
       >
-        <TabHost tab="huruf" lines={[t.kanaGate.lockedDetail]} />
+        <div className={styles.content}>
+          <TabHost tab="huruf" lines={[t.kanaGate.lockedDetail]} />
+          <div className={styles.progress}>
+            <ProgressBar
+              value={learned / KANA_GROUPS.length}
+              tone="primary"
+              label={t.kanaGate.finish}
+              valueText={progressText}
+            />
+            <p className={styles.count}>{progressText}</p>
+          </div>
+        </div>
       </BottomSheet>
     </KanaLockContext>
   )
