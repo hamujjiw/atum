@@ -407,7 +407,7 @@ export const t = {
     traceOrder: 'Tulis sesuai urutan goresan.',
     traceStroke: (current: number, total: number) => `Goresan ${current} dari ${total}`,
     traceHint: 'Ikuti garis putus-putus dari titik biru.',
-    traceWrongOrder: 'Belum goresan itu. Mulai dari titik biru.',
+    traceWrongOrder: 'Goresan itu nanti. Mulai dari titik biru.',
     traceDone: 'Rapi!',
     traceArea: (kana: string) => `Area menulis huruf ${kana}`,
     traceSkip: 'Lewati',

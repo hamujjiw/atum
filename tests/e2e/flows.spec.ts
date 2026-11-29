@@ -1096,7 +1096,7 @@ test('kana: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async 
   await expect(page.getByText('Goresan 1 dari 3')).toBeVisible()
   await page.waitForTimeout(600) // soal masuk dengan gerak; menggores sebelum selesai meleset dari jalurnya
   await drawStroke(page, 2)
-  await expect(page.getByText('Belum goresan itu. Mulai dari titik biru.')).toBeVisible()
+  await expect(page.getByText('Goresan itu nanti. Mulai dari titik biru.')).toBeVisible()
   for (const index of [0, 1, 2]) await drawStroke(page, index)
   await expect(page.getByText('Rapi!')).toBeVisible()
   await expect(page.getByText('Ingat urutan goresan tadi.')).toBeVisible()
@@ -1205,7 +1205,7 @@ test('kanji: urutan goresan keliru dikoreksi tanpa membuat jawaban salah', async
   const canvas = page.locator('svg[aria-label^="Area menulis"]')
   await page.waitForTimeout(600)
   await drawStroke(page, 1)
-  await expect(page.getByText('Belum goresan itu. Mulai dari titik biru.')).toBeVisible()
+  await expect(page.getByText('Goresan itu nanti. Mulai dari titik biru.')).toBeVisible()
   await expect(canvas.locator('[class*="traceDone"]')).toHaveCount(0)
   await expect(canvas.locator('[class*="traceGuide"]')).toHaveCount(1)
   await drawStroke(page, 0)

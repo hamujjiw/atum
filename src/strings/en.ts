@@ -389,7 +389,7 @@ export const t: Strings = {
     traceOrder: 'Write in stroke order.',
     traceStroke: (current: number, total: number) => `Stroke ${current} of ${total}`,
     traceHint: 'Follow the dashed line from the blue dot.',
-    traceWrongOrder: 'Not that stroke yet. Start at the blue dot.',
+    traceWrongOrder: 'That stroke comes later. Start at the blue dot.',
     traceDone: 'Neat!',
     traceArea: (kana: string) => `Writing area for ${kana}`,
     traceSkip: 'Skip',
