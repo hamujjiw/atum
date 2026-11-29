@@ -1,7 +1,13 @@
-.greetingBody.greetingBody {
-  justify-content: center;
-  gap: var(--space-4);
+.greeting {
+  position: relative;
+  height: 100dvh;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.greetingBody.greetingBody {
+  position: static;
+  justify-content: center;
 }
 
 .praise {
@@ -17,17 +23,17 @@
 }
 
 .window {
-  position: relative;
-  width: 100%;
-  height: min(55dvh, 360px);
+  position: absolute;
+  inset: 0;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .mascot {
   position: absolute;
-  bottom: -4%;
-  left: 50%;
-  width: min(118vw, 520px);
+  bottom: max(-34vw, -150px);
+  left: calc(50% - min(20vw, 110px));
+  width: min(148vw, 660px);
   transform: translateX(-50%);
   animation: greeting-in 360ms var(--ease-out) both;
 }
@@ -111,8 +117,10 @@
   }
 }
 
-@media (max-height: 680px) {
-  .window {
-    height: min(52dvh, 330px);
+@media (min-width: 1024px) {
+  .greeting > .greetingBody.greetingBody {
+    flex: 1;
+    margin-top: 0;
+    padding-top: var(--space-5);
   }
 }

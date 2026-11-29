@@ -1,9 +1,17 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts'
 import { bestCombo } from '../../src/domain/combo'
+import { DEFAULT_LOOK } from '../../src/domain/catLook'
+import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet'
 
 const next = (page: Page) => page.getByRole('button', { name: 'Lanjut', exact: true })
 const goal = (page: Page) => page.getByRole('progressbar', { name: /pelajaran hari ini/ })
+
+async function pauseGreeting(page: Page) {
+  const now = new Date('2026-11-29T12:00:00Z')
+  await page.clock.install({ time: now })
+  await page.clock.pauseAt(new Date(now.getTime() + 1000))
+}
 
 test('perayaan: kombo terbaik putus saat salah, bukan jumlah jawaban benar', () => {
   expect(bestCombo([])).toBe(0)
@@ -59,23 +67,28 @@ test('perayaan: kartu hasil diam, lingkaran tetap ada dan angka menghitung berur
   await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
 })
 
-test('perayaan: Atum menyapa dan sembunyi sebelum nilai muncul, lalu naik dari bawah pita', async ({
+test('perayaan: kucing ngintip, selesai bicara dan sembunyi sendiri sebelum naik dari bawah pita', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 375, height: 660 })
-  await page.clock.install()
+  await pauseGreeting(page)
   await page.goto('/_ringkasan?mode=celebration')
   const greeting = page.locator('[data-summary-step="praise"]')
   await expect(greeting).toBeVisible()
   await expect(greeting.getByRole('heading')).toHaveText('Wow, kamu benar semua!')
+  await expect(greeting.getByRole('button')).toHaveCount(0)
+  await expect(greeting.locator('[data-cat]')).toHaveAttribute('data-talking', 'true')
   await expect(page.locator('[data-summary-stat]')).toHaveCount(0)
   expect(
     await page
       .locator('[data-cat-greeting]')
       .evaluate((el) => el.getAnimations({ subtree: true }).some((a) => a.playState === 'running')),
   ).toBe(true)
-  await page.clock.runFor(1850)
+  await page.clock.runFor(2020)
+  await expect(greeting).toHaveAttribute('data-summary-phase', 'quiet')
+  await expect(greeting.locator('[data-cat]')).not.toHaveAttribute('data-talking')
+  await page.clock.runFor(200)
   await expect(greeting).toHaveAttribute('data-summary-phase', 'hide')
   await expect(page.locator('[data-summary-stat]')).toHaveCount(0)
   const hiddenBy = await page.locator('[data-cat-greeting]').evaluate((el) => {
@@ -110,14 +123,62 @@ for (const [result, praise] of [
   ['strong', 'Keren, banyak yang sudah benar!'],
   ['effort', 'Makasih udah berusaha!'],
 ]) {
-  test(`perayaan: pujian sesuai hasil ${result || 'perfect'} dan bisa langsung dilanjutkan`, async ({
+  test(`perayaan: pujian sesuai hasil ${result || 'perfect'} lalu hilang sendiri tanpa ketukan`, async ({
     page,
   }) => {
+    await pauseGreeting(page)
     await page.goto(`/_ringkasan?mode=celebration&result=${result}`)
     await expect(page.getByRole('heading', { name: praise, exact: true })).toBeVisible()
-    await next(page).click()
+    await expect(page.getByRole('button')).toHaveCount(0)
+    await page.clock.runFor(2200)
+    await expect(page.locator('[data-summary-step="praise"]')).toHaveAttribute(
+      'data-summary-phase',
+      'hide',
+    )
+    await page.clock.runFor(350)
     await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
     await expect(page.locator('[data-summary-step="praise"]')).toHaveCount(0)
+  })
+}
+
+for (const [account, mascot, wear] of [
+  ['new', 'miko', 'ramen'],
+  ['migrated', 'mochi', 'pelaut'],
+] as const) {
+  test(`perayaan: kucing, warna, dan kostum pengguna ${account} sama saat ngintip dan di pita`, async ({
+    page,
+  }) => {
+    const state = accountState(account)
+    if (!state.user) throw new Error('Akun uji belum ada')
+    state.user.mascot = mascot
+    state.user.settings.look = {
+      ...DEFAULT_LOOK,
+      pattern: 'bicolor',
+      color: 'oranye',
+      eyes: 'kuning',
+    }
+    state.user.closet = emptyCloset(CLOSET_VERSION)
+    state.user.closet.owned[wear] = { at: 1, price: 150, from: 'shop' }
+    state.user.closet.spent = 150
+    state.user.closet.wear = wear
+    await seedAccount(page, state)
+    await pauseGreeting(page)
+    await page.goto('/_ringkasan?mode=celebration')
+    const greeting = page.locator('[data-cat-greeting]')
+    await expect(greeting.locator('[data-cat]')).toHaveAttribute('data-cat', mascot)
+    await expect(greeting.locator('.set-head')).toHaveCount(1)
+    await expect(greeting.locator('.coat')).toHaveCount(2)
+    await page.clock.runFor(2200)
+    await expect(page.locator('[data-summary-step="praise"]')).toHaveAttribute(
+      'data-summary-phase',
+      'hide',
+    )
+    await page.clock.runFor(350)
+    const ribbon = page.locator('[data-cat-ribbon]')
+    await expect(ribbon.locator('[data-cat]')).toHaveAttribute('data-cat', mascot)
+    await expect(ribbon.locator('.set-head')).toHaveCount(1)
+    await expect(ribbon.locator('.set-body')).toHaveCount(1)
+    await expect(ribbon.locator('.coat')).toHaveCount(2)
   })
 }
 
