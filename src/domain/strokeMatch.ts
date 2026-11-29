@@ -74,11 +74,21 @@ export function matchesSamples(
   return cover <= COVER_TOLERANCE * scale
 }
 
-/** Jarak titik awal dan akhir goresan dari ujung-ujung jalur contoh: makin kecil, makin pas. */
-function endpointGap(samples: Point[], drawn: Point[]) {
+/**
+ * Seberapa jauh goresan dari jalur contoh (0 berarti persis): ujung-ujung, cakupan, dan panjangnya, masing-masing
+ * dibagi toleransinya, supaya goresan panjang tidak dianggap lebih pas dengan goresan pendek.
+ */
+function fitError(samples: Point[], total: number, drawn: Point[]) {
   const [first, last, start, end] = [drawn[0], drawn.at(-1), samples[0], samples.at(-1)]
-  if (!first || !last || !start || !end) return Infinity
-  return distance(first, start) + distance(last, end)
+  if (!first || !last || !start || !end || total <= 0) return Infinity
+  const cover =
+    samples.reduce((sum, point) => sum + distanceToLine(point, drawn), 0) / samples.length
+  return (
+    distance(first, start) / START_TOLERANCE +
+    distance(last, end) / END_TOLERANCE +
+    cover / COVER_TOLERANCE +
+    Math.abs(Math.log(Math.max(1, lineLength(drawn)) / total))
+  )
 }
 
 export interface StrokeSample {
@@ -104,8 +114,9 @@ export function classifyStroke(
   const target = strokes[current]
   const reversed = [...drawn].reverse()
   if (target && matchesSamples(target.samples, target.total, reversed, strokes.length)) {
-    const backward = endpointGap(target.samples, reversed)
-    if (later.every((stroke) => endpointGap(stroke.samples, drawn) >= backward)) return 'miss'
+    const backward = fitError(target.samples, target.total, reversed)
+    if (later.every((stroke) => fitError(stroke.samples, stroke.total, drawn) >= backward))
+      return 'miss'
   }
   return 'order'
 }
