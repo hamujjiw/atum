@@ -24,9 +24,9 @@ import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
-const shownPaws = new Set(pawCourse.map((paw) => Number(paw.id.slice(4))))
+const lastShownPaw = Math.max(...pawCourse.map((paw) => Number(paw.id.slice(4))))
 // Kanji Paw kota tersembunyi (Kobe) belum dihitung di kartu tingkat.
-const leveled = kanji.filter((item) => item.paw === undefined || shownPaws.has(item.paw))
+const leveled = kanji.filter((item) => item.paw === undefined || item.paw <= lastShownPaw)
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
