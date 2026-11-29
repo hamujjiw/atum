@@ -117,7 +117,7 @@ Tes penempatan adaptif yang singkat (`src/domain/placement.ts`, `placementKana.t
 
 ### Tujuan belajar
 
-Tujuan belajar (`src/domain/focus.ts`) berpengaruh: target harian yang disarankan (kerja dan studi Serius, budaya Normal, penasaran Santai) dan paket fokus per tujuan (Budaya Pop, Di Tempat Kerja, Di Sekolah, Jalan-jalan) di `focus` pada `stages.json` dan `content/units/fokus-*.json`. Pilihan target hanya menampilkan jumlah pelajaran dan menit, tanpa mengulang perkiraan bulan selesai. Paket terbuka setelah Unit 2, tampil sebagai kartu di Beranda, dan tujuan bisa diganti di Pengaturan.
+Tujuan belajar (`src/domain/focus.ts`) hanya berpengaruh pada target harian yang disarankan (kerja dan studi Serius, budaya Normal, penasaran Santai). Pilihan target hanya menampilkan jumlah pelajaran dan menit, tanpa mengulang perkiraan bulan selesai, dan tujuan bisa diganti di Pengaturan. Paket fokus (`focus` di `stages.json` dan `content/units/fokus-*.json`, dari kurikulum unit lama) disembunyikan: tidak ada kartu di peta dan pelajarannya tidak bisa dibuka, sampai dibangun ulang per kota dalam format Paw. Berkas kontennya disimpan sebagai acuan.
 
 ## 3. Huruf, Kata, dan Ulangan
 
@@ -253,7 +253,7 @@ Peta jejak (R5): paw yang aktif memakai label topik "Paw N · judul" (`t.home.pa
 
 ### Beranda
 
-Beranda dibuat ringkas: kartu paket fokus disisipkan di peta setelah unit syaratnya. Bar tab memberi angka ulangan jatuh tempo dan titik di Huruf bila belum ada huruf yang dipelajari.
+Beranda dibuat ringkas. Bar tab memberi angka ulangan jatuh tempo dan titik di Huruf bila belum ada huruf yang dipelajari.
 
 ### Alur pengguna baru
 

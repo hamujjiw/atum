@@ -54,7 +54,7 @@ export function allUnits(course: Course): UnitMeta[] {
 }
 
 export function findLesson(course: Course, lessonId: string) {
-  for (const unit of [...allUnits(course), ...(course.focus ?? [])]) {
+  for (const unit of allUnits(course)) {
     const index = unit.lessons.findIndex((lesson) => lesson.id === lessonId)
     const lesson = unit.lessons[index]
     if (lesson) return { unit, lesson, index }
@@ -72,7 +72,7 @@ export function nextUnit(course: Course, unitId: string): UnitMeta | null {
   return units[index + 1] ?? null
 }
 
-/** Unit sebelum unit ini di jalur belajar, atau null untuk unit pertama dan paket fokus. */
+/** Unit sebelum unit ini di jalur belajar, atau null untuk unit pertama. */
 export function previousUnitId(course: Course, unitId: string): string | null {
   const units = allUnits(course)
   const index = units.findIndex((unit) => unit.id === unitId)
