@@ -189,6 +189,14 @@ for (const [account, mascot, wear] of [
   })
 }
 
+test('perayaan: pujian tetap utuh saat layar diputar mendatar', async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 400 })
+  await pauseGreeting(page)
+  await page.goto('/_ringkasan?mode=celebration')
+  await expect(page.locator('[data-summary-step="praise"] h1')).toBeInViewport({ ratio: 1 })
+  await fits(page)
+})
+
 test('perayaan: gerak dikurangi tetap memperlihatkan lingkaran dan kombo tanpa animasi', async ({
   page,
 }) => {
