@@ -20,6 +20,10 @@
   fill: currentColor;
 }
 
+.locked {
+  overflow: hidden;
+}
+
 .off {
   color: var(--color-locked);
 }
@@ -42,11 +46,40 @@
   animation-delay: 450ms;
 }
 
+.ignite.heroIgnite {
+  transform-origin: 12px 21px;
+  animation-name: hero-ignite;
+  animation-duration: 1800ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes hero-ignite {
+  0%,
+  12% {
+    color: var(--color-locked);
+    transform: scale(0.22);
+  }
+  42% {
+    color: var(--color-streak);
+    transform: scale(0.5);
+  }
+  100% {
+    color: var(--color-streak);
+    transform: scale(1);
+  }
+}
+
 @keyframes ignite {
   0% {
+    color: var(--color-locked);
+    transform: scale(0.8);
+  }
+  20% {
+    color: var(--color-locked);
     transform: scale(0.65, 0.55);
   }
   45% {
+    color: var(--color-streak);
     transform: scale(0.94, 1.15);
   }
   70% {

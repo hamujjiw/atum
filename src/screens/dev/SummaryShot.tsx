@@ -3,13 +3,29 @@ import { Summary, SummaryButton } from '@/screens/lesson/Summary'
 import { newItemsText, resultStats } from '@/screens/lesson/format'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
+import { addDays, localDate } from '@/domain/dates'
 
 /** Pratinjau komponen ringkasan, tanpa menulis progres; hanya tersedia di dev/demo. */
 export function SummaryShot() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const mode = params.get('mode') ?? 'paw'
-  const perfect = mode === 'perfect' || mode === 'repeat' || mode === 'unchanged' || mode === 'paw'
+  const celebration = mode === 'celebration'
+  const accuracy = celebration
+    ? params.get('result') === 'strong'
+      ? 0.92
+      : params.get('result') === 'effort'
+        ? 0.62
+        : 1
+    : mode === 'low'
+      ? 0.6
+      : 0.85
+  const perfect =
+    (celebration && accuracy === 1) ||
+    mode === 'perfect' ||
+    mode === 'repeat' ||
+    mode === 'unchanged' ||
+    mode === 'paw'
   const capped = mode === 'capped'
   const repeat = mode === 'repeat' || mode === 'unchanged'
   const review = mode === 'review' || mode === 'empty'
@@ -54,9 +70,15 @@ export function SummaryShot() {
             }
       }
       perfect={perfect}
+      combo={celebration ? (perfect ? 13 : accuracy >= 0.8 ? 8 : 3) : undefined}
+      accuracy={perfect ? 1 : accuracy}
+      activityDays={
+        celebration ? Array.from({ length: 7 }, (_, i) => addDays(localDate(), -i)) : undefined
+      }
+      initialStep={params.get('step') === 'streak' ? 'streak' : undefined}
       stats={resultStats({
         xp: outcome.xpGained,
-        accuracy: perfect ? 1 : mode === 'low' ? 0.6 : 0.85,
+        accuracy: perfect ? 1 : accuracy,
         durationMs: 198000,
         questions: 13,
       })}

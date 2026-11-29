@@ -477,6 +477,128 @@
   color: var(--color-primary-ink);
 }
 
+.scoreNumber .comboBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+  color: var(--color-done-ink);
+}
+
+.comboBadge b {
+  font-weight: var(--font-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.bannerJump > .sparkburst {
+  inset: -15%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .celebration .bannerBand,
+  .celebration .bannerTail,
+  .celebration .center .rise {
+    animation: none;
+  }
+
+  .celebration .bannerLines,
+  .celebration .bannerShine,
+  .celebration .bannerStar {
+    display: none;
+  }
+
+  .celebration .award {
+    animation: stat-reveal 180ms linear var(--appear) both;
+  }
+
+  .streakDigit {
+    display: inline-block;
+    animation: count-arrive 450ms var(--ease-out) both;
+  }
+
+  .countChanged::before {
+    position: absolute;
+    inset: 0;
+    content: attr(data-previous);
+    animation: count-leave 450ms var(--ease-out) both;
+  }
+}
+
+.ribbonRider.ribbonRider {
+  z-index: 1;
+  height: var(--cat);
+  overflow: hidden;
+  transform: rotate(6deg);
+  animation: none;
+}
+
+.celebration .bannerBand {
+  z-index: 2;
+}
+
+.ribbonReveal,
+.ribbonCat {
+  display: block;
+  line-height: 0;
+}
+
+.ribbonReveal {
+  animation: ribbon-reveal 480ms var(--ease-out) 100ms both;
+}
+
+.ribbonCat [data-mood] :global(.whole),
+.ribbonCat [data-mood] :global(.shadow) {
+  animation: none !important;
+}
+
+@keyframes ribbon-reveal {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbonReveal {
+    animation: none;
+  }
+}
+
+@keyframes stat-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes count-arrive {
+  0% {
+    opacity: 0;
+    transform: translateY(50%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes count-leave {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+}
+
 @media (max-height: 760px) {
   .summaryBody.scoreBody {
     gap: var(--space-4);
@@ -593,6 +715,10 @@
 }
 
 .streakHeading .nextCount {
+  position: relative;
+  overflow: hidden;
+  min-width: 2ch;
+  text-align: center;
   font-size: var(--type-hero);
   font-weight: var(--type-hero-weight);
   line-height: var(--type-hero-leading);
@@ -610,7 +736,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  margin-top: var(--space-6);
+  margin-top: 0;
   border-color: var(--color-success-light);
   background: var(--color-success-soft);
 }

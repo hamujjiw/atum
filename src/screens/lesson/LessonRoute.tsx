@@ -23,6 +23,7 @@ import { Paw02Lesson } from './Paw02Lesson'
 import { CoursePawLesson } from './CoursePawLesson'
 import { coursePaw } from '@/domain/pawCourse'
 import { newItemsText, resultStats } from './format'
+import { bestCombo } from '@/domain/combo'
 import { Summary, SummaryButton } from './Summary'
 import { freshIntroItems } from '@/domain/freshIntro'
 import { activeSrs, taughtBefore } from '@/domain/taught'
@@ -216,6 +217,8 @@ function CourseLesson({ lessonId }: { lessonId: string }) {
   return (
     <>
       <Summary
+        combo={bestCombo(result.answers)}
+        accuracy={result.accuracy}
         title={result.perfect ? t.summary.perfectTitle : t.summary.title}
         subtitle={
           result.perfect

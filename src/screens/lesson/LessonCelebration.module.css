@@ -1,0 +1,133 @@
+.greeting {
+  --peek-size: min(148vw, 660px, 100dvh);
+  --peek-bottom: max(-34vw, -150px, -25dvh);
+
+  position: relative;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.greetingBody.greetingBody {
+  position: static;
+  justify-content: center;
+}
+
+.praise {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--peek-bottom) + var(--peek-size) * 0.92 + var(--space-4));
+  left: 50%;
+  width: calc(100% - var(--space-5) * 2);
+  max-width: 560px;
+  transform: translateX(-50%);
+  color: var(--color-primary-ink);
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mascot {
+  position: absolute;
+  bottom: var(--peek-bottom);
+  left: calc(50% - min(20vw, 110px));
+  width: var(--peek-size);
+  transform: translateX(-50%);
+  animation: greeting-in 360ms var(--ease-out) both;
+}
+
+.mascot [data-mood] :global(.whole),
+.mascot [data-mood] :global(.shadow) {
+  animation: none !important;
+}
+
+.mascot [data-mood] :global(.eyes-open) {
+  animation: greeting-blink 1600ms linear both !important;
+}
+
+.mascot [data-mood] :global(.arm-r) {
+  transform: var(--arm-wave-r);
+}
+
+.mascot [data-mood] :global(.arm-r-move) {
+  animation: greeting-wave 700ms ease-in-out 500ms 2 !important;
+}
+
+.mascot [data-mood] :global(.head-move) {
+  animation-duration: 640ms;
+}
+
+.hiding .mascot {
+  animation: greeting-out 300ms var(--ease-out) both;
+}
+
+.hiding .praise {
+  animation: praise-out 180ms ease both;
+}
+
+@keyframes greeting-in {
+  from {
+    transform: translate(-50%, 75%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes greeting-out {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, 105%);
+  }
+}
+
+@keyframes greeting-blink {
+  0%,
+  40%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+  46%,
+  49% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes greeting-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-16deg);
+  }
+  68% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes praise-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .greeting > .greetingBody.greetingBody {
+    flex: 1;
+    margin-top: 0;
+    padding-top: var(--space-5);
+  }
+}

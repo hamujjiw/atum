@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } fro
 import { KobanDaily } from '@/components/app/KobanDaily'
 import { DailyGoalRing } from '@/components/app/DailyGoalRing'
 import { StreakFlame } from '@/components/app/StreakFlame'
+import { StreakWeek } from '@/components/app/StreakWeek'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
 import type { BadgeId } from '@/domain/progressModel'
@@ -12,6 +13,7 @@ import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
+import { LessonCelebration } from './LessonCelebration'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -33,6 +35,9 @@ interface SummaryProps {
   subtitle?: string
   outcome: Outcome
   stats: SummaryStat[]
+  combo?: number
+  accuracy?: number
+  activityDays?: readonly string[]
   scoreNote?: string
   items?: ReactNode
   learning?: LearningProgress
@@ -74,16 +79,20 @@ function AwardValue({
   score,
   label,
   tone,
+  combo,
+  comboAt = 0,
 }: {
   value: string
   wait: number
   score: boolean
   label: string
   tone: 'success' | 'primary'
+  combo?: number
+  comboAt?: number
 }) {
   const percent = /^(\d+)%$/.exec(value)
   const fraction = /^(\d+)\/(\d+)$/.exec(value)
-  const plain = /^(\+?)(\d+)$/.exec(value)
+  const plain = /^([+×]?)(\d+)$/.exec(value)
   const time = /^(\d+):(\d{2})$/.exec(value)
   const target = percent
     ? Number(percent[1])
@@ -106,8 +115,9 @@ function AwardValue({
         className={styles.scoreRing}
       >
         <div className={cx(styles.scoreNumber, tone === 'primary' && styles.scoreNeutral)}>
-          <strong>{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
-          <span>{label}</span>
+          <strong aria-hidden="true">{fraction ? `${shown}/${fraction[2]}` : `${shown}%`}</strong>
+          <span aria-hidden="true">{label}</span>
+          {combo !== undefined && <ComboBadge value={combo} wait={comboAt} />}
         </div>
       </ProgressRing>
     )
@@ -115,6 +125,22 @@ function AwardValue({
   if (plain) return <>{`${plain[1]}${shown}`}</>
   if (time) return <>{`${Math.floor(shown / 60)}:${String(shown % 60).padStart(2, '0')}`}</>
   return <>{value}</>
+}
+
+function ComboBadge({ value, wait }: { value: number; wait: number }) {
+  const count = useCountUp(value, wait + 100, AWARD_DURATION)
+  return (
+    <span
+      className={styles.comboBadge}
+      style={delay(wait)}
+      role="group"
+      aria-label={`${t.summary.combo}: ×${value}`}
+      data-summary-combo
+    >
+      <span aria-hidden="true">{t.summary.combo}</span>
+      <b aria-hidden="true">×{count}</b>
+    </span>
+  )
 }
 
 /** Kotak nilai yang muncul bergiliran lalu angkanya menghitung naik. */
@@ -125,6 +151,8 @@ export function Award({
   wait: start,
   score = false,
   tone = 'success',
+  combo,
+  comboAt,
 }: {
   stat: SummaryStat
   index: number
@@ -132,12 +160,14 @@ export function Award({
   wait?: number
   score?: boolean
   tone?: 'success' | 'primary'
+  combo?: number
+  comboAt?: number
 }) {
   const wait = start ?? AWARD_START + offset + index * AWARD_STEP
   return (
     <div
       className={cx(styles.award, styles[stat.tone], styles.popIn, score && styles.scoreAward)}
-      style={delay(wait)}
+      style={{ ...delay(wait), '--appear': `${220 + index * 70}ms` } as CSSProperties}
       role="group"
       aria-label={`${stat.label}: ${stat.value}`}
       data-summary-stat={stat.tone}
@@ -147,7 +177,7 @@ export function Award({
           {stat.label}
         </div>
       )}
-      <div className={styles.awardBody} aria-hidden="true">
+      <div className={styles.awardBody} aria-hidden={score ? undefined : true}>
         {stat.tone === 'xp' && <XpIcon />}
         <AwardValue
           value={stat.value}
@@ -155,6 +185,8 @@ export function Award({
           score={score}
           label={stat.label}
           tone={tone}
+          combo={combo}
+          comboAt={comboAt}
         />
       </div>
     </div>
@@ -171,11 +203,7 @@ export function Confetti() {
   )
 }
 
-/**
- * Spanduk selesai: pita biru miring dengan ujung terlipat menyapu masuk dari kiri sambil membawa kucing,
- * kucingnya melompat saat pita berhenti, lalu pita disapu kilau dan bintang berkelip di ujungnya.
- */
-function Banner() {
+function Banner({ celebrate = false }: { celebrate?: boolean }) {
   return (
     <div className={styles.banner} aria-hidden="true">
       <div className={styles.bannerTilt}>
@@ -191,10 +219,18 @@ function Banner() {
         </span>
         <span className={styles.bannerStar} />
         <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
-        <span className={styles.bannerRider}>
-          <span className={styles.bannerJump}>
-            <Cat mood="cheer" size="100%" label="" />
-          </span>
+        <span className={cx(styles.bannerRider, celebrate && styles.ribbonRider)}>
+          {celebrate ? (
+            <span className={styles.ribbonReveal} data-cat-ribbon>
+              <span className={styles.ribbonCat}>
+                <Cat mood="happy" size="100%" label="" />
+              </span>
+            </span>
+          ) : (
+            <span className={styles.bannerJump}>
+              <Cat mood="cheer" size="100%" label="" />
+            </span>
+          )}
         </span>
       </div>
     </div>
@@ -259,10 +295,16 @@ export function BadgeRow({
 }
 
 function StreakCount({ current, increased }: { current: number; increased: boolean }) {
-  const count = useCountUp(current, 350, 700, increased ? Math.max(0, current - 1) : current)
+  const count = useCountUp(current, 1700, 450, increased ? Math.max(0, current - 1) : current)
   return (
-    <span className={styles.nextCount} aria-label={t.summary.streakUp(current)}>
-      {formatNumber(count)}
+    <span
+      className={cx(styles.nextCount, increased && count === current && styles.countChanged)}
+      data-previous={formatNumber(Math.max(0, current - 1))}
+      aria-label={t.summary.streakUp(current)}
+    >
+      <span className={cx(increased && count === current && styles.streakDigit)} key={count}>
+        {formatNumber(count)}
+      </span>
     </span>
   )
 }
@@ -328,6 +370,9 @@ export function Summary({
   subtitle,
   outcome,
   stats,
+  combo,
+  accuracy,
+  activityDays,
   scoreNote,
   items,
   learning,
@@ -355,6 +400,7 @@ export function Summary({
     const idx = initialStep ? steps.indexOf(initialStep) : 0
     return idx >= 0 ? idx : 0
   })
+  const [welcomed, setWelcomed] = useState(() => combo === undefined || reducedMotion())
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (
@@ -368,9 +414,11 @@ export function Summary({
   const [still] = useState(reducedMotion)
   // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
   const letterStep = Math.min(LETTER_STEP, 720 / Math.max(1, title.length))
-  const scoreAt = cheer ? LETTERS_START + title.length * letterStep + 250 : 420
-  const xpAt = scoreAt + 800
-  const timeAt = xpAt + 180
+  const lettersAt = combo === undefined ? LETTERS_START : 1100
+  const scoreAt =
+    combo !== undefined ? 700 : cheer ? lettersAt + title.length * letterStep + 250 : 420
+  const xpAt = scoreAt + (combo === undefined ? 800 : 250)
+  const timeAt = xpAt + (combo === undefined ? 180 : 650)
   // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
   const [lettersDone, setLettersDone] = useState(still)
   useEffect(() => {
@@ -380,6 +428,16 @@ export function Summary({
   }, [scoreAt, still])
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
+
+  if (step === 'score' && cheer && combo !== undefined && !welcomed) {
+    return (
+      <LessonCelebration
+        accuracy={accuracy ?? 0}
+        perfect={perfect}
+        onDone={() => setWelcomed(true)}
+      />
+    )
+  }
 
   if (step !== 'score') {
     return (
@@ -411,15 +469,23 @@ export function Summary({
             <>
               {outcome.streak.current > 0 && (
                 <div className={cx(styles.streakHero, styles.rise)}>
-                  <StreakFlame increased={outcome.streak.increased} />
+                  <StreakFlame increased={outcome.streak.increased} celebrate />
                   <h1 className={styles.streakHeading}>
                     <StreakCount {...outcome.streak} />
                     <span>{t.summary.streakDays}</span>
                   </h1>
                 </div>
               )}
-              <Card className={cx(styles.goalCard, styles.rise)} style={delay(500)}>
-                <DailyGoalRing {...outcome.goal} size={56} wait={650} />
+              <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
+              <Card
+                className={cx(styles.goalCard, styles.rise)}
+                style={delay(outcome.streak.increased ? 3100 : 1500)}
+              >
+                <DailyGoalRing
+                  {...outcome.goal}
+                  size={56}
+                  wait={outcome.streak.increased ? 3150 : 1550}
+                />
                 <div className={styles.goalText}>
                   <strong className={styles.habitValue}>
                     {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
@@ -457,15 +523,15 @@ export function Summary({
   }
   return (
     <div
-      className={styles.summary}
+      className={cx(styles.summary, cheer && combo !== undefined && styles.celebration)}
       key="score"
       data-summary-step="score"
       data-summary-final="false"
     >
       <div className={cx(styles.summaryBody, styles.scoreBody)}>
-        {cheer && <Confetti />}
+        {cheer && combo === undefined && <Confetti />}
         {cheer ? (
-          <Banner />
+          <Banner celebrate={combo !== undefined} />
         ) : (
           <div className={cx(styles.burstWrap, styles.popIn)}>
             <span className={styles.burst} aria-hidden="true" />
@@ -476,13 +542,16 @@ export function Summary({
           {eyebrow}
           {cheer ? (
             <h1
-              className={cx(styles.display, perfect && lettersDone && styles.shine)}
+              className={cx(
+                styles.display,
+                combo === undefined && perfect && lettersDone && styles.shine,
+              )}
               aria-label={title}
             >
-              {lettersDone ? (
+              {combo !== undefined || lettersDone ? (
                 title
               ) : (
-                <Letters text={title} start={LETTERS_START} step={letterStep} />
+                <Letters text={title} start={lettersAt} step={letterStep} />
               )}
             </h1>
           ) : (
@@ -490,7 +559,7 @@ export function Summary({
               {title}
             </h1>
           )}
-          {perfect && (
+          {perfect && combo === undefined && (
             <span className={styles.twinkles} aria-hidden="true">
               <Icon name="star" size={22} strokeWidth={2.4} />
               <Icon name="star" size={16} strokeWidth={2.4} />
@@ -517,6 +586,8 @@ export function Summary({
               index={index}
               wait={stat.tone === 'acc' ? scoreAt : stat.tone === 'xp' ? xpAt : timeAt}
               score={stat.tone === 'acc'}
+              combo={stat.tone === 'acc' ? combo : undefined}
+              comboAt={xpAt + 450}
               tone={scoreTone}
             />
           ))}
@@ -528,7 +599,9 @@ export function Summary({
         )}
         {scoreDetail}
       </div>
-      <div className={styles.footer}>{footer}</div>
+      <div className={styles.footer} data-summary-footer>
+        {footer}
+      </div>
     </div>
   )
 }

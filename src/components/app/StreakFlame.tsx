@@ -18,10 +18,12 @@ export function StreakFlame({
   increased = false,
   active = true,
   size = 144,
+  celebrate = false,
 }: {
   increased?: boolean
   active?: boolean
   size?: number
+  celebrate?: boolean
 }) {
   const [replay, setReplay] = useState(0)
   const [still, setStill] = useState(reducedMotion)
@@ -41,13 +43,19 @@ export function StreakFlame({
       disabled={still || !active}
     >
       <svg
+        key={replay}
         viewBox="0 0 24 24"
         width={size}
         height={size}
         aria-hidden="true"
-        className={cx(styles.flame, !active && styles.off)}
+        className={cx(styles.flame, celebrate && styles.locked, !active && styles.off)}
       >
-        <g key={replay} className={cx(!still && (increased || replay > 0) && styles.ignite)}>
+        <g
+          className={cx(
+            !still && (increased || replay > 0) && styles.ignite,
+            celebrate && styles.heroIgnite,
+          )}
+        >
           <path
             d={flamePath}
             fillRule="evenodd"
@@ -68,7 +76,7 @@ export function StreakFlame({
               />
             )}
           </path>
-          {!still && (increased || replay > 0) && (
+          {!still && !celebrate && (increased || replay > 0) && (
             <g className={styles.embers} stroke="none">
               <circle cx="5" cy="13" r=".65" />
               <circle cx="18" cy="11" r=".55" />
