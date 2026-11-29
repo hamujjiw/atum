@@ -20,6 +20,8 @@ import type { SrsItem } from './srs'
 /** Paling banyak huruf baru per sesi Pelajari; satu baris tabel (あいうえお) muat. */
 const LEARN_MAX = 5
 const PRACTICE_SIZE = 8
+/** Tempat di sesi Latihan untuk huruf paling lemah; sisanya bergiliran. */
+const PRACTICE_WEAK = 3
 
 function distractors(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
   const similar = confusablesOf(answer.jp)
@@ -193,6 +195,7 @@ export function kanaLearnQuestions(
 function kanaPracticeQuestions(
   focus: Item[],
   pool: Item[],
+  srs: Record<string, SrsItem>,
   words: ReadingWord[] = [],
   voiced?: Voiced,
 ): Question[] {
@@ -219,7 +222,14 @@ function kanaPracticeQuestions(
     if (question) questions.push(question)
   }
   for (const word of rest) questions.push(buildWord(word, pool))
-  for (const item of focus.slice(0, 2)) questions.push(...trace(item, false))
+  // Menulis dari ingatan hanya untuk huruf level 2 ke atas (G26) yang juga ditanya di soal lain, supaya Lewati
+  // tidak menjadi satu-satunya jawaban huruf itu.
+  const byId = new Map(pool.map((item) => [item.id, item]))
+  const asked = new Set([...focus.map((item) => item.id), ...questions.flatMap((q) => q.items)])
+  const traceable = [...asked]
+    .flatMap((id) => byId.get(id) ?? [])
+    .filter((kana) => [...kana.jp].length === 1 && (srs[kana.id]?.lvl ?? 0) >= 2)
+  for (const item of traceable.slice(0, 2)) questions.push(...trace(item, false))
   return withBareEnding(questions)
 }
 
@@ -290,12 +300,33 @@ export function planKanaSession(
       freshIds: fresh.map((item) => item.id),
     }
   }
-  const weakest = [...learned]
+  return {
+    questions: kanaPracticeQuestions(practiceFocus(learned, srs), learned, srs, words, voiced),
+    freshIds: [],
+  }
+}
+
+const errorRate = (item?: SrsItem) => (item ? item.ng / Math.max(1, item.ok + item.ng) : 0)
+
+/**
+ * Huruf yang dilatih: beberapa yang paling lemah (level terendah, lalu paling sering salah), sisanya huruf yang paling
+ * lama tidak dilatih. Huruf yang sama kuatnya diurutkan acak, jadi sesudah lulus kana (semua huruf setara) tiap
+ * latihan berganti huruf dan lama-lama mencakup semuanya.
+ */
+function practiceFocus(learned: Item[], srs: Record<string, SrsItem>): Item[] {
+  const last = (item: Item) => srs[item.id]?.last ?? 0
+  const ranked = shuffle(learned)
+  const weak = [...ranked]
     .sort((a, b) => {
       const left = srs[a.id]
       const right = srs[b.id]
-      return (left?.lvl ?? 0) - (right?.lvl ?? 0) || (right?.ng ?? 0) - (left?.ng ?? 0)
+      return (
+        (left?.lvl ?? 0) - (right?.lvl ?? 0) ||
+        errorRate(right) - errorRate(left) ||
+        last(a) - last(b)
+      )
     })
-    .slice(0, PRACTICE_SIZE)
-  return { questions: kanaPracticeQuestions(weakest, learned, words, voiced), freshIds: [] }
+    .slice(0, PRACTICE_WEAK)
+  const rest = ranked.filter((item) => !weak.includes(item)).sort((a, b) => last(a) - last(b))
+  return [...weak, ...rest].slice(0, PRACTICE_SIZE)
 }

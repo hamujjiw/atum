@@ -125,7 +125,13 @@ import {
   withPattern,
 } from '../../src/domain/catLook.ts'
 import { moraLetter, voiceKey } from '../../src/domain/voice.ts'
-import { kanaLearnQuestions, nextKanaToLearn } from '../../src/domain/kanaSession.ts'
+import {
+  kanaLearnQuestions,
+  kanaOrder,
+  nextKanaToLearn,
+  planKanaSession,
+} from '../../src/domain/kanaSession.ts'
+import type { SrsItem } from '../../src/domain/srs.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 import itemsJson from '../../content/items.json' with { type: 'json' }
 import unitFU9 from '../../content/units/f-u9.json' with { type: 'json' }
@@ -1380,6 +1386,52 @@ test('pelajari huruf: satu baris tabel per sesi, baris pendek disambung', () => 
   expect(learn(ids(gojuon))).toBe('やゆよ')
   expect(learn(ids(gojuon + 'やゆよらりるれろ'))).toBe('わをん')
   expect(learn(ids('あいう'))).toBe('えお')
+})
+
+test('latihan huruf sesudah lulus kana: huruf bergiliran ke semua huruf, yang lemah tetap didahulukan', () => {
+  const table = kanaJson as unknown as Parameters<typeof kanaOrder>[0]
+  const dictionary = Object.fromEntries(
+    (itemsJson as unknown as Item[]).map((item) => [item.id, item]),
+  )
+  const ids = kanaOrder(table, 'hira').map((cell) => cell.id)
+  const DAY = 24 * 3600 * 1000
+  let now = 1_800_000_000_000
+  // Lulus kana memberi semua huruf level dan waktu yang sama (seedKanaReview).
+  let srs: Record<string, SrsItem> = Object.fromEntries(
+    ids.map((id) => [id, { lvl: 3, due: now + 2 * DAY, ok: 3, ng: 0, last: now }]),
+  )
+  const practised = (questions: Question[]) =>
+    new Set(
+      questions
+        .filter((q) => q.type === 'L01' || q.type === 'L02' || q.type === 'L04')
+        .flatMap((q) => q.items)
+        .filter((id) => ids.includes(id)),
+    )
+  const seen = new Set<string>()
+  let previous = new Set<string>()
+  for (let session = 0; session < 16; session += 1) {
+    now += 60_000
+    const { questions } = planKanaSession('practice', table, 'hira', srs, dictionary)
+    const focus = practised(questions)
+    expect(focus.size).toBeGreaterThanOrEqual(5)
+    expect(questions.filter((q) => q.type === 'L08')).toHaveLength(2)
+    expect([...focus].filter((id) => previous.has(id)).length).toBeLessThan(focus.size)
+    for (const id of questions.flatMap((q) => q.items)) if (ids.includes(id)) seen.add(id)
+    previous = focus
+    srs = applyAnswers(
+      srs,
+      questions.map((q) => ({ itemIds: q.items, correct: true })),
+      now,
+    ).items
+  }
+  expect(seen.size).toBe(ids.length)
+
+  const weak = ids[ids.length - 1]!
+  srs = { ...srs, [weak]: { ...srs[weak]!, lvl: 1, ng: 2 } }
+  for (let session = 0; session < 3; session += 1) {
+    const { questions } = planKanaSession('practice', table, 'hira', srs, dictionary)
+    expect(practised(questions).has(weak)).toBe(true)
+  }
 })
 
 test('ulang unit tamat: soal kalimat dari unit itu, bukan pola sebagai kata', () => {
