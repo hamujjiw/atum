@@ -1,4 +1,3 @@
-import type { Item } from './content'
 import type { PawDrill, PawSession } from './pawDrill'
 import paw03 from '../../content/paw-03.json' with { type: 'json' }
 import paw04 from '../../content/paw-04.json' with { type: 'json' }
@@ -173,12 +172,6 @@ export const pawCourse: CoursePaw[] = [
   ...hiroshimaPawCourse,
   ...okayamaPawCourse,
 ]
-
-const LAST_SHOWN_PAW = Math.max(...pawCourse.map((paw) => Number(paw.id.slice(4))))
-
-/** Kanji Paw kota tersembunyi (Kobe) belum tampil dan belum boleh dipelajari. */
-export const isShownKanji = (item: Item): boolean =>
-  item.paw === undefined || item.paw <= LAST_SHOWN_PAW
 
 const HIROSHIMA_FIRST_PAW = hiroshimaPawCourse[0]!.id
 const OKAYAMA_FIRST_PAW = okayamaPawCourse[0]!.id

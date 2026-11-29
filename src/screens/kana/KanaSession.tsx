@@ -5,7 +5,6 @@ import { planKanaSession } from '@/domain/kanaSession'
 import { kanaPassed } from '@/domain/kanaGate'
 import { kanjiOrder, kanjiSessionDictionary, planKanjiSession } from '@/domain/kanjiSession'
 import { availableKanji } from '@/domain/kanjiAvailability'
-import { isShownKanji } from '@/domain/pawCourse'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAppState } from '@/hooks/useAppState'
 import { aidOn } from '@/hooks/useReadingAid'
@@ -33,7 +32,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
         itemsById,
         citySigns,
         srs.kanji,
-        availableKanji(kanjiOrder(itemsById).filter(isShownKanji), course, progress, [
+        availableKanji(kanjiOrder(itemsById), course, progress, [
           view.currentUnitId,
           view.currentLessonId,
         ]),
