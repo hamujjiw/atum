@@ -205,6 +205,7 @@ import {
   markDue,
 } from '../../src/domain/srs.ts'
 import { availableKanji } from '../../src/domain/kanjiAvailability.ts'
+import { isShownKanji } from '../../src/domain/pawCourse.ts'
 import {
   kanjiOrder,
   kanjiSessionDictionary,
@@ -1187,6 +1188,14 @@ test('kanji tersedia: paw belum dikirim, selesai, berikutnya aktif, dan masih te
   expect([
     ...availableKanji(characters, { contentVersion: 11, stages: [] }, emptyProgress(), []),
   ]).toEqual(characters.map((item) => item.id))
+})
+
+test('kanji Paw kota tersembunyi (Kobe) tidak tampil', () => {
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  expect(isShownKanji(dictionary['kanji:荷']!)).toBe(false)
+  expect(isShownKanji(dictionary['kanji:住']!)).toBe(false)
+  expect(isShownKanji(dictionary['kanji:学']!)).toBe(true)
+  expect(isShownKanji({ id: 'kanji:後', type: 'kanji', jp: '後', audioText: '' })).toBe(true)
 })
 
 test('sesi kanji: kata pembawa dahulu, latihan dipandu, lalu produksi mandiri', () => {
