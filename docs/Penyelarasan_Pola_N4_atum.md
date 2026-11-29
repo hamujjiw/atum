@@ -1,6 +1,6 @@
 # Penyelarasan pola N4 atum
 
-**Usulan untuk diputuskan sebelum Kobe dibuat.** Tidak ada perubahan pada Okayama, rancangan Kobe, konten, atau aturan kurikulum. JLPT tidak menerbitkan daftar resmi pola per level. Label di sini adalah hasil perbandingan materi persiapan, bukan jaminan cakupan ujian atau alasan untuk mengganti tujuan komunikasi tiap Paw.
+**Usulan disetujui pemilik pada 29 November 2026** dan sudah dicatat di [Pemetaan Kobe](Pemetaan_Kobe_N4_atum.md). Okayama, konten, dan aturan kurikulum tidak berubah. JLPT tidak menerbitkan daftar resmi pola per level. Label di sini adalah hasil perbandingan materi persiapan, bukan jaminan cakupan ujian atau alasan untuk mengganti tujuan komunikasi tiap Paw.
 
 ## Cara membaca
 
