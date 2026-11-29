@@ -78,6 +78,7 @@ interface LessonPlayerProps {
     detail?: ReactNode
   }
   label?: string
+  showQuestionCount?: boolean
   labelTone?: 'gold'
   romajiMode?: RomajiMode
   kanaStage?: boolean
@@ -122,6 +123,7 @@ export function LessonPlayer({
   centerExercises = false,
   gradeTyped,
   label,
+  showQuestionCount = false,
   labelTone,
   romajiMode = 'never',
   kanaStage = false,
@@ -495,6 +497,7 @@ export function LessonPlayer({
           {label && (
             <span className={cx(styles.topLabel, labelTone === 'gold' && styles.goldLabel)}>
               {label}
+              {showQuestionCount && entry && ` · ${entry.index + 1}/${questions.length}`}
             </span>
           )}
           {question && !silent && (phase === 'answering' || phase === 'checked') && (

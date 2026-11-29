@@ -14,12 +14,13 @@ const CONFETTI = 24
 interface SkipCelebrationProps {
   /** Barang langka dari tes awal. */
   item: SetId
-  unit: UnitMeta | undefined
+  unit: Pick<UnitMeta, 'code'> | undefined
+  title?: string
   onStart: (wear: boolean) => Promise<void> | void
 }
 
 /** Perayaan untuk yang lolos tes awal sampai melewati satu tahap penuh, dengan barang langka. */
-export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
+export function SkipCelebration({ item, unit, title, onStart }: SkipCelebrationProps) {
   useScrollTop()
   useCueOnMount('celebrate')
   const [busy, setBusy] = useState<'wear' | 'plain' | null>(null)
@@ -54,7 +55,7 @@ export function SkipCelebration({ item, unit, onStart }: SkipCelebrationProps) {
 
       <div className={styles.body}>
         <h1 className={cx(styles.title, styles.step)} style={delay(950)}>
-          {t.skipCelebration.title(unit?.code.padStart(2, '0') ?? '01')}
+          {title ?? t.skipCelebration.title(unit?.code.padStart(2, '0') ?? '01')}
         </h1>
 
         <div className={cx(styles.rare, styles.step)} style={delay(1300)}>
