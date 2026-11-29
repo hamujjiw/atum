@@ -1,4 +1,7 @@
 .greeting {
+  --peek-size: min(148vw, 660px);
+  --peek-bottom: max(-34vw, -150px);
+
   position: relative;
   height: 100dvh;
   overflow: hidden;
@@ -11,9 +14,13 @@
 }
 
 .praise {
-  position: relative;
+  position: absolute;
   z-index: 1;
-  width: 100%;
+  bottom: calc(var(--peek-bottom) + var(--peek-size) * 0.92 + var(--space-4));
+  left: 50%;
+  width: calc(100% - var(--space-5) * 2);
+  max-width: 560px;
+  transform: translateX(-50%);
   color: var(--color-primary-ink);
   font-size: var(--type-title);
   font-weight: var(--type-title-weight);
@@ -31,9 +38,9 @@
 
 .mascot {
   position: absolute;
-  bottom: max(-34vw, -150px);
+  bottom: var(--peek-bottom);
   left: calc(50% - min(20vw, 110px));
-  width: min(148vw, 660px);
+  width: var(--peek-size);
   transform: translateX(-50%);
   animation: greeting-in 360ms var(--ease-out) both;
 }

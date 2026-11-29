@@ -144,8 +144,9 @@ for (const [result, praise] of [
 for (const [account, mascot, wear] of [
   ['new', 'miko', 'ramen'],
   ['migrated', 'mochi', 'pelaut'],
+  ['new', 'ace', 'penyihir'],
 ] as const) {
-  test(`perayaan: kucing, warna, dan kostum pengguna ${account} sama saat ngintip dan di pita`, async ({
+  test(`perayaan: kucing, warna, dan kostum ${wear} pengguna ${account} sama saat ngintip dan di pita`, async ({
     page,
   }) => {
     const state = accountState(account)
@@ -168,6 +169,12 @@ for (const [account, mascot, wear] of [
     await expect(greeting.locator('[data-cat]')).toHaveAttribute('data-cat', mascot)
     await expect(greeting.locator('.set-head')).toHaveCount(1)
     await expect(greeting.locator('.coat')).toHaveCount(2)
+    await greeting.evaluate((el) => el.getAnimations().forEach((animation) => animation.finish()))
+    const praiseBox = await page.locator('[data-summary-step="praise"] h1').boundingBox()
+    const hatBox = await greeting.locator('.set-head').boundingBox()
+    expect(praiseBox).not.toBeNull()
+    expect(hatBox).not.toBeNull()
+    expect(hatBox!.y - praiseBox!.y - praiseBox!.height).toBeGreaterThanOrEqual(16)
     await page.clock.runFor(2200)
     await expect(page.locator('[data-summary-step="praise"]')).toHaveAttribute(
       'data-summary-phase',
