@@ -56,6 +56,9 @@ function scan(page: Page): Promise<Scan> {
         .map(([id]) => id.slice('kanji:'.length)),
     )
     const kanji = /\p{Script=Han}/u
+    // 々 mengulang kanji di depannya, jadi ikut status hafalan kanji itu (readingLetters.ts, kanjiSession.ts).
+    const ownKanji = (char: string, index: number, chars: string[]) =>
+      char === '々' ? (chars[index - 1] ?? char) : char
     const out: Scan = { latin: [], learnedWithRuby: [], unlearnedBare: [], kanji: [], ruby: [] }
     for (const el of document.querySelectorAll('[lang="ja-Latn"]'))
       if (el.textContent?.trim()) out.latin.push(el.textContent.trim())
@@ -70,7 +73,7 @@ function scan(page: Page): Promise<Scan> {
         const text = base.map((node) => node.textContent).join('')
         if (ruby.querySelector('rt')?.textContent?.trim()) out.ruby.push(text)
         // Kata yang bacaannya tak terpisahkan (福岡) berfurigana utuh selama ada kanjinya yang belum dipelajari.
-        const chars = [...text].filter((char) => kanji.test(char))
+        const chars = [...text].map(ownKanji).filter((char) => kanji.test(char))
         if (
           ruby.querySelector('rt')?.textContent?.trim() &&
           chars.length &&
@@ -81,10 +84,11 @@ function scan(page: Page): Promise<Scan> {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         if (node.parentElement?.closest('ruby, rt, [data-kanji-test]')) continue
-        for (const char of node.textContent ?? '') {
-          if (kanji.test(char)) out.kanji.push(char)
-          if (kanji.test(char) && !known.has(char)) out.unlearnedBare.push(char)
-        }
+        ;[...(node.textContent ?? '')].forEach((char, index, chars) => {
+          if (!kanji.test(char)) return
+          out.kanji.push(char)
+          if (!known.has(ownKanji(char, index, chars))) out.unlearnedBare.push(char)
+        })
       }
     }
     return out
