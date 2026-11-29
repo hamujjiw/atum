@@ -65,6 +65,8 @@ from sessions import add_sessions  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
+from n4.kanji_kobe import KANJI as N4_KOBE_KANJI, apply as apply_n4_kobe_kanji  # noqa: E402
+from n4.kobe_batch1 import build_kobe_batch1  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
 KOTA1 = [f'g{n}' for n in range(1, 9)]
@@ -304,12 +306,15 @@ def write(root):
     okayama_paws = build_okayama_all(with_sessions=True, assume_clips=True)
     for paw in okayama_paws:
         dump(f"{root}/{paw['id']}.json", paw)
+    for paw in build_kobe_batch1(with_sessions=True, assume_clips=True):
+        dump(f"{root}/{paw['id']}.json", paw)
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)
     # Untuk kartu N4 Okayama, hanya daftarkan terjemahan Inggris bila teks Indonesia belum ada di kamus core.EN
     # (menghindari bentrok ejaan minor dengan kamus lama seperti "dekat": "near, nearby" vs "near").
     apply_n4_okayama_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v), offset=100)
+    apply_n4_kobe_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v), offset=100 + len(N4_OKAYAMA_KANJI))
     letters_data = letters.compile_letters(units)
     if core.KANJI_CARRY:
         last = core.UNITS[-1]
@@ -345,7 +350,7 @@ def write(root):
             kana = carrier['kana'].split('・')[0]
             glossary.append({**carrier, 'kana': kana, 'romaji': core.romaji_of(kana)})
             known_words.add(carrier['jp'])
-    for entry in N4_OKAYAMA_KANJI:
+    for entry in [*N4_OKAYAMA_KANJI, *N4_KOBE_KANJI]:
         carrier = entry['carrier']
         if carrier['jp'] not in known_words:
             kana = carrier['kana'].split('・')[0]
