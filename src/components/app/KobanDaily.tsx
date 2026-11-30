@@ -82,10 +82,14 @@ export function KobanDaily({
               setShowFull(true)
               return
             }
+            // Semua posisi dibaca dulu, baru gerak dipasang, supaya tata letak tidak dihitung ulang per koin.
+            const starts = flyers.current
+              .slice(0, flights)
+              .map((el) => (el ? { el, own: el.getBoundingClientRect() } : null))
             for (let i = 0; i < flights; i += 1) {
-              const el = flyers.current[i]
-              if (!el) continue
-              const own = el.getBoundingClientRect()
+              const start = starts[i]
+              if (!start) continue
+              const { el, own } = start
               const dx = to.left + to.width / 2 - (own.left + own.width / 2)
               const dy = to.top + to.height / 2 - (own.top + own.height / 2)
               const side = (i % 2 ? 1 : -1) * (14 + i * 4)
@@ -111,9 +115,9 @@ export function KobanDaily({
                 animations.push(
                   el.firstElementChild.animate(
                     [
-                      { transform: 'rotateY(0deg)', filter: 'brightness(1)' },
-                      { transform: 'rotateY(220deg)', filter: 'brightness(1.5)', offset: 0.65 },
-                      { transform: 'rotateY(360deg)', filter: 'brightness(1)' },
+                      { transform: 'rotateY(0deg)' },
+                      { transform: 'rotateY(220deg)', offset: 0.65 },
+                      { transform: 'rotateY(360deg)' },
                     ],
                     { duration: FLIGHT, delay: i * STAGGER, easing: 'linear', fill: 'both' },
                   ),

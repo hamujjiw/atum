@@ -605,3 +605,24 @@ test('ringkasan: Paw tetap 0→1/6; tanpa progres dan hadiah tidak menambah laya
   await next(page).click()
   await expect(page).toHaveURL(/\/(?:belajar|mulai)$/)
 })
+
+test('ringkasan: koban terbang hanya menggerakkan transform dan opacity supaya tidak tersendat di HP', async ({
+  page,
+}) => {
+  await page.goto('/_ringkasan?mode=paw')
+  const rewards = page.locator('[data-summary-step="rewards"]')
+  while (!(await rewards.isVisible())) await next(page).click()
+  const koban = rewards.locator('[data-koban-anim="play"]')
+  const properties = async () =>
+    koban.evaluate((el) =>
+      el
+        .getAnimations({ subtree: true })
+        .filter((a) => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition))
+        .flatMap((a) => (a.effect as KeyframeEffect).getKeyframes())
+        .flatMap((frame) => Object.keys(frame))
+        .filter((key) => !['offset', 'computedOffset', 'easing', 'composite'].includes(key)),
+    )
+  await expect.poll(async () => (await properties()).length, { timeout: 4000 }).toBeGreaterThan(0)
+  expect([...new Set(await properties())].sort()).toEqual(['opacity', 'transform'])
+  await expect(page.getByText('7/15 koban hari ini', { exact: true })).toBeVisible()
+})
