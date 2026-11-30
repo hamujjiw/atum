@@ -33,10 +33,30 @@ export function LetterOffer({ ready }: { ready: boolean }) {
   const pending = offer !== null && !postponed.has(offer.id)
 
   useEffect(() => {
-    if (!ready || !pending || current) return
-    const id = window.setTimeout(() => setShown(true), reducedMotion() ? 0 : POP_DELAY_MS)
-    return () => window.clearTimeout(id)
-  }, [ready, pending, current])
+    if (!ready || !pending || current || shown) return
+    const offerWhenClear = () => {
+      if (document.querySelector('dialog[open]')) return
+      observer.disconnect()
+      setShown(true)
+    }
+    const observer = new MutationObserver(offerWhenClear)
+    const id = window.setTimeout(
+      () => {
+        observer.observe(document.body, {
+          subtree: true,
+          childList: true,
+          attributes: true,
+          attributeFilter: ['open'],
+        })
+        offerWhenClear()
+      },
+      reducedMotion() ? 0 : POP_DELAY_MS,
+    )
+    return () => {
+      window.clearTimeout(id)
+      observer.disconnect()
+    }
+  }, [ready, pending, current, shown])
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 

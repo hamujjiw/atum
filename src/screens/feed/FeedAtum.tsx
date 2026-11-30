@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon, IconButton } from '@/components/ui'
@@ -5,11 +6,53 @@ import { SAWERIA_URL } from '@/domain/feedAtum'
 import { t } from '@/strings'
 import styles from './FeedAtum.module.css'
 
+const heartPositions = [
+  [9, 63, 10],
+  [90, 59, 11],
+  [13, 43, 12],
+  [86, 38, 9],
+  [23, 28, 10],
+  [77, 25, 12],
+  [36, 17, 9],
+  [64, 18, 10],
+] as const
+
 export function FeedCat({ small = false }: { small?: boolean }) {
   return (
-    <div className={small ? styles.smallCat : styles.cat} aria-hidden="true">
-      <Cat mascot="atum" mood="happy" size="82%" animated={false} label="" />
-      {!small && <Icon name="heart" size={32} className={styles.heart} />}
+    <div
+      className={small ? styles.smallCat : styles.cat}
+      aria-hidden="true"
+      data-feed-art={small ? undefined : ''}
+    >
+      <Cat
+        mascot="atum"
+        mood="happy"
+        size="82%"
+        animated={false}
+        label=""
+        className={small ? undefined : styles.mascot}
+      />
+      {!small && (
+        <div className={styles.hearts} data-feed-hearts>
+          {heartPositions.map(([x, y, size], index) => (
+            <span
+              key={x}
+              className={styles.heart}
+              style={
+                {
+                  left: `${x}%`,
+                  top: `${y}%`,
+                  width: `${size}%`,
+                  '--phase': ((index * 3) % heartPositions.length) / heartPositions.length,
+                  '--drift': x < 50 ? -1 : 1,
+                } as CSSProperties
+              }
+            >
+              <Icon name="heart" />
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

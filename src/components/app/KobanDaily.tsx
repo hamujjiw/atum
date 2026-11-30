@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { DAILY_CAP } from '@/domain/closet'
+import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { Icon } from '@/components/ui/Icon'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
@@ -51,6 +52,7 @@ export function KobanDaily({
   still: quiet = false,
   receipt = false,
 }: KobanDailyProps) {
+  useRewardPresentation()
   // `today` hanya menghitung koban harian; koban pencapaian (ujian, surat, cerita) tidak mengisi bilah.
   const daily = today - before
   const achievement = gained - daily

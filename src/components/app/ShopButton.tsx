@@ -3,7 +3,9 @@ import { Link } from 'react-router'
 import { Icon } from '@/components/ui/Icon'
 import { useKoban, useShopReady } from '@/hooks/useCloset'
 import { useRewardHold } from '@/hooks/useRewardHold'
+import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { cx } from '@/lib/cx'
+import { reducedMotion } from '@/lib/motion'
 import { progressService } from '@/services'
 import { formatCompactNumber, t } from '@/strings'
 import { KobanIcon } from './KobanIcon'
@@ -24,6 +26,7 @@ export function ShopButton({ className }: { className?: string }) {
   const hold = useRewardHold()
   const shownKoban = Math.max(0, koban - hold.koban)
   const hopping = ready && !nudged && !hold.xp && !hold.streak && !hold.koban
+  useRewardPresentation(hopping && !reducedMotion())
   // Pantulan berlangsung sekitar 700 ms; sesudahnya ikon ditandai sudah memantul supaya tidak diulang.
   useEffect(() => {
     if (!hopping) return
@@ -36,7 +39,10 @@ export function ShopButton({ className }: { className?: string }) {
       className={cx(styles.shop, className)}
       aria-label={t.shopButton.label(shownKoban) + (dot ? t.shopButton.ready : '')}
     >
-      <span className={cx(styles.iconWrap, hopping && styles.hop)}>
+      <span
+        className={cx(styles.iconWrap, hopping && styles.hop)}
+        data-shop-hop={hopping || undefined}
+      >
         <ShopIcon />
         {dot && <span className={styles.dot} aria-hidden="true" />}
       </span>

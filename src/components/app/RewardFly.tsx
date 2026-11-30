@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { Icon } from '@/components/ui'
 import { useCountUp } from '@/hooks/useCountUp'
 import { setRewardHold } from '@/hooks/useRewardHold'
+import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import { KobanIcon } from './KobanIcon'
@@ -82,7 +83,9 @@ function RewardStep({
   const [spot] = useState(() => spotOf(reward.kind))
   const shown = useCountUp(reward.amount, 220, reward.kind === 'streak' ? 220 : 500)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    let cancelled = false
+    const animations: Animation[] = []
     const timer = window.setTimeout(() => {
       const target = counterOf(reward.kind)
       const box = flyer.current?.getBoundingClientRect()
@@ -97,20 +100,27 @@ function RewardStep({
       const dy = y - (box.top + box.height / 2)
       setFlying(true)
       // Lompatan pendek ke ikon penghitung: sedikit turun dulu, lalu naik sambil mengecil masuk ke ikon.
-      flyer.current.animate(
-        [{ transform: 'translateX(0) scale(1)' }, { transform: `translateX(${dx}px) scale(0.25)` }],
-        { duration: FLY_MS, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
-      )
-      lift.current
-        .animate(
+      animations.push(
+        flyer.current.animate(
           [
-            { transform: 'translateY(0)' },
-            { transform: 'translateY(10px)', offset: 0.25 },
-            { transform: `translateY(${dy}px)` },
+            { transform: 'translateX(0) scale(1)' },
+            { transform: `translateX(${dx}px) scale(0.25)` },
           ],
-          { duration: FLY_MS, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' },
-        )
-        .finished.then(() => {
+          { duration: FLY_MS, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' },
+        ),
+      )
+      const flight = lift.current.animate(
+        [
+          { transform: 'translateY(0)' },
+          { transform: 'translateY(10px)', offset: 0.25 },
+          { transform: `translateY(${dy}px)` },
+        ],
+        { duration: FLY_MS, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' },
+      )
+      animations.push(flight)
+      flight.finished
+        .then(() => {
+          if (cancelled) return
           target.animate(
             [
               { transform: 'scale(1)' },
@@ -123,22 +133,28 @@ function RewardStep({
         })
         .catch(() => {})
       trail.current.forEach((spark, index) =>
-        spark.animate(
-          [
-            { transform: 'translate(0, 0) scale(0.8)', opacity: 0 },
-            { opacity: 1, offset: 0.3 },
-            { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 },
-          ],
-          {
-            duration: FLY_MS,
-            delay: 40 + index * 45,
-            easing: 'cubic-bezier(0.5, 0, 0.75, 0)',
-            fill: 'both',
-          },
+        animations.push(
+          spark.animate(
+            [
+              { transform: 'translate(0, 0) scale(0.8)', opacity: 0 },
+              { opacity: 1, offset: 0.3 },
+              { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0 },
+            ],
+            {
+              duration: FLY_MS,
+              delay: 40 + index * 45,
+              easing: 'cubic-bezier(0.5, 0, 0.75, 0)',
+              fill: 'both',
+            },
+          ),
         ),
       )
     }, FLY_AT)
-    return () => window.clearTimeout(timer)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+      animations.forEach((animation) => animation.cancel())
+    }
     // Urutan gerak dimulai sekali saat hadiah muncul.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -198,8 +214,10 @@ function RewardStep({
  * hadiah tiba. Streak yang bertambah tampil lebih dulu, lalu XP, lalu koban.
  */
 export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () => void }) {
+  useRewardPresentation(rewards.length > 0, onDone)
   const [index, setIndex] = useState(0)
   const [landings, setLandings] = useState<Landing[]>([])
+  const timers = useRef(new Set<number>())
   // Hadiah pertama menunggu penghitungnya tampil (panel kanan desktop bisa muncul sesudah peta).
   const [ready, setReady] = useState(false)
 
@@ -216,8 +234,13 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
   }, [rewards])
 
   useLayoutEffect(() => {
+    const pending = timers.current
     setRewardHold(holdOf(rewards))
-    return () => setRewardHold({ xp: 0, streak: 0, koban: 0 })
+    return () => {
+      pending.forEach((timer) => window.clearTimeout(timer))
+      pending.clear()
+      setRewardHold({ xp: 0, streak: 0, koban: 0 })
+    }
   }, [rewards])
 
   const reward = rewards[index]
@@ -228,18 +251,19 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
       audioService.cue('correct')
       const landing = { key: Date.now(), kind: reward.kind, amount: reward.amount, ...at }
       setLandings((list) => [...list, landing])
-      window.setTimeout(
-        () => setLandings((list) => list.filter((item) => item.key !== landing.key)),
-        FLOAT_MS,
-      )
+      const timer = window.setTimeout(() => {
+        timers.current.delete(timer)
+        setLandings((list) => list.filter((item) => item.key !== landing.key))
+      }, FLOAT_MS)
+      timers.current.add(timer)
     }
     if (index + 1 < rewards.length) setIndex(index + 1)
-    else window.setTimeout(onDone, FLOAT_MS)
+    else timers.current.add(window.setTimeout(onDone, FLOAT_MS))
   }
 
   const total = holdOf(rewards)
   return (
-    <div className={styles.overlay}>
+    <div className={styles.overlay} data-reward-fly>
       <span className="sr-only" role="status">
         {t.reward.announce(total.xp, total.streak > 0, total.koban)}
       </span>
