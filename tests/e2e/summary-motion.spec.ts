@@ -129,6 +129,19 @@ for (const [result, praise] of [
     await pauseGreeting(page)
     await page.goto(`/_ringkasan?mode=celebration&result=${result}`)
     await expect(page.getByRole('heading', { name: praise, exact: true })).toBeVisible()
+    // Owner review (30 Nov): praise keeps a proud/happy face, never Miko's half-lidded idle face.
+    const cat = page.locator('[data-cat-greeting] [data-cat]')
+    await expect(cat).toHaveAttribute('data-mood', result ? 'happy' : 'cheer')
+    expect(
+      await cat
+        .locator('.face-idle:not(.mouth)')
+        .evaluateAll((faces) => faces.every((face) => getComputedStyle(face).opacity === '0')),
+    ).toBe(true)
+    expect(
+      await cat
+        .locator('.face-happy.mouth')
+        .evaluate((mouth) => getComputedStyle(mouth).animationName),
+    ).toContain('talk-open')
     await expect(page.getByRole('button')).toHaveCount(0)
     await page.clock.runFor(2200)
     await expect(page.locator('[data-summary-step="praise"]')).toHaveAttribute(

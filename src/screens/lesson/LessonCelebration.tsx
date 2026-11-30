@@ -54,7 +54,12 @@ export function LessonCelebration({
         <h1 className={styles.praise}>{praise}</h1>
         <div className={styles.window} aria-hidden="true">
           <div className={styles.mascot} data-cat-greeting>
-            <Cat mood="idle" talking={phase === 'greet'} size="100%" label="" />
+            <Cat
+              mood={perfect && accuracy >= 1 ? 'cheer' : 'happy'}
+              talking={phase === 'greet'}
+              size="100%"
+              label=""
+            />
           </div>
         </div>
       </div>

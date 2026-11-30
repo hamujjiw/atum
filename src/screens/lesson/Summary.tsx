@@ -14,6 +14,7 @@ import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
+import { MilestoneTrophyMoment } from './MilestoneTrophy'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -36,6 +37,8 @@ interface SummaryProps {
   outcome: Outcome
   stats: SummaryStat[]
   combo?: number
+  celebrate?: boolean
+  trophy?: boolean
   accuracy?: number
   activityDays?: readonly string[]
   scoreNote?: string
@@ -203,9 +206,20 @@ export function Confetti() {
   )
 }
 
-function Banner({ celebrate = false }: { celebrate?: boolean }) {
+export function Banner({
+  celebrate = false,
+  milestone = false,
+  title,
+}: {
+  celebrate?: boolean
+  milestone?: boolean
+  title?: string
+}) {
   return (
-    <div className={styles.banner} aria-hidden="true">
+    <div
+      className={cx(styles.banner, milestone && styles.milestoneBanner)}
+      aria-hidden={title ? undefined : true}
+    >
       <div className={styles.bannerTilt}>
         <span className={styles.bannerLines}>
           <i />
@@ -214,9 +228,10 @@ function Banner({ celebrate = false }: { celebrate?: boolean }) {
         </span>
         <span className={cx(styles.bannerTail, styles.bannerTailStart)} />
         <span className={cx(styles.bannerTail, styles.bannerTailEnd)} />
-        <span className={styles.bannerBand}>
+        <div className={styles.bannerBand}>
           <span className={styles.bannerShine} />
-        </span>
+          {title && <h1 className={styles.bannerTitle}>{title}</h1>}
+        </div>
         <span className={styles.bannerStar} />
         <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
         <span className={cx(styles.bannerRider, celebrate && styles.ribbonRider)}>
@@ -371,6 +386,8 @@ export function Summary({
   outcome,
   stats,
   combo,
+  celebrate = false,
+  trophy = false,
   accuracy,
   activityDays,
   scoreNote,
@@ -400,7 +417,9 @@ export function Summary({
     const idx = initialStep ? steps.indexOf(initialStep) : 0
     return idx >= 0 ? idx : 0
   })
-  const [welcomed, setWelcomed] = useState(() => combo === undefined || reducedMotion())
+  const closeup = combo !== undefined || celebrate
+  const [welcomed, setWelcomed] = useState(() => !closeup || reducedMotion())
+  const [trophyDone, setTrophyDone] = useState(() => !trophy)
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (
@@ -414,11 +433,10 @@ export function Summary({
   const [still] = useState(reducedMotion)
   // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
   const letterStep = Math.min(LETTER_STEP, 720 / Math.max(1, title.length))
-  const lettersAt = combo === undefined ? LETTERS_START : 1100
-  const scoreAt =
-    combo !== undefined ? 700 : cheer ? lettersAt + title.length * letterStep + 250 : 420
-  const xpAt = scoreAt + (combo === undefined ? 800 : 250)
-  const timeAt = xpAt + (combo === undefined ? 180 : 650)
+  const lettersAt = !closeup ? LETTERS_START : 1100
+  const scoreAt = closeup ? 700 : cheer ? lettersAt + title.length * letterStep + 250 : 420
+  const xpAt = scoreAt + (!closeup ? 800 : 250)
+  const timeAt = xpAt + (!closeup ? 180 : 650)
   // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
   const [lettersDone, setLettersDone] = useState(still)
   useEffect(() => {
@@ -429,7 +447,7 @@ export function Summary({
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
 
-  if (step === 'score' && cheer && combo !== undefined && !welcomed) {
+  if (step === 'score' && cheer && closeup && !welcomed) {
     return (
       <LessonCelebration
         accuracy={accuracy ?? 0}
@@ -438,6 +456,9 @@ export function Summary({
       />
     )
   }
+
+  if (step === 'score' && welcomed && !trophyDone)
+    return <MilestoneTrophyMoment title={title} onDone={() => setTrophyDone(true)} />
 
   if (step !== 'score') {
     return (
@@ -523,55 +544,54 @@ export function Summary({
   }
   return (
     <div
-      className={cx(styles.summary, cheer && combo !== undefined && styles.celebration)}
+      className={cx(styles.summary, cheer && closeup && styles.celebration)}
       key="score"
       data-summary-step="score"
       data-summary-final="false"
     >
       <div className={cx(styles.summaryBody, styles.scoreBody)}>
-        {cheer && combo === undefined && <Confetti />}
+        {cheer && !closeup && <Confetti />}
         {cheer ? (
-          <Banner celebrate={combo !== undefined} />
+          <Banner celebrate={closeup} milestone={celebrate} title={celebrate ? title : undefined} />
         ) : (
           <div className={cx(styles.burstWrap, styles.popIn)}>
             <span className={styles.burst} aria-hidden="true" />
             <Cat mood={mood} size={170} label="" />
           </div>
         )}
-        <div className={styles.center}>
-          {eyebrow}
-          {cheer ? (
-            <h1
-              className={cx(
-                styles.display,
-                combo === undefined && perfect && lettersDone && styles.shine,
-              )}
-              aria-label={title}
-            >
-              {combo !== undefined || lettersDone ? (
-                title
-              ) : (
-                <Letters text={title} start={lettersAt} step={letterStep} />
-              )}
-            </h1>
-          ) : (
-            <h1 className={cx(styles.display, styles.rise)} style={delay(200)}>
-              {title}
-            </h1>
-          )}
-          {perfect && combo === undefined && (
-            <span className={styles.twinkles} aria-hidden="true">
-              <Icon name="star" size={22} strokeWidth={2.4} />
-              <Icon name="star" size={16} strokeWidth={2.4} />
-              <Icon name="star" size={18} strokeWidth={2.4} />
-            </span>
-          )}
-          {subtitle && (perfect || !learning) && (
-            <p className={cx(styles.muted, styles.rise)} style={delay(scoreAt - 120)}>
-              {subtitle}
-            </p>
-          )}
-        </div>
+        {(!celebrate || eyebrow || subtitle) && (
+          <div className={styles.center}>
+            {eyebrow}
+            {celebrate ? null : cheer ? (
+              <h1
+                className={cx(styles.display, !closeup && perfect && lettersDone && styles.shine)}
+                aria-label={title}
+              >
+                {closeup || lettersDone ? (
+                  title
+                ) : (
+                  <Letters text={title} start={lettersAt} step={letterStep} />
+                )}
+              </h1>
+            ) : (
+              <h1 className={cx(styles.display, styles.rise)} style={delay(200)}>
+                {title}
+              </h1>
+            )}
+            {perfect && !closeup && (
+              <span className={styles.twinkles} aria-hidden="true">
+                <Icon name="star" size={22} strokeWidth={2.4} />
+                <Icon name="star" size={16} strokeWidth={2.4} />
+                <Icon name="star" size={18} strokeWidth={2.4} />
+              </span>
+            )}
+            {subtitle && (perfect || !learning) && (
+              <p className={cx(styles.muted, styles.rise)} style={delay(scoreAt - 120)}>
+                {subtitle}
+              </p>
+            )}
+          </div>
+        )}
         <div className={cx(styles.awards, styles.scoreAwards)}>
           {stats.map((stat, index) => (
             <Award

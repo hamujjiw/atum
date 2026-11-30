@@ -4,12 +4,14 @@ import { newItemsText, resultStats } from '@/screens/lesson/format'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { addDays, localDate } from '@/domain/dates'
+import { MilestoneShot } from './MilestoneShot'
 
 /** Pratinjau komponen ringkasan, tanpa menulis progres; hanya tersedia di dev/demo. */
 export function SummaryShot() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const mode = params.get('mode') ?? 'paw'
+  if (mode === 'milestone') return <MilestoneShot kind={params.get('kind') ?? 'skip'} />
   const celebration = mode === 'celebration'
   const accuracy = celebration
     ? params.get('result') === 'strong'

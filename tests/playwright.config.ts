@@ -64,7 +64,7 @@ export default defineConfig({
     },
     {
       name: 'webkit-summary',
-      testMatch: 'summary-motion.spec.ts',
+      testMatch: /(?:summary-motion|milestone)\.spec\.ts/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',

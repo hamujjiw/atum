@@ -70,6 +70,7 @@ export function StageSkipRoute() {
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
+  const [perfect, setPerfect] = useState(false)
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
   // Setiap percobaan mendapat pilihan soal, urutan, dan bentuk yang berbeda.
   const questions = useMemo(
@@ -104,6 +105,7 @@ export function StageSkipRoute() {
     })
     setOutcome(next)
     setDuration(result.durationMs)
+    setPerfect(result.perfect)
     setPhase('result')
   }
 
@@ -132,6 +134,7 @@ export function StageSkipRoute() {
         next={nextUnit}
         nextLabel={t.common.continue}
         outcome={outcome}
+        perfect={perfect}
         onNext={() => navigate(nextPath)}
         onMap={() => navigate('/belajar')}
       />

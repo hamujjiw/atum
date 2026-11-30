@@ -27,6 +27,8 @@ import { audioService, localeService, progressService } from '@/services'
 import { t } from '@/strings'
 import styles from './KanaStage.module.css'
 import { scriptOf } from './script'
+import { Milestone } from '../lesson/Milestone'
+import { KanaMilestoneHandoff } from './KanaMilestoneHandoff'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`
 const copy = t.kanaGate
@@ -90,19 +92,21 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
 
   if (ready)
     return (
-      <LearningHandoff title={copy.passed} detail={copy.mastered(KANA_GROUPS.length)}>
-        <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
-          {copy.basics}
-        </Button>
-        <Button block variant="secondary" onClick={() => go('/tes')}>
-          {copy.findLevel}
-        </Button>
-        {returning && (
-          <Button block variant="ghost" onClick={() => go('/belajar')}>
-            {copy.resume}
+      <Milestone title={copy.passed} accuracy={1} detail={copy.mastered(KANA_GROUPS.length)}>
+        <KanaMilestoneHandoff>
+          <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
+            {copy.basics}
           </Button>
-        )}
-      </LearningHandoff>
+          <Button block variant="secondary" onClick={() => go('/tes')}>
+            {copy.findLevel}
+          </Button>
+          {returning && (
+            <Button block variant="ghost" onClick={() => go('/belajar')}>
+              {copy.resume}
+            </Button>
+          )}
+        </KanaMilestoneHandoff>
+      </Milestone>
     )
 
   return <Navigate to="/kana" replace />
@@ -227,19 +231,29 @@ function KanaAttempt({
     if (!result.length) {
       if (canStart) {
         return (
-          <LearningHandoff title={copy.passed} detail={copy.mastered(KANA_GROUPS.length)}>
-            <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
-              {copy.basics}
-            </Button>
-            <Button block variant="secondary" onClick={() => chooseStart('/tes')}>
-              {copy.findLevel}
-            </Button>
-            {returning && (
-              <Button block variant="ghost" onClick={() => chooseStart('/belajar')}>
-                {copy.resume}
+          <Milestone
+            title={copy.passed}
+            accuracy={
+              answers.filter((answer, index) => kanaAnswerCorrect(questions[index]!, answer))
+                .length / questions.length
+            }
+            perfect={answers.every((answer, index) => kanaAnswerCorrect(questions[index]!, answer))}
+            detail={copy.mastered(KANA_GROUPS.length)}
+          >
+            <KanaMilestoneHandoff>
+              <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
+                {copy.basics}
               </Button>
-            )}
-          </LearningHandoff>
+              <Button block variant="secondary" onClick={() => chooseStart('/tes')}>
+                {copy.findLevel}
+              </Button>
+              {returning && (
+                <Button block variant="ghost" onClick={() => chooseStart('/belajar')}>
+                  {copy.resume}
+                </Button>
+              )}
+            </KanaMilestoneHandoff>
+          </Milestone>
         )
       }
       return (

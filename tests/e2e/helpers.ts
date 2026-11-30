@@ -87,12 +87,24 @@ export async function playUntil(
   for (let step = 0; step < 250; step += 1) {
     await settled(page)
     if (await page.getByRole('heading', { name: done }).isVisible()) return
+    // Milestone close-ups now precede the result (owner, 30 Nov). Do not consume
+    // the result's Continue while waiting for the final heading to mount.
+    if (await page.locator('[data-summary-step], [data-milestone-step]').count()) {
+      await expect(page.getByRole('heading', { name: done })).toBeVisible({ timeout: 15_000 })
+      return
+    }
     if (await visible(page, labels.gotIt)) {
       await button(page, labels.gotIt).click()
       continue
     }
     if (await visible(page, labels.continue)) {
-      await button(page, labels.continue).first().click()
+      const next = await button(page, labels.continue).first().elementHandle()
+      if (await page.locator('[data-summary-step], [data-milestone-step]').count()) {
+        await expect(page.getByRole('heading', { name: done })).toBeVisible({ timeout: 15_000 })
+        return
+      }
+      // Keep this exact player button, never a newly mounted result's Continue.
+      await next?.click({ timeout: 3000 }).catch(() => {})
       continue
     }
     if (await visible(page, labels.traceSkip)) {

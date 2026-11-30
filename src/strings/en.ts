@@ -461,6 +461,15 @@ export const t: Strings = {
     traceRetry: 'The character works, but some strokes went off track. We’ll practice it again.',
   },
 
+  milestone: {
+    choose: 'Where do you want to start?',
+    pawUnlocked: 'Paws unlocked!',
+    pawPassed: (number) => `Paw ${number} complete!`,
+    introduction: 'I’m Atum, your friend from Fukuoka to the next city.',
+    next: (destination) => `On to ${destination}!`,
+    city: (name) => `${name} is waiting for you!`,
+    start: 'You’re ready to keep learning!',
+  },
   summary: {
     title: 'Lesson complete!',
     reviewTitle: 'Review complete!',

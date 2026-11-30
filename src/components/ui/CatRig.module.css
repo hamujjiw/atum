@@ -386,11 +386,15 @@
 }
 
 /* Berbicara: mulut membuka dan menutup dan kepala sedikit mengangguk selama suara diputar. */
-.rig[data-talking][data-mood='idle'] :global(.face-idle.mouth) {
+.rig[data-talking][data-mood='idle'] :global(.face-idle.mouth),
+.rig[data-talking][data-mood='happy'] :global(.face-idle.mouth),
+.rig[data-talking][data-mood='cheer'] :global(.face-idle.mouth) {
   animation: talk-shut 0.32s steps(1, end) infinite;
 }
 
-.rig[data-talking][data-mood='idle'] :global(.face-happy.mouth) {
+.rig[data-talking][data-mood='idle'] :global(.face-happy.mouth),
+.rig[data-talking][data-mood='happy'] :global(.face-happy.mouth),
+.rig[data-talking][data-mood='cheer'] :global(.face-happy.mouth) {
   animation: talk-open 0.32s steps(1, end) infinite;
 }
 

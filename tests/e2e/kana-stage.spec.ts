@@ -17,6 +17,17 @@ const heading = (page: Page, name: string) => page.getByRole('heading', { name, 
 const saved = (page: Page): Promise<AppState> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}'))
 
+// Keputusan bagian ringkasan, 30 Nov: hasil → Paw terbuka → perkenalan Atum → pilihan mulai.
+async function kanaHandoff(page: Page) {
+  await expect(heading(page, 'Kana lulus')).toBeVisible()
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Paw terbuka!')).toBeVisible()
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.')).toBeVisible()
+  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toBeVisible()
+}
+
 test('kana evidence requires correct reading and spelling in every family', () => {
   const questions = kanaQuestions(KANA_GROUPS)
   const clips = voice.clips as Record<string, unknown>
@@ -145,11 +156,12 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(progress).toHaveAttribute('aria-valuenow', '100')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await page.goto('/persiapan-kana')
-  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
+  await kanaHandoff(page)
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(heading(page, 'Cek kosakata')).toBeVisible()
+  await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
   await tap(page, 'Kembali').click()
+  await kanaHandoff(page)
   await tap(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
   await expect(heading(page, 'Kata baru')).toBeVisible()
@@ -322,16 +334,15 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   expect(remaining).toHaveLength(1)
   await answerQuestions(page, remaining, afterFail)
 
-  // Passed screen immediately presents Mulai dari dasar N5 and Cari levelmu
+  // Owner request: celebrate first, then let Atum guide the choice on its own screen.
   await expect(heading(page, 'Kana lulus')).toBeVisible()
   await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
-  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
-  await expect(tap(page, 'Cari levelmu')).toBeVisible()
+  await kanaHandoff(page)
 
   // Choosing placement opens /tes directly
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(heading(page, 'Cek kosakata')).toBeVisible()
+  await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
 })
 
 test('new learner choosing Hiragana dan katakana can back out to learn kana instead', async ({

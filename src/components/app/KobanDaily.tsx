@@ -31,6 +31,8 @@ interface KobanDailyProps {
   alive?: boolean
   /** Baris diam tanpa koban besar dan tanpa gerak, kalau animasinya sudah tampil di layar sebelumnya. */
   still?: boolean
+  /** Satu baris hasil: jumlah hadiah, sumber pencapaian, dan hitungan harian; rincian tetap di langkah hadiah. */
+  receipt?: boolean
 }
 
 /**
@@ -47,11 +49,12 @@ export function KobanDaily({
   inline = false,
   alive = false,
   still: quiet = false,
+  receipt = false,
 }: KobanDailyProps) {
   // `today` hanya menghitung koban harian; koban pencapaian (ujian, surat, cerita) tidak mengisi bilah.
   const daily = today - before
   const achievement = gained - daily
-  const [still] = useState(() => quiet || reducedMotion())
+  const [still] = useState(() => quiet || receipt || reducedMotion())
   const [count, setCount] = useState(still ? today : before)
   const [showFull, setShowFull] = useState(still)
   const coin = useRef<HTMLDivElement>(null)
@@ -156,6 +159,22 @@ export function KobanDaily({
   }, [])
 
   const full = gained === 0
+  if (receipt)
+    return (
+      <p className={styles.receipt} data-koban-receipt>
+        {[
+          gained > 0
+            ? achievement === gained
+              ? t.koban.achievement(achievement)
+              : t.koban.gain(gained)
+            : undefined,
+          achievement > 0 && daily > 0 ? t.koban.bonus(achievement) : undefined,
+          t.koban.today(today, DAILY_CAP),
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+      </p>
+    )
   return (
     <div
       className={cx(
