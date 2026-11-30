@@ -556,7 +556,11 @@ test('akun: pengguna yang masuk lagi dari preset demo tamu tidak membawa saldo d
   // Preset tamu punya saldo koban dari XP dan bukti kana; itu data demo, bukan progres tamu sungguhan.
   await page.goto('/pengaturan')
   await button(page, /^Tamu setelah sesi pertama/).click()
-  await page.goto('/masuk?mode=masuk')
+  // Pindah ke halaman masuk tanpa memuat ulang, seperti dari tombol di aplikasi.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/masuk?mode=masuk')
+    dispatchEvent(new PopStateEvent('popstate'))
+  })
   await page.getByLabel('Email').fill(RINA.email)
   await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
   await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()

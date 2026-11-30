@@ -250,10 +250,8 @@ export function createSync(supabase: SupabaseClient) {
     const info = account(session.user, name)
     const local = store.getState()
     const meta = readMeta()
-    // Perangkat ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
-    const demo =
-      local.demo.admin === true ||
-      (local.auth.uid !== uid && (connectedUid === uid || meta?.uid === uid))
+    // Tab ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
+    const demo = local.demo.admin === true || (local.auth.uid !== uid && connectedUid === uid)
     const unsent = local.auth.uid === uid && meta?.uid === uid && meta.dirty
     let remote: Remote | null = null
     const admin = retried(() => isAdmin(uid)).catch(
