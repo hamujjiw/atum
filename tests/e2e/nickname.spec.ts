@@ -48,3 +48,14 @@ test('tamu tidak melihat isian nama panggilan', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Akun' })).toBeVisible()
   await expect(page.getByRole('textbox', { name: 'Nama panggilan' })).toHaveCount(0)
 })
+
+test('nama panggilan tetap tersimpan saat langsung kembali tanpa Enter', async ({ page }) => {
+  await seedLinked(page)
+  await page.goto('/pengaturan')
+  await page.getByRole('textbox', { name: 'Nama panggilan' }).fill('Rinrin')
+  // Klik lewat DOM tidak memindahkan fokus, sama seperti tombol di Safari.
+  await page
+    .getByRole('button', { name: 'Kembali ke profil' })
+    .evaluate((button: HTMLButtonElement) => button.click())
+  await expect(page.getByRole('heading', { level: 1, name: 'Rinrin' })).toBeVisible()
+})

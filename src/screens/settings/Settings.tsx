@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented, Switch } from '@/components/app/Segmented'
@@ -49,6 +49,19 @@ const TOGGLES: {
 
 function NicknameField({ name }: { name: string }) {
   const [draft, setDraft] = useState(name)
+  const latest = useRef(draft)
+  useEffect(() => {
+    latest.current = draft
+  }, [draft])
+  // Safari tidak memindahkan fokus saat tombol diklik, jadi isian bisa hilang tanpa blur.
+  useEffect(
+    () => () => {
+      if (latest.current === name) return
+      const next = cleanNickname(latest.current)
+      if (next) void progressService.setDisplayName(next)
+    },
+    [name],
+  )
   const save = () => {
     if (draft === name) return
     const next = cleanNickname(draft)
@@ -67,7 +80,7 @@ function NicknameField({ name }: { name: string }) {
         onChange={(event) => setDraft(event.target.value)}
         onBlur={save}
         onKeyDown={(event) => {
-          if (event.key === 'Enter') event.currentTarget.blur()
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing) event.currentTarget.blur()
         }}
       />
       <Icon name="pencil" size={18} className={styles.chevron} />
