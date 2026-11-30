@@ -253,8 +253,10 @@ export const store = {
     save()
     listeners.forEach((listener) => listener())
   },
-  replace(next: AppState) {
-    state = recordFeedMilestones(state, next, courseJson as unknown as Course, Date.now())
+  replace(next: AppState, { restored = false }: { restored?: boolean } = {}) {
+    state = restored
+      ? next
+      : recordFeedMilestones(state, next, courseJson as unknown as Course, Date.now())
     save()
     listeners.forEach((listener) => listener())
   },

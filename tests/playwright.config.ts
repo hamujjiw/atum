@@ -17,7 +17,7 @@ export default defineConfig({
   projects: [
     {
       name: 'webkit-feed',
-      testMatch: 'feed-atum.spec.ts',
+      testMatch: /feed-(atum|sync)\.spec\.ts/,
       use: {
         ...devices['iPhone 13 Mini'],
         browserName: 'webkit',
