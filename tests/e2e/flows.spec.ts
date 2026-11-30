@@ -101,7 +101,7 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
       q.items.some((id) => id.startsWith('kanji:')) ? [n] : [],
     )
   })) as number[]
-  expect(kanjiAt.length).toBe(6)
+  expect(kanjiAt.length).toBe(9)
   let asked = 0
   const answer: Answerer = async (page) => {
     if (kanjiAt.includes(asked++)) {
@@ -111,10 +111,10 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
     return answers(page)
   }
   await button(page, 'Lanjut').click()
-  await expect(page.getByText('Fukuoka · 1/30', { exact: true })).toBeVisible()
+  await expect(page.getByText('Fukuoka · 1/45', { exact: true })).toBeVisible()
   await playUntil(page, /Kamu lulus Fukuoka!/, answer)
   await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
-  await expect(page.getByText('30 dari 30 benar', { exact: true })).toBeVisible()
+  await expect(page.getByText('45 dari 45 benar', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await button(page, 'Mulai awal Hiroshima').click()
   await expect(page.getByRole('heading', { name: 'Langsung ke Paw 19!' })).toBeVisible()
@@ -141,12 +141,34 @@ test('tes penempatan: daftar kota mempertahankan cakupan unit akun lama', async 
   await expect(page.locator('#kota-fukuoka')).toContainText('1 dari 16 unit')
 })
 
-test('tes penempatan: gagal Fukuoka tetap Paw 01 meski sebagian besar benar', async ({ page }) => {
+// Keputusan pemilik 30 November 2026: gagal dengan sebagian benar membuka Paw sampai sebelum kelompok pertama yang
+// banyak salah (menggantikan "gagal selalu mulai di Paw 01").
+test('tes penempatan: gagal Fukuoka sebagian benar membuka Paw sebelum kelompok yang banyak salah', async ({
+  page,
+}) => {
   await beginPlacement(page)
+  // Empat kelompok (Paw 01 sampai 08, lima soal per kelompok) benar kecuali satu soal terakhir kelompok keempat.
   const answer = await cityAnswers(page, 'fukuoka', 19)
   await button(page, 'Lanjut').click()
-  await playUntil(page, /Mulai dari awal Fukuoka/, answer)
+  await playUntil(page, /Mulai dari Paw 09/, answer)
   await expect(page.getByText(/Setara N/)).toHaveCount(0)
+  await expectNoHorizontalScroll(page)
+  await button(page, 'Mulai Paw 09').click()
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 09!' })).toBeVisible()
+  await button(page, 'Pakai Samurai dan mulai').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-09$/)
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
+  expect(saved.placement.result).toBe('paw-09')
+  expect(Object.keys(saved.units).sort()).toEqual(
+    Array.from({ length: 8 }, (_, n) => 'paw-0' + (n + 1)),
+  )
+})
+
+test('tes penempatan: banyak salah di kelompok pertama tetap mulai Paw 01', async ({ page }) => {
+  await beginPlacement(page)
+  const answer = await cityAnswers(page, 'fukuoka', 3)
+  await button(page, 'Lanjut').click()
+  await playUntil(page, /Mulai dari awal Fukuoka/, answer)
   await button(page, 'Mulai Fukuoka').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
