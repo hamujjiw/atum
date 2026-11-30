@@ -22,6 +22,7 @@ import type { SetId } from '@/domain/costume'
 import type { BadgeId, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import type { ReportKind } from '@/domain/questionReport'
+import type { FeedPromptState } from '@/domain/feedAtum'
 
 export type { ProgressDoc } from '@/domain/progressModel'
 export type { Reason } from '@/domain/focus'
@@ -40,6 +41,8 @@ export type ThemeMode = 'system' | 'light' | 'dark'
 export type VoiceSource = 'device' | 'recorded'
 
 export interface Settings {
+  /** Jadwal ajakan Feed Atum, tersinkron bersama pengaturan. Bukan bukti pembayaran. */
+  feedPrompt?: FeedPromptState
   romaji?: LegacyAid
   /** Pemberitahuan bahwa romaji berhenti di kalimat (setelah kana tamat) sudah ditampilkan. */
   romajiNotice?: boolean

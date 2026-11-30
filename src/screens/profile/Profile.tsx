@@ -9,6 +9,8 @@ import { XpIcon } from '@/components/app/StatsBar'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Cat, Icon, Paw, ProgressBar } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
+import { FeedCat } from '@/screens/feed/FeedAtum'
+import feed from '@/screens/feed/FeedAtum.module.css'
 import type { CatLook } from '@/domain/catLook'
 import { lastDays, weekday } from '@/domain/dates'
 import { citiesOf, ROUTE_KANA } from '@/domain/city'
@@ -391,6 +393,14 @@ export function Profile() {
             <span className={page.grow}>{t.settings.signOut}</span>
           </button>
         </div>
+        <button type="button" className={feed.entry} onClick={() => navigate('/feed-atum')}>
+          <FeedCat small />
+          <span className={feed.entryText}>
+            <span className={feed.entryTitle}>{t.feed.title}</span>
+            <span className={page.small}>{t.feed.entry}</span>
+          </span>
+          <Icon name="chevronRight" size={20} className={page.muted} />
+        </button>
       </div>
       <BottomSheet
         open={sheet === 'activity'}

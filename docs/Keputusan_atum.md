@@ -275,6 +275,12 @@ Petak koleksi Kata mengikuti lebar minimum isi, bukan dipaksa empat atau lima ko
 
 Gelembung kepala Profil memakai satu sapaan pendek sesuai bahasa aplikasi, tanpa tumpukan terjemahan atau romaji. Slot gelembung tidak menangkap ketukan agar tombol Lemari dan Pengaturan tetap bisa dipakai. Petak cap stasiun cukup lebar untuk nama kota lengkap dalam satu baris. Garis pemisah menu desktop mengikuti tinggi seluruh halaman, bukan hanya menu lengket setinggi layar.
 
+### Feed Atum
+
+Feed Atum ada di bagian paling bawah Profil dan membuka `/feed-atum`. Halamannya menjelaskan dukungan sukarela untuk materi baru, tanpa menyebut biaya server, dengan tombol ke `https://saweria.co/atumpet`. Belajar tetap gratis. ATUM tidak memverifikasi pembayaran Saweria, tidak menyimpan status sudah feed, dan tidak menghentikan ajakan setelah feed atau beberapa kali ditutup (keputusan pemilik, 30 November 2026).
+
+Ajakan muncul untuk akun terdaftar setelah akun dibuat dan pelajaran pertama selesai (urutan keduanya boleh terbalik), setelah lulus kana atau tiga kelompok kana saat Paw terkunci, setelah Paw 5, setiap ujian kota selesai, dan streak pertama tujuh hari. Tiap pencapaian hanya sekali. Jarak antarpopup minimal tujuh hari; pencapaian dalam jeda dilewati, bukan ditumpuk. Popup hanya tampil setelah kembali ke tab utama, tidak di pelajaran, tes, ringkasan, atau di atas dialog lain. Ajakan tertunda kedaluwarsa setelah sehari supaya tidak muncul jauh dari momennya. Jadwal disimpan bersama pengaturan akun; masuk ke akun lama tidak memutar ulang pencapaian lamanya.
+
 ### Kepala profil hidup
 
 Kepala profil hidup (`ProfileHero`): pita warna penuh setinggi 160 px tanpa sudut bawah, kucingmu 128 px berdiri di tepi bawahnya, dan ikon Lemari serta Pengaturan di kanan atas; latar mizutama bergeser pelan, kata dan huruf yang sudah dipelajari melayang, sapaan sesuai waktu (pagi, siang, malam, tidur) bergantian dengan ajakan mengelus, dan kucing bisa diketuk untuk dielus (senang, hati melayang, 5 ketukan cepat = bersorak). Malam hari kucing tidur.
