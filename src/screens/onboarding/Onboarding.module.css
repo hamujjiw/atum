@@ -235,7 +235,45 @@
   box-shadow: none;
 }
 
+.route .futurePeek {
+  position: absolute;
+  inset: var(--space-1) auto auto calc(var(--space-3) + var(--space-6));
+  width: calc(2 * var(--space-8));
+  color: color-mix(in srgb, var(--color-locked-ink) 65%, var(--color-locked));
+  pointer-events: none;
+}
+
+.futurePeek :global(.head-move path[fill]:not([fill='none'])) {
+  fill: currentcolor;
+}
+
+.futurePeek :global(.head-move path[stroke]) {
+  stroke: currentcolor;
+}
+
+.futurePeek :global(.ear-in),
+.futurePeek :global(.ear-base),
+.futurePeek :global(.blush),
+.futurePeek :global(.brows),
+.futurePeek :global(.mouth),
+.futurePeek :global(.eyes-open .eye > circle:not(:first-of-type)) {
+  display: none;
+}
+
+.futurePeek :global(.eyes-open .eye > ellipse) {
+  rx: 13px;
+  ry: 14px;
+  fill: var(--washi);
+}
+
+.futurePeek :global(.eyes-open .eye > circle:first-of-type) {
+  r: 7px;
+  translate: -3px 3.5px;
+  fill: var(--sumi);
+}
+
 .futureLabel {
+  position: relative;
   grid-column: 2;
   font-size: var(--type-body);
   font-weight: var(--type-body-weight);
@@ -263,6 +301,19 @@
 
 .levelOption > .jlpt {
   flex-shrink: 0;
+}
+
+.levelCities {
+  display: flex;
+  align-items: end;
+  gap: var(--space-1);
+}
+
+.levelCitySeparator {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--jp-xs);
+  line-height: 1;
 }
 
 .foot {

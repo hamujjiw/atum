@@ -208,6 +208,15 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await expect(route.getByRole('listitem')).toHaveCount(7)
     const kobe = route.getByRole('listitem').filter({ hasText: '神戸' })
     await expect(kobe.locator('svg')).toHaveCount(3)
+    const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
+    await expect(comingSoon).toHaveCount(2)
+    for (const stop of await comingSoon.all()) {
+      const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
+      await expect(atum).toBeVisible()
+      const pupils = atum.locator('.eyes-open .eye > circle:first-of-type')
+      await expect(pupils).toHaveCount(2)
+      await expect(pupils.first()).toHaveCSS('translate', '-3px 3.5px')
+    }
     await expect(route.getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
     await expect(next).toBeInViewport({ ratio: 1 })
     const size = await page.evaluate(() => [

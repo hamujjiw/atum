@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Card, ChoiceButton, Icon, Jp } from '@/components/ui'
+import { Button, Card, Cat, ChoiceButton, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
 import { BEGINNER_PAW_PATH } from '@/domain/kanaGate'
@@ -14,7 +14,6 @@ import styles from './Onboarding.module.css'
 
 const cities = citiesOf(course)
 const routeCities = cities.filter(({ id }) => id === 'kobe' || !HIDDEN_CITIES.includes(id))
-const selectableCities = cities.filter(({ id }) => !HIDDEN_CITIES.includes(id))
 const levels = ['N5', 'N4'] as const
 const futureLevels = ['N3', 'N2'] as const
 
@@ -51,6 +50,9 @@ export function OnboardingRoute() {
         {futureLevels.map((level) => (
           <li key={level} className={styles.futureStop}>
             <Card className={cx(styles.station, styles.futureStation)}>
+              <span aria-hidden="true" className={styles.futurePeek}>
+                <Cat mascot="atum" face animated={false} size="100%" />
+              </span>
               <Icon name="lock" size={20} />
               <span className={styles.futureLabel}>{t.onboarding.routeComingSoon}</span>
               <span className={styles.futureLevel}>{level}</span>
@@ -77,7 +79,7 @@ export function KanaLevelChoice() {
         </h1>
         <div className={styles.levelChoices} role="group" aria-labelledby="kana-level-title">
           {levels.map((level) => {
-            const stops = selectableCities.filter((city) => city.jlptLevel === level)
+            const stops = routeCities.filter((city) => city.jlptLevel === level)
             if (!stops.length) return null
             return (
               <ChoiceButton
@@ -88,9 +90,18 @@ export function KanaLevelChoice() {
               >
                 <span className={styles.levelOption}>
                   <span className={styles.jlpt}>{level}</span>
-                  {stops.map((city) => (
-                    <CityName key={city.id} city={city} />
-                  ))}
+                  <span className={styles.levelCities}>
+                    {stops.map((city, index) => (
+                      <Fragment key={city.id}>
+                        {index > 0 && (
+                          <span className={styles.levelCitySeparator} lang="ja" aria-hidden="true">
+                            ・
+                          </span>
+                        )}
+                        <CityName city={city} />
+                      </Fragment>
+                    ))}
+                  </span>
                 </span>
               </ChoiceButton>
             )
