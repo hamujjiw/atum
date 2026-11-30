@@ -159,7 +159,7 @@ export function KanaFlashChallenge() {
               {t.review.flash.start}
             </Button>
             <Button block variant="ghost" onClick={back}>
-              {t.review.flash.back}
+              {t.common.back}
             </Button>
           </div>
         </div>
