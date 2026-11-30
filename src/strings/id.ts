@@ -224,6 +224,9 @@ export const t = {
     },
     recommended: 'Disarankan',
     kanaTitle: 'Kana apa yang sudah kamu bisa?',
+    routeTitle: 'Rute belajarmu',
+    routeKana: 'Kana',
+    levelTitle: 'Mau mulai dari mana?',
     kana: {
       none: 'Belum sama sekali',
       hiragana: 'Hiragana',

@@ -146,6 +146,7 @@ test('reset rilis N5: sesudah klik Mulai lagi, streak, XP, koban, SRS, dan ulang
   await page.getByRole('button', { name: 'Lanjut' }).click()
   await page.getByRole('radio', { name: 'Belum sama sekali' }).click()
   await page.getByRole('button', { name: 'Lanjut' }).click()
+  await page.getByRole('button', { name: 'Lanjut' }).click()
   await expect(page).toHaveURL(/\/(persiapan-kana|kana)/)
 
   // Buka tab Huruf (/kana): 0/104 huruf, tab Ulangan tanpa lencana angka (seperti 99+), dan Miko tetap tampil.

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
@@ -17,7 +17,10 @@ import styles from './Placement.module.css'
 
 export function Placement() {
   const navigate = useNavigate()
-  const [cityIndex, setCityIndex] = useState(0)
+  const location = useLocation()
+  const okayamaIndex = placementCities.findIndex(({ id }) => id === 'okayama')
+  const n4Shortcut = location.state?.kanaShortcut === 'N4' && okayamaIndex !== -1
+  const [cityIndex, setCityIndex] = useState(n4Shortcut ? okayamaIndex : 0)
   const [step, setStep] = useState<'bridge' | 'test' | 'result' | 'celebrate'>('bridge')
   const [result, setResult] = useState<PlayerResult | null>(null)
   const [gift, setGift] = useState<SetId | null>(null)
@@ -34,9 +37,21 @@ export function Placement() {
         result.answers,
       )
     : 0
-  const outcome = cityPlacementOutcome(cityIndex, passed, reach)
+  const fallback =
+    n4Shortcut && result !== null && !passed && reach === 0
+      ? placementCities[cityIndex - 1]
+      : undefined
+  const outcome = fallback
+    ? cityPlacementOutcome(cityIndex - 1, false)
+    : cityPlacementOutcome(cityIndex, passed, reach)
   const startCode = outcome.startUnit.slice('paw-'.length)
   const partial = !passed && reach > 0
+  const startCity = fallback?.name ?? city.name
+  const leave = () =>
+    navigate(KANA_STAGE_PATH, {
+      replace: true,
+      state: n4Shortcut ? { chooseKanaLevel: true } : undefined,
+    })
 
   const begin = async () => {
     setBusy(true)
@@ -64,7 +79,7 @@ export function Placement() {
         passMark={Math.ceil(exam.questions.length * exam.passScore)}
         label={city.name}
         showQuestionCount
-        onExit={() => navigate(KANA_STAGE_PATH, { replace: true })}
+        onExit={leave}
         onFinish={(score) => {
           setResult(score)
           setStep('result')
@@ -82,7 +97,7 @@ export function Placement() {
         <Button block autoFocus onClick={() => setStep('test')}>
           {t.common.continue}
         </Button>
-        <Button block variant="ghost" onClick={() => navigate(KANA_STAGE_PATH, { replace: true })}>
+        <Button block variant="ghost" onClick={leave}>
           {t.common.back}
         </Button>
       </LearningHandoff>
@@ -113,7 +128,7 @@ export function Placement() {
             : t.milestone.start
           : partial
             ? t.placement.pawStart(startCode)
-            : t.placement.cityStart(city.name)
+            : t.placement.cityStart(startCity)
       }
       detail={passed ? undefined : t.placement.cityScore(correct, exam.questions.length)}
       {...(!passed ? { mood: 'idle' as const } : {})}
@@ -125,7 +140,7 @@ export function Placement() {
             ? t.placement.startLearning
             : partial
               ? t.placement.startPaw(startCode)
-              : t.placement.startCity(city.name)}
+              : t.placement.startCity(startCity)}
       </Button>
       {nextCity && (
         <Button

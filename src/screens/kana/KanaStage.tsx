@@ -29,6 +29,7 @@ import { t } from '@/strings'
 import styles from './KanaStage.module.css'
 import { scriptOf } from './script'
 import { Milestone } from '../lesson/Milestone'
+import { KanaLevelChoice } from '../onboarding/OnboardingRoute'
 import { KanaMilestoneHandoff } from './KanaMilestoneHandoff'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`
@@ -69,8 +70,9 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
   if (mode === 'test') {
     // Jangan lepas hasil tes saat jawaban terakhir memperbarui ready: lencana baru belum ditampilkan.
     const script = scriptOf(location.state?.script)
+    const shortcut = location.state?.fromOnboarding === true
     const fromOnboarding =
-      location.state?.fromOnboarding === true ||
+      shortcut ||
       (user?.onboarding?.kana === 'both' &&
         !script &&
         Object.keys(evidence.attempts ?? {}).length === 0)
@@ -80,6 +82,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
         back={ready || (!script && !fromOnboarding) ? KANA_STAGE_PATH : '/kana'}
         script={script}
         fromOnboarding={fromOnboarding}
+        shortcut={shortcut}
         verification
       />
     )
@@ -90,6 +93,8 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     ) : (
       <Navigate to="/kana" replace />
     )
+
+  if (ready && location.state?.chooseKanaLevel === true) return <KanaLevelChoice />
 
   if (ready)
     return (
@@ -196,17 +201,20 @@ function KanaAttempt({
   back,
   script,
   fromOnboarding = false,
+  shortcut = false,
   verification = false,
 }: {
   groups: readonly KanaGroup[]
   back: string
   script?: ReturnType<typeof scriptOf>
   fromOnboarding?: boolean
+  shortcut?: boolean
   verification?: boolean
 }) {
   const { progress, user } = useAppState()
   const [hadKanaBadge] = useState(() => user?.badges['penakluk-kana'] !== undefined)
   const navigate = useNavigate()
+  const [chooseLevel, setChooseLevel] = useState(false)
   const onBack = () => navigate(back, { state: { script } })
   const [attempt, setAttempt] = useState(() => ({
     ids: groups.map((group) => group.id),
@@ -232,6 +240,7 @@ function KanaAttempt({
     }
     if (!result.length) {
       if (canStart) {
+        if (shortcut && chooseLevel) return <KanaLevelChoice />
         return (
           <Milestone
             title={copy.passed}
@@ -246,16 +255,24 @@ function KanaAttempt({
             }
           >
             <KanaMilestoneHandoff>
-              <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
-                {copy.basics}
-              </Button>
-              <Button block variant="secondary" onClick={() => chooseStart('/tes')}>
-                {copy.findLevel}
-              </Button>
-              {returning && (
-                <Button block variant="ghost" onClick={() => chooseStart('/belajar')}>
-                  {copy.resume}
+              {shortcut ? (
+                <Button block onClick={() => setChooseLevel(true)}>
+                  {t.common.continue}
                 </Button>
+              ) : (
+                <>
+                  <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
+                    {copy.basics}
+                  </Button>
+                  <Button block variant="secondary" onClick={() => chooseStart('/tes')}>
+                    {copy.findLevel}
+                  </Button>
+                  {returning && (
+                    <Button block variant="ghost" onClick={() => chooseStart('/belajar')}>
+                      {copy.resume}
+                    </Button>
+                  )}
+                </>
               )}
             </KanaMilestoneHandoff>
           </Milestone>

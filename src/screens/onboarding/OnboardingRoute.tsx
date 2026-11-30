@@ -1,0 +1,109 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router'
+import { Button, Card, ChoiceButton, Jp } from '@/components/ui'
+import { KanjiRuby } from '@/components/ui/KanjiRuby'
+import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
+import { BEGINNER_PAW_PATH } from '@/domain/kanaGate'
+import type { CityMeta } from '@/domain/content'
+import { progressService } from '@/services'
+import { course } from '@/services/local/contentService'
+import { t } from '@/strings'
+import { CitySkyline } from '../home/CityBoard'
+import styles from './Onboarding.module.css'
+
+const cities = citiesOf(course).filter(({ id }) => !HIDDEN_CITIES.includes(id))
+const levels = ['N5', 'N4'] as const
+
+function CityName({ city }: { city: CityMeta }) {
+  return (
+    <Jp className={styles.cityName}>
+      <KanjiRuby text={city.kanji} kana={city.kana} />
+    </Jp>
+  )
+}
+
+export function OnboardingRoute() {
+  return (
+    <>
+      <h1 id="judul-langkah" className={styles.title}>
+        {t.onboarding.routeTitle}
+      </h1>
+      <ol className={styles.route} role="list" aria-labelledby="judul-langkah">
+        <li>
+          <Card className={styles.station}>
+            <Jp className={styles.kanaMark}>あ ア</Jp>
+            <span className={styles.stationName}>{t.onboarding.routeKana}</span>
+          </Card>
+        </li>
+        {cities.map((city) => (
+          <li key={city.id}>
+            <Card className={styles.station}>
+              <CitySkyline city={city.id} />
+              <CityName city={city} />
+              {city.jlptLevel && <span className={styles.jlpt}>{city.jlptLevel}</span>}
+            </Card>
+          </li>
+        ))}
+      </ol>
+    </>
+  )
+}
+
+export function KanaLevelChoice() {
+  const [selected, select] = useState<(typeof levels)[number]>('N5')
+  const navigate = useNavigate()
+  const placement = (shortcut = false) => {
+    if (!shortcut) progressService.chooseKanaStart()
+    navigate('/tes', { replace: true, state: shortcut ? { kanaShortcut: 'N4' } : undefined })
+  }
+  return (
+    <main className={styles.screen}>
+      <div className={styles.body}>
+        <h1 className={styles.title} id="kana-level-title">
+          {t.onboarding.levelTitle}
+        </h1>
+        <div className={styles.levelChoices} role="group" aria-labelledby="kana-level-title">
+          {levels.map((level) => {
+            const stops = cities.filter((city) => city.jlptLevel === level)
+            if (!stops.length) return null
+            return (
+              <ChoiceButton
+                key={level}
+                state={selected === level ? 'selected' : 'idle'}
+                aria-label={`${level}: ${stops.map((city) => city.name).join(', ')}`}
+                onClick={() => select(level)}
+              >
+                <span className={styles.levelOption}>
+                  <span className={styles.jlpt}>{level}</span>
+                  {stops.map((city) => (
+                    <CityName key={city.id} city={city} />
+                  ))}
+                </span>
+              </ChoiceButton>
+            )
+          })}
+        </div>
+      </div>
+      <div className={styles.foot}>
+        <Button
+          block
+          onClick={() => {
+            if (selected === 'N4') {
+              placement(true)
+            } else {
+              progressService.chooseKanaStart()
+              navigate(BEGINNER_PAW_PATH, { replace: true })
+            }
+          }}
+        >
+          {t.common.continue}
+        </Button>
+        {selected === 'N5' && (
+          <Button block variant="ghost" onClick={() => placement()}>
+            {t.kanaGate.findLevel}
+          </Button>
+        )}
+      </div>
+    </main>
+  )
+}

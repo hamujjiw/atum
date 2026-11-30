@@ -208,6 +208,9 @@ export const t: Strings = {
     },
     recommended: 'Recommended',
     kanaTitle: 'Which kana do you know?',
+    routeTitle: 'Your learning route',
+    routeKana: 'Kana',
+    levelTitle: 'Where do you want to start?',
     kana: {
       none: 'None yet',
       hiragana: 'Hiragana',

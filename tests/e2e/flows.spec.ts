@@ -35,6 +35,8 @@ async function onboard(page: Page, kana: RegExp) {
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: kana }).click()
   await button(page, 'Lanjut').click()
+  await expect(page.getByRole('heading', { name: 'Rute belajarmu' })).toBeVisible()
+  await button(page, 'Lanjut').click()
 }
 
 async function beginPlacement(page: Page) {
