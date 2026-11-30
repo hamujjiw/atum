@@ -107,6 +107,15 @@ export function Milestone({
               ))}
             </div>
             {detail && <div className={styles.detail}>{detail}</div>}
+            {outcome && (outcome.kobanGained > 0 || outcome.kobanCapped) && (
+              <KobanDaily
+                receipt
+                gained={outcome.kobanGained}
+                today={outcome.kobanToday}
+                before={outcome.kobanBefore}
+                capped={outcome.kobanCapped}
+              />
+            )}
           </>
         ) : (
           outcome && (
@@ -175,7 +184,7 @@ export function MilestoneHandoff({
           </div>
           <div className={styles.cats} aria-hidden="true">
             <Cat
-              mood="idle"
+              mood="happy"
               reaction={reacted ? 'correct' : undefined}
               size="var(--guide-cat)"
               label=""

@@ -44,7 +44,11 @@ export function UnitPassed({
       ]}
     >
       <MilestoneHandoff
-        title={next ? t.milestone.next(`${next.code} · ${next.title}`) : t.milestone.start}
+        title={
+          next
+            ? t.milestone.next(`${next.code}\u00a0${next.title.replace(/\s+/g, '\u00a0')}`)
+            : t.milestone.start
+        }
       >
         <Button block autoFocus onClick={onNext}>
           {nextLabel}

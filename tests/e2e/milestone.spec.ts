@@ -40,6 +40,10 @@ for (const viewport of [
       if (kind === 'skip') {
         await expect(page.getByText('+50', { exact: true })).toBeVisible()
         await expect(page.getByText('100%', { exact: true })).toBeVisible()
+        // Owner review (30 Nov): retain achievement and daily koban on the result itself.
+        const receipt = page.locator('[data-koban-receipt]')
+        await expect(receipt).toHaveText('Pencapaian: +30 koban · 8/15 koban hari ini')
+        expect(await receipt.evaluate((el) => el.scrollHeight)).toBeLessThan(30)
       }
       let sawRewards = false
       let sawUnlock = false
@@ -52,6 +56,22 @@ for (const viewport of [
       await expect(guide(page)).toBeVisible()
       await expect(guide(page).locator('[data-cat]')).toHaveCount(2)
       await expect(guide(page).locator('[data-cat="atum"]')).toHaveCount(1)
+      await expect(guide(page).locator('[data-cat="miko"]')).toHaveAttribute('data-mood', 'happy')
+      if (kind === 'skip') {
+        const heading = guide(page).getByRole('heading')
+        await expect(heading).toHaveText('Yuk, lanjut ke 3 Kenalan!')
+        // Owner review (30 Nov): the next step's number and name stay together on mobile.
+        expect(
+          await heading.evaluate((element) => {
+            const node = element.firstChild!
+            const text = node.textContent!
+            const range = document.createRange()
+            range.setStart(node, text.indexOf('3'))
+            range.setEnd(node, text.indexOf('Kenalan') + 'Kenalan!'.length)
+            return range.getClientRects().length
+          }),
+        ).toBe(1)
+      }
       const cat = (await guide(page).locator('[data-cat="miko"]').boundingBox())!
       expect(cat.width).toBeGreaterThan(viewport.width >= 1024 ? 480 : 300)
       await expect(guide(page).getByRole('button').first()).toBeVisible()
