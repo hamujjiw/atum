@@ -149,6 +149,62 @@ test('Failed tests do not consume the first-lesson invitation', async ({ page })
   await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
 })
 
+test('First played lesson after placement counts even when replaying a skipped Paw', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const result = await page.evaluate(async () => {
+    const servicePath = '/src/services/local/progressService.ts'
+    const pawPath = '/src/domain/paw01.ts'
+    const sessionPath = '/src/domain/pawDrill.ts'
+    const { progressService, finishPawStep } = await import(/* @vite-ignore */ servicePath)
+    const { paw01 } = await import(/* @vite-ignore */ pawPath)
+    const { stepSessions } = await import(/* @vite-ignore */ sessionPath)
+    await progressService.applyPlacement({
+      startUnit: 'paw-02',
+      skippedUnitIds: ['paw-01'],
+      knownScripts: [],
+      knownKanaIds: [],
+    })
+    const placed = JSON.parse(localStorage.getItem('atum:v1')!)
+    const step = paw01.steps[0]
+    const outcome = finishPawStep(
+      paw01.id,
+      step,
+      { index: 0, total: stepSessions(step).length },
+      [],
+      {
+        answers: step.exercises.map((question: { key: string }) => ({
+          questionId: question.key,
+          itemIds: [],
+          correct: true,
+        })),
+        accuracy: 1,
+        perfect: true,
+      },
+      true,
+    )
+    return { placed, outcome, played: JSON.parse(localStorage.getItem('atum:v1')!) }
+  })
+  expect(result.placed.user.settings.feedPrompt).toBeUndefined()
+  expect(result.outcome.xpGained).toBeGreaterThan(0)
+  expect(result.played.user.badges['langkah-pertama']).toBeUndefined()
+  expect(result.played.user.settings.feedPrompt.firstLessonDone).toBe(true)
+  expect(result.played.user.settings.feedPrompt.handled).toEqual(['first-lesson'])
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+  await page.getByRole('button', { name: 'Nanti aja', exact: true }).click()
+  await page.reload()
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.firstLessonDone,
+    ),
+  ).toBe(true)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+})
+
 test('Feed popup waits for another dialog and opens its page without returning on Back', async ({
   page,
 }) => {

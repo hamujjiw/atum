@@ -11,6 +11,7 @@ const PENDING_LIFETIME = 24 * 60 * 60 * 1000
 
 export interface FeedPromptState {
   handled: string[]
+  firstLessonDone?: true
   lastShownAt?: number
   pendingAt?: number
 }
@@ -22,6 +23,7 @@ function promptState(value?: FeedPromptState): FeedPromptState {
     handled: Array.isArray(value?.handled)
       ? value.handled.filter((id): id is string => typeof id === 'string')
       : [],
+    firstLessonDone: value?.firstLessonDone === true ? true : undefined,
     lastShownAt: timestamp(value?.lastShownAt),
     pendingAt: timestamp(value?.pendingAt),
   }
@@ -31,10 +33,9 @@ export function feedMilestones(state: AppState, course: Course): string[] {
   const { user, progress, auth } = state
   if (!user) return []
   const milestones: string[] = []
-  // The daily lesson counter also counts failed tests; lesson sessions have their own evidence.
+  // A played lesson has explicit evidence; goal credits and placement/replay records are ambiguous.
   const studiedLesson =
-    Boolean(user.badges['langkah-pertama']) ||
-    Object.values(progress.lessons).some((lesson) => (lesson.xpEarned ?? 0) > 0)
+    user.settings.feedPrompt?.firstLessonDone === true || Boolean(user.badges['langkah-pertama'])
   if (auth.status === 'linked' && studiedLesson) milestones.push('first-lesson')
   if (kanaPassed(progress.kana)) milestones.push('kana-passed')
   else if (
@@ -107,4 +108,8 @@ export function feedPromptDue(value: FeedPromptState | undefined, now: number): 
 
 export function shownFeedPrompt(value: FeedPromptState | undefined, now: number): FeedPromptState {
   return { ...promptState(value), lastShownAt: now, pendingAt: undefined }
+}
+
+export function completedFeedLesson(value?: FeedPromptState): FeedPromptState {
+  return { ...promptState(value), firstLessonDone: true }
 }

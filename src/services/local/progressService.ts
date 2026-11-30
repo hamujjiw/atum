@@ -14,6 +14,7 @@ import { placementCostumes } from '@/domain/costume'
 import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
+import { completedFeedLesson } from '@/domain/feedAtum'
 import { isKanjiWordId } from '@/domain/kanjiSession'
 import {
   allKanaGroupsPassed,
@@ -149,6 +150,8 @@ async function unitItemIds(unitIds: string[]): Promise<string[]> {
 interface Activity {
   xp: number
   lessons: number
+  /** Sesi pelajaran yang benar-benar dimainkan, bukan kredit target harian dari tes. */
+  lessonSession?: boolean
   reviews: number
   newItemIds: string[]
   extraBadges?: BadgeId[]
@@ -208,6 +211,14 @@ function applyActivity(state: AppState, activity: Activity, now: number) {
       stats,
       badges,
       history,
+      ...(activity.lessonSession
+        ? {
+            settings: {
+              ...user.settings,
+              feedPrompt: completedFeedLesson(user.settings.feedPrompt),
+            },
+          }
+        : {}),
       ...(nextCloset === closetNow && user.closet ? {} : { closet: nextCloset }),
     },
     srs: { ...state.srs, items: srsItems },
@@ -284,6 +295,7 @@ export function finishPawStep(
     {
       xp: review ? reviewXp(recalled) : lessonXp(result.perfect),
       lessons: !review || reviewed >= REVIEW_COUNTS_AS_LESSON ? 1 : 0,
+      lessonSession: !review,
       reviews: review ? reviewed : 0,
       newItemIds,
       extraBadges: Object.keys(progress.lessons).length === 0 ? ['langkah-pertama'] : [],
@@ -436,6 +448,7 @@ export const progressService: ProgressService = {
       {
         xp: lessonXp(result.perfect),
         lessons: 1,
+        lessonSession: true,
         reviews: 0,
         newItemIds: result.itemIds,
         extraBadges: firstEver ? ['langkah-pertama'] : [],

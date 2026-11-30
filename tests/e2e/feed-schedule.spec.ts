@@ -3,6 +3,7 @@ import { accountState } from './accounts.ts'
 import type { Course } from '../../src/domain/content.ts'
 import {
   FEED_COOLDOWN,
+  completedFeedLesson,
   feedMilestones,
   feedPromptDue,
   recordFeedMilestones,
@@ -28,7 +29,7 @@ test('Feed schedule: first lesson needs an account, in either order; old account
   const before = learner()
   const completedLesson = structuredClone(before)
   completedLesson.user!.stats.lessonsCompleted = 1
-  completedLesson.user!.badges['langkah-pertama'] = now
+  completedLesson.user!.settings.feedPrompt = completedFeedLesson()
   const queued = recordFeedMilestones(before, completedLesson, course, now)
   expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
 
@@ -56,6 +57,7 @@ test('Feed schedule: a daily-goal credit is not a lesson, but a played session i
     timesCompleted: 0,
     xpEarned: 15,
   }
+  played.user!.settings.feedPrompt = completedFeedLesson()
   expect(
     recordFeedMilestones(failedTest, played, course, now).user!.settings.feedPrompt?.handled,
   ).toContain('first-lesson')
