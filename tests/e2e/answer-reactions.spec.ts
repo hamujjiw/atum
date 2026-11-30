@@ -1,8 +1,57 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { playUntil } from './helpers.ts'
+import { checkAnswer01, play01, session01, teach01 } from './paw01Play.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
+
+for (const { width, height, admin } of [
+  { width: 375, height: 660, admin: false },
+  { width: 375, height: 660, admin: true },
+  { width: 1440, height: 810, admin: false },
+]) {
+  test(`bilah progres sesi Paw bertambah pada ${width}x${height}${admin ? ' (admin)' : ''}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const state = accountState('new')
+    if (admin) state.demo.admin = true
+    await seedAccount(page, state)
+    const index = admin ? 1 : 0
+    await page.goto(`/pelajaran/paw-01?langkah=one${admin ? '&sesi=2' : ''}`)
+    const bar = page.getByRole('progressbar', { name: 'Progres pelajaran' })
+    const fill = bar.locator(':scope > div > div')
+    const fillWidth = () => fill.evaluate((element) => element.getBoundingClientRect().width)
+    const session = session01('one', index)
+    await expect(bar).toHaveAttribute('aria-valuenow', '0')
+    await teach01(page, 'one', index)
+    if (session.cards.some((card) => 'pattern' in card))
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await checkAnswer01(page, 'one', session.exercises[0]!)
+    await expect(bar).toHaveAttribute(
+      'aria-valuenow',
+      String(Math.round(100 / session.exercises.length)),
+    )
+    await expect.poll(fillWidth).toBeGreaterThan(0)
+    const firstWidth = await fillWidth()
+    const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+    await next.click()
+    await play01(page, 'one', index, 1, 4)
+    await expect.poll(fillWidth).toBeGreaterThan(firstWidth)
+    await expect(bar).toHaveAttribute(
+      'aria-valuenow',
+      String(Math.round((4 / session.exercises.length) * 100)),
+    )
+    await play01(page, 'one', index, 4, -1)
+    await checkAnswer01(page, 'one', session.exercises.at(-1)!)
+    await expect(next).toBeVisible()
+    await expect(bar).toHaveAttribute('aria-valuenow', '100')
+    await expect
+      .poll(async () => Math.abs((await fillWidth()) - (await bar.boundingBox())!.width))
+      .toBeLessThan(1)
+  })
+}
 
 test('No hints content and Continue form one centered desktop block', async ({ page }) => {
   const desktop = { width: 1440, height: 810 }

@@ -55,8 +55,7 @@ export async function teach01(
   }
 }
 
-/** Jawab benar satu soal sesi Paw 01. */
-export async function answer01(page: Page, step: string, key: string) {
+export async function checkAnswer01(page: Page, step: string, key: string) {
   const question = question01(step, key)
   if (question.kind === 'match') {
     await expect(page.getByRole('status', { name: /^0 dari/ })).toBeVisible()
@@ -73,6 +72,11 @@ export async function answer01(page: Page, step: string, key: string) {
     await button(page, 'Periksa').click()
     await expect(page.getByRole('status').filter({ hasText: praise })).toBeVisible()
   }
+}
+
+/** Jawab benar satu soal sesi Paw 01. */
+export async function answer01(page: Page, step: string, key: string) {
+  await checkAnswer01(page, step, key)
   await button(page, 'Lanjut').click()
 }
 

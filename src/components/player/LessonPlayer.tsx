@@ -320,10 +320,15 @@ export function LessonPlayer({
   }
 
   const selfPaced = question?.type === 'L05' || question?.type === 'L08'
-  const nextRun = () => recordAnswer(run, lastCorrect === true, repeatable && !selfPaced)
+  const checkedRun =
+    phase === 'checked' && lastCorrect !== null && (lastCorrect || !retryInPlace || selfPaced)
+      ? recordAnswer(run, lastCorrect, repeatable && !selfPaced)
+      : null
   const reached = comboPages && phase === 'checked' && lastCorrect ? comboPageFor(combo) : null
   const pageAhead =
-    reached !== null && !pagesShown.has(reached) && !isRunDone(nextRun()) ? reached : null
+    reached !== null && !pagesShown.has(reached) && checkedRun && !isRunDone(checkedRun)
+      ? reached
+      : null
 
   useEffect(() => () => window.clearTimeout(leaveTimer.current), [])
 
@@ -339,7 +344,7 @@ export function LessonPlayer({
 
   const next = () => {
     if (lastCorrect === null || leaving) return
-    if (!lastCorrect && retryInPlace && !selfPaced) {
+    if (!checkedRun) {
       setChoice(null)
       setTypedGrade(undefined)
       setLastCorrect(null)
@@ -352,7 +357,6 @@ export function LessonPlayer({
       setPagesShown((shown) => new Set([...shown, pageAhead]))
       setPop(pageAhead)
     }
-    const after = nextRun()
     // Hitungan tampil baru berubah saat soal diganti, supaya chip "kata baru" tidak lenyap di soal yang masih terlihat.
     const commit = () => {
       if (answered) {
@@ -362,7 +366,7 @@ export function LessonPlayer({
           return next
         })
       }
-      advance(after)
+      advance(checkedRun)
     }
     if (reducedMotion()) {
       commit()
@@ -412,13 +416,10 @@ export function LessonPlayer({
   const activeCombo = silent ? 0 : combo
   const speakerMood = phase === 'checked' && !silent ? (lastCorrect ? 'happy' : 'sad') : 'idle'
 
-  const progress = useMemo(() => {
-    if (phase === 'cards') return progressRange?.[0] ?? 0
-    const within = silent ? run.position / Math.max(1, run.count) : runProgress(run)
-    if (!progressRange) return within
-    const [from, to] = progressRange
-    return from + (to - from) * within
-  }, [phase, run, silent, progressRange])
+  const within = silent ? run.position / Math.max(1, run.count) : runProgress(checkedRun ?? run)
+  const [progressFrom, progressTo] = progressRange ?? [0, 1]
+  const progress =
+    phase === 'cards' ? progressFrom : progressFrom + (progressTo - progressFrom) * within
 
   const feedbackDetail = () => {
     if (!question || lastCorrect === null) return undefined
