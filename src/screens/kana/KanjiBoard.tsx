@@ -56,7 +56,10 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
-  const { value, city, picker } = useCollectionCity({ previewKobe })
+  const stampedCities = new Set(
+    shelves.filter((shelf) => shelf.kanji.some((item) => level(item.id) > 0)).map(({ id }) => id),
+  )
+  const { value, city, picker } = useCollectionCity({ previewKobe, stampedCities })
   const shelf = shelves.find((entry) => entry.id === value)
   const stamped = shelf?.kanji.filter((item) => level(item.id) > 0).length ?? 0
   const total = shelf?.kanji.length ?? 0

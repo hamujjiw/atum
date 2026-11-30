@@ -1,6 +1,6 @@
 import { expect, test, type Page, type TestInfo } from './base.ts'
 import items from '../../content/items.json' with { type: 'json' }
-import { applyPreset, settled, playUntil } from './helpers.ts'
+import { applyPreset, settled, playUntil, summaryNext } from './helpers.ts'
 import { accountState, seedAccount } from './accounts.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
@@ -66,6 +66,47 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
   await expect(tile('私')).toHaveAttribute('data-state', /open|next/)
   await expect(tile('住')).toHaveAttribute('data-state', 'stamped')
   await tile('私').click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+})
+
+test('kanji: kartu dari pelajaran tetap bisa dibuka sebelum kota terbuka', async ({ page }) => {
+  const state = accountState('new')
+  for (const item of items.filter((item) => item.type === 'kanji' && item.jlpt === 'N5')) {
+    state.srs.items[item.id] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+  }
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  const n4 = page.getByRole('radio', { name: 'N4', exact: true })
+  await expect(n4).toBeDisabled()
+
+  await page.getByRole('button', { name: /^Pelajari 2 kanji/ }).click()
+  await playUntil(page, /Kanji baru dipelajari|Nilai sempurna/)
+  await summaryNext(page)
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page).toHaveURL(/\/kana$/)
+  await expect
+    .poll(() =>
+      page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).srs.items['kanji:道']?.lvl),
+    )
+    .toBeGreaterThan(0)
+
+  await page.getByRole('link', { name: 'Kata', exact: true }).click()
+  await expect(n4).toBeDisabled()
+  await page
+    .getByRole('navigation')
+    .getByRole('link', { name: /^Huruf/ })
+    .click()
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+
+  await n4.click()
+  const okayama = page.getByRole('radio', { name: 'Okayama', exact: true })
+  await expect(okayama).toBeChecked()
+  await expect(okayama).toHaveAccessibleDescription('N4: Terkunci')
+  await expect(page.getByRole('progressbar')).toHaveAccessibleName('Okayama: 2 / 96 tercap')
+  const tile = page.getByRole('button', { name: /^道,/ })
+  await expect(tile).toHaveAttribute('data-state', 'stamped')
+  await tile.click()
   await expect(page.getByRole('dialog')).toBeVisible()
 })
 

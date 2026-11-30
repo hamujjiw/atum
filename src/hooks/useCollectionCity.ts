@@ -14,21 +14,26 @@ const levelLabels = [...new Set(cities.map(({ id }) => levelOf(id)).filter(Boole
 
 export function useCollectionCity({
   previewKobe = false,
+  stampedCities,
   onCityChange,
-}: { previewKobe?: boolean; onCityChange?: () => void } = {}) {
+}: {
+  previewKobe?: boolean
+  stampedCities?: ReadonlySet<string>
+  onCityChange?: () => void
+} = {}) {
   const { open, current } = useOpenCities()
   const [selected, setSelected] = useState<string>()
   const options: SegmentedOption<string>[] = cities
-    .filter((city) => open.has(city.id) || city.id === 'kobe')
+    .filter((city) => open.has(city.id) || city.id === 'kobe' || stampedCities?.has(city.id))
     .map((city) => ({
       value: city.id,
       label: city.name,
       ...(!open.has(city.id) && {
-        disabled: !previewKobe,
-        previewDescription: `${city.jlptLevel}: ${t.onboarding.routeComingSoon}`,
+        disabled: !(stampedCities?.has(city.id) || (city.id === 'kobe' && previewKobe)),
+        previewDescription: `${city.jlptLevel}: ${city.id === 'kobe' ? t.onboarding.routeComingSoon : t.city.locked}`,
       }),
     }))
-  const openLevels = new Set([...open].map(levelOf))
+  const openLevels = new Set([...open, ...(stampedCities ?? [])].map(levelOf))
   const canSelect = (option: SegmentedOption<string>) =>
     !option.disabled && openLevels.has(levelOf(option.value))
   const value =
@@ -52,7 +57,11 @@ export function useCollectionCity({
     const to =
       levelOf(current) === next
         ? current
-        : options.find((option) => open.has(option.value) && levelOf(option.value) === next)?.value
+        : (options.find((option) => open.has(option.value) && levelOf(option.value) === next)
+            ?.value ??
+          options.find(
+            (option) => stampedCities?.has(option.value) && levelOf(option.value) === next,
+          )?.value)
     if (to) selectCity(to)
   }
   return {

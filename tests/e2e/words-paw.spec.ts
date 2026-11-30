@@ -106,6 +106,7 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
   const bar = page.getByRole('progressbar')
   const mochi = page.getByRole('status').filter({ hasText: 'Mochi' })
   await expect(bar).toHaveAccessibleName('Okayama: 0 dari 420 kata dikenalkan')
+  await expect(city(page, 'Kobe')).toBeDisabled()
   await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
   await level(page, 'N5').click()
   await expect(bar).toHaveAccessibleName('Fukuoka: 498 dari 498 kata dikenalkan')
