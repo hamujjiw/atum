@@ -214,9 +214,10 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
       const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
       await expect(atum).toBeVisible()
       await expect(atum.locator('.crown')).toBeVisible()
-      const pupils = atum.locator('.eyes-open .eye > circle:first-of-type')
-      await expect(pupils).toHaveCount(2)
-      await expect(pupils.first()).toHaveCSS('translate', '-3px 3.5px')
+      const gaze = atum.locator('.eyes-open .eyes-look')
+      await expect(gaze).toHaveCSS('transform', 'matrix(1, 0, 0, 1, -2.5, 0)')
+      await expect(gaze.locator('.eye > ellipse')).toHaveCount(2)
+      await expect(gaze.locator('.eye > circle:visible')).toHaveCount(6)
     }
     await expect(route.getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
     await expect(next).toBeInViewport({ ratio: 1 })
