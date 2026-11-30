@@ -208,6 +208,9 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
       size: exam.questions.length,
       aided: exam.questions.filter((question) => !question.bare).length,
       bare: exam.questions.filter((question) => question.bare).length,
+      kanji: exam.questions
+        .filter((question) => question.items.some((id) => id.startsWith('kanji:')))
+        .map((question) => ({ paw: question.id.split(':')[0]!, bare: question.bare === true })),
       texts: exam.questions.map((question) =>
         question.type === 'L02'
           ? question.audioText
@@ -231,9 +234,23 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
     expect(bank.bare, bank.id).toBeGreaterThan(0)
     expect(new Set(bank.texts).size, bank.id).toBe(bank.size)
   }
-  expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(24)
-  expect(banks.find((bank) => bank.id === 'paw-hiroshima-ujian')?.size).toBe(24)
-  expect(banks.find((bank) => bank.id === 'paw-okayama-ujian')?.size).toBe(21)
+  expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(30)
+  expect(banks.find((bank) => bank.id === 'paw-hiroshima-ujian')?.size).toBe(30)
+  expect(banks.find((bank) => bank.id === 'paw-okayama-ujian')?.size).toBe(26)
+  // Ujian kota (juga tes penempatan) menguji kanji kota itu: satu kartu kanji tanpa bantuan tiap tiga Paw.
+  for (const [id, first, count] of [
+    ['paw-fukuoka-ujian', 1, 18],
+    ['paw-hiroshima-ujian', 19, 18],
+    ['paw-okayama-ujian', 37, 16],
+  ] as const) {
+    const kanji = banks.find((bank) => bank.id === id)!.kanji
+    expect(kanji, id).toHaveLength(Math.floor(count / 3))
+    for (const question of kanji) {
+      expect(question.bare, id).toBe(true)
+      const paw = Number(question.paw.slice('paw-'.length))
+      expect(paw >= first && paw < first + count, `${id} ${question.paw}`).toBe(true)
+    }
+  }
 })
 
 test('telapak lulus: bantalan menjadi langkah ulang yang terbuka esok hari', () => {

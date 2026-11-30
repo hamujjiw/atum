@@ -92,12 +92,29 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
   page,
 }) => {
   await beginPlacement(page)
-  const answer = await cityAnswers(page, 'fukuoka')
+  const answers = await cityAnswers(page, 'fukuoka')
+  // Kartu kanji tanpa bantuan menguji kanjinya, jadi tampil tanpa furigana walau kanjinya belum dipelajari.
+  const kanjiAt = (await page.evaluate(async () => {
+    const path = '/src/screens/lesson/pawExam.ts'
+    const { pawExams } = await import(/* @vite-ignore */ path)
+    return pawExams['paw-fukuoka-ujian'].questions.flatMap((q: { items: string[] }, n: number) =>
+      q.items.some((id) => id.startsWith('kanji:')) ? [n] : [],
+    )
+  })) as number[]
+  expect(kanjiAt.length).toBe(6)
+  let asked = 0
+  const answer: Answerer = async (page) => {
+    if (kanjiAt.includes(asked++)) {
+      await expect(page.getByText('Tanpa bantuan', { exact: true })).toBeVisible()
+      await expect(page.locator('rt')).toHaveCount(0)
+    }
+    return answers(page)
+  }
   await button(page, 'Lanjut').click()
-  await expect(page.getByText('Fukuoka · 1/24', { exact: true })).toBeVisible()
+  await expect(page.getByText('Fukuoka · 1/30', { exact: true })).toBeVisible()
   await playUntil(page, /Kamu lulus Fukuoka!/, answer)
   await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
-  await expect(page.getByText('24 dari 24 benar', { exact: true })).toBeVisible()
+  await expect(page.getByText('30 dari 30 benar', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
   await button(page, 'Mulai awal Hiroshima').click()
   await expect(page.getByRole('heading', { name: 'Langsung ke Paw 19!' })).toBeVisible()
