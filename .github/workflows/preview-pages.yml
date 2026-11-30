@@ -140,14 +140,14 @@ jobs:
         with:
           name: atum-full-app-main
           path: ${{ runner.temp }}/atum-preview/artifacts/main
-          retention-days: 14
+          retention-days: 3
 
       - name: Upload standalone real app artifact (PR #63)
         uses: actions/upload-artifact@v4
         with:
           name: atum-full-app-pr-63
           path: ${{ runner.temp }}/atum-preview/artifacts/pr-63
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: warn
 
       - name: Upload standalone real app artifact (PR #72)
@@ -155,7 +155,7 @@ jobs:
         with:
           name: atum-full-app-pr-72
           path: ${{ runner.temp }}/atum-preview/artifacts/pr-72
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: warn
 
       - name: Configure GitHub Pages
