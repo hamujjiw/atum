@@ -15,6 +15,42 @@ function kanaGuest(rows: number) {
   return state
 }
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`Feed artwork: Atum and eight hearts in the popup and page with ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion })
+    await seedAccount(page, kanaGuest(3))
+    await page.goto('/kana')
+    const dialog = page.getByRole('dialog', { name: promptTitle })
+    await expect(dialog).toBeVisible()
+
+    const checkArtwork = async (art: ReturnType<typeof page.locator>) => {
+      await expect(art).toBeVisible()
+      await expect(art).toHaveAttribute('aria-hidden', 'true')
+      await expect(art.locator('[data-feed-hearts] svg')).toHaveCount(8)
+      for (const parts of [
+        art.locator(':scope > span'),
+        art.locator('[data-feed-hearts] > span'),
+      ]) {
+        const animations = await parts.evaluateAll((nodes) =>
+          nodes.map((node) => getComputedStyle(node).animationName),
+        )
+        expect(animations.length).toBeGreaterThan(0)
+        for (const name of animations) {
+          if (reducedMotion === 'reduce') expect(name).toBe('none')
+          else expect(name).not.toBe('none')
+        }
+      }
+    }
+
+    await checkArtwork(dialog.locator('[data-feed-art]'))
+    await dialog.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+    await expect(page).toHaveURL('/feed-atum')
+    await checkArtwork(page.locator('main [data-feed-art]'))
+  })
+}
+
 test('Guest kana: third learned row queues the popup only after returning from the lesson', async ({
   page,
 }) => {

@@ -377,6 +377,8 @@ Akun dan sinkron (`src/services/supabase/`): `authService` memilih Supabase kala
 
 ## 10. Pengecualian gerak
 
+Di halaman dan popup Feed Atum, maskot Atum asli bergerak kenyal dan bergoyang dalam siklus 3.200 ms. Delapan hati kecil naik dan memudar bergiliran dalam siklus 2.800 ms. Keduanya tampil diam di `prefers-reduced-motion`.
+
 Amplop Tegami yang belum dibuka bergoyang kecil dua kali (±2°) lalu diam, berulang setiap 4,8 detik. Segel lepas, tutup berbalik, dan kertas naik sebelum pembaca muncul. Seluruh gerak amplop dan pembuka pembaca mati di `prefers-reduced-motion`.
 
 Sambutan kota memakai rangkaian sekali jalan sekitar 1.700 ms: siluet membuka 600 ms, papan masuk 550 ms mulai 200 ms, kucing mendarat dan memantul 750 ms mulai 500 ms, koper berhenti 550 ms mulai 650 ms, lalu cap mengecil ke bentuk akhirnya 400 ms mulai 1.300 ms. Sesudahnya dekorasi diam; kucing tetap memakai napas dan kedip bawaan. Ketuk kucing memutar reaksi `correct` yang sudah ada, tanpa mengubah rig atau gambar kostum. Tombol selalu aktif dan gerak tidak menavigasi otomatis. Semua gerak langsung ke keadaan akhir di `prefers-reduced-motion`, tanpa timer JS.
