@@ -1310,8 +1310,6 @@ export const t: Strings = {
 
   words: {
     heading: 'Word collection',
-    subtitle:
-      'Words from every Paw on the map. New words are introduced on the map, then show up here.',
     count: (count: number, total: number) => `${count} of ${total} words introduced`,
     practice: 'Word practice',
     section: (paw: number, title: string) => `Paw ${paw} · ${title}`,
@@ -1363,14 +1361,8 @@ export const t: Strings = {
     practiceDone: 'Practice done!',
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     learnKanjiDone: 'New kanji learned!',
-    kanjiLevel: (level: string) => `${level} kanji`,
-    kanjiLevelLocked: (total: number) => `Locked · ${total} kanji`,
-    kanjiLevelLabel: (level: string, done: number, total: number, unlocked: boolean) =>
-      unlocked
-        ? `${level} kanji: ${done} of ${total} stamped`
-        : `${level} kanji locked, ${total} kanji`,
     kanjiTitle: 'Kanji',
-    library: { fukuoka: 'Fukuoka', hiroshima: 'Hiroshima', okayama: 'Okayama', later: 'Later' },
+    libraryLater: 'Later',
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
     masteredCount: (count: number) => `${count} mastered`,
     stamped: (count: number, total: number) => `${count} / ${total} stamped`,

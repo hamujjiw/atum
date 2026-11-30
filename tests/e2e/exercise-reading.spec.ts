@@ -233,6 +233,7 @@ test('learned kanji have no ruby in Review and only untaught Kanji tiles have ru
     await page.screenshot({ path: `${process.env.ATUM_SHOTS}/noromaji-kanji-review.png` })
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji' }).click()
+  await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   await expect(page.getByRole('button', { name: /^一[,、]/ }).locator('rt')).toHaveCount(0)
   await expect(page.getByRole('button', { name: /^五[,、]/ }).locator('rt > span')).toBeVisible()
   expect(

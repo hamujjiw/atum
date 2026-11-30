@@ -377,6 +377,7 @@ test('huruf: kanji menu signs use their own reading without changing lesson voca
   })
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji' }).click()
+  await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   await button(page, /^中[,、]/).click()
   const menu = page.getByRole('listitem').filter({ hasText: /Menu restoran.*porsi sedang/ })
   await expect(menu.locator('rt')).toHaveText('ちゅう')
@@ -400,9 +401,10 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await applyPreset(page, /^Mulai kanji/)
   await tab(page, 'Huruf').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
+  await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Kanji', exact: true })).toBeVisible()
   await expect(page.getByText('BETA', { exact: true })).toHaveCount(0)
-  await expect(page.getByText('0/54', { exact: true })).toBeVisible()
+  await expect(page.getByText('0 / 54', { exact: true })).toBeVisible()
   await page.screenshot({
     path: testInfo.outputPath('kanji-library-375x660.png'),
     animations: 'disabled',
@@ -447,10 +449,9 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await summaryNext(page)
   await button(page, 'Lanjut').click()
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByRole('progressbar', { name: 'Kanji N5: 2 dari 100 tercap' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Fukuoka 2/54', exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Hiroshima 0/46', exact: true })).toBeAttached()
-  await expect(page.getByText('2/54', { exact: true })).toBeVisible()
+  await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
+  await expect(page.getByRole('progressbar', { name: 'Fukuoka: 2 / 54 tercap' })).toBeVisible()
+  await expect(page.getByText('2 / 54', { exact: true })).toBeVisible()
   for (const char of ['人', '名'])
     await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(0)
   await expect(button(page, /^国,/).locator('rt')).toHaveText('くに')

@@ -1,20 +1,21 @@
 import { Mastery } from '@/components/ui/Mastery'
 import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
+import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
-import { BottomSheet, Button, Jp, ProgressBar } from '@/components/ui'
+import { Segmented } from '@/components/app/Segmented'
+import { BottomSheet, Button, Jp } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
-import { kanjiLevels, kanjiLibrary } from '@/domain/kanjiShelves'
+import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { MASTERED_LEVEL } from '@/domain/srs'
-import { pawCourse } from '@/domain/pawCourse'
 import { cx } from '@/lib/cx'
 import { useCourseView } from '@/hooks/useCourseView'
-import { useOpenCities } from '@/hooks/useOpenCities'
+import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
@@ -24,9 +25,7 @@ import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
-const lastShownPaw = Math.max(...pawCourse.map((paw) => Number(paw.id.slice(4))))
-// Kanji Paw kota tersembunyi (Kobe) belum dihitung di kartu tingkat.
-const leveled = kanji.filter((item) => item.paw === undefined || item.paw <= lastShownPaw)
+const hasLater = shelves.some((shelf) => shelf.id === 'later')
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
@@ -57,8 +56,12 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
-  const { open: openCities } = useOpenCities()
-  const levels = kanjiLevels(leveled, course, openCities)
+  const { options, value, select, city } = useCollectionCity(
+    hasLater ? { value: 'later', label: t.kana.libraryLater } : undefined,
+  )
+  const shelf = shelves.find((entry) => entry.id === value)
+  const stamped = shelf?.kanji.filter((item) => level(item.id) > 0).length ?? 0
+  const total = shelf?.kanji.length ?? 0
   const openLevel = open ? level(open.id) : 0
   const words = open?.words ?? []
   const signs = open ? citySigns.filter((sign) => sign.kanji.includes(open.id)) : []
@@ -81,34 +84,13 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     <AidContext value={PLACEMENT_AID}>
       <section className={styles.hero}>
         <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
-        {levels.map((entry) => {
-          const done = entry.kanji.filter((item) => level(item.id) > 0).length
-          return (
-            <div
-              key={entry.level}
-              className={cx(styles.levelCard, !entry.unlocked && styles.levelLocked)}
-            >
-              <span className={styles.levelHead}>
-                <span className={styles.levelTitle}>{t.kana.kanjiLevel(entry.level)}</span>
-                <span className={page.micro}>
-                  {entry.unlocked
-                    ? `${done}/${entry.kanji.length}`
-                    : t.kana.kanjiLevelLocked(entry.kanji.length)}
-                </span>
-              </span>
-              <ProgressBar
-                value={done / entry.kanji.length}
-                tone="primary"
-                label={t.kana.kanjiLevelLabel(
-                  entry.level,
-                  done,
-                  entry.kanji.length,
-                  entry.unlocked,
-                )}
-              />
-            </div>
-          )
-        })}
+        <Segmented label={t.city.pickerTitle} options={options} value={value} onChange={select} />
+        <CollectionProgress
+          level={city?.jlptLevel}
+          count={stamped}
+          total={total}
+          label={`${city?.name ?? t.kana.libraryLater}: ${t.kana.stamped(stamped, total)}`}
+        />
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
             {t.kana.learnNextKanji(upcoming.length)}
@@ -127,63 +109,49 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
 
       {host}
 
-      {shelves.map((shelf) => {
-        const stampedHere = shelf.kanji.filter((item) => level(item.id) > 0).length
-        return (
-          <section key={shelf.id} className={styles.section}>
-            <h2 className={page.sectionLabel}>
-              {t.kana.library[shelf.id]}{' '}
-              <span className={page.micro}>
-                {stampedHere}/{shelf.kanji.length}
-              </span>
-            </h2>
-            <ProgressBar
-              value={stampedHere / shelf.kanji.length}
-              tone="success"
-              label={t.kana.library[shelf.id]}
-            />
-            {shelf.paws.map((paw) => (
-              <div key={paw.paw ?? 'later'} className={styles.section}>
-                {paw.paw !== undefined && <h3 className={page.micro}>{t.kana.paw(paw.paw)}</h3>}
-                <div className={styles.grid}>
-                  {paw.kanji.map((item) => {
-                    const state = stateOf(item)
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        className={cx(
-                          styles.cell,
-                          level(item.id) === 0 && styles.cellNew,
-                          level(item.id) >= MASTERED_LEVEL && styles.cellMastered,
+      {shelf && (
+        <div className={styles.section}>
+          {shelf.paws.map((paw) => (
+            <div key={paw.paw ?? 'later'} className={styles.section}>
+              {paw.paw !== undefined && <h2 className={page.micro}>{t.kana.paw(paw.paw)}</h2>}
+              <div className={styles.grid}>
+                {paw.kanji.map((item) => {
+                  const state = stateOf(item)
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={cx(
+                        styles.cell,
+                        level(item.id) === 0 && styles.cellNew,
+                        level(item.id) >= MASTERED_LEVEL && styles.cellMastered,
+                      )}
+                      data-state={state}
+                      aria-label={t.kana.cellLabel(
+                        item.jp,
+                        item.meaning ?? '',
+                        levelText(level(item.id)),
+                      )}
+                      onClick={() => tap(item)}
+                    >
+                      <Jp glyph className={styles.kana}>
+                        {isKanjiLearned(item.jp) ? (
+                          item.jp
+                        ) : (
+                          <ReadingWord text={item.jp} kana={kanjiGlyphReading(item)} />
                         )}
-                        data-state={state}
-                        aria-label={t.kana.cellLabel(
-                          item.jp,
-                          item.meaning ?? '',
-                          levelText(level(item.id)),
-                        )}
-                        onClick={() => tap(item)}
-                      >
-                        <Jp glyph className={styles.kana}>
-                          {isKanjiLearned(item.jp) ? (
-                            item.jp
-                          ) : (
-                            <ReadingWord text={item.jp} kana={kanjiGlyphReading(item)} />
-                          )}
-                        </Jp>
-                        {state === 'stamped' && (
-                          <Mastery level={level(item.id)} size={18} className={styles.cellPaw} />
-                        )}
-                      </button>
-                    )
-                  })}
-                </div>
+                      </Jp>
+                      {state === 'stamped' && (
+                        <Mastery level={level(item.id)} size={18} className={styles.cellPaw} />
+                      )}
+                    </button>
+                  )
+                })}
               </div>
-            ))}
-          </section>
-        )
-      })}
+            </div>
+          ))}
+        </div>
+      )}
 
       <BottomSheet open={open !== null} onClose={() => setOpen(null)}>
         {open && (

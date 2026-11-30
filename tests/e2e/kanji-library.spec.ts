@@ -5,14 +5,62 @@ import { accountState, seedAccount } from './accounts.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
+test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk rak Berikutnya', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.demo.admin = true
+  state.user!.settings.city = 'hiroshima'
+  const learned = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
+  for (const char of ['人', '名', '木']) state.srs.items[`kanji:${char}`] = learned
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  const picker = page.getByRole('radiogroup', { name: 'Kota', exact: true })
+  const city = (name: string) => picker.getByRole('radio', { name, exact: true })
+  const tile = (char: string) => page.getByRole('button', { name: new RegExp(`^${char},`) })
+  const bar = page.getByRole('progressbar')
+
+  await expect(city('Hiroshima')).toBeChecked()
+  await expect(city('Kobe')).toHaveCount(0)
+  await expect(bar).toHaveAccessibleName('Hiroshima: 1 / 46 tercap')
+  await expect(bar).toHaveAttribute('aria-valuenow', '2')
+  await expect(tile('木')).toBeVisible()
+  await expect(tile('木').locator('rt')).toHaveCount(0)
+  await expect(tile('人')).toHaveCount(0)
+  await expect(tile('私')).toHaveCount(0)
+  await expect(page.getByText('N5', { exact: true })).toBeVisible()
+
+  await city('Fukuoka').click()
+  await expect(bar).toHaveAccessibleName('Fukuoka: 2 / 54 tercap')
+  await expect(bar).toHaveAttribute('aria-valuenow', '4')
+  await expect(tile('人')).toBeVisible()
+  await expect(tile('木')).toHaveCount(0)
+
+  await city('Okayama').click()
+  await expect(bar).toHaveAccessibleName('Okayama: 0 / 96 tercap')
+  await expect(page.getByText('N4', { exact: true })).toBeVisible()
+  await expect(tile('道').locator('rt')).not.toHaveCount(0)
+  await expect(tile('人')).toHaveCount(0)
+
+  await city('Berikutnya').click()
+  await expect(tile('道')).toHaveCount(0)
+  await expect(tile('私')).toHaveAttribute('data-state', /open|next/)
+  await expect(tile('住')).toBeAttached()
+  await tile('私').click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+})
+
 test('kanji: detail menampilkan kanji utuh dan furigana hanya untuk yang belum dipelajari', async ({
   page,
 }, info) => {
   const state = accountState('new')
+  state.progress.units['tiket-hiroshima'] = { status: 'completed' }
   state.srs.items['kanji:出'] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
   await seedAccount(page, state)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('radio', { name: 'Hiroshima', exact: true }).click()
   await page.getByRole('button', { name: /^出,/ }).click()
   const dialog = page.getByRole('dialog')
   await expect(dialog.getByText('Ada di kota', { exact: true })).toBeVisible()
@@ -332,11 +380,13 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   await applyPreset(page, /^Mulai kanji/)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
-  await expect(page.getByText('0/54', { exact: true })).toBeVisible()
-  await expect(page.getByText('0/100', { exact: true })).toBeVisible()
-  await expect(
-    page.getByRole('progressbar', { name: 'Kanji N5: 0 dari 100 tercap' }),
-  ).toHaveAttribute('aria-valuenow', '0')
+  await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
+  await expect(page.getByText('0 / 54', { exact: true })).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveCount(1)
+  await expect(page.getByRole('progressbar', { name: 'Fukuoka: 0 / 54 tercap' })).toHaveAttribute(
+    'aria-valuenow',
+    '0',
+  )
   await capture(page, info, 'library')
   await page.getByRole('button', { name: /^人,/ }).click()
   await expect(page.getByRole('dialog')).toBeVisible()
