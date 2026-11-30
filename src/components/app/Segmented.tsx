@@ -6,6 +6,7 @@ export interface SegmentedOption<T extends string | number> {
   value: T
   label: string
   locked?: boolean
+  disabled?: boolean
   previewDescription?: string
 }
 
@@ -39,10 +40,11 @@ export function Segmented<T extends string | number>({
           aria-disabled={option.locked || undefined}
           aria-haspopup={option.locked ? 'dialog' : undefined}
           aria-description={option.previewDescription}
+          disabled={option.disabled}
           className={cx(option.value === value && styles.segOn)}
           onClick={() => onChange(option.value)}
         >
-          {option.locked || option.previewDescription ? (
+          {option.locked || option.disabled || option.previewDescription ? (
             <span className={styles.segLock}>
               <Icon name="lock" size={16} />
               {option.label}

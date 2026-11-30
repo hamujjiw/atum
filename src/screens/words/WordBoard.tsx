@@ -51,10 +51,10 @@ export function WordBoard() {
     value,
     city,
     picker,
-  } = useCollectionCity(undefined, () => setShowAll(false))
+  } = useCollectionCity({ onCityChange: () => setShowAll(false) })
   const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
-  const canPractice = pawWordCount(openCities, srs.items).introduced > 0
+  const collected = pawWordCount(openCities, srs.items).introduced
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()
@@ -92,13 +92,13 @@ export function WordBoard() {
           total={total}
           label={t.words.count(learned, total)}
         />
-        {canPractice && (
+        {collected > 0 && (
           <Button block onClick={() => navigate('/latihan-kata')}>
             {t.words.practice}
           </Button>
         )}
       </section>
-      <TabHost key={value} tab="kata" lines={[t.hosts.words(learned)]} />
+      <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
 
       {shown.map((section) => {
         const title = section.title ? section.title[localeService.locale] : t.paw01.title
