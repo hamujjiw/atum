@@ -1,6 +1,8 @@
-import { expect, test } from './base.ts'
+import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
+import { playUntil, summaryNext } from './helpers.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
+import { PRICES } from '../../src/domain/closet.ts'
 import { newSrsItem } from '../../src/domain/srs.ts'
 import type { AppState } from '../../src/services/types.ts'
 
@@ -14,6 +16,25 @@ function kanaGuest(rows: number) {
     if (cell) state.srs.items[cell.id] = newSrsItem(Date.now())
   }
   return state
+}
+
+async function watchRewardAndPrompt(page: Page, selector: string) {
+  await page.evaluate((selector) => {
+    const frames: string[] = []
+    Reflect.set(window, 'feedRewardFrames', frames)
+    const sample = () => {
+      const reward = [...document.querySelectorAll(selector)].some(
+        (node) =>
+          node.getClientRects().length > 0 && getComputedStyle(node).visibility === 'visible',
+      )
+      const prompt = !!document.querySelector('dialog[open] [data-feed-art]')
+      const frame = reward && prompt ? 'overlap' : reward ? 'reward' : prompt ? 'prompt' : 'clear'
+      if (frames.at(-1) !== frame) frames.push(frame)
+      requestAnimationFrame(sample)
+    }
+    requestAnimationFrame(sample)
+  }, selector)
+  return () => page.evaluate(() => Reflect.get(window, 'feedRewardFrames') as string[])
 }
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
@@ -75,6 +96,70 @@ test('Guest kana: third learned row queues the popup only after returning from t
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).auth.status)).toBe(
     'guest',
   )
+})
+
+test('Guest kana: the third Hiragana row Koban presentation ends before Feed opens', async ({
+  page,
+}, testInfo) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const state = kanaGuest(2)
+  state.user!.closet!.bonus = PRICES.biasa - 2
+  await seedAccount(page, state)
+  await page.goto('/kana')
+  await page.getByRole('button', { name: /^Pelajari huruf/ }).click()
+  const frames = await watchRewardAndPrompt(
+    page,
+    '[data-koban-anim], [data-koban-receipt], [data-shop-hop]',
+  )
+  const popup = page.getByRole('dialog', { name: promptTitle })
+  const receipt = page.getByText('+2 koban', { exact: true })
+  await playUntil(page, /Huruf baru dipelajari|Nilai sempurna/)
+  await summaryNext(page)
+  await expect(receipt).toBeVisible()
+  await expect(receipt).toHaveCSS('opacity', '1')
+  await expect(popup).toBeHidden()
+  await page.screenshot({ path: testInfo.outputPath('delay-01-kana-reward.png'), scale: 'css' })
+
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page).toHaveURL('/kana')
+  await expect(page.getByText('15 / 142', { exact: false })).toBeVisible()
+  await expect(receipt).toBeHidden()
+  await expect(page.locator('[data-shop-hop]:visible')).toHaveCount(1)
+  await expect(popup).toBeHidden()
+  await page.screenshot({ path: testInfo.outputPath('delay-02-shop-hop.png'), scale: 'css' })
+  await expect(page.locator('[data-shop-hop]:visible')).toHaveCount(0)
+  await expect(popup).toBeHidden()
+  await page.screenshot({ path: testInfo.outputPath('delay-03-characters.png'), scale: 'css' })
+
+  await expect(popup).toBeVisible()
+  const seen = await frames()
+  expect(seen.slice(-3)).toEqual(['reward', 'clear', 'prompt'])
+  expect(seen).not.toContain('overlap')
+  await expect(popup).toHaveCSS('opacity', '1')
+  await page.screenshot({ path: testInfo.outputPath('delay-04-feed-popup.png'), scale: 'css' })
+})
+
+test('Feed popup waits for the flying Koban and its landing pop on the map', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.settings.feedPrompt = { handled: ['first-lesson'], pendingAt: Date.now() }
+  await seedAccount(page, state)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => {
+    history.replaceState({ usr: { rewards: [{ kind: 'koban', amount: 2 }] } }, '')
+  })
+  await page.goto('/belajar')
+  const frames = await watchRewardAndPrompt(page, '[data-reward-fly]')
+  const popup = page.getByRole('dialog', { name: promptTitle })
+  const reward = page.locator('[data-reward-fly]')
+  await expect(reward.locator('[data-kind="koban"][data-flying]')).toBeAttached()
+  await expect(reward.getByText('+2 koban', { exact: true })).toBeVisible()
+  await expect(popup).toBeHidden()
+  await expect(reward).toBeHidden()
+  await expect(popup).toBeVisible()
+  const seen = await frames()
+  expect(seen.slice(-3)).toEqual(['reward', 'clear', 'prompt'])
+  expect(seen).not.toContain('overlap')
 })
 
 for (const width of [375, 1440]) {

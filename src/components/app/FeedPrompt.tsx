@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button, Modal } from '@/components/ui'
 import { useAppState } from '@/hooks/useAppState'
+import {
+  rewardPresentationActive,
+  useRewardPresentationActive,
+} from '@/hooks/useRewardPresentation'
 import { FeedCat } from '@/screens/feed/FeedAtum'
 import styles from '@/screens/feed/FeedAtum.module.css'
 import { feedService } from '@/services'
@@ -16,14 +20,20 @@ export function FeedPrompt() {
   const [shownOn, setShownOn] = useState<string | null>(null)
   const safe = SAFE_ROUTES.has(pathname)
   const pending = user?.settings.feedPrompt
+  const rewardActive = useRewardPresentationActive()
 
   useEffect(() => {
-    if (!safe || auth.status === 'signedOut') return
+    if (!safe || auth.status === 'signedOut' || rewardActive) return
     let timer: number
     const schedule = () => {
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
-        if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return
+        if (
+          rewardPresentationActive() ||
+          document.visibilityState !== 'visible' ||
+          document.querySelector('dialog[open]')
+        )
+          return
         if (feedService.takePrompt()) setShownOn(key)
       }, 1000)
     }
@@ -36,7 +46,9 @@ export function FeedPrompt() {
       observer.disconnect()
       document.removeEventListener('visibilitychange', schedule)
     }
-  }, [safe, key, auth.status, pending])
+  }, [safe, key, auth.status, pending, rewardActive])
+
+  if (rewardActive) return null
 
   return (
     <Modal

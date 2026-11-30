@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { Icon } from '@/components/ui'
 import { useCountUp } from '@/hooks/useCountUp'
 import { setRewardHold } from '@/hooks/useRewardHold'
+import { useRewardPresentation } from '@/hooks/useRewardPresentation'
 import { audioService } from '@/services'
 import { t } from '@/strings'
 import { KobanIcon } from './KobanIcon'
@@ -198,6 +199,7 @@ function RewardStep({
  * hadiah tiba. Streak yang bertambah tampil lebih dulu, lalu XP, lalu koban.
  */
 export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () => void }) {
+  useRewardPresentation(rewards.length > 0)
   const [index, setIndex] = useState(0)
   const [landings, setLandings] = useState<Landing[]>([])
   // Hadiah pertama menunggu penghitungnya tampil (panel kanan desktop bisa muncul sesudah peta).
@@ -239,7 +241,7 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
 
   const total = holdOf(rewards)
   return (
-    <div className={styles.overlay}>
+    <div className={styles.overlay} data-reward-fly>
       <span className="sr-only" role="status">
         {t.reward.announce(total.xp, total.streak > 0, total.koban)}
       </span>
