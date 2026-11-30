@@ -42,7 +42,7 @@ async function onboard(page: Page, kana: RegExp) {
 async function beginPlacement(page: Page) {
   await onboard(page, /^Hiragana$/)
   await seedVerifiedKana(page)
-  await button(page, 'Cari levelmu').click()
+  await page.goto('/tes')
   await expect(page).toHaveURL(/\/tes$/)
   await expect(page.getByRole('heading', { name: 'Tes Fukuoka' })).toBeVisible()
 }

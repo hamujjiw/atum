@@ -187,3 +187,31 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
     )
   }
 })
+
+test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.onboarding = null
+  await seedAccount(page, state)
+  const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+  for (const [width, height] of [
+    [375, 660],
+    [360, 640],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/onboarding')
+    await page.getByRole('radio', { name: /Budaya/ }).click()
+    await next.click()
+    await next.click()
+    await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
+    await next.click()
+    const route = page.getByRole('list', { name: 'Rute belajarmu' })
+    await expect(route.getByRole('listitem')).toHaveCount(7)
+    await expect(route.getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
+    await expect(next).toBeInViewport({ ratio: 1 })
+    const size = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.documentElement.scrollHeight,
+    ])
+    expect(size).toEqual([width, height])
+  }
+})

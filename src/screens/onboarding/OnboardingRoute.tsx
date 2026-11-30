@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Button, Card, ChoiceButton, Jp } from '@/components/ui'
+import { Button, Card, ChoiceButton, Icon, Jp } from '@/components/ui'
 import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
 import { BEGINNER_PAW_PATH } from '@/domain/kanaGate'
@@ -12,8 +12,11 @@ import { t } from '@/strings'
 import { CitySkyline } from '../home/CityBoard'
 import styles from './Onboarding.module.css'
 
-const cities = citiesOf(course).filter(({ id }) => !HIDDEN_CITIES.includes(id))
+const cities = citiesOf(course)
+const routeCities = cities.filter(({ id }) => id === 'kobe' || !HIDDEN_CITIES.includes(id))
+const selectableCities = cities.filter(({ id }) => !HIDDEN_CITIES.includes(id))
 const levels = ['N5', 'N4'] as const
+const futureLevels = ['N3', 'N2'] as const
 
 function CityName({ city }: { city: CityMeta }) {
   return (
@@ -36,12 +39,21 @@ export function OnboardingRoute() {
             <span className={styles.stationName}>{t.onboarding.routeKana}</span>
           </Card>
         </li>
-        {cities.map((city) => (
+        {routeCities.map((city) => (
           <li key={city.id}>
             <Card className={styles.station}>
               <CitySkyline city={city.id} />
               <CityName city={city} />
               {city.jlptLevel && <span className={styles.jlpt}>{city.jlptLevel}</span>}
+            </Card>
+          </li>
+        ))}
+        {futureLevels.map((level) => (
+          <li key={level} className={styles.futureStop}>
+            <Card className={cx(styles.station, styles.futureStation)}>
+              <Icon name="lock" size={20} />
+              <span className={styles.futureLabel}>{t.onboarding.routeComingSoon}</span>
+              <span className={styles.futureLevel}>{level}</span>
             </Card>
           </li>
         ))}
@@ -65,7 +77,7 @@ export function KanaLevelChoice() {
         </h1>
         <div className={styles.levelChoices} role="group" aria-labelledby="kana-level-title">
           {levels.map((level) => {
-            const stops = cities.filter((city) => city.jlptLevel === level)
+            const stops = selectableCities.filter((city) => city.jlptLevel === level)
             if (!stops.length) return null
             return (
               <ChoiceButton

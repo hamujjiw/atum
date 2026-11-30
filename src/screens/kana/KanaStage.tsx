@@ -103,9 +103,6 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
           <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
             {copy.basics}
           </Button>
-          <Button block variant="secondary" onClick={() => go('/tes')}>
-            {copy.findLevel}
-          </Button>
           {returning && (
             <Button block variant="ghost" onClick={() => go('/belajar')}>
               {copy.resume}
@@ -215,7 +212,7 @@ function KanaAttempt({
   const [hadKanaBadge] = useState(() => user?.badges['penakluk-kana'] !== undefined)
   const navigate = useNavigate()
   const [chooseLevel, setChooseLevel] = useState(false)
-  const onBack = () => navigate(back, { state: { script } })
+  const onBack = () => navigate(back, { replace: shortcut, state: { script } })
   const [attempt, setAttempt] = useState(() => ({
     ids: groups.map((group) => group.id),
     questions: kanaQuestions(groups, progress.kana),
@@ -263,9 +260,6 @@ function KanaAttempt({
                 <>
                   <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
                     {copy.basics}
-                  </Button>
-                  <Button block variant="secondary" onClick={() => chooseStart('/tes')}>
-                    {copy.findLevel}
                   </Button>
                   {returning && (
                     <Button block variant="ghost" onClick={() => chooseStart('/belajar')}>
@@ -349,7 +343,7 @@ function KanaAttempt({
             variant="ghost"
             onClick={() => {
               audioService.stop()
-              navigate('/kana', { state: { script: learnScript } })
+              navigate('/kana', { replace: shortcut, state: { script: learnScript } })
             }}
           >
             {copy.learnFirst}

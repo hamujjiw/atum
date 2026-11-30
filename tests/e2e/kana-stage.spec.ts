@@ -43,7 +43,8 @@ async function kanaIntroduction(page: Page, newBadge = false) {
 async function kanaHandoff(page: Page) {
   await kanaIntroduction(page)
   await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
-  await expect(tap(page, 'Cari levelmu')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
+  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
 }
 
 test('kana evidence requires correct reading and spelling in every family', () => {
@@ -181,6 +182,11 @@ test('new learner studies a section, then completes the independent kana test', 
   expect((await saved(page)).user?.badges['penakluk-kana']).toBe(
     completed.user?.badges['penakluk-kana'],
   )
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.')).toBeVisible()
+  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
+  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
   await page.goto('/kana')
   const openProgress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
   await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
@@ -193,11 +199,6 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await page.goto('/persiapan-kana')
-  await kanaHandoff(page)
-  await tap(page, 'Cari levelmu').click()
-  await expect(page).toHaveURL(/\/tes$/)
-  await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
-  await tap(page, 'Kembali').click()
   await kanaHandoff(page)
   await tap(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
@@ -303,7 +304,15 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await page.getByRole('radio', { name: kanaLabel }).click()
   await tap(page, 'Lanjut').click()
   const route = page.getByRole('list', { name: 'Rute belajarmu' })
-  await expect(route.getByRole('listitem')).toHaveText([/Kana/, /福岡.*N5/, /広島.*N5/, /岡山.*N4/])
+  await expect(route.getByRole('listitem')).toHaveText([
+    /Kana/,
+    /福岡.*N5/,
+    /広島.*N5/,
+    /岡山.*N4/,
+    /神戸.*N4/,
+    /Segera hadir.*N3/,
+    /Segera hadir.*N2/,
+  ])
   await expect(page.getByRole('main').locator('p')).toHaveCount(0)
   await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
   await tap(page, 'Kembali').click()
@@ -392,7 +401,11 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
   await expect(page.getByRole('button', { name: /^N5:/ })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: /^N4:/ })).toBeVisible()
+  const n5Badge = page.getByRole('button', { name: /^N5:/ }).getByText('N5', { exact: true })
+  const n4Badge = page.getByRole('button', { name: /^N4:/ }).getByText('N4', { exact: true })
+  expect((await n5Badge.boundingBox())?.x).toBe((await n4Badge.boundingBox())?.x)
   await expect(page.getByRole('button', { name: /^N3:/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^(N2:|N4:.*Kobe)/ })).toHaveCount(0)
 
   // Choosing placement opens /tes directly
   await tap(page, 'Cari levelmu').click()
@@ -452,13 +465,21 @@ for (const partial of [false, true]) {
   })
 }
 
-test('new learner choosing Hiragana dan katakana can back out to learn kana instead', async ({
+test('new learner choosing Hiragana dan katakana can leave the shortcut and pass a regular test', async ({
   page,
 }) => {
   await onboardWithKana(page, /Hiragana dan katakana/)
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
+  await tap(page, 'Tes kana').click()
+  await tap(page, 'Lanjut').click()
+  await answerQuestions(page, PAW_KANA_GROUPS)
+  await kanaIntroduction(page, true)
+  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
+  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
+  await tap(page, 'Mulai dari dasar N5').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
 })
 
 test('kana pacing: ~12-question learn session, short words, look-alikes, and 1-min quick quiz', async ({

@@ -210,6 +210,7 @@ export const t: Strings = {
     kanaTitle: 'Which kana do you know?',
     routeTitle: 'Your learning route',
     routeKana: 'Kana',
+    routeComingSoon: 'Coming soon',
     levelTitle: 'Where do you want to start?',
     kana: {
       none: 'None yet',
