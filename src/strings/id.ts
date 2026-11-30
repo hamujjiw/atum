@@ -1188,7 +1188,7 @@ export const t = {
     'penjelajah-fukuoka': {
       name: 'Penjelajah Fukuoka',
       requirement: 'Lulus Ujian Tahap 8 Fukuoka',
-      earned: 'Kamu lulus Ujian Tahap 8 Fukuoka!',
+      earned: 'Kamu lulus ujian akhir Fukuoka!',
     },
     'jago-waktu': {
       name: 'Jago Waktu',
@@ -1278,7 +1278,7 @@ export const t = {
     'tamat-okayama': {
       name: 'Tamat Okayama',
       requirement: 'Lulus Ujian Tahap 8 Okayama',
-      earned: 'Kamu lulus Ujian Tahap 8 Okayama!',
+      earned: 'Kamu lulus ujian akhir Okayama!',
     },
     'warga-kobe': {
       name: 'Warga Kobe',

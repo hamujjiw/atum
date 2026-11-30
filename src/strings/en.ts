@@ -1159,7 +1159,7 @@ export const t: Strings = {
     'penjelajah-fukuoka': {
       name: 'Fukuoka Explorer',
       requirement: 'Pass the Fukuoka Stage 8 exam',
-      earned: 'You passed the Fukuoka Stage 8 exam!',
+      earned: 'You passed the final Fukuoka exam!',
     },
     'jago-waktu': {
       name: 'Time Master',
@@ -1249,7 +1249,7 @@ export const t: Strings = {
     'tamat-okayama': {
       name: 'Okayama Graduate',
       requirement: 'Pass the Okayama Stage 8 exam',
-      earned: 'You passed the Okayama Stage 8 exam!',
+      earned: 'You passed the final Okayama exam!',
     },
     'warga-kobe': {
       name: 'Kobe Local',
