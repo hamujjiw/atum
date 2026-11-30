@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { Button, Cat, Icon, Jp } from '@/components/ui'
+import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './MarkerScene.module.css'
@@ -41,7 +42,7 @@ export function MarkerScene({ kind, retries, onContinue }: MarkerSceneProps) {
 
   return (
     <>
-      <div className={styles.stage} data-done={done || undefined}>
+      <div className={cx(styles.stage, player.marker)} data-done={done || undefined}>
         <span className={styles.chip}>
           <Icon name={kind === 'bare' ? 'bulb' : 'review'} size={18} />
           {kind === 'bare' ? t.lesson.bareChip : t.feedback.retryCount(retries)}
@@ -85,10 +86,12 @@ export function MarkerScene({ kind, retries, onContinue }: MarkerSceneProps) {
         </div>
         <p className={styles.body}>{body}</p>
       </div>
-      <div className={player.foot}>
-        <Button block onClick={onContinue} autoFocus>
-          {t.common.continue}
-        </Button>
+      <div className={player.dock}>
+        <div className={player.foot}>
+          <Button block onClick={onContinue} autoFocus>
+            {t.common.continue}
+          </Button>
+        </div>
       </div>
     </>
   )

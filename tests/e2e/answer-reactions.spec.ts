@@ -1,7 +1,43 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
+import { playUntil } from './helpers.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
+
+test('No hints content and Continue form one centered desktop block', async ({ page }) => {
+  const desktop = { width: 1440, height: 810 }
+  await page.setViewportSize(desktop)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await seedAccount(page, accountState('new'))
+  await page.goto('/pelajari-kana/hira')
+  await playUntil(page, /^Keren! Siap tanpa bantuan\?$/)
+  await page.evaluate(() => document.fonts.ready)
+
+  const top = page.getByRole('button', { name: 'Keluar dari pelajaran' }).locator('..')
+  const description = page.getByText('Coba ingat sendiri.', { exact: false })
+  const action = page.getByRole('button', { name: 'Lanjut', exact: true })
+  const headerBox = (await top.boundingBox())!
+  const descriptionBox = (await description.boundingBox())!
+  const buttonBox = (await action.boundingBox())!
+  const gap = buttonBox.y - (descriptionBox.y + descriptionBox.height)
+  const below = desktop.height - (buttonBox.y + buttonBox.height)
+  expect(Math.abs(headerBox.y - below)).toBeLessThanOrEqual(8)
+  const center = (box: typeof headerBox) => box.x + box.width / 2
+  expect(Math.abs(center(buttonBox) - center(headerBox))).toBeLessThanOrEqual(1)
+  expect(gap).toBeGreaterThan(0)
+  expect(gap).toBeLessThanOrEqual(64)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await expect(action).toBeInViewport()
+  await expect
+    .poll(async () => {
+      const { y, height } = (await action.boundingBox())!
+      return 660 - (y + height)
+    })
+    .toBeLessThanOrEqual(24)
+  await action.click()
+  await expect(page.getByRole('button', { name: 'Periksa', exact: true })).toBeVisible()
+})
 
 for (const mascot of ['atum', 'miko'] as const) {
   for (const result of ['right', 'wrong'] as const) {
