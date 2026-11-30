@@ -1,5 +1,5 @@
 import { expect, test, type Page } from './base.ts'
-import { accountState, seedAccount } from './accounts.ts'
+import { accountState, passedKana, seedAccount } from './accounts.ts'
 import { playUntil, summaryNext } from './helpers.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 import { PRICES } from '../../src/domain/closet.ts'
@@ -21,6 +21,7 @@ function kanaGuest(rows: number) {
 async function watchRewardAndPrompt(page: Page, selector: string) {
   await page.evaluate((selector) => {
     const frames: string[] = []
+    let clearedAt = 0
     Reflect.set(window, 'feedRewardFrames', frames)
     const sample = () => {
       const reward = [...document.querySelectorAll(selector)].some(
@@ -29,10 +30,16 @@ async function watchRewardAndPrompt(page: Page, selector: string) {
       )
       const prompt = !!document.querySelector('dialog[open] [data-feed-art]')
       const frame = reward && prompt ? 'overlap' : reward ? 'reward' : prompt ? 'prompt' : 'clear'
-      if (frames.at(-1) !== frame) frames.push(frame)
-      requestAnimationFrame(sample)
+      if (frames.at(-1) !== frame) {
+        if (frame === 'clear' && frames.at(-1) === 'reward') clearedAt = performance.now()
+        if (frame === 'prompt' && clearedAt)
+          Reflect.set(window, 'feedRewardGap', performance.now() - clearedAt)
+        frames.push(frame)
+      }
     }
-    requestAnimationFrame(sample)
+    const observer = new MutationObserver(sample)
+    observer.observe(document.body, { subtree: true, childList: true, attributes: true })
+    sample()
   }, selector)
   return () => page.evaluate(() => Reflect.get(window, 'feedRewardFrames') as string[])
 }
@@ -129,13 +136,13 @@ test('Guest kana: the third Hiragana row Koban presentation ends before Feed ope
   await expect(popup).toBeHidden()
   await page.screenshot({ path: testInfo.outputPath('delay-02-shop-hop.png'), scale: 'css' })
   await expect(page.locator('[data-shop-hop]:visible')).toHaveCount(0)
-  await expect(popup).toBeHidden()
   await page.screenshot({ path: testInfo.outputPath('delay-03-characters.png'), scale: 'css' })
 
   await expect(popup).toBeVisible()
   const seen = await frames()
   expect(seen.slice(-3)).toEqual(['reward', 'clear', 'prompt'])
   expect(seen).not.toContain('overlap')
+  await expectRewardGap(page)
   await expect(popup).toHaveCSS('opacity', '1')
   await page.screenshot({ path: testInfo.outputPath('delay-04-feed-popup.png'), scale: 'css' })
 })
@@ -160,7 +167,186 @@ test('Feed popup waits for the flying Koban and its landing pop on the map', asy
   const seen = await frames()
   expect(seen.slice(-3)).toEqual(['reward', 'clear', 'prompt'])
   expect(seen).not.toContain('overlap')
+  await expectRewardGap(page)
 })
+
+async function expectRewardGap(page: Page) {
+  const gap = await page.evaluate(() => Reflect.get(window, 'feedRewardGap') as number)
+  expect(gap).toBeLessThanOrEqual(300)
+}
+
+const completion = { completedAt: 1, bestAccuracy: 1, sessionsDone: 1, timesCompleted: 1 }
+
+for (const milestone of [
+  'first-lesson',
+  'kana-passed',
+  'paw-five',
+  'city:fukuoka',
+  'city:hiroshima',
+  'city:okayama',
+  'streak-seven',
+] as const) {
+  for (const withRewards of [false, true]) {
+    test(`Feed timing: ${milestone} opens once ${withRewards ? 'after' : 'without'} rewards`, async ({
+      page,
+    }) => {
+      const state = accountState('new')
+      if (milestone === 'kana-passed') state.progress.kana = { version: 1, passed: {} }
+      await seedAccount(page, state)
+      await page.goto('/pengaturan')
+      const queued = await page.evaluate(
+        async ({ milestone, kana, completion }) => {
+          const path = '/src/services/local/store.ts'
+          const { store } = await import(/* @vite-ignore */ path)
+          store.setState((state: AppState) => {
+            const next = structuredClone(state)
+            const user = next.user!
+            if (milestone === 'first-lesson') {
+              next.auth = { status: 'linked', provider: 'email' }
+              user.settings.feedPrompt = { handled: [], firstLessonDone: true }
+            } else if (milestone === 'kana-passed') next.progress.kana = kana
+            else if (milestone === 'paw-five') next.progress.lessons['paw-05:palm'] = completion
+            else if (milestone === 'streak-seven') user.stats.streakLongest = 7
+            else next.progress.units[`paw-${milestone.slice(5)}-ujian`] = { status: 'completed' }
+            return next
+          })
+          return store.getState().user?.settings.feedPrompt?.handled
+        },
+        { milestone, kana: passedKana(), completion },
+      )
+      expect(queued).toEqual([milestone])
+      await page.addInitScript((withRewards) => {
+        if (location.pathname === '/belajar')
+          history.replaceState(
+            { usr: withRewards ? { rewards: [{ kind: 'koban', amount: 2 }] } : null },
+            '',
+          )
+      }, withRewards)
+      await page.goto('/belajar')
+      const frames = await watchRewardAndPrompt(page, '[data-reward-fly]')
+      const popup = page.getByRole('dialog', { name: promptTitle })
+      const reward = page.locator('[data-reward-fly]')
+      if (withRewards) await expect(reward).toBeVisible()
+      const letter = page.getByRole('dialog', { name: /Surat dari/ })
+      const cityUnlocksLetter = milestone === 'city:hiroshima' || milestone === 'city:okayama'
+      if (!withRewards && cityUnlocksLetter) {
+        await expect(letter).toBeVisible()
+        await expect(popup).toBeHidden()
+        await letter.getByRole('button', { name: 'Nanti saja', exact: true }).click()
+      }
+      await expect(popup).toBeVisible()
+      const seen = await frames()
+      expect(seen.includes('reward')).toBe(withRewards)
+      expect(seen).not.toContain('overlap')
+      if (withRewards) await expectRewardGap(page)
+      if (withRewards && cityUnlocksLetter) {
+        await page.waitForTimeout(700)
+        await expect(letter).toBeHidden()
+      }
+      await popup.getByRole('button', { name: 'Nanti aja' }).click()
+      await expect(popup).toBeHidden()
+      if (withRewards && cityUnlocksLetter) await expect(letter).toBeVisible()
+      const saved = () =>
+        page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt)
+      const shown = await saved()
+      expect(shown.lastShownAt).toBeGreaterThan(0)
+      expect(shown.pendingAt).toBeUndefined()
+      await page.goto('/profil')
+      await page.waitForTimeout(1100)
+      await expect(popup).toBeHidden()
+      expect(await saved()).toEqual(shown)
+    })
+  }
+}
+
+for (const scenario of [
+  'reduced motion',
+  'navigate away',
+  'hidden tab',
+  'stuck flight',
+  'repeated rewards',
+] as const) {
+  test(`Feed timing survives ${scenario}`, async ({ page }) => {
+    const state = accountState('new')
+    state.user!.settings.feedPrompt = { handled: ['first-lesson'], pendingAt: Date.now() }
+    await seedAccount(page, state)
+    await page.emulateMedia({
+      reducedMotion: scenario === 'reduced motion' ? 'reduce' : 'no-preference',
+    })
+    await page.addInitScript((scenario) => {
+      if (location.pathname !== '/belajar' || sessionStorage.getItem('feed-reward-seeded')) return
+      sessionStorage.setItem('feed-reward-seeded', '1')
+      const rewards = [{ kind: 'koban', amount: 2 }]
+      if (scenario === 'repeated rewards') rewards.push({ kind: 'koban', amount: 4 })
+      history.replaceState({ usr: { rewards } }, '')
+      if (scenario === 'hidden tab') {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+      }
+      if (scenario === 'stuck flight') {
+        const animate = Element.prototype.animate
+        Element.prototype.animate = function (...args) {
+          const animation = animate.apply(this, args)
+          if (this.closest('[data-reward-fly]')) animation.pause()
+          return animation
+        }
+      }
+    }, scenario)
+    await page.goto('/belajar')
+    const frames = await watchRewardAndPrompt(page, '[data-reward-fly]')
+    const popup = page.getByRole('dialog', { name: promptTitle })
+    const reward = page.locator('[data-reward-fly]')
+    if (scenario === 'reduced motion') {
+      await expect(reward).toHaveCount(0)
+    } else {
+      await expect(reward).toBeVisible()
+      await expect(popup).toBeHidden()
+    }
+    if (scenario === 'navigate away') {
+      await expect(reward.locator('[data-kind="koban"]')).toBeAttached()
+      await page.getByRole('link', { name: 'Profil', exact: true }).dispatchEvent('click')
+      await expect(page).toHaveURL('/profil')
+      await expect(reward).toBeHidden()
+    }
+    if (scenario === 'hidden tab') {
+      await expect(reward).toBeHidden()
+      await expect(popup).toBeHidden()
+      expect(
+        await page.evaluate(
+          () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.pendingAt,
+        ),
+      ).toBeGreaterThan(0)
+      await page.evaluate(() => {
+        const foregroundedAt = performance.now()
+        const observer = new MutationObserver(() => {
+          if (!document.querySelector('dialog[open] [data-feed-art]')) return
+          Reflect.set(window, 'feedForegroundGap', performance.now() - foregroundedAt)
+          observer.disconnect()
+        })
+        observer.observe(document.body, { subtree: true, childList: true, attributes: true })
+        Object.defineProperty(document, 'visibilityState', { value: 'visible' })
+        document.dispatchEvent(new Event('visibilitychange'))
+      })
+      await expect(popup).toBeVisible()
+      expect(
+        await page.evaluate(() => Reflect.get(window, 'feedForegroundGap')),
+      ).toBeLessThanOrEqual(300)
+    }
+    if (scenario === 'repeated rewards') {
+      await expect(reward.getByText('+2 koban', { exact: true })).toBeVisible()
+      await expect(reward.getByText('+4 koban', { exact: true })).toBeVisible()
+    }
+    await expect(popup).toBeVisible()
+    await expect(reward).toBeHidden()
+    expect(await frames()).not.toContain('overlap')
+    if (scenario !== 'reduced motion' && scenario !== 'hidden tab') await expectRewardGap(page)
+    await popup.getByRole('button', { name: 'Nanti aja' }).click()
+    await expect(popup).toBeHidden()
+    await page.reload()
+    await expect(reward).toBeHidden()
+    await page.waitForTimeout(1100)
+    await expect(popup).toBeHidden()
+  })
+}
 
 for (const width of [375, 1440]) {
   test(`Guest kana: the reported 15 learned characters recover the missed popup once at ${width}`, async ({
