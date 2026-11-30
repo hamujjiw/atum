@@ -72,36 +72,30 @@ const SIZES = [
   { width: 1280, height: 800 },
 ]
 
-/** Kata judul yang terbelah ke dua baris, dan berapa px pita (termasuk ujungnya) menutupi judul. */
+/** Judul sekarang di dalam pita: kata tidak terbelah dan tulisan tidak keluar dari bidang pita. */
 async function titleLayout(page: Page) {
-  return page.locator('h1').evaluate((title) => {
-    const tops: number[] = []
+  return page.locator('[class*="bannerBand"] h1').evaluate((title) => {
     const range = document.createRange()
-    const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
-    let text = ''
-    for (let node = walker.nextNode(); node; node = walker.nextNode())
-      for (let i = 0; i < (node.textContent ?? '').length; i++) {
-        range.setStart(node, i)
-        range.setEnd(node, i + 1)
-        const letter = node.parentElement
-        // Huruf yang sedang beranimasi diukur dari posisi tata letaknya, bukan posisi transformasinya.
-        tops.push(letter && letter !== title ? letter.offsetTop : range.getBoundingClientRect().top)
-        text += node.textContent?.[i]
-      }
+    const node = title.firstChild!
+    const text = node.textContent ?? ''
     const splitWords: string[] = []
-    let start = 0
-    for (let i = 0; i <= text.length; i++)
-      if (i === text.length || text[i] === ' ') {
-        const word = tops.slice(start, i)
-        if (word.length && Math.max(...word) - Math.min(...word) > 2)
-          splitWords.push(text.slice(start, i))
-        start = i + 1
-      }
-    const band = [...document.querySelectorAll('[class*="bannerBand"], [class*="bannerTail"]')]
-    const bottom = Math.max(...band.map((part) => part.getBoundingClientRect().bottom))
+    for (const match of text.matchAll(/\S+/g)) {
+      range.setStart(node, match.index!)
+      range.setEnd(node, match.index! + match[0].length)
+      // Jumlah baris tetap benar saat seluruh pita dimiringkan; selisih Y per huruf tidak.
+      if (range.getClientRects().length > 1) splitWords.push(match[0])
+    }
+    const band = title.parentElement!.getBoundingClientRect()
+    const box = title.getBoundingClientRect()
     return {
       splitWords,
-      bannerOverlap: Math.max(0, Math.round(bottom - title.getBoundingClientRect().top)),
+      bannerOverflow: Math.max(
+        0,
+        Math.round(band.left - box.left),
+        Math.round(box.right - band.right),
+        Math.round(band.top - box.top),
+        Math.round(box.bottom - band.bottom),
+      ),
     }
   })
 }
@@ -126,7 +120,7 @@ for (const account of ['baru'] as const) {
       layouts.push({ ...size, ...(await titleLayout(page)) })
     }
     await page.setViewportSize(SIZES[1])
-    expect(layouts).toEqual(SIZES.map((size) => ({ ...size, splitWords: [], bannerOverlap: 0 })))
+    expect(layouts).toEqual(SIZES.map((size) => ({ ...size, splitWords: [], bannerOverflow: 0 })))
     await page.screenshot({
       path: test.info().outputPath('hasil-tiket.png'),
       animations: 'disabled',
