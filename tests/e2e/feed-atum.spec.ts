@@ -2,6 +2,7 @@ import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import kanaJson from '../../content/kana.json' with { type: 'json' }
 import { newSrsItem } from '../../src/domain/srs.ts'
+import type { AppState } from '../../src/services/types.ts'
 
 const promptTitle = 'Suka belajar bareng atum?'
 const profileEntry = 'Feed Atum Beri atum semangat'
@@ -319,6 +320,40 @@ test('Feed popup waits for another dialog and opens its page without returning o
   await expect(page).toHaveURL('/feed-atum')
   await page.getByRole('button', { name: 'Kembali', exact: true }).click()
   await expect(feed).not.toBeVisible()
+})
+
+test('Feed popup and repeated Saweria visits do not award Koban or other rewards', async ({
+  page,
+}) => {
+  const state = kanaGuest(3)
+  const user = state.user!
+  const rewards = () =>
+    page.evaluate(() => {
+      const { user } = JSON.parse(localStorage.getItem('atum:v1')!) as AppState
+      return { closet: user?.closet, xp: user?.stats.xpTotal, badges: user?.badges }
+    })
+  const before = { closet: user.closet, xp: user.stats.xpTotal, badges: user.badges }
+  await seedAccount(page, state)
+  await page.route('https://saweria.co/atumpet', (route) =>
+    route.fulfill({ body: '<title>Saweria test</title>' }),
+  )
+
+  await page.goto('/kana')
+  const popup = page.getByRole('dialog', { name: promptTitle })
+  await expect(popup).toBeVisible()
+  expect(await rewards()).toEqual(before)
+  await popup.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  expect(await rewards()).toEqual(before)
+
+  const feed = page.getByRole('button', { name: 'Feed lewat Saweria' })
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await feed.click()
+    await expect(page).toHaveURL('https://saweria.co/atumpet')
+    await page.goBack()
+    await expect(feed).toBeVisible()
+    expect(await rewards()).toEqual(before)
+  }
 })
 
 for (const dismiss of ['Escape', 'backdrop'] as const) {
