@@ -248,6 +248,28 @@ test('akun: progres di akun ditarik saat masuk dan perubahan dikirim lagi', asyn
   expect(server.tables.profiles.get(RINA.id)?.costume).toBeNull()
 })
 
+test('akun: nama panggilan baru dari Pengaturan terkirim ke akun', async ({ page }) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: completedUnits(1),
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  await page.goto('/pengaturan')
+  const nickname = page.getByRole('textbox', { name: 'Nama panggilan' })
+  await expect(nickname).toHaveValue('Rina')
+  await nickname.fill('Rinrin')
+  await nickname.press('Enter')
+  await expect.poll(() => server.tables.profiles.get(RINA.id)?.display_name).toBe('Rinrin')
+})
+
 test('akun: data versi lama dari perangkat lama tidak me-reset progres versi sekarang', async ({
   page,
 }) => {

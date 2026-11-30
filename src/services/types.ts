@@ -391,6 +391,8 @@ export interface ProgressService {
   setMascot(mascot: MascotId): Promise<void>
   /** Menyimpan warna bulu, warna mata, dan nama kucing. Nama kosong berarti memakai nama karakternya. */
   setCatLook(look: CatLook, name: string): Promise<void>
+  /** Mengganti nama panggilan yang tampil di profil; nama kosong diabaikan. */
+  setDisplayName(name: string): Promise<void>
   /** Memakai satu set yang sudah dimiliki, atau null untuk tanpa kostum. */
   setWear(id: SetId | null): Promise<void>
   /** Membeli satu set dengan koban: memeriksa katalog, kepemilikan, kota, dan saldo. XP tidak berkurang. */
