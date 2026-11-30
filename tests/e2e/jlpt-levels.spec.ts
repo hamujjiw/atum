@@ -206,6 +206,8 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     await next.click()
     const route = page.getByRole('list', { name: 'Rute belajarmu' })
     await expect(route.getByRole('listitem')).toHaveCount(7)
+    const kobe = route.getByRole('listitem').filter({ hasText: '神戸' })
+    await expect(kobe.locator('svg')).toHaveCount(3)
     await expect(route.getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
     await expect(next).toBeInViewport({ ratio: 1 })
     const size = await page.evaluate(() => [
