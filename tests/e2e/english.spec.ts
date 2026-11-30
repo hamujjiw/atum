@@ -33,6 +33,8 @@ test('bahasa Inggris: dipilih setelah sapaan, pelajaran pertama ikut berbahasa I
   await button(page, 'Continue').click()
   await page.getByRole('radio', { name: 'None yet', exact: true }).click()
   await button(page, 'Continue').click()
+  await expect(page.getByRole('heading', { name: 'Your learning route' })).toBeVisible()
+  await button(page, 'Continue').click()
 
   await expect(page).toHaveURL(/\/kana$/)
   await seedVerifiedKana(page)

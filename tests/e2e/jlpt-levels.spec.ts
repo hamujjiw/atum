@@ -187,3 +187,44 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
     )
   }
 })
+
+test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
+  const state = accountState('new')
+  state.user!.onboarding = null
+  await seedAccount(page, state)
+  const next = page.getByRole('button', { name: 'Lanjut', exact: true })
+  for (const [width, height] of [
+    [375, 660],
+    [360, 640],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/onboarding')
+    await page.getByRole('radio', { name: /Budaya/ }).click()
+    await next.click()
+    await next.click()
+    await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
+    await next.click()
+    const route = page.getByRole('list', { name: 'Rute belajarmu' })
+    await expect(route.getByRole('listitem')).toHaveCount(7)
+    const kobe = route.getByRole('listitem').filter({ hasText: '神戸' })
+    await expect(kobe.locator('svg')).toHaveCount(3)
+    const comingSoon = route.getByRole('listitem').filter({ hasText: 'Segera hadir' })
+    await expect(comingSoon).toHaveCount(2)
+    for (const stop of await comingSoon.all()) {
+      const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
+      await expect(atum).toBeVisible()
+      await expect(atum.locator('.crown')).toBeVisible()
+      const gaze = atum.locator('.eyes-open .eyes-look')
+      await expect(gaze).toHaveCSS('transform', 'matrix(1, 0, 0, 1, -2.5, 0)')
+      await expect(gaze.locator('.eye > ellipse')).toHaveCount(2)
+      await expect(gaze.locator('.eye > circle:visible')).toHaveCount(6)
+    }
+    await expect(route.getByRole('listitem').last()).toBeInViewport({ ratio: 1 })
+    await expect(next).toBeInViewport({ ratio: 1 })
+    const size = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      document.documentElement.scrollHeight,
+    ])
+    expect(size).toEqual([width, height])
+  }
+})

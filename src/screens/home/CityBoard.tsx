@@ -289,6 +289,53 @@ const SKYLINES: Record<string, { left: ReactNode; middle: ReactNode; right: Reac
       </>
     ),
   },
+  kobe: {
+    left: (
+      <>
+        <path
+          className={styles.skyCloud}
+          d="M5 22H35A3 3 0 0 0 35 16H29A5 5 0 0 0 20 14A5 5 0 0 0 12 16H5A3 3 0 0 0 5 22Z"
+        />
+        <path
+          className={cx(styles.skyCloud, styles.skyCloudSlow)}
+          d="M94 19H130A3 3 0 0 0 130 13H124A5 5 0 0 0 115 11A5 5 0 0 0 106 13H94A3 3 0 0 0 94 19Z"
+        />
+        <path
+          className={styles.skyBack}
+          d="M0 59V40H11V34H22V43H33V38H44V59ZM86 59V42H98V34H109V39H120V44H134V59Z"
+        />
+        <path className={styles.skyStone} d="M20 59H85V62H20Z" />
+        <g className={styles.skyTorii}>
+          <path d="M58 3H61V10H58ZM46 10H73L77 15V20H42V15ZM45 58H74V61H45Z" />
+          <path
+            d="M46 20Q55 39 44 58M73 20Q64 39 75 58M46 20L70 34L49 46L74 58M73 20L49 34L70 46L45 58M50 30H69M51 38H68M49 46H70M47 53H72"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+        </g>
+        <path className={styles.skyStone} d="M93 58Q115 41 125 29L121 55L136 58Z" />
+        <path
+          className={styles.skyWindow}
+          d="M99 53L123 39L122 42ZM105 54L122 47L121 49ZM111 55L121 53L120 55Z"
+        />
+        <path className={styles.skySea} d="M0 61Q29 58 57 61T112 60Q126 59 140 60V64H0Z" />
+      </>
+    ),
+    middle: <path className={styles.skySea} d="M0 64V57Q26 53 50 57T100 57T150 57T200 57V64Z" />,
+    right: (
+      <>
+        <path className={styles.skyBack} d="M42 59V45H52V36H60V43H71V40H84V47H96V59Z" />
+        <path className={styles.skyStone} d="M52 57H96V60H52Z" />
+        <path className={styles.skyCity} d="M4 51H51L45 59H12Z" />
+        <path className={styles.skyStone} d="M12 51V46H23V40H33V46H41V51Z" />
+        <path className={styles.skyTorii} d="M26 37H30V44H26Z" />
+        <path className={styles.skyWindow} d="M16 47H20V49H16ZM25 47H29V49H25ZM34 47H38V49H34Z" />
+        <path className={styles.skySea} d="M0 59Q24 57 48 59T96 59V64H0Z" />
+      </>
+    ),
+  },
 }
 
 export function CitySkyline({ city }: { city: string }) {

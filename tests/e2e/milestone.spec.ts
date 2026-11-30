@@ -95,10 +95,14 @@ for (const viewport of [
         await expect(guide(page).getByRole('heading')).toHaveText(
           'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.',
         )
+        const headingSize = await page.evaluate(() =>
+          getComputedStyle(document.documentElement).getPropertyValue('--type-heading').trim(),
+        )
+        await expect(guide(page).getByRole('heading')).toHaveCSS('font-size', headingSize)
         await expect(
           page.getByRole('button', { name: 'Mulai dari dasar N5', exact: true }),
         ).toBeVisible()
-        await expect(page.getByRole('button', { name: 'Cari levelmu', exact: true })).toBeVisible()
+        await expect(page.getByRole('button', { name: 'Cari levelmu', exact: true })).toHaveCount(0)
       }
     })
   }

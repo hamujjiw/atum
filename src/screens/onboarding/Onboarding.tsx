@@ -8,6 +8,7 @@ import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import type { KanaKnowledge, Reason } from '@/services/types'
 import { t } from '@/strings'
+import { OnboardingRoute } from './OnboardingRoute'
 import styles from './Onboarding.module.css'
 
 const reasons: { value: Reason; icon: IconName }[] = [
@@ -17,6 +18,7 @@ const reasons: { value: Reason; icon: IconName }[] = [
   { value: 'penasaran', icon: 'eye' },
 ]
 const goals: DailyGoal[] = [1, 2, 4]
+const steps = ['reason', 'goal', 'kana', 'route'] as const
 const kanaOptions: { value: KanaKnowledge; glyph: string }[] = [
   { value: 'none', glyph: '？' },
   { value: 'hiragana', glyph: 'あ' },
@@ -64,10 +66,11 @@ export function Onboarding() {
   const [reason, setReason] = useState<Reason | null>(null)
   const [goal, setGoal] = useState<DailyGoal | null>(2)
   const [kana, setKana] = useState<KanaKnowledge | null>(null)
-  const ready = [reason, goal, kana][step] !== null
+  const current = steps[step]
+  const ready = [reason, goal, kana, true][step] !== null
 
   const next = async () => {
-    if (step < 2) {
+    if (current !== 'route') {
       if (step === 0 && reason) setGoal(SUGGESTED_GOAL[reason])
       setStep(step + 1)
       return
@@ -88,21 +91,27 @@ export function Onboarding() {
           label={t.common.back}
           onClick={() => (step === 0 ? navigate('/kenalan') : setStep(step - 1))}
         />
-        <div className={styles.steps} role="img" aria-label={t.onboarding.step(step + 1, 3)}>
-          {[0, 1, 2].map((index) => (
-            <span key={index} className={cx(index <= step && styles.stepOn)} />
+        <div
+          className={styles.steps}
+          role="img"
+          aria-label={t.onboarding.step(step + 1, steps.length)}
+        >
+          {steps.map((key, index) => (
+            <span key={key} className={cx(index <= step && styles.stepOn)} />
           ))}
         </div>
-        <span className={styles.stepText}>{step + 1}/3</span>
+        <span className={styles.stepText}>
+          {step + 1}/{steps.length}
+        </span>
       </div>
 
       <div
         className={styles.body}
-        role="radiogroup"
+        role={current === 'route' ? undefined : 'radiogroup'}
         aria-labelledby="judul-langkah"
-        data-grid={step === 0 || undefined}
+        data-grid={current === 'reason' || undefined}
       >
-        {step === 0 && (
+        {current === 'reason' && (
           <>
             <h1 id="judul-langkah" className={styles.title}>
               {t.onboarding.reasonTitle}
@@ -119,7 +128,7 @@ export function Onboarding() {
             ))}
           </>
         )}
-        {step === 1 && (
+        {current === 'goal' && (
           <>
             <h1 id="judul-langkah" className={styles.title}>
               {t.onboarding.goalTitle}
@@ -142,7 +151,7 @@ export function Onboarding() {
             <p className={styles.hint}>{t.onboarding.goalHint}</p>
           </>
         )}
-        {step === 2 && (
+        {current === 'kana' && (
           <>
             <h1 id="judul-langkah" className={styles.title}>
               {t.onboarding.kanaTitle}
@@ -158,9 +167,10 @@ export function Onboarding() {
             ))}
           </>
         )}
+        {current === 'route' && <OnboardingRoute />}
       </div>
 
-      <div className={styles.foot}>
+      <div className={cx(styles.foot, current === 'route' && styles.routeFoot)}>
         <Button block disabled={!ready} onClick={next}>
           {t.common.continue}
         </Button>

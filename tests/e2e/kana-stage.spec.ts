@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
-import { freshStart } from './helpers.ts'
+import { DONT_KNOW, freshStart, playUntil } from './helpers.ts'
 import {
   gradeKanaAttempt,
   kanaAnswerCorrect,
@@ -28,7 +28,7 @@ const saved = (page: Page): Promise<AppState> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}'))
 
 // Permintaan pemilik 30 Nov: hasil → lencana baru (bila ada) → Paw terbuka → perkenalan Atum.
-async function kanaHandoff(page: Page, newBadge = false) {
+async function kanaIntroduction(page: Page, newBadge = false) {
   await expect(heading(page, 'Kana lulus')).toBeVisible()
   await tap(page, 'Lanjut').click()
   if (newBadge) {
@@ -38,8 +38,13 @@ async function kanaHandoff(page: Page, newBadge = false) {
   await expect(heading(page, 'Paw terbuka!')).toBeVisible()
   await tap(page, 'Lanjut').click()
   await expect(heading(page, 'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.')).toBeVisible()
+}
+
+async function kanaHandoff(page: Page) {
+  await kanaIntroduction(page)
   await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
-  await expect(tap(page, 'Cari levelmu')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
+  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
 }
 
 test('kana evidence requires correct reading and spelling in every family', () => {
@@ -177,6 +182,11 @@ test('new learner studies a section, then completes the independent kana test', 
   expect((await saved(page)).user?.badges['penakluk-kana']).toBe(
     completed.user?.badges['penakluk-kana'],
   )
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.')).toBeVisible()
+  await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
+  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
+  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
   await page.goto('/kana')
   const openProgress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
   await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
@@ -189,11 +199,6 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await page.goto('/persiapan-kana')
-  await kanaHandoff(page)
-  await tap(page, 'Cari levelmu').click()
-  await expect(page).toHaveURL(/\/tes$/)
-  await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
-  await tap(page, 'Kembali').click()
   await kanaHandoff(page)
   await tap(page, 'Mulai dari dasar N5').click()
   await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
@@ -298,6 +303,22 @@ async function onboardWithKana(page: Page, kanaLabel: RegExp) {
   await tap(page, 'Lanjut').click()
   await page.getByRole('radio', { name: kanaLabel }).click()
   await tap(page, 'Lanjut').click()
+  const route = page.getByRole('list', { name: 'Rute belajarmu' })
+  await expect(route.getByRole('listitem')).toHaveText([
+    /Kana/,
+    /福岡.*N5/,
+    /広島.*N5/,
+    /岡山.*N4/,
+    /神戸.*N4/,
+    /Segera hadir.*N3/,
+    /Segera hadir.*N2/,
+  ])
+  await expect(page.getByRole('main').locator('p')).toHaveCount(0)
+  await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
+  await tap(page, 'Kembali').click()
+  await expect(page.getByRole('radio', { name: kanaLabel })).toBeChecked()
+  await tap(page, 'Lanjut').click()
+  await tap(page, 'Lanjut').click()
 }
 
 // Hotfix iPhone: baris koreksi salah -> benar di layar "Latih bagian ini lagi" harus satu baris, bukan satu
@@ -346,7 +367,7 @@ test('kana words are short and katakana words are familiar loanwords', () => {
       expect([...q.answer].length).toBeLessThanOrEqual(3)
 })
 
-test('new learner choosing Hiragana dan katakana goes straight to kana test, then chooses Paw 1 or placement', async ({
+test('new learner choosing Hiragana dan katakana goes straight to kana test, then can take N5 placement', async ({
   page,
 }) => {
   await onboardWithKana(page, /Hiragana dan katakana/)
@@ -375,21 +396,106 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await expect(
     page.getByText(`${PAW_KANA_GROUPS.length} dari ${PAW_KANA_GROUPS.length} bagian dikuasai`),
   ).toBeVisible()
-  await kanaHandoff(page, true)
+  await kanaIntroduction(page, true)
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
+  const n5 = page.getByRole('button', { name: 'N5: Fukuoka, Hiroshima', exact: true })
+  const n4 = page.getByRole('button', { name: 'N4: Okayama, Kobe', exact: true })
+  await expect(n5).toHaveAttribute('aria-pressed', 'true')
+  await expect(n4).toBeVisible()
+  await expect(n5.locator('[data-ruby-base]')).toHaveText(['福岡', '広島'])
+  await expect(n4.locator('[data-ruby-base]')).toHaveText(['岡山', '神戸'])
+  await expect(n4.locator('rt').last()).toHaveText('こうべ')
+  for (const choice of [n5, n4]) {
+    const separator = choice.getByText('・', { exact: true })
+    await expect(separator).toBeVisible()
+    await expect(separator).toHaveAttribute('lang', 'ja')
+    await expect(separator.locator('rt')).toHaveCount(0)
+  }
+  const n5Badge = n5.getByText('N5', { exact: true })
+  const n4Badge = n4.getByText('N4', { exact: true })
+  expect((await n5Badge.boundingBox())?.x).toBe((await n4Badge.boundingBox())?.x)
+  await expect(page.getByRole('button', { name: /^N3:/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^N2:/ })).toHaveCount(0)
 
   // Choosing placement opens /tes directly
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
   await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
+  await tap(page, 'Kembali').click()
+  await expect(page).toHaveURL(/\/persiapan-kana$/)
+  await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
+  await expect(n5).toHaveAttribute('aria-pressed', 'true')
+  await expect(n4).toBeVisible()
 })
 
-test('new learner choosing Hiragana dan katakana can back out to learn kana instead', async ({
+test('kana shortcut N5 can start Fukuoka without city placement', async ({ page }) => {
+  await onboardWithKana(page, /Hiragana dan katakana/)
+  await tap(page, 'Mulai tes kana').click()
+  await answerQuestions(page, PAW_KANA_GROUPS)
+  await kanaIntroduction(page, true)
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
+  await tap(page, 'Lanjut').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
+  expect((await saved(page)).progress.placement).toBeNull()
+})
+
+for (const partial of [false, true]) {
+  test(`kana shortcut N4 opens Okayama and ${partial ? 'keeps a partial placement' : 'falls back to Hiroshima'}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 660 })
+    await onboardWithKana(page, /Hiragana dan katakana/)
+    await tap(page, 'Mulai tes kana').click()
+    await answerQuestions(page, PAW_KANA_GROUPS)
+    await kanaIntroduction(page, true)
+    await tap(page, 'Lanjut').click()
+    await page.getByRole('button', { name: 'N4: Okayama, Kobe', exact: true }).click()
+    await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
+    await tap(page, 'Lanjut').click()
+    await expect(heading(page, 'Tes Okayama')).toBeVisible()
+
+    const answers: string[] = partial
+      ? await page.evaluate(async () => {
+          const path = '/src/screens/lesson/pawExam.ts'
+          const { pawExams } = await import(/* @vite-ignore */ path)
+          return pawExams['paw-okayama-ujian'].questions
+            .slice(0, 5)
+            .map((q: { answer: string }) => q.answer)
+        })
+      : []
+    const result = partial ? /^Mulai dari Paw 39$/ : /^Mulai dari awal Hiroshima$/
+    await tap(page, 'Lanjut').click()
+    await playUntil(page, result, async () => answers.shift() ?? DONT_KNOW)
+    await tap(page, partial ? 'Mulai Paw 39' : 'Mulai Hiroshima').click()
+    await tap(page, 'Mulai tanpa aksesori').click()
+    const paw = partial ? 'paw-39' : 'paw-19'
+    await expect(page).toHaveURL(new RegExp(`/pelajaran/${paw}$`))
+    const { progress } = await saved(page)
+    expect(progress.placement?.result).toBe(paw)
+    expect(Object.keys(progress.units).filter((id) => id.startsWith('paw-'))).toHaveLength(
+      partial ? 38 : 18,
+    )
+    expect(progress.units[paw]).toBeUndefined()
+  })
+}
+
+test('new learner choosing Hiragana dan katakana can leave the shortcut and pass a regular test', async ({
   page,
 }) => {
   await onboardWithKana(page, /Hiragana dan katakana/)
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
+  await tap(page, 'Tes kana').click()
+  await tap(page, 'Lanjut').click()
+  await answerQuestions(page, PAW_KANA_GROUPS)
+  await kanaIntroduction(page, true)
+  await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
+  await expect(tap(page, 'Cari levelmu')).toHaveCount(0)
+  await tap(page, 'Mulai dari dasar N5').click()
+  await expect(page).toHaveURL(/\/pelajaran\/paw-01$/)
 })
 
 test('kana pacing: ~12-question learn session, short words, look-alikes, and 1-min quick quiz', async ({

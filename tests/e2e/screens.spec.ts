@@ -58,6 +58,8 @@ for (const [width, height] of SIZES) {
     await expectFits(page, 'huruf')
     await page.getByRole('radio', { name: /Belum sama sekali/ }).click()
     await button(page, 'Lanjut').click()
+    await expectFits(page, 'rute belajar')
+    await button(page, 'Lanjut').click()
     await expect(page).toHaveURL(/\/kana$/)
     await page.getByRole('radio', { name: 'Kanji', exact: true }).click({ force: true })
     const lockSheet = page.getByRole('dialog', { name: 'Kana dulu', exact: true })

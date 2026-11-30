@@ -88,9 +88,6 @@ export function MilestoneShot({ kind }: { kind: string }) {
           <Button block onClick={go}>
             {t.kanaGate.basics}
           </Button>
-          <Button block variant="secondary" onClick={() => navigate('/tes')}>
-            {t.kanaGate.findLevel}
-          </Button>
         </KanaMilestoneHandoff>
       </Milestone>
     )
