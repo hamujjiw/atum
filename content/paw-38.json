@@ -2029,7 +2029,7 @@
             ],
             [
               {
-                "pattern": "kanou",
+                "pattern": null,
                 "words": ["momo", "aji", "delicious"],
                 "jp": "もものあじはおいしいです",
                 "meaning": {
@@ -2638,7 +2638,7 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "kanou-neg",
+              "pattern": null,
               "words": ["this-n", "cooking", "pork", "aru-masu"],
               "jp": "このりょうりにぶたにくがありますか",
               "meaning": {
@@ -2659,7 +2659,7 @@
           "choices": [
             [
               {
-                "pattern": "kanou-neg",
+                "pattern": null,
                 "words": ["this-n", "cooking", "pork", "aru-masu"],
                 "jp": "このりょうりにぶたにくがありますか",
                 "meaning": {
@@ -2794,7 +2794,7 @@
                 }
               },
               {
-                "pattern": "kanou",
+                "pattern": null,
                 "words": ["momo", "aji", "delicious"],
                 "jp": "もものあじはおいしいです",
                 "meaning": {
@@ -2872,12 +2872,12 @@
               "en": "Is there pork in this dish?"
             },
             {
-              "id": "Saya tidak bisa menyetir mobil.",
-              "en": "I can't drive a car."
-            },
-            {
               "id": "Tidak, karena ini daging ayam, kamu bisa memakannya.",
               "en": "No, it's chicken so you can eat it."
+            },
+            {
+              "id": "Kalau mau, kamu bisa makan kibidango lho.",
+              "en": "If you like, you can have some kibidango."
             }
           ],
           "answer": 0,
@@ -2963,8 +2963,8 @@
           },
           "choices": [
             "このりょうりにぶたにくがありますか",
-            "くるまはうんてんできません",
-            "いいえ、とりにくですからたべられます"
+            "いいえ、とりにくですからたべられます",
+            "よかったらきびだんごがたべられますよ"
           ],
           "answer": 0,
           "key": "four-460-l04"
@@ -3005,7 +3005,7 @@
           "accept": ["^(?:いいえ)(?:とりにく|鳥肉|鶏肉)ですから(?:たべられます|食べられます)$"],
           "example": "いいえ、とりにくですからたべられます",
           "words": ["no", "chicken", "taberaremasu"],
-          "key": "four-468-l07"
+          "key": "four-463-l07"
         },
         {
           "kind": "drill",
@@ -3030,20 +3030,6 @@
           "tokens": ["あなた", "は", "がくせい", "じゃないです"],
           "distractors": ["およげます"],
           "key": "four-466-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kanou-neg",
-          "prompt": {
-            "id": "Tulis: “Apakah di masakan ini ada daging babi?”",
-            "en": "Write: “Is there pork in this dish?”"
-          },
-          "accept": [
-            "^(?:この)(?:りょうり|料理)に(?:ぶたにく|豚肉)が(?:あります|在ります|有ります)か$"
-          ],
-          "example": "このりょうりにぶたにくがありますか",
-          "words": ["this-n", "cooking", "pork", "aru-masu"],
-          "key": "four-463-l07"
         },
         {
           "kind": "drill",
@@ -3085,21 +3071,21 @@
           },
           "tokens": ["あなた", "は", "せんせい", "じゃないです"],
           "distractors": ["よめません"],
-          "key": "four-471-l06"
+          "key": "four-470-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["classroom", "quiet"],
+          "words": ["this-n", "pen", "cheap"],
           "meaning": {
-            "id": "Kelasnya tenang.",
-            "en": "The classroom is quiet."
+            "id": "Pulpen ini murah.",
+            "en": "This pen is cheap."
           },
-          "before": "きょうしつ",
-          "after": "しずかです",
+          "before": "このペン",
+          "after": "やすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-476-l09"
+          "key": "four-471-l09"
         },
         {
           "kind": "drill",
@@ -3111,7 +3097,19 @@
           },
           "choices": ["うたえます", "こられます", "うんてんできます"],
           "answer": 0,
-          "key": "four-469-l04"
+          "key": "four-468-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["たべられます"],
+          "key": "four-474-l06"
         }
       ],
       "sessions": [
@@ -3138,15 +3136,15 @@
             "four-460-l04",
             "four-461-l06",
             "four-462-l09",
-            "four-468-l07",
+            "four-463-l07",
             "four-464-l04",
             "four-466-l06",
-            "four-463-l07",
             "four-467-l09",
             "four-465-l04",
-            "four-471-l06",
-            "four-476-l09",
-            "four-469-l04"
+            "four-470-l06",
+            "four-471-l09",
+            "four-468-l04",
+            "four-474-l06"
           ]
         }
       ]
@@ -3204,7 +3202,7 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "kanou-neg",
+              "pattern": null,
               "words": ["this-n", "cooking", "pork", "aru-masu"],
               "jp": "このりょうりにぶたにくがありますか",
               "meaning": {
@@ -3225,7 +3223,7 @@
           "choices": [
             [
               {
-                "pattern": "kanou-neg",
+                "pattern": null,
                 "words": ["this-n", "cooking", "pork", "aru-masu"],
                 "jp": "このりょうりにぶたにくがありますか",
                 "meaning": {
@@ -3288,25 +3286,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Kamu bukan pelajar asing.",
+            "en": "You aren’t a foreign student."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["たべられます"],
+          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["よめません"],
           "key": "palm-504-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["supermarket", "fruit", "cheap"],
+          "words": ["indonesia", "cooking", "what-kind"],
           "meaning": {
-            "id": "Buah di supermarket murah.",
-            "en": "Fruit is cheap at the supermarket."
+            "id": "Masakan Indonesia seperti apa?",
+            "en": "What is Indonesian food like?"
           },
-          "before": "スーパー",
-          "after": "くだものがやすいです",
+          "before": "インドネシアりょうり",
+          "after": "どんなりょうりですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "palm-506-l09"
@@ -3360,8 +3358,8 @@
               "en": "I can't drive a car."
             },
             {
-              "id": "Apakah di masakan ini ada daging babi?",
-              "en": "Is there pork in this dish?"
+              "id": "Saya sama sekali tidak bisa makan masakan pedas.",
+              "en": "I can't eat spicy food at all."
             },
             {
               "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
@@ -3374,25 +3372,25 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["よめません"],
+          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
+          "distractors": ["たべられません"],
           "key": "palm-509-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["indonesia", "cooking", "what-kind"],
+          "words": ["department", "bread", "expensive"],
           "meaning": {
-            "id": "Masakan Indonesia seperti apa?",
-            "en": "What is Indonesian food like?"
+            "id": "Roti di department store mahal.",
+            "en": "Bread is pricey at the department store."
           },
-          "before": "インドネシアりょうり",
-          "after": "どんなりょうりですか",
+          "before": "デパート",
+          "after": "パンがたかいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "palm-511-l09"
@@ -3407,7 +3405,7 @@
           },
           "choices": [
             "ぶたにくがたべられません",
-            "このりょうりにぶたにくがありますか",
+            "くるまはうんてんできません",
             "よかったらきびだんごがたべられますよ"
           ],
           "answer": 0,
@@ -3528,7 +3526,7 @@
             ],
             [
               {
-                "pattern": "kanou-neg",
+                "pattern": null,
                 "words": ["this-n", "cooking", "pork", "aru-masu"],
                 "jp": "このりょうりにぶたにくがありますか",
                 "meaning": {
@@ -3603,7 +3601,7 @@
           },
           "choices": [
             "からいりょうりがぜんぜんたべられません",
-            "このりょうりにぶたにくがありますか",
+            "くるまはうんてんできません",
             "おなかいっぱいです、もうたべられません"
           ],
           "answer": 0,
@@ -3612,13 +3610,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Kamu bukan orang Jepang.",
-            "en": "You aren’t a Japanese person."
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "じゃないです"],
-          "distractors": ["たべられません"],
+          "tokens": ["あなた", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["よめません"],
           "key": "review-538-l06"
         },
         {
@@ -3632,8 +3630,8 @@
               "en": "I can't eat pork."
             },
             {
-              "id": "Apakah di masakan ini ada daging babi?",
-              "en": "Is there pork in this dish?"
+              "id": "Saya tidak bisa menyetir mobil.",
+              "en": "I can't drive a car."
             },
             {
               "id": "Kalau mau, kamu bisa makan kibidango lho.",
@@ -3646,12 +3644,12 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bed", "aru-masu"],
+          "words": ["fridge", "aru-masu"],
           "meaning": {
-            "id": "Ada kasur.",
-            "en": "There's a bed."
+            "id": "Ada kulkas.",
+            "en": "There's a fridge."
           },
-          "before": "ベッド",
+          "before": "れいぞうこ",
           "after": "あります",
           "choices": ["が", "も", "の"],
           "answer": 0,
@@ -3668,12 +3666,12 @@
               "en": "Is there pork in this dish?"
             },
             {
-              "id": "Saya tidak bisa menyetir mobil.",
-              "en": "I can't drive a car."
-            },
-            {
               "id": "Tidak, karena ini daging ayam, kamu bisa memakannya.",
               "en": "No, it's chicken so you can eat it."
+            },
+            {
+              "id": "Kalau mau, kamu bisa makan kibidango lho.",
+              "en": "If you like, you can have some kibidango."
             }
           ],
           "answer": 0,

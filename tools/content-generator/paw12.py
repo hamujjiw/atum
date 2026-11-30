@@ -68,10 +68,10 @@ OPEN_GORO = L('{department}は{am}{ten}{hour-o}ごろ{open-masu}', 'Departemenny
 END_GORO = L('{pm}{five}{hour-o}ごろ{end-masu}', 'Selesai sekitar jam lima sore.', 'It ends around 5 p.m.', 'goro')
 
 ASK_DAY_OFF = L('{day-off}は{when-q}ですか', 'Liburnya kapan?', 'When is your day off?', 'itsu')
-SAY_SUN = L('{sun}です', 'Hari Minggu.', "It's Sunday.", 'itsu')
-SAY_LATER = L('{two-days-later}です', 'Lusa.', "It's the day after tomorrow.", 'itsu')
+SAY_SUN = L('{sun}です', 'Hari Minggu.', "It's Sunday.", None)
+SAY_LATER = L('{two-days-later}です', 'Lusa.', "It's the day after tomorrow.", None)
 ASK_BEGIN = L('{when-q}{begin-masu}か', 'Kapan mulainya?', 'When does it start?', 'itsu')
-SAY_NOW = L('{now-t}{begin-masu}', 'Mulai sekarang.', 'It starts now.', 'itsu')
+SAY_NOW = L('{now-t}{begin-masu}', 'Mulai sekarang.', 'It starts now.', None)
 ASK_BREAK = L('{summer-break}は{when-q}からですか', 'Libur musim panas mulai kapan?', 'When does summer break start?', 'itsu')
 
 GROUPS = {

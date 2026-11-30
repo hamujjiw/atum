@@ -417,7 +417,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["red-a", "bag", "light-a"],
                 "jp": "あかいかばんはかるいです",
                 "meaning": {
@@ -428,7 +428,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["today", "customer", "few-a"],
                 "jp": "きょうはおきゃくさんがすくないです",
                 "meaning": {
@@ -526,14 +526,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["here", "enter-te"],
+          "words": ["here", "photo", "take-photo-te"],
           "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
+            "id": "Bolehkah saya memotret di sini?",
+            "en": "May I take photos here?"
           },
           "before": "ここ",
-          "after": "はいってもいいですか",
-          "choices": ["に", "は", "も"],
+          "after": "しゃしんをとってもいいですか",
+          "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "one-04-l09"
         },
@@ -574,14 +574,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "words": ["here", "sit-te"],
           "meaning": {
-            "id": "Keluar dari pintu timur, lalu belok kanan.",
-            "en": "Exit the east gate, then turn right."
+            "id": "Bolehkah saya duduk di sini?",
+            "en": "May I sit here?"
           },
-          "before": "ひがしぐち",
-          "after": "でて、みぎにまがってください",
-          "choices": ["を", "も", "の"],
+          "before": "ここ",
+          "after": "すわってもいいですか",
+          "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "one-11-l09"
         },
@@ -688,14 +688,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["straight", "go-te", "intersection", "right", "turn-te"],
+          "words": ["here", "enter-te"],
           "meaning": {
-            "id": "Jalan lurus, lalu di persimpangan belok kanan.",
-            "en": "Go straight, then turn right at the intersection."
+            "id": "Bolehkah saya masuk ke sini?",
+            "en": "May I enter here?"
           },
-          "before": "まっすぐいって、こうさてん",
-          "after": "みぎにまがってください",
-          "choices": ["を", "も", "の"],
+          "before": "ここ",
+          "after": "はいってもいいですか",
+          "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "one-18-l09"
         },
@@ -1120,7 +1120,7 @@
           "kind": "read",
           "lines": [
             {
-              "pattern": "yori",
+              "pattern": null,
               "words": ["this-n", "room", "narrow-a", "bright-a"],
               "jp": "このへやはせまいですが、あかるいです",
               "meaning": {
@@ -1132,7 +1132,7 @@
           "choices": [
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["this-n", "room", "narrow-a", "bright-a"],
                 "jp": "このへやはせまいですが、あかるいです",
                 "meaning": {
@@ -1143,7 +1143,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["night", "road", "dark-a"],
                 "jp": "よるのみちはくらいです",
                 "meaning": {
@@ -1154,7 +1154,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["today", "wind", "strong-a"],
                 "jp": "きょうはかぜがつよいです",
                 "meaning": {
@@ -1204,7 +1204,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["red-a", "bag", "light-a"],
                 "jp": "あかいかばんはかるいです",
                 "meaning": {
@@ -1391,16 +1391,21 @@
           "key": "two-145-l06"
         },
         {
-          "kind": "write",
-          "target": "yori",
-          "prompt": {
-            "id": "Tulis: “Kamar ini sempit, tetapi terang.”",
-            "en": "Write: “This room is small, but bright.”"
+          "kind": "drill",
+          "type": "L06",
+          "words": ["winter", "hou", "like-na"],
+          "jp": "ふゆのほうがすきです",
+          "meaning": {
+            "id": "Saya lebih suka musim dingin.",
+            "en": "I like winter better."
           },
-          "accept": ["^(?:この)(?:へや|部屋)は(?:せまい|狭い)ですが(?:あかるい|明るい)です$"],
-          "example": "このへやはせまいですが、あかるいです",
-          "words": ["this-n", "room", "narrow-a", "bright-a"],
-          "key": "two-146-l07"
+          "decoys": [
+            {
+              "id": "harga",
+              "en": "price"
+            }
+          ],
+          "key": "two-147-l06j"
         },
         {
           "kind": "drill",
@@ -1433,21 +1438,16 @@
           "key": "two-152-l09"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["winter", "hou", "like-na"],
-          "jp": "ふゆのほうがすきです",
-          "meaning": {
-            "id": "Saya lebih suka musim dingin.",
-            "en": "I like winter better."
+          "kind": "write",
+          "target": "yori",
+          "prompt": {
+            "id": "Tulis: “Anginnya lebih pelan daripada kemarin.”",
+            "en": "Write: “The wind is weaker than yesterday.”"
           },
-          "decoys": [
-            {
-              "id": "harga",
-              "en": "price"
-            }
-          ],
-          "key": "two-147-l06j"
+          "accept": ["^(?:きのう|昨日)より(?:かぜ|風)が(?:よわい|弱い)です$"],
+          "example": "きのうよりかぜがよわいです",
+          "words": ["yesterday", "wind", "weak-a"],
+          "key": "two-146-l07"
         },
         {
           "kind": "drill",
@@ -1512,85 +1512,6 @@
           "key": "two-187-l06"
         },
         {
-          "kind": "write",
-          "target": "yori",
-          "prompt": {
-            "id": "Tulis: “Anginnya lebih pelan daripada kemarin.”",
-            "en": "Write: “The wind is weaker than yesterday.”"
-          },
-          "accept": ["^(?:きのう|昨日)より(?:かぜ|風)が(?:よわい|弱い)です$"],
-          "example": "きのうよりかぜがよわいです",
-          "words": ["yesterday", "wind", "weak-a"],
-          "key": "two-188-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["summer", "winter", "dochira", "like-na"],
-          "jp": "なつとふゆとどちらがすきですか",
-          "meaning": {
-            "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
-            "en": "Between summer and winter, which do you like better?"
-          },
-          "decoys": [
-            {
-              "id": "gelap",
-              "en": "dark"
-            }
-          ],
-          "key": "two-189-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "きのうよりかぜがよわいです",
-            "このへやはせまいですが、あかるいです"
-          ],
-          "answer": 0,
-          "key": "two-197-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["ねだん"],
-          "key": "two-190-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "harga",
-              "en": "price"
-            },
-            {
-              "id": "terang, ceria",
-              "en": "bright, cheerful"
-            }
-          ],
-          "answer": 0,
-          "key": "two-199-l03"
-        },
-        {
           "kind": "drill",
           "type": "L02",
           "words": ["summer", "winter", "dochira", "like-na"],
@@ -1613,9 +1534,110 @@
           "key": "two-196-l02"
         },
         {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "exchange"],
+          "meaning": {
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
+          },
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["ねだん"],
+          "key": "two-189-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "teacher"],
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "choices": [
+            "わたしはせんせいです",
+            "きのうよりかぜがよわいです",
+            "このへやはせまいですが、あかるいです"
+          ],
+          "answer": 0,
+          "key": "two-197-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "room", "narrow-a", "bright-a"],
+          "jp": "このへやはせまいですが、あかるいです",
+          "meaning": {
+            "id": "Kamar ini sempit, tetapi terang.",
+            "en": "This room is small, but bright."
+          },
+          "decoys": [
+            {
+              "id": "gelap",
+              "en": "dark"
+            }
+          ],
+          "key": "two-190-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["summer", "winter", "dochira", "like-na"],
+          "jp": "なつとふゆとどちらがすきですか",
+          "choices": [
+            {
+              "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
+              "en": "Between summer and winter, which do you like better?"
+            },
+            {
+              "id": "Saya lebih suka musim dingin.",
+              "en": "I like winter better."
+            },
+            {
+              "id": "Kanji lebih sulit daripada hiragana.",
+              "en": "Kanji is more difficult than hiragana."
+            }
+          ],
+          "answer": 0,
+          "key": "two-198-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "pupil"],
+          "meaning": {
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
+          },
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["ねだん"],
+          "key": "two-191-l06"
+        },
+        {
           "key": "two-202-l05",
           "kind": "match",
           "words": ["strong-a", "weak-a", "hou", "price-n"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "harga",
+              "en": "price"
+            },
+            {
+              "id": "terang, ceria",
+              "en": "bright, cheerful"
+            }
+          ],
+          "answer": 0,
+          "key": "two-199-l03"
         },
         {
           "kind": "drill",
@@ -1672,22 +1694,6 @@
           ],
           "answer": 0,
           "key": "two-207-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "choices": [
-            "あなたはがくせいです",
-            "きのうよりかぜがよわいです",
-            "かんじはひらがなよりむずかしいです"
-          ],
-          "answer": 0,
-          "key": "two-205-l04"
         }
       ],
       "sessions": [
@@ -1750,11 +1756,11 @@
             "two-142-l06",
             "two-143-l07",
             "two-145-l06",
-            "two-146-l07",
             "comp1-words",
+            "two-147-l06j",
             "two-150-l04",
             "two-152-l09",
-            "two-147-l06j",
+            "two-146-l07",
             "two-153-l04",
             "two-156-l09",
             "two-148-l06",
@@ -1765,17 +1771,17 @@
           "cards": [],
           "exercises": [
             "two-187-l06",
-            "two-188-l07",
-            "two-189-l06j",
-            "two-197-l04",
-            "two-190-l06",
-            "two-199-l03",
             "two-196-l02",
+            "two-189-l06",
+            "two-197-l04",
+            "two-190-l06j",
+            "two-198-l03",
+            "two-191-l06",
             "two-202-l05",
+            "two-199-l03",
             "two-200-l04",
             "two-204-l02",
-            "two-207-l03",
-            "two-205-l04"
+            "two-207-l03"
           ]
         }
       ]
@@ -1936,7 +1942,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["shop", "price-n", "compare-v"],
                 "jp": "みせのねだんをくらべる",
                 "meaning": {
@@ -1952,7 +1958,7 @@
           "kind": "read",
           "lines": [
             {
-              "pattern": "yori",
+              "pattern": null,
               "words": ["two", "price-n", "equal-same"],
               "jp": "につのねだんはおなじくらいです",
               "meaning": {
@@ -1964,7 +1970,7 @@
           "choices": [
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["two", "price-n", "equal-same"],
                 "jp": "につのねだんはおなじくらいです",
                 "meaning": {
@@ -1986,7 +1992,7 @@
             ],
             [
               {
-                "pattern": "yori",
+                "pattern": null,
                 "words": ["today", "customer", "few-a"],
                 "jp": "きょうはおきゃくさんがすくないです",
                 "meaning": {
@@ -2119,8 +2125,8 @@
               "en": "The shinkansen is faster than the bus."
             },
             {
-              "id": "Harga keduanya kira-kira sama.",
-              "en": "The prices of the two are about the same."
+              "id": "Anginnya lebih pelan daripada kemarin.",
+              "en": "The wind is weaker than yesterday."
             },
             {
               "id": "Di antara masakan Jepang, okonomiyaki paling enak.",
@@ -2197,44 +2203,31 @@
           "key": "three-268-l06"
         },
         {
-          "kind": "write",
-          "target": "yori",
-          "prompt": {
-            "id": "Tulis: “Harga keduanya kira-kira sama.”",
-            "en": "Write: “The prices of the two are about the same.”"
-          },
-          "accept": ["^(?:2|に|二)つの(?:ねだん|値段)は(?:おなじくらい|同じくらい)です$"],
-          "example": "につのねだんはおなじくらいです",
-          "words": ["two", "price-n", "equal-same"],
-          "key": "three-269-l07"
-        },
-        {
           "kind": "drill",
-          "type": "L04",
-          "words": ["season", "inside", "spring", "most", "like-na"],
+          "type": "L09",
+          "words": ["autumn", "most", "like-na"],
           "meaning": {
-            "id": "Di antara semua musim, saya paling suka musim semi.",
-            "en": "Among the seasons, I like spring the most."
+            "id": "Saya paling suka musim gugur.",
+            "en": "I like autumn the most."
           },
-          "choices": [
-            "きせつのなかではるがいちばんすきです",
-            "あきがいちばんすきです",
-            "このへやはせまいですが、あかるいです"
-          ],
+          "before": "あき",
+          "after": "いちばんすきです",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "three-273-l04"
+          "key": "three-275-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["two", "price-n", "equal-same"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Harga keduanya kira-kira sama.",
+            "en": "The prices of the two are about the same."
           },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["ひろい"],
-          "key": "three-278-l06"
+          "tokens": ["に", "つの", "ねだん", "は", "おなじくらい", "です"],
+          "distractors": ["せかい"],
+          "alternatives": [["つの", "ねだん", "は", "に", "おなじくらい", "です"]],
+          "key": "three-272-l06"
         },
         {
           "kind": "drill",
@@ -2247,6 +2240,30 @@
           "choices": ["せかい", "おなじくらい", "よわい"],
           "answer": 0,
           "key": "three-276-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["くらべる"],
+          "key": "three-274-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["compare-v"],
+          "meaning": {
+            "id": "membandingkan",
+            "en": "to compare"
+          },
+          "choices": ["くらべる", "おなじくらい", "よわい"],
+          "answer": 0,
+          "key": "three-280-l04"
         },
         {
           "kind": "drill",
@@ -2265,30 +2282,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["くらべる"],
-          "key": "three-282-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["compare-v"],
-          "meaning": {
-            "id": "membandingkan",
-            "en": "to compare"
-          },
-          "choices": ["くらべる", "おなじくらい", "よわい"],
-          "answer": 0,
-          "key": "three-280-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["self", "japanese"],
           "meaning": {
             "id": "Saya adalah orang Jepang.",
@@ -2296,7 +2289,7 @@
           },
           "tokens": ["わたし", "は", "にほんじん", "です"],
           "distractors": ["すくない"],
-          "key": "three-285-l06"
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
@@ -2309,6 +2302,18 @@
           "choices": ["おなじくらい", "くらべる", "せかい"],
           "answer": 0,
           "key": "three-283-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "indonesian"],
+          "meaning": {
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
+          },
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["ひろい"],
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
@@ -2347,28 +2352,27 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["two", "price-n", "equal-same"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Harga keduanya kira-kira sama.",
-            "en": "The prices of the two are about the same."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["に", "つの", "ねだん", "は", "おなじくらい", "です"],
+          "tokens": ["あなた", "は", "にほんじん", "です"],
           "distractors": ["せかい"],
-          "alternatives": [["つの", "ねだん", "は", "に", "おなじくらい", "です"]],
           "key": "three-311-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "teacher"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
+            "id": "Kamu adalah mahasiswa.",
+            "en": "You are a college student."
           },
           "choices": [
-            "あなたはせんせいです",
+            "あなたはがくせいです",
             "につのねだんはおなじくらいです",
-            "にほんのりょうりのなかでおこのみやきがいちばんおいしいです"
+            "きのうよりかぜがよわいです"
           ],
           "answer": 0,
           "key": "three-319-l04"
@@ -2415,13 +2419,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["ひろい"],
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["くらべる"],
           "key": "three-313-l06"
         },
         {
@@ -2483,15 +2487,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "pupil"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
           "choices": [
-            "わたしはせいとです",
+            "あなたはせんせいです",
             "につのねだんはおなじくらいです",
-            "きせつのなかではるがいちばんすきです"
+            "にほんのりょうりのなかでおこのみやきがいちばんおいしいです"
           ],
           "answer": 0,
           "key": "three-333-l04"
@@ -2574,15 +2578,15 @@
             "three-265-l06",
             "three-266-l07",
             "three-268-l06",
-            "three-269-l07",
-            "three-273-l04",
-            "three-278-l06",
+            "three-275-l09",
+            "three-272-l06",
             "three-276-l04",
-            "three-279-l09",
-            "three-282-l06",
+            "three-274-l06",
             "three-280-l04",
-            "three-285-l06",
-            "three-283-l04"
+            "three-279-l09",
+            "three-278-l06",
+            "three-283-l04",
+            "three-282-l06"
           ]
         },
         {
@@ -2864,13 +2868,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["おおい"],
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["ひろい"],
           "key": "four-383-l06"
         },
         {
@@ -3020,12 +3024,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["summer", "winter", "dochira", "like-na"],
-          "jp": "なつとふゆとどちらがすきですか",
+          "words": ["winter", "hou", "like-na"],
+          "jp": "ふゆのほうがすきです",
           "choices": [
             {
-              "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
-              "en": "Between summer and winter, which do you like better?"
+              "id": "Saya lebih suka musim dingin.",
+              "en": "I like winter better."
             },
             {
               "id": "Kereta jauh lebih cepat.",
@@ -3054,13 +3058,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["すくない"],
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["おおい"],
           "key": "four-397-l06"
         },
         {
@@ -3289,7 +3293,7 @@
           "choices": [
             "しんかんせんはバスよりはやいです",
             "バスはタクシーよりずっとやすいです",
-            "でんしゃのほうがずっとはやいです"
+            "でんしゃとバスとどちらがはやいですか"
           ],
           "answer": 0,
           "key": "palm-446-l04"
@@ -3297,20 +3301,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["winter", "hou", "like-na"],
-          "jp": "ふゆのほうがすきです",
+          "words": ["season", "inside", "most", "like-na"],
+          "jp": "きせつのなかでいつがいちばんすきですか",
           "choices": [
             {
-              "id": "Saya lebih suka musim dingin.",
-              "en": "I like winter better."
+              "id": "Di antara semua musim, kapan yang paling kamu suka?",
+              "en": "Among the seasons, which time do you like most?"
             },
             {
               "id": "Saya lebih suka teh.",
               "en": "I prefer tea."
             },
             {
-              "id": "Bus jauh lebih murah daripada taksi.",
-              "en": "The bus is much cheaper than a taxi."
+              "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
+              "en": "Between coffee and tea, which do you prefer?"
             }
           ],
           "answer": 0,
@@ -3319,12 +3323,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
           "distractors": ["ひろい"],
           "key": "palm-444-l06"
         },
@@ -3343,8 +3347,8 @@
               "en": "The bus is much cheaper than a taxi."
             },
             {
-              "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
-              "en": "Between coffee and tea, which do you prefer?"
+              "id": "Kereta jauh lebih cepat.",
+              "en": "The train is much faster."
             }
           ],
           "answer": 0,
@@ -3361,7 +3365,7 @@
           "choices": [
             "かんじはひらがなよりむずかしいです",
             "バスはタクシーよりずっとやすいです",
-            "でんしゃとバスとどちらがはやいですか"
+            "につのねだんはおなじくらいです"
           ],
           "answer": 0,
           "key": "palm-450-l04"
@@ -3369,24 +3373,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["train", "hou", "zutto", "fast-a"],
+          "jp": "でんしゃのほうがずっとはやいです",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
+              "id": "Kereta jauh lebih cepat.",
+              "en": "The train is much faster."
             },
             {
               "id": "Saya lebih suka teh.",
               "en": "I prefer tea."
             },
             {
-              "id": "Harga keduanya kira-kira sama.",
-              "en": "The prices of the two are about the same."
+              "id": "Antara kereta dan bus, mana yang lebih cepat?",
+              "en": "Between the train and the bus, which is faster?"
             }
           ],
           "answer": 0,
-          "key": "palm-463-l03"
+          "key": "palm-455-l03"
         }
       ],
       "sessions": [
@@ -3399,12 +3403,12 @@
             "palm-441-l09",
             "palm-446-l04",
             "palm-447-l03",
-            "palm-ichiban",
+            "palm-dochira",
             "palm-444-l06",
             "palm-445-l02",
-            "palm-dochira",
+            "palm-ichiban",
             "palm-450-l04",
-            "palm-463-l03"
+            "palm-455-l03"
           ]
         }
       ]
@@ -3568,7 +3572,7 @@
           "choices": [
             "このかばんはそのかばんよりおもいです",
             "バスはタクシーよりずっとやすいです",
-            "コーヒーとおちゃとどちらがすきですか"
+            "でんしゃのほうがずっとはやいです"
           ],
           "answer": 0,
           "key": "review-466-l04"
@@ -3588,20 +3592,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["season", "inside", "most", "like-na"],
-          "jp": "きせつのなかでいつがいちばんすきですか",
+          "words": ["autumn", "most", "like-na"],
+          "jp": "あきがいちばんすきです",
           "choices": [
             {
-              "id": "Di antara semua musim, kapan yang paling kamu suka?",
-              "en": "Among the seasons, which time do you like most?"
+              "id": "Saya paling suka musim gugur.",
+              "en": "I like autumn the most."
             },
             {
               "id": "Saya lebih suka teh.",
               "en": "I prefer tea."
             },
             {
-              "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
-              "en": "Between coffee and tea, which do you prefer?"
+              "id": "Harga keduanya kira-kira sama.",
+              "en": "The prices of the two are about the same."
             }
           ],
           "answer": 0,
@@ -3618,8 +3622,8 @@
               "en": "This room is small, but bright."
             },
             {
-              "id": "Bus jauh lebih murah daripada taksi.",
-              "en": "The bus is much cheaper than a taxi."
+              "id": "Harga keduanya kira-kira sama.",
+              "en": "The prices of the two are about the same."
             },
             {
               "id": "Antara kereta dan bus, mana yang lebih cepat?",
@@ -3666,13 +3670,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["おおい"],
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["すくない"],
           "key": "review-475-l06"
         }
       ],

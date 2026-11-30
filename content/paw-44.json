@@ -2050,7 +2050,7 @@
           "kind": "read",
           "lines": [
             {
-              "pattern": "tameni-noni",
+              "pattern": null,
               "words": ["notebook", "difficult-a", "benkyou", "practice-n", "use-masu"],
               "jp": "ノートはむずかしいべんきょうのれんしゅうにつかいます",
               "meaning": {
@@ -2062,7 +2062,7 @@
           "choices": [
             [
               {
-                "pattern": "tameni-noni",
+                "pattern": null,
                 "words": ["notebook", "difficult-a", "benkyou", "practice-n", "use-masu"],
                 "jp": "ノートはむずかしいべんきょうのれんしゅうにつかいます",
                 "meaning": {
@@ -2186,8 +2186,8 @@
               "en": "This app is convenient for learning kanji."
             },
             {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
+              "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
+              "en": "I am saving money for the trip to Kurashiki."
             },
             {
               "id": "Sekarang saya sudah bisa bercakap dengan guru.",
@@ -2261,8 +2261,8 @@
               "en": "I use a notebook for practicing difficult studies."
             },
             {
-              "id": "Aplikasi ini praktis untuk belajar kanji.",
-              "en": "This app is convenient for learning kanji."
+              "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
+              "en": "I use an app so that I can read difficult kanji."
             },
             {
               "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
@@ -2355,35 +2355,65 @@
           "key": "three-296-l06"
         },
         {
-          "kind": "write",
-          "target": "tameni-noni",
-          "prompt": {
-            "id": "Tulis: “Buku catatan dipakai untuk latihan pelajaran yang sulit.”",
-            "en": "Write: “I use a notebook for practicing difficult studies.”"
-          },
-          "accept": [
-            "^(?:のーと)は(?:むずかしい|難しい)(?:べんきょう|勉強)の(?:れんしゅう|練習)に(?:つかいます|使います)$"
-          ],
-          "example": "ノートはむずかしいべんきょうのれんしゅうにつかいます",
+          "kind": "drill",
+          "type": "L06",
           "words": ["notebook", "difficult-a", "benkyou", "practice-n", "use-masu"],
-          "key": "three-297-l07"
+          "meaning": {
+            "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
+            "en": "I use a notebook for practicing difficult studies."
+          },
+          "tokens": [
+            "ノート",
+            "は",
+            "むずかしい",
+            "べんきょう",
+            "の",
+            "れんしゅう",
+            "に",
+            "つかいます"
+          ],
+          "distractors": ["ちょきんしています"],
+          "key": "three-300-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["difficult-a", "kanji-n", "yomeru", "apuri", "use-masu"],
+          "meaning": {
+            "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
+            "en": "I use an app so that I can read difficult kanji."
+          },
+          "tokens": [
+            "むずかしい",
+            "かんじ",
+            "が",
+            "よめる",
+            "ように、",
+            "アプリ",
+            "を",
+            "つかいます"
+          ],
+          "distractors": ["ちょきん"],
+          "alternatives": [
+            ["よめる", "ように、", "アプリ", "を", "むずかしい", "かんじ", "が", "つかいます"]
+          ],
+          "key": "three-298-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["kurashiki", "travel", "chokinshiteimasu"],
-          "jp": "くらしきのりょこうのために、ちょきんしています",
           "meaning": {
             "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
             "en": "I am saving money for the trip to Kurashiki."
           },
-          "decoys": [
-            {
-              "id": "aplikasi",
-              "en": "app"
-            }
+          "choices": [
+            "くらしきのりょこうのために、ちょきんしています",
+            "このアプリはかんじをならうのにべんりです",
+            "ノートはむずかしいべんきょうのれんしゅうにつかいます"
           ],
-          "key": "three-298-l06j"
+          "answer": 0,
+          "key": "three-304-l04"
         },
         {
           "kind": "drill",
@@ -2413,22 +2443,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-          "meaning": {
-            "id": "Aplikasi ini praktis untuk belajar kanji.",
-            "en": "This app is convenient for learning kanji."
-          },
-          "choices": [
-            "このアプリはかんじをならうのにべんりです",
-            "ノートはむずかしいべんきょうのれんしゅうにつかいます",
-            "せんせいとかいわがはなせるようになりました"
-          ],
-          "answer": 0,
-          "key": "three-308-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["coffee", "juice", "drink-masu"],
           "meaning": {
@@ -2444,51 +2458,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["notebook", "difficult-a", "benkyou", "practice-n", "use-masu"],
-          "meaning": {
-            "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-            "en": "I use a notebook for practicing difficult studies."
-          },
-          "tokens": [
-            "ノート",
-            "は",
-            "むずかしい",
-            "べんきょう",
-            "の",
-            "れんしゅう",
-            "に",
-            "つかいます"
-          ],
-          "distractors": ["ちょきんしています"],
-          "key": "three-301-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["difficult-a", "kanji-n", "yomeru", "apuri", "use-masu"],
-          "meaning": {
-            "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
-            "en": "I use an app so that I can read difficult kanji."
-          },
-          "tokens": [
-            "むずかしい",
-            "かんじ",
-            "が",
-            "よめる",
-            "ように、",
-            "アプリ",
-            "を",
-            "つかいます"
-          ],
-          "distractors": ["ちょきん"],
-          "alternatives": [
-            ["よめる", "ように、", "アプリ", "を", "むずかしい", "かんじ", "が", "つかいます"]
-          ],
-          "key": "three-336-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["you", "teacher"],
           "meaning": {
             "id": "Kamu adalah guru.",
@@ -2496,7 +2465,7 @@
           },
           "tokens": ["あなた", "は", "せんせい", "です"],
           "distractors": ["ちょきんしています"],
-          "key": "three-338-l06"
+          "key": "three-302-l06"
         },
         {
           "kind": "drill",
@@ -2508,7 +2477,36 @@
           },
           "tokens": ["あなた", "は", "せいと", "です"],
           "distractors": ["しょうらい"],
-          "key": "three-340-l06"
+          "key": "three-336-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kurashiki", "travel", "chokinshiteimasu"],
+          "jp": "くらしきのりょこうのために、ちょきんしています",
+          "meaning": {
+            "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
+            "en": "I am saving money for the trip to Kurashiki."
+          },
+          "decoys": [
+            {
+              "id": "aplikasi",
+              "en": "app"
+            }
+          ],
+          "key": "three-337-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["ちょきんしています"],
+          "key": "three-338-l06"
         },
         {
           "kind": "drill",
@@ -2577,13 +2575,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["ちょきんしています"],
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["アプリ"],
           "key": "three-373-l06"
         },
         {
@@ -2628,13 +2626,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["アプリ"],
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["ちょきんしています"],
           "key": "three-375-l06"
         },
         {
@@ -2828,16 +2826,16 @@
           "exercises": [
             "s3-write-youni-c",
             "three-296-l06",
-            "three-297-l07",
-            "three-298-l06j",
-            "s2-carrier-tsukau",
-            "three-306-l09",
-            "three-307-l04",
             "s2-listen-tameni",
+            "three-300-l06",
+            "s2-carrier-tsukau",
+            "three-298-l06",
+            "three-304-l04",
+            "three-306-l09",
             "s2-carrier-chokin",
-            "three-308-l04",
+            "three-307-l04",
             "three-310-l09",
-            "three-301-l06"
+            "three-302-l06"
           ]
         },
         {
@@ -2850,10 +2848,10 @@
             "s3-write-tameni-c",
             "three-336-l06",
             "s2-read-noni",
+            "three-337-l06j",
+            "s3-listen-contrast",
             "three-338-l06",
             "s2-match-goals",
-            "three-340-l06",
-            "s3-listen-contrast",
             "three-346-l04",
             "three-347-l09",
             "s3-read-note",
@@ -3166,13 +3164,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["れんしゅうします"],
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["べんきょう"],
           "key": "four-430-l06"
         },
         {
@@ -3204,8 +3202,8 @@
               "en": "I see, an app is useful for practicing."
             },
             {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
+              "id": "Aplikasi ini praktis untuk belajar kanji.",
+              "en": "This app is convenient for learning kanji."
             }
           ],
           "answer": 0,
@@ -3221,8 +3219,8 @@
           },
           "choices": [
             "なるほどね、アプリはれんしゅうするのにやくにたちます",
-            "ノートはむずかしいべんきょうのれんしゅうにつかいます",
-            "このアプリはかんじをならうのにべんりです"
+            "このアプリはかんじをならうのにべんりです",
+            "くらしきのりょこうのために、ちょきんしています"
           ],
           "answer": 0,
           "key": "four-454-l04"
@@ -3230,13 +3228,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["べんきょう"],
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["よめる"],
           "key": "four-455-l06"
         },
         {
@@ -3282,13 +3280,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["よめる"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["べんきょう"],
           "key": "four-460-l06"
         },
         {
@@ -3324,13 +3322,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["べんきょう"],
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["れんしゅうします"],
           "key": "four-464-l06"
         },
         {
@@ -3362,13 +3360,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["れんしゅうします"],
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["べんきょう"],
           "key": "four-468-l06"
         }
       ],
@@ -3546,13 +3544,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["べんきょう"],
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["こえ"],
           "key": "palm-498-l06"
         },
         {
@@ -3618,12 +3616,12 @@
               "en": "I see, an app is useful for practicing."
             },
             {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
-            },
-            {
               "id": "Aplikasi ini praktis untuk belajar kanji.",
               "en": "This app is convenient for learning kanji."
+            },
+            {
+              "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
+              "en": "I am saving money for the trip to Kurashiki."
             }
           ],
           "answer": 0,
@@ -3632,13 +3630,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["こえ"],
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["なれる"],
           "key": "palm-503-l06"
         },
         {
@@ -3862,7 +3860,7 @@
           "choices": [
             "しょうらいのもくひょうのために、ちょきんしています",
             "なるほどね、アプリはれんしゅうするのにやくにたちます",
-            "ノートはむずかしいべんきょうのれんしゅうにつかいます"
+            "このアプリはかんじをならうのにべんりです"
           ],
           "answer": 0,
           "key": "review-530-l04"
@@ -3892,13 +3890,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["なれる"],
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["はっきり"],
           "key": "review-540-l06"
         },
         {
@@ -3930,8 +3928,8 @@
               "en": "I see, an app is useful for practicing."
             },
             {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
+              "id": "Aplikasi ini praktis untuk belajar kanji.",
+              "en": "This app is convenient for learning kanji."
             }
           ],
           "answer": 0,
@@ -3964,8 +3962,8 @@
               "en": "I am saving money for my future goal."
             },
             {
-              "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-              "en": "I use a notebook for practicing difficult studies."
+              "id": "Aplikasi ini praktis untuk belajar kanji.",
+              "en": "This app is convenient for learning kanji."
             }
           ],
           "answer": 0,

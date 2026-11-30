@@ -129,18 +129,18 @@ def _build():
                       'Please let me help clean the stock area.', 'sasete-kudasai')
     SHOUCHI_LINE = L('{shouchishimashita}、{contact-n}してくれて{tasukarimasu}',
                      'Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.',
-                     'Understood; thank you for letting me know—that really helps.', 'sasete-kudasai')
+                     'Understood; thank you for letting me know—that really helps.', None)
 
     # --- Langkah 3: kontras pasif vs kausatif + kausatif-pasif reseptif ---
     MATASARETA = L('{reji}で{little}{matasaremashita}',
                    'Di kasir saya sempat dibuat menunggu sebentar.',
-                   'I was made to wait a little at the register.', 'shieki')
+                   'I was made to wait a little at the register.', None)
     CHIKOKU_YURUSU = L('{chikoku}と{hayabiki}は{contact-n}すれば{yurusu-v}',
                        'Terlambat dan pulang awal diizinkan kalau memberi kabar.',
-                       'Being late or leaving early is allowed if you give notice.', 'shieki-kyoka')
+                       'Being late or leaving early is allowed if you give notice.', None)
     OTSUKARE_LINE = L('{otsukaresama}、{shitsureishimasu}',
                       'Terima kasih atas kerja kerasnya, saya permisi pulang duluan.',
-                      'Good work today; excuse me for leaving.', 'sasete-kudasai')
+                      'Good work today; excuse me for leaving.', None)
     TASUKARU_LINE = L('{tetsudawasete-kudasai}、{kyouryoku}すれば{tasukarimasu}',
                       'Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.',
                       'Please let me help; cooperating will really help.', 'sasete-kudasai')

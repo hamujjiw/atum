@@ -87,20 +87,20 @@ TO_MOVE = L('{blue-a}{button-n}を{push-v}と、{machine-n}が{move-masu}',
             'Kalau menekan tombol biru, mesinnya bergerak.',
             'When you press the blue button, the machine operates.', 'to-cond')
 TO_BROKEN = L('{machine-n}が{broken-n}の{toki}、{trouble-masu}', 'Saat mesin rusak, kita kesulitan.',
-              'When a machine is out of order, it is troublesome.', 'to-cond')
+              'When a machine is out of order, it is troublesome.', 'toki-clause')
 
 ASK_HOW_TICKET = L('{ticket}は{how-to-do}{buy-masu}か', 'Tiketnya dibeli dengan cara bagaimana?',
                    'How do you buy a ticket?', 'douyatte')
 ANS_HOW_TICKET = L('{money}を{put-in-masu}。そして{button-n}を{push-masu}',
                    'Masukkan uang. Lalu tekan tombolnya.',
-                   'Put in money. Then press the button.', 'douyatte')
+                   'Put in money. Then press the button.', None)
 ASK_HOW_STATION = L('{station}まで{how-to-do}{go-masu}か', 'Ke stasiun pergi dengan cara bagaimana?',
                     'How do you get to the station?', 'douyatte')
 ANS_HOW_STATION = L('{bridge-n}を{cross-te}、{left}へ{turn-te}ください',
                     'Seberangi jembatan, lalu belok kiri.',
-                    'Cross the bridge, then turn left.', 'douyatte')
+                    'Cross the bridge, then turn left.', None)
 HOW_TURN_DIAL = L('{this-n}{machine-n}は{right}へ{turn-dial-masu}', 'Mesin ini diputar ke kanan.',
-                  'You turn this machine to the right.', 'douyatte')
+                  'You turn this machine to the right.', None)
 
 GROUPS = {
     'machine-v': ['put-in-v', 'come-out-v', 'turn-dial', 'sound-n', 'change-money'],

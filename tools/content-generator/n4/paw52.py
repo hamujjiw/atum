@@ -103,12 +103,12 @@ def _build():
                       'Packing just finished a moment ago.', 'tokoro')
     MAMONAKU_SHUPPATSU = L('{mamonaku}{tsugi}の{shinkansen}が{shuppatsushimasu}',
                            'Sebentar lagi Shinkansen berikutnya akan berangkat.',
-                           'The next Shinkansen will depart shortly.', 'tokoro')
+                           'The next Shinkansen will depart shortly.', None)
     HAJIMARU_KOBE = L('{kobe}での{new}{seikatsu-placeholder}', '', '', 'tokoro') if False else L(
         '{kobe}で{new}{keikaku}を{hajimemasu}',
         'Saya akan memulai rencana baru di Kobe.',
         'I will start a new plan in Kobe.',
-        'tokoro',
+        None,
     )
 
     # --- Langkah 2: ta-bakari & aida-ni (baru saja secara psikologis & selama rentang waktu) ---
@@ -134,13 +134,13 @@ def _build():
     # --- Langkah 3: kontras 〜たところ vs 〜たばかり & perpisahan di Stasiun Okayama ---
     OSEWA_LINE = L('{okayama}では{osewaninarimashita}、{ogenkide}',
                    'Terima kasih atas segala bantuan selama di Okayama; semoga sehat selalu.',
-                   'Thank you for everything in Okayama; please stay well.', 'aida-ni')
+                   'Thank you for everything in Okayama; please stay well.', None)
     MATA_KOBE = L('{ticket-gate}で{friend}と{wakaremashita}、{mataaimashou}',
                   'Saya berpisah dengan teman di gerbang tiket; sampai jumpa lagi.',
-                  'I parted ways with my friend at the ticket gate; let us meet again.', 'tokoro')
+                  'I parted ways with my friend at the ticket gate; let us meet again.', None)
     JIYUUSEKI_LINE = L('{shiteiseki}ではなく{jiyuuseki}ですが、{choushi}は{good}です',
                        'Bukan kursi reservasi melainkan kursi bebas, tapi kondisinya nyaman.',
-                       'It is a non-reserved seat rather than reserved, but it feels good.', 'ta-bakari')
+                       'It is a non-reserved seat rather than reserved, but it feels good.', None)
     OMOIDE_OKAYAMA = L('{okayama}の{memory-n}は{sakki}{hajimatta}{bakari}のようです',
                        'Kenangan di Okayama rasanya seperti baru saja dimulai tadi.',
                        'My memories of Okayama feel as if they just began a moment ago.', 'ta-bakari')

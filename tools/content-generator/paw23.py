@@ -77,32 +77,32 @@ CARRIERS += [
 OPEN_WINDOW = L('{window}を{open-te}ください', 'Tolong buka jendelanya.', 'Please open the window.', 'te-kudasai')
 CLOSE_DOOR = L('{door}を{close-te}ください', 'Tolong tutup pintunya.', 'Please close the door.', 'te-kudasai')
 TURN_ON_TV = L('{tv}を{turn-on-te}ください', 'Tolong nyalakan TV-nya.', 'Please turn on the TV.', 'te-kudasai')
-TURN_OFF_TV = L('{tv}を{turn-off-te}ください', 'Tolong matikan TV-nya.', 'Please turn off the TV.', 'te-kudasai')
+TURN_OFF_TV = L('{tv}を{turn-off-te}ください', 'Tolong matikan TV-nya.', 'Please turn off the TV.', 'te-form')
 SHOW_TICKET = L('{ticket}を{show-te}ください', 'Tolong perlihatkan tiketnya.', 'Please show your ticket.', 'te-kudasai')
 LOOK_HERE = L('{here}を{watch-te}ください', 'Tolong lihat ke sini.', 'Please look here.', 'te-kudasai')
 COME_HERE = L('{here}に{come-te}ください', 'Tolong datang ke sini.', 'Please come here.', 'te-kudasai')
 TAKE_BREAK = L('{chotto}{break-n}を{do-te}ください', 'Silakan istirahat sejenak.', 'Please take a short break.', 'te-kudasai')
 
-WAIT_MOMENT = L('{chotto}{wait-te}ください', 'Tolong tunggu sebentar.', 'Please wait a moment.', 'te-kudasai')
-SIT_HERE = L('{here}に{sit-te}ください', 'Silakan duduk di sini.', 'Please sit here.', 'te-kudasai')
-STAND_UP = L('{here}に{stand-te}ください', 'Tolong berdiri di sini.', 'Please stand here.', 'te-kudasai')
-WRITE_NAME = L('{here}に{name}を{write-te}ください', 'Tolong tulis namamu di sini.', 'Please write your name here.', 'te-kudasai')
-READ_BOOK = L('{this-n}{sentence-n}を{read-te}ください', 'Tolong baca kalimat ini.', 'Please read this sentence.', 'te-kudasai')
-CALL_TAXI = L('{taxi}を{call-te}ください', 'Tolong panggilkan taksi.', 'Please call a taxi.', 'te-kudasai')
-HURRY_PLEASE = L('{hurry-te}ください', 'Tolong cepat sedikit.', 'Please hurry.', 'te-kudasai')
+WAIT_MOMENT = L('{chotto}{wait-te}ください', 'Tolong tunggu sebentar.', 'Please wait a moment.', 'te-form')
+SIT_HERE = L('{here}に{sit-te}ください', 'Silakan duduk di sini.', 'Please sit here.', 'te-form')
+STAND_UP = L('{here}に{stand-te}ください', 'Tolong berdiri di sini.', 'Please stand here.', 'te-form')
+WRITE_NAME = L('{here}に{name}を{write-te}ください', 'Tolong tulis namamu di sini.', 'Please write your name here.', 'te-form')
+READ_BOOK = L('{this-n}{sentence-n}を{read-te}ください', 'Tolong baca kalimat ini.', 'Please read this sentence.', 'te-form')
+CALL_TAXI = L('{taxi}を{call-te}ください', 'Tolong panggilkan taksi.', 'Please call a taxi.', 'te-form')
+HURRY_PLEASE = L('{hurry-te}ください', 'Tolong cepat sedikit.', 'Please hurry.', 'te-form')
 
 HELP_LUGGAGE = L('{chotto}{help-te}ください', 'Tolong bantu sebentar.', 'Please help me a moment.', 'te-kudasai')
 TEACH_MAP = L('{transfer-n}を{teach-te}ください', 'Tolong beri tahu cara transitnya.', 'Please tell me the transfer.', 'te-kudasai')
 TEACH_GATE = L('{ticket-gate}はどこですか。{teach-te}ください', 'Di mana gerbang tiketnya? Tolong beri tahu.',
                'Where is the ticket gate? Please tell me.', 'te-kudasai')
-TRAM_RIDE = L('{tram}に{ride-masu}', 'Saya naik trem.', 'I ride the tram.', 'te-form')
+TRAM_RIDE = L('{tram}に{ride-masu}', 'Saya naik trem.', 'I ride the tram.', None)
 ASK_INFO = L('{info-desk}で{teach-te}ください', 'Tolong beri tahu di pusat informasi.',
              'Please tell me at the information desk.', 'te-kudasai')
 TICKET_OFFICE_IS = L('{ticket-office}は{platform}の{near}に{aru-masu}', 'Loket tiket ada di dekat peron.',
-                     'The ticket office is near the platform.', 'te-form')
+                     'The ticket office is near the platform.', None)
 PARKING_IS = L('{parking-lot}は{way-out}の{front}に{aru-masu}', 'Tempat parkir ada di depan pintu keluar.',
-               'The parking lot is in front of the exit.', 'te-form')
-PLEASE_REQ = L('{chotto}{onegaishimasu}', 'Permisi, mohon bantuannya sebentar.', 'Excuse me, a quick favor please.', 'te-kudasai')
+               'The parking lot is in front of the exit.', None)
+PLEASE_REQ = L('{chotto}{onegaishimasu}', 'Permisi, mohon bantuannya sebentar.', 'Excuse me, a quick favor please.', None)
 
 GROUPS = {
     'station': ['break-n', 'ticket-gate', 'info-desk', 'platform'],

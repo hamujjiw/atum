@@ -53,27 +53,27 @@ TOKYO_MANY = L('{tokyo}は{hiroshima}より{person}が{many-a}です', 'Tokyo le
 PARK_WIDE = L('{this-n}{park}は{that-n}{park}より{wide-a}です', 'Taman ini lebih luas daripada taman itu.',
               'This park is wider than that park.', 'yori')
 ROOM_NARROW = L('{this-n}{room}は{narrow-a}ですが、{bright-a}です', 'Kamar ini sempit, tetapi terang.',
-                'This room is small, but bright.', 'yori')
+                'This room is small, but bright.', None)
 BAG_HEAVY = L('{this-n}{bag}は{that-n}{bag}より{heavy-a}です', 'Tas ini lebih berat daripada tas itu.',
               'This bag is heavier than that bag.', 'yori')
 BAG_LIGHT = L('{red-a}{bag}は{light-a}です', 'Tas merah itu ringan.',
-              'The red bag is light.', 'yori')
+              'The red bag is light.', None)
 KANJI_HARD = L('{kanji-n}は{hiragana-n}より{difficult-a}です', 'Kanji lebih sulit daripada hiragana.',
                'Kanji is more difficult than hiragana.', 'yori')
 HIRA_EASY = L('{hiragana-n}は{kanji-n}より{easy-a}です', 'Hiragana lebih mudah daripada kanji.',
               'Hiragana is easier than kanji.', 'yori')
 NIGHT_DARK = L('{night}の{road}は{dark-a}です', 'Jalan pada malam hari gelap.',
-               'The road at night is dark.', 'yori')
+               'The road at night is dark.', None)
 WIND_STRONG = L('{today}は{wind}が{strong-a}です', 'Hari ini anginnya kencang.',
-                'The wind is strong today.', 'yori')
+                'The wind is strong today.', None)
 WIND_WEAK = L('{yesterday}より{wind}が{weak-a}です', 'Anginnya lebih pelan daripada kemarin.',
               'The wind is weaker than yesterday.', 'yori')
 PRICE_COMPARE = L('{shop}の{price-n}を{compare-v}', 'Membandingkan harga toko.',
-                  'Compare the shop prices.', 'yori')
+                  'Compare the shop prices.', None)
 PRICE_SAME = L('{two}つの{price-n}は{equal-same}です', 'Harga keduanya kira-kira sama.',
-               'The prices of the two are about the same.', 'yori')
+               'The prices of the two are about the same.', None)
 FEW_PEOPLE = L('{today}は{customer}が{few-a}です', 'Hari ini pelanggannya sedikit.',
-               'There are few customers today.', 'yori')
+               'There are few customers today.', None)
 
 ASK_SEASON = L('{summer}と{winter}と{dochira}が{like-na}ですか', 'Antara musim panas dan musim dingin, mana yang lebih kamu suka?',
                'Between summer and winter, which do you like better?', 'dochira')

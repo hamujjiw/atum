@@ -113,7 +113,7 @@ def _build():
                      'First I will stroll around Kurashiki, then I plan to buy souvenirs.', 'tsumori')
     YOTEI_KIMARU = L('{renkyuu}の{yotei}が{kimaru-v}と{tanoshimi}です',
                      'Kalau jadwal libur panjang sudah diputuskan, rasanya tidak sabar.',
-                     'Once the holiday schedule is decided, I look forward to it.', 'tsumori')
+                     'Once the holiday schedule is decided, I look forward to it.', None)
 
     # --- Langkah 3: te-mimasu ---
     SEKKAKU_TABE = L('{sekkaku}{okayama}へ来たから、{pafe}を{tabete}みます',
@@ -123,7 +123,7 @@ def _build():
     FUNE_NOTTE = L('{zettai}{boat}に{notte}みます', 'Saya pasti akan mencoba naik kapal.', "I'll definitely try riding the ferry.", 'te-mimasu')
     TAMESU_SHASHIN = L('{kurashiki}で{shashin-toru}のを{tamesu-v}',
                        'Saya mencoba memotret di Kurashiki.',
-                       'I try taking photos in Kurashiki.', 'te-mimasu')
+                       'I try taking photos in Kurashiki.', None)
     NAOSHIMA_ITTE = L('{sekkaku}だから、{naoshima}へ{go-te}みます',
                       'Mumpung ada kesempatan, saya akan mencoba pergi ke Naoshima.',
                       "Since we're here, I'll try going to Naoshima.", 'te-mimasu')

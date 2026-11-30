@@ -92,7 +92,7 @@ def _build():
     TORINIKU_OK = L('{chicken}と{beef}は{taberaremasu}', 'Kalau daging ayam dan sapi, saya bisa makan.', 'As for chicken and beef, I can eat them.', 'kanou')
     KANJI_NG = L('{kanji-n}が{not-yet}{yomemasen}', 'Saya belum bisa membaca kanji.', "I can't read kanji yet.", 'kanou-neg')
     UNTEN_NG = L('{car}は{untendekimasen}', 'Saya tidak bisa menyetir mobil.', "I can't drive a car.", 'kanou-neg')
-    AJI_GOOD = L('{momo}の{aji}は{delicious}です', 'Rasa buah persiknya enak.', 'The peach flavor is delicious.', 'kanou')
+    AJI_GOOD = L('{momo}の{aji}は{delicious}です', 'Rasa buah persiknya enak.', 'The peach flavor is delicious.', None)
 
     # --- Langkah 3: mou-kanou-neg & tempat ---
     MOU_TABE_NG = L('{onaka-ippai}です、{already}{taberaremasen}', 'Saya sudah kenyang sekali, sudah tidak bisa makan lagi.', "I'm completely full, I can't eat anymore.", 'mou-kanou-neg')
@@ -100,7 +100,7 @@ def _build():
     EKI_KAEMASU = L('{station}で{kibidango}と{momo}が{kaemasu}', 'Di stasiun bisa beli kibidango dan buah persik.', 'You can buy kibidango and peaches at the station.', 'kanou')
     MOU_NOMI_NG = L('{already}{taberaremasen}', 'Saya sudah tidak sanggup makan lagi.', "I can't eat anymore.", 'mou-kanou-neg')
     RYOKOU_MOMO = L('{travel}で{okayama}の{momo}が{taberaremasu}', 'Dalam perjalanan ini kita bisa makan persik Okayama.', 'On this trip we can eat Okayama peaches.', 'kanou')
-    ASK_PORK = L('{this-n}{cooking}に{pork}が{aru-masu}か', 'Apakah di masakan ini ada daging babi?', 'Is there pork in this dish?', 'kanou-neg')
+    ASK_PORK = L('{this-n}{cooking}に{pork}が{aru-masu}か', 'Apakah di masakan ini ada daging babi?', 'Is there pork in this dish?', None)
     NO_PORK_OK = L('{no}、{chicken}ですから{taberaremasu}', 'Tidak, karena ini daging ayam, kamu bisa memakannya.', "No, it's chicken so you can eat it.", 'kanou')
 
     groups = {

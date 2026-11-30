@@ -49,7 +49,10 @@ export function checkPawCourse(paw, priorWords, clips, items, priorLexicon) {
   const targets = Object.keys(paw.patterns)
   const isTaught = (key) => need(taught.has(key), `kata belum dikenalkan: ${key}`)
   const line = (entry, audio) => {
-    need(patterns.has(entry.pattern), `pola belum dikenalkan: ${entry.pattern}`)
+    need(
+      entry.pattern === null || patterns.has(entry.pattern),
+      `pola belum dikenalkan: ${entry.pattern}`,
+    )
     entry.words.forEach(isTaught)
     if (audio) need(clips[entry.jp], `klip latihan/kartu tidak ada: ${entry.jp}`)
   }

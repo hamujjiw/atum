@@ -78,7 +78,7 @@ EXP_OKONOMI_EAT = L('{many-times}{okonomiyaki}を{eat-ta}{koto}が{aru-masu}',
 EXP_MANGA = L('{this-n}{manga}を{read-ta}{koto}が{aru-masu}', 'Saya pernah membaca manga ini.',
               'I have read this manga before.', 'ta-koto')
 GOOD_EXP = L('{hiroshima}の{travel}は{good}{experience}でした', 'Wisata ke Hiroshima adalah pengalaman yang bagus.',
-             'The Hiroshima trip was a good experience.', 'ta-koto')
+             'The Hiroshima trip was a good experience.', None)
 
 AFTER_WASH = L('{wash-te-kara}、{breakfast}を{eat-masu}', 'Setelah mencuci, saya sarapan.',
                'After washing, I eat breakfast.', 'te-kara')
@@ -90,7 +90,7 @@ AFTER_PEACE = L('{peace-park}へ{go-te-kara}、{castle}を{watch-masu}',
                 'Setelah pergi ke Taman Perdamaian, saya melihat kastel.',
                 'After going to Peace Park, I visit the castle.', 'te-kara')
 TEMPLE_LINE = L('{temple}の{toki}、{front}に{line-up}', 'Saat di kuil Buddha, mengantre di depan.',
-                'When at the Buddhist temple, line up in front.', 'te-kara')
+                'When at the Buddhist temple, line up in front.', None)
 
 BECOME_WARM = L('{spring}は{warm-ku}{naru-masu}', 'Pada musim semi cuaca menjadi hangat.',
                 'In spring it becomes warm.', 'ni-naru')

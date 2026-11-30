@@ -98,7 +98,7 @@ YES_MIYAJIMA = L('{yes}、{miyajima}へ{go-tai}です', 'Ya, saya ingin pergi ke
 GO_SHOPPING = L('{department}へ{shopping}に{go-masu}', 'Saya pergi ke toserba untuk berbelanja.',
                 'I go to the department store to shop.', 'ni-iku')
 GO_STROLL_RIVER = L('{river}と{pond}の{near}へ{stroll-mashou}', 'Ayo jalan-jalan ke dekat sungai dan kolam.',
-                    'Let us take a walk near the river and pond.', 'ni-iku')
+                    'Let us take a walk near the river and pond.', None)
 GO_EAT_RAMEN = L('{town}へ{ramen}をたべに{go-masu}', 'Saya pergi ke kota untuk makan ramen.',
                  'I go to town to eat ramen.', 'ni-iku')
 GO_SEE_SHRINE = L('{miyajima}へ{shrine}をみに{go-masu}', 'Saya pergi ke Miyajima untuk melihat kuil.',
@@ -106,8 +106,8 @@ GO_SEE_SHRINE = L('{miyajima}へ{shrine}をみに{go-masu}', 'Saya pergi ke Miya
 GO_SWIM_POOL = L('{pool}へおよぎに{go-masu}', 'Saya pergi ke kolam renang untuk berenang.',
                  'I go to the pool to swim.', 'ni-iku')
 ASK_ALREADY = L('{already}{lunch}を{eat-mashita}か', 'Apakah kamu sudah makan siang?',
-                'Have you already eaten lunch?', 'ni-iku')
-NOT_YET_ANS = L('{no}、{not-yet}です', 'Belum.', 'No, not yet.', 'ni-iku')
+                'Have you already eaten lunch?', None)
+NOT_YET_ANS = L('{no}、{not-yet}です', 'Belum.', 'No, not yet.', None)
 
 GROUPS = {
     'nature': ['mountain', 'river', 'pond', 'scenery'],

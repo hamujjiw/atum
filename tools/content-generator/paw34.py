@@ -66,7 +66,7 @@ KURE_GRANDMA = L('{grandma}が{sweets}を{give-me-mashita}', 'Nenek memberi saya
 KURE_MOTHER = L('{mother}が{scarf-n}を{give-me-mashita}', 'Ibu memberi saya syal.',
                 'My mother gave me a scarf.', 'give-receive')
 GRANDMA_GLAD = L('{grandma}はとても{glad-mashita}', 'Nenek sangat senang.',
-                 'Grandma was very glad.', 'give-receive')
+                 'Grandma was very glad.', None)
 ASK_FROM_WHO = L('{who}に{this-n}{scarf-n}を{receive-mashita}か', 'Dari siapa kamu menerima syal ini?',
                  'Who did you receive this scarf from?', 'give-receive')
 ANS_FROM_MOTHER = L('{mother}に{receive-mashita}', 'Saya menerimanya dari ibu.',
@@ -89,7 +89,7 @@ TE_MORAU_BUY = L('{older-sister}に{book}を{buy-te}{receive-masu}',
                  'I have my older sister buy a book for me.', 'te-ageru-morau')
 TE_PLAIN_PAIR = L('{present}を{give-v}、{receive-v}、{give-me-v}。{glad-v}、{guide-v}',
                   'Memberi, menerima, diberi; gembira dan memandu.',
-                  'Give, receive, be given; be glad and guide.', 'te-ageru-morau')
+                  'Give, receive, be given; be glad and guide.', 'give-receive')
 
 KURE_TEACH = L('{teacher}が{japanese-lang}を{teach-te}{give-me-mashita}',
                'Guru mengajari saya bahasa Jepang.',

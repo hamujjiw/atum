@@ -76,7 +76,7 @@ TEMO_TIRED = L('{tired-temo}、{every-day}{study-masu}', 'Walaupun lelah, saya b
 TEMO_COLD = L('{cold-temo}、{sea}へ{go-tai}です', 'Walaupun dingin, saya ingin pergi ke laut.',
               'Even if it is cold, I want to go to the sea.', 'temo-conc')
 FIRE_SOIL = L('{fire-n}と{soil-n}は{safe-na}に{keep-rule}', 'Menjaga api dan tanah dengan aman.',
-              'Keep fire and soil safe.', 'temo-conc')
+              'Keep fire and soil safe.', None)
 
 BYE_MEMORY = L('{hiroshima}の{memory-n}は{most}{good}{experience}でした',
                'Kenangan Hiroshima adalah pengalaman terbaik.',

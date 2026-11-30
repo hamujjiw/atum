@@ -62,7 +62,7 @@ SAY_POST = L('{post-office}に{go-masu}', 'Saya pergi ke kantor pos.', "I'm goin
 HOME_SIX = L('{six}{hour-o}に{house}に{return-masu}', 'Saya pulang ke rumah jam enam.', 'I go home at six.', 'ni-iku')
 ARRIVE_NINE = L('{eight}{hour-o}に{station}に{arrive-masu}', 'Saya tiba di stasiun jam delapan.',
                 'I arrive at the station at eight.', 'ni-iku')
-ENTER_BANK = L('{bank}に{enter-masu}', 'Saya masuk ke bank.', 'I go into the bank.', 'ni-iku')
+ENTER_BANK = L('{bank}に{enter-masu}', 'Saya masuk ke bank.', 'I go into the bank.', None)
 
 HOSPITAL_HE = L('{hospital}へ{go-masu}', 'Saya pergi ke rumah sakit.', "I'm going to the hospital.", 'he-iku')
 TOWN_HE = L('{town}へ{go-masu}', 'Saya pergi ke kota.', "I'm going into town.", 'he-iku')

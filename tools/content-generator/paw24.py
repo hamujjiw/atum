@@ -76,14 +76,14 @@ CARRIERS += [
 
 MAY_PHOTO = L('{here}で{photo}を{take-photo-te}もいいですか', 'Bolehkah saya memotret di sini?',
               'May I take photos here?', 'temoii')
-YES_FINE = L('{yes}、いいですよ', 'Ya, boleh.', 'Yes, go ahead.', 'temoii')
+YES_FINE = L('{yes}、いいですよ', 'Ya, boleh.', 'Yes, go ahead.', None)
 MAY_SIT = L('{here}に{sit-te}もいいですか', 'Bolehkah saya duduk di sini?', 'May I sit here?', 'temoii')
 MAY_USE = L('{this-n}{pen}を{use-te}もいいですか', 'Bolehkah saya memakai pena ini?',
             'May I use this pen?', 'temoii')
 MAY_BORROW = L('{this-n}{book}を{borrow-te}もいいですか', 'Bolehkah saya meminjam buku ini?',
                'May I borrow this book?', 'temoii')
 MAY_ENTER = L('{here}に{enter-te}もいいですか', 'Bolehkah saya masuk ke sini?', 'May I enter here?', 'temoii')
-LEND_PLEASE = L('{umbrella}を{lend-te}ください', 'Tolong pinjamkan payungnya.', 'Please lend me an umbrella.', 'temoii')
+LEND_PLEASE = L('{umbrella}を{lend-te}ください', 'Tolong pinjamkan payungnya.', 'Please lend me an umbrella.', None)
 
 NO_PHOTO = L('{here}で{photo}を{take-photo-te}はいけません', 'Dilarang memotret di sini.',
              'You must not take photos here.', 'tewa-ikemasen')
@@ -91,11 +91,11 @@ NO_ENTER = L('{here}に{enter-te}はいけません', 'Dilarang masuk ke sini.',
 NO_TOUCH = L('{deer}に{touch-te}はいけません', 'Dilarang menyentuh rusa.', 'You must not touch the deer.', 'tewa-ikemasen')
 NO_USE = L('{here}で{car}を{use-te}はいけません', 'Dilarang memakai mobil di sini.',
            'You must not use a car here.', 'tewa-ikemasen')
-NO_DAME = L('{no}、{dame-na}です', 'Tidak, tidak boleh.', 'No, that is not allowed.', 'tewa-ikemasen')
+NO_DAME = L('{no}、{dame-na}です', 'Tidak, tidak boleh.', 'No, that is not allowed.', None)
 PHOTO_PROHIBITED = L('{photo}は{prohibited}です', 'Dilarang memotret (papan tanda).',
-                     'Photography is prohibited.', 'tewa-ikemasen')
-PUSH_DOOR = L('{this-n}{door}を{push-te}ください', 'Tolong dorong pintu ini.', 'Please push this door.', 'tewa-ikemasen')
-PULL_DOOR = L('{that-n}{door}を{pull-te}ください', 'Tolong tarik pintu itu.', 'Please pull that door.', 'tewa-ikemasen')
+                     'Photography is prohibited.', None)
+PUSH_DOOR = L('{this-n}{door}を{push-te}ください', 'Tolong dorong pintu ini.', 'Please push this door.', None)
+PULL_DOOR = L('{that-n}{door}を{pull-te}ください', 'Tolong tarik pintu itu.', 'Please pull that door.', None)
 
 EXIT_TURN_RIGHT = L('{east-exit}を{leave-te}、{right}に{turn-te}ください',
                     'Keluar dari pintu timur, lalu belok kanan.',
@@ -111,9 +111,9 @@ WEST_TO_HONDORI = L('{west-exit}を{leave-te}、{hondori}へ{go-masu}',
                     'Exit the west gate, then go to Hondōri Street.', 'te-seq')
 NORTH_SOUTH = L('{north-exit}と{south-exit}の{middle}に{shop}が{aru-masu}',
                 'Di tengah antara pintu utara dan pintu selatan ada toko.',
-                'There is a shop right between the north exit and south exit.', 'te-seq')
+                'There is a shop right between the north exit and south exit.', None)
 COMPASS_FOUR = L('{east}と{west}と{south}と{north}です', 'Timur, barat, selatan, dan utara.',
-                 'East, west, south, and north.', 'te-seq')
+                 'East, west, south, and north.', None)
 
 GROUPS = {
     'compass': ['east', 'west', 'south', 'mouth', 'middle'],

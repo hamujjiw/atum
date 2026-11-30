@@ -120,7 +120,7 @@ def _build():
                        'An event is being held at the art museum.', 'ukemi-de')
     BIKKURI_LINE = L('{wallet}を{otoshite}、{bikkuri-suru}',
                      'Saya menjatuhkan dompet dan terkejut.',
-                     'I dropped my wallet and was surprised.', 'ukemi')
+                     'I dropped my wallet and was surprised.', None)
 
     groups = {
         'actions1': ['nusumu-v', 'kowasu-v', 'waru-v', 'fumu-v', 'manindensha', 'nuremashita'],

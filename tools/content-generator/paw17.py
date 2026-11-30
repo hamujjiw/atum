@@ -92,9 +92,9 @@ FROM_INDONESIA = L('{indonesia}から{come-mashita}', 'Saya datang dari Indonesi
 FROM_FOREIGN = L('{foreign}から{come-mashita}', 'Saya datang dari luar negeri.', 'I came from abroad.', 'kara-kimashita')
 FROM_AIRPORT = L('{airport}から{come-mashita}', 'Saya datang dari bandara.', 'I came from the airport.', 'kara-kimashita')
 WHERE_FROM = L('{where}から{come-mashita}か', 'Kamu datang dari mana?', 'Where did you come from?', 'kara-kimashita')
-HOTEL_HOW = L('{hotel}は{dou}ですか', 'Hotelnya bagaimana?', "How's the hotel?", 'mashita')
-REALLY = L('{really}ですか', 'Benarkah?', 'Really?', 'mashita')
-THANKS = L('{doumo}{thanks}', 'Terima kasih banyak.', 'Thanks a lot.', 'mashita')
+HOTEL_HOW = L('{hotel}は{dou}ですか', 'Hotelnya bagaimana?', "How's the hotel?", None)
+REALLY = L('{really}ですか', 'Benarkah?', 'Really?', None)
+THANKS = L('{doumo}{thanks}', 'Terima kasih banyak.', 'Thanks a lot.', None)
 
 GROUPS = {
     'trip': ['travel', 'foreign', 'airport', 'hotel'],

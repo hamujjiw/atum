@@ -82,8 +82,8 @@ NOT_QUIET_TOWN = L('{this-n}{town}は{not-quiet}', 'Kota ini tidak sepi.', 'This
 NOT_AT_ALL_SPICY = L('{not-at-all}{not-spicy}', 'Sama sekali tidak pedas.', 'Not spicy at all.', 'adj-neg')
 NOT_AT_ALL_EXP = L('{ferry}は{not-at-all}{not-expensive}', 'Ferinya sama sekali tidak mahal.',
                    'The ferry is not expensive at all.', 'adj-neg')
-ISLAND_LOVELY = L('{this-n}{island}は{very}{lovely}です', 'Pulau ini sangat indah.', 'This island is very lovely.', 'suki')
-SHRINE_FAMOUS = L('{that-n}{shrine}は{famous}です', 'Kuil Shinto itu terkenal.', 'That shrine is famous.', 'suki')
+ISLAND_LOVELY = L('{this-n}{island}は{very}{lovely}です', 'Pulau ini sangat indah.', 'This island is very lovely.', None)
+SHRINE_FAMOUS = L('{that-n}{shrine}は{famous}です', 'Kuil Shinto itu terkenal.', 'That shrine is famous.', None)
 
 WHY_LIKE = L('{why}{okonomiyaki}が{like-na}ですか', 'Mengapa kamu suka okonomiyaki?',
              'Why do you like okonomiyaki?', 'kara-why')
@@ -95,9 +95,9 @@ LIKE_BECAUSE = L('{delicious}ですから、{okonomiyaki}が{like-na}です', 'K
 GO_ISLAND_WHY = L('{island}は{lovely}ですから、{ferry}で{go-masu}', 'Karena pulaunya indah, saya pergi naik feri.',
                   'Because the island is lovely, I go by ferry.', 'kara-why')
 PARK_TREES = L('{park}に{tree}と{leaf}が{aru-masu}', 'Di taman ada pohon dan daun.',
-               'There are trees and leaves in the park.', 'suki')
+               'There are trees and leaves in the park.', None)
 WOODS_SEPARATE = L('{woods}の{boat}は{separate}です', 'Perahu di hutan itu berbeda.',
-                   'The boat by the woods is a different one.', 'suki')
+                   'The boat by the woods is a different one.', None)
 
 GROUPS = {
     'nature': ['tree', 'leaf', 'woods', 'deer'],
