@@ -7,11 +7,14 @@ import {
   feedMilestones,
   feedPromptDue,
   recordFeedMilestones,
+  recoverGuestKanaPrompt,
   shownFeedPrompt,
 } from '../../src/domain/feedAtum.ts'
 import { KANA_GROUPS, PAW_KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import { initialState } from '../../src/services/local/store.ts'
 import courseJson from '../../content/stages.json' with { type: 'json' }
+import kanaJson from '../../content/kana.json' with { type: 'json' }
+import { applyAnswers, newSrsItem } from '../../src/domain/srs.ts'
 
 const course = courseJson as Course
 const now = 1_796_000_000_000
@@ -22,6 +25,14 @@ function learner() {
   const state = accountState('new', now - day)
   state.auth = { status: 'linked', provider: 'email', uid: 'learner' }
   state.progress.kana = { version: 1, passed: {} }
+  return state
+}
+
+function learnedRows(count: number, at = now) {
+  const state = learner()
+  for (const cell of kanaJson.hira.gojuon.slice(0, count).flat()) {
+    if (cell) state.srs.items[cell.id] = newSrsItem(at)
+  }
   return state
 }
 
@@ -63,24 +74,36 @@ test('Feed schedule: a daily-goal credit is not a lesson, but a played session i
   ).toContain('first-lesson')
 })
 
-test('Feed schedule: three kana groups while locked, then kana pass, never failed attempts', () => {
-  const before = learner()
-  const two = structuredClone(before)
-  two.progress.kana!.passed = Object.fromEntries(
-    KANA_GROUPS.slice(0, 2).map(({ id }) => [id, true]),
-  )
-  expect(recordFeedMilestones(before, two, course, now)).toBe(two)
-  const three = structuredClone(two)
-  three.progress.kana!.passed[KANA_GROUPS[2]!.id] = true
-  const queued = recordFeedMilestones(two, three, course, now)
-  expect(queued.user!.settings.feedPrompt?.handled).toEqual(['kana-three'])
-  expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
+test('Feed schedule: three learned kana rows while locked, for guests and accounts', () => {
+  for (const status of ['guest', 'linked'] as const) {
+    const two = learnedRows(2)
+    const three = learnedRows(3)
+    two.auth = three.auth = { status, provider: null }
+    expect(feedMilestones(two, course)).not.toContain('kana-three')
+    const partial = structuredClone(three)
+    delete partial.srs.items['kana:hira:so']
+    expect(feedMilestones(partial, course)).not.toContain('kana-three')
+    const unlearned = structuredClone(three)
+    unlearned.srs.items['kana:hira:so']!.lvl = 0
+    expect(feedMilestones(unlearned, course)).not.toContain('kana-three')
+    const queued = recordFeedMilestones(two, three, course, now)
+    expect(queued.user!.settings.feedPrompt?.handled).toEqual(['kana-three'])
+    expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
+  }
+})
 
-  const passed = structuredClone(queued)
+test('Feed schedule: kana exams are separate from learned rows; failed attempts never count', () => {
+  const before = learner()
+  const threeExams = structuredClone(before)
+  threeExams.progress.kana!.passed = Object.fromEntries(
+    KANA_GROUPS.slice(0, 3).map(({ id }) => [id, true]),
+  )
+  expect(feedMilestones(threeExams, course)).not.toContain('kana-three')
+  const passed = structuredClone(before)
   passed.progress.kana!.passed = Object.fromEntries(PAW_KANA_GROUPS.map(({ id }) => [id, true]))
   expect(
-    recordFeedMilestones(queued, passed, course, now).user!.settings.feedPrompt?.handled,
-  ).toContain('kana-passed')
+    recordFeedMilestones(before, passed, course, now).user!.settings.feedPrompt?.handled,
+  ).toEqual(['kana-passed'])
   const failed = structuredClone(before)
   failed.progress.kana!.attempts = { 'hira-basic': 10 }
   expect(recordFeedMilestones(before, failed, course, now)).toBe(failed)
@@ -88,6 +111,57 @@ test('Feed schedule: three kana groups while locked, then kana pass, never faile
   legacy.progress.kana = { version: 1 } as typeof legacy.progress.kana
   expect(feedMilestones(legacy, course)).not.toContain('kana-three')
   expect(recordFeedMilestones(legacy, before, course, now)).toBe(before)
+})
+
+test('Feed schedule: recover the recent missed guest rows once, never old or remote history', () => {
+  const guest = learnedRows(3, now - day / 2)
+  guest.auth = { status: 'guest', provider: null }
+  const recovered = recoverGuestKanaPrompt(guest, now)
+  expect(recovered.user!.settings.feedPrompt?.pendingAt).toBe(now - day / 2)
+  expect(recovered.user!.settings.feedPrompt?.handled).toEqual(['kana-three'])
+  expect(recoverGuestKanaPrompt(recovered, now)).toBe(recovered)
+  expect(recoverGuestKanaPrompt(guest, now + day)).toBe(guest)
+  const account = structuredClone(guest)
+  account.auth = { status: 'linked', provider: 'email' }
+  expect(recoverGuestKanaPrompt(account, now)).toBe(account)
+  guest.user!.settings.feedPrompt = shownFeedPrompt({ handled: [] }, now - day)
+  const suppressed = recoverGuestKanaPrompt(guest, now)
+  expect(suppressed.user!.settings.feedPrompt?.handled).toEqual(['kana-three'])
+  expect(suppressed.user!.settings.feedPrompt?.pendingAt).toBeUndefined()
+  expect(recoverGuestKanaPrompt(suppressed, now + FEED_COOLDOWN)).toBe(suppressed)
+})
+
+test('Feed schedule: reviewing old kana cannot renew the expired guest invitation', () => {
+  for (const correct of [true, false]) {
+    const guest = learnedRows(3, now - 2 * day)
+    guest.auth = { status: 'guest', provider: null }
+    // One refreshed character per old row used to make the entire milestone seem new.
+    const answers = kanaJson.hira.gojuon.slice(0, 3).map((row) => ({
+      itemIds: [row[0]!.id],
+      correct,
+    }))
+    guest.srs.items = applyAnswers(guest.srs.items, answers, now).items
+    expect(recoverGuestKanaPrompt(guest, now)).toBe(guest)
+    guest.srs.items = applyAnswers(
+      guest.srs.items,
+      Object.keys(guest.srs.items).map((id) => ({
+        itemIds: [id],
+        correct,
+      })),
+      now,
+    ).items
+    expect(recoverGuestKanaPrompt(guest, now)).toBe(guest)
+  }
+  const recent = learnedRows(3, now - day / 2)
+  recent.auth = { status: 'guest', provider: null }
+  recent.srs.items = applyAnswers(
+    recent.srs.items,
+    [{ itemIds: ['kana:hira:a'], correct: true }],
+    now,
+  ).items
+  expect(recoverGuestKanaPrompt(recent, now).user!.settings.feedPrompt?.pendingAt).toBe(
+    now - day / 2,
+  )
 })
 
 test('Feed schedule: Paw 5, city exams and the first seven-day streak are separate achievements', () => {
