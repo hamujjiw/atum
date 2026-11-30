@@ -115,7 +115,7 @@ export function PawFlow({
     return (
       <PawSummary
         number={Number(id.replace('paw-', ''))}
-        milestone={step.key === 'palm' && current.index === current.total - 1}
+        milestone={replay === -1 && step.key === 'palm' && current.index === current.total - 1}
         play={play}
         outcome={outcome}
         questionCount={session.questions.length}

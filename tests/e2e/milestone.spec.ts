@@ -185,6 +185,40 @@ test('kana unlock animation finishes in place and introduces Atum before choosin
   await fits(page)
 })
 
+test('replaying a completed palm after next-day review keeps evidence without first-completion guidance', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.progress.kana = passedKana()
+  const completedAt = Date.now() - 2 * 24 * 60 * 60 * 1000
+  for (const step of paw01.steps) {
+    state.progress.lessons[`paw-01:${step.key}`] = {
+      sessionsDone: step.sessions!.length,
+      bestAccuracy: 0.9,
+      timesCompleted: 1,
+      completedAt: completedAt + (step.key === 'review' ? 24 * 60 * 60 * 1000 : 0),
+    }
+  }
+  await seedAccount(page, state)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/pelajaran/paw-01?langkah=palm')
+  await play01(page, 'palm', 0)
+  await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Paw 1 selesai!', exact: true })).toHaveCount(0)
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => JSON.parse(localStorage.getItem('atum:v1')!).progress.lessons['paw-01:palm'],
+      ),
+    )
+    .toMatchObject({ completedAt, sessionsDone: 1, timesCompleted: 2 })
+  for (let step = 0; step < 8 && !page.url().endsWith('/belajar'); step++) {
+    await expect(guide(page)).toHaveCount(0)
+    await next(page).click()
+  }
+  await expect(page).toHaveURL(/\/belajar$/)
+})
+
 test('finishing the actual Paw palm celebrates only after saving its final evidence', async ({
   page,
 }) => {
