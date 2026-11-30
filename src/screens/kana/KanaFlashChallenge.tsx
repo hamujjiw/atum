@@ -145,24 +145,23 @@ export function KanaFlashChallenge() {
   if (!run || !question) {
     const name = t.kana.tabs[kanaScript]
     return (
-      <div className={player.screen}>
-        <div className={player.top}>
-          <IconButton icon="close" label={t.common.close} onClick={back} />
-        </div>
+      <div className={cx(player.screen, styles.introScreen)}>
         <div className={styles.intro}>
           <span className={styles.introIcon}>
             <Icon name="bolt" size={40} />
           </span>
           <h1 className={styles.title}>{t.kana.flashLabel(name)}</h1>
-          <p className={styles.muted}>{t.kana.flashBody}</p>
-          <span className={styles.best}>
-            {best > 0 ? t.review.flash.best(best) : t.review.flash.noBest}
-          </span>
+          <p className={styles.muted}>{best > 0 ? t.kana.flashBest(best) : t.kana.flashBody}</p>
         </div>
-        <div className={player.foot}>
-          <Button block onClick={start}>
-            {t.review.flash.start}
-          </Button>
+        <div className={player.dock}>
+          <div className={player.foot}>
+            <Button block onClick={start}>
+              {t.review.flash.start}
+            </Button>
+            <Button block variant="ghost" onClick={back}>
+              {t.review.flash.back}
+            </Button>
+          </div>
         </div>
       </div>
     )
@@ -170,7 +169,7 @@ export function KanaFlashChallenge() {
 
   const seconds = Math.ceil(left / 1000)
   return (
-    <div className={player.screen}>
+    <div className={cx(player.screen, player.centerExercises, styles.activeScreen)}>
       <div className={player.top}>
         <IconButton icon="close" label={t.common.close} onClick={back} />
         <div className={styles.timer}>

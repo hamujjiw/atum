@@ -73,6 +73,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
     return (
       <LessonPlayer
         kanaStage={kanaScript !== 'kanji'}
+        centerExercises
         questions={plan.questions}
         items={kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById}
         romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}
