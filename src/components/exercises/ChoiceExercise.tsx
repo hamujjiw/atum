@@ -245,6 +245,7 @@ export function ChoiceExercise({
         audio={meaningAudio}
         newIds={newIds}
         openIds={openIds}
+        furigana={!(kanjiDrill && question.bare)}
         kanji={single}
       />
     )
