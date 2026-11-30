@@ -83,6 +83,7 @@ test('furigana glyph besar: posisi native valid, pergeseran bacaan ditolak', asy
   await setup(page, CONFIGS[1]!)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('radio', { name: 'N5', exact: true }).click()
   await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   await page.getByRole('button', { name: /^人[,、]/ }).click()
   await page.getByRole('dialog').waitFor()
@@ -129,6 +130,7 @@ for (const config of CONFIGS) {
     const tally: Tally = { rubies: 0, failures: [] }
     await page.goto('/kata')
     await expect(page.getByRole('heading', { name: 'Koleksi kata' })).toBeVisible()
+    await page.getByRole('radio', { name: 'N5', exact: true }).click()
     await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
     const cards = page.locator('main button, [role="main"] button').filter({ hasText: /[一-龯]/ })
     const showMore = page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ })
