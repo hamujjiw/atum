@@ -20,6 +20,7 @@ import { audioService, progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
+import { StreakScreen } from '../lesson/Summary'
 import styles from './Flash.module.css'
 
 /** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
@@ -46,6 +47,7 @@ export function FlashChallenge() {
   const [picked, setPicked] = useState<string | null>(null)
   const [bonus, setBonus] = useState(0)
   const [outcome, setOutcome] = useState<FlashOutcome | null>(null)
+  const [streakShown, setStreakShown] = useState(false)
   const finishing = useRef(false)
   const best = progress.lessons[FLASH_KEY]?.bestAccuracy ?? 0
 
@@ -71,6 +73,7 @@ export function FlashChallenge() {
     const deck = buildFlashDeck(srs.items, itemsById, scope, audioService.hasVoice)
     finishing.current = false
     setOutcome(null)
+    setStreakShown(false)
     setPicked(null)
     setNow(Date.now())
     setRun({
@@ -107,6 +110,17 @@ export function FlashChallenge() {
   }
 
   if (outcome && run) {
+    const exit = (
+      <>
+        <Button block onClick={start} autoFocus>
+          {t.review.flash.again}
+        </Button>
+        <Button block variant="ghost" onClick={() => navigate('/ulangan')}>
+          {t.review.flash.back}
+        </Button>
+      </>
+    )
+    if (streakShown) return <StreakScreen outcome={outcome} actions={exit} />
     return (
       <div className={cx(player.screen, styles.result)}>
         <div className={styles.resultBody}>
@@ -124,12 +138,13 @@ export function FlashChallenge() {
           </span>
         </div>
         <div className={player.foot}>
-          <Button block onClick={start} autoFocus>
-            {t.review.flash.again}
-          </Button>
-          <Button block variant="ghost" onClick={() => navigate('/ulangan')}>
-            {t.review.flash.back}
-          </Button>
+          {outcome.streak.increased ? (
+            <Button block onClick={() => setStreakShown(true)} autoFocus>
+              {t.common.continue}
+            </Button>
+          ) : (
+            exit
+          )}
         </div>
       </div>
     )

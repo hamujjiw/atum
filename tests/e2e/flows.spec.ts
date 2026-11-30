@@ -1253,6 +1253,14 @@ test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ 
     () => JSON.parse(localStorage.getItem('atum:v1') ?? '{}').progress.lessons.kilat,
   )
   expect(kilat.timesCompleted).toBe(1)
+  // Kegiatan pertama hari itu menaikkan streak, jadi layar streak muncul sekali (pemilik, 30 November 2026).
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+  await page.getByRole('button', { name: 'Main lagi' }).click()
+  await expect(page.getByText(/^Skor/)).toBeVisible()
+  await page.clock.fastForward(61_000)
+  await expect(page.getByText(/Waktu habis!|Rekor baru!/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Main lagi' }).click()
   await expect(page.getByText(/^Skor/)).toBeVisible()
 })

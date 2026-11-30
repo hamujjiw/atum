@@ -58,6 +58,56 @@ interface SummaryProps {
   actions: ReactNode
 }
 
+/** Layar streak: hanya di kegiatan yang menaikkan streak hari itu. */
+export function StreakStep({
+  outcome,
+  activityDays,
+}: {
+  outcome: Outcome
+  activityDays?: readonly string[]
+}) {
+  return (
+    <>
+      {outcome.streak.current > 0 && (
+        <div className={cx(styles.streakHero, styles.rise)}>
+          <StreakFlame increased={outcome.streak.increased} celebrate />
+          <h1 className={styles.streakHeading}>
+            <StreakCount {...outcome.streak} />
+            <span>{t.summary.streakDays}</span>
+          </h1>
+        </div>
+      )}
+      <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
+      <Card
+        className={cx(styles.goalCard, styles.rise)}
+        style={delay(outcome.streak.increased ? 3100 : 1500)}
+      >
+        <DailyGoalRing {...outcome.goal} size={56} wait={outcome.streak.increased ? 3150 : 1550} />
+        <div className={styles.goalText}>
+          <strong className={styles.habitValue}>
+            {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
+          </strong>
+          <span className={styles.habitLabel}>
+            {outcome.goal.done >= outcome.goal.target ? t.summary.targetDone : t.summary.target}
+          </span>
+        </div>
+      </Card>
+    </>
+  )
+}
+
+/** Layar streak berdiri sendiri untuk hasil yang tidak memakai Summary (tantangan kilat, tes lompat). */
+export function StreakScreen({ outcome, actions }: { outcome: Outcome; actions: ReactNode }) {
+  return (
+    <div className={styles.summary} data-summary-step="streak">
+      <div className={cx(styles.summaryBody, styles.rewardBody, styles.streakBody)}>
+        <StreakStep outcome={outcome} />
+      </div>
+      <div className={styles.footer}>{actions}</div>
+    </div>
+  )
+}
+
 const SPARKS = 14
 const AWARD_START = 420
 const AWARD_DURATION = 700
@@ -463,40 +513,7 @@ export function Summary({
               )}
             </>
           )}
-          {step === 'streak' && (
-            <>
-              {outcome.streak.current > 0 && (
-                <div className={cx(styles.streakHero, styles.rise)}>
-                  <StreakFlame increased={outcome.streak.increased} celebrate />
-                  <h1 className={styles.streakHeading}>
-                    <StreakCount {...outcome.streak} />
-                    <span>{t.summary.streakDays}</span>
-                  </h1>
-                </div>
-              )}
-              <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
-              <Card
-                className={cx(styles.goalCard, styles.rise)}
-                style={delay(outcome.streak.increased ? 3100 : 1500)}
-              >
-                <DailyGoalRing
-                  {...outcome.goal}
-                  size={56}
-                  wait={outcome.streak.increased ? 3150 : 1550}
-                />
-                <div className={styles.goalText}>
-                  <strong className={styles.habitValue}>
-                    {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
-                  </strong>
-                  <span className={styles.habitLabel}>
-                    {outcome.goal.done >= outcome.goal.target
-                      ? t.summary.targetDone
-                      : t.summary.target}
-                  </span>
-                </div>
-              </Card>
-            </>
-          )}
+          {step === 'streak' && <StreakStep outcome={outcome} activityDays={activityDays} />}
           {step === 'goal' && (
             <div className={cx(styles.goalHero, styles.rise)}>
               <DailyGoalRing {...outcome.goal} size={112} wait={400} />

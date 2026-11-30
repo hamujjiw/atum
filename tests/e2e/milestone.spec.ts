@@ -264,3 +264,18 @@ async function fits(page: Page) {
   expect(overflow.x).toBeLessThanOrEqual(1)
   expect(overflow.y).toBeLessThanOrEqual(1)
 }
+
+// Tes lompat yang jadi kegiatan pertama hari itu tetap menampilkan layar streak sekali (pemilik, 30 November 2026).
+test('skip: streak yang naik mendapat layar streak sebelum hadiah', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/_ringkasan?mode=milestone&kind=skip&streak=1')
+  await next(page).click()
+  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+  await expect(page.getByText('hari streak', { exact: true })).toBeVisible()
+  await next(page).click()
+  await expect(page.locator('[data-milestone-step="rewards"]')).toBeVisible()
+  await page.goto('/_ringkasan?mode=milestone&kind=skip')
+  await next(page).click()
+  await expect(page.locator('[data-summary-step="streak"]')).toHaveCount(0)
+  await expect(page.locator('[data-milestone-step="rewards"]')).toBeVisible()
+})
