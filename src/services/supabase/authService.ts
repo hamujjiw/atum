@@ -50,7 +50,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
 
   async function connect(session: Session, name?: string): Promise<AuthResult> {
     try {
-      await sync.connect(session, name)
+      await sync.connect(session, name, true)
       return OK
     } catch (syncError) {
       return failure(syncError as { code?: string })

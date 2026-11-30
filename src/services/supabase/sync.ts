@@ -290,7 +290,8 @@ export function createSync(supabase: SupabaseClient) {
         },
       })
       // Tamu yang masuk ke akun lama membawa lemarinya: saldo terbesar dan klaim digabung (Ekonomi Koban 5.2).
-      const guestCloset = local.auth.status === 'guest' ? migrate(local).user?.closet : undefined
+      const guestCloset =
+        local.auth.status === 'guest' && !local.demo.admin ? migrate(local).user?.closet : undefined
       const accountCloset = merged.user?.closet
       const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
       const closetChanged =
@@ -350,8 +351,14 @@ export function createSync(supabase: SupabaseClient) {
   }
 
   return {
-    connect(session: Session, name?: string): Promise<void> {
-      if (connectedUid === session.user.id) return Promise.resolve()
+    /**
+     * `signIn`: pengguna baru saja masuk sendiri. Kalau perangkat sedang memakai data lain (misalnya admin di data
+     * demo), akunnya disambungkan ulang walaupun sesinya sama, supaya progres akun kembali.
+     */
+    connect(session: Session, name?: string, signIn = false): Promise<void> {
+      const uid = session.user.id
+      if (connectedUid === uid && (!signIn || store.getState().auth.uid === uid))
+        return Promise.resolve()
       connecting ??= run(session, name).finally(() => {
         connecting = null
       })

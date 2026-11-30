@@ -521,6 +521,29 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   expect((await localState(page)).user.displayName).toBe('Rina')
 })
 
+test('akun: admin di data demo yang masuk lagi ke akunnya mendapat progres akunnya kembali', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.seed('admins', { user_id: RINA.id })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  // Preset pengguna baru membuka layar sambutan tanpa akun; admin masuk lagi lewat "Aku sudah punya akun".
+  await page.goto('/pengaturan')
+  await button(page, /^Pengguna baru/).click()
+  await expect(page).toHaveURL(/\/mulai/)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  await expect(page.getByText(/Kamu sedang memakai data demo/)).toHaveCount(0)
+  const state = await localState(page)
+  expect(state.auth).toMatchObject({ uid: RINA.id, admin: true })
+  expect(state.user.displayName).toBe('Rina')
+  expect(state.demo.admin).toBeUndefined()
+})
+
 test('akun: admin melihat angka retensi di Pengaturan', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
   seedProfile(server, RINA.id, 'Rina')
