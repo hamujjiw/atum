@@ -148,10 +148,14 @@ export function PawFlow({
       fixedTeaching
       centerExercises
       label={title}
-      progressRange={[
-        completedQuestions / questionTotal,
-        (completedQuestions + session.questions.length) / questionTotal,
-      ]}
+      progressRange={
+        single
+          ? undefined
+          : [
+              completedQuestions / questionTotal,
+              (completedQuestions + session.questions.length) / questionTotal,
+            ]
+      }
       retryMistakes={false}
       retryInPlace={step.key === 'palm' || step.key === 'review' ? undefined : copy.tryAgain}
       gradeTyped={(question, value) => gradeTyped(current.stepIndex, question, value)}
