@@ -8,7 +8,7 @@ import type { Outcome } from '@/services/types'
 import type { BadgeId } from '@/domain/progressModel'
 import { t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
-import { Award, Banner, Summary, type SummaryStat } from './Summary'
+import { Award, Banner, HabitScreen, Summary, type SummaryStat } from './Summary'
 import { BadgeAwards } from './BadgeCelebration'
 import layout from './Lesson.module.css'
 import styles from './Milestone.module.css'
@@ -78,10 +78,11 @@ export function Milestone({
   badges?: BadgeId[]
   children: ReactNode
 }) {
-  const [step, setStep] = useState<'praise' | 'score' | 'badges' | 'rewards' | 'next'>(() =>
-    reducedMotion() ? 'score' : 'praise',
+  const [step, setStep] = useState<'praise' | 'score' | 'habit' | 'badges' | 'rewards' | 'next'>(
+    () => (reducedMotion() ? 'score' : 'praise'),
   )
   const rewards = outcome && (outcome.kobanGained > 0 || outcome.kobanCapped)
+  const afterHabit = badges.length ? 'badges' : rewards ? 'rewards' : 'next'
   const awards: SummaryStat[] = stats ?? [
     {
       label: t.summary.score,
@@ -96,6 +97,17 @@ export function Milestone({
     )
   }
   if (step === 'next') return children
+  if (step === 'habit' && outcome)
+    return (
+      <HabitScreen
+        outcome={outcome}
+        actions={
+          <Button block autoFocus onClick={() => setStep(afterHabit)}>
+            {t.common.continue}
+          </Button>
+        }
+      />
+    )
   if (step === 'badges')
     return <BadgeAwards badges={badges} onDone={() => setStep(rewards ? 'rewards' : 'next')} />
   return (
@@ -144,13 +156,7 @@ export function Milestone({
           block
           autoFocus
           onClick={() =>
-            setStep(
-              step === 'score' && badges.length
-                ? 'badges'
-                : step === 'score' && rewards
-                  ? 'rewards'
-                  : 'next',
-            )
+            setStep(step === 'score' && outcome ? 'habit' : step === 'score' ? afterHabit : 'next')
           }
         >
           {t.common.continue}

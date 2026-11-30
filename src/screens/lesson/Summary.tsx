@@ -54,8 +54,85 @@ interface SummaryProps {
   extra?: ReactNode
   mood?: 'cheer' | 'sad'
   perfect?: boolean
-  initialStep?: 'score' | 'progress' | 'streak' | 'rewards'
+  initialStep?: 'score' | 'progress' | 'streak' | 'goal' | 'rewards'
   actions: ReactNode
+}
+
+/** Layar streak: hanya di kegiatan yang menaikkan streak hari itu. */
+export function StreakStep({
+  outcome,
+  activityDays,
+}: {
+  outcome: Outcome
+  activityDays?: readonly string[]
+}) {
+  return (
+    <>
+      {outcome.streak.current > 0 && (
+        <div className={cx(styles.streakHero, styles.rise)}>
+          <StreakFlame increased={outcome.streak.increased} celebrate />
+          <h1 className={styles.streakHeading}>
+            <StreakCount {...outcome.streak} />
+            <span>{t.summary.streakDays}</span>
+          </h1>
+        </div>
+      )}
+      <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
+      <Card
+        className={cx(styles.goalCard, styles.rise)}
+        style={delay(outcome.streak.increased ? 3100 : 1500)}
+      >
+        <DailyGoalRing {...outcome.goal} size={56} wait={outcome.streak.increased ? 3150 : 1550} />
+        <div className={styles.goalText}>
+          <strong className={styles.habitValue}>
+            {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
+          </strong>
+          <span className={styles.habitLabel}>
+            {outcome.goal.done >= outcome.goal.target ? t.summary.targetDone : t.summary.target}
+          </span>
+        </div>
+      </Card>
+    </>
+  )
+}
+
+/** Layar target harian: kegiatan berikutnya di hari yang sama. */
+export function GoalStep({ outcome }: { outcome: Outcome }) {
+  return (
+    <div className={cx(styles.goalHero, styles.rise)}>
+      <DailyGoalRing {...outcome.goal} size={112} wait={400} />
+      <h1 className={styles.goalHeading}>
+        <strong>
+          {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
+        </strong>
+        <span>
+          {outcome.goal.done >= outcome.goal.target ? t.summary.targetDone : t.summary.target}
+        </span>
+      </h1>
+    </div>
+  )
+}
+
+/** Layar streak atau target harian untuk hasil yang tidak memakai Summary (tantangan kilat, tes lulus). */
+export function HabitScreen({
+  outcome,
+  actions,
+  stack = false,
+}: {
+  outcome: Outcome
+  actions: ReactNode
+  /** Tombol bertumpuk di tengah juga di desktop, seperti di HP. */
+  stack?: boolean
+}) {
+  const streak = outcome.streak.increased
+  return (
+    <div className={styles.summary} data-summary-step={streak ? 'streak' : 'goal'}>
+      <div className={cx(styles.summaryBody, styles.rewardBody, streak && styles.streakBody)}>
+        {streak ? <StreakStep outcome={outcome} /> : <GoalStep outcome={outcome} />}
+      </div>
+      <div className={cx(styles.footer, stack && styles.footerStack)}>{actions}</div>
+    </div>
+  )
 }
 
 const SPARKS = 14
@@ -378,15 +455,17 @@ export function Summary({
   useScrollTop()
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
   const rewards = koban || extra || (!learning && items)
+  const habit = outcome.streak.increased ? 'streak' : 'goal'
   const steps = [
     'score',
     ...(learning || progress ? ['progress'] : []),
-    'streak',
+    habit,
     ...outcome.badges.map((badge) => `badge:${badge}`),
     ...(rewards ? ['rewards'] : []),
   ]
   const [position, setPosition] = useState(() => {
-    const idx = initialStep ? steps.indexOf(initialStep) : 0
+    const first = initialStep === 'streak' || initialStep === 'goal' ? habit : initialStep
+    const idx = first ? steps.indexOf(first) : 0
     return idx >= 0 ? idx : 0
   })
   const closeup = combo !== undefined || celebrate
@@ -461,40 +540,8 @@ export function Summary({
               )}
             </>
           )}
-          {step === 'streak' && (
-            <>
-              {outcome.streak.current > 0 && (
-                <div className={cx(styles.streakHero, styles.rise)}>
-                  <StreakFlame increased={outcome.streak.increased} celebrate />
-                  <h1 className={styles.streakHeading}>
-                    <StreakCount {...outcome.streak} />
-                    <span>{t.summary.streakDays}</span>
-                  </h1>
-                </div>
-              )}
-              <StreakWeek activityDays={activityDays} increased={outcome.streak.increased} />
-              <Card
-                className={cx(styles.goalCard, styles.rise)}
-                style={delay(outcome.streak.increased ? 3100 : 1500)}
-              >
-                <DailyGoalRing
-                  {...outcome.goal}
-                  size={56}
-                  wait={outcome.streak.increased ? 3150 : 1550}
-                />
-                <div className={styles.goalText}>
-                  <strong className={styles.habitValue}>
-                    {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
-                  </strong>
-                  <span className={styles.habitLabel}>
-                    {outcome.goal.done >= outcome.goal.target
-                      ? t.summary.targetDone
-                      : t.summary.target}
-                  </span>
-                </div>
-              </Card>
-            </>
-          )}
+          {step === 'streak' && <StreakStep outcome={outcome} activityDays={activityDays} />}
+          {step === 'goal' && <GoalStep outcome={outcome} />}
           {step === 'rewards' && (
             <>
               {koban && (

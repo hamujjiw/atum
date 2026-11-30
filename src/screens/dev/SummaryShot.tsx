@@ -22,7 +22,10 @@ export function SummaryShot() {
       <BadgeAwards badges={badges} onDone={() => navigate('/belajar')} />
     ) : null
   }
-  if (mode === 'milestone') return <MilestoneShot kind={params.get('kind') ?? 'skip'} />
+  if (mode === 'milestone')
+    return (
+      <MilestoneShot kind={params.get('kind') ?? 'skip'} streak={params.get('streak') === '1'} />
+    )
   const celebration = mode === 'celebration'
   const accuracy = celebration
     ? params.get('result') === 'strong'

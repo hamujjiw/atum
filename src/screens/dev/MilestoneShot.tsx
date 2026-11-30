@@ -10,7 +10,7 @@ import { KanaMilestoneHandoff } from '../kana/KanaMilestoneHandoff'
 import { PawSummary } from '../lesson/PawSummary'
 
 /** Demo-only fixtures use the actual result components without saving progress. */
-export function MilestoneShot({ kind }: { kind: string }) {
+export function MilestoneShot({ kind, streak = false }: { kind: string; streak?: boolean }) {
   const navigate = useNavigate()
   const go = () => navigate('/belajar')
   const outcome: TestOutcome = {
@@ -20,7 +20,7 @@ export function MilestoneShot({ kind }: { kind: string }) {
     xpTotal: 1190,
     newItems: { kana: 0, kanji: 0, vocab: 0, pattern: 0 },
     goal: { before: 1, done: 2, target: 3, reachedNow: false },
-    streak: { current: 7, increased: true },
+    streak: { current: 7, increased: streak },
     badges: [],
     kobanGained: 30,
     kobanToday: 8,
