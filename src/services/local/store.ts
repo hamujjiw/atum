@@ -131,6 +131,20 @@ function migrateCloset(state: AppState, now: number): AppState {
   return { ...state, user: { ...user, closet } }
 }
 
+export function backfillPawSrs(state: AppState): AppState {
+  let items = state.srs.items
+  for (const { id, key, items: taughtItems } of pawTeaching) {
+    const completedAt = pawEvidence(state.progress, key, id)?.completedAt
+    if (completedAt == null) continue
+    for (const id of taughtItems) {
+      if (items[id]) continue
+      if (items === state.srs.items) items = { ...items }
+      items[id] = newSrsItem(completedAt)
+    }
+  }
+  return items === state.srs.items ? state : { ...state, srs: { ...state.srs, items } }
+}
+
 export function migrate(input: AppState, now = Date.now()): AppState {
   // Pastikan struktur dasar progress/srs/user tidak null sebelum migrasi versi berjalan (tanpa
   // menghapus lencana/startUnit lama yang masih akan dipetakan oleh remapFukuoka / remapHiroshima).
@@ -164,20 +178,7 @@ export function migrate(input: AppState, now = Date.now()): AppState {
   }
   const base = migrateCloset(resetCurriculum(guarded, now), now)
   const progress = migrateChatCounter(courseJson as unknown as Course, base.progress)
-  let items = base.srs.items
-  for (const { id, key, items: taughtItems } of pawTeaching) {
-    const completedAt = pawEvidence(progress, key, id)?.completedAt
-    if (completedAt == null) continue
-    for (const id of taughtItems) {
-      if (items[id]) continue
-      if (items === base.srs.items) items = { ...items }
-      items[id] = newSrsItem(completedAt)
-    }
-  }
-  const state =
-    progress === base.progress && items === base.srs.items
-      ? base
-      : { ...base, progress, srs: { ...base.srs, items } }
+  const state = backfillPawSrs(progress === base.progress ? base : { ...base, progress })
   if (!state.user) return sanitizeAppState(state, VALID_UNIT_IDS, now)
   let user = state.user
   const mascot: unknown = user.mascot

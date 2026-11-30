@@ -27,10 +27,11 @@ test('Okayama: tamat Okayama menampilkan 96 kanji Okayama di Rak Kanji, surat Te
   const later = page.getByRole('button', { name: 'Lain kali', exact: true })
   if (await later.isVisible({ timeout: 2000 }).catch(() => false)) await later.click()
 
-  // Rak Kanji memuat Fukuoka (54), Hiroshima (46), dan Okayama (96)
+  // Rak Kanji kota Okayama memakai hitungan Okayama saja.
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji' }).click()
-  await expect(page.getByRole('heading', { name: 'Okayama 96/96' })).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Okayama', exact: true })).toBeChecked()
+  await expect(page.getByRole('progressbar', { name: 'Okayama: 96 / 96 tercap' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 
   // Surat Tegami Okayama terbuka dan bisa dibuka pembacaannya

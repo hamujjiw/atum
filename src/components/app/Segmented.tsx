@@ -2,11 +2,20 @@ import { cx } from '@/lib/cx'
 import { Icon } from '@/components/ui'
 import styles from './App.module.css'
 
+export interface SegmentedOption<T extends string | number> {
+  value: T
+  label: string
+  locked?: boolean
+  disabled?: boolean
+  previewDescription?: string
+}
+
 interface SegmentedProps<T extends string | number> {
   label: string
   value: T
-  options: { value: T; label: string; locked?: boolean }[]
+  options: SegmentedOption<T>[]
   onChange: (value: T) => void
+  variant?: 'chips'
 }
 
 export function Segmented<T extends string | number>({
@@ -14,9 +23,14 @@ export function Segmented<T extends string | number>({
   value,
   options,
   onChange,
+  variant,
 }: SegmentedProps<T>) {
   return (
-    <div className={styles.seg} role="radiogroup" aria-label={label}>
+    <div
+      className={variant === 'chips' ? styles.segChips : styles.seg}
+      role="radiogroup"
+      aria-label={label}
+    >
       {options.map((option) => (
         <button
           key={option.value}
@@ -25,10 +39,12 @@ export function Segmented<T extends string | number>({
           aria-checked={option.value === value}
           aria-disabled={option.locked || undefined}
           aria-haspopup={option.locked ? 'dialog' : undefined}
+          aria-description={option.previewDescription}
+          disabled={option.disabled}
           className={cx(option.value === value && styles.segOn)}
           onClick={() => onChange(option.value)}
         >
-          {option.locked ? (
+          {option.locked || option.disabled || option.previewDescription ? (
             <span className={styles.segLock}>
               <Icon name="lock" size={16} />
               {option.label}

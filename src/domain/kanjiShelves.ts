@@ -1,5 +1,5 @@
-import { cityOfStage } from './city'
 import type { Course, Item } from './content'
+import { PAW_MAP_CITIES, pawCityOf } from './pawMap'
 
 /**
  * Rak kanji per konteks: kanji dikelompokkan per tema, bukan per unit atau kota, dan semuanya langsung terbuka
@@ -46,59 +46,30 @@ export function kanjiShelves(course: Course, kanji: Item[]): KanjiShelf[] {
 }
 
 export function kanjiLibrary(kanji: Item[]) {
-  const shelfOf = (item: Item): 'fukuoka' | 'hiroshima' | 'okayama' | 'later' => {
-    if (item.jlpt === 'N5') return (item.paw ?? 0) <= 18 ? 'fukuoka' : 'hiroshima'
-    if (item.jlpt === 'N4' && item.paw !== undefined && item.paw >= 37 && item.paw <= 52)
-      return 'okayama'
-    return 'later'
+  const byCity = new Map<string, Item[]>()
+  for (const item of kanji) {
+    const city =
+      (item.paw === undefined ? null : pawCityOf(`paw-${String(item.paw).padStart(2, '0')}`)) ??
+      'kobe'
+    const items = byCity.get(city)
+    if (items) items.push(item)
+    else byCity.set(city, [item])
   }
-  const pawOf = (item: Item) =>
-    item.jlpt === 'N5' ||
-    (item.jlpt === 'N4' && item.paw !== undefined && item.paw >= 37 && item.paw <= 52)
-      ? item.paw
-      : undefined
-  return (['fukuoka', 'hiroshima', 'okayama', 'later'] as const)
+  return ([...PAW_MAP_CITIES, 'kobe'] as const)
     .map((id) => {
-      const items = kanji.filter((item) => shelfOf(item) === id)
-      const paws = [...new Set(items.map(pawOf))]
+      const items = byCity.get(id) ?? []
+      const paws = new Map<number | undefined, Item[]>()
+      for (const item of items) {
+        const paw = id === 'kobe' ? undefined : item.paw
+        const group = paws.get(paw)
+        if (group) group.push(item)
+        else paws.set(paw, [item])
+      }
       return {
         id,
         kanji: items,
-        paws: paws.map((paw) => ({
-          paw,
-          kanji: items.filter((item) => pawOf(item) === paw),
-        })),
+        paws: [...paws].map(([paw, kanji]) => ({ paw, kanji })),
       }
     })
     .filter((group) => group.kanji.length > 0)
-}
-
-export interface KanjiLevel {
-  /** Tingkat dari data kanji (`jlpt`), misalnya N5. */
-  level: string
-  kanji: Item[]
-  /** Ada kota terbuka yang tahapnya di tingkat ini (aturan kota terbuka yang sama dengan peta). */
-  unlocked: boolean
-}
-
-/**
- * Kartu tingkat di tab Huruf bagian Kanji: satu kartu per tingkat yang ada di data, dari tingkat termudah. Totalnya
- * dihitung dari data kanji, jadi bertambah sendiri saat kota baru menambah kanji. Tingkat yang kotanya belum terbuka
- * tetap tampil sebagai kartu terkunci.
- */
-export function kanjiLevels(
-  kanji: Item[],
-  course: Course,
-  open: ReadonlySet<string>,
-): KanjiLevel[] {
-  const levels = [...new Set(kanji.flatMap((item) => (item.jlpt ? [item.jlpt] : [])))].sort(
-    (a, b) => Number(b.slice(1)) - Number(a.slice(1)),
-  )
-  return levels.map((level) => ({
-    level,
-    kanji: kanji.filter((item) => item.jlpt === level),
-    unlocked: course.stages.some(
-      (stage) => stage.level === level && open.has(cityOfStage(course, stage)),
-    ),
-  }))
 }

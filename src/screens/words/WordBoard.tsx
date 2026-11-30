@@ -1,17 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
-import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
+import { CollectionPicker } from '@/components/app/CollectionPicker'
+import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import { ReadingWord } from '@/components/exercises/HintText'
-import { citiesOf } from '@/domain/city'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
 import { pawWordCount, visiblePawWordSections, type PawWord } from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
-import { useOpenCities } from '@/hooks/useOpenCities'
+import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
-import { course } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
@@ -19,7 +19,6 @@ import { wordItem } from './words'
 import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
-const cityOf = (id: string) => citiesOf(course).find((city) => city.id === id)
 
 /** Level kata: titik yang terisi sampai dikuasai, lalu bintang emas. */
 function Level({ level }: { level: number }) {
@@ -47,15 +46,15 @@ export function WordBoard() {
   const record = (id: string) => srs.items[id]
   const introduced = (id: string) => Boolean(srs.items[id])
   const learnedKanji = useMemo(() => learnedKanjiOf(srs.items), [srs.items])
-  const { open: openCities, current } = useOpenCities()
-  const { shown, hidden } = visiblePawWordSections(
-    progress,
-    introduced,
-    openCities,
-    current,
-    showAll,
-  )
-  const { introduced: learned, total } = pawWordCount(openCities, srs.items)
+  const {
+    open: openCities,
+    value,
+    city,
+    picker,
+  } = useCollectionCity({ onCityChange: () => setShowAll(false) })
+  const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
+  const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
+  const collected = pawWordCount(openCities, srs.items).introduced
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()
@@ -86,37 +85,27 @@ export function WordBoard() {
     <main className={page.page}>
       <section className={styles.hero}>
         <h1 className={page.title}>{t.words.heading}</h1>
-        <p className={page.small}>{t.words.subtitle}</p>
-        <div className={styles.heroProgress}>
-          <ProgressBar
-            value={learned / Math.max(1, total)}
-            tone="primary"
-            label={t.words.count(learned, total)}
-          />
-          <span className={page.micro} aria-hidden="true">
-            {learned} / {total}
-          </span>
-        </div>
-        {learned > 0 && (
+        <CollectionPicker {...picker} />
+        <CollectionProgress
+          city={city?.name ?? value}
+          level={city?.jlptLevel}
+          count={learned}
+          total={total}
+          label={t.words.count(learned, total)}
+        />
+        {collected > 0 && (
           <Button block onClick={() => navigate('/latihan-kata')}>
             {t.words.practice}
           </Button>
         )}
       </section>
-      <TabHost tab="kata" lines={learned > 0 ? [t.hosts.words(learned)] : []} />
+      <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
 
-      {shown.map((section, index) => {
-        const city = cityOf(section.city)
+      {shown.map((section) => {
         const title = section.title ? section.title[localeService.locale] : t.paw01.title
         return (
           <section key={section.pawId} className={styles.section}>
-            {shown[index - 1]?.city !== section.city && city && (
-              <h2 className={styles.cityHeading}>
-                <Jp>{city.kanji}</Jp>
-                {city.name}
-              </h2>
-            )}
-            <h3 className={page.sectionLabel}>{t.words.section(section.number, title)}</h3>
+            <h2 className={page.sectionLabel}>{t.words.section(section.number, title)}</h2>
             <div className={styles.grid}>
               {section.words.map((word) => {
                 const item = record(word.id)

@@ -585,6 +585,7 @@ export const t = {
       `Papan stasiun ${name} (${kanji})${level ? ` · ${level}` : ''}`,
     change: 'Ganti kota',
     pickerTitle: 'Kota',
+    levelPickerTitle: 'Tingkat JLPT',
     number: (n: number, total: number) => `Kota ${n} dari ${total}`,
     numberLevel: (n: number, level: string) => `Kota ${n} · ${level}`,
     canDoTitle: 'Setelah kota ini kamu bisa',
@@ -1339,7 +1340,6 @@ export const t = {
 
   words: {
     heading: 'Koleksi kata',
-    subtitle: 'Kata dari tiap Paw di peta. Kata baru dikenalkan di peta, lalu tercatat di sini.',
     count: (count: number, total: number) => `${count} dari ${total} kata dikenalkan`,
     practice: 'Latihan kata',
     section: (paw: number, title: string) => `Paw ${paw} · ${title}`,
@@ -1390,19 +1390,7 @@ export const t = {
     practiceDone: 'Latihan selesai!',
     practiceCount: (count: number) => `${count} soal latihan`,
     learnKanjiDone: 'Kanji baru dipelajari!',
-    kanjiLevel: (level: string) => `Kanji ${level}`,
-    kanjiLevelLocked: (total: number) => `Terkunci · ${total} kanji`,
-    kanjiLevelLabel: (level: string, done: number, total: number, unlocked: boolean) =>
-      unlocked
-        ? `Kanji ${level}: ${done} dari ${total} tercap`
-        : `Kanji ${level} terkunci, ${total} kanji`,
     kanjiTitle: 'Kanji',
-    library: {
-      fukuoka: 'Fukuoka',
-      hiroshima: 'Hiroshima',
-      okayama: 'Okayama',
-      later: 'Berikutnya',
-    },
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
     masteredCount: (count: number) => `${count} dikuasai`,
     stamped: (count: number, total: number) => `${count} / ${total} tercap`,

@@ -277,7 +277,7 @@ for (const account of ['new', 'migrated'] as const)
     expect(expected).toBeGreaterThanOrEqual(5)
     await page.goto('/kata')
     await expect(
-      page.getByRole('progressbar', { name: new RegExp(`^${expected} dari \\d+ kata`) }),
+      page.getByRole('progressbar', { name: new RegExp(`^Fukuoka: ${expected} dari \\d+ kata`) }),
     ).toBeVisible()
   })
 

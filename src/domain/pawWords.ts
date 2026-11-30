@@ -45,22 +45,15 @@ export const pawWordSections: PawWordSection[] = sources.map((paw) => ({
 }))
 
 /**
- * Paw yang tampil tanpa "tampilkan semua": Paw dari kota yang terbuka (`open`, aturan yang sama dengan pemilih kota
- * dan peta), kota yang sedang dipilih di peta paling atas. Sampai satu Paw sesudah Paw aktif (Paw pertama yang
- * telapaknya belum lulus), tidak pernah memotong Paw yang katanya sudah dikenalkan.
+ * Sampai satu Paw sesudah Paw aktif di kota pilihan, tanpa memotong Paw yang katanya sudah dikenalkan.
  */
 export function visiblePawWordSections(
   progress: ProgressDoc,
   introduced: (id: string) => boolean,
-  open: ReadonlySet<string>,
-  current?: string,
+  city: string,
   showAll = false,
 ): { shown: PawWordSection[]; hidden: number } {
-  const opened = pawWordSections.filter((section) => open.has(section.city))
-  const ordered = [
-    ...opened.filter((section) => section.city === current),
-    ...opened.filter((section) => section.city !== current),
-  ]
+  const ordered = pawWordSections.filter((section) => section.city === city)
   if (showAll) return { shown: ordered, hidden: 0 }
   const active = ordered.findIndex((section) => !pawEvidence(progress, 'palm', section.pawId))
   const lastIntroduced = ordered.findLastIndex((section) =>
@@ -71,8 +64,7 @@ export function visiblePawWordSections(
 }
 
 /**
- * Jumlah kata Paw yang sudah dikenalkan dan seluruh kata Paw di kota yang terbuka. Dipakai tab Kata dan Profil,
- * jadi kedua angka selalu sama.
+ * Jumlah kata Paw yang sudah dikenalkan dan seluruh kata Paw di kota yang diberikan.
  */
 export function pawWordCount(
   open: ReadonlySet<string>,
