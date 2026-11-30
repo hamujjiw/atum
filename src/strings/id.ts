@@ -1396,53 +1396,54 @@ export const t = {
   about: {
     back: 'Kembali',
     version: (version: string) => `Versi ${version}`,
-    updated: 'Diperbarui 16 Oktober 2026',
+    updated: 'Diperbarui 30 November 2026',
     copyright: '© 2026 atum',
     seeAlso: 'Lihat juga',
 
     title: 'Tentang atum',
     whatTitle: 'Apa itu atum',
     whatBody: [
-      'atum adalah aplikasi web untuk belajar bahasa Jepang dari nol, dibuat khusus untuk penutur bahasa Indonesia.',
-      'Materinya disusun bertahap, mulai dari huruf hiragana dan katakana, kosakata sehari-hari, sampai pola kalimat dasar untuk percakapan sehari-hari.',
+      'atum adalah aplikasi web belajar bahasa Jepang dari nol, tersedia dalam bahasa Indonesia dan Inggris.',
+      'Belajar huruf, kata, dan pola kalimat melalui sesi singkat bersama Atum, Miko, Ace, dan Mochi.',
     ],
     howTitle: 'Cara belajarnya',
     how: [
       {
-        title: 'Sesi singkat',
-        body: 'Tiap sesi berisi paling banyak 3 kata baru dan sekitar 12 soal, kebanyakan berupa kalimat. Cukup 5 sampai 10 menit.',
+        title: 'Belajar per Paw',
+        body: 'Paw adalah rangkaian pelajaran dengan satu situasi sehari-hari. Belajar bertahap lewat jari dan telapaknya.',
       },
       {
         title: 'Ulangan tepat waktu',
-        body: 'Kata yang mulai terlupa muncul lagi di waktu yang pas, jadi hafalanmu lebih awet.',
+        body: 'Latih kembali kata dan pola sesuai jadwal hafalan di tab Ulangan.',
       },
       {
         title: 'Huruf punya jalurnya sendiri',
-        body: 'Hiragana dan katakana, lengkap dengan latihan menulis, serta kanji, dipelajari di tab Huruf.',
+        body: 'Mulai dari hiragana dan katakana, lalu pelajari kanji lewat kata yang sudah dikenal. Latihan menulis juga tersedia.',
       },
       {
         title: 'Teman belajar yang bisa didandani',
-        body: 'Kucing buatanmu menemani tiap sesi. Dandani dengan set dari Toko.',
+        body: 'Adopsi kucing, atur penampilannya, dan tukarkan koban hasil belajar dengan kostum di Toko.',
       },
     ],
     curriculumTitle: 'Urutan materi',
     curriculumBody: [
-      'Materi atum disusun sebagai tangga tata bahasa yang rapi: tiap unit mengenalkan beberapa pola kalimat baru dan kosakata yang dipakai orang sehari-hari. Ada 16 unit dalam 8 tahap, dan tiap tahap ditutup dengan ujian.',
-      'Kalimat contoh, kosakata, penjelasan pola, dan soal latihannya ditulis sendiri oleh tim atum, lalu dipadukan dengan cara belajar atum: sesi singkat, ulangan tepat waktu, dan latihan tanpa bantuan di akhir sesi.',
+      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Lanjutkan dari Fukuoka ke Hiroshima, lalu Okayama, dengan latihan dan ujian di sepanjang jalur.',
+      'Kata dan pola yang sudah dipelajari dipakai kembali dalam obrolan, cerita, serta surat Tegami. Materi dan soal disusun oleh tim atum.',
     ],
     freeTitle: 'Gratis sepenuhnya',
-    freeBody:
-      'Semua materi di atum bisa kamu pakai secara gratis. Tidak ada langganan dan tidak ada biaya tersembunyi.',
+    freeBody: 'Semua materi dapat dipelajari gratis, tanpa langganan atau pembelian koban.',
     releaseTitle: 'Isi versi ini',
     release: [
-      'Tahap 1 sampai 8 sudah lengkap: 16 unit, ulangan tiap unit, dan ujian tiap tahap.',
-      'Semua huruf hiragana dan katakana sudah bisa dipelajari, begitu pula 100 kanji dasar beserta kata-kata yang memakainya.',
+      '52 Paw di Fukuoka, Hiroshima, dan Okayama, beserta ulangan dan ujian.',
+      'Hiragana, katakana, kanji, dan koleksi kata yang mengikuti progres belajar.',
+      'Obrolan kucing, cerita, surat Tegami, serta rekaman suara bahasa Jepang.',
+      'Akun untuk melanjutkan progres di perangkat lain, tema terang dan gelap, serta dua bahasa antarmuka.',
     ],
-    releaseNext: 'Materi lanjutan akan menyusul sebagai kota baru di peta.',
+    releaseNext: 'Kota berikutnya dibuka setelah materinya siap.',
 
     sourcesTitle: 'Sumber materi dan lisensi',
     sourcesIntro:
-      'Berikut semua karya yang dipakai di atum, lengkap dengan pembuat dan lisensinya. Karya pihak lain dipakai sesuai syarat lisensi masing-masing.',
+      'Sumber materi, aset, dan perangkat lunak atum. Setiap karya mengikuti lisensinya masing-masing.',
     fields: {
       use: 'Dipakai untuk',
       by: 'Pembuat',
@@ -1452,23 +1453,39 @@ export const t = {
     sources: [
       {
         title: 'Materi pelajaran',
-        use: 'Kosakata, kalimat contoh, penjelasan pola kalimat, dan soal latihan.',
+        use: 'Kurikulum Paw, kata, pola kalimat, soal, obrolan, cerita, dan surat Tegami.',
         by: 'Tim atum',
-        license: 'Hak cipta atum',
+        license: 'Hak cipta tim atum. Penggunaan ulang memerlukan izin tertulis.',
+        links: ['assetLicense'],
       },
       {
         title: 'Maskot dan ilustrasi',
-        use: 'Atum, Miko, Ace, Mochi, logo, dan ikon aplikasi.',
+        use: 'Atum, Miko, Ace, Mochi, logo, ikon, kostum, serta ilustrasi kota dan latar.',
         by: 'Tim atum',
-        license: 'Hak cipta atum',
+        license: 'Hak cipta tim atum. Penggunaan ulang memerlukan izin tertulis.',
+        links: ['assetLicense'],
+      },
+      {
+        title: 'Kode aplikasi',
+        use: 'Kode sumber aplikasi web atum, tidak termasuk materi dan aset.',
+        by: 'Tim atum dan kontributor',
+        license: 'MIT',
+        links: ['codeLicense'],
+      },
+      {
+        title: 'Pustaka aplikasi',
+        use: 'React dan React DOM, React Router, Supabase JS, serta Vercel Web Analytics.',
+        by: 'Kontributor React, Remix Software, Supabase, dan Vercel',
+        license: 'MIT, dengan pemberitahuan hak cipta masing-masing.',
+        links: ['reactLicense', 'routerLicense', 'supabaseLicense', 'analyticsLicense'],
       },
       {
         title: 'KanjiVG',
-        use: 'Bentuk dan urutan goresan 142 huruf hiragana dan katakana untuk latihan menulis.',
+        use: 'Bentuk dan urutan goresan hiragana, katakana, dan kanji untuk latihan menulis.',
         by: 'Ulrich Apel dan para kontributor KanjiVG',
         license: 'CC BY-SA 3.0',
         changes:
-          'Data diubah ke format JSON dan hanya memuat huruf kana. Data turunan ini dibagikan dengan lisensi yang sama.',
+          'Jalur goresan dipilih dan diubah ke format JSON. Data turunan kana dan kanji dibagikan dengan lisensi yang sama.',
         links: ['kanjivg', 'ccBySa'],
       },
       {
@@ -1487,9 +1504,9 @@ export const t = {
     ],
     voicePack: {
       title: 'Suara',
-      use: 'Rekaman cara baca semua kata dan kalimat bahasa Jepang, termasuk suara tiap kucing di obrolan dan cerita bergambar.',
+      use: 'Rekaman pengucapan bahasa Jepang, termasuk suara kucing dalam obrolan dan cerita.',
       by: 'Suara neural Azure AI Speech dari Microsoft (Nanami, Aoi, Mayu, Shiori, Masaru, dan Naoki)',
-      license: 'Dipakai sesuai ketentuan layanan Microsoft Azure.',
+      license: 'Rekaman atum dilindungi hak cipta; layanan mengikuti ketentuan Microsoft Azure.',
       changes:
         'Rekaman dibuat dari teks atum dengan layanan ini, lalu ujungnya dirapikan dan kerasnya disamakan.',
       links: ['azureSpeech', 'azureTerms'] as const,
@@ -1506,43 +1523,57 @@ export const t = {
       ofl: 'Lisensi SIL OFL 1.1',
       azureSpeech: 'Halaman Azure AI Speech',
       azureTerms: 'Ketentuan produk Microsoft',
+      assetLicense: 'Ketentuan materi dan aset atum',
+      codeLicense: 'Lisensi kode atum',
+      reactLicense: 'Lisensi React',
+      routerLicense: 'Lisensi React Router',
+      supabaseLicense: 'Lisensi Supabase JS',
+      analyticsLicense: 'Lisensi Vercel Analytics',
     },
 
     privacyTitle: 'Privasi dan data',
     privacySummary:
-      'Singkatnya, data belajarmu tersimpan di perangkat ini. Kalau kamu membuat akun, data itu juga disimpan di server supaya bisa dilanjutkan di perangkat lain.',
+      'Progres tersimpan di perangkat ini. Masuk ke akun untuk melanjutkannya di perangkat lain.',
     privacyFacts: ['Akun bisa dihapus', 'Tanpa iklan', 'Analitik anonim'],
     privacy: [
       {
         title: 'Data yang disimpan',
-        body: 'Nama dan email kalau kamu membuat akun, jawaban saat pertama kali memulai (tujuan belajar, target harian, dan kemampuan huruf), kucing yang kamu adopsi, progres belajar (pelajaran, XP, streak, dan hasil ulangan), serta pengaturan aplikasi. Kalau kamu masuk dengan Google, atum hanya menerima nama dan alamat email dari akun Google tersebut, tanpa kata sandi.',
+        body: 'Tujuan dan target belajar, hasil penempatan, kucing dan kostumnya, progres Paw, kata dan kanji, jadwal ulangan, XP, streak, koban, lencana, serta pengaturan aplikasi.',
+      },
+      {
+        title: 'Data akun',
+        body: 'Nama dan email disimpan saat membuat akun. Masuk dengan Google tidak memberikan kata sandi Google kepada atum. Sesi masuk disimpan di browser agar akun tetap terhubung.',
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, semua data disimpan di penyimpanan browser pada perangkat ini dan tidak dikirim ke mana pun. Setelah kamu masuk atau membuat akun, data yang sama juga disimpan di server Supabase yang dipakai atum (wilayah Seoul, Korea Selatan), supaya progresmu tidak hilang dan bisa dilanjutkan di perangkat lain. Setiap akun hanya bisa membaca dan mengubah datanya sendiri.',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali.',
+      },
+      {
+        title: 'Penyimpanan perangkat',
+        body: 'Browser menyimpan pilihan bahasa dan salinan aset aplikasi agar halaman yang sudah dimuat bisa dibuka kembali saat offline. Membersihkan data situs menghapus simpanan lokal, tetapi tidak menghapus akun atau progres di server.',
       },
       {
         title: 'Suara',
-        body: 'Kalau atum sudah punya rekaman untuk sebuah teks, suaranya diputar langsung dari rekaman itu. Kalau belum, teks bahasa Jepang dibacakan mesin suara di perangkat atau browsermu. Di sebagian browser, mesin suara ini disediakan oleh penyedia browser dan bisa memproses teks tersebut di server mereka.',
+        body: 'Rekaman bahasa Jepang dibuat sebelumnya dengan Azure AI Speech, bukan dari suara pengguna. atum tidak merekam mikrofon. Jika memakai suara Perangkat atau rekaman belum tersedia, teks dibacakan mesin suara browser yang dapat memakai server penyedianya.',
       },
       {
         title: 'Iklan dan analitik',
-        body: 'atum tidak memakai iklan maupun cookie pelacak. Untuk mengetahui halaman mana yang paling sering dibuka, atum memakai Vercel Web Analytics yang menghitung kunjungan secara anonim dan tanpa cookie. Yang tercatat hanyalah halaman yang dibuka, situs asal kunjungan, negara, serta jenis perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres belajar tidak pernah dikirim.',
+        body: 'Situs produksi memakai Vercel Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Tidak ada iklan.',
       },
       {
         title: 'Hak kamu',
-        body: 'Kamu bisa melihat progresmu di Profil, mengubah target dan pengaturan lain di Pengaturan, serta menghapus akun dan semua datamu kapan saja.',
+        body: 'Progres dapat dilihat di Profil. Target, bahasa, suara, dan tampilan dapat diubah di Pengaturan. Akun dan data belajar dapat dihapus melalui Hapus akun.',
       },
       {
         title: 'Menghapus data',
-        body: 'Untuk menghapus akun beserta semua progres di server, buka Pengaturan, lalu pilih Hapus akun. Penghapusan ini permanen. Kalau kamu hanya memilih Keluar, data di perangkat ini dihapus, tetapi progres di akunmu tetap tersimpan. Tanpa akun, data juga terhapus kalau kamu membersihkan data situs di pengaturan browser.',
+        body: 'Pengaturan → Hapus akun menghapus akun dan progres server secara permanen, lalu mereset progres lokal. Keluar hanya mereset progres lokal; akun tetap ada. Pilihan bahasa dan cache aplikasi dapat tetap tersimpan sampai data situs dibersihkan di browser.',
       },
       {
         title: 'Perubahan kebijakan',
         body: 'Kalau cara atum menyimpan atau memakai datamu berubah, halaman ini akan diperbarui lebih dulu beserta tanggal berlakunya.',
       },
     ],
-    privacyEffective: 'Berlaku sejak 26 September 2026',
+    privacyEffective: 'Diperbarui 30 November 2026',
   },
 
   status: {

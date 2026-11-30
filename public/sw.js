@@ -37,8 +37,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone()
-          caches.open(CACHE).then((cache) => cache.put('/', copy))
+          // Hanya halaman aplikasi yang boleh menjadi salinan shell, bukan dokumen lisensi.
+          if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
+            const copy = response.clone()
+            caches.open(CACHE).then((cache) => cache.put('/', copy))
+          }
           return response
         })
         .catch(() => caches.match('/').then((cached) => cached ?? Response.error())),

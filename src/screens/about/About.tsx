@@ -12,6 +12,12 @@ const LINKS = {
   ofl: 'https://openfontlicense.org',
   azureSpeech: 'https://learn.microsoft.com/azure/ai-services/speech-service/text-to-speech',
   azureTerms: 'https://www.microsoft.com/licensing/terms',
+  assetLicense: `${import.meta.env.MODE === 'artifact' ? '.' : ''}/licenses/atum-assets.txt`,
+  codeLicense: `${import.meta.env.MODE === 'artifact' ? '.' : ''}/licenses/atum-code.txt`,
+  reactLicense: 'https://github.com/facebook/react/blob/main/LICENSE',
+  routerLicense: 'https://github.com/remix-run/react-router/blob/main/LICENSE.md',
+  supabaseLicense: 'https://github.com/supabase/supabase-js/blob/master/LICENSE',
+  analyticsLicense: 'https://github.com/vercel/analytics/blob/main/LICENSE',
 }
 
 type LinkKey = keyof typeof LINKS

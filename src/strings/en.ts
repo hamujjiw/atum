@@ -1365,53 +1365,54 @@ export const t: Strings = {
   about: {
     back: 'Back',
     version: (version: string) => `Version ${version}`,
-    updated: 'Updated October 16, 2026',
+    updated: 'Updated November 30, 2026',
     copyright: '© 2026 atum',
     seeAlso: 'See also',
 
     title: 'About atum',
     whatTitle: 'What is atum',
     whatBody: [
-      'atum is a web app for learning Japanese from zero. It was made for Indonesian speakers and is also available in English.',
-      'The material is arranged step by step, from hiragana and katakana to everyday vocabulary and the basic sentence patterns used in daily conversation.',
+      'atum is a web app for learning Japanese from zero, available in Indonesian and English.',
+      'Learn characters, words, and sentence patterns through short sessions with Atum, Miko, Ace, and Mochi.',
     ],
     howTitle: 'How it works',
     how: [
       {
-        title: 'Short sessions',
-        body: 'Each session brings up to 3 new words in about 12 questions, mostly full sentences. Five to ten minutes is enough.',
+        title: 'Learn through Paws',
+        body: 'A Paw is a set of lessons built around an everyday situation. Work through its toes and pad in short sessions.',
       },
       {
         title: 'Reviews at the right time',
-        body: 'Words you start to forget come back at the right moment, so they stay with you longer.',
+        body: 'Practice words and patterns again on your review schedule in the Review tab.',
       },
       {
         title: 'Characters have their own track',
-        body: 'Hiragana and katakana, complete with writing practice, plus kanji, are learned in the Characters tab.',
+        body: 'Start with hiragana and katakana, then learn kanji through familiar words. Writing practice is also available.',
       },
       {
         title: 'A study buddy you can dress up',
-        body: 'Your own cat keeps you company every session. Dress it up with sets from the Shop.',
+        body: 'Adopt a cat, customize its look, and trade koban earned by studying for outfits in the Shop.',
       },
     ],
     curriculumTitle: 'How the lessons are ordered',
     curriculumBody: [
-      'atum is built as a tidy grammar ladder: each unit introduces a few new sentence patterns and the words people really use every day. There are 16 units in 8 stages, and each stage ends with an exam.',
-      'The example sentences, vocabulary, pattern notes, and practice questions are written by the atum team and paired with the atum way of learning: short sessions, reviews at the right time, and a no-hints round at the end of each session.',
+      'Learn hiragana and katakana before starting the Paw path. Continue from Fukuoka to Hiroshima, then Okayama, with practice and exams along the way.',
+      'Use familiar words and patterns again in chats, stories, and Tegami letters. The material and exercises are written by the atum team.',
     ],
     freeTitle: 'Completely free',
-    freeBody:
-      'All of atum’s material is free to use. There is no subscription and there are no hidden costs.',
+    freeBody: 'All material is free to study, with no subscription or koban purchases.',
     releaseTitle: 'What’s in this version',
     release: [
-      'Stages 1 to 8 are complete: 16 units, a test for every unit, and an exam for every stage.',
-      'Every hiragana and katakana character can be learned, along with 100 basic kanji and the words that use them.',
+      '52 Paws across Fukuoka, Hiroshima, and Okayama, with reviews and exams.',
+      'Hiragana, katakana, kanji, and a word collection that follows your study progress.',
+      'Cat chats, stories, Tegami letters, and recorded Japanese audio.',
+      'Accounts to continue on another device, light and dark themes, and two interface languages.',
     ],
-    releaseNext: 'More material will follow as a new city on the map.',
+    releaseNext: 'The next city will open when its material is ready.',
 
     sourcesTitle: 'Sources and licenses',
     sourcesIntro:
-      'These are all the works used in atum, with their creators and licenses. Works by others are used under the terms of their licenses.',
+      'Sources for atum’s material, assets, and software. Each work follows its own license.',
     fields: {
       use: 'Used for',
       by: 'Created by',
@@ -1421,23 +1422,39 @@ export const t: Strings = {
     sources: [
       {
         title: 'Lesson material',
-        use: 'Vocabulary, example sentences, pattern explanations, and practice questions.',
+        use: 'The Paw curriculum, words, sentence patterns, exercises, chats, stories, and Tegami letters.',
         by: 'The atum team',
-        license: 'Copyright atum',
+        license: 'Copyright the atum team. Reuse requires written permission.',
+        links: ['assetLicense'],
       },
       {
         title: 'Mascots and illustrations',
-        use: 'Atum, Miko, Ace, Mochi, the logo, and the app icon.',
+        use: 'Atum, Miko, Ace, Mochi, the logo, icons, outfits, and city and scene illustrations.',
         by: 'The atum team',
-        license: 'Copyright atum',
+        license: 'Copyright the atum team. Reuse requires written permission.',
+        links: ['assetLicense'],
+      },
+      {
+        title: 'Application code',
+        use: 'The atum web app’s source code, excluding learning material and assets.',
+        by: 'The atum team and contributors',
+        license: 'MIT',
+        links: ['codeLicense'],
+      },
+      {
+        title: 'Application libraries',
+        use: 'React and React DOM, React Router, Supabase JS, and Vercel Web Analytics.',
+        by: 'React contributors, Remix Software, Supabase, and Vercel',
+        license: 'MIT, with each project’s own copyright notices.',
+        links: ['reactLicense', 'routerLicense', 'supabaseLicense', 'analyticsLicense'],
       },
       {
         title: 'KanjiVG',
-        use: 'Shapes and stroke order of 142 hiragana and katakana characters for writing practice.',
+        use: 'Shapes and stroke order of hiragana, katakana, and kanji for writing practice.',
         by: 'Ulrich Apel and the KanjiVG contributors',
         license: 'CC BY-SA 3.0',
         changes:
-          'The data was converted to JSON and only includes kana. This derived data is shared under the same license.',
+          'Selected stroke paths were converted to JSON. The derived kana and kanji data is shared under the same license.',
         links: ['kanjivg', 'ccBySa'],
       },
       {
@@ -1456,9 +1473,9 @@ export const t: Strings = {
     ],
     voicePack: {
       title: 'Voice',
-      use: 'Recorded pronunciation of every Japanese word and sentence, including each cat’s voice in chats and picture stories.',
+      use: 'Recorded Japanese pronunciation, including the cats’ voices in chats and stories.',
       by: 'Azure AI Speech neural voices by Microsoft (Nanami, Aoi, Mayu, Shiori, Masaru, and Naoki)',
-      license: 'Used under the Microsoft Azure service terms.',
+      license: 'atum recordings are copyrighted; the service follows Microsoft Azure’s terms.',
       changes:
         'Recordings were made from atum’s text with this service, then trimmed and leveled to the same loudness.',
       links: ['azureSpeech', 'azureTerms'],
@@ -1475,43 +1492,56 @@ export const t: Strings = {
       ofl: 'SIL OFL 1.1 license',
       azureSpeech: 'Azure AI Speech page',
       azureTerms: 'Microsoft product terms',
+      assetLicense: 'atum material and asset terms',
+      codeLicense: 'atum code license',
+      reactLicense: 'React license',
+      routerLicense: 'React Router license',
+      supabaseLicense: 'Supabase JS license',
+      analyticsLicense: 'Vercel Analytics license',
     },
 
     privacyTitle: 'Privacy and data',
-    privacySummary:
-      'In short, your study data is stored on this device. If you create an account, it is also stored on a server so you can continue on another device.',
+    privacySummary: 'Progress is stored on this device. Sign in to continue on another device.',
     privacyFacts: ['Accounts can be deleted', 'No ads', 'Anonymous analytics'],
     privacy: [
       {
         title: 'What we store',
-        body: 'Your name and email if you create an account, your answers when you first start (learning goal, daily goal, and character level), the cat you adopt, your study progress (lessons, XP, streak, and review results), and your app settings. If you sign in with Google, atum only receives the name and email address of that Google account, never the password.',
+        body: 'Learning goals, placement results, your cat and outfits, Paw, word and kanji progress, review schedules, XP, streak, koban, badges, and app settings.',
+      },
+      {
+        title: 'Account data',
+        body: 'Your name and email are stored when you create an account. Signing in with Google does not share your Google password with atum. Your sign-in session is stored in the browser to keep your account connected.',
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, all data is kept in your browser’s storage on this device and is not sent anywhere. Once you sign in or create an account, the same data is also stored on the Supabase server atum uses (Seoul region, South Korea), so your progress isn’t lost and you can continue on another device. Each account can only read and change its own data.',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect.',
+      },
+      {
+        title: 'Device storage',
+        body: 'Your browser saves your language choice and copies of app assets so previously loaded pages can reopen offline. Clearing site data removes local storage, but does not delete your account or server progress.',
       },
       {
         title: 'Voice',
-        body: 'If atum has a recording for a piece of text, that recording is played directly. If not, the Japanese text is read by the speech engine on your device or browser. In some browsers, that engine is provided by the browser vendor and may process the text on their servers.',
+        body: 'Japanese recordings are prepared in advance with Azure AI Speech, not from users’ voices. atum does not record your microphone. When you choose Device voice or a recording is unavailable, the browser’s speech engine reads the text and may use its provider’s servers.',
       },
       {
         title: 'Ads and analytics',
-        body: 'atum uses no ads and no tracking cookies. To learn which pages are opened most, atum uses Vercel Web Analytics, which counts visits anonymously and without cookies. It only records the page opened, the referring site, the country, and the type of device, browser, and operating system. Your name, email, answers, and study progress are never sent.',
+        body: 'The production site uses Vercel Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. There are no ads.',
       },
       {
         title: 'Your rights',
-        body: 'You can see your progress in Profile, change your goal and other settings in Settings, and delete your account and all of your data at any time.',
+        body: 'View progress in Profile. Change your goal, language, voice, and appearance in Settings. Use Delete account to remove your account and study data.',
       },
       {
         title: 'Deleting data',
-        body: 'To delete your account and all progress on the server, open Settings and choose Delete account. This is permanent. If you only choose Sign out, the data on this device is removed, but the progress in your account stays saved. Without an account, your data is also removed when you clear site data in your browser settings.',
+        body: 'Settings → Delete account permanently removes your account and server progress, then resets local progress. Sign out only resets local progress; your account remains. Your language choice and app cache may remain until you clear site data in the browser.',
       },
       {
         title: 'Policy changes',
         body: 'If the way atum stores or uses your data changes, this page will be updated first, along with the date the change takes effect.',
       },
     ],
-    privacyEffective: 'Effective September 26, 2026',
+    privacyEffective: 'Updated November 30, 2026',
   },
 
   status: {

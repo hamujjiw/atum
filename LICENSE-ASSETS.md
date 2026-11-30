@@ -1,6 +1,6 @@
 # atum assets and content: all rights reserved
 
-Copyright (c) 2026 hamujjiw. All rights reserved.
+Copyright (c) 2026 Tim atum. All rights reserved.
 
 The [MIT License](LICENSE) covers the **source code** of atum only. It does **not** cover the atum brand, characters, artwork, audio, or learning content listed below. These remain the exclusive property of the author and may not be copied, modified, redistributed, or used in other products, commercial or not, without written permission.
 
@@ -16,7 +16,7 @@ The [MIT License](LICENSE) covers the **source code** of atum only. It does **no
 3. **Audio:** all recorded voice clips and audio packs.
    - `src/assets/voice/`
 4. **Learning content:** the curriculum, lessons, exercises, sentences, translations, character chats, stories, city signs, glossary, and placement tests.
-   - `content/`, except `content/strokes.json` (see below)
+   - `content/`, except `content/strokes.json` and `content/strokes-kanji.json` (see below)
    - the curriculum specifications in `tools/content-generator/mnn1/`, `tools/content-generator/kota1/`, and `tools/content-generator/kota2/`
    - the documents in `docs/`
 5. **Interface text and character writing:** the wording in `src/strings/`, including the characters' lines.
@@ -27,7 +27,7 @@ You may view these files as part of the public repository, and you may run the a
 
 These keep their own licenses and are not claimed by the author:
 
-- `content/strokes.json`: stroke order data from [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel, licensed under CC BY-SA 3.0. Changes made for atum are shared under the same license.
+- `content/strokes.json` and `content/strokes-kanji.json`: kana and kanji stroke order data from [KanjiVG](https://kanjivg.tagaini.net/) by Ulrich Apel and contributors, licensed under CC BY-SA 3.0. Changes made for atum are shared under the same license.
 - Plus Jakarta Sans (installed through npm, not stored in this repository), SIL Open Font License.
 
 ## Forks
