@@ -9,9 +9,9 @@ test('tautan saran ke email atum memuat subjek, isi, dan versi', () => {
   expect(url.protocol).toBe('mailto:')
   expect(url.pathname).toBe(FEEDBACK_EMAIL)
   expect(url.searchParams.get('subject')).toBe('Saran & kritik')
-  expect(url.searchParams.get('body')).toBe('Suaranya kecil & pelan\n\natum 1.2.0')
+  expect(url.searchParams.get('body')).toBe('Suaranya kecil & pelan\r\n\r\natum 1.2.0')
   const long = new URL(feedbackMailto('a'.repeat(FEEDBACK_MAX + 50), 's', '1'))
-  expect(long.searchParams.get('body')).toBe(`${'a'.repeat(FEEDBACK_MAX)}\n\natum 1`)
+  expect(long.searchParams.get('body')).toBe(`${'a'.repeat(FEEDBACK_MAX)}\r\n\r\natum 1`)
 })
 
 test('form saran & kritik ada paling bawah di Pengaturan dan membuka email', async ({ page }) => {
@@ -33,6 +33,6 @@ test('form saran & kritik ada paling bawah di Pengaturan dan membuka email', asy
   const url = new URL((await opened).url())
   expect(url.pathname).toBe(FEEDBACK_EMAIL)
   expect(url.searchParams.get('subject')).toBe('Saran & kritik untuk atum')
-  expect(url.searchParams.get('body')).toMatch(/^Tambah latihan menulis kanji\n\natum \S+$/)
+  expect(url.searchParams.get('body')).toMatch(/^Tambah latihan menulis kanji\r\n\r\natum \S+$/)
   await expect(note).toHaveValue('Tambah latihan menulis kanji')
 })
