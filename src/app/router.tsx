@@ -7,6 +7,7 @@ import { CityPicker } from '@/screens/city/CityPicker'
 import { CityArrival } from '@/screens/city/CityArrival'
 import { Home } from '@/screens/home/Home'
 import { Intro } from '@/screens/intro/Intro'
+import { KanaFlashChallenge } from '@/screens/kana/KanaFlashChallenge'
 import { KanaSession } from '@/screens/kana/KanaSession'
 import { KanaTable } from '@/screens/kana/KanaTable'
 import { KanaStage } from '@/screens/kana/KanaStage'
@@ -113,6 +114,8 @@ const routes: RouteObject[] = [
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
+          { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
+          { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
           { path: 'latihan-kata', element: <WordSession /> },
         ],
       },

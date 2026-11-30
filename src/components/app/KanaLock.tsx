@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { BottomSheet, Button, ProgressBar } from '@/components/ui'
-import { KANA_GROUPS, KANA_STAGE_PATH, kanaProgress } from '@/domain/kanaGate'
+import { KANA_STAGE_PATH, PAW_KANA_GROUPS, kanaProgress } from '@/domain/kanaGate'
 import { useAppState } from '@/hooks/useAppState'
 import { KanaLockContext } from '@/hooks/useKanaLock'
 import { kanaTable } from '@/services/local/contentService'
@@ -14,15 +14,19 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const { progress, srs } = useAppState()
   const evidence = kanaProgress(progress.kana)
-  const remaining = KANA_GROUPS.filter((group) => !evidence.passed[group.id])
+  const remaining = PAW_KANA_GROUPS.filter((group) => !evidence.passed[group.id])
   const next = remaining[0]
-  const learned = KANA_GROUPS.length - remaining.length
-  const progressText = t.kanaGate.finishProgress(learned, KANA_GROUPS.length)
-  const needsBasicLetters =
-    next?.family === 'basic' &&
-    kanaTable[next.script].gojuon.some((row) => row.some((cell) => cell && !srs.items[cell.id]))
+  const learned = PAW_KANA_GROUPS.length - remaining.length
+  const progressText = t.kanaGate.finishProgress(learned, PAW_KANA_GROUPS.length)
+  const needsLetters =
+    (next?.family === 'basic' &&
+      kanaTable[next.script].gojuon.some((row) =>
+        row.some((cell) => cell && !srs.items[cell.id]),
+      )) ||
+    (next?.family === 'marks' &&
+      kanaTable[next.script].dakuten.some((row) => row.some((cell) => cell && !srs.items[cell.id])))
   const nextPath = next
-    ? needsBasicLetters
+    ? needsLetters
       ? `/pelajari-kana/${next.script}`
       : `${KANA_STAGE_PATH}/belajar/${next.id}`
     : KANA_STAGE_PATH
@@ -54,7 +58,7 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
           <TabHost tab="huruf" lines={[t.kanaGate.lockedDetail]} />
           <div className={styles.progress}>
             <ProgressBar
-              value={learned / KANA_GROUPS.length}
+              value={learned / PAW_KANA_GROUPS.length}
               tone="primary"
               label={t.kanaGate.finish}
               valueText={progressText}

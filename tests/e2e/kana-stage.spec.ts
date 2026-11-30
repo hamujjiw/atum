@@ -7,7 +7,17 @@ import {
   kanaPassed,
   kanaQuestions,
   KANA_GROUPS,
+  PAW_KANA_GROUPS,
 } from '../../src/domain/kanaGate.ts'
+import {
+  buildKanaFlashDeck,
+  confusableAvailable,
+  kanaFlashAvailable,
+  planKanaSession,
+} from '../../src/domain/kanaSession.ts'
+import kanaTable from '../../content/kana.json' with { type: 'json' }
+import items from '../../content/items.json' with { type: 'json' }
+import type { Item, KanaTable } from '../../src/domain/content.ts'
 import voice from '../../src/assets/voice/index.json' with { type: 'json' }
 import loanwords from '../../content/kana-loanwords.json' with { type: 'json' }
 import type { AppState } from '../../src/services/types.ts'
@@ -99,14 +109,14 @@ test('new learner studies a section, then completes the independent kana test', 
   await seedAccount(page, state)
   await page.goto('/belajar')
   await expect(page).toHaveURL(/\/kana$/)
-  const progress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
+  const progress = page.getByRole('progressbar', { name: /huruf dasar menuju Paw/ })
   await expect(progress).toHaveAttribute('aria-valuenow', '0')
   await expect(page.getByRole('button', { name: /^あ,? a/ })).toBeVisible()
   await page.getByRole('radio', { name: 'Katakana' }).click()
   await tap(page, 'Tes kana').click()
   await tap(page, 'Kembali').click()
   await expect(page.getByRole('radio', { name: 'Katakana' })).toBeChecked()
-  const group = KANA_GROUPS[0]
+  const group = PAW_KANA_GROUPS[0]
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto(`/persiapan-kana/belajar/${group.id}`)
   await expect(heading(page, 'Latihan kata')).toBeVisible()
@@ -134,26 +144,32 @@ test('new learner studies a section, then completes the independent kana test', 
   expect((await saved(page)).user?.badges['penakluk-kana']).toBeUndefined()
   await answerQuestions(
     page,
-    KANA_GROUPS.filter(({ id }) => !evidence.passed[id]),
+    PAW_KANA_GROUPS.filter(({ id }) => !evidence.passed[id]),
     evidence,
   )
   await expect(heading(page, 'Kana lulus')).toBeVisible()
-  await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
+  await expect(
+    page.getByText(`${PAW_KANA_GROUPS.length} dari ${PAW_KANA_GROUPS.length} bagian dikuasai`),
+  ).toBeVisible()
   const completed = await saved(page)
   expect(completed.srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
   expect(completed.srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
+  expect(completed.srs.items['kana:kata:do']).toMatchObject({ lvl: 3 })
   expect(completed.user?.badges['penakluk-kana']).toEqual(expect.any(Number))
   expect(completed.user?.closet).toMatchObject({
     earned: 50,
     claims: { 'kana:hira': 1, 'kana:kata': 1 },
   })
   await page.goto('/kana')
-  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  const openProgress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
+  await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
   await expect(tap(page, 'Latihan')).toBeVisible()
+  await expect(tap(page, 'Huruf mirip')).toBeVisible()
+  await expect(tap(page, 'Kilat 1 menit')).toBeVisible()
   await expect(page.getByText(/huruf hiragana dan katakana sudah kamu kenal/)).toBeVisible()
   await expect(tap(page, 'Tes kana')).toHaveCount(0)
   await page.getByRole('radio', { name: 'Katakana' }).click()
-  await expect(progress).toHaveAttribute('aria-valuenow', '100')
+  await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await page.goto('/persiapan-kana')
   await kanaHandoff(page)
@@ -193,12 +209,15 @@ for (const [viewportWidth, viewportHeight] of [
       expect(height).toBeLessThanOrEqual(viewportHeight + 1)
     }
     await page.goto('/persiapan-kana/tes')
+    const gateQuestions = kanaQuestions(PAW_KANA_GROUPS)
     await expect(
-      page.getByText(`±3 menit · ${kanaQuestions(KANA_GROUPS).length} soal baca & ketik`),
+      page.getByText(
+        `±${Math.ceil(gateQuestions.length / 10)} menit · ${gateQuestions.length} soal baca & ketik`,
+      ),
     ).toBeVisible()
     await fits()
     await tap(page, 'Lanjut').click()
-    const first = kanaQuestions(KANA_GROUPS)[0]!
+    const first = gateQuestions[0]!
     if (first.kind !== 'read') throw new Error('Expected reading first')
     const choices = page.getByRole('group', { name: 'Jawabanmu' }).getByRole('button')
     const choice = choices.nth(first.options.indexOf(first.answer))
@@ -227,7 +246,7 @@ for (const [viewportWidth, viewportHeight] of [
     await tap(page, 'Lanjut').click()
     const audio = tap(page, 'Putar audio')
     await expect(audio).toBeInViewport({ ratio: 1 })
-    const dictation = kanaQuestions(KANA_GROUPS)[1]!
+    const dictation = gateQuestions[1]!
     if (dictation.kind !== 'type') throw new Error('Expected typing second')
     await expect(page.getByText(`Hiragana · ${dictation.meaning[0]}`)).toBeInViewport({ ratio: 1 })
     const input = page.getByRole('textbox')
@@ -320,7 +339,7 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await tap(page, 'Mulai tes kana').click()
 
   // Fail once first to confirm supportive message and option to learn kana first
-  await answerQuestions(page, KANA_GROUPS, undefined, 1)
+  await answerQuestions(page, PAW_KANA_GROUPS, undefined, 1)
   await expect(heading(page, 'Latih bagian ini lagi')).toBeVisible()
   await expect(
     page.getByText(/Tidak apa-apa! Latih dulu bagian yang masih ragu di tab Huruf/),
@@ -330,13 +349,15 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   // Retest the missed section and pass completely
   await tap(page, 'Tes ulang bagian ini').click()
   const afterFail = (await saved(page)).progress.kana!
-  const remaining = KANA_GROUPS.filter(({ id }) => !afterFail.passed[id])
+  const remaining = PAW_KANA_GROUPS.filter(({ id }) => !afterFail.passed[id])
   expect(remaining).toHaveLength(1)
   await answerQuestions(page, remaining, afterFail)
 
   // Owner request: celebrate first, then let Atum guide the choice on its own screen.
   await expect(heading(page, 'Kana lulus')).toBeVisible()
-  await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
+  await expect(
+    page.getByText(`${PAW_KANA_GROUPS.length} dari ${PAW_KANA_GROUPS.length} bagian dikuasai`),
+  ).toBeVisible()
   await kanaHandoff(page)
 
   // Choosing placement opens /tes directly
@@ -352,6 +373,85 @@ test('new learner choosing Hiragana dan katakana can back out to learn kana inst
   await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
+})
+
+test('kana pacing: ~12-question learn session, short words, look-alikes, and 1-min quick quiz', async ({
+  page,
+}) => {
+  const table = kanaTable as unknown as KanaTable
+  const dict = Object.fromEntries((items as unknown as Item[]).map((item) => [item.id, item]))
+  const hasAudio = () => true
+
+  // 1. Fresh 5-character learn session stays around 12 questions and includes short words
+  const firstPlan = planKanaSession('learn', table, 'hira', {}, dict, hasAudio)
+  expect(firstPlan).not.toBeNull()
+  expect(firstPlan!.questions.length).toBeGreaterThanOrEqual(10)
+  expect(firstPlan!.questions.length).toBeLessThanOrEqual(14)
+  expect(firstPlan!.questions.some((q) => q.type === 'L01' && q.prompt.jp.length >= 2)).toBe(true)
+
+  // 2. Look-alike drills cover さ/ち, ぬ/め (hira) and シ/ツ, ソ/ン (kata)
+  const hiraLookalikeSrs = Object.fromEntries(
+    ['kana:hira:sa', 'kana:hira:chi', 'kana:hira:nu', 'kana:hira:me'].map((id) => [
+      id,
+      { lvl: 1, due: 0, ok: 1, ng: 0, last: Date.now() },
+    ]),
+  )
+  expect(confusableAvailable(table, 'hira', hiraLookalikeSrs)).toBe(true)
+  const hiraConfusable = planKanaSession(
+    'confusable',
+    table,
+    'hira',
+    hiraLookalikeSrs,
+    dict,
+    hasAudio,
+  )
+  expect(hiraConfusable).not.toBeNull()
+  expect(hiraConfusable!.questions.length).toBeGreaterThanOrEqual(6)
+
+  const kataLookalikeSrs = Object.fromEntries(
+    ['kana:kata:shi', 'kana:kata:tsu', 'kana:kata:so', 'kana:kata:n'].map((id) => [
+      id,
+      { lvl: 1, due: 0, ok: 1, ng: 0, last: Date.now() },
+    ]),
+  )
+  expect(confusableAvailable(table, 'kata', kataLookalikeSrs)).toBe(true)
+  const kataConfusable = planKanaSession(
+    'confusable',
+    table,
+    'kata',
+    kataLookalikeSrs,
+    dict,
+    hasAudio,
+  )
+  expect(kataConfusable).not.toBeNull()
+  expect(kataConfusable!.questions.length).toBeGreaterThanOrEqual(6)
+
+  // 3. 1-minute quick quiz deck works and UI fits 375 × 660 without scroll
+  expect(kanaFlashAvailable(table, 'hira', hiraLookalikeSrs)).toBe(true)
+  const flashDeck = buildKanaFlashDeck(table, 'hira', hiraLookalikeSrs, dict, hasAudio)
+  expect(flashDeck.length).toBeGreaterThanOrEqual(8)
+
+  const state = accountState('new')
+  delete state.progress.kana
+  Object.assign(state.srs.items, hiraLookalikeSrs)
+  await seedAccount(page, state)
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/kana')
+  await expect(page.getByText('Menuju Paw · 4 / 142')).toBeVisible()
+  await expect(tap(page, 'Huruf mirip')).toBeVisible()
+  await expect(tap(page, 'Kilat 1 menit')).toBeVisible()
+
+  await tap(page, 'Kilat 1 menit').click()
+  await expect(page).toHaveURL(/\/kana\/kilat\/hira$/)
+  await expect(heading(page, 'Kilat hiragana')).toBeVisible()
+  await tap(page, 'Mulai').click()
+  await expect(page.getByText('60')).toBeVisible()
+  const dims = await page.evaluate(() => ({
+    sw: document.documentElement.scrollWidth,
+    sh: document.documentElement.scrollHeight,
+  }))
+  expect(dims.sw).toBe(375)
+  expect(dims.sh).toBeLessThanOrEqual(661)
 })
 
 async function answerQuestions(

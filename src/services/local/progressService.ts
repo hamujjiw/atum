@@ -15,7 +15,13 @@ import { CHAT_KEY, chatKey } from '@/domain/chat'
 import { cafeAvailable, cafeCheckReady, cafeKey } from '@/domain/cafe'
 import { FLASH_KEY } from '@/domain/flash'
 import { isKanjiWordId } from '@/domain/kanjiSession'
-import { gradeKanaAttempt, kanaPassed, KANA_GROUPS } from '@/domain/kanaGate'
+import {
+  allKanaGroupsPassed,
+  gradeKanaAttempt,
+  kanaPassed,
+  KANA_GROUPS,
+  pawGateCells,
+} from '@/domain/kanaGate'
 import { cpm, letterKey, READ_MAX_MS } from '@/domain/letters'
 import { storyKey } from '@/domain/story'
 import { FIRST_UNIT, ticketId } from '@/domain/city'
@@ -72,6 +78,7 @@ const DAY = 24 * HOUR
 const ALL_KANA_IDS = [...kanaOrder(kanaTable, 'hira'), ...kanaOrder(kanaTable, 'kata')].map(
   (cell) => cell.id,
 )
+const PAW_KANA_IDS = pawGateCells(kanaTable).map((cell) => cell.id)
 
 /** Butir yang sudah dikuasai saat tes awal. Jatuh temponya disebar supaya ulangan tidak menumpuk. */
 function knownItem(level: number, now: number, index: number, spread = 12): SrsItem {
@@ -81,8 +88,9 @@ function knownItem(level: number, now: number, index: number, spread = 12): SrsI
 /** Paling banyak sekitar 25 butir lama jatuh tempo per hari. */
 const MAX_DUE_PER_DAY = 25
 
-function seedKanaReview(items: Record<string, SrsItem>, now: number) {
-  const missing = ALL_KANA_IDS.filter((id) => !items[id])
+function seedKanaReview(items: Record<string, SrsItem>, now: number, all = false) {
+  const pool = all ? ALL_KANA_IDS : PAW_KANA_IDS
+  const missing = pool.filter((id) => !items[id])
   if (!missing.length) return items
   const next = { ...items }
   const spread = Math.max(12, Math.ceil(missing.length / MAX_DUE_PER_DAY))
@@ -96,7 +104,7 @@ const KANA_AWARDS: readonly KobanAward[] = [
 ]
 
 export function completeKanaPreparation(state: AppState, now: number): AppState {
-  const items = seedKanaReview(state.srs.items, now)
+  const items = seedKanaReview(state.srs.items, now, allKanaGroupsPassed(state.progress.kana))
   const user = state.user ?? newUser(now)
   const badge = 'penakluk-kana'
   const badges = user.badges[badge] === undefined ? { ...user.badges, [badge]: now } : user.badges
@@ -634,7 +642,8 @@ export const progressService: ProgressService = {
   },
 
   async completeFlash(result) {
-    const before = store.getState().progress.lessons[FLASH_KEY]
+    const key = result.key ?? FLASH_KEY
+    const before = store.getState().progress.lessons[key]
     const previousBest = before?.bestAccuracy ?? 0
     const outcome = await this.completeReview({
       answers: result.answers,
@@ -648,7 +657,7 @@ export const progressService: ProgressService = {
         ...state.progress,
         lessons: {
           ...state.progress.lessons,
-          [FLASH_KEY]: {
+          [key]: {
             completedAt: Date.now(),
             bestAccuracy: Math.max(previousBest, result.score),
             timesCompleted: (before?.timesCompleted ?? 0) + 1,
