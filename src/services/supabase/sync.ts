@@ -223,9 +223,9 @@ export function createSync(supabase: SupabaseClient) {
     }
   }
 
-  function apply(next: AppState) {
+  function apply(next: AppState, restored = false) {
     applying = true
-    store.replace(next)
+    store.replace(next, { restored })
     applying = false
   }
 
@@ -309,7 +309,8 @@ export function createSync(supabase: SupabaseClient) {
         next.progress = { ...next.progress, kana }
         if (kanaPassed(kana)) next = completeKanaPreparation(next, Date.now())
       }
-      apply(next)
+      // Downloaded achievements are history, not milestones just earned on this device.
+      apply(next, true)
       connectedUid = uid
       // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
       // kucingnya memakai pilihan lama: kirim balik supaya akun ikut berganti.

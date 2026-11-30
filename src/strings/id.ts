@@ -26,6 +26,17 @@ interface IntroSlide {
 }
 
 export const t = {
+  feed: {
+    title: 'Feed Atum',
+    entry: 'Beri atum semangat',
+    heading: 'Temani atum tumbuh',
+    body: 'Dukunganmu bantu hadirkan materi baru.',
+    action: 'Feed lewat Saweria',
+    optional: 'Sukarela. Belajar tetap gratis.',
+    promptTitle: 'Suka belajar bareng atum?',
+    promptBody: 'Yuk, dukung atum dengan seporsi semangat.',
+    later: 'Nanti aja',
+  },
   paw01: {
     title: 'Kenalkan diri',
     wrongAttempts: (count: number) => `Percobaan salah: ${count}`,

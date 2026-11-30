@@ -1,0 +1,249 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount } from './accounts.ts'
+
+const promptTitle = 'Suka belajar bareng atum?'
+const profileEntry = 'Feed Atum Beri atum semangat'
+
+for (const viewport of [
+  { width: 360, height: 640 },
+  { width: 375, height: 660 },
+  { width: 1440, height: 900 },
+]) {
+  for (const lang of ['id', 'en'] as const) {
+    test(`Feed page: Profile entry, copy and Saweria link fit ${viewport.width}, ${lang}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      const state = accountState('new')
+      await seedAccount(page, state)
+      await page.addInitScript((lang) => localStorage.setItem('atum:lang', lang), lang)
+      await page.goto('/profil')
+      await page
+        .getByRole('button', {
+          name: lang === 'id' ? profileEntry : 'Feed Atum Give atum a little boost',
+        })
+        .click()
+      await expect(page).toHaveURL('/feed-atum')
+      const action = page.getByRole('button', {
+        name: lang === 'id' ? 'Feed lewat Saweria' : 'Feed via Saweria',
+      })
+      await expect(action).toBeVisible()
+      await expect(
+        page.getByText(
+          lang === 'id' ? 'Sukarela. Belajar tetap gratis.' : 'Optional. Learning stays free.',
+        ),
+      ).toBeVisible()
+      const size = await page.evaluate(() => ({
+        width: document.documentElement.scrollWidth,
+        height: document.documentElement.scrollHeight,
+      }))
+      expect(size.width).toBeLessThanOrEqual(viewport.width)
+      expect(size.height).toBeLessThanOrEqual(viewport.height)
+      // Intercept navigation: verify the exact destination without contacting Saweria or making a payment.
+      await page.route('https://saweria.co/atumpet', (route) =>
+        route.fulfill({ body: '<title>Saweria test</title>' }),
+      )
+      await action.click()
+      await expect(page).toHaveURL('https://saweria.co/atumpet')
+      await page.goBack()
+      await expect(page).toHaveURL('/feed-atum')
+      await page
+        .getByRole('button', { name: lang === 'id' ? 'Kembali' : 'Back', exact: true })
+        .click()
+      await expect(page).toHaveURL('/profil')
+    })
+  }
+}
+
+test('Feed popup: completing a lesson queues it, no interruption until returning to a tab, persists after reload', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+  await page.goto('/pelajaran/paw-01')
+  await expect(
+    page.getByRole('button', { name: 'Keluar dari pelajaran', exact: true }),
+  ).toBeVisible()
+  // Exercise the real completion service while the learner is on a lesson route.
+  await page.evaluate(async () => {
+    // @ts-expect-error Served by the Vite test server.
+    const { progressService } = await import('/src/services/index.ts')
+    await progressService.completeLesson({
+      unitId: 'f-u1',
+      lessonId: 'f-u1-l1',
+      sessionsTotal: 1,
+      accuracy: 1,
+      perfect: true,
+      itemIds: [],
+      answers: [],
+      durationMs: 1000,
+    })
+  })
+  await expect(page.getByRole('dialog', { name: promptTitle })).not.toBeVisible()
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.pendingAt,
+    ),
+  ).toBeGreaterThan(0)
+  await page.goto('/profil')
+  const dialog = page.getByRole('dialog', { name: promptTitle })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Tutup' })).toHaveCount(0)
+  await expect(dialog.locator('[data-initial-focus]')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(dialog.getByRole('button', { name: 'Feed Atum', exact: true })).toBeFocused()
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+  expect(saved.user.settings.feedPrompt.lastShownAt).toBeGreaterThan(0)
+  await dialog.getByRole('button', { name: 'Nanti aja' }).click()
+  await expect(dialog).not.toBeVisible()
+  await page.reload()
+  await expect(dialog).not.toBeVisible()
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.lastShownAt,
+    ),
+  ).toBe(saved.user.settings.feedPrompt.lastShownAt)
+})
+
+test('Failed tests do not consume the first-lesson invitation', async ({ page }) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const result = await page.evaluate(async () => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeStageSkip({
+      unitIds: ['paw-01'],
+      examIds: [],
+      badges: [],
+      score: 0,
+      passScore: 0.8,
+      answers: [],
+    })
+    await progressService.completeStageExam({
+      examId: 'paw-fukuoka-ujian',
+      badge: null,
+      score: 0,
+      passScore: 0.8,
+      answers: [],
+    })
+    const failed = JSON.parse(localStorage.getItem('atum:v1')!)
+    await progressService.completeLesson({
+      unitId: 'f-u1',
+      lessonId: 'f-u1-l1',
+      sessionsTotal: 1,
+      accuracy: 1,
+      perfect: true,
+      itemIds: [],
+      answers: [],
+      durationMs: 1000,
+    })
+    return { failed, played: JSON.parse(localStorage.getItem('atum:v1')!) }
+  })
+  expect(result.failed.user.stats.lessonsCompleted).toBe(2)
+  expect(result.failed.user.settings.feedPrompt).toBeUndefined()
+  expect(result.played.user.settings.feedPrompt.handled).toContain('first-lesson')
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+})
+
+test('First played lesson after placement counts even when replaying a skipped Paw', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const result = await page.evaluate(async () => {
+    const servicePath = '/src/services/local/progressService.ts'
+    const pawPath = '/src/domain/paw01.ts'
+    const sessionPath = '/src/domain/pawDrill.ts'
+    const { progressService, finishPawStep } = await import(/* @vite-ignore */ servicePath)
+    const { paw01 } = await import(/* @vite-ignore */ pawPath)
+    const { stepSessions } = await import(/* @vite-ignore */ sessionPath)
+    await progressService.applyPlacement({
+      startUnit: 'paw-02',
+      skippedUnitIds: ['paw-01'],
+      knownScripts: [],
+      knownKanaIds: [],
+    })
+    const placed = JSON.parse(localStorage.getItem('atum:v1')!)
+    const step = paw01.steps[0]
+    const outcome = finishPawStep(
+      paw01.id,
+      step,
+      { index: 0, total: stepSessions(step).length },
+      [],
+      {
+        answers: step.exercises.map((question: { key: string }) => ({
+          questionId: question.key,
+          itemIds: [],
+          correct: true,
+        })),
+        accuracy: 1,
+        perfect: true,
+      },
+      true,
+    )
+    return { placed, outcome, played: JSON.parse(localStorage.getItem('atum:v1')!) }
+  })
+  expect(result.placed.user.settings.feedPrompt).toBeUndefined()
+  expect(result.outcome.xpGained).toBeGreaterThan(0)
+  expect(result.played.user.badges['langkah-pertama']).toBeUndefined()
+  expect(result.played.user.settings.feedPrompt.firstLessonDone).toBe(true)
+  expect(result.played.user.settings.feedPrompt.handled).toEqual(['first-lesson'])
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+  await page.getByRole('button', { name: 'Nanti aja', exact: true }).click()
+  await page.reload()
+  expect(
+    await page.evaluate(
+      () => JSON.parse(localStorage.getItem('atum:v1')!).user.settings.feedPrompt.firstLessonDone,
+    ),
+  ).toBe(true)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+})
+
+test('Feed popup waits for another dialog and opens its page without returning on Back', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  state.user!.settings.feedPrompt = { handled: ['first-lesson'], pendingAt: Date.now() }
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  await page.getByRole('button', { name: 'Keluar', exact: true }).click()
+  const feed = page.getByRole('dialog', { name: promptTitle })
+  await page.waitForTimeout(1200)
+  await expect(feed).not.toBeVisible()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(feed).toBeVisible()
+  await feed.getByRole('button', { name: 'Feed Atum', exact: true }).click()
+  await expect(page).toHaveURL('/feed-atum')
+  await page.getByRole('button', { name: 'Kembali', exact: true }).click()
+  await expect(feed).not.toBeVisible()
+})
+
+for (const dismiss of ['Escape', 'backdrop'] as const) {
+  test(`Feed popup fits a short screen and dismisses with ${dismiss}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 })
+    const state = accountState('new')
+    state.auth = { status: 'linked', provider: 'email', admin: dismiss === 'Escape' }
+    state.user!.settings.feedPrompt = { handled: ['first-lesson'], pendingAt: Date.now() }
+    await seedAccount(page, state)
+    await page.goto('/profil')
+    const dialog = page.getByRole('dialog', { name: promptTitle })
+    await expect(dialog).toBeVisible()
+    const box = (await dialog.boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.y).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(360)
+    expect(box.y + box.height).toBeLessThanOrEqual(640)
+    if (dismiss === 'Escape') await page.keyboard.press('Escape')
+    else await page.mouse.click(2, 2)
+    await expect(dialog).not.toBeVisible()
+    await page.reload()
+    await expect(dialog).not.toBeVisible()
+  })
+}

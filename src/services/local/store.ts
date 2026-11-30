@@ -20,6 +20,7 @@ import { pawTeaching } from '@/domain/pawSteps'
 import { emptyProgress, RESET_BEFORE_VERSION } from '@/domain/progressModel'
 import { newSrsItem } from '@/domain/srs'
 import { sanitizeAppState } from '@/domain/stateSafety'
+import { recordFeedMilestones } from '@/domain/feedAtum'
 import type { AppState, Settings } from '../types'
 import { newUser } from './defaults'
 import courseJson from '../../../content/stages.json' with { type: 'json' }
@@ -248,12 +249,14 @@ if (loaded.reset) save()
 export const store = {
   getState: () => state,
   setState(update: (current: AppState) => AppState) {
-    state = update(state)
+    state = recordFeedMilestones(state, update(state), courseJson as unknown as Course, Date.now())
     save()
     listeners.forEach((listener) => listener())
   },
-  replace(next: AppState) {
-    state = next
+  replace(next: AppState, { restored = false }: { restored?: boolean } = {}) {
+    state = restored
+      ? next
+      : recordFeedMilestones(state, next, courseJson as unknown as Course, Date.now())
     save()
     listeners.forEach((listener) => listener())
   },

@@ -9,6 +9,17 @@ export const formatMonth = (time: number) => month.format(time)
 const plural = (count: number, one: string, many: string) => (count === 1 ? one : many)
 
 export const t: Strings = {
+  feed: {
+    title: 'Feed Atum',
+    entry: 'Give atum a little boost',
+    heading: 'Help atum grow',
+    body: 'Your support helps bring new lessons.',
+    action: 'Feed via Saweria',
+    optional: 'Optional. Learning stays free.',
+    promptTitle: 'Enjoy learning with atum?',
+    promptBody: 'Give atum a little boost to keep growing.',
+    later: 'Maybe later',
+  },
   paw01: {
     wrongAttempts: (count: number) => `Wrong attempts: ${count}`,
     title: 'Introduce yourself',

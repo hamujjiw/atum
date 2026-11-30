@@ -8,6 +8,7 @@ export { audioService } from './local/audioService'
 export { contentService } from './local/contentService'
 export { LOCALES, localeService, type Locale } from './local/localeService'
 export { progressService } from './local/progressService'
+export { feedService } from './local/feedService'
 export { store as appStore } from './local/store'
 export type * from './types'
 

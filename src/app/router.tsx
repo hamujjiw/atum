@@ -25,6 +25,7 @@ import { Login } from '@/screens/login/Login'
 import { Onboarding } from '@/screens/onboarding/Onboarding'
 import { Placement } from '@/screens/placement/Placement'
 import { Profile } from '@/screens/profile/Profile'
+import { FeedAtum } from '@/screens/feed/FeedAtum'
 import { Review } from '@/screens/review/Review'
 import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
@@ -69,6 +70,7 @@ const routes: RouteObject[] = [
       {
         element: <RequireUser />,
         children: [
+          { path: 'feed-atum', element: <FeedAtum /> },
           {
             element: <TabLayout />,
             children: [

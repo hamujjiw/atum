@@ -16,6 +16,15 @@ export default defineConfig({
   reporter: 'list',
   projects: [
     {
+      name: 'webkit-feed',
+      testMatch: /feed-(atum|sync)\.spec\.ts/,
+      use: {
+        ...devices['iPhone 13 Mini'],
+        browserName: 'webkit',
+        viewport: { width: 375, height: 660 },
+      },
+    },
+    {
       name: 'webkit-cafe-story',
       testMatch: 'cafe-story.spec.ts',
       use: {

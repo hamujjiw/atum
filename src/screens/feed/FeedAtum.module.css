@@ -1,0 +1,126 @@
+.screen {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.cat,
+.smallCat {
+  position: relative;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-done-soft);
+}
+
+.cat {
+  width: 220px;
+  height: 220px;
+}
+
+.smallCat {
+  width: 72px;
+  height: 72px;
+}
+
+.heart {
+  position: absolute;
+  top: var(--space-5);
+  right: var(--space-5);
+  color: var(--color-streak-text);
+  transform: rotate(12deg);
+}
+
+.copy,
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.body {
+  color: var(--color-text-2);
+  text-wrap: balance;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.entryText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.entryTitle {
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.popupArt {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-5) var(--space-1);
+}
+
+.promptTitle:focus {
+  outline: none;
+}
+
+.popupArt .cat {
+  width: 160px;
+  height: 160px;
+}
+
+@media (max-height: 680px) {
+  .content {
+    gap: var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  .content > .cat {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .screen > header {
+    padding-inline: max(var(--space-3), calc((100% - 560px) / 2));
+  }
+
+  .content {
+    flex: 0;
+    margin-block: auto;
+    padding-block: var(--space-8);
+  }
+}
