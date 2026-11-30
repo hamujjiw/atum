@@ -105,10 +105,8 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   }
 
   return (
-    <div
-      className={cx(styles.band, 'mizutama')}
-      style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}
-    >
+    <div className={styles.band} style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}>
+      <span className={cx(styles.backdrop, 'mizutama')} aria-hidden="true" />
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
           <Jp key={index} style={{ '--i': index } as CSSProperties}>

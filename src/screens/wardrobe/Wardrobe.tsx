@@ -54,7 +54,7 @@ function Tile({
           <Icon name="lock" size={16} strokeWidth={3} />
         </span>
       )}
-      <Cat wear={wear} animated={false} size={92} label="" />
+      <Cat wear={wear} animated={false} size={92} label="" className={styles.catBox} />
       <span className={styles.name}>{name}</span>
       {sub && <span className={styles.sub}>{sub}</span>}
       {price && (
@@ -134,9 +134,8 @@ export function Wardrobe() {
     return () => window.clearTimeout(timer)
   }, [cheering])
 
-  const mine = SETS.filter((id) => owned[id]).sort(
-    (a, b) => Number(b === worn) - Number(a === worn) || owned[a]!.at - owned[b]!.at,
-  )
+  // Urutan tetap (waktu dapat), tidak berubah saat set dipakai, supaya petak dan gulir tidak meloncat.
+  const mine = SETS.filter((id) => owned[id]).sort((a, b) => owned[a]!.at - owned[b]!.at)
   const shop = useMemo(
     () =>
       CATALOG.filter((entry) => entry.available && entry.tier !== 'eksklusif').sort(
@@ -195,6 +194,7 @@ export function Wardrobe() {
                 mood={cheering ? 'cheer' : 'idle'}
                 size={170}
                 label={stagedName}
+                className={styles.catBox}
               />
               <div className={styles.previewRow}>
                 <span className={styles.chip}>
@@ -256,7 +256,7 @@ export function Wardrobe() {
                           label={on ? t.wardrobe.wearing(name) : t.wardrobe.wear(name)}
                           active={on}
                           rare={gift}
-                          sub={on ? t.wardrobe.inUse : giftLabel}
+                          sub={giftLabel}
                           onClick={() => void progressService.setWear(on ? null : id)}
                         />
                       )
