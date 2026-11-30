@@ -120,7 +120,7 @@ PAW27 = P.build([
         {'carrier': '安'},
     ], [
         understand('yori-listen', 'listen', [SHINKANSEN_FAST], [BUS_CHEAP], [TOKYO_MANY]),
-        understand('yori-read', 'read', [KANJI_HARD], [HIRA_EASY], [PARK_WIDE]),
+        understand('yori-read', 'read', [KANJI_HARD], [BUS_CHEAP], [PARK_WIDE]),
         understand('weight-read', 'read', [BAG_HEAVY], [BAG_LIGHT], [FEW_PEOPLE]),
         P.carrier('carrier-ooi', 'many-a', ['many-a', 'few-a', 'wide-a']),
         P.carrier('carrier-sukunai', 'few-a', ['few-a', 'many-a', 'narrow-a']),
