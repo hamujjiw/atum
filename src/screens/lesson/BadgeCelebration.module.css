@@ -1,0 +1,70 @@
+.body.body {
+  gap: var(--space-4);
+}
+
+.medal {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  border: 2px solid var(--color-done);
+  border-radius: 50%;
+  background: var(--color-done-soft);
+  color: var(--color-done-text);
+}
+
+.name {
+  text-align: center;
+  text-wrap: balance;
+}
+
+.guide {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.guide > span {
+  flex-shrink: 0;
+}
+
+.guide p {
+  position: relative;
+  padding: var(--space-4);
+  border: 2px solid var(--color-primary-border);
+  border-radius: var(--radius-card);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.guide p::before {
+  position: absolute;
+  top: calc(50% - var(--space-2));
+  left: -9px;
+  width: var(--space-4);
+  height: var(--space-4);
+  border-left: 2px solid var(--color-primary-border);
+  border-bottom: 2px solid var(--color-primary-border);
+  background: var(--color-primary-soft);
+  transform: rotate(45deg);
+  content: '';
+}
+
+@media (max-height: 760px) {
+  .body.body {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  .medal {
+    width: 88px;
+    height: 88px;
+  }
+}

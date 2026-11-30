@@ -66,7 +66,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
   }
 
   if (mode === 'test') {
-    if (ready) return <Navigate to={KANA_STAGE_PATH} replace />
+    // Jangan lepas hasil tes saat jawaban terakhir memperbarui ready: lencana baru belum ditampilkan.
     const script = scriptOf(location.state?.script)
     const fromOnboarding =
       location.state?.fromOnboarding === true ||
@@ -76,7 +76,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
     return (
       <KanaAttempt
         groups={remaining}
-        back={script || fromOnboarding ? '/kana' : KANA_STAGE_PATH}
+        back={ready || (!script && !fromOnboarding) ? KANA_STAGE_PATH : '/kana'}
         script={script}
         fromOnboarding={fromOnboarding}
         verification
@@ -203,7 +203,8 @@ function KanaAttempt({
   fromOnboarding?: boolean
   verification?: boolean
 }) {
-  const { progress } = useAppState()
+  const { progress, user } = useAppState()
+  const [hadKanaBadge] = useState(() => user?.badges['penakluk-kana'] !== undefined)
   const navigate = useNavigate()
   const onBack = () => navigate(back, { state: { script } })
   const [attempt, setAttempt] = useState(() => ({
@@ -239,6 +240,9 @@ function KanaAttempt({
             }
             perfect={answers.every((answer, index) => kanaAnswerCorrect(questions[index]!, answer))}
             detail={copy.mastered(KANA_GROUPS.length)}
+            badges={
+              !hadKanaBadge && user?.badges['penakluk-kana'] !== undefined ? ['penakluk-kana'] : []
+            }
           >
             <KanaMilestoneHandoff>
               <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>

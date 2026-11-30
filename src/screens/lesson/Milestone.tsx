@@ -5,9 +5,11 @@ import { useCueOnMount } from '@/hooks/useCue'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
+import type { BadgeId } from '@/domain/progressModel'
 import { t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
-import { Award, BadgeRow, Banner, Summary, type SummaryStat } from './Summary'
+import { Award, Banner, Summary, type SummaryStat } from './Summary'
+import { BadgeAwards } from './BadgeCelebration'
 import layout from './Lesson.module.css'
 import styles from './Milestone.module.css'
 
@@ -62,6 +64,7 @@ export function Milestone({
   stats,
   highlight,
   outcome,
+  badges = outcome?.badges ?? [],
   children,
 }: {
   title: string
@@ -72,13 +75,13 @@ export function Milestone({
   stats?: SummaryStat[]
   highlight?: ReactNode
   outcome?: Outcome
+  badges?: BadgeId[]
   children: ReactNode
 }) {
-  const [step, setStep] = useState<'praise' | 'score' | 'rewards' | 'next'>(() =>
+  const [step, setStep] = useState<'praise' | 'score' | 'badges' | 'rewards' | 'next'>(() =>
     reducedMotion() ? 'score' : 'praise',
   )
-  const rewards =
-    outcome && (outcome.kobanGained > 0 || outcome.kobanCapped || outcome.badges.length > 0)
+  const rewards = outcome && (outcome.kobanGained > 0 || outcome.kobanCapped)
   const awards: SummaryStat[] = stats ?? [
     {
       label: t.summary.score,
@@ -93,6 +96,8 @@ export function Milestone({
     )
   }
   if (step === 'next') return children
+  if (step === 'badges')
+    return <BadgeAwards badges={badges} onDone={() => setStep(rewards ? 'rewards' : 'next')} />
   return (
     <main className={cx(layout.summary, layout.celebration)} data-milestone-step={step}>
       <div className={cx(layout.summaryBody, layout.scoreBody)}>
@@ -120,7 +125,6 @@ export function Milestone({
         ) : (
           outcome && (
             <>
-              <BadgeRow badges={outcome.badges} wait={0} />
               {(outcome.kobanGained > 0 || outcome.kobanCapped) && (
                 <KobanDaily
                   alive
@@ -139,7 +143,15 @@ export function Milestone({
         <Button
           block
           autoFocus
-          onClick={() => setStep(step === 'score' && rewards ? 'rewards' : 'next')}
+          onClick={() =>
+            setStep(
+              step === 'score' && badges.length
+                ? 'badges'
+                : step === 'score' && rewards
+                  ? 'rewards'
+                  : 'next',
+            )
+          }
         >
           {t.common.continue}
         </Button>
