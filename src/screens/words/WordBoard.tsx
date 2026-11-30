@@ -87,6 +87,7 @@ export function WordBoard() {
         <h1 className={page.title}>{t.words.heading}</h1>
         <CollectionPicker {...picker} />
         <CollectionProgress
+          city={city?.name ?? value}
           level={city?.jlptLevel}
           count={learned}
           total={total}

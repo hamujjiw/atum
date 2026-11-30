@@ -87,7 +87,9 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
   for (const key of taught)
     await expect(cell(page, pawWords[key]!.jp)).not.toHaveAccessibleName(/Belum dikenalkan$/)
   await expect(
-    page.getByRole('progressbar', { name: new RegExp(`^${taught.length} dari \\d+ kata`) }),
+    page.getByRole('progressbar', {
+      name: new RegExp(`^Fukuoka: ${taught.length} dari \\d+ kata`),
+    }),
   ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Latihan kata' })).toBeVisible()
 })
@@ -157,8 +159,10 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(page.getByText(/^Paw 19 · /)).toBeVisible()
   await expect(page.getByText(/^Paw 1 · /)).toHaveCount(0)
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
-    `1 dari ${hWords.length} kata dikenalkan`,
+    `Hiroshima: 1 dari ${hWords.length} kata dikenalkan`,
   )
+  const progress = page.getByRole('progressbar').locator('..')
+  await expect(progress.getByText('Hiroshima', { exact: true })).toBeVisible()
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '3 kata sudah kamu kumpulkan.',
   )
@@ -170,20 +174,23 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(page.getByText(/^Paw 1 · /)).toBeVisible()
   await expect(page.getByText(/^Paw 3 · |^Paw 19 · /)).toHaveCount(0)
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
-    `2 dari ${fWords.length} kata dikenalkan`,
+    `Fukuoka: 2 dari ${fWords.length} kata dikenalkan`,
   )
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '3 kata sudah kamu kumpulkan.',
   )
-  const progress = page.getByRole('progressbar').locator('..')
+  await expect(progress.getByText('Fukuoka', { exact: true })).toBeVisible()
   await expect(progress.getByText('N5', { exact: true })).toBeVisible()
   await level(page, 'N4').click()
   await expect(city(page, 'Okayama')).toBeChecked()
   for (const name of ['Fukuoka', 'Hiroshima']) await expect(city(page, name)).toHaveCount(0)
   await expect(city(page, 'Kobe')).toBeDisabled()
   await expect(city(page, 'Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
+  await expect(progress.getByText('Okayama', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
-  await expect(page.getByRole('progressbar')).toHaveAccessibleName('0 dari 420 kata dikenalkan')
+  await expect(page.getByRole('progressbar')).toHaveAccessibleName(
+    'Okayama: 0 dari 420 kata dikenalkan',
+  )
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '3 kata sudah kamu kumpulkan.',
   )

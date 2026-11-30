@@ -84,10 +84,11 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
         <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
         <CollectionPicker {...picker} />
         <CollectionProgress
+          city={city?.name ?? value}
           level={city?.jlptLevel}
           count={stamped}
           total={total}
-          label={`${city?.name ?? value}: ${t.kana.stamped(stamped, total)}`}
+          label={t.kana.stamped(stamped, total)}
         />
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate('/pelajari-kana/kanji')}>
