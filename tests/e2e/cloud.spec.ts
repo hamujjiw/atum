@@ -521,6 +521,58 @@ test('akun: admin bisa membuka pelajaran terkunci, memilih sesi, dan membuka obr
   expect((await localState(page)).user.displayName).toBe('Rina')
 })
 
+test('akun: admin di data demo yang masuk lagi ke akunnya mendapat progres akunnya kembali', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  server.seed('admins', { user_id: RINA.id })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  // Preset pengguna baru membuka layar sambutan tanpa akun; admin masuk lagi lewat "Aku sudah punya akun".
+  await page.goto('/pengaturan')
+  await button(page, /^Pengguna baru/).click()
+  await expect(page).toHaveURL(/\/mulai/)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  await expect(page.getByText(/Kamu sedang memakai data demo/)).toHaveCount(0)
+  const state = await localState(page)
+  expect(state.auth).toMatchObject({ uid: RINA.id, admin: true })
+  expect(state.user.displayName).toBe('Rina')
+  expect(state.demo.admin).toBeUndefined()
+})
+
+test('akun: pengguna yang masuk lagi dari preset demo tamu tidak membawa saldo dan kana demo ke akunnya', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina', CURRICULUM_VERSION, { closet: emptyCloset(CLOSET_VERSION) })
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+
+  // Preset tamu punya saldo koban dari XP dan bukti kana; itu data demo, bukan progres tamu sungguhan.
+  await page.goto('/pengaturan')
+  await button(page, /^Tamu setelah sesi pertama/).click()
+  // Pindah ke halaman masuk tanpa memuat ulang, seperti dari tombol di aplikasi.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/masuk?mode=masuk')
+    dispatchEvent(new PopStateEvent('popstate'))
+  })
+  await page.getByLabel('Email').fill(RINA.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  const state = await localState(page)
+  expect(state.auth).toMatchObject({ status: 'linked', uid: RINA.id })
+  expect(state.user.closet.legacy).toBe(0)
+  expect(state.progress.kana).toEqual(passedKana())
+  expect((server.tables.profiles.get(RINA.id)?.closet as { legacy?: number }).legacy).toBe(0)
+  expect(server.tables.progress.get(RINA.id)?.placement).toEqual({ kana: passedKana() })
+})
+
 test('akun: admin melihat angka retensi di Pengaturan', async ({ page }) => {
   const server = await fakeSupabase(page, [RINA])
   seedProfile(server, RINA.id, 'Rina')
