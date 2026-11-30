@@ -10,6 +10,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
+import { FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
@@ -86,6 +87,34 @@ function NicknameField({ name }: { name: string }) {
       />
       <Icon name="pencil" size={18} className={styles.chevron} />
     </label>
+  )
+}
+
+function FeedbackForm() {
+  const [note, setNote] = useState('')
+  return (
+    <form
+      className={cx(page.row, page.stack)}
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (!note.trim()) return
+        window.location.href = feedbackMailto(note, t.settings.feedbackSubject, __APP_VERSION__)
+      }}
+    >
+      <label className={styles.feedback}>
+        <span className="sr-only">{t.settings.feedback}</span>
+        <textarea
+          value={note}
+          rows={3}
+          maxLength={FEEDBACK_MAX}
+          placeholder={t.settings.feedbackPlaceholder}
+          onChange={(event) => setNote(event.target.value)}
+        />
+      </label>
+      <Button type="submit" block disabled={!note.trim()}>
+        {t.settings.feedbackSend}
+      </Button>
+    </form>
   )
 }
 
@@ -380,6 +409,11 @@ export function Settings() {
               <Icon name="chevronRight" size={20} className={styles.chevron} />
             </button>
           ))}
+        </div>
+
+        <h2 className={page.section}>{t.settings.feedback}</h2>
+        <div className={page.list}>
+          <FeedbackForm />
         </div>
       </main>
 
