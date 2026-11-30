@@ -143,6 +143,9 @@ test('milestone close-up keeps the adopted cat and costume, then settles above a
     expect(await stat.evaluate((el) => getComputedStyle(el).transform)).toBe('none')
   }
   await next(page).click()
+  // Tes yang lulus setelah kegiatan lain hari itu menampilkan layar target harian (pemilik, 30 November 2026).
+  await expect(page.locator('[data-summary-step="goal"]')).toBeVisible()
+  await next(page).click()
   await next(page).click()
   await expect(guide(page).locator('[data-cat="miko"] .set-head')).toHaveCount(1)
   await expect(guide(page).locator('[data-cat="atum"]')).toHaveCount(1)
@@ -266,7 +269,9 @@ async function fits(page: Page) {
 }
 
 // Tes lompat yang jadi kegiatan pertama hari itu tetap menampilkan layar streak sekali (pemilik, 30 November 2026).
-test('skip: streak yang naik mendapat layar streak sebelum hadiah', async ({ page }) => {
+test('skip: streak yang naik mendapat layar streak, sisanya layar target harian', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/_ringkasan?mode=milestone&kind=skip&streak=1')
   await next(page).click()
@@ -277,5 +282,7 @@ test('skip: streak yang naik mendapat layar streak sebelum hadiah', async ({ pag
   await page.goto('/_ringkasan?mode=milestone&kind=skip')
   await next(page).click()
   await expect(page.locator('[data-summary-step="streak"]')).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: '2/3 Target harian' })).toBeVisible()
+  await next(page).click()
   await expect(page.locator('[data-milestone-step="rewards"]')).toBeVisible()
 })

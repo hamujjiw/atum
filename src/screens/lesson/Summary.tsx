@@ -96,14 +96,41 @@ export function StreakStep({
   )
 }
 
-/** Layar streak berdiri sendiri untuk hasil yang tidak memakai Summary (tantangan kilat, tes lompat). */
-export function StreakScreen({ outcome, actions }: { outcome: Outcome; actions: ReactNode }) {
+/** Layar target harian: kegiatan berikutnya di hari yang sama. */
+export function GoalStep({ outcome }: { outcome: Outcome }) {
   return (
-    <div className={styles.summary} data-summary-step="streak">
-      <div className={cx(styles.summaryBody, styles.rewardBody, styles.streakBody)}>
-        <StreakStep outcome={outcome} />
+    <div className={cx(styles.goalHero, styles.rise)}>
+      <DailyGoalRing {...outcome.goal} size={112} wait={400} />
+      <h1 className={styles.goalHeading}>
+        <strong>
+          {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
+        </strong>
+        <span>
+          {outcome.goal.done >= outcome.goal.target ? t.summary.targetDone : t.summary.target}
+        </span>
+      </h1>
+    </div>
+  )
+}
+
+/** Layar streak atau target harian untuk hasil yang tidak memakai Summary (tantangan kilat, tes lulus). */
+export function HabitScreen({
+  outcome,
+  actions,
+  stack = false,
+}: {
+  outcome: Outcome
+  actions: ReactNode
+  /** Tombol bertumpuk di tengah juga di desktop, seperti di HP. */
+  stack?: boolean
+}) {
+  const streak = outcome.streak.increased
+  return (
+    <div className={styles.summary} data-summary-step={streak ? 'streak' : 'goal'}>
+      <div className={cx(styles.summaryBody, styles.rewardBody, streak && styles.streakBody)}>
+        {streak ? <StreakStep outcome={outcome} /> : <GoalStep outcome={outcome} />}
       </div>
-      <div className={styles.footer}>{actions}</div>
+      <div className={cx(styles.footer, stack && styles.footerStack)}>{actions}</div>
     </div>
   )
 }
@@ -514,21 +541,7 @@ export function Summary({
             </>
           )}
           {step === 'streak' && <StreakStep outcome={outcome} activityDays={activityDays} />}
-          {step === 'goal' && (
-            <div className={cx(styles.goalHero, styles.rise)}>
-              <DailyGoalRing {...outcome.goal} size={112} wait={400} />
-              <h1 className={styles.goalHeading}>
-                <strong>
-                  {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
-                </strong>
-                <span>
-                  {outcome.goal.done >= outcome.goal.target
-                    ? t.summary.targetDone
-                    : t.summary.target}
-                </span>
-              </h1>
-            </div>
-          )}
+          {step === 'goal' && <GoalStep outcome={outcome} />}
           {step === 'rewards' && (
             <>
               {koban && (

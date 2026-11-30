@@ -20,7 +20,7 @@ import { audioService, progressService } from '@/services'
 import { itemsById } from '@/services/local/contentService'
 import type { FlashOutcome } from '@/services/types'
 import { t } from '@/strings'
-import { StreakScreen } from '../lesson/Summary'
+import { HabitScreen } from '../lesson/Summary'
 import styles from './Flash.module.css'
 
 /** Jeda singkat memperlihatkan benar atau salah sebelum soal berikutnya. */
@@ -120,7 +120,7 @@ export function FlashChallenge() {
         </Button>
       </>
     )
-    if (streakShown) return <StreakScreen outcome={outcome} actions={exit} />
+    if (streakShown) return <HabitScreen stack outcome={outcome} actions={exit} />
     return (
       <div className={cx(player.screen, styles.result)}>
         <div className={styles.resultBody}>
