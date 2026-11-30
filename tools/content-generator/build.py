@@ -302,13 +302,11 @@ def write(root):
             PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
             PAW29, PAW30, PAW31, PAW32, PAW33, PAW34, PAW35, PAW36]
     add_sessions(paws)
-    for paw in paws:
-        dump(f"{root}/{paw['id']}.json", paw)
     okayama_paws = build_okayama_all(with_sessions=True, assume_clips=True)
     bad = [(paw['id'], *item) for paw in [*paws, *okayama_paws] for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
-    for paw in okayama_paws:
+    for paw in [*paws, *okayama_paws]:
         dump(f"{root}/{paw['id']}.json", paw)
     for paw in build_kobe_batch1(with_sessions=True, assume_clips=True):
         dump(f"{root}/{paw['id']}.json", paw)
