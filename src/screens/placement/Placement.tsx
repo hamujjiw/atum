@@ -50,7 +50,7 @@ export function Placement() {
   const leave = () =>
     navigate(KANA_STAGE_PATH, {
       replace: true,
-      state: n4Shortcut ? { chooseKanaLevel: true } : undefined,
+      state: location.state?.fromKanaLevelChoice === true ? { chooseKanaLevel: true } : undefined,
     })
 
   const begin = async () => {

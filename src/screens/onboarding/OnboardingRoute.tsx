@@ -69,7 +69,10 @@ export function KanaLevelChoice() {
   const navigate = useNavigate()
   const placement = (shortcut = false) => {
     if (!shortcut) progressService.chooseKanaStart()
-    navigate('/tes', { replace: true, state: shortcut ? { kanaShortcut: 'N4' } : undefined })
+    navigate('/tes', {
+      replace: true,
+      state: { fromKanaLevelChoice: true, kanaShortcut: shortcut ? 'N4' : undefined },
+    })
   }
   return (
     <main className={styles.screen}>

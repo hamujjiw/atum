@@ -422,6 +422,11 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
   await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
+  await tap(page, 'Kembali').click()
+  await expect(page).toHaveURL(/\/persiapan-kana$/)
+  await expect(heading(page, 'Mau mulai dari mana?')).toBeVisible()
+  await expect(n5).toHaveAttribute('aria-pressed', 'true')
+  await expect(n4).toBeVisible()
 })
 
 test('kana shortcut N5 can start Fukuoka without city placement', async ({ page }) => {
