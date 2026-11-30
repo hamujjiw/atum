@@ -50,17 +50,17 @@ export function kanjiLibrary(kanji: Item[]) {
   for (const item of kanji) {
     const city =
       (item.paw === undefined ? null : pawCityOf(`paw-${String(item.paw).padStart(2, '0')}`)) ??
-      'later'
+      'kobe'
     const items = byCity.get(city)
     if (items) items.push(item)
     else byCity.set(city, [item])
   }
-  return ([...PAW_MAP_CITIES, 'later'] as const)
+  return ([...PAW_MAP_CITIES, 'kobe'] as const)
     .map((id) => {
       const items = byCity.get(id) ?? []
       const paws = new Map<number | undefined, Item[]>()
       for (const item of items) {
-        const paw = id === 'later' ? undefined : item.paw
+        const paw = id === 'kobe' ? undefined : item.paw
         const group = paws.get(paw)
         if (group) group.push(item)
         else paws.set(paw, [item])

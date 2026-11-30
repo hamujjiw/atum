@@ -1169,7 +1169,7 @@ test('pustaka kanji: cakupan per paw, lalu kanji lama, dengan hitungan kota', ()
     ['fukuoka', 54],
     ['hiroshima', 46],
     ['okayama', 96],
-    ['later', ordered.length - 196],
+    ['kobe', 109],
   ])
   expect(kanjiOrder({})).toEqual([])
   expect(kanjiLibrary([])).toEqual([])

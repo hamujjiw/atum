@@ -102,7 +102,7 @@ export function WordBoard() {
           </Button>
         )}
       </section>
-      <TabHost tab="kata" lines={learned > 0 ? [t.hosts.words(learned)] : []} />
+      <TabHost key={value} tab="kata" lines={[t.hosts.words(learned)]} />
 
       {shown.map((section) => {
         const title = section.title ? section.title[localeService.locale] : t.paw01.title

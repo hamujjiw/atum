@@ -6,6 +6,7 @@ import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Jp } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
+import { citiesOf } from '@/domain/city'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
 import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
@@ -25,7 +26,9 @@ import styles from './KanaTable.module.css'
 
 const kanji = kanjiOrder(itemsById)
 const shelves = kanjiLibrary(kanji)
-const hasLater = shelves.some((shelf) => shelf.id === 'later')
+const kobe = shelves.some((shelf) => shelf.id === 'kobe')
+  ? citiesOf(course).find((city) => city.id === 'kobe')
+  : undefined
 
 function levelText(level: number) {
   return level === 0 ? t.kana.notLearned : t.kana.level(level)
@@ -57,7 +60,13 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
   const { options, value, select, city } = useCollectionCity(
-    hasLater ? { value: 'later', label: t.kana.libraryLater } : undefined,
+    kobe
+      ? {
+          value: kobe.id,
+          label: kobe.name,
+          previewDescription: `${kobe.jlptLevel}: ${t.onboarding.routeComingSoon}`,
+        }
+      : undefined,
   )
   const shelf = shelves.find((entry) => entry.id === value)
   const stamped = shelf?.kanji.filter((item) => level(item.id) > 0).length ?? 0
@@ -89,7 +98,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
           level={city?.jlptLevel}
           count={stamped}
           total={total}
-          label={`${city?.name ?? t.kana.libraryLater}: ${t.kana.stamped(stamped, total)}`}
+          label={`${city?.name ?? value}: ${t.kana.stamped(stamped, total)}`}
         />
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate('/pelajari-kana/kanji')}>

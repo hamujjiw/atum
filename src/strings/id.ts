@@ -1390,7 +1390,6 @@ export const t = {
     practiceCount: (count: number) => `${count} soal latihan`,
     learnKanjiDone: 'Kanji baru dipelajari!',
     kanjiTitle: 'Kanji',
-    libraryLater: 'Berikutnya',
     paw: (paw: number) => `Paw ${String(paw).padStart(2, '0')}`,
     masteredCount: (count: number) => `${count} dikuasai`,
     stamped: (count: number, total: number) => `${count} / ${total} tercap`,

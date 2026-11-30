@@ -150,6 +150,9 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
     `1 dari ${hWords.length} kata dikenalkan`,
   )
+  await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
+    '1 kata sudah kamu kumpulkan.',
+  )
   await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
   await expect(page.getByText(/^Paw 36 · /)).toBeAttached()
   await expect(page.getByText(/^Paw 1 · /)).toHaveCount(0)
@@ -160,9 +163,16 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
     `2 dari ${fWords.length} kata dikenalkan`,
   )
+  await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
+    '2 kata sudah kamu kumpulkan.',
+  )
   await expect(page.getByText('N5', { exact: true })).toBeVisible()
   await city(page, 'Okayama').click()
   await expect(page.getByText('N4', { exact: true })).toBeVisible()
+  await expect(page.getByRole('progressbar')).toHaveAccessibleName('0 dari 420 kata dikenalkan')
+  await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
+    '0 kata sudah kamu kumpulkan.',
+  )
 })
 
 test('Hiroshima yang terbuka lewat tes tiket tampil di tab Kata', async ({ page }) => {
@@ -187,7 +197,8 @@ test('tab Huruf Kanji: hanya kota terbuka yang bisa dipilih, dengan progres kota
     .click()
   await expect(city(page, 'Fukuoka')).toBeChecked()
   await expect(page.getByRole('progressbar', { name: 'Fukuoka: 0 / 54 tercap' })).toBeVisible()
-  for (const name of ['Hiroshima', 'Okayama', 'Kobe']) await expect(city(page, name)).toHaveCount(0)
+  for (const name of ['Hiroshima', 'Okayama']) await expect(city(page, name)).toHaveCount(0)
+  await expect(city(page, 'Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
 })
 
 test('tab Huruf Kanji: progres N4 Okayama tersedia setelah kotanya terbuka', async ({ page }) => {

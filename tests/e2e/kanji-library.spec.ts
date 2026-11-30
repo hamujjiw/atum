@@ -5,14 +5,14 @@ import { accountState, seedAccount } from './accounts.ts'
 
 test.use({ viewport: { width: 375, height: 660 } })
 
-test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk rak Berikutnya', async ({
+test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau Kobe', async ({
   page,
 }) => {
   const state = accountState('new')
   state.demo.admin = true
   state.user!.settings.city = 'hiroshima'
   const learned = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
-  for (const char of ['人', '名', '木']) state.srs.items[`kanji:${char}`] = learned
+  for (const char of ['人', '名', '木', '道', '住']) state.srs.items[`kanji:${char}`] = learned
   await seedAccount(page, state)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
@@ -22,7 +22,7 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk rak Beriku
   const bar = page.getByRole('progressbar')
 
   await expect(city('Hiroshima')).toBeChecked()
-  await expect(city('Kobe')).toHaveCount(0)
+  await expect(city('Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
   await expect(bar).toHaveAccessibleName('Hiroshima: 1 / 46 tercap')
   await expect(bar).toHaveAttribute('aria-valuenow', '2')
   await expect(tile('木')).toBeVisible()
@@ -38,15 +38,20 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk rak Beriku
   await expect(tile('木')).toHaveCount(0)
 
   await city('Okayama').click()
-  await expect(bar).toHaveAccessibleName('Okayama: 0 / 96 tercap')
+  await expect(bar).toHaveAccessibleName('Okayama: 1 / 96 tercap')
   await expect(page.getByText('N4', { exact: true })).toBeVisible()
-  await expect(tile('道').locator('rt')).not.toHaveCount(0)
+  await expect(tile('道')).toHaveAttribute('data-state', 'stamped')
+  await expect(tile('乗').locator('rt')).not.toHaveCount(0)
+  await expect(tile('住')).toHaveCount(0)
   await expect(tile('人')).toHaveCount(0)
 
-  await city('Berikutnya').click()
+  await city('Kobe').click()
+  await expect(city('Kobe')).toBeChecked()
+  await expect(bar).toHaveAccessibleName('Kobe: 1 / 109 tercap')
+  await expect(page.getByText('N4', { exact: true })).toBeVisible()
   await expect(tile('道')).toHaveCount(0)
   await expect(tile('私')).toHaveAttribute('data-state', /open|next/)
-  await expect(tile('住')).toBeAttached()
+  await expect(tile('住')).toHaveAttribute('data-state', 'stamped')
   await tile('私').click()
   await expect(page.getByRole('dialog')).toBeVisible()
 })
