@@ -250,6 +250,10 @@ export function createSync(supabase: SupabaseClient) {
     const info = account(session.user, name)
     const local = store.getState()
     const meta = readMeta()
+    // Perangkat ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
+    const demo =
+      local.demo.admin === true ||
+      (local.auth.uid !== uid && (connectedUid === uid || meta?.uid === uid))
     const unsent = local.auth.uid === uid && meta?.uid === uid && meta.dirty
     let remote: Remote | null = null
     const admin = retried(() => isAdmin(uid)).catch(
@@ -291,7 +295,7 @@ export function createSync(supabase: SupabaseClient) {
       })
       // Tamu yang masuk ke akun lama membawa lemarinya: saldo terbesar dan klaim digabung (Ekonomi Koban 5.2).
       const guestCloset =
-        local.auth.status === 'guest' && !local.demo.admin ? migrate(local).user?.closet : undefined
+        local.auth.status === 'guest' && !demo ? migrate(local).user?.closet : undefined
       const accountCloset = merged.user?.closet
       const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
       const closetChanged =
@@ -300,8 +304,7 @@ export function createSync(supabase: SupabaseClient) {
         mixed && closetChanged && merged.user
           ? { ...merged, user: { ...merged.user, closet: mixed } }
           : merged
-      const guestKana =
-        local.auth.status === 'guest' && !local.demo.admin ? local.progress.kana : undefined
+      const guestKana = local.auth.status === 'guest' && !demo ? local.progress.kana : undefined
       const kana = mergeKanaProgress(next.progress.kana, guestKana)
       const kanaChanged = JSON.stringify(kana) !== JSON.stringify(next.progress.kana)
       if (kanaChanged) {
@@ -328,8 +331,8 @@ export function createSync(supabase: SupabaseClient) {
       if (reset) await flush()
       return
     }
-    // Data demo dari akun admin tidak pernah dikirim ke akun: akun kosong mulai dari awal.
-    const own = local.demo.admin
+    // Data demo tidak pernah dikirim ke akun: akun kosong mulai dari awal.
+    const own = demo
       ? { ...initialState(), demo: { homeStatus: 'normal' as const } }
       : migrate(local)
     const user = own.user ?? newUser(Date.now())
