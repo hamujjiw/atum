@@ -1,29 +1,44 @@
 .handoff.handoff {
-  justify-content: center;
-  gap: var(--space-6);
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding-bottom: 0;
   text-align: center;
 }
 
+.scene {
+  --guide-cat: 340px;
+
+  position: relative;
+  overflow: clip;
+  width: calc(100% + var(--space-5) * 2);
+  height: 380px;
+  margin-inline: calc(var(--space-5) * -1);
+}
+
 .cats {
-  display: flex;
-  align-items: flex-end;
-  width: min(100%, 380px);
-  justify-content: center;
+  position: absolute;
+  inset: 0;
 }
 
 .cats > span {
-  min-width: 0;
-  flex: 0 1 50%;
+  position: absolute;
+  bottom: 0;
 }
 
 .cats > span:first-child {
-  margin-right: calc(var(--space-5) * -1);
-  flex-basis: 46%;
+  left: calc(27% - var(--guide-cat) / 2);
+}
+
+.cats > span:last-child {
+  left: calc(71% - var(--guide-cat) / 2);
 }
 
 .guide {
-  position: relative;
-  max-width: 360px;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: var(--space-5);
+  width: calc(100% - var(--space-5) * 2);
   padding: var(--space-5);
   border: 2px solid var(--color-primary-border);
   border-radius: var(--radius-card);
@@ -37,13 +52,36 @@
 .guide::after {
   position: absolute;
   bottom: -10px;
-  right: 24%;
+  right: 27%;
   width: var(--space-4);
   height: var(--space-4);
   border-bottom: 2px solid var(--color-primary-border);
   border-right: 2px solid var(--color-primary-border);
   background: var(--color-primary-soft);
   transform: rotate(45deg);
+  content: '';
+}
+
+.trophyMoment.trophyMoment {
+  justify-content: center;
+  gap: var(--space-6);
+  margin-block: auto;
+  text-align: center;
+}
+
+.trophyHero {
+  position: relative;
+  isolation: isolate;
+  width: min(64vw, 260px);
+  line-height: 0;
+}
+
+.trophyHero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8% -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-done-soft), transparent 68%);
   content: '';
 }
 
@@ -56,8 +94,32 @@
   text-wrap: balance;
 }
 
-@media (max-height: 700px) {
-  .cats {
-    width: 340px;
+@media (min-height: 820px) and (max-width: 1023px) {
+  .handoff.handoff {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .handoff.handoff {
+    max-width: 960px;
+    padding-bottom: 0;
+  }
+
+  .scene {
+    --guide-cat: 520px;
+
+    width: 860px;
+    height: 500px;
+    margin: 0;
+  }
+
+  .guide {
+    right: calc(var(--space-8) * 3);
+    width: 560px;
+  }
+
+  .trophyHero {
+    width: 300px;
   }
 }

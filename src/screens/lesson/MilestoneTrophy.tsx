@@ -1,4 +1,24 @@
-import { useId } from 'react'
+import { useEffect, useId } from 'react'
+import { cx } from '@/lib/cx'
+import layout from './Lesson.module.css'
+import styles from './Milestone.module.css'
+
+export function MilestoneTrophyMoment({ title, onDone }: { title: string; onDone: () => void }) {
+  useEffect(() => {
+    const timer = window.setTimeout(onDone, 2200)
+    return () => window.clearTimeout(timer)
+  }, [onDone])
+  return (
+    <main className={layout.summary} data-milestone-step="trophy">
+      <div className={cx(layout.summaryBody, styles.trophyMoment)}>
+        <div className={styles.trophyHero} data-milestone-trophy aria-hidden="true">
+          <MilestoneTrophy />
+        </div>
+        <h1 className={layout.display}>{title}</h1>
+      </div>
+    </main>
+  )
+}
 
 /** Piala pencapaian memakai pahatan tapak dan palet yama ATUM. */
 export function MilestoneTrophy() {

@@ -7,6 +7,7 @@ const guide = (page: Page) => page.locator('[data-milestone-step="next"]')
 // Owner request (30 Nov): celebrate like lesson finish, then Atum + the user's cat
 // guide the next action on a separate screen; keep results and earned rewards.
 for (const viewport of [
+  { width: 360, height: 640 },
   { width: 375, height: 660 },
   { width: 1280, height: 800 },
 ]) {
@@ -20,8 +21,14 @@ for (const viewport of [
       await page.goto(`/_ringkasan?mode=milestone&kind=${kind}`)
       await expect(page.locator('[data-summary-step="praise"]')).toHaveCount(0)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      await expect(page.locator('[data-cat-ribbon]')).toBeVisible()
       await expect(guide(page)).toHaveCount(0)
       await fits(page)
+      for (const tail of await page.locator('[class*="bannerTail"]').all()) {
+        const box = (await tail.boundingBox())!
+        expect(box.x).toBeGreaterThanOrEqual(0)
+        expect(box.x + box.width).toBeLessThanOrEqual(viewport.width)
+      }
       if (kind === 'skip') {
         await expect(page.getByText('+50', { exact: true })).toBeVisible()
         await expect(page.getByText('100%', { exact: true })).toBeVisible()
@@ -35,6 +42,8 @@ for (const viewport of [
       await expect(guide(page)).toBeVisible()
       await expect(guide(page).locator('[data-cat]')).toHaveCount(2)
       await expect(guide(page).locator('[data-cat="atum"]')).toHaveCount(1)
+      const cat = (await guide(page).locator('[data-cat="miko"]').boundingBox())!
+      expect(cat.width).toBeGreaterThan(viewport.width >= 1024 ? 480 : 300)
       await expect(guide(page).getByRole('button').first()).toBeVisible()
       if (kind === 'ticket' || kind === 'skip') expect(sawRewards).toBe(true)
       if (kind === 'kana') {
@@ -67,7 +76,17 @@ test('milestone close-up keeps the adopted cat and costume, then settles above a
   await expect(greeting.locator('.set-head')).toHaveCount(1)
   await expect(page.getByRole('button')).toHaveCount(0)
   await page.clock.runFor(3000)
+  await expect(page.locator('[data-summary-step="praise"]')).toHaveAttribute(
+    'data-summary-phase',
+    'hide',
+  )
   await page.clock.runFor(400)
+  const trophy = page.locator('[data-milestone-trophy]')
+  await expect(trophy).toBeVisible()
+  const hero = (await trophy.boundingBox())!
+  expect(hero.width).toBeGreaterThan(200)
+  expect(Math.abs(hero.x + hero.width / 2 - 375 / 2)).toBeLessThan(2)
+  await page.clock.runFor(2300)
   const ribbon = page.locator('[data-cat-ribbon]')
   await expect(ribbon.locator('[data-cat]')).toHaveAttribute('data-cat', 'miko')
   await expect(ribbon.locator('.set-head')).toHaveCount(1)
@@ -80,6 +99,9 @@ test('milestone close-up keeps the adopted cat and costume, then settles above a
   await next(page).click()
   await expect(guide(page).locator('[data-cat="miko"] .set-head')).toHaveCount(1)
   await expect(guide(page).locator('[data-cat="atum"]')).toHaveCount(1)
+  await page.clock.runFor(900)
+  await expect(guide(page).locator('[data-cat="miko"]')).toHaveAttribute('data-reaction', 'correct')
+  await expect(guide(page).locator('[data-cat="atum"]')).toHaveAttribute('data-talking', 'true')
 })
 
 async function fits(page: Page) {

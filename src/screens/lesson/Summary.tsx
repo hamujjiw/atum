@@ -14,7 +14,7 @@ import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
-import { MilestoneTrophy } from './MilestoneTrophy'
+import { MilestoneTrophyMoment } from './MilestoneTrophy'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -225,11 +225,6 @@ export function Banner({
         <span className={styles.bannerBand}>
           <span className={styles.bannerShine} />
         </span>
-        {milestone && (
-          <span className={styles.milestoneSeal}>
-            <MilestoneTrophy />
-          </span>
-        )}
         <span className={styles.bannerStar} />
         <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
         <span className={cx(styles.bannerRider, celebrate && styles.ribbonRider)}>
@@ -416,6 +411,7 @@ export function Summary({
   })
   const closeup = combo !== undefined || celebrate
   const [welcomed, setWelcomed] = useState(() => !closeup || reducedMotion())
+  const [trophyDone, setTrophyDone] = useState(() => !celebrate)
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (
@@ -452,6 +448,9 @@ export function Summary({
       />
     )
   }
+
+  if (step === 'score' && welcomed && !trophyDone)
+    return <MilestoneTrophyMoment title={title} onDone={() => setTrophyDone(true)} />
 
   if (step !== 'score') {
     return (
