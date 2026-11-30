@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Segmented, Switch } from '@/components/app/Segmented'
@@ -10,6 +10,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
+import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
@@ -46,6 +47,47 @@ const TOGGLES: {
   { key: 'haptics', icon: 'vibrate', tone: 'purple' },
 ]
 
+function NicknameField({ name }: { name: string }) {
+  const [draft, setDraft] = useState(name)
+  const latest = useRef(draft)
+  useEffect(() => {
+    latest.current = draft
+  }, [draft])
+  // Safari tidak memindahkan fokus saat tombol diklik, jadi isian bisa hilang tanpa blur.
+  useEffect(
+    () => () => {
+      if (latest.current === name) return
+      const next = cleanNickname(latest.current)
+      if (next) void progressService.setDisplayName(next)
+    },
+    [name],
+  )
+  const save = () => {
+    if (draft === name) return
+    const next = cleanNickname(draft)
+    if (next) void progressService.setDisplayName(next)
+    setDraft(next || name)
+  }
+  return (
+    <label className={styles.nickname}>
+      <span className="sr-only">{t.settings.nickname}</span>
+      <input
+        className={styles.nicknameInput}
+        value={draft}
+        maxLength={NICKNAME_MAX}
+        autoComplete="nickname"
+        enterKeyHint="done"
+        onChange={(event) => setDraft(event.target.value)}
+        onBlur={save}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing) event.currentTarget.blur()
+        }}
+      />
+      <Icon name="pencil" size={18} className={styles.chevron} />
+    </label>
+  )
+}
+
 export function Settings() {
   const navigate = useNavigate()
   const { auth, user } = useAppState()
@@ -73,6 +115,18 @@ export function Settings() {
       </header>
 
       <main className={styles.body}>
+        {linked && (
+          <>
+            <h2 className={page.section}>{t.settings.profile}</h2>
+            <div className={page.list}>
+              <div className={cx(page.row, page.stack)}>
+                <span>{t.settings.nickname}</span>
+                <NicknameField key={user.displayName} name={user.displayName ?? ''} />
+              </div>
+            </div>
+          </>
+        )}
+
         <h2 className={page.section}>{t.settings.learning}</h2>
         <div className={page.list}>
           <div className={cx(page.row, page.stack)}>
@@ -179,9 +233,7 @@ export function Settings() {
             <div className={page.row}>
               <Cat face size={36} animated={false} label="" />
               <span className={page.grow}>
-                <span>
-                  {t.settings.accountLinked(t.profile.provider[linked], user.displayName ?? '')}
-                </span>
+                <span>{t.settings.accountLinked(t.profile.provider[linked])}</span>
                 {user.email && <span className={page.small}>{user.email}</span>}
               </span>
               <span className={cx(page.chip, styles.active)}>{t.settings.accountActive}</span>
