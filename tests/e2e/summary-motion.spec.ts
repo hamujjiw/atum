@@ -348,12 +348,32 @@ test('ringkasan: target berangkat dari jumlah sebelumnya, ulangan tidak membuat 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/_ringkasan?mode=review&streak=0')
   await next(page).click()
-  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+  await expect(page.locator('[data-summary-step="goal"]')).toBeVisible()
   await expect(page.getByRole('region', { name: 'Kenalkan diri' })).toHaveCount(0)
   await expect(goal(page)).toHaveAttribute('aria-valuenow', '67')
   await expect(page.getByText('2/3', { exact: true })).toBeVisible()
   await expect(goal(page)).toHaveAttribute('aria-valuenow', '67')
+})
+
+// Streak naik sekali sehari; kegiatan berikutnya hari itu hanya menampilkan target harian (pemilik, 30 November 2026).
+test('ringkasan: layar streak sekali sehari, sisanya layar target harian', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/_ringkasan?mode=review')
+  await next(page).click()
+  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
   await expect(page.getByText('hari streak', { exact: true })).toBeVisible()
+  await page.goto('/_ringkasan?mode=review&streak=0')
+  await next(page).click()
+  const step = page.locator('[data-summary-step="goal"]')
+  await expect(step).toBeVisible()
+  await expect(page.locator('[data-summary-step="streak"]')).toHaveCount(0)
+  await expect(page.getByText('hari streak', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('list', { name: 'Streak', exact: true })).toHaveCount(0)
+  await expect(step.getByRole('heading', { name: '2/3 Target harian' })).toBeVisible()
+  await expect(goal(page)).toHaveAttribute('aria-valuenow', '67')
+  await page.goto('/_ringkasan?mode=reached&streak=0&step=streak')
+  await expect(page.locator('[data-summary-step="goal"]')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2/2 Target tercapai' })).toBeVisible()
 })
 
 test('ringkasan: gerak dikurangi langsung menampilkan hasil dan tidak mengubah simpanan', async ({
@@ -543,7 +563,7 @@ test('ringkasan: ketuk api hanya mengulang gerak, bukan menambah streak atau had
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/_ringkasan?mode=review&streak=0')
+  await page.goto('/_ringkasan?mode=review')
   const saved = await page.evaluate(() => localStorage.getItem('atum:v1'))
   await next(page).click()
   const streak = page.getByLabel('Streak 7 hari', { exact: true })
@@ -580,7 +600,7 @@ test('ringkasan: Paw tetap 0→1/6; tanpa progres dan hadiah tidak menambah laya
   await expect(skill.getByText('/6', { exact: true })).toBeVisible()
   await page.goto('/_ringkasan?mode=empty&days=0&streak=0')
   await next(page).click()
-  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+  await expect(page.locator('[data-summary-step="goal"]')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Ulangi animasi api streak' })).toHaveCount(0)
   await next(page).click()
   await expect(page).toHaveURL(/\/(?:belajar|mulai)$/)

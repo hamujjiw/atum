@@ -54,7 +54,7 @@ interface SummaryProps {
   extra?: ReactNode
   mood?: 'cheer' | 'sad'
   perfect?: boolean
-  initialStep?: 'score' | 'progress' | 'streak' | 'rewards'
+  initialStep?: 'score' | 'progress' | 'streak' | 'goal' | 'rewards'
   actions: ReactNode
 }
 
@@ -378,15 +378,17 @@ export function Summary({
   useScrollTop()
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
   const rewards = koban || extra || (!learning && items)
+  const habit = outcome.streak.increased ? 'streak' : 'goal'
   const steps = [
     'score',
     ...(learning || progress ? ['progress'] : []),
-    'streak',
+    habit,
     ...outcome.badges.map((badge) => `badge:${badge}`),
     ...(rewards ? ['rewards'] : []),
   ]
   const [position, setPosition] = useState(() => {
-    const idx = initialStep ? steps.indexOf(initialStep) : 0
+    const first = initialStep === 'streak' || initialStep === 'goal' ? habit : initialStep
+    const idx = first ? steps.indexOf(first) : 0
     return idx >= 0 ? idx : 0
   })
   const closeup = combo !== undefined || celebrate
@@ -494,6 +496,21 @@ export function Summary({
                 </div>
               </Card>
             </>
+          )}
+          {step === 'goal' && (
+            <div className={cx(styles.goalHero, styles.rise)}>
+              <DailyGoalRing {...outcome.goal} size={112} wait={400} />
+              <h1 className={styles.goalHeading}>
+                <strong>
+                  {Math.min(outcome.goal.done, outcome.goal.target)}/{outcome.goal.target}
+                </strong>
+                <span>
+                  {outcome.goal.done >= outcome.goal.target
+                    ? t.summary.targetDone
+                    : t.summary.target}
+                </span>
+              </h1>
+            </div>
           )}
           {step === 'rewards' && (
             <>
