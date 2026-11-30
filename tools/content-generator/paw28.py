@@ -75,7 +75,7 @@ DONT_EAT_FISH = L('{that-n}{fish}を{eat-nai}でください', 'Tolong jangan ma
 DONT_FORGET_UMBRELLA = L('{umbrella}を{forget-nai}でください', 'Tolong jangan lupa payungnya.',
                          'Please do not forget your umbrella.', 'naide')
 CHILD_HANAMI = L('{child}と{park}で{hanami}をします', 'Saya melihat bunga sakura di taman bersama anak.',
-                 'I go cherry blossom viewing in the park with the children.', 'naide')
+                 'I go cherry blossom viewing in the park with the children.', None)
 
 MUST_MED = L('{every-day}{medicine}を{drink-nakereba}なりません', 'Setiap hari harus minum obat.',
              'You must take medicine every day.', 'nakereba')
@@ -84,7 +84,7 @@ MUST_RETURN_BOOK = L('{tomorrow}{by-time}{book}を{return-nakereba}なりませ�
                      'You must return the book by tomorrow.', 'nakereba')
 MUST_DECIDE_RULE = L('{surely}{rule-n}を{keep-rule}、{decide-v}',
                      'Pasti mematuhi aturan dan memutuskan.',
-                     'Always follow the rules and decide.', 'nakereba')
+                     'Always follow the rules and decide.', None)
 MUST_DRINK_WATER = L('{water}を{drink-nakereba}なりません', 'Harus minum air.',
                      'You must drink water.', 'nakereba')
 MUST_RETURN_ALL = L('{all-n}{return-nakereba}なりません', 'Semuanya harus dikembalikan.',
@@ -111,11 +111,11 @@ ASK_PAY = L('{money}を{pay-nakutemo}いいですか', 'Apakah tidak perlu memba
 YES_FREE = L('{yes}、{pay-nakutemo}いいです', 'Ya, tidak perlu membayar.',
              'Yes, you do not need to pay.', 'nakutemo')
 NOT_PAY_YET = L('{now-t}はまだ{pay-nai}', 'Sekarang belum membayar.',
-                'Not paying right now.', 'nakutemo')
+                'Not paying right now.', None)
 NOT_RETURN_YET = L('{book}をまだ{return-obj-nai}', 'Belum mengembalikan bukunya.',
-                   'Have not returned the book yet.', 'nakutemo')
+                   'Have not returned the book yet.', None)
 NOT_TAKE_OFF = L('{shoes}を{take-off-nai}', 'Tidak melepas sepatu.',
-                 'Not taking off shoes.', 'nakutemo')
+                 'Not taking off shoes.', None)
 
 GROUPS = {
     'spring-n': ['flower', 'sakura', 'hanami', 'passport'],

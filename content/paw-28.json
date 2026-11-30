@@ -522,7 +522,7 @@
             ],
             [
               {
-                "pattern": "naide",
+                "pattern": null,
                 "words": ["child", "park", "hanami"],
                 "jp": "こどもとこうえんではなみをします",
                 "meaning": {
@@ -673,13 +673,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["now-t", "letter", "write-te-imasu"],
+          "words": ["east-exit", "leave-te", "right", "turn-te"],
           "meaning": {
-            "id": "Sekarang saya sedang menulis surat.",
-            "en": "I am writing a letter now."
+            "id": "Keluar dari pintu timur, lalu belok kanan.",
+            "en": "Exit the east gate, then turn right."
           },
-          "before": "いまてがみ",
-          "after": "かいています",
+          "before": "ひがしぐち",
+          "after": "でて、みぎにまがってください",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-04-l09"
@@ -946,16 +946,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "eat-masen"],
-          "jp": "あさごはんをたべません",
+          "words": ["book", "read-masen"],
+          "jp": "ほんをよみません",
           "meaning": {
-            "id": "Saya tidak sarapan.",
-            "en": "I don't eat breakfast."
+            "id": "Saya tidak membaca buku.",
+            "en": "I don't read books."
           },
           "decoys": [
             {
-              "id": "bunga sakura",
-              "en": "cherry blossom"
+              "id": "khawatir",
+              "en": "worry, concern"
             }
           ],
           "key": "one-47-l06j"
@@ -1456,7 +1456,7 @@
             ],
             [
               {
-                "pattern": "nakereba",
+                "pattern": null,
                 "words": ["surely", "rule-n", "keep-rule", "decide-v"],
                 "jp": "かならずルールをまもる、きめる",
                 "meaning": {
@@ -1573,14 +1573,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["train", "bus", "dochira", "fast-a"],
+          "words": ["bus", "taxi", "zutto", "cheap"],
           "meaning": {
-            "id": "Antara kereta dan bus, mana yang lebih cepat?",
-            "en": "Between the train and the bus, which is faster?"
+            "id": "Bus jauh lebih murah daripada taksi.",
+            "en": "The bus is much cheaper than a taxi."
           },
-          "before": "でんしゃ",
-          "after": "バスとどちらがはやいですか",
-          "choices": ["と", "は", "も"],
+          "before": "バス",
+          "after": "タクシーよりずっとやすいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-168-l09"
         },
@@ -1643,14 +1643,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bus", "taxi", "zutto", "cheap"],
+          "words": ["coffee", "tea", "dochira", "like-na"],
           "meaning": {
-            "id": "Bus jauh lebih murah daripada taksi.",
-            "en": "The bus is much cheaper than a taxi."
+            "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
+            "en": "Between coffee and tea, which do you prefer?"
           },
-          "before": "バス",
-          "after": "タクシーよりずっとやすいです",
-          "choices": ["は", "の", "に"],
+          "before": "コーヒー",
+          "after": "おちゃとどちらがすきですか",
+          "choices": ["と", "は", "も"],
           "answer": 0,
           "key": "two-175-l09"
         },
@@ -2237,7 +2237,7 @@
             ],
             [
               {
-                "pattern": "nakutemo",
+                "pattern": null,
                 "words": ["now-t", "pay-nai"],
                 "jp": "いまはまだはらわない",
                 "meaning": {
@@ -2248,7 +2248,7 @@
             ],
             [
               {
-                "pattern": "nakutemo",
+                "pattern": null,
                 "words": ["book", "return-obj-nai"],
                 "jp": "ほんをまだかえさない",
                 "meaning": {
@@ -2264,7 +2264,7 @@
           "kind": "read",
           "lines": [
             {
-              "pattern": "nakutemo",
+              "pattern": null,
               "words": ["shoes", "take-off-nai"],
               "jp": "くつをぬがない",
               "meaning": {
@@ -2276,7 +2276,7 @@
           "choices": [
             [
               {
-                "pattern": "nakutemo",
+                "pattern": null,
                 "words": ["shoes", "take-off-nai"],
                 "jp": "くつをぬがない",
                 "meaning": {
@@ -2560,8 +2560,8 @@
           },
           "choices": [
             "こどもはおかねをはらわなくてもいいです",
-            "くつをぬがない",
-            "くつをぬがなくてもいいですか"
+            "はい、ぬがなくてもいいです",
+            "ここでくつをぬがなくてもいいです"
           ],
           "answer": 0,
           "key": "three-332-l04"
@@ -2627,33 +2627,38 @@
           "key": "three-359-l06"
         },
         {
-          "kind": "write",
-          "target": "nakutemo",
-          "prompt": {
-            "id": "Tulis: “Tidak melepas sepatu.”",
-            "en": "Write: “Not taking off shoes.”"
-          },
-          "accept": ["^(?:くつ|靴)を(?:ぬがない|脱がない)$"],
-          "example": "くつをぬがない",
-          "words": ["shoes", "take-off-nai"],
-          "key": "three-360-l07"
+          "kind": "drill",
+          "type": "L02",
+          "words": ["child", "money", "pay-nakutemo"],
+          "jp": "こどもはおかねをはらわなくてもいいです",
+          "choices": [
+            {
+              "id": "Anak-anak tidak perlu membayar uang.",
+              "en": "Children do not have to pay money."
+            },
+            {
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
+            },
+            {
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
+            }
+          ],
+          "answer": 0,
+          "key": "three-368-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["child", "money", "pay-nakutemo"],
-          "jp": "こどもはおかねをはらわなくてもいいです",
+          "words": ["shoes", "take-off-nai"],
           "meaning": {
-            "id": "Anak-anak tidak perlu membayar uang.",
-            "en": "Children do not have to pay money."
+            "id": "Tidak melepas sepatu.",
+            "en": "Not taking off shoes."
           },
-          "decoys": [
-            {
-              "id": "bunga sakura",
-              "en": "cherry blossom"
-            }
-          ],
-          "key": "three-361-l06j"
+          "tokens": ["くつ", "を", "ぬがない"],
+          "distractors": ["はな"],
+          "key": "three-361-l06"
         },
         {
           "kind": "drill",
@@ -2686,7 +2691,7 @@
               "en": "worry, concern"
             }
           ],
-          "key": "three-363-l06j"
+          "key": "three-362-l06j"
         },
         {
           "kind": "drill",
@@ -2712,25 +2717,20 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
           "words": ["child", "money", "pay-nakutemo"],
           "jp": "こどもはおかねをはらわなくてもいいです",
-          "choices": [
+          "meaning": {
+            "id": "Anak-anak tidak perlu membayar uang.",
+            "en": "Children do not have to pay money."
+          },
+          "decoys": [
             {
-              "id": "Anak-anak tidak perlu membayar uang.",
-              "en": "Children do not have to pay money."
-            },
-            {
-              "id": "Tidak melepas sepatu.",
-              "en": "Not taking off shoes."
-            },
-            {
-              "id": "Apakah tidak perlu melepas sepatu?",
-              "en": "Do I not need to take off my shoes?"
+              "id": "bunga sakura",
+              "en": "cherry blossom"
             }
           ],
-          "answer": 0,
-          "key": "three-368-l02"
+          "key": "three-360-l06j"
         },
         {
           "key": "three-374-l05",
@@ -2748,12 +2748,12 @@
               "en": "You do not have to take off your shoes here."
             },
             {
-              "id": "Tidak melepas sepatu.",
-              "en": "Not taking off shoes."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
-              "id": "Apakah tidak perlu melepas sepatu?",
-              "en": "Do I not need to take off my shoes?"
+              "id": "Anak-anak tidak perlu membayar uang.",
+              "en": "Children do not have to pay money."
             }
           ],
           "answer": 0,
@@ -2897,12 +2897,12 @@
           "cards": [],
           "exercises": [
             "three-359-l06",
-            "three-360-l07",
-            "three-361-l06j",
-            "three-369-l04",
-            "three-363-l06j",
-            "three-371-l03",
             "three-368-l02",
+            "three-361-l06",
+            "three-369-l04",
+            "three-362-l06j",
+            "three-371-l03",
+            "three-360-l06j",
             "three-374-l05",
             "three-370-l03",
             "three-372-l04",
@@ -3203,7 +3203,7 @@
           "choices": [
             "おかねをはらわなくてもいいですか",
             "はい、はらわなくてもいいです",
-            "ここでくつをぬがなくてもいいです"
+            "こどもはおかねをはらわなくてもいいです"
           ],
           "answer": 0,
           "key": "four-440-l04"
@@ -3211,13 +3211,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoes", "take-off-nai"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Tidak melepas sepatu.",
-            "en": "Not taking off shoes."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["くつ", "を", "ぬがない"],
-          "distractors": ["しんぱい"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["はなみ"],
           "key": "four-441-l06"
         },
         {
@@ -3269,8 +3269,8 @@
               "en": "Yes, you do not need to pay."
             },
             {
-              "id": "Di sini tidak perlu melepas sepatu.",
-              "en": "You do not have to take off your shoes here."
+              "id": "Anak-anak tidak perlu membayar uang.",
+              "en": "Children do not have to pay money."
             }
           ],
           "answer": 0,
@@ -3291,13 +3291,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["はなみ"],
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["さくら"],
           "key": "four-445-l06"
         },
         {
@@ -3333,7 +3333,7 @@
           "choices": [
             "はい、はらわなくてもいいです",
             "おかねをはらわなくてもいいですか",
-            "ここでくつをぬがなくてもいいです"
+            "こどもはおかねをはらわなくてもいいです"
           ],
           "answer": 0,
           "key": "four-444-l04"
@@ -3341,13 +3341,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["さくら"],
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["はなみ"],
           "key": "four-449-l06"
         },
         {
@@ -3535,13 +3535,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["はなみ"],
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["パスポート"],
           "key": "palm-484-l06"
         },
         {
@@ -3607,13 +3607,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["パスポート"],
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["しんぱい"],
           "key": "palm-488-l06"
         },
         {
@@ -3669,8 +3669,8 @@
               "en": "Yes, you do not need to pay."
             },
             {
-              "id": "Tidak melepas sepatu.",
-              "en": "Not taking off shoes."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             }
           ],
           "answer": 0,
@@ -3883,13 +3883,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["しんぱい"],
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["わすれる"],
           "key": "review-518-l06"
         },
         {
@@ -3907,8 +3907,8 @@
               "en": "Yes, you do not need to pay."
             },
             {
-              "id": "Tidak melepas sepatu.",
-              "en": "Not taking off shoes."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             }
           ],
           "answer": 0,

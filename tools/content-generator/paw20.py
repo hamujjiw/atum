@@ -62,14 +62,14 @@ THROAT_HURTS = L('{throat}が{painful}です', 'Tenggorokan saya sakit.', 'My th
 STOMACH_HURTS = L('{stomach}が{painful}です', 'Perut saya sakit.', 'My stomach hurts.', 'itai')
 EYE_HURTS = L('{eye}が{painful}です', 'Mata saya sakit.', 'My eye hurts.', 'itai')
 FOOT_HURTS = L('{foot}が{painful}です', 'Kaki saya sakit.', 'My foot hurts.', 'itai')
-HAVE_FEVER = L('{fever}が{aru-masu}', 'Saya demam.', 'I have a fever.', 'itai')
-DRINK_MED = L('{medicine}を{drink-masu}', 'Saya minum obat.', 'I take medicine.', 'itai')
+HAVE_FEVER = L('{fever}が{aru-masu}', 'Saya demam.', 'I have a fever.', None)
+DRINK_MED = L('{medicine}を{drink-masu}', 'Saya minum obat.', 'I take medicine.', None)
 BUY_MED = L('{pharmacy}で{medicine}を{buy-mashita}', 'Saya membeli obat di apotek.',
-            'I bought medicine at the pharmacy.', 'itai')
+            'I bought medicine at the pharmacy.', None)
 ASK_WRONG = L('{what-happened}', 'Ada apa? Sakit apa?', 'What happened?', 'itai')
 SAY_TAKE_CARE = L('{take-care}', 'Semoga lekas sembuh.', 'Get well soon.', 'itai')
-VERY_TIRED = L('{today}は{very}{tired-mashita}', 'Hari ini saya sangat lelah.', 'Today I got very tired.', 'itai')
-IM_OKAY = L('{all-right}です', 'Tidak apa-apa.', "I'm all right.", 'itai')
+VERY_TIRED = L('{today}は{very}{tired-mashita}', 'Hari ini saya sangat lelah.', 'Today I got very tired.', None)
+IM_OKAY = L('{all-right}です', 'Tidak apa-apa.', "I'm all right.", None)
 
 YEST_HOT = L('{yesterday}は{hot-past}', 'Kemarin panas.', 'Yesterday was hot.', 'i-past')
 TRIP_FUN = L('{travel}は{very}{fun-past}', 'Perjalanannya sangat menyenangkan.', 'The trip was very fun.', 'i-past')
@@ -78,7 +78,7 @@ TENKI_GOOD = L('{yesterday}の{tenki}は{good-past}', 'Cuaca kemarin bagus.', "Y
 YEST_NOT_COLD = L('{yesterday}は{not-cold-past}', 'Kemarin tidak dingin.', 'Yesterday was not cold.', 'i-past')
 MOVIE_NOT_FUN = L('{movie}は{not-fun-past}', 'Filmnya tidak menyenangkan.', 'The movie was not fun.', 'i-past')
 BODY_SLEEPY = L('{body}が{tired-mashita}から、{sleepy}です', 'Karena badan lelah, saya mengantuk.',
-                'Because my body is tired, I am sleepy.', 'i-past')
+                'Because my body is tired, I am sleepy.', None)
 
 CHEAP_TASTY = L('{this-n}{okonomiyaki}は{cheap-kute}{delicious}です', 'Okonomiyaki ini murah dan enak.',
                 'This okonomiyaki is cheap and tasty.', 'adj-link')

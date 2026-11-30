@@ -68,9 +68,9 @@ IT_SIX_HALF = L('{six}{hour-o}{half}です', 'Jam setengah tujuh.', "It's half p
 
 EAT_SIX = L('{six}{hour-o}に{eat-masu}', 'Saya makan jam enam.', 'I eat at six.', 'when')
 DINNER_EIGHT = L('{eight}{hour-o}に{dinner}を{eat-masu}', 'Saya makan malam jam delapan.', 'I have dinner at eight.', 'when')
-TOMORROW_CURRY = L('{tomorrow}{curry}を{eat-masu}', 'Besok saya makan kari.', "I'll eat curry tomorrow.", 'when')
-TONIGHT_RAMEN = L('{tonight}{ramen}を{eat-masu}', 'Malam ini saya makan ramen.', "I'll eat ramen tonight.", 'when')
-TODAY_COFFEE = L('{today}{coffee}を{drink-masu}', 'Hari ini saya minum kopi.', "I'll drink coffee today.", 'when')
+TOMORROW_CURRY = L('{tomorrow}{curry}を{eat-masu}', 'Besok saya makan kari.', "I'll eat curry tomorrow.", None)
+TONIGHT_RAMEN = L('{tonight}{ramen}を{eat-masu}', 'Malam ini saya makan ramen.', "I'll eat ramen tonight.", None)
+TODAY_COFFEE = L('{today}{coffee}を{drink-masu}', 'Hari ini saya minum kopi.', "I'll drink coffee today.", None)
 ASK_WHEN = L('{nanji}に{eat-masu}か', 'Jam berapa kamu makan?', 'What time do you eat?', 'when')
 
 BDAY_MARCH = L('{birthday}は{three}{month-o}です', 'Ulang tahunku bulan Maret.', 'My birthday is in March.', 'date')

@@ -99,10 +99,10 @@ def _build():
                         'I do not know when the guide explanation is.', 'ka-dou-ka')
     RIYUU_KANGAERU = L('{mondai}の{riyuu}を{kangaemasu}',
                        'Saya memikirkan alasan dari masalah itu.',
-                       'I think about the reason for the problem.', 'ka-dou-ka')
+                       'I think about the reason for the problem.', None)
     SHITSUMON_SHIRU = L('{question-n}の{junban}を{know-te-imasu}',
                         'Saya tahu urutan pertanyaannya.',
-                        'I know the order of the questions.', 'ka-dou-ka')
+                        'I know the order of the questions.', None)
 
     # --- Langkah 2: no-wa-ga & node (nominalisasi kegiatan & alasan halus) ---
     E_MIRU_SUKI = L('{bijutsukan}で{picture-n}を{watch-v}のが{like-na}です',
@@ -127,7 +127,7 @@ def _build():
     # --- Langkah 3: kontras から vs ので & ungkapan bertamu おじゃまします ---
     OJAMA_LINE = L('{ojamashimasu}、{temiyage}に{kibidango}を{motta}',
                    'Permisi masuk; saya membawa kibidango sebagai buah tangan.',
-                   'Excuse me for intruding; I brought kibidango as a small gift.', 'node')
+                   'Excuse me for intruding; I brought kibidango as a small gift.', None)
     SUBARASHII_KANSOU = L('{tenji}は{igaito}{subarashii}ので、{kansou}を{write-masu}',
                           'Karena pamerannya ternyata luar biasa, saya menulis kesan saya.',
                           'Since the exhibition is surprisingly wonderful, I will write my impressions.', 'node')

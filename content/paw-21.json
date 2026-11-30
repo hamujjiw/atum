@@ -575,14 +575,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["dochira", "buy-mashouka"],
+          "words": ["bread", "egg", "eat-masu"],
           "meaning": {
-            "id": "Kita beli yang mana?",
-            "en": "Which one shall we buy?"
+            "id": "Saya makan roti dan telur.",
+            "en": "I eat bread and eggs."
           },
-          "before": "どちら",
-          "after": "かいましょうか",
-          "choices": ["を", "も", "の"],
+          "before": "パン",
+          "after": "たまごをたべます",
+          "choices": ["と", "は", "も"],
           "answer": 0,
           "key": "one-04-l09"
         },
@@ -623,14 +623,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bread", "egg", "eat-masu"],
+          "words": ["yesterday", "ramen", "eat-mashita"],
           "meaning": {
-            "id": "Saya makan roti dan telur.",
-            "en": "I eat bread and eggs."
+            "id": "Kemarin saya makan ramen.",
+            "en": "I ate ramen yesterday."
           },
-          "before": "パン",
-          "after": "たまごをたべます",
-          "choices": ["と", "は", "も"],
+          "before": "きのうラーメン",
+          "after": "たべました",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-11-l09"
         },
@@ -842,13 +842,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "spicy", "food", "dislike-na"],
+          "words": ["self", "okonomiyaki", "like-na"],
           "meaning": {
-            "id": "Saya tidak suka makanan pedas.",
-            "en": "I dislike spicy food."
+            "id": "Saya suka okonomiyaki.",
+            "en": "I like okonomiyaki."
           },
           "before": "わたし",
-          "after": "からいたべものがきらいです",
+          "after": "おこのみやきがすきです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-64-l09"
@@ -933,14 +933,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["head", "painful"],
+          "words": ["woods", "boat", "separate"],
           "meaning": {
-            "id": "Kepala saya sakit.",
-            "en": "My head hurts."
+            "id": "Perahu di hutan itu berbeda.",
+            "en": "The boat by the woods is a different one."
           },
-          "before": "あたま",
-          "after": "いたいです",
-          "choices": ["が", "も", "の"],
+          "before": "もり",
+          "after": "ふねはべつです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-105-l09"
         },
@@ -1195,7 +1195,7 @@
           "kind": "read",
           "lines": [
             {
-              "pattern": "wakaru",
+              "pattern": null,
               "words": ["tomorrow", "exam-n", "aru-masu"],
               "jp": "あしたしけんがあります",
               "meaning": {
@@ -1207,7 +1207,7 @@
           "choices": [
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["tomorrow", "exam-n", "aru-masu"],
                 "jp": "あしたしけんがあります",
                 "meaning": {
@@ -1218,7 +1218,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["today", "test-n", "tough-na"],
                 "jp": "きょうのテストはたいへんでした",
                 "meaning": {
@@ -1229,7 +1229,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["today", "practice-n", "aru-masu"],
                 "jp": "きょうはれんしゅうがあります",
                 "meaning": {
@@ -1443,12 +1443,12 @@
           "kind": "write",
           "target": "wakaru",
           "prompt": {
-            "id": "Tulis: “Besok ada ujian.”",
-            "en": "Write: “There is an exam tomorrow.”"
+            "id": "Tulis: “Ya, saya mengerti sedikit.”",
+            "en": "Write: “Yes, I understand a little.”"
           },
-          "accept": ["^(?:あした|明日)(?:しけん|試験)が(?:あります|在ります|有ります)$"],
-          "example": "あしたしけんがあります",
-          "words": ["tomorrow", "exam-n", "aru-masu"],
+          "accept": ["^(?:はい)(?:すこし|少し)(?:わかります|分かります)$"],
+          "example": "はい、すこしわかります",
+          "words": ["yes", "little", "understand-masu"],
           "key": "two-155-l07"
         },
         {
@@ -1465,46 +1465,21 @@
           "key": "two-157-l06"
         },
         {
-          "kind": "write",
-          "target": "wakaru",
-          "prompt": {
-            "id": "Tulis: “Ya, saya mengerti sedikit.”",
-            "en": "Write: “Yes, I understand a little.”"
-          },
-          "accept": ["^(?:はい)(?:すこし|少し)(?:わかります|分かります)$"],
-          "example": "はい、すこしわかります",
-          "words": ["yes", "little", "understand-masu"],
-          "key": "two-158-l07"
-        },
-        {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["teacher", "japanese-lang", "learn-masu"],
+          "jp": "せんせいににほんごをならいます",
           "meaning": {
             "id": "Saya belajar bahasa Jepang dari guru.",
             "en": "I learn Japanese from my teacher."
           },
-          "choices": [
-            "せんせいににほんごをならいます",
-            "ともだちにえいごをおしえます",
-            "にほんごがわかりますか"
+          "decoys": [
+            {
+              "id": "berbicara",
+              "en": "to speak"
+            }
           ],
-          "answer": 0,
-          "key": "two-162-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["throat", "painful"],
-          "meaning": {
-            "id": "Tenggorokan saya sakit.",
-            "en": "My throat hurts."
-          },
-          "before": "のど",
-          "after": "いたいです",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "two-168-l09"
+          "key": "two-156-l06j"
         },
         {
           "kind": "drill",
@@ -1521,33 +1496,58 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["eye", "painful"],
+          "words": ["tomorrow", "exam-n", "aru-masu"],
           "meaning": {
-            "id": "Mata saya sakit.",
-            "en": "My eye hurts."
+            "id": "Besok ada ujian.",
+            "en": "There is an exam tomorrow."
           },
-          "before": "め",
-          "after": "いたいです",
+          "before": "あしたしけん",
+          "after": "あります",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "two-172-l09"
+          "key": "two-164-l09"
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L04",
           "words": ["friend", "english-lang", "teach-masu"],
-          "jp": "ともだちにえいごをおしえます",
           "meaning": {
             "id": "Saya mengajar bahasa Inggris kepada teman.",
             "en": "I teach English to my friend."
           },
-          "decoys": [
-            {
-              "id": "ujian",
-              "en": "exam"
-            }
+          "choices": [
+            "ともだちにえいごをおしえます",
+            "せんせいににほんごをならいます",
+            "わたしはにほんごがすこしわかります"
           ],
-          "key": "two-159-l06j"
+          "answer": 0,
+          "key": "two-166-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["head", "painful"],
+          "meaning": {
+            "id": "Kepala saya sakit.",
+            "en": "My head hurts."
+          },
+          "before": "あたま",
+          "after": "いたいです",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "two-168-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "not-much", "understand-masen"],
+          "meaning": {
+            "id": "Saya kurang mengerti kanji.",
+            "en": "I do not understand kanji very well."
+          },
+          "tokens": ["かんじ", "が", "あまり", "わかりません"],
+          "distractors": ["ならう"],
+          "key": "two-161-l06"
         },
         {
           "kind": "drill",
@@ -1586,19 +1586,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "japanese-lang", "learn-masu"],
-          "jp": "せんせいににほんごをならいます",
+          "words": ["japanese-lang", "understand-masu"],
           "meaning": {
-            "id": "Saya belajar bahasa Jepang dari guru.",
-            "en": "I learn Japanese from my teacher."
+            "id": "Apakah kamu mengerti bahasa Jepang?",
+            "en": "Do you understand Japanese?"
           },
-          "decoys": [
-            {
-              "id": "berbicara",
-              "en": "to speak"
-            }
-          ],
-          "key": "two-198-l06j"
+          "tokens": ["にほんご", "が", "わかります", "か"],
+          "distractors": ["おしえます"],
+          "key": "two-199-l06"
         },
         {
           "kind": "drill",
@@ -1619,40 +1614,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanji-n", "not-much", "understand-masen"],
-          "meaning": {
-            "id": "Saya kurang mengerti kanji.",
-            "en": "I do not understand kanji very well."
-          },
-          "tokens": ["かんじ", "が", "あまり", "わかりません"],
-          "distractors": ["ならう"],
-          "key": "two-199-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "latihan",
-              "en": "practice"
-            },
-            {
-              "id": "belajar (dari seseorang)",
-              "en": "to learn (from someone)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-209-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["tomorrow", "exam-n", "aru-masu"],
           "jp": "あしたしけんがあります",
           "meaning": {
@@ -1668,87 +1629,118 @@
           "key": "two-200-l06j"
         },
         {
-          "key": "two-212-l05",
-          "kind": "match",
-          "words": ["learn-v", "learn-masu", "class-n", "exam-n"]
+          "kind": "drill",
+          "type": "L09",
+          "words": ["that-n", "park", "big-kute", "pretty"],
+          "meaning": {
+            "id": "Taman itu besar dan cantik.",
+            "en": "That park is big and pretty."
+          },
+          "before": "そのこうえん",
+          "after": "おおきくてきれいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-208-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "english-lang", "teach-masu"],
+          "jp": "ともだちにえいごをおしえます",
+          "meaning": {
+            "id": "Saya mengajar bahasa Inggris kepada teman.",
+            "en": "I teach English to my friend."
+          },
+          "decoys": [
+            {
+              "id": "ujian",
+              "en": "exam"
+            }
+          ],
+          "key": "two-198-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teacher", "japanese-lang", "learn-masu"],
-          "jp": "せんせいににほんごをならいます",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
             {
-              "id": "Saya belajar bahasa Jepang dari guru.",
-              "en": "I learn Japanese from my teacher."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Besok ada ujian.",
+              "en": "There is an exam tomorrow."
             },
             {
               "id": "Saya mengajar bahasa Inggris kepada teman.",
               "en": "I teach English to my friend."
-            },
-            {
-              "id": "Apakah kamu mengerti bahasa Jepang?",
-              "en": "Do you understand Japanese?"
             }
           ],
           "answer": 0,
-          "key": "two-208-l03"
+          "key": "two-209-l03"
+        },
+        {
+          "key": "two-213-l05",
+          "kind": "match",
+          "words": ["understand-v", "understand-masu", "understand-masen"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teach-masu"],
+          "words": ["you"],
           "meaning": {
-            "id": "mengajar (sopan)",
-            "en": "teach (polite)"
+            "id": "kamu",
+            "en": "you"
           },
-          "choices": ["おしえます", "れんしゅう", "ならいます"],
+          "choices": ["あなた", "れんしゅう", "しけん"],
           "answer": 0,
-          "key": "two-210-l04"
+          "key": "two-211-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["self"],
-          "jp": "わたし",
+          "type": "L03",
+          "words": ["teach-masu"],
+          "jp": "おしえます",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "mengajar (sopan)",
+              "en": "teach (polite)"
             },
             {
               "id": "latihan",
               "en": "practice"
             },
             {
-              "id": "belajar (dari seseorang)",
-              "en": "to learn (from someone)"
+              "id": "belajar dari (sopan)",
+              "en": "learn from (polite)"
             }
           ],
           "answer": 0,
-          "key": "two-211-l02"
+          "key": "two-210-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["friend", "english-lang", "teach-masu"],
-          "jp": "ともだちにえいごをおしえます",
+          "type": "L02",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
           "choices": [
             {
-              "id": "Saya mengajar bahasa Inggris kepada teman.",
-              "en": "I teach English to my friend."
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
             },
             {
-              "id": "Saya belajar bahasa Jepang dari guru.",
-              "en": "I learn Japanese from my teacher."
+              "id": "Besok ada ujian.",
+              "en": "There is an exam tomorrow."
             },
             {
-              "id": "Saya sedikit mengerti bahasa Jepang.",
-              "en": "I understand a little Japanese."
+              "id": "Saya kurang mengerti kanji.",
+              "en": "I do not understand kanji very well."
             }
           ],
           "answer": 0,
-          "key": "two-216-l03"
+          "key": "two-215-l02"
         }
       ],
       "sessions": [
@@ -1814,15 +1806,15 @@
             "two-154-l06",
             "two-155-l07",
             "two-157-l06",
-            "two-158-l07",
-            "carrier-sen",
-            "study-n-words",
-            "two-162-l04",
-            "two-168-l09",
             "study-read",
+            "two-156-l06j",
+            "study-n-words",
             "two-165-l04",
-            "two-172-l09",
-            "two-159-l06j"
+            "two-164-l09",
+            "carrier-sen",
+            "two-166-l04",
+            "two-168-l09",
+            "two-161-l06"
           ]
         },
         {
@@ -1830,16 +1822,16 @@
           "exercises": [
             "two-197-l06",
             "two-206-l02",
-            "two-198-l06j",
-            "two-207-l04",
             "two-199-l06",
-            "two-209-l03",
+            "two-207-l04",
             "two-200-l06j",
-            "two-212-l05",
-            "two-208-l03",
-            "two-210-l04",
-            "two-211-l02",
-            "two-216-l03"
+            "two-208-l09",
+            "two-198-l06j",
+            "two-209-l03",
+            "two-213-l05",
+            "two-211-l04",
+            "two-210-l03",
+            "two-215-l02"
           ]
         }
       ]
@@ -1861,7 +1853,7 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "wakaru",
+              "pattern": null,
               "words": ["this-n", "word-n", "meaning-n", "what"],
               "jp": "このことばのいみはなんですか",
               "meaning": {
@@ -1873,7 +1865,7 @@
           "choices": [
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["this-n", "word-n", "meaning-n", "what"],
                 "jp": "このことばのいみはなんですか",
                 "meaning": {
@@ -1884,7 +1876,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["question-n", "aru-masu"],
                 "jp": "しつもんがあります",
                 "meaning": {
@@ -1945,7 +1937,7 @@
             ],
             [
               {
-                "pattern": "de-lang",
+                "pattern": null,
                 "words": ["once-more", "slowly", "speak-masu"],
                 "jp": "もういちどゆっくりはなします",
                 "meaning": {
@@ -2015,13 +2007,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japanese-lang", "understand-masu"],
+          "words": ["yes", "little", "understand-masu"],
           "meaning": {
-            "id": "Apakah kamu mengerti bahasa Jepang?",
-            "en": "Do you understand Japanese?"
+            "id": "Ya, saya mengerti sedikit.",
+            "en": "Yes, I understand a little."
           },
-          "tokens": ["にほんご", "が", "わかります", "か"],
-          "distractors": ["いみ"],
+          "tokens": ["はい、", "すこし", "わかります"],
+          "distractors": ["しつもん"],
           "key": "three-264-l06"
         },
         {
@@ -2071,13 +2063,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "little", "understand-masu"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Ya, saya mengerti sedikit.",
-            "en": "Yes, I understand a little."
+            "id": "Saya adalah murid.",
+            "en": "I am a pupil."
           },
-          "tokens": ["はい、", "すこし", "わかります"],
-          "distractors": ["しつもん"],
+          "tokens": ["わたし", "は", "せいと", "です"],
+          "distractors": ["こたえ"],
           "key": "three-270-l06"
         },
         {
@@ -2127,13 +2119,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Saya adalah pelajar asing.",
+            "en": "I am a foreign student."
           },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["こたえ"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "distractors": ["はなす"],
           "key": "three-276-l06"
         },
         {
@@ -2173,26 +2165,31 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
+          "tokens": ["あなた", "は", "せいと", "です"],
           "distractors": ["ゆっくり"],
-          "key": "three-289-l06"
+          "key": "three-288-l06"
         },
         {
-          "kind": "write",
-          "target": "wakaru",
-          "prompt": {
-            "id": "Tulis: “Apa arti kata ini?”",
-            "en": "Write: “What does this word mean?”"
-          },
-          "accept": ["^(?:この)(?:ことば|言葉)の(?:いみ|意味)は(?:なに|なん|何)ですか$"],
-          "example": "このことばのいみはなんですか",
+          "kind": "drill",
+          "type": "L06",
           "words": ["this-n", "word-n", "meaning-n", "what"],
-          "key": "three-285-l07"
+          "jp": "このことばのいみはなんですか",
+          "meaning": {
+            "id": "Apa arti kata ini?",
+            "en": "What does this word mean?"
+          },
+          "decoys": [
+            {
+              "id": "pertanyaan",
+              "en": "question"
+            }
+          ],
+          "key": "three-285-l06j"
         },
         {
           "kind": "drill",
@@ -2221,7 +2218,7 @@
               "en": "answer"
             }
           ],
-          "key": "three-290-l06j"
+          "key": "three-289-l06j"
         },
         {
           "kind": "drill",
@@ -2238,14 +2235,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["you", "exchange"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["ゆっくり"],
-          "key": "three-291-l06"
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["いみ"],
+          "key": "three-290-l06"
         },
         {
           "kind": "drill",
@@ -2262,14 +2259,19 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["katakana-n", "name", "write-masu"],
+          "jp": "カタカナでなまえをかきます",
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Saya menulis nama dengan katakana.",
+            "en": "I write my name in katakana."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["いみ"],
-          "key": "three-293-l06"
+          "decoys": [
+            {
+              "id": "pelan-pelan",
+              "en": "slowly"
+            }
+          ],
+          "key": "three-291-l06j"
         },
         {
           "kind": "drill",
@@ -2302,45 +2304,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "word-n", "meaning-n", "what"],
-          "jp": "このことばのいみはなんですか",
-          "meaning": {
-            "id": "Apa arti kata ini?",
-            "en": "What does this word mean?"
-          },
-          "decoys": [
-            {
-              "id": "pertanyaan",
-              "en": "question"
-            }
-          ],
-          "key": "three-320-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["you"],
-          "jp": "あなた",
-          "choices": [
-            {
-              "id": "kamu",
-              "en": "you"
-            },
-            {
-              "id": "pelan-pelan",
-              "en": "slowly"
-            },
-            {
-              "id": "jawaban",
-              "en": "answer"
-            }
-          ],
-          "answer": 0,
-          "key": "three-331-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["self", "japanese"],
           "meaning": {
             "id": "Saya adalah orang Jepang.",
@@ -2352,45 +2315,6 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["this-n", "word-n", "meaning-n", "understand-masu"],
-          "jp": "このことばのいみがわかります",
-          "choices": [
-            {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            },
-            {
-              "id": "Apa arti kata ini?",
-              "en": "What does this word mean?"
-            },
-            {
-              "id": "Ya, saya mengerti sedikit.",
-              "en": "Yes, I understand a little."
-            }
-          ],
-          "answer": 0,
-          "key": "three-328-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["ゆっくり"],
-          "key": "three-323-l06"
-        },
-        {
-          "key": "three-334-l05",
-          "kind": "match",
-          "words": ["question-n", "answer-n", "once-more", "slowly"]
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["this-n", "word-n", "meaning-n", "what"],
           "jp": "このことばのいみはなんですか",
@@ -2400,16 +2324,77 @@
               "en": "What does this word mean?"
             },
             {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            },
-            {
               "id": "Besok ada ujian.",
               "en": "There is an exam tomorrow."
+            },
+            {
+              "id": "Saya mengerti arti kata ini.",
+              "en": "I understand the meaning of this word."
             }
           ],
           "answer": 0,
           "key": "three-330-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "word-n", "meaning-n", "understand-masu"],
+          "jp": "このことばのいみがわかります",
+          "meaning": {
+            "id": "Saya mengerti arti kata ini.",
+            "en": "I understand the meaning of this word."
+          },
+          "decoys": [
+            {
+              "id": "berbicara",
+              "en": "to speak"
+            }
+          ],
+          "key": "three-320-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "pelan-pelan",
+              "en": "slowly"
+            },
+            {
+              "id": "kata, bahasa",
+              "en": "word, language"
+            }
+          ],
+          "answer": 0,
+          "key": "three-333-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "japanese-lang", "little", "understand-masu"],
+          "jp": "わたしはにほんごがすこしわかります",
+          "meaning": {
+            "id": "Saya sedikit mengerti bahasa Jepang.",
+            "en": "I understand a little Japanese."
+          },
+          "decoys": [
+            {
+              "id": "jawaban",
+              "en": "answer"
+            }
+          ],
+          "key": "three-322-l06j"
+        },
+        {
+          "key": "three-334-l05",
+          "kind": "match",
+          "words": ["question-n", "answer-n", "once-more", "slowly"]
         },
         {
           "kind": "drill",
@@ -2422,6 +2407,28 @@
           "choices": ["こたえ", "ゆっくり", "れんしゅう"],
           "answer": 0,
           "key": "three-332-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self"],
+          "jp": "わたし",
+          "choices": [
+            {
+              "id": "saya",
+              "en": "I"
+            },
+            {
+              "id": "pelan-pelan",
+              "en": "slowly"
+            },
+            {
+              "id": "kata, bahasa",
+              "en": "word, language"
+            }
+          ],
+          "answer": 0,
+          "key": "three-331-l03"
         },
         {
           "kind": "drill",
@@ -2443,29 +2450,23 @@
             }
           ],
           "answer": 0,
-          "key": "three-333-l02"
+          "key": "three-341-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kanji-n", "not-much", "understand-masen"],
-          "jp": "かんじがあまりわかりません",
+          "type": "L04",
+          "words": ["you", "teacher"],
+          "meaning": {
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
+          },
           "choices": [
-            {
-              "id": "Saya kurang mengerti kanji.",
-              "en": "I do not understand kanji very well."
-            },
-            {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            },
-            {
-              "id": "Apa arti kata ini?",
-              "en": "What does this word mean?"
-            }
+            "あなたはせんせいです",
+            "このことばのいみがわかります",
+            "ともだちにえいごをおしえます"
           ],
           "answer": 0,
-          "key": "three-338-l03"
+          "key": "three-337-l04"
         }
       ],
       "sessions": [
@@ -2500,15 +2501,15 @@
             "slow-guided",
             "three-284-l06",
             "meaning-read",
-            "three-289-l06",
+            "three-288-l06",
             "know-words",
-            "three-285-l07",
+            "three-285-l06j",
             "three-294-l04",
-            "three-290-l06j",
+            "three-289-l06j",
             "three-297-l04",
-            "three-291-l06",
+            "three-290-l06",
             "three-300-l04",
-            "three-293-l06"
+            "three-291-l06j"
           ]
         },
         {
@@ -2516,16 +2517,16 @@
           "exercises": [
             "three-319-l06",
             "three-329-l04",
-            "three-320-l06j",
-            "three-331-l03",
             "three-321-l06",
-            "three-328-l02",
-            "three-323-l06",
-            "three-334-l05",
             "three-330-l03",
-            "three-332-l04",
+            "three-320-l06j",
             "three-333-l02",
-            "three-338-l03"
+            "three-322-l06j",
+            "three-334-l05",
+            "three-332-l04",
+            "three-331-l03",
+            "three-341-l02",
+            "three-337-l04"
           ]
         }
       ]
@@ -2584,7 +2585,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["this-n", "word-n", "meaning-n", "what"],
                 "jp": "このことばのいみはなんですか",
                 "meaning": {
@@ -2595,7 +2596,7 @@
             ],
             [
               {
-                "pattern": "de-lang",
+                "pattern": null,
                 "words": ["once-more", "slowly", "speak-masu"],
                 "jp": "もういちどゆっくりはなします",
                 "meaning": {
@@ -2700,13 +2701,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["はなす"],
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["ひらがな"],
           "key": "four-379-l06"
         },
         {
@@ -2726,20 +2727,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["japanese-lang", "understand-masu"],
-          "jp": "にほんごがわかりますか",
+          "words": ["kanji-n", "not-much", "understand-masen"],
+          "jp": "かんじがあまりわかりません",
           "choices": [
             {
-              "id": "Apakah kamu mengerti bahasa Jepang?",
-              "en": "Do you understand Japanese?"
+              "id": "Saya kurang mengerti kanji.",
+              "en": "I do not understand kanji very well."
             },
             {
               "id": "Saya mengerti arti kata ini.",
               "en": "I understand the meaning of this word."
             },
             {
-              "id": "Besok ada ujian.",
-              "en": "There is an exam tomorrow."
+              "id": "Guru menjelaskan arti kata.",
+              "en": "The teacher explains the meaning of the word."
             }
           ],
           "answer": 0,
@@ -2770,13 +2771,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["はなします"],
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["はなす"],
           "key": "four-385-l06"
         },
         {
@@ -2820,32 +2821,32 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["you", "indonesian"],
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["にほんご"],
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["はなします"],
           "key": "four-404-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yes", "little", "understand-masu"],
-          "jp": "はい、すこしわかります",
+          "words": ["japanese-lang", "understand-masu"],
+          "jp": "にほんごがわかりますか",
           "choices": [
             {
-              "id": "Ya, saya mengerti sedikit.",
-              "en": "Yes, I understand a little."
+              "id": "Apakah kamu mengerti bahasa Jepang?",
+              "en": "Do you understand Japanese?"
             },
             {
               "id": "Saya mengerti arti kata ini.",
               "en": "I understand the meaning of this word."
             },
             {
-              "id": "Saya mengajar bahasa Inggris kepada teman.",
-              "en": "I teach English to my friend."
+              "id": "Apa arti kata ini?",
+              "en": "What does this word mean?"
             }
           ],
           "answer": 0,
@@ -2947,32 +2948,32 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["はなす"],
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["にほんご"],
           "key": "four-407-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
+          "words": ["yes", "little", "understand-masu"],
+          "jp": "はい、すこしわかります",
           "choices": [
             {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
-            },
-            {
-              "id": "Guru menjelaskan arti kata.",
-              "en": "The teacher explains the meaning of the word."
+              "id": "Ya, saya mengerti sedikit.",
+              "en": "Yes, I understand a little."
             },
             {
               "id": "Saya mengerti arti kata ini.",
               "en": "I understand the meaning of this word."
+            },
+            {
+              "id": "Saya mengajar bahasa Inggris kepada teman.",
+              "en": "I teach English to my friend."
             }
           ],
           "answer": 0,
@@ -3120,7 +3121,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["question-n", "aru-masu"],
                 "jp": "しつもんがあります",
                 "meaning": {
@@ -3131,7 +3132,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["tomorrow", "exam-n", "aru-masu"],
                 "jp": "あしたしけんがあります",
                 "meaning": {
@@ -3145,13 +3146,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["にほんご"],
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["はなす"],
           "key": "palm-444-l06"
         },
         {
@@ -3173,20 +3174,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["teacher", "japanese-lang", "learn-masu"],
+          "jp": "せんせいににほんごをならいます",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
+              "id": "Saya belajar bahasa Jepang dari guru.",
+              "en": "I learn Japanese from my teacher."
             },
             {
               "id": "Guru menjelaskan arti kata.",
               "en": "The teacher explains the meaning of the word."
             },
             {
-              "id": "Saya belajar bahasa Jepang dari guru.",
-              "en": "I learn Japanese from my teacher."
+              "id": "Apa arti kata ini?",
+              "en": "What does this word mean?"
             }
           ],
           "answer": 0,
@@ -3217,32 +3218,32 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["はなします"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["にほんご"],
           "key": "palm-448-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
+          "words": ["friend", "english-lang", "teach-masu"],
+          "jp": "ともだちにえいごをおしえます",
           "choices": [
             {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
+              "id": "Saya mengajar bahasa Inggris kepada teman.",
+              "en": "I teach English to my friend."
             },
             {
               "id": "Guru menjelaskan arti kata.",
               "en": "The teacher explains the meaning of the word."
             },
             {
-              "id": "Besok ada ujian.",
-              "en": "There is an exam tomorrow."
+              "id": "Ya, saya mengerti sedikit.",
+              "en": "Yes, I understand a little."
             }
           ],
           "answer": 0,
@@ -3251,40 +3252,30 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "japanese-lang", "little", "understand-masu"],
+          "words": ["kanji-n", "not-much", "understand-masen"],
           "meaning": {
-            "id": "Saya sedikit mengerti bahasa Jepang.",
-            "en": "I understand a little Japanese."
+            "id": "Saya kurang mengerti kanji.",
+            "en": "I do not understand kanji very well."
           },
           "choices": [
-            "わたしはにほんごがすこしわかります",
+            "かんじがあまりわかりません",
             "このことばのいみがわかります",
-            "せんせいににほんごをならいます"
+            "せんせいはことばのいみをおしえます"
           ],
           "answer": 0,
-          "key": "palm-450-l04"
+          "key": "palm-454-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kanji-n", "not-much", "understand-masen"],
-          "jp": "かんじがあまりわかりません",
-          "choices": [
-            {
-              "id": "Saya kurang mengerti kanji.",
-              "en": "I do not understand kanji very well."
-            },
-            {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            },
-            {
-              "id": "Apa arti kata ini?",
-              "en": "What does this word mean?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-449-l02"
+          "type": "L06",
+          "words": ["self", "japanese"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["はなします"],
+          "key": "palm-452-l06"
         }
       ],
       "sessions": [
@@ -3301,8 +3292,8 @@
             "palm-448-l06",
             "palm-451-l03",
             "palm-ni-learn",
-            "palm-450-l04",
-            "palm-449-l02"
+            "palm-454-l04",
+            "palm-452-l06"
           ]
         }
       ]
@@ -3356,7 +3347,7 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": "wakaru",
+              "pattern": null,
               "words": ["this-n", "word-n", "meaning-n", "what"],
               "jp": "このことばのいみはなんですか",
               "meaning": {
@@ -3377,7 +3368,7 @@
           "choices": [
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["this-n", "word-n", "meaning-n", "what"],
                 "jp": "このことばのいみはなんですか",
                 "meaning": {
@@ -3397,7 +3388,7 @@
             ],
             [
               {
-                "pattern": "wakaru",
+                "pattern": null,
                 "words": ["this-n", "word-n", "meaning-n", "what"],
                 "jp": "このことばのいみはなんですか",
                 "meaning": {
@@ -3470,15 +3461,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanji-n", "not-much", "understand-masen"],
+          "words": ["self", "japanese-lang", "little", "understand-masu"],
           "meaning": {
-            "id": "Saya kurang mengerti kanji.",
-            "en": "I do not understand kanji very well."
+            "id": "Saya sedikit mengerti bahasa Jepang.",
+            "en": "I understand a little Japanese."
           },
           "choices": [
-            "かんじがあまりわかりません",
+            "わたしはにほんごがすこしわかります",
             "このことばのいみがわかります",
-            "このことばのいみはなんですか"
+            "せんせいににほんごをならいます"
           ],
           "answer": 0,
           "key": "review-476-l04"
@@ -3498,20 +3489,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
           "choices": [
             {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
             },
             {
               "id": "Guru menjelaskan arti kata.",
               "en": "The teacher explains the meaning of the word."
             },
             {
-              "id": "Saya mengajar bahasa Inggris kepada teman.",
-              "en": "I teach English to my friend."
+              "id": "Saya belajar bahasa Jepang dari guru.",
+              "en": "I learn Japanese from my teacher."
             }
           ],
           "answer": 0,
@@ -3520,20 +3511,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["japanese-lang", "understand-masu"],
-          "jp": "にほんごがわかりますか",
+          "words": ["kanji-n", "not-much", "understand-masen"],
+          "jp": "かんじがあまりわかりません",
           "choices": [
             {
-              "id": "Apakah kamu mengerti bahasa Jepang?",
-              "en": "Do you understand Japanese?"
+              "id": "Saya kurang mengerti kanji.",
+              "en": "I do not understand kanji very well."
             },
             {
               "id": "Saya mengerti arti kata ini.",
               "en": "I understand the meaning of this word."
             },
             {
-              "id": "Besok ada ujian.",
-              "en": "There is an exam tomorrow."
+              "id": "Guru menjelaskan arti kata.",
+              "en": "The teacher explains the meaning of the word."
             }
           ],
           "answer": 0,

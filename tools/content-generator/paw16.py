@@ -95,7 +95,7 @@ BREAD_EGG = L('{bread}と{egg}を{eat-masu}', 'Saya makan roti dan telur.', 'I e
 SWEETS_YA = L('{sweets}や{juice}を{buy-masu}', 'Saya beli kue, jus, dan lain-lain.', 'I buy sweets, juice and so on.', 'to-ya')
 CINEMA_YA = L('{cinema}や{restaurant}に{go-masu}', 'Saya pergi ke bioskop, restoran, dan lain-lain.',
               'I go to cinemas, restaurants and so on.', 'to-ya')
-ASK_OTHER = L('{other}になにを{buy-masu}か', 'Beli apa lagi?', 'What else are you buying?', 'to-ya')
+ASK_OTHER = L('{other}になにを{buy-masu}か', 'Beli apa lagi?', 'What else are you buying?', None)
 SAY_TO = L('{sweets}と{juice}です', 'Kue dan jus.', 'Sweets and juice.', 'to-ya')
 SAY_YA = L('{bread}や{egg}です', 'Roti, telur, dan lain-lain.', 'Bread, eggs and so on.', 'to-ya')
 

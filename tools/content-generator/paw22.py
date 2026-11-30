@@ -53,20 +53,20 @@ CARRIERS += [
 ]
 
 WORK_SHOP = L('{self}は{shop}で{part-time}をします',
-              'Saya kerja paruh waktu di toko.', 'I work part-time at a shop.', 'jouzu')
+              'Saya kerja paruh waktu di toko.', 'I work part-time at a shop.', None)
 WORK_COMPANY = L('{father}は{company}で{work-masu}', 'Ayah saya bekerja di perusahaan.',
-                 'My father works at a company.', 'jouzu')
-BOSS_KIND = L('{boss}は{very}{kind-na}です', 'Direkturnya sangat ramah.', 'The company president is very kind.', 'jouzu')
+                 'My father works at a company.', None)
+BOSS_KIND = L('{boss}は{very}{kind-na}です', 'Direkturnya sangat ramah.', 'The company president is very kind.', None)
 MANAGER_BUSY = L('{manager}は{every-day}{busy}です', 'Kepala tokonya sibuk setiap hari.',
-                 'The shop manager is busy every day.', 'jouzu')
+                 'The shop manager is busy every day.', None)
 OFFICE_WORKER_IS = L('{older-brother}は{office-worker}です', 'Kakak laki-laki saya karyawan perusahaan.',
-                     'My older brother is an office worker.', 'jouzu')
+                     'My older brother is an office worker.', None)
 CUSTOMER_MANY = L('{shop}に{customer}が{many}{iru-masu}', 'Di toko ada banyak pelanggan.',
-                  'There are many customers at the shop.', 'jouzu')
+                  'There are many customers at the shop.', None)
 NEIGHBOR_GRANDPA = L('{neighborhood}の{grandpa}と{grandma}は{kind-na}です', 'Kakek dan nenek di lingkungan sekitar ramah.',
-                     'The grandpa and grandma in the neighborhood are kind.', 'jouzu')
+                     'The grandpa and grandma in the neighborhood are kind.', None)
 BABY_ADULT = L('{park}に{adult}と{baby}が{iru-masu}', 'Di taman ada orang dewasa dan bayi.',
-               'There are adults and babies in the park.', 'jouzu')
+               'There are adults and babies in the park.', None)
 
 FRIEND_COOKING = L('{friend}は{cooking}が{skilled}です', 'Teman saya pandai memasak.',
                    'My friend is good at cooking.', 'jouzu')
@@ -76,8 +76,8 @@ SELF_UNSKILLED = L('{self}は{tennis}が{unskilled}です', 'Saya kurang mahir b
                    'I am poor at tennis.', 'jouzu')
 SELF_MODEST = L('{self}は{japanese-lang}が{not-much}{skilled}じゃないです',
                 'Bahasa Jepang saya belum begitu mahir.', 'I am not very good at Japanese yet.', 'jouzu')
-HOBBY_MUSIC = L('{self}の{hobby}は{music}です', 'Hobi saya adalah musik.', 'My hobby is music.', 'jouzu')
-SING_SONG = L('{every-day}{song}を{sing-masu}', 'Saya bernyanyi setiap hari.', 'I sing songs every day.', 'jouzu')
+HOBBY_MUSIC = L('{self}の{hobby}は{music}です', 'Hobi saya adalah musik.', 'My hobby is music.', None)
+SING_SONG = L('{every-day}{song}を{sing-masu}', 'Saya bernyanyi setiap hari.', 'I sing songs every day.', None)
 
 WORK_HARD_FUN = L('{work-n}は{tough-na}ですが、{fun-a}です', 'Pekerjaannya berat, tetapi menyenangkan.',
                   'The work is tough, but it is fun.', 'desuga')
@@ -131,7 +131,7 @@ PAW22 = P.build([
         {'carrier': '女'},
     ], [
         understand('skill-listen', 'listen', [TEACHER_SONG], [FRIEND_COOKING], [SELF_MODEST]),
-        understand('skill-read', 'read', [HOBBY_MUSIC], [SING_SONG], [SELF_UNSKILLED]),
+        understand('skill-read', 'read', [SELF_UNSKILLED], [HOBBY_MUSIC], [SING_SONG]),
         P.carrier('carrier-otoko', 'man', ['man', 'woman', 'adult']),
         P.carrier('carrier-onna', 'woman', ['woman', 'man', 'adult']),
         P.write('jouzu-guided', 'jouzu', '{friend}は{cooking}が{skilled}です',

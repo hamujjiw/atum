@@ -85,7 +85,7 @@ def _build():
     KURINIKKU_HOU = L('{hokenshou}を{motta}ほうがいいです', 'Sebaiknya membawa kartu asuransi.', "You'd better bring your health insurance card.", 'ta-hou-ga-ii')
     KOOTO_HOU = L('{coat-n}を{motta}ほうがいいです', 'Sebaiknya membawa mantel.', "You'd better bring a coat.", 'ta-hou-ga-ii')
     KASA_HOU = L('{umbrella}を{motta}ほうがいいです', 'Sebaiknya membawa payung.', "You'd better bring an umbrella.", 'ta-hou-ga-ii')
-    ATATAKAKU_HOU = L('{body}を{atatakaku-suru}ほうがいいです', 'Sebaiknya menghangatkan tubuh.', "You'd better keep your body warm.", 'ta-hou-ga-ii')
+    ATATAKAKU_HOU = L('{body}を{atatakaku-suru}ほうがいいです', 'Sebaiknya menghangatkan tubuh.', "You'd better keep your body warm.", None)
     SHINSATSU_HOU = L('{kurinikku}で{shinsatsu}を{do-ta}ほうがいいです', 'Sebaiknya periksa ke klinik.', "You'd better get examined at the clinic.", 'ta-hou-ga-ii')
 
     # --- Langkah 2: nai-hou-ga-ii ---
@@ -113,7 +113,7 @@ def _build():
     ENKI_KAMO = L('{travel}は{enki}かもしれません', 'Perjalanannya mungkin ditunda.', 'The trip might be postponed.', 'deshou-kamo')
     CHUUSHI_KAMO = L('{rain}だから、{chuushi}かもしれません', 'Karena hujan, mungkin dibatalkan.', 'Because of the rain, it might be canceled.', 'deshou-kamo')
     TASHIKANI_SOU = L('{tashikani}、{slowly}{yasunda}ほうがいいです', 'Betul juga, sebaiknya istirahat pelan-pelan.', "Indeed, I'd better rest comfortably.", 'deshou-kamo')
-    ISHA_TAION = L('{isha}が{taionkei}で{fever}を{watch-masu}', 'Dokter mengecek demam dengan termometer.', 'The doctor checks the fever with a thermometer.', 'ta-hou-ga-ii')
+    ISHA_TAION = L('{isha}が{taionkei}で{fever}を{watch-masu}', 'Dokter mengecek demam dengan termometer.', 'The doctor checks the fever with a thermometer.', None)
 
     groups = {
         'clinic': ['isha', 'kurinikku', 'shinsatsu', 'hokenshou'],

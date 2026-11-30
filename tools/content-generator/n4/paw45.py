@@ -111,7 +111,7 @@ def _build():
     # --- Langkah 3: perbandingan rasa & belanja ---
     TASTE_COMPARE = L('{suppai-a}{jamu}より{sweet}{jamu}が{kiniirimashita}',
                       'Saya lebih suka selai manis daripada selai asam.',
-                      'I liked the sweet jam better than the sour jam.', 'yasui-nikui')
+                      'I liked the sweet jam better than the sour jam.', None)
     NIGAI_SHOPPAI = L('{nigai-a}{tea}も{shoppai-a}{sweets}も{oishisou}です',
                       'Teh pahit maupun camilan asin kelihatannya enak.',
                       'Both the bitter tea and the salty snack look tasty.', 'sou-mitame')

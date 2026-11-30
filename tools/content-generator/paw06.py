@@ -65,8 +65,8 @@ EAT_EGG = L('{egg}を{eat-masu}', 'Saya makan telur.', 'I eat an egg.', 'object'
 
 ASK_CURRY = L('{curry}を{eat-masu}か', 'Apakah kamu makan kari?', 'Do you eat curry?', 'ask')
 ASK_RAMEN = L('{ramen}を{eat-masu}か', 'Apakah kamu makan ramen?', 'Do you eat ramen?', 'ask')
-YES_EAT = L('{yes}、{eat-masu}', 'Ya, saya makan.', 'Yes, I do.', 'ask')
-YES_DRINK = L('{yes}、{drink-masu}', 'Ya, saya minum.', 'Yes, I drink it.', 'ask')
+YES_EAT = L('{yes}、{eat-masu}', 'Ya, saya makan.', 'Yes, I do.', 'masu')
+YES_DRINK = L('{yes}、{drink-masu}', 'Ya, saya minum.', 'Yes, I drink it.', 'masu')
 ASK_BENTO = L('{bento}を{eat-masu}か', 'Apakah kamu makan bekal?', 'Do you eat a boxed lunch?', 'ask')
 EAT_BENTO = L('{bento}を{eat-masu}', 'Saya makan bekal.', 'I eat a boxed lunch.', 'object')
 ASK_LUNCH = L('{lunch}を{eat-masu}か', 'Apakah kamu makan siang?', 'Do you eat lunch?', 'ask')

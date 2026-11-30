@@ -19,11 +19,11 @@ const PASS = 0.8
 
 type Pool = { listen: Question[]; read: Question[]; kanji: Question[]; sentences: Sentence[] }
 /** Kalimat dengar atau baca beserta pola yang dipakainya, untuk ujian kota. */
-type Sentence = { question: Question; patterns: string[] }
+type Sentence = { question: Question; patterns: (string | null)[] }
 type PoolStep = { key: string; questions: Question[]; exercises: readonly object[] }
-const patternsOf = (exercise: object | undefined): string[] =>
+const patternsOf = (exercise: object | undefined): (string | null)[] =>
   exercise && 'lines' in exercise && Array.isArray(exercise.lines)
-    ? exercise.lines.map((line: { pattern: string }) => line.pattern)
+    ? exercise.lines.map((line: { pattern: string | null }) => line.pattern)
     : []
 
 const isKanjiCard = (question: Question) => question.items.some((id) => id.startsWith('kanji:'))
@@ -72,13 +72,13 @@ function poolOf(id: string, steps: PoolStep[], own: readonly string[] | null): P
       ({ question, patterns }) =>
         (question.type === 'L02' || question.type === 'L03') &&
         patterns.length > 0 &&
-        patterns.every((pattern) => !own || own.includes(pattern)) &&
+        patterns.every((pattern) => pattern !== null && (!own || own.includes(pattern))) &&
         question.items.some((item) => item.startsWith(`vocab:${id}:`)),
     ),
   }
 }
 
-const sentencePatterns = new Map<string, string[]>()
+const sentencePatterns = new Map<string, (string | null)[]>()
 /** Pola kalimat yang dipakai satu soal bank Paw, untuk pemeriksaan cakupan ujian kota. */
 export const patternsOfQuestion = (id: string) => sentencePatterns.get(id) ?? []
 

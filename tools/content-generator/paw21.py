@@ -92,14 +92,14 @@ LEARN_COOKING = L('{mother}に{cooking}を{learn-masu}', 'Saya belajar memasak d
                   'I learn cooking from my mother.', 'ni-learn')
 PRACTICE_EXAM = L('{every-day}{japanese-lang}を{study-masu}',
                   'Saya belajar bahasa Jepang setiap hari.', 'I study Japanese every day.', 'wakaru')
-EXAM_TOMORROW = L('{tomorrow}{exam-n}が{aru-masu}', 'Besok ada ujian.', 'There is an exam tomorrow.', 'wakaru')
-TEST_HARD = L('{today}の{test-n}は{tough-na}でした', 'Tes hari ini berat.', "Today's test was tough.", 'wakaru')
+EXAM_TOMORROW = L('{tomorrow}{exam-n}が{aru-masu}', 'Besok ada ujian.', 'There is an exam tomorrow.', None)
+TEST_HARD = L('{today}の{test-n}は{tough-na}でした', 'Tes hari ini berat.', "Today's test was tough.", None)
 ASK_MEANING = L('{this-n}{word-n}の{meaning-n}は{what}ですか', 'Apa arti kata ini?',
-                'What does this word mean?', 'wakaru')
-ASK_QUESTION = L('{question-n}が{aru-masu}', 'Saya punya pertanyaan.', 'I have a question.', 'wakaru')
-PRACTICE_TODAY = L('{today}は{practice-n}が{aru-masu}', 'Hari ini ada latihan.', 'There is practice today.', 'wakaru')
+                'What does this word mean?', None)
+ASK_QUESTION = L('{question-n}が{aru-masu}', 'Saya punya pertanyaan.', 'I have a question.', None)
+PRACTICE_TODAY = L('{today}は{practice-n}が{aru-masu}', 'Hari ini ada latihan.', 'There is practice today.', None)
 ONCE_MORE_SLOW = L('{once-more}{slowly}{speak-masu}', 'Saya berbicara sekali lagi pelan-pelan.',
-                   'I speak once more slowly.', 'de-lang')
+                   'I speak once more slowly.', None)
 
 GROUPS = {
     'langs': ['speak-v', 'speak-masu', 'japanese-lang', 'english-lang'],

@@ -1321,13 +1321,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
+          "words": ["glasses", "wearing-glasses", "person", "boss"],
           "meaning": {
-            "id": "Siapa orang yang memakai topi biru?",
-            "en": "Who is the person wearing the blue hat?"
+            "id": "Orang yang memakai kacamata adalah atasan saya.",
+            "en": "The person wearing glasses is my boss."
           },
-          "before": "あおいぼうし",
-          "after": "かぶっているひとはだれですか",
+          "before": "めがね",
+          "after": "かけているひとはしゃちょうです",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-131-l09"
@@ -1391,12 +1391,12 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["hat", "wearing-hat", "person", "who"],
+          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
           "meaning": {
-            "id": "Siapa orang yang memakai topi?",
-            "en": "Who is the person wearing a hat?"
+            "id": "Siapa orang yang memakai topi biru?",
+            "en": "Who is the person wearing the blue hat?"
           },
-          "before": "ぼうし",
+          "before": "あおいぼうし",
           "after": "かぶっているひとはだれですか",
           "choices": ["を", "も", "の"],
           "answer": 0,
@@ -1552,15 +1552,17 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["you", "pupil"],
+          "type": "L09",
+          "words": ["today", "friend", "meet-v", "promise-n"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Hari ini saya ada janji bertemu teman.",
+            "en": "Today I have a promise to meet a friend."
           },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["うごく"],
-          "key": "two-187-l06"
+          "before": "きょう",
+          "after": "ともだちとあうやくそくがあります",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-196-l09"
         },
         {
           "kind": "drill",
@@ -1754,13 +1756,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Kamu adalah murid.",
+            "en": "You are a pupil."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
-          "distractors": ["まわす"],
+          "tokens": ["あなた", "は", "せいと", "です"],
+          "distractors": ["うごく"],
           "key": "two-209-l06"
         }
       ],
@@ -1832,7 +1834,7 @@
             "two-192-l09",
             "two-183-l06",
             "two-185-l04",
-            "two-187-l06",
+            "two-196-l09",
             "to-more"
           ]
         },
@@ -1909,7 +1911,7 @@
               }
             },
             {
-              "pattern": "douyatte",
+              "pattern": null,
               "words": ["money", "put-in-masu", "button-n", "push-masu"],
               "jp": "おかねをいれます。そしてボタンをおします",
               "meaning": {
@@ -1930,7 +1932,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
                 "jp": "おかねをいれます。そしてボタンをおします",
                 "meaning": {
@@ -1950,7 +1952,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["bridge-n", "cross-te", "left", "turn-te"],
                 "jp": "はしをわたって、ひだりへまがってください",
                 "meaning": {
@@ -1961,7 +1963,7 @@
             ],
             [
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["this-n", "machine-n", "right", "turn-dial-masu"],
                 "jp": "このきかいはみぎへまわします",
                 "meaning": {
@@ -1986,7 +1988,7 @@
               }
             },
             {
-              "pattern": "douyatte",
+              "pattern": null,
               "words": ["bridge-n", "cross-te", "left", "turn-te"],
               "jp": "はしをわたって、ひだりへまがってください",
               "meaning": {
@@ -2007,7 +2009,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["bridge-n", "cross-te", "left", "turn-te"],
                 "jp": "はしをわたって、ひだりへまがってください",
                 "meaning": {
@@ -2027,7 +2029,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
                 "jp": "おかねをいれます。そしてボタンをおします",
                 "meaning": {
@@ -2038,7 +2040,7 @@
             ],
             [
               {
-                "pattern": "to-cond",
+                "pattern": "toki-clause",
                 "words": ["machine-n", "broken-n", "toki", "trouble-masu"],
                 "jp": "きかいがこしょうのとき、こまります",
                 "meaning": {
@@ -2224,32 +2226,6 @@
         },
         {
           "kind": "write",
-          "target": "douyatte",
-          "prompt": {
-            "id": "Tulis: “Seberangi jembatan, lalu belok kiri.”",
-            "en": "Write: “Cross the bridge, then turn left.”"
-          },
-          "accept": [
-            "^(?:はし|橋)を(?:わたって|渡って)(?:ひだり|左)へ(?:まがって|曲がって)ください$"
-          ],
-          "example": "はしをわたって、ひだりへまがってください",
-          "words": ["bridge-n", "cross-te", "left", "turn-te"],
-          "key": "three-285-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["こしょう"],
-          "key": "three-287-l06"
-        },
-        {
-          "kind": "write",
           "target": "to-cond",
           "prompt": {
             "id": "Tulis: “Kalau jalan lurus, ada jembatan.”",
@@ -2258,6 +2234,32 @@
           "accept": ["^(?:まっすぐ)(?:いく|行く)と(?:はし|橋)が(?:あります|在ります|有ります)$"],
           "example": "まっすぐいくと、はしがあります",
           "words": ["straight", "go-v", "bridge-n", "aru-masu"],
+          "key": "three-285-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "exchange"],
+          "meaning": {
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
+          },
+          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "distractors": ["まわします"],
+          "key": "three-287-l06"
+        },
+        {
+          "kind": "write",
+          "target": "to-cond",
+          "prompt": {
+            "id": "Tulis: “Kalau memutar ini ke kanan, suaranya menjadi besar.”",
+            "en": "Write: “When you turn this to the right, the sound gets louder.”"
+          },
+          "accept": [
+            "^(?:ここ)を(?:みぎ|右)へ(?:まわす|回す)と(?:おと|音)が(?:おおきい|大きい)くなります$"
+          ],
+          "example": "ここをみぎへまわすと、おとがおおきいくなります",
+          "words": ["here", "right", "turn-dial", "sound-n", "big"],
           "key": "three-288-l07"
         },
         {
@@ -2270,7 +2272,7 @@
           },
           "choices": [
             "きっぷはどうやってかいますか",
-            "はしをわたって、ひだりへまがってください",
+            "えきまでどうやっていきますか",
             "このボタンをおすと、きっぷがでます"
           ],
           "answer": 0,
@@ -2308,13 +2310,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["どうやって"],
+          "tokens": ["わたし", "は", "にほんじん", "です"],
+          "distractors": ["こしょう"],
           "key": "three-290-l06"
         },
         {
@@ -2332,14 +2334,19 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "japanese"],
+          "words": ["bridge-n", "cross-te", "left", "turn-te"],
+          "jp": "はしをわたって、ひだりへまがってください",
           "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
+            "id": "Seberangi jembatan, lalu belok kiri.",
+            "en": "Cross the bridge, then turn left."
           },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["こまります"],
-          "key": "three-293-l06"
+          "decoys": [
+            {
+              "id": "penyeberangan jalan",
+              "en": "crosswalk"
+            }
+          ],
+          "key": "three-291-l06j"
         },
         {
           "kind": "drill",
@@ -2351,7 +2358,7 @@
           },
           "choices": [
             "えきまでどうやっていきますか",
-            "はしをわたって、ひだりへまがってください",
+            "きっぷはどうやってかいますか",
             "しんごうをみぎへまがると、ぎんこうがあります"
           ],
           "answer": 0,
@@ -2360,45 +2367,48 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya adalah orang Indonesia.",
+            "en": "I am an Indonesian person."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["まわします"],
+          "tokens": ["わたし", "は", "インドネシアじん", "です"],
+          "distractors": ["どうやって"],
           "key": "three-325-l06"
         },
         {
-          "kind": "write",
-          "target": "to-cond",
-          "prompt": {
-            "id": "Tulis: “Kalau memutar ini ke kanan, suaranya menjadi besar.”",
-            "en": "Write: “When you turn this to the right, the sound gets louder.”"
-          },
-          "accept": [
-            "^(?:ここ)を(?:みぎ|右)へ(?:まわす|回す)と(?:おと|音)が(?:おおきい|大きい)くなります$"
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ticket", "how-to-do", "buy-masu"],
+          "jp": "きっぷはどうやってかいますか",
+          "choices": [
+            {
+              "id": "Tiketnya dibeli dengan cara bagaimana?",
+              "en": "How do you buy a ticket?"
+            },
+            {
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
+            },
+            {
+              "id": "Kalau menekan tombol ini, tiketnya keluar.",
+              "en": "When you press this button, the ticket comes out."
+            }
           ],
-          "example": "ここをみぎへまわすと、おとがおおきいくなります",
-          "words": ["here", "right", "turn-dial", "sound-n", "big"],
-          "key": "three-326-l07"
+          "answer": 0,
+          "key": "three-334-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ticket", "how-to-do", "buy-masu"],
-          "jp": "きっぷはどうやってかいますか",
+          "words": ["you", "japanese"],
           "meaning": {
-            "id": "Tiketnya dibeli dengan cara bagaimana?",
-            "en": "How do you buy a ticket?"
+            "id": "Kamu adalah orang Jepang.",
+            "en": "You are a Japanese person."
           },
-          "decoys": [
-            {
-              "id": "jembatan",
-              "en": "bridge"
-            }
-          ],
-          "key": "three-327-l06j"
+          "tokens": ["あなた", "は", "にほんじん", "です"],
+          "distractors": ["こまります"],
+          "key": "three-327-l06"
         },
         {
           "kind": "drill",
@@ -2419,14 +2429,65 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["rain", "toki", "outside", "go-nai"],
+          "jp": "あめのとき、そとへいかないです",
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Saat hujan, tidak pergi ke luar.",
+            "en": "When it rains, do not go outside."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["いれます"],
-          "key": "three-328-l06"
+          "decoys": [
+            {
+              "id": "keluar, muncul",
+              "en": "to come out, to leave"
+            }
+          ],
+          "key": "three-328-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ticket", "how-to-do", "buy-masu"],
+          "jp": "きっぷはどうやってかいますか",
+          "choices": [
+            {
+              "id": "Tiketnya dibeli dengan cara bagaimana?",
+              "en": "How do you buy a ticket?"
+            },
+            {
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
+            },
+            {
+              "id": "Kalau menekan tombol ini, tiketnya keluar.",
+              "en": "When you press this button, the ticket comes out."
+            }
+          ],
+          "answer": 0,
+          "key": "three-336-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["you", "indonesian"],
+          "meaning": {
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
+          },
+          "tokens": ["あなた", "は", "インドネシアじん", "です"],
+          "distractors": ["まわします"],
+          "key": "three-329-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["put-in-masu"],
+          "meaning": {
+            "id": "memasukkan (sopan)",
+            "en": "puts in (polite)"
+          },
+          "choices": ["いれます", "まわします", "こまります"],
+          "answer": 0,
+          "key": "three-338-l04"
         },
         {
           "kind": "drill",
@@ -2453,36 +2514,40 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ticket", "how-to-do", "buy-masu"],
-          "jp": "きっぷはどうやってかいますか",
+          "words": ["self", "student"],
+          "jp": "わたしはがくせいです",
           "choices": [
             {
-              "id": "Tiketnya dibeli dengan cara bagaimana?",
-              "en": "How do you buy a ticket?"
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             },
             {
               "id": "Seberangi jembatan, lalu belok kiri.",
               "en": "Cross the bridge, then turn left."
             },
             {
-              "id": "Kalau menekan tombol ini, tiketnya keluar.",
-              "en": "When you press this button, the ticket comes out."
+              "id": "Kalau memutar ini ke kanan, suaranya menjadi besar.",
+              "en": "When you turn this to the right, the sound gets louder."
             }
           ],
           "answer": 0,
-          "key": "three-334-l02"
+          "key": "three-341-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["put-in-masu"],
+          "words": ["bridge-n", "cross-te", "left", "turn-te"],
           "meaning": {
-            "id": "memasukkan (sopan)",
-            "en": "puts in (polite)"
+            "id": "Seberangi jembatan, lalu belok kiri.",
+            "en": "Cross the bridge, then turn left."
           },
-          "choices": ["いれます", "まわします", "こまります"],
+          "choices": [
+            "はしをわたって、ひだりへまがってください",
+            "えきまでどうやっていきますか",
+            "しんごうをみぎへまがると、ぎんこうがあります"
+          ],
           "answer": 0,
-          "key": "three-338-l04"
+          "key": "three-342-l04"
         },
         {
           "kind": "drill",
@@ -2505,66 +2570,6 @@
           ],
           "answer": 0,
           "key": "three-343-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self"],
-          "jp": "わたし",
-          "choices": [
-            {
-              "id": "saya",
-              "en": "I"
-            },
-            {
-              "id": "memasukkan (sopan)",
-              "en": "puts in (polite)"
-            },
-            {
-              "id": "keluar (sopan)",
-              "en": "comes out (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-339-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bridge-n", "cross-te", "left", "turn-te"],
-          "meaning": {
-            "id": "Seberangi jembatan, lalu belok kiri.",
-            "en": "Cross the bridge, then turn left."
-          },
-          "choices": [
-            "はしをわたって、ひだりへまがってください",
-            "えきまでどうやっていきますか",
-            "しんごうをみぎへまがると、ぎんこうがあります"
-          ],
-          "answer": 0,
-          "key": "three-342-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["put-in-masu"],
-          "jp": "いれます",
-          "choices": [
-            {
-              "id": "memasukkan (sopan)",
-              "en": "puts in (polite)"
-            },
-            {
-              "id": "memutar (sopan)",
-              "en": "turns (polite)"
-            },
-            {
-              "id": "kesulitan (sopan)",
-              "en": "be troubled (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-344-l03"
         }
       ],
       "sessions": [
@@ -2630,7 +2635,7 @@
             "three-294-l04",
             "three-290-l06",
             "three-297-l04",
-            "three-293-l06",
+            "three-291-l06j",
             "three-295-l04"
           ]
         },
@@ -2638,17 +2643,17 @@
           "cards": [],
           "exercises": [
             "three-325-l06",
-            "three-326-l07",
-            "three-327-l06j",
-            "three-335-l04",
-            "three-328-l06",
-            "three-337-l03",
             "three-334-l02",
+            "three-327-l06",
+            "three-335-l04",
+            "three-328-l06j",
+            "three-336-l03",
+            "three-329-l06",
             "three-338-l04",
-            "three-343-l03",
-            "three-339-l02",
+            "three-337-l03",
+            "three-341-l02",
             "three-342-l04",
-            "three-344-l03"
+            "three-343-l03"
           ]
         }
       ]
@@ -2675,7 +2680,7 @@
               }
             },
             {
-              "pattern": "douyatte",
+              "pattern": null,
               "words": ["money", "put-in-masu", "button-n", "push-masu"],
               "jp": "おかねをいれます。そしてボタンをおします",
               "meaning": {
@@ -2696,7 +2701,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
                 "jp": "おかねをいれます。そしてボタンをおします",
                 "meaning": {
@@ -2768,7 +2773,7 @@
             ],
             [
               {
-                "pattern": "to-cond",
+                "pattern": "toki-clause",
                 "words": ["machine-n", "broken-n", "toki", "trouble-masu"],
                 "jp": "きかいがこしょうのとき、こまります",
                 "meaning": {
@@ -2820,13 +2825,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["self", "teacher"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["こまる"],
+          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
+          "distractors": ["どうやって"],
           "key": "four-378-l06"
         },
         {
@@ -2881,13 +2886,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "pupil"],
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["どうやって"],
+          "tokens": ["わたし", "は", "せいと", "じゃないです"],
+          "distractors": ["こまる"],
           "key": "four-384-l06"
         },
         {
@@ -2953,32 +2958,32 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["self", "exchange"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["こしょう"],
+          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
+          "distractors": ["どうやって"],
           "key": "four-407-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ticket", "how-to-do", "buy-masu"],
-          "jp": "きっぷはどうやってかいますか",
+          "words": ["station", "how-to-do", "go-masu"],
+          "jp": "えきまでどうやっていきますか",
           "choices": [
+            {
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
+            },
             {
               "id": "Tiketnya dibeli dengan cara bagaimana?",
               "en": "How do you buy a ticket?"
             },
             {
-              "id": "Seberangi jembatan, lalu belok kiri.",
-              "en": "Cross the bridge, then turn left."
-            },
-            {
-              "id": "Kalau menekan tombol ini, tiketnya keluar.",
-              "en": "When you press this button, the ticket comes out."
+              "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
+              "en": "Turn right at the traffic light and you will find the bank."
             }
           ],
           "answer": 0,
@@ -3021,13 +3026,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["self", "japanese"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["どうやって"],
+          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
+          "distractors": ["こしょう"],
           "key": "four-410-l06"
         },
         {
@@ -3084,13 +3089,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["self", "indonesian"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["ひまな"],
+          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
+          "distractors": ["どうやって"],
           "key": "four-413-l06"
         },
         {
@@ -3118,16 +3123,16 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["station", "how-to-do", "go-masu"],
-          "jp": "えきまでどうやっていきますか",
+          "words": ["bridge-n", "cross-te", "left", "turn-te"],
+          "jp": "はしをわたって、ひだりへまがってください",
           "choices": [
-            {
-              "id": "Ke stasiun pergi dengan cara bagaimana?",
-              "en": "How do you get to the station?"
-            },
             {
               "id": "Seberangi jembatan, lalu belok kiri.",
               "en": "Cross the bridge, then turn left."
+            },
+            {
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
             },
             {
               "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
@@ -3235,7 +3240,7 @@
               }
             },
             {
-              "pattern": "douyatte",
+              "pattern": null,
               "words": ["bridge-n", "cross-te", "left", "turn-te"],
               "jp": "はしをわたって、ひだりへまがってください",
               "meaning": {
@@ -3256,7 +3261,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["bridge-n", "cross-te", "left", "turn-te"],
                 "jp": "はしをわたって、ひだりへまがってください",
                 "meaning": {
@@ -3276,7 +3281,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
                 "jp": "おかねをいれます。そしてボタンをおします",
                 "meaning": {
@@ -3301,13 +3306,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "student"],
+          "words": ["self", "student"],
           "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["おうだんほどう"],
+          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
+          "distractors": ["ひまな"],
           "key": "palm-450-l06"
         },
         {
@@ -3329,16 +3334,16 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bridge-n", "cross-te", "left", "turn-te"],
-          "jp": "はしをわたって、ひだりへまがってください",
+          "words": ["you", "student"],
+          "jp": "あなたはがくせいです",
           "choices": [
+            {
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
+            },
             {
               "id": "Seberangi jembatan, lalu belok kiri.",
               "en": "Cross the bridge, then turn left."
-            },
-            {
-              "id": "Ke stasiun pergi dengan cara bagaimana?",
-              "en": "How do you get to the station?"
             },
             {
               "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
@@ -3359,8 +3364,8 @@
               "en": "How do you get to the station?"
             },
             {
-              "id": "Seberangi jembatan, lalu belok kiri.",
-              "en": "Cross the bridge, then turn left."
+              "id": "Tiketnya dibeli dengan cara bagaimana?",
+              "en": "How do you buy a ticket?"
             },
             {
               "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
@@ -3373,13 +3378,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "teacher"],
+          "words": ["you", "student"],
           "meaning": {
-            "id": "Kamu bukan guru.",
-            "en": "You aren’t a teacher."
+            "id": "Kamu bukan mahasiswa.",
+            "en": "You aren’t a college student."
           },
-          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
-          "distractors": ["さびしい"],
+          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
+          "distractors": ["おうだんほどう"],
           "key": "palm-454-l06"
         },
         {
@@ -3401,20 +3406,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "student"],
-          "jp": "あなたはがくせいです",
+          "words": ["you", "teacher"],
+          "jp": "あなたはせんせいです",
           "choices": [
             {
-              "id": "Kamu adalah mahasiswa.",
-              "en": "You are a college student."
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
             },
             {
               "id": "Seberangi jembatan, lalu belok kiri.",
               "en": "Cross the bridge, then turn left."
             },
             {
-              "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
-              "en": "Turn right at the traffic light and you will find the bank."
+              "id": "Kalau memutar ini ke kanan, suaranya menjadi besar.",
+              "en": "When you turn this to the right, the sound gets louder."
             }
           ],
           "answer": 0,
@@ -3521,7 +3526,7 @@
               }
             },
             {
-              "pattern": "douyatte",
+              "pattern": null,
               "words": ["money", "put-in-masu", "button-n", "push-masu"],
               "jp": "おかねをいれます。そしてボタンをおします",
               "meaning": {
@@ -3542,7 +3547,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["money", "put-in-masu", "button-n", "push-masu"],
                 "jp": "おかねをいれます。そしてボタンをおします",
                 "meaning": {
@@ -3562,7 +3567,7 @@
                 }
               },
               {
-                "pattern": "douyatte",
+                "pattern": null,
                 "words": ["bridge-n", "cross-te", "left", "turn-te"],
                 "jp": "はしをわたって、ひだりへまがってください",
                 "meaning": {
@@ -3628,32 +3633,32 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["you", "teacher"],
           "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "tokens": ["あなた", "は", "せいと", "じゃないです"],
-          "distractors": ["どうやって"],
+          "tokens": ["あなた", "は", "せんせい", "じゃないです"],
+          "distractors": ["さびしい"],
           "key": "review-484-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you", "teacher"],
-          "jp": "あなたはせんせいです",
+          "words": ["self", "pupil"],
+          "jp": "わたしはせいとです",
           "choices": [
             {
-              "id": "Kamu adalah guru.",
-              "en": "You are a teacher."
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
             },
             {
               "id": "Seberangi jembatan, lalu belok kiri.",
               "en": "Cross the bridge, then turn left."
             },
             {
-              "id": "Kalau memutar ini ke kanan, suaranya menjadi besar.",
-              "en": "When you turn this to the right, the sound gets louder."
+              "id": "Kalau jalan lurus, ada jembatan.",
+              "en": "If you go straight, there is a bridge."
             }
           ],
           "answer": 0,
@@ -3662,20 +3667,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
+          "words": ["self", "teacher"],
+          "jp": "わたしはせんせいです",
           "choices": [
             {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
               "id": "Seberangi jembatan, lalu belok kiri.",
               "en": "Cross the bridge, then turn left."
             },
             {
-              "id": "Kalau memutar ini ke kanan, suaranya menjadi besar.",
-              "en": "When you turn this to the right, the sound gets louder."
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
             }
           ],
           "answer": 0,
@@ -3718,13 +3723,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["you", "pupil"],
           "meaning": {
-            "id": "Kamu bukan pelajar asing.",
-            "en": "You aren’t a foreign student."
+            "id": "Kamu bukan murid.",
+            "en": "You aren’t a pupil."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["さびしい"],
+          "tokens": ["あなた", "は", "せいと", "じゃないです"],
+          "distractors": ["どうやって"],
           "key": "review-491-l06"
         }
       ],

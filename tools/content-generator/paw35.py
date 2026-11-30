@@ -96,7 +96,7 @@ DESHOU_LONELY = L('{family}と{meet-v}{koto}ができなくて、{lonely-a}{desh
 DESHOU_HOT = L('{summer}の{hiroshima}は{hot-weather}{deshou}？', 'Musim panas Hiroshima panas, kan?',
                'Hiroshima summers are hot, right?', 'deshou-q')
 DESHOU_YES = L('{yes}、{very}{hot-weather}です', 'Ya, sangat panas.',
-               'Yes, it is very hot.', 'deshou-q')
+               'Yes, it is very hot.', None)
 
 GROUPS = {
     'op-base': ['say-v', 'think-v', 'news-n', 'opinion-n', 'true-na'],

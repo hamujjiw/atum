@@ -82,7 +82,7 @@ MOD_SWEATER = L('{blue-a}{sweater-n}を{wearing-clothes}{person}は{friend}で�
                 'The person wearing the blue sweater is my friend.', 'mod-state')
 MOD_TIE = L('{long}{tie-n}と{coat-n}を{wear-hat}、{wear-shoes}',
             'Dasi panjang dan mantel, memakai topi dan sepatu.',
-            'A long tie and coat, wearing a hat and shoes.', 'mod-state')
+            'A long tie and coat, wearing a hat and shoes.', None)
 
 MOD_NO_TIME = L('{breakfast}を{eat}{hours-time}がありません', 'Saya tidak punya waktu untuk sarapan.',
                 'I have no time to eat breakfast.', 'mod-plain')
@@ -97,7 +97,7 @@ MOD_THING = L('{travel}に{hold-v}{thing-n}を{prep-n}します', 'Saya menyiapk
 ASK_WHO_HAT = L('{blue-a}{hat}を{wearing-hat}{person}は{who}ですか', 'Siapa orang yang memakai topi biru?',
                 'Who is the person wearing the blue hat?', 'mod-state')
 ANS_HAT_FRIEND = L('{hiroshima}の{company}の{friend}です', 'Teman dari perusahaan di Hiroshima.',
-                   'A friend from the company in Hiroshima.', 'mod-state')
+                   'A friend from the company in Hiroshima.', None)
 
 GROUPS = {
     'clothes-v': ['wear-hat', 'wear-shoes', 'tie-n', 'coat-n', 'sweater-n'],

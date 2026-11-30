@@ -61,7 +61,7 @@ ROUND_TABLE = L('{this}は{round}{table}です', 'Ini meja bundar.', "It's a rou
 BIG_BAG = L('{over}は{ookina}{bag}です', 'Itu tas besar.', "That's a big bag.", 'i-n')
 SMALL_HAT = L('{this}は{chiisana}{hat}です', 'Ini topi kecil.', "It's a small hat.", 'i-n')
 BIG_BLACK_BAG = L('{that}は{ookina}{black-a}{bag}です', 'Itu tas hitam besar.', "That's a big black bag.", 'i-n')
-ASK_WHICH = L('{which-n}{shirt}ですか', 'Kemeja yang mana?', 'Which shirt?', 'i-n')
+ASK_WHICH = L('{which-n}{shirt}ですか', 'Kemeja yang mana?', 'Which shirt?', None)
 SAY_RED = L('{red-a}{shirt}です', 'Kemeja merah.', 'The red shirt.', 'i-n')
 SAY_WHITE = L('{white-a}{shirt}です', 'Kemeja putih.', 'The white shirt.', 'i-n')
 

@@ -124,7 +124,7 @@ def _build():
                    'A dictionary is useful for learning kanji.', 'tameni-noni')
     NOTE_NONI = L('{notebook}は{difficult-a}{benkyou}の{practice-n}に{use-masu}',
                   'Buku catatan dipakai untuk latihan pelajaran yang sulit.',
-                  'I use a notebook for practicing difficult studies.', 'tameni-noni')
+                  'I use a notebook for practicing difficult studies.', None)
     NARUHODO_LINE = L('{naruhodone}、{apuri}は{practice-n}するのに{yakunitachimasu}',
                       'Oh begitu ya, aplikasi berguna untuk berlatih.',
                       'I see, an app is useful for practicing.', 'tameni-noni')

@@ -145,7 +145,7 @@ def _build():
                     'The teacher wrote their name (honorific).', 'o-ni-narimasu')
     TENIN_ANNAI = L('{clerk}は{kochira}へ{okyakusama}を{annai}します',
                     'Pegawai memandu tamu ke sebelah sini.',
-                    'The staff guides the guest this way.', 'sonkeigo-tokushu')
+                    'The staff guides the guest this way.', None)
 
     groups = {
         'guest': ['okyakusama', 'seki-seat', 'youkoso'],
