@@ -9,6 +9,7 @@ import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { formatDuration } from './format'
 import { Summary } from './Summary'
+import { MilestoneHandoff } from './Milestone'
 import styles from './AssessmentSummary.module.css'
 
 interface AssessmentSummaryProps {
@@ -45,12 +46,22 @@ export function AssessmentSummary({
 }: AssessmentSummaryProps) {
   const [reviewing, setReviewing] = useState(false)
   const [reviewed, setReviewed] = useState(false)
+  const [guiding, setGuiding] = useState(false)
   const evidence = assessmentEvidence(questions, result.answers)
   const score = Math.round(outcome.score * 100)
   const before =
     outcome.previousBest === undefined ? undefined : Math.round(outcome.previousBest * 100)
   const gain = outcome.previousBest === undefined ? 0 : (outcome.score - outcome.previousBest) * 100
   const pill = <span className={cx(styles.label, gold && styles.gold)}>{label}</span>
+
+  if (guiding)
+    return (
+      <MilestoneHandoff title={destination ? t.milestone.next(destination) : t.milestone.start}>
+        <Button block autoFocus onClick={onMap}>
+          {nextLabel ?? (gold ? t.summary.backToMap : t.common.continue)}
+        </Button>
+      </MilestoneHandoff>
+    )
 
   return (
     <>
@@ -60,6 +71,9 @@ export function AssessmentSummary({
           eyebrow={pill}
           outcome={outcome}
           mood={outcome.passed ? 'cheer' : 'sad'}
+          celebrate={outcome.passed}
+          accuracy={outcome.score}
+          perfect={result.perfect}
           scoreLabel={t.summary.score}
           scoreTone={outcome.passed ? 'success' : 'primary'}
           stats={[
@@ -126,21 +140,21 @@ export function AssessmentSummary({
               ) : null}
             </section>
           }
-          extra={
-            destination && outcome.passed ? (
-              <Card className={styles.destination}>
-                <Icon name="chevronRight" />
-                <span>{destination}</span>
-              </Card>
-            ) : undefined
-          }
           actions={
             <>
-              <Button block autoFocus onClick={outcome.passed && !gold ? onMap : onRetry}>
+              <Button
+                block
+                autoFocus
+                onClick={outcome.passed && !gold ? () => setGuiding(true) : onRetry}
+              >
                 {outcome.passed && !gold ? (nextLabel ?? t.common.continue) : t.summary.retryTest}
               </Button>
               {(!outcome.passed || gold) && (
-                <Button block variant="ghost" onClick={onMap}>
+                <Button
+                  block
+                  variant="ghost"
+                  onClick={outcome.passed ? () => setGuiding(true) : onMap}
+                >
                   {t.summary.backToMap}
                 </Button>
               )}

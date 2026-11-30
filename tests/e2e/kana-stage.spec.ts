@@ -322,16 +322,17 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   expect(remaining).toHaveLength(1)
   await answerQuestions(page, remaining, afterFail)
 
-  // Passed screen immediately presents Mulai dari dasar N5 and Cari levelmu
+  // Owner request: celebrate first, then let Atum guide the choice on its own screen.
   await expect(heading(page, 'Kana lulus')).toBeVisible()
   await expect(page.getByText('11 dari 11 bagian dikuasai')).toBeVisible()
+  await tap(page, 'Lanjut').click()
   await expect(tap(page, 'Mulai dari dasar N5')).toBeVisible()
   await expect(tap(page, 'Cari levelmu')).toBeVisible()
 
   // Choosing placement opens /tes directly
   await tap(page, 'Cari levelmu').click()
   await expect(page).toHaveURL(/\/tes$/)
-  await expect(heading(page, 'Cek kosakata')).toBeVisible()
+  await expect(heading(page, 'Tes Fukuoka')).toBeVisible()
 })
 
 test('new learner choosing Hiragana dan katakana can back out to learn kana instead', async ({

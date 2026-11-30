@@ -12,6 +12,7 @@ import { t } from '@/strings'
 import jlpt from '@/styles/Jlpt.module.css'
 import { pawExams } from '../lesson/pawExam'
 import { SkipCelebration } from './SkipCelebration'
+import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
 import styles from './Placement.module.css'
 
 export function Placement() {
@@ -102,22 +103,20 @@ export function Placement() {
     )
   }
 
-  return (
-    <LearningHandoff
+  const Handoff = passed ? MilestoneHandoff : LearningHandoff
+  const handoff = (
+    <Handoff
       title={
         passed
-          ? t.placement.cityPassed(city.name)
+          ? nextCity
+            ? t.milestone.city(nextCity.name)
+            : t.milestone.start
           : partial
             ? t.placement.pawStart(startCode)
             : t.placement.cityStart(city.name)
       }
-      highlight={
-        passed ? (
-          <span className={`${jlpt.glass} ${styles.level}`}>{t.placement.levels[city.level]}</span>
-        ) : undefined
-      }
-      detail={t.placement.cityScore(correct, exam.questions.length)}
-      mood={passed ? 'cheer' : 'idle'}
+      detail={passed ? undefined : t.placement.cityScore(correct, exam.questions.length)}
+      {...(!passed ? { mood: 'idle' as const } : {})}
     >
       <Button block autoFocus loading={busy} onClick={() => void begin()}>
         {nextCity
@@ -142,6 +141,22 @@ export function Placement() {
           {t.placement.testNextCity(nextCity.name)}
         </Button>
       )}
-    </LearningHandoff>
+    </Handoff>
+  )
+  return passed ? (
+    <Milestone
+      key={city.id}
+      title={t.placement.cityPassed(city.name)}
+      accuracy={correct / exam.questions.length}
+      perfect={result?.perfect}
+      detail={t.placement.cityScore(correct, exam.questions.length)}
+      highlight={
+        <span className={`${jlpt.glass} ${styles.level}`}>{t.placement.levels[city.level]}</span>
+      }
+    >
+      {handoff}
+    </Milestone>
+  ) : (
+    handoff
   )
 }

@@ -14,6 +14,7 @@ import { delay, reducedMotion } from '@/lib/motion'
 import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
+import { MilestoneTrophy } from './MilestoneTrophy'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -36,6 +37,7 @@ interface SummaryProps {
   outcome: Outcome
   stats: SummaryStat[]
   combo?: number
+  celebrate?: boolean
   accuracy?: number
   activityDays?: readonly string[]
   scoreNote?: string
@@ -203,9 +205,15 @@ export function Confetti() {
   )
 }
 
-function Banner({ celebrate = false }: { celebrate?: boolean }) {
+export function Banner({
+  celebrate = false,
+  milestone = false,
+}: {
+  celebrate?: boolean
+  milestone?: boolean
+}) {
   return (
-    <div className={styles.banner} aria-hidden="true">
+    <div className={cx(styles.banner, milestone && styles.milestoneBanner)} aria-hidden="true">
       <div className={styles.bannerTilt}>
         <span className={styles.bannerLines}>
           <i />
@@ -217,6 +225,11 @@ function Banner({ celebrate = false }: { celebrate?: boolean }) {
         <span className={styles.bannerBand}>
           <span className={styles.bannerShine} />
         </span>
+        {milestone && (
+          <span className={styles.milestoneSeal}>
+            <MilestoneTrophy />
+          </span>
+        )}
         <span className={styles.bannerStar} />
         <span className={cx(styles.bannerStar, styles.bannerStarEnd)} />
         <span className={cx(styles.bannerRider, celebrate && styles.ribbonRider)}>
@@ -371,6 +384,7 @@ export function Summary({
   outcome,
   stats,
   combo,
+  celebrate = false,
   accuracy,
   activityDays,
   scoreNote,
@@ -400,7 +414,8 @@ export function Summary({
     const idx = initialStep ? steps.indexOf(initialStep) : 0
     return idx >= 0 ? idx : 0
   })
-  const [welcomed, setWelcomed] = useState(() => combo === undefined || reducedMotion())
+  const closeup = combo !== undefined || celebrate
+  const [welcomed, setWelcomed] = useState(() => !closeup || reducedMotion())
   const step = steps[position]!
   const footer =
     position === steps.length - 1 ? (
@@ -414,11 +429,10 @@ export function Summary({
   const [still] = useState(reducedMotion)
   // Semua tahap mengikuti panjang judul, bukan jeda tetap yang bisa saling menimpa saat bahasa berubah.
   const letterStep = Math.min(LETTER_STEP, 720 / Math.max(1, title.length))
-  const lettersAt = combo === undefined ? LETTERS_START : 1100
-  const scoreAt =
-    combo !== undefined ? 700 : cheer ? lettersAt + title.length * letterStep + 250 : 420
-  const xpAt = scoreAt + (combo === undefined ? 800 : 250)
-  const timeAt = xpAt + (combo === undefined ? 180 : 650)
+  const lettersAt = !closeup ? LETTERS_START : 1100
+  const scoreAt = closeup ? 700 : cheer ? lettersAt + title.length * letterStep + 250 : 420
+  const xpAt = scoreAt + (!closeup ? 800 : 250)
+  const timeAt = xpAt + (!closeup ? 180 : 650)
   // Kilau judul nilai sempurna baru dipasang setelah semua huruf mendarat.
   const [lettersDone, setLettersDone] = useState(still)
   useEffect(() => {
@@ -429,7 +443,7 @@ export function Summary({
 
   useCueOnMount(cheer ? (perfect ? 'celebrate' : 'done') : null)
 
-  if (step === 'score' && cheer && combo !== undefined && !welcomed) {
+  if (step === 'score' && cheer && closeup && !welcomed) {
     return (
       <LessonCelebration
         accuracy={accuracy ?? 0}
@@ -523,15 +537,15 @@ export function Summary({
   }
   return (
     <div
-      className={cx(styles.summary, cheer && combo !== undefined && styles.celebration)}
+      className={cx(styles.summary, cheer && closeup && styles.celebration)}
       key="score"
       data-summary-step="score"
       data-summary-final="false"
     >
       <div className={cx(styles.summaryBody, styles.scoreBody)}>
-        {cheer && combo === undefined && <Confetti />}
+        {cheer && !closeup && <Confetti />}
         {cheer ? (
-          <Banner celebrate={combo !== undefined} />
+          <Banner celebrate={closeup} milestone={celebrate} />
         ) : (
           <div className={cx(styles.burstWrap, styles.popIn)}>
             <span className={styles.burst} aria-hidden="true" />
@@ -542,13 +556,10 @@ export function Summary({
           {eyebrow}
           {cheer ? (
             <h1
-              className={cx(
-                styles.display,
-                combo === undefined && perfect && lettersDone && styles.shine,
-              )}
+              className={cx(styles.display, !closeup && perfect && lettersDone && styles.shine)}
               aria-label={title}
             >
-              {combo !== undefined || lettersDone ? (
+              {closeup || lettersDone ? (
                 title
               ) : (
                 <Letters text={title} start={lettersAt} step={letterStep} />
@@ -559,7 +570,7 @@ export function Summary({
               {title}
             </h1>
           )}
-          {perfect && combo === undefined && (
+          {perfect && !closeup && (
             <span className={styles.twinkles} aria-hidden="true">
               <Icon name="star" size={22} strokeWidth={2.4} />
               <Icon name="star" size={16} strokeWidth={2.4} />

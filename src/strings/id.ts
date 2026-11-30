@@ -480,6 +480,12 @@ export const t = {
     traceRetry: 'Hurufnya jadi, tapi ada goresan yang meleset. Nanti kita latih lagi.',
   },
 
+  milestone: {
+    choose: 'Mau mulai dari mana?',
+    next: (destination: string) => `Yuk, lanjut ke ${destination}!`,
+    city: (name: string) => `${name} menantimu!`,
+    start: 'Kamu siap lanjut belajar!',
+  },
   summary: {
     title: 'Pelajaran selesai!',
     reviewTitle: 'Ulangan selesai!',

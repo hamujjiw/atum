@@ -534,6 +534,25 @@
   animation: none;
 }
 
+.milestoneBanner .bannerBand {
+  background: linear-gradient(var(--color-done-light), var(--color-done));
+  box-shadow: 0 5px 0 var(--color-done-edge);
+}
+
+.milestoneBanner .bannerTail {
+  background: var(--color-done-edge);
+}
+
+.milestoneSeal {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 12%;
+  width: 100px;
+  line-height: 0;
+  transform: rotate(6deg);
+}
+
 .celebration .bannerBand {
   z-index: 2;
 }
@@ -1553,5 +1572,34 @@
 
   .trophyRow {
     height: 190px;
+  }
+}
+
+.scoreBody .milestoneBanner {
+  height: 240px;
+}
+
+.milestoneBanner .bannerTilt {
+  top: 164px;
+  height: 64px;
+}
+
+.milestoneBanner .bannerRider {
+  --cat: 208px;
+
+  left: 67%;
+}
+
+@media (max-height: 760px) {
+  .scoreBody .milestoneBanner {
+    height: 196px;
+  }
+
+  .milestoneBanner .bannerTilt {
+    top: 124px;
+  }
+
+  .milestoneBanner .bannerRider {
+    --cat: 172px;
   }
 }

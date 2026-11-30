@@ -116,6 +116,7 @@ test('tes penempatan: lulus Fukuoka lalu mulai Hiroshima tanpa melewati Paw Hiro
   await expect(page.getByText('Setara N5 awal', { exact: true })).toBeVisible()
   await expect(page.getByText('45 dari 45 benar', { exact: true })).toBeVisible()
   await expectNoHorizontalScroll(page)
+  await button(page, 'Lanjut').click()
   await button(page, 'Mulai awal Hiroshima').click()
   await expect(page.getByRole('heading', { name: 'Langsung ke Paw 19!' })).toBeVisible()
   await button(page, 'Pakai Samurai dan mulai').click()
@@ -190,6 +191,7 @@ test('tes penempatan: lanjut sampai Okayama, gagal mulai Paw 37; kota gagal tida
     await expect(
       page.getByText(city === 'Fukuoka' ? 'Setara N5 awal' : 'Setara N5', { exact: true }),
     ).toBeVisible()
+    await button(page, 'Lanjut').click()
     await button(page, city === 'Fukuoka' ? 'Lanjut tes Hiroshima' : 'Lanjut tes Okayama').click()
   }
   await playUntil(page, /Mulai dari awal Okayama/, async () => DONT_KNOW)
@@ -211,13 +213,16 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
       new RegExp('Kamu lulus ' + city + '!'),
       await cityAnswers(page, city.toLowerCase()),
     )
-    if (city !== 'Okayama')
+    if (city !== 'Okayama') {
+      await button(page, 'Lanjut').click()
       await button(page, city === 'Fukuoka' ? 'Lanjut tes Hiroshima' : 'Lanjut tes Okayama').click()
+    }
   }
   await expect(page.getByText('Setara N4 awal', { exact: true })).toBeVisible()
   await expect(page.getByText(/Kobe/)).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Lanjut tes/ })).toHaveCount(0)
   await page.setViewportSize({ width: 360, height: 640 })
+  await button(page, 'Lanjut').click()
   await button(page, 'Mulai belajar').click()
   await expect(page.getByRole('heading', { name: 'Kamu lulus Okayama!' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Langsung ke Paw 52!' })).toHaveCount(0)
@@ -258,6 +263,7 @@ test('tes penempatan: gagal Hiroshima pada admin menjaga progres lama dan mulai 
   await page.goto('/tes')
   await button(page, 'Lanjut').click()
   await playUntil(page, /Kamu lulus Fukuoka!/, await cityAnswers(page, 'fukuoka'))
+  await button(page, 'Lanjut').click()
   await button(page, 'Lanjut tes Hiroshima').click()
   await playUntil(page, /Mulai dari awal Hiroshima/, async () => DONT_KNOW)
   await button(page, 'Mulai Hiroshima').click()

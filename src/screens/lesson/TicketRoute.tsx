@@ -18,6 +18,7 @@ import type { Question } from '@/domain/content'
 import { formatDuration } from './format'
 import { Loading, NotReady } from './NotReady'
 import { Summary } from './Summary'
+import { TicketPassed } from './Milestone'
 
 type Phase = 'play' | 'result'
 
@@ -48,6 +49,7 @@ export function TicketRoute() {
   const [phase, setPhase] = useState<Phase>('play')
   const [outcome, setOutcome] = useState<TestOutcome | null>(null)
   const [duration, setDuration] = useState(0)
+  const [perfect, setPerfect] = useState(false)
   // Jeda dibaca sekali saat rute dibuka, supaya kegagalan di percobaan ini tidak langsung menutup layar hasil.
   const [wait] = useState(() => ticketWait(user?.settings.ticketFailedAt?.[target], now))
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
@@ -87,6 +89,7 @@ export function TicketRoute() {
     if (next.passed) await progressService.updateSettings({ city: to.meta.id })
     setOutcome(next)
     setDuration(result.durationMs)
+    setPerfect(result.perfect)
     setPhase('result')
   }
 
@@ -115,17 +118,13 @@ export function TicketRoute() {
 
   if (outcome.passed) {
     return (
-      <Summary
+      <TicketPassed
         title={t.ticket.passedTitle(to.meta.name)}
-        subtitle={t.ticket.passedLabel}
+        destination={to.meta.name}
         outcome={outcome}
-        mood="cheer"
+        perfect={perfect}
         stats={stats}
-        actions={
-          <Button block autoFocus onClick={board}>
-            {t.ticket.board}
-          </Button>
-        }
+        onBoard={board}
       />
     )
   }

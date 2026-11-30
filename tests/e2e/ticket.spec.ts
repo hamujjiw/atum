@@ -117,7 +117,8 @@ for (const account of ['baru'] as const) {
     await expect(page.getByText('Tes tiket ke Hiroshima')).toBeVisible()
     await playUntil(page, /Tiket ke Hiroshima sudah di tangan!/, choose, LABELS.id, type)
     await expect(page.getByText('Konten pelajaran ini sedang disiapkan')).toHaveCount(0)
-    await expect(page.getByText('Tiket didapat')).toBeVisible()
+    // Owner feedback: the passed heading already says this; no duplicate subtitle.
+    await expect(page.getByText('Tiket didapat', { exact: true })).toHaveCount(0)
     await expect(page.getByText(/^(8[5-9]|9\d|100)%$/)).toBeVisible()
     const layouts = []
     for (const size of SIZES) {
@@ -136,6 +137,8 @@ for (const account of ['baru'] as const) {
       path: test.info().outputPath('hasil-tiket-koban.png'),
       animations: 'disabled',
     })
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    await expect(page.locator('[data-milestone-step="next"]')).toBeVisible()
     await page.getByRole('button', { name: 'Naik Shinkansen', exact: true }).click()
     await expect(page).toHaveURL(/\/belajar/)
     await expect(page.getByRole('img', { name: /Papan stasiun Hiroshima/ })).toBeVisible()
