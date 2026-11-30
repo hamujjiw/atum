@@ -10,7 +10,14 @@
   position: relative;
   flex-shrink: 0;
   height: calc(var(--space-8) * 5);
-  border-bottom: 2px solid var(--color-border);
+}
+
+/* Latar pita memudar ke latar halaman, tanpa garis batas. */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  pointer-events: none;
 }
 
 .settings,

@@ -2,6 +2,7 @@ import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts'
 import { CURRICULUM_VERSION } from '../../src/domain/progressModel'
 import { expectNoHorizontalScroll } from './helpers'
+import { SETS } from '../../src/domain/costume'
 
 const NOW = 1_800_000_000_000
 const TODAY = new Date(NOW).toISOString().slice(0, 10)
@@ -267,4 +268,31 @@ test.describe('Top bar and wardrobe', () => {
       await expect(rewardStatus).toHaveCount(0, { timeout: 10_000 })
     })
   }
+
+  test('owned sets keep their order and the page does not jump when a lower set is worn', async ({
+    page,
+  }) => {
+    const state = accountState('new', Date.now())
+    SETS.forEach((id, i) => {
+      state.user!.closet!.owned[id] = { at: i + 1, price: 150, from: 'shop' }
+    })
+    await seedAccount(page, state)
+    await page.goto('/lemari')
+    const tiles = page.locator('main button[aria-pressed]')
+    await expect(tiles).toHaveCount(SETS.length + 1)
+    const names = () => tiles.evaluateAll((els) => els.map((el) => el.textContent))
+    const before = await names()
+    for (const index of [SETS.length, SETS.length - 2]) {
+      const tile = tiles.nth(index)
+      await tile.scrollIntoViewIfNeeded()
+      const scroll = await page.evaluate(() => window.scrollY)
+      const box = (await tile.boundingBox())!
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+      await expect(tile).toHaveAttribute('aria-pressed', 'true')
+      await page.waitForTimeout(300)
+      expect(await page.evaluate(() => window.scrollY)).toBe(scroll)
+      expect((await tile.boundingBox())!.y).toBe(box.y)
+      expect(await names()).toEqual(before)
+    }
+  })
 })
