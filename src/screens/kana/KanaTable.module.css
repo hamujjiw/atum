@@ -13,8 +13,16 @@
 
 .drillRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: var(--space-2);
+}
+
+.drillRow > button {
+  padding-inline: var(--space-2);
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
+  white-space: nowrap;
 }
 
 .levelCard {
