@@ -16,7 +16,7 @@ import { newItemsText, resultStats } from '../lesson/format'
 import { Summary, SummaryButton } from '../lesson/Summary'
 import { scriptOf } from './script'
 
-type Mode = 'learn' | 'practice'
+type Mode = 'learn' | 'practice' | 'confusable'
 
 export function KanaSession({ mode }: { mode: Mode }) {
   const navigate = useNavigate()
@@ -27,7 +27,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const [plan] = useState(() => {
     if (kanaScript === 'kanji')
       return planKanjiSession(
-        mode,
+        mode === 'learn' ? 'learn' : 'practice',
         srs.items,
         itemsById,
         citySigns,
@@ -73,11 +73,18 @@ export function KanaSession({ mode }: { mode: Mode }) {
     return (
       <LessonPlayer
         kanaStage={kanaScript !== 'kanji'}
+        centerExercises
         questions={plan.questions}
         items={kanaScript === 'kanji' ? kanjiSessionDictionary(itemsById) : itemsById}
         romajiMode={kanaScript !== 'kanji' && aidOn(user?.settings.romaji) ? 'always' : 'never'}
         mode={mode === 'learn' ? 'learn' : 'review'}
-        label={mode === 'learn' ? t.kana.learnLabel(name) : t.kana.practiceLabel(name)}
+        label={
+          mode === 'learn'
+            ? t.kana.learnLabel(name)
+            : mode === 'confusable'
+              ? t.kana.confusableLabel(name)
+              : t.kana.practiceLabel(name)
+        }
         onExit={back}
         onFinish={finish}
       />

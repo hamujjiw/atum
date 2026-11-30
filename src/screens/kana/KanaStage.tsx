@@ -16,6 +16,7 @@ import {
   BEGINNER_PAW_PATH,
   KANA_GROUPS,
   KANA_STAGE_PATH,
+  PAW_KANA_GROUPS,
   type KanaGroup,
   type KanaGroupId,
   type KanaQuestion,
@@ -55,7 +56,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
   const navigate = useNavigate()
   const evidence = kanaProgress(progress.kana)
   const ready = kanaPassed(evidence)
-  const remaining = KANA_GROUPS.filter((group) => !evidence.passed[group.id])
+  const remaining = PAW_KANA_GROUPS.filter((group) => !evidence.passed[group.id])
   const group = KANA_GROUPS.find((group) => group.id === groupId)
   const returning =
     progress.placement !== null ||
@@ -92,7 +93,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
 
   if (ready)
     return (
-      <Milestone title={copy.passed} accuracy={1} detail={copy.mastered(KANA_GROUPS.length)}>
+      <Milestone title={copy.passed} accuracy={1} detail={copy.mastered(PAW_KANA_GROUPS.length)}>
         <KanaMilestoneHandoff>
           <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
             {copy.basics}
@@ -238,7 +239,7 @@ function KanaAttempt({
                 .length / questions.length
             }
             perfect={answers.every((answer, index) => kanaAnswerCorrect(questions[index]!, answer))}
-            detail={copy.mastered(KANA_GROUPS.length)}
+            detail={copy.mastered(PAW_KANA_GROUPS.length)}
           >
             <KanaMilestoneHandoff>
               <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>

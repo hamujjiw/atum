@@ -5,8 +5,13 @@ import page from '@/components/app/Page.module.css'
 import { Segmented } from '@/components/app/Segmented'
 import { BottomSheet, Button, Icon, Jp, ProgressBar } from '@/components/ui'
 import type { Item, KanaCell, KanaScript, KanaSection } from '@/domain/content'
-import { kanaOrder, nextKanaToLearn } from '@/domain/kanaSession'
-import { KANA_STAGE_PATH, kanaPassed } from '@/domain/kanaGate'
+import {
+  confusableAvailable,
+  kanaFlashAvailable,
+  kanaOrder,
+  nextKanaToLearn,
+} from '@/domain/kanaSession'
+import { KANA_STAGE_PATH, kanaPassed, pawGateCells } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAppState } from '@/hooks/useAppState'
 import { aidOn } from '@/hooks/useReadingAid'
@@ -90,6 +95,11 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
   const cells = kanaOrder(kanaTable, script)
   const upcoming = nextKanaToLearn(kanaTable, script, srs.items)
   const learned = cells.filter((cell) => level(cell.id) > 0).length
+  const pawOpen = kanaPassed(progress.kana)
+  const gateCells = pawGateCells(kanaTable)
+  const gateLearned = gateCells.filter((cell) => level(cell.id) > 0).length
+  const canConfusable = confusableAvailable(kanaTable, script, srs.items)
+  const canFlash = kanaFlashAvailable(kanaTable, script, srs.items)
   const openLevel = open ? level(open.id) : 0
   const example = open && openLevel > 0 ? exampleFor(open.kana, srs.items) : undefined
 
@@ -110,14 +120,29 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
       <section className={styles.hero}>
         <h1 className="sr-only">{t.kana.heading(t.kana.tabs[script])}</h1>
         <div className={styles.heroProgress}>
-          <ProgressBar
-            value={learned / cells.length}
-            tone="primary"
-            label={t.kana.learnedCount(learned, cells.length)}
-          />
-          <span className={page.micro} aria-hidden="true">
-            {learned} / {cells.length}
-          </span>
+          {pawOpen ? (
+            <>
+              <ProgressBar
+                value={learned / cells.length}
+                tone="primary"
+                label={t.kana.learnedCount(learned, cells.length)}
+              />
+              <span className={page.micro} aria-hidden="true">
+                {learned} / {cells.length}
+              </span>
+            </>
+          ) : (
+            <>
+              <ProgressBar
+                value={gateLearned / gateCells.length}
+                tone="primary"
+                label={t.kana.pawProgress(gateLearned, gateCells.length)}
+              />
+              <span className={page.micro} aria-hidden="true">
+                {t.kana.pawProgressShort(gateLearned, gateCells.length)}
+              </span>
+            </>
+          )}
         </div>
         {upcoming.length > 0 && (
           <Button block onClick={() => navigate(`/pelajari-kana/${script}`)}>
@@ -125,16 +150,35 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
             <Jp className={styles.learnGlyphs}>{upcoming.map((cell) => cell.kana).join(' ')}</Jp>
           </Button>
         )}
-        {learned > 0 && (
-          <Button
-            block
-            variant={upcoming.length > 0 ? 'secondary' : 'primary'}
-            onClick={() => navigate(`/latihan-kana/${script}`)}
-          >
+        {upcoming.length === 0 && learned > 0 && (
+          <Button block onClick={() => navigate(`/latihan-kana/${script}`)}>
             {t.kana.practiceTitle}
           </Button>
         )}
-        {!kanaPassed(progress.kana) && (
+        {((upcoming.length > 0 && learned > 0) || canConfusable || canFlash) && (
+          <div className={styles.drillRow}>
+            {upcoming.length > 0 && learned > 0 && (
+              <Button block variant="secondary" onClick={() => navigate(`/latihan-kana/${script}`)}>
+                {t.kana.practiceTitle}
+              </Button>
+            )}
+            {canConfusable && (
+              <Button
+                block
+                variant="secondary"
+                onClick={() => navigate(`/latihan-kana/${script}/mirip`)}
+              >
+                {t.kana.confusableTitle}
+              </Button>
+            )}
+            {canFlash && (
+              <Button block variant="secondary" onClick={() => navigate(`/kana/kilat/${script}`)}>
+                {t.kana.flashTitle}
+              </Button>
+            )}
+          </div>
+        )}
+        {!pawOpen && (
           <Button
             block
             variant="ghost"
