@@ -1,6 +1,6 @@
 import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
-import { expectNoHorizontalScroll } from './helpers.ts'
+import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 import { play01, session01, teach01 } from './paw01Play.ts'
 import { pawWords } from '../../src/domain/paw01.ts'
 import { pawWordSections, visiblePawWordSections } from '../../src/domain/pawWords.ts'
@@ -92,6 +92,26 @@ test('akun baru: tab Kata dari Paw, tanpa Pelajari kata, kata tercatat setelah j
     }),
   ).toBeVisible()
   await expect(page.getByRole('button', { name: 'Latihan kata' })).toBeVisible()
+})
+
+test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Mulai Okayama/)
+  const documentStart = await page.evaluate(() => performance.timeOrigin)
+  await page.getByRole('link', { name: 'Kata', exact: true }).click()
+  await expect(page).toHaveURL(/\/kata$/)
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentStart)
+
+  const bar = page.getByRole('progressbar')
+  const mochi = page.getByRole('status').filter({ hasText: 'Mochi' })
+  await expect(bar).toHaveAccessibleName('Okayama: 0 dari 420 kata dikenalkan')
+  await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
+  await level(page, 'N5').click()
+  await expect(bar).toHaveAccessibleName('Fukuoka: 498 dari 498 kata dikenalkan')
+  await city(page, 'Hiroshima').click()
+  await expect(bar).toHaveAccessibleName('Hiroshima: 473 dari 473 kata dikenalkan')
+  await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
 })
 
 test('Okayama belum tampil di tab Kata sebelum Paw 36 selesai', async ({ page }) => {
