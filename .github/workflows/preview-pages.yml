@@ -78,6 +78,7 @@ jobs:
             VITE_VOICE_URL='../voice/voice-{pack}.mp3' npm run build:artifact
             mkdir -p "$OUT_DIR/site/${slug}"
             cp dist-artifact/atum.html "$OUT_DIR/site/${slug}/index.html"
+            cp -R dist-artifact/licenses "$OUT_DIR/site/${slug}/"
 
             # 2) Standalone downloadable full app artifact (voice-{pack}.mp3 beside atum.html)
             npm run build:artifact
@@ -85,6 +86,7 @@ jobs:
             cp dist-artifact/atum.html "$OUT_DIR/artifacts/${slug}/atum.html"
             cp dist-artifact/atum.html "$OUT_DIR/artifacts/${slug}/index.html"
             cp dist-artifact/voice-*.mp3 "$OUT_DIR/artifacts/${slug}/"
+            cp -R dist-artifact/licenses "$OUT_DIR/artifacts/${slug}/"
 
             cat >> "$OUT_DIR/links.html" <<EOF
           <div class="card">
