@@ -1119,7 +1119,7 @@ export const t: Strings = {
     'penakluk-kana': {
       name: 'Kana Conqueror',
       requirement: 'Learn every hiragana and katakana',
-      earned: 'You learned every hiragana and katakana!',
+      earned: 'You mastered the hiragana and katakana basics!',
     },
     'siap-ke-jepang': {
       name: 'Ready for Japan',
@@ -1331,10 +1331,19 @@ export const t: Strings = {
     heading: (script: string) => `Let’s learn ${script.toLowerCase()}!`,
     subtitle: 'Get to know each character’s shape and sound through quick drills.',
     learnedCount: (count: number, total: number) => `${count} of ${total} characters learned`,
+    pawProgress: (count: number, total: number) =>
+      `${count} of ${total} basic characters to unlock Paw`,
+    pawProgressShort: (count: number, total: number) => `To unlock Paw · ${count} / ${total}`,
     learn: 'Learn characters',
     practiceTitle: 'Practice',
+    confusableTitle: 'Look-alikes',
+    flashTitle: '1-min quiz',
+    flashBody: '60 seconds · Characters & short words',
+    flashBest: (score: number) => `60 seconds · Best score ${score}`,
     learnLabel: (script: string) => `Learn ${script.toLowerCase()}`,
     practiceLabel: (script: string) => `Practice ${script.toLowerCase()}`,
+    confusableLabel: (script: string) => `${script} look-alikes`,
+    flashLabel: (script: string) => `${script} quick quiz`,
     learnDone: 'New characters learned!',
     practiceDone: 'Practice done!',
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,

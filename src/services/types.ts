@@ -261,6 +261,8 @@ export interface ReviewOutcome extends Outcome {
 export interface FlashResult {
   answers: { itemId: string; correct: boolean }[]
   score: number
+  /** Kunci penyimpanan rekor di `progress.lessons` (bawaan `'kilat'`). */
+  key?: string
 }
 
 export interface FlashOutcome extends ReviewOutcome {

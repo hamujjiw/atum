@@ -1,5 +1,5 @@
 import { isTypedCorrect } from './answers'
-import type { KanaScript } from './content'
+import type { KanaCell, KanaScript, KanaTable } from './content'
 import wordBanks from '../../content/kana-stage.json' with { type: 'json' }
 
 type Family = 'basic' | 'marks' | 'small' | 'double' | 'long' | 'loan'
@@ -31,6 +31,21 @@ export const KANA_GROUPS: readonly Group[] = (Object.keys(wordBanks) as KanaGrou
 
 export type KanaGroup = Group
 
+/** Bagian kana wajib untuk membuka Paw: huruf dasar + tenten/maru Hiragana & Katakana (gabungan menyusul). */
+export const PAW_KANA_GROUPS: readonly Group[] = KANA_GROUPS.filter(
+  (group) => group.family === 'basic' || group.family === 'marks',
+)
+
+/** Semua sel kana dasar + tenten/maru yang menjadi syarat membuka Paw. */
+export function pawGateCells(table: KanaTable, script?: KanaScript): KanaCell[] {
+  const scripts: KanaScript[] = script ? [script] : ['hira', 'kata']
+  return scripts.flatMap((s) =>
+    [...table[s].gojuon, ...table[s].dakuten]
+      .flat()
+      .filter((cell): cell is KanaCell => cell !== null),
+  )
+}
+
 export interface KanaProgress {
   version: typeof KANA_STAGE_VERSION
   passed: Partial<Record<KanaGroupId, true>>
@@ -45,6 +60,11 @@ export function kanaProgress(progress?: KanaProgress): KanaProgress {
 }
 
 export function kanaPassed(progress?: KanaProgress): boolean {
+  const { passed } = kanaProgress(progress)
+  return PAW_KANA_GROUPS.every(({ id }) => passed?.[id] === true)
+}
+
+export function allKanaGroupsPassed(progress?: KanaProgress): boolean {
   const { passed } = kanaProgress(progress)
   return KANA_GROUPS.every(({ id }) => passed?.[id] === true)
 }

@@ -1,15 +1,19 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
-import { KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
+import { KANA_GROUPS, PAW_KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import kanaTable from '../../content/kana.json' with { type: 'json' }
+
+const GATE_TOTAL = PAW_KANA_GROUPS.length
+const FULL_QUESTIONS = kanaQuestions(PAW_KANA_GROUPS).length
+const FULL_MINUTES = Math.ceil(FULL_QUESTIONS / 10)
 
 for (const admin of [false, true]) {
   for (const scenario of [
-    { passed: 4, learned: false, path: '/persiapan-kana/belajar/hira-long' },
-    { passed: 5, learned: false, path: '/pelajari-kana/kata' },
-    { passed: 4, learned: true, path: '/persiapan-kana/belajar/hira-long' },
-    { passed: 10, learned: false, path: '/persiapan-kana/belajar/kata-loan' },
-    { passed: 10, learned: true, path: '/persiapan-kana/belajar/kata-loan' },
+    { passed: 1, learned: false, path: '/pelajari-kana/hira' },
+    { passed: 1, learned: true, path: '/persiapan-kana/belajar/hira-marks' },
+    { passed: 2, learned: false, path: '/pelajari-kana/kata' },
+    { passed: 3, learned: false, path: '/pelajari-kana/kata' },
+    { passed: 3, learned: true, path: '/persiapan-kana/belajar/kata-marks' },
     { passed: 0, learned: 'basic', path: '/persiapan-kana/belajar/hira-basic' },
   ]) {
     test(`measured gate: ${scenario.passed} sections, letters ${scenario.learned}, admin ${admin}`, async ({
@@ -18,7 +22,7 @@ for (const admin of [false, true]) {
       const state = accountState('new')
       state.demo.admin = admin
       state.progress.kana!.passed = Object.fromEntries(
-        KANA_GROUPS.slice(0, scenario.passed).map(({ id }) => [id, true]),
+        PAW_KANA_GROUPS.slice(0, scenario.passed).map(({ id }) => [id, true]),
       )
       if (scenario.learned) {
         for (const script of Object.values(kanaTable)) {
@@ -38,12 +42,12 @@ for (const admin of [false, true]) {
         .getByRole('link', { name: 'Belajar', exact: true })
         .click({ force: true })
       const sheet = page.getByRole('dialog', { name: 'Menuju Fukuoka', exact: true })
-      const count = `${scenario.passed} / 11 bagian kana lulus`
+      const count = `${scenario.passed} / ${GATE_TOTAL} bagian kana lulus`
       await expect(sheet.getByText(count, { exact: true })).toBeVisible()
       await expect(sheet.getByRole('progressbar')).toHaveAttribute('aria-valuetext', count)
       await expect(sheet.getByRole('progressbar')).toHaveAttribute(
         'aria-valuenow',
-        String(Math.round((scenario.passed / 11) * 100)),
+        String(Math.round((scenario.passed / GATE_TOTAL) * 100)),
       )
       await expect(sheet.getByRole('button', { name: 'Lanjut belajar' })).toBeInViewport({
         ratio: 1,
@@ -55,7 +59,7 @@ for (const admin of [false, true]) {
       ).toEqual(state.progress.kana)
 
       await page.goto('/persiapan-kana/tes')
-      const remaining = KANA_GROUPS.slice(scenario.passed)
+      const remaining = PAW_KANA_GROUPS.slice(scenario.passed)
       const questions = kanaQuestions(remaining, state.progress.kana).length
       await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji' })).toBeVisible()
       await expect(
@@ -76,11 +80,13 @@ test.describe('English measured gate', () => {
     await expect(sheet.getByText('City lessons have no romaji, so learn kana first.')).toBeVisible()
     await expect(sheet.getByRole('progressbar')).toHaveAttribute(
       'aria-valuetext',
-      '0 / 11 kana sections passed',
+      `0 / ${GATE_TOTAL} kana sections passed`,
     )
     await sheet.getByRole('button', { name: 'Kana test', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Romaji-free Check' })).toBeVisible()
-    await expect(page.getByText('±3 min · 30 reading & typing questions')).toBeVisible()
+    await expect(
+      page.getByText(`±${FULL_MINUTES} min · ${FULL_QUESTIONS} reading & typing questions`),
+    ).toBeVisible()
   })
 })
 
@@ -113,7 +119,7 @@ for (const account of ['new', 'migrated'] as const) {
     await expect(
       sheet.getByText('Di kota nggak ada romaji, jadi kuasai kana dulu ya.'),
     ).toBeVisible()
-    await expect(sheet.getByText('0 / 11 bagian kana lulus')).toBeVisible()
+    await expect(sheet.getByText(`0 / ${GATE_TOTAL} bagian kana lulus`)).toBeVisible()
     await expect(sheet.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0')
     await expect(sheet.getByRole('button', { name: /Miko/ })).toBeVisible()
     await expect(page).toHaveURL(/\/kana$/)
@@ -157,7 +163,9 @@ for (const account of ['new', 'migrated'] as const) {
     await sheet.getByRole('button', { name: 'Tes kana', exact: true }).click()
     await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
     await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji', exact: true })).toBeVisible()
-    await expect(page.getByText('±3 menit · 30 soal baca & ketik')).toBeVisible()
+    await expect(
+      page.getByText(`±${FULL_MINUTES} menit · ${FULL_QUESTIONS} soal baca & ketik`),
+    ).toBeVisible()
     for (const route of ['/pelajari-kana/kanji', '/latihan-kana/kanji', '/pelajaran/paw-01']) {
       await page.goto(route)
       await expect(page).toHaveURL(/\/kana$/)
@@ -166,10 +174,12 @@ for (const account of ['new', 'migrated'] as const) {
   })
 }
 
-test('Paw and Kanji unlock together after the final kana family passes', async ({ page }) => {
+test('Paw and Kanji unlock together after the final basic kana family passes', async ({ page }) => {
   const state = accountState('new')
-  const last = KANA_GROUPS.at(-1)!
-  delete state.progress.kana!.passed[last.id]
+  const last = PAW_KANA_GROUPS.at(-1)!
+  state.progress.kana!.passed = Object.fromEntries(
+    PAW_KANA_GROUPS.slice(0, -1).map(({ id }) => [id, true]),
+  )
   await seedAccount(page, state)
   await page.goto('/kana')
   const kanji = page.getByRole('radio', { name: 'Kanji', exact: true })
@@ -191,5 +201,7 @@ test('Paw and Kanji unlock together after the final kana family passes', async (
   await expect(page).toHaveURL(/\/belajar$/)
   expect(
     await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress.kana.passed),
-  ).toEqual(Object.fromEntries(KANA_GROUPS.map(({ id }) => [id, true])))
+  ).toEqual(Object.fromEntries(PAW_KANA_GROUPS.map(({ id }) => [id, true])))
+  // Combinations like きゃ are not required for Paw unlock
+  expect(KANA_GROUPS.length).toBeGreaterThan(PAW_KANA_GROUPS.length)
 })

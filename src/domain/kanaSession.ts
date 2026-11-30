@@ -1,4 +1,5 @@
 import type {
+  ChoiceQuestion,
   ChoiceQuestionL01,
   ChoiceQuestionL02,
   ChoiceQuestionL04,
@@ -10,8 +11,10 @@ import type {
   OrderQuestion,
   Question,
   TraceQuestion,
+  TypeQuestion,
 } from './content'
-import { confusablesOf } from './confusable'
+import { confusableGroupsFor, confusablesOf } from './confusable'
+import { KANA_GROUPS, KATA_TYPE_MAX } from './kanaGate'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { kanaToRomaji } from './romaji'
 import { sample, shuffle } from './shuffle'
@@ -19,9 +22,71 @@ import type { SrsItem } from './srs'
 
 /** Paling banyak huruf baru per sesi Pelajari; satu baris tabel (あいうえお) muat. */
 const LEARN_MAX = 5
-const PRACTICE_SIZE = 8
+/** Maksimal huruf yang digores per sesi Pelajari supaya sesi tetap ringkas (~12 soal). */
+const LEARN_TRACE_MAX = 3
+const PRACTICE_SIZE = 7
 /** Tempat di sesi Latihan untuk huruf paling lemah; sisanya bergiliran. */
 const PRACTICE_WEAK = 3
+/** Minimal huruf yang sudah dipelajari untuk membuka Tebak cepat 1 menit. */
+export const KANA_FLASH_MIN = 4
+
+/**
+ * Kata pendek nyata untuk baris-baris awal supaya pengguna langsung membaca dan menyusun kata sejak sesi 1,
+ * bukan hanya huruf lepas.
+ */
+const STARTER_KANA_WORDS: readonly (readonly [jp: string, id: string])[] = [
+  ['あい', 'cinta'],
+  ['いえ', 'rumah'],
+  ['うえ', 'atas'],
+  ['あお', 'biru'],
+  ['あか', 'merah'],
+  ['いけ', 'kolam'],
+  ['えき', 'stasiun'],
+  ['かお', 'wajah'],
+  ['こえ', 'suara'],
+  ['きく', 'mendengar'],
+  ['あさ', 'pagi'],
+  ['うし', 'sapi'],
+  ['おかし', 'camilan'],
+  ['かさ', 'payung'],
+  ['すし', 'sushi'],
+  ['いす', 'kursi'],
+  ['うた', 'lagu'],
+  ['くち', 'mulut'],
+  ['て', 'tangan'],
+  ['いぬ', 'anjing'],
+  ['ねこ', 'kucing'],
+  ['なつ', 'musim panas'],
+  ['はな', 'bunga'],
+  ['ひ', 'api'],
+  ['ふね', 'kapal'],
+  ['ほし', 'bintang'],
+  ['やま', 'gunung'],
+  ['うみ', 'laut'],
+  ['みみ', 'telinga'],
+  ['め', 'mata'],
+  ['ゆき', 'salju'],
+  ['よる', 'malam'],
+  ['そら', 'langit'],
+  ['かわ', 'sungai'],
+  ['かぎ', 'kunci'],
+  ['まど', 'jendela'],
+  ['みず', 'air'],
+  ['アイス', 'es krim'],
+  ['イカ', 'cumi'],
+  ['メモ', 'memo'],
+  ['カメラ', 'kamera'],
+  ['ホテル', 'hotel'],
+  ['トイレ', 'toilet'],
+  ['アニメ', 'animasi'],
+  ['マスク', 'masker'],
+  ['バス', 'bus'],
+  ['ドア', 'pintu'],
+  ['パン', 'roti'],
+  ['ペン', 'pena'],
+  ['ピザ', 'piza'],
+  ['ラジオ', 'radio'],
+]
 
 function distractors(pool: Item[], answer: Item, count: number, key: (item: Item) => string) {
   const similar = confusablesOf(answer.jp)
@@ -91,7 +156,7 @@ function matchKana(kana: Item[]): MatchQuestion {
   }
 }
 
-const BARE_ENDING = 3
+const BARE_ENDING = 2
 
 function trace(kana: Item, guided: boolean): TraceQuestion[] {
   if ([...kana.jp].length !== 1) return []
@@ -149,26 +214,77 @@ function readWord(word: ReadingWord, others: ReadingWord[]): ChoiceQuestionL01 |
   }
 }
 
+function typeWord(word: ReadingWord, script: KanaScript): TypeQuestion {
+  return {
+    id: nextId(),
+    type: 'L07',
+    prompt: { id: `${word.romaji} · ${word.meaning}` },
+    script,
+    accept: [word.jp],
+    items: word.kanaIds,
+  }
+}
+
+function collectReadableWords(
+  readable: Map<string, string>,
+  dictionary: Record<string, Item>,
+  filter?: (chars: string[]) => boolean,
+): ReadingWord[] {
+  const seen = new Set<string>()
+  const out: ReadingWord[] = []
+  const add = (jp: string, meaning: string) => {
+    if (seen.has(jp) || jp.includes('ー')) return
+    const chars = [...jp]
+    if (chars.length < 2 || chars.length > 4) return
+    if (!chars.every((char) => readable.has(char))) return
+    if (filter && !filter(chars)) return
+    seen.add(jp)
+    out.push({
+      jp,
+      romaji: kanaToRomaji(jp),
+      meaning,
+      kanaIds: [...new Set(chars.map((char) => readable.get(char) ?? ''))],
+    })
+  }
+  for (const [jp, meaning] of STARTER_KANA_WORDS) add(jp, meaning)
+  for (const group of KANA_GROUPS) {
+    for (const bank of group.banks) {
+      for (const [jp, meaning] of bank) add(jp, meaning)
+    }
+  }
+  for (const item of Object.values(dictionary)) {
+    if (item.type === 'vocab' && item.meaning) add(item.jp, item.meaning)
+  }
+  return out
+}
+
 /**
- * Sesi Pelajari: tiap huruf baru digores lalu dibaca di antara huruf baru lainnya, kemudian semuanya dipasangkan,
- * dilatih bergantian (pilih huruf dari bunyinya atau dengar), dan tiga di antaranya dibaca lagi di antara huruf lama.
+ * Sesi Pelajari (~12 soal): 3 huruf digores singkat, huruf baru dibaca, semuanya dipasangkan sekali,
+ * dilatih bergantian (pilih huruf dari bunyinya atau dengar), lalu langsung dipakai di kata pendek nyata.
  */
 export function kanaLearnQuestions(
   fresh: Item[],
   known: Item[],
   words: ReadingWord[] = [],
   voiced?: Voiced,
+  script?: KanaScript,
 ): Question[] {
   if (fresh.length === 0) return []
   const warm = sample(known, fresh.length === 1 ? 2 : 1)
   const pool = [...fresh, ...warm]
   const group = fresh.length >= 2 ? fresh : pool
   const questions: Question[] = []
-  fresh.forEach((item, index) => {
-    questions.push(...trace(item, true))
-    // Huruf pertama dibaca di antara huruf baru yang belum dikenal, jadi pilihannya dibuat sedikit.
-    questions.push(readKana(item, group.slice(0, Math.max(2, index + 1)), Math.min(index + 1, 2)))
+
+  const traced = fresh.filter((item) => [...item.jp].length === 1).slice(0, LEARN_TRACE_MAX)
+  for (const item of traced) questions.push(...trace(item, true))
+
+  const unread = fresh.filter((item) => !traced.includes(item))
+  const readBatch = [...unread, ...traced.slice(0, Math.max(1, 3 - unread.length))]
+  readBatch.forEach((item, index) => {
+    const scope = group.slice(0, Math.max(2, index + 2))
+    questions.push(readKana(item, scope, Math.min(3, Math.max(1, scope.length - 1))))
   })
+
   const matchPool = pickMatchItems(
     pool,
     [...pool, ...known],
@@ -176,18 +292,31 @@ export function kanaLearnQuestions(
     MATCH_PAIRS,
   )
   if (matchPool.length >= 3) questions.push(matchKana(matchPool))
-  shuffle(fresh).forEach((item, index) => {
+
+  const activeOrder = shuffle(fresh).slice(0, Math.min(3, fresh.length))
+  activeOrder.forEach((item, index) => {
     questions.push(
       index % 2 === 1 && voiced?.(item.jp) ? listenKana(item, pool, 3) : pickKana(item, pool, 3),
     )
   })
-  for (const item of warm) questions.push(pickKana(item, pool, 3))
-  for (const item of sample(fresh, 3)) questions.push(readKana(item, [...pool, ...known], 3))
-  const [first, second] = sample(words, 2)
+
+  const [first, second, third] = sample(words, 3)
   if (first) {
     const question = readWord(first, words)
     if (question) questions.push(question)
-    questions.push(buildWord(second ?? first, pool))
+    questions.push(buildWord(second ?? first, [...pool, ...known]))
+    if (
+      script &&
+      third &&
+      known.length >= 5 &&
+      (script !== 'kata' || [...third.jp].length <= KATA_TYPE_MAX)
+    ) {
+      questions.push(typeWord(third, script))
+    }
+  } else {
+    for (const item of sample(fresh, Math.min(2, fresh.length))) {
+      questions.push(readKana(item, [...pool, ...known], 3))
+    }
   }
   return withBareEnding(questions)
 }
@@ -198,8 +327,9 @@ function kanaPracticeQuestions(
   srs: Record<string, SrsItem>,
   words: ReadingWord[] = [],
   voiced?: Voiced,
+  script?: KanaScript,
 ): Question[] {
-  // Bergantian baca huruf, pilih huruf dari romaji, dan dengar lalu pilih hurufnya.
+  // Bergantian baca huruf, pilih huruf dari romaji, dan dengar lalu pilih hurufnya (~12 soal total).
   const questions: Question[] = shuffle(focus).map((item, index) =>
     index % 3 === 2 && voiced?.(item.jp)
       ? listenKana(item, pool)
@@ -216,14 +346,19 @@ function kanaPracticeQuestions(
   if (matchPool.length >= 3) {
     questions.splice(Math.min(4, questions.length), 0, matchKana(matchPool))
   }
-  const [first, ...rest] = sample(words, 3)
+  const [first, second] = sample(words, 2)
   if (first) {
     const question = readWord(first, words)
     if (question) questions.push(question)
   }
-  for (const word of rest) questions.push(buildWord(word, pool))
-  // Menulis dari ingatan hanya untuk huruf level 2 ke atas (G26) yang juga ditanya di soal lain, supaya Lewati
-  // tidak menjadi satu-satunya jawaban huruf itu.
+  if (second) {
+    if (script && (script !== 'kata' || [...second.jp].length <= KATA_TYPE_MAX)) {
+      questions.push(typeWord(second, script))
+    } else {
+      questions.push(buildWord(second, pool))
+    }
+  }
+  // Menulis dari ingatan hanya untuk huruf level 2 ke atas (G26) yang juga ditanya di soal lain.
   const byId = new Map(pool.map((item) => [item.id, item]))
   const asked = new Set([...focus.map((item) => item.id), ...questions.flatMap((q) => q.items)])
   const traceable = [...asked]
@@ -231,6 +366,80 @@ function kanaPracticeQuestions(
     .filter((kana) => [...kana.jp].length === 1 && (srs[kana.id]?.lvl ?? 0) >= 2)
   for (const item of traceable.slice(0, 2)) questions.push(...trace(item, false))
   return withBareEnding(questions)
+}
+
+/** Kelompok huruf mirip yang sudah punya minimal 2 huruf dipelajari. */
+function learnedConfusableGroups(
+  table: KanaTable,
+  script: KanaScript,
+  srs: Record<string, SrsItem>,
+): KanaCell[][] {
+  const byKana = new Map(
+    kanaOrder(table, script)
+      .filter((cell) => srs[cell.id])
+      .map((cell) => [cell.kana, cell]),
+  )
+  return confusableGroupsFor(script)
+    .map((group) => [...group].flatMap((char) => (byKana.has(char) ? [byKana.get(char)!] : [])))
+    .filter((cells) => cells.length >= 2)
+}
+
+export function confusableAvailable(
+  table: KanaTable,
+  script: KanaScript,
+  srs: Record<string, SrsItem>,
+): boolean {
+  return learnedConfusableGroups(table, script, srs).length > 0
+}
+
+/**
+ * Latihan pembeda huruf mirip (~10–12 soal): memfokuskan pasangan mirip (mis. さ/ち, ぬ/め, シ/ツ, ソ/ン)
+ * agar pengecoh selalu huruf yang mirip bentuknya.
+ */
+function kanaConfusableQuestions(
+  groups: Item[][],
+  pool: Item[],
+  words: ReadingWord[],
+  voiced?: Voiced,
+): Question[] {
+  const unique = [...new Map(groups.flat().map((item) => [item.id, item])).values()]
+  if (unique.length < 2) return []
+  const base = shuffle(unique)
+  const picked =
+    base.length >= 8
+      ? base.slice(0, 8)
+      : [...base, ...shuffle(unique)].slice(0, Math.min(8, base.length * 2))
+  const questions: Question[] = []
+  picked.forEach((item, index) => {
+    const groupPool = groups.find((g) => g.some((member) => member.id === item.id)) ?? pool
+    const choicePool = groupPool.length >= 3 ? groupPool : [...groupPool, ...pool]
+    const count = Math.min(3, choicePool.length - 1)
+    if (index % 3 === 2 && voiced?.(item.jp)) {
+      questions.push(listenKana(item, choicePool, count))
+    } else if (index % 3 === 0) {
+      questions.push(readKana(item, choicePool, count))
+    } else {
+      questions.push(pickKana(item, choicePool, count))
+    }
+  })
+  const matchPool = pickMatchItems(
+    sample(unique, MATCH_PAIRS),
+    pool,
+    (item) => ({ id: item.id, left: item.jp, right: item.romaji ?? '' }),
+    MATCH_PAIRS,
+  )
+  if (matchPool.length >= 3) {
+    questions.splice(Math.min(4, questions.length), 0, matchKana(matchPool))
+  }
+  const focusChars = new Set(picked.map((item) => item.jp))
+  const contrastWords = words.filter((word) => [...word.jp].some((c) => focusChars.has(c)))
+  const [first, second] = sample(contrastWords.length ? contrastWords : words, 2)
+  if (first) {
+    const question = readWord(first, words)
+    if (question) questions.push(question)
+  }
+  if (second) questions.push(buildWord(second, pool))
+  return withBareEnding(questions.slice(0, 12))
 }
 
 export function kanaOrder(table: KanaTable, script: KanaScript): KanaCell[] {
@@ -262,13 +471,15 @@ export function nextKanaToLearn(
   return batch
 }
 
+export type KanaSessionMode = 'learn' | 'practice' | 'confusable'
+
 interface KanaPlan {
   questions: Question[]
   freshIds: string[]
 }
 
 export function planKanaSession(
-  mode: 'learn' | 'practice',
+  mode: KanaSessionMode,
   table: KanaTable,
   script: KanaScript,
   srs: Record<string, SrsItem>,
@@ -281,29 +492,96 @@ export function planKanaSession(
   const freshCells = mode === 'learn' ? nextKanaToLearn(table, script, srs) : []
   const readable = new Map([...learnedCells, ...freshCells].map((cell) => [cell.kana, cell.id]))
   const freshChars = new Set(freshCells.map((cell) => cell.kana))
-  const words = Object.values(dictionary)
-    .filter((item) => item.type === 'vocab' && item.meaning && !item.jp.includes('ー'))
-    .map((item) => ({ chars: [...item.jp], meaning: item.meaning ?? '' }))
-    .filter(({ chars }) => chars.length >= 2 && chars.every((char) => readable.has(char)))
-    .filter(({ chars }) => mode === 'practice' || chars.some((char) => freshChars.has(char)))
-    .map(({ chars, meaning }): ReadingWord => ({
-      jp: chars.join(''),
-      romaji: kanaToRomaji(chars.join('')),
-      meaning,
-      kanaIds: [...new Set(chars.map((char) => readable.get(char) ?? ''))],
-    }))
+  const words = collectReadableWords(
+    readable,
+    dictionary,
+    mode === 'learn' ? (chars) => chars.some((char) => freshChars.has(char)) : undefined,
+  )
   const learned = toItems(learnedCells)
   if (mode === 'learn') {
     const fresh = toItems(freshCells)
     return {
-      questions: kanaLearnQuestions(fresh, learned, words, voiced),
+      questions: kanaLearnQuestions(fresh, learned, words, voiced, script),
       freshIds: fresh.map((item) => item.id),
     }
   }
+  if (mode === 'confusable') {
+    const groups = learnedConfusableGroups(table, script, srs)
+      .map(toItems)
+      .filter((group) => group.length >= 2)
+    return {
+      questions: kanaConfusableQuestions(groups, learned, words, voiced),
+      freshIds: [],
+    }
+  }
   return {
-    questions: kanaPracticeQuestions(practiceFocus(learned, srs), learned, srs, words, voiced),
+    questions: kanaPracticeQuestions(
+      practiceFocus(learned, srs),
+      learned,
+      srs,
+      words,
+      voiced,
+      script,
+    ),
     freshIds: [],
   }
+}
+
+export function kanaFlashKey(script: KanaScript): string {
+  return `kilat-${script}`
+}
+
+export function kanaFlashAvailable(
+  table: KanaTable,
+  script: KanaScript,
+  srs: Record<string, SrsItem>,
+): boolean {
+  return kanaOrder(table, script).filter((cell) => srs[cell.id]).length >= KANA_FLASH_MIN
+}
+
+/**
+ * Deret 40 soal untuk Tebak cepat 1 menit di tab Huruf: campur baca huruf, pilih huruf dari romaji,
+ * dengar bunyi, dan baca kata pendek nyata.
+ */
+export function buildKanaFlashDeck(
+  table: KanaTable,
+  script: KanaScript,
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  voiced?: Voiced,
+): ChoiceQuestion[] {
+  const learnedCells = kanaOrder(table, script).filter((cell) => srs[cell.id])
+  const learned = learnedCells.flatMap((cell) => dictionary[cell.id] ?? [])
+  if (learned.length < KANA_FLASH_MIN) return []
+  const readable = new Map(learnedCells.map((cell) => [cell.kana, cell.id]))
+  const words = collectReadableWords(readable, dictionary)
+  const deck: ChoiceQuestion[] = []
+  let round = 0
+  let wordIndex = 0
+  while (deck.length < 40) {
+    for (const item of shuffle(learned)) {
+      if (deck.length >= 40) break
+      if (words.length >= 2 && deck.length > 0 && deck.length % 4 === 3) {
+        const word = words[wordIndex % words.length]!
+        wordIndex += 1
+        const wq = readWord(word, words)
+        if (wq) {
+          deck.push({ ...wq, choices: shuffle(wq.choices) })
+          continue
+        }
+      }
+      const kind = (deck.length + round) % 3
+      const q =
+        kind === 2 && voiced?.(item.jp)
+          ? listenKana(item, learned, 3)
+          : kind === 1
+            ? pickKana(item, learned, 3)
+            : readKana(item, learned, 3)
+      deck.push({ ...q, choices: shuffle(q.choices) })
+    }
+    round += 1
+  }
+  return deck
 }
 
 const errorRate = (item?: SrsItem) => (item ? item.ng / Math.max(1, item.ok + item.ng) : 0)
