@@ -1,8 +1,68 @@
 import { expect, test } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
+import kanaJson from '../../content/kana.json' with { type: 'json' }
+import { newSrsItem } from '../../src/domain/srs.ts'
 
 const promptTitle = 'Suka belajar bareng atum?'
 const profileEntry = 'Feed Atum Beri atum semangat'
+
+function kanaGuest(rows: number) {
+  const state = accountState('new')
+  state.progress.kana = { version: 1, passed: {} }
+  for (const cell of kanaJson.hira.gojuon.slice(0, rows).flat()) {
+    if (cell) state.srs.items[cell.id] = newSrsItem(Date.now())
+  }
+  return state
+}
+
+test('Guest kana: third learned row queues the popup only after returning from the lesson', async ({
+  page,
+}) => {
+  await seedAccount(page, kanaGuest(2))
+  await page.goto('/kana')
+  await expect(page.getByText('10 / 142', { exact: false })).toBeVisible()
+  await page.waitForTimeout(1200)
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+  await page.goto('/pelajari-kana/hira')
+  await page.evaluate(
+    async (ids) => {
+      const path = '/src/services/index.ts'
+      const { progressService } = await import(/* @vite-ignore */ path)
+      await progressService.completeKanaSession({ newItemIds: ids, answers: [], perfect: true })
+    },
+    kanaJson.hira.gojuon[2]!.flatMap((cell) => (cell ? [cell.id] : [])),
+  )
+  await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
+  await page.goto('/kana')
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).auth.status)).toBe(
+    'guest',
+  )
+})
+
+for (const width of [375, 1440]) {
+  test(`Guest kana: the reported 15 learned characters recover the missed popup once at ${width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width === 375 ? 660 : 900 })
+    await seedAccount(page, kanaGuest(3))
+    await page.goto('/kana')
+    await expect(page.getByText('15 / 142', { exact: false })).toBeVisible()
+    const dialog = page.getByRole('dialog', { name: promptTitle })
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole('button', { name: 'Nanti aja', exact: true }).click()
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
+    expect(saved.auth.status).toBe('guest')
+    expect(saved.user.settings.feedPrompt.handled).toEqual(['kana-three'])
+    expect(saved.user.settings.feedPrompt.lastShownAt).toBeGreaterThan(0)
+    await page.reload()
+    await page.waitForTimeout(1200)
+    await expect(dialog).toHaveCount(0)
+    await page.getByRole('link', { name: 'Profil', exact: true }).click()
+    await page.getByRole('button', { name: profileEntry }).click()
+    await expect(page).toHaveURL('/feed-atum')
+  })
+}
 
 for (const viewport of [
   { width: 360, height: 640 },

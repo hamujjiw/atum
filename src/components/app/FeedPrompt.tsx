@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button, Modal } from '@/components/ui'
-import { feedPromptDue } from '@/domain/feedAtum'
 import { useAppState } from '@/hooks/useAppState'
 import { FeedCat } from '@/screens/feed/FeedAtum'
 import styles from '@/screens/feed/FeedAtum.module.css'
@@ -19,7 +18,7 @@ export function FeedPrompt() {
   const pending = user?.settings.feedPrompt
 
   useEffect(() => {
-    if (!safe || auth.status !== 'linked' || !feedPromptDue(pending, Date.now())) return
+    if (!safe || auth.status === 'signedOut') return
     let timer: number
     const schedule = () => {
       window.clearTimeout(timer)
@@ -41,7 +40,7 @@ export function FeedPrompt() {
 
   return (
     <Modal
-      open={safe && auth.status === 'linked' && shownOn === key}
+      open={safe && auth.status !== 'signedOut' && shownOn === key}
       onClose={() => setShownOn(null)}
       showClose={false}
       title={

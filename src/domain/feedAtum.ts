@@ -1,13 +1,25 @@
 import { citiesOf, cityStages, HIDDEN_CITIES } from './city'
 import type { Course } from './content'
-import { kanaPassed, kanaProgress, KANA_GROUPS } from './kanaGate'
+import { kanaPassed } from './kanaGate'
 import { pawEvidence } from './paw01'
 import { isPawMapCity, pawCityExamId } from './pawMap'
 import type { AppState } from '@/services/types'
+import kanaJson from '../../content/kana.json' with { type: 'json' }
 
 export const SAWERIA_URL = 'https://saweria.co/atumpet'
 export const FEED_COOLDOWN = 7 * 24 * 60 * 60 * 1000
 const PENDING_LIFETIME = 24 * 60 * 60 * 1000
+const KANA_ROWS = [kanaJson.hira, kanaJson.kata].flatMap((table) =>
+  [...table.gojuon, ...table.dakuten, ...table.yoon].map((row) =>
+    row.filter((cell) => cell !== null),
+  ),
+)
+
+function learnedKanaRows(state: AppState) {
+  return KANA_ROWS.filter(
+    (row) => row.length > 0 && row.every((cell) => (state.srs.items[cell.id]?.lvl ?? 0) > 0),
+  )
+}
 
 export interface FeedPromptState {
   handled: string[]
@@ -38,10 +50,7 @@ export function feedMilestones(state: AppState, course: Course): string[] {
     user.settings.feedPrompt?.firstLessonDone === true || Boolean(user.badges['langkah-pertama'])
   if (auth.status === 'linked' && studiedLesson) milestones.push('first-lesson')
   if (kanaPassed(progress.kana)) milestones.push('kana-passed')
-  else if (
-    KANA_GROUPS.filter(({ id }) => kanaProgress(progress.kana).passed?.[id] === true).length >= 3
-  )
-    milestones.push('kana-three')
+  else if (learnedKanaRows(state).length >= 3) milestones.push('kana-three')
   if (pawEvidence(progress, 'palm', 'paw-05')) milestones.push('paw-five')
   for (const city of citiesOf(course)) {
     if (HIDDEN_CITIES.includes(city.id)) continue
@@ -63,7 +72,7 @@ export function recordFeedMilestones(
   course: Course,
   now: number,
 ): AppState {
-  if (!previous.user || !next.user || next.auth.status !== 'linked') return next
+  if (!previous.user || !next.user || next.auth.status === 'signedOut') return next
   if (
     previous.auth.status === 'signedOut' ||
     previous.user.createdAt !== next.user.createdAt ||
@@ -75,7 +84,12 @@ export function recordFeedMilestones(
   const reached = feedMilestones(next, course).filter(
     (id) => !before.has(id) && !saved.handled.includes(id),
   )
-  if (!reached.length) return next
+  return queueMilestones(next, reached, now)
+}
+
+function queueMilestones(next: AppState, reached: string[], now: number): AppState {
+  if (!next.user || !reached.length) return next
+  const saved = promptState(next.user.settings.feedPrompt)
   return {
     ...next,
     user: {
@@ -94,6 +108,30 @@ export function recordFeedMilestones(
       },
     },
   }
+}
+
+/** Recover the reported guest's missed invitation, without replaying remote account history. */
+export function recoverGuestKanaPrompt(state: AppState, now: number): AppState {
+  if (
+    state.auth.status !== 'guest' ||
+    !state.user ||
+    kanaPassed(state.progress.kana) ||
+    promptState(state.user.settings.feedPrompt).handled.includes('kana-three')
+  )
+    return state
+  const reachedAt = learnedKanaRows(state)
+    .map((row) => Math.max(...row.map((cell) => state.srs.items[cell.id]!.last)))
+    .sort((a, b) => a - b)[2]
+  // Use the study time, not page-open time, so an old guest's achievement still expires.
+  if (
+    reachedAt === undefined ||
+    !Number.isFinite(reachedAt) ||
+    reachedAt <= 0 ||
+    reachedAt > now ||
+    now - reachedAt >= PENDING_LIFETIME
+  )
+    return state
+  return queueMilestones(state, ['kana-three'], reachedAt)
 }
 
 export function feedPromptDue(value: FeedPromptState | undefined, now: number): boolean {

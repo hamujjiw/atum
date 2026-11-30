@@ -1,16 +1,21 @@
-import { feedPromptDue, shownFeedPrompt } from '@/domain/feedAtum'
+import { feedPromptDue, recoverGuestKanaPrompt, shownFeedPrompt } from '@/domain/feedAtum'
 import { store } from './store'
 
 export const feedService = {
   takePrompt(now = Date.now()): boolean {
-    const state = store.getState()
+    let state = store.getState()
     if (
-      state.auth.status !== 'linked' ||
+      state.auth.status === 'signedOut' ||
       !state.user?.onboarding ||
-      state.user.settings.resetNotice ||
-      !feedPromptDue(state.user.settings.feedPrompt, now)
+      state.user.settings.resetNotice
     )
       return false
+    const recovered = recoverGuestKanaPrompt(state, now)
+    if (recovered !== state) {
+      store.replace(recovered)
+      state = recovered
+    }
+    if (!feedPromptDue(state.user?.settings.feedPrompt, now)) return false
     store.setState((current) => ({
       ...current,
       user: current.user && {
