@@ -244,6 +244,11 @@
   background: var(--color-background);
 }
 
+.levelFoot > button {
+  width: min(100%, 360px);
+  margin-inline: auto;
+}
+
 /* HP pendek (iPhone mini di Safari): lima pilihan alasan harus muat tanpa gulir. */
 @media (max-height: 760px) {
   .top {
@@ -381,5 +386,15 @@
 
   .screen > .foot > button {
     width: min(100%, 360px);
+  }
+
+  .screen > .routeFoot,
+  .screen > .levelFoot {
+    padding-block-start: 0;
+  }
+
+  .screen > .levelFoot {
+    flex-direction: column;
+    align-items: center;
   }
 }

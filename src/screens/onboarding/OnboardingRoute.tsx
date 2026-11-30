@@ -5,6 +5,7 @@ import { KanjiRuby } from '@/components/ui/KanjiRuby'
 import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
 import { BEGINNER_PAW_PATH } from '@/domain/kanaGate'
 import type { CityMeta } from '@/domain/content'
+import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -84,7 +85,7 @@ export function KanaLevelChoice() {
           })}
         </div>
       </div>
-      <div className={styles.foot}>
+      <div className={cx(styles.foot, styles.levelFoot)}>
         <Button
           block
           onClick={() => {

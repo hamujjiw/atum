@@ -170,7 +170,7 @@ export function Onboarding() {
         {current === 'route' && <OnboardingRoute />}
       </div>
 
-      <div className={styles.foot}>
+      <div className={cx(styles.foot, current === 'route' && styles.routeFoot)}>
         <Button block disabled={!ready} onClick={next}>
           {t.common.continue}
         </Button>
