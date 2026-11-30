@@ -107,6 +107,48 @@ test('Feed popup: completing a lesson queues it, no interruption until returning
   ).toBe(saved.user.settings.feedPrompt.lastShownAt)
 })
 
+test('Failed tests do not consume the first-lesson invitation', async ({ page }) => {
+  const state = accountState('new')
+  state.auth = { status: 'linked', provider: 'email' }
+  await seedAccount(page, state)
+  await page.goto('/profil')
+  const result = await page.evaluate(async () => {
+    const path = '/src/services/index.ts'
+    const { progressService } = await import(/* @vite-ignore */ path)
+    await progressService.completeStageSkip({
+      unitIds: ['paw-01'],
+      examIds: [],
+      badges: [],
+      score: 0,
+      passScore: 0.8,
+      answers: [],
+    })
+    await progressService.completeStageExam({
+      examId: 'paw-fukuoka-ujian',
+      badge: null,
+      score: 0,
+      passScore: 0.8,
+      answers: [],
+    })
+    const failed = JSON.parse(localStorage.getItem('atum:v1')!)
+    await progressService.completeLesson({
+      unitId: 'f-u1',
+      lessonId: 'f-u1-l1',
+      sessionsTotal: 1,
+      accuracy: 1,
+      perfect: true,
+      itemIds: [],
+      answers: [],
+      durationMs: 1000,
+    })
+    return { failed, played: JSON.parse(localStorage.getItem('atum:v1')!) }
+  })
+  expect(result.failed.user.stats.lessonsCompleted).toBe(2)
+  expect(result.failed.user.settings.feedPrompt).toBeUndefined()
+  expect(result.played.user.settings.feedPrompt.handled).toContain('first-lesson')
+  await expect(page.getByRole('dialog', { name: promptTitle })).toBeVisible()
+})
+
 test('Feed popup waits for another dialog and opens its page without returning on Back', async ({
   page,
 }) => {

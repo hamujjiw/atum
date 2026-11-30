@@ -31,7 +31,11 @@ export function feedMilestones(state: AppState, course: Course): string[] {
   const { user, progress, auth } = state
   if (!user) return []
   const milestones: string[] = []
-  if (auth.status === 'linked' && user.stats.lessonsCompleted > 0) milestones.push('first-lesson')
+  // The daily lesson counter also counts failed tests; lesson sessions have their own evidence.
+  const studiedLesson =
+    Boolean(user.badges['langkah-pertama']) ||
+    Object.values(progress.lessons).some((lesson) => (lesson.xpEarned ?? 0) > 0)
+  if (auth.status === 'linked' && studiedLesson) milestones.push('first-lesson')
   if (kanaPassed(progress.kana)) milestones.push('kana-passed')
   else if (
     KANA_GROUPS.filter(({ id }) => kanaProgress(progress.kana).passed?.[id] === true).length >= 3

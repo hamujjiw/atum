@@ -28,6 +28,7 @@ test('Feed schedule: first lesson needs an account, in either order; old account
   const before = learner()
   const completedLesson = structuredClone(before)
   completedLesson.user!.stats.lessonsCompleted = 1
+  completedLesson.user!.badges['langkah-pertama'] = now
   const queued = recordFeedMilestones(before, completedLesson, course, now)
   expect(feedPromptDue(queued.user!.settings.feedPrompt, now)).toBe(true)
 
@@ -42,6 +43,22 @@ test('Feed schedule: first lesson needs an account, in either order; old account
   oldAccount.user!.createdAt -= day
   expect(recordFeedMilestones(guest, oldAccount, course, now)).toBe(oldAccount)
   expect(recordFeedMilestones(queued, queued, course, now + day)).toBe(queued)
+})
+
+test('Feed schedule: a daily-goal credit is not a lesson, but a played session is', () => {
+  const failedTest = learner()
+  failedTest.user!.stats.lessonsCompleted = 1
+  expect(feedMilestones(failedTest, course)).not.toContain('first-lesson')
+  const played = structuredClone(failedTest)
+  played.progress.lessons['paw-01:one'] = {
+    ...completed,
+    completedAt: null,
+    timesCompleted: 0,
+    xpEarned: 15,
+  }
+  expect(
+    recordFeedMilestones(failedTest, played, course, now).user!.settings.feedPrompt?.handled,
+  ).toContain('first-lesson')
 })
 
 test('Feed schedule: three kana groups while locked, then kana pass, never failed attempts', () => {
