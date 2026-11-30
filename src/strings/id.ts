@@ -2131,6 +2131,18 @@ export const t = {
     worn: 'Dipakai',
   },
 
+  seasons: {
+    preview: 'Pratinjau musim',
+    names: { winter: 'Dingin', hanami: 'Semi', summer: 'Panas', autumn: 'Gugur' },
+    welcome: 'Sambutan',
+    profile: 'Profil',
+    label: 'Musim di Jepang',
+    winter: 'Musim dingin di Jepang.',
+    hanami: 'Musim semi di Jepang.',
+    summer: 'Musim panas di Jepang.',
+    autumn: 'Musim gugur di Jepang.',
+  },
+
   cat: {
     mood: {
       idle: 'Kucingmu',

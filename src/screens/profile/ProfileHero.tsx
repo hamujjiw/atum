@@ -9,6 +9,8 @@ import { cx } from '@/lib/cx'
 import { itemsById } from '@/services/local/contentService'
 import { t, type BubbleLine } from '@/strings'
 import styles from './Profile.module.css'
+import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
+import { SeasonStamp } from '@/components/app/SeasonStamp'
 
 const FLOATERS = 6
 const DEFAULT_FLOATERS = ['ね', 'こ', 'に', 'ゃ', 'あ', 'ん']
@@ -106,7 +108,10 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
 
   return (
     <div className={styles.band} style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}>
-      <span className={cx(styles.backdrop, 'mizutama')} aria-hidden="true" />
+      <div className={styles.backdrop} aria-hidden="true">
+        <SeasonalBackdrop compact />
+      </div>
+      <SeasonStamp compact />
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
           <Jp key={index} style={{ '--i': index } as CSSProperties}>

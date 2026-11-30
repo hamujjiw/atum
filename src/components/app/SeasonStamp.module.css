@@ -1,0 +1,68 @@
+.stamp {
+  --stamp-ink: var(--ai-600);
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 3;
+}
+
+.stamp[data-season='hanami'] {
+  --stamp-ink: var(--momo);
+}
+.stamp[data-season='summer'] {
+  --stamp-ink: var(--asagi);
+}
+.stamp[data-season='autumn'] {
+  --stamp-ink: var(--kaki);
+}
+
+.stamp .button {
+  --btn-bg: color-mix(in srgb, var(--color-background) 88%, transparent);
+  --btn-fg: var(--stamp-ink);
+  --btn-border: color-mix(in srgb, var(--stamp-ink) 35%, var(--color-background));
+  min-height: calc(var(--tap-min) + var(--space-1));
+  padding: var(--space-1);
+  border-radius: var(--radius-small);
+}
+
+.kanji {
+  font-size: var(--jp-base);
+  line-height: 1.2;
+}
+
+.kanji rt {
+  font-size: var(--furigana-size);
+}
+
+.stamp .info {
+  top: 0;
+  left: calc(100% + var(--space-3));
+  max-width: calc(100vw - var(--space-8));
+  white-space: nowrap;
+  transform: none;
+  animation: none;
+  font-size: var(--type-caption);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+}
+
+.stamp:not([data-compact]) .info::before,
+.stamp:not([data-compact]) .info::after {
+  display: none;
+}
+
+.stamp[data-compact] .info {
+  top: calc(100% + var(--space-3));
+  left: 0;
+  max-width: calc(var(--tap-min) * 3);
+  padding: var(--space-1);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+  white-space: normal;
+}
+
+.stamp .info::before,
+.stamp .info::after {
+  left: calc(var(--tap-min) / 2);
+}

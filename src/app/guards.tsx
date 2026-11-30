@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { Navigate, Outlet } from 'react-router'
-import { useDemoTools } from '@/hooks/useAdmin'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
+import { seasonOverride } from '@/domain/japanSeason'
 import { useAppState } from '@/hooks/useAppState'
 import { kanaPassed, KANA_STAGE_PATH } from '@/domain/kanaGate'
 
@@ -40,7 +41,10 @@ export function RequireGuestOrUser() {
 
 export function RequireSignedOut() {
   const { user } = useAppState()
-  if (user?.onboarding) return <Navigate to="/belajar" replace />
+  const admin = useAdmin()
+  const { search } = useLocation()
+  if (user?.onboarding && !(admin && seasonOverride(search)))
+    return <Navigate to="/belajar" replace />
   return <Outlet />
 }
 

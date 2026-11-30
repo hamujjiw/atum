@@ -2095,6 +2095,18 @@ export const t: Strings = {
     worn: 'Wearing',
   },
 
+  seasons: {
+    preview: 'Season preview',
+    names: { winter: 'Winter', hanami: 'Spring', summer: 'Summer', autumn: 'Autumn' },
+    welcome: 'Welcome',
+    profile: 'Profile',
+    label: 'Season in Japan',
+    winter: 'Winter in Japan.',
+    hanami: 'Spring in Japan.',
+    summer: 'Summer in Japan.',
+    autumn: 'Autumn in Japan.',
+  },
+
   cat: {
     mood: {
       idle: 'Your cat',
