@@ -1,4 +1,4 @@
-# Backup harian tabel atum di Supabase (paket gratis tidak punya backup otomatis).
+# Backup tabel atum di Supabase (paket gratis tidak punya backup otomatis).
 # Hanya data tabel public (profiles, progress, srs, admins) yang diekspor, dienkripsi dengan kata sandi simetris
 # sebelum diunggah sebagai artefak, supaya aman walaupun artefak bisa dibuka orang lain. Kata sandi akun tidak ikut
 # karena tabel auth tidak diekspor: pengguna tetap bisa masuk dengan Google atau atur ulang sandinya.
@@ -10,8 +10,6 @@
 name: Backup Supabase
 
 on:
-  schedule:
-    - cron: '17 19 * * *'
   workflow_dispatch:
 
 permissions:

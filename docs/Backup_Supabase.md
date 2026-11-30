@@ -1,6 +1,6 @@
 # Backup dan pemulihan Supabase
 
-Paket gratis Supabase tidak punya backup otomatis. Workflow `.github/workflows/backup-supabase.yml` mengekspor data tabel `profiles`, `progress`, `srs`, dan `admins` setiap hari, mengenkripsinya, dan menyimpannya sebagai artefak GitHub Actions selama 14 hari.
+Paket gratis Supabase tidak punya backup otomatis. Saat dijalankan manual, workflow `.github/workflows/backup-supabase.yml` mengekspor data tabel `profiles`, `progress`, `srs`, dan `admins`, mengenkripsinya, dan menyimpannya sebagai artefak GitHub Actions selama 3 hari.
 
 ## Menyalakan
 
