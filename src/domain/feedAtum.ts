@@ -120,7 +120,14 @@ export function recoverGuestKanaPrompt(state: AppState, now: number): AppState {
   )
     return state
   const reachedAt = learnedKanaRows(state)
-    .map((row) => Math.max(...row.map((cell) => state.srs.items[cell.id]!.last)))
+    .map((row) => {
+      // Only untouched items retain their first-study time. Unknown rows count as old,
+      // rather than disappearing and letting a later review revive this milestone.
+      const untouched = row
+        .map((cell) => state.srs.items[cell.id]!)
+        .filter((item) => item.lvl === 1 && item.ok === 0 && item.ng === 0)
+      return Math.max(0, ...untouched.map((item) => item.last))
+    })
     .sort((a, b) => a - b)[2]
   // Use the study time, not page-open time, so an old guest's achievement still expires.
   if (

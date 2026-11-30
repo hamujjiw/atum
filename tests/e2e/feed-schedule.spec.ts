@@ -14,7 +14,7 @@ import { KANA_GROUPS, PAW_KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import { initialState } from '../../src/services/local/store.ts'
 import courseJson from '../../content/stages.json' with { type: 'json' }
 import kanaJson from '../../content/kana.json' with { type: 'json' }
-import { newSrsItem } from '../../src/domain/srs.ts'
+import { applyAnswers, newSrsItem } from '../../src/domain/srs.ts'
 
 const course = courseJson as Course
 const now = 1_796_000_000_000
@@ -129,6 +129,39 @@ test('Feed schedule: recover the recent missed guest rows once, never old or rem
   expect(suppressed.user!.settings.feedPrompt?.handled).toEqual(['kana-three'])
   expect(suppressed.user!.settings.feedPrompt?.pendingAt).toBeUndefined()
   expect(recoverGuestKanaPrompt(suppressed, now + FEED_COOLDOWN)).toBe(suppressed)
+})
+
+test('Feed schedule: reviewing old kana cannot renew the expired guest invitation', () => {
+  for (const correct of [true, false]) {
+    const guest = learnedRows(3, now - 2 * day)
+    guest.auth = { status: 'guest', provider: null }
+    // One refreshed character per old row used to make the entire milestone seem new.
+    const answers = kanaJson.hira.gojuon.slice(0, 3).map((row) => ({
+      itemIds: [row[0]!.id],
+      correct,
+    }))
+    guest.srs.items = applyAnswers(guest.srs.items, answers, now).items
+    expect(recoverGuestKanaPrompt(guest, now)).toBe(guest)
+    guest.srs.items = applyAnswers(
+      guest.srs.items,
+      Object.keys(guest.srs.items).map((id) => ({
+        itemIds: [id],
+        correct,
+      })),
+      now,
+    ).items
+    expect(recoverGuestKanaPrompt(guest, now)).toBe(guest)
+  }
+  const recent = learnedRows(3, now - day / 2)
+  recent.auth = { status: 'guest', provider: null }
+  recent.srs.items = applyAnswers(
+    recent.srs.items,
+    [{ itemIds: ['kana:hira:a'], correct: true }],
+    now,
+  ).items
+  expect(recoverGuestKanaPrompt(recent, now).user!.settings.feedPrompt?.pendingAt).toBe(
+    now - day / 2,
+  )
 })
 
 test('Feed schedule: Paw 5, city exams and the first seven-day streak are separate achievements', () => {
