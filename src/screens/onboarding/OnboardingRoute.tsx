@@ -51,7 +51,7 @@ export function OnboardingRoute() {
           <li key={level} className={styles.futureStop}>
             <Card className={cx(styles.station, styles.futureStation)}>
               <span aria-hidden="true" className={styles.futurePeek}>
-                <Cat mascot="atum" face animated={false} size="100%" />
+                <Cat mascot="atum" host face animated={false} size="100%" label="" />
               </span>
               <Icon name="lock" size={20} />
               <span className={styles.futureLabel}>{t.onboarding.routeComingSoon}</span>

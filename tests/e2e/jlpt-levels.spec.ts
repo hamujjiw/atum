@@ -213,6 +213,7 @@ test('JLPT: the full onboarding route fits small phones', async ({ page }) => {
     for (const stop of await comingSoon.all()) {
       const atum = stop.locator('[aria-hidden="true"] [data-cat="atum"][data-face]')
       await expect(atum).toBeVisible()
+      await expect(atum.locator('.crown')).toBeVisible()
       const pupils = atum.locator('.eyes-open .eye > circle:first-of-type')
       await expect(pupils).toHaveCount(2)
       await expect(pupils.first()).toHaveCSS('translate', '-3px 3.5px')
