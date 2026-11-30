@@ -152,6 +152,28 @@ test('Regular accounts have no admin season tools and cannot bypass the signed-i
   await expect(page).toHaveURL(/\/belajar$/)
 })
 
+test('Desktop sign-up uses seasonal art while mobile keeps the original form only', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  for (const season of ['winter', 'hanami', 'summer', 'autumn']) {
+    await page.goto('/masuk?season=' + season)
+    await expect(page.locator('aside [data-season="' + season + '"]')).toBeVisible()
+    await expect(page.getByLabel('Name', { exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Create account', exact: true })).toBeVisible()
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true)
+  }
+  await page.setViewportSize({ width: 375, height: 660 })
+  await expect(page.locator('aside')).toBeHidden()
+  await expect(page.getByLabel('Name', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Create account', exact: true })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  )
+})
+
 test('Opening splash uses the same season and dismisses automatically or on tap', async ({
   page,
 }) => {
