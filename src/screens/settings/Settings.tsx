@@ -10,6 +10,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
+import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -99,6 +100,7 @@ export function Settings() {
   const linked = auth.status === 'linked' && user?.provider
   const deviceVoice = useDeviceVoice()
   const admin = useAdmin()
+  const [season, setSeason] = useState<Season>(() => japanSeason())
   const { letters } = useLetters()
   const demoTools = useDemoTools()
 
@@ -274,6 +276,24 @@ export function Settings() {
             <h2 className={page.section}>{t.settings.admin}</h2>
             <section className={styles.demo}>
               <span className={page.small}>{t.settings.adminBody}</span>
+              <h3 className={styles.adminTitle}>{t.seasons.preview}</h3>
+              <Segmented<Season>
+                label={t.seasons.preview}
+                value={season}
+                options={JAPAN_SEASONS.map((value) => ({
+                  value,
+                  label: t.seasons.names[value],
+                }))}
+                onChange={setSeason}
+              />
+              <div className={styles.demoLinks}>
+                <Button variant="secondary" onClick={() => navigate(`/mulai?season=${season}`)}>
+                  {t.seasons.welcome}
+                </Button>
+                <Button variant="secondary" onClick={() => navigate(`/profil?season=${season}`)}>
+                  {t.seasons.profile}
+                </Button>
+              </div>
               <h3 className={styles.adminTitle}>{t.settings.adminChats}</h3>
               <div className={styles.adminChats}>
                 {course.stages

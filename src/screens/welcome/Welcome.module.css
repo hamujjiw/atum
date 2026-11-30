@@ -1,7 +1,6 @@
 /*
- * Sambutan minim tulisan: jejak paw berjalan ke paw logo, paw menghentak, huruf atum keluar dari balik
- * paw, lalu keempat kucing melompat masuk. Jeda tiap langkah dibaca dari var(--delay). Di desktop logo dan
- * tombol di kiri, kucing besar di kanan dengan jejak paw yang berjalan masuk ke arah mereka.
+ * Sambutan minim tulisan di depan pemandangan musim: paw menghentak, huruf atum keluar dari balik paw,
+ * lalu keempat kucing melompat masuk. Di desktop logo dan tombol di kiri, kucing besar di kanan.
  */
 .screen {
   position: relative;
@@ -15,6 +14,7 @@
 }
 
 .brand {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -37,27 +37,6 @@
   font-weight: var(--font-weight-heavy);
   line-height: 1;
   letter-spacing: -0.04em;
-}
-
-.trail {
-  position: absolute;
-  top: 50%;
-  left: calc(var(--paw-size) / 2);
-  width: 0;
-  height: 0;
-}
-
-.print {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
-  color: var(--color-primary-ink);
-  opacity: 0;
-  transform: rotate(var(--angle));
-  animation:
-    print-stamp 240ms var(--ease-spring) var(--delay) forwards,
-    print-fade 520ms ease-out 420ms forwards;
 }
 
 .paw {
@@ -132,11 +111,6 @@
   width: 100%;
   max-width: 100%;
   margin: var(--space-8) 0 auto;
-}
-
-.glow,
-.wideTrail {
-  display: none;
 }
 
 .cats {
@@ -305,28 +279,6 @@
   }
 }
 
-@keyframes print-stamp {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--angle)) scale(1.8);
-  }
-
-  100% {
-    opacity: 0.5;
-    transform: rotate(var(--angle)) scale(1);
-  }
-}
-
-@keyframes print-fade {
-  from {
-    opacity: 0.5;
-  }
-
-  to {
-    opacity: 0.2;
-  }
-}
-
 @keyframes paw-stamp {
   0% {
     opacity: 0;
@@ -400,13 +352,6 @@
   }
 }
 
-@keyframes glow-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.7);
-  }
-}
-
 /* HP pendek (360 x 640 dan lebih kecil): jarak atas dan antartombol dirapatkan supaya sambutan muat tanpa gulir. */
 @media (max-width: 1023px) and (max-height: 680px) {
   .brand {
@@ -442,11 +387,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .print {
-    opacity: 0.2;
-    animation: none;
-  }
-
   .paw,
   .ring,
   .word span,
@@ -454,7 +394,6 @@
   .catButton,
   .hop,
   .squish,
-  .glow,
   .actions > * {
     animation: none;
   }
@@ -490,10 +429,6 @@
     gap: var(--space-3);
   }
 
-  .trail {
-    display: none;
-  }
-
   .tagline {
     padding-left: var(--space-2);
     font-size: var(--type-title);
@@ -516,24 +451,6 @@
     padding-bottom: 22%;
   }
 
-  .glow {
-    position: absolute;
-    top: 48%;
-    left: 50%;
-    display: block;
-    width: 92%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-done-light) 34%, transparent) 0%,
-      color-mix(in srgb, var(--color-primary-soft) 34%, transparent) 50%,
-      transparent 70%
-    );
-    transform: translate(-50%, -50%);
-    animation: glow-in 600ms var(--ease-out) 160ms both;
-  }
-
   /* Bayangan tempat keempat kucing berdiri. */
   .cats::before {
     position: absolute;
@@ -546,21 +463,6 @@
     background: color-mix(in srgb, var(--color-text) 14%, transparent);
     transform: translate(-50%, 50%);
     content: '';
-  }
-
-  .wideTrail {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    display: block;
-    width: 0;
-    height: 0;
-  }
-
-  .wideTrail .print {
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
   }
 
   .actions {

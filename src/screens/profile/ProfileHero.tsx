@@ -5,10 +5,12 @@ import type { CatMood } from '@/domain/mascot'
 import { dayPart } from '@/domain/dates'
 import type { SrsItem } from '@/domain/srs'
 import { useMascot } from '@/hooks/useMascot'
+import { useJapanSeason } from '@/hooks/useJapanSeason'
 import { cx } from '@/lib/cx'
 import { itemsById } from '@/services/local/contentService'
 import { t, type BubbleLine } from '@/strings'
 import styles from './Profile.module.css'
+import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
 
 const FLOATERS = 6
 const DEFAULT_FLOATERS = ['ね', 'こ', 'に', 'ゃ', 'あ', 'ん']
@@ -47,6 +49,7 @@ const CAT_SIZE = 128
 const CAT_HEAD = 97
 
 export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroProps) {
+  const season = useJapanSeason()
   const reactions = t.profile.reactions[useMascot()]
   const navigate = useNavigate()
   const [taps, setTaps] = useState(0)
@@ -106,7 +109,9 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
 
   return (
     <div className={styles.band} style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}>
-      <span className={cx(styles.backdrop, 'mizutama')} aria-hidden="true" />
+      <div className={styles.backdrop} aria-hidden="true">
+        <SeasonalBackdrop compact />
+      </div>
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
           <Jp key={index} style={{ '--i': index } as CSSProperties}>
@@ -129,6 +134,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
       <p className={styles.bubbleSlot}>
         <span key={line.jp + line.id} className={styles.bubble}>
           <span className={styles.bubbleId}>{line.id}</span>
+          {!reaction && <span className={styles.bubbleSeason}>{t.seasons[season]}</span>}
         </span>
       </p>
       <span className="sr-only" aria-live="polite">

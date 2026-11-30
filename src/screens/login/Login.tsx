@@ -1,9 +1,9 @@
 import { useId, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { CatPile } from '@/components/app/CatPile'
+import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
 import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton, Logo } from '@/components/ui'
-import { cx } from '@/lib/cx'
 import { authService, type AuthError } from '@/services'
 import { t } from '@/strings'
 import styles from './Login.module.css'
@@ -155,8 +155,9 @@ export function Login() {
 
   return (
     <main className={styles.screen}>
-      <aside className={cx(styles.side, 'mizutama')}>
-        <Logo size="lg" />
+      <aside className={styles.side}>
+        <SeasonalBackdrop />
+        <Logo size="lg" className={styles.sideLogo} />
         <CatPile label={t.welcome.catAlt} />
       </aside>
       <div className={styles.column}>
