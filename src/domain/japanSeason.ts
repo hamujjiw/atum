@@ -1,11 +1,6 @@
-export const JAPAN_SEASONS = {
-  winter: { kanji: '冬', kana: 'ふゆ' },
-  hanami: { kanji: '春', kana: 'はる' },
-  summer: { kanji: '夏', kana: 'なつ' },
-  autumn: { kanji: '秋', kana: 'あき' },
-} as const
+export const JAPAN_SEASONS = ['winter', 'hanami', 'summer', 'autumn'] as const
 
-export type Season = keyof typeof JAPAN_SEASONS
+export type Season = (typeof JAPAN_SEASONS)[number]
 
 export function seasonOverride(search: string): Season | null {
   const season = new URLSearchParams(search).get('season')

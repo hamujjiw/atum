@@ -228,7 +228,7 @@ export function Settings() {
               <Segmented<Season>
                 label={t.seasons.preview}
                 value={season}
-                options={(Object.keys(JAPAN_SEASONS) as Season[]).map((value) => ({
+                options={JAPAN_SEASONS.map((value) => ({
                   value,
                   label: t.seasons.names[value],
                 }))}

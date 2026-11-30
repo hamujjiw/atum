@@ -2100,11 +2100,10 @@ export const t: Strings = {
     names: { winter: 'Winter', hanami: 'Spring', summer: 'Summer', autumn: 'Autumn' },
     welcome: 'Welcome',
     profile: 'Profile',
-    label: 'Season in Japan',
-    winter: 'Winter in Japan.',
-    hanami: 'Spring in Japan.',
-    summer: 'Summer in Japan.',
-    autumn: 'Autumn in Japan.',
+    winter: "It's winter in Japan.",
+    hanami: "It's spring in Japan.",
+    summer: "It's summer in Japan.",
+    autumn: "It's autumn in Japan.",
   },
 
   cat: {

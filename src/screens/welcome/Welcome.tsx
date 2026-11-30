@@ -12,7 +12,6 @@ import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Welcome.module.css'
 import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
-import { SeasonStamp } from '@/components/app/SeasonStamp'
 
 /** Isi halaman memudar, lalu latar melebur ke warna layar perkenalan. */
 const LEAVE_MS = 520
@@ -58,7 +57,6 @@ export function Welcome() {
   return (
     <main className={styles.screen} data-leaving={leaving || undefined}>
       <SeasonalBackdrop />
-      <SeasonStamp />
       <div className={styles.brand}>
         <h1 className={styles.lockup} aria-label={t.app.name}>
           <button

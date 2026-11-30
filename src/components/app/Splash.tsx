@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react'
 import { Paw } from '@/components/ui'
+import { SeasonalBackdrop } from './SeasonalBackdrop'
 import { setSplashPlaying } from '@/hooks/useSplashDone'
-import { cx } from '@/lib/cx'
 import { t } from '@/strings'
 import styles from './Splash.module.css'
 
@@ -40,13 +40,14 @@ export function Splash() {
   if (!show) return null
   return (
     <div
-      className={cx(styles.splash, 'mizutama')}
+      className={styles.splash}
       aria-hidden="true"
       onClick={hide}
       onAnimationEnd={(event) => {
         if (event.target === event.currentTarget) hide()
       }}
     >
+      <SeasonalBackdrop />
       <span className={styles.lockup}>
         <span className={styles.paw}>
           <Paw size={96} />
