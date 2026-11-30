@@ -5,6 +5,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { demoEnabled } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { MASCOTS, type MascotId } from '@/domain/mascot'
+import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import { authService } from '@/services'
@@ -18,6 +19,7 @@ const LEAVE_MS = 520
 
 export function Welcome() {
   const navigate = useNavigate()
+  const { user } = useAppState()
   const [demoOpen, setDemoOpen] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [bounce, setBounce] = useState<{ who: MascotId | 'all'; key: number } | null>(null)
@@ -37,6 +39,11 @@ export function Welcome() {
 
   const start = () => {
     if (leaving) return
+    // An admin preview must not restart onboarding over an existing account.
+    if (user?.onboarding) {
+      navigate('/belajar')
+      return
+    }
     authService.startGuest()
     if (reducedMotion()) {
       navigate('/kenalan')

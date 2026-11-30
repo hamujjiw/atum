@@ -93,6 +93,21 @@ test('Only admins get the season preview tools, and previewing preserves their a
   await expect(page.getByRole('button', { name: 'Season in Japan', exact: true })).toContainText(
     '春',
   )
+  const savedAccount = () =>
+    page.evaluate(() => {
+      const { user, auth } = JSON.parse(localStorage.getItem('atum:v1')!)
+      return {
+        look: user.look,
+        mascot: user.mascot,
+        catName: user.catName,
+        onboarding: user.onboarding,
+        auth,
+      }
+    })
+  const beforeStart = await savedAccount()
+  await page.getByRole('button', { name: 'Start learning', exact: true }).click()
+  await expect(page).toHaveURL(/\/belajar$/)
+  expect(await savedAccount()).toEqual(beforeStart)
   await page.goto('/pengaturan')
   await seasons.getByRole('radio', { name: 'Autumn', exact: true }).click()
   await page.getByRole('button', { name: 'Profile', exact: true }).click()
