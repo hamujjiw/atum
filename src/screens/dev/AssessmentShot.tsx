@@ -6,6 +6,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { AssessmentSummary } from '@/screens/lesson/AssessmentSummary'
 import { Loading, NotReady } from '@/screens/lesson/NotReady'
 import { loadExam } from '@/screens/lesson/pawExam'
+import { allPawStageExams } from '@/domain/pawMap'
 import { contentService } from '@/services'
 import { course } from '@/services/local/contentService'
 import type { TestOutcome } from '@/services/types'
@@ -17,6 +18,7 @@ export function AssessmentShot() {
   const navigate = useNavigate()
   const mode = params.get('mode') ?? 'city'
   const content = useAsync(async () => {
+    if (mode === 'stage') return (await loadExam(allPawStageExams[0]!.id))?.questions ?? []
     if (mode === 'unit') return (await contentService.getUnit('f-u1'))?.test?.questions ?? []
     if (mode === 'n5') {
       const checkpoint = levelExamOf(course, presetState('pawSelesai').progress, 'N5')!
@@ -61,31 +63,38 @@ export function AssessmentShot() {
   return (
     <AssessmentSummary
       label={
-        mode === 'n5'
-          ? t.jlpt.exam('N5')
-          : mode === 'unit'
-            ? t.assessment.lessons(4)
-            : 'Ujian Fukuoka'
-      }
-      title={
-        mode === 'n5'
-          ? t.assessment.finished
-          : mode === 'unit'
-            ? t.unitPassed.title('1')
-            : t.assessment.cityPassed('Fukuoka')
-      }
-      coverage={
-        mode === 'unit'
-          ? t.assessment.lessons(4)
+        mode === 'stage'
+          ? t.unitPassed.examLabel
           : mode === 'n5'
             ? t.jlpt.exam('N5')
-            : t.assessment.paws(18)
+            : mode === 'unit'
+              ? t.assessment.lessons(4)
+              : 'Ujian Fukuoka'
+      }
+      title={
+        mode === 'stage'
+          ? t.unitPassed.examTitle(1)
+          : mode === 'n5'
+            ? t.assessment.finished
+            : mode === 'unit'
+              ? t.unitPassed.title('1')
+              : t.assessment.cityPassed('Fukuoka')
+      }
+      coverage={
+        mode === 'stage'
+          ? t.assessment.paws(2)
+          : mode === 'unit'
+            ? t.assessment.lessons(4)
+            : mode === 'n5'
+              ? t.jlpt.exam('N5')
+              : t.assessment.paws(18)
       }
       outcome={outcome}
       result={result}
       questions={questions}
       passScore={0.8}
       gold={mode === 'n5'}
+      trophy={mode === 'city'}
       onRetry={() =>
         navigate(
           mode === 'n5'

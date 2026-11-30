@@ -27,7 +27,8 @@ import { audioService, localeService, progressService } from '@/services'
 import { t } from '@/strings'
 import styles from './KanaStage.module.css'
 import { scriptOf } from './script'
-import { Milestone, MilestoneHandoff } from '../lesson/Milestone'
+import { Milestone } from '../lesson/Milestone'
+import { KanaMilestoneHandoff } from './KanaMilestoneHandoff'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`
 const copy = t.kanaGate
@@ -92,7 +93,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
   if (ready)
     return (
       <Milestone title={copy.passed} accuracy={1} detail={copy.mastered(KANA_GROUPS.length)}>
-        <MilestoneHandoff title={t.milestone.choose}>
+        <KanaMilestoneHandoff>
           <Button block onClick={() => go(BEGINNER_PAW_PATH)}>
             {copy.basics}
           </Button>
@@ -104,7 +105,7 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
               {copy.resume}
             </Button>
           )}
-        </MilestoneHandoff>
+        </KanaMilestoneHandoff>
       </Milestone>
     )
 
@@ -239,7 +240,7 @@ function KanaAttempt({
             perfect={answers.every((answer, index) => kanaAnswerCorrect(questions[index]!, answer))}
             detail={copy.mastered(KANA_GROUPS.length)}
           >
-            <MilestoneHandoff title={t.milestone.choose}>
+            <KanaMilestoneHandoff>
               <Button block onClick={() => chooseStart(BEGINNER_PAW_PATH)}>
                 {copy.basics}
               </Button>
@@ -251,7 +252,7 @@ function KanaAttempt({
                   {copy.resume}
                 </Button>
               )}
-            </MilestoneHandoff>
+            </KanaMilestoneHandoff>
           </Milestone>
         )
       }

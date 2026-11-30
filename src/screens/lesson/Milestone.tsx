@@ -10,7 +10,6 @@ import { LessonCelebration } from './LessonCelebration'
 import { Award, BadgeRow, Banner, Summary, type SummaryStat } from './Summary'
 import layout from './Lesson.module.css'
 import styles from './Milestone.module.css'
-import { MilestoneTrophyMoment } from './MilestoneTrophy'
 
 export function TicketPassed({
   title,
@@ -75,8 +74,8 @@ export function Milestone({
   outcome?: Outcome
   children: ReactNode
 }) {
-  const [step, setStep] = useState<'praise' | 'trophy' | 'score' | 'rewards' | 'next'>(() =>
-    reducedMotion() ? 'trophy' : 'praise',
+  const [step, setStep] = useState<'praise' | 'score' | 'rewards' | 'next'>(() =>
+    reducedMotion() ? 'score' : 'praise',
   )
   const rewards =
     outcome && (outcome.kobanGained > 0 || outcome.kobanCapped || outcome.badges.length > 0)
@@ -90,22 +89,17 @@ export function Milestone({
   useCueOnMount('celebrate')
   if (step === 'praise') {
     return (
-      <LessonCelebration accuracy={accuracy} perfect={perfect} onDone={() => setStep('trophy')} />
+      <LessonCelebration accuracy={accuracy} perfect={perfect} onDone={() => setStep('score')} />
     )
   }
-  if (step === 'trophy')
-    return <MilestoneTrophyMoment title={title} onDone={() => setStep('score')} />
   if (step === 'next') return children
   return (
     <main className={cx(layout.summary, layout.celebration)} data-milestone-step={step}>
       <div className={cx(layout.summaryBody, layout.scoreBody)}>
         {step === 'score' ? (
           <>
-            <Banner celebrate milestone />
-            <div className={layout.center}>
-              {label && <span className={layout.microGold}>{label}</span>}
-              <h1 className={layout.display}>{title}</h1>
-            </div>
+            <Banner celebrate milestone title={title} />
+            {label && <span className={layout.microGold}>{label}</span>}
             {highlight}
             <div className={cx(layout.awards, layout.scoreAwards)}>
               {awards.map((stat, index) => (
@@ -149,11 +143,13 @@ export function MilestoneHandoff({
   title,
   detail,
   highlight,
+  introduction = false,
   children,
 }: {
   title: string
   detail?: ReactNode
   highlight?: ReactNode
+  introduction?: boolean
   children: ReactNode
 }) {
   const [talking, setTalking] = useState(() => !reducedMotion())
@@ -173,7 +169,7 @@ export function MilestoneHandoff({
   return (
     <main className={layout.summary} data-milestone-step="next">
       <div className={cx(layout.summaryBody, styles.handoff)}>
-        <div className={styles.scene}>
+        <div className={cx(styles.scene, introduction && styles.introduction)}>
           <div className={styles.guide}>
             <h1 className={layout.title}>{title}</h1>
           </div>

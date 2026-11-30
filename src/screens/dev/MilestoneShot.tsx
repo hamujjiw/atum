@@ -6,6 +6,8 @@ import type { TestOutcome } from '@/services/types'
 import { t } from '@/strings'
 import { Milestone, MilestoneHandoff, TicketPassed } from '../lesson/Milestone'
 import { UnitPassed } from '../lesson/UnitPassed'
+import { KanaMilestoneHandoff } from '../kana/KanaMilestoneHandoff'
+import { PawSummary } from '../lesson/PawSummary'
 
 /** Demo-only fixtures use the actual result components without saving progress. */
 export function MilestoneShot({ kind }: { kind: string }) {
@@ -25,6 +27,27 @@ export function MilestoneShot({ kind }: { kind: string }) {
     kobanBefore: 8,
     kobanCapped: false,
   }
+  if (kind === 'paw')
+    return (
+      <PawSummary
+        number={1}
+        milestone
+        play={{
+          accuracy: 1,
+          perfect: true,
+          durationMs: 198000,
+          answers: Array.from({ length: 11 }, (_, index) => ({
+            questionId: `paw-palm-${index}`,
+            itemIds: [],
+            correct: true,
+          })),
+        }}
+        outcome={outcome}
+        learning={{ label: t.paw01.title, kind: 'steps', before: 11, done: 12, total: 13 }}
+        questionCount={11}
+        onContinue={go}
+      />
+    )
   if (kind === 'skip')
     return (
       <UnitPassed
@@ -58,6 +81,19 @@ export function MilestoneShot({ kind }: { kind: string }) {
     )
   const title = kana ? t.kanaGate.passed : t.placement.cityPassed('Fukuoka')
   const detail = kana ? t.kanaGate.mastered(KANA_GROUPS.length) : t.placement.cityScore(30, 30)
+  if (kana)
+    return (
+      <Milestone title={title} accuracy={1} perfect detail={detail}>
+        <KanaMilestoneHandoff>
+          <Button block onClick={go}>
+            {t.kanaGate.basics}
+          </Button>
+          <Button block variant="secondary" onClick={() => navigate('/tes')}>
+            {t.kanaGate.findLevel}
+          </Button>
+        </KanaMilestoneHandoff>
+      </Milestone>
+    )
   return (
     <Milestone title={title} accuracy={1} perfect detail={detail}>
       <MilestoneHandoff title={kana ? t.milestone.choose : t.milestone.city('Hiroshima')}>

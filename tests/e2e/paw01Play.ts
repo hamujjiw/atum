@@ -96,7 +96,10 @@ export async function settle01(page: Page) {
 /** Ringkasan sesi lalu layar sesudahnya. */
 export async function leave01(page: Page) {
   await expect(
-    page.getByRole('heading', { name: /^(?:Pelajaran selesai!|Nilai sempurna!)$/ }),
+    // Owner's milestone rule (30 Nov): the final palm uses its Paw result title.
+    page.getByRole('heading', {
+      name: /^(?:Pelajaran selesai!|Nilai sempurna!|Paw \d+ selesai!)$/,
+    }),
   ).toBeVisible()
   await leaveSummary(page)
 }

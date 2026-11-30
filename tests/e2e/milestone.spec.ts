@@ -1,8 +1,14 @@
 import { expect, test, type Page } from './base'
-import { accountState, seedAccount } from './accounts'
+import { accountState, passedKana, seedAccount } from './accounts'
+import { paw01 } from '../../src/domain/paw01'
+import { play01 } from './paw01Play'
 
 const next = (page: Page) => page.getByRole('button', { name: 'Lanjut', exact: true })
 const guide = (page: Page) => page.locator('[data-milestone-step="next"]')
+const fixture = (kind: string) =>
+  ['unit', 'stage', 'city'].includes(kind)
+    ? `/_hasil-tes?mode=${kind}&score=100`
+    : `/_ringkasan?mode=milestone&kind=${kind}`
 
 // Owner request (30 Nov): celebrate like lesson finish, then Atum + the user's cat
 // guide the next action on a separate screen; keep results and earned rewards.
@@ -11,17 +17,19 @@ for (const viewport of [
   { width: 375, height: 660 },
   { width: 1280, height: 800 },
 ]) {
-  for (const kind of ['skip', 'ticket', 'kana', 'placement']) {
+  for (const kind of ['skip', 'ticket', 'kana', 'placement', 'paw', 'unit', 'stage', 'city']) {
     test(`${kind}: result precedes two-cat guidance at ${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport)
       await page.emulateMedia({ reducedMotion: 'reduce' })
       const state = accountState('new')
       if (state.user) state.user.mascot = 'miko'
       await seedAccount(page, state)
-      await page.goto(`/_ringkasan?mode=milestone&kind=${kind}`)
+      await page.goto(fixture(kind))
       await expect(page.locator('[data-summary-step="praise"]')).toHaveCount(0)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(page.locator('[data-cat-ribbon]')).toBeVisible()
+      await expect(page.locator('[class*="bannerBand"] h1')).toBeVisible()
+      await expect(page.locator('[data-milestone-trophy]')).toHaveCount(0)
       await expect(guide(page)).toHaveCount(0)
       await fits(page)
       for (const tail of await page.locator('[class*="bannerTail"]').all()) {
@@ -34,7 +42,9 @@ for (const viewport of [
         await expect(page.getByText('100%', { exact: true })).toBeVisible()
       }
       let sawRewards = false
-      for (let step = 0; step < 5 && !(await guide(page).count()); step++) {
+      let sawUnlock = false
+      for (let step = 0; step < 8 && !(await guide(page).count()); step++) {
+        sawUnlock ||= (await page.locator('[data-milestone-step="unlock"]').count()) > 0
         sawRewards ||= (await page.getByText(/^\+\d+ koban$/).count()) > 0
         await next(page).click()
         await fits(page)
@@ -47,6 +57,10 @@ for (const viewport of [
       await expect(guide(page).getByRole('button').first()).toBeVisible()
       if (kind === 'ticket' || kind === 'skip') expect(sawRewards).toBe(true)
       if (kind === 'kana') {
+        expect(sawUnlock).toBe(true)
+        await expect(guide(page).getByRole('heading')).toHaveText(
+          'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.',
+        )
         await expect(
           page.getByRole('button', { name: 'Mulai dari dasar N5', exact: true }),
         ).toBeVisible()
@@ -81,12 +95,7 @@ test('milestone close-up keeps the adopted cat and costume, then settles above a
     'hide',
   )
   await page.clock.runFor(400)
-  const trophy = page.locator('[data-milestone-trophy]')
-  await expect(trophy).toBeVisible()
-  const hero = (await trophy.boundingBox())!
-  expect(hero.width).toBeGreaterThan(200)
-  expect(Math.abs(hero.x + hero.width / 2 - 375 / 2)).toBeLessThan(2)
-  await page.clock.runFor(2300)
+  await expect(page.locator('[data-milestone-trophy]')).toHaveCount(0)
   const ribbon = page.locator('[data-cat-ribbon]')
   await expect(ribbon.locator('[data-cat]')).toHaveAttribute('data-cat', 'miko')
   await expect(ribbon.locator('.set-head')).toHaveCount(1)
@@ -101,7 +110,78 @@ test('milestone close-up keeps the adopted cat and costume, then settles above a
   await expect(guide(page).locator('[data-cat="atum"]')).toHaveCount(1)
   await page.clock.runFor(900)
   await expect(guide(page).locator('[data-cat="miko"]')).toHaveAttribute('data-reaction', 'correct')
-  await expect(guide(page).locator('[data-cat="atum"]')).toHaveAttribute('data-talking', 'true')
+  await expect(guide(page).locator('[data-cat]').last()).toHaveAttribute('data-cat', 'atum')
+  await expect(guide(page).locator('[data-cat]').last()).toHaveAttribute('data-talking', 'true')
+})
+
+test('only the city exam has a centered trophy moment', async ({ page }) => {
+  await seedAccount(page, accountState('new'))
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(fixture('city'))
+  const trophy = page.locator('[data-milestone-trophy]')
+  await expect(trophy).toBeVisible()
+  const hero = (await trophy.boundingBox())!
+  expect(hero.width).toBeGreaterThan(200)
+  expect(Math.abs(hero.x + hero.width / 2 - 375 / 2)).toBeLessThan(2)
+  await expect(page.locator('[data-cat-ribbon]')).toBeVisible()
+})
+
+test('kana unlock animation finishes in place and introduces Atum before choosing a path', async ({
+  page,
+}) => {
+  await seedAccount(page, accountState('new'))
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(fixture('kana'))
+  await expect(page.locator('[data-cat-ribbon]')).toBeVisible()
+  await next(page).click()
+  const unlock = page.locator('[data-milestone-step="unlock"]')
+  await expect(unlock.getByRole('heading')).toHaveText('Paw terbuka!')
+  await expect
+    .poll(() =>
+      unlock.locator('span[class^="_lock_"]').evaluate((el) => getComputedStyle(el).opacity),
+    )
+    .toBe('0')
+  await expect(unlock).toBeVisible()
+  await next(page).click()
+  await expect(guide(page).getByRole('heading')).toContainText('Aku Atum')
+  await expect(guide(page).locator('[data-cat]').last()).toHaveAttribute('data-cat', 'atum')
+  await expect(guide(page).locator('[data-cat]').last()).toHaveAttribute('data-talking', 'true')
+  await fits(page)
+})
+
+test('finishing the actual Paw palm celebrates only after saving its final evidence', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  state.progress.kana = passedKana()
+  for (const step of paw01.steps.filter(({ key }) => key !== 'palm' && key !== 'review')) {
+    state.progress.lessons[`paw-01:${step.key}`] = {
+      sessionsDone: step.sessions!.length,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      completedAt: Date.now(),
+    }
+  }
+  await seedAccount(page, state)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/pelajaran/paw-01?langkah=palm')
+  await play01(page, 'palm', 0)
+  await expect(page.getByRole('heading', { name: 'Paw 1 selesai!', exact: true })).toBeVisible()
+  await expect(page.locator('[data-milestone-trophy]')).toHaveCount(0)
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem('atum:v1')!).progress.lessons['paw-01:palm'].sessionsDone,
+      ),
+    )
+    .toBe(1)
+  for (let step = 0; step < 8 && !(await guide(page).count()); step++) await next(page).click()
+  await expect(guide(page)).toBeVisible()
+  await next(page).click()
+  await expect(page).toHaveURL(/\/belajar$/)
 })
 
 async function fits(page: Page) {

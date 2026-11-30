@@ -463,6 +463,9 @@ export const t: Strings = {
 
   milestone: {
     choose: 'Where do you want to start?',
+    pawUnlocked: 'Paws unlocked!',
+    pawPassed: (number) => `Paw ${number} complete!`,
+    introduction: 'I’m Atum, your friend from Fukuoka to the next city.',
     next: (destination) => `On to ${destination}!`,
     city: (name) => `${name} is waiting for you!`,
     start: 'You’re ready to keep learning!',

@@ -2,16 +2,14 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import type { Card, Item, Question, TypeQuestion } from '@/domain/content'
-import { bestCombo } from '@/domain/combo'
 import { pawEvidence, pawReviewReady, pawSessionsDone } from '@/domain/paw01'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { finishPawStep } from '@/services/local/progressService'
 import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
-import { resultStats, newItemsText } from './format'
 import { NotReady } from './NotReady'
-import { Summary, SummaryButton } from './Summary'
+import { PawSummary } from './PawSummary'
 
 const copy = t.paw01
 
@@ -115,13 +113,12 @@ export function PawFlow({
       )
     }
     return (
-      <Summary
-        title={play.perfect ? t.summary.perfectTitle : t.summary.title}
-        subtitle={copy.wrongAttempts(play.answers.filter((answer) => !answer.correct).length)}
-        perfect={play.perfect}
-        combo={bestCombo(play.answers)}
-        accuracy={play.accuracy}
+      <PawSummary
+        number={Number(id.replace('paw-', ''))}
+        milestone={step.key === 'palm' && current.index === current.total - 1}
+        play={play}
         outcome={outcome}
+        questionCount={session.questions.length}
         learning={{
           label: title,
           kind: 'steps',
@@ -129,20 +126,12 @@ export function PawFlow({
           done: replay === -1 ? section + 1 : passedPlays,
           total: plays.length,
         }}
-        stats={resultStats({ ...play, xp: outcome.xpGained, questions: session.questions.length })}
-        items={newItemsText(outcome.newItems)}
-        actions={
-          <SummaryButton
-            onClick={() => {
-              if (single) return exit()
-              setSection(section + 1)
-              setAttempt(0)
-              setResult(undefined)
-            }}
-          >
-            {t.common.continue}
-          </SummaryButton>
-        }
+        onContinue={() => {
+          if (single) return exit()
+          setSection(section + 1)
+          setAttempt(0)
+          setResult(undefined)
+        }}
       />
     )
   }

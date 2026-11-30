@@ -23,6 +23,9 @@ export async function seedVerifiedKana(page: Page) {
     localStorage.setItem('atum:v1', JSON.stringify(state))
   }, passedKana())
   await page.goto('/persiapan-kana')
+  // Owner's milestone flow (30 Nov): result → Paw unlock → Atum's path choices.
+  await page.locator('[data-milestone-step="score"] button').click()
+  await page.locator('[data-milestone-step="unlock"] button').click()
 }
 
 export function accountState(account: Account, now = Date.now()): AppState {

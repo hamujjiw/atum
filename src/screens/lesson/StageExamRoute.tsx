@@ -87,6 +87,7 @@ export function StageExamRoute() {
   return (
     <AssessmentSummary
       label={stage.exam.title}
+      trophy={cityFinal}
       title={
         cityFinal && city
           ? t.assessment.cityPassed(city.name)

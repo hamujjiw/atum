@@ -23,6 +23,7 @@ interface AssessmentSummaryProps {
   questions: Question[]
   passScore: number
   gold?: boolean
+  trophy?: boolean
   nextLabel?: string
   onRetry: () => void
   onMap: () => void
@@ -40,6 +41,7 @@ export function AssessmentSummary({
   questions,
   passScore,
   gold = false,
+  trophy = false,
   nextLabel,
   onRetry,
   onMap,
@@ -72,6 +74,7 @@ export function AssessmentSummary({
           outcome={outcome}
           mood={outcome.passed ? 'cheer' : 'sad'}
           celebrate={outcome.passed}
+          trophy={outcome.passed && trophy}
           accuracy={outcome.score}
           perfect={result.perfect}
           scoreLabel={t.summary.score}

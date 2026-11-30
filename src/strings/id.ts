@@ -482,6 +482,9 @@ export const t = {
 
   milestone: {
     choose: 'Mau mulai dari mana?',
+    pawUnlocked: 'Paw terbuka!',
+    pawPassed: (number: number) => `Paw ${number} selesai!`,
+    introduction: 'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.',
     next: (destination: string) => `Yuk, lanjut ke ${destination}!`,
     city: (name: string) => `${name} menantimu!`,
     start: 'Kamu siap lanjut belajar!',
