@@ -736,6 +736,7 @@
 @media (min-width: 1024px) {
   .top,
   .body,
+  .marker,
   .dock {
     width: 100%;
     max-width: 680px;
@@ -756,9 +757,12 @@
     margin: auto auto var(--space-6);
   }
 
-  .screen > .body {
+  .screen > :is(.body, .marker) {
     flex: 0 0 auto;
     padding-top: 0;
+  }
+
+  .screen > .body {
     gap: var(--space-6);
   }
 
