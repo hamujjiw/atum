@@ -100,6 +100,26 @@
   text-wrap: balance;
 }
 
+@media (max-width: 1023px) {
+  .scene {
+    --guide-cat: min(74vw, 300px);
+
+    height: 340px;
+  }
+
+  .scene.introduction {
+    height: 380px;
+  }
+
+  .cats > span:first-child {
+    left: calc(25% - var(--guide-cat) / 2);
+  }
+
+  .cats > span:last-child {
+    left: calc(75% - var(--guide-cat) / 2);
+  }
+}
+
 @media (min-height: 820px) and (max-width: 1023px) {
   .handoff.handoff {
     justify-content: center;

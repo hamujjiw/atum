@@ -73,7 +73,21 @@ for (const viewport of [
         ).toBe(1)
       }
       const cat = (await guide(page).locator('[data-cat="miko"]').boundingBox())!
-      expect(cat.width).toBeGreaterThan(viewport.width >= 1024 ? 480 : 300)
+      if (viewport.width >= 1024) expect(cat.width).toBeGreaterThan(480)
+      else {
+        // Owner correction (30 Nov): smaller mobile cats need a clear gap, not touching heads.
+        const userHead = (await guide(page)
+          .locator('[data-cat="miko"] .head')
+          .first()
+          .boundingBox())!
+        const atumHead = (await guide(page)
+          .locator('[data-cat="atum"] .head')
+          .first()
+          .boundingBox())!
+        expect(atumHead.x - userHead.x - userHead.width).toBeGreaterThanOrEqual(16)
+        expect(userHead.x).toBeGreaterThanOrEqual(0)
+        expect(atumHead.x + atumHead.width).toBeLessThanOrEqual(viewport.width)
+      }
       await expect(guide(page).getByRole('button').first()).toBeVisible()
       if (kind === 'ticket' || kind === 'skip') expect(sawRewards).toBe(true)
       if (kind === 'kana') {
