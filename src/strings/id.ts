@@ -585,6 +585,7 @@ export const t = {
       `Papan stasiun ${name} (${kanji})${level ? ` · ${level}` : ''}`,
     change: 'Ganti kota',
     pickerTitle: 'Kota',
+    levelPickerTitle: 'Tingkat JLPT',
     number: (n: number, total: number) => `Kota ${n} dari ${total}`,
     numberLevel: (n: number, level: string) => `Kota ${n} · ${level}`,
     canDoTitle: 'Setelah kota ini kamu bisa',

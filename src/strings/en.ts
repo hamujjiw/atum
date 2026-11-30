@@ -563,6 +563,7 @@ export const t: Strings = {
       `${name} station sign (${kanji})${level ? ` · ${level}` : ''}`,
     change: 'Change city',
     pickerTitle: 'Cities',
+    levelPickerTitle: 'JLPT level',
     number: (n: number, total: number) => `City ${n} of ${total}`,
     numberLevel: (n: number, level: string) => `City ${n} · ${level}`,
     canDoTitle: 'After this city you can',

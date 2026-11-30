@@ -12,6 +12,8 @@ const known = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
 const cell = (page: Page, word: string) =>
   page.getByRole('button', { name: new RegExp(`^${word}, `) }).first()
 const city = (page: Page, name: string) => page.getByRole('radio', { name, exact: true })
+const level = (page: Page, name: string) =>
+  page.getByRole('radiogroup', { name: 'Tingkat JLPT' }).getByRole('radio', { name, exact: true })
 
 test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama dengan peta', () => {
   const ids = pawWordSections.flatMap((section) => section.words.map((word) => word.id))
@@ -95,6 +97,7 @@ test('Okayama belum tampil di tab Kata sebelum Paw 36 selesai', async ({ page })
   await page.goto('/kata')
   await page.getByRole('button', { name: /^Lihat \d+ Paw berikutnya$/ }).click()
   await expect(city(page, 'Fukuoka')).toBeChecked()
+  await expect(level(page, 'N4')).toHaveCount(0)
   for (const name of ['Hiroshima', 'Okayama', 'Kobe']) await expect(city(page, name)).toHaveCount(0)
 })
 
@@ -104,7 +107,9 @@ test('Okayama tampil di tab Kata setelah Paw 36 selesai', async ({ page }) => {
     state.progress.lessons[`paw-${String(paw).padStart(2, '0')}:palm`] = evidence
   await seedAccount(page, state)
   await page.goto('/kata')
+  await expect(level(page, 'N4')).toBeChecked()
   await expect(city(page, 'Okayama')).toBeChecked()
+  await expect(city(page, 'Fukuoka')).toHaveCount(0)
   await expect(page.getByText(/Paw 37 · /)).toBeVisible()
   await expect(page.getByText(/Paw 38 · /)).toBeVisible()
   await expect(page.getByText(/Paw 39 · /)).toHaveCount(0)
@@ -143,7 +148,9 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await page.goto('/kota')
   await expect(page.getByRole('button', { name: /Hiroshima/ }).first()).toBeVisible()
   await page.goto('/kata')
+  await expect(level(page, 'N5')).toBeChecked()
   await expect(city(page, 'Hiroshima')).toBeChecked()
+  await expect(city(page, 'Okayama')).toHaveCount(0)
   await expect(city(page, 'Kobe')).toHaveCount(0)
   await expect(page.getByText(/^Paw 19 · /)).toBeVisible()
   await expect(page.getByText(/^Paw 1 · /)).toHaveCount(0)
@@ -166,13 +173,18 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '2 kata sudah kamu kumpulkan.',
   )
-  await expect(page.getByText('N5', { exact: true })).toBeVisible()
-  await city(page, 'Okayama').click()
-  await expect(page.getByText('N4', { exact: true })).toBeVisible()
+  const progress = page.getByRole('progressbar').locator('..')
+  await expect(progress.getByText('N5', { exact: true })).toBeVisible()
+  await level(page, 'N4').click()
+  await expect(city(page, 'Okayama')).toBeChecked()
+  for (const name of ['Fukuoka', 'Hiroshima', 'Kobe']) await expect(city(page, name)).toHaveCount(0)
+  await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveAccessibleName('0 dari 420 kata dikenalkan')
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '0 kata sudah kamu kumpulkan.',
   )
+  await level(page, 'N5').click()
+  await expect(city(page, 'Hiroshima')).toBeChecked()
 })
 
 test('Hiroshima yang terbuka lewat tes tiket tampil di tab Kata', async ({ page }) => {
@@ -198,7 +210,10 @@ test('tab Huruf Kanji: hanya kota terbuka yang bisa dipilih, dengan progres kota
   await expect(city(page, 'Fukuoka')).toBeChecked()
   await expect(page.getByRole('progressbar', { name: 'Fukuoka: 0 / 54 tercap' })).toBeVisible()
   for (const name of ['Hiroshima', 'Okayama']) await expect(city(page, name)).toHaveCount(0)
+  await level(page, 'N4').click()
   await expect(city(page, 'Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
+  await expect(city(page, 'Kobe')).toBeChecked()
+  await expect(city(page, 'Fukuoka')).toHaveCount(0)
 })
 
 test('tab Huruf Kanji: progres N4 Okayama tersedia setelah kotanya terbuka', async ({ page }) => {
@@ -213,6 +228,9 @@ test('tab Huruf Kanji: progres N4 Okayama tersedia setelah kotanya terbuka', asy
     .first()
     .click()
   await expect(city(page, 'Okayama')).toBeChecked()
+  await expect(level(page, 'N4')).toBeChecked()
   await expect(page.getByRole('progressbar', { name: 'Okayama: 0 / 96 tercap' })).toBeVisible()
-  await expect(page.getByText('N4', { exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('progressbar').locator('..').getByText('N4', { exact: true }),
+  ).toBeVisible()
 })

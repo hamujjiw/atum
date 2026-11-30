@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
-import { Segmented } from '@/components/app/Segmented'
+import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { BottomSheet, Button, Jp } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
 import { citiesOf } from '@/domain/city'
@@ -59,7 +59,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
-  const { options, value, select, city } = useCollectionCity(
+  const { value, city, picker } = useCollectionCity(
     kobe
       ? {
           value: kobe.id,
@@ -93,7 +93,7 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
     <AidContext value={PLACEMENT_AID}>
       <section className={styles.hero}>
         <h1 className="sr-only">{t.kana.kanjiTitle}</h1>
-        <Segmented label={t.city.pickerTitle} options={options} value={value} onChange={select} />
+        <CollectionPicker {...picker} />
         <CollectionProgress
           level={city?.jlptLevel}
           count={stamped}

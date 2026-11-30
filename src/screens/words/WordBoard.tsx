@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
-import { Segmented } from '@/components/app/Segmented'
+import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
@@ -46,7 +46,12 @@ export function WordBoard() {
   const record = (id: string) => srs.items[id]
   const introduced = (id: string) => Boolean(srs.items[id])
   const learnedKanji = useMemo(() => learnedKanjiOf(srs.items), [srs.items])
-  const { open: openCities, options, value, select, city } = useCollectionCity()
+  const {
+    open: openCities,
+    value,
+    city,
+    picker,
+  } = useCollectionCity(undefined, () => setShowAll(false))
   const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const canPractice = pawWordCount(openCities, srs.items).introduced > 0
@@ -80,16 +85,7 @@ export function WordBoard() {
     <main className={page.page}>
       <section className={styles.hero}>
         <h1 className={page.title}>{t.words.heading}</h1>
-        <Segmented
-          label={t.city.pickerTitle}
-          options={options}
-          value={value}
-          onChange={(next) => {
-            if (next === value) return
-            select(next)
-            setShowAll(false)
-          }}
-        />
+        <CollectionPicker {...picker} />
         <CollectionProgress
           level={city?.jlptLevel}
           count={learned}
