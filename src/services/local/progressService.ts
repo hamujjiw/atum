@@ -1,4 +1,5 @@
 import { cleanCatName } from '@/domain/catLook'
+import { cleanNickname } from '@/domain/nickname'
 import {
   buy,
   CLOSET_VERSION,
@@ -1077,6 +1078,16 @@ export const progressService: ProgressService = {
       else delete settings.catName
       return { ...state, user: { ...state.user, settings } }
     })
+  },
+
+  async setDisplayName(name) {
+    const displayName = cleanNickname(name)
+    if (!displayName) return
+    store.setState((state) =>
+      state.user && state.user.displayName !== displayName
+        ? { ...state, user: { ...state.user, displayName } }
+        : state,
+    )
   },
 
   async setWear(id) {
