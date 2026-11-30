@@ -272,12 +272,17 @@ export function LessonPlayer({
       const startsBare =
         next !== null &&
         questions[next.index]?.bare === true &&
-        !(previous && questions[previous.index]?.bare)
+        !(previous && questions[previous.index]?.bare) &&
+        // Tes penempatan berselang-seling per kelompok Paw, jadi penanda tanpa bantuan cukup sekali.
+        !(
+          silent &&
+          nextRun.entries.slice(0, nextRun.position).some((entry) => questions[entry.index]?.bare)
+        )
       setRun(nextRun)
       setPraise(randomPraise())
       setPhase(isFirstRetry(nextRun) || startsBare ? 'marker' : 'answering')
     },
-    [finish, questions],
+    [finish, questions, silent],
   )
 
   const grade = (correct: boolean) => {

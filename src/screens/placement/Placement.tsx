@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router'
 import { LearningHandoff } from '@/components/app/LearningHandoff'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { Button } from '@/components/ui'
-import { cityPlacementOutcome, placementCities } from '@/domain/cityPlacement'
+import { cityPlacementOutcome, placementCities, placementReach } from '@/domain/cityPlacement'
 import { KANA_STAGE_PATH } from '@/domain/kanaGate'
 import { placementCostumes, type SetId } from '@/domain/costume'
 import { progressService } from '@/services'
@@ -26,7 +26,16 @@ export function Placement() {
   const correct = result?.answers.filter((answer) => answer.correct).length ?? 0
   const passed = Boolean(result) && correct >= Math.ceil(exam.questions.length * exam.passScore)
   const nextCity = passed ? placementCities[cityIndex + 1] : undefined
-  const outcome = cityPlacementOutcome(cityIndex, passed)
+  const reach = result
+    ? placementReach(
+        city.id,
+        exam.questions.map((question) => question.id),
+        result.answers,
+      )
+    : 0
+  const outcome = cityPlacementOutcome(cityIndex, passed, reach)
+  const startCode = outcome.startUnit.slice('paw-'.length)
+  const partial = !passed && reach > 0
 
   const begin = async () => {
     setBusy(true)
@@ -95,7 +104,13 @@ export function Placement() {
 
   return (
     <LearningHandoff
-      title={passed ? t.placement.cityPassed(city.name) : t.placement.cityStart(city.name)}
+      title={
+        passed
+          ? t.placement.cityPassed(city.name)
+          : partial
+            ? t.placement.pawStart(startCode)
+            : t.placement.cityStart(city.name)
+      }
       highlight={
         passed ? (
           <span className={`${jlpt.glass} ${styles.level}`}>{t.placement.levels[city.level]}</span>
@@ -109,7 +124,9 @@ export function Placement() {
           ? t.placement.startNextCity(nextCity.name)
           : passed
             ? t.placement.startLearning
-            : t.placement.startCity(city.name)}
+            : partial
+              ? t.placement.startPaw(startCode)
+              : t.placement.startCity(city.name)}
       </Button>
       {nextCity && (
         <Button

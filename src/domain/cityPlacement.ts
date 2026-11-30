@@ -1,5 +1,11 @@
 import { HIDDEN_CITIES } from './city'
-import { PAW_CITY_EXAM, PAW_HIROSHIMA_EXAM, PAW_OKAYAMA_EXAM, pawsOfCity } from './pawMap'
+import {
+  PAW_CITY_EXAM,
+  PAW_HIROSHIMA_EXAM,
+  PAW_OKAYAMA_EXAM,
+  PAWS_PER_STAGE,
+  pawsOfCity,
+} from './pawMap'
 
 /** A passed live city is the smallest skippable placement block. */
 export const placementCities = [
@@ -8,15 +14,45 @@ export const placementCities = [
   { id: 'okayama', name: 'Okayama', exam: PAW_OKAYAMA_EXAM, level: 'earlyN4' as const },
 ].filter((city) => !HIDDEN_CITIES.includes(city.id))
 
-export function cityPlacementOutcome(cityIndex: number, passed: boolean) {
+/** Salah sebanyak ini di satu kelompok Paw menghentikan Paw yang dibuka tes penempatan. */
+export const PLACEMENT_GROUP_MISTAKES = 2
+
+/**
+ * Jumlah Paw kota yang dikuasai menurut tes kotanya: soal berurutan per kelompok Paw (satu tahap peta), dan Paw
+ * terbuka sampai tepat sebelum kelompok pertama dengan banyak salah. Soal yang belum dijawab dihitung salah.
+ */
+export function placementReach(
+  cityId: string,
+  questionIds: readonly string[],
+  answers: readonly { questionId: string; correct: boolean }[],
+): number {
+  const paws = pawsOfCity(cityId).map((paw) => paw.id)
+  const first = new Map<string, boolean>()
+  for (const answer of answers)
+    if (!first.has(answer.questionId)) first.set(answer.questionId, answer.correct)
+  for (let start = 0; start < paws.length; start += PAWS_PER_STAGE) {
+    const group = paws.slice(start, start + PAWS_PER_STAGE)
+    const wrong = questionIds.filter(
+      (id) => group.includes(id.split(':')[0]!) && first.get(id) !== true,
+    ).length
+    if (wrong >= PLACEMENT_GROUP_MISTAKES) return start
+  }
+  return paws.length
+}
+
+export function cityPlacementOutcome(cityIndex: number, passed: boolean, reach = 0) {
   const city = placementCities[cityIndex]
   if (!city) throw new Error('Unknown placement city')
   const next = passed ? placementCities[cityIndex + 1] : undefined
   const completed = placementCities.slice(0, cityIndex + (passed ? 1 : 0))
-  const skippedUnitIds = completed.flatMap((entry) => pawsOfCity(entry.id).map((paw) => paw.id))
   const startPaws = pawsOfCity(next?.id ?? city.id)
+  const known = passed ? 0 : Math.min(Math.max(reach, 0), startPaws.length - 1)
+  const skippedUnitIds = [
+    ...completed.flatMap((entry) => pawsOfCity(entry.id).map((paw) => paw.id)),
+    ...startPaws.slice(0, known).map((paw) => paw.id),
+  ]
   const finished = passed && !next
-  const startUnit = finished ? startPaws.at(-1)!.id : startPaws[0]!.id
+  const startUnit = finished ? startPaws.at(-1)!.id : startPaws[known]!.id
   return {
     startUnit,
     skippedUnitIds,
