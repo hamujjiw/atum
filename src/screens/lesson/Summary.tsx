@@ -5,7 +5,6 @@ import { StreakFlame } from '@/components/app/StreakFlame'
 import { StreakWeek } from '@/components/app/StreakWeek'
 import { XpIcon } from '@/components/app/StatsBar'
 import { Button, Card, Cat, Icon, ProgressBar, ProgressRing } from '@/components/ui'
-import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { useCueOnMount } from '@/hooks/useCue'
 import { useScrollTop } from '@/hooks/useScrollTop'
@@ -15,6 +14,7 @@ import type { Outcome } from '@/services/types'
 import { formatNumber, t } from '@/strings'
 import { LessonCelebration } from './LessonCelebration'
 import { MilestoneTrophyMoment } from './MilestoneTrophy'
+import { BadgeCelebration } from './BadgeCelebration'
 import styles from './Lesson.module.css'
 
 export interface SummaryStat {
@@ -280,35 +280,6 @@ function Letters({ text, start, step }: { text: string; start: number; step: num
   )
 }
 
-export function BadgeRow({
-  badges,
-  offset = 0,
-  wait,
-  compact = false,
-}: {
-  badges: BadgeId[]
-  offset?: number
-  wait?: number
-  compact?: boolean
-}) {
-  if (badges.length === 0) return null
-  return (
-    <div className={cx(styles.badgeRow, styles.popIn)} style={delay(wait ?? 860 + offset)}>
-      {badges.map((badge) => (
-        <span
-          key={badge}
-          className={styles.badgeChip}
-          aria-label={`${t.summary.badge}: ${t.badges[badge].name}`}
-        >
-          <Icon name="star" size={18} />
-          {!compact && `${t.summary.badge}: `}
-          {t.badges[badge].name}
-        </span>
-      ))}
-    </div>
-  )
-}
-
 function StreakCount({ current, increased }: { current: number; increased: boolean }) {
   const count = useCountUp(current, 1700, 450, increased ? Math.max(0, current - 1) : current)
   return (
@@ -406,11 +377,12 @@ export function Summary({
 }: SummaryProps) {
   useScrollTop()
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
-  const rewards = koban || outcome.badges.length > 0 || extra || (!learning && items)
+  const rewards = koban || extra || (!learning && items)
   const steps = [
     'score',
     ...(learning || progress ? ['progress'] : []),
     'streak',
+    ...outcome.badges.map((badge) => `badge:${badge}`),
     ...(rewards ? ['rewards'] : []),
   ]
   const [position, setPosition] = useState(() => {
@@ -459,6 +431,9 @@ export function Summary({
 
   if (step === 'score' && welcomed && !trophyDone)
     return <MilestoneTrophyMoment title={title} onDone={() => setTrophyDone(true)} />
+
+  const badge = outcome.badges.find((id) => step === `badge:${id}`)
+  if (badge) return <BadgeCelebration key={badge} badge={badge} actions={footer} />
 
   if (step !== 'score') {
     return (
@@ -522,7 +497,6 @@ export function Summary({
           )}
           {step === 'rewards' && (
             <>
-              <BadgeRow badges={outcome.badges} wait={350} />
               {koban && (
                 <KobanDaily
                   alive

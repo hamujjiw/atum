@@ -27,10 +27,14 @@ const heading = (page: Page, name: string) => page.getByRole('heading', { name, 
 const saved = (page: Page): Promise<AppState> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}'))
 
-// Keputusan bagian ringkasan, 30 Nov: hasil → Paw terbuka → perkenalan Atum → pilihan mulai.
-async function kanaHandoff(page: Page) {
+// Permintaan pemilik 30 Nov: hasil → lencana baru (bila ada) → Paw terbuka → perkenalan Atum.
+async function kanaHandoff(page: Page, newBadge = false) {
   await expect(heading(page, 'Kana lulus')).toBeVisible()
   await tap(page, 'Lanjut').click()
+  if (newBadge) {
+    await expect(page.locator('[data-badge-earned="penakluk-kana"]')).toBeVisible()
+    await tap(page, 'Lanjut').click()
+  }
   await expect(heading(page, 'Paw terbuka!')).toBeVisible()
   await tap(page, 'Lanjut').click()
   await expect(heading(page, 'Aku Atum, temanmu dari Fukuoka ke kota berikutnya.')).toBeVisible()
@@ -160,6 +164,19 @@ test('new learner studies a section, then completes the independent kana test', 
     earned: 50,
     claims: { 'kana:hira': 1, 'kana:kata': 1 },
   })
+  // Owner request, 30 Nov: a newly earned badge has its own screen before the handoff.
+  await tap(page, 'Lanjut').click()
+  await expect(page.locator('[data-badge-earned="penakluk-kana"]')).toBeVisible()
+  await expect(heading(page, 'Penakluk Kana')).toBeVisible()
+  await expect(
+    page.getByText('Dasar hiragana dan katakana sudah kamu kuasai!', { exact: true }),
+  ).toBeVisible()
+  await expect(page.locator('[data-milestone-trophy]')).toHaveCount(0)
+  await tap(page, 'Lanjut').click()
+  await expect(heading(page, 'Paw terbuka!')).toBeVisible()
+  expect((await saved(page)).user?.badges['penakluk-kana']).toBe(
+    completed.user?.badges['penakluk-kana'],
+  )
   await page.goto('/kana')
   const openProgress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
   await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
@@ -358,7 +375,7 @@ test('new learner choosing Hiragana dan katakana goes straight to kana test, the
   await expect(
     page.getByText(`${PAW_KANA_GROUPS.length} dari ${PAW_KANA_GROUPS.length} bagian dikuasai`),
   ).toBeVisible()
-  await kanaHandoff(page)
+  await kanaHandoff(page, true)
 
   // Choosing placement opens /tes directly
   await tap(page, 'Cari levelmu').click()

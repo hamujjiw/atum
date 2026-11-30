@@ -5,12 +5,23 @@ import type { Outcome } from '@/services/types'
 import { t } from '@/strings'
 import { addDays, localDate } from '@/domain/dates'
 import { MilestoneShot } from './MilestoneShot'
+import { BadgeAwards } from '@/screens/lesson/BadgeCelebration'
+import { BADGE_IDS } from '@/domain/progressModel'
 
 /** Pratinjau komponen ringkasan, tanpa menulis progres; hanya tersedia di dev/demo. */
 export function SummaryShot() {
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const mode = params.get('mode') ?? 'paw'
+  if (mode === 'badges') {
+    const badges =
+      params.get('all') === '1'
+        ? [...BADGE_IDS]
+        : BADGE_IDS.filter((id) => (params.get('ids') ?? 'streak-7').split(',').includes(id))
+    return badges.length ? (
+      <BadgeAwards badges={badges} onDone={() => navigate('/belajar')} />
+    ) : null
+  }
   if (mode === 'milestone') return <MilestoneShot kind={params.get('kind') ?? 'skip'} />
   const celebration = mode === 'celebration'
   const accuracy = celebration
@@ -49,7 +60,11 @@ export function SummaryShot() {
       reachedNow: reached,
     },
     streak: { current: Number(params.get('days') ?? 7), increased: params.get('streak') !== '0' },
-    badges: reached ? ['streak-7'] : [],
+    badges: params.has('badges')
+      ? BADGE_IDS.filter((id) => params.get('badges')!.split(',').includes(id))
+      : reached
+        ? ['streak-7']
+        : [],
     kobanGained: capped || mode === 'empty' ? 0 : reached ? 27 : 7,
     kobanToday: capped ? 15 : 7,
     kobanBefore: capped ? 15 : 0,
