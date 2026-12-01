@@ -77,6 +77,11 @@ export function PawFlow({
       if (chosen !== -1) return chosen
     }
     if (replay !== -1) return replay
+    // Admin yang membuka satu langkah tanpa memilih sesi mulai dari sesi pertama langkah itu.
+    if (admin && single) {
+      const chosen = plays.findIndex(({ step }) => step.key === params.get('langkah'))
+      if (chosen !== -1) return chosen
+    }
     const next = plays.findIndex(
       ({ step, index }) => pawSessionsDone(progress, step.key, id) <= index,
     )
@@ -94,7 +99,7 @@ export function PawFlow({
   const questionTotal = plays.reduce((total, { session }) => total + session.questions.length, 0)
   const exit = () => navigate('/belajar')
   if (!current || !step || !session) return <NotReady message={mastered} action={next} />
-  if (step.key === 'review' && !pawReviewReady(progress, undefined, id))
+  if (step.key === 'review' && !admin && !pawReviewReady(progress, undefined, id))
     return <NotReady message={copy.wait} />
   if (result) {
     const { play, outcome } = result
