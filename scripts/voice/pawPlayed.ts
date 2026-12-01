@@ -1,5 +1,5 @@
 // Teks Paw 1 sampai 36 yang benar-benar diputar aplikasi, dari pembangun soal yang sama dengan pemutar: soal dengar
-// (dan tombol pelannya), prompt yang diputar otomatis, kartu kata (dan tombol pelannya), contoh kartu pola, dan
+// (dan tombol pelannya), prompt yang diputar otomatis, kalimat soal baca, kartu kata (dan tombol pelannya), contoh kartu pola, dan
 // pilihan Jepang yang bersuara saat diketuk. Dipakai scripts/voice/texts.mjs lewat Vite.
 import type { Question } from '@/domain/content'
 import { paw01 } from '@/domain/paw01'
@@ -11,12 +11,14 @@ export interface PlayedText {
   paw: number
   text: string
   slow: boolean
+  /** Kalimat soal baca: dapat klip kalau belum ada, tapi tidak memindahkan klip yang sudah ada ke paket lain. */
+  fallback?: boolean
 }
 
 export function pawPlayedTexts(): PlayedText[] {
   const out: PlayedText[] = []
-  const say = (paw: number, text: string | undefined, slow = false) => {
-    if (text) out.push({ paw, text, slow })
+  const say = (paw: number, text: string | undefined, slow = false, fallback = false) => {
+    if (text) out.push({ paw, text, slow, ...(fallback && { fallback }) })
   }
   const questions = (paw: number, list: Question[]) => {
     for (const q of list) {
@@ -26,6 +28,9 @@ export function pawPlayedTexts(): PlayedText[] {
         continue
       }
       if (q.type === 'L01' || q.type === 'L04') say(paw, q.prompt.jp)
+      // Soal baca punya tombol dengar (juga di ujian), jadi kalimatnya perlu klip sendiri.
+      if (q.type === 'L03' && !q.sign && q.showAudio !== false)
+        say(paw, q.prompt.audioText ?? q.prompt.jp, false, true)
       if ('audioText' in q && typeof q.audioText === 'string') say(paw, q.audioText)
       if ('choices' in q && Array.isArray(q.choices))
         for (const choice of q.choices) if (typeof choice === 'string') say(paw, choice)
