@@ -12,6 +12,7 @@ import {
   type Paw02Step,
 } from '@/domain/paw02'
 import { nextPaw } from '@/domain/pawCourse'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
 import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
@@ -91,7 +92,8 @@ function gradeTyped(index: number, question: TypeQuestion, value: string) {
 export function Paw02Lesson() {
   const { progress } = useAppState()
   const navigate = useNavigate()
-  if (!paw02Ready(progress)) {
+  const admin = useAdmin()
+  if (!admin && !paw02Ready(progress)) {
     return (
       <NotReady
         message={copy.locked}

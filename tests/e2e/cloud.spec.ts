@@ -3,6 +3,9 @@ import { CURRICULUM_VERSION, RESET_BEFORE_VERSION } from '../../src/domain/progr
 import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
 import { kanaQuestions, KANA_GROUPS } from '../../src/domain/kanaGate.ts'
 import stagesJson from '../../content/stages.json' with { type: 'json' }
+import paw05 from '../../content/paw-05.json' with { type: 'json' }
+import paw20 from '../../content/paw-20.json' with { type: 'json' }
+import paw40 from '../../content/paw-40.json' with { type: 'json' }
 import { FAKE_GOOGLE_CLIENT, fakeSupabase } from './fakeSupabase.ts'
 import { toMap } from './helpers.ts'
 import { accountState, passedKana, seedAccount, type Account } from './accounts.ts'
@@ -650,6 +653,86 @@ test('akun: melaporkan soal tidak mengganggu soal yang sedang dikerjakan', async
   // Soal dan bilah kemajuan tetap seperti semula.
   await sheet.getByRole('button', { name: 'Tutup' }).first().click()
   await expect(progress).toHaveAttribute('aria-valuenow', before ?? '0')
+})
+
+/** Seperti akun pemilik: hanya sesi pertama jari 1 Paw 1 yang tersimpan. */
+function seedEarlyPaw(server: Awaited<ReturnType<typeof fakeSupabase>>) {
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {
+      'paw-01:one': {
+        completedAt: null,
+        bestAccuracy: 0.8,
+        timesCompleted: 0,
+        sessionsDone: 1,
+        xpEarned: 10,
+      },
+    },
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+}
+
+const LATER_PAWS = [paw05, paw20, paw40].map(({ id, title }) => ({ id, title: title.id }))
+
+for (const viewport of [
+  { width: 375, height: 660 },
+  { width: 1280, height: 800 },
+])
+  test(`akun: admin membuka Paw mana pun dan soalnya milik Paw itu, bukan Paw 1 — ${viewport.width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    const server = await fakeSupabase(page, [RINA])
+    seedProfile(server, RINA.id, 'Rina')
+    seedEarlyPaw(server)
+    server.seed('admins', { user_id: RINA.id })
+    await start(page)
+    await signInWithEmail(page, RINA.email, RINA.password)
+    await toMap(page)
+    for (const paw of LATER_PAWS) {
+      await page.goto(`/pelajaran/${paw.id}?langkah=one`)
+      await expect(page.getByText(paw.title, { exact: true })).toBeVisible()
+      await expect(page.getByText(/^Selesaikan telapak/)).toHaveCount(0)
+      await expect(page).toHaveURL(new RegExp(`/pelajaran/${paw.id}\\?langkah=one$`))
+    }
+    // Langkah yang dipilih tanpa sesi dimulai dari langkah itu, bukan dari jari pertama yang belum selesai.
+    await page.goto(`/pelajaran/${paw20.id}?langkah=one`)
+    const first = await page.locator('body').innerText()
+    await page.goto(`/pelajaran/${paw20.id}?langkah=three`)
+    await expect(page.getByText(paw20.title.id, { exact: true })).toBeVisible()
+    await expect.poll(() => page.locator('body').innerText()).not.toBe(first)
+
+    // Dari peta: jari terkunci Paw mana pun langsung diputar, tanpa layar kunci.
+    await page.goto('/belajar')
+    await page
+      .getByRole('button', { name: /^Pelajaran 2, .*, terkunci$/ })
+      .last()
+      .click()
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /^Mulai/ })
+      .click()
+    await expect(page).toHaveURL(/\/pelajaran\/paw-\d+\?langkah=two&sesi=1$/)
+    expect(page.url()).not.toMatch(/paw-01\?/)
+    await expect(page.getByText(/^Selesaikan telapak/)).toHaveCount(0)
+    await expect(page.getByRole('progressbar').first()).toBeVisible()
+  })
+
+test('akun: pengguna biasa yang membuka Paw terkunci tetap diminta menyelesaikan Paw sebelumnya', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [RINA])
+  seedProfile(server, RINA.id, 'Rina')
+  seedEarlyPaw(server)
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  await page.goto(`/pelajaran/${paw20.id}?langkah=one`)
+  await expect(page.getByText(/^Selesaikan telapak/)).toBeVisible()
+  await page.goto('/pelajaran/paw-02')
+  await expect(page.getByText(/^Selesaikan telapak/)).toBeVisible()
 })
 
 test('akun: pengguna biasa tetap melihat pelajaran terkunci dan tidak punya menu admin', async ({

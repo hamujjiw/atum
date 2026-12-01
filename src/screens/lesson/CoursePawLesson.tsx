@@ -13,6 +13,7 @@ import {
   type CoursePaw,
   type CoursePawStep,
 } from '@/domain/pawCourse'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
 import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
@@ -74,7 +75,9 @@ function cardsFor(step: CoursePawStep): Card[] {
 export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
   const { progress } = useAppState()
   const navigate = useNavigate()
-  if (!coursePawReady(paw, progress)) {
+  // Admin membuka Paw mana pun untuk memeriksa soalnya, seperti pelajaran terkunci di peta.
+  const admin = useAdmin()
+  if (!admin && !coursePawReady(paw, progress)) {
     return (
       <NotReady
         message={copy.locked(titleOf(paw.prev))}
