@@ -204,9 +204,9 @@ for (const file of readdirSync('content')
 }
 // Semua teks Paw yang benar-benar diputar pemutar (soal sesi buatan generator, dialog beberapa kalimat, versi pelan
 // kartu kata, dan pilihan yang bersuara saat diketuk), supaya tidak jatuh ke suara perangkat.
-for (const { paw, text, slow } of pawPlayedTexts()) {
+for (const { paw, text, slow, fallback } of pawPlayedTexts()) {
   const { city, pack } = pawCityAndPack(paw)
-  add(text, slow, pack, false, city)
+  add(text, slow, pack, fallback ?? false, city)
 }
 // Lawan bicara di obrolan dipilih saat aplikasi berjalan, jadi kalimatnya dibuat dengan suara keempat kucing.
 for (const chat of read('content/chats.json').chats) {
