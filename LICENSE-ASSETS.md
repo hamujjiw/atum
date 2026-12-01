@@ -17,7 +17,7 @@ The [MIT License](LICENSE) covers the **source code** of atum only. It does **no
    - `src/assets/voice/`
 4. **Learning content:** the curriculum, lessons, exercises, sentences, translations, character chats, stories, city signs, glossary, and placement tests.
    - `content/`, except `content/strokes.json` and `content/strokes-kanji.json` (see below)
-   - the curriculum specifications in `tools/content-generator/mnn1/`, `tools/content-generator/kota1/`, and `tools/content-generator/kota2/`
+   - every curriculum specification and script under `tools/content-generator/`, in any folder that exists now or is added later (for example `kota1/`, `kota2/`, `mnn1/`, `n4/`, `n5/`, `tegami/`, and the `paw*.py` specifications): the words, sentences, translations, lesson and exam plans, dialogue, letters, and other teaching text they contain. The builder and checker logic in that folder (for example `core.py`, `sessions.py`, `build.py`, `letters.py`, `pedoman.py`, `audit.py`, the `check_*.py` checkers, and tests) stays under the MIT License. Where one file holds both, the data and text in it are reserved and the code around them is MIT.
    - the documents in `docs/`
 5. **Interface text and character writing:** the wording in `src/strings/`, including the characters' lines.
 
