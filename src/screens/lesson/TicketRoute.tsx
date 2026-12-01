@@ -5,6 +5,7 @@ import { Button } from '@/components/ui'
 import { cityStages, ticketWait, TICKET_PASS } from '@/domain/city'
 import { varyTest } from '@/domain/sessionVariety'
 import { ticketQuestions } from '@/domain/ticket'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -51,6 +52,7 @@ export function TicketRoute() {
   const [duration, setDuration] = useState(0)
   const [perfect, setPerfect] = useState(false)
   // Jeda dibaca sekali saat rute dibuka, supaya kegagalan di percobaan ini tidak langsung menutup layar hasil.
+  const admin = useAdmin()
   const [wait] = useState(() => ticketWait(user?.settings.ticketFailedAt?.[target], now))
   const loaded = exams.data?.flatMap((exam) => (exam ? [exam] : []))
   const questions = useMemo(
@@ -70,7 +72,7 @@ export function TicketRoute() {
   if (!to || !from) return <NotReady />
   // Penjaga hanya menahan mulai tes: lulus membuka kota tujuan, dan layar hasilnya tetap harus tampil.
   if (!outcome) {
-    if (to.unlocked || wait > 0) return <NotReady />
+    if (!admin && (to.unlocked || wait > 0)) return <NotReady />
     if (!staticTicket && exams.status === 'loading') return <Loading />
     if ((!staticTicket && (!loaded || loaded.length !== examIds.length)) || questions.length === 0)
       return <NotReady />

@@ -12,6 +12,8 @@ export function useCourseView() {
   const kanaReady = kanaPassed(progress.kana)
   return useMemo(() => {
     const view = buildCourseView(course, progress, kanaReady, admin)
+    // Kota yang belum rilis hanya tampil untuk admin (berlabel "Belum rilis" di Pilih kota).
+    if (admin) return view
     return { ...view, cities: view.cities.filter((city) => !HIDDEN_CITIES.includes(city.meta.id)) }
   }, [progress, kanaReady, admin])
 }

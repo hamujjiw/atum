@@ -6,6 +6,7 @@ import { kanaPassed } from '@/domain/kanaGate'
 import { kanjiOrder, kanjiSessionDictionary, planKanjiSession } from '@/domain/kanjiSession'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { aidOn } from '@/hooks/useReadingAid'
 import { audioService, progressService } from '@/services'
@@ -43,9 +44,10 @@ export function KanaSession({ mode }: { mode: Mode }) {
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
 
+  const admin = useAdmin()
   const back = () => navigate('/kana', { replace: true, state: { script: kanaScript } })
 
-  if (kanaScript === 'kanji' && !kanaPassed(progress.kana))
+  if (kanaScript === 'kanji' && !admin && !kanaPassed(progress.kana))
     return <Navigate to="/kana" replace state={{ kanaLocked: true }} />
 
   if (!kanaScript || !plan || plan.questions.length === 0) {

@@ -7,7 +7,8 @@ import { sample, shuffle } from './shuffle'
 export const LEVEL_EXAM_PASS = 0.8
 
 /** Batas tingkat mengikuti kota terakhirnya, termasuk kota yang belum dirilis. */
-export function levelExamOf(course: Course, progress: ProgressDoc, level: string) {
+/** `open`: admin (`adminOpen`) membuka ujian level kapan pun, dengan semua ujian tahapnya. */
+export function levelExamOf(course: Course, progress: ProgressDoc, level: string, open = false) {
   const stages = course.stages.filter((stage) => stage.level === level)
   const last = stages.at(-1)
   if (!last) return null
@@ -29,16 +30,17 @@ export function levelExamOf(course: Course, progress: ProgressDoc, level: string
       const cityExamStages = stages.filter(
         (entry) => entry.exam && cityOfStage(course, entry) === stageCity,
       )
-      if (pawMapDone(progress, stageCity)) {
+      if (open || pawMapDone(progress, stageCity)) {
         return stage === cityExamStages.at(-1)
           ? pawStageExamsOf(stageCity).map((exam) => exam.id)
           : []
       }
-      return stage.units.every((unit) => progress.units[unit.id]?.status === 'completed')
+      return open || stage.units.every((unit) => progress.units[unit.id]?.status === 'completed')
         ? [stage.exam.id]
         : []
     }),
     unlocked:
+      open ||
       Boolean(saved) ||
       (units.length > 0 && units.every((unit) => unitDone(course, progress, unit.id))),
     passed: saved?.status === 'completed',

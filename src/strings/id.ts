@@ -239,6 +239,8 @@ export const t = {
     exam: (level: string) => `Ujian ${level}`,
     complete: 'Latihan selesai',
     choose: 'Pilih ujian',
+    locked: 'Terbuka setelah semua Paw di level ini selesai.',
+    stageLocked: 'Terbuka setelah semua Paw di tahap ini selesai.',
   },
 
   focus: {
@@ -595,6 +597,7 @@ export const t = {
     done: 'Selesai',
     enter: (name: string) => `Masuk ke ${name}`,
     locked: 'Terkunci',
+    unreleased: 'Belum rilis',
     unlockHow: (from: string) => `Tamatkan semua unit ${from}, atau lulus tes tiket.`,
     ticketTake: 'Ambil tes tiket',
     ticketWait: (hours: number) => `Tes tiket bisa diambil lagi dalam ${hours} jam`,

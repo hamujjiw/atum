@@ -13,6 +13,7 @@ import {
 } from '@/domain/kanaSession'
 import { KANA_STAGE_PATH, kanaPassed, pawGateCells } from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { aidOn } from '@/hooks/useReadingAid'
 import { useKanaLock } from '@/hooks/useKanaLock'
@@ -48,7 +49,8 @@ function exampleFor(kana: string, srs: Record<string, SrsItem>): Item | undefine
 export function KanaTable() {
   const location = useLocation()
   const { srs, progress } = useAppState()
-  const locked = !kanaPassed(progress.kana)
+  const admin = useAdmin()
+  const locked = !admin && !kanaPassed(progress.kana)
   const showKanaLock = useKanaLock()
   const back = location.state as { script?: unknown } | null
   const [script, setScript] = useState<Script>(() => {
