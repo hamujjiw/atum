@@ -3,6 +3,7 @@ import { mergeClosets, normalizeCloset } from '@/domain/closet'
 import { kanaPassed, mergeKanaProgress } from '@/domain/kanaGate'
 import { DEFAULT_MASCOT, isMascot } from '@/domain/mascot'
 import { emptyProgress, RESET_BEFORE_VERSION, type ProgressDoc } from '@/domain/progressModel'
+import { countersOf, mergeAccountState, type Counters } from '@/domain/syncMerge'
 import { newUser } from '../local/defaults'
 import { completeKanaPreparation } from '../local/progressService'
 import { initialState, migrate, store } from '../local/store'
@@ -13,16 +14,48 @@ import type { Json } from './database'
 /** Penanda di perangkat: akun yang tersambung dan apakah ada perubahan yang belum terkirim. */
 const META_KEY = 'atum:sync'
 const PUSH_DELAY_MS = 1500
+/** Jeda minimum antara dua tarikan ulang saat aplikasi kembali dibuka. */
+const REFRESH_GAP_MS = 3000
 
 interface Meta {
   uid: string
   dirty: boolean
+  /** Penghitung akun saat sinkron terakhir yang berhasil, untuk menjumlah XP dari dua perangkat. */
+  base?: Counters
 }
 
 interface Remote {
   user: UserDoc
   progress: ProgressDoc
   srs: SrsDoc
+  /** Isi kolom yang dikirim aplikasi, apa adanya dari server, untuk tahu apakah perlu dikirim ulang. */
+  sent: string
+}
+
+type Rows = ReturnType<typeof rowsOf>
+
+/** JSON dengan kunci berurutan: kolom jsonb di server tidak menyimpan urutan kunci. */
+function stable(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stable).join(',')}]`
+  if (value && typeof value === 'object')
+    return `{${Object.keys(value)
+      .filter((key) => (value as Record<string, unknown>)[key] !== undefined)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${stable((value as Record<string, unknown>)[key])}`)
+      .join(',')}}`
+  return JSON.stringify(value ?? null)
+}
+
+/** Kolom yang dibandingkan: semua yang dikirim kecuali waktu dibuat (formatnya berubah di server). */
+function sentOf(rows: { profile: object; progress: object; srs: object }) {
+  const { created_at: _created, ...profile } = rows.profile as Record<string, unknown>
+  void _created
+  return stable({ profile, progress: rows.progress, srs: rows.srs })
+}
+
+function pick<T extends object>(row: T | null, keys: readonly string[]) {
+  if (!row) return null
+  return Object.fromEntries(keys.map((key) => [key, (row as Record<string, unknown>)[key]]))
 }
 
 function readMeta(): Meta | null {
@@ -41,6 +74,23 @@ function writeMeta(meta: Meta | null) {
   } catch {
     // Penyimpanan diblokir: sinkron tetap jalan selama halaman terbuka.
   }
+}
+
+const baseOf = (meta: Meta | null, uid: string) => (meta?.uid === uid ? meta.base : undefined)
+
+function markDirty(uid: string) {
+  const meta = readMeta()
+  writeMeta({ uid, dirty: true, ...(meta?.uid === uid && meta.base ? { base: meta.base } : {}) })
+}
+
+/**
+ * Mencatat penghitung akun yang sudah ada di perangkat ini (nilai dasar): sesudah digabung, penghitung akun yang
+ * ditarik; sesudah terkirim, penghitung yang dikirim. Selisih perangkat dengan nilai ini adalah tambahan yang
+ * belum terkirim.
+ */
+function markBase(uid: string, account: AppState, dirty: boolean) {
+  const base = countersOf(account)
+  writeMeta({ uid, dirty, ...(base ? { base } : {}) })
 }
 
 const json = (value: unknown) => value as Json
@@ -78,6 +128,15 @@ function isBlank(remote: Remote) {
   )
 }
 
+/** Akun berisi data kurikulum lama (sebelum rilis N5) sementara perangkat milik akun ini sudah versi sekarang. */
+function olderCurriculum(remote: Remote, local: AppState, uid = local.auth.uid) {
+  return (
+    (remote.user.contentVersion ?? 1) < RESET_BEFORE_VERSION &&
+    local.auth.uid === uid &&
+    (local.user?.contentVersion ?? 1) >= RESET_BEFORE_VERSION
+  )
+}
+
 /**
  * Token yang baru dibuat kadang ditolak sesaat oleh salah satu server data (PGRST303, jamnya sedikit berbeda),
  * jadi permintaan pertama setelah masuk dicoba lagi sebentar sebelum dianggap gagal.
@@ -93,13 +152,76 @@ async function retried<T>(task: () => Promise<T>, attempts = 3): Promise<T> {
   }
 }
 
+function rowsOf(uid: string, state: AppState) {
+  const { progress, srs } = state
+  const user = state.user!
+  return {
+    profile: {
+      id: uid,
+      display_name: user.displayName,
+      provider: user.provider,
+      content_version: user.contentVersion,
+      mascot: user.mascot ?? DEFAULT_MASCOT,
+      costume: null,
+      closet: json(user.closet ?? {}),
+      onboarding: json(user.onboarding),
+      settings: json(user.settings),
+      stats: json(user.stats),
+      history: json(user.history),
+      badges: json(user.badges),
+      created_at: new Date(user.createdAt).toISOString(),
+    },
+    progress: {
+      user_id: uid,
+      lessons: json(progress.lessons),
+      units: json(progress.units),
+      placement: json(
+        progress.kana ? { ...progress.placement, kana: progress.kana } : progress.placement,
+      ),
+      guest_lesson_used: progress.guestLessonUsed,
+      last_accuracy: progress.lastAccuracy ?? null,
+    },
+    srs: {
+      user_id: uid,
+      items: json(srs.items),
+      words: json(srs.words ?? {}),
+      kanji: json(srs.kanji ?? {}),
+    },
+  }
+}
+
+const PROFILE_KEYS = [
+  'id',
+  'display_name',
+  'provider',
+  'content_version',
+  'mascot',
+  'costume',
+  'closet',
+  'onboarding',
+  'settings',
+  'stats',
+  'history',
+  'badges',
+] as const
+const PROGRESS_KEYS = [
+  'user_id',
+  'lessons',
+  'units',
+  'placement',
+  'guest_lesson_used',
+  'last_accuracy',
+] as const
+const SRS_KEYS = ['user_id', 'items', 'words', 'kanji'] as const
+
 export function createSync(supabase: SupabaseClient) {
   let connectedUid: string | null = null
   let connecting: Promise<void> | null = null
   let timer: number | undefined
   let applying = false
-  // Versi migrasi lemari di baris akun yang terakhir ditarik; `normalizeCloset` sudah menaikkan lemari versi 2.
-  let pulledClosetVersion = 0
+  let syncing: Promise<void> | null = null
+  let again = false
+  let lastSync = 0
 
   async function pull(uid: string): Promise<Remote | null> {
     const [profile, progress, srs] = await Promise.all([
@@ -111,7 +233,11 @@ export function createSync(supabase: SupabaseClient) {
     if (error) throw error
     if (!profile.data) return null
     const row = profile.data
-    pulledClosetVersion = Number((row.closet as { migrated?: number } | null)?.migrated ?? 0) || 0
+    const sent = stable({
+      profile: pick(row, PROFILE_KEYS),
+      progress: pick(progress.data, PROGRESS_KEYS),
+      srs: pick(srs.data, SRS_KEYS),
+    })
     const base = newUser(Date.parse(row.created_at))
     const onboarding = fromJson<UserDoc['onboarding']>(row.onboarding)
     const settings = { ...base.settings, ...fromJson<Partial<UserDoc['settings']>>(row.settings) }
@@ -154,6 +280,7 @@ export function createSync(supabase: SupabaseClient) {
         words: fromJson<NonNullable<SrsDoc['words']>>(srs.data?.words ?? {}) ?? {},
         kanji: fromJson<NonNullable<SrsDoc['kanji']>>(srs.data?.kanji ?? {}) ?? {},
       },
+      sent,
     }
   }
 
@@ -168,59 +295,107 @@ export function createSync(supabase: SupabaseClient) {
     return data !== null
   }
 
-  async function push(uid: string, state: AppState) {
-    const { user, progress, srs } = state
-    if (!user) return
+  async function push(rows: Rows) {
     const results = await Promise.all([
-      supabase.from('profiles').upsert({
-        id: uid,
-        display_name: user.displayName,
-        provider: user.provider,
-        content_version: user.contentVersion,
-        mascot: user.mascot ?? DEFAULT_MASCOT,
-        costume: null,
-        closet: json(user.closet ?? {}),
-        onboarding: json(user.onboarding),
-        settings: json(user.settings),
-        stats: json(user.stats),
-        history: json(user.history),
-        badges: json(user.badges),
-        created_at: new Date(user.createdAt).toISOString(),
-      }),
-      supabase.from('progress').upsert({
-        user_id: uid,
-        lessons: json(progress.lessons),
-        units: json(progress.units),
-        placement: json(
-          progress.kana ? { ...progress.placement, kana: progress.kana } : progress.placement,
-        ),
-        guest_lesson_used: progress.guestLessonUsed,
-        last_accuracy: progress.lastAccuracy ?? null,
-      }),
-      supabase.from('srs').upsert({
-        user_id: uid,
-        items: json(srs.items),
-        words: json(srs.words ?? {}),
-        kanji: json(srs.kanji ?? {}),
-      }),
+      supabase.from('profiles').upsert(rows.profile),
+      supabase.from('progress').upsert(rows.progress),
+      supabase.from('srs').upsert(rows.srs),
     ])
     const failed = results.find((result) => result.error)
     if (failed?.error) throw failed.error
   }
 
-  /** Mengirim perubahan yang belum terkirim. Kalau gagal (misalnya offline), dicoba lagi nanti. */
-  async function flush() {
+  /** Progres akun sebagai keadaan aplikasi di perangkat ini (dimigrasi seperti data lokal). */
+  function remoteState(
+    remote: Remote,
+    local: AppState,
+    auth: AppState['auth'],
+    info: ReturnType<typeof account>,
+  ) {
+    return migrate({
+      ...initialState(),
+      demo: { homeStatus: local.demo.homeStatus },
+      progress: remote.progress,
+      srs: remote.srs,
+      auth,
+      user: {
+        ...remote.user,
+        provider: remote.user.provider ?? info.provider,
+        email: info.email ?? remote.user.email,
+        displayName: remote.user.displayName ?? info.name,
+      },
+    } as AppState)
+  }
+
+  /**
+   * Gabung dengan akun lalu kirim: progres akun ditarik dulu dan digabung per entri dengan isi perangkat, jadi
+   * perangkat ini tidak pernah menimpa progres yang dibuat di perangkat lain. Data demo tidak ikut: selama data
+   * demo dipakai, isi perangkat bukan milik akun (`auth.uid` kosong) dan tidak dikirim maupun ditimpa.
+   */
+  async function syncOnce() {
     window.clearTimeout(timer)
     const uid = connectedUid
-    const meta = readMeta()
-    const state = store.getState()
-    if (!uid || meta?.uid !== uid || !meta.dirty || state.auth.uid !== uid) return
+    if (!uid || store.getState().auth.uid !== uid) return
+    let remote: Remote | null
     try {
-      await push(uid, state)
-      if (store.getState() === state) writeMeta({ uid, dirty: false })
+      remote = await pull(uid)
     } catch {
-      // Tetap ditandai belum terkirim.
+      return // Offline: tetap ditandai belum terkirim.
     }
+    const local = store.getState()
+    if (connectedUid !== uid || local.auth.uid !== uid || !local.user) return
+    const meta = readMeta()
+    const dirty = meta?.uid === uid && meta.dirty
+    let next = local
+    if (remote && !isBlank(remote) && !olderCurriculum(remote, local)) {
+      const info = { provider: local.auth.provider ?? 'email', email: local.user.email, name: null }
+      const theirs = remoteState(remote, local, local.auth, info)
+      const merged = mergeAccountState(local, theirs, {
+        preferMine: dirty,
+        base: baseOf(meta, uid),
+      })
+      next = { ...merged, auth: local.auth, demo: local.demo }
+      if (stable(next) !== stable(local)) {
+        apply(next, true)
+        markBase(uid, theirs, true)
+      }
+    }
+    const rows = rowsOf(uid, next)
+    lastSync = Date.now()
+    if (!remote || sentOf(rows) !== remote.sent) {
+      try {
+        await push(rows)
+      } catch {
+        return
+      }
+    }
+    markBase(uid, next, store.getState() !== next)
+  }
+
+  /** Satu sinkron berjalan sekaligus; permintaan selama berjalan diulang sekali sesudahnya. */
+  function flush(): Promise<void> {
+    if (syncing) {
+      again = true
+      return syncing
+    }
+    syncing = (async () => {
+      try {
+        if (connecting) await connecting.catch(() => undefined)
+        do {
+          again = false
+          await syncOnce()
+        } while (again)
+      } finally {
+        syncing = null
+      }
+    })()
+    return syncing
+  }
+
+  /** Aplikasi kembali dibuka (tab, PWA dari latar belakang): tarik progres dari perangkat lain. */
+  function refresh() {
+    if (document.visibilityState !== 'visible' || Date.now() - lastSync < REFRESH_GAP_MS) return
+    void flush()
   }
 
   function apply(next: AppState, restored = false) {
@@ -229,21 +404,60 @@ export function createSync(supabase: SupabaseClient) {
     applying = false
   }
 
+  /** Salinan akun terakhir di perangkat (sebelum diganti preset demo) digabung dengan akun lalu dikirim. */
+  async function saveSnapshot(uid: string, snapshot: AppState) {
+    try {
+      const remote = await pull(uid)
+      let next = snapshot
+      if (remote && !isBlank(remote) && !olderCurriculum(remote, snapshot) && snapshot.user) {
+        const info = {
+          provider: snapshot.auth.provider ?? 'email',
+          email: snapshot.user.email,
+          name: null,
+        }
+        next = mergeAccountState(snapshot, remoteState(remote, snapshot, snapshot.auth, info), {
+          preferMine: true,
+          base: baseOf(readMeta(), uid),
+        })
+      }
+      if (next.user) await push(rowsOf(uid, next))
+      if (readMeta()?.uid === uid) markBase(uid, next, false)
+    } catch {
+      // Tetap ditandai belum terkirim, tapi isinya sudah tidak ada di perangkat.
+    }
+  }
+
+  let previous = store.getState()
   store.subscribe(() => {
-    if (applying || !connectedUid || store.getState().auth.uid !== connectedUid) return
-    writeMeta({ uid: connectedUid, dirty: true })
+    const before = previous
+    previous = store.getState()
+    if (applying || !connectedUid) return
+    if (store.getState().auth.uid !== connectedUid) {
+      // Data akun diganti (preset demo admin): perubahan yang belum terkirim dikirim dari salinan terakhirnya.
+      if (before.auth.uid === connectedUid && readMeta()?.dirty) {
+        window.clearTimeout(timer)
+        void saveSnapshot(connectedUid, before)
+      }
+      return
+    }
+    markDirty(connectedUid)
     window.clearTimeout(timer)
     timer = window.setTimeout(() => void flush(), PUSH_DELAY_MS)
   })
   window.addEventListener('online', () => void flush())
+  window.addEventListener('focus', refresh)
+  window.addEventListener('pageshow', refresh)
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') void flush()
+    if (document.visibilityState === 'hidden') {
+      if (readMeta()?.dirty) void flush()
+    } else refresh()
   })
 
   /**
-   * Menyambungkan perangkat ke akun. Perubahan yang belum terkirim di perangkat ini didahulukan; kalau
-   * tidak ada, progres di akun dipakai. Akun yang masih kosong mengambil progres di perangkat (misalnya
-   * progres tamu), jadi tidak ada yang hilang saat baru membuat akun.
+   * Menyambungkan perangkat ke akun. Progres akun selalu ditarik dulu. Kalau isi perangkat ini milik akun yang
+   * sama, keduanya digabung per entri (pilihan di perangkat didahulukan kalau ada perubahan yang belum terkirim),
+   * lalu gabungannya dikirim kalau berbeda dari akun. Akun yang masih kosong mengambil progres di perangkat
+   * (misalnya progres tamu), jadi tidak ada yang hilang saat baru membuat akun.
    */
   async function run(session: Session, name?: string) {
     const uid = session.user.id
@@ -252,92 +466,62 @@ export function createSync(supabase: SupabaseClient) {
     const meta = readMeta()
     // Tab ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
     const demo = local.demo.admin === true || (local.auth.uid !== uid && connectedUid === uid)
-    const unsent = local.auth.uid === uid && meta?.uid === uid && meta.dirty
-    let remote: Remote | null = null
+    const own = local.auth.uid === uid && !demo
+    const unsent = own && meta?.uid === uid && meta.dirty
+    let remote: Remote | null
     const admin = retried(() => isAdmin(uid)).catch(
       () => local.auth.uid === uid && local.auth.admin === true,
     )
-    if (!unsent) {
-      try {
-        remote = await retried(() => pull(uid))
-      } catch (error) {
-        // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
-        if (local.auth.uid !== uid) throw error
-        connectedUid = uid
-        return
-      }
+    try {
+      remote = await retried(() => pull(uid))
+    } catch (error) {
+      // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
+      if (local.auth.uid !== uid) throw error
+      connectedUid = uid
+      return
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
     // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
     // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres
     // lokal dipertahankan dan dikirim balik.
-    if (
-      remote &&
-      (remote.user.contentVersion ?? 1) < RESET_BEFORE_VERSION &&
-      local.auth.uid === uid &&
-      (local.user?.contentVersion ?? 1) >= RESET_BEFORE_VERSION
-    )
-      remote = null
-    if (remote && !isBlank(remote)) {
-      const merged = migrate({
-        ...initialState(),
-        demo: { homeStatus: local.demo.homeStatus },
-        ...remote,
-        auth,
-        user: {
-          ...remote.user,
-          provider: remote.user.provider ?? info.provider,
-          email: info.email,
-          displayName: remote.user.displayName ?? info.name,
-        },
-      })
-      // Tamu yang masuk ke akun lama membawa lemarinya: saldo terbesar dan klaim digabung (Ekonomi Koban 5.2).
-      const guestCloset =
-        local.auth.status === 'guest' && !demo ? migrate(local).user?.closet : undefined
-      const accountCloset = merged.user?.closet
-      const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
-      const closetChanged =
-        mixed !== null && JSON.stringify(mixed) !== JSON.stringify(accountCloset)
-      let next =
-        mixed && closetChanged && merged.user
-          ? { ...merged, user: { ...merged.user, closet: mixed } }
-          : merged
-      const guestKana = local.auth.status === 'guest' && !demo ? local.progress.kana : undefined
-      const kana = mergeKanaProgress(next.progress.kana, guestKana)
-      const kanaChanged = JSON.stringify(kana) !== JSON.stringify(next.progress.kana)
-      if (kanaChanged) {
-        next.progress = { ...next.progress, kana }
-        if (kanaPassed(kana)) next = completeKanaPreparation(next, Date.now())
+    const usable =
+      remote && !isBlank(remote) && !olderCurriculum(remote, local, uid) ? remote : null
+    let next: AppState
+    let theirs: AppState | null = null
+    if (usable) {
+      theirs = remoteState(usable, local, auth, info)
+      if (own) {
+        const mine = migrate({ ...local, auth })
+        const merged = mergeAccountState(mine, theirs, {
+          preferMine: unsent,
+          base: baseOf(meta, uid),
+        })
+        next = { ...merged, auth, demo: { homeStatus: local.demo.homeStatus } }
+      } else {
+        // Tamu yang masuk ke akun lama membawa lemarinya: saldo terbesar dan klaim digabung (Ekonomi Koban 5.2).
+        const guestCloset =
+          local.auth.status === 'guest' && !demo ? migrate(local).user?.closet : undefined
+        const accountCloset = theirs.user?.closet
+        const mixed = guestCloset && accountCloset ? mergeClosets(accountCloset, guestCloset) : null
+        next =
+          mixed && theirs.user ? { ...theirs, user: { ...theirs.user, closet: mixed } } : theirs
+        const guestKana = local.auth.status === 'guest' && !demo ? local.progress.kana : undefined
+        const kana = mergeKanaProgress(next.progress.kana, guestKana)
+        if (JSON.stringify(kana) !== JSON.stringify(next.progress.kana)) {
+          next = { ...next, progress: { ...next.progress, kana } }
+          if (kanaPassed(kana)) next = completeKanaPreparation(next, Date.now())
+        }
       }
       // Downloaded achievements are history, not milestones just earned on this device.
       apply(next, true)
-      connectedUid = uid
-      // Progres akun dari kurikulum lama baru saja di-reset, kostumnya baru dipindah ke lemari, atau penampilan
-      // kucingnya memakai pilihan lama: kirim balik supaya akun ikut berganti.
-      const sanitizedChanged =
-        next.user?.onboarding?.startUnit !== remote.user.onboarding?.startUnit ||
-        next.progress.placement?.result !== remote.progress.placement?.result ||
-        next.user?.settings.city !== remote.user.settings?.city ||
-        next.user?.closet?.wear !== remote.user.closet?.wear
-      const reset =
-        next.user?.contentVersion !== remote.user.contentVersion ||
-        (next.user?.closet?.migrated ?? 0) !== pulledClosetVersion ||
-        next.user?.settings.look !== remote.user.settings?.look ||
-        sanitizedChanged ||
-        closetChanged ||
-        kanaChanged
-      writeMeta({ uid, dirty: reset })
-      if (reset) await flush()
-      return
-    }
-    // Data demo tidak pernah dikirim ke akun: akun kosong mulai dari awal.
-    const own = demo
-      ? { ...initialState(), demo: { homeStatus: 'normal' as const } }
-      : migrate(local)
-    const user = own.user ?? newUser(Date.now())
-    apply(
-      migrate({
-        ...own,
+    } else {
+      // Data demo tidak pernah dikirim ke akun: akun kosong mulai dari awal.
+      const mine = demo
+        ? { ...initialState(), demo: { homeStatus: 'normal' as const } }
+        : migrate(local)
+      const user = mine.user ?? newUser(Date.now())
+      next = migrate({
+        ...mine,
         auth,
         user: {
           ...user,
@@ -345,11 +529,27 @@ export function createSync(supabase: SupabaseClient) {
           email: info.email,
           displayName: user.displayName ?? info.name,
         },
-      }),
-    )
+      })
+      apply(next)
+    }
+    next = store.getState()
     connectedUid = uid
-    writeMeta({ uid, dirty: true })
-    await flush()
+    lastSync = Date.now()
+    // Progres akun dari kurikulum lama di-reset, lemarinya dimigrasi, atau ada progres dari perangkat ini:
+    // kirim supaya akun ikut berganti.
+    const rows = rowsOf(uid, next)
+    if (usable && sentOf(rows) === usable.sent) {
+      markBase(uid, next, false)
+      return
+    }
+    if (theirs) markBase(uid, theirs, true)
+    else writeMeta({ uid, dirty: true })
+    try {
+      await push(rows)
+      markBase(uid, next, store.getState() !== next)
+    } catch {
+      // Tetap ditandai belum terkirim; dikirim lagi saat online atau aplikasi dibuka lagi.
+    }
   }
 
   return {
