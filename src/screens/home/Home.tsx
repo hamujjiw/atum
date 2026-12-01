@@ -90,7 +90,9 @@ function HomeMap() {
   const [loginFor, setLoginFor] = useState<string | null>(null)
   const [examSheet, setExamSheet] = useState(false)
   const [activitiesOpen, setActivitiesOpen] = useState(false)
-  const levelExam = levelExamOf(course, state.progress, city.meta.jlptLevel ?? '')
+  // Admin bisa membuka pelajaran, ulangan, dan ujian mana pun untuk memeriksa isinya.
+  const admin = useAdmin()
+  const levelExam = levelExamOf(course, state.progress, city.meta.jlptLevel ?? '', admin)
   const cityLevelExam = levelExam?.city === city.meta.id ? levelExam : null
   const splashDone = useSplashDone()
   const [status, setStatus] = useState<Status>(
@@ -98,8 +100,6 @@ function HomeMap() {
   )
   const currentRef = useRef<HTMLButtonElement>(null)
 
-  // Admin bisa membuka pelajaran, ulangan, dan ujian mana pun untuk memeriksa isinya.
-  const admin = useAdmin()
   const guestBlocked = state.auth.status === 'guest' && state.progress.guestLessonUsed
 
   useEffect(() => {
@@ -317,6 +317,7 @@ function HomeMap() {
         legacyCityDone,
       )
     : legacyCityStages
+  const stageExamLocked = !admin && cityStages.at(-1)?.exam?.status === 'locked'
   const levelExamStageId =
     cityLevelExam && pawCity ? pawCityFinalStage(pawCity) : cityLevelExam?.stageId
   const cityUnits = cityStages.flatMap((stage) => stage.units)
@@ -500,6 +501,8 @@ function HomeMap() {
             block
             className={styles.levelExamAction}
             disabled={!cityLevelExam.unlocked}
+            icon={cityLevelExam.unlocked ? undefined : <Icon name="lock" size={18} />}
+            aria-describedby={cityLevelExam.unlocked ? undefined : 'level-exam-locked'}
             onClick={() => {
               setExamSheet(false)
               const path = `/ujian-jlpt/${cityLevelExam.level}`
@@ -509,10 +512,17 @@ function HomeMap() {
           >
             {t.jlpt.exam(cityLevelExam.level)}
           </Button>
+          {!cityLevelExam.unlocked && (
+            <p id="level-exam-locked" className={styles.examLockedReason}>
+              {t.jlpt.locked}
+            </p>
+          )}
           <Button
             block
             variant="ghost"
-            disabled={cityStages.at(-1)?.exam?.status === 'locked'}
+            disabled={stageExamLocked}
+            icon={stageExamLocked ? <Icon name="lock" size={18} /> : undefined}
+            aria-describedby={stageExamLocked ? 'stage-exam-locked' : undefined}
             onClick={() => {
               setExamSheet(false)
               const targetStageId = cityStages.at(-1)?.meta.id ?? cityLevelExam.stageId
@@ -523,6 +533,11 @@ function HomeMap() {
           >
             {cityStages.at(-1)?.exam?.title}
           </Button>
+          {stageExamLocked && (
+            <p id="stage-exam-locked" className={styles.examLockedReason}>
+              {t.jlpt.stageLocked}
+            </p>
+          )}
         </BottomSheet>
       )}
       <LoginPrompt

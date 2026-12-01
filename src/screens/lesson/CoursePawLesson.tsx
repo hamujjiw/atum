@@ -14,6 +14,7 @@ import {
   type CoursePawStep,
 } from '@/domain/pawCourse'
 import { useAdmin } from '@/hooks/useAdmin'
+import { nextIncompletePawId, PAW_MAP_CITIES, pawCityPaws } from '@/domain/pawMap'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
 import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
@@ -26,7 +27,8 @@ import { coursePawQuestions } from './pawQuestions'
 const copy = t.pawCourse
 const local = (text: { id: string; en: string }) => text[localeService.locale]
 const pawNumber = (id: string) => Number(id.replace('paw-', ''))
-const titleOf = (id: string) => local((coursePaw(id) ?? paw02).title)
+const titleOf = (id: string) =>
+  id === paw02.id || coursePaw(id) ? local((coursePaw(id) ?? paw02).title) : t.paw01.title
 
 function itemsFor(paw: CoursePaw) {
   const items: Record<string, Item> = { ...itemsById }
@@ -78,10 +80,15 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
   // Admin membuka Paw mana pun untuk memeriksa soalnya, seperti pelajaran terkunci di peta.
   const admin = useAdmin()
   if (!admin && !coursePawReady(paw, progress)) {
+    // Langsung ke Paw pertama yang belum lulus, bukan mundur satu Paw demi satu Paw.
+    const city = PAW_MAP_CITIES.find((id) => pawCityPaws[id].some((entry) => entry.id === paw.id))
+    const inCity = nextIncompletePawId(progress, city)
+    const target =
+      inCity && inCity !== paw.id ? inCity : (nextIncompletePawId(progress) ?? paw.prev)
     return (
       <NotReady
         message={copy.locked(titleOf(paw.prev))}
-        action={{ label: titleOf(paw.prev), onClick: () => navigate(`/pelajaran/${paw.prev}`) }}
+        action={{ label: titleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }}
       />
     )
   }

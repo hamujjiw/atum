@@ -1,3 +1,4 @@
+import { adminOpen } from '@/domain/adminAccess'
 import { cleanCatName } from '@/domain/catLook'
 import { cleanNickname } from '@/domain/nickname'
 import {
@@ -1094,7 +1095,7 @@ export const progressService: ProgressService = {
     store.setState((state) => {
       const closet = state.user?.closet
       if (!state.user || !closet) return state
-      const admin = state.auth.admin === true || (state.demo.admin === true && !state.auth.uid)
+      const admin = adminOpen(state)
       const next = setWear(closet, id, admin)
       return next === closet ? state : { ...state, user: { ...state.user, closet: next } }
     })

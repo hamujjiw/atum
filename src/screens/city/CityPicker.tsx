@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
 import { Button, Icon, IconButton } from '@/components/ui'
-import { ticketWait } from '@/domain/city'
+import { HIDDEN_CITIES, ticketWait } from '@/domain/city'
 import type { CityView } from '@/domain/courseView'
 import { pawEvidence } from '@/domain/paw01'
 import { pawsOfCity } from '@/domain/pawMap'
@@ -87,6 +87,9 @@ export function CityPicker() {
               >
                 <StationSign city={city.meta} compact />
                 <span className={styles.badges}>
+                  {HIDDEN_CITIES.includes(city.meta.id) && (
+                    <span className={cx(styles.chip, styles.lockBadge)}>{t.city.unreleased}</span>
+                  )}
                   {!city.unlocked && (
                     <span className={cx(styles.chip, styles.lockBadge)}>
                       <Icon name="lock" size={16} />

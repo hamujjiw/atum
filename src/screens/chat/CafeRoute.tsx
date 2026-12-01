@@ -12,6 +12,7 @@ import {
 } from '@/domain/cafe'
 import { chatFor } from '@/domain/chat'
 import type { CafeScript } from '@/domain/content'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { useMascot } from '@/hooks/useMascot'
@@ -30,10 +31,12 @@ export function CafeRoute() {
 
 function CafeSession({ attempt }: { attempt: CafeAttempt }) {
   const { progress } = useAppState()
+  const admin = useAdmin()
   const [allowed] = useState(
     () =>
-      cafeAvailable(course, progress) &&
-      (attempt === 'practice' || cafeCheckReady(progress, Date.now())),
+      admin ||
+      (cafeAvailable(course, progress) &&
+        (attempt === 'practice' || cafeCheckReady(progress, Date.now()))),
   )
   const unit = useAsync(() => contentService.getUnit(CAFE_UNIT), [])
   if (!allowed) return <Navigate to="/belajar" replace />

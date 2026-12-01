@@ -26,6 +26,7 @@ import { paw01, pawEvidence } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
 import { pawCourse } from '@/domain/pawCourse'
 import { BADGE_IDS, type BadgeId } from '@/domain/progressModel'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -134,8 +135,9 @@ export function Profile() {
   const goal = user?.onboarding?.dailyGoal ?? 2
   const { city } = useCity(useCourseView())
   const journey = journeyOf(course, progress, goal, stats.today, city.meta.id)
+  const admin = useAdmin()
   const levelProgress = cityLevelProgressOf(course, progress, city.meta.id)
-  const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level) : null
+  const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])

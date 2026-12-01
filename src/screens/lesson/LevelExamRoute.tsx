@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { LEVEL_EXAM_PASS, levelExamOf, levelExamQuestions } from '@/domain/levelExam'
 import { varyTest } from '@/domain/sessionVariety'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
 import { audioService, progressService } from '@/services'
@@ -18,7 +19,8 @@ export function LevelExamRoute() {
   const { level = '' } = useParams()
   const navigate = useNavigate()
   const { progress, auth } = useAppState()
-  const checkpoint = levelExamOf(course, progress, level)
+  const admin = useAdmin()
+  const checkpoint = levelExamOf(course, progress, level, admin)
   const ids = checkpoint?.examIds ?? []
   const exams = useAsync(() => Promise.all(ids.map((id) => loadExam(id))), [ids.join()])
   const [attempt, setAttempt] = useState(0)

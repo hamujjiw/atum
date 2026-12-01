@@ -1,10 +1,10 @@
 import { demoEnabled } from '@/demo/applyPreset'
+import { adminOpen } from '@/domain/adminAccess'
 import { useAppState } from './useAppState'
 
-/** Akun admin, atau data demo yang dipasang dari akun admin: semua pelajaran, ulangan, ujian, dan obrolan terbuka. */
+/** Akun admin, atau data demo yang dipasang dari akun admin: semua isi terbuka (`adminOpen`). */
 export function useAdmin(): boolean {
-  const { auth, demo } = useAppState()
-  return auth.admin === true || (demo.admin === true && !auth.uid)
+  return adminOpen(useAppState())
 }
 
 /** Menu demo (preset dan gerak kucing) tampil di mode demo dan untuk admin. */

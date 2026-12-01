@@ -223,6 +223,8 @@ export const t: Strings = {
     exam: (level: string) => `${level} exam`,
     complete: 'Practice complete',
     choose: 'Choose an exam',
+    locked: 'Opens once every Paw in this level is done.',
+    stageLocked: 'Opens once every Paw in this stage is done.',
   },
 
   focus: {
@@ -573,6 +575,7 @@ export const t: Strings = {
     done: 'Done',
     enter: (name: string) => `Go to ${name}`,
     locked: 'Locked',
+    unreleased: 'Not released',
     unlockHow: (from: string) => `Finish every unit in ${from}, or pass the ticket test.`,
     ticketTake: 'Take the ticket test',
     ticketWait: (hours: number) => `You can retake the ticket test in ${hours} h`,
