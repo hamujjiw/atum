@@ -55,14 +55,19 @@ function account(user: FakeUser) {
  * progress, srs, dan admins, serta rpc delete_account, ditambah halaman login Google. Setiap tulisan dicatat
  * supaya tes bisa memeriksa isi yang terkirim.
  */
-export async function fakeSupabase(page: Page, users: FakeUser[]) {
-  const tables: Record<string, Map<string, Row>> = {
+export async function fakeSupabase(
+  page: Page,
+  users: FakeUser[],
+  /** Server yang sama untuk perangkat kedua (halaman di konteks browser lain): tabel dan catatan tulisannya dipakai bersama. */
+  shared?: { tables: Record<string, Map<string, Row>>; writes: { table: string; row: Row }[] },
+) {
+  const tables: Record<string, Map<string, Row>> = shared?.tables ?? {
     profiles: new Map(),
     progress: new Map(),
     srs: new Map(),
     admins: new Map(),
   }
-  const writes: { table: string; row: Row }[] = []
+  const writes: { table: string; row: Row }[] = shared?.writes ?? []
   const reports: Row[] = []
   const recoveries: string[] = []
   const rejectOnce = new Set<string>()

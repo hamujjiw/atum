@@ -1,0 +1,259 @@
+import { mergeClosets, type Closet } from './closet'
+import type { DayHistory } from './goals'
+import { mergeKanaProgress } from './kanaGate'
+import type { LessonProgress, ProgressDoc, UnitProgress } from './progressModel'
+import type { SrsItem } from './srs'
+import type { AppState, SrsDoc, UserDoc } from '@/services/types'
+
+/**
+ * Penggabungan progres dua perangkat satu akun (Keputusan bagian 9, sinkron). Aturannya hanya menambah: entri yang
+ * ada di salah satu sisi tetap ada, angka yang hanya naik (sesi, skor terbaik) memakai yang terbesar, dan XP serta
+ * koban dijumlah lewat nilai dasar, jadi perangkat yang lama tidak dibuka tidak pernah menurunkan progres perangkat lain.
+ */
+
+function mergeRecords<T>(
+  a: Record<string, T> | undefined,
+  b: Record<string, T> | undefined,
+  pick: (a: T, b: T) => T,
+): Record<string, T> {
+  const out: Record<string, T> = { ...b, ...a }
+  if (a && b) for (const key of Object.keys(a)) if (key in b) out[key] = pick(a[key]!, b[key]!)
+  return out
+}
+
+const maxOf = (a: number | undefined, b: number | undefined) =>
+  a === undefined ? b : b === undefined ? a : Math.max(a, b)
+const minOf = (a: number | undefined, b: number | undefined) =>
+  a === undefined ? b : b === undefined ? a : Math.min(a, b)
+const optional = <K extends string, V>(key: K, value: V | undefined) =>
+  (value === undefined ? {} : { [key]: value }) as Partial<Record<K, V>>
+
+/** Tanda migrasi hilang begitu pelajaran atau unitnya dikerjakan di salah satu perangkat. */
+function legacyBoth<T extends { fromLegacy?: boolean }>(merged: T, a: T, b: T): T {
+  if (a.fromLegacy && b.fromLegacy) return merged
+  const { fromLegacy: _dropped, ...rest } = merged
+  void _dropped
+  return rest as T
+}
+
+export function mergeLesson(a: LessonProgress, b: LessonProgress): LessonProgress {
+  return legacyBoth(combineLesson(a, b), a, b)
+}
+
+function combineLesson(a: LessonProgress, b: LessonProgress): LessonProgress {
+  // XP putaran berjalan ikut sisi yang sesinya lebih jauh.
+  const ahead = b.sessionsDone > a.sessionsDone ? b : a
+  const completedAt =
+    a.completedAt == null
+      ? b.completedAt
+      : b.completedAt == null
+        ? a.completedAt
+        : Math.min(a.completedAt, b.completedAt)
+  return {
+    ...b,
+    ...a,
+    completedAt,
+    bestAccuracy: Math.max(a.bestAccuracy, b.bestAccuracy),
+    timesCompleted: Math.max(a.timesCompleted, b.timesCompleted),
+    sessionsDone: Math.max(a.sessionsDone, b.sessionsDone),
+    ...optional('xpEarned', ahead.xpEarned ?? a.xpEarned ?? b.xpEarned),
+    ...optional('cafePrepared', a.cafePrepared ?? b.cafePrepared),
+    ...optional('openedAt', minOf(a.openedAt, b.openedAt)),
+    ...optional('readMsBest', minOf(a.readMsBest, b.readMsBest)),
+    ...optional('cpmBest', maxOf(a.cpmBest, b.cpmBest)),
+  }
+}
+
+export function mergeUnit(a: UnitProgress, b: UnitProgress): UnitProgress {
+  return legacyBoth(combineUnit(a, b), a, b)
+}
+
+function combineUnit(a: UnitProgress, b: UnitProgress): UnitProgress {
+  return {
+    ...b,
+    ...a,
+    status: a.status === 'completed' || b.status === 'completed' ? 'completed' : a.status,
+    ...optional('testScore', maxOf(a.testScore, b.testScore)),
+  }
+}
+
+/** Butir SRS: jawaban terakhir yang paling baru menentukan level dan jadwalnya; hitungan benar dan salah tidak turun. */
+export function mergeSrsItem(a: SrsItem, b: SrsItem): SrsItem {
+  const newer = b.last > a.last || (b.last === a.last && b.lvl > a.lvl) ? b : a
+  return {
+    ...newer,
+    ok: Math.max(a.ok, b.ok),
+    ng: Math.max(a.ng, b.ng),
+    ...optional('savedFrom', a.savedFrom ?? b.savedFrom),
+  }
+}
+
+export function mergeProgress(a: ProgressDoc, b: ProgressDoc): ProgressDoc {
+  const placement =
+    !a.placement || (b.placement && b.placement.takenAt > a.placement.takenAt)
+      ? b.placement
+      : a.placement
+  const kana = mergeKanaProgress(a.kana, b.kana) ?? mergeKanaProgress(b.kana, a.kana)
+  return {
+    ...b,
+    ...a,
+    lessons: mergeRecords(a.lessons, b.lessons, mergeLesson),
+    units: mergeRecords(a.units, b.units, mergeUnit),
+    placement,
+    ...optional('kana', kana),
+    guestLessonUsed: a.guestLessonUsed || b.guestLessonUsed,
+  }
+}
+
+export function mergeSrs(a: SrsDoc, b: SrsDoc): SrsDoc {
+  return {
+    items: mergeRecords(a.items, b.items, mergeSrsItem),
+    words: mergeRecords(a.words, b.words, mergeSrsItem),
+    kanji: mergeRecords(a.kanji, b.kanji, mergeSrsItem),
+  }
+}
+
+/**
+ * Penghitung yang hanya bertambah dan dijumlah lintas perangkat. `base` nilai akun saat perangkat ini terakhir
+ * sinkron, disimpan di penanda sinkron perangkat.
+ */
+export interface Counters {
+  xp: number
+  lessons: number
+  earned: number
+  spent: number
+}
+
+export function countersOf(state: AppState): Counters | undefined {
+  const user = state.user
+  if (!user) return undefined
+  return {
+    xp: user.stats.xpTotal,
+    lessons: user.stats.lessonsCompleted,
+    earned: user.closet?.earned ?? 0,
+    spent: user.closet?.spent ?? 0,
+  }
+}
+
+/**
+ * Tambahan dari perangkat ini sejak sinkron terakhir ditambahkan ke nilai akun, jadi XP dari dua perangkat yang
+ * belajar bersamaan tidak hilang. Tanpa nilai dasar yang cocok, diambil yang terbesar.
+ */
+function addUp(mine: number, theirs: number, base: number | undefined) {
+  if (base === undefined || mine < base || theirs < base) return Math.max(mine, theirs)
+  return theirs + (mine - base)
+}
+
+function mergeStats(
+  a: UserDoc['stats'],
+  b: UserDoc['stats'],
+  add: (a: number, b: number, key: 'xp' | 'lessons') => number,
+): UserDoc['stats'] {
+  // Streak ikut hari belajar terakhir yang paling baru; pada hari yang sama, yang lebih panjang.
+  const aDay = a.lastGoalDate ?? ''
+  const bDay = b.lastGoalDate ?? ''
+  const streak = bDay > aDay || (bDay === aDay && b.streakCurrent > a.streakCurrent) ? b : a
+  return {
+    ...b,
+    ...a,
+    xpTotal: add(a.xpTotal, b.xpTotal, 'xp'),
+    lessonsCompleted: add(a.lessonsCompleted, b.lessonsCompleted, 'lessons'),
+    streakCurrent: streak.streakCurrent,
+    lastGoalDate: streak.lastGoalDate,
+    streakLongest: Math.max(a.streakLongest, b.streakLongest, streak.streakCurrent),
+  }
+}
+
+const mergeDay = (a: DayHistory, b: DayHistory): DayHistory => ({
+  xp: Math.max(a.xp, b.xp),
+  lessons: Math.max(a.lessons, b.lessons),
+  reviews: Math.max(a.reviews, b.reviews),
+})
+
+function mergeCloset(
+  a: Closet | undefined,
+  b: Closet | undefined,
+  add: (a: number, b: number, key: 'earned' | 'spent') => number,
+): Closet | undefined {
+  if (!a || !b) return a ?? b
+  const merged = mergeClosets(a, b)
+  // Set yang dibeli di dua perangkat tetap terbayar: belanja tidak kurang dari harga semua set dari toko.
+  const bought = Object.values(merged.owned).reduce(
+    (total, item) => total + (item?.from === 'shop' ? item.price : 0),
+    0,
+  )
+  return {
+    ...merged,
+    earned: add(a.earned, b.earned, 'earned'),
+    spent: Math.max(add(a.spent, b.spent, 'spent'), bought),
+    ...(a.seen || b.seen ? { seen: 1 } : {}),
+    ...(a.shopNudged || b.shopNudged ? { shopNudged: 1 } : {}),
+    ...(a.shopSeen || b.shopSeen ? { shopSeen: 1 } : {}),
+  }
+}
+
+/**
+ * `a` sisi yang pilihannya didahulukan (nama, kucing, pengaturan, tujuan harian): perangkat yang punya perubahan
+ * belum terkirim, selain itu akun. Daftar kota yang dikunjungi dan jeda tes tiket tetap digabung.
+ */
+function mergeUser(
+  a: UserDoc,
+  b: UserDoc,
+  add: (a: number, b: number, key: keyof Counters) => number,
+): UserDoc {
+  const ticketFailedAt = mergeRecords(
+    a.settings.ticketFailedAt,
+    b.settings.ticketFailedAt,
+    Math.max,
+  )
+  const arrivals = [...new Set([...(a.settings.arrivals ?? []), ...(b.settings.arrivals ?? [])])]
+  const badges = mergeRecords(
+    a.badges as Record<string, number>,
+    b.badges as Record<string, number>,
+    Math.min,
+  ) as UserDoc['badges']
+  return {
+    ...b,
+    ...a,
+    displayName: a.displayName ?? b.displayName,
+    onboarding: a.onboarding ?? b.onboarding,
+    mascot: a.mascot ?? b.mascot,
+    contentVersion: Math.max(a.contentVersion, b.contentVersion),
+    createdAt: Math.min(a.createdAt, b.createdAt),
+    ...optional('closet', mergeCloset(a.closet, b.closet, add)),
+    settings: {
+      ...b.settings,
+      ...a.settings,
+      ...(arrivals.length ? { arrivals } : {}),
+      ...(Object.keys(ticketFailedAt).length ? { ticketFailedAt } : {}),
+    },
+    stats: mergeStats(a.stats, b.stats, add),
+    history: mergeRecords(a.history, b.history, mergeDay),
+    badges,
+  }
+}
+
+/**
+ * Menggabungkan salinan akun di perangkat ini (`mine`) dengan salinan di server (`theirs`). `preferMine`: pilihan
+ * yang bukan progres (nama, pengaturan) diambil dari perangkat, karena di sana ada perubahan yang belum terkirim.
+ */
+export function mergeAccountState(
+  mine: AppState,
+  theirs: AppState,
+  { preferMine, base }: { preferMine: boolean; base?: Counters },
+): AppState {
+  const [preferred, other] = preferMine ? [mine, theirs] : [theirs, mine]
+  const add = (a: number, b: number, key: keyof Counters) => {
+    const [own, account] = preferMine ? [a, b] : [b, a]
+    return addUp(own, account, base?.[key])
+  }
+  return {
+    ...preferred,
+    user:
+      preferred.user && other.user
+        ? mergeUser(preferred.user, other.user, add)
+        : (preferred.user ?? other.user),
+    progress: mergeProgress(preferred.progress, other.progress),
+    srs: mergeSrs(preferred.srs, other.srs),
+  }
+}
