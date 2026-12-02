@@ -43,20 +43,25 @@ ROLES = {
 BUILD = ('L06', 'L07')
 PLAYER = {'read': 'L03', 'carrier': 'L03', 'listen': 'L02', 'match': 'L05', 'write': 'L07'}
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
-CLIPS = json.load(open(os.path.join(ROOT, 'src/assets/voice/index.json'), encoding='utf-8'))['clips']
 
 
 def player_type(exercise):
     return exercise['type'] if exercise['kind'] == 'drill' else PLAYER[exercise['kind']]
 
 
+SILENT_CHARS = re.compile(r'[ゃゅょぁぃぅぇぉャュョァィゥェォ。、？！?!\s]')
+
+
 def has_clip(jp):
-    return jp in CLIPS
+    """Teks ini akan punya rekaman. Ditentukan aturan, bukan isi src/assets/voice/index.json, supaya `npm run voice`
+    tidak diam-diam mengubah soal hasil generator (fd7145f8): kata satu suku kata sengaja tanpa klip (isSilent di
+    voice.ts), sisanya direkam `npm run voice`, dan check:content memperingatkan teks yang belum punya klip."""
+    return bool(jp) and len(SILENT_CHARS.sub('', jp)) > 1
 
 
 def has_slow_clip(jp):
-    # Tombol pelan di soal dengar juga butuh rekamannya, supaya tidak jatuh ke suara perangkat.
-    return has_clip(jp) and 'slow:' + jp in CLIPS
+    # Tombol pelan di soal dengar juga butuh rekamannya; npm run voice merekam versi pelan teks soal dengar.
+    return has_clip(jp)
 
 
 @functools.lru_cache(maxsize=None)

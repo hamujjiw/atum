@@ -910,8 +910,15 @@ def _letter_listen(s, letter):
 def _confusable_groups():
     """Kelompok huruf mirip, dibaca langsung dari src/domain/confusable.ts supaya hanya ada satu sumber."""
     src = open(os.path.join(ROOT, '..', 'src', 'domain', 'confusable.ts'), encoding='utf-8').read()
-    block = src[src.index('const GROUPS = ['):src.index(']', src.index('const GROUPS = ['))]
-    return re.findall(r"'([^']+)'", block)
+    groups = []
+    for name in ('HIRA_GROUPS', 'KATA_GROUPS'):
+        start = src.find(f'const {name} = [')
+        if start >= 0:
+            groups += re.findall(r"'([^']+)'", src[start:src.index(']', start)])
+    if not groups:
+        # Sejak 2813a871 daftar ini dipecah per aksara dan pembacaan lama diam-diam menghasilkan daftar kosong.
+        raise SystemExit('Kelompok huruf mirip tidak terbaca dari src/domain/confusable.ts (HIRA_GROUPS, KATA_GROUPS)')
+    return groups
 
 
 CONFUSABLE = _confusable_groups()
