@@ -677,6 +677,7 @@ for (const [width, height] of [
       if (process.env.KANA_SHOTS)
         await page.screenshot({
           path: `${process.env.KANA_SHOTS}/bertitik-${width}-${(shot += 1)}.png`,
+          animations: 'disabled',
         })
       void info
     })

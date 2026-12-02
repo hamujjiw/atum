@@ -149,7 +149,10 @@ export function KanaMarksLesson() {
         <div className={player.dock}>
           <div className={cx(player.foot, styles.stack)}>
             {!kanaPassed(progress.kana) && (
-              <Button block onClick={() => navigate(`${KANA_STAGE_PATH}/tes`)}>
+              <Button
+                block
+                onClick={() => navigate(`${KANA_STAGE_PATH}/tes`, { state: location.state })}
+              >
                 {copy.toTest}
               </Button>
             )}

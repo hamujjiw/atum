@@ -299,7 +299,7 @@ export const t = {
     marks: {
       title: 'Huruf bertitik',
       learn: 'Pelajari huruf bertitik',
-      rule: 'Dua titik ゛ bikin bunyinya berat. Lingkaran ゜ cuma di baris は.',
+      rule: 'Dua titik (が) bikin bunyinya berat. Lingkaran kecil (ぱ) cuma di baris は.',
       katakana: 'Katakana sama',
       start: 'Mulai latihan',
       listen: 'Dengar, lalu pilih hurufnya',

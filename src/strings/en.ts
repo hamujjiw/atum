@@ -283,7 +283,7 @@ export const t: Strings = {
     marks: {
       title: 'Marked letters',
       learn: 'Learn marked letters',
-      rule: 'Two dots ゛ make the sound heavier. The circle ゜ only goes on the は row.',
+      rule: 'Two dots (が) make the sound heavier. The small circle (ぱ) only goes on the は row.',
       katakana: 'Same in katakana',
       start: 'Start practice',
       listen: 'Listen, then pick the letter',
