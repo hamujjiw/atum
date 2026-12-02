@@ -99,7 +99,7 @@
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
   letter-spacing: 0.14em;
-  animation: rise 320ms var(--ease-out) 220ms both;
+  animation: rise 320ms var(--ease-out) calc(220ms + var(--intro, 0ms)) both;
 }
 
 .art {
@@ -147,7 +147,7 @@
   padding: 0;
   border: 0;
   background: none;
-  animation: cat-in 380ms var(--ease-spring) var(--delay) both;
+  animation: cat-in 380ms var(--ease-spring) calc(var(--delay) + var(--intro, 0ms)) both;
 }
 
 /* Bayangan tipis di kaki tiap kucing. */
@@ -189,7 +189,37 @@
 }
 
 .actions > * {
-  animation: rise 320ms var(--ease-out) var(--delay) both;
+  animation: rise 320ms var(--ease-out) calc(var(--delay) + var(--intro, 0ms)) both;
+}
+
+/*
+ * Pembuka menyambung (pengguna yang belum masuk): paw dicap di tengah langit, logo naik ke tempatnya,
+ * bukit dan pohon muncul, lalu kucing, tagline, dan tombol menyusul. Ketukan melewatinya.
+ */
+.screen[data-intro] {
+  --intro: 1150ms;
+}
+
+.screen[data-intro] .lockup {
+  animation: intro-lift 640ms var(--ease-out) 900ms both;
+}
+
+.screen[data-intro] .hill,
+.screen[data-intro] .tree {
+  animation: scene-in 560ms var(--ease-out) 1000ms both;
+}
+
+@keyframes intro-lift {
+  from {
+    transform: translate(var(--intro-x, 0), var(--intro-y, 0)) scale(1.12);
+  }
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
 }
 
 .free {

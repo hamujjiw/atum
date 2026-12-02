@@ -356,9 +356,12 @@ function Particle({ season }: { season: Season }) {
 /** Seluruh pemandangan di belakang isi: `full` (Sambutan, panel Masuk), `profile` (pita Profil), `splash` (pembuka). */
 export function SeasonalBackdrop({
   variant = 'full',
+  intro = false,
   children,
 }: {
   variant?: 'full' | 'profile' | 'splash'
+  /** Sambutan sedang memutar pembuka: ranting masuk menyusul logo. */
+  intro?: boolean
   children?: ReactNode
 }) {
   const season = useJapanSeason()
@@ -393,6 +396,7 @@ export function SeasonalBackdrop({
       className={cx(styles.vars, styles.backdrop)}
       data-season={season}
       data-variant={variant}
+      data-intro={intro || undefined}
       aria-hidden="true"
     >
       {variant === 'profile' && (

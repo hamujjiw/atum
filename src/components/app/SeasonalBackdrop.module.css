@@ -126,6 +126,20 @@
   height: 100%;
 }
 
+/* Pembuka Sambutan: ranting masuk dari pojok setelah logo dicap. */
+.backdrop[data-intro] .corner {
+  animation:
+    corner-in 560ms var(--ease-out) 1000ms both,
+    seasonal-breeze 9s ease-in-out 1560ms infinite;
+}
+
+@keyframes corner-in {
+  from {
+    opacity: 0;
+    transform: translate(24px, -24px) rotate(4deg);
+  }
+}
+
 @keyframes seasonal-breeze {
   0%,
   100% {
