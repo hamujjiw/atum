@@ -805,3 +805,15 @@ if (existsSync(voiceIndex)) {
       `Peringatan: ${missing.size} teks belum punya klip suara (${[...missing].slice(0, 5).join(', ')}). Jalankan npm run voice.`,
     )
 }
+
+// Salinan lisensi yang disajikan halaman Tentang harus sama dengan berkas sumbernya di akar repo.
+for (const [source, copy] of [
+  ['LICENSE', 'public/licenses/atum-code.txt'],
+  ['LICENSE-ASSETS.md', 'public/licenses/atum-assets.txt'],
+]) {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
+  if (read(source) !== read(copy)) {
+    console.error(`Galat: ${copy} berbeda dari ${source}. Salin ulang: cp ${source} ${copy}`)
+    process.exitCode = 1
+  }
+}

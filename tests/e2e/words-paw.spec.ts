@@ -205,7 +205,8 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await level(page, 'N4').click()
   await expect(city(page, 'Okayama')).toBeChecked()
   for (const name of ['Fukuoka', 'Hiroshima']) await expect(city(page, name)).toHaveCount(0)
-  await expect(city(page, 'Kobe')).toBeDisabled()
+  // Akun ini admin: sejak #126 dan #129 admin bisa memilih Kobe, tapi labelnya tetap "Segera hadir".
+  await expect(city(page, 'Kobe')).toBeEnabled()
   await expect(city(page, 'Kobe')).toHaveAccessibleDescription('N4: Segera hadir')
   await expect(progress.getByText('Okayama', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
