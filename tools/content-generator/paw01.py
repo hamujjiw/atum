@@ -30,14 +30,11 @@ def marks():
         return {'from': source, 'to': target, 'note': text(id, en)}
     return {'marks': {
         'title': text('Huruf bertitik', 'Marked letters'),
-        'body': text('Dua titik kecil di pojok (が) bikin bunyinya lebih berat. Lingkaran kecil (ぱ) cuma ada di baris は. '
-                     'Ketuk hurufnya untuk dengar.',
-                     'Two small dots in the corner (が) make the sound heavier. The small circle (ぱ) only goes on the は row. '
-                     'Tap a letter to listen.'),
+        'body': text('Ketuk hurufnya untuk dengar.', 'Tap a letter to listen.'),
         'pairs': [
-            pair('か', 'が', 'dua titik', 'two dots'),
-            pair('は', 'ば', 'dua titik', 'two dots'),
-            pair('は', 'ぱ', 'lingkaran', 'circle'),
+            pair('か', 'が', '゛ bunyi berat', '゛ heavier sound'),
+            pair('は', 'ば', '゛ bunyi berat', '゛ heavier sound'),
+            pair('は', 'ぱ', '゜ cuma baris は', '゜ only on the は row'),
             pair('カ', 'ガ', 'sama di katakana', 'same in katakana'),
         ],
     }}
