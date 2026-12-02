@@ -1,6 +1,6 @@
-# Rancangan ujian atum (usulan, menunggu persetujuan pemilik)
+# Rancangan ujian atum (keputusan pemilik, menunggu persetujuan gambar layar)
 
-Status: **usulan revisi 3**, belum dikerjakan di kode. Revisi ini mengikuti arahan pemilik lewat pilot (2 Desember 2026):
+Status: **revisi 4**, belum dikerjakan di kode. Arahan dan keputusan pemilik lewat pilot (2 Desember 2026) sudah dimasukkan; tinggal persetujuan gambar layar (bagian 6) sebelum dibangun. Isinya:
 
 - **Ujian N5** menjadi simulasi kilat format ujian kemampuan bahasa Jepang tingkat dasar: tiga bagian berwaktu (kosakata dan huruf, tata bahasa dan membaca, mendengar), ±40 soal dalam ±35 menit, tanpa bantuan, berkanji N5, skor per bagian dengan batas minimum per bagian dan total, rincian kelemahan, tanpa bagian menulis. Semua soal buatan atum dari isi Paw 1 sampai 36.
 - **Ujian kota dan tahap** memakai format tiga fase dengar, baca, tulis dari revisi 2 (bagian 7).
@@ -19,7 +19,7 @@ Masalahnya: hanya dua bentuk soal (dengar atau baca satu kalimat lalu pilih arti
 
 ## 2. Ujian N5: tiga bagian berwaktu
 
-Bagian dikerjakan berurutan. Waktu tiap bagian berjalan sendiri; sisa waktu satu bagian tidak pindah ke bagian lain. Kalau waktu habis, bagian itu ditutup dan soal yang belum dijawab dihitung salah. Pengguna bisa pindah soal maju dan mundur di dalam bagian (kecuali bagian mendengar, yang maju sendiri mengikuti rekaman).
+Bagian dikerjakan berurutan dan tidak bisa kembali ke bagian sebelumnya. Waktu tiap bagian berjalan sendiri; sisa waktu satu bagian tidak pindah ke bagian lain. Kalau waktu habis, bagian itu ditutup dan soal yang belum dijawab dihitung salah. Cara mengerjakan soal mengikuti mode ujian (bagian 2a).
 
 | Bagian | Waktu | Jenis soal (jumlah) | Soal |
 | --- | --- | --- | --- |
@@ -28,14 +28,27 @@ Bagian dikerjakan berurutan. Waktu tiap bagian berjalan sendiri; sisa waktu satu
 | 3. Mendengar | 10 menit | pahami tugas (3), pahami poin (3), ucapan untuk situasi (3), tanggapan cepat (4) | **13** |
 | **Total** | **35 menit** | | **40** |
 
+### 2a. Mode ujian (terpisah dari pola pelajaran)
+
+Keputusan pemilik, 2 Desember 2026. Mode ini satu komponen yang dipakai ulang oleh ujian N5, ujian kota dan tahap, contoh soal, dan Belajar di rumah (`docs/Rancangan_Belajar_di_Rumah_atum.md`), jadi navigasi soal, tandai, jawaban tersimpan, hasil per bagian atau per Paw, dan soal ketik hiragana dirancang sekali.
+
+- **Jawaban tersimpan saat dipilih.** Tanpa tombol Periksa, tanpa koreksi, tanpa benar atau salah, tanpa ulang soal. Hasil hanya di akhir.
+- **Satu soal per layar**, pilihan besar, dirancang dari HP 360 px.
+- **Bar bawah:** tombol Tandai (ikon bendera), "Sebelumnya", "Berikutnya". Berikutnya tanpa memilih berarti melewati soal.
+- **Tombol "Soal 7/13"** di atas membuka lembar daftar nomor: dijawab, belum, dan ditandai dibedakan dengan warna, ikon, dan teks; ketuk nomor untuk pindah; ada tombol Tandai dan "Cek bagian". Di desktop daftar ini tetap di panel kanan.
+- **Penghitung waktu kecil** di atas (menit dan detik).
+- **Cek akhir bagian:** "2 belum dijawab", "1 ditandai", tombol ke nomor itu, lalu "Selesaikan bagian". Waktu habis menutup bagian sendiri; yang belum dijawab dihitung salah.
+- **Bagian mendengar:** rekaman diputar sekali, tanpa teks dan tanpa tombol pelan; pilih jawaban lalu lanjut, atau "Nggak tahu, lanjut"; tanpa kembali ke soal sebelumnya.
+- **Hasil memisahkan "dilewati" dan "salah"**, per bagian dan per jenis soal.
+
 ### Tanpa bantuan (semua bagian)
 
-Tanpa furigana, tanpa romaji, tanpa petunjuk ketuk per kata, tanpa tombol pelan, pilihan tidak bersuara, tanpa kartu penjelasan, tanpa ulang soal yang salah, tanpa umpan balik benar atau salah sampai bagian selesai. Kanji hanya kanji N5 yang sudah diajarkan Paw 1 sampai 36 (kanji pembawa Paw, misalnya 駅, 電, 車, 毎, 朝, 時, 日, 月, 曜, 木, 十, 見, 行, 食, 新, 店, 円, 水, 何, 右, 左, 上, 下, 中, 休, 今, 火); kata lain ditulis dengan kana. Rekaman mendengar diputar sekali, tanpa tombol ulang (seperti ujian sungguhan); usul alternatif ada di bagian 9.
+Tanpa furigana, tanpa romaji, tanpa petunjuk ketuk per kata, tanpa tombol pelan, pilihan tidak bersuara, tanpa kartu penjelasan, tanpa ulang soal yang salah, tanpa umpan balik benar atau salah sampai bagian selesai. Kanji hanya kanji N5 yang sudah diajarkan Paw 1 sampai 36 (kanji pembawa Paw, misalnya 駅, 電, 車, 毎, 朝, 時, 日, 月, 曜, 木, 十, 見, 行, 食, 新, 店, 円, 水, 何, 右, 左, 上, 下, 中, 休, 今, 火); kata lain ditulis dengan kana. Rekaman mendengar diputar sekali, tanpa tombol ulang (keputusan pemilik).
 
 ### Skor, batas lulus, dan kelemahan
 
 - Skor per bagian dalam persen, ditampilkan terpisah, ditambah skor total.
-- **Lulus kalau total ≥ 70% dan setiap bagian ≥ 55%.** Jadi pengguna yang kuat di satu bagian tapi lemah di bagian lain belum lulus.
+- **Lulus kalau total ≥ 70% dan setiap bagian ≥ 55%** (keputusan pemilik). Jadi pengguna yang kuat di satu bagian tapi lemah di bagian lain belum lulus.
 - **Rincian kelemahan:** per jenis soal (misalnya "Partikel: 2 dari 5", "Tanggapan cepat: 1 dari 4"), dan untuk tiap soal yang salah, Paw tempat butir itu diajarkan (dari daftar butir per Paw), dengan tombol ke Paw itu. Disimpan di progres yang sudah ada: `units['jlpt-n5'].testScore` untuk total; rincian per bagian disimpan sebagai riwayat percobaan baru di kolom jsonb yang sama (bagian 6), tanpa migrasi skema.
 
 ## 3. Contoh satu soal per jenis
@@ -76,13 +89,34 @@ Semua kata dari Paw 1 sampai 36 (Paw pengenalnya ditulis di kurung). Jawaban ben
 
 Yang direkam hanya bagian mendengar (teks soal bagian 1 dan 2 tidak diputar karena tanpa bantuan). Per set: pahami tugas 3 × ±90 karakter, pahami poin 3 × ±120, ucapan untuk situasi 3 × 3 pilihan × ±12, tanggapan cepat 4 × (±12 rekaman + 3 × ±12 pilihan), ditambah petunjuk soal yang diucapkan. **Sekitar 1.000 karakter per set, ±3.000 untuk 3 set**, termasuk suara kucing per pembicara. Jauh di bawah batas 300.000 per batch.
 
-## 6. Layar baru
+## 6. Tempat di aplikasi dan layar baru
 
-- **Pembuka ujian:** tiga bagian dengan waktu dan jumlah soalnya, aturan tanpa bantuan, batas lulus, tombol Mulai. Tanpa gulir di 375 × 660.
-- **Pemutar ujian berwaktu:** bilah waktu bagian di atas (angka menit dan detik; berubah warna di menit terakhir, dengan teks, bukan hanya warna), nomor soal dan peta soal kecil untuk pindah maju dan mundur (bagian 1 dan 2). Bagian 3 memutar rekaman lalu maju sendiri. Memakai komponen soal yang ada (L03, L04, L09, L06 untuk ★) ditambah dua tampilan baru: teks pendek atau jadwal di atas pertanyaan, dan soal dengar dengan pilihan bergambar atau pilihan yang diputar.
-- **Jeda antarbagian:** skor bagian belum ditampilkan, hanya "Bagian 2 dari 3" dan tombol lanjut.
-- **Hasil:** skor per bagian dan total dengan tanda lulus per bagian (warna, ikon, dan teks), rincian kelemahan per jenis soal, dan daftar soal yang salah dengan Paw tempat butirnya diajarkan dan tombol ke Paw itu.
-- **Riwayat:** percobaan sebelumnya (tanggal, skor per bagian) di lembar yang sama, dari `progress.units['jlpt-n5']` (tanpa migrasi; percobaan disimpan sebagai daftar di objek unit itu).
+Gambar layar (HTML dengan token dan huruf atum, dirender `node docs/mockup/render.mjs`; sumber `docs/mockup/ujian.html`):
+
+- HP 375 × 660: [`docs/mockup/ujian.jpg`](mockup/ujian.jpg), 8 layar.
+- Desktop 1280 × 800: [`docs/mockup/ujian-desktop.jpg`](mockup/ujian-desktop.jpg), 2 layar.
+
+**Tab Ulangan dibagi dua** (layar 1 dan 9): segmen "Ulangan | Ujian" (komponen `Segmented`) di bagian paling atas tab, di atas kartu ulangan yang sekarang. "Ulangan" berisi tab yang sekarang tanpa perubahan; "Ujian" selalu tampil. Pilihan segmen diingat per perangkat lewat layanan (bukan `localStorage` langsung). Isi segmen Ujian:
+
+- **Simulasi N5:** terkunci sampai Paw 1 sampai 36 selesai, dengan alasan dan bilah progres syarat ("Selesaikan Paw N5 dulu · 12 / 36"), memakai aturan kota dan Paw terbuka yang sama (`useOpenCities`, `adminOpen`). Admin membuka semua. Riwayat percobaan dengan skor per bagian.
+- **Contoh soal:** 3 sampai 5 soal pendek bentuk simulasi, selalu terbuka, tanpa nilai, tanpa riwayat, dan tidak mengubah progres (layar 8).
+- **Ujian kota dan tahap yang sudah lulus** bisa diulang sebagai latihan (tidak mengubah progres). Yang belum lulus tampil terkunci dengan alasannya.
+- Jalan cepat untuk yang belajar di luar aplikasi tetap lewat tes lompat dan Belajar di rumah, bukan membuka ujian.
+- Kartu Belajar di rumah (#134) berada di atas daftar ini sesuai rancangannya.
+
+**Percobaan ulang (keputusan pemilik):** semua ujian bisa dikerjakan ulang. Percobaan yang menentukan kelulusan (membuka level atau kota berikutnya) berjeda 24 jam setelah gagal; latihan ulang tanpa jeda. Tiap ujian punya 3 set setara yang dipakai bergiliran.
+
+**Layar mode ujian** (layar 2 sampai 7 dan 10):
+
+1. Pembuka bagian: nama bagian, jumlah soal, waktu, aturan, dan urutan tiga bagian, tanpa gulir di 375 × 660.
+2. Satu soal per layar dengan bar bawah, tombol nomor soal, dan waktu.
+3. Lembar daftar soal (HP) atau panel daftar soal (desktop).
+4. Cek akhir bagian.
+5. Soal mendengar.
+6. Hasil: skor total dalam lingkaran, skor tiap bagian dengan garis batas 55%, lulus atau belum (warna, ikon, dan teks), kelemahan per jenis soal yang memisahkan salah dan dilewati, Paw sumber dengan tombol ke Paw itu, dan percobaan sebelumnya.
+7. Riwayat percobaan di panel kanan desktop dan di kartu Simulasi N5.
+
+Riwayat disimpan di `progress.units['jlpt-n5']` (dan unit ujian kota atau tahap) sebagai daftar percobaan di objek unit itu, tanpa migrasi skema.
 
 ## 7. Ujian kota dan tahap (format revisi 2)
 
@@ -102,11 +136,14 @@ Contoh dan aturan pengecoh revisi 2 tetap berlaku (percakapan klinik Paw 20, rut
 ## 8. Dampak dan urutan kerja
 
 - Tanpa perubahan skema dan tanpa menaikkan `CURRICULUM_VERSION`; pengguna yang sudah lulus ujian lama tetap lulus.
-- Urutan setelah disetujui, masing-masing PR kecil: (1) generator dan pemeriksa soal ujian, (2) pemutar ujian berwaktu dan layar hasil per bagian, (3) ujian N5, (4) ujian tahap tiga fase, (5) ujian kota tiga fase, (6) rekaman suara mendengar.
+- Urutan setelah gambar layar disetujui, masing-masing PR kecil: (1) komponen mode ujian (bagian 2a) dan segmen Ulangan | Ujian dengan contoh soal, (2) generator dan pemeriksa soal ujian, (3) ujian N5 dan layar hasil per bagian, (4) ujian tahap tiga fase (juga tes lompat dan tiket), (5) ujian kota tiga fase, (6) rekaman suara mendengar.
 
-## 9. Yang perlu diputuskan pemilik
+## 9. Keputusan pemilik (2 Desember 2026)
 
-1. Batas lulus N5: total 70% dan setiap bagian 55% (usulan), atau angka lain.
-2. Rekaman bagian mendengar diputar sekali saja (usulan, seperti ujian sungguhan) atau boleh diulang satu kali.
-3. Jumlah set setara untuk percobaan ulang (usulan 3) dan jeda sebelum boleh mengulang (misalnya 24 jam, seperti tes tiket).
-4. Apakah tes lompat Paw dan tes tiket ikut format tahap.
+1. Batas lulus N5: total ≥ 70% dan setiap bagian ≥ 55%.
+2. Rekaman bagian mendengar diputar sekali.
+3. Tiga set setara per ujian, dipakai bergiliran. Percobaan yang menentukan kelulusan berjeda 24 jam setelah gagal; latihan ulang tanpa jeda.
+4. Tes lompat Paw dan tes tiket ikut format ujian tahap.
+5. Mode ujian terpisah dari pola pelajaran (bagian 2a) dan tab Ulangan dibagi "Ulangan | Ujian" (bagian 6).
+
+Yang masih ditunggu: persetujuan gambar layar di bagian 6.
