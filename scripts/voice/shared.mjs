@@ -66,3 +66,64 @@ export function spoken(entry) {
     .join('')
   return escapeXml(lead) + out + escapeXml(trail)
 }
+
+// Jeda dengar (Keputusan bagian 8, 2 Desember 2026): suara normal berhenti sebentar sesudah keterangan waktu atau
+// frekuensi di awal kalimat dan di antara dua klausa, walau teksnya ditulis tanpa 、 (ejaan baku). Hanya bacaan
+// yang dikirim ke Azure yang diberi 、; teks tampilan dan kunci klip tidak berubah. Topik は tidak diberi jeda.
+const TIME_WORDS = [
+  'まいあさ',
+  'まいにち',
+  'まいばん',
+  'まいしゅう',
+  'まいつき',
+  'まいとし',
+  'きのう',
+  'あした',
+  'あさって',
+  'おととい',
+  'きょう',
+  'けさ',
+  'こんばん',
+  'こんや',
+  'こんしゅう',
+  'らいしゅう',
+  'せんしゅう',
+  'しゅうまつ',
+  'いつも',
+  'ときどき',
+  'たまに',
+  'いま',
+  'あとで',
+]
+/** Huruf sesudah kata waktu yang menandakan kata itu bukan keterangan di awal (partikel, atau kata lain). */
+const NOT_ADVERB = {
+  default: /^(は|が|を|に|で|の|も|と|から|まで|です|でした|だ|や|、|，|。|？|！)/,
+  きょう: /^(し|と|か|だ|み|い|は|が|を|に|で|の|も|から|まで|です|でした|だ|、|，|。|？|！)/,
+  いま: /^(す|せ|し|は|が|を|に|で|の|も|から|まで|です|でした|だ|、|，|。|？|！)/,
+}
+const CLAUSE =
+  /(?<=[るたいなすくつむぐぶぬうだ])(ので|けど|けれど|けれども)|(?<=[いたな])のに|(?<=です|ます)(から|が)/g
+const MIN_REST = 4
+
+/** Bacaan kana dengan 、 tambahan untuk jeda dengar; dipakai hanya untuk suara normal (versi pelan sudah dipenggal). */
+export function withPauses(reading) {
+  return reading.replace(/[^。？！]+[。？！]*/g, (sentence) => {
+    let out = sentence
+    const word = TIME_WORDS.filter((entry) => out.startsWith(entry)).sort(
+      (a, b) => b.length - a.length,
+    )[0]
+    if (word) {
+      const rest = out.slice(word.length)
+      const blocked = NOT_ADVERB[word] ?? NOT_ADVERB.default
+      if (!blocked.test(rest) && rest.replace(/[。？！、，\s]/g, '').length >= MIN_REST)
+        out = `${word}、${rest}`
+    }
+    return out.replace(CLAUSE, (match, ...args) => {
+      const offset = args.at(-2)
+      const after = args.at(-1).slice(offset + match.length)
+      return /^[、，。？！]/.test(after) || after.replace(/[。？！、，\s]/g, '').length < MIN_REST
+        ? match
+        : `${match}、`
+    })
+  })
+}
