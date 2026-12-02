@@ -71,7 +71,8 @@ const offer = (page: Page) => page.getByRole('button', { name: /^Ngobrol sama/ }
 test('A: pengguna baru tidak mendapat ajakan ngobrol', async ({ page }) => {
   await seed(page, { kind: 'baru' })
   await page.goto('/belajar')
-  await expect(page.getByRole('heading').first()).toBeVisible()
+  // Peta tidak punya judul lagi sejak paket fokus disembunyikan (bd7cfce2); papan stasiun menandai peta sudah tampil.
+  await expect(page.getByRole('img', { name: /^Papan stasiun Fukuoka/ })).toBeVisible()
   await page.waitForTimeout(1500)
   await expect(offer(page)).toHaveCount(0)
 })
