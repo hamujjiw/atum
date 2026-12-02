@@ -78,7 +78,7 @@ Kalimat diambil dari isi Paw Fukuoka yang sudah ada (berkas di `content/`).
 3. **Baca, ada (Paw 8).** Arti: "Ada kulkas." Pilih kalimat Jepang: (a) れいぞうこがあります ✓ (b) れいぞうこがいます (c) れいぞうこはありません (d) れいぞうこにあります.
 4. **Baca, partikel (Paw 17).** えき＿まちました ("Saya menunggu di stasiun."): (a) で ✓ (b) に (c) を (d) へ.
 5. **Susun, bentuk kata kerja (Paw 17).** "Saya membeli oleh-oleh." Ubin: おみやげ, を, かいました, かいます, が. Jawaban: おみやげ を かいました.
-6. **Tulis, jam dan partikel (Paw 10).** Tulis: "Saya makan jam enam." Diterima: ろくじにたべます (juga dengan kanji 六時 kalau sudah dipelajari). Jawaban ろくじでたべます dinilai salah dengan pesan partikel.
+6. **Tulis, jam dan partikel (Paw 10).** Tulis: "Saya makan jam enam." Diterima: ろくじにたべます (juga dengan kanji 六時 kalau sudah dipelajari). Jawaban ろくじでたべます dinilai salah.
 
 ## 7. Dampak dan langkah
 
