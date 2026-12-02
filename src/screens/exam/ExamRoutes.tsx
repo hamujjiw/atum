@@ -10,7 +10,7 @@ import { t } from '@/strings'
 
 const back = '/ulangan'
 
-/** Simulasi N5. Belum menyimpan progres: baru bagian 1 yang ada (Rancangan Ujian bagian 8). */
+/** Simulasi N5. Belum menyimpan progres: baru bagian 1 dan 2 yang ada (Rancangan Ujian bagian 8). */
 export function SimulationRoute() {
   const navigate = useNavigate()
   const { progress } = useAppState()

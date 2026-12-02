@@ -46,19 +46,29 @@ function Sentence({ question }: { question: ExamQuestion }) {
   const { text, mark } = question
   const at = mark ? text.indexOf(mark) : -1
   return (
-    <p className={styles.sentence} lang="ja">
-      {at < 0 ? (
-        text
-      ) : (
-        <>
-          {text.slice(0, at)}
-          <u className={styles.mark}>{mark}</u>
-          {text.slice(at + mark!.length)}
-        </>
+    <>
+      {question.passage && (
+        <p className={styles.passage} lang="ja">
+          {question.passage}
+        </p>
       )}
-    </p>
+      <p className={cx(styles.sentence, question.passage && styles.ask)} lang="ja">
+        {at < 0 ? (
+          text
+        ) : (
+          <>
+            {text.slice(0, at)}
+            <u className={styles.mark}>{mark}</u>
+            {text.slice(at + mark!.length)}
+          </>
+        )}
+      </p>
+    </>
   )
 }
+
+/** Pilihan pendek (partikel, nomor, jam) dua kolom, supaya soal bacaan tetap muat tanpa gulir. */
+const SHORT_CHOICE = 6
 
 function pawTitle(paw: number) {
   const id = `paw-${String(paw).padStart(2, '0')}`
@@ -286,13 +296,23 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
   } else if (phase.kind === 'run') {
     const last = run.index === section.questions.length - 1
     body = (
-      <section className={styles.question} aria-labelledby="exam-prompt">
-        <span className={styles.chip}>{t.exam.sections[section.id]}</span>
+      <section
+        className={cx(styles.question, question.passage && styles.reading)}
+        aria-labelledby="exam-prompt"
+      >
+        {!question.passage && <span className={styles.chip}>{t.exam.sections[section.id]}</span>}
         <h1 id="exam-prompt" className={styles.prompt}>
           {t.exam.prompts[question.kind]}
         </h1>
         <Sentence question={question} />
-        <div className={styles.choices} role="group" aria-labelledby="exam-prompt">
+        <div
+          className={cx(
+            styles.choices,
+            question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) && styles.grid,
+          )}
+          role="group"
+          aria-labelledby="exam-prompt"
+        >
           {question.choices.map((choice, index) => (
             <ChoiceButton
               key={`${question.id}-${index}`}

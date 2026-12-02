@@ -7,7 +7,8 @@ import { pawEvidence } from './paw01'
 import { allMapPaws } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
-export type ExamKind = 'baca' | 'tulis' | 'konteks' | 'semakna'
+export type ExamKind =
+  'baca' | 'tulis' | 'konteks' | 'semakna' | 'pilih' | 'susun' | 'paragraf' | 'teks' | 'info'
 export type ExamSectionId = 'kosakata' | 'tatabahasa' | 'mendengar'
 
 export interface ExamQuestion {
@@ -16,6 +17,8 @@ export interface ExamQuestion {
   text: string
   /** Bagian kalimat yang bergaris (soal baca dan tulis kanji). */
   mark?: string
+  /** Teks bacaan bersama (paragraf, memo, jadwal); baris dipisah \n. */
+  passage?: string
   choices: string[]
   answer: number
   /** Paw tempat butirnya diajarkan, untuk rincian kelemahan. */

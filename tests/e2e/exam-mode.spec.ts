@@ -156,7 +156,7 @@ for (const viewport of [
     await expect(page).toHaveURL(/\/ulangan$/)
   })
 
-  test(`ujian: admin membuka simulasi N5 bagian 1 tanpa bantuan — ${viewport.width}`, async ({
+  test(`ujian: admin mengerjakan simulasi N5 bagian 1 dan 2 tanpa bantuan — ${viewport.width}`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport)
@@ -183,8 +183,28 @@ for (const viewport of [
     await expect(page.getByText('3 belum dijawab')).toBeVisible()
     await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
 
+    // Bagian 2 Tata bahasa dan membaca (Rancangan Ujian bagian 2): 20 soal, 20 menit, dengan teks bacaan.
+    await expect(page.getByRole('heading', { name: 'Tata bahasa dan membaca' })).toBeVisible()
+    await expect(page.getByText('20 soal · 20 menit')).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
+    await expect(page.getByRole('timer')).toHaveText(/^(20:00|19:5\d)$/)
+    for (let index = 0; index < 20; index += 1) {
+      await atQuestion(page, index + 1, 20)
+      await fitsWithoutScroll(page)
+      await noAids(page)
+      await page.getByRole('group').getByRole('button').first().click()
+      await page
+        .getByRole('button', { name: index === 19 ? 'Cek bagian' : 'Berikutnya' })
+        .first()
+        .click()
+    }
+    await expect(page.getByRole('heading', { name: 'Semua soal sudah dijawab' })).toBeVisible()
+    await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+
     await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
     await expect(page.getByText(/^\d+\/13$/)).toBeVisible()
+    await expect(page.getByText(/^\d+\/20$/)).toBeVisible()
     await expect(page.getByText('Perlu diulang')).toBeVisible()
     await page.getByRole('button', { name: 'Lihat soal' }).click()
     await expect(page.getByText('Dilewati').first()).toBeVisible()
@@ -202,6 +222,12 @@ test('ujian: waktu habis menutup bagian dan soal yang belum dijawab dihitung', a
   await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
   await page.getByRole('group').getByRole('button').first().click()
   await page.clock.runFor(10 * 60_000 + 2000)
+  // Bagian 1 ditutup sendiri dan bagian 2 dibuka dengan pemberitahuan waktu habis.
+  await expect(page.getByRole('heading', { name: 'Tata bahasa dan membaca' })).toBeVisible()
+  await expect(page.getByText('Waktu habis. Bagian ini ditutup.')).toBeVisible()
+  await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
+  await page.clock.runFor(20 * 60_000 + 2000)
   await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
-  await expect(page.getByText(/12 dilewati|dilewati/).first()).toBeVisible()
+  await expect(page.getByText('0/20', { exact: true })).toBeVisible()
+  await expect(page.getByText(/dilewati/).first()).toBeVisible()
 })
