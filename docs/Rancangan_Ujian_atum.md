@@ -1,97 +1,112 @@
 # Rancangan ujian atum (usulan, menunggu persetujuan pemilik)
 
-Status: **usulan revisi 2**, belum dikerjakan di kode. Revisi ini mengikuti spesifikasi pemilik (2 Desember 2026): ujian N5 benar-benar sulit, tiga fase berurutan (dengar, baca, tulis), semuanya tanpa bantuan dan memakai kanji N5. Ujian kota dan tahap memakai format yang sama, lebih pendek. Setelah disetujui, keputusan finalnya dipindah ke `docs/Keputusan_atum.md` (bagian 1 dan 2) dan dokumen ini diarsipkan.
+Status: **usulan revisi 3**, belum dikerjakan di kode. Revisi ini mengikuti arahan pemilik lewat pilot (2 Desember 2026):
+
+- **Ujian N5** menjadi simulasi kilat format ujian kemampuan bahasa Jepang tingkat dasar: tiga bagian berwaktu (kosakata dan huruf, tata bahasa dan membaca, mendengar), ±40 soal dalam ±35 menit, tanpa bantuan, berkanji N5, skor per bagian dengan batas minimum per bagian dan total, rincian kelemahan, tanpa bagian menulis. Semua soal buatan atum dari isi Paw 1 sampai 36.
+- **Ujian kota dan tahap** memakai format tiga fase dengar, baca, tulis dari revisi 2 (bagian 7).
+
+Teks antarmuka tetap mengikuti `CLAUDE.md` aturan 3: layar tidak menyebut nama ujian resmi atau menjanjikan lulus ujian; namanya tetap "Ujian N5" seperti tombol yang sudah ada (`t.jlpt.exam`), dan "simulasi format" hanya istilah di dokumen ini. Setelah disetujui, keputusan finalnya dipindah ke `docs/Keputusan_atum.md` (bagian 1 dan 2) dan dokumen ini diarsipkan.
 
 ## 1. Keadaan sekarang
 
-Sumber: `src/screens/lesson/pawExam.ts`, `src/domain/levelExam.ts`, `src/screens/lesson/StageExamRoute.tsx`.
-
 | Ujian | Isi sekarang | Panjang | Lulus |
 | --- | --- | --- | --- |
-| Ujian tahap (`stageExam`) | semua soal dengar (L02) dan soal baca (L03) dari Paw tahap itu | seluruh bank, 56 sampai 78 soal | 80% |
+| Ujian tahap (`stageExam` di `pawExam.ts`) | semua soal dengar (L02) dan baca (L03) dari Paw tahap itu | seluruh bank, 56 sampai 78 soal | 80% |
 | Ujian kota (`cityExam`) | per Paw satu kalimat dengar atau baca, satu kalimat baca tanpa bantuan, per tahap satu kartu kanji | 40 sampai 45 soal | 80% |
-| Ujian level N5 (`levelExamQuestions`) | dua soal per ujian tahap | 18 sampai 36 soal | 80% |
+| Ujian N5 (`levelExamQuestions` di `levelExam.ts`) | dua soal per ujian tahap | 18 sampai 36 soal | 80% |
 
-Masalahnya: hanya dua bentuk soal (dengar atau baca satu kalimat, pilih arti), soal dan pengecohnya sama dengan latihan, pengecoh arti diambil dari kalimat lain yang biasanya berbeda topik (cukup menangkap satu kata untuk menebak), tidak ada menulis, dan ujian tahap memutar seluruh bank.
+Masalahnya: hanya dua bentuk soal (dengar atau baca satu kalimat lalu pilih arti), soal dan pengecohnya sama dengan latihan, pengecoh diambil dari kalimat lain yang biasanya berbeda topik, tanpa waktu, dan satu skor saja.
 
-## 2. Prinsip
+## 2. Ujian N5: tiga bagian berwaktu
 
-- **Tiga fase berurutan:** Dengar, lalu Baca, lalu Tulis. Fase berikutnya terbuka setelah fase sebelumnya selesai (bukan harus lulus), dengan layar pemisah singkat di antaranya.
-- **Tanpa bantuan di semua fase:** tanpa furigana, tanpa romaji, tanpa tombol pelan, tanpa petunjuk ketuk per kata, pilihan tidak bersuara, tanpa kartu penjelasan, tanpa ulang soal yang salah.
-- **Berkanji N5:** kalimat ditulis dengan kanji N5 yang sudah diajarkan sampai titik ujian itu (`learnedKanjiOf` diganti daftar kanji yang diajarkan kurikulum, bukan hafalan pengguna, supaya semua peserta mendapat soal yang sama). Kanji di luar daftar ditulis dengan kana.
-- **Pilihan yang masuk akal semua:** tiap pengecoh berbeda dari jawaban benar di satu unsur (pasangan minimal: jam, hari, tempat, orang, partikel, bentuk kata), jadi pengguna harus memahami, bukan menebak dari satu kata.
-- **Hanya yang sudah diajarkan:** kata, kanji, dan pola di soal maupun pengecoh sudah dikenalkan sebelum ujian (aturan "kenalkan dulu, baru uji", diperiksa `check:content`).
+Bagian dikerjakan berurutan. Waktu tiap bagian berjalan sendiri; sisa waktu satu bagian tidak pindah ke bagian lain. Kalau waktu habis, bagian itu ditutup dan soal yang belum dijawab dihitung salah. Pengguna bisa pindah soal maju dan mundur di dalam bagian (kecuali bagian mendengar, yang maju sendiri mengikuti rekaman).
 
-## 3. Fase dan komposisi
+| Bagian | Waktu | Jenis soal (jumlah) | Soal |
+| --- | --- | --- | --- |
+| 1. Kosakata dan huruf | 10 menit | baca kanji (4), tulis kanji (3), kata dalam konteks (4), kalimat semakna (2) | **13** |
+| 2. Tata bahasa dan membaca | 15 menit | pilih tata bahasa (5), susun kalimat ★ (3), tata bahasa dalam paragraf (3), teks pendek (2), cari informasi (1) | **14** |
+| 3. Mendengar | 10 menit | pahami tugas (3), pahami poin (3), ucapan untuk situasi (3), tanggapan cepat (4) | **13** |
+| **Total** | **35 menit** | | **40** |
 
-### Fase 1: Dengar
+### Tanpa bantuan (semua bagian)
 
-Percakapan atau cerita pendek 2 sampai 4 giliran dengan situasi kota (stasiun, toko, restoran, klinik, rumah), diputar sekali otomatis dan boleh diulang satu kali. Sesudahnya satu sampai tiga pertanyaan pemahaman: siapa, kapan, di mana, kenapa, apa yang akan dilakukan. Pertanyaan dan pilihan ditulis dalam bahasa Indonesia (yang diuji pendengaran, bukan membaca); pilihan berupa pasangan minimal dari isi percakapan (jam yang disebut dan jam lain yang juga disebut, tempat yang disebut dan tempat lain di percakapan yang sama).
+Tanpa furigana, tanpa romaji, tanpa petunjuk ketuk per kata, tanpa tombol pelan, pilihan tidak bersuara, tanpa kartu penjelasan, tanpa ulang soal yang salah, tanpa umpan balik benar atau salah sampai bagian selesai. Kanji hanya kanji N5 yang sudah diajarkan Paw 1 sampai 36 (kanji pembawa Paw, misalnya 駅, 電, 車, 毎, 朝, 時, 日, 月, 曜, 木, 十, 見, 行, 食, 新, 店, 円, 水, 何, 右, 左, 上, 下, 中, 休, 今, 火); kata lain ditulis dengan kana. Rekaman mendengar diputar sekali, tanpa tombol ulang (seperti ujian sungguhan); usul alternatif ada di bagian 9.
 
-### Fase 2: Baca
+### Skor, batas lulus, dan kelemahan
 
-- **Partikel:** isi rumpang partikel (L09) di kalimat berkanji: に/で, を/が, へ/に, は/が, と/も.
-- **Bentuk kata:** pilih bentuk yang pas dengan konteks: ます/ました/ません/ませんでした (keterangan waktu di kalimat menentukan), kata sifat い dan な (sangkal, lampau, sambung), bentuk て.
-- **Kata dalam kalimat:** pilih kata yang pas di rumpang kalimat berkanji (pengecoh dari kelompok kata yang sama: hari, tempat, kata kerja gerak).
-- **Teks pendek:** satu pengumuman, papan, atau surat pendek (3 sampai 5 kalimat) lalu dua atau tiga pertanyaan pemahaman.
+- Skor per bagian dalam persen, ditampilkan terpisah, ditambah skor total.
+- **Lulus kalau total ≥ 70% dan setiap bagian ≥ 55%.** Jadi pengguna yang kuat di satu bagian tapi lemah di bagian lain belum lulus.
+- **Rincian kelemahan:** per jenis soal (misalnya "Partikel: 2 dari 5", "Tanggapan cepat: 1 dari 4"), dan untuk tiap soal yang salah, Paw tempat butir itu diajarkan (dari daftar butir per Paw), dengan tombol ke Paw itu. Disimpan di progres yang sudah ada: `units['jlpt-n5'].testScore` untuk total; rincian per bagian disimpan sebagai riwayat percobaan baru di kolom jsonb yang sama (bagian 6), tanpa migrasi skema.
 
-### Fase 3: Tulis
+## 3. Contoh satu soal per jenis
 
-- **Susun kalimat (L06)** dengan ubin pengecoh (partikel atau bentuk salah).
-- **Ketik jawaban (L07)** dalam kana atau kanji yang sudah diajarkan, dari arti bahasa Indonesia (terjemah Indonesia ke Jepang). Penilaian sama dengan latihan Paw (`gradeCoursePawWrite`: daftar jawaban yang diterima, kanji atau kana).
+Semua kata dari Paw 1 sampai 36 (Paw pengenalnya ditulis di kurung). Jawaban benar ditandai ✓.
 
-### Jumlah soal dan batas lulus
+**Bagian 1. Kosakata dan huruf**
 
-| Ujian | Dengar | Baca | Tulis | Total | Lulus per fase | Lulus total |
-| --- | --- | --- | --- | --- | --- | --- |
-| Ujian level N5 | 12 (5 percakapan) | 14 (4 partikel, 4 bentuk, 3 kata, 1 teks dengan 3 pertanyaan) | 10 (4 susun, 6 ketik) | **36** | 60% | 75% |
-| Ujian kota | 8 (3 percakapan) | 9 (3 partikel, 3 bentuk, 1 kata, 1 teks dengan 2 pertanyaan) | 7 (3 susun, 4 ketik) | **24** | 60% | 75% |
-| Ujian tahap | 4 (2 percakapan) | 5 (2 partikel, 2 bentuk, 1 kata) | 3 (1 susun, 2 ketik) | **12** | tanpa batas per fase | 75% |
+1. **Baca kanji.** 毎朝、コーヒーを のみます。 Bacaan 毎朝: (a) まいあさ ✓ (b) まいにち (c) まいばん (d) まいあさって. (Paw 5, 11)
+2. **Tulis kanji.** でんしゃで いきます。 Tulisan でんしゃ: (a) 電車 ✓ (b) 電東 (c) 雷車 (d) 電軍. 東 diajarkan di Paw 24; 雷 dan 軍 tidak diajarkan dan hanya muncul sebagai bentuk salah (usul: boleh, karena yang diuji mengenali bentuk yang benar). (Paw 14, 15)
+3. **Kata dalam konteks.** としょかんで ほんを（　）。 (a) よみます ✓ (b) のみます (c) たべます (d) ききます. (Paw 6, 11, 14)
+4. **Kalimat semakna.** この みせは やすいです。 Yang artinya sama: (a) この みせは たかくないです ✓ (b) この みせは あたらしいです (c) この みせは ちかくないです (d) この みせは たかいです. (Paw 7, 9, 22)
 
-Lulus ujian berarti memenuhi batas total **dan** batas setiap fase, jadi pengguna yang hanya kuat membaca tetap belum lulus. Layar hasil menampilkan skor per fase. Ujian tahap tanpa batas per fase karena tiap fasenya terlalu pendek untuk dinilai sendiri. Angka-angka ini keputusan pemilik (bagian 7).
+**Bagian 2. Tata bahasa dan membaca**
 
-## 4. Pengecoh pasangan minimal
+5. **Pilih tata bahasa.** 駅（　）ともだちを まちました。 (a) で ✓ (b) に (c) を (d) へ. (Paw 15, 17)
+6. **Susun kalimat ★.** あした ＿ ＿ ★ ＿ いきます。 Kepingan: (1) ひろしま (2) しんかんせん (3) で (4) へ. Urutan benar: しんかんせん で ひろしま へ, jadi yang di ★ adalah (1) ひろしま ✓. (Paw 10, 15, 26)
+7. **Tata bahasa dalam paragraf.** Paragraf pendek Miko: 「きのう 新しい 店へ 行きました。店は 駅の ちかく（ 1 ）。とても しずかな 店（ 2 ）。」 Rumpang 1: (a) です ✓ (b) でした (c) にあります (d) がいます. Rumpang 2 dan 3 dengan pilihan sejenis. (Paw 7, 9, 22; surat `surat-h4`)
+8. **Teks pendek.** Memo di pintu: 「水曜日は 休みです。木曜日は 十時からです。」 Pertanyaan: *Kapan toko buka lagi?* (a) Kamis jam sepuluh ✓ (b) Rabu jam sepuluh (c) Kamis jam sembilan (d) Rabu sepanjang hari. (Paw 10, 12, 23)
+9. **Cari informasi.** Jadwal kereta Hakata ke Hiroshima (empat baris: jam berangkat, jam tiba, harga dalam 円). Pertanyaan: *Kamu harus tiba sebelum jam 11 dan uangnya 9.000 円. Kereta mana?* Hanya satu baris memenuhi kedua syarat. (Paw 10, 15, 26)
 
-| Unsur | Pengecoh | Contoh (benar → pengecoh) |
-| --- | --- | --- |
-| Jam dan angka | jam lain yang disebut di percakapan, ±1 | 六時 → 七時, 九時 |
-| Hari dan waktu | hari lain di percakapan, pasangan waktu | 日曜日 → 土曜日; 毎朝 ↔ 毎晩 |
-| Tempat dan orang | tempat atau orang lain di percakapan | 駅 → 店; ミコ → エース |
-| Ada | benda ↔ makhluk | あります ↔ います |
-| Partikel | satu partikel diganti | に ↔ で, を ↔ が, へ ↔ に, は ↔ が |
-| Bentuk kata kerja | kala dan sangkal | 行きます ↔ 行きました ↔ 行きません ↔ 行きませんでした |
-| Kata sifat | sangkal dan lampau, い dan な | 新しいです ↔ 新しくないです ↔ 新しかったです; しずかな ↔ しずかだ |
+**Bagian 3. Mendengar**
 
-Pengecoh yang juga benar tidak dipakai (misalnya へ dan に untuk tujuan gerak). Pemeriksa baru di `check:content` menolak soal ujian yang pengecohnya sama dengan jawaban, memakai butir atau kanji yang belum diajarkan, atau punya kurang dari dua pengecoh pasangan minimal.
+10. **Pahami tugas.** Percakapan di stasiun (3 giliran, suara Miko dan petugas): petugas menyebut kereta jam 9.10 penuh dan menyarankan jam 9.40. Pertanyaan tampil sebelum rekaman: *Miko naik kereta jam berapa?* Pilihan gambar jam: 9.00, 9.10, 9.40 ✓, 10.00. (Paw 10, 15)
+11. **Pahami poin.** Ace bercerita akhir pekan (4 giliran): ke Miyajima hari Sabtu, hujan, jadi Minggu makan okonomiyaki di Hiroshima. Pertanyaan: *Kenapa Ace tidak pergi ke Miyajima hari Minggu?* (a) Sudah pergi hari Sabtu ✓ (b) Hujan hari Minggu (c) Tidak ada kereta (d) Tidak suka laut. (Paw 19, 26, 27)
+12. **Ucapan untuk situasi.** Gambar: kamu di kasir, ingin membayar. Tiga ucapan diputar: (a) いくらですか ✓ (b) いただきます (c) おだいじに. (Paw 5, 20)
+13. **Tanggapan cepat.** Rekaman: 「どうしましたか。」 Tiga tanggapan diputar: (a) のどが いたいです ✓ (b) はい、そうです (c) どういたしまして. (Paw 20)
 
-## 5. Contoh soal nyata (dua per fase)
+## 4. Cara membangun soal
 
-Kalimat diambil dari isi yang sudah ada: Paw Fukuoka dan Hiroshima (`content/paw-*.json`) dan surat Tegami (`content/letters.json`).
+- **Generator, bukan saat aplikasi berjalan.** Modul baru `tools/content-generator/n5exam.py` menulis `content/exams/jlpt-n5.json` (beberapa set setara untuk percobaan ulang, misalnya 3 set). Deterministik seperti generator lain; `pawExam.ts` dan `levelExam.ts` hanya memuat hasilnya.
+- **Bahan hanya dari Paw 1 sampai 36:** daftar kata, kanji pembawa, dan pola per Paw diambil dari spesifikasi Paw yang sudah ada. Pemeriksa menolak soal yang memakai butir atau kanji di luar daftar itu (sama dengan aturan "kenalkan dulu, baru uji" di `check:content`).
+- **Pengecoh pasangan minimal otomatis:** baca kanji (bacaan kata lain yang berbagi huruf atau suara mirip, misalnya まいあさ/まいにち/まいばん), tulis kanji (bentuk kanji mirip), partikel (に/で, を/が, へ/に, は/が), bentuk kata (ます/ました/ません/ませんでした, い/な), jam, hari, tempat, harga. Pengecoh yang juga benar tidak dipakai.
+- **Naskah tulisan tangan:** teks pendek, cari informasi, dan percakapan mendengar ditulis di spesifikasi ujian (misalnya `tools/content-generator/n5exam_naskah.py`) dari kalimat yang sudah ada di Paw, surat, dan obrolan, lalu diperiksa mesin terhadap daftar butir.
+- **Pemeriksa baru di `check:content`:** jumlah soal per jenis dan per bagian, tiap soal punya satu jawaban benar dan minimal dua pengecoh pasangan minimal, tidak ada butir yang belum diajarkan, tidak ada furigana atau romaji di data soal, dan semua rekaman mendengar punya klip.
 
-**Dengar 1 (Paw 20, klinik).** Percakapan: A「どうしましたか。」 B「のどがいたいです。」 A「おだいじに。」 Pertanyaan: *Apa yang sakit?* (a) Tenggorokan ✓ (b) Kepala (c) Gigi (d) Perut. Pertanyaan kedua: *Siapa yang sakit?* (a) Orang kedua yang menjawab ✓ (b) Orang pertama yang bertanya (c) Keduanya (d) Tidak ada yang sakit.
+## 5. Perkiraan karakter Azure
 
-**Dengar 2 (Paw 10 dan 11, rutinitas).** Percakapan: A「毎朝、何時に起きますか。」 B「六時に起きます。でも、日曜日は九時です。」 Pertanyaan: *Hari Minggu dia bangun jam berapa?* (a) Jam sembilan ✓ (b) Jam enam (c) Jam tujuh (d) Jam sepuluh. Pilihan (b) disebut di percakapan, jadi yang hanya menangkap satu angka akan terjebak.
+Yang direkam hanya bagian mendengar (teks soal bagian 1 dan 2 tidak diputar karena tanpa bantuan). Per set: pahami tugas 3 × ±90 karakter, pahami poin 3 × ±120, ucapan untuk situasi 3 × 3 pilihan × ±12, tanggapan cepat 4 × (±12 rekaman + 3 × ±12 pilihan), ditambah petunjuk soal yang diucapkan. **Sekitar 1.000 karakter per set, ±3.000 untuk 3 set**, termasuk suara kucing per pembicara. Jauh di bawah batas 300.000 per batch.
 
-**Baca 1, partikel (Paw 17).** 駅＿友だちを待ちました。("Saya menunggu teman di stasiun.") (a) で ✓ (b) に (c) を (d) へ.
+## 6. Layar baru
 
-**Baca 2, teks pendek (surat Tegami `surat-h4`).** 「私はおんがくとえいがが好きです。日曜日は、うちでえいがを見ます。きのう、新しい店へ行きました。店は駅のちかくです。」 Pertanyaan: *Kapan Miko menonton film di rumah?* (a) Hari Minggu ✓ (b) Kemarin (c) Setiap hari (d) Hari Sabtu. *Di mana toko barunya?* (a) Dekat stasiun ✓ (b) Di dalam stasiun (c) Dekat rumah Miko (d) Dekat sekolah.
+- **Pembuka ujian:** tiga bagian dengan waktu dan jumlah soalnya, aturan tanpa bantuan, batas lulus, tombol Mulai. Tanpa gulir di 375 × 660.
+- **Pemutar ujian berwaktu:** bilah waktu bagian di atas (angka menit dan detik; berubah warna di menit terakhir, dengan teks, bukan hanya warna), nomor soal dan peta soal kecil untuk pindah maju dan mundur (bagian 1 dan 2). Bagian 3 memutar rekaman lalu maju sendiri. Memakai komponen soal yang ada (L03, L04, L09, L06 untuk ★) ditambah dua tampilan baru: teks pendek atau jadwal di atas pertanyaan, dan soal dengar dengan pilihan bergambar atau pilihan yang diputar.
+- **Jeda antarbagian:** skor bagian belum ditampilkan, hanya "Bagian 2 dari 3" dan tombol lanjut.
+- **Hasil:** skor per bagian dan total dengan tanda lulus per bagian (warna, ikon, dan teks), rincian kelemahan per jenis soal, dan daftar soal yang salah dengan Paw tempat butirnya diajarkan dan tombol ke Paw itu.
+- **Riwayat:** percobaan sebelumnya (tanggal, skor per bagian) di lembar yang sama, dari `progress.units['jlpt-n5']` (tanpa migrasi; percobaan disimpan sebagai daftar di objek unit itu).
 
-**Tulis 1, susun (Paw 17).** "Kemarin saya membeli oleh-oleh." Ubin: きのう, おみやげ, を, 買いました, 買います, が. Jawaban: きのう おみやげ を 買いました (pengecoh 買います salah karena きのう).
+## 7. Ujian kota dan tahap (format revisi 2)
 
-**Tulis 2, ketik (Paw 10 dan 11).** Ketik dalam bahasa Jepang: "Setiap pagi saya bangun jam enam." Diterima: 毎朝六時に起きます, まいあさろくじにおきます, dan campuran kanji/kana yang sah (dengan atau tanpa 、). Jawaban 六時で起きます salah (partikel).
+Tiga fase berurutan, semuanya tanpa bantuan dan memakai kanji yang sudah diajarkan sampai titik ujian itu:
 
-## 6. Cara membuat soal
+1. **Dengar:** percakapan atau cerita 2 sampai 4 giliran dengan situasi kota, lalu pertanyaan pemahaman (siapa, kapan, di mana, kenapa, apa yang akan dilakukan), pilihan pasangan minimal dari isi percakapan.
+2. **Baca:** partikel, bentuk kata, kata dalam kalimat berkanji, dan satu teks pendek dengan pertanyaan.
+3. **Tulis:** susun kalimat dengan ubin pengecoh (L06) dan ketik terjemahan Indonesia ke Jepang (L07, penilaian `gradeCoursePawWrite`).
 
-- **Generator, bukan saat aplikasi berjalan.** Soal ujian dibangun `tools/content-generator/` (modul ujian baru) ke `content/exams/`, jadi deterministik, bisa diperiksa, dan sama untuk semua pengguna. `pawExam.ts` hanya memuat hasilnya.
-- **Bahan:** percakapan dan teks pendek ditulis di spesifikasi ujian per kota dari baris yang sudah ada di Paw dan surat kota itu (dirangkai, bukan kalimat baru dengan kata baru). Soal baca dan tulis memakai kalimat bank Paw yang diubah ke kanji yang sudah diajarkan.
-- **Hanya butir yang sudah diajarkan:** generator memakai daftar butir dan kanji per titik ujian (sesudah Paw terakhir tahap atau kota itu) dan menolak soal yang memakai butir lain, seperti pemeriksa "kenalkan dulu, baru uji" sekarang.
-- **Pengecoh otomatis + daftar manual:** pengecoh jam, hari, partikel, dan bentuk kata dibuat dari tabel bagian 4; pengecoh pemahaman (tempat, orang) ditulis di spesifikasi bersama percakapannya.
-- **Suara:** percakapan diputar dengan suara kucing (satu suara per pembicara) lewat `npm run voice`; jeda antargiliran di klip. Pilihan tidak bersuara.
-- **Data progres tidak berubah bentuk** (`units[examId]` tetap, skor total di `testScore`), jadi tanpa migrasi dan `CURRICULUM_VERSION` tetap. Pengguna yang sudah lulus ujian lama tetap lulus.
-- **Urutan kerja setelah disetujui:** (1) pembangun dan pemeriksa ujian, (2) pemutar ujian tiga fase dan layar hasil per fase, (3) ujian tahap, (4) ujian kota, (5) ujian level N5, masing-masing PR kecil.
+| Ujian | Dengar | Baca | Tulis | Total | Lulus |
+| --- | --- | --- | --- | --- | --- |
+| Ujian kota | 8 | 9 | 7 | 24 | setiap fase ≥ 60% dan total ≥ 75% |
+| Ujian tahap | 4 | 5 | 3 | 12 | total ≥ 75% |
 
-## 7. Yang perlu diputuskan pemilik
+Contoh dan aturan pengecoh revisi 2 tetap berlaku (percakapan klinik Paw 20, rutinitas Paw 10 dan 11, partikel Paw 17, surat `surat-h4`, susun Paw 17, ketik Paw 10 dan 11). Soal dibangun generator yang sama (bagian 4).
 
-1. Jumlah soal dan batas lulus di bagian 3 (60% per fase, 75% total; ujian tahap tanpa batas per fase).
-2. Boleh mengulang percakapan sekali di fase dengar, atau hanya sekali putar.
-3. Apakah tes lompat Paw dan tes tiket memakai format tahap ini juga.
+## 8. Dampak dan urutan kerja
+
+- Tanpa perubahan skema dan tanpa menaikkan `CURRICULUM_VERSION`; pengguna yang sudah lulus ujian lama tetap lulus.
+- Urutan setelah disetujui, masing-masing PR kecil: (1) generator dan pemeriksa soal ujian, (2) pemutar ujian berwaktu dan layar hasil per bagian, (3) ujian N5, (4) ujian tahap tiga fase, (5) ujian kota tiga fase, (6) rekaman suara mendengar.
+
+## 9. Yang perlu diputuskan pemilik
+
+1. Batas lulus N5: total 70% dan setiap bagian 55% (usulan), atau angka lain.
+2. Rekaman bagian mendengar diputar sekali saja (usulan, seperti ujian sungguhan) atau boleh diulang satu kali.
+3. Jumlah set setara untuk percobaan ulang (usulan 3) dan jeda sebelum boleh mengulang (misalnya 24 jam, seperti tes tiket).
+4. Apakah tes lompat Paw dan tes tiket ikut format tahap.
