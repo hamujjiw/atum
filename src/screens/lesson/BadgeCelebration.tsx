@@ -10,7 +10,16 @@ import layout from './Lesson.module.css'
 import styles from './BadgeCelebration.module.css'
 
 /** Hanya membaca lencana baru dari hasil tersimpan, tidak memberi hadiah lagi. */
-export function BadgeCelebration({ badge, actions }: { badge: BadgeId; actions: ReactNode }) {
+export function BadgeCelebration({
+  badge,
+  actions,
+  final = true,
+}: {
+  badge: BadgeId
+  actions: ReactNode
+  /** Langkah terakhir ringkasan sesi (dipakai `Summary`); layar lencana mandiri selalu terakhir. */
+  final?: boolean
+}) {
   const [talking, setTalking] = useState(() => !reducedMotion())
   const reason = t.badges[badge].earned
   useCueOnMount('celebrate')
@@ -22,7 +31,12 @@ export function BadgeCelebration({ badge, actions }: { badge: BadgeId; actions: 
     return () => window.clearTimeout(stop)
   }, [reason])
   return (
-    <main className={cx(layout.summary, layout.celebration)} data-badge-earned={badge}>
+    <main
+      className={cx(layout.summary, layout.celebration)}
+      data-badge-earned={badge}
+      data-summary-step={`badge:${badge}`}
+      data-summary-final={final}
+    >
       <div className={cx(layout.summaryBody, layout.scoreBody, styles.body)}>
         <Banner celebrate milestone title={t.summary.badge} />
         <div className={styles.medal} aria-hidden="true">
@@ -51,6 +65,7 @@ export function BadgeAwards({
     <BadgeCelebration
       key={badges[index]}
       badge={badges[index]!}
+      final={index + 1 >= badges.length}
       actions={
         <Button
           block

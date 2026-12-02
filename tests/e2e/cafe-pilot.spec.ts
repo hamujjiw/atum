@@ -172,7 +172,8 @@ for (const migrated of [false]) {
       'Kamu pesan teh, bukan kopi:',
     ])
     const next = page.getByRole('button', { name: 'Lanjut', exact: true })
-    for (let screen = 0; screen < 5 && !page.url().endsWith(home); screen++) await next.click()
+    // Lencana baru punya layar sendiri di ringkasan (ed946140), jadi langkah sampai peta bisa lebih dari lima.
+    for (let screen = 0; screen < 8 && !page.url().endsWith(home); screen++) await next.click()
     await expect(page).toHaveURL(/\/belajar$/)
     await page.getByRole('button', { name: 'Kafe & cerita', exact: true }).click()
     await page.getByRole('button', { name: 'Pesan di kafe', exact: true }).click()

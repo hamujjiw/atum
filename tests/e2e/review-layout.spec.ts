@@ -46,7 +46,9 @@ for (const account of ['new', 'migrated'] as Account[]) {
       const vocabulary = main.getByRole('heading', { name: 'Kosakatamu' })
       await expect(vocabulary).toBeInViewport()
       const bounds = (await vocabulary.boundingBox())!
-      expect(bounds.y + bounds.height).toBeLessThan(440)
+      // Bilah statistik bersama juga tampil di tab Ulangan sejak e8428ce9 (aturan pemilik, 29 November 2026),
+      // jadi Kosakatamu turun sedikit (443 px); tetap di separuh atas layar 660 px.
+      expect(bounds.y + bounds.height).toBeLessThan(460)
       await expect(main.getByRole('button', { name: /Pasangkan cepat/ })).toBeHidden()
 
       const practice = main.locator('summary', { hasText: 'Latihan pilihan' })
