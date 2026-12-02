@@ -5,4 +5,8 @@ export const reportService: ReportService = {
   async send() {
     return 'needsAccount'
   },
+  // Tanpa server, saran dianggap terkirim supaya alurnya bisa dicoba di pratinjau.
+  async feedback() {
+    return 'ok'
+  },
 }

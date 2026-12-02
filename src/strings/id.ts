@@ -1545,6 +1545,10 @@ export const t = {
     feedbackPlaceholder: 'Tulis saran atau kritikmu',
     feedbackSend: 'Kirim',
     feedbackSubject: 'Saran & kritik untuk atum',
+    feedbackSending: 'Mengirim…',
+    feedbackSent: 'Makasih, saranmu sudah sampai.',
+    feedbackFailed: 'Belum terkirim. Coba lagi, atau kirim lewat email.',
+    feedbackEmail: 'Kirim lewat email',
     linkAccount: 'Buat akun',
     signOut: 'Keluar',
     signOutTitle: 'Keluar dari akun?',
@@ -1828,7 +1832,7 @@ export const t = {
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali.',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk.',
       },
       {
         title: 'Penyimpanan perangkat',
@@ -1844,7 +1848,7 @@ export const t = {
       },
       {
         title: 'Hak kamu',
-        body: 'Progres dapat dilihat di Profil. Target, bahasa, suara, dan tampilan dapat diubah di Pengaturan. Akun dan data belajar dapat dihapus melalui Hapus akun.',
+        body: 'Progres dapat dilihat di Profil. Target, bahasa, suara, dan tampilan dapat diubah di Pengaturan. Akun dan data belajar dapat dihapus melalui Hapus akun. Pertanyaan atau permintaan tentang data dapat dikirim ke halo@atum.pet.',
       },
       {
         title: 'Menghapus data',
