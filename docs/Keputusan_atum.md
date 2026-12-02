@@ -369,7 +369,7 @@ PWA: `public/manifest.webmanifest` (nama atum, tampilan standalone, ikon dari `s
 
 ### Deploy
 
-Deploy: situs statis dari `dist/` di proyek Vercel `atum` (tim hamujjiws-projects), alamatnya `https://atumu.vercel.app`. Proyek itu sengaja tidak disambungkan ke repo supaya tidak deploy di setiap push; deploy dibuat manual per commit (sumber GitHub `hamujjiw/atum`, target production). `vercel.json` mengarahkan semua rute ke `index.html`. Web Analytics dipasang di `App.tsx` dan perlu diaktifkan di dasbor proyek Vercel (tab Analytics).
+Deploy (sejak 2 Desember 2026, keputusan pemilik): Cloudflare Workers dengan aset statis, proyek Worker `atum` yang tersambung ke repo `hamujjiw/atum` (Workers Builds). Setiap push ke `claude/new-session-2823kr` otomatis dibangun (`npm run build`) dan dideploy (`npx wrangler deploy`, pengaturan di `wrangler.jsonc`: aset `dist`, penanganan SPA); cabang lain mendapat pratinjau. Variabel build: `NODE_VERSION` 22, `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`. Domain `atum.pet` dan `www.atum.pet` (DNS di Cloudflare, domain dibeli di Porkbun). Aturan cache di `public/_headers`. Analitik: Cloudflare Web Analytics yang disisipkan Cloudflare, tanpa paket di aplikasi. Proyek Vercel `atum` (`https://atumu.vercel.app`) tidak dihapus dan hanya mengalihkan permanen semua rute ke `https://atum.pet` (`vercel.json`); pengguna dengan akun masuk lagi sekali di atum.pet, progres tamu di alamat lama tidak dibawa (keputusan pemilik).
 
 ### Supabase
 

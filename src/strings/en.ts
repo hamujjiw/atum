@@ -1727,10 +1727,10 @@ export const t: Strings = {
       },
       {
         title: 'Application libraries',
-        use: 'React and React DOM, React Router, Supabase JS, and Vercel Web Analytics.',
-        by: 'React contributors, Remix Software, Supabase, and Vercel',
+        use: 'React and React DOM, React Router, and Supabase JS.',
+        by: 'React contributors, Remix Software, and Supabase',
         license: 'MIT, with each project’s own copyright notices.',
-        links: ['reactLicense', 'routerLicense', 'supabaseLicense', 'analyticsLicense'],
+        links: ['reactLicense', 'routerLicense', 'supabaseLicense'],
       },
       {
         title: 'KanjiVG',
@@ -1781,7 +1781,6 @@ export const t: Strings = {
       reactLicense: 'React license',
       routerLicense: 'React Router license',
       supabaseLicense: 'Supabase JS license',
-      analyticsLicense: 'Vercel Analytics license',
     },
 
     privacyTitle: 'Privacy and data',
@@ -1810,7 +1809,7 @@ export const t: Strings = {
       },
       {
         title: 'Ads and analytics',
-        body: 'The production site uses Vercel Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. There are no ads.',
+        body: 'The production site (atum.pet) is hosted on Cloudflare and uses Cloudflare Web Analytics without tracking cookies, including visits without an account. Visit data includes pages, referring sites, country, device, browser, and operating system. Names, emails, answers, and progress are not sent to analytics. There are no ads.',
       },
       {
         title: 'Your rights',
