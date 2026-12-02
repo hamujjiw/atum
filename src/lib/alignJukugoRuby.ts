@@ -16,8 +16,15 @@ export function rubyScopeOf(el: HTMLElement): HTMLElement {
     cur = parentJa
   }
   // Pada kalimat campuran (mis. soal isian L09 dengan tanda baca di luar HintText), naik satu tingkat
-  // ke elemen blok pembungkus agar kana/tanda baca tetangga di baris yang sama ikut terbaca.
-  if (top && top.parentElement && getComputedStyle(top).display.startsWith('inline')) {
+  // ke elemen blok pembungkus agar kana/tanda baca tetangga di baris yang sama ikut terbaca. Hanya teks sebaris
+  // (`inline`): kotak seperti ubin bank kata (`inline-flex`, `inline-block`, tombol) adalah wadahnya sendiri,
+  // kalau tidak satu ruby bisa dijajarkan dua kali dengan wadah berbeda dan padding yang salah menang.
+  if (
+    top &&
+    top.parentElement &&
+    top.tagName !== 'BUTTON' &&
+    getComputedStyle(top).display === 'inline'
+  ) {
     const parent = top.parentElement
     if (
       parent !== document.body &&
