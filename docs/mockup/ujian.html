@@ -1,0 +1,307 @@
+<!doctype html>
+<!--
+  Gambar layar mode ujian (docs/Rancangan_Ujian_atum.md bagian 6). Warna dari src/styles/tokens.css, huruf Plus
+  Jakarta Sans 600/700/800. Dirender ke docs/mockup/ujian.jpg (HP 375 x 660) dan ujian-desktop.jpg (1280 x 800) lewat
+  `node docs/mockup/render.mjs`. Bukan kode aplikasi.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Mode ujian atum</title>
+<style>
+@font-face { font-family: 'PJS'; font-weight: 600; src: url('../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 700; src: url('../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2'); }
+@font-face { font-family: 'PJS'; font-weight: 800; src: url('../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2'); }
+:root {
+  --ai-800: #25408f; --ai-700: #2e4aa6; --ai-600: #3a5bc7; --ai-500: #4a6cd4; --ai-300: #a9bcf5; --ai-100: #e3eaff; --ai-50: #f2f5ff;
+  --washi: #fff9f2; --washi-2: #f7f0e6; --sumi: #1f2430; --sumi-2: #474d5c; --sumi-3: #6b7280;
+  --beni: #f0643f; --matcha: #35b26a; --matcha-700: #1b7a4b; --matcha-100: #ddf6e7;
+  --err: #e5484d; --err-text: #b42f2f; --err-100: #ffe4e1; --yama: #f5b72e; --yama-edge: #c98f12; --yama-800: #8a5a12; --yama-100: #fff1cc;
+  --lock: #e5dfd5; --lock-edge: #cfc7ba; --lock-ink: #9c958a; --line: #eae3d8; --line-2: #dcd3c5;
+  --jp: 'IPAPGothic', 'Noto Sans JP', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'PJS', sans-serif; font-weight: 600; color: var(--sumi); background: #ece6dc; }
+.jp { font-family: var(--jp); font-weight: 400; }
+.sheet { padding: 44px 44px 40px; width: 1932px; }
+.sheet h1 { font-size: 34px; font-weight: 800; }
+.sheet .lead { font-size: 18px; color: var(--sumi-2); margin: 8px 0 30px; max-width: 1080px; line-height: 1.45; }
+.row { display: grid; grid-template-columns: repeat(4, 420px); gap: 44px; margin-bottom: 34px; }
+.cell .cap { margin-top: 14px; font-size: 16px; line-height: 1.45; }
+.cap b { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.cap b i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--sumi); color: #fff; font-size: 13px; display: grid; place-items: center; }
+.cap span { color: var(--sumi-2); display: block; margin-top: 4px; }
+/* Bingkai HP 375 x 660, diperbesar 1,12 supaya terbaca di lembar. */
+.phone { width: 375px; height: 660px; transform: scale(1.12); transform-origin: top left; margin-bottom: 79px; background: var(--washi); border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 2px 0 var(--line-2), 0 10px 30px rgba(60,40,10,.08); }
+.stats { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 10px; border-bottom: 1px solid var(--line); font-weight: 800; font-size: 16px; }
+.stats span { display: flex; align-items: center; gap: 5px; }
+.title { text-align: center; font-weight: 800; font-size: 20px; margin: 14px 0 10px; }
+.seg { margin: 0 16px; background: var(--washi-2); border-radius: 14px; padding: 4px; display: grid; grid-template-columns: 1fr 1fr; font-weight: 700; font-size: 15px; text-align: center; }
+.seg div { padding: 9px 0; border-radius: 11px; color: var(--sumi-2); }
+.seg .on { background: #fff; color: var(--ai-700); box-shadow: 0 1px 0 var(--line-2); }
+.body { padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow: hidden; }
+.card { background: #fff; border: 2px solid var(--line-2); border-bottom-width: 4px; border-radius: 18px; padding: 12px 14px; }
+.card h3 { font-size: 16px; font-weight: 800; }
+.muted { color: var(--sumi-3); font-size: 13px; }
+.small { font-size: 13px; color: var(--sumi-2); }
+.bar { height: 8px; border-radius: 8px; background: var(--washi-2); overflow: hidden; margin: 8px 0 6px; }
+.bar i { display: block; height: 100%; background: var(--ai-600); border-radius: 8px; }
+.home { background: var(--ai-50); border-color: var(--ai-300); }
+.book { width: 44px; height: 54px; border-radius: 8px; background: var(--ai-600); display: grid; place-items: center; transform: rotate(6deg); box-shadow: -6px 4px 0 #2a8a7a; flex: none; }
+.lock { width: 40px; height: 40px; border-radius: 12px; background: var(--lock); display: grid; place-items: center; flex: none; }
+.flexrow { display: flex; gap: 12px; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.chip.ok { background: var(--matcha-100); color: var(--matcha-700); }
+.chip.ai { background: var(--ai-100); color: var(--ai-700); }
+.chip.warn { background: var(--yama-100); color: var(--yama-800); }
+.chip.bad { background: var(--err-100); color: var(--err-text); }
+.tabbar { display: flex; justify-content: space-around; align-items: center; padding: 10px 6px 14px; border-top: 1px solid var(--line); background: var(--washi); }
+.tabbar div { width: 54px; height: 38px; border-radius: 14px; display: grid; place-items: center; }
+.tabbar .on { border: 2px solid var(--ai-500); background: var(--ai-50); }
+.btn { border-radius: 16px; padding: 13px 16px; font-weight: 700; font-size: 16px; text-align: center; border: 2px solid var(--line-2); border-bottom-width: 4px; background: #fff; color: var(--ai-700); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.primary { background: var(--ai-600); color: #fff; border-color: var(--ai-800); }
+.btn.ghost { border: none; background: none; color: var(--ai-700); }
+.top { display: flex; align-items: center; gap: 10px; padding: 14px 16px 6px; }
+.timer { margin-left: auto; font-weight: 800; font-size: 15px; display: flex; gap: 6px; align-items: center; }
+.qbtn { border: 2px solid var(--line-2); border-radius: 999px; padding: 5px 12px; font-size: 14px; font-weight: 800; color: var(--ai-700); background: #fff; }
+.part { text-align: center; margin-top: 4px; }
+.q { text-align: center; font-weight: 700; font-size: 20px; margin: 14px 20px 10px; line-height: 1.35; }
+.sentence { margin: 0 16px; background: #fff; border: 2px solid var(--line-2); border-radius: 18px; padding: 16px; text-align: center; font-size: 24px; }
+.sentence u { text-decoration: none; border-bottom: 3px solid var(--ai-600); padding: 0 2px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px; }
+.choice { background: #fff; border: 2px solid var(--line-2); border-bottom-width: 4px; border-radius: 18px; padding: 16px 8px; text-align: center; font-size: 22px; }
+.choice.sel { background: var(--ai-100); border-color: var(--ai-600); }
+.note { text-align: center; font-size: 13px; color: var(--sumi-3); margin: 0 20px; }
+.bottom { margin-top: auto; display: grid; grid-template-columns: 50px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px 14px 16px; }
+.bottom .btn { padding: 13px 6px; font-size: 15px; white-space: nowrap; }
+.dim { position: absolute; inset: 0; background: rgba(31,36,48,.35); }
+.sheetup { position: absolute; left: 0; right: 0; bottom: 0; background: var(--washi); border-radius: 24px 24px 0 0; padding: 16px 16px 18px; }
+.nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0; }
+.num { height: 48px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 17px; border: 2px solid var(--line-2); background: #fff; position: relative; }
+.num.done { background: var(--ai-100); border-color: var(--ai-300); color: var(--ai-700); }
+.num.cur { outline: 3px solid var(--ai-600); outline-offset: 1px; }
+.num .flag { position: absolute; top: -7px; right: -7px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--sumi-2); flex-wrap: wrap; }
+.legend span { display: flex; gap: 6px; align-items: center; }
+.sq { width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--line-2); background: #fff; display: inline-block; }
+.sq.done { background: var(--ai-100); border-color: var(--ai-300); }
+.play { width: 120px; height: 120px; border-radius: 50%; background: var(--ai-600); border: 8px solid var(--ai-100); margin: 10px auto 6px; display: grid; place-items: center; box-shadow: 0 5px 0 var(--ai-800); }
+.score { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.ring { width: 92px; height: 92px; border-radius: 50%; background: conic-gradient(var(--matcha) 0 74%, var(--washi-2) 74% 100%); display: grid; place-items: center; }
+.ring b { width: 70px; height: 70px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: var(--matcha-700); }
+.secrow { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 13px; margin-top: 6px; }
+.secbar { grid-column: 1 / -1; height: 8px; background: var(--washi-2); border-radius: 8px; position: relative; }
+.secbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; }
+.secbar s { position: absolute; top: -3px; bottom: -3px; left: 55%; width: 2px; background: var(--sumi); }
+/* Desktop */
+.desk { width: 1280px; height: 800px; transform: scale(.7); transform-origin: top left; margin-bottom: -240px; background: var(--washi); border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 240px 1fr 300px; box-shadow: 0 10px 30px rgba(60,40,10,.08); }
+.nav { border-right: 1px solid var(--line); padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; }
+.nav .logo { font-weight: 800; font-size: 26px; color: var(--ai-700); margin: 0 10px 18px; }
+.nav div.item { padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 16px; display: flex; gap: 12px; align-items: center; color: var(--sumi-2); }
+.nav div.item.on { background: var(--ai-100); color: var(--ai-700); }
+.center { overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+.col { width: 516px; }
+.right { border-left: 1px solid var(--line); padding: 24px 18px; display: flex; flex-direction: column; gap: 12px; }
+.deskrow { display: grid; grid-template-columns: 896px 896px; gap: 52px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="#9c958a" stroke-width="2.4"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9c958a" stroke-width="2.4"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="flagfill" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2 4 2 4H6z" fill="#f5b72e" stroke="#c98f12" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#474d5c" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#fff"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#c98f12" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="#c98f12"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8" fill="none" stroke="#2e4aa6" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#1f2430"/></symbol>
+  <symbol id="rev" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#2e4aa6" stroke-width="2.6"/><path d="M12 8v4l3 2" stroke="#2e4aa6" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="kana" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3" fill="#1f2430"/><path d="M8 10h8M12 10v6" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="#6b7280"/></symbol>
+  <symbol id="cat" viewBox="0 0 24 24"><path d="M4 6l4 3h8l4-3v9a8 6 0 0 1-16 0z" fill="#1f2430"/></symbol>
+  <symbol id="fire" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 0 2 1 3 2 3 0-3 0-5 1-8z" fill="#f0643f"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="#3a5bc7"/></symbol>
+  <symbol id="koban" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#f5b72e" stroke="#c98f12" stroke-width="2"/></symbol>
+</svg>
+
+<div class="sheet">
+  <h1>Mode ujian</h1>
+  <p class="lead">Ujian di tab Ulangan: simulasi N5 tiga bagian berwaktu, contoh soal yang selalu terbuka, dan ujian kota atau tahap yang sudah lulus untuk latihan ulang. Jawaban tersimpan saat dipilih; benar dan salah baru tampil di akhir.</p>
+
+  <div class="row">
+    <!-- 1. Tab Ulangan, segmen Ujian -->
+    <div class="cell"><div class="phone">
+      <div class="stats"><svg width="26" height="26"><use href="#cat"/></svg><span><svg width="20" height="20"><use href="#fire"/></svg>6</span><span style="color:var(--ai-600)"><svg width="20" height="20"><use href="#bolt"/></svg>300</span><span style="color:var(--yama-800)"><svg width="20" height="20"><use href="#koban"/></svg>300</span></div>
+      <div class="title">Ulangan</div>
+      <div class="seg"><div>Ulangan</div><div class="on">Ujian</div></div>
+      <div class="body">
+        <div class="card home"><div class="flexrow" style="align-items:flex-start"><div style="flex:1"><h3>Belajar di rumah</h3><div class="small">Pelajari Buku Paw, lalu cek di sini. Lolos, Paw-nya tercatat.</div></div><div class="book"><svg width="20" height="20"><use href="#cat"/></svg></div></div><div class="grid2" style="margin-top:10px"><div class="btn" style="padding:9px 6px;font-size:14px">Buku Paw</div><div class="btn primary" style="padding:9px 6px;font-size:14px">Cek hasil belajar</div></div></div>
+<div class="card"><div class="flexrow"><div class="lock"><svg width="22" height="22"><use href="#lock"/></svg></div><div style="flex:1"><h3>Simulasi N5</h3><div class="small">40 menit · 3 bagian · tanpa petunjuk</div></div></div>
+          <div class="bar"><i style="width:33%"></i></div><div class="small">Selesaikan Paw N5 dulu · <b>12 / 36</b></div></div>
+        <div class="grid2">
+          <div class="card"><svg width="26" height="26"><use href="#eye"/></svg><h3 style="margin-top:6px">Contoh soal</h3><div class="muted">5 soal · tanpa nilai</div></div>
+          <div class="card"><svg width="26" height="26"><use href="#trophy"/></svg><h3 style="margin-top:6px">Ujian Fukuoka</h3><div class="muted">Lulus 86% · latihan</div></div>
+        </div>
+        <div class="card" style="padding:10px 14px"><div class="small" style="font-weight:800;color:var(--sumi)">Latihan ujian tahap</div>
+          <div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small">Tahap 1 · Hari pertama</span><span class="chip ok">Lulus 92%</span></div>
+          <div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small">Tahap 2 · Kenalan</span><span class="chip ok">Lulus 83%</span></div>
+          <div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small" style="color:var(--lock-ink)">Tahap 3 · Makan dan minum</span><span class="chip" style="background:var(--lock);color:var(--sumi-3)">Terkunci</span></div>
+        </div>
+      </div>
+      <div class="tabbar"><div><svg width="24" height="24"><use href="#map"/></svg></div><div class="on"><svg width="24" height="24"><use href="#rev"/></svg></div><div><svg width="24" height="24"><use href="#kana"/></svg></div><div><svg width="24" height="24"><use href="#book"/></svg></div><div><svg width="24" height="24"><use href="#cat"/></svg></div></div>
+    </div>
+    <div class="cap"><b><i>1</i>Tab Ulangan, segmen Ujian</b><span>Segmen Ulangan | Ujian di atas, diingat per perangkat. Urutan: Belajar di rumah, Simulasi N5 (selalu tampil, terkunci dengan alasan dan progres Paw), lalu contoh soal, ujian kota, dan latihan ujian tahap (halaman digulir)</span></div></div>
+
+    <!-- 2. Pembuka bagian -->
+    <div class="cell"><div class="phone">
+      <div class="top"><svg width="24" height="24"><use href="#x"/></svg><span class="muted" style="margin-left:auto">Simulasi N5</span></div>
+      <div class="body" style="gap:14px;padding-top:24px">
+        <div style="text-align:center"><span class="chip ai">Bagian 1 dari 3</span><div class="title" style="font-size:24px;margin:12px 0 4px">Kosakata dan huruf</div><div class="small">13 soal · 10 menit</div></div>
+        <div class="card" style="display:flex;flex-direction:column;gap:12px">
+          <div class="flexrow small"><svg width="22" height="22" style="color:var(--ai-600)"><use href="#check"/></svg><span>Jawaban tersimpan saat dipilih. Benar dan salah tampil di akhir.</span></div>
+          <div class="flexrow small"><svg width="22" height="22" style="color:var(--ai-600)"><use href="#flag"/></svg><span>Tandai soal yang mau dicek lagi, pindah lewat nomor soal.</span></div>
+          <div class="flexrow small"><svg width="22" height="22" style="color:var(--ai-600)"><use href="#clock"/></svg><span>Waktu habis: soal yang belum dijawab dihitung salah.</span></div>
+          <div class="flexrow small"><svg width="22" height="22"><use href="#lock"/></svg><span>Tanpa furigana, romaji, dan petunjuk. Bagian ini tidak bisa dibuka lagi setelah selesai.</span></div>
+        </div>
+        <div class="flexrow" style="justify-content:center;gap:8px"><span class="chip ai">1 Kosakata</span><span class="chip" style="background:var(--washi-2);color:var(--sumi-3)">2 Tata bahasa</span><span class="chip" style="background:var(--washi-2);color:var(--sumi-3)">3 Mendengar</span></div>
+      </div>
+      <div style="padding:12px 16px 18px"><div class="btn primary">Mulai bagian 1</div></div>
+    </div>
+    <div class="cap"><b><i>2</i>Pembuka bagian</b><span>Seperti lembar ujian: nama bagian, jumlah soal, waktu, dan aturannya. Bagian dikerjakan berurutan dan tidak bisa kembali ke bagian sebelumnya.</span></div></div>
+
+    <!-- 3. Soal -->
+    <div class="cell"><div class="phone">
+      <div class="top"><svg width="24" height="24"><use href="#x"/></svg><span class="qbtn">Soal 3/13</span><span class="timer"><svg width="18" height="18"><use href="#clock"/></svg>08:42</span></div>
+      <div class="part"><span class="chip ai">Kosakata dan huruf</span></div>
+      <div class="q">Bagaimana bacaan kata yang bergaris?</div>
+      <div class="sentence jp"><u>毎朝</u>、コーヒーを のみます。</div>
+      <div class="choices jp"><div class="choice sel">まいあさ</div><div class="choice">まいにち</div><div class="choice">まいばん</div><div class="choice">まいしゅう</div></div>
+      <p class="note">Jawaban tersimpan. Benar atau salahnya muncul di akhir.</p>
+      <div class="bottom"><div class="btn" style="padding:13px 0"><svg width="22" height="22"><use href="#flag"/></svg></div><div class="btn"><svg width="18" height="18"><use href="#left"/></svg>Sebelumnya</div><div class="btn primary">Berikutnya<svg width="18" height="18"><use href="#right"/></svg></div></div>
+    </div>
+    <div class="cap"><b><i>3</i>Satu soal per layar</b><span>Waktu kecil di atas, tombol nomor soal membuka daftar. Pilihan besar dan langsung tersimpan, tanpa tombol Periksa. Berikutnya tanpa memilih berarti melewati.</span></div></div>
+
+    <!-- 4. Daftar soal -->
+    <div class="cell"><div class="phone">
+      <div class="top"><svg width="24" height="24"><use href="#x"/></svg><span class="qbtn">Soal 3/13</span><span class="timer"><svg width="18" height="18"><use href="#clock"/></svg>08:40</span></div>
+      <div class="q" style="opacity:.5">Bagaimana bacaan kata yang bergaris?</div>
+      <div class="dim"></div>
+      <div class="sheetup">
+        <div class="title" style="margin:0 0 4px">Daftar soal</div>
+        <div class="small" style="text-align:center">10 dijawab · 3 belum · 2 ditandai</div>
+        <div class="nums">
+          <div class="num done">1</div><div class="num done">2<svg class="flag" width="20" height="20"><use href="#flagfill"/></svg></div><div class="num done cur">3</div><div class="num done">4</div><div class="num">5</div>
+          <div class="num done">6</div><div class="num done">7</div><div class="num">8<svg class="flag" width="20" height="20"><use href="#flagfill"/></svg></div><div class="num done">9</div><div class="num done">10</div>
+          <div class="num done">11</div><div class="num done">12</div><div class="num">13</div>
+        </div>
+        <div class="legend"><span><i class="sq done"></i>Dijawab</span><span><i class="sq"></i>Belum</span><span><svg width="16" height="16"><use href="#flagfill"/></svg>Ditandai</span></div>
+        <div class="grid2" style="margin-top:14px"><div class="btn"><svg width="20" height="20"><use href="#flag"/></svg>Tandai soal 3</div><div class="btn primary">Cek bagian</div></div>
+      </div>
+    </div>
+    <div class="cap"><b><i>4</i>Daftar soal</b><span>Lembar bawah dengan semua nomor: dijawab, belum, dan ditandai dibedakan dengan warna dan ikon. Ketuk nomor untuk pindah.</span></div></div>
+  </div>
+
+  <div class="row">
+    <!-- 5. Cek akhir bagian -->
+    <div class="cell"><div class="phone">
+      <div class="top"><svg width="24" height="24"><use href="#x"/></svg><span class="timer"><svg width="18" height="18"><use href="#clock"/></svg>06:15</span></div>
+      <div class="body" style="padding-top:20px;gap:12px">
+        <div style="text-align:center"><span class="chip ai">Bagian 1 dari 3</span><div class="title" style="font-size:22px;margin:10px 0 2px">Cek sebelum selesai</div><div class="small">Kamu masih punya waktu 6 menit.</div></div>
+        <div class="card" style="background:var(--yama-100);border-color:var(--yama-edge)"><h3 style="color:var(--yama-800)">2 belum dijawab</h3><div class="small">Soal 5 dan 13. Kalau diselesaikan sekarang, keduanya dihitung salah.</div></div>
+        <div class="card"><h3>1 ditandai</h3><div class="small">Soal 2 · Tulis kanji</div></div>
+        <div class="nums" style="margin:0"><div class="num">5</div><div class="num">13</div><div class="num done">2<svg class="flag" width="20" height="20"><use href="#flagfill"/></svg></div></div>
+      </div>
+      <div style="padding:12px 16px 18px;display:flex;flex-direction:column;gap:8px"><div class="btn">Kembali ke soal 5</div><div class="btn primary">Selesaikan bagian</div></div>
+    </div>
+    <div class="cap"><b><i>5</i>Cek akhir bagian</b><span>Sebelum bagian ditutup: jumlah yang belum dijawab dan ditandai, langsung ke nomornya. Waktu habis menutup bagian sendiri.</span></div></div>
+
+    <!-- 6. Mendengar -->
+    <div class="cell"><div class="phone">
+      <div class="top"><svg width="24" height="24"><use href="#x"/></svg><span class="qbtn" style="color:var(--sumi-3)">Soal 4/13</span><span class="timer"><svg width="18" height="18"><use href="#clock"/></svg>07:05</span></div>
+      <div class="part"><span class="chip ai">Mendengar · tanggapan cepat</span></div>
+      <div class="q">Dengarkan, lalu pilih tanggapan yang pas.</div>
+      <div class="play"><svg width="46" height="46"><use href="#play"/></svg></div>
+      <p class="note">Diputar sekali. Pilihan juga dibacakan.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin:14px 16px">
+        <div class="choice" style="font-size:18px;text-align:left;padding:14px 16px">▶  Pilihan 1</div>
+        <div class="choice sel" style="font-size:18px;text-align:left;padding:14px 16px">▶  Pilihan 2</div>
+        <div class="choice" style="font-size:18px;text-align:left;padding:14px 16px">▶  Pilihan 3</div>
+      </div>
+      <div style="margin-top:auto;padding:12px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn">Nggak tahu, lanjut</div><div class="btn primary">Lanjut<svg width="18" height="18"><use href="#right"/></svg></div></div>
+    </div>
+    <div class="cap"><b><i>6</i>Mendengar</b><span>Tanpa teks: rekaman dan pilihan hanya diputar sekali, tanpa tombol pelan dan tanpa kembali. Pilih lalu lanjut, atau "Nggak tahu, lanjut".</span></div></div>
+
+    <!-- 7. Hasil -->
+    <div class="cell"><div class="phone">
+      <div class="title" style="margin-top:18px">Hasil simulasi N5</div>
+      <div class="body" style="gap:10px;padding-top:4px">
+        <div class="card"><div class="score"><div class="ring"><b>74%</b></div><div><span class="chip ok">Lulus</span><div class="small" style="margin-top:6px">Total ≥ 70% dan tiap bagian ≥ 55%</div></div></div>
+          <div class="secrow"><span>Kosakata dan huruf</span><b>11/13</b><div class="secbar"><i style="width:85%;background:var(--matcha)"></i><s></s></div></div>
+          <div class="secrow"><span>Tata bahasa dan membaca</span><b>15/20</b><div class="secbar"><i style="width:75%;background:var(--matcha)"></i><s></s></div></div>
+          <div class="secrow"><span>Mendengar</span><b>8/13</b><div class="secbar"><i style="width:62%;background:var(--yama)"></i><s></s></div></div>
+        </div>
+        <div class="card"><h3>Perlu diulang</h3>
+          <div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small">Tanggapan cepat</span><span class="chip bad">1 salah · 2 dilewati</span></div>
+          <div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small">Partikel に / で</span><span class="chip warn">2 salah</span></div>
+          <div class="flexrow" style="justify-content:space-between;margin-top:8px"><span class="small"><b>Paw 17</b> · Kemarin di kota</span><span class="chip ai">Buka Paw</span></div>
+        </div>
+        <div class="small" style="text-align:center">Percobaan ke-2 · sebelumnya 61%</div>
+      </div>
+      <div style="padding:10px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn">Lihat soal</div><div class="btn primary">Selesai</div></div>
+    </div>
+    <div class="cap"><b><i>7</i>Hasil</b><span>Skor per bagian dengan garis batas 55%, total, dan lulus atau belum. Kelemahan per jenis soal memisahkan salah dan dilewati, dengan Paw sumbernya.</span></div></div>
+
+    <!-- 8. Contoh soal -->
+    <div class="cell"><div class="phone">
+      <div class="top"><svg width="24" height="24"><use href="#x"/></svg><span class="qbtn">Soal 2/5</span><span class="muted" style="margin-left:auto">Contoh soal · tanpa waktu</span></div>
+      <div class="part"><span class="chip ai">Tata bahasa dan membaca</span></div>
+      <div class="q">Pilih yang masuk ke ★.</div>
+      <div class="sentence jp" style="font-size:20px;line-height:1.9">あした ＿＿ ＿＿ <b style="color:var(--ai-600)">★</b> ＿＿ いきます。</div>
+      <div class="choices jp"><div class="choice">しんかんせん</div><div class="choice">で</div><div class="choice sel">ひろしま</div><div class="choice">へ</div></div>
+      <p class="note">Contoh soal tidak dinilai dan tidak mengubah progres.</p>
+      <div class="bottom"><div class="btn" style="padding:13px 0"><svg width="22" height="22"><use href="#flag"/></svg></div><div class="btn"><svg width="18" height="18"><use href="#left"/></svg>Sebelumnya</div><div class="btn primary">Berikutnya<svg width="18" height="18"><use href="#right"/></svg></div></div>
+    </div>
+    <div class="cap"><b><i>8</i>Contoh soal</b><span>Lima soal pendek bentuk simulasi, selalu terbuka, tanpa nilai dan tanpa riwayat. Mode ujian yang sama dipakai ujian kota, tahap, dan Belajar di rumah.</span></div></div>
+  </div>
+</div>
+
+<!-- Desktop -->
+<div class="sheet" id="desktop" style="width:1932px">
+  <h1>Mode ujian di desktop</h1>
+  <p class="lead">Mulai 1024 px: menu samping dan panel kanan tetap, isi di kolom tengah. Daftar soal tampil tetap di panel kanan, bukan lembar bawah.</p>
+  <div class="deskrow">
+    <div><div class="desk">
+      <div class="nav"><div class="logo">atum</div><div class="item"><svg width="22" height="22"><use href="#map"/></svg>Belajar</div><div class="item on"><svg width="22" height="22"><use href="#rev"/></svg>Ulangan</div><div class="item"><svg width="22" height="22"><use href="#kana"/></svg>Huruf</div><div class="item"><svg width="22" height="22"><use href="#book"/></svg>Kata</div><div class="item"><svg width="22" height="22"><use href="#cat"/></svg>Profil</div></div>
+      <div class="center"><div class="col">
+        <div class="title" style="margin-top:28px">Ulangan</div>
+        <div class="seg" style="margin:0"><div>Ulangan</div><div class="on">Ujian</div></div>
+        <div class="body" style="padding:14px 0;gap:12px">
+          <div class="card home"><div class="flexrow" style="align-items:flex-start"><div style="flex:1"><h3>Belajar di rumah</h3><div class="small">Pelajari Buku Paw, lalu cek di sini. Lolos, Paw-nya tercatat.</div></div><div class="book"><svg width="20" height="20"><use href="#cat"/></svg></div></div><div class="grid2" style="margin-top:10px"><div class="btn" style="padding:9px 6px;font-size:14px">Buku Paw</div><div class="btn primary" style="padding:9px 6px;font-size:14px">Cek hasil belajar</div></div></div>
+<div class="card"><div class="flexrow"><div class="lock"><svg width="22" height="22"><use href="#lock"/></svg></div><div style="flex:1"><h3>Simulasi N5</h3><div class="small">40 menit · 3 bagian · tanpa petunjuk</div></div></div><div class="bar"><i style="width:33%"></i></div><div class="small">Selesaikan Paw N5 dulu · <b>12 / 36</b></div></div>
+          <div class="grid2"><div class="card"><svg width="26" height="26"><use href="#eye"/></svg><h3 style="margin-top:6px">Contoh soal</h3><div class="muted">5 soal · tanpa nilai</div></div><div class="card"><svg width="26" height="26"><use href="#trophy"/></svg><h3 style="margin-top:6px">Ujian Fukuoka</h3><div class="muted">Lulus 86% · latihan</div></div></div>
+          <div class="card"><div class="small" style="font-weight:800;color:var(--sumi)">Latihan ujian tahap</div><div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small">Tahap 1 · Hari pertama</span><span class="chip ok">Lulus 92%</span></div><div class="flexrow" style="justify-content:space-between;margin-top:6px"><span class="small">Tahap 2 · Kenalan</span><span class="chip ok">Lulus 83%</span></div></div>
+        </div>
+      </div></div>
+      <div class="right"><div class="stats" style="border:none;padding:0"><span><svg width="20" height="20"><use href="#fire"/></svg>6</span><span style="color:var(--ai-600)"><svg width="20" height="20"><use href="#bolt"/></svg>300</span><span style="color:var(--yama-800)"><svg width="20" height="20"><use href="#koban"/></svg>300</span></div><div class="card"><h3>Riwayat ujian</h3><div class="small" style="margin-top:6px">Ujian Fukuoka · 86% · 30 Nov</div><div class="small">Tahap 2 · 83% · 28 Nov</div></div></div>
+    </div><div class="cap"><b><i>9</i>Tab Ulangan, segmen Ujian (desktop)</b><span>Isi sama dengan HP di kolom tengah; riwayat percobaan di panel kanan.</span></div></div>
+
+    <div><div class="desk">
+      <div class="nav"><div class="logo">atum</div><div class="item"><svg width="22" height="22"><use href="#map"/></svg>Belajar</div><div class="item on"><svg width="22" height="22"><use href="#rev"/></svg>Ulangan</div><div class="item"><svg width="22" height="22"><use href="#kana"/></svg>Huruf</div><div class="item"><svg width="22" height="22"><use href="#book"/></svg>Kata</div><div class="item"><svg width="22" height="22"><use href="#cat"/></svg>Profil</div></div>
+      <div class="center" style="justify-content:center"><div class="col">
+        <div class="part"><span class="chip ai">Bagian 2 · Tata bahasa dan membaca</span></div>
+        <div class="q">Pilih kata yang masuk ke dalam kurung.</div>
+        <div class="sentence jp">駅（　）ともだちを まちました。</div>
+        <div class="choices jp" style="margin:16px 0"><div class="choice sel">で</div><div class="choice">に</div><div class="choice">を</div><div class="choice">へ</div></div>
+        <div class="bottom" style="padding:4px 0 0"><div class="btn" style="padding:13px 0"><svg width="22" height="22"><use href="#flag"/></svg></div><div class="btn"><svg width="18" height="18"><use href="#left"/></svg>Sebelumnya</div><div class="btn primary">Berikutnya<svg width="18" height="18"><use href="#right"/></svg></div></div>
+      </div></div>
+      <div class="right"><div class="timer" style="margin:0;font-size:18px"><svg width="20" height="20"><use href="#clock"/></svg>12:31</div><div class="card"><h3>Soal 5/20</h3><div class="small">15 dijawab · 5 belum · 1 ditandai</div><div class="nums" style="grid-template-columns:repeat(5,1fr);gap:8px"><div class="num done">1</div><div class="num done">2</div><div class="num done">3</div><div class="num">4<svg class="flag" width="20" height="20"><use href="#flagfill"/></svg></div><div class="num done cur">5</div><div class="num done">6</div><div class="num done">7</div><div class="num done">8</div><div class="num done">9</div><div class="num">10</div><div class="num done">11</div><div class="num done">12</div><div class="num">13</div><div class="num done">14</div><div class="num done">15</div><div class="num done">16</div><div class="num">17</div><div class="num done">18</div><div class="num">19</div><div class="num done">20</div></div><div class="btn primary">Cek bagian</div></div></div>
+    </div><div class="cap"><b><i>10</i>Soal di desktop</b><span>Soal dan tombol menempel di tengah; waktu dan daftar soal selalu terlihat di panel kanan.</span></div></div>
+  </div>
+</div>
+</body>
+</html>
