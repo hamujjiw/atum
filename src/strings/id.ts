@@ -1824,7 +1824,7 @@ export const t = {
       },
       {
         title: 'Data akun',
-        body: 'Nama dan email disimpan saat membuat akun. Masuk dengan Google tidak memberikan kata sandi Google kepada atum. Sesi masuk disimpan di browser agar akun tetap terhubung.',
+        body: 'Nama dan email disimpan saat membuat akun. Masuk dengan Google tidak memberikan kata sandi Google kepada atum. Sesi masuk disimpan di browser agar akun tetap terhubung. Email konfirmasi pendaftaran dan atur ulang kata sandi dikirim dari noreply@atum.pet melalui layanan pengiriman email Resend, yang hanya menerima alamat email tujuan dan isi emailnya.',
       },
       {
         title: 'Tempat penyimpanan',

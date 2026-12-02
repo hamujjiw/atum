@@ -1793,7 +1793,7 @@ export const t: Strings = {
       },
       {
         title: 'Account data',
-        body: 'Your name and email are stored when you create an account. Signing in with Google does not share your Google password with atum. Your sign-in session is stored in the browser to keep your account connected.',
+        body: 'Your name and email are stored when you create an account. Signing in with Google does not share your Google password with atum. Your sign-in session is stored in the browser to keep your account connected. Sign-up confirmation and password reset emails are sent from noreply@atum.pet through the Resend email service, which only receives the recipient address and the email itself.',
       },
       {
         title: 'Where it’s stored',
