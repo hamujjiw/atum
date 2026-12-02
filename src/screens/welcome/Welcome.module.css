@@ -99,45 +99,76 @@
   font-weight: var(--type-heading-weight);
   line-height: var(--type-heading-leading);
   letter-spacing: 0.14em;
-  animation: rise 320ms var(--ease-out) 220ms both;
+  animation: rise 320ms var(--ease-out) calc(220ms + var(--intro, 0ms)) both;
 }
 
 .art {
   --cat-size: min(124px, calc((100vw - var(--space-6)) / 2.95));
 
   position: relative;
-  display: flex;
-  justify-content: center;
   width: 100%;
   max-width: 100%;
-  margin: var(--space-8) 0 auto;
+  height: calc(var(--cat-size) * 1.65);
+  margin: var(--space-6) 0 auto;
+}
+
+/* Bukit memanjang ke bawah panggung dan memudar ke latar di belakang tombol. */
+.hill {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  width: 100%;
+  height: 150%;
+}
+
+.tree {
+  position: absolute;
+  right: -6%;
+  bottom: 56%;
+  width: auto;
+  height: calc(var(--cat-size) * 0.86);
 }
 
 .cats {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  display: flex;
-  justify-content: center;
-  max-width: 100%;
 }
 
 .catButton {
-  position: relative;
-  width: calc(var(--cat-size) * 0.656);
-  height: var(--cat-size);
-  margin: 0 calc(var(--cat-size) * -0.031);
+  --size: calc(var(--cat-size) * var(--s));
+
+  position: absolute;
+  bottom: var(--y);
+  left: var(--x);
+  width: calc(var(--size) * 0.656);
+  height: var(--size);
+  margin-left: calc(var(--size) * -0.328);
   padding: 0;
   border: 0;
   background: none;
-  animation: cat-in 380ms var(--ease-spring) var(--delay) both;
+  animation: cat-in 380ms var(--ease-spring) calc(var(--delay) + var(--intro, 0ms)) both;
+}
+
+/* Bayangan tipis di kaki tiap kucing. */
+.catButton::before {
+  position: absolute;
+  bottom: calc(var(--size) * 0.03);
+  left: 50%;
+  width: calc(var(--size) * 0.62);
+  height: calc(var(--size) * 0.09);
+  margin-left: calc(var(--size) * -0.31);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-text) 13%, transparent);
+  content: '';
 }
 
 .cat {
   position: absolute;
   bottom: 0;
-  left: calc(var(--cat-size) * -0.172);
+  left: calc(var(--size) * -0.172);
   display: block;
-  width: var(--cat-size);
+  width: var(--size);
   transform-origin: 50% 93%;
 }
 
@@ -158,7 +189,37 @@
 }
 
 .actions > * {
-  animation: rise 320ms var(--ease-out) var(--delay) both;
+  animation: rise 320ms var(--ease-out) calc(var(--delay) + var(--intro, 0ms)) both;
+}
+
+/*
+ * Pembuka menyambung (pengguna yang belum masuk): paw dicap di tengah langit, logo naik ke tempatnya,
+ * bukit dan pohon muncul, lalu kucing, tagline, dan tombol menyusul. Ketukan melewatinya.
+ */
+.screen[data-intro] {
+  --intro: 1150ms;
+}
+
+.screen[data-intro] .lockup {
+  animation: intro-lift 640ms var(--ease-out) 900ms both;
+}
+
+.screen[data-intro] .hill,
+.screen[data-intro] .tree {
+  animation: scene-in 560ms var(--ease-out) 1000ms both;
+}
+
+@keyframes intro-lift {
+  from {
+    transform: translate(var(--intro-x, 0), var(--intro-y, 0)) scale(1.12);
+  }
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
 }
 
 .free {
@@ -365,13 +426,15 @@
   }
 
   .art {
-    margin-top: var(--space-5);
+    --cat-size: min(100px, calc((100vw - var(--space-6)) / 2.95));
+
+    margin-top: var(--space-4);
   }
 }
 
 @media (max-width: 1023px) and (max-height: 600px) {
   .art {
-    --cat-size: 100px;
+    --cat-size: 84px;
 
     margin-top: var(--space-3);
   }
@@ -383,6 +446,13 @@
 
   .brand {
     padding-top: var(--space-3);
+  }
+}
+
+/* HP tinggi: kucing dan bukit lebih besar supaya tidak ada ruang kosong panjang di atas tombol. */
+@media (max-width: 1023px) and (min-height: 800px) {
+  .art {
+    --cat-size: min(144px, calc((100vw - var(--space-6)) / 2.55));
   }
 }
 
@@ -438,31 +508,22 @@
   }
 
   .art {
+    --cat-size: clamp(150px, 14vw, 250px);
+
     grid-area: art;
-    align-items: flex-end;
     align-self: center;
     justify-self: center;
     width: 100%;
-    --cat-size: clamp(170px, 17vw, 300px);
-
     max-width: 760px;
-    aspect-ratio: 1 / 0.86;
+    height: calc(var(--cat-size) * 1.9);
     margin: 0;
-    padding-bottom: 22%;
   }
 
-  /* Bayangan tempat keempat kucing berdiri. */
-  .cats::before {
-    position: absolute;
-    bottom: calc(var(--cat-size) * 0.03);
-    left: 50%;
-    z-index: -1;
-    width: 112%;
-    height: calc(var(--cat-size) * 0.16);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--color-text) 14%, transparent);
-    transform: translate(-50%, 50%);
-    content: '';
+  .hill {
+    left: -12%;
+    width: 124%;
+    height: 90%;
+    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
   }
 
   .actions {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { BottomSheet, Button, Cat, Icon, Jp, Paw } from '@/components/ui'
 import { DemoPresets } from '@/demo/DemoPresets'
@@ -11,10 +11,26 @@ import { delay, reducedMotion } from '@/lib/motion'
 import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Welcome.module.css'
-import { SeasonalBackdrop } from '@/components/app/SeasonalBackdrop'
+import { SeasonalBackdrop, SeasonalHill, SeasonalTree } from '@/components/app/SeasonalBackdrop'
+
+/**
+ * Kucing tersebar di bukit: yang di belakang lebih kecil dan lebih tinggi. x dan y dalam persen panggung
+ * (y dari bawah), s skala terhadap --cat-size.
+ */
+const SPOT: Record<MascotId, Record<string, string | number>> = {
+  ace: { '--x': '66%', '--y': '70%', '--s': 0.69, zIndex: 1 },
+  mochi: { '--x': '27%', '--y': '65%', '--s': 0.73, zIndex: 2 },
+  miko: { '--x': '64%', '--y': '31%', '--s': 0.87, zIndex: 3 },
+  atum: { '--x': '35%', '--y': '4%', '--s': 1, zIndex: 4 },
+}
 
 /** Isi halaman memudar, lalu latar melebur ke warna layar perkenalan. */
 const LEAVE_MS = 520
+
+/** Pembuka menyambung: logo dicap di tengah langit, lalu naik ke tempatnya sementara pemandangan masuk. */
+const INTRO_MS = 2100
+const introWanted = () =>
+  !reducedMotion() && !(typeof navigator !== 'undefined' && navigator.webdriver)
 
 export function Welcome() {
   const navigate = useNavigate()
@@ -23,8 +39,25 @@ export function Welcome() {
   const [leaving, setLeaving] = useState(false)
   const [bounce, setBounce] = useState<{ who: MascotId | 'all'; key: number } | null>(null)
   const timers = useRef<number[]>([])
+  const [intro, setIntro] = useState(introWanted)
+  const lockup = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => () => timers.current.forEach((timer) => window.clearTimeout(timer)), [])
+
+  // Jarak dari tempat logo ke tengah layar, dihitung sebelum tampil supaya logo mulai dari tengah.
+  useLayoutEffect(() => {
+    const element = lockup.current
+    if (!intro || !element) return
+    element.style.removeProperty('--intro-x')
+    element.style.removeProperty('--intro-y')
+    const box = element.getBoundingClientRect()
+    element.style.setProperty('--intro-x', `${innerWidth / 2 - (box.left + box.width / 2)}px`)
+    element.style.setProperty('--intro-y', `${innerHeight / 2 - (box.top + box.height / 2)}px`)
+    const timer = window.setTimeout(() => setIntro(false), INTRO_MS)
+    return () => window.clearTimeout(timer)
+    // Hanya sekali saat halaman dibuka.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const later = (ms: number, fn: () => void) => {
     timers.current.push(window.setTimeout(fn, ms))
@@ -55,10 +88,21 @@ export function Welcome() {
   const bouncing = (who: MascotId) => bounce && (bounce.who === who || bounce.who === 'all')
 
   return (
-    <main className={styles.screen} data-leaving={leaving || undefined}>
-      <SeasonalBackdrop />
+    <main
+      className={styles.screen}
+      data-leaving={leaving || undefined}
+      data-intro={intro || undefined}
+      onClickCapture={(event) => {
+        // Ketukan selama pembuka hanya melewatinya, tidak menekan tombol yang belum tampil.
+        if (!intro) return
+        event.preventDefault()
+        event.stopPropagation()
+        setIntro(false)
+      }}
+    >
+      <SeasonalBackdrop intro={intro} />
       <div className={styles.brand}>
-        <h1 className={styles.lockup} aria-label={t.app.name}>
+        <h1 ref={lockup} className={styles.lockup} aria-label={t.app.name}>
           <button
             type="button"
             className={styles.paw}
@@ -85,14 +129,15 @@ export function Welcome() {
       </div>
 
       <div className={styles.art}>
-        <SeasonalBackdrop stage />
+        <SeasonalHill className={styles.hill} />
+        <SeasonalTree className={styles.tree} />
         <div className={styles.cats}>
           {MASCOTS.map((mascot, index) => (
             <button
               type="button"
               key={mascot}
               className={styles.catButton}
-              style={delay(200 + index * 55)}
+              style={{ ...delay(200 + index * 55), ...SPOT[mascot] } as CSSProperties}
               aria-label={t.welcome.pet(t.mascots[mascot].name)}
               onClick={() => pet(mascot)}
             >

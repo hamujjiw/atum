@@ -47,7 +47,7 @@ export function Splash() {
         if (event.target === event.currentTarget) hide()
       }}
     >
-      <SeasonalBackdrop />
+      <SeasonalBackdrop variant="splash" />
       <span className={styles.lockup}>
         <span className={styles.paw}>
           <Paw size={96} />

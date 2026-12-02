@@ -110,7 +110,7 @@ export function ProfileHero({ catLabel, name, now, goalDone, srs }: ProfileHeroP
   return (
     <div className={styles.band} style={{ '--cat-head': `${CAT_HEAD}px` } as CSSProperties}>
       <div className={styles.backdrop} aria-hidden="true">
-        <SeasonalBackdrop compact />
+        <SeasonalBackdrop variant="profile" />
       </div>
       <span className={styles.floaters} aria-hidden="true">
         {floaters.map((jp, index) => (
