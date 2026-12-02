@@ -49,6 +49,12 @@ export const glyphs = {
       <circle cx="16.5" cy="14" r=".7" fill="currentColor" stroke="none" />
     </>
   ),
+  clock: (
+    <>
+      {fill('M12 3.4a8.6 8.6 0 1 0 0 17.2 8.6 8.6 0 0 0 0-17.2z', true)}
+      {line('M12 7.6V12l3 2')}
+    </>
+  ),
   spinner: (
     <>
       {line('M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z', true)}

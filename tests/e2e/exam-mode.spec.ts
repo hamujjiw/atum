@@ -1,0 +1,207 @@
+import { expect, test, type Page } from './base.ts'
+import { CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
+import { CLOSET_VERSION, emptyCloset } from '../../src/domain/closet.ts'
+import { fakeSupabase } from './fakeSupabase.ts'
+import { passedKana } from './accounts.ts'
+
+// Mode ujian (docs/Rancangan_Ujian_atum.md bagian 2a dan 6): segmen Ulangan | Ujian, contoh soal, dan simulasi N5
+// bagian 1. Admin membuka simulasi, pengguna biasa melihatnya terkunci dengan progres Paw.
+test.use({ baseURL: 'http://localhost:5198' })
+
+const RINA = {
+  id: '11111111-1111-4111-8111-111111111111',
+  email: 'rina@contoh.com',
+  password: 'rahasia123',
+  provider: 'email' as const,
+  name: 'Rina',
+}
+
+type Server = Awaited<ReturnType<typeof fakeSupabase>>
+
+function seed(server: Server, admin: boolean) {
+  server.seed('profiles', {
+    id: RINA.id,
+    display_name: 'Rina',
+    provider: 'email',
+    content_version: CURRICULUM_VERSION,
+    mascot: 'miko',
+    onboarding: {
+      reason: 'budaya',
+      dailyGoal: 2,
+      kana: 'none',
+      startUnit: 'u1',
+      completedAt: Date.now(),
+    },
+    closet: emptyCloset(CLOSET_VERSION),
+    settings: { autoAudio: false, sfx: false, haptics: false, arrivals: ['fukuoka'] },
+    stats: { xpTotal: 0, lessonsCompleted: 0, streakCurrent: 0, streakLongest: 0 },
+    history: {},
+    badges: {},
+    created_at: new Date().toISOString(),
+  })
+  server.seed('srs', { user_id: RINA.id, items: {} })
+  server.seed('progress', {
+    user_id: RINA.id,
+    lessons: {},
+    units: {},
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+  if (admin) server.seed('admins', { user_id: RINA.id })
+}
+
+async function signIn(page: Page, admin: boolean) {
+  const server = await fakeSupabase(page, [RINA])
+  seed(server, admin)
+  await page.goto('/mulai')
+  await page.getByRole('button', { name: 'Aku sudah punya akun', exact: true }).click()
+  await page.getByLabel('Email').fill(RINA.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(RINA.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await page.waitForURL((url) => !url.pathname.startsWith('/masuk') && url.pathname !== '/mulai')
+  return server
+}
+
+async function openExamSegment(page: Page) {
+  await page.goto('/ulangan')
+  await page.getByRole('radio', { name: 'Ujian' }).click()
+}
+
+async function fitsWithoutScroll(page: Page) {
+  const { scroll, client } = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollHeight,
+    client: document.documentElement.clientHeight,
+  }))
+  expect(scroll, 'layar satu langkah harus muat tanpa gulir').toBeLessThanOrEqual(client + 1)
+}
+
+/** Nomor soal: tombol di atas (HP) atau judul panel kanan (desktop). */
+const atQuestion = (page: Page, current: number, total: number) =>
+  expect(
+    page.getByText(`Soal ${current}/${total}`, { exact: true }).filter({ visible: true }).first(),
+  ).toBeVisible()
+
+/** Tidak ada furigana, romaji, atau petunjuk ketuk di soal ujian. */
+async function noAids(page: Page) {
+  await expect(page.locator('main ruby, main rt')).toHaveCount(0)
+  const japanese = await page.locator('main [lang="ja"]').allInnerTexts()
+  expect(japanese.join('')).not.toMatch(/[A-Za-z]/)
+}
+
+for (const viewport of [
+  { width: 375, height: 660 },
+  { width: 1280, height: 800 },
+]) {
+  test(`ujian: pengguna biasa melihat simulasi terkunci dan bisa mencoba contoh soal — ${viewport.width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    await signIn(page, false)
+    await openExamSegment(page)
+    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 36')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
+
+    // Segmen diingat di perangkat ini.
+    await page.reload()
+    await expect(page.getByRole('radio', { name: 'Ujian' })).toHaveAttribute('aria-checked', 'true')
+
+    await page.goto('/ujian/simulasi-n5')
+    await expect(page).toHaveURL(/\/ulangan$/)
+
+    await page.getByRole('button', { name: 'Coba contoh soal' }).click()
+    await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Mulai', exact: true }).click()
+
+    await atQuestion(page, 1, 5)
+    await fitsWithoutScroll(page)
+    await noAids(page)
+    // Jawaban tersimpan saat dipilih, tanpa benar atau salah.
+    const first = page.getByRole('group').getByRole('button').first()
+    await first.click()
+    await expect(first).toHaveAttribute('aria-pressed', 'true')
+    await expect(
+      page.getByText('Jawaban tersimpan. Benar atau salahnya muncul di akhir.'),
+    ).toBeVisible()
+    await expect(page.getByText(/^Benar$|^Salah$/)).toHaveCount(0)
+
+    await page.getByRole('button', { name: 'Tandai soal 1' }).click()
+    await page.getByRole('button', { name: 'Berikutnya' }).click()
+    await atQuestion(page, 2, 5)
+    await page.getByRole('button', { name: 'Sebelumnya' }).click()
+    await expect(first).toHaveAttribute('aria-pressed', 'true')
+
+    // Daftar soal: lembar bawah di HP, panel kanan di desktop.
+    if (viewport.width < 1024) {
+      await page.getByRole('button', { name: /^Soal 1 dari 5/ }).click()
+      const sheet = page.getByRole('dialog', { name: 'Daftar soal' })
+      await expect(sheet.getByText('1 dijawab · 4 belum · 1 ditandai')).toBeVisible()
+      await sheet.getByRole('button', { name: 'Soal 5, Belum' }).click()
+    } else {
+      const panel = page.getByRole('complementary', { name: 'Daftar soal' })
+      await expect(panel.getByText('1 dijawab · 4 belum · 1 ditandai')).toBeVisible()
+      await panel.getByRole('button', { name: 'Soal 5, Belum' }).click()
+    }
+    await atQuestion(page, 5, 5)
+    await page.getByRole('button', { name: 'Cek bagian' }).first().click()
+
+    await expect(page.getByRole('heading', { name: 'Cek sebelum selesai' })).toBeVisible()
+    await expect(page.getByText('4 belum dijawab')).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+
+    await expect(page.getByRole('heading', { name: 'Hasil contoh soal' })).toBeVisible()
+    await expect(page.getByText(/dilewati/).first()).toBeVisible()
+    await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+    await expect(page).toHaveURL(/\/ulangan$/)
+  })
+
+  test(`ujian: admin membuka simulasi N5 bagian 1 tanpa bantuan — ${viewport.width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    const server = await signIn(page, true)
+    await openExamSegment(page)
+    await page.getByRole('button', { name: 'Mulai simulasi' }).click()
+
+    await expect(page.getByRole('heading', { name: 'Kosakata dan huruf' })).toBeVisible()
+    await expect(page.getByText('13 soal · 10 menit')).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
+
+    await expect(page.getByRole('timer')).toHaveText(/^(10:00|09:5\d)$/)
+    for (let index = 0; index < 13; index += 1) {
+      await atQuestion(page, index + 1, 13)
+      await fitsWithoutScroll(page)
+      await noAids(page)
+      if (index < 10) await page.getByRole('group').getByRole('button').first().click()
+      await page
+        .getByRole('button', { name: index === 12 ? 'Cek bagian' : 'Berikutnya' })
+        .first()
+        .click()
+    }
+    await expect(page.getByText('3 belum dijawab')).toBeVisible()
+    await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+
+    await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
+    await expect(page.getByText(/^\d+\/13$/)).toBeVisible()
+    await expect(page.getByText('Perlu diulang')).toBeVisible()
+    await page.getByRole('button', { name: 'Lihat soal' }).click()
+    await expect(page.getByText('Dilewati').first()).toBeVisible()
+
+    // Simulasi belum menyimpan progres sampai ketiga bagian ada.
+    await page.waitForTimeout(1500)
+    expect(Object.keys((server.tables.progress.get(RINA.id)?.units as object) ?? {})).toEqual([])
+  })
+}
+
+test('ujian: waktu habis menutup bagian dan soal yang belum dijawab dihitung', async ({ page }) => {
+  await page.clock.install()
+  await signIn(page, true)
+  await page.goto('/ujian/simulasi-n5')
+  await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
+  await page.getByRole('group').getByRole('button').first().click()
+  await page.clock.runFor(10 * 60_000 + 2000)
+  await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
+  await expect(page.getByText(/12 dilewati|dilewati/).first()).toBeVisible()
+})
