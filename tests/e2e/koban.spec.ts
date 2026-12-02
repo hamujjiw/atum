@@ -218,7 +218,8 @@ test('ujian tahap lulus: animasi koban di layar lulus dan layar tetap muat', asy
   await page.goto('/ujian-tahap/1')
   await playUntil(page, /Tahap 1 selesai/)
   // Ringkasan ujian bertahap (skor, bukti, streak, hadiah): koban terbang di langkah hadiah.
-  for (let step = 0; step < 4 && !(await anim(page, 'play').count()); step++)
+  // Lencana baru (streak 7 hari dari preset) punya layar sendiri di ringkasan (ed946140), jadi langkahnya bisa lebih dari empat.
+  for (let step = 0; step < 6 && !(await anim(page, 'play').count()); step++)
     await button(page, 'Lanjut').click()
   await expect(anim(page, 'play')).toHaveCount(1)
   await expect(page.getByText(/^\+\d+ koban$/)).toBeVisible()

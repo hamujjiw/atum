@@ -9,6 +9,7 @@ export { contentService } from './local/contentService'
 export { LOCALES, localeService, type Locale } from './local/localeService'
 export { progressService } from './local/progressService'
 export { feedService } from './local/feedService'
+export { prefService, type DevicePrefs } from './local/prefService'
 export { store as appStore } from './local/store'
 export type * from './types'
 

@@ -27,6 +27,7 @@ import { Placement } from '@/screens/placement/Placement'
 import { Profile } from '@/screens/profile/Profile'
 import { FeedAtum } from '@/screens/feed/FeedAtum'
 import { Review } from '@/screens/review/Review'
+import { SampleRoute, SimulationRoute } from '@/screens/exam/ExamRoutes'
 import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
 import { StoryRoute } from '@/screens/story/StoryRoute'
@@ -113,6 +114,8 @@ const routes: RouteObject[] = [
           { path: 'surat/:id', element: <LetterRoute /> },
           { path: 'ulangan/sesi', element: <ReviewSession /> },
           { path: 'ulangan/kilat', element: <FlashChallenge /> },
+          { path: 'ujian/simulasi-n5', element: <SimulationRoute /> },
+          { path: 'ujian/contoh', element: <SampleRoute /> },
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },

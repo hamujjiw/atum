@@ -74,7 +74,8 @@ for (const account of ['new'] as const) {
       const dailyGained = 15 - before
       // Ringkasan bertahap (Keputusan bagian 1): koban ada di langkah terakhir, sesudah nilai, kemampuan, dan streak.
       const total = page.getByText(`+${30 + dailyGained} koban`, { exact: true })
-      for (let step = 0; step < 4 && !(await total.isVisible()); step += 1) {
+      // Lencana baru punya layar sendiri di ringkasan (ed946140), jadi langkahnya bisa lebih dari empat.
+      for (let step = 0; step < 6 && !(await total.isVisible()); step += 1) {
         await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
         await page.waitForTimeout(400)
       }

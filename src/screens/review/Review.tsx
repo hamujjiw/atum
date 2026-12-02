@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { BarChart } from '@/components/app/BarChart'
+import { Segmented } from '@/components/app/Segmented'
 import { TabHost } from '@/components/app/TabHost'
 import page from '@/components/app/Page.module.css'
 import { Button, Cat, Icon } from '@/components/ui'
@@ -7,6 +8,8 @@ import { inCourse } from '@/domain/practice'
 import { HOUR } from '@/domain/dates'
 import { MASTERED_LEVEL, nextReview } from '@/domain/srs'
 import { useActiveSrs } from '@/hooks/useActiveSrs'
+import { useDevicePref } from '@/hooks/useDevicePref'
+import { ExamHub } from '@/screens/exam/ExamHub'
 import { useStats } from '@/hooks/useStats'
 import { itemsById } from '@/services/local/contentService'
 import { t } from '@/strings'
@@ -20,6 +23,26 @@ function whenText(at: number, now: number) {
 }
 
 export function Review() {
+  const [segment, setSegment] = useDevicePref('reviewSegment')
+  return (
+    <main className={page.page}>
+      <h1 className={page.title}>{t.review.title}</h1>
+      <Segmented
+        label={t.exam.segmentLabel}
+        value={segment}
+        options={[
+          { value: 'ulangan', label: t.exam.segments.ulangan },
+          { value: 'ujian', label: t.exam.segments.ujian },
+        ]}
+        onChange={setSegment}
+        className={styles.segment}
+      />
+      {segment === 'ujian' ? <ExamHub /> : <ReviewPanel />}
+    </main>
+  )
+}
+
+function ReviewPanel() {
   const navigate = useNavigate()
   const srs = useActiveSrs()
   const { due, now } = useStats()
@@ -39,9 +62,7 @@ export function Review() {
   })
 
   return (
-    <main className={page.page}>
-      <h1 className={page.title}>{t.review.title}</h1>
-
+    <>
       {all.length === 0 ? (
         <section className={styles.empty} aria-labelledby="empty-review-title">
           <span className={styles.emptyScene}>
@@ -98,6 +119,6 @@ export function Review() {
           <BarChart bars={levels} caption={t.review.levels} />
         </section>
       )}
-    </main>
+    </>
   )
 }
