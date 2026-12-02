@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planKanaSession } from '@/domain/kanaSession'
-import { kanaPassed } from '@/domain/kanaGate'
+import { kanaPassed, marksLessonDone } from '@/domain/kanaGate'
 import { kanjiOrder, kanjiSessionDictionary, planKanjiSession } from '@/domain/kanjiSession'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
@@ -39,7 +39,15 @@ export function KanaSession({ mode }: { mode: Mode }) {
         ]),
       )
     return kanaScript
-      ? planKanaSession(mode, kanaTable, kanaScript, srs.items, itemsById, audioService.hasLetter)
+      ? planKanaSession(
+          mode,
+          kanaTable,
+          kanaScript,
+          srs.items,
+          itemsById,
+          audioService.hasLetter,
+          !kanaPassed(progress.kana) && !marksLessonDone(progress.kana),
+        )
       : null
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)

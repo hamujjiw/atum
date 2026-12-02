@@ -27,6 +27,7 @@ import { Placement } from '@/screens/placement/Placement'
 import { Profile } from '@/screens/profile/Profile'
 import { FeedAtum } from '@/screens/feed/FeedAtum'
 import { Review } from '@/screens/review/Review'
+import { KanaMarksLesson } from '@/screens/kana/KanaMarksLesson'
 import { SampleRoute, SimulationRoute } from '@/screens/exam/ExamRoutes'
 import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
@@ -96,6 +97,7 @@ const routes: RouteObject[] = [
           { path: 'persiapan-kana/belajar', element: <KanaStage mode="learn" /> },
           { path: 'persiapan-kana/belajar/:groupId', element: <KanaStage mode="learn" /> },
           { path: 'persiapan-kana/tes', element: <KanaStage mode="test" /> },
+          { path: 'persiapan-kana/bertitik', element: <KanaMarksLesson /> },
           {
             element: <RequireKana />,
             children: [

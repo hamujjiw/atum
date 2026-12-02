@@ -22,6 +22,7 @@ import {
   allKanaGroupsPassed,
   gradeKanaAttempt,
   kanaPassed,
+  kanaProgress,
   KANA_GROUPS,
   pawGateCells,
 } from '@/domain/kanaGate'
@@ -341,6 +342,14 @@ export const progressService: ProgressService = {
     const next = { ...state, progress: { ...state.progress, kana: result.progress } }
     store.replace(kanaPassed(result.progress) ? completeKanaPreparation(next, Date.now()) : next)
     return result.missed
+  },
+
+  completeMarksLesson() {
+    store.setState((state) => {
+      const kana = kanaProgress(state.progress.kana)
+      if (kana.marksLesson) return state
+      return { ...state, progress: { ...state.progress, kana: { ...kana, marksLesson: true } } }
+    })
   },
 
   chooseKanaStart() {

@@ -1,0 +1,147 @@
+.bar {
+  flex: 1;
+  min-width: 0;
+}
+
+.body {
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  text-align: center;
+}
+
+.center {
+  margin: 0;
+  text-align: center;
+}
+
+.rules {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: 88px 20px 88px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  border: 2px solid var(--color-primary-border);
+  border-radius: var(--radius-cell);
+  background: var(--color-primary-faint);
+  color: var(--color-text);
+  --glyph-size: var(--jp-md);
+  --glyph-room: 32px;
+}
+
+.kana {
+  color: var(--color-text);
+}
+
+.romaji {
+  color: var(--color-primary-ink);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.arrow {
+  color: var(--color-text-muted);
+}
+
+.prompt {
+  margin: 0;
+  font-size: var(--type-question);
+  font-weight: var(--type-question-weight);
+  line-height: var(--type-question-leading);
+  text-align: center;
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 88px;
+  height: 88px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-on-color);
+}
+
+.hero {
+  align-self: center;
+  --glyph-size: var(--jp-hero);
+  --glyph-room: 96px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kanaChoice {
+  font-size: var(--jp-lg);
+}
+
+.feedback {
+  min-height: var(--type-body-leading);
+  margin: 0;
+  color: var(--color-success-strong);
+  font-size: var(--type-body);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-body-leading);
+  text-align: center;
+}
+
+.miss {
+  color: var(--color-error-text);
+}
+
+.doneBody {
+  align-items: center;
+}
+
+.doneIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.stack {
+  gap: var(--space-2);
+}
+
+@media (max-height: 700px) {
+  .body {
+    gap: var(--space-2);
+  }
+
+  .play {
+    width: 72px;
+    height: 72px;
+  }
+}

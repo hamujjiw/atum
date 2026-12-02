@@ -1,4 +1,4 @@
-import { expect, test } from './base.ts'
+import { expect, test, type Page } from './base.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import { KANA_GROUPS, PAW_KANA_GROUPS, kanaQuestions } from '../../src/domain/kanaGate.ts'
 import kanaTable from '../../content/kana.json' with { type: 'json' }
@@ -7,13 +7,36 @@ const GATE_TOTAL = PAW_KANA_GROUPS.length
 const FULL_QUESTIONS = kanaQuestions(PAW_KANA_GROUPS).length
 const FULL_MINUTES = Math.ceil(FULL_QUESTIONS / 10)
 
+/**
+ * Tes kana dialihkan ke pelajaran "Huruf bertitik" selama pelajaran itu belum selesai (keputusan pemilik 2 Desember
+ * 2026: huruf bertitik diajarkan sebagai aturan sebelum tes). Sesudah pelajarannya ditandai selesai, tesnya terbuka.
+ */
+async function throughMarksLesson(page: Page, heading = 'Huruf bertitik') {
+  await expect(page).toHaveURL(/\/persiapan-kana\/bertitik$/)
+  await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible()
+  await page.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem('atum:v1')!)
+    saved.progress.kana = {
+      ...saved.progress.kana,
+      version: 1,
+      passed: saved.progress.kana?.passed ?? {},
+      marksLesson: true,
+    }
+    localStorage.setItem('atum:v1', JSON.stringify(saved))
+  })
+  await page.goto('/persiapan-kana/tes')
+}
+
 for (const admin of [false, true]) {
-  // Gerbang Paw: huruf dasar Hiragana dan Katakana saja, dua bagian (keputusan pemilik 2 Desember 2026, 92 huruf).
   for (const scenario of [
-    { passed: 0, learned: false, path: '/pelajari-kana/hira' },
-    { passed: 0, learned: 'basic', path: '/persiapan-kana/belajar/hira-basic' },
+    // Huruf dasar dulu, lalu pelajaran "Huruf bertitik" (keputusan pemilik 2 Desember 2026); dulu tiap bagian
+    // bertitik dipelajari per huruf di urutan bagiannya.
     { passed: 1, learned: false, path: '/pelajari-kana/kata' },
-    { passed: 1, learned: 'basic', path: '/persiapan-kana/belajar/kata-basic' },
+    { passed: 1, learned: true, path: '/persiapan-kana/belajar/kata-basic' },
+    { passed: 2, learned: false, path: '/pelajari-kana/kata' },
+    { passed: 3, learned: false, path: '/persiapan-kana/bertitik' },
+    { passed: 3, learned: true, path: '/persiapan-kana/bertitik' },
+    { passed: 0, learned: 'basic', path: '/persiapan-kana/belajar/hira-basic' },
   ]) {
     test(`measured gate: ${scenario.passed} sections, letters ${scenario.learned}, admin ${admin}`, async ({
       page,
@@ -58,6 +81,7 @@ for (const admin of [false, true]) {
       ).toEqual(state.progress.kana)
 
       await page.goto('/persiapan-kana/tes')
+      await throughMarksLesson(page)
       const remaining = PAW_KANA_GROUPS.slice(scenario.passed)
       const questions = kanaQuestions(remaining, state.progress.kana).length
       await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji' })).toBeVisible()
@@ -82,6 +106,7 @@ test.describe('English measured gate', () => {
       `0 / ${GATE_TOTAL} kana sections passed`,
     )
     await sheet.getByRole('button', { name: 'Kana test', exact: true }).click()
+    await throughMarksLesson(page, 'Marked letters')
     await expect(page.getByRole('heading', { name: 'Romaji-free Check' })).toBeVisible()
     await expect(
       page.getByText(`±${FULL_MINUTES} min · ${FULL_QUESTIONS} reading & typing questions`),
@@ -160,6 +185,7 @@ for (const account of ['new', 'migrated'] as const) {
 
     await paw.press('Enter')
     await sheet.getByRole('button', { name: 'Tes kana', exact: true }).click()
+    await throughMarksLesson(page)
     await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
     await expect(page.getByRole('heading', { name: 'Uji Bebas Romaji', exact: true })).toBeVisible()
     await expect(

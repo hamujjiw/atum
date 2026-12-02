@@ -1,7 +1,14 @@
 import { useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { BottomSheet, Button, ProgressBar } from '@/components/ui'
-import { KANA_STAGE_PATH, PAW_KANA_GROUPS, kanaProgress } from '@/domain/kanaGate'
+import type { KanaScript } from '@/domain/content'
+import {
+  KANA_STAGE_PATH,
+  PAW_KANA_GROUPS,
+  basicsKnown,
+  kanaProgress,
+  marksLessonDone,
+} from '@/domain/kanaGate'
 import { useAppState } from '@/hooks/useAppState'
 import { KanaLockContext } from '@/hooks/useKanaLock'
 import { kanaTable } from '@/services/local/contentService'
@@ -14,22 +21,27 @@ export function KanaLockProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const { progress, srs } = useAppState()
   const evidence = kanaProgress(progress.kana)
-  const remaining = PAW_KANA_GROUPS.filter((group) => !evidence.passed[group.id])
+  // Huruf dasar dulu, lalu bagian bertitik (diajarkan lewat pelajaran aturannya, bukan per huruf).
+  const remaining = PAW_KANA_GROUPS.filter((group) => !evidence.passed[group.id]).sort(
+    (a, b) => Number(a.family === 'marks') - Number(b.family === 'marks'),
+  )
   const next = remaining[0]
   const learned = PAW_KANA_GROUPS.length - remaining.length
   const progressText = t.kanaGate.finishProgress(learned, PAW_KANA_GROUPS.length)
-  const needsLetters =
-    (next?.family === 'basic' &&
-      kanaTable[next.script].gojuon.some((row) =>
-        row.some((cell) => cell && !srs.items[cell.id]),
-      )) ||
-    (next?.family === 'marks' &&
-      kanaTable[next.script].dakuten.some((row) => row.some((cell) => cell && !srs.items[cell.id])))
-  const nextPath = next
-    ? needsLetters
+  const basicsLeft = (script: KanaScript) =>
+    kanaTable[script].gojuon.some((row) => row.some((cell) => cell && !srs.items[cell.id]))
+  const unlearned = (['hira', 'kata'] as const).find(
+    (script) => !basicsKnown(kanaTable, srs.items, script, evidence),
+  )
+  const nextPath = !next
+    ? KANA_STAGE_PATH
+    : next.family === 'basic' && basicsLeft(next.script)
       ? `/pelajari-kana/${next.script}`
-      : `${KANA_STAGE_PATH}/belajar/${next.id}`
-    : KANA_STAGE_PATH
+      : next.family === 'marks' && !marksLessonDone(evidence)
+        ? unlearned
+          ? `/pelajari-kana/${unlearned}`
+          : `${KANA_STAGE_PATH}/bertitik`
+        : `${KANA_STAGE_PATH}/belajar/${next.id}`
   const [open, setOpen] = useState(location.state?.kanaLocked === true)
   const go = (path: string) => {
     setOpen(false)

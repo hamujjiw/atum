@@ -11,7 +11,13 @@ import {
   kanaOrder,
   nextKanaToLearn,
 } from '@/domain/kanaSession'
-import { KANA_STAGE_PATH, kanaPassed, pawGateCells } from '@/domain/kanaGate'
+import {
+  KANA_STAGE_PATH,
+  kanaPassed,
+  marksLessonDone,
+  marksLessonOpen,
+  pawGateProgress,
+} from '@/domain/kanaGate'
 import { MASTERED_LEVEL, type SrsItem } from '@/domain/srs'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -95,11 +101,16 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const cells = kanaOrder(kanaTable, script)
-  const upcoming = nextKanaToLearn(kanaTable, script, srs.items)
-  const learned = cells.filter((cell) => level(cell.id) > 0).length
   const pawOpen = kanaPassed(progress.kana)
-  const gateCells = pawGateCells(kanaTable)
-  const gateLearned = gateCells.filter((cell) => level(cell.id) > 0).length
+  const marksDone = marksLessonDone(progress.kana)
+  const upcoming = nextKanaToLearn(kanaTable, script, srs.items, !pawOpen && !marksDone)
+  const learned = cells.filter((cell) => level(cell.id) > 0).length
+  const marksNext =
+    !pawOpen &&
+    !marksDone &&
+    upcoming.length === 0 &&
+    marksLessonOpen(kanaTable, srs.items, progress.kana)
+  const gate = pawGateProgress(kanaTable, srs.items, progress.kana)
   const canConfusable = confusableAvailable(kanaTable, script, srs.items)
   const canFlash = kanaFlashAvailable(kanaTable, script, srs.items)
   const openLevel = open ? level(open.id) : 0
@@ -136,12 +147,12 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
           ) : (
             <>
               <ProgressBar
-                value={gateLearned / gateCells.length}
+                value={gate.done / gate.total}
                 tone="primary"
-                label={t.kana.pawProgress(gateLearned, gateCells.length)}
+                label={t.kana.pawProgress(gate.done, gate.total)}
               />
               <span className={page.micro} aria-hidden="true">
-                {t.kana.pawProgressShort(gateLearned, gateCells.length)}
+                {t.kana.pawProgressShort(gate.done, gate.total)}
               </span>
             </>
           )}
@@ -152,7 +163,13 @@ function KanaBoard({ script, host }: { script: KanaScript; host: ReactNode }) {
             <Jp className={styles.learnGlyphs}>{upcoming.map((cell) => cell.kana).join(' ')}</Jp>
           </Button>
         )}
-        {upcoming.length === 0 && learned > 0 && (
+        {marksNext && (
+          <Button block onClick={() => navigate(`${KANA_STAGE_PATH}/bertitik`)}>
+            {t.kanaGate.marks.learn}
+            <Jp className={styles.learnGlyphs}>が ぱ</Jp>
+          </Button>
+        )}
+        {upcoming.length === 0 && !marksNext && learned > 0 && (
           <Button block onClick={() => navigate(`/latihan-kana/${script}`)}>
             {t.kana.practiceTitle}
           </Button>

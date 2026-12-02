@@ -31,26 +31,16 @@ export const KANA_GROUPS: readonly Group[] = (Object.keys(wordBanks) as KanaGrou
 
 export type KanaGroup = Group
 
-/**
- * Satu-satunya tempat syarat membuka Paw (keputusan pemilik 2 Desember 2026): huruf dasar (gojūon) Hiragana dan
- * Katakana, 46 + 46 = 92 huruf. Tenten/maru, gabungan, dan lainnya menyusul di tab Huruf. Dulu juga tenten/maru
- * (142 huruf, 2813a871).
- */
-const PAW_GATE_FAMILIES: readonly Family[] = ['basic']
-
-/** Bagian kana wajib untuk membuka Paw. */
-export const PAW_KANA_GROUPS: readonly Group[] = KANA_GROUPS.filter((group) =>
-  PAW_GATE_FAMILIES.includes(group.family),
+/** Bagian kana wajib untuk membuka Paw: huruf dasar + tenten/maru Hiragana & Katakana (gabungan menyusul). */
+export const PAW_KANA_GROUPS: readonly Group[] = KANA_GROUPS.filter(
+  (group) => group.family === 'basic' || group.family === 'marks',
 )
 
-/** Semua sel kana yang menjadi syarat membuka Paw (bilah "Menuju Paw" di tab Huruf). */
+/** Semua sel kana dasar + tenten/maru yang menjadi syarat membuka Paw. */
 export function pawGateCells(table: KanaTable, script?: KanaScript): KanaCell[] {
   const scripts: KanaScript[] = script ? [script] : ['hira', 'kata']
   return scripts.flatMap((s) =>
-    [
-      ...(PAW_GATE_FAMILIES.includes('basic') ? table[s].gojuon : []),
-      ...(PAW_GATE_FAMILIES.includes('marks') ? table[s].dakuten : []),
-    ]
+    [...table[s].gojuon, ...table[s].dakuten]
       .flat()
       .filter((cell): cell is KanaCell => cell !== null),
   )
@@ -61,6 +51,8 @@ export interface KanaProgress {
   passed: Partial<Record<KanaGroupId, true>>
   attempts?: Partial<Record<KanaGroupId, number>>
   choseStart?: true
+  /** Pelajaran "Huruf bertitik" (aturan ゛ ゜) sudah diselesaikan. */
+  marksLesson?: true
 }
 
 export function kanaProgress(progress?: KanaProgress): KanaProgress {
@@ -72,6 +64,122 @@ export function kanaProgress(progress?: KanaProgress): KanaProgress {
 export function kanaPassed(progress?: KanaProgress): boolean {
   const { passed } = kanaProgress(progress)
   return PAW_KANA_GROUPS.every(({ id }) => passed?.[id] === true)
+}
+
+/**
+ * Huruf bertitik (keputusan pemilik 2 Desember 2026) diajarkan sebagai aturan dalam satu pelajaran sesudah 46 + 46 huruf
+ * dasar, bukan 50 huruf satu per satu. Pelajaran itu dianggap selesai juga kalau bagian bertitik tes kana sudah lulus
+ * (pengguna lama yang belajar dengan alur sebelumnya).
+ */
+export function marksLessonDone(progress?: KanaProgress): boolean {
+  const evidence = kanaProgress(progress)
+  return (
+    evidence.marksLesson === true ||
+    KANA_GROUPS.filter((group) => group.family === 'marks').every(
+      (group) => evidence.passed[group.id] === true,
+    )
+  )
+}
+
+/** Huruf dasar satu aksara sudah dikenal: semua sudah dikenalkan, atau bagian dasarnya di tes kana sudah lulus. */
+export function basicsKnown(
+  table: KanaTable,
+  srs: Record<string, unknown>,
+  script: KanaScript,
+  progress?: KanaProgress,
+): boolean {
+  return (
+    kanaProgress(progress).passed[`${script}-basic`] === true ||
+    table[script].gojuon.flat().every((cell) => cell === null || srs[cell.id] !== undefined)
+  )
+}
+
+/** Pelajaran huruf bertitik terbuka setelah huruf dasar Hiragana dan Katakana dikenal. */
+export function marksLessonOpen(
+  table: KanaTable,
+  srs: Record<string, unknown>,
+  progress?: KanaProgress,
+): boolean {
+  return (['hira', 'kata'] as const).every((script) => basicsKnown(table, srs, script, progress))
+}
+
+/**
+ * Bilah "Menuju Paw": huruf dasar yang sudah dikenalkan, ditambah semua huruf bertitik begitu pelajaran aturannya
+ * selesai (sebelum itu hanya yang sudah dikenalkan satu per satu dengan alur lama).
+ */
+export function pawGateProgress(
+  table: KanaTable,
+  srs: Record<string, unknown>,
+  progress?: KanaProgress,
+): { done: number; total: number } {
+  const cells = pawGateCells(table)
+  const marksDone = marksLessonDone(progress)
+  const marks = new Set(
+    (['hira', 'kata'] as const).flatMap((script) =>
+      table[script].dakuten.flat().flatMap((cell) => (cell ? [cell.id] : [])),
+    ),
+  )
+  const done = cells.filter(
+    (cell) => srs[cell.id] !== undefined || (marksDone && marks.has(cell.id)),
+  ).length
+  return { done, total: cells.length }
+}
+
+export interface MarksQuestion {
+  kind: 'listen' | 'romaji'
+  kana: string
+  /** Pilihan: huruf (listen) atau romaji (romaji). */
+  options: string[]
+  answer: string
+}
+
+/** Huruf polos dari huruf bertitik (が → か, ぱ → は). */
+export const unmarked = (kana: string) => kana.normalize('NFD')[0]!
+
+/**
+ * ±10 soal latihan acak dari 50 huruf bertitik: dengar lalu pilih huruf, atau lihat huruf lalu pilih romaji. Pengecohnya
+ * pasangan tanpa titik (ぎ/き) dan huruf bertitik lain di baris yang sama (ば/ぱ).
+ */
+export function marksLessonQuestions(
+  table: KanaTable,
+  random: () => number = Math.random,
+  count = 10,
+): MarksQuestion[] {
+  // ぢ づ ヂ ヅ dibaca sama dengan じ ず, jadi tidak dipakai supaya tiap soal hanya punya satu jawaban.
+  const twin = new Set(['ぢ', 'づ', 'ヂ', 'ヅ'])
+  const rows = (['hira', 'kata'] as const).flatMap((script) =>
+    table[script].dakuten.map((row) =>
+      row.filter((cell): cell is KanaCell => cell !== null && !twin.has(cell.kana)),
+    ),
+  )
+  const plain = new Map(
+    [...table.hira.gojuon, ...table.kata.gojuon]
+      .flat()
+      .flatMap((cell) => (cell ? [[cell.kana, cell] as const] : [])),
+  )
+  const pool = rows.flatMap((row) => row.map((cell) => ({ cell, row })))
+  const picked: typeof pool = []
+  while (picked.length < count && pool.length)
+    picked.push(pool.splice(Math.floor(random() * pool.length), 1)[0]!)
+  return picked.map(({ cell, row }, index) => {
+    const base = plain.get(unmarked(cell.kana))!
+    // ば dan パ berbagi huruf polos: pasangan lainnya jadi pengecoh; selain itu huruf lain di baris yang sama.
+    const partner = rows
+      .flat()
+      .find((other) => other !== cell && unmarked(other.kana) === unmarked(cell.kana))
+    const neighbours = row.filter((other) => other !== cell)
+    const sibling = partner ?? neighbours[Math.floor(random() * neighbours.length)]!
+    const kind = index % 2 === 0 ? 'listen' : 'romaji'
+    const pick = (entry: KanaCell) => (kind === 'listen' ? entry.kana : entry.romaji)
+    const options = [pick(cell), pick(base), pick(sibling)]
+    const shift = Math.floor(random() * 3)
+    return {
+      kind,
+      kana: cell.kana,
+      options: [...options.slice(shift), ...options.slice(0, shift)],
+      answer: pick(cell),
+    }
+  })
 }
 
 export function allKanaGroupsPassed(progress?: KanaProgress): boolean {
@@ -94,6 +202,7 @@ export function mergeKanaProgress(
     passed: { ...account.passed, ...guest.passed },
     attempts,
     choseStart: account.choseStart || guest.choseStart,
+    ...(account.marksLesson || guest.marksLesson ? { marksLesson: true as const } : {}),
   }
 }
 
