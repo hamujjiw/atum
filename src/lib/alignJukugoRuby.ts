@@ -16,8 +16,16 @@ export function rubyScopeOf(el: HTMLElement): HTMLElement {
     cur = parentJa
   }
   // Pada kalimat campuran (mis. soal isian L09 dengan tanda baca di luar HintText), naik satu tingkat
-  // ke elemen blok pembungkus agar kana/tanda baca tetangga di baris yang sama ikut terbaca.
-  if (top && top.parentElement && getComputedStyle(top).display.startsWith('inline')) {
+  // ke elemen blok pembungkus agar kana/tanda baca tetangga di baris yang sama ikut terbaca. Ubin dan pilihan
+  // (tombol) adalah wadahnya sendiri: kalau ikut naik, satu ruby dijajarkan dua kali dengan wadah berbeda dan
+  // padding dari pengukuran bank kata bisa menang.
+  if (
+    top &&
+    top.parentElement &&
+    top.tagName !== 'BUTTON' &&
+    !top.closest('button') &&
+    getComputedStyle(top).display.startsWith('inline')
+  ) {
     const parent = top.parentElement
     if (
       parent !== document.body &&
