@@ -6,6 +6,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createServer } from 'vite'
+import { withPauses } from './shared.mjs'
 
 const JP = /[぀-ヿ一-鿿]/
 const server = await createServer({
@@ -55,7 +56,7 @@ const add = (text, slow, pack, fallback, city) => {
   // Versi pelan selalu dibuat, juga untuk kata utuh yang tidak perlu dipenggal: tombol kura-kura
   // tidak boleh jatuh ke suara bawaan browser.
   const paced = slow ? slowSpeechText(clean, speechGlossary) : clean
-  const reading = kanaOf(paced)
+  const reading = slow ? kanaOf(paced) : withPauses(kanaOf(paced))
   const entry = { key, text: reading, slow, pack }
   markCity(entry, city)
   texts.set(key, entry)
@@ -75,7 +76,7 @@ const addSpoken = (text, speaker, pack, city) => {
     markCity(known, city)
     return
   }
-  const reading = kanaOf(clean)
+  const reading = withPauses(kanaOf(clean))
   const entry = { key, text: reading, slow: false, pack, speaker }
   markCity(entry, city)
   texts.set(key, entry)
