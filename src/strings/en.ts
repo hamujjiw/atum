@@ -1516,6 +1516,10 @@ export const t: Strings = {
     feedbackPlaceholder: 'Write your ideas or critique',
     feedbackSend: 'Send',
     feedbackSubject: 'Feedback for atum',
+    feedbackSending: 'Sending…',
+    feedbackSent: 'Thanks, your feedback got through.',
+    feedbackFailed: "It didn't send. Try again, or send it by email.",
+    feedbackEmail: 'Send by email',
     linkAccount: 'Create account',
     signOut: 'Sign out',
     signOutTitle: 'Sign out?',
@@ -1797,7 +1801,7 @@ export const t: Strings = {
       },
       {
         title: 'Where it’s stored',
-        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect.',
+        body: 'Without an account, study progress stays in your browser and is not synced to a server. With an account, progress is also stored in Supabase’s Seoul region, South Korea. Access to study data is restricted to its owner’s account. Offline changes sync when you reconnect. Feedback sent from Settings is stored in Supabase with the app version and language, plus the account ID when the sender is signed in.',
       },
       {
         title: 'Device storage',
@@ -1813,7 +1817,7 @@ export const t: Strings = {
       },
       {
         title: 'Your rights',
-        body: 'View progress in Profile. Change your goal, language, voice, and appearance in Settings. Use Delete account to remove your account and study data.',
+        body: 'View progress in Profile. Change your goal, language, voice, and appearance in Settings. Use Delete account to remove your account and study data. Questions or requests about your data can be sent to halo@atum.pet.',
       },
       {
         title: 'Deleting data',

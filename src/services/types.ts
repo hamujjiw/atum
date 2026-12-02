@@ -349,6 +349,8 @@ export type ReportResult = 'ok' | 'needsAccount' | 'failed'
 export interface ReportService {
   /** Mengirim laporan soal. Hanya pengguna yang masuk ke akun yang bisa melapor. */
   send(report: QuestionReport): Promise<ReportResult>
+  /** Mengirim saran dan kritik dari Pengaturan; tamu juga boleh, tanpa identitas. */
+  feedback(note: string): Promise<'ok' | 'failed'>
 }
 
 export interface ProgressService {

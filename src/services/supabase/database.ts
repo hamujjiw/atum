@@ -35,6 +35,26 @@ export type Database = {
         Update: Partial<Database['public']['Tables']['content_reports']['Insert']>
         Relationships: []
       }
+      feedback: {
+        Row: {
+          app_version: string
+          created_at: string
+          id: string
+          locale: string
+          note: string
+          user_id: string | null
+        }
+        Insert: {
+          app_version?: string
+          created_at?: string
+          id?: string
+          locale?: string
+          note: string
+          user_id?: string | null
+        }
+        Update: Partial<Database['public']['Tables']['feedback']['Insert']>
+        Relationships: []
+      }
       admins: {
         Row: {
           created_at: string

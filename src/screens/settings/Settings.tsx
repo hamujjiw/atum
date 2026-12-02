@@ -25,6 +25,7 @@ import {
   LOCALES,
   localeService,
   progressService,
+  reportService,
   type Locale,
 } from '@/services'
 import type { ThemeMode, VoiceSource } from '@/services/types'
@@ -92,13 +93,20 @@ function NicknameField({ name }: { name: string }) {
 
 function FeedbackForm() {
   const [note, setNote] = useState('')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const sending = status === 'sending'
   return (
     <form
       className={cx(page.row, page.stack)}
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault()
-        if (!note.trim()) return
-        window.location.href = feedbackMailto(note, t.settings.feedbackSubject, __APP_VERSION__)
+        if (!note.trim() || sending) return
+        setStatus('sending')
+        const result = await reportService.feedback(note)
+        if (result === 'ok') {
+          setNote('')
+          setStatus('sent')
+        } else setStatus('failed')
       }}
     >
       <label className={styles.feedback}>
@@ -108,12 +116,28 @@ function FeedbackForm() {
           rows={3}
           maxLength={FEEDBACK_MAX}
           placeholder={t.settings.feedbackPlaceholder}
-          onChange={(event) => setNote(event.target.value)}
+          onChange={(event) => {
+            setNote(event.target.value)
+            if (status === 'sent') setStatus('idle')
+          }}
         />
       </label>
-      <Button type="submit" block disabled={!note.trim()}>
-        {t.settings.feedbackSend}
+      <Button type="submit" block disabled={!note.trim() || sending}>
+        {sending ? t.settings.feedbackSending : t.settings.feedbackSend}
       </Button>
+      {status === 'sent' && (
+        <p className={page.muted} role="status">
+          {t.settings.feedbackSent}
+        </p>
+      )}
+      {status === 'failed' && (
+        <p className={page.muted} role="alert">
+          {t.settings.feedbackFailed}{' '}
+          <a href={feedbackMailto(note, t.settings.feedbackSubject, __APP_VERSION__)}>
+            {t.settings.feedbackEmail}
+          </a>
+        </p>
+      )}
     </form>
   )
 }

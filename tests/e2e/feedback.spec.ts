@@ -14,7 +14,10 @@ test('tautan saran ke email atum memuat subjek, isi, dan versi', () => {
   expect(long.searchParams.get('body')).toBe(`${'a'.repeat(FEEDBACK_MAX)}\r\n\r\natum 1`)
 })
 
-test('form saran & kritik ada paling bawah di Pengaturan dan membuka email', async ({ page }) => {
+// Sejak 2 Desember 2026 (keputusan pemilik) saran terkirim langsung dari aplikasi; email hanya cadangan saat gagal.
+test('form saran & kritik ada paling bawah di Pengaturan dan terkirim dari aplikasi', async ({
+  page,
+}) => {
   await seedAccount(page, accountState('new'))
   await page.goto('/pengaturan')
   const headings = page.locator('main h2')
@@ -28,11 +31,12 @@ test('form saran & kritik ada paling bawah di Pengaturan dan membuka email', asy
 
   await note.fill('Tambah latihan menulis kanji')
   await expect(send).toBeEnabled()
-  const opened = page.waitForRequest((request) => request.url().startsWith('mailto:'))
+  let mailto = false
+  page.on('request', (request) => {
+    if (request.url().startsWith('mailto:')) mailto = true
+  })
   await send.click()
-  const url = new URL((await opened).url())
-  expect(url.pathname).toBe(FEEDBACK_EMAIL)
-  expect(url.searchParams.get('subject')).toBe('Saran & kritik untuk atum')
-  expect(url.searchParams.get('body')).toMatch(/^Tambah latihan menulis kanji\r\n\r\natum \S+$/)
-  await expect(note).toHaveValue('Tambah latihan menulis kanji')
+  await expect(page.getByRole('status')).toHaveText('Makasih, saranmu sudah sampai.')
+  await expect(note).toHaveValue('')
+  expect(mailto).toBe(false)
 })
