@@ -35,6 +35,7 @@ export function Review() {
           { value: 'ujian', label: t.exam.segments.ujian },
         ]}
         onChange={setSegment}
+        className={styles.segment}
       />
       {segment === 'ujian' ? <ExamHub /> : <ReviewPanel />}
     </main>

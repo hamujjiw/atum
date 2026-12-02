@@ -16,6 +16,7 @@ interface SegmentedProps<T extends string | number> {
   options: SegmentedOption<T>[]
   onChange: (value: T) => void
   variant?: 'chips'
+  className?: string
 }
 
 export function Segmented<T extends string | number>({
@@ -24,10 +25,11 @@ export function Segmented<T extends string | number>({
   options,
   onChange,
   variant,
+  className,
 }: SegmentedProps<T>) {
   return (
     <div
-      className={variant === 'chips' ? styles.segChips : styles.seg}
+      className={cx(variant === 'chips' ? styles.segChips : styles.seg, className)}
       role="radiogroup"
       aria-label={label}
     >
