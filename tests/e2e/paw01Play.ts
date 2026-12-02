@@ -44,6 +44,16 @@ export async function teach01(
   onWord?: (key: string) => Promise<void>,
 ) {
   for (const card of session01(step, index).cards) {
+    if ('marks' in card) {
+      // Kartu ゛ ゜ sebelum kata bertitik pertama: tanpa romaji, hurufnya bisa diketuk untuk didengar.
+      await expect(page.getByRole('heading', { name: card.marks.title.id })).toBeVisible()
+      await expect(button(page, `Dengarkan ${card.marks.pairs[0]!.to}`)).toBeVisible()
+      await expect(page.getByRole('region', { name: card.marks.title.id })).not.toContainText(
+        /\b[kghbp]a\b/i,
+      )
+      await button(page, 'Lanjut').click()
+      continue
+    }
     if (!('words' in card)) continue
     for (const key of card.words) {
       const word = pawWords[key]!

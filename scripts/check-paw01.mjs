@@ -1,6 +1,8 @@
 const kana = /^[\p{Script=Hiragana}\p{Script=Katakana}ー]+$/u
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
 const kanji = /[\p{Script=Han}々〆]/u
+// Nama bunyi dalam huruf Latin (ka, ga, pa, dakuten) yang tidak boleh ada di kartu ゛ ゜.
+const ROMAJI_SYLLABLE = /\b(?:[kghbp]a|dakuten|handakuten|tenten|maru)\b/i
 const keysOnly = (record, keys) => Object.keys(record).every((key) => keys.includes(key))
 
 export function checkPaw01(paw) {
@@ -9,6 +11,7 @@ export function checkPaw01(paw) {
     if (!condition) problems.push(`paw-01: ${message}`)
   }
   const words = new Set()
+  const wordJp = new Map(paw.words.map((word) => [word.key, word.jp]))
   const learnedWords = new Set()
   const learnedPatterns = new Set()
   const exerciseIds = new Set()
@@ -49,7 +52,36 @@ export function checkPaw01(paw) {
 
   for (const step of paw.steps) {
     for (const card of step.cards) {
-      if (card.words) {
+      if (card.marks) {
+        // Kartu ゛ ゜: tanpa romaji, dan tiap pasangan huruf bertanda dari huruf polosnya (か→が, は→ぱ).
+        const texts = [
+          card.marks.title,
+          card.marks.body,
+          ...card.marks.pairs.map((pair) => pair.note),
+        ]
+        need(
+          texts.every((text) => Object.values(text).every((line) => !ROMAJI_SYLLABLE.test(line))),
+          'kartu ゛ ゜: jelaskan lewat kana, tanpa romaji',
+        )
+        for (const { from, to } of card.marks.pairs)
+          need(
+            [1, 2].includes(to.codePointAt(0) - from.codePointAt(0)) &&
+              to.normalize('NFD').length === 2,
+            `kartu ゛ ゜: ${to} bukan bentuk bertanda dari ${from}`,
+          )
+        const voiced = step.cards
+          .slice(step.cards.indexOf(card) + 1)
+          .flatMap((next) => next.words ?? [])
+          .find((word) => /[\u3099\u309a]/.test(wordJp.get(word).normalize('NFD')))
+        need(
+          step.cards
+            .slice(0, step.cards.indexOf(card))
+            .flatMap((prev) => prev.words ?? [])
+            .every((word) => !/[\u3099\u309a]/.test(wordJp.get(word).normalize('NFD'))),
+          'kartu ゛ ゜ harus muncul sebelum kata bertitik pertama',
+        )
+        need(voiced !== undefined, 'kartu ゛ ゜ tanpa kata bertitik sesudahnya')
+      } else if (card.words) {
         for (const word of card.words) {
           need(words.has(word), `${step.key}: kosakata tidak dikenal: ${word}`)
           learnedWords.add(word)

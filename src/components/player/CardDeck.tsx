@@ -6,6 +6,7 @@ import { fitSentence, JP_TOKEN } from '@/domain/layoutScale'
 import { tokenize } from '@/domain/hints'
 import { displayGlossary, readingOf } from '@/services/local/contentService'
 import { ListenButton } from '@/components/exercises/ListenButton'
+import { MarksCard } from './MarksCard'
 import { TeachCard } from './TeachCard'
 import { BottomSheet, Button, Cat, Jp } from '@/components/ui'
 import type { Card, Item, RomajiMode } from '@/domain/content'
@@ -97,6 +98,8 @@ function CardView({
       </>
     )
   }
+
+  if (card.kind === 'marks') return <MarksCard card={card} />
 
   if (card.kind !== 'text') return null
   return (

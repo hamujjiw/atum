@@ -24,21 +24,30 @@ const local = (text: { id: string; en: string }) => text[localeService.locale]
 
 function cardsFor(step: PawStep): Card[] {
   return step.cards.flatMap<Card>((card) =>
-    'words' in card
-      ? card.words.map((key) => ({ kind: 'word', itemId: pawWordId(key) }))
-      : [
+    'marks' in card
+      ? [
           {
-            kind: 'pattern',
-            title: card.pattern === 'identity' ? '〜は〜です' : '〜じゃないです',
-            body: local(card.body),
-            inline: true,
-            examples: card.examples.map((line) => ({
-              jp: pawLine(line),
-              meaning: pawMeaning(line),
-              audioText: pawLine(line),
-            })),
+            kind: 'marks',
+            title: local(card.marks.title),
+            body: local(card.marks.body),
+            pairs: card.marks.pairs.map((pair) => ({ ...pair, note: local(pair.note) })),
           },
-        ],
+        ]
+      : 'words' in card
+        ? card.words.map((key) => ({ kind: 'word', itemId: pawWordId(key) }))
+        : [
+            {
+              kind: 'pattern',
+              title: card.pattern === 'identity' ? '〜は〜です' : '〜じゃないです',
+              body: local(card.body),
+              inline: true,
+              examples: card.examples.map((line) => ({
+                jp: pawLine(line),
+                meaning: pawMeaning(line),
+                audioText: pawLine(line),
+              })),
+            },
+          ],
   )
 }
 

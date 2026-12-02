@@ -24,6 +24,25 @@ def match(key, words):
     return {'key': key, 'kind': 'match', 'words': words}
 
 
+def marks():
+    """Kartu ゛ dan ゜ tepat sebelum kata bertitik pertama (がくせい); dijelaskan lewat kana dan klip huruf, tanpa romaji."""
+    def pair(source, target, id, en):
+        return {'from': source, 'to': target, 'note': text(id, en)}
+    return {'marks': {
+        'title': text('Huruf bertitik', 'Marked letters'),
+        'body': text('Dua titik kecil di pojok (が) bikin bunyinya lebih berat. Lingkaran kecil (ぱ) cuma ada di baris は. '
+                     'Ketuk hurufnya untuk dengar.',
+                     'Two small dots in the corner (が) make the sound heavier. The small circle (ぱ) only goes on the は row. '
+                     'Tap a letter to listen.'),
+        'pairs': [
+            pair('か', 'が', 'dua titik', 'two dots'),
+            pair('は', 'ば', 'dua titik', 'two dots'),
+            pair('は', 'ぱ', 'lingkaran', 'circle'),
+            pair('カ', 'ガ', 'sama di katakana', 'same in katakana'),
+        ],
+    }}
+
+
 def step(key, id, en, cards, exercises):
     return {'key': key, 'title': text(id, en), 'cards': cards, 'exercises': exercises}
 
@@ -81,7 +100,9 @@ PAW01 = {
     },
     'steps': [
         step('one', 'Sebutkan peranmu', 'Say what you are', [
-            {'words': CORE_WORDS},
+            {'words': CORE_WORDS[:2]},
+            marks(),
+            {'words': CORE_WORDS[2:]},
             {'pattern': 'identity',
              'body': text('は dibaca わ', 'は is read as わ'),
              'examples': [STUDENT, TEACHER]},

@@ -94,6 +94,9 @@ export function contentTranslator(dictionary: Dictionary) {
     switch (source.kind) {
       case 'word':
         return source
+      // Kartu ゛ ゜ hanya dari Paw 1, yang teksnya sudah dipilih per bahasa saat kartunya dibuat.
+      case 'marks':
+        return source
       case 'text':
         return { ...source, title: tr(source.title), body: tr(source.body) }
       case 'kana':

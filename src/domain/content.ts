@@ -168,6 +168,13 @@ export type Card =
   | { kind: 'text'; title: string; body: string }
   | { kind: 'word'; itemId: string }
   | { kind: 'kana'; itemId: string; example: { jp: string; meaning: string } }
+  /** Tanda bunyi ゛ ゜: pasangan huruf polos dan huruf bertanda, diputar dari klip hurufnya. */
+  | {
+      kind: 'marks'
+      title: string
+      body: string
+      pairs: { from: string; to: string; note: string }[]
+    }
   | {
       kind: 'pattern'
       title: string
