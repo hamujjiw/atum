@@ -137,9 +137,7 @@ test('surat: arti kata dapat didengar dan disimpan lewat papan ketik di kertas p
   await expect(word).toBeFocused()
 })
 
-test('surat: selesai pertama memberi 10 XP lewat empat langkah ringkasan pelajaran', async ({
-  page,
-}) => {
+test('surat: selesai pertama memberi 10 XP lewat langkah ringkasan pelajaran', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 660 })
   await openLetter(page, 'surat-h3')
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
@@ -151,7 +149,9 @@ test('surat: selesai pertama memberi 10 XP lewat empat langkah ringkasan pelajar
   await page.getByRole('button', { name: 'Lewati', exact: true }).click()
   await expect(page.locator('[data-summary-step="score"]')).toBeVisible()
   await expect(page.getByRole('group', { name: 'Total XP: +10', exact: true })).toBeVisible()
-  for (const step of ['progress', 'streak', 'rewards']) {
+  // Preset Mulai Hiroshima punya streak 6 hari, jadi surat ini memberi lencana streak-7 di layarnya sendiri
+  // (layar lencana terpisah, permintaan pemilik 30 November 2026, commit ed946140).
+  for (const step of ['progress', 'streak', 'badge:streak-7', 'rewards']) {
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await expect(page.locator(`[data-summary-step="${step}"]`)).toBeVisible()
   }

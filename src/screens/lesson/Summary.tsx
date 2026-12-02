@@ -512,7 +512,15 @@ export function Summary({
     return <MilestoneTrophyMoment title={title} onDone={() => setTrophyDone(true)} />
 
   const badge = outcome.badges.find((id) => step === `badge:${id}`)
-  if (badge) return <BadgeCelebration key={badge} badge={badge} actions={footer} />
+  if (badge)
+    return (
+      <BadgeCelebration
+        key={badge}
+        badge={badge}
+        actions={footer}
+        final={position === steps.length - 1}
+      />
+    )
 
   if (step !== 'score') {
     return (
