@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { SegmentedOption } from '@/components/app/Segmented'
-import { citiesOf } from '@/domain/city'
+import { citiesOf, HIDDEN_CITIES } from '@/domain/city'
 import { course } from '@/services/local/contentService'
 import { t } from '@/strings'
 import { useOpenCities } from './useOpenCities'
@@ -28,8 +28,11 @@ export function useCollectionCity({
     .map((city) => ({
       value: city.id,
       label: city.name,
-      ...(!open.has(city.id) && {
-        disabled: !(stampedCities?.has(city.id) || (city.id === 'kobe' && previewKobe)),
+      // Kota yang belum rilis tetap berlabel "Segera hadir", juga untuk admin yang sudah bisa membukanya.
+      ...((!open.has(city.id) || HIDDEN_CITIES.includes(city.id)) && {
+        disabled:
+          !open.has(city.id) &&
+          !(stampedCities?.has(city.id) || (city.id === 'kobe' && previewKobe)),
         previewDescription: `${city.jlptLevel}: ${city.id === 'kobe' ? t.onboarding.routeComingSoon : t.city.locked}`,
       }),
     }))
