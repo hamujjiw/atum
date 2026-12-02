@@ -15,6 +15,7 @@ import type { ChatScript } from '@/domain/chat'
 import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
+import type { SimulationContent } from '@/domain/examMode'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
 import type { BuyResult, Closet } from '@/domain/closet'
@@ -445,6 +446,8 @@ export interface ContentService {
   getKanaTable(): Promise<KanaTable>
   getPlacement(): Promise<PlacementContent>
   getExam(examId: string): Promise<ExamContent | null>
+  /** Soal simulasi N5 dan contoh soal (mode ujian). */
+  getSimulation(): Promise<SimulationContent>
   /** Urutan goresan: kana (bawaan) atau kanji, dimuat terpisah. */
   getStrokes(kind?: 'kana' | 'kanji'): Promise<StrokeData>
   /** Naskah obrolan kucing, satu per unit. */

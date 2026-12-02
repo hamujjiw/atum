@@ -10,6 +10,7 @@ import type {
 } from '@/domain/content'
 import type { ChatScript } from '@/domain/chat'
 import type { Story } from '@/domain/story'
+import type { SimulationContent } from '@/domain/examMode'
 import { hasKanji, tokenize, type Gloss } from '@/domain/hints'
 import { kanaToRomaji } from '@/domain/romaji'
 import { paw01, pawWordId } from '@/domain/paw01'
@@ -271,6 +272,9 @@ export const contentService: ContentService = {
     if (!loader) return null
     const exam = (await loader()).default
     return translator ? translator.exam(exam) : exam
+  },
+  async getSimulation() {
+    return (await import('../../../content/simulasi-n5.json')).default as SimulationContent
   },
   async getChats() {
     const { chats } = (await import('../../../content/chats.json')).default as unknown as {

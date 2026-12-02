@@ -1,0 +1,592 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useNavigate } from 'react-router'
+import { BottomSheet, Button, ChoiceButton, Icon, IconButton, Modal } from '@/components/ui'
+import {
+  choose,
+  clock,
+  examVerdict,
+  goTo,
+  N5_PASS_SECTION,
+  newRun,
+  runSummary,
+  scoreSection,
+  secondsLeft,
+  toggleFlag,
+  type ExamQuestion,
+  type ExamSection,
+  type ExamSectionId,
+  type SectionRun,
+  type SectionScore,
+} from '@/domain/examMode'
+import { allMapPaws } from '@/domain/pawMap'
+import { cx } from '@/lib/cx'
+import { localeService } from '@/services'
+import { t } from '@/strings'
+import styles from './ExamMode.module.css'
+
+const ALL_SECTIONS: ExamSectionId[] = ['kosakata', 'tatabahasa', 'mendengar']
+
+type Phase =
+  | { kind: 'intro'; part: number }
+  | { kind: 'run'; part: number }
+  | { kind: 'check'; part: number }
+  | { kind: 'result' }
+
+interface ExamModeProps {
+  title: string
+  sections: ExamSection[]
+  /** Contoh soal: tanpa waktu, tanpa nilai lulus, dan tidak mengubah progres. */
+  sample?: boolean
+  onExit: () => void
+  onFinished?: (scores: SectionScore[]) => void
+}
+
+/** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
+function Sentence({ question }: { question: ExamQuestion }) {
+  const { text, mark } = question
+  const at = mark ? text.indexOf(mark) : -1
+  return (
+    <p className={styles.sentence} lang="ja">
+      {at < 0 ? (
+        text
+      ) : (
+        <>
+          {text.slice(0, at)}
+          <u className={styles.mark}>{mark}</u>
+          {text.slice(at + mark!.length)}
+        </>
+      )}
+    </p>
+  )
+}
+
+function pawTitle(paw: number) {
+  const id = `paw-${String(paw).padStart(2, '0')}`
+  return allMapPaws.find((entry) => entry.id === id)?.title?.[localeService.locale]
+}
+
+function numberState(run: SectionRun, index: number) {
+  return run.answers[index] === null ? t.exam.legend.open : t.exam.legend.answered
+}
+
+function NumberGrid({
+  run,
+  only,
+  onPick,
+}: {
+  run: SectionRun
+  only?: number[]
+  onPick: (index: number) => void
+}) {
+  const indexes = only ?? run.answers.map((_, index) => index)
+  return (
+    <ol className={styles.nums}>
+      {indexes.map((index) => (
+        <li key={index}>
+          <button
+            type="button"
+            className={cx(
+              styles.num,
+              run.answers[index] !== null && styles.numDone,
+              index === run.index && !only && styles.numCurrent,
+            )}
+            aria-current={index === run.index && !only ? 'step' : undefined}
+            aria-label={t.exam.numberLabel(index + 1, numberState(run, index), run.flags[index]!)}
+            onClick={() => onPick(index)}
+          >
+            {index + 1}
+            {run.flags[index] && <Icon name="flag" size={14} className={styles.numFlag} />}
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Legend() {
+  return (
+    <p className={styles.legend}>
+      <span>
+        <i className={cx(styles.square, styles.numDone)} />
+        {t.exam.legend.answered}
+      </span>
+      <span>
+        <i className={styles.square} />
+        {t.exam.legend.open}
+      </span>
+      <span>
+        <Icon name="flag" size={16} className={styles.legendFlag} />
+        {t.exam.legend.flagged}
+      </span>
+    </p>
+  )
+}
+
+function Rule({
+  icon,
+  children,
+}: {
+  icon: 'check' | 'flag' | 'clock' | 'lock'
+  children: ReactNode
+}) {
+  return (
+    <li className={styles.rule}>
+      <Icon name={icon} size={22} className={styles.ruleIcon} />
+      <span>{children}</span>
+    </li>
+  )
+}
+
+export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamModeProps) {
+  const navigate = useNavigate()
+  const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
+  const [runs, setRuns] = useState<SectionRun[]>(() =>
+    sections.map((section) => newRun(section.questions.length)),
+  )
+  const [deadline, setDeadline] = useState<number | null>(null)
+  const [now, setNow] = useState(() => Date.now())
+  const [listOpen, setListOpen] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+  const [timedOut, setTimedOut] = useState(false)
+  const [scores, setScores] = useState<SectionScore[]>([])
+  const [review, setReview] = useState(false)
+
+  const part = phase.kind === 'result' ? sections.length - 1 : phase.part
+  const section = sections[part]!
+  const run = runs[part]!
+  const question = section.questions[run.index]!
+  const timed = !sample && section.minutes !== null
+  const seconds = deadline === null ? null : secondsLeft(deadline, now)
+
+  const update = (next: SectionRun) =>
+    setRuns((all) => all.map((entry, index) => (index === part ? next : entry)))
+
+  const closeSection = (fromTimer = false) => {
+    setListOpen(false)
+    setDeadline(null)
+    if (fromTimer) setTimedOut(true)
+    if (part + 1 < sections.length) {
+      setPhase({ kind: 'intro', part: part + 1 })
+      return
+    }
+    const result = sections.map((entry, index) => scoreSection(entry, runs[index]!.answers))
+    setScores(result)
+    setPhase({ kind: 'result' })
+    onFinished?.(result)
+  }
+
+  // Penutup bagian terbaru untuk penghitung waktu, yang hanya dipasang ulang saat batas waktunya berganti.
+  const closeRef = useRef(closeSection)
+  useEffect(() => {
+    closeRef.current = closeSection
+  })
+
+  useEffect(() => {
+    if (deadline === null) return
+    const timer = window.setInterval(() => {
+      const at = Date.now()
+      setNow(at)
+      if (at >= deadline) closeRef.current(true)
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [deadline])
+
+  const start = () => {
+    setTimedOut(false)
+    if (timed) {
+      setNow(Date.now())
+      setDeadline(Date.now() + section.minutes! * 60_000)
+    }
+    setPhase({ kind: 'run', part })
+  }
+
+  const pick = (index: number) => {
+    update(goTo(run, index))
+    setListOpen(false)
+    setPhase({ kind: 'run', part })
+  }
+
+  const answered = runs.some((entry) => entry.answers.some((answer) => answer !== null))
+  const exit = () => (phase.kind !== 'result' && answered ? setLeaving(true) : onExit())
+
+  const summary = runSummary(run)
+  const timer = seconds !== null && (
+    <span className={styles.timer} role="timer" aria-label={t.exam.timeLeft(clock(seconds))}>
+      <Icon name="clock" size={18} />
+      {clock(seconds)}
+    </span>
+  )
+
+  const top = (
+    <header className={styles.top}>
+      <IconButton icon="close" label={t.exam.close} onClick={exit} />
+      {phase.kind === 'run' ? (
+        <button
+          type="button"
+          className={styles.qbtn}
+          aria-label={t.exam.openList(run.index + 1, section.questions.length)}
+          onClick={() => setListOpen(true)}
+        >
+          {t.exam.questionOf(run.index + 1, section.questions.length)}
+        </button>
+      ) : (
+        <span className={styles.topTitle}>{title}</span>
+      )}
+      {timer ||
+        (phase.kind === 'run' && sample && <span className={styles.topTitle}>{title}</span>)}
+    </header>
+  )
+
+  let body: ReactNode
+  let aside: ReactNode = null
+
+  if (phase.kind === 'intro') {
+    body = (
+      <section className={styles.center} aria-labelledby="exam-part-title">
+        <div className={styles.head}>
+          {!sample && (
+            <span className={styles.chip}>{t.exam.partOf(part + 1, ALL_SECTIONS.length)}</span>
+          )}
+          <h1 id="exam-part-title" className={styles.title}>
+            {sample ? t.exam.sampleTitle : t.exam.sections[section.id]}
+          </h1>
+          <p className={styles.meta}>
+            {timed
+              ? t.exam.sectionMeta(section.questions.length, section.minutes!)
+              : t.exam.sampleMetaShort(section.questions.length)}
+          </p>
+        </div>
+        <ul className={styles.card}>
+          <Rule icon="check">{t.exam.rules.saved}</Rule>
+          <Rule icon="flag">{t.exam.rules.flag}</Rule>
+          {timed && <Rule icon="clock">{t.exam.rules.time}</Rule>}
+          <Rule icon="lock">{sample ? t.exam.rules.sample : t.exam.rules.bare}</Rule>
+        </ul>
+        {!sample && (
+          <ol className={styles.parts}>
+            {ALL_SECTIONS.map((id, index) => (
+              <li
+                key={id}
+                className={cx(
+                  styles.chip,
+                  index !== ALL_SECTIONS.indexOf(section.id) && styles.chipOff,
+                )}
+              >
+                {index + 1} {t.exam.sectionShort[id]}
+              </li>
+            ))}
+          </ol>
+        )}
+        {timedOut && <p className={styles.note}>{t.exam.timeUp}</p>}
+        <Button block onClick={start}>
+          {sample ? t.exam.startSample : t.exam.startSection(part + 1)}
+        </Button>
+      </section>
+    )
+  } else if (phase.kind === 'run') {
+    const last = run.index === section.questions.length - 1
+    body = (
+      <section className={styles.question} aria-labelledby="exam-prompt">
+        <span className={styles.chip}>{t.exam.sections[section.id]}</span>
+        <h1 id="exam-prompt" className={styles.prompt}>
+          {t.exam.prompts[question.kind]}
+        </h1>
+        <Sentence question={question} />
+        <div className={styles.choices} role="group" aria-labelledby="exam-prompt">
+          {question.choices.map((choice, index) => (
+            <ChoiceButton
+              key={`${question.id}-${index}`}
+              align="center"
+              lang="ja"
+              className={styles.choice}
+              state={run.answers[run.index] === index ? 'selected' : 'idle'}
+              onClick={() => update(choose(run, index))}
+            >
+              {choice}
+            </ChoiceButton>
+          ))}
+        </div>
+        <p className={styles.note} aria-live="polite">
+          {run.answers[run.index] !== null ? t.exam.savedNote : ' '}
+        </p>
+        <div className={styles.bottom}>
+          <button
+            type="button"
+            className={cx(styles.flagButton, run.flags[run.index] && styles.flagOn)}
+            aria-pressed={run.flags[run.index]}
+            aria-label={t.exam.flagQuestion(run.index + 1)}
+            onClick={() => update(toggleFlag(run))}
+          >
+            <Icon name="flag" size={22} />
+          </button>
+          <Button
+            variant="secondary"
+            className={styles.navButton}
+            disabled={run.index === 0}
+            onClick={() => update(goTo(run, run.index - 1))}
+          >
+            <Icon name="chevronLeft" size={18} />
+            {t.exam.prev}
+          </Button>
+          <Button
+            className={styles.navButton}
+            onClick={() =>
+              last ? setPhase({ kind: 'check', part }) : update(goTo(run, run.index + 1))
+            }
+          >
+            {last ? t.exam.checkSection : t.exam.next}
+            {!last && <Icon name="chevronRight" size={18} />}
+          </Button>
+        </div>
+      </section>
+    )
+    aside = (
+      <aside className={styles.aside} aria-label={t.exam.listTitle}>
+        {timer}
+        <div className={styles.card}>
+          <h2 className={styles.cardTitle}>
+            {t.exam.questionOf(run.index + 1, section.questions.length)}
+          </h2>
+          <p className={styles.meta}>
+            {t.exam.listSummary(
+              summary.answered,
+              summary.unanswered.length,
+              summary.flagged.length,
+            )}
+          </p>
+          <NumberGrid run={run} onPick={pick} />
+          <Button block onClick={() => setPhase({ kind: 'check', part })}>
+            {t.exam.checkSection}
+          </Button>
+        </div>
+      </aside>
+    )
+  } else if (phase.kind === 'check') {
+    const firstOpen = summary.unanswered[0]
+    const numbers = summary.unanswered.map((index) => index + 1).join(', ')
+    body = (
+      <section className={styles.center} aria-labelledby="exam-check-title">
+        <div className={styles.head}>
+          {!sample && (
+            <span className={styles.chip}>{t.exam.partOf(part + 1, ALL_SECTIONS.length)}</span>
+          )}
+          <h1 id="exam-check-title" className={styles.title}>
+            {t.exam.checkTitle}
+          </h1>
+          {seconds !== null && (
+            <p className={styles.meta}>{t.exam.checkTime(Math.floor(seconds / 60))}</p>
+          )}
+        </div>
+        <div className={styles.card}>
+          {summary.unanswered.length ? (
+            <>
+              <h2 className={cx(styles.cardTitle, styles.warn)}>
+                {t.exam.unanswered(summary.unanswered.length)}
+              </h2>
+              <p className={styles.meta}>{t.exam.unansweredBody(numbers)}</p>
+            </>
+          ) : (
+            <h2 className={styles.cardTitle}>{t.exam.allAnswered}</h2>
+          )}
+        </div>
+        {summary.flagged.length > 0 && (
+          <div className={styles.card}>
+            <h2 className={styles.cardTitle}>{t.exam.flagged(summary.flagged.length)}</h2>
+            <p className={styles.meta}>
+              {summary.flagged
+                .map((index) => `${index + 1} · ${t.exam.kinds[section.questions[index]!.kind]}`)
+                .join(', ')}
+            </p>
+          </div>
+        )}
+        {(summary.unanswered.length > 0 || summary.flagged.length > 0) && (
+          <NumberGrid
+            run={run}
+            only={[...new Set([...summary.unanswered, ...summary.flagged])]}
+            onPick={pick}
+          />
+        )}
+        <div className={styles.stack}>
+          <Button variant="secondary" block onClick={() => pick(firstOpen ?? run.index)}>
+            {t.exam.backTo((firstOpen ?? run.index) + 1)}
+          </Button>
+          <Button block onClick={() => closeSection()}>
+            {sample ? t.exam.finishSample : t.exam.finishSection}
+          </Button>
+        </div>
+      </section>
+    )
+  } else {
+    const verdict = examVerdict(scores)
+    const kinds = scores.flatMap((score) => score.kinds).filter((kind) => kind.correct < kind.total)
+    const paws = [...new Set(scores.flatMap((score) => score.paws))].slice(0, 2)
+    body = (
+      <section className={styles.center} aria-labelledby="exam-result-title">
+        <h1 id="exam-result-title" className={styles.title}>
+          {sample ? t.exam.sampleResultTitle : t.exam.resultTitle}
+        </h1>
+        <div className={styles.card}>
+          <div className={styles.score}>
+            <span className={cx(styles.ring, verdict.passed ? styles.ringOk : styles.ringLow)}>
+              {Math.round(verdict.ratio * 100)}%
+            </span>
+            {!sample && (
+              <div>
+                <span className={cx(styles.verdict, verdict.passed ? styles.ok : styles.low)}>
+                  <Icon name={verdict.passed ? 'check' : 'alert'} size={16} />
+                  {verdict.passed ? t.exam.passed : t.exam.notPassed}
+                </span>
+                <p className={styles.meta}>{t.exam.passRule}</p>
+              </div>
+            )}
+          </div>
+          {scores.map((score) => (
+            <div key={score.id} className={styles.secRow}>
+              <span>{t.exam.sections[score.id]}</span>
+              <b>
+                {score.correct}/{score.total}
+              </b>
+              <span
+                className={styles.secBar}
+                role="img"
+                aria-label={`${Math.round(score.ratio * 100)}%, ${t.exam.sectionLine}`}
+              >
+                <i
+                  className={score.ratio >= N5_PASS_SECTION ? styles.barOk : styles.barLow}
+                  style={{ width: `${Math.round(score.ratio * 100)}%` }}
+                />
+                <s style={{ left: `${N5_PASS_SECTION * 100}%` }} />
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className={styles.card}>
+          <h2 className={styles.cardTitle}>{t.exam.weakTitle}</h2>
+          {kinds.length === 0 && <p className={styles.meta}>{t.exam.weakNone}</p>}
+          {kinds.map((kind) => (
+            <p key={kind.kind} className={styles.weakRow}>
+              <span>{t.exam.kinds[kind.kind]}</span>
+              <span className={styles.badge}>{t.exam.wrongSkipped(kind.wrong, kind.skipped)}</span>
+            </p>
+          ))}
+          {paws.map((paw) => (
+            <button
+              key={paw}
+              type="button"
+              className={styles.pawRow}
+              onClick={() => navigate(`/pelajaran/paw-${String(paw).padStart(2, '0')}`)}
+            >
+              <span>
+                <b>{t.exam.pawLine(paw)}</b>
+                {pawTitle(paw) && ` · ${pawTitle(paw)}`}
+              </span>
+              <span className={styles.pawLink}>
+                {t.exam.openPaw}
+                <Icon name="chevronRight" size={16} />
+              </span>
+            </button>
+          ))}
+        </div>
+        {review && (
+          <ol className={styles.review}>
+            {sections.flatMap((entry, sectionIndex) =>
+              entry.questions.map((item, index) => {
+                const chosen = runs[sectionIndex]!.answers[index] ?? null
+                const right = chosen === item.answer
+                return (
+                  <li key={item.id} className={styles.card}>
+                    <span className={cx(styles.verdict, right ? styles.ok : styles.low)}>
+                      <Icon name={right ? 'check' : 'close'} size={16} />
+                      {index + 1} · {right ? t.exam.right : t.exam.wrong}
+                    </span>
+                    <Sentence question={item} />
+                    <p className={styles.meta}>
+                      {t.exam.yourAnswer}:{' '}
+                      {chosen === null ? (
+                        t.exam.skippedAnswer
+                      ) : (
+                        <span lang="ja">{item.choices[chosen]}</span>
+                      )}
+                    </p>
+                    {!right && (
+                      <p className={styles.meta}>
+                        {t.exam.correctAnswer}: <span lang="ja">{item.choices[item.answer]}</span>
+                      </p>
+                    )}
+                  </li>
+                )
+              }),
+            )}
+          </ol>
+        )}
+        <div className={styles.pair}>
+          <Button variant="secondary" onClick={() => setReview((open) => !open)}>
+            {review ? t.exam.hideAnswers : t.exam.showAnswers}
+          </Button>
+          <Button onClick={onExit}>{t.exam.done}</Button>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <div className={cx(styles.screen, aside && styles.withAside)}>
+      {top}
+      <main className={styles.main}>
+        {body}
+        {aside}
+      </main>
+      <BottomSheet
+        open={listOpen}
+        onClose={() => setListOpen(false)}
+        title={t.exam.listTitle}
+        footer={
+          <div className={styles.pair}>
+            <Button
+              variant="secondary"
+              className={styles.navButton}
+              onClick={() => update(toggleFlag(run))}
+              aria-pressed={run.flags[run.index]}
+            >
+              <Icon name="flag" size={20} />
+              {run.flags[run.index]
+                ? t.exam.unflagQuestion(run.index + 1)
+                : t.exam.flagQuestion(run.index + 1)}
+            </Button>
+            <Button
+              onClick={() => {
+                setListOpen(false)
+                setPhase({ kind: 'check', part })
+              }}
+            >
+              {t.exam.checkSection}
+            </Button>
+          </div>
+        }
+      >
+        <p className={styles.meta}>
+          {t.exam.listSummary(summary.answered, summary.unanswered.length, summary.flagged.length)}
+        </p>
+        <NumberGrid run={run} onPick={pick} />
+        <Legend />
+      </BottomSheet>
+      <Modal
+        open={leaving}
+        onClose={() => setLeaving(false)}
+        title={t.exam.closeTitle}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setLeaving(false)}>
+              {t.exam.closeCancel}
+            </Button>
+            <Button variant="danger" onClick={onExit}>
+              {t.exam.closeConfirm}
+            </Button>
+          </>
+        }
+      >
+        {t.exam.closeBody}
+      </Modal>
+    </div>
+  )
+}

@@ -47,8 +47,16 @@ for (const account of ['new', 'migrated'] as Account[]) {
       await expect(vocabulary).toBeInViewport()
       const bounds = (await vocabulary.boundingBox())!
       // Bilah statistik bersama juga tampil di tab Ulangan sejak e8428ce9 (aturan pemilik, 29 November 2026),
-      // jadi Kosakatamu turun sedikit (443 px); tetap di separuh atas layar 660 px.
-      expect(bounds.y + bounds.height).toBeLessThan(460)
+      // jadi Kosakatamu turun sedikit (443 px); tetap di separuh atas layar 660 px. Segmen Ulangan | Ujian
+      // (disetujui pemilik 2 Desember 2026, docs/Rancangan_Ujian_atum.md bagian 6) menambah tingginya sendiri
+      // beserta jaraknya dari judul; hanya tambahan itu yang dikecualikan dari batas.
+      const title = (await main.getByRole('heading', { level: 1, name: 'Ulangan' }).boundingBox())!
+      const segment = (await main
+        .getByRole('radiogroup', { name: 'Ulangan atau ujian' })
+        .boundingBox())!
+      const segmentShift = segment.y + segment.height - (title.y + title.height)
+      expect(segmentShift).toBeLessThan(70)
+      expect(bounds.y + bounds.height - segmentShift).toBeLessThan(460)
       await expect(main.getByRole('button', { name: /Pasangkan cepat/ })).toBeHidden()
 
       const practice = main.locator('summary', { hasText: 'Latihan pilihan' })

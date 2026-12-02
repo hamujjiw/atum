@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(HERE, 'kota2h'))
 import core  # noqa: E402
 from kana_stage import FAMILIAR_LOANWORDS, MAX_MORA, WORD_BANKS  # noqa: E402
 import letters  # noqa: E402
+import n5exam  # noqa: E402
 from paw01 import PAW01  # noqa: E402
 from paw02 import PAW02  # noqa: E402
 from paw03 import PAW03  # noqa: E402
@@ -438,6 +439,9 @@ def write(root):
                     'Butir per unit Hiroshima lama (u3 sampai u16) dan baru (h-u*), untuk remapHiroshima '
                     '(docs/Pemetaan_Hiroshima_atum.md bagian 8). Kata koleksi tidak dihitung sebagai butir yang '
                     'diajarkan. Id tahap tetap, lencana tidak berubah.', {})
+
+    # Simulasi N5 (Rancangan Ujian): dibaca dari paw-*.json yang baru ditulis di atas.
+    n5exam.write(root)
 
     # Surat dari kucing teman (Tegami), satu per tahap pemicu.
     dump(f'{root}/letters.json', letters_data)
