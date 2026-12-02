@@ -14,9 +14,18 @@ import { localDate } from '../../src/domain/dates.ts'
 import { newSrsItem } from '../../src/domain/srs.ts'
 import { migrate } from '../../src/services/local/store.ts'
 import { checkPaw01 } from '../../scripts/check-paw01.mjs'
-import { answer01, leave01, play01, session01Play, settle01, teach01 } from './paw01Play.ts'
+import {
+  answer01,
+  leave01,
+  play01,
+  session01,
+  session01Play,
+  settle01,
+  teach01,
+} from './paw01Play.ts'
 
 const path = '/pelajaran/paw-01'
+const palmCount = session01('palm', 0).exercises.length
 const profile = {
   id: '11111111-1111-4111-8111-111111111112',
   email: 'rina@example.com',
@@ -443,8 +452,9 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await expect
     .poll(() => server.tables.progress.get(profile.id)?.lessons)
     .toMatchObject({
-      // Telapak Paw 01 berisi 11 soal sejak dibangun ulang dari spesifikasinya (67b7eb2); satu salah.
-      'paw-01:palm': { sessionsDone: 1, bestAccuracy: 10 / 11 },
+      // Satu soal telapak salah; jumlah soalnya dibaca dari konten (11 sejak 67b7eb2, 12 sejak generator tidak lagi
+      // bergantung pada isi klip suara).
+      'paw-01:palm': { sessionsDone: 1, bestAccuracy: (palmCount - 1) / palmCount },
       'paw-01:four': { sessionsDone: 2, timesCompleted: 1 },
     })
   await page.reload()
