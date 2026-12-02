@@ -1757,10 +1757,10 @@ export const t = {
       },
       {
         title: 'Pustaka aplikasi',
-        use: 'React dan React DOM, React Router, Supabase JS, serta Vercel Web Analytics.',
-        by: 'Kontributor React, Remix Software, Supabase, dan Vercel',
+        use: 'React dan React DOM, React Router, serta Supabase JS.',
+        by: 'Kontributor React, Remix Software, dan Supabase',
         license: 'MIT, dengan pemberitahuan hak cipta masing-masing.',
-        links: ['reactLicense', 'routerLicense', 'supabaseLicense', 'analyticsLicense'],
+        links: ['reactLicense', 'routerLicense', 'supabaseLicense'],
       },
       {
         title: 'KanjiVG',
@@ -1811,7 +1811,6 @@ export const t = {
       reactLicense: 'Lisensi React',
       routerLicense: 'Lisensi React Router',
       supabaseLicense: 'Lisensi Supabase JS',
-      analyticsLicense: 'Lisensi Vercel Analytics',
     },
 
     privacyTitle: 'Privasi dan data',
@@ -1825,7 +1824,7 @@ export const t = {
       },
       {
         title: 'Data akun',
-        body: 'Nama dan email disimpan saat membuat akun. Masuk dengan Google tidak memberikan kata sandi Google kepada atum. Sesi masuk disimpan di browser agar akun tetap terhubung.',
+        body: 'Nama dan email disimpan saat membuat akun. Masuk dengan Google tidak memberikan kata sandi Google kepada atum. Sesi masuk disimpan di browser agar akun tetap terhubung. Email konfirmasi pendaftaran dan atur ulang kata sandi dikirim dari noreply@atum.pet melalui layanan pengiriman email Resend, yang hanya menerima alamat email tujuan dan isi emailnya.',
       },
       {
         title: 'Tempat penyimpanan',
@@ -1841,7 +1840,7 @@ export const t = {
       },
       {
         title: 'Iklan dan analitik',
-        body: 'Situs produksi memakai Vercel Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Tidak ada iklan.',
+        body: 'Situs produksi (atum.pet) di-host di Cloudflare dan memakai Cloudflare Web Analytics tanpa cookie pelacak, termasuk untuk kunjungan tanpa akun. Data kunjungan mencakup halaman, situs asal, negara, perangkat, browser, dan sistem operasi. Nama, email, jawaban, dan progres tidak dikirim ke analitik. Tidak ada iklan.',
       },
       {
         title: 'Hak kamu',

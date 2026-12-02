@@ -1,3 +1,4 @@
+import { localeService } from '@/services/local/localeService'
 import { authService as deviceAuth } from '../local/authService'
 import { initialState, store } from '../local/store'
 import type { Session } from '@supabase/supabase-js'
@@ -102,7 +103,11 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { full_name: name }, emailRedirectTo: callbackUrl('/belajar') },
+        // Bahasa disimpan di akun supaya email Supabase (konfirmasi, atur ulang sandi) memakai bahasa yang sama.
+        options: {
+          data: { full_name: name, locale: localeService.locale },
+          emailRedirectTo: callbackUrl('/belajar'),
+        },
       })
       if (error) return failure(error)
       // Email yang sudah terdaftar dibalas akun palsu tanpa identitas, supaya tidak bisa ditebak.
