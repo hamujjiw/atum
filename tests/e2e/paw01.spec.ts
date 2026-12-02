@@ -255,7 +255,10 @@ test('Paw 01: typed evidence, separate listening, and next-day review on a new a
   await capture('listen')
   await choose(page, 'Saya adalah guru.')
   await play01(page, 'one', 0, 2)
-  await expect(page.locator('[class*="confetti"]')).toBeAttached()
+  // Sejak 31f3c597 (arahan pemilik 30 November, Keputusan bagian 5) ringkasan Paw dengan kombo memakai perayaan
+  // close-up kucing, bukan konfeti.
+  await expect(page.locator('[class*="celebration"]')).toBeAttached()
+  await expect(page.locator('[class*="confetti"]')).toHaveCount(0)
   await capture('summary', true)
   await finishSummary(page, () => capture('summary-goal'))
   await expect
