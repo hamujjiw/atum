@@ -54,6 +54,10 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
 - Pengecualian baru hanya masuk setelah pemilik menyetujuinya lewat sesi pilot; tulis tanggal persetujuan di
   `approved` dan alasannya di pesan commit.
 - Metrik alur (bagian 2, butir 1 sampai 3) tidak bisa dikecualikan.
+- **Kota yang sedang dibangun:** entri `{ "name": ..., "city": ..., "building": true, "reason": ..., "approved": ... }`
+  membuat semua pelanggaran kota itu (termasuk metrik alur) menjadi catatan, bukan error, **hanya selama kota itu ada
+  di `HIDDEN_CITIES`** (`src/domain/city.ts`). Begitu kota dikeluarkan dari daftar itu untuk dirilis, pengecualian ini
+  tidak berlaku lagi dan semua metrik diperiksa penuh. Sekarang dipakai Kobe (`kobe-sedang-dibangun`, 2 Desember 2026).
 
 ## 4. Kanji
 

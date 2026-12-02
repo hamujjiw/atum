@@ -192,15 +192,28 @@ test('pustaka dan semua pembanding kana memakai gaya ATUM yang sama', async ({ p
   await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeVisible()
   await shot('feedback')
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
-  await expect(
-    page.getByRole('heading', { name: 'Pilih bunyi yang benar', exact: true }),
-  ).toBeVisible()
+  // Sejak sesi huruf dipersingkat (2813a871), huruf kedua dikenalkan dulu sebelum soal pilih bunyi pertama.
+  const question = page.getByRole('heading', { name: 'Pilih bunyi yang benar', exact: true })
+  const action = (name: string) => page.getByRole('button', { name, exact: true })
+  for (let step = 0; step < 12 && !(await question.isVisible()); step += 1) {
+    for (const name of ['Oke, sudah kenal', 'Lewati', 'Lanjut'])
+      if (await action(name).isVisible()) {
+        // Tombol yang sedang beranimasi atau baru diganti dicoba lagi di putaran berikutnya.
+        await action(name)
+          .click({ timeout: 3000 })
+          .catch(() => {})
+        break
+      }
+    await page.waitForTimeout(400)
+  }
+  await expect(question).toBeVisible()
   await shot('question')
   const state = accountState('new')
   for (const item of items.filter(
     (item) => item.type === 'kana' && ['あ', 'い', 'う', 'え', 'お'].includes(item.jp),
   )) {
-    state.srs.items[item.id] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+    // Level 2: menulis dari ingatan hanya untuk huruf level 2 ke atas (aturan G26, a096e0bb).
+    state.srs.items[item.id] = { lvl: 2, due: 0, ok: 0, ng: 0, last: 0 }
   }
   await page.evaluate((state) => localStorage.setItem('atum:v1', JSON.stringify(state)), state)
   await page.goto('/latihan-kana/hira')

@@ -297,10 +297,21 @@ export function loadExceptions() {
   return existsSync(url) ? JSON.parse(readFileSync(url, 'utf8')).exceptions : []
 }
 
+/** Kota yang belum rilis (`HIDDEN_CITIES` di src/domain/city.ts), dibaca dari sumbernya supaya satu tempat. */
+export function hiddenCities() {
+  const source = readFileSync(new URL('../src/domain/city.ts', import.meta.url), 'utf8')
+  const list = source.match(/HIDDEN_CITIES[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? ''
+  return [...list.matchAll(/'([^']+)'/g)].map((match) => match[1])
+}
+
 const within = (xs, [lo, hi]) => xs.every((x) => x >= lo - 1e-9 && x <= hi + 1e-9)
 
 /** Hasil pemeriksaan per kota baru (di luar patokan). */
-export function checkCities(measured = measureCities(), exceptions = loadExceptions()) {
+export function checkCities(
+  measured = measureCities(),
+  exceptions = loadExceptions(),
+  hidden = hiddenCities(),
+) {
   const { cities, clashes } = measured
   const base = cities.filter((c) => c.present && BASELINE.includes(c.id))
   const problems = []
@@ -308,9 +319,15 @@ export function checkCities(measured = measureCities(), exceptions = loadExcepti
   if (clashes.length) problems.push(`kanji dikenalkan dua kali: ${clashes.join(', ')}`)
   for (const city of cities.filter((c) => c.present)) {
     const isBase = BASELINE.includes(city.id)
+    // Kota yang sedang dibangun: selama masih tersembunyi, pelanggarannya dilaporkan sebagai catatan, bukan error.
+    const building = exceptions.find((e) => e.city === city.id && e.building)
+    const underConstruction = building && hidden.includes(city.id)
     for (const metric of METRICS) {
       const v = valueOf(city, metric.key)
-      const fail = (why) => problems.push(`${city.name}: ${metric.label} ${why}`)
+      const fail = (why) =>
+        underConstruction
+          ? notes.push(`${city.name}: ${metric.label} ${why} (sedang dibangun: ${building.name})`)
+          : problems.push(`${city.name}: ${metric.label} ${why}`)
       if (metric.kind === 'zero') {
         if (!flat(v).length) continue
         // Patokan N5 dilaporkan, tidak digagalkan: aturan alur berlaku mutlak mulai kota baru.

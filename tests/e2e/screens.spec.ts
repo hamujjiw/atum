@@ -62,7 +62,8 @@ for (const [width, height] of SIZES) {
     await button(page, 'Lanjut').click()
     await expect(page).toHaveURL(/\/kana$/)
     await page.getByRole('radio', { name: 'Kanji', exact: true }).click({ force: true })
-    const lockSheet = page.getByRole('dialog', { name: 'Kana dulu', exact: true })
+    // Lembar kunci kana berjudul "Menuju Fukuoka" sejak 9fd3bdc1 (gerbang kota dijelaskan).
+    const lockSheet = page.getByRole('dialog', { name: 'Menuju Fukuoka', exact: true })
     await expect(lockSheet.getByRole('button', { name: 'Tes kana', exact: true })).toBeInViewport({
       ratio: 1,
     })
@@ -121,13 +122,21 @@ async function answerLetter(page: Page, fit: boolean, reread = false) {
   await expect(page.getByText(/\d\/3 benar · \d kata disimpan/)).toBeVisible()
   if (fit) await expectFits(page, 'kemajuan surat', 450)
   await button(page, 'Lanjut').click()
-  await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
+  // Langkah kebiasaan: streak kalau streak naik hari ini, selain itu target harian.
+  await expect(
+    page.locator('[data-summary-step="streak"], [data-summary-step="goal"]'),
+  ).toBeVisible()
   if (fit) await expectFits(page, 'streak surat', 450)
-  // Surat pertama memberi hadiah; baca ulang tidak mengulang hadiah yang sama.
-  if (!reread) {
+  // Lencana baru tampil di layarnya sendiri sebelum hadiah (permintaan pemilik 30 November 2026, ed946140);
+  // preset Mulai Hiroshima berstreak 6, jadi surat pertamanya memberi streak-7.
+  const summary = page.locator('[data-summary-step]')
+  while ((await summary.getAttribute('data-summary-final')) !== 'true') {
+    const before = await summary.getAttribute('data-summary-step')
     await button(page, 'Lanjut').click()
-    await expect(page.locator('[data-summary-step="rewards"]')).toBeVisible()
+    await expect(summary).not.toHaveAttribute('data-summary-step', before!)
   }
+  // Surat pertama memberi hadiah; baca ulang tidak mengulang hadiah yang sama.
+  await expect(summary).toHaveAttribute('data-summary-step', reread ? /^(streak|goal)$/ : 'rewards')
   await expect(page.locator('[data-koban-anim="play"]')).toHaveCount(reread ? 0 : 1)
   await expect(page.locator('[data-summary-final="true"]')).toBeVisible()
   if (fit) await expectFits(page, 'surat selesai', 450)
