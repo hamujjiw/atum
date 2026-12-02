@@ -4,17 +4,11 @@ import { audioService } from '@/services'
 import { t } from '@/strings'
 import styles from './MarksCard.module.css'
 
-/** Kana di teks ditulis sebagai teks Jepang; tanda ゛ ゜ yang berdiri sendiri dibesarkan supaya terbaca. */
+/** Kana di teks penjelasan ditulis sebagai teks Jepang. */
 function withKana(text: string) {
-  return text.split(/([぀-ヿ]+)/u).map((part, index) =>
-    index % 2 === 0 ? (
-      part
-    ) : (
-      <Jp key={index} className={/^[゛゜]$/u.test(part) ? styles.mark : undefined}>
-        {part}
-      </Jp>
-    ),
-  )
+  return text
+    .split(/([぀-ヿ]+)/u)
+    .map((part, index) => (index % 2 ? <Jp key={index}>{part}</Jp> : part))
 }
 
 function Letter({ kana }: { kana: string }) {

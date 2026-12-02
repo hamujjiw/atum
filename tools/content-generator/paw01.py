@@ -32,9 +32,9 @@ def marks():
         'title': text('Huruf bertitik', 'Marked letters'),
         'body': text('Ketuk hurufnya untuk dengar.', 'Tap a letter to listen.'),
         'pairs': [
-            pair('か', 'が', '゛ bunyi berat', '゛ heavier sound'),
-            pair('は', 'ば', '゛ bunyi berat', '゛ heavier sound'),
-            pair('は', 'ぱ', '゜ cuma baris は', '゜ only on the は row'),
+            pair('か', 'が', 'bunyi berat', 'heavier sound'),
+            pair('は', 'ば', 'bunyi berat', 'heavier sound'),
+            pair('は', 'ぱ', 'cuma baris は', 'only on the は row'),
             pair('カ', 'ガ', 'sama di katakana', 'same in katakana'),
         ],
     }}
