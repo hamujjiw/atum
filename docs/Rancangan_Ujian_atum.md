@@ -2,10 +2,10 @@
 
 Status: **revisi 4**, belum dikerjakan di kode. Arahan dan keputusan pemilik lewat pilot (2 Desember 2026) sudah dimasukkan; tinggal persetujuan gambar layar (bagian 6) sebelum dibangun. Isinya:
 
-- **Ujian N5** menjadi simulasi kilat format ujian kemampuan bahasa Jepang tingkat dasar: tiga bagian berwaktu (kosakata dan huruf, tata bahasa dan membaca, mendengar), ±40 soal dalam ±35 menit, tanpa bantuan, berkanji N5, skor per bagian dengan batas minimum per bagian dan total, rincian kelemahan, tanpa bagian menulis. Semua soal buatan atum dari isi Paw 1 sampai 36.
+- **Ujian N5** menjadi simulasi kilat format ujian kemampuan bahasa Jepang tingkat dasar: tiga bagian berwaktu (kosakata dan huruf, tata bahasa dan membaca, mendengar), 46 soal dalam ±40 menit, tanpa bantuan, berkanji N5, skor per bagian dengan batas minimum per bagian dan total, rincian kelemahan, tanpa bagian menulis. Semua soal buatan atum dari isi Paw 1 sampai 36.
 - **Ujian kota dan tahap** memakai format tiga fase dengar, baca, tulis dari revisi 2 (bagian 7).
 
-Teks antarmuka tetap mengikuti `CLAUDE.md` aturan 3: layar tidak menyebut nama ujian resmi atau menjanjikan lulus ujian; namanya tetap "Ujian N5" seperti tombol yang sudah ada (`t.jlpt.exam`), dan "simulasi format" hanya istilah di dokumen ini. Setelah disetujui, keputusan finalnya dipindah ke `docs/Keputusan_atum.md` (bagian 1 dan 2) dan dokumen ini diarsipkan.
+Teks antarmuka mengikuti `CLAUDE.md` aturan 3 (diperbarui 2 Desember 2026): N5 dan JLPT boleh disebut ("Simulasi N5"), tetapi tidak ada janji lulus ujian resmi dan tidak menyebut buku acuan atau merek lain. Setelah disetujui, keputusan finalnya dipindah ke `docs/Keputusan_atum.md` (bagian 1 dan 2) dan dokumen ini diarsipkan.
 
 ## 1. Keadaan sekarang
 
@@ -24,9 +24,11 @@ Bagian dikerjakan berurutan dan tidak bisa kembali ke bagian sebelumnya. Waktu t
 | Bagian | Waktu | Jenis soal (jumlah) | Soal |
 | --- | --- | --- | --- |
 | 1. Kosakata dan huruf | 10 menit | baca kanji (4), tulis kanji (3), kata dalam konteks (4), kalimat semakna (2) | **13** |
-| 2. Tata bahasa dan membaca | 15 menit | pilih tata bahasa (5), susun kalimat ★ (3), tata bahasa dalam paragraf (3), teks pendek (2), cari informasi (1) | **14** |
+| 2. Tata bahasa dan membaca | 20 menit | pilih tata bahasa (7), susun kalimat ★ (4), tata bahasa dalam paragraf (4, satu paragraf), teks pendek (3, dua teks), cari informasi (2, satu jadwal atau pengumuman) | **20** |
 | 3. Mendengar | 10 menit | pahami tugas (3), pahami poin (3), ucapan untuk situasi (3), tanggapan cepat (4) | **13** |
-| **Total** | **35 menit** | | **40** |
+| **Total** | **40 menit** | | **46** |
+
+Bagian 2 dinaikkan dari 14 ke 20 soal dan 20 menit (keputusan pemilik 2 Desember 2026: 14 terlalu sedikit); bagian 1 dan 3 tetap.
 
 ### 2a. Mode ujian (terpisah dari pola pelajaran)
 
@@ -87,7 +89,7 @@ Semua kata dari Paw 1 sampai 36 (Paw pengenalnya ditulis di kurung). Jawaban ben
 
 ## 5. Perkiraan karakter Azure
 
-Yang direkam hanya bagian mendengar (teks soal bagian 1 dan 2 tidak diputar karena tanpa bantuan). Per set: pahami tugas 3 × ±90 karakter, pahami poin 3 × ±120, ucapan untuk situasi 3 × 3 pilihan × ±12, tanggapan cepat 4 × (±12 rekaman + 3 × ±12 pilihan), ditambah petunjuk soal yang diucapkan. **Sekitar 1.000 karakter per set, ±3.000 untuk 3 set**, termasuk suara kucing per pembicara. Jauh di bawah batas 300.000 per batch.
+Yang direkam hanya bagian mendengar (teks soal bagian 1 dan 2 tidak diputar karena tanpa bantuan). Per set: pahami tugas 3 × ±90 karakter, pahami poin 3 × ±120, ucapan untuk situasi 3 × 3 pilihan × ±12, tanggapan cepat 4 × (±12 rekaman + 3 × ±12 pilihan), ditambah petunjuk soal yang diucapkan. **Sekitar 1.000 karakter per set, ±3.000 untuk 3 set** (tidak berubah dengan bagian 2 yang lebih panjang, karena bagian itu tidak bersuara), termasuk suara kucing per pembicara. Jauh di bawah batas 300.000 per batch.
 
 ## 6. Tempat di aplikasi dan layar baru
 
@@ -102,7 +104,7 @@ Gambar layar (HTML dengan token dan huruf atum, dirender `node docs/mockup/rende
 - **Contoh soal:** 3 sampai 5 soal pendek bentuk simulasi, selalu terbuka, tanpa nilai, tanpa riwayat, dan tidak mengubah progres (layar 8).
 - **Ujian kota dan tahap yang sudah lulus** bisa diulang sebagai latihan (tidak mengubah progres). Yang belum lulus tampil terkunci dengan alasannya.
 - Jalan cepat untuk yang belajar di luar aplikasi tetap lewat tes lompat dan Belajar di rumah, bukan membuka ujian.
-- Kartu Belajar di rumah (#134) berada di atas daftar ini sesuai rancangannya.
+- **Urutan segmen Ujian** (keputusan pemilik 2 Desember 2026): kartu Belajar di rumah (#134) paling atas, lalu Simulasi N5, lalu Contoh soal, ujian kota, dan latihan ujian tahap.
 
 **Percobaan ulang (keputusan pemilik):** semua ujian bisa dikerjakan ulang. Percobaan yang menentukan kelulusan (membuka level atau kota berikutnya) berjeda 24 jam setelah gagal; latihan ulang tanpa jeda. Tiap ujian punya 3 set setara yang dipakai bergiliran.
 
