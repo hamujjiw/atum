@@ -31,16 +31,26 @@ export const KANA_GROUPS: readonly Group[] = (Object.keys(wordBanks) as KanaGrou
 
 export type KanaGroup = Group
 
-/** Bagian kana wajib untuk membuka Paw: huruf dasar + tenten/maru Hiragana & Katakana (gabungan menyusul). */
-export const PAW_KANA_GROUPS: readonly Group[] = KANA_GROUPS.filter(
-  (group) => group.family === 'basic' || group.family === 'marks',
+/**
+ * Satu-satunya tempat syarat membuka Paw (keputusan pemilik 2 Desember 2026): huruf dasar (gojūon) Hiragana dan
+ * Katakana, 46 + 46 = 92 huruf. Tenten/maru, gabungan, dan lainnya menyusul di tab Huruf. Dulu juga tenten/maru
+ * (142 huruf, 2813a871).
+ */
+const PAW_GATE_FAMILIES: readonly Family[] = ['basic']
+
+/** Bagian kana wajib untuk membuka Paw. */
+export const PAW_KANA_GROUPS: readonly Group[] = KANA_GROUPS.filter((group) =>
+  PAW_GATE_FAMILIES.includes(group.family),
 )
 
-/** Semua sel kana dasar + tenten/maru yang menjadi syarat membuka Paw. */
+/** Semua sel kana yang menjadi syarat membuka Paw (bilah "Menuju Paw" di tab Huruf). */
 export function pawGateCells(table: KanaTable, script?: KanaScript): KanaCell[] {
   const scripts: KanaScript[] = script ? [script] : ['hira', 'kata']
   return scripts.flatMap((s) =>
-    [...table[s].gojuon, ...table[s].dakuten]
+    [
+      ...(PAW_GATE_FAMILIES.includes('basic') ? table[s].gojuon : []),
+      ...(PAW_GATE_FAMILIES.includes('marks') ? table[s].dakuten : []),
+    ]
       .flat()
       .filter((cell): cell is KanaCell => cell !== null),
   )

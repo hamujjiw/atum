@@ -8,13 +8,12 @@ const FULL_QUESTIONS = kanaQuestions(PAW_KANA_GROUPS).length
 const FULL_MINUTES = Math.ceil(FULL_QUESTIONS / 10)
 
 for (const admin of [false, true]) {
+  // Gerbang Paw: huruf dasar Hiragana dan Katakana saja, dua bagian (keputusan pemilik 2 Desember 2026, 92 huruf).
   for (const scenario of [
-    { passed: 1, learned: false, path: '/pelajari-kana/hira' },
-    { passed: 1, learned: true, path: '/persiapan-kana/belajar/hira-marks' },
-    { passed: 2, learned: false, path: '/pelajari-kana/kata' },
-    { passed: 3, learned: false, path: '/pelajari-kana/kata' },
-    { passed: 3, learned: true, path: '/persiapan-kana/belajar/kata-marks' },
+    { passed: 0, learned: false, path: '/pelajari-kana/hira' },
     { passed: 0, learned: 'basic', path: '/persiapan-kana/belajar/hira-basic' },
+    { passed: 1, learned: false, path: '/pelajari-kana/kata' },
+    { passed: 1, learned: 'basic', path: '/persiapan-kana/belajar/kata-basic' },
   ]) {
     test(`measured gate: ${scenario.passed} sections, letters ${scenario.learned}, admin ${admin}`, async ({
       page,

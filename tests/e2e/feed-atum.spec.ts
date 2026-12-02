@@ -85,7 +85,7 @@ test('Guest kana: third learned row queues the popup only after returning from t
 }) => {
   await seedAccount(page, kanaGuest(2))
   await page.goto('/kana')
-  await expect(page.getByText('10 / 142', { exact: false })).toBeVisible()
+  await expect(page.getByText('10 / 92', { exact: false })).toBeVisible()
   await page.waitForTimeout(1200)
   await expect(page.getByRole('dialog', { name: promptTitle })).toHaveCount(0)
   await page.goto('/pelajari-kana/hira')
@@ -130,7 +130,7 @@ test('Guest kana: the third Hiragana row Koban presentation ends before Feed ope
 
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   await expect(page).toHaveURL('/kana')
-  await expect(page.getByText('15 / 142', { exact: false })).toBeVisible()
+  await expect(page.getByText('15 / 92', { exact: false })).toBeVisible()
   await expect(receipt).toBeHidden()
   await expect(page.locator('[data-shop-hop]:visible')).toHaveCount(1)
   await expect(popup).toBeHidden()
@@ -355,7 +355,7 @@ for (const width of [375, 1440]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 900 })
     await seedAccount(page, kanaGuest(3))
     await page.goto('/kana')
-    await expect(page.getByText('15 / 142', { exact: false })).toBeVisible()
+    await expect(page.getByText('15 / 92', { exact: false })).toBeVisible()
     const dialog = page.getByRole('dialog', { name: promptTitle })
     await expect(dialog).toBeVisible()
     await dialog.getByRole('button', { name: 'Nanti aja', exact: true }).click()

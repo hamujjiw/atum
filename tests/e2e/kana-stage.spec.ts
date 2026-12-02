@@ -163,7 +163,8 @@ test('new learner studies a section, then completes the independent kana test', 
   const completed = await saved(page)
   expect(completed.srs.items['kana:hira:a']).toMatchObject({ lvl: 3 })
   expect(completed.srs.items['kana:kata:a']).toMatchObject({ lvl: 3 })
-  expect(completed.srs.items['kana:kata:do']).toMatchObject({ lvl: 3 })
+  // Gerbang Paw kini huruf dasar saja (keputusan pemilik 2 Desember 2026), jadi ト teruji, ド belum.
+  expect(completed.srs.items['kana:kata:to']).toMatchObject({ lvl: 3 })
   expect(completed.user?.badges['penakluk-kana']).toEqual(expect.any(Number))
   expect(completed.user?.closet).toMatchObject({
     earned: 50,
@@ -189,14 +190,15 @@ test('new learner studies a section, then completes the independent kana test', 
   await expect(heading(page, 'Mau mulai dari mana?')).toHaveCount(0)
   await page.goto('/kana')
   const openProgress = page.getByRole('progressbar', { name: /huruf dipelajari/ })
-  await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
+  // Tes gerbang kini hanya huruf dasar (46 dari 104 per huruf; keputusan pemilik 2 Desember 2026), dulu 68%.
+  await expect(openProgress).toHaveAttribute('aria-valuenow', '44')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await expect(tap(page, 'Huruf mirip')).toBeVisible()
   await expect(tap(page, 'Kilat 1 menit')).toBeVisible()
   await expect(page.getByText(/huruf hiragana dan katakana sudah kamu kenal/)).toBeVisible()
   await expect(tap(page, 'Tes kana')).toHaveCount(0)
   await page.getByRole('radio', { name: 'Katakana' }).click()
-  await expect(openProgress).toHaveAttribute('aria-valuenow', '68')
+  await expect(openProgress).toHaveAttribute('aria-valuenow', '44')
   await expect(tap(page, 'Latihan')).toBeVisible()
   await page.goto('/persiapan-kana')
   await kanaHandoff(page)
@@ -560,7 +562,7 @@ test('kana pacing: ~12-question learn session, short words, look-alikes, and 1-m
   await seedAccount(page, state)
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/kana')
-  await expect(page.getByText('Menuju Paw · 4 / 142')).toBeVisible()
+  await expect(page.getByText('Menuju Paw · 4 / 92')).toBeVisible()
   await expect(tap(page, 'Huruf mirip')).toBeVisible()
   await expect(tap(page, 'Kilat 1 menit')).toBeVisible()
 
