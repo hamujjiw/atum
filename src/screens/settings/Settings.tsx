@@ -13,9 +13,11 @@ import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
 import { CONTACT_EMAIL, FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
+import { InstallSheet } from '@/components/app/InstallSheet'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useDeviceVoice } from '@/hooks/useDeviceVoice'
+import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { useLetters } from '@/hooks/useLetters'
 import { aidOn } from '@/hooks/useReadingAid'
 import { cx } from '@/lib/cx'
@@ -171,6 +173,8 @@ export function Settings() {
   const { auth, user } = useAppState()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [installOpen, setInstallOpen] = useState(false)
+  const { mode: installMode, install: installApp } = useInstallPrompt()
   const settings = user?.settings
   const goal = user?.onboarding?.dailyGoal ?? 2
   const reason = user?.onboarding?.reason
@@ -440,6 +444,25 @@ export function Settings() {
 
         <h2 className={page.section}>{t.settings.about}</h2>
         <div className={page.list}>
+          {installMode && (
+            <button
+              type="button"
+              className={cx(page.row, page.rowButton)}
+              onClick={() => {
+                if (installMode === 'ios') setInstallOpen(true)
+                else void installApp()
+              }}
+            >
+              <span className={cx(styles.icon, styles.blue)}>
+                <Icon name="download" size={20} />
+              </span>
+              <span className={page.grow}>
+                <span>{t.settings.install}</span>
+                <span className={page.small}>{t.settings.installHint}</span>
+              </span>
+              <Icon name="chevronRight" size={20} className={styles.chevron} />
+            </button>
+          )}
           {(
             [
               [t.settings.aboutTitle, '/tentang'],
@@ -470,6 +493,7 @@ export function Settings() {
 
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
       <DeleteAccountModal open={deleteOpen} onClose={() => setDeleteOpen(false)} />
+      <InstallSheet open={installOpen} onClose={() => setInstallOpen(false)} />
     </div>
   )
 }
