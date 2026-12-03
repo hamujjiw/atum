@@ -46,6 +46,7 @@ import { TicketSheet } from './TicketSheet'
 import { UnitSheet } from './UnitSheet'
 import { ActivitiesSheet } from './ActivitiesSheet'
 import styles from './Home.module.css'
+import { pageZoom } from '@/lib/zoom'
 
 type Status = 'ready' | 'loading' | 'failed'
 
@@ -124,13 +125,15 @@ function HomeMap() {
     let touched = false
     let restored = false
     const place = (saved: number | null) => {
+      // Gulir dan kotak elemen dalam piksel layar; tinggi dokumen dan jarak tepi dalam piksel CSS (lib/zoom).
+      const zoom = pageZoom()
       const target = currentRef.current?.getBoundingClientRect()
       const plan = mapScrollPlan({
         saved,
-        max: document.documentElement.scrollHeight - window.innerHeight,
+        max: document.documentElement.scrollHeight * zoom - window.innerHeight,
         target: target ? { top: target.top, bottom: target.bottom } : null,
-        top: MAP_TOP_INSET,
-        bottom: window.innerHeight - MAP_BOTTOM_INSET,
+        top: MAP_TOP_INSET * zoom,
+        bottom: window.innerHeight - MAP_BOTTOM_INSET * zoom,
       })
       if (plan === 'center') currentRef.current?.scrollIntoView({ block: 'center' })
       else if (plan) {

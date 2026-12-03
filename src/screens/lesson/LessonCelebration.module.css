@@ -1,9 +1,9 @@
 .greeting {
-  --peek-size: min(148vw, 660px, 100dvh);
-  --peek-bottom: max(-34vw, -150px, -25dvh);
+  --peek-size: min(148 * var(--vw), 660px, 100 * var(--dvh));
+  --peek-bottom: max(-34 * var(--vw), -150px, -25 * var(--dvh));
 
   position: relative;
-  height: 100dvh;
+  height: calc(100 * var(--dvh));
   overflow: hidden;
   isolation: isolate;
 }
@@ -39,7 +39,7 @@
 .mascot {
   position: absolute;
   bottom: var(--peek-bottom);
-  left: calc(50% - min(20vw, 110px));
+  left: calc(50% - min(20 * var(--vw), 110px));
   width: var(--peek-size);
   transform: translateX(-50%);
   animation: greeting-in 360ms var(--ease-out) both;

@@ -8,6 +8,7 @@ import { t } from '@/strings'
 import { KobanIcon } from './KobanIcon'
 import { XpIcon } from './StatsBar'
 import styles from './RewardFly.module.css'
+import { cssRect, viewportWidth } from '@/lib/zoom'
 
 export interface Reward {
   kind: 'xp' | 'streak' | 'koban'
@@ -60,11 +61,12 @@ interface Landing {
 
 /** Tempat lencana meletup: tepat di bawah penghitungnya, supaya lompatannya pendek. */
 function spotOf(kind: Reward['kind']): CSSProperties {
-  const rect = counterOf(kind)?.getBoundingClientRect()
-  if (!rect) return { left: '50%', top: 140 }
+  const counter = counterOf(kind)
+  if (!counter) return { left: '50%', top: 140 }
+  const rect = cssRect(counter)
   const x = rect.left + rect.width / 2
   return {
-    left: Math.min(Math.max(x, EDGE), window.innerWidth - EDGE),
+    left: Math.min(Math.max(x, EDGE), viewportWidth() - EDGE),
     top: rect.bottom + BELOW,
   }
 }
@@ -88,12 +90,12 @@ function RewardStep({
     const animations: Animation[] = []
     const timer = window.setTimeout(() => {
       const target = counterOf(reward.kind)
-      const box = flyer.current?.getBoundingClientRect()
-      if (!target || !box || !flyer.current || !lift.current) {
+      if (!target || !flyer.current || !lift.current) {
         onLanded(null)
         return
       }
-      const to = target.getBoundingClientRect()
+      const box = cssRect(flyer.current)
+      const to = cssRect(target)
       const x = to.left + to.width / 2
       const y = to.top + to.height / 2
       const dx = x - (box.left + box.width / 2)

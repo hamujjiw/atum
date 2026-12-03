@@ -12,6 +12,7 @@ import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Welcome.module.css'
 import { SeasonalBackdrop, SeasonalHill, SeasonalTree } from '@/components/app/SeasonalBackdrop'
+import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
 
 /**
  * Kucing tersebar di bukit: yang di belakang lebih kecil dan lebih tinggi. x dan y dalam persen panggung
@@ -50,9 +51,12 @@ export function Welcome() {
     if (!intro || !element) return
     element.style.removeProperty('--intro-x')
     element.style.removeProperty('--intro-y')
-    const box = element.getBoundingClientRect()
-    element.style.setProperty('--intro-x', `${innerWidth / 2 - (box.left + box.width / 2)}px`)
-    element.style.setProperty('--intro-y', `${innerHeight / 2 - (box.top + box.height / 2)}px`)
+    const zoom = pageZoom()
+    const box = cssRect(element, zoom)
+    const x = viewportWidth(zoom) / 2 - (box.left + box.width / 2)
+    const y = viewportHeight(zoom) / 2 - (box.top + box.height / 2)
+    element.style.setProperty('--intro-x', `${x}px`)
+    element.style.setProperty('--intro-y', `${y}px`)
     const timer = window.setTimeout(() => setIntro(false), INTRO_MS)
     return () => window.clearTimeout(timer)
     // Hanya sekali saat halaman dibuka.

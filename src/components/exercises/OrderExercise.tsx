@@ -19,6 +19,7 @@ import { t } from '@/strings'
 import { HintText } from './HintText'
 import { Utterance } from './Utterance'
 import styles from './Exercises.module.css'
+import { cssRect } from '@/lib/zoom'
 
 interface OrderExerciseProps {
   question: OrderQuestion
@@ -107,7 +108,7 @@ export function OrderExercise({
           ? rects.get(`a-${index}`)
           : undefined
       if (!from) continue
-      const to = element.getBoundingClientRect()
+      const to = cssRect(element)
       const dx = from.left - to.left
       const dy = from.top - to.top
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue
@@ -130,9 +131,7 @@ export function OrderExercise({
   }
 
   const update = (next: number[]) => {
-    before.current = new Map(
-      [...tiles.current].map(([key, element]) => [key, element.getBoundingClientRect()]),
-    )
+    before.current = new Map([...tiles.current].map(([key, element]) => [key, cssRect(element)]))
     onChange(
       next,
       next.map((index) => bank[index] ?? ''),

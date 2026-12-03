@@ -39,7 +39,7 @@
   line-height: 1;
   /* Ukuran huruf lewat Jp glyph: kata panjang mengecil supaya tetap satu baris di dalam kartu. */
   --glyph-size: var(--jp-hero);
-  --glyph-room: min(380px, 100vw - 80px);
+  --glyph-room: min(380px, 100 * var(--vw) - 80px);
 }
 
 .kanaCardSmall {
@@ -78,7 +78,11 @@
 }
 
 .roomy {
-  padding-top: clamp(calc(var(--space-8) + var(--space-2)), 7vh, calc(var(--space-8) * 2));
+  padding-top: clamp(
+    calc(var(--space-8) + var(--space-2)),
+    7 * var(--vh),
+    calc(var(--space-8) * 2)
+  );
 }
 
 .grid {

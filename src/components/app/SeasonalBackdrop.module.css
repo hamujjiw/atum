@@ -48,7 +48,7 @@
 }
 
 .backdrop {
-  --season-fall: clamp(200px, 52vh, 420px);
+  --season-fall: clamp(200px, 52 * var(--vh), 420px);
 
   position: absolute;
   inset: 0;
@@ -62,7 +62,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: clamp(150px, 44vw, 260px);
+  width: clamp(150px, 44 * var(--vw), 260px);
   transform-origin: 100% 0;
   animation: seasonal-breeze 9s ease-in-out infinite;
   will-change: transform;
@@ -186,13 +186,13 @@
 
 @media (max-width: 1023px) and (max-height: 700px) {
   .corner {
-    width: clamp(120px, 32vw, 190px);
+    width: clamp(120px, 32 * var(--vw), 190px);
   }
 }
 
 @media (min-width: 1024px) {
   .corner {
-    width: clamp(260px, 26vw, 420px);
+    width: clamp(260px, 26 * var(--vw), 420px);
   }
 }
 

@@ -1,7 +1,7 @@
 .screen {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: calc(100 * var(--dvh));
   overflow-x: clip;
   background: var(--color-background);
 }
@@ -515,13 +515,13 @@
 
 /* Pembuat kucing setinggi layar: pilihannya bergulir sendiri di bawah panggung, seperti lemari avatar. */
 .fixed {
-  height: 100dvh;
+  height: calc(100 * var(--dvh));
   min-height: 0;
 }
 
 .styling {
   /* Panggung mengikuti tinggi layar supaya daftar pilihan di bawahnya tetap lega untuk digulir. */
-  --look-stage: clamp(160px, 27dvh, 220px);
+  --look-stage: clamp(160px, 27 * var(--dvh), 220px);
   --look-cat: var(--look-stage);
 
   min-height: 0;
@@ -559,7 +559,7 @@
 
 @media (max-width: 1023px) and (min-height: 820px) {
   .styling {
-    --look-stage: clamp(220px, 28dvh, 280px);
+    --look-stage: clamp(220px, 28 * var(--dvh), 280px);
     --look-cat: var(--look-stage);
 
     justify-content: flex-start;

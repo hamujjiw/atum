@@ -277,8 +277,8 @@
 }
 
 .lookSheet {
-  height: min(96dvh, 720px);
-  max-height: 96dvh;
+  height: min(96 * var(--dvh), 720px);
+  max-height: calc(96 * var(--dvh));
 }
 
 /* Keep the shared sheet footer outside the creator's scrollable choice panel. */
@@ -290,7 +290,7 @@
 }
 
 .lookEditor {
-  --look-stage: clamp(112px, 20dvh, 168px);
+  --look-stage: clamp(112px, 20 * var(--dvh), 168px);
   --look-cat: var(--look-stage);
 
   display: flex;
