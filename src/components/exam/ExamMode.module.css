@@ -187,10 +187,19 @@
   margin: 0;
   font-family: var(--font-jp);
   font-size: var(--jp-md);
-  line-height: var(--jp-leading);
+  line-height: var(--jp-leading-loose);
   text-align: center;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Teks Jepang ujian dipenggal hanya di spasi antarfrasa (JpPhrases); tiap baris \n jadi baris sendiri. */
+.line {
+  display: block;
+  text-wrap: balance;
+}
+
+.phrase {
+  white-space: nowrap;
 }
 
 .navButton {
@@ -256,8 +265,15 @@
 }
 
 .playing {
-  outline: 3px solid var(--color-primary);
-  outline-offset: 2px;
+  position: relative;
+}
+
+/* Pilihan yang sedang diucapkan diberi ikon speaker kecil, bukan bingkai, supaya tidak mirip pilihan terpilih. */
+.playingIcon {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  color: var(--color-primary);
 }
 
 .spokenList {
@@ -265,7 +281,7 @@
   padding-inline-start: var(--space-5);
   font-family: var(--font-jp);
   font-size: var(--jp-sm);
-  line-height: var(--jp-leading);
+  line-height: var(--jp-leading-loose);
 }
 
 .passage {
@@ -276,10 +292,44 @@
   background: var(--color-surface);
   font-family: var(--font-jp);
   font-size: var(--jp-sm);
-  line-height: var(--jp-leading);
-  white-space: pre-line;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+  line-height: var(--jp-leading-loose);
+}
+
+.transcript {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.turns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+}
+
+.speaker {
+  color: var(--color-primary-ink);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.turnText {
+  font-family: var(--font-jp);
+  font-size: var(--jp-sm);
+  line-height: var(--jp-leading-loose);
 }
 
 /* Soal bacaan: teksnya sudah memakan tempat, jadi judul, pilihan, dan jaraknya dirapatkan supaya tetap muat tanpa gulir. */
@@ -576,5 +626,46 @@
 @keyframes pulse {
   50% {
     transform: scale(1.08);
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.textLink {
+  min-height: 44px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-primary-ink);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+/* Judul Paw satu baris supaya hasil tetap muat tanpa gulir di HP kecil. */
+.pawRow > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pawLink {
+  flex-shrink: 0;
+}
+
+/* Layar hasil di HP pendek: jarak antarkartu dirapatkan supaya muat sampai tombol. */
+@media (max-height: 700px) {
+  .result {
+    gap: var(--space-2);
+  }
+
+  .main:has(> .result) {
+    padding-bottom: var(--space-2);
   }
 }

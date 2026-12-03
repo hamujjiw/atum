@@ -78,7 +78,7 @@ export function SectionBreak({
   return (
     <section className={styles.break} aria-labelledby="exam-break-title">
       <div className={styles.stretch}>
-        <Cat mascot={PROCTOR} host mood="happy" size={120} label="" />
+        <Cat mascot={PROCTOR} host mood="happy" size={128} label="" />
       </div>
       <h1 id="exam-break-title" className={styles.breakTitle}>
         {t.exam.breakTitle(done)}
@@ -110,12 +110,15 @@ export function ResultHero({
   sample,
   note,
   reward,
+  weakest,
 }: {
   ratio: number
   passed: boolean
   sample?: boolean
   note: string
   reward: ExamReward | null
+  /** Nama bagian terlemah, untuk kalimat penyemangat saat belum lulus. */
+  weakest?: string
 }) {
   const percent = Math.round(ratio * 100)
   const shown = useCountUp(percent, 200, 900)
@@ -140,6 +143,11 @@ export function ResultHero({
             />
           </svg>
           <b aria-hidden="true">{shown}%</b>
+          {cheer && (
+            <span className={styles.hanko} lang="ja" aria-hidden="true">
+              合格
+            </span>
+          )}
         </span>
         {!sample && (
           <div className={styles.verdictBox}>
@@ -147,23 +155,21 @@ export function ResultHero({
               <Icon name={passed ? 'check' : 'alert'} size={16} />
               {passed ? t.exam.passed : t.exam.notPassed}
             </span>
-            <p className={styles.small}>{t.exam.passRule}</p>
             <p className={styles.small}>{note}</p>
           </div>
         )}
-        {cheer && (
-          <span className={styles.hanko} lang="ja" aria-hidden="true">
-            合格
+        {!sample && (
+          <span className={styles.heroCat} data-share-cat>
+            <Cat mood={passed ? 'cheer' : 'wave'} size="100%" label="" />
           </span>
         )}
       </div>
       {!sample && (
-        <div className={styles.cheer}>
-          <Cat mascot={PROCTOR} host mood={passed ? 'cheer' : 'wave'} size={64} label="" />
-          <p>{passed ? t.exam.cheerPassed : t.exam.cheerLow}</p>
-        </div>
+        <p className={styles.cheerLine}>
+          {passed ? t.exam.cheerPassed : weakest ? t.exam.cheerLowAt(weakest) : t.exam.cheerLow}
+        </p>
       )}
-      {reward && (reward.koban > 0 || reward.badge) && (
+      {cheer && reward && (reward.koban > 0 || reward.badge) && (
         <div className={styles.rewards}>
           {reward.koban > 0 && (
             <span className={styles.reward}>
@@ -216,11 +222,15 @@ export function SectionBars({
   )
 }
 
+/** Konfeti lulus: meletup dari cincin skor ke segala arah, lalu jatuh pelan. */
 function Burst() {
   return (
     <div className={styles.burst} aria-hidden="true">
-      {Array.from({ length: 14 }, (_, index) => (
-        <span key={index} style={{ ['--i' as string]: index }} />
+      {Array.from({ length: 24 }, (_, index) => (
+        <span
+          key={index}
+          style={{ ['--i' as string]: index, ['--d' as string]: 110 + ((index * 37) % 90) }}
+        />
       ))}
     </div>
   )

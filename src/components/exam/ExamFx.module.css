@@ -162,10 +162,6 @@
   stroke: var(--color-done);
 }
 
-.hero[data-passed] .verdictBox {
-  padding-right: 76px;
-}
-
 .verdictBox {
   display: flex;
   flex: 1;
@@ -177,6 +173,7 @@
 
 .verdict {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: var(--space-1);
   padding: 2px var(--space-2);
@@ -196,31 +193,34 @@
   color: var(--color-error-text);
 }
 
+.heroCat {
+  flex-shrink: 0;
+  width: 96px;
+  margin-block: calc(-1 * var(--space-2));
+}
+
+.cheerLine {
+  margin: 0;
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+}
+
+/* Cap 合格 menempel miring di atas cincin skor. */
 .hanko {
   position: absolute;
-  top: calc(-1 * var(--space-2));
-  right: 0;
+  right: calc(-1 * var(--space-3));
+  bottom: calc(-1 * var(--space-2));
+  background: var(--color-surface);
   padding: var(--space-1) var(--space-2);
   border: 3px solid var(--hanko);
   border-radius: var(--radius-cell);
   color: var(--hanko);
   font-family: var(--font-jp);
-  font-size: var(--jp-lg);
+  font-size: var(--jp-md);
   font-weight: var(--font-weight-strong);
   line-height: 1;
   transform: rotate(-12deg);
-}
-
-.cheer {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.cheer p {
-  margin: 0;
-  font-size: var(--type-body);
-  line-height: var(--type-body-leading);
 }
 
 .rewards {
@@ -284,18 +284,19 @@
 
 .burst {
   position: absolute;
-  top: 40px;
+  top: 42px;
   left: 42px;
+  z-index: 1;
   pointer-events: none;
 }
 
 .burst span {
   position: absolute;
-  width: 8px;
-  height: 12px;
-  border-radius: 2px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
   opacity: 0;
-  transform: rotate(calc(var(--i) * 26deg)) translateY(-8px);
+  transform: rotate(calc(var(--i) * 15deg)) translateY(-8px);
 }
 
 .burst span:nth-child(4n + 1) {
@@ -402,11 +403,27 @@
 @keyframes burst {
   0% {
     opacity: 1;
-    transform: rotate(calc(var(--i) * 26deg)) translateY(-8px);
+    transform: rotate(calc(var(--i) * 15deg)) translateY(-8px);
+  }
+
+  70% {
+    opacity: 1;
   }
 
   100% {
     opacity: 0;
-    transform: rotate(calc(var(--i) * 26deg)) translateY(-120px) rotate(200deg);
+    transform: rotate(calc(var(--i) * 15deg)) translateY(calc(var(--d) * -1px)) rotate(240deg);
+  }
+}
+
+@media (max-width: 374px) {
+  .heroCat {
+    width: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroCat {
+    width: 120px;
   }
 }

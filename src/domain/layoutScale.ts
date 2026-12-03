@@ -46,6 +46,16 @@ export function sizeByCount(kind: FitKind, count: number, desktop: boolean): num
   }
 }
 
+/**
+ * Kalimat soal mode ujian (tanpa furigana, dipenggal per frasa): kalimat pendek 22, lebih dari 12 huruf 20, dan
+ * lebih dari 24 huruf 18 di HP; di desktop 22 sampai 16 huruf, selebihnya 20.
+ */
+export function examTextSize(text: string, desktop: boolean): number {
+  const count = letterCount(text)
+  if (desktop) return count <= 16 ? 22 : 20
+  return count <= 12 ? 22 : count <= 24 ? 20 : 18
+}
+
 /** Lebar romaji satu satuan di Plus Jakarta Sans 13 px, ketebalan 600 (px per huruf). */
 const NARROW = new Set('ijl')
 const MID_NARROW = new Set('frt')
