@@ -56,6 +56,32 @@ export function examTextSize(text: string, desktop: boolean): number {
   return count <= 12 ? 22 : count <= 24 ? 20 : 18
 }
 
+/** Batas huruf pilihan Latin pendek di mode ujian: sampai sini memakai peran heading, selebihnya body. */
+export const SHORT_LATIN_CHOICE = 24
+
+/**
+ * Ukuran pilihan jawaban mode ujian. Pilihan Jepang memakai skala --jp-* dari jumlah huruf terpanjang (ambang daftar
+ * pilihan); pilihan Indonesia atau Inggris memakai peran teks Latin seperti pilihan di pemutar pelajaran: heading kalau
+ * semuanya pendek (≤ 24 huruf), body kalau ada yang lebih panjang.
+ */
+export function examChoiceSize(
+  choices: readonly string[],
+  latin: boolean,
+  desktop: boolean,
+): { latin: true; role: 'heading' | 'body' } | { latin: false; size: number } {
+  if (latin)
+    return {
+      latin: true,
+      role: choices.every((choice) => [...choice].length <= SHORT_LATIN_CHOICE)
+        ? 'heading'
+        : 'body',
+    }
+  return {
+    latin: false,
+    size: sizeByCount('list', Math.max(0, ...choices.map(letterCount)), desktop),
+  }
+}
+
 /** Lebar romaji satu satuan di Plus Jakarta Sans 13 px, ketebalan 600 (px per huruf). */
 const NARROW = new Set('ijl')
 const MID_NARROW = new Set('frt')
