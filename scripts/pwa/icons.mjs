@@ -17,14 +17,14 @@ const svg = (round, scale) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%">` +
   `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A6CD4"/><stop offset="1" stop-color="#3A5BC7"/></linearGradient></defs>` +
   `<rect width="64" height="64" rx="${round ? 15 : 0}" fill="url(#bg)"/>` +
-  `<g fill="#FFFFFF" transform="translate(32 33) scale(${scale}) translate(-32 -34)">${PAW}</g></svg>`
+  `<g fill="#FFFFFF" transform="translate(32 33.5) scale(${scale}) translate(-32 -34)">${PAW}</g></svg>`
 
 const ICONS = [
-  ['icon-192.png', 192, true, 0.62],
-  ['icon-512.png', 512, true, 0.62],
-  ['maskable-192.png', 192, false, 0.5],
-  ['maskable-512.png', 512, false, 0.5],
-  ['apple-touch-icon.png', 180, false, 0.56],
+  ['icon-192.png', 192, true, 0.82],
+  ['icon-512.png', 512, true, 0.82],
+  ['maskable-192.png', 192, false, 0.66],
+  ['maskable-512.png', 512, false, 0.66],
+  ['apple-touch-icon.png', 180, false, 0.74],
 ]
 
 const browser = await chromium.launch(
