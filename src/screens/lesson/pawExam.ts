@@ -291,6 +291,26 @@ const writes = new Map<string, WriteEntry[]>([
   ]),
 ])
 
+const writeQuestion = (entry: WriteEntry): ExamQuestion => ({
+  id: entry.id,
+  kind: 'ketik',
+  text: entry.context ?? '',
+  ask: entry.ask,
+  check: entry.check,
+  model: entry.model,
+  choices: [],
+  answer: -1,
+  paws: [entry.paw],
+  source: {
+    id: entry.id,
+    type: 'L07',
+    items: [],
+    instruction: entry.ask,
+    prompt: { id: entry.ask },
+    accept: [],
+  },
+})
+
 /** Jumlah soal per fase (Rancangan Ujian bagian 7) dan waktunya: sekitar satu menit per soal pilih, dua per soal ketik. */
 export const PHASES = {
   stage: { dengar: 4, baca: 5, tulis: 3, minutes: { dengar: 4, baca: 5, tulis: 6 } },
@@ -448,25 +468,62 @@ export function phaseExam(
     {
       id: 'tulis',
       minutes: plan.minutes.tulis,
-      questions: write.map((entry) => ({
-        id: entry.id,
-        kind: 'ketik',
-        text: entry.context ?? '',
-        ask: entry.ask,
-        check: entry.check,
-        model: entry.model,
-        choices: [],
-        answer: -1,
-        paws: [entry.paw],
-        source: {
-          id: entry.id,
-          type: 'L07' as const,
-          items: [],
-          instruction: entry.ask,
-          prompt: { id: entry.ask },
-          accept: [],
-        },
-      })),
+      questions: write.map(writeQuestion),
+    },
+  ]
+  return sections.filter((section) => section.questions.length > 0)
+}
+
+/** Soal per Paw di tes Belajar di rumah: satu dengar, dua baca, satu tulis (kalau Paw itu punya soal tulis). */
+const HOME_PER_PAW = { dengar: 1, baca: 2, tulis: 1 } as const
+
+/**
+ * Tes Belajar di rumah (docs/Rancangan_Belajar_di_Rumah_atum.md): 3 sampai 4 soal per Paw yang dicentang, dalam
+ * mode ujian tiga fase. Paw tanpa soal tulis mendapat satu soal baca lagi. `attempt` memilih set soal.
+ */
+export function homeCheckExam(pawIds: readonly string[], attempt: number): ExamSection[] {
+  const random = seeded(`rumah:${pawIds.join(',')}:${attempt}`)
+  const pick = <T>(list: readonly T[], count: number) =>
+    [...list].sort(() => random() - 0.5).slice(0, count)
+  const listen: Question[] = []
+  const read: Question[] = []
+  const write: WriteEntry[] = []
+  for (const id of pawIds) {
+    const pool = pools.get(id)
+    if (!pool) continue
+    const said = new Set<string>()
+    const heard = pick(onceEach(listenOf(pool)), HOME_PER_PAW.dengar)
+    heard.forEach((question) => said.add(sentenceOf(question)))
+    const written = pick(writes.get(id) ?? [], HOME_PER_PAW.tulis)
+    const reads = pick(
+      sentencesOf(pool, 'L03').filter((question) => !said.has(sentenceOf(question))),
+      HOME_PER_PAW.baca + HOME_PER_PAW.tulis - written.length,
+    )
+    listen.push(...heard)
+    read.push(...reads)
+    write.push(...written)
+  }
+  const sections: ExamSection[] = [
+    {
+      id: 'dengar',
+      minutes: Math.max(2, listen.length),
+      questions: listen.flatMap((question) =>
+        question.type === 'L02' || question.type === 'L03'
+          ? (choiceOf(question, 'dengarArti') ?? [])
+          : [],
+      ),
+    },
+    {
+      id: 'baca',
+      minutes: Math.max(2, read.length),
+      questions: read.flatMap((question) =>
+        question.type === 'L03' ? (choiceOf(question, 'bacaArti') ?? []) : [],
+      ),
+    },
+    {
+      id: 'tulis',
+      minutes: Math.max(2, write.length * 2),
+      questions: write.map(writeQuestion),
     },
   ]
   return sections.filter((section) => section.questions.length > 0)

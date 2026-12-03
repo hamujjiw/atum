@@ -1,5 +1,6 @@
 import { adminOpen } from '@/domain/adminAccess'
 import { SIMULATION_UNIT } from '@/domain/examMode'
+import { homeUnit } from '@/domain/homeCheck'
 import { mergeAttempts } from '@/domain/syncMerge'
 import { cleanCatName } from '@/domain/catLook'
 import { cleanNickname } from '@/domain/nickname'
@@ -975,6 +976,46 @@ export const progressService: ProgressService = {
       score: result.score,
       previousBest: state.progress.units[result.examId]?.testScore,
     }
+  },
+
+  async completeHomeCheck(result) {
+    const now = Date.now()
+    const state = store.getState()
+    const passed = result.paws.filter((paw) => paw.passed).map((paw) => paw.pawId)
+    const items = applyAnswers(state.srs.items, result.answers, now).items
+    const learned = pawItemIds(passed)
+    const spread = Math.max(12, Math.ceil(learned.length / MAX_DUE_PER_DAY))
+    learned.forEach((id, index) => {
+      items[id] ??= knownItem(2, now, index, spread)
+    })
+    const { nextState, outcome } = applyActivity(
+      { ...state, srs: { ...state.srs, items } },
+      { xp: 0, lessons: 1, reviews: 0, newItemIds: [] },
+      now,
+    )
+    const units = { ...nextState.progress.units }
+    for (const paw of result.paws) {
+      const id = homeUnit(paw.pawId)
+      const before = units[id]
+      units[id] = {
+        ...before,
+        status: paw.passed || before?.status === 'completed' ? 'completed' : 'inProgress',
+        testScore: Math.max(before?.testScore ?? 0, paw.total ? paw.correct / paw.total : 0),
+        attempts: mergeAttempts(before?.attempts, [
+          {
+            at: now,
+            set: 'rumah',
+            official: true,
+            ratio: paw.total ? paw.correct / paw.total : 0,
+            passed: paw.passed,
+            sections: {},
+          },
+        ]),
+      }
+    }
+    const lessons = markPawsCompleted(nextState.progress.lessons, passed, now)
+    store.replace({ ...nextState, progress: { ...nextState.progress, lessons, units } })
+    return outcome
   },
 
   async completeSimulation(attempt) {

@@ -1,6 +1,6 @@
 # Rancangan Belajar di rumah
 
-Status: mockup disetujui pemilik pada 2 Desember 2026. Masuk antrean, belum dikerjakan.
+Status: mockup disetujui pemilik pada 2 Desember 2026. Kerangka (tanpa Buku Paw PDF dan tanpa label peta) dikerjakan 3 Desember 2026; lihat Keputusan bagian 6.
 
 Gambar: [`docs/mockup/belajar-di-rumah.jpg`](mockup/belajar-di-rumah.jpg) (8 layar, ukuran 375 x 660).
 

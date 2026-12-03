@@ -1242,6 +1242,40 @@ export const t: Strings = {
     again: 'Try again',
   },
 
+  homeCheck: {
+    cardTitle: 'Study at home',
+    cardBody:
+      'Studied on your own? Prove it with a short test and the Paw gets marked on your map.',
+    cardStart: 'Check what I learned',
+    bookSoon: 'Paw books (PDF) are coming soon.',
+    title: 'Check what I learned',
+    steps: [
+      'Tick the Paws you studied.',
+      'Take a short test, 3 to 4 questions per Paw.',
+      'At most one mistake per Paw and that Paw is marked done.',
+    ],
+    levelLabel: 'Pick a level',
+    levels: { N5: 'N5 · Paw 1 to 36', N4: 'N4 · Paw 37 to 52' },
+    levelLocked: 'Opens once every N5 Paw is done',
+    next: 'Continue',
+    pickTitle: 'Which Paws have you studied?',
+    group: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
+    summary: (questions: number, listen: number, read: number, write: number) =>
+      `${questions} questions · listen ${listen} · read ${read} · write ${write}`,
+    minutes: (minutes: number) => `About ${minutes} minutes`,
+    none: 'Tick at least one Paw.',
+    start: 'Start test',
+    back: 'Back',
+    resultTitle: 'Study check result',
+    perPaw: 'Result per Paw',
+    pawScore: (correct: number, total: number) => `${correct}/${total} correct`,
+    passed: 'Passed, marked on your map',
+    failed: 'Not yet, try again tomorrow',
+    note: 'Passed Paws are marked on your map. The rest can be retaken tomorrow.',
+  },
+
   profile: {
     guest: 'Guest',
     guestBody: 'Make an account so your progress and cat stay safe.',
