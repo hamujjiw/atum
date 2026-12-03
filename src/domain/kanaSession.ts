@@ -458,9 +458,14 @@ export function nextKanaToLearn(
   table: KanaTable,
   script: KanaScript,
   srs: Record<string, SrsItem>,
+  holdMarks = false,
 ): KanaCell[] {
   const sections = table[script]
-  const rows = [...sections.gojuon, ...sections.dakuten, ...sections.yoon]
+  // Sebelum Paw terbuka, huruf bertitik diajarkan sebagai aturan di pelajaran "Huruf bertitik", bukan per baris;
+  // huruf gabungan menunggu sesudahnya.
+  const rows = (
+    holdMarks ? sections.gojuon : [...sections.gojuon, ...sections.dakuten, ...sections.yoon]
+  )
     .map((row) => row.filter((cell): cell is KanaCell => cell !== null && !srs[cell.id]))
     .filter((row) => row.length > 0)
   const batch: KanaCell[] = []
@@ -485,11 +490,12 @@ export function planKanaSession(
   srs: Record<string, SrsItem>,
   dictionary: Record<string, Item>,
   voiced?: Voiced,
+  holdMarks = false,
 ): KanaPlan {
   const cells = kanaOrder(table, script)
   const toItems = (list: KanaCell[]) => list.flatMap((cell) => dictionary[cell.id] ?? [])
   const learnedCells = cells.filter((cell) => srs[cell.id])
-  const freshCells = mode === 'learn' ? nextKanaToLearn(table, script, srs) : []
+  const freshCells = mode === 'learn' ? nextKanaToLearn(table, script, srs, holdMarks) : []
   const readable = new Map([...learnedCells, ...freshCells].map((cell) => [cell.kana, cell.id]))
   const freshChars = new Set(freshCells.map((cell) => cell.kana))
   const words = collectReadableWords(

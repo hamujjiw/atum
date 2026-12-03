@@ -28,6 +28,34 @@ const saved = (page: Page): Promise<AppState> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? '{}'))
 
 // Permintaan pemilik 30 Nov: hasil → lencana baru (bila ada) → Paw terbuka → perkenalan Atum.
+/**
+ * Pelajaran "Huruf bertitik" (keputusan pemilik 2 Desember 2026): aturan ゛ ゜ dengan romaji, lalu 10 soal. Tes kana
+ * mengalihkan ke sini selama pelajarannya belum selesai.
+ */
+async function playMarksLesson(page: Page, check?: () => Promise<void>) {
+  await expect(page).toHaveURL(/\/persiapan-kana\/bertitik$/)
+  await expect(heading(page, 'Huruf bertitik')).toBeVisible()
+  await expect(tap(page, 'Dengarkan が ga')).toBeVisible()
+  await check?.()
+  await tap(page, 'Mulai latihan').click()
+  for (let n = 1; n <= 10; n += 1) {
+    await expect(page.getByRole('progressbar', { name: `Soal ${n} dari 10` })).toBeVisible()
+    const choices = page.getByRole('group').getByRole('button')
+    await expect(choices).toHaveCount(3)
+    await expect(tap(page, 'Lanjut')).toBeDisabled()
+    await choices.first().click()
+    await expect(page.getByText(/^Betul!$|^Jawabannya /)).toBeVisible()
+    if (n === 1) await check?.()
+    await tap(page, 'Lanjut').click()
+  }
+  await expect(heading(page, 'Huruf bertitik beres')).toBeVisible()
+  await expect(page.getByText(/^\d+ dari 10 benar$/)).toBeVisible()
+  await check?.()
+  expect((await saved(page)).progress.kana?.marksLesson).toBe(true)
+  await tap(page, 'Lanjut ke tes kana').click()
+  await expect(page).toHaveURL(/\/persiapan-kana\/tes$/)
+}
+
 async function kanaIntroduction(page: Page, newBadge = false) {
   await expect(heading(page, 'Kana lulus')).toBeVisible()
   await tap(page, 'Lanjut').click()
@@ -148,6 +176,7 @@ test('new learner studies a section, then completes the independent kana test', 
   await page.goto('/tes')
   await expect(page).toHaveURL(/\/kana$/)
   await page.getByRole('dialog').getByRole('button', { name: 'Tes kana', exact: true }).click()
+  await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
   const evidence = (await saved(page)).progress.kana!
   expect((await saved(page)).user?.badges['penakluk-kana']).toBeUndefined()
@@ -219,7 +248,8 @@ for (const [viewportWidth, viewportHeight] of [
   }) => {
     await page.setViewportSize({ width: viewportWidth, height: viewportHeight })
     const state = accountState('new')
-    delete state.progress.kana
+    // Pelajaran huruf bertitik sudah selesai, jadi tes kana langsung terbuka.
+    state.progress.kana = { version: 1, passed: {}, marksLesson: true }
     await seedAccount(page, state)
     const fits = async () => {
       await expect(tap(page, 'Lanjut')).toBeInViewport({ ratio: 1 })
@@ -489,6 +519,7 @@ test('new learner choosing Hiragana dan katakana can leave the shortcut and pass
   await tap(page, 'Belajar kana dulu saja').click()
   await expect(page).toHaveURL(/\/kana$/)
   await tap(page, 'Tes kana').click()
+  await playMarksLesson(page)
   await tap(page, 'Lanjut').click()
   await answerQuestions(page, PAW_KANA_GROUPS)
   await kanaIntroduction(page, true)
@@ -621,4 +652,38 @@ async function expectTypingLayout(page: Page) {
   const contentMiddle = (titleBox.y + inputBox.y + inputBox.height) / 2
   const availableMiddle = (headerBox.y + headerBox.height + actionBox.y) / 2
   expect(Math.abs(contentMiddle - availableMiddle)).toBeLessThan(24)
+}
+
+for (const [width, height] of [
+  [360, 640],
+  [375, 660],
+]) {
+  test(`marks lesson fits ${width} × ${height}: rule, question, feedback, done`, async ({
+    page,
+  }, info) => {
+    await page.setViewportSize({ width, height })
+    const state = accountState('new')
+    state.progress.kana = { version: 1, passed: {} }
+    await seedAccount(page, state)
+    await page.goto('/persiapan-kana/bertitik')
+    let shot = 0
+    await playMarksLesson(page, async () => {
+      const size = await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        document.documentElement.scrollHeight,
+      ])
+      expect(size).toEqual([width, height])
+      // Romaji hanya di tahap kana (Keputusan bagian 1 Batas romaji): kartu aturan menampilkannya.
+      if (process.env.KANA_SHOTS)
+        await page.screenshot({
+          path: `${process.env.KANA_SHOTS}/bertitik-${width}-${(shot += 1)}.png`,
+          animations: 'disabled',
+        })
+      void info
+    })
+    await expect(heading(page, 'Uji Bebas Romaji')).toBeVisible()
+    const gate = kanaQuestions(PAW_KANA_GROUPS)
+    expect(gate.filter((question) => question.group.endsWith('-marks'))).toHaveLength(8)
+    await expect(page.getByText(`${gate.length} soal baca & ketik`, { exact: false })).toBeVisible()
+  })
 }

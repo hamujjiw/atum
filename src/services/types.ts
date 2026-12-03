@@ -355,6 +355,8 @@ export interface ReportService {
 
 export interface ProgressService {
   recordKanaAttempt(groups: readonly KanaGroupId[], answers: readonly string[]): KanaGroupId[]
+  /** Pelajaran "Huruf bertitik" selesai (aturan ゛ ゜, sebelum tes kana). */
+  completeMarksLesson(): void
   chooseKanaStart(): void
   /** Mencatat bahwa kota ini sudah dikunjungi. */
   markArrival(city: string): Promise<void>

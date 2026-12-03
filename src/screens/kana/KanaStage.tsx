@@ -13,6 +13,7 @@ import {
   kanaPassed,
   kanaProgress,
   kanaQuestions,
+  marksLessonDone,
   BEGINNER_PAW_PATH,
   KANA_GROUPS,
   KANA_STAGE_PATH,
@@ -33,6 +34,7 @@ import { KanaLevelChoice } from '../onboarding/OnboardingRoute'
 import { KanaMilestoneHandoff } from './KanaMilestoneHandoff'
 
 const learnPath = `${KANA_STAGE_PATH}/belajar`
+const MARKS_PATH = `${KANA_STAGE_PATH}/bertitik`
 const copy = t.kanaGate
 const examples: Partial<Record<KanaGroupId, string>> = copy.examples
 const groupPath = (group: KanaGroup) => `${learnPath}/${group.id}`
@@ -76,6 +78,14 @@ export function KanaStage({ mode = 'home' }: { mode?: 'home' | 'learn' | 'test' 
       (user?.onboarding?.kana === 'both' &&
         !script &&
         Object.keys(evidence.attempts ?? {}).length === 0)
+    // Huruf bertitik diajarkan lewat pelajaran aturannya dulu; hanya jalan pintas onboarding ("sudah bisa kana")
+    // langsung ke tes.
+    if (
+      !shortcut &&
+      !marksLessonDone(evidence) &&
+      remaining.some((entry) => entry.family === 'marks')
+    )
+      return <Navigate to={MARKS_PATH} replace state={location.state} />
     return (
       <KanaAttempt
         groups={remaining}
