@@ -1008,16 +1008,21 @@ export const t: Strings = {
     emptyHint: 'Finish one lesson first.',
     continueLearning: 'Keep learning',
     startLearning: 'Start learning',
-    levelShort: (level: number) => `Lv ${level}`,
-    levelBar: (level: number, count: number) =>
-      `Level ${level}: ${count} ${plural(count, 'item', 'items')}`,
+    levelGroups: [
+      { label: 'New', hint: 'due today' },
+      { label: 'Learning', hint: 'every 2 days' },
+      { label: 'Strong', hint: 'every week' },
+      { label: 'Memorized', hint: 'every month' },
+    ],
+    levelBar: (label: string, count: number, hint: string) =>
+      `${label}: ${count} ${plural(count, 'item', 'items')}, ${hint}`,
     start: 'Start review',
     next: (count: number, when: string) =>
       `Next review: ${count} ${plural(count, 'item', 'items')} ${when}`,
     inHours: (hours: number) => (hours <= 1 ? 'within 1 hour' : `in ${hours} hours`),
     inDays: (days: number) => `in ${days} ${plural(days, 'day', 'days')}`,
     nothingYet: 'Nothing to review yet. Finish one lesson first.',
-    levels: 'Memory strength',
+    levels: 'Your memory',
     practiceTitle: 'Practice modes',
     practiceDone: 'Practice done!',
     flash: {

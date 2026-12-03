@@ -5,6 +5,8 @@ import styles from './BarChart.module.css'
 interface ChartBar {
   key: string
   label: string
+  /** Keterangan kecil di bawah label, misalnya kapan diulang. */
+  hint?: string
   value: number
   description: string
   emphasis?: boolean
@@ -47,8 +49,9 @@ export function BarChart({ bars, caption, height = 96 }: BarChartProps) {
       </div>
       <div className={styles.labels} aria-hidden="true">
         {bars.map((bar) => (
-          <span key={bar.key} className={cx(bar.emphasis && styles.emphasis)}>
+          <span key={bar.key} className={cx(styles.label, bar.emphasis && styles.emphasis)}>
             {bar.label}
+            {bar.hint && <span className={styles.hint}>{bar.hint}</span>}
           </span>
         ))}
       </div>
