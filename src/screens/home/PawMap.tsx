@@ -11,7 +11,9 @@ import { Cat, Icon, Jp, PAW_PAD, type IconName } from '@/components/ui'
 import { stageNumber, tahapOf } from '@/domain/city'
 import type { LessonKind } from '@/domain/content'
 import type { LessonView, StageView, UnitView } from '@/domain/courseView'
+import { passedFromHome } from '@/domain/homeCheck'
 import { pawOfNode } from '@/domain/pawMap'
+import { useAppState } from '@/hooks/useAppState'
 import { canSkipTo } from '@/domain/stageSkip'
 import { cx } from '@/lib/cx'
 import { jelly } from '@/lib/jelly'
@@ -343,7 +345,10 @@ function UnitBlock({
   onGuide,
 }: UnitBlockProps) {
   const { meta } = unit
+  const { progress } = useAppState()
   const done = unit.status === 'completed'
+  const paw = pawOfNode(meta.id)
+  const fromHome = unit.test.status === 'done' && paw !== null && passedFromHome(progress, paw)
   const locked = unit.status === 'locked'
   const current = target ? unit.lessons.find((lesson) => lesson.status === 'current') : undefined
   const openHere = unit.lessons.some((lesson) => lesson.meta.id === openLessonId)
@@ -440,7 +445,10 @@ function UnitBlock({
             unit.test.status === 'locked' && styles.padLocked,
             padCurrent && !openHere && styles.padCurrent,
           )}
-          aria-label={t.home.padLabel(meta.code, t.home.status[unit.test.status])}
+          aria-label={t.home.padLabel(
+            meta.code,
+            fromHome ? t.home.padFromHome : t.home.status[unit.test.status],
+          )}
           data-current={padCurrent || undefined}
           onClick={() => onPad(unit)}
         >
@@ -455,7 +463,9 @@ function UnitBlock({
           {unit.test.status === 'done' ? (
             <>
               <Icon name="crown" size={26} />
-              <span className={styles.padName}>{t.home.padPassed}</span>
+              <span className={cx(styles.padName, fromHome && styles.padNameLong)}>
+                {fromHome ? t.home.padFromHome : t.home.padPassed}
+              </span>
             </>
           ) : unit.test.status === 'current' ? (
             <>

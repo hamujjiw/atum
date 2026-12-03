@@ -937,6 +937,7 @@ export const t: Strings = {
     pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
     padTitle: 'Unit test',
     padPassed: 'Passed',
+    padFromHome: 'Passed at home',
     lessonLabel: (index: number, title: string, status: string) =>
       `Lesson ${index}, ${title}, ${status}`,
     status: { done: 'done', current: 'continue', locked: 'locked' },
@@ -1240,6 +1241,44 @@ export const t: Strings = {
     wrong: 'Wrong',
     done: 'Done',
     again: 'Try again',
+  },
+
+  homeCheck: {
+    cardTitle: 'Study at home',
+    cardBody:
+      'Studied on your own? Prove it with a short test and the Paw gets marked on your map.',
+    cardStart: 'Check what I learned',
+    bookSoon: 'Paw books (PDF) are coming soon.',
+    title: 'Check what I learned',
+    steps: [
+      'Tick the Paws you studied.',
+      'Take a short test, 3 to 4 questions per Paw.',
+      'At most one mistake per Paw and that Paw is marked done.',
+    ],
+    levelLabel: 'Pick a level',
+    level: (level: string, first: number, last: number) => `${level} · Paw ${first} to ${last}`,
+    levelLocked: 'Opens once every N5 Paw is done',
+    next: 'Continue',
+    pickTitle: 'Which Paws have you studied?',
+    group: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
+    summary: (questions: number, listen: number, read: number, write: number) =>
+      `${questions} questions · listen ${listen} · read ${read} · write ${write}`,
+    minutes: (minutes: number) => `About ${minutes} minutes`,
+    none: 'Tick at least one Paw.',
+    start: 'Start test',
+    back: 'Back',
+    resultTitle: 'Study check result',
+    perPaw: 'Result per Paw',
+    pawScore: (correct: number, total: number) => `${correct}/${total} correct`,
+    passed: 'Passed, marked on your map',
+    failed: 'Not yet, try again tomorrow',
+    headPassed: (passed: number, total: number) => `${passed} of ${total} Paws passed`,
+    headNone: 'None passed yet, try again tomorrow',
+    bodyAll: 'Nice! They are all on your map now.',
+    bodySome: 'The ones you passed are on your map. Try the rest again tomorrow.',
+    bodyNone: 'Open the Paws to review first, then test again tomorrow.',
   },
 
   profile: {
