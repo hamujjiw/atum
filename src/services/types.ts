@@ -280,6 +280,7 @@ export type AuthError =
   | 'wrongPassword'
   | 'notConfirmed'
   | 'emailTaken'
+  | 'invalidEmail'
   | 'weakPassword'
   | 'rateLimited'
   | 'cancelled'
@@ -329,7 +330,7 @@ export interface AuthService {
   /** Dipanggil /masuk/sandi-baru setelah membuka tautan atur ulang: menyimpan sandi baru lalu masuk. */
   setNewPassword(password: string): Promise<AuthResult>
   /** Mengirim tautan konfirmasi ganti email (`updateUser({ email })`) untuk akun email. */
-  requestEmailChange?(email: string): Promise<AuthResult>
+  requestEmailChange(email: string): Promise<AuthResult>
   signOut(): Promise<void>
   /** Menghapus akun beserta semua progresnya di server, lalu keluar. */
   deleteAccount(): Promise<AuthResult>

@@ -43,15 +43,15 @@ export function ChangeEmailSheet({ open, currentEmail, onClose }: ChangeEmailShe
     }
     setStatus('sending')
     setErrorText('')
-    const result = authService.requestEmailChange
-      ? await authService.requestEmailChange(next)
-      : ({ status: 'error', error: 'unknown' } as const)
+    const result = await authService.requestEmailChange(next)
     if (result.status === 'ok' || result.status === 'confirmEmail') {
       setStatus('sent')
       setEmail('')
     } else {
       setStatus('error')
-      setErrorText(t.login.failed[result.error])
+      setErrorText(
+        result.error === 'emailTaken' ? t.settings.changeEmailTaken : t.login.failed[result.error],
+      )
     }
   }
 

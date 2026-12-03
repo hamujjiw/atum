@@ -889,6 +889,7 @@ export const t = {
       wrongPassword: 'Email atau kata sandinya salah.',
       notConfirmed: 'Emailmu belum dikonfirmasi. Buka dulu tautan yang dikirim ke emailmu.',
       emailTaken: 'Email ini sudah terdaftar. Coba masuk.',
+      invalidEmail: 'Format email belum benar.',
       weakPassword:
         'Kata sandinya terlalu gampang ditebak. Coba yang lebih panjang atau campur angka.',
       rateLimited: 'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.',
@@ -1658,6 +1659,7 @@ export const t = {
     changeEmailSent: 'Cek email barumu untuk mengonfirmasi perubahan.',
     changeEmailSame: 'Email baru sama dengan email sekarang.',
     changeEmailInvalid: 'Format email belum benar.',
+    changeEmailTaken: 'Email ini sudah dipakai akun lain.',
     admin: 'Admin',
     adminBody:
       'Akun ini bisa membuka semua pelajaran, ulangan, ujian, dan obrolan. Di kartu pelajaran kamu bisa memilih sesinya.',
