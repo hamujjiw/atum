@@ -16,8 +16,8 @@ const units = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? 'null').progress.units)
 
 /** Mengerjakan satu fase: pilihan pertama atau ketikan, lalu tutup fasenya. */
-async function playPhase(page: Page, part: number, count: number, typed = false) {
-  await page.getByRole('button', { name: `Mulai bagian ${part}` }).click()
+async function playPhase(page: Page, part: number, count: number, typed = false, started = false) {
+  if (!started) await page.getByRole('button', { name: `Mulai bagian ${part}` }).click()
   for (let index = 0; index < count; index += 1) {
     await expect(page.getByText(`Soal ${index + 1}/${count}`).first()).toBeVisible()
     await fits(page, `bagian ${part} soal ${index + 1}`)
@@ -28,6 +28,7 @@ async function playPhase(page: Page, part: number, count: number, typed = false)
     await page
       .getByRole('button', {
         name: last ? (listening ? 'Selesaikan bagian' : 'Cek bagian') : 'Berikutnya',
+        exact: true,
       })
       .first()
       .click()
@@ -156,6 +157,7 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
       await page
         .getByRole('button', {
           name: last ? (part === 0 ? 'Selesaikan bagian' : 'Cek bagian') : 'Berikutnya',
+          exact: true,
         })
         .first()
         .click()
@@ -176,4 +178,43 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
   await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   await expect(page.getByText('Menyimak')).toBeVisible()
   await expect(page.getByText('8/8')).toBeVisible()
+})
+
+test('Baca di 360x640: kalimat kana panjang patah di batas frasa, tidak meluber; nomor soal Dengar berbentuk pil', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await applyPreset(page, /Mulai Okayama/)
+  const final = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { pawCityFinalStage } = await import(served('/src/domain/pawMap.ts'))
+    return pawCityFinalStage('okayama') as number
+  })
+  await page.goto(`/ujian-tahap/${final}`)
+  await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
+  await expect(page.getByRole('banner').getByText('Soal 1/8')).toHaveCSS(
+    'border-top-style',
+    'solid',
+  )
+  await playPhase(page, 1, 8, false, true)
+  await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
+  for (let index = 0; index < 9; index += 1) {
+    const sentence = page.locator('p[lang="ja"]').first()
+    await expect(sentence).toBeVisible()
+    const { right, scroll, client } = await sentence.evaluate((node) => ({
+      right: Math.max(
+        ...[...node.querySelectorAll('span')].map((span) => span.getBoundingClientRect().right),
+      ),
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }))
+    expect(right, `soal Baca ${index + 1} di dalam layar`).toBeLessThanOrEqual(360)
+    expect(scroll, 'tanpa gulir ke samping').toBeLessThanOrEqual(client)
+    await fits(page, `Baca soal ${index + 1}`)
+    await page.getByRole('group').getByRole('button').first().click()
+    await page
+      .getByRole('button', { name: index === 8 ? 'Cek bagian' : 'Berikutnya', exact: true })
+      .first()
+      .click()
+  }
 })
