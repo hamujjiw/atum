@@ -1848,7 +1848,7 @@ export const t = {
       },
       {
         title: 'Tempat penyimpanan',
-        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk.',
+        body: 'Tanpa akun, progres belajar disimpan di browser dan tidak disinkronkan ke server. Dengan akun, progres juga disimpan di Supabase, wilayah Seoul, Korea Selatan. Akses data belajar dibatasi ke akun pemiliknya. Perubahan saat offline dikirim setelah tersambung kembali. Saran dan kritik yang dikirim dari Pengaturan disimpan di Supabase bersama versi aplikasi dan bahasa, serta ID akun bila pengirim sedang masuk, dan diringkas sekali sehari ke kotak masuk atum melalui Resend.',
       },
       {
         title: 'Penyimpanan perangkat',
