@@ -1196,7 +1196,7 @@ export const t = {
     badgeEarned: (name: string) => `Lencana baru: ${name}`,
     shareCard: 'Simpan kartu hasil',
     shareShort: 'Simpan',
-    typePlaceholder: 'Ketik di sini (romaji jadi hiragana)',
+    typePlaceholder: 'Ketik dalam bahasa Jepang',
     cityExam: (city: string) => `Ujian kota ${city}`,
     practiceTitle: 'Latihan ujian tahap',
     practiceCity: (city: string, count: number) => `${city} · ${count} ujian`,

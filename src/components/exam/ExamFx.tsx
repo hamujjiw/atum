@@ -197,7 +197,7 @@ export function SectionBars({
   label,
 }: {
   /** Garis batas tiap bagian (0: tanpa garis). */
-  line: number
+  line: (id: SectionScore['id']) => number
   scores: SectionScore[]
   label: (id: SectionScore['id']) => string
 }) {
@@ -215,10 +215,10 @@ export function SectionBars({
             aria-label={`${Math.round(score.ratio * 100)}%, ${t.exam.sectionLine}`}
           >
             <i
-              className={score.ratio >= line ? styles.barOk : styles.barLow}
+              className={score.ratio >= line(score.id) ? styles.barOk : styles.barLow}
               style={{ width: `${Math.round(score.ratio * 100)}%`, ['--n' as string]: index }}
             />
-            {line > 0 && <s style={{ left: `${line * 100}%` }} />}
+            {line(score.id) > 0 && <s style={{ left: `${line(score.id) * 100}%` }} />}
           </span>
         </div>
       ))}

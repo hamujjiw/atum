@@ -2,7 +2,7 @@ import { expect, test, type Page } from './base.ts'
 import { applyPreset } from './helpers.ts'
 
 // Ujian tahap dan kota dalam mode ujian (docs/Rancangan_Ujian_atum.md bagian 7): fase Dengar, Baca, Tulis; ujian tahap
-// 4/5/3 soal, ujian kota 8/9/7 dengan tiap fase ≥ 60% dan total ≥ 75%.
+// 4/5/3 soal, ujian kota 8/9/7 dengan total ≥ 80% serta Dengar dan Baca masing-masing ≥ 60%.
 
 const fits = async (page: Page, where: string) => {
   const { scroll, client } = await page.evaluate(() => ({
@@ -73,7 +73,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   await playPhase(page, 2, 9)
   await playPhase(page, 3, 7, true)
   await expect(page.getByRole('heading', { name: 'Hasil Ujian Hiroshima' })).toBeVisible()
-  // Ketikan yang sama untuk tiap soal Tulis tidak mencapai 60%, jadi ujian kota belum lulus.
+  // Pilihan pertama di tiap soal dan ketikan yang sama di Tulis tidak mencapai total 80%, jadi ujian kota belum lulus.
   await expect(page.getByText('Belum lulus', { exact: true })).toBeVisible()
   await expect
     .poll(async () => (await units(page))['paw-hiroshima-ujian']?.attempts?.length ?? 0)
@@ -84,4 +84,92 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   await page.getByRole('button', { name: 'Selesai', exact: true }).click()
   await page.goto('/ujian-tahap/2009')
   await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
+})
+
+test('soal Dengar dan Baca di semua ujian tahap dan kota: kalimat utuh, pilihan tanpa gloss, jumlah soal penuh', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const problems = await page.evaluate(async () => {
+    // Modul disajikan server uji Vite; jalurnya lewat variabel supaya TypeScript tidak mencarinya.
+    const served = (path: string) => path
+    const { phaseExam, PHASES, isExamSentence, hasGloss } = await import(
+      served('/src/screens/lesson/pawExam.ts')
+    )
+    const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
+    const { PAW_MAP_CITIES, pawCityFinalStage } = await import(served('/src/domain/pawMap.ts'))
+    const bases = { fukuoka: 1000, hiroshima: 2000, okayama: 3000 } as Record<string, number>
+    const found: string[] = []
+    for (const city of PAW_MAP_CITIES) {
+      for (let id = bases[city]! + 1; id <= pawCityFinalStage(city); id += 1) {
+        const target = phaseTarget(id)
+        if (!target) continue
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          const sections = phaseExam(target.pawIds, target.kind, attempt)
+          const plan = PHASES[target.kind]
+          for (const section of sections) {
+            if (section.id === 'tulis') continue
+            if (section.questions.length !== plan[section.id as 'dengar' | 'baca'])
+              found.push(
+                `${target.title} #${attempt} ${section.id}: ${section.questions.length} soal`,
+              )
+            for (const question of section.questions) {
+              const jp = question.audio?.[0]?.jp ?? question.text
+              if (!isExamSentence(jp))
+                found.push(`${target.title} ${section.id}: bukan kalimat "${jp}"`)
+              if (hasGloss(question.choices))
+                found.push(`${target.title} ${section.id}: gloss ${question.choices.join(' | ')}`)
+            }
+          }
+        }
+      }
+    }
+    return found
+  })
+  expect(problems).toEqual([])
+})
+
+test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', async ({
+  page,
+}) => {
+  await applyPreset(page, /Mulai Hiroshima/)
+  await page.goto('/ujian-tahap/2009')
+  await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
+  // Kunci jawaban dari set soal percobaan pertama, dihitung di halaman dengan fungsi yang sama.
+  const key = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { phaseExam } = await import(served('/src/screens/lesson/pawExam.ts'))
+    const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
+    const target = phaseTarget(2009)
+    return phaseExam(target.pawIds, 'city', 0).map(
+      (section: { questions: { choices: string[]; answer: number; model?: string }[] }) =>
+        section.questions.map((question) => question.model ?? question.choices[question.answer]!),
+    ) as string[][]
+  })
+  for (const [part, answers] of key.entries()) {
+    await page.getByRole('button', { name: `Mulai bagian ${part + 1}` }).click()
+    for (const [index, answer] of answers.entries()) {
+      await expect(page.getByText(`Soal ${index + 1}/${answers.length}`).first()).toBeVisible()
+      if (part === 2) await page.locator('input[lang="ja"]').fill(answer)
+      else await page.getByRole('group').getByRole('button', { name: answer, exact: true }).click()
+      const last = index === answers.length - 1
+      await page
+        .getByRole('button', {
+          name: last ? (part === 0 ? 'Selesaikan bagian' : 'Cek bagian') : 'Berikutnya',
+        })
+        .first()
+        .click()
+    }
+    if (part !== 0) await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+    if (part < 2) await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await expect(page.getByRole('heading', { name: 'Hasil Ujian Hiroshima' })).toBeVisible()
+  await expect(page.getByText('Belum lulus', { exact: true })).toHaveCount(0)
+  await expect
+    .poll(async () => (await units(page))['paw-hiroshima-ujian']?.status)
+    .toBe('completed')
+  await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+  // Perayaan kota yang sama dengan ujian kota lama (StageExamRoute).
+  await expect(page.getByRole('heading', { name: 'Hiroshima tuntas!' })).toBeVisible()
+  await expect(page.getByText('24/24 benar')).toBeVisible()
 })

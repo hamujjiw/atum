@@ -3,6 +3,7 @@
  * waktu per bagian, dan hasil yang memisahkan salah dan dilewati. Dipakai ulang oleh simulasi N5, contoh soal, dan
  * nanti ujian kota, tahap, serta Belajar di rumah.
  */
+import type { Question } from './content'
 import type { MascotId } from './mascot'
 import { pawEvidence } from './paw01'
 import { allMapPaws } from './pawMap'
@@ -53,6 +54,8 @@ export interface ExamQuestion {
   model?: string
   /** Butir SRS yang diuji soal ini. */
   items?: string[]
+  /** Soal Paw asal (ujian kota dan tahap), untuk layar perayaan kota yang memakai bukti per keterampilan. */
+  source?: Question
 }
 
 /** Jawaban: nomor pilihan, teks ketikan, atau null kalau belum dijawab. */
@@ -81,15 +84,24 @@ export interface SectionRun {
 export const N5_PASS_TOTAL = 0.7
 export const N5_PASS_SECTION = 0.55
 
-/** Batas lulus: total dan minimal tiap bagian (0: tanpa batas bagian). */
+/** Batas lulus: total dan minimal tiap bagian (0: tanpa batas bagian); `only` membatasi bagian yang diperiksa. */
 export interface PassRule {
   total: number
   section: number
+  only?: readonly ExamSectionId[]
 }
 export const N5_RULE: PassRule = { total: N5_PASS_TOTAL, section: N5_PASS_SECTION }
-/** Ujian tahap: total ≥ 75%. Ujian kota: tiap fase ≥ 60% dan total ≥ 75% (Rancangan Ujian bagian 7). */
-export const STAGE_RULE: PassRule = { total: 0.75, section: 0 }
-export const CITY_RULE: PassRule = { total: 0.75, section: 0.6 }
+/**
+ * Ujian tahap dan kota lulus di total ≥ 80% (Keputusan bagian 2). Ujian kota juga meminta Dengar dan Baca ≥ 60%;
+ * Tulis tetap dihitung di total tapi tidak jadi syarat sendiri, karena mengetik kalimat di HP berat (pilot,
+ * 3 Desember 2026).
+ */
+export const STAGE_RULE: PassRule = { total: 0.8, section: 0 }
+export const CITY_RULE: PassRule = { total: 0.8, section: 0.6, only: ['dengar', 'baca'] }
+
+/** Batas minimal satu bagian menurut aturan (0 kalau bagian itu tidak diperiksa sendiri). */
+export const sectionLine = (rule: PassRule, id: ExamSectionId) =>
+  !rule.only || rule.only.includes(id) ? rule.section : 0
 
 export const newRun = (count: number): SectionRun => ({
   answers: Array<ExamAnswer>(count).fill(null),
@@ -191,7 +203,8 @@ export function examVerdict(scores: SectionScore[], rule: PassRule = N5_RULE) {
   const ratio = total ? correct / total : 0
   return {
     ratio,
-    passed: ratio >= rule.total && scores.every((score) => score.ratio >= rule.section),
+    passed:
+      ratio >= rule.total && scores.every((score) => score.ratio >= sectionLine(rule, score.id)),
   }
 }
 

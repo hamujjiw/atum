@@ -9,6 +9,7 @@ import {
   isRight,
   listenSteps,
   N5_RULE,
+  sectionLine,
   newRun,
   runSummary,
   scoreSection,
@@ -67,7 +68,11 @@ interface ExamModeProps {
   /** Hadiah percobaan resmi yang lulus (koban dan lencana), diisi setelah hasil tersimpan. */
   reward?: ExamReward | null
   onExit: () => void
-  onFinished?: (scores: SectionScore[], answers: ExamItemAnswer[]) => void
+  onFinished?: (
+    scores: SectionScore[],
+    answers: ExamItemAnswer[],
+    results: { question: ExamQuestion; correct: boolean }[],
+  ) => void
 }
 
 /** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
@@ -289,7 +294,16 @@ export function ExamMode({
           : [],
       ),
     )
-    onFinished?.(result, answers)
+    const results = sections.flatMap((entry, index) =>
+      entry.questions.map((question, at) => ({
+        question,
+        correct: isRight(
+          question,
+          (index === part && latest ? latest : runs[index]!).answers[at] ?? null,
+        ),
+      })),
+    )
+    onFinished?.(result, answers, results)
   }
 
   const closeSection = (fromTimer = false) => closeSectionWith(null, fromTimer)
@@ -695,7 +709,11 @@ export function ExamMode({
             reward={reward}
             weakest={weakest ? t.exam.sections[weakest.id] : undefined}
           />
-          <SectionBars scores={scores} line={rule.section} label={(id) => t.exam.sections[id]} />
+          <SectionBars
+            scores={scores}
+            line={(id) => sectionLine(rule, id)}
+            label={(id) => t.exam.sections[id]}
+          />
         </div>
         <div className={styles.card}>
           <div className={styles.cardHead}>

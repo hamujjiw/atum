@@ -15,6 +15,7 @@ import {
   PAWS_PER_STAGE,
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
+import { hasClip } from '@/services/local/voicePack'
 import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
 
 const PASS = 0.8
@@ -321,6 +322,43 @@ function spread<T>(lists: T[][], count: number, random: () => number): T[] {
   return out
 }
 
+const SENTENCE_END = /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か)$/u
+/** Kalimat utuh: berakhir tanda titik atau tanya, atau berakhir predikat sopan (です, ます, か). */
+export const isExamSentence = (jp: string) => SENTENCE_END.test(jp.trim())
+/** Catatan gloss di pilihan, misalnya "senggang (sebelum とき)", tidak boleh ada di soal ujian. */
+export const hasGloss = (choices: readonly string[]) =>
+  choices.some((choice) => /[()（）]/.test(choice))
+
+const textOf = (question: Question) =>
+  question.type === 'L02' ? question.audioText : question.type === 'L03' ? question.prompt.jp : ''
+
+/**
+ * Soal kalimat fase Dengar dan Baca: kalimat Paw berpola dengan kata Paw itu sendiri (bank ujian kota) lebih dulu,
+ * lalu soal Paw lain yang juga kalimat utuh. Kata lepas, nama tempat, kartu kanji, dan pilihan bergloss tidak dipakai.
+ */
+const spokenOf = (question: ChoiceQuestionL03) => question.prompt.audioText ?? question.prompt.jp
+
+/** Kalimat Dengar: soal dengar Paw lebih dulu, lalu kalimat baca Paw yang punya rekaman, untuk Paw yang soal dengarnya sedikit. */
+const listenOf = (pool: Pool): Question[] => [
+  ...sentencesOf(pool, 'L02'),
+  ...sentencesOf(pool, 'L03').filter(
+    (question) => question.type === 'L03' && hasClip(spokenOf(question)),
+  ),
+]
+
+function sentencesOf(pool: Pool, type: 'L02' | 'L03'): Question[] {
+  const usable = (question: Question) =>
+    question.type === type &&
+    isExamSentence(textOf(question)) &&
+    !hasGloss('choices' in question ? (question.choices as string[]) : []) &&
+    !isKanjiCard(question)
+  const first = pool.sentences.map((entry) => entry.question).filter(usable)
+  const rest = onceEach(type === 'L02' ? pool.listen : pool.read).filter(
+    (question) => usable(question) && !first.includes(question),
+  )
+  return onceEach([...first, ...rest])
+}
+
 function choiceOf(
   question: ChoiceQuestionL02 | ChoiceQuestionL03,
   kind: 'dengarArti' | 'bacaArti',
@@ -331,13 +369,17 @@ function choiceOf(
   return {
     id: question.id,
     kind,
-    text: question.type === 'L03' ? question.prompt.jp : '',
-    audio: question.type === 'L02' ? [{ who: 'guide', jp: question.audioText }] : undefined,
+    text: kind === 'bacaArti' && question.type === 'L03' ? question.prompt.jp : '',
+    audio:
+      kind === 'dengarArti'
+        ? [{ who: 'guide', jp: question.type === 'L02' ? question.audioText : spokenOf(question) }]
+        : undefined,
     choices: question.choices,
     answer,
     native: true,
     paws: paw ? [paw] : [],
     items: question.items,
+    source: question,
   }
 }
 
@@ -361,12 +403,12 @@ export function phaseExam(
   }
   const own = pawIds.map((id) => pools.get(id)).filter((pool) => pool !== undefined)
   const listen = spread(
-    own.map((pool) => onceEach(pool.listen)),
+    own.map((pool) => onceEach(listenOf(pool))),
     plan.dengar,
     random,
   ).map(take)
   const read = spread(
-    own.map((pool) => onceEach(pool.read).filter(fresh)),
+    own.map((pool) => sentencesOf(pool, 'L03').filter(fresh)),
     plan.baca,
     random,
   ).map(take)
@@ -380,7 +422,9 @@ export function phaseExam(
       id: 'dengar',
       minutes: plan.minutes.dengar,
       questions: listen.flatMap((question) =>
-        question.type === 'L02' ? (choiceOf(question, 'dengarArti') ?? []) : [],
+        question.type === 'L02' || question.type === 'L03'
+          ? (choiceOf(question, 'dengarArti') ?? [])
+          : [],
       ),
     },
     {
@@ -403,6 +447,14 @@ export function phaseExam(
         choices: [],
         answer: -1,
         paws: [entry.paw],
+        source: {
+          id: entry.id,
+          type: 'L07' as const,
+          items: [],
+          instruction: entry.ask,
+          prompt: { id: entry.ask },
+          accept: [],
+        },
       })),
     },
   ]

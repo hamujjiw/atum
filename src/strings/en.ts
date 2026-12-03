@@ -1169,7 +1169,7 @@ export const t: Strings = {
     badgeEarned: (name: string) => `New badge: ${name}`,
     shareCard: 'Save result card',
     shareShort: 'Save',
-    typePlaceholder: 'Type here (romaji turns into hiragana)',
+    typePlaceholder: 'Type in Japanese',
     cityExam: (city: string) => `${city} city exam`,
     practiceTitle: 'Stage exam practice',
     practiceCity: (city: string, count: number) => `${city} · ${count} exams`,
