@@ -28,5 +28,24 @@ export function createCloudReports(supabase: SupabaseClient): ReportService {
       })
       return error ? 'failed' : 'ok'
     },
+    async listFeedback(page: number, pageSize = 50) {
+      const from = Math.max(0, page) * pageSize
+      const { data, error } = await supabase
+        .from('feedback')
+        .select('id, created_at, locale, user_id, app_version, note')
+        .order('created_at', { ascending: false })
+        .range(from, from + pageSize)
+      if (error || !data) return null
+      const hasMore = data.length > pageSize
+      const items = data.slice(0, pageSize).map((row) => ({
+        id: row.id,
+        createdAt: row.created_at,
+        locale: row.locale,
+        hasAccount: row.user_id !== null,
+        appVersion: row.app_version,
+        note: row.note,
+      }))
+      return { items, hasMore }
+    },
   }
 }
