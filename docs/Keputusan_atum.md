@@ -209,7 +209,7 @@ Tuan rumah per tab (`TabHost` di `src/components/app/TabHost.tsx`, `src/domain/h
 
 ### Kenalan dan /masuk
 
-Layar pertama kenalan dan `/masuk`: empat kucing utuh berdempetan rapat (`CatPile`): Atum dan Ace di depan, Miko dan Mochi berdiri di belakang dengan wajah menyembul di atas kepala keduanya. Mereka jatuh bergiliran lalu memantul, di atas motif `mizutama`. Maskot selalu tampil utuh di hiasan; jangan menaruh kepala saja (mode `face`) di atas kucing lain karena terlihat seperti kepala lepas. Saat tidak ada ulangan jatuh tempo, Ulangan menampilkan status selesai dengan jadwal berikutnya bila ada; Ace tetap di bawah ringkasan. Label "Gratis sepenuhnya, tanpa langganan" tampil di sambutan dan halaman Tentang.
+Layar pertama kenalan dan `/masuk`: empat kucing utuh berdempetan rapat (`CatPile`): Atum dan Ace di depan, Miko dan Mochi berdiri di belakang dengan wajah menyembul di atas kepala keduanya. Mereka jatuh bergiliran lalu memantul, di atas motif `mizutama`. Maskot selalu tampil utuh di hiasan; jangan menaruh kepala saja (mode `face`) di atas kucing lain karena terlihat seperti kepala lepas. Di slide 2 Kenalan ("Sedikit, tapi tiap hari"), kartu contoh kata menampilkan `みず` dan artinya saja (`t.intro.wordMeaning`: `air` / `water`) tanpa romaji `mizu`, supaya selaras dengan pedoman belajar huruf kana sejak awal (keputusan pemilik, 3 Desember 2026). Saat tidak ada ulangan jatuh tempo, Ulangan menampilkan status selesai dengan jadwal berikutnya bila ada; Ace tetap di bawah ringkasan. Label "Gratis sepenuhnya, tanpa langganan" tampil di sambutan dan halaman Tentang.
 
 ## 6. Tampilan dan layar
 
