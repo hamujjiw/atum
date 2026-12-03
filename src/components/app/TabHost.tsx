@@ -38,7 +38,7 @@ export function TabHost({
           timer.current = window.setTimeout(() => setHappy(false), 1200)
         }}
       >
-        <Cat mascot={host} mood={happy ? 'happy' : 'idle'} size={compact ? 44 : 64} label="" />
+        <Cat mascot={host} mood={happy ? 'happy' : 'idle'} size={64} label="" />
       </button>
       <p className={styles.bubble} role="status">
         <span className={styles.plate}>{name}</span>
