@@ -12,8 +12,9 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, ROOT), 'utf8'))
 export const CITIES = [
   { id: 'fukuoka', name: 'Fukuoka', range: [1, 18] },
   { id: 'hiroshima', name: 'Hiroshima', range: [19, 36] },
-  { id: 'okayama', name: 'Okayama', range: [37, 52] },
-  { id: 'kobe', name: 'Kobe', range: [53, 68] },
+  // N4 48 Paw (docs/Rancangan_N4_48_Paw_atum.md): Okayama 37–60 (53–60 menyusul), Kobe 61–84.
+  { id: 'okayama', name: 'Okayama', range: [37, 60] },
+  { id: 'kobe', name: 'Kobe', range: [61, 84] },
 ]
 export const BASELINE = ['fukuoka', 'hiroshima']
 const PAWS_PER_STAGE = 2

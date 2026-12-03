@@ -1,14 +1,14 @@
-"""Agregator Kota 4 Kobe N4 tahap awal: `paw-53` s.d. `paw-60` (tahap 1 sampai 4)."""
+"""Agregator Kota 4 Kobe N4 tahap awal: `paw-61` s.d. `paw-68` (tahap 1 sampai 4; dulu 53 sampai 60, docs/Rancangan_N4_48_Paw_atum.md)."""
 from n4.batch3 import build_okayama_all
 from n4.common import attach_n4_sessions
-from n4.paw53 import build_paw53
-from n4.paw54 import build_paw54
-from n4.paw55 import build_paw55
-from n4.paw56 import build_paw56
-from n4.paw57 import build_paw57
-from n4.paw58 import build_paw58
-from n4.paw59 import build_paw59
-from n4.paw60 import build_paw60
+from n4.paw61 import build_paw61
+from n4.paw62 import build_paw62
+from n4.paw63 import build_paw63
+from n4.paw64 import build_paw64
+from n4.paw65 import build_paw65
+from n4.paw66 import build_paw66
+from n4.paw67 import build_paw67
+from n4.paw68 import build_paw68
 
 # Kobe: L04 (pilih kalimat Jepang dari artinya) didahulukan supaya porsinya per Paw paling sedikit 12%
 # (pengecualian N4-lebih-banyak-membaca, keputusan pemilik 29 November 2026).
@@ -20,21 +20,21 @@ KOBE_ROLES = {
 
 
 def build_kobe_batch1(with_sessions=True, assume_clips=True):
-    """Bangun Paw 53–60 Kobe di atas kamus penuh Okayama (`paw-37`..`paw-52`)."""
+    """Bangun Paw 61–68 Kobe di atas kamus penuh Okayama (`paw-37`..`paw-52`)."""
     okayama = build_okayama_all(with_sessions=False, assume_clips=assume_clips)
     paws = [
-        build_paw53(),
-        build_paw54(),
-        build_paw55(),
-        build_paw56(),
-        build_paw57(),
-        build_paw58(),
-        build_paw59(),
-        build_paw60(),
+        build_paw61(),
+        build_paw62(),
+        build_paw63(),
+        build_paw64(),
+        build_paw65(),
+        build_paw66(),
+        build_paw67(),
+        build_paw68(),
     ]
     if with_sessions:
         attach_n4_sessions(paws, assume_clips=assume_clips, prior_paws=okayama, roles=KOBE_ROLES)
     return paws
 
 
-__all__ = ['build_kobe_batch1', 'build_paw53', 'build_paw54', 'build_paw55', 'build_paw56', 'build_paw57', 'build_paw58', 'build_paw59', 'build_paw60']
+__all__ = ['build_kobe_batch1', 'build_paw61', 'build_paw62', 'build_paw63', 'build_paw64', 'build_paw65', 'build_paw66', 'build_paw67', 'build_paw68']
