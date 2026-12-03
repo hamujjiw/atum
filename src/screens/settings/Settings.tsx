@@ -10,7 +10,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
-import { FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
+import { CONTACT_EMAIL, FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
@@ -139,6 +139,30 @@ function FeedbackForm() {
         </p>
       )}
     </form>
+  )
+}
+
+function ContactCard() {
+  const [copied, setCopied] = useState(false)
+  return (
+    <div className={page.list}>
+      <div className={page.row}>
+        <span className={styles.contactIcon} aria-hidden="true">
+          <Icon name="mail" size={22} />
+        </span>
+        <a href={`mailto:${CONTACT_EMAIL}`} className={cx(page.grow, styles.contactText)}>
+          <span className={styles.contactTitle}>{t.settings.contactTitle}</span>
+          <span className={styles.contactEmail}>{CONTACT_EMAIL}</span>
+        </a>
+        <IconButton
+          icon={copied ? 'check' : 'cards'}
+          label={copied ? t.settings.copied : t.settings.copyEmail}
+          onClick={() => {
+            void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))
+          }}
+        />
+      </div>
+    </div>
   )
 }
 
@@ -439,6 +463,9 @@ export function Settings() {
         <div className={page.list}>
           <FeedbackForm />
         </div>
+
+        <h2 className={page.section}>{t.settings.help}</h2>
+        <ContactCard />
       </main>
 
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />

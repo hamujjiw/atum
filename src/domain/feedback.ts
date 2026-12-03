@@ -1,4 +1,6 @@
-export const FEEDBACK_EMAIL = 'halo@atum.pet'
+/** Alamat kontak resmi atum, juga tujuan saran cadangan. */
+export const CONTACT_EMAIL = 'halo@atum.pet'
+export const FEEDBACK_EMAIL = CONTACT_EMAIL
 export const FEEDBACK_MAX = 1000
 
 /** Tautan email cadangan kalau saran gagal terkirim lewat aplikasi. */

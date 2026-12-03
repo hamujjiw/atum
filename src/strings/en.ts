@@ -1530,6 +1530,10 @@ export const t: Strings = {
     feedbackSent: 'Thanks, your feedback got through.',
     feedbackFailed: "It didn't send. Try again, or send it by email.",
     feedbackEmail: 'Send by email',
+    help: 'Help',
+    contactTitle: 'Contact atum',
+    copyEmail: 'Copy email address',
+    copied: 'Copied',
     linkAccount: 'Create account',
     signOut: 'Sign out',
     signOutTitle: 'Sign out?',
@@ -1707,6 +1711,8 @@ export const t: Strings = {
       'Accounts to continue on another device, light and dark themes, and two interface languages.',
     ],
     releaseNext: 'The next city will open when its material is ready.',
+    contactTitle: 'Contact',
+    contactBody: 'Questions, problems, or feedback can be sent by email.',
 
     sourcesTitle: 'Sources and licenses',
     sourcesIntro:
