@@ -142,6 +142,96 @@ function CatChime() {
   )
 }
 
+/** Kepingan salju enam lengan, garis biru supaya tetap terlihat di langit pucat. */
+function Snowflake({
+  x,
+  y,
+  scale,
+  turn = 0,
+}: {
+  x: number
+  y: number
+  scale: number
+  turn?: number
+}) {
+  return (
+    <g
+      transform={`translate(${x} ${y}) rotate(${turn}) scale(${scale})`}
+      stroke="var(--season-flake)"
+      strokeWidth="4"
+      strokeLinecap="round"
+      fill="none"
+    >
+      {[0, 60, 120].map((angle) => (
+        <path
+          key={angle}
+          transform={`rotate(${angle})`}
+          d="M0-24V24M-7-17 0-10 7-17M-7 17 0 10 7 17"
+        />
+      ))}
+    </g>
+  )
+}
+
+/** Hiasan langit yang dibawa angin: dua pita angin dan beberapa kelopak, daun, atau kepingan salju. */
+const SKY_ITEMS = [
+  { x: 64, y: 52, scale: 0.55, turn: -20 },
+  { x: 214, y: 26, scale: 0.4, turn: 25 },
+  { x: 362, y: 124, scale: 0.5, turn: 10 },
+  { x: 26, y: 178, scale: 0.42, turn: 30 },
+  { x: 312, y: 292, scale: 0.55, turn: -15 },
+  { x: 176, y: 312, scale: 0.36, turn: 40 },
+]
+
+function SkyItem({
+  season,
+  index,
+  ...spot
+}: {
+  season: Season
+  index: number
+  x: number
+  y: number
+  scale: number
+  turn: number
+}) {
+  if (season === 'winter') return <Snowflake {...spot} scale={spot.scale * 0.9} />
+  if (season === 'hanami') return <Blossom {...spot} scale={spot.scale * 1.1} />
+  return (
+    <Maple
+      {...spot}
+      scale={spot.scale * 0.9}
+      tone={season === 'autumn' && index % 2 ? 'var(--season-flora-2)' : undefined}
+    />
+  )
+}
+
+function SkyDecor({ season, className }: { season: Season; className: string }) {
+  const items = season === 'summer' ? SKY_ITEMS.slice(1) : SKY_ITEMS
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 400 400"
+      preserveAspectRatio="xMidYMin slice"
+      fill="none"
+    >
+      <g stroke="var(--season-ribbon)" strokeWidth="5" strokeLinecap="round" fill="none">
+        <path d="M430 26C372 74 334 6 282 40S206 84 176 62" />
+        <path d="M-30 266C24 238 70 296 132 282S204 248 236 270" />
+      </g>
+      {items.map((spot, index) => (
+        <SkyItem key={spot.x} season={season} index={index} {...spot} />
+      ))}
+      {season === 'summer' && (
+        <g transform="translate(-192 -88)">
+          <path d="M236 88V164" stroke="var(--season-ink)" strokeWidth="1.6" />
+          <CatChime />
+        </g>
+      )}
+    </svg>
+  )
+}
+
 const SPOTS = [
   { x: 320, y: 100, turn: -30, scale: 0.62 },
   { x: 286, y: 62, turn: -10, scale: 0.45 },
@@ -295,50 +385,40 @@ export function SeasonalTree({ className }: { className?: string }) {
   )
 }
 
-/** Bukit bergaris tempat kucing berdiri; isinya memudar ke latar halaman di bawah. */
+/**
+ * Bukit berlapis tempat kucing duduk berjajar: dua bukit belakang yang lebih gelap, bukit depan bergaris, lalu
+ * tanah yang menyambung ke bawah (di Sambutan, tombol berdiri di atasnya).
+ */
 export function SeasonalHill({ className }: { className?: string }) {
   const season = useJapanSeason()
   return (
-    <svg
-      className={cx(styles.vars, className)}
+    <div
+      className={cx(styles.vars, styles.hillStack, className)}
       data-tone={season}
-      viewBox="0 0 400 200"
-      preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <path d="M-20 44Q60 8 160 2T420 36V200H-20Z" fill="url(#season-hill)" />
-      <path
-        d="M-20 44Q60 8 160 2T420 36"
-        fill="none"
-        stroke="var(--season-ink)"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-      <defs>
-        <linearGradient id="season-hill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="var(--season-hill)" />
-          <stop offset=".45" stopColor="var(--season-hill-2)" />
-          <stop offset="1" stopColor="var(--season-hill-2)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-    </svg>
+      <svg className={styles.crest} viewBox="0 0 400 100" preserveAspectRatio="none">
+        <path d="M-20 22Q40 -2 120 18T260 60V100H-20Z" fill="var(--season-hill-far)" />
+        <path d="M140 60Q300 -10 420 8V100H140Z" fill="var(--season-hill-far)" />
+        <path d="M-20 44Q60 8 170 46V100H-20Z" fill="var(--season-hill-back)" />
+        <path d="M236 52Q340 6 420 32V100H236Z" fill="var(--season-hill-back)" />
+        <path d="M-20 90C20 34 80 24 200 24S380 34 420 90V100H-20Z" fill="var(--season-hill)" />
+        <path
+          d="M-20 90C20 34 80 24 200 24S380 34 420 90"
+          fill="none"
+          stroke="var(--season-ink)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <div className={styles.ground} />
+    </div>
   )
 }
 
 function Particle({ season }: { season: Season }) {
-  if (season === 'winter')
-    return (
-      <circle
-        cx="40"
-        cy="40"
-        r="9"
-        fill="var(--season-snow)"
-        stroke="var(--season-ink)"
-        strokeOpacity=".35"
-        strokeWidth="2"
-      />
-    )
+  if (season === 'winter') return <Snowflake x={40} y={40} scale={1.3} />
   if (season === 'hanami')
     return <path d="M40 54C28 46 28 30 40 24 52 30 52 46 40 54Z" fill="var(--season-flora)" />
   if (season === 'summer')
@@ -388,7 +468,7 @@ export function SeasonalBackdrop({
     }
   }, [])
 
-  const count = variant === 'profile' ? 3 : season === 'summer' ? 2 : 4
+  const count = variant === 'profile' ? 3 : season === 'summer' ? 2 : season === 'winter' ? 8 : 4
 
   return (
     <div
@@ -405,13 +485,11 @@ export function SeasonalBackdrop({
           <SeasonalTree className={styles.profileTree} />
         </>
       )}
-      {variant !== 'splash' && (
-        <Branch
-          season={season}
-          className={cx(styles.corner, variant === 'profile' && styles.left)}
-        />
+      {variant === 'full' && <SkyDecor season={season} className={cx(styles.sky)} />}
+      {variant === 'profile' && (
+        <Branch season={season} className={cx(styles.corner, styles.left)} />
       )}
-      <div className={styles.drift}>
+      <div className={styles.drift} style={{ '--gap': `${88 / count}%` } as CSSProperties}>
         {Array.from({ length: count }, (_, index) => (
           <span key={index} className={styles.particle} style={{ '--i': index } as CSSProperties}>
             <svg viewBox="0 0 80 80" fill="none">

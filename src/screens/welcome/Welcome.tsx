@@ -4,26 +4,20 @@ import { BottomSheet, Button, Cat, Icon, Jp, Paw } from '@/components/ui'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { demoEnabled } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
-import { MASCOTS, type MascotId } from '@/domain/mascot'
+import type { MascotId } from '@/domain/mascot'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Welcome.module.css'
-import { SeasonalBackdrop, SeasonalHill, SeasonalTree } from '@/components/app/SeasonalBackdrop'
+import { SeasonalBackdrop, SeasonalHill } from '@/components/app/SeasonalBackdrop'
 import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
 
-/**
- * Kucing tersebar di bukit: yang di belakang lebih kecil dan lebih tinggi. x dan y dalam persen panggung
- * (y dari bawah), s skala terhadap --cat-size.
- */
-const SPOT: Record<MascotId, Record<string, string | number>> = {
-  ace: { '--x': '66%', '--y': '70%', '--s': 0.69, zIndex: 1 },
-  mochi: { '--x': '27%', '--y': '65%', '--s': 0.73, zIndex: 2 },
-  miko: { '--x': '64%', '--y': '31%', '--s': 0.87, zIndex: 3 },
-  atum: { '--x': '35%', '--y': '4%', '--s': 1, zIndex: 4 },
-}
+/** Kucing duduk berjajar di puncak bukit; yang di pinggir sedikit turun mengikuti lengkung bukit. */
+const ROW: MascotId[] = ['mochi', 'atum', 'miko', 'ace']
+/** Turunnya kaki kucing dari puncak, dalam bagian tinggi puncak bukit (dihitung dari lengkung SeasonalHill). */
+const DIP = [0.11, 0, 0, 0.11]
 
 /** Isi halaman memudar, lalu latar melebur ke warna layar perkenalan. */
 const LEAVE_MS = 520
@@ -134,14 +128,13 @@ export function Welcome() {
 
       <div className={styles.art}>
         <SeasonalHill className={styles.hill} />
-        <SeasonalTree className={styles.tree} />
         <div className={styles.cats}>
-          {MASCOTS.map((mascot, index) => (
+          {ROW.map((mascot, index) => (
             <button
               type="button"
               key={mascot}
               className={styles.catButton}
-              style={{ ...delay(200 + index * 55), ...SPOT[mascot] } as CSSProperties}
+              style={{ ...delay(200 + index * 55), '--dip': DIP[index] } as CSSProperties}
               aria-label={t.welcome.pet(t.mascots[mascot].name)}
               onClick={() => pet(mascot)}
             >

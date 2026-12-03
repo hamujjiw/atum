@@ -19,8 +19,8 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  margin-top: auto;
-  padding: var(--space-8) var(--space-4) 0;
+  margin: auto 0;
+  padding: var(--space-8) var(--space-4) var(--space-4);
 }
 
 .lockup {
@@ -103,47 +103,45 @@
 }
 
 .art {
-  --cat-size: min(124px, calc((100 * var(--vw) - var(--space-6)) / 2.95));
+  --cat-size: min(132px, calc((100 * var(--vw) - var(--space-4)) / 2.72));
+  --crest-height: calc(var(--cat-size) * 0.85);
 
   position: relative;
   width: 100%;
   max-width: 100%;
-  height: calc(var(--cat-size) * 1.65);
-  margin: var(--space-6) 0 auto;
+  height: calc(var(--cat-size) + var(--space-3));
 }
 
-/* Bukit memanjang ke bawah panggung dan memudar ke latar di belakang tombol. */
+/* Bukit berlapis: puncaknya tepat di kaki kucing, tanahnya memanjang ke belakang tombol sampai bawah layar. */
 .hill {
   position: absolute;
-  top: 6%;
+  top: calc(var(--cat-size) * 0.88 - var(--crest-height) * 0.24);
   left: 0;
   width: 100%;
-  height: 150%;
-}
-
-.tree {
-  position: absolute;
-  right: -6%;
-  bottom: 56%;
-  width: auto;
-  height: calc(var(--cat-size) * 0.86);
+  height: calc(100 * var(--dvh));
 }
 
 .cats {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  height: var(--cat-size);
 }
 
 .catButton {
-  --size: calc(var(--cat-size) * var(--s));
+  --size: var(--cat-size);
 
-  position: absolute;
-  bottom: var(--y);
-  left: var(--x);
+  position: relative;
+  flex: none;
   width: calc(var(--size) * 0.656);
   height: var(--size);
-  margin-left: calc(var(--size) * -0.328);
+  margin-bottom: calc(-1 * var(--dip, 0) * var(--crest-height));
   padding: 0;
   border: 0;
   background: none;
@@ -204,8 +202,7 @@
   animation: intro-lift 640ms var(--ease-out) 900ms both;
 }
 
-.screen[data-intro] .hill,
-.screen[data-intro] .tree {
+.screen[data-intro] .hill {
   animation: scene-in 560ms var(--ease-out) 1000ms both;
 }
 
@@ -426,17 +423,13 @@
   }
 
   .art {
-    --cat-size: min(100px, calc((100 * var(--vw) - var(--space-6)) / 2.95));
-
-    margin-top: var(--space-4);
+    --cat-size: min(108px, calc((100 * var(--vw) - var(--space-4)) / 2.72));
   }
 }
 
 @media (max-width: 1023px) and (max-height: 600px) {
   .art {
     --cat-size: 84px;
-
-    margin-top: var(--space-3);
   }
 
   .lockup {
@@ -452,7 +445,7 @@
 /* HP tinggi: kucing dan bukit lebih besar supaya tidak ada ruang kosong panjang di atas tombol. */
 @media (max-width: 1023px) and (min-height: 800px) {
   .art {
-    --cat-size: min(144px, calc((100 * var(--vw) - var(--space-6)) / 2.55));
+    --cat-size: min(144px, calc((100 * var(--vw) - var(--space-4)) / 2.72));
   }
 }
 
@@ -516,15 +509,18 @@
     justify-self: center;
     width: 100%;
     max-width: 760px;
-    height: calc(var(--cat-size) * 1.9);
+    height: calc(var(--cat-size) * 1.6);
     margin: 0;
   }
 
   .hill {
     left: -12%;
     width: 124%;
-    height: 90%;
-    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    height: calc(var(--cat-size) * 0.9);
+    mask-image:
+      linear-gradient(to right, transparent, black 18%, black 82%, transparent),
+      linear-gradient(to bottom, black 60%, transparent);
+    mask-composite: intersect;
   }
 
   .actions {

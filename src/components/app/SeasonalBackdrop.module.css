@@ -2,8 +2,6 @@
 .vars {
   --season-sky: color-mix(in srgb, var(--ai-100) 70%, var(--color-background));
   --season-ink: color-mix(in srgb, var(--ai-700) 60%, var(--sumi-3));
-  --season-hill: color-mix(in srgb, var(--color-surface) 80%, var(--color-background));
-  --season-hill-2: var(--color-background);
   --season-canopy: color-mix(in srgb, var(--asagi) 40%, var(--koke-100));
   --season-canopy-light: color-mix(in srgb, var(--koke-100) 70%, var(--color-surface));
   --season-trunk: color-mix(in srgb, var(--cha) 70%, var(--color-background));
@@ -13,38 +11,58 @@
   --season-snow: var(--color-surface);
   --season-blush: var(--momo-100);
   --season-chime-band: var(--beni);
+  --season-tint: var(--ai-500);
+  --season-ribbon: color-mix(in srgb, var(--season-flora) 70%, transparent);
+  --season-flake: var(--ai-300);
+
+  /* Bukit dicampur dengan latar supaya ikut gelap di mode gelap dan tombol di atasnya tetap terbaca. */
+  --season-hill: color-mix(in srgb, var(--season-tint) 20%, var(--color-background));
+  --season-hill-back: color-mix(in srgb, var(--season-tint) 34%, var(--color-background));
+  --season-hill-far: color-mix(in srgb, var(--season-tint) 12%, var(--season-sky-end));
+  --season-ground: color-mix(in srgb, var(--season-tint) 10%, var(--color-background));
+  --season-sky-end: var(--color-background);
 }
 
 .vars:is([data-season='hanami'], [data-tone='hanami']) {
   --season-sky: color-mix(in srgb, var(--momo-100) 85%, var(--color-background));
   --season-ink: color-mix(in srgb, var(--momo) 72%, var(--cha));
-  --season-hill: color-mix(in srgb, var(--momo-100) 82%, var(--momo));
-  --season-hill-2: color-mix(in srgb, var(--momo-100) 55%, var(--color-background));
   --season-canopy: color-mix(in srgb, var(--momo-100) 72%, var(--momo));
   --season-canopy-light: color-mix(in srgb, var(--momo-100) 60%, var(--color-surface));
   --season-flora: color-mix(in srgb, var(--momo-100) 80%, var(--momo));
   --season-flora-core: var(--momo);
+  --season-tint: var(--momo);
 }
 
 .vars:is([data-season='summer'], [data-tone='summer']) {
   --season-sky: color-mix(in srgb, var(--asagi-100) 85%, var(--color-background));
   --season-ink: color-mix(in srgb, var(--koke) 70%, var(--asagi));
-  --season-hill: color-mix(in srgb, var(--koke-100) 82%, var(--matcha));
-  --season-hill-2: color-mix(in srgb, var(--koke-100) 55%, var(--color-background));
   --season-canopy: color-mix(in srgb, var(--matcha) 45%, var(--koke-100));
   --season-canopy-light: color-mix(in srgb, var(--koke-100) 60%, var(--color-surface));
   --season-flora: var(--season-canopy);
+  --season-tint: var(--koke);
+  --season-ribbon: color-mix(in srgb, var(--asagi) 45%, transparent);
 }
 
 .vars:is([data-season='autumn'], [data-tone='autumn']) {
   --season-sky: color-mix(in srgb, var(--kaki-100) 85%, var(--color-background));
   --season-ink: color-mix(in srgb, var(--kaki) 75%, var(--cha));
-  --season-hill: color-mix(in srgb, var(--kaki-100) 82%, var(--kaki));
-  --season-hill-2: color-mix(in srgb, var(--kaki-100) 55%, var(--color-background));
   --season-canopy: color-mix(in srgb, var(--beni) 72%, var(--yama));
   --season-canopy-light: var(--beni-300);
   --season-flora: color-mix(in srgb, var(--beni) 85%, var(--kaki));
   --season-flora-2: color-mix(in srgb, var(--yama) 55%, var(--beni));
+  --season-tint: var(--kaki);
+}
+
+/* Musim dingin: langit biru pucat, bukit salju putih dengan bayangan biru, supaya beda dari kertas krem. */
+.vars:is([data-season='winter'], [data-tone='winter']) {
+  --season-sky: color-mix(in srgb, var(--ai-300) 45%, var(--color-surface));
+  --season-ink: color-mix(in srgb, var(--ai-500) 70%, var(--sumi-3));
+  --season-ribbon: color-mix(in srgb, var(--ai-300) 80%, transparent);
+  --season-hill: color-mix(in srgb, var(--ai-500) 4%, var(--color-surface));
+  --season-hill-back: color-mix(in srgb, var(--ai-300) 50%, var(--color-surface));
+  --season-hill-far: color-mix(in srgb, var(--ai-300) 28%, var(--color-surface));
+  --season-ground: color-mix(in srgb, var(--ai-500) 8%, var(--color-surface));
+  --season-sky-end: color-mix(in srgb, var(--ai-100) 80%, var(--color-surface));
 }
 
 .backdrop {
@@ -55,7 +73,35 @@
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--season-sky), var(--color-background) 62%);
+  background: linear-gradient(to bottom, var(--season-sky), var(--season-sky-end) 62%);
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100%, 560px);
+  height: min(56%, 520px);
+  transform: translateX(-50%);
+}
+
+/* Bukit: puncak bergaris setinggi tetap, lalu tanah memanjang ke bawah layar. */
+.hillStack {
+  display: flex;
+  flex-direction: column;
+}
+
+.crest {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: var(--crest-height, 72px);
+}
+
+.ground {
+  flex: 1;
+  margin-top: -1px;
+  background: linear-gradient(to bottom, var(--season-hill), var(--season-ground) 260px);
 }
 
 .corner {
@@ -112,7 +158,7 @@
 .particle {
   position: absolute;
   top: -20px;
-  left: calc(8% + var(--i) * 26%);
+  left: calc(6% + var(--i) * var(--gap, 26%));
   width: 22px;
   height: 22px;
   opacity: 0;
@@ -191,6 +237,15 @@
 }
 
 @media (min-width: 1024px) {
+  /* Desktop: hiasan langit hanya di atas kucing (kolom kanan), supaya logo dan tombol di kiri tetap lega. */
+  .sky {
+    right: 0;
+    left: auto;
+    width: 50%;
+    height: 50%;
+    transform: none;
+  }
+
   .corner {
     width: clamp(260px, 26 * var(--vw), 420px);
   }
