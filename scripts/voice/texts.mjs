@@ -136,8 +136,13 @@ for (const item of read('content/items.json')) walk(item, undefined, itemPack.ge
 for (const { jp } of read('content/paw-02.json').words) add(jp, false, 1, false, 'fukuoka')
 // Paw 03 ke atas: kata, contoh kartu, dan kalimat latihan (beserta versi pelannya).
 // Paw 03–18 milik Fukuoka (paket 1); Paw 19–36 milik Hiroshima (paket unit h-u1..h-u18);
-// Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16).
+// Paw 37–52 milik Okayama (paket unit k2-u1..k2-u16); Paw 53–60 (Okayama 24 Paw) punya paket sendiri 161–168 karena
+// tidak ada unit lama untuknya.
+const OKAYAMA_EXTRA_PACK = 160
 const pawCityAndPack = (pawNum) => {
+  if (pawNum >= 53 && pawNum <= 60) {
+    return { city: 'okayama', pack: OKAYAMA_EXTRA_PACK + pawNum - 52, extended: true }
+  }
   if (pawNum >= 37 && pawNum <= 52) {
     return {
       city: 'okayama',

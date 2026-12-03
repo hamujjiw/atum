@@ -68,6 +68,7 @@ from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
 from n4.kanji_kobe import KANJI as N4_KOBE_KANJI, apply as apply_n4_kobe_kanji  # noqa: E402
 from n4.kobe_batch1 import build_kobe_batch1  # noqa: E402
+from n4.okayama24 import build_okayama24  # noqa: E402
 from pattern_markers import mislabeled  # noqa: E402
 
 # Kota 1 (Fukuoka) baru: 16 unit dalam 8 tahap, satu berkas per tahap (Restrukturisasi 2.5, langkah R2).
@@ -303,7 +304,9 @@ def write(root):
             PAW15, PAW16, PAW17, PAW18, PAW19, PAW20, PAW21, PAW22, PAW23, PAW24, PAW25, PAW26, PAW27, PAW28,
             PAW29, PAW30, PAW31, PAW32, PAW33, PAW34, PAW35, PAW36]
     add_sessions(paws)
-    okayama_paws = build_okayama_all(with_sessions=True, assume_clips=True)
+    okayama_paws = build_okayama24(with_sessions=True, assume_clips=True)
+    global OKAYAMA24_KANJI_PAW
+    OKAYAMA24_KANJI_PAW = {c['char']: int(p['id'][4:]) for p in okayama_paws for c in p['carriers']}
     bad = [(paw['id'], *item) for paw in [*paws, *okayama_paws] for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
@@ -316,6 +319,10 @@ def write(root):
     apply_n5_kanji(core.ITEMS, core.en)
     # Untuk kartu N4 Okayama, hanya daftarkan terjemahan Inggris bila teks Indonesia belum ada di kamus core.EN
     # (menghindari bentrok ejaan minor dengan kamus lama seperti "dekat": "near, nearby" vs "near").
+    # Okayama 24 Paw: kanji lama dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.
+    for entry in N4_OKAYAMA_KANJI:
+        entry['paw'] = OKAYAMA24_KANJI_PAW[entry['char']]
+        entry['pawId'] = f"paw-{entry['paw']:02d}"
     apply_n4_okayama_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v), offset=100)
     apply_n4_kobe_kanji(core.ITEMS, lambda k, v: core.EN.setdefault(k, v), offset=100 + len(N4_OKAYAMA_KANJI))
     letters_data = letters.compile_letters(units)
