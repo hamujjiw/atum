@@ -500,11 +500,11 @@ test('H4B Hiroshima Paw Map 19-36: gerbang tiket, lompat tahap, ujian kota, Tega
   expect(hirKanji).toHaveLength(46)
 })
 
-test('Okayama Paw Map 37-52: gerbang tiket, lompat tahap, ujian kota, Tegami, & 96 Kanji N4', () => {
-  // 1. Semua 16 Paw Okayama (paw-37..paw-52) terdaftar di pawCourse & okayamaPaws
-  expect(okayamaPawCourse).toHaveLength(16)
+test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 96 Kanji N4', () => {
+  // 1. Semua 24 Paw Okayama (paw-37..paw-60, Okayama 24 Paw) terdaftar di pawCourse & okayamaPaws
+  expect(okayamaPawCourse).toHaveLength(24)
   expect(okayamaPaws.map((paw) => paw.id)).toEqual(
-    Array.from({ length: 16 }, (_, i) => `paw-${i + 37}`),
+    Array.from({ length: 24 }, (_, i) => `paw-${i + 37}`),
   )
   for (const paw of okayamaPawCourse) {
     expect(coursePaw(paw.id)).toBeDefined()
@@ -531,7 +531,7 @@ test('Okayama Paw Map 37-52: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
   }
   expect(coursePawReady(paw37, viaHiroshimaDone)).toBe(true)
 
-  // 3. buildPawMap untuk Okayama: 8 tahap (3001..3008), paw-37 langsung 'current', ujian paw-okayama-ujian
+  // 3. buildPawMap untuk Okayama: 12 tahap (3001..3012), paw-37 langsung 'current', ujian paw-okayama-ujian
   const oLabels = {
     paw: () => '',
     step: () => '',
@@ -539,7 +539,7 @@ test('Okayama Paw Map 37-52: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
     exam: 'Ujian Okayama',
   }
   const oMap = buildPawMap(viaTicket, oLabels, false, 'okayama')
-  expect(oMap).toHaveLength(8)
+  expect(oMap).toHaveLength(12)
   expect(oMap[0]!.meta.id).toBe(OKAYAMA_STAGE_ID_BASE + 1)
   expect(oMap.at(-1)!.meta.id).toBe(OKAYAMA_CITY_STAGE)
   expect(oMap[0]!.units[0]!.meta.id).toBe('paw-37')

@@ -227,21 +227,21 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
   await button(page, 'Lanjut').click()
   await button(page, 'Mulai belajar').click()
   await expect(page.getByRole('heading', { name: 'Kamu lulus Okayama!' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 52!' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Langsung ke Paw 60!' })).toHaveCount(0)
   await expect
     .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight))
     .toBeLessThanOrEqual(1)
   await button(page, 'Mulai tanpa aksesori').click()
   await expect(page).toHaveURL(/\/belajar$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
-  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(52)
+  expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(60)
   // Paw pertama Kobe (61; Okayama 37–60) tidak ikut dibuka.
   expect(saved.units['paw-61']).toBeUndefined()
   await page.goto('/kota')
   for (const [name, id, total] of [
     ['Fukuoka', 'fukuoka', 18],
     ['Hiroshima', 'hiroshima', 18],
-    ['Okayama', 'okayama', 16],
+    ['Okayama', 'okayama', 24],
   ] as const) {
     const card = page.getByRole('button', { name: new RegExp('Papan stasiun ' + name) })
     await expect(card).toContainText('Selesai')
@@ -294,7 +294,7 @@ test('tes penempatan: bank setiap kota menguji semua Paw kota itu saja', async (
     const [first, count] = [
       [1, 18],
       [19, 18],
-      [37, 16],
+      [37, 24],
     ][index]!
     expect([...new Set(bank.ids)].sort()).toEqual(
       Array.from({ length: count! }, (_, n) => 'paw-' + String(first! + n).padStart(2, '0')).sort(),
@@ -588,7 +588,8 @@ const routeSkipExam = (page: Page) =>
         export const pawSkipExam = () => exam
         export const loadExam = () => Promise.resolve(null)
         export const PHASES = {}
-        export const phaseExam = () => []`,
+        export const phaseExam = () => []
+        export const homeCheckExam = () => []`,
     }),
   )
 
