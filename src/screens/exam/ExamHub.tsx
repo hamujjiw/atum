@@ -9,6 +9,7 @@ import { cx } from '@/lib/cx'
 import { contentService, localeService } from '@/services'
 import { t } from '@/strings'
 import styles from './ExamHub.module.css'
+import { practiceList } from './phaseTarget'
 
 /** Isi segmen Ujian di tab Ulangan (Rancangan Ujian bagian 6). */
 export function ExamHub() {
@@ -27,6 +28,16 @@ export function ExamHub() {
       day: 'numeric',
       month: 'short',
     })
+  const practice = practiceList(progress)
+  const practiceOpen = practice.filter((entry) => entry.open)
+  const practiceCities = [
+    ...practiceOpen
+      .reduce((groups, entry) => {
+        groups.set(entry.target.city, [...(groups.get(entry.target.city) ?? []), entry])
+        return groups
+      }, new Map<string, typeof practiceOpen>())
+      .entries(),
+  ]
   const hours = sim.nextOfficialAt
     ? Math.max(1, Math.ceil((sim.nextOfficialAt - now) / 3_600_000))
     : 0
@@ -122,6 +133,48 @@ export function ExamHub() {
         <Button variant="secondary" block onClick={() => navigate('/ujian/contoh')}>
           {t.exam.sampleStart}
         </Button>
+      </section>
+      <section className={styles.card} aria-labelledby="practice-title">
+        <div className={styles.row}>
+          <Icon name="review" size={26} className={styles.icon} />
+          <div className={styles.grow}>
+            <h2 id="practice-title" className={styles.cardTitle}>
+              {t.exam.practiceTitle}
+            </h2>
+            <p className={styles.meta}>{t.exam.practiceMeta}</p>
+          </div>
+        </div>
+        {practiceCities.map(([city, entries], index) => (
+          <details
+            key={city}
+            className={styles.cityGroup}
+            open={index === practiceCities.length - 1}
+          >
+            <summary className={styles.citySummary}>
+              <span>{t.exam.practiceCity(entries[0]!.target.cityName, entries.length)}</span>
+              <Icon name="chevronRight" size={18} className={styles.summaryIcon} />
+            </summary>
+            <ul className={styles.practice}>
+              {entries.map(({ stageId, target }) => (
+                <li key={stageId}>
+                  <button
+                    type="button"
+                    className={styles.practiceRow}
+                    onClick={() => navigate(`/ujian/latihan/${stageId}`)}
+                  >
+                    <span>{target.title}</span>
+                    <Icon name="chevronRight" size={18} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+        <p className={styles.meta}>
+          {practiceOpen.length === 0
+            ? t.exam.practiceNone
+            : t.exam.practiceLocked(practice.length - practiceOpen.length)}
+        </p>
       </section>
     </div>
   )

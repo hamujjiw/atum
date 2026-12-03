@@ -932,7 +932,7 @@ export const progressService: ProgressService = {
   async completeStageExam(result) {
     const now = Date.now()
     const state = store.getState()
-    const passed = result.score >= result.passScore
+    const passed = result.passed ?? result.score >= result.passScore
     const alreadyPassed = state.progress.units[result.examId]?.status === 'completed'
     const { items } = applyAnswers(state.srs.items, result.answers, now)
     const { nextState, outcome } = applyActivity(
@@ -955,8 +955,16 @@ export const progressService: ProgressService = {
         units: {
           ...nextState.progress.units,
           [result.examId]: {
+            ...nextState.progress.units[result.examId],
             status: passed || alreadyPassed ? 'completed' : 'inProgress',
             testScore: Math.max(previousScore, result.score),
+            ...(result.attempt
+              ? {
+                  attempts: mergeAttempts(nextState.progress.units[result.examId]?.attempts, [
+                    result.attempt,
+                  ]),
+                }
+              : {}),
           },
         },
       },

@@ -14,7 +14,7 @@ import { KanaStage } from '@/screens/kana/KanaStage'
 import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
-import { StageExamRoute } from '@/screens/lesson/StageExamRoute'
+import { PracticeExamRoute, StageExamSwitch } from '@/screens/exam/PhaseExamRoute'
 import { LevelExamRoute } from '@/screens/lesson/LevelExamRoute'
 import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
@@ -105,7 +105,7 @@ const routes: RouteObject[] = [
               { path: 'tes', element: <Placement /> },
               { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
               { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
-              { path: 'ujian-tahap/:stageId', element: <StageExamRoute /> },
+              { path: 'ujian-tahap/:stageId', element: <StageExamSwitch /> },
               { path: 'ujian-jlpt/:level', element: <LevelExamRoute /> },
               { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
               { path: 'tiket/:city', element: <TicketRoute /> },
@@ -118,6 +118,7 @@ const routes: RouteObject[] = [
           { path: 'ulangan/kilat', element: <FlashChallenge /> },
           { path: 'ujian/simulasi-n5', element: <SimulationRoute /> },
           { path: 'ujian/contoh', element: <SampleRoute /> },
+          { path: 'ujian/latihan/:stageId', element: <PracticeExamRoute /> },
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },

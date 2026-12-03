@@ -6,7 +6,9 @@ import {
   clock,
   examVerdict,
   goTo,
+  isRight,
   listenSteps,
+  N5_RULE,
   newRun,
   runSummary,
   scoreSection,
@@ -14,12 +16,13 @@ import {
   toggleFlag,
   type ExamQuestion,
   type ExamSection,
-  type ExamSectionId,
+  type PassRule,
   type SectionRun,
   type SectionScore,
 } from '@/domain/examMode'
 import { examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import { allMapPaws } from '@/domain/pawMap'
+import { useKanaInput } from '@/hooks/useKanaInput'
 import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
 import { audioService, localeService } from '@/services'
@@ -37,8 +40,6 @@ import styles from './ExamMode.module.css'
 import { JpPhrases } from './JpPhrases'
 import { useListenOnce } from './useListenOnce'
 
-const ALL_SECTIONS: ExamSectionId[] = ['kosakata', 'tatabahasa', 'mendengar']
-
 type Phase =
   | { kind: 'intro'; part: number }
   | { kind: 'break'; part: number }
@@ -46,17 +47,27 @@ type Phase =
   | { kind: 'check'; part: number }
   | { kind: 'result' }
 
+/** Jawaban per soal untuk SRS: butir yang diuji dan benar atau tidak. */
+export interface ExamItemAnswer {
+  itemIds: string[]
+  correct: boolean
+}
+
 interface ExamModeProps {
   title: string
   sections: ExamSection[]
   /** Contoh soal: tanpa waktu, tanpa nilai lulus, dan tidak mengubah progres. */
   sample?: boolean
+  /** Batas lulus (bawaan: simulasi N5). */
+  rule?: PassRule
+  /** Judul layar hasil (bawaan: hasil simulasi N5). */
+  resultTitle?: string
   /** Latihan: nilainya dicatat, tidak mengubah kelulusan (simulasi yang sudah lulus atau masih berjeda). */
   practice?: boolean
   /** Hadiah percobaan resmi yang lulus (koban dan lencana), diisi setelah hasil tersimpan. */
   reward?: ExamReward | null
   onExit: () => void
-  onFinished?: (scores: SectionScore[]) => void
+  onFinished?: (scores: SectionScore[], answers: ExamItemAnswer[]) => void
 }
 
 /** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
@@ -184,6 +195,24 @@ function Rule({
   )
 }
 
+/** Jawaban ketik: romaji langsung jadi hiragana, tersimpan setiap berubah (tanpa tombol Periksa). */
+function TypedAnswer({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  const kana = useKanaInput(onChange)
+  return (
+    <input
+      className={styles.typed}
+      lang="ja"
+      value={value}
+      aria-labelledby="exam-prompt"
+      autoComplete="off"
+      autoCapitalize="off"
+      spellCheck={false}
+      placeholder={t.exam.typePlaceholder}
+      {...kana}
+    />
+  )
+}
+
 export function ExamMode({
   title,
   sections,
@@ -192,6 +221,8 @@ export function ExamMode({
   reward = null,
   onExit,
   onFinished,
+  rule = N5_RULE,
+  resultTitle,
 }: ExamModeProps) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
@@ -215,7 +246,8 @@ export function ExamMode({
   const timed = !sample && section.minutes !== null
   const seconds = deadline === null ? null : secondsLeft(deadline, now)
   // Bagian mendengar: rekaman diputar sekali, maju saja, tanpa tandai dan tanpa daftar soal.
-  const listening = section.id === 'mendengar'
+  const listening = section.id === 'mendengar' || section.id === 'dengar'
+  const ids = sections.map((entry) => entry.id)
   const steps = useMemo(() => listenSteps(question), [question])
   const listen = useListenOnce(phase.kind === 'run' && listening ? question.id : null, steps)
 
@@ -242,7 +274,22 @@ export function ExamMode({
     )
     setScores(result)
     setPhase({ kind: 'result' })
-    onFinished?.(result)
+    const answers = sections.flatMap((entry, index) =>
+      entry.questions.flatMap((item, at) =>
+        item.items?.length
+          ? [
+              {
+                itemIds: item.items,
+                correct: isRight(
+                  item,
+                  (index === part && latest ? latest : runs[index]!).answers[at] ?? null,
+                ),
+              },
+            ]
+          : [],
+      ),
+    )
+    onFinished?.(result, answers)
   }
 
   const closeSection = (fromTimer = false) => closeSectionWith(null, fromTimer)
@@ -337,9 +384,7 @@ export function ExamMode({
         {counting && <Countdown onDone={begin} />}
         <div className={styles.head}>
           {!sample && <Cat mascot={PROCTOR} host mood="idle" size={88} label={t.exam.proctor} />}
-          {!sample && (
-            <span className={styles.chip}>{t.exam.partOf(part + 1, ALL_SECTIONS.length)}</span>
-          )}
+          {!sample && <span className={styles.chip}>{t.exam.partOf(part + 1, ids.length)}</span>}
           <h1 id="exam-part-title" className={styles.title}>
             {sample ? t.exam.sampleTitle : t.exam.sections[section.id]}
           </h1>
@@ -364,14 +409,8 @@ export function ExamMode({
         </ul>
         {!sample && (
           <ol className={styles.parts}>
-            {ALL_SECTIONS.map((id, index) => (
-              <li
-                key={id}
-                className={cx(
-                  styles.chip,
-                  index !== ALL_SECTIONS.indexOf(section.id) && styles.chipOff,
-                )}
-              >
+            {ids.map((id, index) => (
+              <li key={id} className={cx(styles.chip, index !== part && styles.chipOff)}>
                 {index + 1} {t.exam.sectionShort[id]}
               </li>
             ))}
@@ -396,7 +435,8 @@ export function ExamMode({
     )
   } else if (phase.kind === 'run' && listening) {
     const last = run.index === section.questions.length - 1
-    const chosen = run.answers[run.index] ?? null
+    const answered = run.answers[run.index] ?? null
+    const chosen = typeof answered === 'number' ? answered : null
     const playing = listen.step === null ? null : steps[listen.step]
     const forward = (answer: number | null) => {
       const next = { ...run, answers: run.answers.map((a, i) => (i === run.index ? answer : a)) }
@@ -437,7 +477,7 @@ export function ExamMode({
             <ChoiceButton
               key={`${question.id}-${index}`}
               align="center"
-              lang={question.spoken ? undefined : 'ja'}
+              lang={question.spoken || question.native ? undefined : 'ja'}
               className={cx(styles.choice, playing?.choice === index && styles.playing)}
               aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
               state={chosen === index ? 'selected' : 'idle'}
@@ -483,30 +523,40 @@ export function ExamMode({
       >
         {!question.passage && <span className={styles.chip}>{t.exam.sections[section.id]}</span>}
         <h1 id="exam-prompt" className={styles.prompt}>
-          {t.exam.prompts[question.kind]}
+          {question.ask ?? t.exam.prompts[question.kind]}
         </h1>
-        <Sentence question={question} />
-        <div
-          className={cx(
-            styles.choices,
-            question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) && styles.grid,
-          )}
-          role="group"
-          aria-labelledby="exam-prompt"
-        >
-          {question.choices.map((choice, index) => (
-            <ChoiceButton
-              key={`${question.id}-${index}`}
-              align="center"
-              lang="ja"
-              className={styles.choice}
-              state={run.answers[run.index] === index ? 'selected' : 'idle'}
-              onClick={() => answer(index)}
-            >
-              {choice}
-            </ChoiceButton>
-          ))}
-        </div>
+        {question.text && <Sentence question={question} />}
+        {question.check ? (
+          <TypedAnswer
+            key={question.id}
+            value={
+              typeof run.answers[run.index] === 'string' ? (run.answers[run.index] as string) : ''
+            }
+            onChange={(value) => update(choose(run, value))}
+          />
+        ) : (
+          <div
+            className={cx(
+              styles.choices,
+              question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) && styles.grid,
+            )}
+            role="group"
+            aria-labelledby="exam-prompt"
+          >
+            {question.choices.map((choice, index) => (
+              <ChoiceButton
+                key={`${question.id}-${index}`}
+                align="center"
+                lang={question.native ? undefined : 'ja'}
+                className={styles.choice}
+                state={run.answers[run.index] === index ? 'selected' : 'idle'}
+                onClick={() => answer(index)}
+              >
+                {choice}
+              </ChoiceButton>
+            ))}
+          </div>
+        )}
         <p className={styles.note} aria-live="polite">
           {run.answers[run.index] !== null ? t.exam.savedNote : ' '}
         </p>
@@ -568,9 +618,7 @@ export function ExamMode({
     body = (
       <section className={styles.center} aria-labelledby="exam-check-title">
         <div className={styles.head}>
-          {!sample && (
-            <span className={styles.chip}>{t.exam.partOf(part + 1, ALL_SECTIONS.length)}</span>
-          )}
+          {!sample && <span className={styles.chip}>{t.exam.partOf(part + 1, ids.length)}</span>}
           <h1 id="exam-check-title" className={styles.title}>
             {t.exam.checkTitle}
           </h1>
@@ -618,7 +666,7 @@ export function ExamMode({
       </section>
     )
   } else {
-    const verdict = examVerdict(scores)
+    const verdict = examVerdict(scores, rule)
     // Tiga jenis soal terlemah dan dua Paw sumber saja, supaya hasil muat tanpa gulir sampai tombol.
     const kinds = scores
       .flatMap((score) => score.kinds)
@@ -630,7 +678,7 @@ export function ExamMode({
     body = (
       <section className={cx(styles.center, styles.result)} aria-labelledby="exam-result-title">
         <h1 id="exam-result-title" className={styles.title}>
-          {sample ? t.exam.sampleResultTitle : t.exam.resultTitle}
+          {sample ? t.exam.sampleResultTitle : (resultTitle ?? t.exam.resultTitle)}
         </h1>
         <div className={styles.card}>
           <ResultHero
@@ -647,7 +695,7 @@ export function ExamMode({
             reward={reward}
             weakest={weakest ? t.exam.sections[weakest.id] : undefined}
           />
-          <SectionBars scores={scores} label={(id) => t.exam.sections[id]} />
+          <SectionBars scores={scores} line={rule.section} label={(id) => t.exam.sections[id]} />
         </div>
         <div className={styles.card}>
           <div className={styles.cardHead}>
@@ -691,7 +739,7 @@ export function ExamMode({
             {sections.flatMap((entry, sectionIndex) =>
               entry.questions.map((item, index) => {
                 const chosen = runs[sectionIndex]!.answers[index] ?? null
-                const right = chosen === item.answer
+                const right = isRight(item, chosen)
                 return (
                   <li key={item.id} className={styles.card}>
                     <span className={cx(styles.verdict, right ? styles.ok : styles.low)}>
@@ -714,12 +762,17 @@ export function ExamMode({
                       {chosen === null ? (
                         t.exam.skippedAnswer
                       ) : (
-                        <span lang="ja">{item.choices[chosen]}</span>
+                        <span lang={item.native ? undefined : 'ja'}>
+                          {typeof chosen === 'string' ? chosen : item.choices[chosen]}
+                        </span>
                       )}
                     </p>
                     {!right && (
                       <p className={styles.meta}>
-                        {t.exam.correctAnswer}: <span lang="ja">{item.choices[item.answer]}</span>
+                        {t.exam.correctAnswer}:{' '}
+                        <span lang={item.native ? undefined : 'ja'}>
+                          {item.check ? (item.model ?? '…') : item.choices[item.answer]}
+                        </span>
                       </p>
                     )}
                   </li>
@@ -740,7 +793,7 @@ export function ExamMode({
               aria-label={t.exam.shareCard}
               onClick={() =>
                 void shareResultCard({
-                  title: t.exam.shareTitle,
+                  title: resultTitle ?? t.exam.shareTitle,
                   ratio: verdict.ratio,
                   passed: verdict.passed,
                   scores,
