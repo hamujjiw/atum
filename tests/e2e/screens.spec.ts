@@ -69,6 +69,14 @@ for (const [width, height] of SIZES) {
     })
     await lockSheet.getByRole('button', { name: 'Tutup', exact: true }).click()
     await expect(lockSheet).toBeHidden()
+    // Pelajaran "Huruf bertitik" (#136) dibuka sebelum tes; muatnya diperiksa kana-stage.spec, di sini dilewati.
+    await page.evaluate(() => {
+      const state = JSON.parse(localStorage.getItem('atum:v1') ?? 'null')
+      state.progress.kana = { version: 1, passed: {}, ...state.progress.kana, marksLesson: true }
+      localStorage.setItem('atum:v1', JSON.stringify(state))
+    })
+    await page.reload()
+    await settled(page)
     await button(page, 'Tes kana').click()
     await expectFits(page, 'pengantar tes kana')
     await button(page, 'Lanjut').click()

@@ -454,7 +454,8 @@ export function Summary({
 }: SummaryProps) {
   useScrollTop()
   const koban = outcome.kobanGained > 0 || outcome.kobanCapped
-  const rewards = koban || extra || (!learning && items)
+  // Jumlah soal saja tidak cukup jadi layar sendiri; tanpa koban atau tambahan, ringkasan berhenti di layar sebelumnya.
+  const rewards = koban || extra
   const habit = outcome.streak.increased ? 'streak' : 'goal'
   const steps = [
     'score',
