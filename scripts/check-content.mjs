@@ -794,9 +794,23 @@ if (existsSync(voiceIndex)) {
       !file.endsWith('kana-loanwords.json')
     )
       walk(JSON.parse(readFileSync(file, 'utf8')))
+  // Bagian mendengar simulasi N5 diputar sekali tanpa teks, jadi setiap baris rekaman dan pilihan yang diucapkan wajib
+  // punya klip dengan suara pembicaranya (sama dengan scripts/voice/texts.mjs); `guide` memakai suara soal pelajaran.
+  const clipKey = (text, who) => {
+    const key = text.replace(/\s+/g, '').replace(/[。．.！!]+$/, '')
+    return who === 'guide' ? key : `${who}|${key}`
+  }
+  for (const set of read('simulasi-n5.json').sets)
+    for (const question of set.sections.mendengar ?? []) {
+      const lines = [
+        ...(question.audio ?? []).map((line) => clipKey(line.jp, line.who)),
+        ...(question.spoken ? question.choices.map((choice) => clipKey(choice, 'me')) : []),
+      ]
+      for (const key of lines) if (!(key in clips)) letterMissing.push(`${question.id}: ${key}`)
+    }
   if (letterMissing.length) {
     console.error(
-      `Galat: ${letterMissing.length} kalimat surat tanpa klip suara (${letterMissing.slice(0, 5).join(' | ')}). Jalankan npm run voice.`,
+      `Galat: ${letterMissing.length} kalimat surat atau rekaman mendengar tanpa klip suara (${letterMissing.slice(0, 5).join(' | ')}). Jalankan npm run voice.`,
     )
     process.exitCode = 1
   }

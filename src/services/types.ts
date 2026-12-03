@@ -16,6 +16,7 @@ import type { LetterScript } from '@/domain/letters'
 import type { KanaGroupId } from '@/domain/kanaGate'
 import type { CatLook } from '@/domain/catLook'
 import type { SimulationContent } from '@/domain/examMode'
+import type { ExamAttempt } from '@/domain/progressModel'
 import type { MascotId } from '@/domain/mascot'
 import type { VoiceSpeaker } from '@/domain/voice'
 import type { BuyResult, Closet } from '@/domain/closet'
@@ -378,6 +379,11 @@ export interface ProgressService {
   completeWordSession(result: KanaSessionResult): Promise<Outcome>
   completeStageExam(result: ExamResult): Promise<TestOutcome>
   completeStageSkip(result: StageSkipResult): Promise<TestOutcome>
+  /**
+   * Percobaan simulasi N5 dicatat di `progress.units['jlpt-n5'].attempts`. Percobaan resmi yang lulus menandai unit
+   * itu selesai dan menaikkan `testScore`; latihan hanya masuk riwayat.
+   */
+  completeSimulation(attempt: ExamAttempt): Promise<void>
   completeTicket(result: TicketResult): Promise<TestOutcome>
   /** Mencatat obrolan unit selesai, dan menambah hitungan di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>

@@ -3,12 +3,25 @@
  * waktu per bagian, dan hasil yang memisahkan salah dan dilewati. Dipakai ulang oleh simulasi N5, contoh soal, dan
  * nanti ujian kota, tahap, serta Belajar di rumah.
  */
+import type { MascotId } from './mascot'
 import { pawEvidence } from './paw01'
 import { allMapPaws } from './pawMap'
-import type { ProgressDoc } from './progressModel'
+import type { ExamAttempt, ProgressDoc, UnitProgress } from './progressModel'
 
 export type ExamKind =
-  'baca' | 'tulis' | 'konteks' | 'semakna' | 'pilih' | 'susun' | 'paragraf' | 'teks' | 'info'
+  | 'baca'
+  | 'tulis'
+  | 'konteks'
+  | 'semakna'
+  | 'pilih'
+  | 'susun'
+  | 'paragraf'
+  | 'teks'
+  | 'info'
+  | 'tugas'
+  | 'poin'
+  | 'situasi'
+  | 'tanggapan'
 export type ExamSectionId = 'kosakata' | 'tatabahasa' | 'mendengar'
 
 export interface ExamQuestion {
@@ -24,6 +37,10 @@ export interface ExamQuestion {
   /** Paw tempat butirnya diajarkan, untuk rincian kelemahan. */
   paws: number[]
   section?: ExamSectionId
+  /** Soal mendengar: baris rekaman (kana) dengan pembicaranya; `guide` memakai suara soal pelajaran. */
+  audio?: { who: MascotId | 'guide' | 'me'; jp: string }[]
+  /** Pilihan diucapkan kucingmu dan tampil sebagai nomor, bukan teks. */
+  spoken?: boolean
 }
 
 export interface SimulationContent {
@@ -174,4 +191,68 @@ const N5_PAWS = allMapPaws.filter((paw) => Number(paw.id.replace('paw-', '')) <=
 export function n5PawProgress(progress: ProgressDoc) {
   const done = N5_PAWS.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
   return { done, total: N5_PAWS.length, unlocked: done === N5_PAWS.length }
+}
+
+/** Unit progres simulasi N5; total dan riwayat percobaannya (Rancangan Ujian bagian 2, Skor). */
+export const SIMULATION_UNIT = 'jlpt-n5'
+/** Percobaan resmi berikutnya setelah gagal (keputusan pemilik 2 Desember 2026). */
+export const RETRY_MS = 24 * 60 * 60 * 1000
+
+/**
+ * Status simulasi: sudah lulus, riwayat, dan apakah percobaan berikutnya resmi. Percobaan resmi hanya sampai lulus,
+ * dan berjeda 24 jam setelah percobaan resmi yang gagal; selain itu percobaan menjadi latihan bebas.
+ */
+export function simulationState(unit: UnitProgress | undefined, now: number) {
+  const attempts = unit?.attempts ?? []
+  const passed = attempts.some((attempt) => attempt.official && attempt.passed)
+  const lastOfficial = attempts.filter((attempt) => attempt.official).at(-1)
+  const waitUntil =
+    !passed && lastOfficial && !lastOfficial.passed ? lastOfficial.at + RETRY_MS : null
+  const cooling = waitUntil !== null && waitUntil > now
+  return {
+    attempts,
+    passed,
+    official: !passed && !cooling,
+    nextOfficialAt: cooling ? waitUntil : null,
+    best: Math.max(0, ...attempts.filter((attempt) => attempt.official).map((a) => a.ratio)),
+  }
+}
+
+export function attemptOf(
+  set: string,
+  official: boolean,
+  scores: SectionScore[],
+  at: number,
+): ExamAttempt {
+  const verdict = examVerdict(scores)
+  return {
+    at,
+    set,
+    official,
+    ratio: verdict.ratio,
+    passed: verdict.passed,
+    sections: Object.fromEntries(
+      scores.map((score) => [
+        score.id,
+        { correct: score.correct, total: score.total, skipped: score.skipped },
+      ]),
+    ),
+  }
+}
+
+/** Langkah pemutaran sekali soal mendengar: baris rekaman, lalu pilihan yang diucapkan (`choice` nomornya). */
+export interface ListenStep {
+  text: string
+  speaker?: MascotId | 'me'
+  choice?: number
+}
+
+export function listenSteps(question: ExamQuestion): ListenStep[] {
+  const lines: ListenStep[] = (question.audio ?? []).map(({ who, jp }) =>
+    who === 'guide' ? { text: jp } : { text: jp, speaker: who },
+  )
+  const choices: ListenStep[] = question.spoken
+    ? question.choices.map((text, choice) => ({ text, speaker: 'me', choice }))
+    : []
+  return [...lines, ...choices]
 }

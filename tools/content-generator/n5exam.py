@@ -1,5 +1,5 @@
 """Simulasi N5 (docs/Rancangan_Ujian_atum.md): soal bagian 1 Kosakata dan huruf, bagian 2 Tata bahasa dan membaca,
-dan contoh soal.
+bagian 3 Mendengar, dan contoh soal.
 
 Jalankan sendiri (`python3 tools/content-generator/n5exam.py`) atau lewat build.py; menulis
 content/simulasi-n5.json. Pemeriksa di bawah menolak kanji yang belum diajarkan Paw 1 sampai 36, kata kunci yang
@@ -7,6 +7,8 @@ tidak ada di Paw yang disebut, pilihan ganda, dan huruf Latin. Bentuk salah di s
 yang belum diajarkan, karena yang diuji mengenali bentuk yang benar.
 
 Kunci teks soal sengaja `text`, bukan `jp`: bagian 1 dan 2 tidak diputar, jadi tidak ikut daftar klip suara.
+Bagian 3 menyimpan rekamannya di `audio` (baris percakapan dengan pembicaranya) dan, untuk soal yang pilihannya
+diucapkan, `spoken`; scripts/voice/texts.mjs mengambil klipnya dari sana. Teks rekaman ditulis dalam kana.
 """
 
 import json
@@ -32,15 +34,35 @@ SECTIONS = [
         'minutes': 20,
         'kinds': {'pilih': 7, 'susun': 4, 'paragraf': 4, 'teks': 3, 'info': 2},
     },
+    {
+        'id': 'mendengar',
+        'minutes': 10,
+        'kinds': {'tugas': 3, 'poin': 3, 'situasi': 3, 'tanggapan': 4},
+    },
 ]
+LISTEN_KINDS = ('tugas', 'poin', 'situasi', 'tanggapan')
+# Pembicara rekaman: suara soal pelajaran (`guide`, petugas atau orang lain), keempat kucing, dan kucingmu (`me`).
+SPEAKERS = ('guide', 'atum', 'miko', 'ace', 'mochi', 'me')
+KANA_RE = re.compile(r'^[぀-ヿー、。？！ 　]+$')
 STAR = '★'
 
 
-def q(kind, text, choices, paws, mark=None, key=None, passage=None, order=None):
+def q(kind, text, choices, paws, mark=None, key=None, passage=None, order=None, audio=None, spoken=False):
     """Pilihan pertama selalu jawaban benar; urutannya diacak tetap saat ditulis. `passage` teks bacaan bersama
-    (paragraf, teks pendek, jadwal); `order` urutan benar kepingan soal susun kalimat, hanya untuk pemeriksa."""
+    (paragraf, teks pendek, jadwal); `order` urutan benar kepingan soal susun kalimat, hanya untuk pemeriksa.
+    `audio` baris rekaman (pembicara, kana) dan `spoken` pilihan yang diucapkan (soal mendengar)."""
     return {'kind': kind, 'text': text, 'mark': mark, 'choices': choices, 'paws': paws, 'key': key,
-            'passage': passage, 'order': order}
+            'passage': passage, 'order': order, 'audio': audio, 'spoken': spoken}
+
+
+def dengar(kind, text, choices, paws, audio):
+    """Soal mendengar dengan pilihan tertulis: pertanyaan tampil sebelum rekaman diputar."""
+    return q(kind, text, choices, paws, audio=audio)
+
+
+def ucap(kind, text, choices, paws, audio=None):
+    """Soal mendengar yang pilihannya diucapkan kucingmu (`me`) dan tampil sebagai nomor 1 sampai 3."""
+    return q(kind, text, choices, paws, audio=audio or [], spoken=True)
 
 
 def susun(before, pieces, after, paws, star=2):
@@ -118,6 +140,65 @@ SET_A_2 = [
       passage=SCHEDULE),
 ]
 
+# Set A bagian 3. Rekaman diputar sekali; pertanyaan tampil lebih dulu. Teks rekaman dalam kana.
+SET_A_3 = [
+    dengar('tugas', 'ミコさんは 何時の 電車に のりますか。', ['九時四十分', '九時十分', '九時', '十時'], [10, 15, 26], [
+        ('miko', 'すみません、くじじゅっぷんの でんしゃは ありますか。'),
+        ('guide', 'くじじゅっぷんの でんしゃは もう ありません。くじよんじゅっぷんの でんしゃが あります。'),
+        ('miko', 'じゃあ、くじよんじゅっぷんの でんしゃに のります。'),
+    ]),
+    dengar('tugas', 'エースさんは 何を かいますか。',
+           ['パン ふたつと コーヒー ひとつ', 'パン ひとつと コーヒー ふたつ', 'パン ふたつと おちゃ ひとつ',
+            'パン ひとつと おちゃ ふたつ'], [4, 5, 23], [
+        ('ace', 'すみません、パンを ふたつ ください。'),
+        ('guide', 'はい。のみものは？'),
+        ('ace', 'コーヒーを ひとつ おねがいします。'),
+    ]),
+    dengar('tugas', 'モチさんは どこで まって いますか。', ['北口の まえ', '東口の まえ', '駅の 中', '北口の 中'],
+           [9, 24, 25], [
+        ('mochi', 'あした、えきの ひがしぐちで あいましょう。'),
+        ('atum', 'ひがしぐちは ひとが おおいです。きたぐちは どうですか。'),
+        ('mochi', 'いいですね。じゃあ、きたぐちの まえで まって います。'),
+    ]),
+    dengar('poin', 'エースさんは どうして 日曜日に 行きませんでしたか。',
+           ['あめでしたから', '土曜日に 行きましたから', 'えいがが すきですから', 'つまらなかったですから'],
+           [12, 18, 19, 26], [
+        ('miko', 'エースさん、どようびと にちようびは なにを しましたか。'),
+        ('ace', 'どようびは みやじまへ いきました。とても きれいでした。'),
+        ('miko', 'にちようびも いきましたか。'),
+        ('ace', 'いいえ。にちようびは あめでしたから、うちで えいがを みました。'),
+    ]),
+    dengar('poin', 'ミコさんは どうして じゅぎょうを 休みますか。',
+           ['あたまが いたいですから', 'のどが いたいですから', 'じゅぎょうが ないですから', 'ねむいですから'],
+           [11, 19, 20, 21], [
+        ('atum', 'ミコさん、どうしましたか。'),
+        ('miko', 'あたまが いたいです。ねつも あります。'),
+        ('atum', 'たいへんですね。きょうの じゅぎょうは？'),
+        ('miko', 'やすみます。くすりを のみます。'),
+    ]),
+    dengar('poin', 'モチさんは どこで 食べますか。', ['カレーの みせ', 'ラーメンの みせ', 'パンの みせ', 'きっさてん'],
+           [6, 16, 27], [
+        ('atum', 'ラーメンの みせと カレーの みせと、どちらが いいですか。'),
+        ('mochi', 'ラーメンの みせは たかいです。カレーの みせの ほうが やすいです。'),
+        ('mochi', 'じゃあ、カレーの みせで たべましょう。'),
+    ]),
+    ucap('situasi', 'みせで ねだんを ききたいです。', ['これは いくらですか。', 'これは なんですか。', 'どうぞ。'],
+         [3, 5, 27]),
+    ucap('situasi', 'びょうきの ともだちが うちへ かえります。', ['おだいじに。', 'おやすみなさい。', 'はじめまして。'],
+         [1, 11, 20]),
+    ucap('situasi', 'あさ、がっこうで 先生に あいました。', ['おはようございます。', 'こんばんは。', 'さようなら。'],
+         [1, 2, 16]),
+    ucap('tanggapan', '', ['のどが いたいです。', 'はい、そうです。', 'ありがとう。'], [1, 20],
+         [('miko', 'どうしましたか。')]),
+    ucap('tanggapan', '', ['いいですね。みましょう。', 'はい、みました。', 'いいえ、えいがです。'], [16, 17],
+         [('ace', 'あした いっしょに えいがを みませんか。')]),
+    ucap('tanggapan', '', ['わたしのです。', 'かばんです。', 'あそこです。'], [2, 3, 9],
+         [('atum', 'その かばんは だれのですか。')]),
+    ucap('tanggapan', '', ['いいえ、まだです。', 'はい、おわります。', 'いいえ、しゅくだいです。'], [12, 17, 26],
+         [('mochi', 'しゅくだいは もう おわりましたか。')]),
+]
+
+
 # Contoh soal: selalu terbuka, tanpa nilai. Butirnya tidak dipakai di set ujian.
 SAMPLES = [
     q('baca', '今日は 天気が いいです。', ['てんき', 'でんき', 'てんけ', 'てんぎ'], [18], '天気', 'てんき'),
@@ -151,10 +232,24 @@ def check(question, where, taught, words):
             kanji |= set(KANJI_RE.findall(choice))
     if kanji - taught:
         problems.append(f'{where}: kanji belum diajarkan {sorted(kanji - taught)}')
-    if len(set(question['choices'])) != len(question['choices']) or len(question['choices']) != 4:
-        problems.append(f'{where}: pilihan harus 4 dan berbeda')
-    if any(LATIN_RE.search(s) for s in [question['text'], passage, *question['choices']]):
+    count = 3 if question['spoken'] else 4
+    if len(set(question['choices'])) != len(question['choices']) or len(question['choices']) != count:
+        problems.append(f'{where}: pilihan harus {count} dan berbeda')
+    audio = [line for _, line in question['audio'] or []]
+    if any(LATIN_RE.search(s) for s in [question['text'], passage, *question['choices'], *audio]):
         problems.append(f'{where}: ada huruf Latin')
+    if question['kind'] in LISTEN_KINDS:
+        if not question['spoken'] and not audio:
+            problems.append(f'{where}: soal mendengar tanpa rekaman')
+        if question['kind'] == 'tanggapan' and (len(audio) != 1 or question['text']):
+            problems.append(f'{where}: tanggapan cepat harus satu kalimat rekaman tanpa teks')
+        if question['kind'] != 'tanggapan' and not question['text']:
+            problems.append(f'{where}: soal mendengar tanpa pertanyaan')
+        if any(who not in SPEAKERS for who, _ in question['audio'] or []):
+            problems.append(f'{where}: pembicara tidak dikenal')
+        for line in audio + (question['choices'] if question['spoken'] else []):
+            if not KANA_RE.match(line):
+                problems.append(f'{where}: rekaman harus kana: {line}')
     if question['mark'] is not None and question['mark'] not in question['text']:
         problems.append(f'{where}: bagian bergaris tidak ada di kalimat')
     if question['kind'] == 'konteks' and '（　）' not in question['text']:
@@ -192,6 +287,11 @@ def render(questions, prefix):
             entry['mark'] = question['mark']
         if question['passage']:
             entry['passage'] = question['passage']
+        order = order if len(question['choices']) == 4 else [j for j in order if j < len(question['choices'])]
+        if question['audio']:
+            entry['audio'] = [{'who': who, 'jp': line} for who, line in question['audio']]
+        if question['spoken']:
+            entry['spoken'] = True
         entry['choices'] = [question['choices'][j] for j in order]
         entry['answer'] = order.index(0)
         entry['paws'] = question['paws']
@@ -202,7 +302,7 @@ def render(questions, prefix):
 def build():
     taught, words = load_paws()
     problems = []
-    parts = [(SECTIONS[0], SET_A), (SECTIONS[1], SET_A_2)]
+    parts = [(SECTIONS[0], SET_A), (SECTIONS[1], SET_A_2), (SECTIONS[2], SET_A_3)]
     for section, questions in parts:
         counts = {}
         for i, question in enumerate(questions, 1):
@@ -223,6 +323,7 @@ def build():
         'sets': [{'id': 'a', 'sections': {
             'kosakata': render(SET_A, 'n5-a-kosakata'),
             'tatabahasa': render(SET_A_2, 'n5-a-tatabahasa'),
+            'mendengar': render(SET_A_3, 'n5-a-mendengar'),
         }}],
         'samples': [{**entry, 'section': 'kosakata'} for entry in render(SAMPLES, 'n5-contoh')],
     }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { BottomSheet, Button, ChoiceButton, Icon, IconButton, Modal } from '@/components/ui'
 import {
@@ -6,6 +6,7 @@ import {
   clock,
   examVerdict,
   goTo,
+  listenSteps,
   N5_PASS_SECTION,
   newRun,
   runSummary,
@@ -20,9 +21,10 @@ import {
 } from '@/domain/examMode'
 import { allMapPaws } from '@/domain/pawMap'
 import { cx } from '@/lib/cx'
-import { localeService } from '@/services'
+import { audioService, localeService } from '@/services'
 import { t } from '@/strings'
 import styles from './ExamMode.module.css'
+import { useListenOnce } from './useListenOnce'
 
 const ALL_SECTIONS: ExamSectionId[] = ['kosakata', 'tatabahasa', 'mendengar']
 
@@ -37,6 +39,8 @@ interface ExamModeProps {
   sections: ExamSection[]
   /** Contoh soal: tanpa waktu, tanpa nilai lulus, dan tidak mengubah progres. */
   sample?: boolean
+  /** Latihan: nilainya dicatat, tidak mengubah kelulusan (simulasi yang sudah lulus atau masih berjeda). */
+  practice?: boolean
   onExit: () => void
   onFinished?: (scores: SectionScore[]) => void
 }
@@ -136,7 +140,7 @@ function Rule({
   icon,
   children,
 }: {
-  icon: 'check' | 'flag' | 'clock' | 'lock'
+  icon: 'check' | 'flag' | 'clock' | 'lock' | 'volume' | 'chevronRight'
   children: ReactNode
 }) {
   return (
@@ -147,7 +151,7 @@ function Rule({
   )
 }
 
-export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamModeProps) {
+export function ExamMode({ title, sections, sample, practice, onExit, onFinished }: ExamModeProps) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
   const [runs, setRuns] = useState<SectionRun[]>(() =>
@@ -167,11 +171,22 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
   const question = section.questions[run.index]!
   const timed = !sample && section.minutes !== null
   const seconds = deadline === null ? null : secondsLeft(deadline, now)
+  // Bagian mendengar: rekaman diputar sekali, maju saja, tanpa tandai dan tanpa daftar soal.
+  const listening = section.id === 'mendengar'
+  const steps = useMemo(() => listenSteps(question), [question])
+  const listen = useListenOnce(phase.kind === 'run' && listening ? question.id : null, steps)
+
+  useEffect(() => {
+    if (phase.kind !== 'intro' || !listening) return
+    audioService.preload(
+      section.questions.flatMap(listenSteps).map(({ text, speaker }) => ({ text, speaker })),
+    )
+  }, [phase.kind, listening, section])
 
   const update = (next: SectionRun) =>
     setRuns((all) => all.map((entry, index) => (index === part ? next : entry)))
 
-  const closeSection = (fromTimer = false) => {
+  const closeSectionWith = (latest: SectionRun | null, fromTimer = false) => {
     setListOpen(false)
     setDeadline(null)
     if (fromTimer) setTimedOut(true)
@@ -179,11 +194,15 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
       setPhase({ kind: 'intro', part: part + 1 })
       return
     }
-    const result = sections.map((entry, index) => scoreSection(entry, runs[index]!.answers))
+    const result = sections.map((entry, index) =>
+      scoreSection(entry, (index === part && latest ? latest : runs[index]!).answers),
+    )
     setScores(result)
     setPhase({ kind: 'result' })
     onFinished?.(result)
   }
+
+  const closeSection = (fromTimer = false) => closeSectionWith(null, fromTimer)
 
   // Penutup bagian terbaru untuk penghitung waktu, yang hanya dipasang ulang saat batas waktunya berganti.
   const closeRef = useRef(closeSection)
@@ -230,7 +249,11 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
   const top = (
     <header className={styles.top}>
       <IconButton icon="close" label={t.exam.close} onClick={exit} />
-      {phase.kind === 'run' ? (
+      {phase.kind === 'run' && listening ? (
+        <span className={styles.topTitle}>
+          {t.exam.questionOf(run.index + 1, section.questions.length)}
+        </span>
+      ) : phase.kind === 'run' ? (
         <button
           type="button"
           className={styles.qbtn}
@@ -268,7 +291,14 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
         </div>
         <ul className={styles.card}>
           <Rule icon="check">{t.exam.rules.saved}</Rule>
-          <Rule icon="flag">{t.exam.rules.flag}</Rule>
+          {listening ? (
+            <>
+              <Rule icon="volume">{t.exam.rules.listenOnce}</Rule>
+              <Rule icon="chevronRight">{t.exam.rules.noBack}</Rule>
+            </>
+          ) : (
+            <Rule icon="flag">{t.exam.rules.flag}</Rule>
+          )}
           {timed && <Rule icon="clock">{t.exam.rules.time}</Rule>}
           <Rule icon="lock">{sample ? t.exam.rules.sample : t.exam.rules.bare}</Rule>
         </ul>
@@ -292,6 +322,87 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
           {sample ? t.exam.startSample : t.exam.startSection(part + 1)}
         </Button>
       </section>
+    )
+  } else if (phase.kind === 'run' && listening) {
+    const last = run.index === section.questions.length - 1
+    const chosen = run.answers[run.index] ?? null
+    const playing = listen.step === null ? null : steps[listen.step]
+    const forward = (answer: number | null) => {
+      const next = { ...run, answers: run.answers.map((a, i) => (i === run.index ? answer : a)) }
+      if (last) {
+        setRuns((all) => all.map((entry, index) => (index === part ? next : entry)))
+        closeSectionWith(next)
+      } else update(goTo(next, run.index + 1))
+    }
+    body = (
+      <section
+        className={cx(styles.question, !question.spoken && styles.reading)}
+        aria-labelledby="exam-prompt"
+      >
+        <p
+          className={cx(styles.listen, playing && styles.listenOn)}
+          role="status"
+          data-listen={listen.done ? 'done' : playing ? 'playing' : 'wait'}
+        >
+          <Icon name="volume" size={18} />
+          {listen.done ? t.exam.listenDone : playing ? t.exam.listenPlaying : t.exam.listenWait}
+        </p>
+        <h1 id="exam-prompt" className={styles.prompt}>
+          {t.exam.prompts[question.kind]}
+        </h1>
+        {question.text && (
+          <p className={styles.sentence} lang="ja">
+            {question.text}
+          </p>
+        )}
+        <div
+          className={cx(
+            styles.choices,
+            question.spoken
+              ? styles.spoken
+              : question.choices.every((choice) => [...choice].length <= SHORT_CHOICE) &&
+                  styles.grid,
+          )}
+          role="group"
+          aria-labelledby="exam-prompt"
+        >
+          {question.choices.map((choice, index) => (
+            <ChoiceButton
+              key={`${question.id}-${index}`}
+              align="center"
+              lang={question.spoken ? undefined : 'ja'}
+              className={cx(styles.choice, playing?.choice === index && styles.playing)}
+              aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
+              state={chosen === index ? 'selected' : 'idle'}
+              onClick={() => update(choose(run, index))}
+            >
+              {question.spoken ? index + 1 : choice}
+            </ChoiceButton>
+          ))}
+        </div>
+        <p className={styles.note} aria-live="polite">
+          {chosen !== null ? t.exam.savedNote : ' '}
+        </p>
+        <div className={styles.stack}>
+          <Button block disabled={chosen === null} onClick={() => forward(chosen)}>
+            {last ? t.exam.finishSection : t.exam.next}
+          </Button>
+          <Button variant="secondary" block onClick={() => forward(null)}>
+            {t.exam.dontKnow}
+          </Button>
+        </div>
+      </section>
+    )
+    aside = (
+      <aside className={styles.aside} aria-label={t.exam.listTitle}>
+        {timer}
+        <div className={styles.card}>
+          <h2 className={styles.cardTitle}>
+            {t.exam.questionOf(run.index + 1, section.questions.length)}
+          </h2>
+          <p className={styles.meta}>{t.exam.rules.noBack}</p>
+        </div>
+      </aside>
     )
   } else if (phase.kind === 'run') {
     const last = run.index === section.questions.length - 1
@@ -457,6 +568,13 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
                   {verdict.passed ? t.exam.passed : t.exam.notPassed}
                 </span>
                 <p className={styles.meta}>{t.exam.passRule}</p>
+                <p className={styles.meta}>
+                  {practice
+                    ? t.exam.practiceNote
+                    : verdict.passed
+                      ? t.exam.official
+                      : t.exam.nextOfficial(24)}
+                </p>
               </div>
             )}
           </div>
@@ -520,6 +638,22 @@ export function ExamMode({ title, sections, sample, onExit, onFinished }: ExamMo
                       {index + 1} · {right ? t.exam.right : t.exam.wrong}
                     </span>
                     <Sentence question={item} />
+                    {item.audio && (
+                      <p className={styles.passage} lang="ja">
+                        <span className={styles.meta} lang={localeService.locale}>
+                          {t.exam.transcript}
+                        </span>
+                        {'\n'}
+                        {item.audio.map((line) => line.jp).join('\n')}
+                      </p>
+                    )}
+                    {item.spoken && (
+                      <ol className={styles.spokenList} lang="ja">
+                        {item.choices.map((choice, choiceIndex) => (
+                          <li key={choiceIndex}>{choice}</li>
+                        ))}
+                      </ol>
+                    )}
                     <p className={styles.meta}>
                       {t.exam.yourAnswer}:{' '}
                       {chosen === null ? (

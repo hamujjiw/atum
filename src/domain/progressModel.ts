@@ -17,11 +17,26 @@ export interface LessonProgress {
   cpmBest?: number
 }
 
+/** Satu percobaan ujian bermode ujian (simulasi N5): skor total dan per bagian. */
+export interface ExamAttempt {
+  /** Waktu selesai (ms), sekaligus kunci saat progres dua perangkat digabung. */
+  at: number
+  /** Set soal yang dipakai (dipakai bergiliran). */
+  set: string
+  /** Percobaan resmi menentukan kelulusan; latihan hanya dicatat. */
+  official: boolean
+  ratio: number
+  passed: boolean
+  sections: Record<string, { correct: number; total: number; skipped: number }>
+}
+
 export interface UnitProgress {
   status: 'inProgress' | 'completed'
   testScore?: number
   /** Ditandai selesai oleh migrasi dari kurikulum lama, bukan dikerjakan. */
   fromLegacy?: boolean
+  /** Riwayat percobaan ujian bermode ujian, paling lama di depan (Rancangan Ujian bagian 6). */
+  attempts?: ExamAttempt[]
 }
 
 export interface ProgressDoc {

@@ -202,16 +202,51 @@ for (const viewport of [
     await expect(page.getByRole('heading', { name: 'Semua soal sudah dijawab' })).toBeVisible()
     await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
 
+    // Bagian 3 Mendengar (Rancangan Ujian bagian 2a): rekaman diputar sekali, maju saja tanpa tandai dan tanpa
+    // kembali, dan "Nggak tahu, lanjut" melewati soal.
+    await expect(page.getByRole('heading', { name: 'Mendengar' })).toBeVisible()
+    await expect(page.getByText('13 soal · 10 menit')).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Mulai bagian 3' }).click()
+    await expect(page.getByRole('timer')).toHaveText(/^(10:00|09:5\d)$/)
+    for (let index = 0; index < 13; index += 1) {
+      await expect(page.getByText(`Soal ${index + 1}/13`).first()).toBeVisible()
+      await fitsWithoutScroll(page)
+      await noAids(page)
+      await expect(page.getByRole('status').filter({ hasText: /Rekaman/ })).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Sebelumnya' })).toHaveCount(0)
+      await expect(page.getByRole('button', { name: /^Tandai soal/ })).toHaveCount(0)
+      if (index % 4 === 3) {
+        await page.getByRole('button', { name: 'Nggak tahu, lanjut' }).click()
+        continue
+      }
+      const next = page.getByRole('button', {
+        name: index === 12 ? 'Selesaikan bagian' : 'Berikutnya',
+      })
+      await expect(next).toBeDisabled()
+      await page.getByRole('group').getByRole('button').first().click()
+      await next.click()
+    }
+
     await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
-    await expect(page.getByText(/^\d+\/13$/)).toBeVisible()
+    await expect(page.getByText(/^\d+\/13$/)).toHaveCount(2)
     await expect(page.getByText(/^\d+\/20$/)).toBeVisible()
     await expect(page.getByText('Perlu diulang')).toBeVisible()
     await page.getByRole('button', { name: 'Lihat soal' }).click()
     await expect(page.getByText('Dilewati').first()).toBeVisible()
 
-    // Simulasi belum menyimpan progres sampai ketiga bagian ada.
-    await page.waitForTimeout(1500)
-    expect(Object.keys((server.tables.progress.get(RINA.id)?.units as object) ?? {})).toEqual([])
+    // Ketiga bagian ada, jadi percobaan resmi tersimpan di riwayat (sebelumnya simulasi belum menyimpan progres).
+    await expect
+      .poll(() => {
+        const units = server.tables.progress.get(RINA.id)?.units as
+          Record<string, { attempts?: { official: boolean; set: string }[] }> | undefined
+        return units?.['jlpt-n5']?.attempts?.map(({ official, set }) => ({ official, set }))
+      })
+      .toEqual([{ official: true, set: 'a' }])
+    await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+    await expect(page.getByText('Percobaan sebelumnya')).toBeVisible()
+    // Percobaan resmi berikutnya berjeda 24 jam (atau sudah lulus): tombolnya jadi latihan.
+    await expect(page.getByRole('button', { name: 'Mulai latihan' })).toBeVisible()
   })
 }
 
@@ -227,6 +262,9 @@ test('ujian: waktu habis menutup bagian dan soal yang belum dijawab dihitung', a
   await expect(page.getByText('Waktu habis. Bagian ini ditutup.')).toBeVisible()
   await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
   await page.clock.runFor(20 * 60_000 + 2000)
+  await expect(page.getByRole('heading', { name: 'Mendengar' })).toBeVisible()
+  await page.getByRole('button', { name: 'Mulai bagian 3' }).click()
+  await page.clock.runFor(10 * 60_000 + 2000)
   await expect(page.getByRole('heading', { name: 'Hasil simulasi N5' })).toBeVisible()
   await expect(page.getByText('0/20', { exact: true })).toBeVisible()
   await expect(page.getByText(/dilewati/).first()).toBeVisible()
