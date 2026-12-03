@@ -104,7 +104,11 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
   await expect(page.getByText('Belum lulus', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: /Simpan/ })).toHaveCount(0)
   await expect(page.getByText('Belum lolos, coba lagi besok')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Buka Paw' }).first()).toBeVisible()
+  // Soal tulis yang dikosongkan dihitung salah, jadi ikut di Perlu diulang bersama dengar dan baca.
+  for (const kind of ['Dengar kalimat', 'Baca kalimat', 'Tulis kalimat'])
+    await expect(page.getByText(kind, { exact: true })).toBeVisible()
+  // Buka Paw hanya dari Hasil per Paw: kartu Perlu diulang tanpa baris Paw.
+  await expect(page.getByRole('button', { name: 'Buka Paw' })).toHaveCount(1)
   await expect
     .poll(async () => (await units(page)).units['rumah:paw-02']?.status)
     .toBe('inProgress')

@@ -92,6 +92,7 @@ export function HomeCheckRoute() {
         sections={sections}
         rule={{ total: 0, section: 0 }}
         shareable={false}
+        weakPaws={false}
         resultHead={verdicts && <HomeHead verdicts={verdicts} />}
         onExit={() => navigate(back)}
         onFinished={(_scores, answers, results) => {

@@ -79,6 +79,8 @@ interface ExamModeProps {
   resultHead?: ReactNode
   /** Tombol Simpan kartu hasil (bawaan ada; kartu itu khusus simulasi dan ujian kota). */
   shareable?: boolean
+  /** Baris Paw sumber di kartu Perlu diulang (Belajar di rumah sudah menautkan Paw di hasil per Paw). */
+  weakPaws?: boolean
 }
 
 /** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
@@ -239,6 +241,7 @@ export function ExamMode({
   resultExtra,
   resultHead,
   shareable = true,
+  weakPaws = true,
 }: ExamModeProps) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
@@ -693,13 +696,16 @@ export function ExamMode({
   } else {
     const counted = examVerdict(scores, rule)
     const verdict = counted
-    // Tiga jenis soal terlemah dan dua Paw sumber saja, supaya hasil muat tanpa gulir sampai tombol.
+    // Tiga jenis soal terlemah dan dua Paw sumber saja, supaya hasil muat tanpa gulir sampai tombol. Tanpa baris Paw,
+    // semua jenis yang salah ikut tampil (Belajar di rumah punya tiga jenis: dengar, baca, tulis).
     const kinds = scores
       .flatMap((score) => score.kinds)
       .filter((kind) => kind.correct < kind.total)
       .sort((a, b) => a.correct / a.total - b.correct / b.total)
-      .slice(0, desktop ? 3 : 2)
-    const paws = [...new Set(scores.flatMap((score) => score.paws))].slice(0, desktop ? 2 : 1)
+      .slice(0, weakPaws ? (desktop ? 3 : 2) : undefined)
+    const paws = weakPaws
+      ? [...new Set(scores.flatMap((score) => score.paws))].slice(0, desktop ? 2 : 1)
+      : []
     const weakest = scores.length > 1 ? [...scores].sort((a, b) => a.ratio - b.ratio)[0] : null
     body = (
       <section className={cx(styles.center, styles.result)} aria-labelledby="exam-result-title">
