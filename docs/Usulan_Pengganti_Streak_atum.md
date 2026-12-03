@@ -1,6 +1,16 @@
 # Usulan Pengganti Streak Harian atum
 
-Status: **usulan untuk diskusi pemilik** (belum ada kode yang ditulis).
+Status: **Keputusan pemilik disetujui (3 Desember 2026) — Konsep B: Hari Istirahat Kucing ("Kucing Tidur Siang")**. Belum ada kode yang ditulis pada dokumen ini; implementasi dikerjakan pada PR terpisah mengikuti spesifikasi di bawah.
+
+## Keputusan pemilik & spesifikasi final (Konsep B)
+
+1. **Perolehan & batas simpan:** setiap **4 hari belajar** memberi **1 hari istirahat** otomatis (gratis, tidak dijual dengan koban atau uang), dengan batas simpan maksimal **2 hari istirahat**. Pengguna baru mulai dari **0** (terisi setelah 4 hari belajar pertama).
+2. **Efek ke penghitung hari:** hari istirahat **hanya menahan rangkaian** agar tidak jatuh ke 0, **tidak menambah angka hari belajar** (contoh: 5 hari belajar → 1 hari istirahat → belajar lagi = **6 hari**). Jika hari istirahat habis dan pengguna melewatkan hari lagi, rangkaian kembali mulai dari 1 saat belajar berikutnya dengan pesan hangat.
+3. **Ikon & visual:** ikon bar atas (`StatsBar`) diganti dari api (`flame`) menjadi **jejak paw**. Di lembar detail, hari istirahat ditandai sebagai kucing tidur siang dengan keterangan hangat (*"Kemarin kamu istirahat, kucingmu ikut tidur siang. Harimu tetap aman."* / EN: *"You took a rest day yesterday, so your cat napped too. Your streak is still safe."*).
+4. **Lencana `streak-7`:** tetap mensyaratkan **7 hari belajar dalam satu rangkaian** (hari istirahat ikut menjaga rangkaian agar tidak putus). Pemilik lencana `streak-7` yang sudah ada tidak terpengaruh.
+5. **Perhitungan deterministik & data progres:** rangkaian aktif, saldo hari istirahat tersisa (`0..2`), dan daftar tanggal istirahat dihitung **deterministik murni dari `user.history`** (menelusuri tanggal-tanggal aktif secara berurutan di zona waktu perangkat). Tidak perlu kolom/migrasi baru di Supabase, tidak menaikkan `CURRICULUM_VERSION`, dan hasil di dua perangkat selalu identik setelah `mergeAccountState` menggabung `user.history`.
+
+---
 
 ## Masalah streak harian sekarang
 
@@ -11,7 +21,7 @@ Dampaknya bagi pembelajar:
 - **Belajar sekadar "menyelamatkan api":** pengguna membuka sesi tercepat hanya agar angka tidak putus, bukan karena benar-benar menyerap materi.
 - **Kurang selaras dengan belajar mandiri:** atum mendukung belajar dari Buku Paw / catatan di rumah; ada hari-hari pengguna belajar di kertas lalu baru tes di aplikasi besoknya.
 
-Berikut 4 konsep pengganti atau pelengkap streak untuk dipilih pemilik.
+Berikut 4 konsep yang dibandingkan sebelum pemilik memilih **Konsep B**.
 
 ---
 
@@ -132,9 +142,3 @@ Berikut 4 konsep pengganti atau pelengkap streak untuk dipilih pemilik.
 | Kemiripan dengan identitas atum | Tinggi | Tinggi (kucing tidur) | Sangat tinggi (cap stasiun) | Sangat tinggi |
 | Perubahan database / migrasi | Tidak perlu | Tidak perlu (jika deterministik) | Tidak perlu | Tidak perlu |
 | Risiko konflik sinkronisasi | Sangat rendah | Rendah | Sangat rendah | Sangat rendah |
-
-## Keputusan yang diperlukan dari pemilik
-
-1. Pilih salah satu konsep utama (**A**, **B**, **C**, atau **D**), atau kombinasi bagian tertentu.
-2. Untuk lencana lama `streak-7`: apakah tetap ada (diubah syaratnya mengikuti konsep terpilih) atau dipertahankan sebagai "7 hari belajar total / berturut-turut"?
-3. Apakah ikon api (`flame`) di bar atas diganti menjadi ikon jejak paw / cap, atau tetap api?
