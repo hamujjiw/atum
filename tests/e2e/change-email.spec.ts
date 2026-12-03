@@ -117,7 +117,7 @@ test('akun email dapat meminta ganti email dan melihat pesan galat yang sesuai',
   await input.fill('rina.baru@atum.test')
   await submit.click()
   await expect(dialog.getByRole('status')).toHaveText(
-    'Cek email barumu untuk mengonfirmasi perubahan.',
+    'Cek email barumu (dan email lamamu) untuk mengonfirmasi perubahan.',
   )
   expect(cloud.emailChanges).toEqual(['rina.baru@atum.test'])
 })

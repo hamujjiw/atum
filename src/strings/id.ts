@@ -1656,7 +1656,7 @@ export const t = {
     changeEmailPlaceholder: 'nama@contoh.com',
     changeEmailSend: 'Kirim tautan konfirmasi',
     changeEmailSending: 'Mengirim...',
-    changeEmailSent: 'Cek email barumu untuk mengonfirmasi perubahan.',
+    changeEmailSent: 'Cek email barumu (dan email lamamu) untuk mengonfirmasi perubahan.',
     changeEmailSame: 'Email baru sama dengan email sekarang.',
     changeEmailInvalid: 'Format email belum benar.',
     changeEmailTaken: 'Email ini sudah dipakai akun lain.',

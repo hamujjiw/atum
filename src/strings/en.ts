@@ -1628,7 +1628,7 @@ export const t: Strings = {
     changeEmailPlaceholder: 'name@example.com',
     changeEmailSend: 'Send confirmation link',
     changeEmailSending: 'Sending...',
-    changeEmailSent: 'Check your new email to confirm the change.',
+    changeEmailSent: 'Check your new email (and your old one) to confirm the change.',
     changeEmailSame: 'That’s the same as your current email.',
     changeEmailInvalid: 'That doesn’t look like a valid email.',
     changeEmailTaken: 'That email is already used by another account.',
