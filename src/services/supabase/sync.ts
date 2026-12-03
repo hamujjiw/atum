@@ -217,13 +217,31 @@ const SRS_KEYS = ['user_id', 'items', 'words', 'kanji'] as const
 export function createSync(supabase: SupabaseClient) {
   let connectedUid: string | null = null
   let connecting: Promise<void> | null = null
+  let connectingUid: string | null = null
+  // Naik setiap kali akun yang disambungkan berganti: sambungan atau sinkron akun lama yang masih berjalan berhenti
+  // tanpa menerapkan atau mengirim apa pun (keputusan 3 Desember 2026, ganti akun tanpa keluar).
+  let epoch = 0
+  // Akun yang baru diputus `handover`: masuk lagi ke akun yang sama dari data demo tetap dikenali sebagai demo.
+  let handedOver: string | null = null
   let timer: number | undefined
   let applying = false
   let syncing: Promise<void> | null = null
   let again = false
   let lastSync = 0
 
+  /** Pemilik sesi Supabase yang sedang aktif; baris akun lain tidak boleh ditarik atau dikirim dengan token ini. */
+  async function sessionUid(): Promise<string | null> {
+    const { data } = await supabase.auth.getSession()
+    return data.session?.user.id ?? null
+  }
+
+  async function ownSession(uid: string) {
+    if ((await sessionUid()) !== uid) throw new Error('session-changed')
+  }
+
   async function pull(uid: string): Promise<Remote | null> {
+    // Dengan token akun lain RLS mengembalikan hasil kosong, yang bisa disangka akun baru.
+    await ownSession(uid)
     const [profile, progress, srs] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
       supabase.from('progress').select('*').eq('user_id', uid).maybeSingle(),
@@ -296,6 +314,7 @@ export function createSync(supabase: SupabaseClient) {
   }
 
   async function push(rows: Rows) {
+    await ownSession(rows.profile.id)
     const results = await Promise.all([
       supabase.from('profiles').upsert(rows.profile),
       supabase.from('progress').upsert(rows.progress),
@@ -335,6 +354,7 @@ export function createSync(supabase: SupabaseClient) {
   async function syncOnce() {
     window.clearTimeout(timer)
     const uid = connectedUid
+    const mine = epoch
     if (!uid || store.getState().auth.uid !== uid) return
     let remote: Remote | null
     try {
@@ -343,7 +363,7 @@ export function createSync(supabase: SupabaseClient) {
       return // Offline: tetap ditandai belum terkirim.
     }
     const local = store.getState()
-    if (connectedUid !== uid || local.auth.uid !== uid || !local.user) return
+    if (mine !== epoch || connectedUid !== uid || local.auth.uid !== uid || !local.user) return
     const meta = readMeta()
     const dirty = meta?.uid === uid && meta.dirty
     let next = local
@@ -459,13 +479,19 @@ export function createSync(supabase: SupabaseClient) {
    * lalu gabungannya dikirim kalau berbeda dari akun. Akun yang masih kosong mengambil progres di perangkat
    * (misalnya progres tamu), jadi tidak ada yang hilang saat baru membuat akun.
    */
-  async function run(session: Session, name?: string) {
+  async function run(session: Session, mine: number, name?: string) {
     const uid = session.user.id
+    const stale = () => mine !== epoch
     const info = account(session.user, name)
     const local = store.getState()
     const meta = readMeta()
     // Tab ini masih tersambung ke akun ini tapi datanya sudah diganti (preset demo): itu bukan progres tamu.
-    const demo = local.demo.admin === true || (local.auth.uid !== uid && connectedUid === uid)
+    // Data akun lain di perangkat ini (masuk akun B tanpa keluar dari A) juga tidak pernah dibawa ke akun ini.
+    const foreign = local.auth.status === 'linked' && !!local.auth.uid && local.auth.uid !== uid
+    const demo =
+      local.demo.admin === true ||
+      foreign ||
+      (local.auth.uid !== uid && (connectedUid === uid || handedOver === uid))
     const own = local.auth.uid === uid && !demo
     const unsent = own && meta?.uid === uid && meta.dirty
     let remote: Remote | null
@@ -475,12 +501,14 @@ export function createSync(supabase: SupabaseClient) {
     try {
       remote = await retried(() => pull(uid))
     } catch (error) {
+      if (stale()) return
       // Offline tapi perangkat ini memang milik akun ini: lanjut dengan data di perangkat.
       if (local.auth.uid !== uid) throw error
       connectedUid = uid
       return
     }
     const auth = { status: 'linked', provider: info.provider, uid, admin: await admin } as const
+    if (stale()) return
     // Perangkat lama (aplikasi sebelum rilis N5) bisa mengirim data versi lama ke akun setelah perangkat ini sudah
     // memakai versi sekarang. Data akun itu tidak boleh me-reset progres versi sekarang di perangkat ini: progres
     // lokal dipertahankan dan dikirim balik.
@@ -535,6 +563,7 @@ export function createSync(supabase: SupabaseClient) {
     next = store.getState()
     connectedUid = uid
     lastSync = Date.now()
+    if (stale()) return
     // Progres akun dari kurikulum lama di-reset, lemarinya dimigrasi, atau ada progres dari perangkat ini:
     // kirim supaya akun ikut berganti.
     const rows = rowsOf(uid, next)
@@ -546,7 +575,7 @@ export function createSync(supabase: SupabaseClient) {
     else writeMeta({ uid, dirty: true })
     try {
       await push(rows)
-      markBase(uid, next, store.getState() !== next)
+      if (!stale()) markBase(uid, next, store.getState() !== next)
     } catch {
       // Tetap ditandai belum terkirim; dikirim lagi saat online atau aplikasi dibuka lagi.
     }
@@ -561,14 +590,40 @@ export function createSync(supabase: SupabaseClient) {
       const uid = session.user.id
       if (connectedUid === uid && (!signIn || store.getState().auth.uid === uid))
         return Promise.resolve()
-      connecting ??= run(session, name).finally(() => {
-        connecting = null
-      })
-      return connecting
+      if (connecting && connectingUid === uid) return connecting
+      // Akun lain sedang disambungkan (sesi lama yang dipulihkan saat halaman dibuka): sambungan itu dibatalkan,
+      // lalu akun ini disambungkan sesudahnya, tidak menumpang janji milik akun lain.
+      epoch += 1
+      const mine = epoch
+      const before = connecting?.catch(() => undefined) ?? Promise.resolve()
+      connectingUid = uid
+      const current: Promise<void> = before
+        .then(() => run(session, mine, name))
+        .finally(() => {
+          if (connecting === current) {
+            connecting = null
+            connectingUid = null
+          }
+        })
+      connecting = current
+      return current
+    },
+    /**
+     * Sebelum masuk dengan akun lain tanpa keluar: tunggu sambungan yang berjalan, kirim perubahan akun lama selagi
+     * tokennya masih berlaku, lalu putuskan akun lama supaya tidak ada tarikan atau kiriman lagi atas namanya.
+     */
+    async handover() {
+      if (connecting) await connecting.catch(() => undefined)
+      if (connectedUid && (await sessionUid()) === connectedUid) await flush()
+      window.clearTimeout(timer)
+      epoch += 1
+      handedOver = connectedUid
+      connectedUid = null
     },
     flush,
     disconnect() {
       window.clearTimeout(timer)
+      epoch += 1
       connectedUid = null
       writeMeta(null)
     },

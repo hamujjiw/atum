@@ -60,6 +60,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
 
   async function finishGoogle(result: GoogleReturn): Promise<AuthResult> {
     if ('error' in result) return { status: 'error', error: result.error }
+    await sync.handover()
     const { data, error } = await supabase.auth.signInWithIdToken({
       provider: 'google',
       token: result.token,
@@ -100,6 +101,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     },
 
     async signUpWithEmail(name, email, password) {
+      await sync.handover()
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -118,6 +120,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
     },
 
     async signInWithEmail(email, password) {
+      await sync.handover()
       const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) return failure(error)
       return connect(data.session)

@@ -853,6 +853,122 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
   await expect.poll(() => server.tables.srs.get(BAYU.id)?.kanji).toEqual({})
 })
 
+const DIAN = {
+  id: '33333333-3333-4333-8333-333333333333',
+  email: 'dian@gmail.com',
+  provider: 'google' as const,
+  name: 'Dian',
+}
+
+// Kejadian produksi 3 Desember 2026: masuk Google akun A lalu, tanpa keluar, masuk Google akun B. Sinkron masih
+// tersambung ke A, jadi baris A dikirim dengan token B (403) dan masuk B gagal ("Belum bisa masuk").
+test('akun: ganti akun Google tanpa keluar tidak gagal dan tidak mencampur progres dua akun', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [BAYU, DIAN])
+  seedProfile(server, BAYU.id, 'Bayu')
+  seedProfile(server, DIAN.id, 'Dian', CURRICULUM_VERSION, {
+    stats: { xpTotal: 900, lessonsCompleted: 12, streakCurrent: 5, streakLongest: 5 },
+  })
+  server.seed('progress', {
+    user_id: DIAN.id,
+    lessons: {},
+    units: completedUnits(1),
+    placement: { kana: passedKana() },
+    guest_lesson_used: false,
+  })
+  await start(page)
+  server.chooseGoogle(BAYU.id)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lanjut dengan Google').click()
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
+  await toMap(page)
+
+  // Perubahan akun A yang belum sempat terkirim saat akun B masuk.
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'Serius' }).click()
+  // Jaringan lambat: sambungan ulang akun A saat halaman kembali dari Google masih berjalan ketika akun B masuk.
+  server.setLatency(800)
+  server.chooseGoogle(DIAN.id)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lanjut dengan Google').click()
+
+  await expect(page.getByText('Belum bisa masuk')).toHaveCount(0)
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
+  await expect(page).not.toHaveURL(/onboarding|kenalan/)
+  const linked = await localState(page)
+  // Akun B yang sudah punya progres tidak dianggap kosong dan tidak tertimpa data akun A.
+  expect(linked.user).toMatchObject({ displayName: 'Dian', email: DIAN.email })
+  expect(linked.user.stats.xpTotal).toBe(900)
+  expect(linked.progress.units).toMatchObject(completedUnits(1))
+  await page.waitForTimeout(2500)
+  expect(server.denied).toEqual([])
+  expect(server.tables.profiles.get(DIAN.id)?.display_name).toBe('Dian')
+  expect((server.tables.profiles.get(DIAN.id)?.stats as { xpTotal: number }).xpTotal).toBe(900)
+  expect(server.tables.profiles.get(BAYU.id)?.display_name).toBe('Bayu')
+  expect((server.tables.progress.get(BAYU.id)?.units as object) ?? {}).toEqual({})
+})
+
+test('akun: ganti ke akun Google baru tanpa keluar mulai dari awal, tanpa membawa progres akun lama', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [BAYU, DIAN])
+  seedProfile(server, BAYU.id, 'Bayu')
+  await start(page)
+  server.chooseGoogle(BAYU.id)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lanjut dengan Google').click()
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
+  await toMap(page)
+  server.setLatency(800)
+  server.chooseGoogle(DIAN.id)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lanjut dengan Google').click()
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
+  const linked = await localState(page)
+  expect(linked.user.displayName).toBe('Dian')
+  expect(linked.user.stats.xpTotal).toBe(0)
+  await expect.poll(() => server.tables.profiles.get(DIAN.id)?.display_name).toBe('Dian')
+  expect((server.tables.profiles.get(DIAN.id)?.stats as { xpTotal: number }).xpTotal).toBe(0)
+  expect(server.denied).toEqual([])
+})
+
+test('akun: ganti akun email tanpa keluar mengirim perubahan akun lama ke akunnya sendiri', async ({
+  page,
+}) => {
+  const TONO = {
+    ...RINA,
+    id: '44444444-4444-4444-8444-444444444444',
+    email: 'tono@contoh.com',
+    name: 'Tono',
+  }
+  const server = await fakeSupabase(page, [RINA, TONO])
+  seedProfile(server, RINA.id, 'Rina')
+  seedProfile(server, TONO.id, 'Tono')
+  await start(page)
+  await signInWithEmail(page, RINA.email, RINA.password)
+  await toMap(page)
+  await page.goto('/pengaturan')
+  await page.getByRole('radio', { name: 'Serius' }).click()
+  server.setLatency(800)
+  await page.goto('/masuk?mode=masuk')
+  await page.getByLabel('Email').fill(TONO.email)
+  await page.getByLabel('Kata sandi', { exact: true }).fill(TONO.password)
+  await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(TONO.id)
+  // Perubahan Rina terkirim ke akun Rina dengan token Rina sebelum Tono masuk.
+  await expect
+    .poll(
+      () => (server.tables.profiles.get(RINA.id)?.onboarding as { dailyGoal?: number })?.dailyGoal,
+    )
+    .toBe(4)
+  expect(
+    (server.tables.profiles.get(TONO.id)?.onboarding as { dailyGoal?: number })?.dailyGoal,
+  ).toBe(2)
+  await page.waitForTimeout(2500)
+  expect(server.denied).toEqual([])
+})
+
 test('akun: batal di Google atau hasil yang bukan milik sesi ini tidak masuk', async ({ page }) => {
   await fakeSupabase(page, [BAYU])
   // Didaftarkan sesudah fakeSupabase, jadi menggantikan halaman Google tiruan di sana.
