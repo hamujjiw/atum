@@ -65,6 +65,9 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
   await page.getByRole('button', { name: 'Cek hasil belajar' }).click()
   await expect(page.getByRole('radio', { name: /^N5/ })).toHaveAttribute('aria-checked', 'true')
   await expect(page.getByRole('radio', { name: /^N4/ })).toBeDisabled()
+  // Rentang Paw tiap level dibaca dari data kota (kota tersembunyi tidak ikut), bukan ditulis tetap.
+  await expect(page.getByRole('radio', { name: /^N5/ })).toContainText('N5 · Paw 1 sampai 36')
+  await expect(page.getByRole('radio', { name: /^N4/ })).toContainText(/N4 · Paw 37 sampai \d+/)
   await page.getByRole('button', { name: 'Lanjut' }).click()
   await page.getByRole('checkbox', { name: /Paw 2 ·/ }).check()
   await expect(page.getByText(/^\d+ soal · dengar \d+ · baca \d+ · tulis \d+/)).toBeVisible()
@@ -94,7 +97,14 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
     if (await next.isVisible().catch(() => false)) await next.click()
   }
   await expect(page.getByRole('heading', { name: 'Hasil cek belajar' })).toBeVisible()
+  // Bukan ujian lulus/gagal: kepala hasil per Paw, tanpa persen, tanpa "Belum lulus", tanpa Simpan kartu.
+  await expect(
+    page.getByRole('heading', { name: 'Belum ada yang lolos, coba lagi besok' }),
+  ).toBeVisible()
+  await expect(page.getByText('Belum lulus', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Simpan/ })).toHaveCount(0)
   await expect(page.getByText('Belum lolos, coba lagi besok')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Buka Paw' }).first()).toBeVisible()
   await expect
     .poll(async () => (await units(page)).units['rumah:paw-02']?.status)
     .toBe('inProgress')

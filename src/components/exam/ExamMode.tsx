@@ -75,10 +75,10 @@ interface ExamModeProps {
   ) => void
   /** Isi tambahan di layar hasil (misalnya hasil per Paw Belajar di rumah), di atas Perlu diulang. */
   resultExtra?: ReactNode
-  /** Kelulusan keseluruhan kalau tidak dihitung dari skor bagian (Belajar di rumah: semua Paw lolos). */
-  passedOverride?: boolean
-  /** Catatan di bawah lulus atau belum (bawaan: percobaan resmi atau latihan). */
-  note?: string
+  /** Kepala hasil pengganti cincin persen dan lulus atau belum (Belajar di rumah: hasil per Paw, bukan lulus/gagal). */
+  resultHead?: ReactNode
+  /** Tombol Simpan kartu hasil (bawaan ada; kartu itu khusus simulasi dan ujian kota). */
+  shareable?: boolean
 }
 
 /** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
@@ -217,7 +217,9 @@ function TypedAnswer({ value, onChange }: { value: string; onChange: (value: str
       aria-labelledby="exam-prompt"
       autoComplete="off"
       autoCapitalize="off"
+      autoCorrect="off"
       spellCheck={false}
+      enterKeyHint="done"
       placeholder={t.exam.typePlaceholder}
       {...kana}
     />
@@ -235,8 +237,8 @@ export function ExamMode({
   rule = N5_RULE,
   resultTitle,
   resultExtra,
-  passedOverride,
-  note,
+  resultHead,
+  shareable = true,
 }: ExamModeProps) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
@@ -690,7 +692,7 @@ export function ExamMode({
     )
   } else {
     const counted = examVerdict(scores, rule)
-    const verdict = { ...counted, passed: passedOverride ?? counted.passed }
+    const verdict = counted
     // Tiga jenis soal terlemah dan dua Paw sumber saja, supaya hasil muat tanpa gulir sampai tombol.
     const kinds = scores
       .flatMap((score) => score.kinds)
@@ -705,21 +707,22 @@ export function ExamMode({
           {sample ? t.exam.sampleResultTitle : (resultTitle ?? t.exam.resultTitle)}
         </h1>
         <div className={styles.card}>
-          <ResultHero
-            ratio={verdict.ratio}
-            passed={verdict.passed}
-            sample={sample}
-            note={
-              note ??
-              (practice
-                ? t.exam.practiceNote
-                : verdict.passed
-                  ? t.exam.official
-                  : t.exam.nextOfficial(24))
-            }
-            reward={reward}
-            weakest={weakest ? t.exam.sections[weakest.id] : undefined}
-          />
+          {resultHead ?? (
+            <ResultHero
+              ratio={verdict.ratio}
+              passed={verdict.passed}
+              sample={sample}
+              note={
+                practice
+                  ? t.exam.practiceNote
+                  : verdict.passed
+                    ? t.exam.official
+                    : t.exam.nextOfficial(24)
+              }
+              reward={reward}
+              weakest={weakest ? t.exam.sections[weakest.id] : undefined}
+            />
+          )}
           <SectionBars
             scores={scores}
             line={(id) => sectionLine(rule, id)}
@@ -816,7 +819,7 @@ export function ExamMode({
             <Button variant="secondary" onClick={() => setReview((open) => !open)}>
               {review ? t.exam.hideAnswers : t.exam.showAnswers}
             </Button>
-          ) : (
+          ) : !shareable ? null : (
             <Button
               variant="secondary"
               icon={<Icon name="download" size={20} />}

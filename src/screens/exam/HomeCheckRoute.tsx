@@ -4,8 +4,10 @@ import { ExamMode } from '@/components/exam/ExamMode'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
 import {
+  HOME_LEVELS,
   homeGroups,
   homeLevelOpen,
+  homeLevelRange,
   homePawState,
   homeUnit,
   homeVerdicts,
@@ -23,13 +25,36 @@ import { homeCheckExam } from '../lesson/pawExam'
 import styles from './HomeCheck.module.css'
 
 const back = '/ulangan'
-const LEVELS: HomeLevel[] = ['N5', 'N4']
+// Level tanpa Paw (kotanya belum dirilis) tidak ditampilkan.
+const LEVELS = HOME_LEVELS.flatMap((level) => {
+  const range = homeLevelRange(course, level)
+  return range ? [{ level, ...range }] : []
+})
 
 const pawTitle = (pawId: string) =>
   allMapPaws.find((paw) => paw.id === pawId)?.title?.[localeService.locale] ?? t.paw01.title
 const cityName = (city: string) => citiesOf(course).find((entry) => entry.id === city)?.name ?? city
 
 type Verdicts = ReturnType<typeof homeVerdicts>
+
+/** Kepala hasil cek belajar: berapa Paw yang lolos, dengan nada positif, tanpa persen dan tanpa lulus atau gagal. */
+function HomeHead({ verdicts }: { verdicts: Verdicts }) {
+  const passed = verdicts.filter((verdict) => verdict.passed).length
+  const all = passed === verdicts.length
+  return (
+    <div className={styles.head}>
+      <span className={cx(styles.headIcon, passed === 0 && styles.headIconWait)} aria-hidden>
+        <Icon name={passed === 0 ? 'clock' : 'check'} size={28} />
+      </span>
+      <h2 className={styles.headTitle}>
+        {passed === 0 ? t.homeCheck.headNone : t.homeCheck.headPassed(passed, verdicts.length)}
+      </h2>
+      <p className={styles.headBody}>
+        {passed === 0 ? t.homeCheck.bodyNone : all ? t.homeCheck.bodyAll : t.homeCheck.bodySome}
+      </p>
+    </div>
+  )
+}
 
 /**
  * Belajar di rumah, kerangka tanpa Buku Paw (docs/Rancangan_Belajar_di_Rumah_atum.md): pilih level, centang Paw yang
@@ -66,8 +91,8 @@ export function HomeCheckRoute() {
         resultTitle={t.homeCheck.resultTitle}
         sections={sections}
         rule={{ total: 0, section: 0 }}
-        note={t.homeCheck.note}
-        passedOverride={verdicts ? verdicts.every((verdict) => verdict.passed) : undefined}
+        shareable={false}
+        resultHead={verdicts && <HomeHead verdicts={verdicts} />}
         onExit={() => navigate(back)}
         onFinished={(_scores, answers, results) => {
           const next = homeVerdicts(results)
@@ -90,9 +115,19 @@ export function HomeCheckRoute() {
                       </span>
                     </span>
                     <span className={cx(styles.verdict, verdict.passed ? styles.ok : styles.low)}>
-                      <Icon name={verdict.passed ? 'check' : 'alert'} size={16} />
+                      <Icon name={verdict.passed ? 'check' : 'clock'} size={16} />
                       {verdict.passed ? t.homeCheck.passed : t.homeCheck.failed}
                     </span>
+                    {!verdict.passed && (
+                      <button
+                        type="button"
+                        className={styles.openPaw}
+                        onClick={() => navigate(`/pelajaran/${verdict.pawId}`)}
+                      >
+                        {t.exam.openPaw}
+                        <Icon name="chevronRight" size={16} />
+                      </button>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -128,8 +163,8 @@ export function HomeCheckRoute() {
             ))}
           </ol>
           <div role="radiogroup" aria-label={t.homeCheck.levelLabel} className={styles.levels}>
-            {LEVELS.map((entry) => {
-              const open = homeLevelOpen(progress, entry, now, admin)
+            {LEVELS.map(({ level: entry, first, last }) => {
+              const open = homeLevelOpen(course, progress, entry, now, admin)
               return (
                 <button
                   key={entry}
@@ -140,7 +175,7 @@ export function HomeCheckRoute() {
                   className={cx(styles.level, level === entry && styles.levelOn)}
                   onClick={() => setLevel(entry)}
                 >
-                  <b>{t.homeCheck.levels[entry]}</b>
+                  <b>{t.homeCheck.level(entry, first, last)}</b>
                   {!open && <span className={styles.meta}>{t.homeCheck.levelLocked}</span>}
                 </button>
               )
@@ -163,7 +198,7 @@ export function HomeCheckRoute() {
       {header}
       <main className={styles.main}>
         <h1 className={styles.title}>{t.homeCheck.pickTitle}</h1>
-        {homeGroups(level).map((group) => (
+        {homeGroups(course, level).map((group) => (
           <fieldset key={`${group.city}-${group.stage}`} className={styles.group}>
             <legend className={styles.groupTitle}>
               {t.homeCheck.group(cityName(group.city), group.stage)}

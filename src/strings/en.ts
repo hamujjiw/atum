@@ -1255,7 +1255,7 @@ export const t: Strings = {
       'At most one mistake per Paw and that Paw is marked done.',
     ],
     levelLabel: 'Pick a level',
-    levels: { N5: 'N5 · Paw 1 to 36', N4: 'N4 · Paw 37 to 52' },
+    level: (level: string, first: number, last: number) => `${level} · Paw ${first} to ${last}`,
     levelLocked: 'Opens once every N5 Paw is done',
     next: 'Continue',
     pickTitle: 'Which Paws have you studied?',
@@ -1273,7 +1273,11 @@ export const t: Strings = {
     pawScore: (correct: number, total: number) => `${correct}/${total} correct`,
     passed: 'Passed, marked on your map',
     failed: 'Not yet, try again tomorrow',
-    note: 'Passed Paws are marked on your map. The rest can be retaken tomorrow.',
+    headPassed: (passed: number, total: number) => `${passed} of ${total} Paws passed`,
+    headNone: 'None passed yet, try again tomorrow',
+    bodyAll: 'Nice! They are all on your map now.',
+    bodySome: 'The ones you passed are on your map. Try the rest again tomorrow.',
+    bodyNone: 'Open the Paws to review first, then test again tomorrow.',
   },
 
   profile: {

@@ -1280,7 +1280,7 @@ export const t = {
       'Salah paling banyak satu per Paw: Paw itu tercatat selesai.',
     ],
     levelLabel: 'Pilih level',
-    levels: { N5: 'N5 · Paw 1 sampai 36', N4: 'N4 · Paw 37 sampai 52' },
+    level: (level: string, first: number, last: number) => `${level} · Paw ${first} sampai ${last}`,
     levelLocked: 'Terbuka setelah semua Paw N5 tuntas',
     next: 'Lanjut',
     pickTitle: 'Paw mana yang sudah kamu pelajari?',
@@ -1298,7 +1298,11 @@ export const t = {
     pawScore: (correct: number, total: number) => `${correct}/${total} benar`,
     passed: 'Lolos, tercatat di peta',
     failed: 'Belum lolos, coba lagi besok',
-    note: 'Paw yang lolos tercatat di peta. Yang belum bisa dites lagi besok.',
+    headPassed: (passed: number, total: number) => `${passed} dari ${total} Paw lolos`,
+    headNone: 'Belum ada yang lolos, coba lagi besok',
+    bodyAll: 'Mantap! Semuanya sudah tercatat di peta.',
+    bodySome: 'Yang lolos sudah tercatat di peta. Sisanya bisa dites lagi besok.',
+    bodyNone: 'Buka Paw-nya dulu buat mengulang, lalu tes lagi besok.',
   },
 
   profile: {

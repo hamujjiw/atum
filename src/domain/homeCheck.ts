@@ -3,6 +3,8 @@
  * singkat bermode ujian per Paw. Paw yang lolos tercatat selesai di peta dan butirnya masuk SRS; yang belum lolos
  * bisa dites lagi besok.
  */
+import { cityOfStage, HIDDEN_CITIES } from './city'
+import type { Course } from './content'
 import type { ExamQuestion } from './examMode'
 import { pawEvidence } from './paw01'
 import { allMapPaws, pawCityOf, PAWS_PER_STAGE, type PawMapCity } from './pawMap'
@@ -16,20 +18,25 @@ export const HOME_MAX_WRONG = 1
 export const HOME_RETRY_MS = 24 * 60 * 60 * 1000
 
 export type HomeLevel = 'N5' | 'N4'
-/** N5: Paw 1 sampai 36 (Fukuoka dan Hiroshima); N4: Paw 37 sampai 52 (Okayama). */
-export const HOME_LEVELS: Record<HomeLevel, { first: number; last: number }> = {
-  N5: { first: 1, last: 36 },
-  N4: { first: 37, last: 52 },
-}
+export const HOME_LEVELS: readonly HomeLevel[] = ['N5', 'N4']
 
 export const pawNumberOf = (pawId: string) => Number(pawId.replace('paw-', ''))
 
-export function homePaws(level: HomeLevel) {
-  const { first, last } = HOME_LEVELS[level]
-  return allMapPaws.filter((paw) => {
-    const number = pawNumberOf(paw.id)
-    return number >= first && number <= last
-  })
+/** Paw satu level: Paw peta dari kota-kota level itu yang tidak tersembunyi, dibaca dari tahap kurikulum. */
+export function homePaws(course: Course, level: HomeLevel) {
+  const cities = new Set(
+    course.stages
+      .filter((stage) => stage.level === level)
+      .map((stage) => cityOfStage(course, stage))
+      .filter((city) => !HIDDEN_CITIES.includes(city)),
+  )
+  return allMapPaws.filter((paw) => cities.has(pawCityOf(paw.id) ?? ''))
+}
+
+/** Rentang nomor Paw satu level (misalnya 1 sampai 36), atau null kalau level itu belum punya Paw. */
+export function homeLevelRange(course: Course, level: HomeLevel) {
+  const numbers = homePaws(course, level).map((paw) => pawNumberOf(paw.id))
+  return numbers.length ? { first: Math.min(...numbers), last: Math.max(...numbers) } : null
 }
 
 /** Status satu Paw di daftar centang: sudah lewat app, lolos dari rumah, menunggu besok, atau bisa dites. */
@@ -46,23 +53,24 @@ export function homePawState(progress: ProgressDoc, pawId: string, now: number):
 
 /** N4 terbuka setelah semua Paw N5 tuntas (lewat app atau dari rumah); admin membuka semua. */
 export function homeLevelOpen(
+  course: Course,
   progress: ProgressDoc,
   level: HomeLevel,
   now: number,
   admin: boolean,
 ) {
   if (admin || level === 'N5') return true
-  return homePaws('N5').every((paw) => {
+  return homePaws(course, 'N5').every((paw) => {
     const state = homePawState(progress, paw.id, now)
     return state === 'app' || state === 'home'
   })
 }
 
 /** Kelompok daftar centang: kota lalu tahap (tiap `PAWS_PER_STAGE` Paw), mengikuti daftar isi buku. */
-export function homeGroups(level: HomeLevel) {
+export function homeGroups(course: Course, level: HomeLevel) {
   const groups: { city: PawMapCity; stage: number; paws: string[] }[] = []
   const cityStart = new Map<PawMapCity, number>()
-  for (const paw of homePaws(level)) {
+  for (const paw of homePaws(course, level)) {
     const city = pawCityOf(paw.id)
     if (!city) continue
     if (!cityStart.has(city)) cityStart.set(city, pawNumberOf(paw.id))

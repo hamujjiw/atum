@@ -93,7 +93,7 @@ test('soal Dengar dan Baca di semua ujian tahap dan kota: kalimat utuh, pilihan 
   const problems = await page.evaluate(async () => {
     // Modul disajikan server uji Vite; jalurnya lewat variabel supaya TypeScript tidak mencarinya.
     const served = (path: string) => path
-    const { phaseExam, PHASES, isExamSentence, hasGloss } = await import(
+    const { phaseExam, homeCheckExam, PHASES, isExamSentence, hasGloss } = await import(
       served('/src/screens/lesson/pawExam.ts')
     )
     const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
@@ -107,9 +107,17 @@ test('soal Dengar dan Baca di semua ujian tahap dan kota: kalimat utuh, pilihan 
         for (let attempt = 0; attempt < 3; attempt += 1) {
           const sections = phaseExam(target.pawIds, target.kind, attempt)
           const plan = PHASES[target.kind]
-          for (const section of sections) {
+          // Tes Belajar di rumah memakai kalimat yang sama aturannya: satu dengar per Paw.
+          const home = homeCheckExam(target.pawIds, attempt)
+          const heard = home.find((section: { id: string }) => section.id === 'dengar')
+          if (heard?.questions.length !== target.pawIds.length)
+            found.push(`rumah ${target.title} #${attempt}: dengar ${heard?.questions.length}`)
+          for (const section of [...sections, ...home]) {
             if (section.id === 'tulis') continue
-            if (section.questions.length !== plan[section.id as 'dengar' | 'baca'])
+            if (
+              sections.includes(section) &&
+              section.questions.length !== plan[section.id as 'dengar' | 'baca']
+            )
               found.push(
                 `${target.title} #${attempt} ${section.id}: ${section.questions.length} soal`,
               )
