@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { BottomSheet, Button, ChoiceButton, Icon, IconButton, Modal } from '@/components/ui'
+import { BottomSheet, Button, Cat, ChoiceButton, Icon, IconButton, Modal } from '@/components/ui'
 import {
   choose,
   clock,
   examVerdict,
   goTo,
   listenSteps,
-  N5_PASS_SECTION,
   newRun,
   runSummary,
   scoreSection,
@@ -19,17 +18,30 @@ import {
   type SectionRun,
   type SectionScore,
 } from '@/domain/examMode'
+import { examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import { allMapPaws } from '@/domain/pawMap'
+import { useViewport } from '@/hooks/useLayoutScale'
 import { cx } from '@/lib/cx'
 import { audioService, localeService } from '@/services'
 import { t } from '@/strings'
+import {
+  Countdown,
+  PawTrack,
+  ResultHero,
+  SectionBars,
+  SectionBreak,
+  type ExamReward,
+} from './ExamFx'
+import { countdownWanted, PROCTOR, shareResultCard } from './examExtras'
 import styles from './ExamMode.module.css'
+import { JpPhrases } from './JpPhrases'
 import { useListenOnce } from './useListenOnce'
 
 const ALL_SECTIONS: ExamSectionId[] = ['kosakata', 'tatabahasa', 'mendengar']
 
 type Phase =
   | { kind: 'intro'; part: number }
+  | { kind: 'break'; part: number }
   | { kind: 'run'; part: number }
   | { kind: 'check'; part: number }
   | { kind: 'result' }
@@ -41,33 +53,54 @@ interface ExamModeProps {
   sample?: boolean
   /** Latihan: nilainya dicatat, tidak mengubah kelulusan (simulasi yang sudah lulus atau masih berjeda). */
   practice?: boolean
+  /** Hadiah percobaan resmi yang lulus (koban dan lencana), diisi setelah hasil tersimpan. */
+  reward?: ExamReward | null
   onExit: () => void
   onFinished?: (scores: SectionScore[]) => void
 }
 
 /** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
 function Sentence({ question }: { question: ExamQuestion }) {
-  const { text, mark } = question
-  const at = mark ? text.indexOf(mark) : -1
+  const { desktop } = useViewport()
+  const size = JP_TOKEN[examTextSize(question.text, desktop)]
   return (
     <>
       {question.passage && (
         <p className={styles.passage} lang="ja">
-          {question.passage}
+          <JpPhrases text={question.passage} />
         </p>
       )}
-      <p className={cx(styles.sentence, question.passage && styles.ask)} lang="ja">
-        {at < 0 ? (
-          text
-        ) : (
-          <>
-            {text.slice(0, at)}
-            <u className={styles.mark}>{mark}</u>
-            {text.slice(at + mark!.length)}
-          </>
-        )}
+      <p
+        className={cx(styles.sentence, question.passage && styles.ask)}
+        style={question.passage ? undefined : { fontSize: `var(${size})` }}
+        lang="ja"
+      >
+        <JpPhrases text={question.text} mark={question.mark} />
       </p>
     </>
+  )
+}
+
+/** Isi rekaman di Lihat soal: tiap giliran bicara satu blok dengan nama pembicaranya. */
+function Transcript({ audio }: { audio: NonNullable<ExamQuestion['audio']> }) {
+  return (
+    <div className={styles.transcript}>
+      <span className={styles.meta}>{t.exam.transcript}</span>
+      <ol className={styles.turns}>
+        {audio.map((line, index) => (
+          <li key={index} className={styles.turn}>
+            <span className={styles.speaker}>
+              {line.who === 'guide' || line.who === 'me'
+                ? t.exam.speakers[line.who]
+                : t.mascots[line.who].name}
+            </span>
+            <span className={styles.turnText} lang="ja">
+              <JpPhrases text={line.jp} />
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -151,7 +184,15 @@ function Rule({
   )
 }
 
-export function ExamMode({ title, sections, sample, practice, onExit, onFinished }: ExamModeProps) {
+export function ExamMode({
+  title,
+  sections,
+  sample,
+  practice,
+  reward = null,
+  onExit,
+  onFinished,
+}: ExamModeProps) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
   const [runs, setRuns] = useState<SectionRun[]>(() =>
@@ -164,6 +205,8 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
   const [timedOut, setTimedOut] = useState(false)
   const [scores, setScores] = useState<SectionScore[]>([])
   const [review, setReview] = useState(false)
+  const [counting, setCounting] = useState(false)
+  const { desktop } = useViewport()
 
   const part = phase.kind === 'result' ? sections.length - 1 : phase.part
   const section = sections[part]!
@@ -191,7 +234,7 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
     setDeadline(null)
     if (fromTimer) setTimedOut(true)
     if (part + 1 < sections.length) {
-      setPhase({ kind: 'intro', part: part + 1 })
+      setPhase({ kind: 'break', part: part + 1 })
       return
     }
     const result = sections.map((entry, index) =>
@@ -220,13 +263,22 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
     return () => window.clearInterval(timer)
   }, [deadline])
 
-  const start = () => {
+  const begin = () => {
+    setCounting(false)
     setTimedOut(false)
     if (timed) {
       setNow(Date.now())
       setDeadline(Date.now() + section.minutes! * 60_000)
     }
     setPhase({ kind: 'run', part })
+  }
+  // Waktu baru berjalan setelah hitung mundur 3-2-1 bersama kucing pengawas.
+  const start = () => (timed && countdownWanted() ? setCounting(true) : begin())
+
+  /** Jawaban dipilih: tersimpan, dengan getar halus tanpa bunyi supaya benar atau salah tidak bocor. */
+  const answer = (index: number) => {
+    audioService.cue('tap')
+    update(choose(run, index))
   }
 
   const pick = (index: number) => {
@@ -240,7 +292,12 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
 
   const summary = runSummary(run)
   const timer = seconds !== null && (
-    <span className={styles.timer} role="timer" aria-label={t.exam.timeLeft(clock(seconds))}>
+    <span
+      className={styles.timer}
+      role="timer"
+      data-low={seconds <= 60 || undefined}
+      aria-label={t.exam.timeLeft(clock(seconds))}
+    >
       <Icon name="clock" size={18} />
       {clock(seconds)}
     </span>
@@ -267,6 +324,7 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
       )}
       {timer ||
         (phase.kind === 'run' && sample && <span className={styles.topTitle}>{title}</span>)}
+      {phase.kind === 'run' && <PawTrack run={run} />}
     </header>
   )
 
@@ -276,7 +334,9 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
   if (phase.kind === 'intro') {
     body = (
       <section className={styles.center} aria-labelledby="exam-part-title">
+        {counting && <Countdown onDone={begin} />}
         <div className={styles.head}>
+          {!sample && <Cat mascot={PROCTOR} host mood="idle" size={88} label={t.exam.proctor} />}
           {!sample && (
             <span className={styles.chip}>{t.exam.partOf(part + 1, ALL_SECTIONS.length)}</span>
           )}
@@ -323,6 +383,17 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
         </Button>
       </section>
     )
+  } else if (phase.kind === 'break') {
+    const next = sections[phase.part]!
+    body = (
+      <SectionBreak
+        done={phase.part}
+        next={t.exam.sections[next.id]}
+        meta={t.exam.sectionMeta(next.questions.length, next.minutes ?? 0)}
+        timedOut={timedOut}
+        onNext={() => setPhase({ kind: 'intro', part: phase.part })}
+      />
+    )
   } else if (phase.kind === 'run' && listening) {
     const last = run.index === section.questions.length - 1
     const chosen = run.answers[run.index] ?? null
@@ -350,11 +421,7 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
         <h1 id="exam-prompt" className={styles.prompt}>
           {t.exam.prompts[question.kind]}
         </h1>
-        {question.text && (
-          <p className={styles.sentence} lang="ja">
-            {question.text}
-          </p>
-        )}
+        {question.text && <Sentence question={question} />}
         <div
           className={cx(
             styles.choices,
@@ -374,9 +441,12 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
               className={cx(styles.choice, playing?.choice === index && styles.playing)}
               aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
               state={chosen === index ? 'selected' : 'idle'}
-              onClick={() => update(choose(run, index))}
+              onClick={() => answer(index)}
             >
               {question.spoken ? index + 1 : choice}
+              {playing?.choice === index && (
+                <Icon name="volume" size={18} className={styles.playingIcon} />
+              )}
             </ChoiceButton>
           ))}
         </div>
@@ -431,7 +501,7 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
               lang="ja"
               className={styles.choice}
               state={run.answers[run.index] === index ? 'selected' : 'idle'}
-              onClick={() => update(choose(run, index))}
+              onClick={() => answer(index)}
             >
               {choice}
             </ChoiceButton>
@@ -549,57 +619,48 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
     )
   } else {
     const verdict = examVerdict(scores)
-    const kinds = scores.flatMap((score) => score.kinds).filter((kind) => kind.correct < kind.total)
-    const paws = [...new Set(scores.flatMap((score) => score.paws))].slice(0, 2)
+    // Tiga jenis soal terlemah dan dua Paw sumber saja, supaya hasil muat tanpa gulir sampai tombol.
+    const kinds = scores
+      .flatMap((score) => score.kinds)
+      .filter((kind) => kind.correct < kind.total)
+      .sort((a, b) => a.correct / a.total - b.correct / b.total)
+      .slice(0, desktop ? 3 : 2)
+    const paws = [...new Set(scores.flatMap((score) => score.paws))].slice(0, desktop ? 2 : 1)
+    const weakest = scores.length > 1 ? [...scores].sort((a, b) => a.ratio - b.ratio)[0] : null
     body = (
-      <section className={styles.center} aria-labelledby="exam-result-title">
+      <section className={cx(styles.center, styles.result)} aria-labelledby="exam-result-title">
         <h1 id="exam-result-title" className={styles.title}>
           {sample ? t.exam.sampleResultTitle : t.exam.resultTitle}
         </h1>
         <div className={styles.card}>
-          <div className={styles.score}>
-            <span className={cx(styles.ring, verdict.passed ? styles.ringOk : styles.ringLow)}>
-              {Math.round(verdict.ratio * 100)}%
-            </span>
-            {!sample && (
-              <div>
-                <span className={cx(styles.verdict, verdict.passed ? styles.ok : styles.low)}>
-                  <Icon name={verdict.passed ? 'check' : 'alert'} size={16} />
-                  {verdict.passed ? t.exam.passed : t.exam.notPassed}
-                </span>
-                <p className={styles.meta}>{t.exam.passRule}</p>
-                <p className={styles.meta}>
-                  {practice
-                    ? t.exam.practiceNote
-                    : verdict.passed
-                      ? t.exam.official
-                      : t.exam.nextOfficial(24)}
-                </p>
-              </div>
-            )}
-          </div>
-          {scores.map((score) => (
-            <div key={score.id} className={styles.secRow}>
-              <span>{t.exam.sections[score.id]}</span>
-              <b>
-                {score.correct}/{score.total}
-              </b>
-              <span
-                className={styles.secBar}
-                role="img"
-                aria-label={`${Math.round(score.ratio * 100)}%, ${t.exam.sectionLine}`}
-              >
-                <i
-                  className={score.ratio >= N5_PASS_SECTION ? styles.barOk : styles.barLow}
-                  style={{ width: `${Math.round(score.ratio * 100)}%` }}
-                />
-                <s style={{ left: `${N5_PASS_SECTION * 100}%` }} />
-              </span>
-            </div>
-          ))}
+          <ResultHero
+            ratio={verdict.ratio}
+            passed={verdict.passed}
+            sample={sample}
+            note={
+              practice
+                ? t.exam.practiceNote
+                : verdict.passed
+                  ? t.exam.official
+                  : t.exam.nextOfficial(24)
+            }
+            reward={reward}
+            weakest={weakest ? t.exam.sections[weakest.id] : undefined}
+          />
+          <SectionBars scores={scores} label={(id) => t.exam.sections[id]} />
         </div>
         <div className={styles.card}>
-          <h2 className={styles.cardTitle}>{t.exam.weakTitle}</h2>
+          <div className={styles.cardHead}>
+            <h2 className={styles.cardTitle}>{t.exam.weakTitle}</h2>
+            <button
+              type="button"
+              className={styles.textLink}
+              aria-expanded={review}
+              onClick={() => setReview((open) => !open)}
+            >
+              {review ? t.exam.hideAnswers : t.exam.showAnswers}
+            </button>
+          </div>
           {kinds.length === 0 && <p className={styles.meta}>{t.exam.weakNone}</p>}
           {kinds.map((kind) => (
             <p key={kind.kind} className={styles.weakRow}>
@@ -638,19 +699,13 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
                       {index + 1} · {right ? t.exam.right : t.exam.wrong}
                     </span>
                     <Sentence question={item} />
-                    {item.audio && (
-                      <p className={styles.passage} lang="ja">
-                        <span className={styles.meta} lang={localeService.locale}>
-                          {t.exam.transcript}
-                        </span>
-                        {'\n'}
-                        {item.audio.map((line) => line.jp).join('\n')}
-                      </p>
-                    )}
+                    {item.audio && <Transcript audio={item.audio} />}
                     {item.spoken && (
                       <ol className={styles.spokenList} lang="ja">
                         {item.choices.map((choice, choiceIndex) => (
-                          <li key={choiceIndex}>{choice}</li>
+                          <li key={choiceIndex}>
+                            <JpPhrases text={choice} />
+                          </li>
                         ))}
                       </ol>
                     )}
@@ -674,9 +729,29 @@ export function ExamMode({ title, sections, sample, practice, onExit, onFinished
           </ol>
         )}
         <div className={styles.pair}>
-          <Button variant="secondary" onClick={() => setReview((open) => !open)}>
-            {review ? t.exam.hideAnswers : t.exam.showAnswers}
-          </Button>
+          {sample ? (
+            <Button variant="secondary" onClick={() => setReview((open) => !open)}>
+              {review ? t.exam.hideAnswers : t.exam.showAnswers}
+            </Button>
+          ) : (
+            <Button
+              variant="secondary"
+              icon={<Icon name="download" size={20} />}
+              aria-label={t.exam.shareCard}
+              onClick={() =>
+                void shareResultCard({
+                  title: t.exam.shareTitle,
+                  ratio: verdict.ratio,
+                  passed: verdict.passed,
+                  scores,
+                  label: (id) => t.exam.sections[id],
+                  cat: document.querySelector('[data-share-cat] svg'),
+                })
+              }
+            >
+              {t.exam.shareShort}
+            </Button>
+          )}
           <Button onClick={onExit}>{t.exam.done}</Button>
         </div>
       </section>

@@ -26,13 +26,14 @@ let cachedVoice: SpeechSynthesisVoice | null = null
 // Getar hanya saat selesai belajar, seperti Duolingo; menjawab soal cukup dengan bunyi. Vibration API
 // tidak bisa mengatur kekuatan, jadi rasanya diatur lewat panjang dan jumlah denyut.
 const VIBRATION: Partial<Record<CueKind, number[]>> = {
+  tap: [12],
   done: [60, 70, 110],
   celebrate: [60, 60, 60, 60, 140],
 }
 
 // Bunyi lonceng lembut: nada saling menyambung dan meluruh pelan. Nada di bawah sekitar 300 Hz nyaris hilang
 // di speaker HP, jadi bunyi "salah" tetap di atasnya.
-const SOUND: Record<CueKind, { notes: number[]; step: number; ring: number }> = {
+const SOUND: Partial<Record<CueKind, { notes: number[]; step: number; ring: number }>> = {
   correct: { notes: [784, 1175], step: 0.08, ring: 0.42 },
   wrong: { notes: [370, 311], step: 0.11, ring: 0.3 },
   done: { notes: [523, 659, 784, 1047], step: 0.09, ring: 0.7 },
@@ -360,7 +361,7 @@ export const audioService: AudioService = {
     const pattern = VIBRATION[kind]
     // Getar dulu, supaya tidak ikut terlambat kalau audio sedang dinyalakan ulang.
     if (settings?.haptics && hapticsSupported && pattern) navigator.vibrate(pattern)
-    if (settings?.sfx) tone(sound)
+    if (settings?.sfx && sound) tone(sound)
   },
 
   startMusic() {

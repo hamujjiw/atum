@@ -188,6 +188,12 @@ export const glyphs = {
       {siluet('M3 11l9 6 9-6v7q0 3-3 3H6q-3 0-3-3z', true)}
     </>
   ),
+  download: (
+    <>
+      {siluet('M4 15h3v3h10v-3h3v4q0 2-2 2H6q-2 0-2-2z', true)}
+      {siluet('M10 3h4v8h3.5L12 16.5 6.5 11H10z')}
+    </>
+  ),
   eye: (
     <>
       {fill(EYE, true)}

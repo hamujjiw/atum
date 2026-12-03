@@ -170,6 +170,11 @@ for (const viewport of [
     await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
 
     await expect(page.getByRole('timer')).toHaveText(/^(10:00|09:5\d)$/)
+    // Bilah kemajuan berupa jejak paw: hanya menghitung yang dijawab, tanpa benar atau salah.
+    await expect(page.getByRole('progressbar', { name: 'Kemajuan bagian' })).toHaveAttribute(
+      'aria-valuenow',
+      '0',
+    )
     for (let index = 0; index < 13; index += 1) {
       await atQuestion(page, index + 1, 13)
       await fitsWithoutScroll(page)
@@ -182,6 +187,10 @@ for (const viewport of [
     }
     await expect(page.getByText('3 belum dijawab')).toBeVisible()
     await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+    // Jeda antarbagian (UX ujian): kucing meregang dan bagian berikutnya, tanpa skor.
+    await expect(page.getByRole('heading', { name: 'Bagian 1 beres!' })).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
 
     // Bagian 2 Tata bahasa dan membaca (Rancangan Ujian bagian 2): 20 soal, 20 menit, dengan teks bacaan.
     await expect(page.getByRole('heading', { name: 'Tata bahasa dan membaca' })).toBeVisible()
@@ -201,6 +210,10 @@ for (const viewport of [
     }
     await expect(page.getByRole('heading', { name: 'Semua soal sudah dijawab' })).toBeVisible()
     await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+    // Jeda antarbagian (UX ujian): kucing meregang dan bagian berikutnya, tanpa skor.
+    await expect(page.getByRole('heading', { name: 'Bagian 2 beres!' })).toBeVisible()
+    await fitsWithoutScroll(page)
+    await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
 
     // Bagian 3 Mendengar (Rancangan Ujian bagian 2a): rekaman diputar sekali, maju saja tanpa tandai dan tanpa
     // kembali, dan "Nggak tahu, lanjut" melewati soal.
@@ -258,10 +271,13 @@ test('ujian: waktu habis menutup bagian dan soal yang belum dijawab dihitung', a
   await page.getByRole('group').getByRole('button').first().click()
   await page.clock.runFor(10 * 60_000 + 2000)
   // Bagian 1 ditutup sendiri dan bagian 2 dibuka dengan pemberitahuan waktu habis.
-  await expect(page.getByRole('heading', { name: 'Tata bahasa dan membaca' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Bagian 1 beres!' })).toBeVisible()
   await expect(page.getByText('Waktu habis. Bagian ini ditutup.')).toBeVisible()
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Tata bahasa dan membaca' })).toBeVisible()
   await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
   await page.clock.runFor(20 * 60_000 + 2000)
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Mendengar' })).toBeVisible()
   await page.getByRole('button', { name: 'Mulai bagian 3' }).click()
   await page.clock.runFor(10 * 60_000 + 2000)

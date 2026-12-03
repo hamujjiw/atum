@@ -380,10 +380,11 @@ export interface ProgressService {
   completeStageExam(result: ExamResult): Promise<TestOutcome>
   completeStageSkip(result: StageSkipResult): Promise<TestOutcome>
   /**
-   * Percobaan simulasi N5 dicatat di `progress.units['jlpt-n5'].attempts`. Percobaan resmi yang lulus menandai unit
-   * itu selesai dan menaikkan `testScore`; latihan hanya masuk riwayat.
+   * Percobaan simulasi N5 dicatat di `progress.units['jlpt-n5'].attempts`. Percobaan resmi dihitung kegiatan
+   * (streak); yang lulus menandai unit itu selesai, menaikkan `testScore`, dan memberi koban serta lencana sekali.
+   * Latihan hanya masuk riwayat dan hasilnya null.
    */
-  completeSimulation(attempt: ExamAttempt): Promise<void>
+  completeSimulation(attempt: ExamAttempt): Promise<Outcome | null>
   completeTicket(result: TicketResult): Promise<TestOutcome>
   /** Mencatat obrolan unit selesai, dan menambah hitungan di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>
@@ -416,7 +417,8 @@ export interface ProgressService {
   markShopNudged(): Promise<void>
 }
 
-export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo'
+/** `tap`: getar halus saat memilih jawaban di mode ujian, tanpa bunyi supaya benar atau salah tidak bocor. */
+export type CueKind = 'correct' | 'wrong' | 'done' | 'celebrate' | 'combo' | 'tap'
 
 export interface AudioService {
   readonly supported: boolean

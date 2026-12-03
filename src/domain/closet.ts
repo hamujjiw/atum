@@ -508,6 +508,7 @@ export const KOBAN = {
   obrolan: 5,
   kana: 25,
   minggu: 20,
+  simulasi: 60,
 } as const
 export const DAILY_CAP = 15
 

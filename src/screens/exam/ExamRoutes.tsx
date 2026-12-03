@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
+import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
   attemptOf,
@@ -28,6 +29,7 @@ export function SimulationRoute() {
   const content = useAsync(() => contentService.getSimulation(), [])
   // Dibekukan saat dibuka: percobaan yang tersimpan di akhir tidak mengubah ujian yang sedang tampil.
   const [state] = useState(() => simulationState(progress.units[SIMULATION_UNIT], Date.now()))
+  const [reward, setReward] = useState<ExamReward | null>(null)
   const set = content.data ? setFor(content.data.sets, state.attempts.length) : undefined
   const sections = useMemo(
     () => (content.data ? simulationSections(content.data, state.attempts.length) : []),
@@ -40,11 +42,18 @@ export function SimulationRoute() {
       title={state.official ? t.exam.simTitle : `${t.exam.simTitle} · ${t.exam.practice}`}
       sections={sections}
       practice={!state.official}
+      reward={reward}
       onExit={() => navigate(back)}
       onFinished={(scores) =>
-        void progressService.completeSimulation(
-          attemptOf(set.id, state.official, scores, Date.now()),
-        )
+        void progressService
+          .completeSimulation(attemptOf(set.id, state.official, scores, Date.now()))
+          .then((outcome) => {
+            if (outcome && (outcome.kobanGained > 0 || outcome.badges.length > 0))
+              setReward({
+                koban: outcome.kobanGained,
+                badge: outcome.badges.includes('lulus-simulasi-n5'),
+              })
+          })
       }
     />
   )
