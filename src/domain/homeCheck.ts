@@ -12,6 +12,10 @@ import type { ProgressDoc } from './progressModel'
 
 /** Unit progres hasil tes rumah satu Paw: `rumah:paw-07`. */
 export const homeUnit = (pawId: string) => `rumah:${pawId}`
+
+/** Paw yang selesai lewat tes Belajar di rumah (label "Lolos dari rumah" di telapaknya di peta). */
+export const passedFromHome = (progress: ProgressDoc, pawId: string) =>
+  progress.units[homeUnit(pawId)]?.status === 'completed'
 /** Lolos kalau salah (termasuk dilewati) paling banyak satu (keputusan pilot 3 Desember 2026). */
 export const HOME_MAX_WRONG = 1
 /** Paw yang belum lolos bisa dites lagi sehari kemudian. */

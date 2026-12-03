@@ -937,6 +937,7 @@ export const t: Strings = {
     pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
     padTitle: 'Unit test',
     padPassed: 'Passed',
+    padFromHome: 'Passed at home',
     lessonLabel: (index: number, title: string, status: string) =>
       `Lesson ${index}, ${title}, ${status}`,
     status: { done: 'done', current: 'continue', locked: 'locked' },
