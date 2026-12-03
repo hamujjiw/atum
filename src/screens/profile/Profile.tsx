@@ -37,6 +37,8 @@ import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { pawWordCount } from '@/domain/pawWords'
+import { InstallSheet } from '@/components/app/InstallSheet'
+import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { useOpenCities } from '@/hooks/useOpenCities'
 import { formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
@@ -107,7 +109,10 @@ export function Profile() {
   const navigate = useNavigate()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
-  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | null>(null)
+  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | 'install' | null>(
+    null,
+  )
+  const { mode: installMode, install: installApp } = useInstallPrompt()
   const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
   const koban = useKoban()
@@ -377,6 +382,20 @@ export function Profile() {
         <LettersCard />
 
         <div className={cx(page.list, styles.menu)}>
+          {installMode && (
+            <button
+              type="button"
+              className={cx(page.row, page.rowButton)}
+              onClick={() => {
+                if (installMode === 'ios') setSheet('install')
+                else void installApp()
+              }}
+            >
+              <Icon name="download" size={22} className={styles.menuIcon} />
+              <span className={page.grow}>{t.settings.install}</span>
+              <Icon name="chevronRight" size={20} className={styles.menuIcon} />
+            </button>
+          )}
           <button
             type="button"
             className={cx(page.row, page.rowButton)}
@@ -499,6 +518,7 @@ export function Profile() {
       </BottomSheet>
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
       <StreakSheet open={sheet === 'streak'} onClose={() => setSheet(null)} />
+      <InstallSheet open={sheet === 'install'} onClose={() => setSheet(null)} />
     </main>
   )
 }

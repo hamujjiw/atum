@@ -207,7 +207,7 @@ export default defineConfig({
       : [
           {
             // Akun server dengan Supabase tiruan (tests/e2e/fakeSupabase.ts), dipakai cloud.spec.ts.
-            command: `npm run dev -- --port ${CLOUD_PORT} --strictPort`,
+            command: `npm run dev -- --port ${CLOUD_PORT} --strictPort --bypass-lock`,
             cwd: ROOT,
             url: `http://localhost:${CLOUD_PORT}`,
             env: {
