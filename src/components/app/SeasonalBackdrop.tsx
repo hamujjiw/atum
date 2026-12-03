@@ -174,44 +174,21 @@ function Snowflake({
 }
 
 /**
- * Hiasan langit: dua ranting tipis yang melintang (kanan atas dan kiri di bawah logo) dengan bunga, daun, atau
- * salju musimnya, ditambah beberapa kelopak yang lepas melayang.
+ * Hiasan langit: satu ranting tipis di pojok kanan atas dengan tiga bunga, daun, atau salju musimnya,
+ * supaya logo dan tagline di tengah langit punya ruang bernapas yang lega.
  */
 type Spot = { x: number; y: number; scale: number; turn: number }
 
-const TWIGS = [
-  {
-    stem: 'M430 30C380 44 340 34 300 50S236 72 196 66',
-    shoots: 'M352 38Q340 18 326 14M268 60Q262 80 246 88',
-    snow: 'M420 26C380 38 342 28 302 44S238 66 200 60',
-    flora: [
-      { x: 392, y: 36, scale: 0.5, turn: -10 },
-      { x: 326, y: 16, scale: 0.42, turn: 20 },
-      { x: 300, y: 48, scale: 0.56, turn: 5 },
-      { x: 246, y: 88, scale: 0.4, turn: -25 },
-      { x: 206, y: 64, scale: 0.46, turn: 30 },
-    ],
-  },
-  {
-    stem: 'M-30 258C10 270 50 286 100 280S176 262 214 272',
-    shoots: 'M60 280Q66 300 82 306M146 270Q150 250 166 244',
-    snow: 'M-20 252C14 262 52 278 100 272S174 256 210 266',
-    flora: [
-      { x: 14, y: 266, scale: 0.46, turn: 15 },
-      { x: 82, y: 306, scale: 0.4, turn: -20 },
-      { x: 112, y: 278, scale: 0.54, turn: 0 },
-      { x: 166, y: 244, scale: 0.4, turn: 25 },
-      { x: 210, y: 270, scale: 0.44, turn: -15 },
-    ],
-  },
-]
-
-const LOOSE: Spot[] = [
-  { x: 52, y: 70, scale: 0.3, turn: -20 },
-  { x: 368, y: 150, scale: 0.28, turn: 40 },
-  { x: 24, y: 186, scale: 0.26, turn: 10 },
-  { x: 318, y: 300, scale: 0.3, turn: -30 },
-]
+const SKY_TWIG = {
+  stem: 'M424 24C374 38 334 30 294 46S234 66 202 60',
+  shoots: 'M348 34Q336 16 322 12M266 54Q258 72 244 78',
+  snow: 'M416 20C374 32 336 24 296 40S236 60 206 54',
+  flora: [
+    { x: 382, y: 32, scale: 0.48, turn: -10 },
+    { x: 302, y: 44, scale: 0.56, turn: 8 },
+    { x: 222, y: 60, scale: 0.42, turn: 24 },
+  ] as Spot[],
+}
 
 function SkyFlora({ season, index, ...spot }: Spot & { season: Season; index: number }) {
   if (season === 'winter') return <Camellia {...spot} scale={spot.scale * 1.1} />
@@ -225,52 +202,31 @@ function SkyFlora({ season, index, ...spot }: Spot & { season: Season; index: nu
   )
 }
 
-function Loose({ season, ...spot }: Spot & { season: Season }) {
-  if (season === 'winter') return <Snowflake {...spot} scale={spot.scale * 1.6} />
-  if (season === 'hanami')
-    return (
-      <path
-        transform={`translate(${spot.x} ${spot.y}) rotate(${spot.turn}) scale(${spot.scale * 1.6})`}
-        d={BLOSSOM_PETAL}
-        fill="var(--season-flora)"
-        stroke="var(--season-ink)"
-        strokeWidth="1.6"
-      />
-    )
-  return <Maple {...spot} tone="var(--season-flora-2)" />
-}
-
 function SkyDecor({ season, className }: { season: Season; className: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 400 400"
+      viewBox="0 0 400 220"
       preserveAspectRatio="xMidYMin slice"
       fill="none"
     >
-      {TWIGS.map((twig, row) => (
-        <g
-          key={twig.stem}
-          className={row ? styles.lowTwig : undefined}
-          transform={row ? 'translate(0 -26)' : undefined}
-        >
-          <g stroke="var(--season-branch)" strokeLinecap="round">
-            <path d={twig.stem} strokeWidth="5" />
-            <path d={twig.shoots} strokeWidth="2.6" />
-          </g>
-          {season === 'winter' && (
-            <path d={twig.snow} stroke="var(--season-snow)" strokeWidth="5" strokeLinecap="round" />
-          )}
-          {twig.flora.map((spot, index) =>
-            season === 'winter' && index % 2 ? null : (
-              <SkyFlora key={spot.x} season={season} index={index} {...spot} />
-            ),
-          )}
+      <g>
+        <g stroke="var(--season-branch)" strokeLinecap="round">
+          <path d={SKY_TWIG.stem} strokeWidth="4.6" />
+          <path d={SKY_TWIG.shoots} strokeWidth="2.4" />
         </g>
-      ))}
-      {LOOSE.map((spot) => (
-        <Loose key={spot.x} season={season} {...spot} />
-      ))}
+        {season === 'winter' && (
+          <path
+            d={SKY_TWIG.snow}
+            stroke="var(--season-snow)"
+            strokeWidth="4.6"
+            strokeLinecap="round"
+          />
+        )}
+        {SKY_TWIG.flora.map((spot, index) => (
+          <SkyFlora key={spot.x} season={season} index={index} {...spot} />
+        ))}
+      </g>
       {season === 'summer' && (
         <g className={styles.skyChime} transform="translate(110 -96)">
           <path d="M236 132V164" stroke="var(--season-ink)" strokeWidth="1.6" />
@@ -435,11 +391,18 @@ export function SeasonalTree({ className }: { className?: string }) {
 }
 
 /**
- * Bukit berlapis tempat kucing duduk berjajar: dua bukit belakang yang lebih gelap, bukit depan bergaris, lalu
- * tanah yang menyambung ke bawah (di Sambutan, tombol berdiri di atasnya).
+ * Bukit tempat kucing duduk berjajar: varian `hill` (bawaan, dipakai Profil) berlapis tiga, sedangkan varian
+ * `panel` (dipakai Sambutan) berupa satu bukit solid yang berfungsi sebagai panel tombol melengkung.
  */
-export function SeasonalHill({ className }: { className?: string }) {
+export function SeasonalHill({
+  className,
+  variant = 'hill',
+}: {
+  className?: string
+  variant?: 'hill' | 'panel'
+}) {
   const season = useJapanSeason()
+  const panel = variant === 'panel'
   return (
     <div
       className={cx(styles.vars, styles.hillStack, className)}
@@ -447,21 +410,28 @@ export function SeasonalHill({ className }: { className?: string }) {
       aria-hidden="true"
     >
       <svg className={styles.crest} viewBox="0 0 400 100" preserveAspectRatio="none">
-        <path d="M-20 22Q40 -2 120 18T260 60V100H-20Z" fill="var(--season-hill-far)" />
-        <path d="M140 60Q300 -10 420 8V100H140Z" fill="var(--season-hill-far)" />
-        <path d="M-20 44Q60 8 170 46V100H-20Z" fill="var(--season-hill-back)" />
-        <path d="M236 52Q340 6 420 32V100H236Z" fill="var(--season-hill-back)" />
-        <path d="M-20 90C20 34 80 24 200 24S380 34 420 90V100H-20Z" fill="var(--season-hill)" />
+        {!panel && (
+          <>
+            <path d="M-20 22Q40 -2 120 18T260 60V100H-20Z" fill="var(--season-hill-far)" />
+            <path d="M140 60Q300 -10 420 8V100H140Z" fill="var(--season-hill-far)" />
+            <path d="M-20 44Q60 8 170 46V100H-20Z" fill="var(--season-hill-back)" />
+            <path d="M236 52Q340 6 420 32V100H236Z" fill="var(--season-hill-back)" />
+          </>
+        )}
+        <path
+          d="M-20 90C20 34 80 24 200 24S380 34 420 90V100H-20Z"
+          fill={panel ? 'var(--color-surface)' : 'var(--season-hill)'}
+        />
         <path
           d="M-20 90C20 34 80 24 200 24S380 34 420 90"
           fill="none"
-          stroke="var(--season-ink)"
-          strokeWidth="2.4"
+          stroke={panel ? 'var(--season-panel-edge)' : 'var(--season-ink)'}
+          strokeWidth={panel ? '2' : '2.4'}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <div className={styles.ground} />
+      <div className={panel ? styles.groundPanel : styles.ground} />
     </div>
   )
 }

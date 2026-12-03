@@ -20,6 +20,7 @@
   --season-hill-back: color-mix(in srgb, var(--season-tint) 34%, var(--color-background));
   --season-hill-far: color-mix(in srgb, var(--season-tint) 12%, var(--season-sky-end));
   --season-ground: color-mix(in srgb, var(--season-tint) 10%, var(--color-background));
+  --season-panel-edge: color-mix(in srgb, var(--season-ink) 42%, var(--color-border));
   --season-sky-end: var(--color-background);
 }
 
@@ -81,7 +82,7 @@
   top: 0;
   left: 50%;
   width: min(100%, 560px);
-  height: min(56%, 520px);
+  height: min(32%, 280px);
   transform: translateX(-50%);
 }
 
@@ -102,6 +103,12 @@
   flex: 1;
   margin-top: -1px;
   background: linear-gradient(to bottom, var(--season-hill), var(--season-ground) 260px);
+}
+
+.groundPanel {
+  flex: 1;
+  margin-top: -1px;
+  background: var(--color-surface);
 }
 
 .corner {
@@ -246,13 +253,9 @@
   .sky {
     right: 0;
     left: auto;
-    width: 50%;
-    height: 50%;
+    width: 48%;
+    height: min(36%, 320px);
     transform: none;
-  }
-
-  .lowTwig {
-    display: none;
   }
 
   .corner {

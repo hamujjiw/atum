@@ -127,7 +127,7 @@ export function Welcome() {
       </div>
 
       <div className={styles.art}>
-        <SeasonalHill className={styles.hill} />
+        <SeasonalHill variant="panel" className={styles.hill} />
         <div className={styles.cats}>
           {ROW.map((mascot, index) => (
             <button
