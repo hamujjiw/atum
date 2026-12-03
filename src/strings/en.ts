@@ -1622,6 +1622,17 @@ export const t: Strings = {
     backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Letters',
+    adminFeedbackOpen: 'Read feedback',
+    adminFeedbackTitle: 'Feedback',
+    adminFeedbackEmpty: 'No feedback yet.',
+    adminFeedbackError:
+      'Could not load feedback. Make sure admin access and table policy are enabled.',
+    adminFeedbackAccount: 'Account',
+    adminFeedbackGuest: 'Guest',
+    adminFeedbackPager: 'Feedback pages',
+    adminFeedbackPrev: 'Previous',
+    adminFeedbackNext: 'Next',
+    adminFeedbackPage: (page: number) => `Page ${page}`,
     retention: {
       title: 'Retention',
       load: 'Show retention numbers',

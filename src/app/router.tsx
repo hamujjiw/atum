@@ -33,6 +33,7 @@ import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
 import { StoryRoute } from '@/screens/story/StoryRoute'
 import { Settings } from '@/screens/settings/Settings'
+import { AdminFeedback } from '@/screens/settings/AdminFeedback'
 import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
@@ -40,6 +41,7 @@ import { WordSession } from '@/screens/words/WordSession'
 import { AppShell } from './AppShell'
 import {
   KanaLearningEntry,
+  RequireAdmin,
   RequireKana,
   RequireDemoTools,
   RequireGuestOrUser,
@@ -124,6 +126,14 @@ const routes: RouteObject[] = [
           { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
           { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
           { path: 'latihan-kata', element: <WordSession /> },
+          {
+            path: 'admin/saran',
+            element: (
+              <RequireAdmin>
+                <AdminFeedback />
+              </RequireAdmin>
+            ),
+          },
         ],
       },
       ...(import.meta.env.DEV || import.meta.env.VITE_E2E === '1'

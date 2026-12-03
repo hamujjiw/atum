@@ -400,6 +400,11 @@ export function Settings() {
                 ))}
               </div>
               <AdminRetention />
+              <div className={styles.demoLinks}>
+                <Button variant="secondary" onClick={() => navigate('/admin/saran')}>
+                  {t.settings.adminFeedbackOpen}
+                </Button>
+              </div>
             </section>
           </>
         )}
