@@ -1,4 +1,4 @@
-"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 61–68 (44 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
+"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 61–72 (70 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
 
 Format baris sama dengan `kanji_okayama.py`. Setiap kanji punya kata pembawa yang sudah dikenal
 (N5, Okayama, atau dikenalkan lebih dulu di Paw yang sama) sesuai G31–G33.
@@ -50,11 +50,37 @@ _DATA = """
 68|止|シ|と.まる・と.める|berhenti|to stop|止まる|とまる|berhenti|to stop
 68|変|ヘン|か.わる・か.える|berubah; aneh|to change; strange|大変|たいへん|berat, repot|tough
 68|暗|アン|くら.い|gelap|dark|暗い|くらい|gelap|dark
+69|案|アン||rencana; usulan|plan, proposal|案内|あんない|panduan|guidance
+69|内|ナイ|うち|dalam|inside|案内|あんない|panduan|guidance
+69|定|テイ|さだ.める|menetapkan|to fix, to decide|予定|よてい|jadwal, rencana|plan, schedule
+69|説|セツ|と.く|menjelaskan; pendapat|to explain; theory|説明|せつめい|penjelasan|explanation
+69|明|メイ|あか.るい|terang|bright|説明|せつめい|penjelasan|explanation
+69|集|シュウ|あつ.まる・あつ.める|berkumpul|to gather|集まる|あつまる|berkumpul|to gather
+69|建|ケン|た.てる|membangun|to build|建物|たてもの|gedung|building
+69|公|コウ|おおやけ|umum|public|公園|こうえん|taman kota|park
+70|事|ジ|こと|hal; urusan|thing, matter|事故|じこ|kecelakaan|accident
+70|故|コ|ゆえ|sebab; mendiang|reason; late|事故|じこ|kecelakaan|accident
+70|合|ゴウ|あ.う|cocok; bertemu|to fit; to meet|間に合う|まにあう|sempat, tepat waktu|to make it in time
+70|転|テン|ころ.ぶ|berguling|to roll|自転車|じてんしゃ|sepeda|bicycle
+70|自|ジ|みずか.ら|diri sendiri|oneself|自転車|じてんしゃ|sepeda|bicycle
+70|走|ソウ|はし.る|berlari|to run|走る|はしる|berlari|to run
+71|全|ゼン|まった.く・すべ.て|seluruh|whole, all|安全|あんぜん|aman|safe
+71|危|キ|あぶ.ない|bahaya|danger|危険|きけん|bahaya|danger
+71|険|ケン|けわ.しい|curam; bahaya|steep; risky|危険|きけん|bahaya|danger
+71|逃|トウ|に.げる|melarikan diri|to escape|逃げる|にげる|lari menyelamatkan diri|to escape
+71|立|リツ|た.つ|berdiri|to stand|立つ|たつ|berdiri|to stand
+71|要|ヨウ|い.る|perlu; pokok|need; main point|必要|ひつよう|perlu|necessary
+71|地|チ・ジ||tanah|ground, earth|地震|じしん|gempa bumi|earthquake
+72|洗|セン|あら.う|mencuci|to wash|洗う|あらう|mencuci|to wash
+72|起|キ|お.きる|bangun|to get up|起きる|おきる|bangun|to get up
+72|忙|ボウ|いそが.しい|sibuk|busy|忙しい|いそがしい|sibuk|busy
+72|仕|シ|つか.える|melayani|to serve|仕事|しごと|pekerjaan|work
+72|業|ギョウ|わざ|pekerjaan; usaha|business; work|作業|さぎょう|pekerjaan (fisik), kerja bakti|work, task
 """
 
 KANJI = parse(_DATA)
 
 
 def apply(items, en, offset=196):
-    """Daftarkan atau perbarui kartu kanji Kobe Paw 61–68 ke kamus ``items`` dan ``en``."""
+    """Daftarkan atau perbarui kartu kanji Kobe Paw 61–72 ke kamus ``items`` dan ``en``."""
     apply_entries(KANJI, items, en, offset)
