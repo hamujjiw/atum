@@ -179,7 +179,7 @@ test('JLPT: onboarding keeps one short curriculum line and fits a small phone', 
   for (const width of [375, 360]) {
     await page.setViewportSize({ width, height: width === 375 ? 660 : 640 })
     await page.goto('/onboarding')
-    await expect(page.getByText('Mulai dari JLPT N5, N4 menyusul', { exact: true })).toBeVisible()
+    await expect(page.getByText('Kurikulumnya ikut JLPT N5 dan N4', { exact: true })).toBeVisible()
     await expect(page.getByRole('radio')).toHaveCount(4)
     await expect(page.getByRole('button', { name: 'Lanjut', exact: true })).toBeDisabled()
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
