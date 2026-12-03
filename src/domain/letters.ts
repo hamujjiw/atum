@@ -66,6 +66,8 @@ export interface LetterScript {
   }
   /** Panjang surat tanpa tanda baca, untuk karakter per menit. */
   chars: number
+  /** Nomor tahap peta Paw kotanya yang membuka surat ini, kalau berbeda dari nomor tahap lamanya (Okayama 24 Paw). */
+  pawStage?: number
 }
 
 /** Waktu baca di atas ini dianggap tidak sah dan tidak dicatat sebagai rekor. */
@@ -102,7 +104,7 @@ export function unlockedLetters(
     const examId = stage.exam?.id
     if (examId !== undefined && progress.units[examId]?.status === 'completed') return true
     const city = cityOfStage(course, stage)
-    return isPawMapCity(city) && pawStageDone(progress, city, stageNumber(stage))
+    return isPawMapCity(city) && pawStageDone(progress, city, letter.pawStage ?? stageNumber(stage))
   })
 }
 
