@@ -384,6 +384,17 @@ def write(root):
     for exam_id, data in exams.items():
         dump(f'{exams_dir}/{exam_id}.json', data)
     ticket_kobe = build_ticket_kobe()
+    # Tag kata di spesifikasi tiket ditulis sebagai vocab:<kunci>; app mengenal kata Paw sebagai vocab:<paw>:<kunci>
+    # (Paw yang mengenalkannya), jadi tagnya diubah ke id itu supaya jawaban tiket memperbarui SRS kata tersebut.
+    home = {}
+    for paw in [*paws, *okayama_paws]:
+        for word in paw['words']:
+            home.setdefault(word['key'], paw['id'])
+    for question in ticket_kobe['questions']:
+        question['items'] = [
+            f"vocab:{home[item[6:]]}:{item[6:]}" if item.startswith('vocab:') and item[6:] in home else item
+            for item in question.get('items', [])
+        ]
     dump(f"{root}/{ticket_kobe['id']}.json", ticket_kobe)
 
     placement = json.load(open(f'{root}/placement.json'))

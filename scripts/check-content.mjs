@@ -579,6 +579,30 @@ console.log(
 
 // Cetak Biru Kota (docs/Cetak_Biru_Kota_atum.md): kota baru di dalam patokan Fukuoka dan Hiroshima.
 const blueprint = checkCities()
+// Tag soal tes tiket harus id yang dikenal app: butir items.json, kata Paw (`vocab:paw-XX:<kunci>`, aturan
+// paw-01/02 sama dengan paw02WordId), kanji pembawa, atau pola Paw. Tag lain diam-diam dilewati applyAnswers.
+{
+  const known = new Set(items)
+  const paw01Keys = new Set(paw.words.map(({ key }) => key))
+  for (const { key } of paw.words) known.add(`vocab:${paw.id}:${key}`)
+  for (const { key } of paw02.words)
+    known.add(`vocab:${paw01Keys.has(key) ? paw.id : paw02.id}:${key}`)
+  for (const file of readdirSync(new URL('../content/', import.meta.url)).filter((name) =>
+    /^paw-\d+\.json$/.test(name),
+  )) {
+    const course = read(file)
+    for (const { key } of course.words ?? []) known.add(`vocab:${course.id}:${key}`)
+    for (const { char } of course.carriers ?? []) known.add(`kanji:${char}`)
+    for (const key of Object.keys(course.patterns ?? {})) known.add(`pattern:${key}`)
+  }
+  for (const file of readdirSync(new URL('../content/', import.meta.url)).filter((name) =>
+    /^tiket-.+\.json$/.test(name),
+  ))
+    for (const question of read(file).questions)
+      for (const tag of question.items ?? [])
+        if (!known.has(tag)) problems.push(`${file} ${question.id}: tag "${tag}" tidak dikenal app`)
+}
+
 for (const problem of blueprint.problems) problems.push(`Cetak biru kota: ${problem}`)
 console.log(`Cetak biru kota: ${blueprint.problems.length} pelanggaran.`)
 
