@@ -142,19 +142,27 @@ function FeedbackForm() {
   )
 }
 
-function ContactLine() {
+function ContactCard() {
   const [copied, setCopied] = useState(false)
   return (
-    <p className={cx(page.muted, styles.contact)}>
-      {t.settings.help} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-      <IconButton
-        icon={copied ? 'check' : 'cards'}
-        label={copied ? t.settings.copied : t.settings.copyEmail}
-        onClick={() => {
-          void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))
-        }}
-      />
-    </p>
+    <div className={page.list}>
+      <div className={page.row}>
+        <span className={styles.contactIcon} aria-hidden="true">
+          <Icon name="mail" size={22} />
+        </span>
+        <a href={`mailto:${CONTACT_EMAIL}`} className={cx(page.grow, styles.contactText)}>
+          <span className={styles.contactTitle}>{t.settings.contactTitle}</span>
+          <span className={styles.contactEmail}>{CONTACT_EMAIL}</span>
+        </a>
+        <IconButton
+          icon={copied ? 'check' : 'cards'}
+          label={copied ? t.settings.copied : t.settings.copyEmail}
+          onClick={() => {
+            void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))
+          }}
+        />
+      </div>
+    </div>
   )
 }
 
@@ -455,7 +463,9 @@ export function Settings() {
         <div className={page.list}>
           <FeedbackForm />
         </div>
-        <ContactLine />
+
+        <h2 className={page.section}>{t.settings.help}</h2>
+        <ContactCard />
       </main>
 
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />

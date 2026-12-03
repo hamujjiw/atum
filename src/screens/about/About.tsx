@@ -145,9 +145,16 @@ export function About() {
         <h2 id="kontak" className={styles.heading}>
           {t.about.contactTitle}
         </h2>
-        <p className={styles.text}>
-          {t.about.contactBody} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        </p>
+        <p className={styles.text}>{t.about.contactBody}</p>
+        <div className={styles.rows}>
+          <a href={`mailto:${CONTACT_EMAIL}`} className={styles.row}>
+            <span className={styles.rowIcon} aria-hidden="true">
+              <Icon name="mail" size={20} />
+            </span>
+            <span className={styles.rowText}>{CONTACT_EMAIL}</span>
+            <Icon name="chevronRight" size={20} />
+          </a>
+        </div>
       </section>
 
       <SeeAlso pages={['sources', 'privacy']} />

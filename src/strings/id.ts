@@ -1559,7 +1559,8 @@ export const t = {
     feedbackSent: 'Makasih, saranmu sudah sampai.',
     feedbackFailed: 'Belum terkirim. Coba lagi, atau kirim lewat email.',
     feedbackEmail: 'Kirim lewat email',
-    help: 'Butuh bantuan? Tulis ke',
+    help: 'Bantuan',
+    contactTitle: 'Hubungi atum',
     copyEmail: 'Salin alamat email',
     copied: 'Tersalin',
     linkAccount: 'Buat akun',
@@ -1741,7 +1742,7 @@ export const t = {
     ],
     releaseNext: 'Kota berikutnya dibuka setelah materinya siap.',
     contactTitle: 'Kontak',
-    contactBody: 'Pertanyaan, kendala, atau masukan dapat dikirim ke',
+    contactBody: 'Pertanyaan, kendala, atau masukan dapat dikirim lewat email.',
 
     sourcesTitle: 'Sumber materi dan lisensi',
     sourcesIntro:

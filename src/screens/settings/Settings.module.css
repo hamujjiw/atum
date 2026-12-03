@@ -215,17 +215,34 @@
   outline-offset: 2px;
 }
 
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  margin-top: var(--space-3);
+.contactIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: var(--radius-cell);
+  background: var(--color-primary-faint);
+  color: var(--color-primary);
 }
 
-.contact a {
-  color: var(--color-primary-ink);
+.contactText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.contactTitle {
+  font-size: var(--type-body);
   font-weight: var(--font-weight-strong);
-  text-decoration: underline;
+  line-height: var(--type-body-leading);
+}
+
+.contactEmail {
+  color: var(--color-primary-ink);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
 }
