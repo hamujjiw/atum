@@ -38,6 +38,9 @@ export async function redirectToGoogle(clientId: string, returnTo: string) {
     redirect_uri: `${window.location.origin}${CALLBACK}`,
     response_type: 'id_token',
     scope: 'openid email profile',
+    // Selalu tampilkan pilihan akun: tanpa ini Google langsung memakai akun terakhir di browser, jadi pengguna
+    // bisa masuk ke akun lain dari yang ia maksud (laporan pemilik 3 Desember 2026).
+    prompt: 'select_account',
     state: pending.state,
     nonce: await sha256(pending.nonce),
   }).toString()

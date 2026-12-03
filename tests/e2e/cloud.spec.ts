@@ -841,6 +841,8 @@ test('akun: masuk dengan Google mengunggah progres tamu ke akun baru', async ({ 
     redirect_uri: 'http://localhost:5198/masuk/lanjut',
     response_type: 'id_token',
     scope: 'openid email profile',
+    // Google selalu menampilkan pilihan akun, tidak langsung memakai akun terakhir di browser.
+    prompt: 'select_account',
   })
   expect(asked?.searchParams.get('nonce')).toMatch(/^[0-9a-f]{64}$/)
   expect(page.url()).not.toContain('id_token')
@@ -907,6 +909,43 @@ test('akun: ganti akun Google tanpa keluar tidak gagal dan tidak mencampur progr
   expect((server.tables.profiles.get(DIAN.id)?.stats as { xpTotal: number }).xpTotal).toBe(900)
   expect(server.tables.profiles.get(BAYU.id)?.display_name).toBe('Bayu')
   expect((server.tables.progress.get(BAYU.id)?.units as object) ?? {}).toEqual({})
+})
+
+// Laporan pemilik 3 Desember 2026: masuk Google dari layar Sambutan berakhir di akun lain (akun terakhir di browser).
+// Google kini selalu menampilkan pilihan akun, dan sesi lama yang masih tersimpan tidak boleh menang atas akun pilihan.
+test('akun: masuk Google dari Sambutan berakhir di akun yang dipilih, walau sesi akun lain masih tersimpan', async ({
+  page,
+}) => {
+  const server = await fakeSupabase(page, [BAYU, DIAN])
+  seedProfile(server, BAYU.id, 'Bayu')
+  seedProfile(server, DIAN.id, 'Dian', CURRICULUM_VERSION, {
+    stats: { xpTotal: 900, lessonsCompleted: 12, streakCurrent: 5, streakLongest: 5 },
+  })
+  await start(page)
+  server.chooseGoogle(BAYU.id)
+  await page.goto('/masuk?mode=masuk')
+  await button(page, 'Lanjut dengan Google').click()
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(BAYU.id)
+  // Data aplikasi hilang (misalnya dibersihkan), tapi sesi Supabase akun Bayu masih tersimpan di browser.
+  await page.evaluate(() => {
+    for (const key of Object.keys(localStorage))
+      if (key.startsWith('atum:')) localStorage.removeItem(key)
+    localStorage.setItem('atum:lang', 'id')
+  })
+  server.setLatency(800)
+  server.chooseGoogle(DIAN.id)
+  await page.goto('/mulai')
+  await button(page, 'Aku sudah punya akun').click()
+  await button(page, 'Lanjut dengan Google').click()
+  await expect.poll(async () => (await localState(page))?.auth?.uid).toBe(DIAN.id)
+  const asked = server.google.at(-1)
+  expect(asked?.searchParams.get('prompt')).toBe('select_account')
+  const linked = await localState(page)
+  expect(linked.user).toMatchObject({ displayName: 'Dian', email: DIAN.email })
+  expect(linked.user.stats.xpTotal).toBe(900)
+  await page.waitForTimeout(2500)
+  expect(server.denied).toEqual([])
+  expect(server.tables.profiles.get(BAYU.id)?.display_name).toBe('Bayu')
 })
 
 test('akun: ganti ke akun Google baru tanpa keluar mulai dari awal, tanpa membawa progres akun lama', async ({
