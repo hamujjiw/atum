@@ -95,7 +95,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: callbackUrl(returnTo) },
+        options: { redirectTo: callbackUrl(returnTo), queryParams: { prompt: 'select_account' } },
       })
       return error ? failure(error) : OK
     },

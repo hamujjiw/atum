@@ -9,4 +9,7 @@ export const reportService: ReportService = {
   async feedback() {
     return 'ok'
   },
+  async listFeedback() {
+    return { items: [], hasMore: false }
+  },
 }

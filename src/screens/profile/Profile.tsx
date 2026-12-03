@@ -20,6 +20,7 @@ import {
   journeyOf,
   learnedSrsOf,
   learningCounts,
+  n5ReadinessOf,
 } from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
@@ -37,6 +38,8 @@ import { cx } from '@/lib/cx'
 import { progressService } from '@/services'
 import { course, itemsById } from '@/services/local/contentService'
 import { pawWordCount } from '@/domain/pawWords'
+import { InstallSheet } from '@/components/app/InstallSheet'
+import { useInstallPrompt } from '@/hooks/useInstallPrompt'
 import { useOpenCities } from '@/hooks/useOpenCities'
 import { formatNumber, t } from '@/strings'
 import styles from './Profile.module.css'
@@ -107,7 +110,10 @@ export function Profile() {
   const navigate = useNavigate()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
-  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | null>(null)
+  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | 'install' | null>(
+    null,
+  )
+  const { mode: installMode, install: installApp } = useInstallPrompt()
   const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
   const koban = useKoban()
@@ -140,6 +146,10 @@ export function Profile() {
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
+  const n5Readiness = useMemo(
+    () => (levelProgress?.level === 'N5' ? n5ReadinessOf(progress, learnedSrs, itemsById) : null),
+    [levelProgress?.level, progress, learnedSrs],
+  )
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
   const { open: openCities } = useOpenCities()
@@ -202,6 +212,23 @@ export function Profile() {
                   .join('; ')}
                 tone="gold"
               />
+              {n5Readiness && (
+                <div className={styles.readiness}>
+                  <p className={styles.readinessTitle}>
+                    {t.profile.n5ReadinessTitle(n5Readiness.percent)}
+                  </p>
+                  <ul className={styles.readinessParts}>
+                    <li>
+                      {t.profile.n5ReadinessPaws(n5Readiness.pawsDone, n5Readiness.pawsTotal)}
+                    </li>
+                    <li>
+                      {t.profile.n5ReadinessMemory(n5Readiness.memoryDone, n5Readiness.memoryTotal)}
+                    </li>
+                    <li>{t.profile.n5ReadinessSim(n5Readiness.bestSimPercent)}</li>
+                  </ul>
+                  <p className={styles.readinessNote}>{t.profile.n5ReadinessNote}</p>
+                </div>
+              )}
               {levelExam?.unlocked && (
                 <Button
                   variant="ghost"
@@ -377,6 +404,20 @@ export function Profile() {
         <LettersCard />
 
         <div className={cx(page.list, styles.menu)}>
+          {installMode && (
+            <button
+              type="button"
+              className={cx(page.row, page.rowButton)}
+              onClick={() => {
+                if (installMode === 'ios') setSheet('install')
+                else void installApp()
+              }}
+            >
+              <Icon name="download" size={22} className={styles.menuIcon} />
+              <span className={page.grow}>{t.settings.install}</span>
+              <Icon name="chevronRight" size={20} className={styles.menuIcon} />
+            </button>
+          )}
           <button
             type="button"
             className={cx(page.row, page.rowButton)}
@@ -499,6 +540,7 @@ export function Profile() {
       </BottomSheet>
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
       <StreakSheet open={sheet === 'streak'} onClose={() => setSheet(null)} />
+      <InstallSheet open={sheet === 'install'} onClose={() => setSheet(null)} />
     </main>
   )
 }

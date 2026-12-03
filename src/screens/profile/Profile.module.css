@@ -452,6 +452,44 @@
   text-align: center;
 }
 
+.readiness {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: var(--border-width) solid var(--color-border);
+  text-align: center;
+}
+
+.readinessTitle {
+  margin: 0;
+  color: var(--color-text);
+  font-size: var(--type-caption);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--type-caption-leading);
+}
+
+.readinessParts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
+.readinessNote {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-label);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-leading);
+}
+
 .journeyCard {
   composes: glass from '../../styles/Jlpt.module.css';
 
@@ -553,6 +591,12 @@
 
 .calendarToday {
   box-shadow: inset 0 0 0 2px var(--color-primary);
+  color: var(--color-primary-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.calendarOn.calendarToday {
+  color: var(--color-streak-text);
 }
 
 .calendarFuture {

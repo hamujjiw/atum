@@ -69,6 +69,7 @@ export async function fakeSupabase(
   }
   const writes: { table: string; row: Row }[] = shared?.writes ?? []
   const reports: Row[] = []
+  const feedbacks: Row[] = []
   const recoveries: string[] = []
   const rejectOnce = new Set<string>()
   let current: FakeUser | null = null
@@ -199,6 +200,37 @@ export async function fakeSupabase(
       reports.push({ ...(request.postDataJSON() as Row), user_id: current.id })
       return route.fulfill({ status: 201, headers: CORS })
     }
+    if (path === '/rest/v1/feedback' && request.method() === 'POST') {
+      const body = request.postDataJSON() as Row
+      feedbacks.push({
+        id: `fb-${feedbacks.length + 1}`,
+        created_at: new Date().toISOString(),
+        user_id: current?.id ?? null,
+        ...body,
+      })
+      return route.fulfill({ status: 201, headers: CORS })
+    }
+    if (path === '/rest/v1/feedback' && request.method() === 'GET') {
+      const uid = tokenUser(request)
+      if (!uid || !tables.admins.has(uid)) return json(route, 200, [])
+      const sorted = [...feedbacks].sort((a, b) =>
+        String(b.created_at ?? '').localeCompare(String(a.created_at ?? '')),
+      )
+      const range = request.headers().range ?? ''
+      const match = /^(\d+)-(\d+)$/.exec(range)
+      const offsetParam = url.searchParams.get('offset')
+      const limitParam = url.searchParams.get('limit')
+      const sliced =
+        offsetParam !== null || limitParam !== null
+          ? sorted.slice(
+              Number(offsetParam ?? 0),
+              limitParam !== null ? Number(offsetParam ?? 0) + Number(limitParam) : undefined,
+            )
+          : match
+            ? sorted.slice(Number(match[1]), Number(match[2]) + 1)
+            : sorted
+      return json(route, 200, sliced)
+    }
     const table = path.replace('/rest/v1/', '')
     const rows = tables[table]
     if (!rows) return json(route, 404, {})
@@ -268,6 +300,7 @@ export async function fakeSupabase(
     tables,
     writes,
     reports,
+    feedbacks,
     /** Email yang meminta tautan atur ulang kata sandi. */
     recoveries,
     google,
@@ -286,6 +319,9 @@ export async function fakeSupabase(
     },
     seed(table: 'profiles' | 'progress' | 'srs' | 'admins', row: Row) {
       tables[table].set(row[keyOf(table)] as string, row)
+    },
+    seedFeedback(row: Row) {
+      feedbacks.push(row)
     },
   }
 }

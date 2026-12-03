@@ -347,11 +347,27 @@ export interface QuestionReport {
 
 export type ReportResult = 'ok' | 'needsAccount' | 'failed'
 
+export interface FeedbackItem {
+  id: string
+  createdAt: string
+  locale: string
+  hasAccount: boolean
+  appVersion: string
+  note: string
+}
+
+export interface FeedbackPage {
+  items: FeedbackItem[]
+  hasMore: boolean
+}
+
 export interface ReportService {
   /** Mengirim laporan soal. Hanya pengguna yang masuk ke akun yang bisa melapor. */
   send(report: QuestionReport): Promise<ReportResult>
   /** Mengirim saran dan kritik dari Pengaturan; tamu juga boleh, tanpa identitas. */
   feedback(note: string): Promise<'ok' | 'failed'>
+  /** Membaca daftar saran terbaru (khusus admin). Null bila gagal atau tidak punya izin. */
+  listFeedback(page: number, pageSize?: number): Promise<FeedbackPage | null>
 }
 
 export interface ProgressService {
