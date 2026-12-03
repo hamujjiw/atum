@@ -87,7 +87,7 @@ test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam 
   await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
 })
 
-test('soal Dengar dan Baca di semua ujian tahap dan kota: kalimat utuh, pilihan tanpa gloss, jumlah soal penuh', async ({
+test('soal di semua ujian tahap dan kota: Dengar dan Baca kalimat utuh tanpa gloss dengan jumlah penuh, Tulis punya contoh jawaban', async ({
   page,
 }) => {
   await page.goto('/')
@@ -109,7 +109,19 @@ test('soal Dengar dan Baca di semua ujian tahap dan kota: kalimat utuh, pilihan 
           const sections = phaseExam(target.pawIds, target.kind, attempt)
           const plan = PHASES[target.kind]
           for (const section of sections) {
-            if (section.id === 'tulis') continue
+            // Tiap soal tulis punya contoh jawaban, dan contoh itu lolos penilainya sendiri (kecuali perkenalan diri
+            // yang memakai tempat nama わたしは〇〇です).
+            if (section.id === 'tulis') {
+              for (const question of section.questions) {
+                if (!question.model)
+                  found.push(`${target.title} tulis tanpa contoh: ${question.id}`)
+                else if (!question.model.includes('〇〇') && !question.check(question.model))
+                  found.push(
+                    `${target.title} contoh ${question.model} ditolak penilai ${question.id}`,
+                  )
+              }
+              continue
+            }
             if (section.questions.length !== plan[section.id as 'dengar' | 'baca'])
               found.push(
                 `${target.title} #${attempt} ${section.id}: ${section.questions.length} soal`,
