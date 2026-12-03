@@ -235,7 +235,8 @@ test('tes penempatan: tiga kota lulus, N4 awal, tanpa tawaran Kobe', async ({ pa
   await expect(page).toHaveURL(/\/belajar$/)
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!).progress)
   expect(Object.keys(saved.units).filter((id) => id.startsWith('paw-'))).toHaveLength(52)
-  expect(saved.units['paw-53']).toBeUndefined()
+  // Paw pertama Kobe (61; Okayama 37–60) tidak ikut dibuka.
+  expect(saved.units['paw-61']).toBeUndefined()
   await page.goto('/kota')
   for (const [name, id, total] of [
     ['Fukuoka', 'fukuoka', 18],

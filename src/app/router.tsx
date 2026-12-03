@@ -15,6 +15,7 @@ import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { PracticeExamRoute, StageExamSwitch } from '@/screens/exam/PhaseExamRoute'
+import { HomeCheckRoute } from '@/screens/exam/HomeCheckRoute'
 import { LevelExamRoute } from '@/screens/lesson/LevelExamRoute'
 import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
@@ -33,6 +34,7 @@ import { ReviewSession } from '@/screens/review/ReviewSession'
 import { FlashChallenge } from '@/screens/review/FlashChallenge'
 import { StoryRoute } from '@/screens/story/StoryRoute'
 import { Settings } from '@/screens/settings/Settings'
+import { AdminFeedback } from '@/screens/settings/AdminFeedback'
 import { Wardrobe } from '@/screens/wardrobe/Wardrobe'
 import { Welcome } from '@/screens/welcome/Welcome'
 import { WordBoard } from '@/screens/words/WordBoard'
@@ -40,6 +42,7 @@ import { WordSession } from '@/screens/words/WordSession'
 import { AppShell } from './AppShell'
 import {
   KanaLearningEntry,
+  RequireAdmin,
   RequireKana,
   RequireDemoTools,
   RequireGuestOrUser,
@@ -119,12 +122,21 @@ const routes: RouteObject[] = [
           { path: 'ujian/simulasi-n5', element: <SimulationRoute /> },
           { path: 'ujian/contoh', element: <SampleRoute /> },
           { path: 'ujian/latihan/:stageId', element: <PracticeExamRoute /> },
+          { path: 'ujian/rumah', element: <HomeCheckRoute /> },
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
           { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
           { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
           { path: 'latihan-kata', element: <WordSession /> },
+          {
+            path: 'admin/saran',
+            element: (
+              <RequireAdmin>
+                <AdminFeedback />
+              </RequireAdmin>
+            ),
+          },
         ],
       },
       ...(import.meta.env.DEV || import.meta.env.VITE_E2E === '1'

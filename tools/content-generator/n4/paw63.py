@@ -1,6 +1,6 @@
-"""Paw 55 (Kota 4 Kobe · Tahap 2 · Minta Tolong dan Meneruskan Pesan Tetangga): (〜てほしい・〜ないでほしい / 〜てくれない・〜てもらえない / 〜ように言われた).
+"""Paw 63 (Kota 4 Kobe · Tahap 2 · Minta Tolong dan Meneruskan Pesan Tetangga): (〜てほしい・〜ないでほしい / 〜てくれない・〜てもらえない / 〜ように言われた).
 
-Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-55):
+Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-55, kini paw-63):
 - 3 pola tata bahasa sesuai `docs/Penyelarasan_Pola_N4_atum.md` (PR #90): `te-hoshii`, `te-kurenai`, `youni-iwareta`
   (てもらいたい tidak jadi slot sendiri).
 - 6 kanji N4 baru: 貸 (貸す), 借 (借りる), 返 (返す), 伝 (伝える), 隣 (隣), 親 (親切).
@@ -33,7 +33,7 @@ def _build():
     ]
 
     p = N4Paw(
-        55,
+        63,
         text('Minta tolong ke tetangga', 'Asking the neighbors'),
         words,
         [],
@@ -60,7 +60,7 @@ def _build():
                 ),
             },
         },
-        prev='paw-54',
+        prev='paw-62',
     )
     L = p.line
     p.carriers += [
@@ -338,6 +338,6 @@ def _build():
     return p.build(steps)
 
 
-def build_paw55():
-    """Bangun Paw 55 (Kota 4 Kobe · Tahap 2) secara bersih."""
+def build_paw63():
+    """Bangun Paw 63 (Kota 4 Kobe · Tahap 2) secara bersih."""
     return _build()

@@ -73,7 +73,7 @@ export const t: Strings = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Learn Japanese from zero, 10 minutes a day.',
+    description: 'Learn Japanese from zero to JLPT N4, a little every day.',
   },
 
   report: {
@@ -169,15 +169,15 @@ export const t: Strings = {
     slides: [
       {
         title: 'Hi, this is atum!',
-        body: 'A place to learn Japanese from zero.',
+        body: 'Learn Japanese from zero up to JLPT N4.',
       },
       {
         title: 'A little, every day',
-        body: 'Start with the characters and everyday words. 5 to 10 minutes a day is enough.',
+        body: 'Start with characters and everyday words, in short sessions that fit your time.',
       },
       {
         title: 'Follow the paw prints',
-        body: 'One unit, one paw print. Sentence patterns build up step by step, with sentences and practice made by atum.',
+        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N4.',
       },
       {
         title: 'Someone to keep you company',
@@ -192,7 +192,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Starts at JLPT N5, with N4 coming next',
+    jlpt: 'Follows JLPT N5 and N4',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -937,6 +937,7 @@ export const t: Strings = {
     pawTopic: (n: number, title: string) => `Paw ${n} · ${title}`,
     padTitle: 'Unit test',
     padPassed: 'Passed',
+    padFromHome: 'Passed at home',
     lessonLabel: (index: number, title: string, status: string) =>
       `Lesson ${index}, ${title}, ${status}`,
     status: { done: 'done', current: 'continue', locked: 'locked' },
@@ -1242,6 +1243,44 @@ export const t: Strings = {
     again: 'Try again',
   },
 
+  homeCheck: {
+    cardTitle: 'Study at home',
+    cardBody:
+      'Studied on your own? Prove it with a short test and the Paw gets marked on your map.',
+    cardStart: 'Check what I learned',
+    bookSoon: 'Paw books (PDF) are coming soon.',
+    title: 'Check what I learned',
+    steps: [
+      'Tick the Paws you studied.',
+      'Take a short test, 3 to 4 questions per Paw.',
+      'At most one mistake per Paw and that Paw is marked done.',
+    ],
+    levelLabel: 'Pick a level',
+    level: (level: string, first: number, last: number) => `${level} · Paw ${first} to ${last}`,
+    levelLocked: 'Opens once every N5 Paw is done',
+    next: 'Continue',
+    pickTitle: 'Which Paws have you studied?',
+    group: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
+    summary: (questions: number, listen: number, read: number, write: number) =>
+      `${questions} questions · listen ${listen} · read ${read} · write ${write}`,
+    minutes: (minutes: number) => `About ${minutes} minutes`,
+    none: 'Tick at least one Paw.',
+    start: 'Start test',
+    back: 'Back',
+    resultTitle: 'Study check result',
+    perPaw: 'Result per Paw',
+    pawScore: (correct: number, total: number) => `${correct}/${total} correct`,
+    passed: 'Passed, marked on your map',
+    failed: 'Not yet, try again tomorrow',
+    headPassed: (passed: number, total: number) => `${passed} of ${total} Paws passed`,
+    headNone: 'None passed yet, try again tomorrow',
+    bodyAll: 'Nice! They are all on your map now.',
+    bodySome: 'The ones you passed are on your map. Try the rest again tomorrow.',
+    bodyNone: 'Open the Paws to review first, then test again tomorrow.',
+  },
+
   profile: {
     guest: 'Guest',
     guestBody: 'Make an account so your progress and cat stay safe.',
@@ -1271,6 +1310,13 @@ export const t: Strings = {
       `${level}: ${done} of ${total} units completed`,
     levelPaws: (level: string, done: number, total: number) =>
       `${level}: ${done} of ${total} Paws completed`,
+    n5ReadinessTitle: (percent: number) => `Estimated N5 material readiness · ${percent}%`,
+    n5ReadinessPaws: (done: number, total: number) => `N5 Paws ${done}/${total}`,
+    n5ReadinessMemory: (done: number, total: number) => `Memory ${done}/${total}`,
+    n5ReadinessSim: (percent: number | null) =>
+      percent === null ? 'Simulation not tried yet' : `Best simulation ${percent}%`,
+    n5ReadinessNote:
+      'Based on your practice in atum, not a guarantee of passing the official exam.',
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
     seeMonth: 'See your monthly progress',
@@ -1650,6 +1696,17 @@ export const t: Strings = {
     backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Letters',
+    adminFeedbackOpen: 'Read feedback',
+    adminFeedbackTitle: 'Feedback',
+    adminFeedbackEmpty: 'No feedback yet.',
+    adminFeedbackError:
+      'Could not load feedback. Make sure admin access and table policy are enabled.',
+    adminFeedbackAccount: 'Account',
+    adminFeedbackGuest: 'Guest',
+    adminFeedbackPager: 'Feedback pages',
+    adminFeedbackPrev: 'Previous',
+    adminFeedbackNext: 'Next',
+    adminFeedbackPage: (page: number) => `Page ${page}`,
     retention: {
       title: 'Retention',
       load: 'Show retention numbers',
@@ -1755,6 +1812,14 @@ export const t: Strings = {
     },
     reset: 'Reset all data',
     about: 'About',
+    install: 'Install atum',
+    installHint: 'Open faster from your home screen',
+    installIosTitle: 'Install atum on iPhone',
+    installIosSteps: [
+      'Tap the Share button at the bottom of Safari.',
+      'Choose "Add to Home Screen", then tap Add.',
+    ],
+    installIosDone: 'Got it',
     on: 'On',
     off: 'Off',
   },
@@ -1769,7 +1834,7 @@ export const t: Strings = {
     title: 'About atum',
     whatTitle: 'What is atum',
     whatBody: [
-      'atum is a web app for learning Japanese from zero, available in Indonesian and English.',
+      'atum is a web app for learning Japanese following JLPT N5 and N4 levels, available in Indonesian and English.',
       'Learn characters, words, and sentence patterns through short sessions with Atum, Miko, Ace, and Mochi.',
     ],
     howTitle: 'How it works',
@@ -1793,7 +1858,7 @@ export const t: Strings = {
     ],
     curriculumTitle: 'How the lessons are ordered',
     curriculumBody: [
-      'Learn hiragana and katakana before starting the Paw path. Continue from Fukuoka to Hiroshima, then Okayama, with practice and exams along the way.',
+      'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, then continues to N4 in Okayama, with practice and exams along the way.',
       'Use familiar words and patterns again in chats, stories, and Tegami letters. The material and exercises are written by the atum team.',
     ],
     freeTitle: 'Completely free',
