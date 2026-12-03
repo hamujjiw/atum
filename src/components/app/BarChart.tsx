@@ -23,11 +23,25 @@ export function BarChart({ bars, caption, height = 96 }: BarChartProps) {
       <div className={styles.plot} style={{ height }} aria-hidden="true">
         {bars.map((bar) => (
           <span key={bar.key} className={styles.col} title={bar.description}>
-            <span className={styles.value}>{formatNumber(bar.value)}</span>
             <span
-              className={cx(styles.bar, bar.value === 0 && styles.zero)}
-              style={{ height: bar.value === 0 ? undefined : `${(bar.value / max) * 100}%` }}
-            />
+              className={cx(
+                styles.value,
+                bar.value === 0 && styles.valueZero,
+                bar.emphasis && styles.valueEmphasis,
+              )}
+            >
+              {formatNumber(bar.value)}
+            </span>
+            <span className={styles.track}>
+              <span
+                className={cx(
+                  styles.bar,
+                  bar.value === 0 && styles.zero,
+                  bar.emphasis && bar.value > 0 && styles.barEmphasis,
+                )}
+                style={{ height: bar.value === 0 ? undefined : `${(bar.value / max) * 100}%` }}
+              />
+            </span>
           </span>
         ))}
       </div>

@@ -90,7 +90,7 @@ export const t = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Belajar bahasa Jepang dari nol, 10 menit sehari.',
+    description: 'Belajar bahasa Jepang dari nol sampai JLPT N4, sedikit tiap hari.',
   },
 
   report: {
@@ -185,15 +185,15 @@ export const t = {
     slides: [
       {
         title: 'Halo, ini atum!',
-        body: 'Tempat belajar bahasa Jepang dari nol.',
+        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N4.',
       },
       {
         title: 'Sedikit, tapi tiap hari',
-        body: 'Mulai dari huruf dan kata sehari-hari. Cukup 5 sampai 10 menit sehari.',
+        body: 'Mulai dari huruf dan kata sehari-hari, lewat sesi singkat sesuai waktumu.',
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Satu unit, satu jejak kaki kucing. Pola kalimatnya naik pelan-pelan, dengan kalimat dan latihan khas atum.',
+        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 ke N4.',
       },
       {
         title: 'Ada yang menemanimu',
@@ -208,7 +208,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Mulai dari JLPT N5, N4 menyusul',
+    jlpt: 'Kurikulumnya ikut JLPT N5 dan N4',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -1677,6 +1677,16 @@ export const t = {
     backToAccount: 'Kembali ke akunku',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Surat',
+    adminFeedbackOpen: 'Baca saran & kritik',
+    adminFeedbackTitle: 'Saran & kritik',
+    adminFeedbackEmpty: 'Belum ada saran yang masuk.',
+    adminFeedbackError: 'Belum bisa memuat saran. Pastikan akun admin dan izin tabel sudah aktif.',
+    adminFeedbackAccount: 'Akun',
+    adminFeedbackGuest: 'Tamu',
+    adminFeedbackPager: 'Halaman saran',
+    adminFeedbackPrev: 'Sebelumnya',
+    adminFeedbackNext: 'Berikutnya',
+    adminFeedbackPage: (page: number) => `Halaman ${page}`,
     retention: {
       title: 'Retensi',
       load: 'Lihat angka retensi',
@@ -1783,6 +1793,14 @@ export const t = {
     },
     reset: 'Reset semua data',
     about: 'Tentang',
+    install: 'Pasang atum',
+    installHint: 'Buka lebih cepat dari layar utama',
+    installIosTitle: 'Pasang atum di iPhone',
+    installIosSteps: [
+      'Ketuk tombol Bagikan di bagian bawah Safari.',
+      'Pilih "Tambah ke Layar Utama", lalu ketuk Tambah.',
+    ],
+    installIosDone: 'Mengerti',
     on: 'Aktif',
     off: 'Nonaktif',
   },
@@ -1797,7 +1815,7 @@ export const t = {
     title: 'Tentang atum',
     whatTitle: 'Apa itu atum',
     whatBody: [
-      'atum adalah aplikasi web belajar bahasa Jepang dari nol, tersedia dalam bahasa Indonesia dan Inggris.',
+      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 dan N4, tersedia dalam bahasa Indonesia dan Inggris.',
       'Belajar huruf, kata, dan pola kalimat melalui sesi singkat bersama Atum, Miko, Ace, dan Mochi.',
     ],
     howTitle: 'Cara belajarnya',
@@ -1821,7 +1839,7 @@ export const t = {
     ],
     curriculumTitle: 'Urutan materi',
     curriculumBody: [
-      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Lanjutkan dari Fukuoka ke Hiroshima, lalu Okayama, dengan latihan dan ujian di sepanjang jalur.',
+      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, lalu berlanjut ke tingkat N4 di Okayama, lengkap dengan latihan dan ujian.',
       'Kata dan pola yang sudah dipelajari dipakai kembali dalam obrolan, cerita, serta surat Tegami. Materi dan soal disusun oleh tim atum.',
     ],
     freeTitle: 'Gratis sepenuhnya',

@@ -55,3 +55,15 @@
     flex: 0 1 880px;
   }
 }
+
+/* Tablet lebar & iPad (1024–1279 px): kurangi padding samping dan lebar sidebar agar kolom utama lega. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .desk {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .main {
+    gap: var(--space-6);
+    padding: 0 var(--space-6);
+  }
+}
