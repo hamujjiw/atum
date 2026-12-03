@@ -33,6 +33,7 @@ import {
 import type { ThemeMode, VoiceSource } from '@/services/types'
 import { t } from '@/strings'
 import { AdminRetention } from './AdminRetention'
+import { ChangeEmailSheet } from './ChangeEmailSheet'
 import styles from './Settings.module.css'
 
 const THEME_OPTIONS: ThemeMode[] = ['system', 'light', 'dark']
@@ -174,6 +175,7 @@ export function Settings() {
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
+  const [emailOpen, setEmailOpen] = useState(false)
   const { mode: installMode, install: installApp } = useInstallPrompt()
   const settings = user?.settings
   const goal = user?.onboarding?.dailyGoal ?? 2
@@ -331,6 +333,17 @@ export function Settings() {
                 {t.settings.linkAccount}
               </Button>
             </div>
+          )}
+          {linked === 'email' && (
+            <button
+              type="button"
+              className={cx(page.row, page.rowButton)}
+              onClick={() => setEmailOpen(true)}
+            >
+              <Icon name="mail" size={20} />
+              <span className={page.grow}>{t.settings.changeEmail}</span>
+              <Icon name="chevronRight" size={20} className={styles.chevron} />
+            </button>
           )}
           <button
             type="button"
@@ -499,6 +512,13 @@ export function Settings() {
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />
       <DeleteAccountModal open={deleteOpen} onClose={() => setDeleteOpen(false)} />
       <InstallSheet open={installOpen} onClose={() => setInstallOpen(false)} />
+      {linked === 'email' && (
+        <ChangeEmailSheet
+          open={emailOpen}
+          currentEmail={user?.email ?? ''}
+          onClose={() => setEmailOpen(false)}
+        />
+      )}
     </div>
   )
 }

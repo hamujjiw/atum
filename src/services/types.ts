@@ -328,6 +328,8 @@ export interface AuthService {
   requestPasswordReset(email: string): Promise<AuthResult>
   /** Dipanggil /masuk/sandi-baru setelah membuka tautan atur ulang: menyimpan sandi baru lalu masuk. */
   setNewPassword(password: string): Promise<AuthResult>
+  /** Mengirim tautan konfirmasi ganti email (`updateUser({ email })`) untuk akun email. */
+  requestEmailChange?(email: string): Promise<AuthResult>
   signOut(): Promise<void>
   /** Menghapus akun beserta semua progresnya di server, lalu keluar. */
   deleteAccount(): Promise<AuthResult>
