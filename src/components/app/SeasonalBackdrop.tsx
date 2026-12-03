@@ -173,41 +173,74 @@ function Snowflake({
   )
 }
 
-/** Hiasan langit yang dibawa angin: dua pita angin dan beberapa kelopak, daun, atau kepingan salju. */
-const SKY_ITEMS = [
-  { x: 64, y: 52, scale: 0.55, turn: -20 },
-  { x: 214, y: 26, scale: 0.4, turn: 25 },
-  { x: 362, y: 124, scale: 0.5, turn: 10 },
-  { x: 26, y: 178, scale: 0.42, turn: 30 },
-  { x: 312, y: 292, scale: 0.55, turn: -15 },
-  { x: 176, y: 312, scale: 0.36, turn: 40 },
+/**
+ * Hiasan langit: dua ranting tipis yang melintang (kanan atas dan kiri di bawah logo) dengan bunga, daun, atau
+ * salju musimnya, ditambah beberapa kelopak yang lepas melayang.
+ */
+type Spot = { x: number; y: number; scale: number; turn: number }
+
+const TWIGS = [
+  {
+    stem: 'M430 30C380 44 340 34 300 50S236 72 196 66',
+    shoots: 'M352 38Q340 18 326 14M268 60Q262 80 246 88',
+    snow: 'M420 26C380 38 342 28 302 44S238 66 200 60',
+    flora: [
+      { x: 392, y: 36, scale: 0.5, turn: -10 },
+      { x: 326, y: 16, scale: 0.42, turn: 20 },
+      { x: 300, y: 48, scale: 0.56, turn: 5 },
+      { x: 246, y: 88, scale: 0.4, turn: -25 },
+      { x: 206, y: 64, scale: 0.46, turn: 30 },
+    ],
+  },
+  {
+    stem: 'M-30 258C10 270 50 286 100 280S176 262 214 272',
+    shoots: 'M60 280Q66 300 82 306M146 270Q150 250 166 244',
+    snow: 'M-20 252C14 262 52 278 100 272S174 256 210 266',
+    flora: [
+      { x: 14, y: 266, scale: 0.46, turn: 15 },
+      { x: 82, y: 306, scale: 0.4, turn: -20 },
+      { x: 112, y: 278, scale: 0.54, turn: 0 },
+      { x: 166, y: 244, scale: 0.4, turn: 25 },
+      { x: 210, y: 270, scale: 0.44, turn: -15 },
+    ],
+  },
 ]
 
-function SkyItem({
-  season,
-  index,
-  ...spot
-}: {
-  season: Season
-  index: number
-  x: number
-  y: number
-  scale: number
-  turn: number
-}) {
-  if (season === 'winter') return <Snowflake {...spot} scale={spot.scale * 0.9} />
-  if (season === 'hanami') return <Blossom {...spot} scale={spot.scale * 1.1} />
+const LOOSE: Spot[] = [
+  { x: 52, y: 70, scale: 0.3, turn: -20 },
+  { x: 368, y: 150, scale: 0.28, turn: 40 },
+  { x: 24, y: 186, scale: 0.26, turn: 10 },
+  { x: 318, y: 300, scale: 0.3, turn: -30 },
+]
+
+function SkyFlora({ season, index, ...spot }: Spot & { season: Season; index: number }) {
+  if (season === 'winter') return <Camellia {...spot} scale={spot.scale * 1.1} />
+  if (season === 'hanami') return <Blossom {...spot} scale={spot.scale * 1.15} />
   return (
     <Maple
       {...spot}
-      scale={spot.scale * 0.9}
+      scale={spot.scale * 0.85}
       tone={season === 'autumn' && index % 2 ? 'var(--season-flora-2)' : undefined}
     />
   )
 }
 
+function Loose({ season, ...spot }: Spot & { season: Season }) {
+  if (season === 'winter') return <Snowflake {...spot} scale={spot.scale * 1.6} />
+  if (season === 'hanami')
+    return (
+      <path
+        transform={`translate(${spot.x} ${spot.y}) rotate(${spot.turn}) scale(${spot.scale * 1.6})`}
+        d={BLOSSOM_PETAL}
+        fill="var(--season-flora)"
+        stroke="var(--season-ink)"
+        strokeWidth="1.6"
+      />
+    )
+  return <Maple {...spot} tone="var(--season-flora-2)" />
+}
+
 function SkyDecor({ season, className }: { season: Season; className: string }) {
-  const items = season === 'summer' ? SKY_ITEMS.slice(1) : SKY_ITEMS
   return (
     <svg
       className={className}
@@ -215,16 +248,32 @@ function SkyDecor({ season, className }: { season: Season; className: string }) 
       preserveAspectRatio="xMidYMin slice"
       fill="none"
     >
-      <g stroke="var(--season-ribbon)" strokeWidth="5" strokeLinecap="round" fill="none">
-        <path d="M430 26C372 74 334 6 282 40S206 84 176 62" />
-        <path d="M-30 266C24 238 70 296 132 282S204 248 236 270" />
-      </g>
-      {items.map((spot, index) => (
-        <SkyItem key={spot.x} season={season} index={index} {...spot} />
+      {TWIGS.map((twig, row) => (
+        <g
+          key={twig.stem}
+          className={row ? styles.lowTwig : undefined}
+          transform={row ? 'translate(0 -26)' : undefined}
+        >
+          <g stroke="var(--season-branch)" strokeLinecap="round">
+            <path d={twig.stem} strokeWidth="5" />
+            <path d={twig.shoots} strokeWidth="2.6" />
+          </g>
+          {season === 'winter' && (
+            <path d={twig.snow} stroke="var(--season-snow)" strokeWidth="5" strokeLinecap="round" />
+          )}
+          {twig.flora.map((spot, index) =>
+            season === 'winter' && index % 2 ? null : (
+              <SkyFlora key={spot.x} season={season} index={index} {...spot} />
+            ),
+          )}
+        </g>
+      ))}
+      {LOOSE.map((spot) => (
+        <Loose key={spot.x} season={season} {...spot} />
       ))}
       {season === 'summer' && (
-        <g transform="translate(-192 -88)">
-          <path d="M236 88V164" stroke="var(--season-ink)" strokeWidth="1.6" />
+        <g className={styles.skyChime} transform="translate(110 -96)">
+          <path d="M236 132V164" stroke="var(--season-ink)" strokeWidth="1.6" />
           <CatChime />
         </g>
       )}

@@ -12,7 +12,7 @@
   --season-blush: var(--momo-100);
   --season-chime-band: var(--beni);
   --season-tint: var(--ai-500);
-  --season-ribbon: color-mix(in srgb, var(--season-flora) 70%, transparent);
+  --season-branch: color-mix(in srgb, var(--cha) 55%, var(--season-sky));
   --season-flake: var(--ai-300);
 
   /* Bukit dicampur dengan latar supaya ikut gelap di mode gelap dan tombol di atasnya tetap terbaca. */
@@ -40,7 +40,6 @@
   --season-canopy-light: color-mix(in srgb, var(--koke-100) 60%, var(--color-surface));
   --season-flora: var(--season-canopy);
   --season-tint: var(--koke);
-  --season-ribbon: color-mix(in srgb, var(--asagi) 45%, transparent);
 }
 
 .vars:is([data-season='autumn'], [data-tone='autumn']) {
@@ -57,7 +56,8 @@
 .vars:is([data-season='winter'], [data-tone='winter']) {
   --season-sky: color-mix(in srgb, var(--ai-300) 45%, var(--color-surface));
   --season-ink: color-mix(in srgb, var(--ai-500) 70%, var(--sumi-3));
-  --season-ribbon: color-mix(in srgb, var(--ai-300) 80%, transparent);
+  --season-flora: color-mix(in srgb, var(--enji) 70%, var(--beni));
+  --season-flora-core: var(--yama);
   --season-hill: color-mix(in srgb, var(--ai-500) 4%, var(--color-surface));
   --season-hill-back: color-mix(in srgb, var(--ai-300) 50%, var(--color-surface));
   --season-hill-far: color-mix(in srgb, var(--ai-300) 28%, var(--color-surface));
@@ -231,6 +231,11 @@
 }
 
 @media (max-width: 1023px) and (max-height: 700px) {
+  /* HP pendek: logo lebih dekat ke ranting, jadi lonceng angin tidak muat di sampingnya. */
+  .skyChime {
+    display: none;
+  }
+
   .corner {
     width: clamp(120px, 32 * var(--vw), 190px);
   }
@@ -244,6 +249,10 @@
     width: 50%;
     height: 50%;
     transform: none;
+  }
+
+  .lowTwig {
+    display: none;
   }
 
   .corner {
