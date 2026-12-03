@@ -10,7 +10,7 @@ import { DemoPresets } from '@/demo/DemoPresets'
 import { DemoReturn } from '@/demo/DemoReturn'
 import { REASONS, type Reason } from '@/domain/focus'
 import { DAILY_GOALS, type DailyGoal } from '@/domain/goals'
-import { FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
+import { CONTACT_EMAIL, FEEDBACK_MAX, feedbackMailto } from '@/domain/feedback'
 import { JAPAN_SEASONS, japanSeason, type Season } from '@/domain/japanSeason'
 import { cleanNickname, NICKNAME_MAX } from '@/domain/nickname'
 import { useAdmin, useDemoTools } from '@/hooks/useAdmin'
@@ -139,6 +139,22 @@ function FeedbackForm() {
         </p>
       )}
     </form>
+  )
+}
+
+function ContactLine() {
+  const [copied, setCopied] = useState(false)
+  return (
+    <p className={cx(page.muted, styles.contact)}>
+      {t.settings.help} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <IconButton
+        icon={copied ? 'check' : 'cards'}
+        label={copied ? t.settings.copied : t.settings.copyEmail}
+        onClick={() => {
+          void navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true))
+        }}
+      />
+    </p>
   )
 }
 
@@ -439,6 +455,7 @@ export function Settings() {
         <div className={page.list}>
           <FeedbackForm />
         </div>
+        <ContactLine />
       </main>
 
       <SignOutModal open={signOutOpen} onClose={() => setSignOutOpen(false)} />

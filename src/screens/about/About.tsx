@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from '@/domain/feedback'
 import type { ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import page from '@/components/app/Page.module.css'
@@ -138,6 +139,15 @@ export function About() {
           ))}
         </ul>
         <p className={page.small}>{t.about.releaseNext}</p>
+      </section>
+
+      <section className={styles.section} aria-labelledby="kontak">
+        <h2 id="kontak" className={styles.heading}>
+          {t.about.contactTitle}
+        </h2>
+        <p className={styles.text}>
+          {t.about.contactBody} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </p>
       </section>
 
       <SeeAlso pages={['sources', 'privacy']} />
