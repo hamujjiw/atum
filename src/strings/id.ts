@@ -90,8 +90,7 @@ export const t = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description:
-      'Belajar bahasa Jepang bertahap untuk JLPT N5 dan N4, sedikit demi sedikit setiap hari.',
+    description: 'Belajar bahasa Jepang dari nol sampai JLPT N4, sedikit tiap hari.',
   },
 
   report: {
@@ -186,15 +185,15 @@ export const t = {
     slides: [
       {
         title: 'Halo, ini atum!',
-        body: 'Belajar bahasa Jepang bertahap dari dasar, mengikuti tingkat JLPT N5 dan N4.',
+        body: 'Belajar bahasa Jepang dari nol sampai tingkat JLPT N4.',
       },
       {
         title: 'Sedikit, tapi tiap hari',
-        body: 'Mulai dari huruf dan kata sehari-hari lewat sesi singkat yang bisa kamu atur sendiri.',
+        body: 'Mulai dari huruf dan kata sehari-hari, lewat sesi singkat sesuai waktumu.',
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Setiap Paw membahas satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 sampai N4.',
+        body: 'Tiap Paw satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 ke N4.',
       },
       {
         title: 'Ada yang menemanimu',
@@ -209,7 +208,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Kurikulum mengikuti tingkat JLPT N5 dan N4',
+    jlpt: 'Kurikulumnya ikut JLPT N5 dan N4',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',

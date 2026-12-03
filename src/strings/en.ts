@@ -73,7 +73,7 @@ export const t: Strings = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Learn Japanese step by step for JLPT N5 and N4, a little every day.',
+    description: 'Learn Japanese from zero to JLPT N4, a little every day.',
   },
 
   report: {
@@ -169,15 +169,15 @@ export const t: Strings = {
     slides: [
       {
         title: 'Hi, this is atum!',
-        body: 'Learn Japanese step by step from the basics, following JLPT N5 and N4 levels.',
+        body: 'Learn Japanese from zero up to JLPT N4.',
       },
       {
         title: 'A little, every day',
-        body: 'Start with characters and everyday words through short sessions at your own pace.',
+        body: 'Start with characters and everyday words, in short sessions that fit your time.',
       },
       {
         title: 'Follow the paw prints',
-        body: 'Each Paw focuses on one everyday situation. Sentence patterns build up step by step from N5 to N4.',
+        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N4.',
       },
       {
         title: 'Someone to keep you company',
@@ -192,7 +192,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Follows JLPT N5 and N4 levels',
+    jlpt: 'Follows JLPT N5 and N4',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
