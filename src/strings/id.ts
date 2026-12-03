@@ -90,7 +90,8 @@ export const t = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Belajar bahasa Jepang dari nol, 10 menit sehari.',
+    description:
+      'Belajar bahasa Jepang bertahap untuk JLPT N5 dan N4, sedikit demi sedikit setiap hari.',
   },
 
   report: {
@@ -185,15 +186,15 @@ export const t = {
     slides: [
       {
         title: 'Halo, ini atum!',
-        body: 'Tempat belajar bahasa Jepang dari nol.',
+        body: 'Belajar bahasa Jepang bertahap dari dasar, mengikuti tingkat JLPT N5 dan N4.',
       },
       {
         title: 'Sedikit, tapi tiap hari',
-        body: 'Mulai dari huruf dan kata sehari-hari. Cukup 5 sampai 10 menit sehari.',
+        body: 'Mulai dari huruf dan kata sehari-hari lewat sesi singkat yang bisa kamu atur sendiri.',
       },
       {
         title: 'Ikuti jejaknya',
-        body: 'Satu unit, satu jejak kaki kucing. Pola kalimatnya naik pelan-pelan, dengan kalimat dan latihan khas atum.',
+        body: 'Setiap Paw membahas satu situasi nyata. Pola kalimatnya naik pelan-pelan dari N5 sampai N4.',
       },
       {
         title: 'Ada yang menemanimu',
@@ -208,7 +209,7 @@ export const t = {
   onboarding: {
     step: (current: number, total: number) => `Langkah ${current} dari ${total}`,
     reasonTitle: 'Kenapa kamu belajar bahasa Jepang?',
-    jlpt: 'Mulai dari JLPT N5, N4 menyusul',
+    jlpt: 'Kurikulum mengikuti tingkat JLPT N5 dan N4',
     reasons: {
       budaya: 'Budaya dan hiburan',
       kerja: 'Kerja atau magang di Jepang',
@@ -1771,7 +1772,7 @@ export const t = {
     title: 'Tentang atum',
     whatTitle: 'Apa itu atum',
     whatBody: [
-      'atum adalah aplikasi web belajar bahasa Jepang dari nol, tersedia dalam bahasa Indonesia dan Inggris.',
+      'atum adalah aplikasi web belajar bahasa Jepang yang mengikuti tingkat JLPT N5 dan N4, tersedia dalam bahasa Indonesia dan Inggris.',
       'Belajar huruf, kata, dan pola kalimat melalui sesi singkat bersama Atum, Miko, Ace, dan Mochi.',
     ],
     howTitle: 'Cara belajarnya',
@@ -1795,7 +1796,7 @@ export const t = {
     ],
     curriculumTitle: 'Urutan materi',
     curriculumBody: [
-      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Lanjutkan dari Fukuoka ke Hiroshima, lalu Okayama, dengan latihan dan ujian di sepanjang jalur.',
+      'Kuasai hiragana dan katakana sebelum masuk ke jalur Paw. Materi dimulai dari tingkat N5 di Fukuoka dan Hiroshima, lalu berlanjut ke tingkat N4 di Okayama, lengkap dengan latihan dan ujian.',
       'Kata dan pola yang sudah dipelajari dipakai kembali dalam obrolan, cerita, serta surat Tegami. Materi dan soal disusun oleh tim atum.',
     ],
     freeTitle: 'Gratis sepenuhnya',
