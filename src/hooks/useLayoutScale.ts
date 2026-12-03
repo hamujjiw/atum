@@ -14,6 +14,7 @@ import {
 import { readingLetters, type LetterUnit } from '@/domain/readingLetters'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import { useReading as useReadingRaw } from './useReadingAid'
+import { viewportWidth } from '@/lib/zoom'
 
 /** Pengaturan bacaan dengan identitas stabil, supaya hasil hitungan tidak dihitung ulang tiap render. */
 function useReading() {
@@ -25,8 +26,6 @@ function subscribe(listener: () => void) {
   window.addEventListener('resize', listener)
   return () => window.removeEventListener('resize', listener)
 }
-
-const viewportWidth = () => window.innerWidth
 
 /** Lebar layar dan kolom soal; ukuran teks dihitung dari angka ini (src/domain/layoutScale.ts). */
 export function useViewport() {

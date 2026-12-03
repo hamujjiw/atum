@@ -7,6 +7,7 @@ import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import { KobanIcon } from './KobanIcon'
 import styles from './KobanDaily.module.css'
+import { cssRect } from '@/lib/zoom'
 
 /** Awal penerbangan koban, setelah koban besar mengecil (ms). */
 const FLY_AT = 1750
@@ -75,8 +76,8 @@ export function KobanDaily({
       timers.push(
         window.setTimeout(
           () => {
-            const from = coin.current?.getBoundingClientRect()
-            const to = icon.current?.getBoundingClientRect()
+            const from = coin.current && cssRect(coin.current)
+            const to = icon.current && cssRect(icon.current)
             if (!from || !to) {
               setCount(today)
               setShowFull(true)
@@ -85,7 +86,7 @@ export function KobanDaily({
             // Semua posisi dibaca dulu, baru gerak dipasang, supaya tata letak tidak dihitung ulang per koin.
             const starts = flyers.current
               .slice(0, flights)
-              .map((el) => (el ? { el, own: el.getBoundingClientRect() } : null))
+              .map((el) => (el ? { el, own: cssRect(el) } : null))
             for (let i = 0; i < flights; i += 1) {
               const start = starts[i]
               if (!start) continue

@@ -12,7 +12,7 @@
 .screen {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: calc(100 * var(--dvh));
   background: var(--color-background);
   /*
    * Soal yang masuk bergeser dari kanan, dan lembar umpan masuk dari bawah. Dipotong (clip, bukan hidden, supaya
@@ -358,7 +358,7 @@
   line-height: 1.05;
 
   --glyph-size: 120px;
-  --glyph-room: min(320px, 100vw - 96px);
+  --glyph-room: min(320px, 100 * var(--vw) - 96px);
 }
 
 .cardRomaji {

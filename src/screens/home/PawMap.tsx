@@ -19,6 +19,7 @@ import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import { toePosition } from './mapLayout'
 import styles from './PawMap.module.css'
+import { cssRect, pageZoom, viewportHeight } from '@/lib/zoom'
 
 const KIND_ICON: Record<Exclude<LessonKind, 'huruf'>, IconName> = {
   kata: 'cards',
@@ -85,13 +86,14 @@ export function PawMap({
       const map = mapRef.current
       const bar = barRef.current
       if (!map || !bar) return
-      const barBox = bar.getBoundingClientRect()
+      const zoom = pageZoom()
+      const barBox = cssRect(bar, zoom)
       const line = barBox.bottom + 12
       // Unit pertama tiap tahap dimulai dari banner tahapnya.
       let active: string | undefined
       for (const block of map.querySelectorAll<HTMLElement>('[data-unit]')) {
         const start = block.dataset.first ? block.closest('section') : block
-        if ((start ?? block).getBoundingClientRect().top > line) break
+        if (cssRect(start ?? block, zoom).top > line) break
         active = block.dataset.unit
       }
       setActiveId(active)
@@ -99,17 +101,18 @@ export function PawMap({
       // supaya tidak menutupinya.
       setBannerNear(
         [...map.querySelectorAll<HTMLElement>('[data-banner]')].some((banner) => {
-          const box = banner.getBoundingClientRect()
+          const box = cssRect(banner, zoom)
           return box.bottom > barBox.top && box.top < barBox.bottom + BANNER_GAP
         }),
       )
-      const current = map.querySelector('[data-current]')?.getBoundingClientRect()
+      const currentEl = map.querySelector('[data-current]')
+      const current = currentEl && cssRect(currentEl, zoom)
       setJump(
         !current
           ? null
           : current.bottom < line
             ? 'up'
-            : current.top > window.innerHeight - JUMP_MARGIN
+            : current.top > viewportHeight(zoom) - JUMP_MARGIN
               ? 'down'
               : null,
       )
