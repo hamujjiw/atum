@@ -8,7 +8,8 @@ import { applyPreset } from './helpers.ts'
  */
 const TIERS = [
   { width: 1440, height: 900, zoom: 1 },
-  { width: 2560, height: 1080, zoom: 1 },
+  { width: 2560, height: 960, zoom: 1 },
+  { width: 2560, height: 1080, zoom: 1.25 },
   { width: 1920, height: 1080, zoom: 1.25 },
   { width: 2560, height: 1440, zoom: 1.333 },
 ]
