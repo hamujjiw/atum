@@ -1,6 +1,11 @@
 import { expect, test } from './base.ts'
 import { emptyCloset } from '../../src/domain/closet.ts'
-import { mergeAccountState, mergeLesson, mergeSrsItem } from '../../src/domain/syncMerge.ts'
+import {
+  mergeAccountState,
+  mergeLesson,
+  mergeSrsItem,
+  mergeUnit,
+} from '../../src/domain/syncMerge.ts'
 import { initialState } from '../../src/services/local/store.ts'
 import { newUser } from '../../src/services/local/defaults.ts'
 import type { AppState } from '../../src/services/types.ts'
@@ -52,6 +57,26 @@ test('gabung sinkron: entri dari kedua perangkat tetap ada dan unit selesai tida
   expect(Object.keys(merged.progress.lessons).sort()).toEqual(['paw-01:one', 'paw-02:one'])
   expect(merged.progress.units['f-u1']).toEqual({ status: 'completed', testScore: 0.9 })
   expect(Object.keys(merged.srs.items).sort()).toEqual(['vocab:a', 'vocab:b'])
+})
+
+test('gabung sinkron: riwayat percobaan simulasi dari dua perangkat digabung tanpa ganda, urut waktu', () => {
+  const attempt = (at: number, official: boolean) => ({
+    at,
+    set: 'a',
+    official,
+    ratio: 0.5,
+    passed: false,
+    sections: { kosakata: { correct: 6, total: 13, skipped: 1 } },
+  })
+  const merged = mergeUnit(
+    { status: 'inProgress', testScore: 0.5, attempts: [attempt(100, true), attempt(300, false)] },
+    { status: 'inProgress', testScore: 0.4, attempts: [attempt(100, true), attempt(200, false)] },
+  )
+  expect(merged.attempts?.map((entry) => entry.at)).toEqual([100, 200, 300])
+  expect(merged.testScore).toBe(0.5)
+  expect(mergeUnit({ status: 'completed' }, { status: 'inProgress' })).toEqual({
+    status: 'completed',
+  })
 })
 
 test('gabung sinkron: XP dan koban dari dua perangkat dijumlah lewat nilai dasar, tanpa itu diambil yang terbesar', () => {

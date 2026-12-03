@@ -1,7 +1,7 @@
 import { mergeClosets, type Closet } from './closet'
 import type { DayHistory } from './goals'
 import { mergeKanaProgress } from './kanaGate'
-import type { LessonProgress, ProgressDoc, UnitProgress } from './progressModel'
+import type { ExamAttempt, LessonProgress, ProgressDoc, UnitProgress } from './progressModel'
 import type { SrsItem } from './srs'
 import type { AppState, SrsDoc, UserDoc } from '@/services/types'
 
@@ -74,7 +74,21 @@ function combineUnit(a: UnitProgress, b: UnitProgress): UnitProgress {
     ...a,
     status: a.status === 'completed' || b.status === 'completed' ? 'completed' : a.status,
     ...optional('testScore', maxOf(a.testScore, b.testScore)),
+    ...optional('attempts', mergeAttempts(a.attempts, b.attempts)),
   }
+}
+
+/** Percobaan ujian dari kedua perangkat, tanpa ganda (kunci waktu selesai dan set), urut waktu, paling banyak 20. */
+export const MAX_EXAM_ATTEMPTS = 20
+export function mergeAttempts(
+  a: ExamAttempt[] | undefined,
+  b: ExamAttempt[] | undefined,
+): ExamAttempt[] | undefined {
+  if (!a && !b) return undefined
+  const byKey = new Map<string, ExamAttempt>()
+  for (const attempt of [...(b ?? []), ...(a ?? [])])
+    byKey.set(`${attempt.at}:${attempt.set}`, attempt)
+  return [...byKey.values()].sort((x, y) => x.at - y.at).slice(-MAX_EXAM_ATTEMPTS)
 }
 
 /** Butir SRS: jawaban terakhir yang paling baru menentukan level dan jadwalnya; hitungan benar dan salah tidak turun. */

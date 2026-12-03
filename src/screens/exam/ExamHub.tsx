@@ -1,10 +1,12 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Button, Icon } from '@/components/ui'
-import { n5PawProgress } from '@/domain/examMode'
+import { n5PawProgress, SIMULATION_UNIT, simulationState } from '@/domain/examMode'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { useAsync } from '@/hooks/useAsync'
-import { contentService } from '@/services'
+import { cx } from '@/lib/cx'
+import { contentService, localeService } from '@/services'
 import { t } from '@/strings'
 import styles from './ExamHub.module.css'
 
@@ -17,6 +19,17 @@ export function ExamHub() {
   const paws = n5PawProgress(progress)
   const open = admin || paws.unlocked
   const samples = content.data?.samples.length ?? 0
+  const [now] = useState(() => Date.now())
+  const sim = simulationState(progress.units[SIMULATION_UNIT], now)
+  const recent = sim.attempts.slice(-3).reverse()
+  const day = (at: number) =>
+    new Date(at).toLocaleDateString(localeService.locale === 'id' ? 'id-ID' : 'en-US', {
+      day: 'numeric',
+      month: 'short',
+    })
+  const hours = sim.nextOfficialAt
+    ? Math.max(1, Math.ceil((sim.nextOfficialAt - now) / 3_600_000))
+    : 0
 
   return (
     <div className={styles.hub}>
@@ -51,9 +64,46 @@ export function ExamHub() {
           </>
         ) : (
           <>
-            <p className={styles.meta}>{admin ? t.exam.simAdmin : t.exam.simSoon}</p>
+            {sim.passed && (
+              <span className={cx(styles.status, styles.passed)}>
+                <Icon name="check" size={16} />
+                {t.exam.simPassed(Math.round(sim.best * 100))}
+              </span>
+            )}
+            <p className={styles.meta}>
+              {sim.passed ? t.exam.simPractice : hours ? t.exam.simCooling(hours) : t.exam.simReady}
+            </p>
+            {recent.length > 0 && (
+              <div>
+                <h3 className={styles.subTitle}>{t.exam.historyTitle}</h3>
+                <ul className={styles.history}>
+                  {recent.map((attempt) => {
+                    const kind = t.exam.attemptKind[attempt.official ? 'official' : 'practice']
+                    const score = Math.round(attempt.ratio * 100)
+                    return (
+                      <li
+                        key={`${attempt.at}:${attempt.set}`}
+                        aria-label={t.exam.attemptLabel(
+                          day(attempt.at),
+                          kind,
+                          score,
+                          attempt.passed,
+                        )}
+                      >
+                        <span>{day(attempt.at)}</span>
+                        <span className={styles.kind}>{kind}</span>
+                        <b className={attempt.passed ? styles.ok : styles.low}>
+                          <Icon name={attempt.passed ? 'check' : 'alert'} size={14} />
+                          {score}%
+                        </b>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            )}
             <Button block onClick={() => navigate('/ujian/simulasi-n5')}>
-              {t.exam.simStart}
+              {sim.official ? t.exam.simStart : t.exam.practiceStart}
             </Button>
           </>
         )}

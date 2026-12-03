@@ -1,4 +1,6 @@
 import { adminOpen } from '@/domain/adminAccess'
+import { SIMULATION_UNIT } from '@/domain/examMode'
+import { mergeAttempts } from '@/domain/syncMerge'
 import { cleanCatName } from '@/domain/catLook'
 import { cleanNickname } from '@/domain/nickname'
 import {
@@ -965,6 +967,35 @@ export const progressService: ProgressService = {
       score: result.score,
       previousBest: state.progress.units[result.examId]?.testScore,
     }
+  },
+
+  async completeSimulation(attempt) {
+    store.setState((state) => {
+      const before = state.progress.units[SIMULATION_UNIT]
+      const passed = attempt.official && attempt.passed
+      return {
+        ...state,
+        progress: {
+          ...state.progress,
+          units: {
+            ...state.progress.units,
+            [SIMULATION_UNIT]: {
+              ...before,
+              status: passed || before?.status === 'completed' ? 'completed' : 'inProgress',
+              ...(attempt.official || before?.testScore !== undefined
+                ? {
+                    testScore: Math.max(
+                      before?.testScore ?? 0,
+                      attempt.official ? attempt.ratio : 0,
+                    ),
+                  }
+                : {}),
+              attempts: mergeAttempts(before?.attempts, [attempt]),
+            },
+          },
+        },
+      }
+    })
   },
 
   async completeStageSkip(result) {
