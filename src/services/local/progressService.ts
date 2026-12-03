@@ -970,32 +970,44 @@ export const progressService: ProgressService = {
   },
 
   async completeSimulation(attempt) {
-    store.setState((state) => {
-      const before = state.progress.units[SIMULATION_UNIT]
-      const passed = attempt.official && attempt.passed
-      return {
-        ...state,
-        progress: {
-          ...state.progress,
-          units: {
-            ...state.progress.units,
-            [SIMULATION_UNIT]: {
-              ...before,
-              status: passed || before?.status === 'completed' ? 'completed' : 'inProgress',
-              ...(attempt.official || before?.testScore !== undefined
-                ? {
-                    testScore: Math.max(
-                      before?.testScore ?? 0,
-                      attempt.official ? attempt.ratio : 0,
-                    ),
-                  }
-                : {}),
-              attempts: mergeAttempts(before?.attempts, [attempt]),
-            },
+    const now = Date.now()
+    const state = store.getState()
+    const passed = attempt.official && attempt.passed
+    const { nextState, outcome } = attempt.official
+      ? applyActivity(
+          state,
+          {
+            xp: 0,
+            lessons: 1,
+            reviews: 0,
+            newItemIds: [],
+            extraBadges: passed ? ['lulus-simulasi-n5'] : [],
+            koban: passed ? [{ key: 'simulasi:n5', amount: KOBAN.simulasi, daily: false }] : [],
+          },
+          now,
+        )
+      : { nextState: state, outcome: null }
+    const before = nextState.progress.units[SIMULATION_UNIT]
+    store.replace({
+      ...nextState,
+      progress: {
+        ...nextState.progress,
+        units: {
+          ...nextState.progress.units,
+          [SIMULATION_UNIT]: {
+            ...before,
+            status: passed || before?.status === 'completed' ? 'completed' : 'inProgress',
+            ...(attempt.official || before?.testScore !== undefined
+              ? {
+                  testScore: Math.max(before?.testScore ?? 0, attempt.official ? attempt.ratio : 0),
+                }
+              : {}),
+            attempts: mergeAttempts(before?.attempts, [attempt]),
           },
         },
-      }
+      },
     })
+    return outcome
   },
 
   async completeStageSkip(result) {

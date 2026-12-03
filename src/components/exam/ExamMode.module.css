@@ -18,6 +18,16 @@
   background: var(--color-background);
 }
 
+/* Jejak paw di baris kedua bar atas, selebar layar; baris pertama tetap setinggi bar atas. */
+.top:has(> ol) {
+  grid-template-rows: 56px auto;
+  padding-bottom: var(--space-1);
+}
+
+.top > ol {
+  grid-column: 1 / -1;
+}
+
 .topTitle {
   color: var(--color-text-muted);
   font-size: var(--type-caption);
@@ -401,33 +411,6 @@
   margin-top: auto;
 }
 
-.score {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.ring {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  border: 8px solid var(--color-border);
-  border-radius: 50%;
-  font-size: var(--type-heading);
-  font-weight: var(--type-heading-weight);
-  line-height: var(--type-heading-leading);
-}
-
-.ringOk {
-  border-color: var(--color-success);
-}
-
-.ringLow {
-  border-color: var(--color-done);
-}
-
 .verdict {
   display: inline-flex;
   align-items: center;
@@ -447,45 +430,6 @@
 .low {
   background: var(--color-error-soft);
   color: var(--color-error-text);
-}
-
-.secRow {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-1) var(--space-2);
-  font-size: var(--type-caption);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-}
-
-.secBar {
-  position: relative;
-  grid-column: 1 / -1;
-  height: 8px;
-  border-radius: var(--radius-pill);
-  background: var(--color-border);
-}
-
-.secBar i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: inherit;
-}
-
-.secBar s {
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  width: 2px;
-  background: var(--color-text);
-}
-
-.barOk {
-  background: var(--color-success);
-}
-
-.barLow {
-  background: var(--color-done);
 }
 
 .weakRow {
@@ -590,5 +534,47 @@
   .center > .pair:last-child,
   .center > .stack:last-child {
     margin-top: var(--space-2);
+  }
+}
+
+.timer[data-low] {
+  color: var(--color-error-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pilihan memantul kecil saat dipilih, bendera berkibar saat ditandai, jam berdenyut di menit terakhir. */
+  .choice[aria-pressed='true'] {
+    animation: pick var(--duration-base) var(--ease-spring);
+  }
+
+  .flagOn svg {
+    animation: wave var(--duration-slow) var(--ease-out);
+    transform-origin: 20% 90%;
+  }
+
+  .timer[data-low] {
+    animation: pulse var(--duration-exam-pulse) ease-in-out infinite;
+  }
+}
+
+@keyframes pick {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes wave {
+  30% {
+    transform: rotate(-14deg);
+  }
+
+  70% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
   }
 }
