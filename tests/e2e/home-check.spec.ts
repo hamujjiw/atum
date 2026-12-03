@@ -119,3 +119,22 @@ test('rumah: centang Paw, tes bermode ujian, Paw yang belum lolos menunggu besok
   await expect(page.getByRole('checkbox', { name: /Paw 2 ·/ })).toBeDisabled()
   await expect(page.getByText('Coba lagi besok')).toBeVisible()
 })
+
+test('rumah: Paw yang lolos dari rumah berlabel di telapaknya di peta', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 660 })
+  await applyPreset(page, /Tiba di Fukuoka/)
+  await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { progressService } = await import(served('/src/services/index.ts'))
+    await progressService.completeHomeCheck({
+      paws: [{ pawId: 'paw-02', total: 4, correct: 4, passed: true }],
+      answers: [],
+    })
+  })
+  await page.goto('/belajar')
+  const pad = page.getByRole('button', { name: /^Ulangan unit 2, Lolos dari rumah$/ })
+  await pad.scrollIntoViewIfNeeded()
+  await expect(pad).toContainText('Lolos dari rumah')
+  // Paw lain yang belum selesai tidak ikut berlabel.
+  await expect(page.getByText('Lolos dari rumah')).toHaveCount(1)
+})
