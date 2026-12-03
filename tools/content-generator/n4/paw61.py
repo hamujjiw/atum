@@ -1,6 +1,6 @@
-"""Paw 53 (Kota 4 Kobe · Tahap 1 · Mulai Tinggal di Kobe): Memutuskan & Jadwal (〜ことにする / 〜ことになる / 〜予定だ).
+"""Paw 61 (Kota 4 Kobe · Tahap 1 · Mulai Tinggal di Kobe): Memutuskan & Jadwal (〜ことにする / 〜ことになる / 〜予定だ).
 
-Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-53):
+Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-53, kini paw-61):
 - 3 pola tata bahasa sesuai `docs/Penyelarasan_Pola_N4_atum.md` (PR #90): `koto-ni-suru`, `koto-ni-naru`, `yotei-da`
   (ことにしている ditunda ke N3).
 - 4 kanji N4 baru (Paw transisi paling ringan): 住 (住む), 家 (家), 部・屋 (部屋).
@@ -34,7 +34,7 @@ def _build():
     ]
 
     p = N4Paw(
-        53,
+        61,
         text('Mulai tinggal di Kobe', 'Starting life in Kobe'),
         words,
         [],
@@ -61,7 +61,7 @@ def _build():
                 ),
             },
         },
-        prev='paw-52',
+        prev='paw-60',
     )
     L = p.line
     p.carriers += [
@@ -338,6 +338,6 @@ def _build():
     return p.build(steps)
 
 
-def build_paw53():
-    """Bangun Paw 53 (Kota 4 Kobe · Tahap 1) secara bersih."""
+def build_paw61():
+    """Bangun Paw 61 (Kota 4 Kobe · Tahap 1) secara bersih."""
     return _build()

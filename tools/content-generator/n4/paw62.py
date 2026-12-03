@@ -1,6 +1,6 @@
-"""Paw 54 (Kota 4 Kobe · Tahap 1 · Aturan Sampah dan Lingkungan): Usahakan & Paling Lambat (〜ようにしている / 〜ようにしてください / 〜までに).
+"""Paw 62 (Kota 4 Kobe · Tahap 1 · Aturan Sampah dan Lingkungan): Usahakan & Paling Lambat (〜ようにしている / 〜ようにしてください / 〜までに).
 
-Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-54):
+Mengikuti rancangan `docs/Pemetaan_Kobe_N4_atum.md` (branch `claude/kobe-pemetaan`, paw-54, kini paw-62):
 - 3 pola tata bahasa sesuai `docs/Penyelarasan_Pola_N4_atum.md` (PR #90): `youni-shiteiru`, `youni-shitekudasai`,
   `made-ni` (ことになっている ditunda ke N3).
 - 5 kanji N4 baru: 町 (町), 所 (所), 場 (場所), 捨 (捨てる), 守 (守る).
@@ -33,7 +33,7 @@ def _build():
     ]
 
     p = N4Paw(
-        54,
+        62,
         text('Aturan sampah di kota', 'Garbage rules in town'),
         words,
         [],
@@ -60,7 +60,7 @@ def _build():
                 ),
             },
         },
-        prev='paw-53',
+        prev='paw-61',
     )
     L = p.line
     p.carriers += [
@@ -333,6 +333,6 @@ def _build():
     return p.build(steps)
 
 
-def build_paw54():
-    """Bangun Paw 54 (Kota 4 Kobe · Tahap 1) secara bersih."""
+def build_paw62():
+    """Bangun Paw 62 (Kota 4 Kobe · Tahap 1) secara bersih."""
     return _build()

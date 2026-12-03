@@ -1,6 +1,6 @@
-"""Paw 59 (Kota 4 Kobe · Tahap 4 · Mendaki Rokko): (見える / 〜だけで / 形容詞 + さ).
+"""Paw 67 (Kota 4 Kobe · Tahap 4 · Mendaki Rokko): (見える / 〜だけで / 形容詞 + さ).
 
-Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-59) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
+Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-59, kini paw-67) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
 - 3 pola tata bahasa: `mieru`, `dake-de`, `sa` (ば〜ほど, ほど〜ない, dan ほど／くらい derajat ditunda ke N3).
 - 6 kanji N4 baru: 海 (海), 港 (港), 景 (景色), 登 (登る), 色 (色), 寒 (寒い).
 """
@@ -32,7 +32,7 @@ def _build():
     ]
 
     p = N4Paw(
-        59,
+        67,
         text('Mendaki Rokko', 'Climbing Rokko'),
         words,
         [],
@@ -59,7 +59,7 @@ def _build():
                 ),
             },
         },
-        prev='paw-58',
+        prev='paw-66',
     )
     L = p.line
     p.carriers += [
@@ -329,6 +329,6 @@ def _build():
     return p.build(steps)
 
 
-def build_paw59():
-    """Bangun Paw 59 (Kota 4 Kobe · Tahap 4) secara bersih."""
+def build_paw67():
+    """Bangun Paw 67 (Kota 4 Kobe · Tahap 4) secara bersih."""
     return _build()
