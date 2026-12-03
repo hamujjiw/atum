@@ -12,7 +12,6 @@
   gap: var(--space-1);
   align-items: end;
   padding-top: var(--space-2);
-  border-bottom: var(--border-width) solid var(--color-border);
 }
 
 .col {
@@ -45,20 +44,22 @@
   font-weight: var(--font-weight-strong);
 }
 
+/* Jalur pudar berbentuk kapsul di belakang tiap batang; atum tidak memakai sudut runcing. */
 .track {
   flex: 1;
   min-height: 0;
-  width: 100%;
+  width: min(var(--space-8), 100%);
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-background-2);
 }
 
 .bar {
   flex-shrink: 0;
-  width: min(26px, 100%);
-  min-height: 4px;
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  width: 100%;
+  min-height: var(--space-3);
+  border-radius: var(--radius-pill);
   background: var(--color-primary-light);
   transition: height var(--duration-base) var(--ease-out);
 }
@@ -68,8 +69,7 @@
 }
 
 .zero {
-  height: 2px;
-  min-height: 0;
+  height: var(--space-3);
   background: var(--color-locked);
 }
 
@@ -87,6 +87,18 @@
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   text-align: center;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight);
 }
 
 .emphasis {

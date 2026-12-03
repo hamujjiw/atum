@@ -219,6 +219,8 @@ Identitas: nama atum, logo paw (tanpa huruf) dengan tulisan atum, ikon aplikasi 
 
 ### Tombol gaya mochi
 
+Tanpa sudut runcing (aturan pemilik): semua kotak, kartu, batang grafik, chip, dan tombol bersudut bulat dari token `--radius-*`; batang grafik (`BarChart`) berbentuk kapsul di atas jalur pudar. Token yang tidak terdaftar diam-diam jatuh ke sudut runcing, jadi `npm run lint` juga menjalankan `scripts/check-tokens.mjs`, yang menolak `var(--nama)` tanpa definisi. Grafik hafalan di Ulangan memakai empat kelompok bernama satu atau dua kata (Baru, Mulai ingat, Kuat, Hafal), bukan Lv 1 sampai 6, tanpa paragraf penjelas; jarak ulang tiap kelompok hanya untuk pembaca layar.
+
 Tombol gaya mochi (opsi F di kanvas Eksplorasi UI atum): warna rata tanpa gradasi dan bayangan buram, sudut 20 px (`--radius-button`), kilau lembut di dalam tepi atas, tepi bawah 4 px, huruf biasa. Tombol di atas kartu berwarna memakai isian putih dengan teks warna utama (lihat `.heroButton` di Ulangan).
 
 ### Ikon antarmuka
