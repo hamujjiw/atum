@@ -1,6 +1,6 @@
-"""Paw 60 (Kota 4 Kobe · Tahap 4 · Cuaca Berubah): (V始める／V続ける／V終わる / V出す / てくる／ていく).
+"""Paw 68 (Kota 4 Kobe · Tahap 4 · Cuaca Berubah): (V始める／V続ける／V終わる / V出す / てくる／ていく).
 
-Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-60) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
+Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-60, kini paw-68) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
 - 3 pola tata bahasa: `hajimeru`, `dasu`, `te-kuru` (tidak ditukar).
 - 6 kanji N4 baru: 暑 (暑い), 続 (手続き), 動 (動く), 止 (止まる), 変 (大変), 暗 (暗い).
 """
@@ -32,7 +32,7 @@ def _build():
     ]
 
     p = N4Paw(
-        60,
+        68,
         text('Cuaca berubah', 'The weather changes'),
         words,
         [],
@@ -59,7 +59,7 @@ def _build():
                 ),
             },
         },
-        prev='paw-59',
+        prev='paw-67',
     )
     L = p.line
     p.carriers += [
@@ -360,6 +360,6 @@ def _build():
     return p.build(steps)
 
 
-def build_paw60():
-    """Bangun Paw 60 (Kota 4 Kobe · Tahap 4) secara bersih."""
+def build_paw68():
+    """Bangun Paw 68 (Kota 4 Kobe · Tahap 4) secara bersih."""
     return _build()

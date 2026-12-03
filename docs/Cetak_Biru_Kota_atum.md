@@ -58,6 +58,12 @@ sebagai pengecualian bernama di `scripts/city-blueprint-exceptions.json`, satu e
   membuat semua pelanggaran kota itu (termasuk metrik alur) menjadi catatan, bukan error, **hanya selama kota itu ada
   di `HIDDEN_CITIES`** (`src/domain/city.ts`). Begitu kota dikeluarkan dari daftar itu untuk dirilis, pengecualian ini
   tidak berlaku lagi dan semua metrik diperiksa penuh. Sekarang dipakai Kobe (`kobe-sedang-dibangun`, 2 Desember 2026).
+- **Kota N4 berisi 24 Paw** (`kota-n4-24-paw`, disetujui pemilik 3 Desember 2026, `docs/Rancangan_N4_48_Paw_atum.md`):
+  materi N4 sekitar dua kali N5, jadi Okayama (Paw 37–60) dan Kobe (Paw 61–84) masing-masing 24 Paw, 12 tahap, dan
+  13 ujian (12 ujian tahap ditambah ujian kota), menggantikan `N4-bentuk-kota` (16 Paw, 8 tahap). Selama Paw 53–60
+  ditulis, Okayama yang sudah rilis boleh masih 16 Paw (rentang 16 sampai 24); rentang dipersempit ke 24 saat 53–60
+  rilis. Kobe yang lama bernomor 53–60 sudah dipindah ke 61–68 (spesifikasi `tools/content-generator/n4/paw61.py` dan
+  seterusnya).
 
 ## 4. Kanji
 
