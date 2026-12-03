@@ -35,7 +35,8 @@
   line-height: var(--type-caption-leading);
 }
 
-.qbtn {
+.qbtn,
+.qpill {
   justify-self: start;
   min-height: 44px;
   padding: 0 var(--space-3);
@@ -47,6 +48,12 @@
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   font-variant-numeric: tabular-nums;
+}
+
+/* Bagian mendengar: nomor soal berbentuk pil yang sama, tanpa daftar soal (rekaman sekali putar, maju saja). */
+.qpill {
+  display: inline-flex;
+  align-items: center;
 }
 
 .timer {
@@ -200,6 +207,12 @@
 
 .phrase {
   white-space: nowrap;
+}
+
+/* Frasa panjang tanpa spasi (kalimat Paw ditulis kana tanpa jeda): patah di batas frasa, bukan meluber. */
+.phraseLong {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
 }
 
 .navButton {

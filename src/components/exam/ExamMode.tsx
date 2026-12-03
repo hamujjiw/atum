@@ -379,7 +379,7 @@ export function ExamMode({
     <header className={styles.top}>
       <IconButton icon="close" label={t.exam.close} onClick={exit} />
       {phase.kind === 'run' && listening ? (
-        <span className={styles.topTitle}>
+        <span className={styles.qpill}>
           {t.exam.questionOf(run.index + 1, section.questions.length)}
         </span>
       ) : phase.kind === 'run' ? (

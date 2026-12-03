@@ -344,10 +344,13 @@ function spread<T>(lists: T[][], count: number, random: () => number): T[] {
 
 const SENTENCE_END = /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か)$/u
 /** Kalimat utuh: berakhir tanda titik atau tanya, atau berakhir predikat sopan (です, ます, か). */
-export const isExamSentence = (jp: string) => SENTENCE_END.test(jp.trim())
+/** Satu kalimat utuh: berakhir dengan predikat atau tanda akhir, tanpa kalimat kedua (percakapan dua baris terlalu
+ * panjang untuk satu layar ujian di 360 x 640). */
+export const isExamSentence = (jp: string) =>
+  SENTENCE_END.test(jp.trim()) && !/[。？?！!]./u.test(jp.trim())
 /** Catatan gloss di pilihan, misalnya "senggang (sebelum とき)", tidak boleh ada di soal ujian. */
 export const hasGloss = (choices: readonly string[]) =>
-  choices.some((choice) => /[()（）]/.test(choice))
+  choices.some((choice) => /[()（）]|\s\/\s/.test(choice))
 
 const textOf = (question: Question) =>
   question.type === 'L02' ? question.audioText : question.type === 'L03' ? question.prompt.jp : ''
