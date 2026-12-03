@@ -4,6 +4,7 @@ import {
   capitalFirst,
   cardRoom,
   columnWidth,
+  examChoiceSize,
   letterCount,
   properNames,
   sentenceTier,
@@ -107,4 +108,29 @@ test('tanda baca akhir yang hanya ada di satu ubin pindah ke garis jawaban', () 
   expect(trailingMark(['ねこ', 'です。', 'か'])).toEqual({ index: 1, mark: '。' })
   expect(trailingMark(['ねこ', 'です。', 'か。'])).toBeNull()
   expect(trailingMark(['ねこ', 'です'])).toBeNull()
+})
+
+test('pilihan mode ujian: Latin memakai peran teks, Jepang memakai skala --jp-*', () => {
+  // Indonesia pendek (≤ 24 huruf): heading; ada yang lebih panjang: body. Tidak pernah ukuran Jepang.
+  expect(examChoiceSize(['Saya guru.', 'Ini buku saya.'], true, false)).toEqual({
+    latin: true,
+    role: 'heading',
+  })
+  expect(
+    examChoiceSize(
+      ['Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.', 'Ya.'],
+      true,
+      true,
+    ),
+  ).toEqual({ latin: true, role: 'body' })
+  expect(examChoiceSize(['x'.repeat(24)], true, false)).toEqual({ latin: true, role: 'heading' })
+  expect(examChoiceSize(['x'.repeat(25)], true, false)).toEqual({ latin: true, role: 'body' })
+  // Jepang: ambang daftar pilihan dari pilihan terpanjang.
+  expect(examChoiceSize(['を します', 'に あります'], false, false)).toEqual({
+    latin: false,
+    size: 22,
+  })
+  expect(examChoiceSize(['あ'.repeat(12)], false, false)).toEqual({ latin: false, size: 20 })
+  expect(examChoiceSize(['あ'.repeat(16)], false, false)).toEqual({ latin: false, size: 18 })
+  expect(examChoiceSize(['あ'.repeat(16)], false, true)).toEqual({ latin: false, size: 20 })
 })

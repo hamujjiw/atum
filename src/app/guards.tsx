@@ -54,3 +54,8 @@ export function RequireSignedOut() {
 export function RequireDemoTools({ children }: { children: ReactNode }) {
   return useDemoTools() ? children : <Navigate to="/" replace />
 }
+
+/** Halaman khusus admin (tabel public.admins). */
+export function RequireAdmin({ children }: { children: ReactNode }) {
+  return useAdmin() ? children : <Navigate to="/" replace />
+}

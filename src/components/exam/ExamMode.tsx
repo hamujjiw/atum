@@ -21,7 +21,7 @@ import {
   type SectionRun,
   type SectionScore,
 } from '@/domain/examMode'
-import { examTextSize, JP_TOKEN } from '@/domain/layoutScale'
+import { examChoiceSize, examTextSize, JP_TOKEN } from '@/domain/layoutScale'
 import { allMapPaws } from '@/domain/pawMap'
 import { useKanaInput } from '@/hooks/useKanaInput'
 import { useViewport } from '@/hooks/useLayoutScale'
@@ -262,6 +262,10 @@ export function ExamMode({
   const section = sections[part]!
   const run = runs[part]!
   const question = section.questions[run.index]!
+  const choiceSize = examChoiceSize(question.choices, Boolean(question.native), desktop)
+  const choiceLook = choiceSize.latin
+    ? { className: choiceSize.role === 'heading' ? styles.choiceHeading : styles.choiceBody }
+    : { style: { fontSize: `var(${JP_TOKEN[choiceSize.size]})` } }
   const timed = !sample && section.minutes !== null
   const seconds = deadline === null ? null : secondsLeft(deadline, now)
   // Bagian mendengar: rekaman diputar sekali, maju saja, tanpa tandai dan tanpa daftar soal.
@@ -506,7 +510,12 @@ export function ExamMode({
               key={`${question.id}-${index}`}
               align="center"
               lang={question.spoken || question.native ? undefined : 'ja'}
-              className={cx(styles.choice, playing?.choice === index && styles.playing)}
+              className={cx(
+                styles.choice,
+                !question.spoken && choiceLook.className,
+                playing?.choice === index && styles.playing,
+              )}
+              style={question.spoken ? undefined : choiceLook.style}
               aria-label={question.spoken ? t.exam.spokenChoice(index + 1) : undefined}
               state={chosen === index ? 'selected' : 'idle'}
               onClick={() => answer(index)}
@@ -576,7 +585,8 @@ export function ExamMode({
                 key={`${question.id}-${index}`}
                 align="center"
                 lang={question.native ? undefined : 'ja'}
-                className={styles.choice}
+                className={cx(styles.choice, choiceLook.className)}
+                style={choiceLook.style}
                 state={run.answers[run.index] === index ? 'selected' : 'idle'}
                 onClick={() => answer(index)}
               >

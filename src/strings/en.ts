@@ -73,7 +73,7 @@ export const t: Strings = {
   app: {
     name: 'atum',
     tagline: 'まいにち、すこしずつ',
-    description: 'Learn Japanese from zero, 10 minutes a day.',
+    description: 'Learn Japanese from zero to JLPT N4, a little every day.',
   },
 
   report: {
@@ -169,15 +169,15 @@ export const t: Strings = {
     slides: [
       {
         title: 'Hi, this is atum!',
-        body: 'A place to learn Japanese from zero.',
+        body: 'Learn Japanese from zero up to JLPT N4.',
       },
       {
         title: 'A little, every day',
-        body: 'Start with the characters and everyday words. 5 to 10 minutes a day is enough.',
+        body: 'Start with characters and everyday words, in short sessions that fit your time.',
       },
       {
         title: 'Follow the paw prints',
-        body: 'One unit, one paw print. Sentence patterns build up step by step, with sentences and practice made by atum.',
+        body: 'Each Paw is one real situation. Sentence patterns build up slowly from N5 to N4.',
       },
       {
         title: 'Someone to keep you company',
@@ -192,7 +192,7 @@ export const t: Strings = {
   onboarding: {
     step: (current: number, total: number) => `Step ${current} of ${total}`,
     reasonTitle: 'Why are you learning Japanese?',
-    jlpt: 'Starts at JLPT N5, with N4 coming next',
+    jlpt: 'Follows JLPT N5 and N4',
     reasons: {
       budaya: 'Culture and entertainment',
       kerja: 'Working or interning in Japan',
@@ -1689,6 +1689,17 @@ export const t: Strings = {
     backToAccount: 'Back to my account',
     adminChatUnit: (code: string) => `Unit ${code}`,
     adminLetters: 'Letters',
+    adminFeedbackOpen: 'Read feedback',
+    adminFeedbackTitle: 'Feedback',
+    adminFeedbackEmpty: 'No feedback yet.',
+    adminFeedbackError:
+      'Could not load feedback. Make sure admin access and table policy are enabled.',
+    adminFeedbackAccount: 'Account',
+    adminFeedbackGuest: 'Guest',
+    adminFeedbackPager: 'Feedback pages',
+    adminFeedbackPrev: 'Previous',
+    adminFeedbackNext: 'Next',
+    adminFeedbackPage: (page: number) => `Page ${page}`,
     retention: {
       title: 'Retention',
       load: 'Show retention numbers',
@@ -1794,6 +1805,14 @@ export const t: Strings = {
     },
     reset: 'Reset all data',
     about: 'About',
+    install: 'Install atum',
+    installHint: 'Open faster from your home screen',
+    installIosTitle: 'Install atum on iPhone',
+    installIosSteps: [
+      'Tap the Share button at the bottom of Safari.',
+      'Choose "Add to Home Screen", then tap Add.',
+    ],
+    installIosDone: 'Got it',
     on: 'On',
     off: 'Off',
   },
@@ -1808,7 +1827,7 @@ export const t: Strings = {
     title: 'About atum',
     whatTitle: 'What is atum',
     whatBody: [
-      'atum is a web app for learning Japanese from zero, available in Indonesian and English.',
+      'atum is a web app for learning Japanese following JLPT N5 and N4 levels, available in Indonesian and English.',
       'Learn characters, words, and sentence patterns through short sessions with Atum, Miko, Ace, and Mochi.',
     ],
     howTitle: 'How it works',
@@ -1832,7 +1851,7 @@ export const t: Strings = {
     ],
     curriculumTitle: 'How the lessons are ordered',
     curriculumBody: [
-      'Learn hiragana and katakana before starting the Paw path. Continue from Fukuoka to Hiroshima, then Okayama, with practice and exams along the way.',
+      'Learn hiragana and katakana before starting the Paw path. Material starts at N5 in Fukuoka and Hiroshima, then continues to N4 in Okayama, with practice and exams along the way.',
       'Use familiar words and patterns again in chats, stories, and Tegami letters. The material and exercises are written by the atum team.',
     ],
     freeTitle: 'Completely free',
