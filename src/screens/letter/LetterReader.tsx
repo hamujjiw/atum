@@ -30,6 +30,7 @@ import { cityOfStage, citiesOf } from '@/domain/city'
 import type { SrsItem } from '@/domain/srs'
 import { t } from '@/strings'
 import styles from './Letter.module.css'
+import { cssRect } from '@/lib/zoom'
 
 const NAME = '{nama}'
 const SENTENCE = /[^。？！]+[。？！]?/g
@@ -228,7 +229,7 @@ export function LetterReader({
     if (!probe || !box) return
     const run = () => {
       alignJukugoRuby(box)
-      const baseline = probe.getBoundingClientRect().bottom - box.getBoundingClientRect().top
+      const baseline = cssRect(probe).bottom - cssRect(box).top
       setRuleShift(Math.round((baseline - 31) * 10) / 10)
     }
     run()
@@ -308,9 +309,9 @@ export function LetterReader({
       setPop(null)
       return
     }
-    const holder = wrap.current?.getBoundingClientRect()
-    if (!holder) return
-    const rect = element.getBoundingClientRect()
+    if (!wrap.current) return
+    const holder = cssRect(wrap.current)
+    const rect = cssRect(element)
     const width = 236
     const center = rect.left + rect.width / 2 - holder.left
     const left = Math.min(Math.max(center - width / 2, 8), holder.width - width - 8)

@@ -18,6 +18,7 @@ import {
 import { cx } from '@/lib/cx'
 import { displayGlossary, kanjiReadings } from '@/services/local/contentService'
 import styles from './Hint.module.css'
+import { cssRect, viewportWidth } from '@/lib/zoom'
 
 interface HintTextProps {
   text: string
@@ -209,10 +210,11 @@ export function HintText({
   }, [open])
 
   useLayoutEffect(() => {
-    const rect = popover.current?.getBoundingClientRect()
-    if (!rect) return
+    if (!popover.current) return
+    const rect = cssRect(popover.current)
     const gutter = 12
-    if (rect.right > window.innerWidth - gutter) setShift(window.innerWidth - gutter - rect.right)
+    const width = viewportWidth()
+    if (rect.right > width - gutter) setShift(width - gutter - rect.right)
     else if (rect.left < gutter) setShift(gutter - rect.left)
   }, [open])
 

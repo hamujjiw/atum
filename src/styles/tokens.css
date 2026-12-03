@@ -315,6 +315,30 @@
   --env-mid: #f1e1c4;
   --env-in: #e2cda8;
   --env-ink: #3b3a40;
+
+  /* Tingkat layar besar: seluruh halaman diperbesar lewat zoom di html, hanya di media query di bawah (zoom: 1
+     sekalipun sedikit menggeser lebar teks). Satuan viewport ikut terkali zoom, jadi CSS memakai --vh, --dvh, dan --vw
+     yang sudah dibagi zoom, bukan vh, dvh, atau vw langsung. */
+  --page-zoom: 1;
+  --vh: calc(1vh / var(--page-zoom));
+  --dvh: calc(1dvh / var(--page-zoom));
+  --vw: calc(1vw / var(--page-zoom));
+}
+
+@media (min-width: 1800px) and (min-height: 1000px) {
+  :root {
+    --page-zoom: 1.25;
+
+    zoom: var(--page-zoom);
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1300px) {
+  :root {
+    --page-zoom: 1.333;
+
+    zoom: var(--page-zoom);
+  }
 }
 
 [data-tahap='0'] {

@@ -1,3 +1,4 @@
+import { cssRect, toCss, viewportWidth } from '@/lib/zoom'
 import { allocateNeighborOverhang, solveJukugoSpans, type JukugoLayout } from '@/domain/jukugoRuby'
 
 const MIN_RUBY_GAP = 2
@@ -58,7 +59,7 @@ function clipBoundsBetween(
       el.matches('[data-feedback] > div') ||
       (el.tagName === 'BUTTON' && !isWordButton)
     if (!isOverflowClip && !isBox) continue
-    const r = el.getBoundingClientRect()
+    const r = cssRect(el)
     if (r.width <= 0) continue
     if (el.hasAttribute('data-q')) {
       left = Math.max(left, r.left + parseFloat(cs.paddingLeft) + 1)
@@ -118,7 +119,7 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
   }
 
   // Fase 2 (BACA): satu kali reflow untuk seluruh wadah; hitung posisi jukugo ruby & batas luberan.
-  const vw = window.innerWidth - 1
+  const vw = viewportWidth() - 1
   for (const group of prepared) {
     const { scope, rubies, measured } = group
     const textRects: DOMRect[] = []
@@ -130,7 +131,8 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       if (getComputedStyle(parent).visibility === 'hidden') continue
       const range = document.createRange()
       range.selectNodeContents(node)
-      for (const rect of range.getClientRects()) {
+      for (const screenRect of range.getClientRects()) {
+        const rect = toCss(screenRect)
         if (rect.width > 0 && rect.height > 0) textRects.push(rect)
       }
     }
@@ -142,7 +144,7 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
     )) {
       if (!rt.textContent?.trim() || rt.closest('ruby[data-furigana]')) continue
       if (getComputedStyle(rt).visibility === 'hidden') continue
-      const rect = rt.getBoundingClientRect()
+      const rect = cssRect(rt)
       if (rect.width > 0 && rect.height > 0) foreignRts.push(rect)
     }
 
@@ -155,11 +157,11 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       const chars = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-char]')]
       const parts = [...ruby.querySelectorAll<HTMLElement>('[data-ruby-part]')]
       if (!baseEl || !rt || chars.length === 0 || chars.length !== parts.length) continue
-      const baseRect = baseEl.getBoundingClientRect()
+      const baseRect = cssRect(baseEl)
       if (baseRect.width <= 0) continue
 
-      const baseWidths = chars.map((el) => el.getBoundingClientRect().width)
-      const rubyWidths = parts.map((el) => el.getBoundingClientRect().width)
+      const baseWidths = chars.map((el) => cssRect(el).width)
+      const rubyWidths = parts.map((el) => cssRect(el).width)
       const rtPx = parseFloat(getComputedStyle(rt).fontSize) || 11
       const layout = solveJukugoSpans(baseWidths, rubyWidths)
       const clip = clipBoundsBetween(ruby.parentElement, scope, scopeClip.left, scopeClip.right)
@@ -177,7 +179,7 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
       let maxRight = Math.min(rtPx, Math.max(0, clip.right - baseRect.right))
       let maxLeftFinal = maxLeft
       if (foreignRts.length > 0) {
-        const rtRect = rt.getBoundingClientRect()
+        const rtRect = cssRect(rt)
         const rtMid = rtRect.top + rtRect.height / 2
         for (const r of foreignRts) {
           if (Math.abs(r.top + r.height / 2 - rtMid) >= Math.max(rtRect.height, rtPx)) continue
@@ -285,11 +287,11 @@ function alignJukugoRubyBatch(scopes: Iterable<HTMLElement>): void {
           !rt.closest('ruby[data-furigana]') &&
           getComputedStyle(rt).visibility !== 'hidden',
       )
-      .map((rt) => rt.getBoundingClientRect())
+      .map((rt) => cssRect(rt))
       .filter((r) => r.width > 0 && r.height > 0)
     for (const item of group.measured) {
       if (!item.track) continue
-      const tr = item.track.getBoundingClientRect()
+      const tr = cssRect(item.track)
       let padL = item.padL
       let padR = item.padR
       if (tr.left < item.clip.left && padL < item.layout.overLeft)
