@@ -379,7 +379,18 @@ function choiceOf(
     native: true,
     paws: paw ? [paw] : [],
     items: question.items,
-    source: question,
+    // Kalimat baca yang dipakai di Dengar dicatat sebagai soal dengar, supaya rincian kemampuan menghitungnya di Menyimak.
+    source:
+      kind === 'dengarArti' && question.type === 'L03'
+        ? {
+            id: question.id,
+            type: 'L02',
+            items: question.items,
+            audioText: spokenOf(question),
+            choices: question.choices,
+            answer: question.answer,
+          }
+        : question,
   }
 }
 

@@ -172,4 +172,8 @@ test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', 
   // Perayaan kota yang sama dengan ujian kota lama (StageExamRoute).
   await expect(page.getByRole('heading', { name: 'Hiroshima tuntas!' })).toBeVisible()
   await expect(page.getByText('24/24 benar')).toBeVisible()
+  // Rincian kemampuan: semua soal Dengar (8) masuk Menyimak, termasuk kalimat baca yang diputar.
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.getByText('Menyimak')).toBeVisible()
+  await expect(page.getByText('8/8')).toBeVisible()
 })
