@@ -1,7 +1,7 @@
 import type { ChoiceQuestionL02, ChoiceQuestionL03, ExamContent, Question } from '@/domain/content'
 import type { ExamQuestion, ExamSection } from '@/domain/examMode'
-import { gradePawWrite, paw01, pawLine, type Write } from '@/domain/paw01'
-import { gradePaw02Write, paw02, type Paw02Write } from '@/domain/paw02'
+import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
+import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
 import { gradeCoursePawWrite, pawCourse, type CoursePawWrite } from '@/domain/pawCourse'
 import { localeService } from '@/services/local/localeService'
 import {
@@ -245,6 +245,9 @@ const local = (text: { id: string; en: string }) => text[localeService.locale]
 const pawNumber = (id: string) => Number(id.replace('paw-', ''))
 const notReview = <T extends { key: string }>(step: T) => step.key !== 'review'
 
+/** Contoh perkenalan diri: namanya milik pengguna, jadi ditulis sebagai tempat kosong. */
+const INTRO_MODEL = 'わたしは〇〇です'
+
 const writes = new Map<string, WriteEntry[]>([
   [
     paw01.id,
@@ -256,6 +259,8 @@ const writes = new Map<string, WriteEntry[]>([
           paw: 1,
           ask: local(exercise.prompt),
           context: exercise.npc && pawLine(exercise.npc),
+          // Contoh jawaban sama dengan yang ditunjukkan pelajaran Paw 1; perkenalan diri memakai tempat nama.
+          model: pawCorrection(exercise, '')?.jp ?? INTRO_MODEL,
           check: (value: string) => gradePawWrite(exercise, value).status === 'correct',
         })),
     ),
@@ -270,6 +275,7 @@ const writes = new Map<string, WriteEntry[]>([
           paw: 2,
           ask: local(exercise.prompt),
           context: exercise.context?.jp,
+          model: paw02Example(exercise),
           check: (value: string) => gradePaw02Write(exercise, value) === 'correct',
         })),
     ),
