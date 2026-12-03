@@ -1,0 +1,240 @@
+import { expect, test, type Page } from './base.ts'
+import { applyPreset } from './helpers.ts'
+
+// Ujian tahap dan kota dalam mode ujian (docs/Rancangan_Ujian_atum.md bagian 7): fase Dengar, Baca, Tulis; ujian tahap
+// 4/5/3 soal, ujian kota 8/9/7 dengan total ≥ 80% serta Dengar dan Baca masing-masing ≥ 60%.
+
+const fits = async (page: Page, where: string) => {
+  const { scroll, client } = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollHeight,
+    client: document.documentElement.clientHeight,
+  }))
+  expect(scroll, `${where} muat tanpa gulir`).toBeLessThanOrEqual(client + 1)
+}
+
+const units = (page: Page) =>
+  page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1') ?? 'null').progress.units)
+
+/** Mengerjakan satu fase: pilihan pertama atau ketikan, lalu tutup fasenya. */
+async function playPhase(page: Page, part: number, count: number, typed = false, started = false) {
+  if (!started) await page.getByRole('button', { name: `Mulai bagian ${part}` }).click()
+  for (let index = 0; index < count; index += 1) {
+    await expect(page.getByText(`Soal ${index + 1}/${count}`).first()).toBeVisible()
+    await fits(page, `bagian ${part} soal ${index + 1}`)
+    if (typed) await page.locator('input[lang="ja"]').fill('watashihagakuseidesu')
+    else await page.getByRole('group').getByRole('button').first().click()
+    const last = index === count - 1
+    const listening = part === 1
+    await page
+      .getByRole('button', {
+        name: last ? (listening ? 'Selesaikan bagian' : 'Cek bagian') : 'Berikutnya',
+        exact: true,
+      })
+      .first()
+      .click()
+  }
+  if (part !== 1) await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+  if (part < 3) await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+}
+
+test.use({ viewport: { width: 375, height: 660 } })
+
+test('latihan ujian tahap dari segmen Ujian: 12 soal tiga fase, ketik di Tulis, progres tidak berubah', async ({
+  page,
+}) => {
+  await applyPreset(page, /Mulai Okayama/)
+  const before = await units(page)
+  await page.goto('/ulangan')
+  await page.getByRole('radio', { name: 'Ujian' }).click()
+  await expect(page.getByRole('heading', { name: 'Latihan ujian tahap' })).toBeVisible()
+  // Daftar dikelompokkan per kota; hanya kota terakhir yang terbuka.
+  await page.getByText(/^Fukuoka · \d+ ujian$/).click()
+  await page.getByRole('button', { name: 'Ujian tahap 1 Fukuoka' }).click()
+  await expect(page.getByText('Ujian tahap 1 Fukuoka · Latihan')).toBeVisible()
+  await expect(page.getByText('4 soal · 4 menit')).toBeVisible()
+  await fits(page, 'pembuka')
+  await playPhase(page, 1, 4)
+  await expect(page.getByText('5 soal · 5 menit')).toBeVisible()
+  await playPhase(page, 2, 5)
+  await expect(page.getByText('3 soal · 6 menit')).toBeVisible()
+  await playPhase(page, 3, 3, true)
+  await expect(page.getByRole('heading', { name: 'Hasil Ujian tahap 1 Fukuoka' })).toBeVisible()
+  await fits(page, 'hasil')
+  expect(await units(page)).toEqual(before)
+})
+
+test('ujian kota resmi: 8/9/7 soal, aturan tiap fase, riwayat, lalu jeda 24 jam jadi latihan', async ({
+  page,
+}) => {
+  await applyPreset(page, /Mulai Hiroshima/)
+  await page.goto('/ujian-tahap/2009')
+  await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
+  await expect(page.getByText('Latihan', { exact: false })).toHaveCount(0)
+  await playPhase(page, 1, 8)
+  await playPhase(page, 2, 9)
+  await playPhase(page, 3, 7, true)
+  await expect(page.getByRole('heading', { name: 'Hasil Ujian Hiroshima' })).toBeVisible()
+  // Pilihan pertama di tiap soal dan ketikan yang sama di Tulis tidak mencapai total 80%, jadi ujian kota belum lulus.
+  await expect(page.getByText('Belum lulus', { exact: true })).toBeVisible()
+  await expect
+    .poll(async () => (await units(page))['paw-hiroshima-ujian']?.attempts?.length ?? 0)
+    .toBe(1)
+  const unit = (await units(page))['paw-hiroshima-ujian']
+  expect(unit.status).toBe('inProgress')
+  expect(unit.attempts[0]).toMatchObject({ official: true, passed: false })
+  await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+  await page.goto('/ujian-tahap/2009')
+  await expect(page.getByText('Ujian Hiroshima · Latihan')).toBeVisible()
+})
+
+test('soal di semua ujian tahap dan kota: Dengar dan Baca kalimat utuh tanpa gloss dengan jumlah penuh, Tulis punya contoh jawaban', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const problems = await page.evaluate(async () => {
+    // Modul disajikan server uji Vite; jalurnya lewat variabel supaya TypeScript tidak mencarinya.
+    const served = (path: string) => path
+    const { phaseExam, homeCheckExam, PHASES, isExamSentence, hasGloss } = await import(
+      served('/src/screens/lesson/pawExam.ts')
+    )
+    const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
+    const { PAW_MAP_CITIES, pawCityFinalStage } = await import(served('/src/domain/pawMap.ts'))
+    const bases = { fukuoka: 1000, hiroshima: 2000, okayama: 3000 } as Record<string, number>
+    const found: string[] = []
+    for (const city of PAW_MAP_CITIES) {
+      for (let id = bases[city]! + 1; id <= pawCityFinalStage(city); id += 1) {
+        const target = phaseTarget(id)
+        if (!target) continue
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          const sections = phaseExam(target.pawIds, target.kind, attempt)
+          const plan = PHASES[target.kind]
+          // Tes Belajar di rumah memakai kalimat yang sama aturannya: satu dengar per Paw.
+          const home = homeCheckExam(target.pawIds, attempt)
+          const heard = home.find((section: { id: string }) => section.id === 'dengar')
+          if (heard?.questions.length !== target.pawIds.length)
+            found.push(`rumah ${target.title} #${attempt}: dengar ${heard?.questions.length}`)
+          for (const section of [...sections, ...home]) {
+            // Tiap soal tulis punya contoh jawaban, dan contoh itu lolos penilainya sendiri (kecuali perkenalan diri
+            // yang memakai tempat nama わたしは〇〇です).
+            if (section.id === 'tulis') {
+              for (const question of section.questions) {
+                if (!question.model)
+                  found.push(`${target.title} tulis tanpa contoh: ${question.id}`)
+                else if (!question.model.includes('〇〇') && !question.check(question.model))
+                  found.push(
+                    `${target.title} contoh ${question.model} ditolak penilai ${question.id}`,
+                  )
+              }
+              continue
+            }
+            if (
+              sections.includes(section) &&
+              section.questions.length !== plan[section.id as 'dengar' | 'baca']
+            )
+              found.push(
+                `${target.title} #${attempt} ${section.id}: ${section.questions.length} soal`,
+              )
+            for (const question of section.questions) {
+              const jp = question.audio?.[0]?.jp ?? question.text
+              if (!isExamSentence(jp))
+                found.push(`${target.title} ${section.id}: bukan kalimat "${jp}"`)
+              if (hasGloss(question.choices))
+                found.push(`${target.title} ${section.id}: gloss ${question.choices.join(' | ')}`)
+            }
+          }
+        }
+      }
+    }
+    return found
+  })
+  expect(problems).toEqual([])
+})
+
+test('ujian kota resmi lulus: layar hasil mode ujian, lalu perayaan kota lama', async ({
+  page,
+}) => {
+  await applyPreset(page, /Mulai Hiroshima/)
+  await page.goto('/ujian-tahap/2009')
+  await expect(page.getByText('8 soal · 8 menit')).toBeVisible()
+  // Kunci jawaban dari set soal percobaan pertama, dihitung di halaman dengan fungsi yang sama.
+  const key = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { phaseExam } = await import(served('/src/screens/lesson/pawExam.ts'))
+    const { phaseTarget } = await import(served('/src/screens/exam/phaseTarget.ts'))
+    const target = phaseTarget(2009)
+    return phaseExam(target.pawIds, 'city', 0).map(
+      (section: { questions: { choices: string[]; answer: number; model?: string }[] }) =>
+        section.questions.map((question) => question.model ?? question.choices[question.answer]!),
+    ) as string[][]
+  })
+  for (const [part, answers] of key.entries()) {
+    await page.getByRole('button', { name: `Mulai bagian ${part + 1}` }).click()
+    for (const [index, answer] of answers.entries()) {
+      await expect(page.getByText(`Soal ${index + 1}/${answers.length}`).first()).toBeVisible()
+      if (part === 2) await page.locator('input[lang="ja"]').fill(answer)
+      else await page.getByRole('group').getByRole('button', { name: answer, exact: true }).click()
+      const last = index === answers.length - 1
+      await page
+        .getByRole('button', {
+          name: last ? (part === 0 ? 'Selesaikan bagian' : 'Cek bagian') : 'Berikutnya',
+          exact: true,
+        })
+        .first()
+        .click()
+    }
+    if (part !== 0) await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+    if (part < 2) await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  }
+  await expect(page.getByRole('heading', { name: 'Hasil Ujian Hiroshima' })).toBeVisible()
+  await expect(page.getByText('Belum lulus', { exact: true })).toHaveCount(0)
+  await expect
+    .poll(async () => (await units(page))['paw-hiroshima-ujian']?.status)
+    .toBe('completed')
+  await page.getByRole('button', { name: 'Selesai', exact: true }).click()
+  // Perayaan kota yang sama dengan ujian kota lama (StageExamRoute).
+  await expect(page.getByRole('heading', { name: 'Hiroshima tuntas!' })).toBeVisible()
+  await expect(page.getByText('24/24 benar')).toBeVisible()
+  // Rincian kemampuan: semua soal Dengar (8) masuk Menyimak, termasuk kalimat baca yang diputar.
+  await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+  await expect(page.getByText('Menyimak')).toBeVisible()
+  await expect(page.getByText('8/8')).toBeVisible()
+})
+
+test('Baca di 360x640: kalimat kana panjang patah di batas frasa, tidak meluber; nomor soal Dengar berbentuk pil', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 })
+  await applyPreset(page, /Mulai Okayama/)
+  const final = await page.evaluate(async () => {
+    const served = (path: string) => path
+    const { pawCityFinalStage } = await import(served('/src/domain/pawMap.ts'))
+    return pawCityFinalStage('okayama') as number
+  })
+  await page.goto(`/ujian-tahap/${final}`)
+  await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
+  await expect(page.getByRole('banner').getByText('Soal 1/8')).toHaveCSS(
+    'border-top-style',
+    'solid',
+  )
+  await playPhase(page, 1, 8, false, true)
+  await page.getByRole('button', { name: 'Mulai bagian 2' }).click()
+  for (let index = 0; index < 9; index += 1) {
+    const sentence = page.locator('p[lang="ja"]').first()
+    await expect(sentence).toBeVisible()
+    const { right, scroll, client } = await sentence.evaluate((node) => ({
+      right: Math.max(
+        ...[...node.querySelectorAll('span')].map((span) => span.getBoundingClientRect().right),
+      ),
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }))
+    expect(right, `soal Baca ${index + 1} di dalam layar`).toBeLessThanOrEqual(360)
+    expect(scroll, 'tanpa gulir ke samping').toBeLessThanOrEqual(client)
+    await fits(page, `Baca soal ${index + 1}`)
+    await page.getByRole('group').getByRole('button').first().click()
+    await page
+      .getByRole('button', { name: index === 8 ? 'Cek bagian' : 'Berikutnya', exact: true })
+      .first()
+      .click()
+  }
+})

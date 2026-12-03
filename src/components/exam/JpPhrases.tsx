@@ -5,6 +5,9 @@ import styles from './ExamMode.module.css'
  * Teks Jepang ujian yang hanya dipenggal di spasi antarfrasa: tiap frasa tidak boleh pecah (`white-space: nowrap`),
  * lalu baris diseimbangkan (`text-wrap: balance`). Baris baru (\n) menjadi baris sendiri. `mark` bagian yang bergaris.
  */
+/** Frasa lebih panjang dari ini boleh patah di dalamnya, supaya tidak lebih lebar dari layar 360 px. */
+const LONG_PHRASE = 10
+
 export function JpPhrases({ text, mark }: { text: string; mark?: string }) {
   // Hanya kemunculan pertama yang digaris: posisinya dihitung sekali dari teks utuh.
   const markAt = mark ? text.indexOf(mark) : -1
@@ -26,7 +29,9 @@ export function JpPhrases({ text, mark }: { text: string; mark?: string }) {
           {line.map(({ part, start, joined }, index) => (
             <Fragment key={index}>
               {index > 0 && (joined ? <wbr /> : ' ')}
-              <span className={styles.phrase}>{phrase(part, start)}</span>
+              <span className={part.length > LONG_PHRASE ? styles.phraseLong : styles.phrase}>
+                {phrase(part, start)}
+              </span>
             </Fragment>
           ))}
         </span>

@@ -1,7 +1,9 @@
-import type { ExamContent, Question } from '@/domain/content'
-import { paw01 } from '@/domain/paw01'
-import { paw02 } from '@/domain/paw02'
-import { pawCourse } from '@/domain/pawCourse'
+import type { ChoiceQuestionL02, ChoiceQuestionL03, ExamContent, Question } from '@/domain/content'
+import type { ExamQuestion, ExamSection } from '@/domain/examMode'
+import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
+import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
+import { gradeCoursePawWrite, pawCourse, type CoursePawWrite } from '@/domain/pawCourse'
+import { localeService } from '@/services/local/localeService'
 import {
   allPawStageExams,
   fukuokaPaws,
@@ -13,6 +15,7 @@ import {
   PAWS_PER_STAGE,
 } from '@/domain/pawMap'
 import { contentService } from '@/services'
+import { hasClip } from '@/services/local/voicePack'
 import { coursePawQuestions, paw01Questions, paw02Questions } from './pawQuestions'
 
 const PASS = 0.8
@@ -227,3 +230,310 @@ export function pawSkipExam(pawId: string): ExamContent | null {
 
 export const loadExam = (id: string): Promise<ExamContent | null> =>
   pawExams[id] ? Promise.resolve(pawExams[id]) : contentService.getExam(id)
+
+/** Soal tulis (ketik terjemahan) satu Paw beserta penilainya, untuk fase Tulis ujian tahap dan kota. */
+interface WriteEntry {
+  id: string
+  paw: number
+  ask: string
+  context?: string
+  model?: string
+  check: (value: string) => boolean
+}
+
+const local = (text: { id: string; en: string }) => text[localeService.locale]
+const pawNumber = (id: string) => Number(id.replace('paw-', ''))
+const notReview = <T extends { key: string }>(step: T) => step.key !== 'review'
+
+/** Contoh perkenalan diri: namanya milik pengguna, jadi ditulis sebagai tempat kosong. */
+const INTRO_MODEL = 'わたしは〇〇です'
+
+const writes = new Map<string, WriteEntry[]>([
+  [
+    paw01.id,
+    paw01.steps.filter(notReview).flatMap((step) =>
+      step.exercises
+        .filter((exercise): exercise is Write => exercise.kind === 'write')
+        .map((exercise) => ({
+          id: `${paw01.id}:${exercise.key}`,
+          paw: 1,
+          ask: local(exercise.prompt),
+          context: exercise.npc && pawLine(exercise.npc),
+          // Contoh jawaban sama dengan yang ditunjukkan pelajaran Paw 1; perkenalan diri memakai tempat nama.
+          model: pawCorrection(exercise, '')?.jp ?? INTRO_MODEL,
+          check: (value: string) => gradePawWrite(exercise, value).status === 'correct',
+        })),
+    ),
+  ],
+  [
+    paw02.id,
+    paw02.steps.filter(notReview).flatMap((step) =>
+      step.exercises
+        .filter((exercise): exercise is Paw02Write => exercise.kind === 'write')
+        .map((exercise) => ({
+          id: `${paw02.id}:${exercise.key}`,
+          paw: 2,
+          ask: local(exercise.prompt),
+          context: exercise.context?.jp,
+          model: paw02Example(exercise),
+          check: (value: string) => gradePaw02Write(exercise, value) === 'correct',
+        })),
+    ),
+  ],
+  ...pawCourse.map((paw): [string, WriteEntry[]] => [
+    paw.id,
+    paw.steps.filter(notReview).flatMap((step) =>
+      step.exercises
+        .filter((exercise): exercise is CoursePawWrite => exercise.kind === 'write')
+        .map((exercise) => ({
+          id: `${paw.id}:${exercise.key}`,
+          paw: pawNumber(paw.id),
+          ask: local(exercise.prompt),
+          context: exercise.context?.jp,
+          model: exercise.example,
+          check: (value: string) => gradeCoursePawWrite(exercise, value) === 'correct',
+        })),
+    ),
+  ]),
+])
+
+const writeQuestion = (entry: WriteEntry): ExamQuestion => ({
+  id: entry.id,
+  kind: 'ketik',
+  text: entry.context ?? '',
+  ask: entry.ask,
+  check: entry.check,
+  model: entry.model,
+  choices: [],
+  answer: -1,
+  paws: [entry.paw],
+  source: {
+    id: entry.id,
+    type: 'L07',
+    items: [],
+    instruction: entry.ask,
+    prompt: { id: entry.ask },
+    accept: [],
+  },
+})
+
+/** Jumlah soal per fase (Rancangan Ujian bagian 7) dan waktunya: sekitar satu menit per soal pilih, dua per soal ketik. */
+export const PHASES = {
+  stage: { dengar: 4, baca: 5, tulis: 3, minutes: { dengar: 4, baca: 5, tulis: 6 } },
+  city: { dengar: 8, baca: 9, tulis: 7, minutes: { dengar: 8, baca: 9, tulis: 14 } },
+} as const
+
+/** Pengacak tetap dari benih: percobaan yang sama mendapat soal yang sama, percobaan berikutnya set lain. */
+function seeded(seed: string) {
+  let h = 1779033703 ^ seed.length
+  for (const char of seed) h = Math.imul(h ^ char.charCodeAt(0), 3432918353)
+  return () => {
+    h = Math.imul(h ^ (h >>> 16), 2246822507)
+    h = Math.imul(h ^ (h >>> 13), 3266489909)
+    return ((h ^= h >>> 16) >>> 0) / 4294967296
+  }
+}
+
+/** Bergiliran antar-Paw (urutan Paw diacak) sampai `count`, supaya soal tersebar ke semua Paw. */
+function spread<T>(lists: T[][], count: number, random: () => number): T[] {
+  const queues = lists.map((list) => [...list].sort(() => random() - 0.5))
+  const order = queues.map((_, index) => index).sort(() => random() - 0.5)
+  const out: T[] = []
+  while (out.length < count && queues.some((queue) => queue.length)) {
+    for (const index of order) {
+      const next = queues[index]!.shift()
+      if (next !== undefined && out.length < count) out.push(next)
+    }
+  }
+  return out
+}
+
+const SENTENCE_END = /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か)$/u
+/** Kalimat utuh: berakhir tanda titik atau tanya, atau berakhir predikat sopan (です, ます, か). */
+/** Satu kalimat utuh: berakhir dengan predikat atau tanda akhir, tanpa kalimat kedua (percakapan dua baris terlalu
+ * panjang untuk satu layar ujian di 360 x 640). */
+export const isExamSentence = (jp: string) =>
+  SENTENCE_END.test(jp.trim()) && !/[。？?！!]./u.test(jp.trim())
+/** Catatan gloss di pilihan, misalnya "senggang (sebelum とき)", tidak boleh ada di soal ujian. */
+export const hasGloss = (choices: readonly string[]) =>
+  choices.some((choice) => /[()（）]|\s\/\s/.test(choice))
+
+const textOf = (question: Question) =>
+  question.type === 'L02' ? question.audioText : question.type === 'L03' ? question.prompt.jp : ''
+
+/**
+ * Soal kalimat fase Dengar dan Baca: kalimat Paw berpola dengan kata Paw itu sendiri (bank ujian kota) lebih dulu,
+ * lalu soal Paw lain yang juga kalimat utuh. Kata lepas, nama tempat, kartu kanji, dan pilihan bergloss tidak dipakai.
+ */
+const spokenOf = (question: ChoiceQuestionL03) => question.prompt.audioText ?? question.prompt.jp
+
+/** Kalimat Dengar: soal dengar Paw lebih dulu, lalu kalimat baca Paw yang punya rekaman, untuk Paw yang soal dengarnya sedikit. */
+const listenOf = (pool: Pool): Question[] => [
+  ...sentencesOf(pool, 'L02'),
+  ...sentencesOf(pool, 'L03').filter(
+    (question) => question.type === 'L03' && hasClip(spokenOf(question)),
+  ),
+]
+
+function sentencesOf(pool: Pool, type: 'L02' | 'L03'): Question[] {
+  const usable = (question: Question) =>
+    question.type === type &&
+    isExamSentence(textOf(question)) &&
+    !hasGloss('choices' in question ? (question.choices as string[]) : []) &&
+    !isKanjiCard(question)
+  const first = pool.sentences.map((entry) => entry.question).filter(usable)
+  const rest = onceEach(type === 'L02' ? pool.listen : pool.read).filter(
+    (question) => usable(question) && !first.includes(question),
+  )
+  return onceEach([...first, ...rest])
+}
+
+function choiceOf(
+  question: ChoiceQuestionL02 | ChoiceQuestionL03,
+  kind: 'dengarArti' | 'bacaArti',
+): ExamQuestion | null {
+  const answer = question.choices.indexOf(question.answer)
+  if (answer < 0) return null
+  const paw = pawNumber(question.id.split(':')[0] ?? '')
+  return {
+    id: question.id,
+    kind,
+    text: kind === 'bacaArti' && question.type === 'L03' ? question.prompt.jp : '',
+    audio:
+      kind === 'dengarArti'
+        ? [{ who: 'guide', jp: question.type === 'L02' ? question.audioText : spokenOf(question) }]
+        : undefined,
+    choices: question.choices,
+    answer,
+    native: true,
+    paws: paw ? [paw] : [],
+    items: question.items,
+    // Kalimat baca yang dipakai di Dengar dicatat sebagai soal dengar, supaya rincian kemampuan menghitungnya di Menyimak.
+    source:
+      kind === 'dengarArti' && question.type === 'L03'
+        ? {
+            id: question.id,
+            type: 'L02',
+            items: question.items,
+            audioText: spokenOf(question),
+            choices: question.choices,
+            answer: question.answer,
+          }
+        : question,
+  }
+}
+
+/**
+ * Ujian tahap atau kota dalam mode ujian: fase Dengar (kalimat Paw diputar sekali, pilih artinya), Baca (kalimat Paw
+ * tanpa furigana, pilih artinya), dan Tulis (ketik kalimat Jepang), dari Paw yang diuji saja. Kalimat yang sudah
+ * dipakai di satu fase tidak muncul lagi di fase lain. `attempt` memilih set soal per percobaan.
+ */
+export function phaseExam(
+  pawIds: readonly string[],
+  kind: 'stage' | 'city',
+  attempt: number,
+): ExamSection[] {
+  const plan = PHASES[kind]
+  const random = seeded(`${pawIds.join(',')}:${attempt}`)
+  const said = new Set<string>()
+  const fresh = (question: Question) => !said.has(sentenceOf(question))
+  const take = (question: Question) => {
+    said.add(sentenceOf(question))
+    return question
+  }
+  const own = pawIds.map((id) => pools.get(id)).filter((pool) => pool !== undefined)
+  const listen = spread(
+    own.map((pool) => onceEach(listenOf(pool))),
+    plan.dengar,
+    random,
+  ).map(take)
+  const read = spread(
+    own.map((pool) => sentencesOf(pool, 'L03').filter(fresh)),
+    plan.baca,
+    random,
+  ).map(take)
+  const write = spread(
+    pawIds.map((id) => writes.get(id) ?? []),
+    plan.tulis,
+    random,
+  )
+  const sections: ExamSection[] = [
+    {
+      id: 'dengar',
+      minutes: plan.minutes.dengar,
+      questions: listen.flatMap((question) =>
+        question.type === 'L02' || question.type === 'L03'
+          ? (choiceOf(question, 'dengarArti') ?? [])
+          : [],
+      ),
+    },
+    {
+      id: 'baca',
+      minutes: plan.minutes.baca,
+      questions: read.flatMap((question) =>
+        question.type === 'L03' ? (choiceOf(question, 'bacaArti') ?? []) : [],
+      ),
+    },
+    {
+      id: 'tulis',
+      minutes: plan.minutes.tulis,
+      questions: write.map(writeQuestion),
+    },
+  ]
+  return sections.filter((section) => section.questions.length > 0)
+}
+
+/** Soal per Paw di tes Belajar di rumah: satu dengar, dua baca, satu tulis (kalau Paw itu punya soal tulis). */
+const HOME_PER_PAW = { dengar: 1, baca: 2, tulis: 1 } as const
+
+/**
+ * Tes Belajar di rumah (docs/Rancangan_Belajar_di_Rumah_atum.md): 3 sampai 4 soal per Paw yang dicentang, dalam
+ * mode ujian tiga fase. Paw tanpa soal tulis mendapat satu soal baca lagi. `attempt` memilih set soal.
+ */
+export function homeCheckExam(pawIds: readonly string[], attempt: number): ExamSection[] {
+  const random = seeded(`rumah:${pawIds.join(',')}:${attempt}`)
+  const pick = <T>(list: readonly T[], count: number) =>
+    [...list].sort(() => random() - 0.5).slice(0, count)
+  const listen: Question[] = []
+  const read: Question[] = []
+  const write: WriteEntry[] = []
+  for (const id of pawIds) {
+    const pool = pools.get(id)
+    if (!pool) continue
+    const said = new Set<string>()
+    const heard = pick(onceEach(listenOf(pool)), HOME_PER_PAW.dengar)
+    heard.forEach((question) => said.add(sentenceOf(question)))
+    const written = pick(writes.get(id) ?? [], HOME_PER_PAW.tulis)
+    const reads = pick(
+      sentencesOf(pool, 'L03').filter((question) => !said.has(sentenceOf(question))),
+      HOME_PER_PAW.baca + HOME_PER_PAW.tulis - written.length,
+    )
+    listen.push(...heard)
+    read.push(...reads)
+    write.push(...written)
+  }
+  const sections: ExamSection[] = [
+    {
+      id: 'dengar',
+      minutes: Math.max(2, listen.length),
+      questions: listen.flatMap((question) =>
+        question.type === 'L02' || question.type === 'L03'
+          ? (choiceOf(question, 'dengarArti') ?? [])
+          : [],
+      ),
+    },
+    {
+      id: 'baca',
+      minutes: Math.max(2, read.length),
+      questions: read.flatMap((question) =>
+        question.type === 'L03' ? (choiceOf(question, 'bacaArti') ?? []) : [],
+      ),
+    },
+    {
+      id: 'tulis',
+      minutes: Math.max(2, write.length * 2),
+      questions: write.map(writeQuestion),
+    },
+  ]
+  return sections.filter((section) => section.questions.length > 0)
+}

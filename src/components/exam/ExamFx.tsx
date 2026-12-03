@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button, Cat, Icon, Paw } from '@/components/ui'
-import { N5_PASS_SECTION, type SectionRun, type SectionScore } from '@/domain/examMode'
+import type { SectionRun, SectionScore } from '@/domain/examMode'
+import type { BadgeId } from '@/domain/progressModel'
 import { useCountUp } from '@/hooks/useCountUp'
 import { cx } from '@/lib/cx'
 import { t } from '@/strings'
@@ -100,7 +101,7 @@ const RING = 2 * Math.PI * 34
 
 export interface ExamReward {
   koban: number
-  badge: boolean
+  badge: BadgeId | null
 }
 
 /** Kepala layar hasil: skor menghitung naik dan cincin terisi, cap 合格 saat lulus, dan kucing yang bereaksi. */
@@ -180,7 +181,7 @@ export function ResultHero({
           {reward.badge && (
             <span className={styles.reward}>
               <Icon name="star" size={16} />
-              {t.exam.badgeEarned(t.badges['lulus-simulasi-n5'].name)}
+              {t.exam.badgeEarned(t.badges[reward.badge].name)}
             </span>
           )}
         </div>
@@ -191,9 +192,12 @@ export function ResultHero({
 
 /** Bilah tiap bagian terisi bergiliran, dengan garis batas 55%. */
 export function SectionBars({
+  line,
   scores,
   label,
 }: {
+  /** Garis batas tiap bagian (0: tanpa garis). */
+  line: (id: SectionScore['id']) => number
   scores: SectionScore[]
   label: (id: SectionScore['id']) => string
 }) {
@@ -211,10 +215,10 @@ export function SectionBars({
             aria-label={`${Math.round(score.ratio * 100)}%, ${t.exam.sectionLine}`}
           >
             <i
-              className={score.ratio >= N5_PASS_SECTION ? styles.barOk : styles.barLow}
+              className={score.ratio >= line(score.id) ? styles.barOk : styles.barLow}
               style={{ width: `${Math.round(score.ratio * 100)}%`, ['--n' as string]: index }}
             />
-            <s style={{ left: `${N5_PASS_SECTION * 100}%` }} />
+            {line(score.id) > 0 && <s style={{ left: `${line(score.id) * 100}%` }} />}
           </span>
         </div>
       ))}

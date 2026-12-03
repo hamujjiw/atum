@@ -35,7 +35,8 @@
   line-height: var(--type-caption-leading);
 }
 
-.qbtn {
+.qbtn,
+.qpill {
   justify-self: start;
   min-height: 44px;
   padding: 0 var(--space-3);
@@ -47,6 +48,12 @@
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   font-variant-numeric: tabular-nums;
+}
+
+/* Bagian mendengar: nomor soal berbentuk pil yang sama, tanpa daftar soal (rekaman sekali putar, maju saja). */
+.qpill {
+  display: inline-flex;
+  align-items: center;
 }
 
 .timer {
@@ -202,6 +209,12 @@
   white-space: nowrap;
 }
 
+/* Frasa panjang tanpa spasi (kalimat Paw ditulis kana tanpa jeda): patah di batas frasa, bukan meluber. */
+.phraseLong {
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
 .navButton {
   padding-inline: var(--space-2);
   white-space: nowrap;
@@ -231,6 +244,19 @@
 
 .choice {
   font-size: var(--jp-base);
+}
+
+/* Pilihan Indonesia atau Inggris memakai peran teks Latin, bukan skala Jepang (examChoiceSize). */
+.choiceHeading {
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+}
+
+.choiceBody {
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
 }
 
 /* Bagian mendengar: status rekaman dan pilihan bernomor yang menyala saat diucapkan. */
@@ -456,6 +482,10 @@
   gap: var(--space-2);
 }
 
+.pair:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
 .center > .pair:last-child,
 .center > .stack:last-child {
   margin-top: auto;
@@ -668,4 +698,30 @@
   .main:has(> .result) {
     padding-bottom: var(--space-2);
   }
+}
+
+/* Jawaban ketik di fase Tulis. */
+.typed {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-jp);
+  font-size: var(--jp-md);
+  line-height: var(--jp-leading);
+  text-align: center;
+}
+
+.typed::placeholder {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+}
+
+.typed:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
 }

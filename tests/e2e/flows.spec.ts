@@ -586,7 +586,9 @@ const routeSkipExam = (page: Page) =>
         id: 'q' + n, items: [], type: 'L09', prompt: { before: 'これは', after: 'です' }, choices: ['ほん', 'えき'], answer: 'ほん' })) }
         export const pawExams = {}
         export const pawSkipExam = () => exam
-        export const loadExam = () => Promise.resolve(null)`,
+        export const loadExam = () => Promise.resolve(null)
+        export const PHASES = {}
+        export const phaseExam = () => []`,
     }),
   )
 

@@ -51,7 +51,7 @@ export function SimulationRoute() {
             if (outcome && (outcome.kobanGained > 0 || outcome.badges.length > 0))
               setReward({
                 koban: outcome.kobanGained,
-                badge: outcome.badges.includes('lulus-simulasi-n5'),
+                badge: outcome.badges.includes('lulus-simulasi-n5') ? 'lulus-simulasi-n5' : null,
               })
           })
       }

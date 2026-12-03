@@ -3,6 +3,7 @@
  * waktu per bagian, dan hasil yang memisahkan salah dan dilewati. Dipakai ulang oleh simulasi N5, contoh soal, dan
  * nanti ujian kota, tahap, serta Belajar di rumah.
  */
+import type { Question } from './content'
 import type { MascotId } from './mascot'
 import { pawEvidence } from './paw01'
 import { allMapPaws } from './pawMap'
@@ -22,7 +23,11 @@ export type ExamKind =
   | 'poin'
   | 'situasi'
   | 'tanggapan'
-export type ExamSectionId = 'kosakata' | 'tatabahasa' | 'mendengar'
+  | 'dengarArti'
+  | 'bacaArti'
+  | 'ketik'
+/** Bagian simulasi N5, atau fase ujian tahap dan kota (dengar, baca, tulis; Rancangan Ujian bagian 7). */
+export type ExamSectionId = 'kosakata' | 'tatabahasa' | 'mendengar' | 'dengar' | 'baca' | 'tulis'
 
 export interface ExamQuestion {
   id: string
@@ -41,7 +46,20 @@ export interface ExamQuestion {
   audio?: { who: MascotId | 'guide' | 'me'; jp: string }[]
   /** Pilihan diucapkan kucingmu dan tampil sebagai nomor, bukan teks. */
   spoken?: boolean
+  /** Pilihan dalam bahasa antarmuka (arti kalimat), bukan bahasa Jepang. */
+  native?: boolean
+  /** Soal ketik: perintahnya (bahasa antarmuka), penilai jawaban, dan contoh jawaban untuk Lihat soal. */
+  ask?: string
+  check?: (value: string) => boolean
+  model?: string
+  /** Butir SRS yang diuji soal ini. */
+  items?: string[]
+  /** Soal Paw asal (ujian kota dan tahap), untuk layar perayaan kota yang memakai bukti per keterampilan. */
+  source?: Question
 }
+
+/** Jawaban: nomor pilihan, teks ketikan, atau null kalau belum dijawab. */
+export type ExamAnswer = number | string | null
 
 export interface SimulationContent {
   id: string
@@ -58,7 +76,7 @@ export interface ExamSection {
 }
 
 export interface SectionRun {
-  answers: (number | null)[]
+  answers: ExamAnswer[]
   flags: boolean[]
   index: number
 }
@@ -66,16 +84,41 @@ export interface SectionRun {
 export const N5_PASS_TOTAL = 0.7
 export const N5_PASS_SECTION = 0.55
 
+/** Batas lulus: total dan minimal tiap bagian (0: tanpa batas bagian); `only` membatasi bagian yang diperiksa. */
+export interface PassRule {
+  total: number
+  section: number
+  only?: readonly ExamSectionId[]
+}
+export const N5_RULE: PassRule = { total: N5_PASS_TOTAL, section: N5_PASS_SECTION }
+/**
+ * Ujian tahap dan kota lulus di total ≥ 80% (Keputusan bagian 2). Ujian kota juga meminta Dengar dan Baca ≥ 60%;
+ * Tulis tetap dihitung di total tapi tidak jadi syarat sendiri, karena mengetik kalimat di HP berat (pilot,
+ * 3 Desember 2026).
+ */
+export const STAGE_RULE: PassRule = { total: 0.8, section: 0 }
+export const CITY_RULE: PassRule = { total: 0.8, section: 0.6, only: ['dengar', 'baca'] }
+
+/** Batas minimal satu bagian menurut aturan (0 kalau bagian itu tidak diperiksa sendiri). */
+export const sectionLine = (rule: PassRule, id: ExamSectionId) =>
+  !rule.only || rule.only.includes(id) ? rule.section : 0
+
 export const newRun = (count: number): SectionRun => ({
-  answers: Array<number | null>(count).fill(null),
+  answers: Array<ExamAnswer>(count).fill(null),
   flags: Array<boolean>(count).fill(false),
   index: 0,
 })
 
-export const choose = (run: SectionRun, choice: number): SectionRun => ({
+export const choose = (run: SectionRun, choice: number | string): SectionRun => ({
   ...run,
-  answers: run.answers.map((answer, index) => (index === run.index ? choice : answer)),
+  answers: run.answers.map((answer, index) =>
+    index === run.index ? (typeof choice === 'string' && !choice.trim() ? null : choice) : answer,
+  ),
 })
+
+/** Benar: ketikan lolos penilai soal ketik, atau nomor pilihan sama dengan kunci. */
+export const isRight = (question: ExamQuestion, answer: ExamAnswer) =>
+  question.check ? typeof answer === 'string' && question.check(answer) : answer === question.answer
 
 export const toggleFlag = (run: SectionRun, at = run.index): SectionRun => ({
   ...run,
@@ -113,7 +156,7 @@ export interface SectionScore {
   paws: number[]
 }
 
-export function scoreSection(section: ExamSection, answers: (number | null)[]): SectionScore {
+export function scoreSection(section: ExamSection, answers: ExamAnswer[]): SectionScore {
   const kinds = new Map<ExamKind, KindScore>()
   const pawMisses = new Map<number, number>()
   let correct = 0
@@ -128,7 +171,7 @@ export function scoreSection(section: ExamSection, answers: (number | null)[]): 
     }
     kind.total += 1
     const answer = answers[index] ?? null
-    if (answer === question.answer) {
+    if (isRight(question, answer)) {
       kind.correct += 1
       correct += 1
     } else {
@@ -153,14 +196,15 @@ export function scoreSection(section: ExamSection, answers: (number | null)[]): 
   }
 }
 
-/** Lulus kalau total ≥ 70% dan setiap bagian ≥ 55% (keputusan pemilik 2 Desember 2026). */
-export function examVerdict(scores: SectionScore[]) {
+/** Lulus kalau total dan setiap bagian mencapai batasnya (simulasi N5: 70% dan 55%, keputusan 2 Desember 2026). */
+export function examVerdict(scores: SectionScore[], rule: PassRule = N5_RULE) {
   const total = scores.reduce((sum, score) => sum + score.total, 0)
   const correct = scores.reduce((sum, score) => sum + score.correct, 0)
   const ratio = total ? correct / total : 0
   return {
     ratio,
-    passed: ratio >= N5_PASS_TOTAL && scores.every((score) => score.ratio >= N5_PASS_SECTION),
+    passed:
+      ratio >= rule.total && scores.every((score) => score.ratio >= sectionLine(rule, score.id)),
   }
 }
 
@@ -223,8 +267,9 @@ export function attemptOf(
   official: boolean,
   scores: SectionScore[],
   at: number,
+  rule: PassRule = N5_RULE,
 ): ExamAttempt {
-  const verdict = examVerdict(scores)
+  const verdict = examVerdict(scores, rule)
   return {
     at,
     set,
@@ -255,4 +300,14 @@ export function listenSteps(question: ExamQuestion): ListenStep[] {
     ? question.choices.map((text, choice) => ({ text, speaker: 'me', choice }))
     : []
   return [...lines, ...choices]
+}
+
+/**
+ * Status ujian tahap atau kota bermode ujian: lulus dari status unit (juga ujian lama), dan percobaan resmi berjeda
+ * 24 jam setelah percobaan resmi yang gagal.
+ */
+export function phaseExamState(unit: UnitProgress | undefined, now: number) {
+  const base = simulationState(unit, now)
+  const passed = unit?.status === 'completed' || base.passed
+  return { ...base, passed, official: !passed && base.nextOfficialAt === null }
 }
