@@ -155,8 +155,10 @@ const collect = (value: unknown): void => {
 for (const file of readdirSync('content').filter((name) => /^paw-\d+\.json$/.test(name)))
   collect(JSON.parse(readFileSync(`content/${file}`, 'utf8')))
 
+/** Ujian kota dalam mode ujian (Rancangan Ujian bagian 7): soal pertama fase Dengar memilih arti kalimat Paw. */
 async function expectPawQuestion(page: Page) {
-  const choices = page.locator('[role="group"][aria-label="Jawabanmu"] button')
+  await page.getByRole('button', { name: 'Mulai bagian 1' }).click()
+  const choices = page.getByRole('group').getByRole('button')
   await expect(choices.first()).toBeVisible()
   for (const choice of await choices.allInnerTexts())
     for (const part of choice.split(' / ')) expect(pawText, part).toContain(part.trim())

@@ -39,8 +39,8 @@ test('Okayama: tamat Okayama menampilkan 96 kanji Okayama di Rak Kanji, surat Te
   await expect(page.getByRole('button', { name: /Buka surat|Tutup|Kembali/ }).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
 
-  // Ujian kota Okayama (stage 3008) bisa dimuat tanpa galat
+  // Ujian kota Okayama (stage 3008) bisa dimuat tanpa galat, dalam mode ujian tiga fase (Rancangan Ujian bagian 7)
   await page.goto('/ujian-tahap/3008')
-  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Mulai bagian 1' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })

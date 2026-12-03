@@ -201,7 +201,7 @@ export async function shareResultCard({
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
   if (!blob) return
-  const file = new File([blob], 'atum-simulasi-n5.png', { type: 'image/png' })
+  const file = new File([blob], 'atum-hasil-ujian.png', { type: 'image/png' })
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title })

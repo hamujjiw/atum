@@ -219,6 +219,10 @@ export interface ExamResult {
   score: number
   passScore: number
   answers: { itemIds: string[]; correct: boolean }[]
+  /** Kelulusan yang sudah dihitung dengan aturan ujiannya (ujian kota juga memeriksa tiap fase). */
+  passed?: boolean
+  /** Percobaan bermode ujian, masuk riwayat unit ujian itu (dipakai untuk jeda 24 jam setelah gagal). */
+  attempt?: ExamAttempt
 }
 
 /** Tes lompat tahap: lulus berarti semua unit dan ujian tahap yang dilewati dianggap selesai. */
