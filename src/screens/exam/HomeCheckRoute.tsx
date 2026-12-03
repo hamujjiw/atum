@@ -1,0 +1,205 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { ExamMode } from '@/components/exam/ExamMode'
+import { Button, Icon, IconButton } from '@/components/ui'
+import { citiesOf } from '@/domain/city'
+import {
+  homeGroups,
+  homeLevelOpen,
+  homePawState,
+  homeUnit,
+  homeVerdicts,
+  pawNumberOf,
+  type HomeLevel,
+} from '@/domain/homeCheck'
+import { allMapPaws } from '@/domain/pawMap'
+import { useAdmin } from '@/hooks/useAdmin'
+import { useAppState } from '@/hooks/useAppState'
+import { cx } from '@/lib/cx'
+import { localeService, progressService } from '@/services'
+import { course } from '@/services/local/contentService'
+import { t } from '@/strings'
+import { homeCheckExam } from '../lesson/pawExam'
+import styles from './HomeCheck.module.css'
+
+const back = '/ulangan'
+const LEVELS: HomeLevel[] = ['N5', 'N4']
+
+const pawTitle = (pawId: string) =>
+  allMapPaws.find((paw) => paw.id === pawId)?.title?.[localeService.locale] ?? t.paw01.title
+const cityName = (city: string) => citiesOf(course).find((entry) => entry.id === city)?.name ?? city
+
+type Verdicts = ReturnType<typeof homeVerdicts>
+
+/**
+ * Belajar di rumah, kerangka tanpa Buku Paw (docs/Rancangan_Belajar_di_Rumah_atum.md): pilih level, centang Paw yang
+ * sudah dipelajari, lalu tes singkat bermode ujian. Paw yang lolos tercatat selesai dan butirnya masuk SRS.
+ */
+export function HomeCheckRoute() {
+  const navigate = useNavigate()
+  const { progress } = useAppState()
+  const admin = useAdmin()
+  const [now] = useState(() => Date.now())
+  const [step, setStep] = useState<'level' | 'pick' | 'test'>('level')
+  const [level, setLevel] = useState<HomeLevel>('N5')
+  const [picked, setPicked] = useState<string[]>([])
+  const [verdicts, setVerdicts] = useState<Verdicts | null>(null)
+  const attempt = useMemo(
+    () =>
+      picked.reduce(
+        (sum, pawId) => sum + (progress.units[homeUnit(pawId)]?.attempts?.length ?? 0),
+        0,
+      ),
+    // Set soal dipilih sekali saat tes dimulai.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [picked],
+  )
+  const sections = useMemo(() => homeCheckExam(picked, attempt), [picked, attempt])
+  const count = (id: string) => sections.find((section) => section.id === id)?.questions.length ?? 0
+  const total = count('dengar') + count('baca') + count('tulis')
+  const minutes = sections.reduce((sum, section) => sum + (section.minutes ?? 0), 0)
+
+  if (step === 'test')
+    return (
+      <ExamMode
+        title={t.homeCheck.title}
+        resultTitle={t.homeCheck.resultTitle}
+        sections={sections}
+        rule={{ total: 0, section: 0 }}
+        note={t.homeCheck.note}
+        passedOverride={verdicts ? verdicts.every((verdict) => verdict.passed) : undefined}
+        onExit={() => navigate(back)}
+        onFinished={(_scores, answers, results) => {
+          const next = homeVerdicts(results)
+          setVerdicts(next)
+          void progressService.completeHomeCheck({ paws: next, answers })
+        }}
+        resultExtra={
+          verdicts && (
+            <div className={styles.card}>
+              <h2 className={styles.cardTitle}>{t.homeCheck.perPaw}</h2>
+              <ul className={styles.results}>
+                {verdicts.map((verdict) => (
+                  <li key={verdict.pawId} className={styles.result}>
+                    <span>
+                      <b>
+                        {t.homeCheck.pawLabel(pawNumberOf(verdict.pawId), pawTitle(verdict.pawId))}
+                      </b>
+                      <span className={styles.meta}>
+                        {t.homeCheck.pawScore(verdict.correct, verdict.total)}
+                      </span>
+                    </span>
+                    <span className={cx(styles.verdict, verdict.passed ? styles.ok : styles.low)}>
+                      <Icon name={verdict.passed ? 'check' : 'alert'} size={16} />
+                      {verdict.passed ? t.homeCheck.passed : t.homeCheck.failed}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      />
+    )
+
+  const header = (
+    <header className={styles.top}>
+      <IconButton
+        icon={step === 'pick' ? 'chevronLeft' : 'close'}
+        label={step === 'pick' ? t.homeCheck.back : t.exam.close}
+        onClick={() => (step === 'pick' ? setStep('level') : navigate(back))}
+      />
+      <span className={styles.topTitle}>{t.homeCheck.title}</span>
+    </header>
+  )
+
+  if (step === 'level')
+    return (
+      <div className={styles.screen}>
+        {header}
+        <main className={styles.main}>
+          <h1 className={styles.title}>{t.homeCheck.title}</h1>
+          <ol className={styles.steps}>
+            {t.homeCheck.steps.map((text, index) => (
+              <li key={text}>
+                <span className={styles.stepNumber}>{index + 1}</span>
+                {text}
+              </li>
+            ))}
+          </ol>
+          <div role="radiogroup" aria-label={t.homeCheck.levelLabel} className={styles.levels}>
+            {LEVELS.map((entry) => {
+              const open = homeLevelOpen(progress, entry, now, admin)
+              return (
+                <button
+                  key={entry}
+                  type="button"
+                  role="radio"
+                  aria-checked={level === entry}
+                  disabled={!open}
+                  className={cx(styles.level, level === entry && styles.levelOn)}
+                  onClick={() => setLevel(entry)}
+                >
+                  <b>{t.homeCheck.levels[entry]}</b>
+                  {!open && <span className={styles.meta}>{t.homeCheck.levelLocked}</span>}
+                </button>
+              )
+            })}
+          </div>
+          <p className={styles.meta}>{t.homeCheck.bookSoon}</p>
+          <Button block onClick={() => setStep('pick')}>
+            {t.homeCheck.next}
+          </Button>
+        </main>
+      </div>
+    )
+
+  const toggle = (pawId: string) =>
+    setPicked((list) =>
+      list.includes(pawId) ? list.filter((id) => id !== pawId) : [...list, pawId],
+    )
+  return (
+    <div className={styles.screen}>
+      {header}
+      <main className={styles.main}>
+        <h1 className={styles.title}>{t.homeCheck.pickTitle}</h1>
+        {homeGroups(level).map((group) => (
+          <fieldset key={`${group.city}-${group.stage}`} className={styles.group}>
+            <legend className={styles.groupTitle}>
+              {t.homeCheck.group(cityName(group.city), group.stage)}
+            </legend>
+            {group.paws.map((pawId) => {
+              const state = admin ? 'open' : homePawState(progress, pawId, now)
+              return (
+                <label key={pawId} className={cx(styles.paw, state !== 'open' && styles.pawOff)}>
+                  <input
+                    type="checkbox"
+                    checked={picked.includes(pawId)}
+                    disabled={state !== 'open'}
+                    onChange={() => toggle(pawId)}
+                  />
+                  <span className={styles.pawName}>
+                    {t.homeCheck.pawLabel(pawNumberOf(pawId), pawTitle(pawId))}
+                  </span>
+                  {state !== 'open' && (
+                    <span className={styles.tag}>{t.homeCheck.tags[state]}</span>
+                  )}
+                </label>
+              )
+            })}
+          </fieldset>
+        ))}
+        <div className={styles.footer}>
+          <p className={styles.meta}>
+            {picked.length
+              ? `${t.homeCheck.summary(total, count('dengar'), count('baca'), count('tulis'))} · ${t.homeCheck.minutes(minutes)}`
+              : t.homeCheck.none}
+          </p>
+          <Button block disabled={!picked.length || !total} onClick={() => setStep('test')}>
+            {t.homeCheck.start}
+          </Button>
+        </div>
+      </main>
+    </div>
+  )
+}

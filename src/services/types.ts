@@ -213,6 +213,12 @@ export interface PlacementResult {
   knownKanaIds: string[]
 }
 
+/** Hasil tes Belajar di rumah per Paw. */
+export interface HomeCheckResult {
+  paws: { pawId: string; correct: number; total: number; passed: boolean }[]
+  answers: { itemIds: string[]; correct: boolean }[]
+}
+
 export interface ExamResult {
   examId: string
   badge: BadgeId | null
@@ -389,6 +395,11 @@ export interface ProgressService {
    * Latihan hanya masuk riwayat dan hasilnya null.
    */
   completeSimulation(attempt: ExamAttempt): Promise<Outcome | null>
+  /**
+   * Tes Belajar di rumah: Paw yang lolos ditandai selesai di peta (`units['rumah:<paw>']` selesai) dan butirnya masuk
+   * SRS; Paw yang belum lolos mencatat percobaannya supaya baru bisa dites lagi besok.
+   */
+  completeHomeCheck(result: HomeCheckResult): Promise<Outcome>
   completeTicket(result: TicketResult): Promise<TestOutcome>
   /** Mencatat obrolan unit selesai, dan menambah hitungan di `progress.lessons.ngobrol`. */
   completeChat(result: ChatResult): Promise<Outcome>

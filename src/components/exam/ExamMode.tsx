@@ -67,7 +67,17 @@ interface ExamModeProps {
   /** Hadiah percobaan resmi yang lulus (koban dan lencana), diisi setelah hasil tersimpan. */
   reward?: ExamReward | null
   onExit: () => void
-  onFinished?: (scores: SectionScore[], answers: ExamItemAnswer[]) => void
+  onFinished?: (
+    scores: SectionScore[],
+    answers: ExamItemAnswer[],
+    results: { question: ExamQuestion; correct: boolean }[],
+  ) => void
+  /** Isi tambahan di layar hasil (misalnya hasil per Paw Belajar di rumah), di atas Perlu diulang. */
+  resultExtra?: ReactNode
+  /** Kelulusan keseluruhan kalau tidak dihitung dari skor bagian (Belajar di rumah: semua Paw lolos). */
+  passedOverride?: boolean
+  /** Catatan di bawah lulus atau belum (bawaan: percobaan resmi atau latihan). */
+  note?: string
 }
 
 /** Kalimat soal tanpa furigana, dengan bagian bergaris untuk soal baca dan tulis kanji. */
@@ -223,6 +233,9 @@ export function ExamMode({
   onFinished,
   rule = N5_RULE,
   resultTitle,
+  resultExtra,
+  passedOverride,
+  note,
 }: ExamModeProps) {
   const navigate = useNavigate()
   const [phase, setPhase] = useState<Phase>({ kind: 'intro', part: 0 })
@@ -289,7 +302,16 @@ export function ExamMode({
           : [],
       ),
     )
-    onFinished?.(result, answers)
+    const results = sections.flatMap((entry, index) =>
+      entry.questions.map((item, at) => ({
+        question: item,
+        correct: isRight(
+          item,
+          (index === part && latest ? latest : runs[index]!).answers[at] ?? null,
+        ),
+      })),
+    )
+    onFinished?.(result, answers, results)
   }
 
   const closeSection = (fromTimer = false) => closeSectionWith(null, fromTimer)
@@ -666,7 +688,8 @@ export function ExamMode({
       </section>
     )
   } else {
-    const verdict = examVerdict(scores, rule)
+    const counted = examVerdict(scores, rule)
+    const verdict = { ...counted, passed: passedOverride ?? counted.passed }
     // Tiga jenis soal terlemah dan dua Paw sumber saja, supaya hasil muat tanpa gulir sampai tombol.
     const kinds = scores
       .flatMap((score) => score.kinds)
@@ -686,17 +709,19 @@ export function ExamMode({
             passed={verdict.passed}
             sample={sample}
             note={
-              practice
+              note ??
+              (practice
                 ? t.exam.practiceNote
                 : verdict.passed
                   ? t.exam.official
-                  : t.exam.nextOfficial(24)
+                  : t.exam.nextOfficial(24))
             }
             reward={reward}
             weakest={weakest ? t.exam.sections[weakest.id] : undefined}
           />
           <SectionBars scores={scores} line={rule.section} label={(id) => t.exam.sections[id]} />
         </div>
+        {resultExtra}
         <div className={styles.card}>
           <div className={styles.cardHead}>
             <h2 className={styles.cardTitle}>{t.exam.weakTitle}</h2>
