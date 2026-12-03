@@ -1,6 +1,6 @@
-"""Paw 56 (Kota 4 Kobe · Tahap 2 · Paket Salah Alamat): (〜はずだ / 〜はずがない / 〜しか〜ない).
+"""Paw 64 (Kota 4 Kobe · Tahap 2 · Paket Salah Alamat): (〜はずだ / 〜はずがない / 〜しか〜ない).
 
-Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-56) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
+Mengikuti `docs/Pemetaan_Kobe_N4_atum.md` (paw-56, kini paw-64) dan Tabel 3 `docs/Penyelarasan_Pola_N4_atum.md`:
 - 3 pola tata bahasa: `hazu-da`, `hazu-ga-nai`, `shika-nai` (わけだ／わけではない ditunda ke N3).
 - 6 kanji N4 baru: 荷 (荷物), 遅 (遅い), 違 (違う), 必 (必ず), 思 (思う), 方 (方).
 """
@@ -34,7 +34,7 @@ def _build():
     ]
 
     p = N4Paw(
-        56,
+        64,
         text('Paket salah alamat', 'The wrong address'),
         words,
         [],
@@ -61,7 +61,7 @@ def _build():
                 ),
             },
         },
-        prev='paw-55',
+        prev='paw-63',
     )
     L = p.line
     p.carriers += [
@@ -348,6 +348,6 @@ def _build():
     return p.build(steps)
 
 
-def build_paw56():
-    """Bangun Paw 56 (Kota 4 Kobe · Tahap 2) secara bersih."""
+def build_paw64():
+    """Bangun Paw 64 (Kota 4 Kobe · Tahap 2) secara bersih."""
     return _build()
