@@ -97,8 +97,8 @@ pola N4 sehari-hari yang terlewat, dan pola yang lebih tepat di N3 tetap di Tabe
   Kobe memakai 96 kanji rancangan Kobe (4 per Paw rata-rata, menurut kebutuhan situasi).
 - Kata baru per sesi tetap mengikuti G10. Karena tiap Paw Okayama hanya 2 pola, kata baru per Paw (10 sampai 29) dan
   rata-rata kata baru per sesi (sekitar 1,2) lebih rendah dari N5; batasnya dicatat di pengecualian `N4-beban-paw`,
-  begitu juga porsi jenis soal yang sedikit bergeser (L05, L06, L09). Rentang itu menunggu persetujuan pemilik di PR
-  Okayama 24 Paw.
+  begitu juga porsi jenis soal yang sedikit bergeser (L05, L06, L09). Rentang itu disetujui pemilik lewat pilot
+  pada 3 Desember 2026.
 - Warna tahap: `tahapOf` berputar per 8, jadi tahap 9–12 memakai warna 1–4 lagi; tahap berurutan tetap tidak
   sewarna.
 
