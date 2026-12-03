@@ -72,6 +72,24 @@ export async function fakeSupabase(
   const recoveries: string[] = []
   const rejectOnce = new Set<string>()
   let current: FakeUser | null = null
+  let googleAs: string | null = null
+  let latency = 0
+  /** Tulisan yang ditolak RLS: baris milik akun lain dari token yang sedang dipakai. */
+  const denied: { table: string; owner: string; token: string | null }[] = []
+  /** Pemilik token di header Authorization (kunci publik tanpa sesi: null). */
+  const tokenUser = (request: { headers(): Record<string, string> }) => {
+    const bearer = request.headers().authorization?.replace(/^Bearer /, '') ?? ''
+    try {
+      const claims = JSON.parse(
+        Buffer.from(bearer.split('.')[1] ?? '', 'base64url').toString(),
+      ) as {
+        sub?: string
+      }
+      return claims.sub ?? null
+    } catch {
+      return null
+    }
+  }
   const keyOf = (table: string) => (table === 'profiles' ? 'id' : 'user_id')
   const json = (route: Route, status: number, body?: unknown) =>
     route.fulfill({
@@ -184,17 +202,28 @@ export async function fakeSupabase(
     const table = path.replace('/rest/v1/', '')
     const rows = tables[table]
     if (!rows) return json(route, 404, {})
+    if (latency) await new Promise((resolve) => setTimeout(resolve, latency))
     if (request.method() === 'GET') {
       // Penolakan sesaat seperti PGRST303 dari server data tepat setelah token dibuat.
       if (rejectOnce.delete(table))
         return json(route, 401, { code: 'PGRST303', message: 'JWT issued at future' })
       const id = url.searchParams.get(keyOf(table))?.replace('eq.', '')
-      const row = id ? rows.get(id) : undefined
+      // Seperti RLS di server: baris akun lain tidak terlihat (hasil kosong, bukan galat).
+      const row = id && id === tokenUser(request) ? rows.get(id) : undefined
       // Kolom closet NOT NULL default '{}' di server: baris lama tanpa kolom itu terbaca kosong.
       return json(route, 200, row ? [table === 'profiles' ? { closet: {}, ...row } : row] : [])
     }
     if (request.method() === 'POST') {
       const body = request.postDataJSON() as Row | Row[]
+      const owner = tokenUser(request)
+      for (const row of Array.isArray(body) ? body : [body]) {
+        const id = row[keyOf(table)] as string
+        // Seperti RLS di server: baris hanya boleh ditulis oleh pemiliknya.
+        if (id !== owner) {
+          denied.push({ table, owner: id, token: owner })
+          return json(route, 403, { code: '42501', message: 'new row violates row-level security' })
+        }
+      }
       for (const row of Array.isArray(body) ? body : [body]) {
         const id = row[keyOf(table)] as string
         rows.set(id, { ...rows.get(id), ...row })
@@ -210,7 +239,9 @@ export async function fakeSupabase(
   await page.route('https://accounts.google.com/**', (route) => {
     const url = new URL(route.request().url())
     google.push(url)
-    const user = users.find((entry) => entry.provider === 'google')
+    const user =
+      users.find((entry) => entry.id === googleAs) ??
+      users.find((entry) => entry.provider === 'google')
     const back = new URL(url.searchParams.get('redirect_uri') ?? '')
     const token = [
       base64url({ alg: 'RS256', typ: 'JWT' }),
@@ -240,6 +271,15 @@ export async function fakeSupabase(
     /** Email yang meminta tautan atur ulang kata sandi. */
     recoveries,
     google,
+    denied,
+    /** Jeda jawaban tabel (ms), seperti jaringan lambat, supaya sinkron yang berjalan bisa tumpang-tindih. */
+    setLatency(ms: number) {
+      latency = ms
+    },
+    /** Akun Google yang dipilih di halaman Google tiruan berikutnya (bawaan: akun Google pertama). */
+    chooseGoogle(id: string) {
+      googleAs = id
+    },
     /** Permintaan baca berikutnya ke tabel ini ditolak sekali. */
     rejectNextRead(table: string) {
       rejectOnce.add(table)
