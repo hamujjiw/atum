@@ -60,3 +60,12 @@ Secara umum kesehatan database baik: tidak ada temuan tingkat `ERROR`, RLS sudah
 ## 3. Temuan Kesehatan (`health`)
 
 Tidak ada temuan (`0 lints`).
+
+---
+
+## 4. Keputusan Pemilik (3 Desember 2026)
+
+- **(a) Indeks `public.feedback (user_id)`:** **Disetujui.** Berkas migrasi dicatat di `supabase/migrations/20261203140000_indeks_saran.sql` dan sudah diterapkan pilot ke produksi (bersama kebijakan admin `public.feedback` dari PR #166).
+- **(b) Memindahkan ekstensi `pg_net`:** **Ditolak.** Dibiarkan di skema sekarang.
+- **(c) Perlindungan kata sandi bocor (HaveIBeenPwned):** **Dinyalakan sendiri oleh pemilik** di dasbor Supabase Auth.
+- **(d) Skema cadangan `backup_pra_n5_20261128`:** **Disimpan sampai akhir Desember 2026.**
