@@ -21,7 +21,10 @@ test('form saran & kritik ada paling bawah di Pengaturan dan terkirim dari aplik
   await seedAccount(page, accountState('new'))
   await page.goto('/pengaturan')
   const headings = page.locator('main h2')
-  await expect(headings.last()).toHaveText('Saran & kritik')
+  // Sejak 3 Desember 2026 kartu Bantuan (halo@atum.pet) berada tepat di bawah Saran & kritik.
+  await expect(headings.last()).toHaveText('Bantuan')
+  await expect(headings.nth(-2)).toHaveText('Saran & kritik')
+  await expect(page.getByRole('link', { name: /halo@atum\.pet/ })).toBeVisible()
 
   const note = page.getByRole('textbox', { name: 'Saran & kritik' })
   const send = page.getByRole('button', { name: 'Kirim' })
