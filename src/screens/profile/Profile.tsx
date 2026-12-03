@@ -20,6 +20,7 @@ import {
   journeyOf,
   learnedSrsOf,
   learningCounts,
+  n5ReadinessOf,
 } from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
@@ -145,6 +146,10 @@ export function Profile() {
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
+  const n5Readiness = useMemo(
+    () => (levelProgress?.level === 'N5' ? n5ReadinessOf(progress, learnedSrs, itemsById) : null),
+    [levelProgress?.level, progress, learnedSrs],
+  )
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
   const { open: openCities } = useOpenCities()
@@ -207,6 +212,23 @@ export function Profile() {
                   .join('; ')}
                 tone="gold"
               />
+              {n5Readiness && (
+                <div className={styles.readiness}>
+                  <p className={styles.readinessTitle}>
+                    {t.profile.n5ReadinessTitle(n5Readiness.percent)}
+                  </p>
+                  <ul className={styles.readinessParts}>
+                    <li>
+                      {t.profile.n5ReadinessPaws(n5Readiness.pawsDone, n5Readiness.pawsTotal)}
+                    </li>
+                    <li>
+                      {t.profile.n5ReadinessMemory(n5Readiness.memoryDone, n5Readiness.memoryTotal)}
+                    </li>
+                    <li>{t.profile.n5ReadinessSim(n5Readiness.bestSimPercent)}</li>
+                  </ul>
+                  <p className={styles.readinessNote}>{t.profile.n5ReadinessNote}</p>
+                </div>
+              )}
               {levelExam?.unlocked && (
                 <Button
                   variant="ghost"

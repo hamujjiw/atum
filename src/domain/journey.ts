@@ -5,6 +5,7 @@ import { sessionsForUnits } from './focus'
 import type { DailyGoal } from './goals'
 import { pawEvidence } from './paw01'
 import { pawsOfCity } from './pawMap'
+import { pawWordSections } from './pawWords'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
 
@@ -185,4 +186,72 @@ export function calendarDays(today: string, weeks = 5): string[] {
   const sinceMonday = (day + 6) % 7
   const start = addDays(today, -sinceMonday - (weeks - 1) * 7)
   return Array.from({ length: weeks * 7 }, (_, index) => addDays(start, index))
+}
+
+export interface N5Readiness {
+  /** Perkiraan kesiapan materi N5 (0..100). Bukan jaminan lulus ujian resmi. */
+  percent: number
+  pawsDone: number
+  pawsTotal: number
+  memoryDone: number
+  memoryTotal: number
+  /** Nilai terbaik Simulasi N5 (0..100), atau null bila belum pernah dicoba. */
+  bestSimPercent: number | null
+}
+
+/** Bobot perkiraan kesiapan materi N5: Paw selesai 45%, hafalan SRS (level >= 2) 35%, Simulasi N5 terbaik 20%. */
+export const N5_READINESS_WEIGHTS = { paws: 0.45, memory: 0.35, sim: 0.2 } as const
+export const N5_MEMORY_MIN_LEVEL = 2
+
+/**
+ * Menghitung perkiraan kesiapan materi N5 dari Paw N5 selesai (Fukuoka + Hiroshima),
+ * hafalan SRS kata dan kanji N5 (level >= 2), serta skor terbaik Simulasi N5 (`progress.units['jlpt-n5']`).
+ */
+export function n5ReadinessOf(
+  progress: ProgressDoc,
+  srs: Readonly<Record<string, SrsItem>>,
+  dictionary: Readonly<Record<string, Item>>,
+): N5Readiness {
+  const n5Paws = [...pawsOfCity('fukuoka'), ...pawsOfCity('hiroshima')]
+  const pawsTotal = n5Paws.length
+  const pawsDone = n5Paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
+
+  const wordIds = new Set(
+    pawWordSections
+      .filter((section) => section.city === 'fukuoka' || section.city === 'hiroshima')
+      .flatMap((section) => section.words.map((word) => word.id)),
+  )
+  const kanjiIds = Object.values(dictionary)
+    .filter((item) => item.type === 'kanji' && (item.jlpt === 'N5' || (item.paw ?? 999) <= 36))
+    .map((item) => item.id)
+
+  const memoryIds = [...wordIds, ...kanjiIds]
+  const memoryTotal = memoryIds.length
+  const memoryDone = memoryIds.filter((id) => (srs[id]?.lvl ?? 0) >= N5_MEMORY_MIN_LEVEL).length
+
+  const simUnit = progress.units['jlpt-n5']
+  const attemptRatios = (simUnit?.attempts ?? []).map((attempt) => attempt.ratio)
+  const bestRatio =
+    attemptRatios.length > 0
+      ? Math.max(...attemptRatios)
+      : simUnit?.testScore !== undefined
+        ? simUnit.testScore
+        : null
+  const clampedSim = bestRatio === null ? null : Math.max(0, Math.min(1, bestRatio))
+
+  const pawRatio = pawsTotal > 0 ? pawsDone / pawsTotal : 0
+  const memRatio = memoryTotal > 0 ? memoryDone / memoryTotal : 0
+  const score =
+    pawRatio * N5_READINESS_WEIGHTS.paws +
+    memRatio * N5_READINESS_WEIGHTS.memory +
+    (clampedSim ?? 0) * N5_READINESS_WEIGHTS.sim
+
+  return {
+    percent: Math.round(score * 100),
+    pawsDone,
+    pawsTotal,
+    memoryDone,
+    memoryTotal,
+    bestSimPercent: clampedSim === null ? null : Math.round(clampedSim * 100),
+  }
 }
