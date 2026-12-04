@@ -17,6 +17,7 @@ import { cx } from '@/lib/cx'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { AidContext, PLACEMENT_AID, useKanjiLearned } from '@/hooks/useReadingAid'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { audioService } from '@/services'
 import { citySigns, course, itemsById } from '@/services/local/contentService'
@@ -45,14 +46,18 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const navigate = useNavigate()
   const { srs, progress } = useAppState()
   const view = useCourseView()
+  const admin = useAdmin()
   const [open, setOpen] = useState<Item | null>(null)
 
   const level = (id: string) => srs.items[id]?.lvl ?? 0
   const wordLevel = (jp: string) => srs.kanji?.[kanjiWordId(jp)]?.lvl ?? 0
-  const available = availableKanji(kanji, course, progress, [
-    view.currentUnitId,
-    view.currentLessonId,
-  ])
+  const available = availableKanji(
+    kanji,
+    course,
+    progress,
+    [view.currentUnitId, view.currentLessonId],
+    admin,
+  )
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
