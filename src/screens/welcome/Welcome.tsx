@@ -4,32 +4,34 @@ import { BottomSheet, Button, Cat, Icon, Jp, Paw } from '@/components/ui'
 import { DemoPresets } from '@/demo/DemoPresets'
 import { demoEnabled } from '@/demo/applyPreset'
 import { DemoReturn } from '@/demo/DemoReturn'
-import { MASCOTS, type MascotId } from '@/domain/mascot'
+import { type MascotId } from '@/domain/mascot'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { delay, reducedMotion } from '@/lib/motion'
 import { authService } from '@/services'
 import { t } from '@/strings'
 import styles from './Welcome.module.css'
-import { SeasonalBackdrop, SeasonalHill, SeasonalTree } from '@/components/app/SeasonalBackdrop'
+import { GrassTuft, SeasonalBackdrop, SeasonalMeadow } from '@/components/app/SeasonalBackdrop'
 import { cssRect, pageZoom, viewportHeight, viewportWidth } from '@/lib/zoom'
 
 /**
- * Kucing tersebar di bukit: yang di belakang lebih kecil dan lebih tinggi. x dan y dalam persen panggung
- * (y dari bawah), s skala terhadap --cat-size.
+ * Keempat kucing di padang rumput: dua di belakang lebih kecil dekat cakrawala, dua di depan lebih besar.
+ * Urutan array adalah urutan muncul satu per satu dari balik rumput saat pembuka.
  */
+const ORDER: MascotId[] = ['miko', 'ace', 'atum', 'mochi']
+
 const SPOT: Record<MascotId, Record<string, string | number>> = {
-  ace: { '--x': '66%', '--y': '70%', '--s': 0.69, zIndex: 1 },
-  mochi: { '--x': '27%', '--y': '65%', '--s': 0.73, zIndex: 2 },
-  miko: { '--x': '64%', '--y': '31%', '--s': 0.87, zIndex: 3 },
-  atum: { '--x': '35%', '--y': '4%', '--s': 1, zIndex: 4 },
+  miko: { '--x': '29%', '--y': '46%', '--s': 0.72, zIndex: 1 },
+  ace: { '--x': '71%', '--y': '48%', '--s': 0.72, zIndex: 1 },
+  atum: { '--x': '31%', '--y': '6%', '--s': 0.96, zIndex: 2 },
+  mochi: { '--x': '69%', '--y': '8%', '--s': 0.94, zIndex: 2 },
 }
 
 /** Isi halaman memudar, lalu latar melebur ke warna layar perkenalan. */
 const LEAVE_MS = 520
 
-/** Pembuka menyambung: logo dicap di tengah langit, lalu naik ke tempatnya sementara pemandangan masuk. */
-const INTRO_MS = 2100
+/** Pembuka menyambung: logo dicap di tengah langit, padang masuk, lalu kucing muncul satu per satu. */
+const INTRO_MS = 2400
 const introWanted = () =>
   !reducedMotion() && !(typeof navigator !== 'undefined' && navigator.webdriver)
 
@@ -104,7 +106,7 @@ export function Welcome() {
         setIntro(false)
       }}
     >
-      <SeasonalBackdrop intro={intro} />
+      <SeasonalBackdrop variant="meadow" intro={intro} />
       <div className={styles.brand}>
         <h1 ref={lockup} className={styles.lockup} aria-label={t.app.name}>
           <button
@@ -133,29 +135,33 @@ export function Welcome() {
       </div>
 
       <div className={styles.art}>
-        <SeasonalHill className={styles.hill} />
-        <SeasonalTree className={styles.tree} />
+        <SeasonalMeadow className={styles.meadow} />
         <div className={styles.cats}>
-          {MASCOTS.map((mascot, index) => (
+          {ORDER.map((mascot, index) => (
             <button
               type="button"
               key={mascot}
               className={styles.catButton}
-              style={{ ...delay(200 + index * 55), ...SPOT[mascot] } as CSSProperties}
+              style={{ ...delay(260 + index * 170), ...SPOT[mascot] } as CSSProperties}
               aria-label={t.welcome.pet(t.mascots[mascot].name)}
               onClick={() => pet(mascot)}
             >
-              <span
-                key={bouncing(mascot) ? bounce!.key : 'still'}
-                className={cx(styles.cat, bouncing(mascot) && styles.hop)}
-              >
-                <Cat
-                  mascot={mascot}
-                  mood={bouncing(mascot) ? 'happy' : 'idle'}
-                  size="100%"
-                  label=""
-                />
+              <span className={styles.catClip}>
+                <span className={styles.catPeek}>
+                  <span
+                    key={bouncing(mascot) ? bounce!.key : 'still'}
+                    className={cx(styles.cat, bouncing(mascot) && styles.hop)}
+                  >
+                    <Cat
+                      mascot={mascot}
+                      mood={bouncing(mascot) ? 'happy' : 'idle'}
+                      size="100%"
+                      label=""
+                    />
+                  </span>
+                </span>
               </span>
+              <GrassTuft className={styles.tuft} />
             </button>
           ))}
         </div>
