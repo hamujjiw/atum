@@ -10,10 +10,11 @@ Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13
 
 ## Aturan mutlak (G44 dan G45)
 
-**G44. Soal cacat tidak pernah boleh lolos** (keputusan pemilik, 4 Desember 2026). Dua jenis soal di bawah ini cacat. Satu soal saja sudah cukup untuk menolak konten, di kota mana pun, termasuk konten yang sudah live.
+**G44. Soal cacat tidak pernah boleh lolos** (keputusan pemilik, 4 Desember 2026). Tiga jenis soal di bawah ini cacat. Satu soal saja sudah cukup untuk menolak konten, di kota mana pun, termasuk konten yang sudah live.
 
 1. **Soal isian materi lama.** Setiap soal di sesi Paw (jari 1 sampai 4, telapak, dan ulangan Paw) harus melatih pola atau kata dari Paw itu atau paling jauh 6 Paw sebelumnya. Kata lama hanya boleh menjadi bahan kalimat yang melatih materi baru. Paw 1 sampai 6 boleh saling memakai karena itu awal belajar. Contoh cacat: わたしはがくせいです di Paw 36 atau Paw 70.
 2. **Pilihan salah yang tidak nyambung.** Pengecoh soal pilih (L02, L03, L04, dan sejenisnya) harus mirip jawabannya: pola sama, beda satu kata, partikel, atau bentuk. Jawaban tidak boleh bisa ditebak tanpa paham kalimatnya. Contoh cacat: わたしはがくせいです dengan pilihan "Saya selalu bangun jam enam".
+3. **Jawaban yang ketahuan dari satu kata.** Di soal pilih kalimat, jawaban tidak boleh menjadi satu-satunya pilihan yang memuat kata kunci dari soal (nama, tempat, kata benda utama). Pokok kalimat (kata sebelum は atau が) sama di semua pilihan, dan setiap kata isi jawaban juga muncul di minimal satu pengecoh, sehingga bedanya ada di pola, predikat, atau partikel. Contoh cacat: "Kobe is said to be a port town." dengan こうべはみなとのまちだといわれています sebagai satu-satunya pilihan yang memuat こうべ.
 
 Penegakan:
 
