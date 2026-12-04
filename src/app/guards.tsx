@@ -31,7 +31,7 @@ export function RootRedirect() {
 export function RequireUser() {
   const { auth, user } = useAppState()
   if (auth.status === 'signedOut' || !user) return <Navigate to="/mulai" replace />
-  if (!user.onboarding) return <Navigate to="/onboarding" replace />
+  if (!user.onboarding) return <Navigate to={user.mascot ? '/onboarding' : '/kenalan'} replace />
   return <Outlet />
 }
 

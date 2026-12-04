@@ -73,7 +73,11 @@ export function BukuPawScreen() {
             <p className={styles.guestBody}>{t.bukuPaw.guestBody}</p>
             <Button
               block
-              onClick={() => navigate(`/masuk?dari=${encodeURIComponent('/buku-paw')}`)}
+              onClick={() =>
+                navigate(
+                  user?.onboarding ? `/masuk?dari=${encodeURIComponent('/buku-paw')}` : '/masuk',
+                )
+              }
             >
               {t.bukuPaw.guestCta}
             </Button>
