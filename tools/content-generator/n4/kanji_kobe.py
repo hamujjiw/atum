@@ -1,4 +1,4 @@
-"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 61–72 (70 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
+"""Katalog kanji N4 Kota 4 Kobe yang sudah disiapkan: Paw 61–76 (96 kanji, `docs/Pemetaan_Kobe_N4_atum.md`).
 
 Format baris sama dengan `kanji_okayama.py`. Setiap kanji punya kata pembawa yang sudah dikenal
 (N5, Okayama, atau dikenalkan lebih dulu di Paw yang sama) sesuai G31–G33.
@@ -76,11 +76,37 @@ _DATA = """
 72|忙|ボウ|いそが.しい|sibuk|busy|忙しい|いそがしい|sibuk|busy
 72|仕|シ|つか.える|melayani|to serve|仕事|しごと|pekerjaan|work
 72|業|ギョウ|わざ|pekerjaan; usaha|business; work|作業|さぎょう|pekerjaan (fisik), kerja bakti|work, task
+73|写|シャ|うつ.す|menyalin; memotret|to copy; to photograph|写真|しゃしん|foto|photo
+73|真|シン|ま|sejati; tengah|true; middle|写真|しゃしん|foto|photo
+73|映|エイ|うつ.る|mencerminkan; tayang|to reflect; to project|映画|えいが|film|movie
+73|洋|ヨウ||samudra; Barat|ocean; Western|洋画|ようが|film Barat|western film
+73|有|ユウ|あ.る|ada; memiliki|to have, to exist|有名|ゆうめい|terkenal|famous
+73|私|シ|わたし|saya; pribadi|I; private|私|わたし|saya|I
+73|歌|カ|うた・うた.う|lagu; bernyanyi|song; to sing|歌|うた|lagu|song
+74|春|シュン|はる|musim semi|spring|春|はる|musim semi|spring
+74|夏|カ|なつ|musim panas|summer|夏|なつ|musim panas|summer
+74|秋|シュウ|あき|musim gugur|autumn|秋|あき|musim gugur|autumn
+74|冬|トウ|ふゆ|musim dingin|winter|冬|ふゆ|musim dingin|winter
+74|服|フク||pakaian|clothes|服|ふく|baju|clothes
+74|妹|マイ|いもうと|adik perempuan|younger sister|妹|いもうと|adik perempuan|younger sister
+75|野|ヤ|の|ladang|field|野菜|やさい|sayur|vegetable
+75|菜|サイ|な|sayuran|greens|野菜|やさい|sayur|vegetable
+75|切|セツ|き.る|memotong|to cut|切る|きる|memotong|to cut
+75|飯|ハン|めし|nasi|cooked rice|ご飯|ごはん|nasi|meal
+75|持|ジ|も.つ|memegang; membawa|to hold|持つ|もつ|membawa|to hold
+75|品|ヒン|しな|barang|goods|品物|しなもの|barang dagangan|goods
+75|昼|チュウ|ひる|siang|noon|昼|ひる|siang|noon
+76|神|シン|かみ|dewa|god|神戸|こうべ|Kobe|Kobe
+76|戸|コ|と|pintu|door|神戸|こうべ|Kobe|Kobe
+76|残|ザン|のこ.る|tersisa|to remain|残念|ざんねん|sayang sekali|a pity
+76|念|ネン||perasaan; pikiran|sense; thought|残念|ざんねん|sayang sekali|a pity
+76|世|セ|よ|dunia; generasi|world; generation|お世話になりました|おせわになりました|terima kasih atas bantuannya selama ini|thank you for everything
+76|迎|ゲイ|むか.える|menyambut|to welcome|迎える|むかえる|menjemput, menyambut|to welcome, to pick up
 """
 
 KANJI = parse(_DATA)
 
 
 def apply(items, en, offset=196):
-    """Daftarkan atau perbarui kartu kanji Kobe Paw 61–72 ke kamus ``items`` dan ``en``."""
+    """Daftarkan atau perbarui kartu kanji Kobe Paw 61–76 ke kamus ``items`` dan ``en``."""
     apply_entries(KANJI, items, en, offset)
