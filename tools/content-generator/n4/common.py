@@ -203,6 +203,7 @@ def _seed_n5_pool(sessions_mod, builder):
     for n in range(1, 37):
         mod = importlib.import_module(f'paw{n:02d}')
         paw = getattr(mod, f'PAW{n:02d}')
+        pool.current = n
         words_by_key = {w['key']: w for w in paw['words']}
         for step in paw['steps']:
             for card in step['cards']:
@@ -310,6 +311,7 @@ def attach_n4_sessions(paws, assume_clips=True, prior_paws=(), roles=None):
         builder = sessions.Builder(paws)
         pool = _seed_n5_pool(sessions, builder)
         for prior in prior_paws:
+            pool.current = int(prior['id'].split('-')[1])
             words_by_key = {w['key']: w for w in prior['words']}
             for step in prior['steps']:
                 for card in step['cards']:

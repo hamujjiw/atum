@@ -1,0 +1,339 @@
+// G44 (Pedoman): soal cacat tidak pernah boleh lolos.
+//  1. Soal isian materi lama: setiap soal di sesi Paw p (jari, telapak, ulangan) harus memuat kata, pola, atau kanji
+//     yang dikenalkan di Paw p atau paling jauh 6 Paw sebelumnya. Paw 1 sampai 6 boleh saling memakai.
+//  2. Pilihan salah yang tidak nyambung: pengecoh soal pilih harus mirip jawabannya (pola sama atau kalimat yang
+//     hampir sama); pengecoh kata harus kata dari jendela 6 Paw yang sama.
+import { readFileSync, readdirSync } from 'node:fs'
+
+export const WINDOW = 6
+/** Kemiripan teks minimal (subbarisan bersama dibanding kalimat terpanjang). */
+export const SIMILAR = 0.6
+
+const pawNumber = (id) => Number(id.replace('paw-', ''))
+
+const read = (name) =>
+  JSON.parse(readFileSync(new URL(`../content/${name}`, import.meta.url), 'utf8'))
+
+export function loadPaws() {
+  return readdirSync(new URL('../content/', import.meta.url))
+    .filter((name) => /^paw-\d+\.json$/.test(name))
+    .map((name) => read(name))
+    .sort((a, b) => pawNumber(a.id) - pawNumber(b.id))
+}
+
+function linesOf(exercise) {
+  const out = []
+  for (const line of exercise.lines ?? []) out.push(line)
+  for (const choice of exercise.choices ?? []) if (Array.isArray(choice)) out.push(...choice)
+  if (exercise.context) out.push(exercise.context)
+  return out
+}
+
+/** Indeks asal: kata, pola, kanji, dan kalimat, masing-masing ke Paw pertama yang memuatnya. */
+export function originIndex(paws) {
+  const word = new Map()
+  const pattern = new Map()
+  const kanji = new Map()
+  const line = new Map()
+  const meaningLines = new Map()
+  const wordJp = new Map()
+  const wordMeaning = new Map()
+  const wordEntry = new Map()
+  const first = (map, key, value) => {
+    if (!map.has(key)) map.set(key, value)
+  }
+  for (const paw of paws) {
+    const n = pawNumber(paw.id)
+    for (const entry of paw.words ?? []) {
+      const { key, jp, meaning } = entry
+      first(word, key, n)
+      first(wordEntry, key, entry)
+      for (const [map, value] of [
+        [wordJp, jp],
+        [wordMeaning, meaning?.id],
+      ]) {
+        if (!map.has(value)) map.set(value, [])
+        map.get(value).push(key)
+      }
+    }
+    // Pola yang diajarkan lagi di Paw lain (mis. ni-iku di Paw 14 dan 26) dihitung dari Paw terbarunya.
+    for (const key of Object.keys(paw.patterns ?? {})) pattern.set(key, n)
+    for (const { char } of paw.carriers ?? []) first(kanji, char, n)
+    for (const step of paw.steps ?? []) {
+      for (const card of step.cards ?? []) {
+        if (card.pattern) pattern.set(card.pattern, n)
+        for (const example of card.examples ?? []) {
+          first(line, example.jp, { n, line: example })
+          if (!meaningLines.has(example.meaning?.id)) meaningLines.set(example.meaning?.id, [])
+          meaningLines.get(example.meaning?.id).push(example)
+        }
+      }
+      for (const exercise of step.exercises ?? []) {
+        if (exercise.kind === 'drill') continue
+        for (const l of linesOf(exercise)) {
+          first(line, l.jp, { n, line: l })
+          // Pakai label pola dari kemunculan mana pun (pilihan jawaban sering tanpa label).
+          if (l.pattern && !line.get(l.jp).line.pattern)
+            line.set(l.jp, { n: line.get(l.jp).n, line: l })
+          if (!meaningLines.has(l.meaning?.id)) meaningLines.set(l.meaning?.id, [])
+          meaningLines.get(l.meaning?.id).push(l)
+        }
+      }
+    }
+  }
+  return { word, pattern, kanji, line, meaningLines, wordJp, wordMeaning, wordEntry }
+}
+
+const sentenceOf = (exercise) => {
+  if (exercise.kind === 'drill') {
+    if (exercise.jp) return exercise.jp
+    if (exercise.tokens) return exercise.tokens.join('')
+    if (exercise.before !== undefined) return exercise.before + exercise.choices[0] + exercise.after
+    if (exercise.type === 'L04' && typeof exercise.choices?.[0] === 'string')
+      return exercise.choices[0]
+  }
+  return null
+}
+
+/** Paw asal termuda dari materi yang dilatih soal ini (makin besar makin baru). */
+export function freshest(exercise, index) {
+  const times = []
+  const words = new Set(exercise.words ?? [])
+  const patterns = new Set()
+  for (const l of exercise.kind === 'drill' ? [] : (exercise.lines ?? [])) {
+    for (const w of l.words ?? []) words.add(w)
+    // Kalimat ulangan bisa tanpa label pola; polanya diambil dari tempat kalimat itu pertama muncul.
+    const pattern = l.pattern ?? index.line.get(l.jp)?.line.pattern
+    if (pattern) patterns.add(pattern)
+  }
+  if (exercise.kind === 'write' && exercise.target) patterns.add(exercise.target)
+  if (exercise.kind === 'carrier') {
+    words.add(exercise.target)
+    for (const c of exercise.chars ?? []) times.push(index.kanji.get(c) ?? 0)
+  }
+  const jp = sentenceOf(exercise)
+  if (jp) {
+    const found = index.line.get(jp)
+    if (found?.line.pattern) patterns.add(found.line.pattern)
+    for (const w of found?.line.words ?? []) words.add(w)
+  }
+  for (const w of words)
+    times.push(
+      w.startsWith('kanji:') ? (index.kanji.get(w.slice(6)) ?? 0) : (index.word.get(w) ?? 0),
+    )
+  for (const p of patterns) times.push(index.pattern.get(p) ?? 0)
+  return Math.max(0, ...times)
+}
+
+function similarText(a, b) {
+  if (!a || !b) return false
+  // Panjang subbarisan bersama terpanjang dibanding kalimat yang lebih panjang.
+  const m = a.length
+  const n = b.length
+  const dp = new Array(n + 1).fill(0)
+  for (let i = 1; i <= m; i++) {
+    let prev = 0
+    for (let j = 1; j <= n; j++) {
+      const tmp = dp[j]
+      dp[j] = a[i - 1] === b[j - 1] ? prev + 1 : Math.max(dp[j], dp[j - 1])
+      prev = tmp
+    }
+  }
+  return dp[n] / Math.max(m, n) >= SIMILAR
+}
+
+const shareWord = (a, b) => (a.words ?? []).some((w) => (b.words ?? []).includes(w))
+
+/** Pengecoh mirip jawabannya: pola sama, berbagi kata, atau teksnya hampir sama. */
+export const similarLines = (a, b) =>
+  Boolean((a.pattern && a.pattern === b.pattern) || shareWord(a, b) || similarText(a.jp, b.jp))
+
+const QUESTION_JP = new Set([
+  'なに',
+  'なん',
+  'いつ',
+  'どこ',
+  'だれ',
+  'どなた',
+  'どう',
+  'どれ',
+  'どの',
+  'いくら',
+  'いくつ',
+  'どうして',
+  'なぜ',
+  'どちら',
+  'どっち',
+  'どんな',
+  'なんで',
+  'どのくらい',
+  'どうやって',
+])
+const TIME_EN =
+  /\b(day|days|week|month|year|morning|noon|afternoon|evening|night|today|tomorrow|yesterday|now|o'clock|minute|minutes|hour|hours|monday|tuesday|wednesday|thursday|friday|saturday|sunday|spring|summer|autumn|winter|every|weekend|holiday|later|soon|already|still|before|after)\b/
+
+/** Kelas kata kasar, sama dengan `word_class` di sessions.py. */
+export function wordClass(word) {
+  const mid = word.meaning.id
+  const en = word.meaning.en.toLowerCase()
+  const key = word.key
+  if (/\.\.\.|…/.test(mid) || /\.\.\.|…/.test(en)) return 'marker'
+  if (word.form) return 'form'
+  if (
+    QUESTION_JP.has(word.jp) ||
+    ['what', 'when', 'where', 'who', 'how', 'which', 'why'].includes(en.split(' ')[0])
+  )
+    return 'question'
+  if (key.endsWith('-t') || TIME_EN.test(en)) return 'time'
+  if (en.startsWith('to ') || key.endsWith('-v')) return 'verb'
+  if (key.endsWith('-a') || key.endsWith('-na')) return 'adjective'
+  return 'noun'
+}
+
+const FORM_ENDINGS = [
+  'ませんでした',
+  'ましょうか',
+  'ましょう',
+  'ました',
+  'ません',
+  'ますか',
+  'ます',
+  'なかった',
+  'ないで',
+  'ない',
+  'たかった',
+  'たいです',
+  'たい',
+  'ています',
+  'ている',
+  'ていた',
+  'てください',
+  'でください',
+  'すぎます',
+  'すぎる',
+  'そうです',
+  'そう',
+  'やすい',
+  'にくい',
+  'ければ',
+  'れば',
+  'えば',
+  'たら',
+  'だら',
+  'られます',
+  'られる',
+  'させます',
+  'させる',
+  'ろ',
+  'て',
+  'で',
+  'た',
+  'だ',
+  'う',
+  'る',
+  'く',
+  'い',
+].sort((a, b) => b.length - a.length)
+
+const hira = (text) =>
+  text.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+const formOf = (jp) =>
+  FORM_ENDINGS.find((ending) => jp.endsWith(ending) && jp.length > ending.length) ?? ''
+
+/** Pengecoh soal kata kerja, bentuk, atau sifat: kata dasar (dua huruf awal) atau bentuknya sama. */
+export function sameVerbOrForm(a, b) {
+  const ja = hira(a.jp)
+  const jb = hira(b.jp)
+  return ja.slice(0, 2) === jb.slice(0, 2) || (formOf(ja) !== '' && formOf(ja) === formOf(jb))
+}
+
+/** Kalimat ulangan tanpa label pola dinilai dengan pola asalnya. */
+const resolve = (line, index) =>
+  line.pattern ? line : { ...line, pattern: index.line.get(line.jp)?.line.pattern ?? null }
+
+/** Pengecoh yang tidak mirip jawabannya, sebagai daftar [jawaban, pengecoh]. */
+export function strayChoices(exercise, index, paw) {
+  const stray = []
+  const recent = (key) => (index.word.get(key) ?? 0) >= paw - WINDOW || paw <= WINDOW
+  if (exercise.kind === 'read' || exercise.kind === 'listen') {
+    const [answer, ...others] = exercise.choices ?? []
+    for (const other of others)
+      // Pilihan dialog (beberapa kalimat) cukup mirip di salah satu kalimatnya.
+      if (
+        answer &&
+        !answer.some(
+          (line, i) => other[i] && similarLines(resolve(line, index), resolve(other[i], index)),
+        )
+      )
+        stray.push([answer[0].jp, other[0]?.jp])
+    return stray
+  }
+  if (exercise.kind !== 'drill' || !Array.isArray(exercise.choices)) return stray
+  if (exercise.type === 'L09') return stray
+  const [answer, ...others] = exercise.choices
+  const isWord = (exercise.words?.length ?? 0) === 1 && !index.line.has(sentenceOf(exercise) ?? '')
+  if (isWord) {
+    // Soal kata: pengecoh harus kata dari jendela yang sama, bukan kata lama acak.
+    for (const other of others) {
+      // Satu bunyi atau arti bisa milik beberapa kata; cukup salah satunya yang baru.
+      const keys =
+        (typeof other === 'string' ? index.wordJp.get(other) : index.wordMeaning.get(other.id)) ??
+        []
+      const answerClass = index.wordEntry.get(exercise.words[0])
+        ? wordClass(index.wordEntry.get(exercise.words[0]))
+        : null
+      const answerEntry = index.wordEntry.get(exercise.words[0])
+      const fits = (key) => {
+        const entry = index.wordEntry.get(key)
+        if (!recent(key)) return false
+        if (!answerClass || !entry) return true
+        if (wordClass(entry) !== answerClass) return false
+        return (
+          !['form', 'verb', 'adjective'].includes(answerClass) || sameVerbOrForm(answerEntry, entry)
+        )
+      }
+      if (keys.length && !keys.some(fits))
+        stray.push([exercise.jp ?? answer, typeof other === 'string' ? other : other.id])
+    }
+    return stray
+  }
+  const answerLine = index.line.get(sentenceOf(exercise))?.line
+  if (!answerLine) return stray
+  for (const other of others) {
+    // Pilihan arti bisa milik beberapa kalimat; cukup salah satunya yang mirip jawaban.
+    const candidates =
+      typeof other === 'string'
+        ? [index.line.get(other)?.line].filter(Boolean)
+        : (index.meaningLines.get(other.id) ?? [])
+    if (candidates.length && !candidates.some((line) => similarLines(answerLine, line)))
+      stray.push([answerLine.jp, candidates[0].jp])
+  }
+  return stray
+}
+
+/** Semua soal sesi Paw beserta Paw-nya. */
+export function* sessionQuestions(paws) {
+  for (const paw of paws) {
+    const n = pawNumber(paw.id)
+    for (const step of paw.steps ?? []) {
+      const byKey = new Map((step.exercises ?? []).map((e) => [e.key, e]))
+      for (const [s, session] of (step.sessions ?? []).entries())
+        for (const key of session.exercises ?? []) {
+          const exercise = byKey.get(key)
+          if (exercise) yield { paw: n, pawId: paw.id, step: step.key, session: s, exercise }
+        }
+    }
+  }
+}
+
+export function checkG44(paws = loadPaws()) {
+  const index = originIndex(paws)
+  const stale = []
+  const stray = []
+  for (const q of sessionQuestions(paws)) {
+    if (q.paw <= WINDOW) continue
+    if (freshest(q.exercise, index) < q.paw - WINDOW) stale.push(q)
+    for (const pair of strayChoices(q.exercise, index, q.paw)) stray.push({ ...q, pair })
+  }
+  return { stale, stray }
+}

@@ -108,6 +108,9 @@ GO_SWIM_POOL = L('{pool}へおよぎに{go-masu}', 'Saya pergi ke kolam renang u
 ASK_ALREADY = L('{already}{lunch}を{eat-mashita}か', 'Apakah kamu sudah makan siang?',
                 'Have you already eaten lunch?', None)
 NOT_YET_ANS = L('{no}、{not-yet}です', 'Belum.', 'No, not yet.', None)
+ASK_BREAKFAST = L('{already}{breakfast}を{eat-mashita}か', 'Apakah kamu sudah sarapan?',
+                  'Have you already had breakfast?', None)
+YES_ATE = L('{yes}、{eat-mashita}', 'Ya, sudah makan.', 'Yes, I have eaten.', None)
 
 GROUPS = {
     'nature': ['mountain', 'river', 'pond', 'scenery'],
@@ -165,7 +168,7 @@ PAW26 = P.build([
                   'Purpose of going uses に: Placeへ + noun/ます-stem + にいきます.', GO_SHOPPING, GO_EAT_RAMEN),
     ], [
         understand('purpose-listen', 'listen', [ASK_ALREADY, NOT_YET_ANS],
-                   [ASK_SOMEWHERE, YES_MIYAJIMA], [GO_SHOPPING]),
+                   [ASK_BREAKFAST, NOT_YET_ANS], [ASK_ALREADY, YES_ATE]),
         understand('purpose-read', 'read', [GO_SEE_SHRINE], [GO_EAT_RAMEN], [GO_SWIM_POOL]),
         understand('indef-read', 'read', [WANT_COLD_DRINK], [GO_STROLL_RIVER], [GO_TOKYO]),
         P.write('purpose-shop-guided', 'ni-iku', '{department}へ{shopping}に{go-masu}',
@@ -203,7 +206,7 @@ PAW26 = P.build([
         P.write('review-purpose', 'ni-iku', '{department}へ{shopping}に{go-masu}',
                 'Bilang kamu pergi ke toserba untuk berbelanja.', 'Say you go to the department store to shop.'),
         understand('review-listen', 'listen', [ASK_ALREADY, NOT_YET_ANS],
-                   [ASK_SOMEWHERE, YES_MIYAJIMA], [GO_EAT_RAMEN]),
+                   [ASK_BREAKFAST, NOT_YET_ANS], [ASK_ALREADY, YES_ATE]),
         *(match(f'review-words-{name}', words) for name, words in {
             'nature': GROUPS['nature'],
             'cities': GROUPS['cities'],

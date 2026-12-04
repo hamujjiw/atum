@@ -9,6 +9,7 @@ import { checkPawCourse } from './check-paw-course.mjs'
 import { checkPawSessions } from './check-paw-sessions.mjs'
 import { checkCities } from './city-metrics.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
+import { checkG44 } from './check-g44.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -601,6 +602,19 @@ const blueprint = checkCities()
     for (const question of read(file).questions)
       for (const tag of question.items ?? [])
         if (!known.has(tag)) problems.push(`${file} ${question.id}: tag "${tag}" tidak dikenal app`)
+}
+
+// G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.
+{
+  const { stale, stray } = checkG44()
+  const label = (q) => `${q.pawId} ${q.step}#${q.session + 1} ${q.exercise.key}`
+  for (const q of stale)
+    problems.push(`G44 soal isian materi lama (lebih dari 6 Paw sebelumnya): ${label(q)}`)
+  for (const q of stray)
+    problems.push(`G44 pengecoh tidak mirip jawaban: ${label(q)} (${q.pair.join(' / ')})`)
+  console.log(
+    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip.`,
+  )
 }
 
 for (const problem of blueprint.problems) problems.push(`Cetak biru kota: ${problem}`)
