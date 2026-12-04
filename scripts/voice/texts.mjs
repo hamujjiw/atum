@@ -34,12 +34,22 @@ const files = (dir) =>
   )
 
 const texts = new Map()
+const recorded = JSON.parse(readFileSync('src/assets/voice/index.json', 'utf8')).clips
+const KANJI_OR_DIGIT = /[一-鿿々0-9]/
+// Pedoman G45: kalimat yang kini ditulis dengan kanji memakai rekaman teks kananya (audioService mencoba
+// kanaOf(teks) kalau teks berkanjinya tidak punya klip), jadi hanya bacaan yang berubah atau baru yang direkam.
+// Teks berkanji yang sudah punya klip sendiri tetap memakai klip itu.
+const spokenText = (clean, slow, speaker) => {
+  if (!KANJI_OR_DIGIT.test(clean) || voiceKey(clean, slow, speaker) in recorded) return clean
+  const kana = kanaOf(clean)
+  return KANJI_OR_DIGIT.test(kana) ? clean : kana
+}
 const markCity = (entry, city) => {
   if (city && !entry.cities?.includes(city)) (entry.cities ??= []).push(city)
 }
 // Tombol pelan hanya ada untuk teks audio (audioText), jadi versi pelan dibuat untuk teks itu saja.
 const add = (text, slow, pack, fallback, city) => {
-  const clean = text.trim()
+  const clean = spokenText(text.trim(), slow)
   // Lewati penjelasan campuran bahasa Indonesia dan label pola seperti 〜は〜です.
   if (!JP.test(clean) || /^[っッー]+$/.test(clean) || /[A-Za-z〜~]/.test(clean)) return
   const key = voiceKey(clean, slow)
@@ -67,7 +77,7 @@ const add = (text, slow, pack, fallback, city) => {
  * (`speaker`), di samping klip suara soal pelajaran. Versi pelannya tidak dibuat karena layar itu tanpa tombol pelan.
  */
 const addSpoken = (text, speaker, pack, city) => {
-  const clean = text.trim()
+  const clean = spokenText(text.trim(), false, speaker)
   if (!JP.test(clean) || isSilent(kanaOf(clean))) return
   const key = voiceKey(clean, false, speaker)
   const known = texts.get(key)
