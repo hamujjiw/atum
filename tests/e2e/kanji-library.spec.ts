@@ -11,7 +11,7 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
   const state = accountState('new')
   state.demo.admin = true
   state.user!.settings.city = 'hiroshima'
-  const learned = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
+  const learned = { lvl: 4, due: 0, ok: 1, ng: 0, last: 0 }
   for (const char of ['人', '名', '木', '道', '住']) state.srs.items[`kanji:${char}`] = learned
   await seedAccount(page, state)
   await page.goto('/kana')
@@ -72,7 +72,7 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
 test('kanji: kartu dari pelajaran tetap bisa dibuka sebelum kota terbuka', async ({ page }) => {
   const state = accountState('new')
   for (const item of items.filter((item) => item.type === 'kanji' && item.jlpt === 'N5')) {
-    state.srs.items[item.id] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+    state.srs.items[item.id] = { lvl: 4, due: 0, ok: 0, ng: 0, last: 0 }
   }
   await seedAccount(page, state)
   await page.goto('/kana')
@@ -115,7 +115,7 @@ test('kanji: detail menampilkan kanji utuh dan furigana hanya untuk yang belum d
 }, info) => {
   const state = accountState('new')
   state.progress.units['tiket-hiroshima'] = { status: 'completed' }
-  state.srs.items['kanji:出'] = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
+  state.srs.items['kanji:出'] = { lvl: 4, due: 0, ok: 1, ng: 0, last: 0 }
   await seedAccount(page, state)
   await page.goto('/kana')
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
@@ -482,7 +482,7 @@ test('pustaka dan semua bentuk latihan kanji ringkas, tanpa romaji', async ({ pa
   await page.evaluate(
     (ids) => {
       const state = JSON.parse(localStorage.getItem('atum:v1') ?? '{}')
-      for (const id of ids) state.srs.items[id] = { lvl: 1, due: 0, ok: 0, ng: 0, last: 0 }
+      for (const id of ids) state.srs.items[id] = { lvl: 4, due: 0, ok: 0, ng: 0, last: 0 }
       localStorage.setItem('atum:v1', JSON.stringify(state))
     },
     items.filter((item) => item.type === 'kanji').map((item) => item.id),

@@ -51,7 +51,7 @@ function scan(page: Page): Promise<Scan> {
     const known = new Set(
       Object.entries(items)
         .filter(
-          ([id, item]) => id.startsWith('kanji:') && ((item as { lvl?: number })?.lvl ?? 0) > 0,
+          ([id, item]) => id.startsWith('kanji:') && ((item as { lvl?: number })?.lvl ?? 0) >= 4,
         )
         .map(([id]) => id.slice('kanji:'.length)),
     )
@@ -107,7 +107,7 @@ for (const romaji of ['always', 'auto'] as const)
       state.user!.settings.furigana = 'always'
       const known = learned === 'all' ? KANJI : []
       for (const char of known)
-        state.srs.items[`kanji:${char}`] = { lvl: 3, due: Date.now() + 1e9, ok: 3, ng: 0, last: 1 }
+        state.srs.items[`kanji:${char}`] = { lvl: 4, due: Date.now() + 1e9, ok: 3, ng: 0, last: 1 }
       await seedAccount(page, state)
       await page.goto('/belajar')
       const total: Scan = { latin: [], learnedWithRuby: [], unlearnedBare: [], kanji: [], ruby: [] }
