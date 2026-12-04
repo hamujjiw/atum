@@ -11,7 +11,8 @@ if (jsFiles.length !== 1 || cssFiles.length !== 1) {
 }
 
 const read = (name) => readFileSync(join(outDir, 'assets', name), 'utf8')
-const js = read(jsFiles[0]).replaceAll('</script', '<\\/script')
+// U+FFFD dari pustaka PDF ditulis sebagai escape, karena penerbit artifact menolak karakter itu apa adanya.
+const js = read(jsFiles[0]).replaceAll('</script', '<\\/script').replaceAll('\uFFFD', '\\uFFFD')
 const css = read(cssFiles[0]).replaceAll('</style', '<\\/style')
 
 const html = `<meta charset="utf-8">
