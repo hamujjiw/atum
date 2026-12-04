@@ -427,6 +427,7 @@ class Renderer:
         return ''.join(boxes + ['<svg viewBox="0 0 109 109" class="wbox"></svg>'] * (n - 3))
 
     def kanji_cards(self):
+        """Satu kartu per kanji (daftar, supaya judul bagian bisa dikunci bersama kartu pertama)."""
         out = []
         for char, words in self.b.kanji_words.items():
             info = self.m.kanji[char]
@@ -436,7 +437,7 @@ class Renderer:
   <ul class="kwords">{listed}</ul>
   <div class="steps">{self.stroke_steps(char)}</div>
   <div class="write">{self.write_boxes(char)}</div></div></div>''')
-        return ''.join(out)
+        return out
 
     def listen(self, anchor, label):
         url = f'{SITE}/dengar/paw-{self.b.number:02d}#{anchor}'
@@ -444,6 +445,7 @@ class Renderer:
 
     def html(self):
         b, m = self.b, self.m
+        cards = self.kanji_cards()
         title = m.paw['title']['id']
         number = b.number
         cat = _cat('atum')
@@ -467,11 +469,13 @@ class Renderer:
             tips = ''.join(f'<div class="note"><img class="note-cat" src="{miko}" alt=""><div><span class="tag tip">Sering keliru</span><br>{rich(t)}</div></div>' for t in p.tips)
             scene = SCENES[p.scene](cat, miko) if p.scene else ''
             ex = self.exercise(p.exercise_title or f'Latihan {letter}', p.exercise) if p.exercise else ''
-            patterns.append(f'''<section class="pattern-sec">
-  <h3>{letter}. {rich(p.heading)}</h3>
+            # Judul, rumus, gambar, dan contoh satu blok; penjelasan dan "Sering keliru" satu blok, supaya tidak ada judul
+            # atau catatan yang tertinggal sendirian di ujung halaman.
+            head = f'''<div class="keep"><h3>{letter}. {rich(p.heading)}</h3>
   <div class="pattern"><div class="formula">{rich(p.formula)}</div></div>
-  {scene}{examples}
-  <p class="body">{rich(p.body)}</p>{tips}{ex}</section>''')
+  {scene}{examples}</div>'''
+            rest = f'<div class="keep"><p class="body">{rich(p.body)}</p>{tips}</div>{ex}'
+            patterns.append((head, rest))
 
         dialog = ''.join(f'<div class="turn"><div class="who">{esc(who)}</div><div>{ja(norm(line) + "。")}'
                          f'<div class="id">{esc(m.meaning(line)["id"])}</div></div></div>' for who, line in b.dialog['lines'])
@@ -511,26 +515,26 @@ class Renderer:
 
 <div class="flow">
   {warm}
-  <div class="h2row"><h2><span class="num">1</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
+  <div class="keep"><div class="h2row"><h2><span class="num">1</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
   <div class="cols">{vocab}</div>
-  <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p>
+  <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p></div>
   <div class="exercise"><span class="tag ex">Latihan kosakata</span> Tebalkan yang abu-abu, lalu tulis sendiri di kotak kosong.
     <div class="answer">{trace}</div>
     <p class="sub">Tulis dalam kana, satu huruf satu kotak.</p><div class="spell">{spell}</div></div>
 
-  <div class="h2row"><h2><span class="num">2</span>Pola kalimat</h2>{self.listen('pola', 'Pindai untuk mendengar contoh kalimat.')}</div>
-  {''.join(patterns)}
+  <div class="keep"><div class="h2row"><h2><span class="num">2</span>Pola kalimat</h2>{self.listen('pola', 'Pindai untuk mendengar contoh kalimat.')}</div>
+  {patterns[0][0]}</div>{patterns[0][1]}{''.join(head + rest for head, rest in patterns[1:])}
 
-  <h2><span class="num">3</span>Kanji</h2>
+  <div class="keep"><h2><span class="num">3</span>Kanji</h2>
   <p class="hint">Merah = goresan yang sedang ditulis. Tebalkan tiga kotak abu-abu, lalu tulis sendiri.</p>
-  {self.kanji_cards()}
+  {cards[0]}</div>{''.join(cards[1:])}
 
   <div class="keep"><div class="h2row"><h2><span class="num">4</span>Percakapan · {esc(b.dialog["title"])}</h2>{self.listen('percakapan', 'Pindai untuk mendengar percakapan.')}</div>
   <p class="hint">{rich(b.dialog["intro"])}</p>
   <div class="dialog">{dialog}</div></div>
   {understand}
-  <h2><span class="num">5</span>Budaya</h2>
-  <div class="culture">{culture}</div>
+  <div class="keep"><h2><span class="num">5</span>Budaya</h2>
+  <div class="culture">{culture}</div></div>
 </div>
 
 <div class="page-last">
