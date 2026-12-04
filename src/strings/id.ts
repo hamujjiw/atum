@@ -1347,7 +1347,8 @@ export const t = {
     guestBody:
       'Buku Paw PDF gratis untuk pengguna yang sudah masuk akun. Tidak ada data yang dikirim ke server saat mengunduh.',
     guestCta: 'Masuk atau buat akun',
-    stageGroup: (city: string, stage: number) => `${city} · Tahap ${stage}`,
+    stageGroup: (stage: number) => `Tahap ${stage}`,
+    cityLabel: 'Pilih kota',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     download: 'Unduh PDF',
     downloading: 'Menyiapkan...',

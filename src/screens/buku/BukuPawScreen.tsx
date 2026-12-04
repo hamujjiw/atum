@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
+import { Segmented } from '@/components/app/Segmented'
 import { Button, Icon, IconButton } from '@/components/ui'
 import {
   bukuPawGroups,
@@ -7,6 +8,7 @@ import {
   readDownloadedBukuPaws,
   watermarkText,
 } from '@/domain/bukuPaw'
+import { pawMapDone, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -25,10 +27,25 @@ export function BukuPawScreen() {
   const navigate = useNavigate()
   // Dibuka dari Belajar di rumah: Kembali cukup mundur satu langkah supaya riwayat browser tidak berputar.
   const fromHome = Boolean((useLocation().state as { fromHome?: boolean } | null)?.fromHome)
-  const { auth, user } = useAppState()
+  const { auth, user, progress } = useAppState()
   const admin = useAdmin()
   const signedIn = auth.status === 'linked'
-  const groups = useMemo(() => bukuPawGroups(course, admin), [admin])
+  const allGroups = useMemo(() => bukuPawGroups(course, admin), [admin])
+  const cities = useMemo(
+    () =>
+      [...new Map(allGroups.map((group) => [group.cityId, group.cityName])).entries()].map(
+        ([value, label]) => ({ value: value as PawMapCity, label }),
+      ),
+    [allGroups],
+  )
+  // Bawaannya kota yang sedang dijalani: kota pertama yang petanya belum selesai.
+  const [city, setCity] = useState<PawMapCity>(
+    () =>
+      cities.find(({ value }) => !pawMapDone(progress, value))?.value ??
+      cities.at(-1)?.value ??
+      'fukuoka',
+  )
+  const groups = allGroups.filter((group) => group.cityId === city)
   const [downloaded, setDownloaded] = useState<Set<string>>(() => readDownloadedBukuPaws())
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -84,6 +101,15 @@ export function BukuPawScreen() {
           </section>
         )}
 
+        {cities.length > 1 && (
+          <Segmented<PawMapCity>
+            label={t.bukuPaw.cityLabel}
+            value={city}
+            options={cities}
+            onChange={setCity}
+          />
+        )}
+
         {error && (
           <p className={styles.error} role="alert">
             {error}
@@ -94,9 +120,7 @@ export function BukuPawScreen() {
           <section key={group.key} className={styles.stage} data-tahap={group.tahapColor}>
             <div className={styles.stageHead}>
               <span className={styles.stageDot} aria-hidden="true" />
-              <h2 className={styles.stageTitle}>
-                {t.bukuPaw.stageGroup(group.cityName, group.stage)}
-              </h2>
+              <h2 className={styles.stageTitle}>{t.bukuPaw.stageGroup(group.stage)}</h2>
             </div>
             <ul className={styles.list}>
               {group.paws.map((paw) => {

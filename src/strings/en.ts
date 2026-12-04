@@ -1319,7 +1319,8 @@ export const t: Strings = {
     guestBody:
       'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
     guestCta: 'Sign in or create account',
-    stageGroup: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    stageGroup: (stage: number) => `Stage ${stage}`,
+    cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     download: 'Download PDF',
     downloading: 'Preparing...',
