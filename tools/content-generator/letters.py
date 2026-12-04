@@ -221,6 +221,11 @@ def _registered_new(lid, new):
     return surfaces
 
 
+# Okayama 24 Paw (docs/Rancangan_N4_48_Paw_atum.md): tahap lama t berakhir di tahap peta Paw ceil(3t/2), jadi surat
+# tahap lama 9..16 (Okayama Tahap 1..8) terbuka setelah tahap peta Paw yang memuat akhir materinya.
+OKAYAMA24_LETTER_TAHAP = {9: 2, 10: 3, 11: 5, 12: 6, 13: 8, 14: 9, 15: 11, 16: 12}
+
+
 def compile_letters(units):
     """Susun `content/letters.json` dari LETTERS. Semua pemeriksaan Bagian 7.3 PRD Tegami ada di sini."""
     define_all()
@@ -317,6 +322,8 @@ def compile_letters(units):
         if reply_out:
             entry['reply'] = reply_out
         entry['chars'] = sum(_chars(p['jp']) for p in paras)
+        if lt['stage'] in OKAYAMA24_LETTER_TAHAP:
+            entry['pawStage'] = OKAYAMA24_LETTER_TAHAP[lt['stage']]
         out.append(entry)
         learned.update(new_surfaces)
         print(f'{lid}: {entry["chars"]} karakter, {len(sheets)} lembar, token {stats["tokens"]} '

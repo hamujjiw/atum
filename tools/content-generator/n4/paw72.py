@@ -11,7 +11,7 @@ from n4.common import N4Paw, form, match, n4_word, step, text, understand
 
 def _build():
     words = [
-        n4_word('sagyou', 'さぎょう', 'pekerjaan (fisik), kerja bakti', 'work, task', '作業'),
+        n4_word('sagyou', 'さぎょう', 'pekerjaan, tugas', 'work, task', '作業'),
         n4_word('kusatori', 'くさとり', 'mencabut rumput', 'weeding', '草取り'),
         form('saseraremashita', 'させられました', 'disuruh melakukan', 'was made to do'),
         form('arawaseraremashita', 'あらわせられました', 'disuruh mencuci', 'was made to wash', '洗わせられました'),

@@ -101,7 +101,7 @@ export async function shareResultCard({
 
   // Langit dan matahari pucat.
   const sky = ctx.createLinearGradient(0, 0, 0, size)
-  sky.addColorStop(0, token('--ai-100'))
+  sky.addColorStop(0, token('--color-primary-soft'))
   sky.addColorStop(1, token('--color-background'))
   ctx.fillStyle = sky
   ctx.fillRect(0, 0, size, size)
@@ -119,10 +119,10 @@ export async function shareResultCard({
   hill.lineTo(1080, 1080)
   hill.lineTo(0, 1080)
   hill.closePath()
-  ctx.fillStyle = token('--ai-100')
+  ctx.fillStyle = token('--color-primary-soft')
   ctx.fill(hill)
   ctx.lineWidth = 6
-  ctx.strokeStyle = token('--ai-800')
+  ctx.strokeStyle = token('--color-primary-ink')
   ctx.stroke(ridge)
 
   // Logo.

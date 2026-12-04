@@ -14,6 +14,8 @@ const ERRORS: Record<string, AuthError> = {
   email_not_confirmed: 'notConfirmed',
   user_already_exists: 'emailTaken',
   email_exists: 'emailTaken',
+  email_address_invalid: 'invalidEmail',
+  validation_failed: 'invalidEmail',
   weak_password: 'weakPassword',
   same_password: 'samePassword',
   over_email_send_rate_limit: 'rateLimited',
@@ -158,6 +160,14 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       const { error } = await supabase.auth.updateUser({ password })
       if (error) return failure(error)
       return connect(data.session)
+    },
+
+    async requestEmailChange(email) {
+      const { error } = await supabase.auth.updateUser(
+        { email },
+        { emailRedirectTo: callbackUrl('/pengaturan') },
+      )
+      return error ? failure(error) : { status: 'confirmEmail' }
     },
 
     async signOut() {
