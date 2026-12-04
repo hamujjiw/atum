@@ -51,7 +51,7 @@ function Scene({ index }: { index: number }) {
             💧
           </span>
           <Jp className={styles.wordJp}>みず</Jp>
-          <span className={styles.wordMeaning}>mizu · {t.intro.wordMeaning}</span>
+          <span className={styles.wordMeaning}>{t.intro.wordMeaning}</span>
         </div>
       </div>
     )
