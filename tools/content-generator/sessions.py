@@ -741,8 +741,11 @@ class Builder:
                 def label(line):
                     return line if line.get('pattern') in own else {**line, 'pattern': None}
 
-                def swap_for(target, taken):
-                    return next((o for o in sorted(lines, key=lambda o: o.get('pattern') != target.get('pattern'))
+                def swap_for(target, taken, shortest=False):
+                    # Pola sama dulu lalu terjemahan yang lebih pendek, atau terpendek saja.
+                    order = sorted(lines, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
+                                                         len(o['meaning']['id'])))
+                    return next((o for o in order
                                  if o['jp'] not in taken and sense(o['meaning']['id']) not in meanings
                                  and similar_lines(target, o)), None)
 
@@ -756,16 +759,33 @@ class Builder:
                     # Dialog: tiap pengecoh mempertahankan satu kalimat jawaban dan mengganti kalimat lain dengan
                     # kalimat mirip yang sudah diajarkan, jadi kata isi jawaban ada di pengecoh dan bedanya harus
                     # didengar.
-                    taken = {line['jp'] for line in answer}
-                    kept = [answer]
-                    for index in range(len(answer)):
-                        pick = swap_for(answer[index], taken)
-                        if not pick:
-                            kept = []
-                            break
-                        taken.add(pick['jp'])
-                        kept.append([label(pick) if i == index else line for i, line in enumerate(answer)])
-                    kept = kept[:3] if kept and fair_choices(kept[:3]) else []
+                    # Pilihan dialog tampil sebagai terjemahan semua kalimatnya, jadi panjang totalnya dibatasi supaya
+                    # layar tetap muat tanpa gulir di 375 x 660. Kalau kalimat berpola sama terlalu panjang, dicoba
+                    # kalimat mirip yang terpendek.
+                    def width(choices, lang):
+                        return sum(len(' / '.join(l['meaning'][lang] for l in c)) for c in choices)
+
+                    def rebuild(shortest):
+                        taken = {line['jp'] for line in answer}
+                        built = [answer]
+                        for index in range(len(answer)):
+                            pick = swap_for(answer[index], taken, shortest)
+                            if not pick:
+                                return []
+                            taken.add(pick['jp'])
+                            built.append([label(pick) if i == index else line for i, line in enumerate(answer)])
+                        built = built[:3]
+                        # Soal baca juga menampilkan dialog Jepangnya, jadi pilihannya tidak boleh lebih panjang dari
+                        # pilihan karangan; soal dengar boleh 10% di atasnya atau sampai 340 karakter.
+                        def allowed(lang):
+                            original = width(exercise['choices'], lang)
+                            return original if exercise['kind'] == 'read' else max(1.1 * original, 340)
+
+                        if not fair_choices(built) or any(width(built, lang) > allowed(lang) for lang in ('id', 'en')):
+                            return []
+                        return built
+
+                    kept = rebuild(False) or rebuild(True)
             if len(kept) >= 2:
                 exercise['choices'] = kept
             else:
