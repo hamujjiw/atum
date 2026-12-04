@@ -5,7 +5,6 @@ import type { SetId } from '@/domain/costume'
 import { allUnits } from '@/domain/courseView'
 import { addDays, HOUR, lastDays, localDate } from '@/domain/dates'
 import { kanaOrder } from '@/domain/kanaSession'
-import { pawCourse } from '@/domain/pawCourse'
 import {
   allMapPaws,
   fukuokaPaws,
@@ -14,12 +13,14 @@ import {
   markPawsCompleted,
   okayamaPaws,
   PAW_MAP_CITY,
+  pawCityOf,
+  pawIndexOf,
 } from '@/domain/pawMap'
 import { pawTeaching } from '@/domain/pawSteps'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
 import type { SrsItem } from '@/domain/srs'
 import { course, itemList, kanaTable } from '@/services/local/contentService'
-import { CITY_IDS, cityOfStage, FIRST_CITY, FIRST_UNIT } from '@/domain/city'
+import { CITY_IDS, cityOfStage, FIRST_CITY, FIRST_UNIT, HIDDEN_CITIES } from '@/domain/city'
 import { newUser } from '@/services/local/defaults'
 import { initialState } from '@/services/local/store'
 import type { MascotId } from '@/domain/mascot'
@@ -318,6 +319,9 @@ function stagesDone(now: number, last: number, xp: number): AppState {
 const KOTA1_STAGES = course.stages.filter((stage) => cityOfStage(course, stage) === FIRST_CITY)
 const KOTA1_LAST = KOTA1_STAGES.at(-1)?.id ?? 1
 // Tahap terakhir sebelum Kobe: semua kota sebelumnya selesai, jadi peta Kobe terbuka tanpa tes tiket.
+/** Paw kota yang sudah rilis (bukan `HIDDEN_CITIES`): preset pengguna biasa tidak menyentuh Paw kota tersembunyi. */
+const releasedPaws = allMapPaws.filter((paw) => !HIDDEN_CITIES.includes(pawCityOf(paw.id) ?? ''))
+
 const BEFORE_KOBE =
   course.stages[course.stages.findIndex((stage) => cityOfStage(course, stage) === 'kobe') - 1]
     ?.id ?? KOTA1_LAST
@@ -448,7 +452,7 @@ function okayamaShowcase(now: number): AppState {
   const state = stagesDone(now, KOTA3_LAST, 9200)
   state.progress.lessons = markPawsCompleted(
     state.progress.lessons,
-    allMapPaws.map((paw) => paw.id),
+    releasedPaws.map((paw) => paw.id),
     now - DAY,
   )
   state.progress.units['paw-fukuoka-ujian'] = { status: 'completed', testScore: 0.95 }
@@ -560,9 +564,9 @@ function presetBase(preset: Preset, now: number): AppState {
     }
     case 'siapPaw': {
       const state = presetBase('kana', now)
-      const latest = pawCourse.at(-1)!.id
+      const latest = releasedPaws.at(-1)!.id
       for (const { id, key } of pawTeaching)
-        if (id !== latest)
+        if (pawIndexOf(id) < pawIndexOf(latest))
           state.progress.lessons[`${id}:${key}`] = {
             completedAt: now - DAY,
             sessionsDone: 1,

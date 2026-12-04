@@ -57,6 +57,30 @@ import paw57 from '../../content/paw-57.json' with { type: 'json' }
 import paw58 from '../../content/paw-58.json' with { type: 'json' }
 import paw59 from '../../content/paw-59.json' with { type: 'json' }
 import paw60 from '../../content/paw-60.json' with { type: 'json' }
+import paw61 from '../../content/paw-61.json' with { type: 'json' }
+import paw62 from '../../content/paw-62.json' with { type: 'json' }
+import paw63 from '../../content/paw-63.json' with { type: 'json' }
+import paw64 from '../../content/paw-64.json' with { type: 'json' }
+import paw65 from '../../content/paw-65.json' with { type: 'json' }
+import paw66 from '../../content/paw-66.json' with { type: 'json' }
+import paw67 from '../../content/paw-67.json' with { type: 'json' }
+import paw68 from '../../content/paw-68.json' with { type: 'json' }
+import paw69 from '../../content/paw-69.json' with { type: 'json' }
+import paw70 from '../../content/paw-70.json' with { type: 'json' }
+import paw71 from '../../content/paw-71.json' with { type: 'json' }
+import paw72 from '../../content/paw-72.json' with { type: 'json' }
+import paw73 from '../../content/paw-73.json' with { type: 'json' }
+import paw74 from '../../content/paw-74.json' with { type: 'json' }
+import paw75 from '../../content/paw-75.json' with { type: 'json' }
+import paw76 from '../../content/paw-76.json' with { type: 'json' }
+import paw77 from '../../content/paw-77.json' with { type: 'json' }
+import paw78 from '../../content/paw-78.json' with { type: 'json' }
+import paw79 from '../../content/paw-79.json' with { type: 'json' }
+import paw80 from '../../content/paw-80.json' with { type: 'json' }
+import paw81 from '../../content/paw-81.json' with { type: 'json' }
+import paw82 from '../../content/paw-82.json' with { type: 'json' }
+import paw83 from '../../content/paw-83.json' with { type: 'json' }
+import paw84 from '../../content/paw-84.json' with { type: 'json' }
 import { ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
@@ -184,14 +208,44 @@ export const okayamaPawCourse = [
   paw60,
 ] as CoursePaw[]
 
+/** Kobe 24 Paw (61–84). Kobe masih di `HIDDEN_CITIES`, jadi petanya hanya terlihat oleh admin. */
+export const kobePawCourse = [
+  paw61,
+  paw62,
+  paw63,
+  paw64,
+  paw65,
+  paw66,
+  paw67,
+  paw68,
+  paw69,
+  paw70,
+  paw71,
+  paw72,
+  paw73,
+  paw74,
+  paw75,
+  paw76,
+  paw77,
+  paw78,
+  paw79,
+  paw80,
+  paw81,
+  paw82,
+  paw83,
+  paw84,
+] as CoursePaw[]
+
 export const pawCourse: CoursePaw[] = [
   ...fukuokaPawCourse,
   ...hiroshimaPawCourse,
   ...okayamaPawCourse,
+  ...kobePawCourse,
 ]
 
 const HIROSHIMA_FIRST_PAW = hiroshimaPawCourse[0]!.id
 const OKAYAMA_FIRST_PAW = okayamaPawCourse[0]!.id
+const KOBE_FIRST_PAW = kobePawCourse[0]!.id
 
 const wordIds = new Map<string, string>()
 for (const { key } of [...paw01.words, ...paw02.words]) wordIds.set(key, paw02WordId(key))
@@ -228,10 +282,21 @@ export const okayamaPawUnlocked = (progress: ProgressDoc) =>
   ticketPassed(progress, 'okayama') ||
   progress.units['h-u18']?.status === 'completed' ||
   Object.keys(progress.units).some((id) => id.startsWith('k2-u'))
+/**
+ * Paw pertama Kobe (`paw-61`) terbuka begitu pengguna punya akses ke Kobe (lulus `paw-60`, lulus tes
+ * tiket `tiket-kobe`, selesai unit terakhir Okayama lama `k2-u16`, atau sudah punya progres Kobe lama
+ * `k4-u*` dari tes penempatan/migrasi).
+ */
+export const kobePawUnlocked = (progress: ProgressDoc) =>
+  Boolean(pawEvidence(progress, 'palm', okayamaPawCourse.at(-1)!.id)) ||
+  ticketPassed(progress, 'kobe') ||
+  progress.units['k2-u16']?.status === 'completed' ||
+  Object.keys(progress.units).some((id) => id.startsWith('k4-u'))
 export const coursePawReady = (paw: CoursePaw, progress: ProgressDoc) =>
   Boolean(pawEvidence(progress, 'palm', paw.prev)) ||
   (paw.id === HIROSHIMA_FIRST_PAW && hiroshimaPawUnlocked(progress)) ||
-  (paw.id === OKAYAMA_FIRST_PAW && okayamaPawUnlocked(progress))
+  (paw.id === OKAYAMA_FIRST_PAW && okayamaPawUnlocked(progress)) ||
+  (paw.id === KOBE_FIRST_PAW && kobePawUnlocked(progress))
 export const coursePawStepItemIds = (step: CoursePawStep) =>
   step.cards.flatMap((card) => {
     if ('words' in card) return card.words.map(coursePawWordId)

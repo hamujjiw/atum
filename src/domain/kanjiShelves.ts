@@ -55,21 +55,19 @@ export function kanjiLibrary(kanji: Item[]) {
     if (items) items.push(item)
     else byCity.set(city, [item])
   }
-  return ([...PAW_MAP_CITIES, 'kobe'] as const)
-    .map((id) => {
-      const items = byCity.get(id) ?? []
-      const paws = new Map<number | undefined, Item[]>()
-      for (const item of items) {
-        const paw = id === 'kobe' ? undefined : item.paw
-        const group = paws.get(paw)
-        if (group) group.push(item)
-        else paws.set(paw, [item])
-      }
-      return {
-        id,
-        kanji: items,
-        paws: [...paws].map(([paw, kanji]) => ({ paw, kanji })),
-      }
-    })
-    .filter((group) => group.kanji.length > 0)
+  return PAW_MAP_CITIES.map((id) => {
+    const items = byCity.get(id) ?? []
+    const paws = new Map<number | undefined, Item[]>()
+    for (const item of items) {
+      const paw = id === 'kobe' ? undefined : item.paw
+      const group = paws.get(paw)
+      if (group) group.push(item)
+      else paws.set(paw, [item])
+    }
+    return {
+      id,
+      kanji: items,
+      paws: [...paws].map(([paw, kanji]) => ({ paw, kanji })),
+    }
+  }).filter((group) => group.kanji.length > 0)
 }

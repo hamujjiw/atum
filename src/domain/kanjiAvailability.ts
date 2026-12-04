@@ -1,16 +1,12 @@
-import { CITY_IDS, HIDDEN_CITIES } from './city'
+import { HIDDEN_CITIES } from './city'
 import type { Course, Item } from './content'
 import { pawEvidence } from './paw01'
-import { okayamaPawCourse } from './pawCourse'
-import { isPawId, PAW_MAP_CITIES, pawCityOf } from './pawMap'
+import { isPawId, pawCityOf } from './pawMap'
 import type { ProgressDoc } from './progressModel'
 
-const LAST_MAP_PAW = Number(okayamaPawCourse.at(-1)!.id.slice(4))
-
-/** Kota pemilik Paw sebuah kanji: kota peta Paw, atau kota sesudahnya (Kobe) untuk Paw setelah peta terakhir. */
+/** Kota peta Paw pemilik Paw sebuah kanji. */
 export const kanjiPawCity = (paw: number): string | null =>
-  pawCityOf(`paw-${String(paw).padStart(2, '0')}`) ??
-  (paw > LAST_MAP_PAW ? (CITY_IDS[PAW_MAP_CITIES.length] ?? null) : null)
+  pawCityOf(`paw-${String(paw).padStart(2, '0')}`)
 
 export function availableKanji(
   kanji: Item[],
