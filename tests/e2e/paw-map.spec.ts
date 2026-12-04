@@ -240,7 +240,7 @@ test('bank ujian Paw: tiap kalimat sekali, tiap bank punya soal dengan dan tanpa
   }
   expect(banks.find((bank) => bank.id === 'paw-fukuoka-ujian')?.size).toBe(45)
   expect(banks.find((bank) => bank.id === 'paw-hiroshima-ujian')?.size).toBe(45)
-  expect(banks.find((bank) => bank.id === 'paw-okayama-ujian')?.size).toBe(40)
+  expect(banks.find((bank) => bank.id === 'paw-okayama-ujian')?.size).toBe(60)
 })
 
 // Tes penempatan melompati Paw, jadi ujian kota harus benar-benar menguji isi tiap Paw (permintaan pemilik

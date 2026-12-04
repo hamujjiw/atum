@@ -210,10 +210,11 @@ import {
   MASTERED_LEVEL,
   markDue,
 } from '../../src/domain/srs.ts'
-import { availableKanji } from '../../src/domain/kanjiAvailability.ts'
+import { availableKanji, kanjiPawCity } from '../../src/domain/kanjiAvailability.ts'
 import {
   kanjiOrder,
   kanjiSessionDictionary,
+  nextKanjiToLearn,
   planKanjiSession,
 } from '../../src/domain/kanjiSession.ts'
 import { kanjiLibrary } from '../../src/domain/kanjiShelves.ts'
@@ -1169,7 +1170,7 @@ test('pustaka kanji: cakupan per paw, lalu kanji lama, dengan hitungan kota', ()
     ['fukuoka', 54],
     ['hiroshima', 46],
     ['okayama', 96],
-    ['kobe', 109],
+    ['kobe', 117],
   ])
   expect(kanjiOrder({})).toEqual([])
   expect(kanjiLibrary([])).toEqual([])
@@ -1210,6 +1211,37 @@ test('kanji tersedia: paw belum dikirim, selesai, berikutnya aktif, dan masih te
   expect([
     ...availableKanji(characters, { contentVersion: 11, stages: [] }, emptyProgress(), []),
   ]).toEqual(characters.map((item) => item.id))
+})
+
+test('kanji tersedia: kota tersembunyi (Kobe) hanya untuk admin', () => {
+  expect([kanjiPawCity(2), kanjiPawCity(19), kanjiPawCity(60), kanjiPawCity(61)]).toEqual([
+    'fukuoka',
+    'hiroshima',
+    'okayama',
+    'kobe',
+  ])
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const ordered = kanjiOrder(dictionary)
+  const kobe = ordered.filter((item) => item.paw !== undefined && item.paw > 60)
+  expect(kobe.map((item) => item.jp).slice(0, 2)).toEqual(['住', '家'])
+  const course = { stages: [] } as unknown as Course
+  const progress = emptyProgress()
+  const hidden = availableKanji(ordered, course, progress, [null])
+  expect(kobe.filter((item) => hidden.has(item.id))).toEqual([])
+  const admin = availableKanji(ordered, course, progress, [null], true)
+  expect(kobe.every((item) => admin.has(item.id))).toBe(true)
+  // Seperti pengguna yang sudah tamat Okayama atau menghabiskan kanji terbukanya: semua kanji ber-Paw di bawah
+  // Kobe sudah dipelajari, jadi kanji berikutnya tidak boleh dari Kobe (dulu 住 dan 家 dari Paw 61).
+  const learned = Object.fromEntries(
+    ordered
+      .filter((item) => item.paw !== undefined && item.paw <= 60)
+      .map((item) => [item.id, { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }]),
+  )
+  const next = nextKanjiToLearn(dictionary, learned, hidden)
+  expect(next.length).toBeGreaterThan(0)
+  expect(next.some((item) => item.paw !== undefined && item.paw > 60)).toBe(false)
+  expect(next.map((item) => item.jp)).not.toContain('住')
+  expect(nextKanjiToLearn(dictionary, learned, admin).map((item) => item.jp)).toEqual(['住', '家'])
 })
 
 test('sesi kanji: kata pembawa dahulu, latihan dipandu, lalu produksi mandiri', () => {

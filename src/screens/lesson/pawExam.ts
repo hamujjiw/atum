@@ -348,7 +348,8 @@ function spread<T>(lists: T[][], count: number, random: () => number): T[] {
   return out
 }
 
-const SENTENCE_END = /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か)$/u
+const SENTENCE_END =
+  /(?:[。？?！!]|です|ます|ません|でした|ました|ませんでした|か|ください|ましょう)$/u
 /** Kalimat utuh: berakhir tanda titik atau tanya, atau berakhir predikat sopan (です, ます, か). */
 /** Satu kalimat utuh: berakhir dengan predikat atau tanda akhir, tanpa kalimat kedua (percakapan dua baris terlalu
  * panjang untuk satu layar ujian di 360 x 640). */
