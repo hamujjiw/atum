@@ -6,7 +6,6 @@
   --season-hill: color-mix(in srgb, var(--color-surface) 80%, var(--color-background));
   --season-hill-2: var(--color-background);
   --season-canopy: color-mix(in srgb, var(--asagi) 40%, var(--koke-100));
-  --season-canopy-bot: var(--season-canopy);
   --season-canopy-light: color-mix(in srgb, var(--koke-100) 70%, var(--color-surface));
   --season-trunk: color-mix(in srgb, var(--cha) 70%, var(--color-background));
   --season-flora: color-mix(in srgb, var(--enji) 60%, var(--beni));
@@ -19,9 +18,6 @@
   /* Padang salju (winter bawaan). */
   --season-grass: color-mix(in srgb, var(--ai-100) 32%, var(--color-surface));
   --season-grass-ink: color-mix(in srgb, var(--ai-700) 58%, var(--sumi-3));
-  --season-tree-ink: var(--season-grass-ink);
-  --season-tree-stroke: 3.4;
-  --season-tree-line: 1.8;
   --season-horizon: var(--season-grass-ink);
   --season-tuft: var(--season-grass-ink);
   --season-cloud: var(--color-surface);
@@ -31,11 +27,9 @@
   --season-clover: color-mix(in srgb, var(--ai-300) 72%, var(--color-surface));
   --season-bloom: color-mix(in srgb, var(--enji) 65%, var(--beni));
   --season-bush: color-mix(in srgb, var(--ai-100) 58%, var(--color-surface));
-  --season-nebula: transparent;
-  --season-nebula-2: transparent;
+  --season-moon: var(--yama-100);
+  --season-moon-edge: var(--yama-300);
   --season-star: var(--ai-100);
-  --season-star-b: var(--color-info-strong);
-  --season-star-c: var(--yama-100);
 }
 
 .vars:is([data-season='hanami'], [data-tone='hanami']) {
@@ -97,226 +91,186 @@
   --season-bush: color-mix(in srgb, var(--kaki) 48%, var(--yama-300));
 }
 
-/* Mode gelap (Langit B + Pohon A): langit galaksi biru-toska berbintang pastel + pohon pastel lembut cahaya bulan. */
+/* Mode gelap: malam Jepang yang pekat dan kaya warna (garis tepi gelap seperti siang, awan pita malam lembut). */
 :global(:root[data-theme='dark']) .vars {
-  --season-sky: var(--ai-900);
-  --season-sky-mid: color-mix(in srgb, var(--ai-700) 68%, var(--ai-900));
+  --season-sky: color-mix(in srgb, var(--ai-900) 46%, var(--env-ink));
+  --season-sky-mid: color-mix(in srgb, var(--ai-800) 26%, var(--color-background));
   --season-sky-end: var(--color-background);
-  --season-nebula: color-mix(in srgb, var(--skyline-sea) 74%, transparent);
-  --season-nebula-2: color-mix(in srgb, var(--ai-500) 46%, transparent);
   --season-hill: var(--season-grass);
   --season-hill-2: var(--color-background);
-  --season-grass: color-mix(in srgb, var(--ai-800) 60%, var(--asagi-800) 24%);
-  --season-grass-ink: color-mix(in srgb, var(--ai-900) 78%, var(--env-ink));
-  --season-tree-ink: color-mix(in srgb, var(--ai-900) 76%, var(--env-ink));
-  --season-tree-stroke: 2.2;
-  --season-tree-line: 1.45;
-  --season-horizon: color-mix(in srgb, var(--ai-300) 44%, var(--ai-900));
+  --season-grass: color-mix(in srgb, var(--ai-800) 56%, var(--color-background));
+  --season-grass-ink: color-mix(in srgb, var(--env-ink) 84%, var(--ai-900));
+  --season-horizon: color-mix(in srgb, var(--ai-500) 68%, var(--ai-900));
   --season-tuft: color-mix(in srgb, var(--ai-300) 56%, var(--ai-700));
   --season-cloud: color-mix(in srgb, var(--ai-800) 42%, var(--env-ink));
   --season-cloud-shade: color-mix(in srgb, var(--ai-900) 66%, var(--env-ink));
   --season-cloud-line: color-mix(in srgb, var(--ai-600) 40%, var(--ai-900));
-  --season-mark: color-mix(in srgb, var(--ai-300) 42%, var(--ai-900));
-  --season-bush: color-mix(in srgb, var(--ai-800) 62%, var(--ai-900));
-  --season-canopy: color-mix(in srgb, var(--ai-300) 44%, var(--asagi-800) 56%);
-  --season-canopy-bot: color-mix(in srgb, var(--ai-900) 76%, var(--asagi-800));
-  --season-canopy-light: color-mix(in srgb, var(--ai-100) 82%, var(--washi));
-  --season-snow: color-mix(in srgb, var(--ai-100) 84%, var(--washi));
-  --season-trunk: color-mix(in srgb, var(--cha-800) 48%, var(--ai-900));
+  --season-night-cloud: color-mix(in srgb, var(--ai-300) 76%, var(--ai-500));
+  --season-mark: color-mix(in srgb, var(--ai-600) 58%, var(--ai-900));
+  --season-bush: color-mix(in srgb, var(--ai-700) 62%, var(--ai-900));
+  --season-canopy: color-mix(in srgb, var(--asagi-800) 74%, var(--ai-800));
+  --season-canopy-light: var(--asagi);
+  --season-snow: color-mix(in srgb, var(--ai-100) 86%, var(--ai-300));
+  --season-trunk: var(--cha-800);
+  --season-moon: var(--yama-100);
+  --season-moon-edge: var(--yama);
   --season-star: var(--ai-100);
-  --season-star-b: var(--color-info-strong);
-  --season-star-c: var(--yama-100);
 }
 
 :global(:root[data-theme='dark']) .vars:is([data-season='hanami'], [data-tone='hanami']) {
-  --season-sky: var(--ai-900);
-  --season-sky-mid: color-mix(in srgb, var(--ai-700) 72%, var(--asagi));
-  --season-nebula: color-mix(in srgb, var(--skyline-sea) 82%, transparent);
-  --season-nebula-2: color-mix(in srgb, var(--ai-600) 54%, transparent);
+  --season-sky: color-mix(in srgb, var(--fuji-800) 34%, var(--env-ink));
+  --season-sky-mid: color-mix(in srgb, var(--momo-800) 24%, var(--ai-900));
   --season-hill: var(--season-grass);
   --season-hill-2: var(--color-background);
-  --season-grass: color-mix(in srgb, var(--asagi-800) 68%, var(--matcha-800) 22%);
-  --season-grass-ink: color-mix(in srgb, var(--ai-900) 72%, var(--asagi-800));
-  --season-tree-ink: color-mix(in srgb, var(--ai-900) 62%, var(--momo-800));
-  --season-horizon: color-mix(in srgb, var(--skyline-sea) 36%, var(--asagi-800));
-  --season-tuft: color-mix(in srgb, var(--color-info-strong) 44%, var(--asagi-800));
-  --season-mark: color-mix(in srgb, var(--color-info-strong) 34%, var(--asagi-800));
-  --season-canopy: color-mix(in srgb, var(--momo-100) 58%, var(--momo) 24%);
-  --season-canopy-bot: color-mix(in srgb, var(--momo-800) 36%, var(--ai-900) 64%);
-  --season-canopy-light: color-mix(in srgb, var(--washi) 64%, var(--momo-100));
-  --season-trunk: color-mix(in srgb, var(--cha-800) 58%, var(--ai-900));
-  --season-bush: color-mix(in srgb, var(--asagi-800) 64%, var(--ai-900));
-  --season-bloom: color-mix(in srgb, var(--momo-100) 72%, var(--momo));
+  --season-grass: color-mix(in srgb, var(--matcha-800) 66%, var(--env-ink));
+  --season-grass-ink: color-mix(in srgb, var(--env-ink) 86%, var(--fuji-800));
+  --season-horizon: color-mix(in srgb, var(--matcha-600) 55%, var(--asagi-800));
+  --season-tuft: color-mix(in srgb, var(--matcha-400) 50%, var(--matcha-800));
+  --season-cloud: color-mix(in srgb, var(--fuji-800) 40%, var(--env-ink));
+  --season-cloud-shade: color-mix(in srgb, var(--ai-900) 64%, var(--env-ink));
+  --season-cloud-line: color-mix(in srgb, var(--fuji) 38%, var(--ai-900));
+  --season-night-cloud: color-mix(in srgb, var(--fuji) 62%, var(--ai-300));
+  --season-mark: color-mix(in srgb, var(--matcha-600) 64%, var(--matcha-800));
+  --season-canopy: color-mix(in srgb, var(--momo) 78%, var(--momo-800));
+  --season-canopy-light: color-mix(in srgb, var(--momo-100) 78%, var(--momo));
+  --season-bush: color-mix(in srgb, var(--matcha-700) 70%, var(--env-ink));
+  --season-bloom: color-mix(in srgb, var(--momo-100) 78%, var(--momo));
   --season-flora: color-mix(in srgb, var(--momo-100) 72%, var(--momo));
-  --season-flora-core: var(--yama-100);
-  --season-star: var(--momo-100);
-  --season-star-b: var(--color-info-strong);
-  --season-star-c: var(--yama-100);
 }
 
 :global(:root[data-theme='dark']) .vars:is([data-season='summer'], [data-tone='summer']) {
-  --season-sky: var(--ai-900);
-  --season-sky-mid: color-mix(in srgb, var(--ai-700) 68%, var(--asagi));
-  --season-nebula: color-mix(in srgb, var(--skyline-sea) 88%, transparent);
-  --season-nebula-2: color-mix(in srgb, var(--asagi) 56%, transparent);
+  --season-sky: color-mix(in srgb, var(--ai-900) 52%, var(--env-ink));
+  --season-sky-mid: color-mix(in srgb, var(--asagi-800) 38%, var(--color-background));
   --season-hill: var(--season-grass);
   --season-hill-2: var(--color-background);
-  --season-grass: color-mix(in srgb, var(--asagi-800) 72%, var(--matcha-700) 22%);
-  --season-grass-ink: color-mix(in srgb, var(--ai-900) 72%, var(--asagi-800));
-  --season-tree-ink: color-mix(in srgb, var(--ai-900) 68%, var(--asagi-800));
-  --season-horizon: color-mix(in srgb, var(--skyline-sea) 44%, var(--asagi-800));
-  --season-tuft: color-mix(in srgb, var(--color-info-strong) 48%, var(--matcha-700));
-  --season-mark: color-mix(in srgb, var(--color-info-strong) 38%, var(--asagi-800));
-  --season-canopy: color-mix(in srgb, var(--color-info-strong) 44%, var(--matcha-700) 56%);
-  --season-canopy-bot: color-mix(in srgb, var(--asagi-800) 68%, var(--ai-900));
-  --season-canopy-light: color-mix(in srgb, var(--asagi-100) 58%, var(--skyline-sea));
-  --season-trunk: color-mix(in srgb, var(--cha-800) 52%, var(--ai-900));
-  --season-bush: color-mix(in srgb, var(--asagi-800) 68%, var(--ai-900));
-  --season-clover: color-mix(in srgb, var(--color-info-strong) 56%, var(--matcha-700));
-  --season-bloom: color-mix(in srgb, var(--yama-100) 76%, var(--color-info-strong));
-  --season-flora-core: var(--yama-300);
-  --season-star: var(--color-info-strong);
-  --season-star-b: var(--ai-300);
-  --season-star-c: var(--yama-100);
+  --season-grass: color-mix(in srgb, var(--matcha-800) 82%, var(--env-ink));
+  --season-grass-ink: color-mix(in srgb, var(--env-ink) 88%, var(--matcha-800));
+  --season-horizon: color-mix(in srgb, var(--matcha) 55%, var(--matcha-800));
+  --season-tuft: color-mix(in srgb, var(--matcha-400) 64%, var(--matcha-800));
+  --season-cloud: color-mix(in srgb, var(--ai-800) 36%, var(--env-ink));
+  --season-cloud-shade: color-mix(in srgb, var(--ai-900) 58%, var(--env-ink));
+  --season-cloud-line: color-mix(in srgb, var(--asagi) 38%, var(--ai-900));
+  --season-night-cloud: color-mix(in srgb, var(--asagi-100) 55%, var(--ai-300));
+  --season-mark: color-mix(in srgb, var(--matcha) 56%, var(--matcha-800));
+  --season-canopy: color-mix(in srgb, var(--matcha-700) 82%, var(--asagi-800));
+  --season-canopy-light: var(--matcha-400);
+  --season-bush: color-mix(in srgb, var(--matcha-700) 78%, var(--koke-800));
+  --season-clover: color-mix(in srgb, var(--matcha-400) 64%, var(--asagi));
+  --season-bloom: color-mix(in srgb, var(--yama-100) 76%, var(--beni-300));
 }
 
 :global(:root[data-theme='dark']) .vars:is([data-season='autumn'], [data-tone='autumn']) {
-  --season-sky: var(--ai-900);
-  --season-sky-mid: color-mix(in srgb, var(--ai-800) 64%, var(--fuji-800));
-  --season-nebula: color-mix(in srgb, var(--asagi) 72%, transparent);
-  --season-nebula-2: color-mix(in srgb, var(--fuji) 42%, transparent);
+  --season-sky: color-mix(in srgb, var(--ai-900) 56%, var(--env-ink));
+  --season-sky-mid: color-mix(in srgb, var(--enji-800) 34%, var(--ai-900));
   --season-hill: var(--season-grass);
   --season-hill-2: var(--color-background);
-  --season-grass: color-mix(in srgb, var(--asagi-800) 48%, var(--cha-800) 42%);
-  --season-grass-ink: color-mix(in srgb, var(--ai-900) 70%, var(--cha-800));
-  --season-tree-ink: color-mix(in srgb, var(--ai-900) 68%, var(--cha-800));
-  --season-horizon: color-mix(in srgb, var(--yama-300) 34%, var(--ai-900));
-  --season-tuft: color-mix(in srgb, var(--yama-300) 44%, var(--cha-800));
-  --season-mark: color-mix(in srgb, var(--yama-300) 34%, var(--cha-800));
-  --season-canopy: color-mix(in srgb, var(--beni-300) 50%, var(--kaki-800) 50%);
-  --season-canopy-bot: color-mix(in srgb, var(--cha-800) 64%, var(--ai-900));
-  --season-canopy-light: color-mix(in srgb, var(--yama-100) 56%, var(--beni-300));
-  --season-trunk: color-mix(in srgb, var(--cha-800) 64%, var(--ai-900));
-  --season-bush: color-mix(in srgb, var(--cha-800) 54%, var(--ai-900));
-  --season-clover: color-mix(in srgb, var(--yama-300) 56%, var(--cha-800));
-  --season-flora: var(--beni-300);
-  --season-flora-2: var(--yama-300);
-  --season-bloom: color-mix(in srgb, var(--yama-100) 68%, var(--beni-300));
-  --season-flora-core: var(--kaki);
-  --season-star: var(--yama-100);
-  --season-star-b: var(--momo-100);
-  --season-star-c: var(--color-info-strong);
+  --season-grass: color-mix(in srgb, var(--koke-800) 54%, var(--beni-900));
+  --season-grass-ink: color-mix(in srgb, var(--env-ink) 86%, var(--beni-900));
+  --season-horizon: color-mix(in srgb, var(--kaki) 60%, var(--cha-800));
+  --season-tuft: color-mix(in srgb, var(--yama-300) 56%, var(--kaki-800));
+  --season-cloud: color-mix(in srgb, var(--fuji-800) 28%, var(--env-ink));
+  --season-cloud-shade: color-mix(in srgb, var(--enji-800) 34%, var(--env-ink));
+  --season-cloud-line: color-mix(in srgb, var(--kaki) 30%, var(--fuji-800));
+  --season-night-cloud: color-mix(in srgb, var(--momo-100) 42%, var(--fuji));
+  --season-mark: color-mix(in srgb, var(--yama) 52%, var(--cha-800));
+  --season-canopy: color-mix(in srgb, var(--beni-600) 78%, var(--enji-800));
+  --season-canopy-light: color-mix(in srgb, var(--yama) 68%, var(--beni));
+  --season-bush: color-mix(in srgb, var(--kaki-800) 76%, var(--beni-800));
+  --season-clover: color-mix(in srgb, var(--yama-300) 58%, var(--kaki-800));
+  --season-flora: var(--beni);
+  --season-flora-2: var(--yama);
+  --season-bloom: var(--beni);
 }
 
 @media (prefers-color-scheme: dark) {
   :global(:root:not([data-theme='light'])) .vars {
-    --season-sky: var(--ai-900);
-    --season-sky-mid: color-mix(in srgb, var(--ai-700) 68%, var(--ai-900));
+    --season-sky: color-mix(in srgb, var(--ai-900) 46%, var(--env-ink));
+    --season-sky-mid: color-mix(in srgb, var(--ai-800) 26%, var(--color-background));
     --season-sky-end: var(--color-background);
-    --season-nebula: color-mix(in srgb, var(--skyline-sea) 74%, transparent);
-    --season-nebula-2: color-mix(in srgb, var(--ai-500) 46%, transparent);
     --season-hill: var(--season-grass);
     --season-hill-2: var(--color-background);
-    --season-grass: color-mix(in srgb, var(--ai-800) 60%, var(--asagi-800) 24%);
-    --season-grass-ink: color-mix(in srgb, var(--ai-900) 78%, var(--env-ink));
-    --season-tree-ink: color-mix(in srgb, var(--ai-900) 76%, var(--env-ink));
-    --season-tree-stroke: 2.2;
-    --season-tree-line: 1.45;
-    --season-horizon: color-mix(in srgb, var(--ai-300) 44%, var(--ai-900));
+    --season-grass: color-mix(in srgb, var(--ai-800) 56%, var(--color-background));
+    --season-grass-ink: color-mix(in srgb, var(--env-ink) 84%, var(--ai-900));
+    --season-horizon: color-mix(in srgb, var(--ai-500) 68%, var(--ai-900));
     --season-tuft: color-mix(in srgb, var(--ai-300) 56%, var(--ai-700));
     --season-cloud: color-mix(in srgb, var(--ai-800) 42%, var(--env-ink));
     --season-cloud-shade: color-mix(in srgb, var(--ai-900) 66%, var(--env-ink));
     --season-cloud-line: color-mix(in srgb, var(--ai-600) 40%, var(--ai-900));
-    --season-mark: color-mix(in srgb, var(--ai-300) 42%, var(--ai-900));
-    --season-bush: color-mix(in srgb, var(--ai-800) 62%, var(--ai-900));
-    --season-canopy: color-mix(in srgb, var(--ai-300) 44%, var(--asagi-800) 56%);
-    --season-canopy-bot: color-mix(in srgb, var(--ai-900) 76%, var(--asagi-800));
-    --season-canopy-light: color-mix(in srgb, var(--ai-100) 82%, var(--washi));
-    --season-snow: color-mix(in srgb, var(--ai-100) 84%, var(--washi));
-    --season-trunk: color-mix(in srgb, var(--cha-800) 48%, var(--ai-900));
+    --season-night-cloud: color-mix(in srgb, var(--ai-300) 76%, var(--ai-500));
+    --season-mark: color-mix(in srgb, var(--ai-600) 58%, var(--ai-900));
+    --season-bush: color-mix(in srgb, var(--ai-700) 62%, var(--ai-900));
+    --season-canopy: color-mix(in srgb, var(--asagi-800) 74%, var(--ai-800));
+    --season-canopy-light: var(--asagi);
+    --season-snow: color-mix(in srgb, var(--ai-100) 86%, var(--ai-300));
+    --season-trunk: var(--cha-800);
+    --season-moon: var(--yama-100);
+    --season-moon-edge: var(--yama);
     --season-star: var(--ai-100);
-    --season-star-b: var(--color-info-strong);
-    --season-star-c: var(--yama-100);
   }
 
   :global(:root:not([data-theme='light'])) .vars:is([data-season='hanami'], [data-tone='hanami']) {
-    --season-sky: var(--ai-900);
-    --season-sky-mid: color-mix(in srgb, var(--ai-700) 72%, var(--asagi));
-    --season-nebula: color-mix(in srgb, var(--skyline-sea) 82%, transparent);
-    --season-nebula-2: color-mix(in srgb, var(--ai-600) 54%, transparent);
+    --season-sky: color-mix(in srgb, var(--fuji-800) 34%, var(--env-ink));
+    --season-sky-mid: color-mix(in srgb, var(--momo-800) 24%, var(--ai-900));
     --season-hill: var(--season-grass);
     --season-hill-2: var(--color-background);
-    --season-grass: color-mix(in srgb, var(--asagi-800) 68%, var(--matcha-800) 22%);
-    --season-grass-ink: color-mix(in srgb, var(--ai-900) 72%, var(--asagi-800));
-    --season-tree-ink: color-mix(in srgb, var(--ai-900) 62%, var(--momo-800));
-    --season-horizon: color-mix(in srgb, var(--skyline-sea) 36%, var(--asagi-800));
-    --season-tuft: color-mix(in srgb, var(--color-info-strong) 44%, var(--asagi-800));
-    --season-mark: color-mix(in srgb, var(--color-info-strong) 34%, var(--asagi-800));
-    --season-canopy: color-mix(in srgb, var(--momo-100) 58%, var(--momo) 24%);
-    --season-canopy-bot: color-mix(in srgb, var(--momo-800) 36%, var(--ai-900) 64%);
-    --season-canopy-light: color-mix(in srgb, var(--washi) 64%, var(--momo-100));
-    --season-trunk: color-mix(in srgb, var(--cha-800) 58%, var(--ai-900));
-    --season-bush: color-mix(in srgb, var(--asagi-800) 64%, var(--ai-900));
-    --season-bloom: color-mix(in srgb, var(--momo-100) 72%, var(--momo));
+    --season-grass: color-mix(in srgb, var(--matcha-800) 66%, var(--env-ink));
+    --season-grass-ink: color-mix(in srgb, var(--env-ink) 86%, var(--fuji-800));
+    --season-horizon: color-mix(in srgb, var(--matcha-600) 55%, var(--asagi-800));
+    --season-tuft: color-mix(in srgb, var(--matcha-400) 50%, var(--matcha-800));
+    --season-cloud: color-mix(in srgb, var(--fuji-800) 40%, var(--env-ink));
+    --season-cloud-shade: color-mix(in srgb, var(--ai-900) 64%, var(--env-ink));
+    --season-cloud-line: color-mix(in srgb, var(--fuji) 38%, var(--ai-900));
+    --season-night-cloud: color-mix(in srgb, var(--fuji) 62%, var(--ai-300));
+    --season-mark: color-mix(in srgb, var(--matcha-600) 64%, var(--matcha-800));
+    --season-canopy: color-mix(in srgb, var(--momo) 78%, var(--momo-800));
+    --season-canopy-light: color-mix(in srgb, var(--momo-100) 78%, var(--momo));
+    --season-bush: color-mix(in srgb, var(--matcha-700) 70%, var(--env-ink));
+    --season-bloom: color-mix(in srgb, var(--momo-100) 78%, var(--momo));
     --season-flora: color-mix(in srgb, var(--momo-100) 72%, var(--momo));
-    --season-flora-core: var(--yama-100);
-    --season-star: var(--momo-100);
-    --season-star-b: var(--color-info-strong);
-    --season-star-c: var(--yama-100);
   }
 
   :global(:root:not([data-theme='light'])) .vars:is([data-season='summer'], [data-tone='summer']) {
-    --season-sky: var(--ai-900);
-    --season-sky-mid: color-mix(in srgb, var(--ai-700) 68%, var(--asagi));
-    --season-nebula: color-mix(in srgb, var(--skyline-sea) 88%, transparent);
-    --season-nebula-2: color-mix(in srgb, var(--asagi) 56%, transparent);
+    --season-sky: color-mix(in srgb, var(--ai-900) 52%, var(--env-ink));
+    --season-sky-mid: color-mix(in srgb, var(--asagi-800) 38%, var(--color-background));
     --season-hill: var(--season-grass);
     --season-hill-2: var(--color-background);
-    --season-grass: color-mix(in srgb, var(--asagi-800) 72%, var(--matcha-700) 22%);
-    --season-grass-ink: color-mix(in srgb, var(--ai-900) 72%, var(--asagi-800));
-    --season-tree-ink: color-mix(in srgb, var(--ai-900) 68%, var(--asagi-800));
-    --season-horizon: color-mix(in srgb, var(--skyline-sea) 44%, var(--asagi-800));
-    --season-tuft: color-mix(in srgb, var(--color-info-strong) 48%, var(--matcha-700));
-    --season-mark: color-mix(in srgb, var(--color-info-strong) 38%, var(--asagi-800));
-    --season-canopy: color-mix(in srgb, var(--color-info-strong) 44%, var(--matcha-700) 56%);
-    --season-canopy-bot: color-mix(in srgb, var(--asagi-800) 68%, var(--ai-900));
-    --season-canopy-light: color-mix(in srgb, var(--asagi-100) 58%, var(--skyline-sea));
-    --season-trunk: color-mix(in srgb, var(--cha-800) 52%, var(--ai-900));
-    --season-bush: color-mix(in srgb, var(--asagi-800) 68%, var(--ai-900));
-    --season-clover: color-mix(in srgb, var(--color-info-strong) 56%, var(--matcha-700));
-    --season-bloom: color-mix(in srgb, var(--yama-100) 76%, var(--color-info-strong));
-    --season-flora-core: var(--yama-300);
-    --season-star: var(--color-info-strong);
-    --season-star-b: var(--ai-300);
-    --season-star-c: var(--yama-100);
+    --season-grass: color-mix(in srgb, var(--matcha-800) 82%, var(--env-ink));
+    --season-grass-ink: color-mix(in srgb, var(--env-ink) 88%, var(--matcha-800));
+    --season-horizon: color-mix(in srgb, var(--matcha) 55%, var(--matcha-800));
+    --season-tuft: color-mix(in srgb, var(--matcha-400) 64%, var(--matcha-800));
+    --season-cloud: color-mix(in srgb, var(--ai-800) 36%, var(--env-ink));
+    --season-cloud-shade: color-mix(in srgb, var(--ai-900) 58%, var(--env-ink));
+    --season-cloud-line: color-mix(in srgb, var(--asagi) 38%, var(--ai-900));
+    --season-night-cloud: color-mix(in srgb, var(--asagi-100) 55%, var(--ai-300));
+    --season-mark: color-mix(in srgb, var(--matcha) 56%, var(--matcha-800));
+    --season-canopy: color-mix(in srgb, var(--matcha-700) 82%, var(--asagi-800));
+    --season-canopy-light: var(--matcha-400);
+    --season-bush: color-mix(in srgb, var(--matcha-700) 78%, var(--koke-800));
+    --season-clover: color-mix(in srgb, var(--matcha-400) 64%, var(--asagi));
+    --season-bloom: color-mix(in srgb, var(--yama-100) 76%, var(--beni-300));
   }
 
   :global(:root:not([data-theme='light'])) .vars:is([data-season='autumn'], [data-tone='autumn']) {
-    --season-sky: var(--ai-900);
-    --season-sky-mid: color-mix(in srgb, var(--ai-800) 64%, var(--fuji-800));
-    --season-nebula: color-mix(in srgb, var(--asagi) 72%, transparent);
-    --season-nebula-2: color-mix(in srgb, var(--fuji) 42%, transparent);
+    --season-sky: color-mix(in srgb, var(--ai-900) 56%, var(--env-ink));
+    --season-sky-mid: color-mix(in srgb, var(--enji-800) 34%, var(--ai-900));
     --season-hill: var(--season-grass);
     --season-hill-2: var(--color-background);
-    --season-grass: color-mix(in srgb, var(--asagi-800) 48%, var(--cha-800) 42%);
-    --season-grass-ink: color-mix(in srgb, var(--ai-900) 70%, var(--cha-800));
-    --season-tree-ink: color-mix(in srgb, var(--ai-900) 68%, var(--cha-800));
-    --season-horizon: color-mix(in srgb, var(--yama-300) 34%, var(--ai-900));
-    --season-tuft: color-mix(in srgb, var(--yama-300) 44%, var(--cha-800));
-    --season-mark: color-mix(in srgb, var(--yama-300) 34%, var(--cha-800));
-    --season-canopy: color-mix(in srgb, var(--beni-300) 50%, var(--kaki-800) 50%);
-    --season-canopy-bot: color-mix(in srgb, var(--cha-800) 64%, var(--ai-900));
-    --season-canopy-light: color-mix(in srgb, var(--yama-100) 56%, var(--beni-300));
-    --season-trunk: color-mix(in srgb, var(--cha-800) 64%, var(--ai-900));
-    --season-bush: color-mix(in srgb, var(--cha-800) 54%, var(--ai-900));
-    --season-clover: color-mix(in srgb, var(--yama-300) 56%, var(--cha-800));
-    --season-flora: var(--beni-300);
-    --season-flora-2: var(--yama-300);
-    --season-bloom: color-mix(in srgb, var(--yama-100) 68%, var(--beni-300));
-    --season-flora-core: var(--kaki);
-    --season-star: var(--yama-100);
-    --season-star-b: var(--momo-100);
-    --season-star-c: var(--color-info-strong);
+    --season-grass: color-mix(in srgb, var(--koke-800) 54%, var(--beni-900));
+    --season-grass-ink: color-mix(in srgb, var(--env-ink) 86%, var(--beni-900));
+    --season-horizon: color-mix(in srgb, var(--kaki) 60%, var(--cha-800));
+    --season-tuft: color-mix(in srgb, var(--yama-300) 56%, var(--kaki-800));
+    --season-cloud: color-mix(in srgb, var(--fuji-800) 28%, var(--env-ink));
+    --season-cloud-shade: color-mix(in srgb, var(--enji-800) 34%, var(--env-ink));
+    --season-cloud-line: color-mix(in srgb, var(--kaki) 30%, var(--fuji-800));
+    --season-night-cloud: color-mix(in srgb, var(--momo-100) 42%, var(--fuji));
+    --season-mark: color-mix(in srgb, var(--yama) 52%, var(--cha-800));
+    --season-canopy: color-mix(in srgb, var(--beni-600) 78%, var(--enji-800));
+    --season-canopy-light: color-mix(in srgb, var(--yama) 68%, var(--beni));
+    --season-bush: color-mix(in srgb, var(--kaki-800) 76%, var(--beni-800));
+    --season-clover: color-mix(in srgb, var(--yama-300) 58%, var(--kaki-800));
+    --season-flora: var(--beni);
+    --season-flora-2: var(--yama);
+    --season-bloom: var(--beni);
   }
 }
 
@@ -334,32 +288,6 @@
     var(--season-sky-mid, var(--season-sky-end)) 44%,
     var(--season-sky-end) 76%
   );
-}
-
-:global(:root[data-theme='dark']) .backdrop {
-  background:
-    radial-gradient(ellipse 96% 48% at 88% 12%, var(--season-nebula) 0%, transparent 68%),
-    radial-gradient(ellipse 72% 40% at 52% 32%, var(--season-nebula-2) 0%, transparent 74%),
-    linear-gradient(
-      150deg,
-      var(--season-sky) 0%,
-      var(--season-sky-mid, var(--season-sky-end)) 42%,
-      var(--season-sky-end) 78%
-    );
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme='light'])) .backdrop {
-    background:
-      radial-gradient(ellipse 96% 48% at 88% 12%, var(--season-nebula) 0%, transparent 68%),
-      radial-gradient(ellipse 72% 40% at 52% 32%, var(--season-nebula-2) 0%, transparent 74%),
-      linear-gradient(
-        150deg,
-        var(--season-sky) 0%,
-        var(--season-sky-mid, var(--season-sky-end)) 42%,
-        var(--season-sky-end) 78%
-      );
-  }
 }
 
 .corner {
@@ -562,19 +490,27 @@
 .nightSky {
   position: absolute;
   top: 0;
-  left: 0;
+  left: 50%;
   display: none;
-  width: 100%;
-  height: 46%;
+  width: min(100%, 560px);
+  height: auto;
+  aspect-ratio: 400 / 210;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
 .nightSkyProfile {
   width: 100%;
   height: 100%;
+  aspect-ratio: auto;
 }
 
-:global(:root[data-theme='dark']) .nightSky {
+.nightOnly {
+  display: none;
+}
+
+:global(:root[data-theme='dark']) .nightSky,
+:global(:root[data-theme='dark']) .nightOnly {
   display: block;
 }
 
@@ -583,7 +519,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :global(:root:not([data-theme='light'])) .nightSky {
+  :global(:root:not([data-theme='light'])) .nightSky,
+  :global(:root:not([data-theme='light'])) .nightOnly {
     display: block;
   }
 
@@ -593,6 +530,13 @@
 }
 
 @media (min-width: 1024px) {
+  .nightSky:not(.nightSkyProfile) {
+    right: 0;
+    left: auto;
+    width: 54%;
+    transform: none;
+  }
+
   /* Desktop Sambutan: geser pohon masuk ke zona utuh (tidak kena mask tepi) dan jauhkan awan kiri dari batang pohon. */
   .meadow:not(.profileMeadow) .meadowTree {
     transform: translateX(22px);
