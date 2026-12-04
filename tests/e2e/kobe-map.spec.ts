@@ -62,6 +62,12 @@ test('Kobe: Paw 60 tidak berlanjut ke Paw 61 dan Paw 61 tertutup untuk pengguna 
   await page.goto('/pelajaran/paw-61?langkah=one')
   await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
+
+  // Paw 62 sesudahnya: tombolnya kembali ke peta, bukan ke Paw Kobe lain yang juga belum rilis.
+  await page.goto('/pelajaran/paw-62?langkah=one')
+  await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
+  await page.getByRole('button', { name: 'Kembali ke peta' }).click()
+  await expect(page).toHaveURL(/\/belajar/)
 })
 
 test('Kobe: demo Siap Paw terbaru tidak menandai Paw Kobe selesai', async ({ page }) => {
