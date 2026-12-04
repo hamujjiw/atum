@@ -1108,6 +1108,12 @@ export const t: Strings = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'passed' : 'not passed yet'}`,
     lockedLabel: 'Locked',
+    jlptTitle: 'JLPT simulation',
+    jlptMeta: 'N5 to N3',
+    jlptOpen: 'Choose a level',
+    jlptLevelLabel: 'JLPT level',
+    jlptBody: 'Same format as JLPT N5: vocabulary, grammar and reading, then listening.',
+    jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
     sampleMeta: (count: number) => `${count} questions · not scored`,
     sampleStart: 'Try sample questions',
