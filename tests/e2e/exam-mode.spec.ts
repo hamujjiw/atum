@@ -98,15 +98,22 @@ for (const viewport of [
     await page.setViewportSize(viewport)
     await signIn(page, false)
     await openExamSegment(page)
-    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 36')).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
 
     // Segmen diingat di perangkat ini.
     await page.reload()
     await expect(page.getByRole('radio', { name: 'Ujian' })).toHaveAttribute('aria-checked', 'true')
 
+    // Simulasi JLPT: N5 terkunci dengan progres Paw, N4 dan N3 segera hadir.
+    await page.getByRole('button', { name: 'Pilih level' }).click()
+    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    await expect(page.getByText('Selesaikan Paw N5 dulu · 0 / 36')).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Mulai simulasi' })).toHaveCount(0)
+    await page.getByRole('radio', { name: 'N4' }).click()
+    await expect(page.getByText('Simulasi N4 segera hadir.')).toBeVisible()
+    await page.getByRole('radio', { name: 'N5' }).click()
+
     await page.goto('/ujian/simulasi-n5')
-    await expect(page).toHaveURL(/\/ulangan$/)
+    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
 
     await page.getByRole('button', { name: 'Coba contoh soal' }).click()
     await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()
@@ -153,7 +160,7 @@ for (const viewport of [
     await expect(page.getByRole('heading', { name: 'Hasil contoh soal' })).toBeVisible()
     await expect(page.getByText(/dilewati/).first()).toBeVisible()
     await page.getByRole('button', { name: 'Selesai', exact: true }).click()
-    await expect(page).toHaveURL(/\/ulangan$/)
+    await expect(page).toHaveURL(/\/ujian\/jlpt$/)
   })
 
   test(`ujian: admin mengerjakan simulasi N5 bagian 1 dan 2 tanpa bantuan — ${viewport.width}`, async ({
@@ -162,6 +169,7 @@ for (const viewport of [
     await page.setViewportSize(viewport)
     const server = await signIn(page, true)
     await openExamSegment(page)
+    await page.getByRole('button', { name: 'Pilih level' }).click()
     await page.getByRole('button', { name: 'Mulai simulasi' }).click()
 
     await expect(page.getByRole('heading', { name: 'Kosakata dan huruf' })).toBeVisible()

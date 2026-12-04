@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { Button, Icon, IconButton } from '@/components/ui'
 import {
   bukuPawGroups,
@@ -23,6 +23,8 @@ import styles from './BukuPaw.module.css'
  */
 export function BukuPawScreen() {
   const navigate = useNavigate()
+  // Dibuka dari Belajar di rumah: Kembali cukup mundur satu langkah supaya riwayat browser tidak berputar.
+  const fromHome = Boolean((useLocation().state as { fromHome?: boolean } | null)?.fromHome)
   const { auth, user } = useAppState()
   const admin = useAdmin()
   const signedIn = auth.status === 'linked'
@@ -54,16 +56,13 @@ export function BukuPawScreen() {
         <IconButton
           icon="chevronLeft"
           label={t.bukuPaw.back}
-          onClick={() => navigate('/ujian/rumah')}
+          onClick={() => (fromHome ? navigate(-1) : navigate('/ujian/rumah', { replace: true }))}
         />
-        <span className={styles.topTitle}>{t.bukuPaw.title}</span>
+        <h1 className={styles.topTitle}>{t.bukuPaw.title}</h1>
       </header>
 
       <main className={styles.main}>
-        <section className={styles.intro}>
-          <h1 className={styles.title}>{t.bukuPaw.title}</h1>
-          <p className={styles.body}>{t.bukuPaw.intro}</p>
-        </section>
+        <p className={styles.body}>{t.bukuPaw.intro}</p>
 
         {!signedIn && (
           <section className={styles.guestCard} aria-label={t.bukuPaw.guestTitle}>
@@ -72,7 +71,14 @@ export function BukuPawScreen() {
               <h2 className={styles.guestTitle}>{t.bukuPaw.guestTitle}</h2>
             </div>
             <p className={styles.guestBody}>{t.bukuPaw.guestBody}</p>
-            <Button block onClick={() => navigate('/masuk')}>
+            <Button
+              block
+              onClick={() =>
+                navigate(
+                  user?.onboarding ? `/masuk?dari=${encodeURIComponent('/buku-paw')}` : '/masuk',
+                )
+              }
+            >
               {t.bukuPaw.guestCta}
             </Button>
           </section>
@@ -121,7 +127,7 @@ export function BukuPawScreen() {
                       {paw.ready ? (
                         signedIn ? (
                           <Button
-                            variant={isDone ? 'secondary' : 'primary'}
+                            variant="secondary"
                             loading={isBusy}
                             disabled={busyId !== null && !isBusy}
                             icon={<Icon name="download" size={16} />}

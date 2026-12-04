@@ -18,6 +18,7 @@ import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { PracticeExamRoute, StageExamSwitch } from '@/screens/exam/PhaseExamRoute'
 import { HomeCheckRoute } from '@/screens/exam/HomeCheckRoute'
+import { JlptRoute } from '@/screens/exam/JlptRoute'
 import { LevelExamRoute } from '@/screens/lesson/LevelExamRoute'
 import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
@@ -123,6 +124,7 @@ const routes: RouteObject[] = [
           { path: 'surat/:id', element: <LetterRoute /> },
           { path: 'ulangan/sesi', element: <ReviewSession /> },
           { path: 'ulangan/kilat', element: <FlashChallenge /> },
+          { path: 'ujian/jlpt', element: <JlptRoute /> },
           { path: 'ujian/simulasi-n5', element: <SimulationRoute /> },
           { path: 'ujian/contoh', element: <SampleRoute /> },
           { path: 'ujian/latihan/:stageId', element: <PracticeExamRoute /> },

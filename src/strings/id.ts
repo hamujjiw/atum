@@ -1040,11 +1040,11 @@ export const t = {
   streak: {
     heading: 'Hari belajar',
     studyToday: 'Mulai hari belajarmu dengan satu kegiatan.',
-    restedYesterday: 'Kemarin kamu istirahat, kucingmu ikut tidur siang. Harimu tetap aman.',
+    restedYesterday: 'Kemarin hari istirahat. Harimu aman.',
     restCard: (remaining: number, max: number, toEarn: number) =>
       remaining >= max
-        ? `Hari istirahat tersisa: ${remaining} dari ${max} · Sudah penuh`
-        : `Hari istirahat tersisa: ${remaining} dari ${max} · Terisi lagi setelah ${toEarn} hari belajar`,
+        ? `Istirahat tersisa ${remaining} dari ${max} · penuh`
+        : `Istirahat tersisa ${remaining} dari ${max} · terisi lagi setelah ${toEarn} hari belajar`,
     keepLearning: 'Lanjut belajar',
     title: (days: number) => (days > 0 ? `${days} hari beruntun` : 'Belum ada hari belajar'),
     body: 'Selesaikan satu kegiatan belajar setiap hari supaya jejakmu tidak putus.',
@@ -1135,6 +1135,12 @@ export const t = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'lulus' : 'belum lulus'}`,
     lockedLabel: 'Terkunci',
+    jlptTitle: 'Simulasi JLPT',
+    jlptMeta: 'N5 sampai N3',
+    jlptOpen: 'Pilih level',
+    jlptLevelLabel: 'Level JLPT',
+    jlptBody: 'Format mirip JLPT N5: kosakata, tata bahasa dan membaca, lalu mendengar.',
+    jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
     sampleTitle: 'Contoh soal',
     sampleMeta: (count: number) => `${count} soal · tanpa nilai`,
     sampleStart: 'Coba contoh soal',
@@ -1300,7 +1306,7 @@ export const t = {
   homeCheck: {
     cardTitle: 'Belajar di rumah',
     cardStart: 'Cek hasil belajar',
-    bookSoon: 'Buku Paw (PDF) segera hadir.',
+    book: 'Buku Paw (PDF)',
     title: 'Cek hasil belajar',
     steps: [
       'Centang Paw yang sudah kamu pelajari.',
@@ -1336,8 +1342,7 @@ export const t = {
   bukuPaw: {
     title: 'Buku Paw',
     back: 'Kembali',
-    intro:
-      'Cetak di kertas A4 atau baca dari layar sambil mencatat di buku tulis. Setiap halaman diberi penanda akunmu langsung di perangkat ini.',
+    intro: 'Cetak di A4 atau baca dari layar. Tiap halaman diberi penanda akunmu.',
     guestTitle: 'Masuk untuk mengunduh Buku Paw',
     guestBody:
       'Buku Paw PDF gratis untuk pengguna yang sudah masuk akun. Tidak ada data yang dikirim ke server saat mengunduh.',

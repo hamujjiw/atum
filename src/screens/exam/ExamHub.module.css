@@ -191,3 +191,76 @@
     transition: none;
   }
 }
+
+.center {
+  text-align: center;
+}
+
+/* Layar Simulasi JLPT: isinya menempel di atas, tidak didorong ke bawah seperti tombol Cek hasil belajar. */
+.jlptMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* Level yang belum tersedia: atum tidur di tengah ruang yang tersisa. */
+.soon {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-8);
+}
+
+.soonText {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--type-body);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  text-align: center;
+}
+
+/* Panel N5: atum dan penjelasan di tengah ruang yang tersisa, tombol di bawah. */
+.n5 {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.n5 .bar,
+.historyBox {
+  align-self: stretch;
+}
+
+.n5 .status {
+  align-self: center;
+}
+
+.n5Foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Desktop: isi dan tombol jadi satu blok, tombol tepat di bawah penjelasan. */
+@media (min-width: 1024px) {
+  .n5 {
+    flex: 0 0 auto;
+    padding-top: var(--space-8);
+  }
+
+  .n5Foot {
+    margin-top: var(--space-4);
+  }
+}

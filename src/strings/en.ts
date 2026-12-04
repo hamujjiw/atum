@@ -1010,12 +1010,11 @@ export const t: Strings = {
   streak: {
     heading: 'Streak',
     studyToday: 'Start today with one study activity.',
-    restedYesterday:
-      'You took a rest day yesterday, so your cat napped too. Your streak is still safe.',
+    restedYesterday: 'Rest day yesterday. Your streak is safe.',
     restCard: (remaining: number, max: number, toEarn: number) =>
       remaining >= max
-        ? `Rest days left: ${remaining} of ${max} · Full`
-        : `Rest days left: ${remaining} of ${max} · Refills after ${toEarn} study ${plural(toEarn, 'day', 'days')}`,
+        ? `Rest days left ${remaining} of ${max} · full`
+        : `Rest days left ${remaining} of ${max} · refills after ${toEarn} study ${plural(toEarn, 'day', 'days')}`,
     keepLearning: 'Keep learning',
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
@@ -1109,6 +1108,12 @@ export const t: Strings = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'passed' : 'not passed yet'}`,
     lockedLabel: 'Locked',
+    jlptTitle: 'JLPT simulation',
+    jlptMeta: 'N5 to N3',
+    jlptOpen: 'Choose a level',
+    jlptLevelLabel: 'JLPT level',
+    jlptBody: 'Same format as JLPT N5: vocabulary, grammar and reading, then listening.',
+    jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
     sampleMeta: (count: number) => `${count} questions · not scored`,
     sampleStart: 'Try sample questions',
@@ -1273,7 +1278,7 @@ export const t: Strings = {
   homeCheck: {
     cardTitle: 'Study at home',
     cardStart: 'Check what I learned',
-    bookSoon: 'Paw books (PDF) are coming soon.',
+    book: 'Paw books (PDF)',
     title: 'Check what I learned',
     steps: [
       'Tick the Paws you studied.',
@@ -1309,8 +1314,7 @@ export const t: Strings = {
   bukuPaw: {
     title: 'Paw Books',
     back: 'Back',
-    intro:
-      'Print on A4 paper or read on screen with a notebook. Each page is stamped with your account right in your browser.',
+    intro: 'Print on A4 or read on screen. Each page carries your account mark.',
     guestTitle: 'Sign in to download Paw Books',
     guestBody:
       'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
