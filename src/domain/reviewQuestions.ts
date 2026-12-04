@@ -36,40 +36,58 @@ function pool(items: Item[], target: Item, learned: Set<string>): Item[] {
   return same.filter((item) => learned.has(item.id))
 }
 
+/**
+ * Simpanan bersama satu penyusunan ulangan. `quick` melewati pengurutan pengecoh: cukup untuk menghitung soal mana
+ * yang bisa dibuat (jumlah ulangan di bar atas), tanpa menyusun pengecoh terbaik untuk ribuan kata.
+ */
+export interface DistractorCache {
+  ranked: Map<string, Item[]>
+  pools: Map<string, Item[]>
+  quick?: boolean
+}
+
 export function distractors(
   items: Item[],
   target: Item,
   learned: Set<string>,
   pick: (item: Item) => string,
   key: (item: Item) => string = pick,
-  ranked?: Map<string, Item[]>,
+  cache?: DistractorCache,
 ) {
   const confusable = confusablesOf(target.jp)
     .map((jp) => items.find((item) => item.jp === jp && item.type === 'kana'))
     .filter((item): item is Item => Boolean(item))
   const known = confusable.filter((item) => learned.has(item.id))
-  const rest = pool(items, target, learned).filter((item) => !known.includes(item))
+  let candidates = cache?.pools.get(target.id)
+  if (!candidates) {
+    candidates = pool(items, target, learned)
+    cache?.pools.set(target.id, candidates)
+  }
+  const rest = candidates.filter((item) => !known.includes(item))
   const mode = pick(target) === target.jp ? 'jp' : 'meaning'
-  const rank = () =>
-    rankDistractors(rest, (candidate) => scoreItemDistractor(target, candidate, mode))
   // Satu butir ulangan memanggil ini beberapa kali (memeriksa cukup pilihan, lalu membuatnya); urutannya sama.
   const cacheKey = `${target.id}|${mode}`
-  let orderedRest = target.type === 'vocab' ? ranked?.get(cacheKey) : shuffle(rest)
+  let orderedRest = target.type === 'vocab' && !cache?.quick ? cache?.ranked.get(cacheKey) : rest
   if (!orderedRest) {
-    orderedRest = rank()
-    ranked?.set(cacheKey, orderedRest)
+    orderedRest = rankDistractors(rest, (candidate) => scoreItemDistractor(target, candidate, mode))
+    cache?.ranked.set(cacheKey, orderedRest)
+  } else if (orderedRest === rest && target.type !== 'vocab') {
+    orderedRest = shuffle(rest)
   }
-  const chosen = [...sample(known, 2), ...shuffle(known), ...orderedRest]
   const seen = new Set([key(target)])
-  return chosen
-    .filter((item) => {
+  const chosen: string[] = []
+  // Berhenti di pengecoh ketiga: kandidat bisa ribuan kata, dan ejaan tiap kata dihitung ulang.
+  for (const list of [sample(known, 2), shuffle(known), orderedRest])
+    for (const item of list) {
+      if (chosen.length === 3) return chosen
+      const value = pick(item)
+      if (!value) continue
       const spelling = key(item)
-      if (!pick(item) || seen.has(spelling)) return false
+      if (seen.has(spelling)) continue
       seen.add(spelling)
-      return true
-    })
-    .slice(0, 3)
-    .map(pick)
+      chosen.push(value)
+    }
+  return chosen
 }
 
 type WordFormat = 'meaning' | 'pick' | 'listen' | 'type'
@@ -141,12 +159,13 @@ export function buildReviewQuestions(
   voiced?: (text: string) => boolean,
   pool: Question[] = [],
   fallbackIds: readonly string[] = [],
+  quick = false,
 ): Question[] {
   const learned = new Set([...Object.keys(srs), ...fallbackIds])
   const items = Object.values(dictionary).filter((item) => learned.has(item.id))
   const used = new Set<Question>()
   const kanji = learnedKanjiOf(srs)
-  const ranked = new Map<string, Item[]>()
+  const cache: DistractorCache = { ranked: new Map(), pools: new Map(), quick }
 
   const questions = itemIds.flatMap((id): Question[] => {
     const item = dictionary[id]
@@ -166,7 +185,7 @@ export function buildReviewQuestions(
             ? exerciseSpelling(other.jp, other.kana ?? other.audioText, kanji)
             : value
         },
-        ranked,
+        cache,
       )
     const enough = (pick: (other: Item) => string) => choices(pick).length === 3
 
