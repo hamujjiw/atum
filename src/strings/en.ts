@@ -1290,7 +1290,8 @@ export const t: Strings = {
     levelLocked: 'Opens once every N5 Paw is done',
     next: 'Continue',
     pickTitle: 'Which Paws have you studied?',
-    group: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    group: (stage: number) => `Stage ${stage}`,
+    cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
     summary: (questions: number, listen: number, read: number, write: number) =>

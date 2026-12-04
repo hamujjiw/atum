@@ -124,10 +124,17 @@
 }
 
 .groupTitle {
-  padding: 0 var(--space-1);
+  /* float membuat legend duduk di dalam kartu, bukan menumpang di garis tepinya. */
+  float: left;
+  width: 100%;
+  padding: var(--space-1) 0;
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
+}
+
+.groupTitle + * {
+  clear: both;
 }
 
 .paw {

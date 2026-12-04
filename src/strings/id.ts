@@ -1318,7 +1318,8 @@ export const t = {
     levelLocked: 'Terbuka setelah semua Paw N5 tuntas',
     next: 'Lanjut',
     pickTitle: 'Paw mana yang sudah kamu pelajari?',
-    group: (city: string, stage: number) => `${city} · Tahap ${stage}`,
+    group: (stage: number) => `Tahap ${stage}`,
+    cityLabel: 'Pilih kota',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     tags: { app: 'Lewat app', home: 'Lolos dari rumah', wait: 'Coba lagi besok' },
     summary: (questions: number, listen: number, read: number, write: number) =>
