@@ -110,9 +110,9 @@ export function Profile() {
   const navigate = useNavigate()
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [activity, setActivity] = useState<'calendar' | 'xp'>('calendar')
-  const [sheet, setSheet] = useState<'activity' | 'badges' | 'look' | 'streak' | 'install' | null>(
-    null,
-  )
+  const [sheet, setSheet] = useState<
+    'activity' | 'badges' | 'look' | 'streak' | 'install' | 'readiness' | null
+  >(null)
   const { mode: installMode, install: installApp } = useInstallPrompt()
   const { auth, user, progress, srs } = useAppState()
   const stats = useStats()
@@ -215,7 +215,11 @@ export function Profile() {
               />
               {n5Readiness && (
                 <>
-                  <ul className={styles.readiness}>
+                  <button
+                    type="button"
+                    className={styles.readiness}
+                    onClick={() => setSheet('readiness')}
+                  >
                     {[
                       {
                         key: 'ready',
@@ -242,7 +246,7 @@ export function Profile() {
                         full: t.profile.n5SimLabel(n5Readiness.bestSimPercent),
                       },
                     ].map(({ key, value, label, full }) => (
-                      <li
+                      <span
                         key={key}
                         className={cx(
                           styles.readinessCell,
@@ -256,10 +260,10 @@ export function Profile() {
                         <span className={styles.readinessLabel} aria-hidden="true">
                           {label}
                         </span>
-                      </li>
+                      </span>
                     ))}
-                  </ul>
-                  <p className={styles.readinessNote}>{t.profile.n5ReadinessNote}</p>
+                    <span className="sr-only">{t.profile.n5ReadinessMore}</span>
+                  </button>
                 </>
               )}
               {levelExam?.unlocked && (
@@ -478,6 +482,17 @@ export function Profile() {
           <Icon name="chevronRight" size={20} className={page.muted} />
         </button>
       </div>
+      <BottomSheet
+        open={sheet === 'readiness'}
+        onClose={() => setSheet(null)}
+        title={t.profile.n5ReadinessTitle}
+      >
+        <ul className={styles.readinessHelp}>
+          {t.profile.n5ReadinessHelp.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </BottomSheet>
       <BottomSheet
         open={sheet === 'activity'}
         onClose={() => setSheet(null)}

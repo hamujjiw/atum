@@ -1327,7 +1327,14 @@ export const t: Strings = {
     n5MemoryLabel: (done: number, total: number) => `N5 memory: ${done} of ${total}`,
     n5SimLabel: (percent: number | null) =>
       percent === null ? 'N5 simulation not tried yet' : `Best N5 simulation ${percent}%`,
-    n5ReadinessNote: 'An estimate from your practice, not a pass guarantee.',
+    n5ReadinessMore: 'Tap for details',
+    n5ReadinessTitle: 'N5 readiness',
+    n5ReadinessHelp: [
+      'Readiness: an estimate from your finished N5 Paws, memory, and best simulation score.',
+      'Memory: N5 words and kanji you already remember in Review.',
+      'Simulation: your best N5 simulation score.',
+      'It’s an estimate from your practice, not a pass guarantee for the official exam.',
+    ],
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
     seeMonth: 'See your monthly progress',

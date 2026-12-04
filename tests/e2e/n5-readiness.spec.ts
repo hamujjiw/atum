@@ -85,13 +85,14 @@ test('Profil menampilkan perkiraan kesiapan materi N5 tanpa menjanjikan lulus uj
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/profil')
 
-  const cells = page.locator('section[aria-labelledby="perjalanan"] ul li')
-  await expect(cells).toHaveCount(3)
-  await expect(cells.nth(0)).toContainText(/Perkiraan kesiapan materi N5 \d+%/)
-  await expect(cells.nth(2)).toContainText('Simulasi N5 terbaik 75%')
-  await expect(cells.nth(2)).toContainText('75%')
-  await expect(
-    page.getByText('Perkiraan dari latihanmu, bukan jaminan lulus.', { exact: true }),
-  ).toBeVisible()
+  const readiness = page.getByRole('button', { name: /Perkiraan kesiapan materi N5 \d+%/ })
+  await expect(readiness).toContainText('Simulasi N5 terbaik 75%')
+  await expect(readiness).toContainText('75%')
+  // Catatan "bukan jaminan lulus" tidak tampil di kartu, hanya di lembar penjelasan.
+  await expect(page.getByText(/bukan jaminan lulus/)).toBeHidden()
+  await readiness.click()
+  const sheet = page.getByRole('dialog', { name: 'Kesiapan N5' })
+  await expect(sheet.getByText(/bukan jaminan lulus ujian resmi/)).toBeVisible()
+  await page.keyboard.press('Escape')
   await expectNoHorizontalScroll(page)
 })

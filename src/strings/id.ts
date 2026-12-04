@@ -1353,7 +1353,14 @@ export const t = {
     n5MemoryLabel: (done: number, total: number) => `Hafalan N5: ${done} dari ${total}`,
     n5SimLabel: (percent: number | null) =>
       percent === null ? 'Simulasi N5 belum dicoba' : `Simulasi N5 terbaik ${percent}%`,
-    n5ReadinessNote: 'Perkiraan dari latihanmu, bukan jaminan lulus.',
+    n5ReadinessMore: 'Ketuk untuk penjelasan',
+    n5ReadinessTitle: 'Kesiapan N5',
+    n5ReadinessHelp: [
+      'Kesiapan: perkiraan dari Paw N5 yang selesai, hafalan, dan nilai simulasi terbaikmu.',
+      'Hafalan: kata dan kanji N5 yang sudah kamu ingat di Ulangan.',
+      'Simulasi: nilai terbaik Simulasi N5.',
+      'Ini perkiraan dari latihanmu, bukan jaminan lulus ujian resmi.',
+    ],
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
     seeMonth: 'Lihat progres bulananmu',
