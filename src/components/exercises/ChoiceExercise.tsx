@@ -234,6 +234,9 @@ export function ChoiceExercise({
 
   const title = questionTitle(question)
   const spoken = 'prompt' in question && 'jp' in question.prompt ? (question.prompt.jp ?? '') : ''
+  // Kata pembawa yang dikosongkan (□車) tidak diberi furigana: bacaan huruf sisanya bergantung pada kata utuhnya
+  // (でんしゃ, bukan くるま), dan suaranya sudah membacakan kata itu.
+  const blanked = question.type === 'L04' && Boolean(question.prompt.audioText)
   const spokenAudio =
     question.type === 'L04' && question.prompt.audioText ? question.prompt.audioText : spoken
   const single = kanjiDrill && [...spoken].length <= 2
@@ -272,8 +275,8 @@ export function ChoiceExercise({
         text={spoken || undefined}
         audio={spoken && !question.reading ? spokenAudio : undefined}
         newIds={newIds}
-        hints={!question.reading}
-        furigana={!question.reading}
+        hints={!question.reading && !blanked}
+        furigana={!question.reading && !blanked}
         kanji={single}
       />
     )
