@@ -56,14 +56,11 @@ export function BukuPawScreen() {
           label={t.bukuPaw.back}
           onClick={() => navigate('/ujian/rumah')}
         />
-        <span className={styles.topTitle}>{t.bukuPaw.title}</span>
+        <h1 className={styles.topTitle}>{t.bukuPaw.title}</h1>
       </header>
 
       <main className={styles.main}>
-        <section className={styles.intro}>
-          <h1 className={styles.title}>{t.bukuPaw.title}</h1>
-          <p className={styles.body}>{t.bukuPaw.intro}</p>
-        </section>
+        <p className={styles.body}>{t.bukuPaw.intro}</p>
 
         {!signedIn && (
           <section className={styles.guestCard} aria-label={t.bukuPaw.guestTitle}>
@@ -121,7 +118,7 @@ export function BukuPawScreen() {
                       {paw.ready ? (
                         signedIn ? (
                           <Button
-                            variant={isDone ? 'secondary' : 'primary'}
+                            variant="secondary"
                             loading={isBusy}
                             disabled={busyId !== null && !isBusy}
                             icon={<Icon name="download" size={16} />}

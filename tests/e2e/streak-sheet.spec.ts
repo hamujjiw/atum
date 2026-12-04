@@ -88,9 +88,7 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
           .last(),
       ).toHaveAttribute('aria-label', `Hari ini: ${scenario.studied ? 'sudah belajar' : 'belum'}`)
       await expect(
-        sheet(page).getByText(
-          'Hari istirahat tersisa: 0 dari 2 · Terisi lagi setelah 4 hari belajar',
-        ),
+        sheet(page).getByText('Istirahat tersisa 0 dari 2 · terisi lagi setelah 4 hari belajar'),
       ).toBeVisible()
       await expect(sheet(page).getByText('Rekor terpanjang 9 hari')).toBeVisible()
       await expect(sheet(page).getByText('Mulai hari belajarmu dengan satu kegiatan.')).toHaveCount(
@@ -217,7 +215,7 @@ test('hari istirahat (a): belajar 4 hari berturut-turut memberi 1 hari istirahat
   await page.getByRole('banner').getByRole('button', { name: '4 hari beruntun' }).click()
   await expect(sheet(page).getByRole('img')).toHaveAttribute('aria-label', '4 hari beruntun')
   await expect(
-    sheet(page).getByText('Hari istirahat tersisa: 1 dari 2 · Terisi lagi setelah 4 hari belajar'),
+    sheet(page).getByText('Istirahat tersisa 1 dari 2 · terisi lagi setelah 4 hari belajar'),
   ).toBeVisible()
 })
 
@@ -242,11 +240,9 @@ test('hari istirahat (b): bolong 1 hari dengan saldo 1 menjaga angka dan menanda
   await page.goto('/belajar')
   await page.getByRole('banner').getByRole('button', { name: '4 hari beruntun' }).click()
   await expect(sheet(page).getByRole('img')).toHaveAttribute('aria-label', '4 hari beruntun')
+  await expect(sheet(page).getByText('Kemarin hari istirahat. Harimu aman.')).toBeVisible()
   await expect(
-    sheet(page).getByText('Kemarin kamu istirahat, kucingmu ikut tidur siang. Harimu tetap aman.'),
-  ).toBeVisible()
-  await expect(
-    sheet(page).getByText('Hari istirahat tersisa: 0 dari 2 · Terisi lagi setelah 4 hari belajar'),
+    sheet(page).getByText('Istirahat tersisa 0 dari 2 · terisi lagi setelah 4 hari belajar'),
   ).toBeVisible()
   const restItem = sheet(page).locator('[role="listitem"][data-rest="true"]')
   await expect(restItem).toHaveCount(1)
@@ -309,7 +305,7 @@ test('hari istirahat (c): bolong 2 hari dengan saldo 1 memulai rangkaian dari 1 
   await page.getByRole('banner').getByRole('button', { name: '1 hari beruntun' }).click()
   await expect(sheet(page).getByRole('img')).toHaveAttribute('aria-label', '1 hari beruntun')
   await expect(
-    sheet(page).getByText('Hari istirahat tersisa: 1 dari 2 · Terisi lagi setelah 3 hari belajar'),
+    sheet(page).getByText('Istirahat tersisa 1 dari 2 · terisi lagi setelah 3 hari belajar'),
   ).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(saved.user.stats).toMatchObject({
