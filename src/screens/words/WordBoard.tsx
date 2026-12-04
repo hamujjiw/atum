@@ -129,7 +129,11 @@ export function WordBoard() {
             </Button>
           )}
           {canFlash ? (
-            <Button block variant="secondary" onClick={() => navigate('/ulangan/kilat')}>
+            <Button
+              block
+              variant="secondary"
+              onClick={() => navigate('/ulangan/kilat', { state: { from: '/kata' } })}
+            >
               {t.kana.flashTitle}
             </Button>
           ) : (

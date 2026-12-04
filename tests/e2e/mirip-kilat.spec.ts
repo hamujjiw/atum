@@ -96,7 +96,7 @@ test('kanji mirip dan kilat kanji: soal dari kelompok yang sama, tanpa furigana 
   await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
   await page.getByRole('button', { name: 'Kilat 1 menit', exact: true }).click()
   await expect(page).toHaveURL(/\/kana\/kilat\/kanji$/)
-  await expect(page.getByText(/Tebak bacaan & arti kanji/)).toBeVisible()
+  await expect(page.getByText('60 detik', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Mulai', exact: true }).click()
   await expect(
     page.getByRole('group', { name: 'Jawabanmu', exact: true }).getByRole('button').first(),

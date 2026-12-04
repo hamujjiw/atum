@@ -75,7 +75,7 @@ test('bahasa bisa diganti di pengaturan dan progres tetap ada', async ({ page })
   )
 
   await page.goto('/pengaturan')
-  await page.getByRole('radio', { name: 'Bahasa Indonesia' }).click()
+  await page.getByRole('radio', { name: 'Indonesia', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Pengaturan', level: 1 })).toBeVisible()
   await page.goto('/belajar')
   await expect(toe).toHaveAttribute('aria-label', /^Pelajaran 1, .+, selesai$/)

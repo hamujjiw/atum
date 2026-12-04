@@ -433,23 +433,40 @@ export function planKanjiConfusableSession(
     return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
   })
 
+  const words = new Set(Object.values(dictionary).map((entry) => entry.jp))
   const questions: ChoiceQuestionL04[] = []
   for (const { item, mates } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
+    const prompt = confusablePrompt(item)
+    // Pengecoh yang ikut membentuk kata asli di kotak kosong (□い: 近い dan 遠い) membuat soal punya dua jawaban.
+    const blank = prompt.audioText ? prompt.jp : undefined
     const distractors = shuffle(mates)
       .map((mate) => mate.jp)
       .filter((jp, index, list) => jp !== item.jp && list.indexOf(jp) === index)
+      .filter((jp) => !blank || !words.has(blank.replace('□', jp)))
       .slice(0, 3)
     if (distractors.length === 0) continue
     questions.push({
       id: nextId(),
       type: 'L04',
-      prompt: { id: meaningOf(item), jp: kanjiGlyphReading(item) },
+      prompt,
       choices: shuffle([item.jp, ...distractors]),
       answer: item.jp,
       items: [item.id],
     })
   }
   return { questions, freshIds: [] }
+}
+
+/**
+ * Soal kanji mirip memakai kata pembawa (説明 → □明, せつめい) supaya suaranya rekaman kata utuh, bukan bacaan
+ * potongan seperti せつ yang tidak punya rekaman. Kanji yang berdiri sendiri (本) cukup bacaannya.
+ */
+function confusablePrompt(item: Item): ChoiceQuestionL04['prompt'] {
+  const carrier = item.carrier
+  if (!carrier || carrier.jp === item.jp || !carrier.jp.includes(item.jp))
+    return { id: meaningOf(item), jp: kanjiGlyphReading(item) }
+  const kana = carrier.kana.split('・')[0] ?? carrier.kana
+  return { id: carrier.meaning, jp: carrier.jp.replace(item.jp, '□'), audioText: kana }
 }
 
 function learnedFlashKanji(dictionary: Record<string, Item>, srs: Record<string, SrsItem>): Item[] {

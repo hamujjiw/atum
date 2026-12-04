@@ -425,6 +425,26 @@ test('Sesi Paw: drill L03 punya audio (bukan showAudio: false) dan patuh bare/NO
   ).toBeNull()
 })
 
+test('kanji mirip: suara otomatis kata pembawa memakai kata utuh, bukan teks berkotak', () => {
+  expect(
+    resolveChoiceAutoAudio({
+      question: {
+        id: 'mirip-1',
+        type: 'L04',
+        prompt: { id: 'besar', jp: '□きい', audioText: 'おおきい' },
+        choices: ['大', '犬', '太'],
+        answer: '大',
+        items: ['kanji:大'],
+      },
+      autoAudio: true,
+      aidAudio: true,
+      introducing: false,
+      kanaDrill: false,
+      letterAudio: false,
+    }),
+  ).toEqual({ text: 'おおきい' })
+})
+
 test('Mobile 390x844 Paw 01: posisi judul & kartu soal tidak nge-jump (<= 1px) saat feedback benar/salah muncul, termasuk L05 Match', async ({
   page,
 }) => {

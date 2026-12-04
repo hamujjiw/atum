@@ -145,6 +145,8 @@ export const t: Strings = {
     label: 'Language',
     names: { id: 'Bahasa Indonesia', en: 'English' },
     short: { id: 'ID', en: 'EN' },
+    /** Pilihan bahasa di Pengaturan, sependek pilihan lainnya. */
+    setting: { id: 'Indonesia', en: 'English' },
     question: {
       id: 'Mau belajar pakai bahasa apa?',
       en: 'Which language do you want to learn in?',
@@ -1046,11 +1048,11 @@ export const t: Strings = {
     practiceDone: 'Practice done!',
     flash: {
       name: 'Speed challenge',
-      body: 'Answer as many as you can in 60 seconds. Every 5-answer combo adds 2 seconds.',
+      body: '60 seconds',
       scopeLabel: 'Questions from',
-      scopes: { recent: 'Recently learned', all: 'All words' },
+      scopes: { recent: 'Latest', all: 'All' },
+      scopeNote: "Only words you've learned.",
       best: (score: number) => `Best score: ${score}`,
-      noBest: 'No best score yet. Go set one!',
       start: 'Start',
       seconds: (count: number) => `${count} seconds`,
       timeLabel: 'Time left',
@@ -1090,9 +1092,8 @@ export const t: Strings = {
     simLocked: (done: number, total: number) => `Finish the N5 Paws first · ${done} / ${total}`,
     simStart: 'Start simulation',
     practiceStart: 'Start practice',
-    simReady: 'Official attempt: you pass with 70% overall and at least 55% in each part.',
     simPassed: (score: number) => `Passed · ${score}%`,
-    simPractice: "You've passed. From now on the simulation is practice.",
+    simPractice: 'Practice mode now.',
     simCooling: (hours: number) =>
       `Next official attempt in ${hours} hours. You can practice freely meanwhile.`,
     historyTitle: 'Past attempts',
@@ -1159,13 +1160,10 @@ export const t: Strings = {
     sectionMeta: (count: number, minutes: number) => `${count} questions · ${minutes} minutes`,
     sampleMetaShort: (count: number) => `${count} questions · no timer`,
     rules: {
-      saved: 'Your answer is saved when you pick it. Right and wrong show at the end.',
-      flag: 'Flag questions you want to check again, and jump around by number.',
-      time: 'When time runs out, unanswered questions count as wrong.',
-      bare: "No furigana, romaji, or hints. You can't reopen this part once it's done.",
-      sample: "Sample questions aren't scored and don't change your progress.",
-      listenOnce: 'Each recording plays once, with no text and no replay.',
-      noBack: "You can't go back to earlier questions. Not sure? Just skip.",
+      time: 'Blank answers count as wrong when time runs out.',
+      bare: "No hints. You can't retake this part.",
+      listenOnce: 'Each recording plays once.',
+      noBack: "You can't go back. Not sure? Skip it.",
     },
     listenPlaying: 'Recording playing',
     listenDone: 'Recording finished',
@@ -1199,12 +1197,8 @@ export const t: Strings = {
     cityExam: (city: string) => `${city} city exam`,
     practiceTitle: 'Stage exam practice',
     practiceCity: (city: string, count: number) => `${city} · ${count} exams`,
-    practiceMeta: "Retake stage and city exams you've cleared. Your progress stays the same.",
     practiceNone: 'Nothing to practice yet. Clear a stage on the map first.',
-    practiceLocked: (count: number) =>
-      count
-        ? `${count} more unlock once you clear their stages.`
-        : 'Everything is open for practice.',
+    practiceLocked: (count: number) => (count ? `${count} more locked` : 'All open'),
     stageExam: (stage: number, city: string) => `${city} stage ${stage} exam`,
     shareTitle: 'N5 Simulation Result',
     startSection: (part: number) => `Start part ${part}`,
@@ -1270,15 +1264,13 @@ export const t: Strings = {
 
   homeCheck: {
     cardTitle: 'Study at home',
-    cardBody:
-      'Studied on your own? Prove it with a short test and the Paw gets marked on your map.',
     cardStart: 'Check what I learned',
     bookSoon: 'Paw books (PDF) are coming soon.',
     title: 'Check what I learned',
     steps: [
       'Tick the Paws you studied.',
-      'Take a short test, 3 to 4 questions per Paw.',
-      'At most one mistake per Paw and that Paw is marked done.',
+      'Short test per Paw.',
+      'Pass and the Paw is marked on the map.',
     ],
     levelLabel: 'Pick a level',
     level: (level: string, first: number, last: number) => `${level} · Paw ${first} to ${last}`,
@@ -1648,8 +1640,8 @@ export const t: Strings = {
     kanjiConfusableLocked: 'No similar pairs yet',
     kanjiFlashLocked: 'Learn 4 kanji first',
     flashTitle: '1-min quiz',
-    flashBody: '60 seconds · Characters & short words',
-    kanjiFlashBody: '60 seconds · Kanji readings & meanings',
+    flashBody: '60 seconds',
+    kanjiFlashBody: '60 seconds',
     flashBest: (score: number) => `60 seconds · Best score ${score}`,
     learnLabel: (script: string) => `Learn ${script.toLowerCase()}`,
     practiceLabel: (script: string) => `Practice ${script.toLowerCase()}`,

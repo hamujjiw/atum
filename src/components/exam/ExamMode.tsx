@@ -426,19 +426,18 @@ export function ExamMode({
               : t.exam.sampleMetaShort(section.questions.length)}
           </p>
         </div>
-        <ul className={styles.card}>
-          <Rule icon="check">{t.exam.rules.saved}</Rule>
-          {listening ? (
-            <>
-              <Rule icon="volume">{t.exam.rules.listenOnce}</Rule>
-              <Rule icon="chevronRight">{t.exam.rules.noBack}</Rule>
-            </>
-          ) : (
-            <Rule icon="flag">{t.exam.rules.flag}</Rule>
-          )}
-          {timed && <Rule icon="clock">{t.exam.rules.time}</Rule>}
-          <Rule icon="lock">{sample ? t.exam.rules.sample : t.exam.rules.bare}</Rule>
-        </ul>
+        {!sample && (
+          <ul className={styles.card}>
+            {listening && (
+              <>
+                <Rule icon="volume">{t.exam.rules.listenOnce}</Rule>
+                <Rule icon="chevronRight">{t.exam.rules.noBack}</Rule>
+              </>
+            )}
+            {timed && <Rule icon="clock">{t.exam.rules.time}</Rule>}
+            <Rule icon="lock">{t.exam.rules.bare}</Rule>
+          </ul>
+        )}
         {!sample && (
           <ol className={styles.parts}>
             {ids.map((id, index) => (

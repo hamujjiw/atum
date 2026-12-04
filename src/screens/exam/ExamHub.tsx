@@ -51,7 +51,6 @@ export function ExamHub() {
             <h2 id="home-title" className={styles.cardTitle}>
               {t.homeCheck.cardTitle}
             </h2>
-            <p className={styles.meta}>{t.homeCheck.cardBody}</p>
           </div>
         </div>
         <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
@@ -96,9 +95,11 @@ export function ExamHub() {
                 {t.exam.simPassed(Math.round(sim.best * 100))}
               </span>
             )}
-            <p className={styles.meta}>
-              {sim.passed ? t.exam.simPractice : hours ? t.exam.simCooling(hours) : t.exam.simReady}
-            </p>
+            {(sim.passed || hours > 0) && (
+              <p className={styles.meta}>
+                {sim.passed ? t.exam.simPractice : t.exam.simCooling(hours)}
+              </p>
+            )}
             {recent.length > 0 && (
               <div>
                 <h3 className={styles.subTitle}>{t.exam.historyTitle}</h3>
@@ -156,7 +157,6 @@ export function ExamHub() {
             <h2 id="practice-title" className={styles.cardTitle}>
               {t.exam.practiceTitle}
             </h2>
-            <p className={styles.meta}>{t.exam.practiceMeta}</p>
           </div>
         </div>
         {practiceCities.map(([city, entries], index) => (

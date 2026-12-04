@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import player from '@/components/player/Player.module.css'
 import { Segmented } from '@/components/app/Segmented'
@@ -38,6 +38,9 @@ interface Run {
 /** Tantangan kilat (tugas 23): 60 detik, soal datang terus, jawaban langsung dinilai tanpa lembar umpan balik. */
 export function FlashChallenge() {
   const navigate = useNavigate()
+  // Dibuka dari tab Kata atau Ulangan: tutup kembali ke tab asalnya.
+  const origin = (useLocation().state as { from?: string } | null)?.from ?? '/ulangan'
+  const leave = () => navigate(origin)
   const { user, progress } = useAppState()
   const autoAudio = user?.settings.autoAudio ?? true
   const srs = useActiveSrs()
@@ -115,7 +118,7 @@ export function FlashChallenge() {
         <Button block onClick={start} autoFocus>
           {t.review.flash.again}
         </Button>
-        <Button block variant="ghost" onClick={() => navigate('/ulangan')}>
+        <Button block variant="ghost" onClick={leave}>
           {t.review.flash.back}
         </Button>
       </>
@@ -154,15 +157,16 @@ export function FlashChallenge() {
     return (
       <div className={player.screen}>
         <div className={player.top}>
-          <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
+          <IconButton icon="close" label={t.common.close} onClick={leave} />
         </div>
         <div className={styles.intro}>
           <span className={styles.introIcon}>
             <Icon name="bolt" size={40} />
           </span>
           <h1 className={styles.title}>{t.review.flash.name}</h1>
-          <p className={styles.muted}>{t.review.flash.body}</p>
+          <p className={styles.muted}>{best > 0 ? t.kana.flashBest(best) : t.review.flash.body}</p>
           <Segmented<FlashScope>
+            className={styles.scope}
             label={t.review.flash.scopeLabel}
             value={scope}
             options={(['recent', 'all'] as const).map((value) => ({
@@ -171,9 +175,7 @@ export function FlashChallenge() {
             }))}
             onChange={setScope}
           />
-          <span className={styles.best}>
-            {best > 0 ? t.review.flash.best(best) : t.review.flash.noBest}
-          </span>
+          <p className={styles.muted}>{t.review.flash.scopeNote}</p>
         </div>
         <div className={player.foot}>
           <Button block onClick={start}>
@@ -188,7 +190,7 @@ export function FlashChallenge() {
   return (
     <div className={player.screen}>
       <div className={player.top}>
-        <IconButton icon="close" label={t.common.close} onClick={() => navigate('/ulangan')} />
+        <IconButton icon="close" label={t.common.close} onClick={leave} />
         <div className={styles.timer}>
           <ProgressBar
             value={Math.min(1, left / (FLASH_SECONDS * 1000))}
