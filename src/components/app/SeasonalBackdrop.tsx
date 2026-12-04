@@ -335,103 +335,155 @@ const MEADOW_MARKS = [
   { x: 324, y: 122, scale: 0.94 },
 ]
 
-const NIGHT_STARS = [
-  { x: 38, y: 34, r: 2.2 },
-  { x: 96, y: 20, r: 1.6 },
-  { x: 152, y: 46, r: 1.5 },
-  { x: 274, y: 26, r: 1.8 },
-  { x: 358, y: 92, r: 1.6 },
-  { x: 54, y: 112, r: 1.7 },
+type StarSpec = {
+  x: number
+  y: number
+  r: number
+  tone: 'a' | 'b' | 'c' | 'w'
+  op: number
+  glow?: boolean
+}
+
+// Tersebar penuh pada kanvas 800x300 (ponsel memotong tengah x=238..562, desktop menampilkan penuh 0..800).
+const NIGHT_STARS: StarSpec[] = [
+  // Sayap kiri (tampil di desktop, di belakang logo atum)
+  { x: 28, y: 26, r: 1.0, tone: 'w', op: 0.82 },
+  { x: 64, y: 54, r: 1.3, tone: 'b', op: 0.84, glow: true },
+  { x: 96, y: 20, r: 0.85, tone: 'c', op: 0.72 },
+  { x: 128, y: 72, r: 1.1, tone: 'a', op: 0.78 },
+  { x: 158, y: 34, r: 1.25, tone: 'w', op: 0.86, glow: true },
+  { x: 190, y: 88, r: 0.95, tone: 'b', op: 0.76 },
+  { x: 218, y: 42, r: 1.15, tone: 'c', op: 0.8 },
+  { x: 48, y: 124, r: 1.0, tone: 'a', op: 0.66 },
+  { x: 112, y: 146, r: 1.2, tone: 'b', op: 0.72 },
+  { x: 176, y: 132, r: 0.9, tone: 'w', op: 0.68 },
+  { x: 76, y: 184, r: 1.05, tone: 'c', op: 0.56 },
+  { x: 208, y: 176, r: 1.1, tone: 'a', op: 0.62 },
+  // Bagian tengah (tampil di ponsel & desktop)
+  { x: 252, y: 24, r: 1.05, tone: 'w', op: 0.88 },
+  { x: 274, y: 56, r: 1.35, tone: 'a', op: 0.86, glow: true },
+  { x: 294, y: 18, r: 0.8, tone: 'w', op: 0.72 },
+  { x: 318, y: 38, r: 1.25, tone: 'b', op: 0.88, glow: true },
+  { x: 344, y: 22, r: 0.9, tone: 'c', op: 0.78 },
+  { x: 372, y: 32, r: 1.05, tone: 'w', op: 0.82 },
+  { x: 402, y: 18, r: 1.3, tone: 'c', op: 0.88, glow: true },
+  { x: 436, y: 30, r: 0.95, tone: 'w', op: 0.8 },
+  { x: 468, y: 16, r: 1.4, tone: 'b', op: 0.92, glow: true },
+  { x: 498, y: 36, r: 1.1, tone: 'a', op: 0.86 },
+  { x: 526, y: 22, r: 1.35, tone: 'w', op: 0.9, glow: true },
+  { x: 552, y: 46, r: 1.0, tone: 'c', op: 0.84 },
+  { x: 248, y: 84, r: 0.9, tone: 'b', op: 0.74 },
+  { x: 282, y: 96, r: 1.1, tone: 'w', op: 0.78 },
+  { x: 312, y: 72, r: 0.85, tone: 'a', op: 0.74 },
+  { x: 342, y: 54, r: 0.95, tone: 'w', op: 0.76 },
+  { x: 368, y: 58, r: 1.2, tone: 'b', op: 0.84, glow: true },
+  { x: 422, y: 52, r: 0.9, tone: 'w', op: 0.76 },
+  { x: 454, y: 48, r: 1.15, tone: 'a', op: 0.84 },
+  { x: 486, y: 62, r: 0.9, tone: 'c', op: 0.8 },
+  { x: 514, y: 70, r: 1.4, tone: 'b', op: 0.92, glow: true },
+  { x: 544, y: 88, r: 1.0, tone: 'w', op: 0.82 },
+  { x: 262, y: 132, r: 1.15, tone: 'c', op: 0.76 },
+  { x: 292, y: 168, r: 0.95, tone: 'w', op: 0.7 },
+  { x: 268, y: 212, r: 1.2, tone: 'a', op: 0.72, glow: true },
+  { x: 314, y: 194, r: 1.1, tone: 'b', op: 0.76 },
+  { x: 350, y: 214, r: 0.95, tone: 'c', op: 0.72 },
+  { x: 382, y: 184, r: 1.3, tone: 'a', op: 0.8, glow: true },
+  { x: 416, y: 202, r: 1.0, tone: 'w', op: 0.72 },
+  { x: 446, y: 178, r: 1.3, tone: 'b', op: 0.84, glow: true },
+  { x: 478, y: 206, r: 1.0, tone: 'w', op: 0.74 },
+  { x: 504, y: 168, r: 0.9, tone: 'c', op: 0.74 },
+  { x: 534, y: 184, r: 1.35, tone: 'b', op: 0.86, glow: true },
+  { x: 554, y: 136, r: 1.25, tone: 'b', op: 0.84, glow: true },
+  { x: 398, y: 242, r: 0.9, tone: 'w', op: 0.62 },
+  { x: 492, y: 238, r: 1.05, tone: 'c', op: 0.66 },
+  // Sayap kanan (tampil di desktop, di atas padang & kanan atas pendar)
+  { x: 586, y: 24, r: 1.3, tone: 'b', op: 0.9, glow: true },
+  { x: 618, y: 52, r: 1.05, tone: 'w', op: 0.84 },
+  { x: 648, y: 20, r: 1.4, tone: 'a', op: 0.9, glow: true },
+  { x: 682, y: 42, r: 1.0, tone: 'c', op: 0.84 },
+  { x: 714, y: 26, r: 1.35, tone: 'w', op: 0.92, glow: true },
+  { x: 748, y: 54, r: 1.1, tone: 'b', op: 0.88 },
+  { x: 776, y: 30, r: 1.2, tone: 'c', op: 0.86 },
+  { x: 604, y: 92, r: 1.15, tone: 'a', op: 0.82 },
+  { x: 638, y: 118, r: 1.35, tone: 'b', op: 0.88, glow: true },
+  { x: 676, y: 86, r: 0.95, tone: 'w', op: 0.8 },
+  { x: 708, y: 112, r: 1.25, tone: 'c', op: 0.84, glow: true },
+  { x: 742, y: 94, r: 1.0, tone: 'w', op: 0.82 },
+  { x: 774, y: 124, r: 1.3, tone: 'a', op: 0.84 },
+  { x: 592, y: 162, r: 1.0, tone: 'w', op: 0.74 },
+  { x: 656, y: 156, r: 1.25, tone: 'b', op: 0.82 },
+  { x: 718, y: 166, r: 1.1, tone: 'a', op: 0.78 },
+  { x: 764, y: 174, r: 0.95, tone: 'c', op: 0.74 },
 ]
 
-const PROFILE_STARS = [
-  { x: 92, y: 20, r: 1.5 },
-  { x: 146, y: 38, r: 1.4 },
-  { x: 256, y: 24, r: 1.7 },
-  { x: 292, y: 54, r: 1.4 },
-  { x: 74, y: 66, r: 1.6 },
+const PROFILE_STARS: StarSpec[] = [
+  { x: 22, y: 20, r: 1.0, tone: 'w', op: 0.86 },
+  { x: 52, y: 38, r: 1.35, tone: 'a', op: 0.84, glow: true },
+  { x: 84, y: 18, r: 0.9, tone: 'c', op: 0.76 },
+  { x: 118, y: 34, r: 1.25, tone: 'b', op: 0.88, glow: true },
+  { x: 152, y: 16, r: 1.0, tone: 'w', op: 0.8 },
+  { x: 186, y: 42, r: 1.15, tone: 'a', op: 0.8 },
+  { x: 218, y: 22, r: 1.4, tone: 'b', op: 0.9, glow: true },
+  { x: 254, y: 36, r: 1.0, tone: 'w', op: 0.82 },
+  { x: 288, y: 18, r: 1.3, tone: 'c', op: 0.86, glow: true },
+  { x: 322, y: 40, r: 1.0, tone: 'w', op: 0.8 },
+  { x: 356, y: 24, r: 1.4, tone: 'b', op: 0.9, glow: true },
+  { x: 382, y: 48, r: 1.0, tone: 'a', op: 0.82 },
+  { x: 36, y: 66, r: 1.1, tone: 'b', op: 0.74 },
+  { x: 74, y: 74, r: 1.3, tone: 'c', op: 0.78 },
+  { x: 134, y: 64, r: 1.0, tone: 'w', op: 0.72 },
+  { x: 204, y: 72, r: 1.25, tone: 'a', op: 0.76 },
+  { x: 270, y: 64, r: 1.35, tone: 'b', op: 0.82, glow: true },
+  { x: 334, y: 74, r: 1.1, tone: 'c', op: 0.76 },
+  { x: 374, y: 80, r: 1.2, tone: 'w', op: 0.74 },
 ]
+
+const STAR_FILL: Record<StarSpec['tone'], string> = {
+  w: 'var(--washi)',
+  a: 'var(--season-star)',
+  b: 'var(--season-star-b)',
+  c: 'var(--season-star-c)',
+}
 
 function NightSky({ profile = false }: { profile?: boolean }) {
-  const moonX = profile ? 28 : 346
-  const moonY = profile ? 24 : 42
   const stars = profile ? PROFILE_STARS : NIGHT_STARS
   return (
     <svg
       className={cx(styles.nightSky, profile && styles.nightSkyProfile)}
-      viewBox={profile ? '0 0 400 160' : '0 0 400 210'}
+      viewBox={profile ? '0 0 400 120' : '0 0 800 300'}
       preserveAspectRatio="xMidYMin slice"
       fill="none"
     >
-      {/* Bintang halus dan bulan sabit lembut di langit malam. */}
-      {stars.map((s) => (
-        <circle
-          key={`${s.x}-${s.y}`}
-          cx={s.x}
-          cy={s.y}
-          r={s.r}
-          fill="var(--season-star)"
-          opacity=".86"
-        />
-      ))}
-      {profile ? (
-        <path
-          d="M72 20L73.5 24L77.5 25.5L73.5 27L72 31L70.5 27L66.5 25.5L70.5 24Z"
-          fill="var(--season-star)"
-          opacity=".9"
-        />
-      ) : (
-        <>
-          <path
-            d="M318 46L320 51L325 53L320 55L318 60L316 55L311 53L316 51Z"
-            fill="var(--season-star)"
-            opacity=".9"
-          />
-          <path
-            d="M66 64L67.5 68L71.5 69.5L67.5 71L66 75L64.5 71L60.5 69.5L64.5 68Z"
-            fill="var(--season-star)"
-            opacity=".82"
-          />
-        </>
-      )}
-      <g transform={`translate(${moonX} ${moonY}) scale(${profile ? 0.78 : 1})`}>
-        <circle r="22" fill="var(--season-moon)" opacity=".15" />
-        <circle r="15" fill="var(--season-moon)" opacity=".12" />
-        <path
-          d="M4 -12A13 13 0 1 0 11 9A10 10 0 1 1 4 -12Z"
-          fill="var(--season-moon)"
-          stroke="var(--season-moon-edge)"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-      </g>
-      {/* Opsi A: awan pita malam tipis melayang di dekat bulan sabit (tanpa garis tepi berat). */}
-      {profile ? (
-        <path
-          d="M-6 44H68C74 44 77 40 76 36C75 32 70 30 64 32C60 25 49 24 42 29C36 25 24 27 20 34C10 33 2 37 -6 44Z"
-          fill="var(--season-night-cloud)"
-          opacity=".20"
-        />
-      ) : (
-        <path
-          d="M276 68H370C378 68 383 63 382 57C381 51 374 48 367 50C362 41 348 39 338 45C330 40 316 42 312 51C302 50 293 55 291 62C284 62 276 64 276 68Z"
-          fill="var(--season-night-cloud)"
-          opacity=".20"
-        />
-      )}
+      {/* Langit B: taburan bintang pastel lembut multi-ukuran seperti referensi malam. */}
+      {stars.map((s) => {
+        const fill = STAR_FILL[s.tone]
+        return (
+          <g key={`${s.x}-${s.y}`}>
+            {s.glow && <circle cx={s.x} cy={s.y} r={s.r * 2.3} fill={fill} opacity={s.op * 0.24} />}
+            <circle cx={s.x} cy={s.y} r={s.r} fill={fill} opacity={s.op} />
+          </g>
+        )
+      })}
     </svg>
   )
 }
 
 function MeadowTree({ season }: { season: Season }) {
+  const gradId = useId()
   if (season === 'winter')
     return (
       <g>
+        <defs>
+          <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="86">
+            <stop offset="0%" stopColor="var(--season-canopy)" />
+            <stop offset="100%" stopColor="var(--season-canopy-bot)" />
+          </linearGradient>
+        </defs>
         <path
           d="M54 96V82H60V96Z"
           fill="var(--season-trunk)"
-          stroke="var(--season-grass-ink)"
-          strokeWidth="1.8"
+          stroke="var(--season-tree-ink)"
+          strokeWidth="var(--season-tree-line)"
           strokeLinejoin="round"
         />
         {[
@@ -442,9 +494,9 @@ function MeadowTree({ season }: { season: Season }) {
           <g key={y}>
             <path
               d={`M${57 - w!} ${y}Q57 ${y! + 3} ${57 + w!} ${y}L57 ${y! - h!}Z`}
-              fill="var(--season-canopy)"
-              stroke="var(--season-grass-ink)"
-              strokeWidth="1.8"
+              fill={`url(#${gradId})`}
+              stroke="var(--season-tree-ink)"
+              strokeWidth="var(--season-tree-line)"
               strokeLinejoin="round"
             />
             <path
@@ -480,11 +532,17 @@ function MeadowTree({ season }: { season: Season }) {
           ]
   return (
     <g>
+      <defs>
+        <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="78">
+          <stop offset="0%" stopColor="var(--season-canopy)" />
+          <stop offset="100%" stopColor="var(--season-canopy-bot)" />
+        </linearGradient>
+      </defs>
       <path
         d="M54 96L55 72H59L60 96Z"
         fill="var(--season-trunk)"
-        stroke="var(--season-grass-ink)"
-        strokeWidth="1.8"
+        stroke="var(--season-tree-ink)"
+        strokeWidth="var(--season-tree-line)"
         strokeLinejoin="round"
       />
       {blobs.map(([cx, cy, r]) => (
@@ -493,19 +551,20 @@ function MeadowTree({ season }: { season: Season }) {
           cx={cx}
           cy={cy}
           r={r}
-          fill="var(--season-grass-ink)"
-          stroke="var(--season-grass-ink)"
-          strokeWidth="3.4"
+          fill="var(--season-tree-ink)"
+          stroke="var(--season-tree-ink)"
+          strokeWidth="var(--season-tree-stroke)"
         />
       ))}
       {blobs.map(([cx, cy, r]) => (
-        <circle key={`f${cx}${cy}`} cx={cx} cy={cy} r={r} fill="var(--season-canopy)" />
+        <circle key={`f${cx}${cy}`} cx={cx} cy={cy} r={r} fill={`url(#${gradId})`} />
       ))}
       <path
         d={season === 'summer' ? 'M47 43Q53 33 64 35' : 'M47 47Q52 38 62 39'}
         stroke="var(--season-canopy-light)"
-        strokeWidth="3"
+        strokeWidth="2.6"
         strokeLinecap="round"
+        opacity=".82"
         fill="none"
       />
     </g>
@@ -574,9 +633,10 @@ function MeadowBloom({ x, y, scale }: { x: number; y: number; scale: number }) {
 }
 
 /**
- * Padang bercakrawala lurus untuk Sambutan & Profil: awan siang duduk rata di garis cakrawala (malam: awan pita
- * lembut melayang Opsi A), pohon kecil di kiri, semak kecil di cakrawala, serta padang satu gradasi halus yang
- * memudar ke latar halaman dengan tanda rumput dan paling banyak 2 semanggi/bunga kecil.
+ * Padang bercakrawala lurus untuk Sambutan & Profil: awan siang duduk rata di garis cakrawala (malam: langit
+ * berbintang pastel bersih tanpa awan keras), pohon kecil di kiri (Pohon A lembut bercahaya bulan di malam),
+ * semak kecil di cakrawala, serta padang satu gradasi halus yang memudar ke latar halaman dengan tanda rumput
+ * dan paling banyak 2 semanggi/bunga kecil.
  */
 export function SeasonalMeadow({
   className,
@@ -632,32 +692,6 @@ export function SeasonalMeadow({
             opacity=".65"
           />
         </g>
-        {/* Mode gelap (Opsi A): awan pita malam tipis melayang semi-transparan, tanpa garis tepi berat. */}
-        <g className={styles.nightOnly}>
-          <path
-            d="M-12 36H104C112 36 116 31 114 25C112 20 105 18 98 20C93 11 79 9 70 15C62 8 46 9 40 19C30 17 20 22 18 29H-12Z"
-            fill="var(--season-night-cloud)"
-            opacity=".15"
-          />
-          <path
-            d={
-              compact
-                ? 'M252 64H410V48C398 42 382 44 374 52C364 40 340 38 326 48C316 42 298 45 292 55C280 54 270 59 268 64Z'
-                : 'M234 58H412V38C400 32 384 34 376 42C366 28 342 25 328 35C318 29 298 32 292 44C278 43 268 49 266 56H234Z'
-            }
-            fill="var(--season-night-cloud)"
-            opacity=".18"
-          />
-          <path
-            d={
-              compact
-                ? 'M284 64H410V56C396 51 378 54 366 59C350 53 326 55 312 61H284Z'
-                : 'M268 58H412V48C398 43 380 46 368 52C352 45 328 47 314 54H268Z'
-            }
-            fill="var(--season-star)"
-            opacity=".09"
-          />
-        </g>
         {/* Pohon kecil jauh di kiri, berdiri utuh di atas garis cakrawala. */}
         <g className={styles.meadowTree}>
           <MeadowTree season={season} />
@@ -667,8 +701,8 @@ export function SeasonalMeadow({
           <path
             d="M174 96C174 86 184 80 194 83C200 75 214 76 218 85C224 85 229 90 229 96Z"
             fill="var(--season-bush)"
-            stroke="var(--season-grass-ink)"
-            strokeWidth="1.8"
+            stroke="var(--season-tree-ink)"
+            strokeWidth="var(--season-tree-line)"
             strokeLinejoin="round"
           />
         </g>
