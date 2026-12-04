@@ -6,6 +6,9 @@ import { Button, Cat, Icon, IconButton, ProgressBar } from '@/components/ui'
 import type { ChoiceQuestion } from '@/domain/content'
 import { FLASH_BONUS_SECONDS, FLASH_SECONDS, flashBonus } from '@/domain/flash'
 import { buildKanaFlashDeck, kanaFlashAvailable, kanaFlashKey } from '@/domain/kanaSession'
+import { kanaPassed } from '@/domain/kanaGate'
+import { buildKanjiFlashDeck, KANJI_FLASH_KEY, kanjiFlashAvailable } from '@/domain/kanjiSession'
+import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
 import { audioService, progressService } from '@/services'
@@ -27,13 +30,13 @@ interface Run {
   answers: { itemId: string; correct: boolean }[]
 }
 
-/** Tebak cepat 1 menit untuk Hiragana/Katakana: 60 detik, campur huruf & kata pendek. */
+/** Tebak cepat 1 menit untuk Hiragana, Katakana, atau Kanji: 60 detik dengan bonus kombo flash.ts. */
 export function KanaFlashChallenge() {
   const navigate = useNavigate()
   const { script } = useParams()
   const { user, progress, srs } = useAppState()
+  const admin = useAdmin()
   const parsed = scriptOf(script)
-  const kanaScript = parsed === 'hira' || parsed === 'kata' ? parsed : null
   const autoAudio = user?.settings.autoAudio ?? true
   const [run, setRun] = useState<Run | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -42,7 +45,8 @@ export function KanaFlashChallenge() {
   const [outcome, setOutcome] = useState<FlashOutcome | null>(null)
   const finishing = useRef(false)
 
-  const flashKey = kanaScript ? kanaFlashKey(kanaScript) : 'kilat-hira'
+  const flashKey =
+    parsed === 'kanji' ? KANJI_FLASH_KEY : parsed ? kanaFlashKey(parsed) : 'kilat-hira'
   const best = progress.lessons[flashKey]?.bestAccuracy ?? 0
   const playing = run !== null && outcome === null
   const left = run ? Math.max(0, run.endAt - now) : FLASH_SECONDS * 1000
@@ -62,20 +66,26 @@ export function KanaFlashChallenge() {
       .then((next) => setOutcome(next))
   }, [run, outcome, left, flashKey])
 
-  if (!kanaScript || !kanaFlashAvailable(kanaTable, kanaScript, srs.items)) {
-    return <Navigate to="/kana" replace state={{ script: kanaScript }} />
+  if (parsed === 'kanji' && !admin && !kanaPassed(progress.kana)) {
+    return <Navigate to="/kana" replace state={{ kanaLocked: true }} />
   }
 
-  const back = () => navigate('/kana', { replace: true, state: { script: kanaScript } })
+  const ready =
+    parsed === 'kanji'
+      ? kanjiFlashAvailable(itemsById, srs.items)
+      : parsed !== null && kanaFlashAvailable(kanaTable, parsed, srs.items)
+
+  if (!parsed || !ready) {
+    return <Navigate to="/kana" replace state={{ script: parsed }} />
+  }
+
+  const back = () => navigate('/kana', { replace: true, state: { script: parsed } })
 
   const start = () => {
-    const deck = buildKanaFlashDeck(
-      kanaTable,
-      kanaScript,
-      srs.items,
-      itemsById,
-      audioService.hasLetter,
-    )
+    const deck =
+      parsed === 'kanji'
+        ? buildKanjiFlashDeck(itemsById, srs.items)
+        : buildKanaFlashDeck(kanaTable, parsed, srs.items, itemsById, audioService.hasLetter)
     finishing.current = false
     setOutcome(null)
     setPicked(null)
@@ -143,7 +153,7 @@ export function KanaFlashChallenge() {
   }
 
   if (!run || !question) {
-    const name = t.kana.tabs[kanaScript]
+    const name = t.kana.tabs[parsed]
     return (
       <div className={cx(player.screen, styles.introScreen)}>
         <div className={styles.intro}>
@@ -151,7 +161,13 @@ export function KanaFlashChallenge() {
             <Icon name="bolt" size={40} />
           </span>
           <h1 className={styles.title}>{t.kana.flashLabel(name)}</h1>
-          <p className={styles.muted}>{best > 0 ? t.kana.flashBest(best) : t.kana.flashBody}</p>
+          <p className={styles.muted}>
+            {best > 0
+              ? t.kana.flashBest(best)
+              : parsed === 'kanji'
+                ? t.kana.kanjiFlashBody
+                : t.kana.flashBody}
+          </p>
         </div>
         <div className={player.dock}>
           <div className={player.foot}>

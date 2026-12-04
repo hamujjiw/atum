@@ -3,7 +3,12 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
 import { planKanaSession } from '@/domain/kanaSession'
 import { kanaPassed, marksLessonDone } from '@/domain/kanaGate'
-import { kanjiOrder, kanjiSessionDictionary, planKanjiSession } from '@/domain/kanjiSession'
+import {
+  kanjiOrder,
+  kanjiSessionDictionary,
+  planKanjiConfusableSession,
+  planKanjiSession,
+} from '@/domain/kanjiSession'
 import { availableKanji } from '@/domain/kanjiAvailability'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useAdmin } from '@/hooks/useAdmin'
@@ -27,21 +32,24 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const kanaScript = scriptOf(script)
   const admin = useAdmin()
   const [plan] = useState(() => {
-    if (kanaScript === 'kanji')
+    if (kanaScript === 'kanji') {
+      const available = availableKanji(
+        kanjiOrder(itemsById),
+        course,
+        progress,
+        [view.currentUnitId, view.currentLessonId],
+        admin,
+      )
+      if (mode === 'confusable') return planKanjiConfusableSession(srs.items, itemsById, available)
       return planKanjiSession(
         mode === 'learn' ? 'learn' : 'practice',
         srs.items,
         itemsById,
         citySigns,
         srs.kanji,
-        availableKanji(
-          kanjiOrder(itemsById),
-          course,
-          progress,
-          [view.currentUnitId, view.currentLessonId],
-          admin,
-        ),
+        available,
       )
+    }
     return kanaScript
       ? planKanaSession(
           mode,
@@ -95,7 +103,9 @@ export function KanaSession({ mode }: { mode: Mode }) {
           mode === 'learn'
             ? t.kana.learnLabel(name)
             : mode === 'confusable'
-              ? t.kana.confusableLabel(name)
+              ? kanaScript === 'kanji'
+                ? t.kana.kanjiConfusableTitle
+                : t.kana.confusableLabel(name)
               : t.kana.practiceLabel(name)
         }
         onExit={back}

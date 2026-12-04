@@ -288,9 +288,11 @@ export function ChoiceExercise({
     const kanaDrill =
       (question.type === 'L01' || question.type === 'L02' || kanaPick) && kanaTexts.has(choice)
     if (kanaDrill) return choice
+    const kanjiPick = kanjiDrill && question.type === 'L04' && !question.reading
     return (
       <HintText
         text={choice}
+        kana={kanjiPick ? null : undefined}
         hints={false}
         // Saat koreksi lembar umpan balik menutup bagian bawah, jadi pilihan Jepang memakai --jp-xs (CLAUDE.md
         // aturan 9: soal dan lembar umpan balik muat tanpa gulir).

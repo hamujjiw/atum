@@ -1,0 +1,185 @@
+import { expect, test } from './base.ts'
+import { accountState, seedAccount } from './accounts.ts'
+import { expectNoHorizontalScroll, settled } from './helpers.ts'
+import { KANJI_GROUPS } from '../../src/domain/confusable.ts'
+import { pawWordSections } from '../../src/domain/pawWords.ts'
+
+const done = { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }
+const evidence = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
+
+test('terkunci saat belum ada pasangan mirip atau kurang dari 4 butir dipelajari', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  await seedAccount(page, state)
+
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 375, height: 660 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/kata')
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    const kataMirip = page.getByRole('button', { name: /Kata mirip/ })
+    const kilatKata = page.getByRole('button', { name: /Kilat 1 menit/ })
+    await expect(kataMirip).toBeDisabled()
+    await expect(kataMirip).toContainText('Belum ada pasangan mirip')
+    await expect(kilatKata).toBeDisabled()
+    await expect(kilatKata).toContainText('Pelajari 4 kata dulu')
+
+    await page.goto('/kana')
+    await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    const kilatKanji = page.getByRole('button', { name: /Kilat 1 menit/ })
+    await expect(kilatKanji).toBeDisabled()
+    await expect(kilatKanji).toContainText('Pelajari 4 kanji dulu')
+  }
+
+  // Akses langsung rute terkunci kembali ke papan masing-masing.
+  await page.goto('/latihan-kata/mirip')
+  await expect(page).toHaveURL(/\/kata$/)
+  await page.goto('/kana/kilat/kanji')
+  await expect(page).toHaveURL(/\/kana$/)
+})
+
+test('kanji mirip dan kilat kanji: soal dari kelompok yang sama, tanpa furigana bocor, muat tanpa gulir', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  for (let paw = 1; paw <= 18; paw += 1) {
+    state.progress.lessons[`paw-${String(paw).padStart(2, '0')}:palm`] = evidence
+  }
+  for (const glyph of ['人', '入', '八', '大', '犬', '天', '日', '目']) {
+    state.srs.items[`kanji:${glyph}`] = { ...done }
+  }
+  await seedAccount(page, state)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+
+  const kanjiMirip = page.getByRole('button', { name: 'Kanji mirip', exact: true })
+  const kilatKanji = page.getByRole('button', { name: 'Kilat 1 menit', exact: true })
+  await expect(kanjiMirip).toBeEnabled()
+  await expect(kilatKanji).toBeEnabled()
+
+  // 1. Kanji mirip: setiap pilihan harus berasal dari satu kelompok KANJI_GROUPS yang sama dan tanpa furigana.
+  await kanjiMirip.click()
+  await expect(page).toHaveURL(/\/latihan-kana\/kanji\/mirip$/)
+  await expect(page.getByRole('heading', { name: 'Pilih kanjinya', exact: true })).toBeVisible()
+
+  const choiceGroup = page.getByRole('group', { name: 'Jawabanmu', exact: true })
+  await expect(choiceGroup.locator('rt')).toHaveCount(0)
+  const choices = (await choiceGroup.getByRole('button').allTextContents()).map((text) =>
+    text.trim(),
+  )
+  expect(choices.length).toBeGreaterThanOrEqual(2)
+  const sharedGroup = KANJI_GROUPS.some((group) => choices.every((ch) => group.includes(ch)))
+  expect(sharedGroup, `Pilihan ${choices.join(', ')} tidak satu kelompok`).toBe(true)
+
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 375, height: 660 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      viewport.height,
+    )
+  }
+
+  // 2. Kilat kanji: layar mulai dan layar soal berjalan serta muat tanpa gulir.
+  await page.goto('/kana')
+  await page.getByRole('radio', { name: 'Kanji', exact: true }).click()
+  await page.getByRole('button', { name: 'Kilat 1 menit', exact: true }).click()
+  await expect(page).toHaveURL(/\/kana\/kilat\/kanji$/)
+  await expect(page.getByText(/Tebak bacaan & arti kanji/)).toBeVisible()
+  await page.getByRole('button', { name: 'Mulai', exact: true }).click()
+  await expect(
+    page.getByRole('group', { name: 'Jawabanmu', exact: true }).getByRole('button').first(),
+  ).toBeVisible()
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 375, height: 660 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      viewport.height,
+    )
+  }
+})
+
+test('kata mirip dan pintasan kilat kata di tab Kata: pengecoh ketat dari pasangan mirip', async ({
+  page,
+}) => {
+  const state = accountState('new')
+  // Tandai unit awal selesai agar activeSrs mengikutkan kosakata yang sudah dipelajari untuk Kilat kata.
+  state.progress.units['f-u1'] = { status: 'completed' }
+  state.progress.units['f-u2'] = { status: 'completed' }
+  for (const key of ['one', 'two', 'three', 'four']) {
+    state.progress.lessons[`paw-01:${key}`] = { ...evidence, sessionsDone: 3 }
+  }
+  // Isi pasangan minimal (いいえ / いえ, てんき / でんき) plus kata tidak mirip (みず) dan kata Paw 1.
+  for (const id of ['vocab:iie', 'vocab:ie', 'vocab:tenki', 'vocab:denki', 'vocab:mizu']) {
+    state.srs.items[id] = { ...done }
+  }
+  for (const word of pawWordSections[0]!.words) {
+    state.srs.items[word.id] = { ...done }
+  }
+  await seedAccount(page, state)
+
+  await page.setViewportSize({ width: 375, height: 660 })
+  await page.goto('/kata')
+
+  const kataMirip = page.getByRole('button', { name: 'Kata mirip', exact: true })
+  const kilatKata = page.getByRole('button', { name: 'Kilat 1 menit', exact: true })
+  await expect(kataMirip).toBeEnabled()
+  await expect(kilatKata).toBeEnabled()
+
+  // 1. Kata mirip: pilihan hanya dari pasangan minimal, tidak pernah memuat pengecoh acak (みず).
+  await kataMirip.click()
+  await expect(page).toHaveURL(/\/latihan-kata\/mirip$/)
+  const choiceButtons = page
+    .getByRole('group', { name: 'Jawabanmu', exact: true })
+    .getByRole('button')
+  await expect(choiceButtons.first()).toBeVisible()
+  const rawChoices = await choiceButtons.evaluateAll((nodes) =>
+    nodes.map((node) => {
+      const clone = node.cloneNode(true) as HTMLElement
+      clone.querySelectorAll('rt').forEach((rt) => rt.remove())
+      return clone.textContent?.trim() ?? ''
+    }),
+  )
+  expect(rawChoices.length).toBeGreaterThanOrEqual(2)
+  expect(rawChoices).not.toContain('みず')
+  const validPairs = [
+    ['いいえ', 'いえ'],
+    ['てんき', 'でんき'],
+    ['天気', '電気'],
+  ]
+  const matchesPair = validPairs.some((pair) => rawChoices.every((choice) => pair.includes(choice)))
+  expect(matchesPair, `Pilihan ${rawChoices.join(', ')} harus dari pasangan minimal`).toBe(true)
+
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 375, height: 660 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
+      viewport.height,
+    )
+  }
+
+  // 2. Pintasan Kilat kata di tab Kata membuka /ulangan/kilat yang sudah ada.
+  await page.goto('/kata')
+  await page.getByRole('button', { name: 'Kilat 1 menit', exact: true }).click()
+  await expect(page).toHaveURL(/\/ulangan\/kilat$/)
+  await expect(page.getByRole('button', { name: 'Mulai', exact: true })).toBeVisible()
+})

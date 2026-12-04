@@ -129,6 +129,7 @@ const routes: RouteObject[] = [
           { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
           { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
           { path: 'latihan-kata', element: <WordSession /> },
+          { path: 'latihan-kata/mirip', element: <WordSession mode="confusable" /> },
           {
             path: 'admin/saran',
             element: (
