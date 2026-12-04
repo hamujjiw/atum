@@ -604,6 +604,7 @@ export function SeasonalMeadow({
         {/* Mode terang: awan duduk rata di cakrawala (kiri berhenti sebelum batang pohon, kanan berlapis lembut). */}
         <g className={styles.dayOnly}>
           <path
+            className={styles.leftCloud}
             d="M-16 98V58C-6 46 8 44 20 52C28 42 44 44 48 60C50 68 49 82 48 98Z"
             fill="var(--season-cloud)"
             stroke="var(--season-cloud-line)"
@@ -658,7 +659,9 @@ export function SeasonalMeadow({
           />
         </g>
         {/* Pohon kecil jauh di kiri, berdiri utuh di atas garis cakrawala. */}
-        <MeadowTree season={season} />
+        <g className={styles.meadowTree}>
+          <MeadowTree season={season} />
+        </g>
         {/* Semak kecil (di Profil digeser ke kanan supaya mengapit kucing di tengah). */}
         <g transform={compact ? 'translate(132 0)' : undefined}>
           <path
