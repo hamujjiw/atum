@@ -14,6 +14,9 @@ export async function prepareLetterAccount(page: Page, account: LetterAccount) {
       lesson.xpEarned ??= 0
     for (let n = 1; n <= 40; n += 1)
       state.progress.units[`tahap-${n}-ujian`] = { status: 'completed' }
+    // Kanji Fukuoka dari preset dianggap sudah dihafal (tingkat 4), supaya tampil tanpa furigana.
+    for (const [id, item] of Object.entries<{ lvl: number }>(state.srs.items))
+      if (id.startsWith('kanji:') && item.lvl > 0) item.lvl = Math.max(item.lvl, 4)
     localStorage.setItem('atum:v1', JSON.stringify(state))
   })
 }

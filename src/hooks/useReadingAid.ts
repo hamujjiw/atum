@@ -1,7 +1,7 @@
 import { createContext, use, useCallback } from 'react'
 import { type Segment } from '@/domain/hints'
 import { aidOn, unreadKanjiPartsFor, type KanjiPart } from '@/domain/readingLetters'
-import { isKanjiLearned } from '@/domain/srs'
+import { isKanjiRead } from '@/domain/srs'
 import { kanjiReadings } from '@/services/local/contentService'
 import { useAppState } from './useAppState'
 
@@ -24,9 +24,10 @@ export function useAid(): Aid {
 
 export { aidOn }
 
+/** Kanji yang sudah cukup dihafal untuk tampil tanpa furigana. */
 export function useKanjiLearned() {
   const { srs } = useAppState()
-  return useCallback((char: string) => isKanjiLearned(srs.items, char), [srs.items])
+  return useCallback((char: string) => isKanjiRead(srs.items, char), [srs.items])
 }
 
 export function unreadKanjiParts(

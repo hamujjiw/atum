@@ -13,6 +13,13 @@ export function isKanjiLearned(items: Readonly<Record<string, SrsItem>>, char: s
   return (items[`kanji:${char}`]?.lvl ?? 0) > 0
 }
 
+/** Furigana kanji baru hilang di tingkat ini: masih diingat setelah 3 hari (keputusan pemilik, 4 Desember 2026). */
+export const KANJI_READ_LEVEL = 4
+
+export function isKanjiRead(items: Readonly<Record<string, SrsItem>>, char: string): boolean {
+  return (items[`kanji:${char}`]?.lvl ?? 0) >= KANJI_READ_LEVEL
+}
+
 const INTERVAL_HOURS: Record<number, number> = { 1: 4, 2: 24, 3: 72, 4: 168, 5: 336, 6: 720 }
 export const MASTERED_LEVEL = 6
 export const KANJI_RECOGNITION_CAP = MASTERED_LEVEL - 1
