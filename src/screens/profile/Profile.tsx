@@ -146,9 +146,10 @@ export function Profile() {
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
+  const n5Coverage = levelProgress?.level === 'N5' ? levelProgress.percent / 100 : null
   const n5Readiness = useMemo(
-    () => (levelProgress?.level === 'N5' ? n5ReadinessOf(progress, learnedSrs, itemsById) : null),
-    [levelProgress?.level, progress, learnedSrs],
+    () => (n5Coverage === null ? null : n5ReadinessOf(progress, learnedSrs, itemsById, n5Coverage)),
+    [n5Coverage, progress, learnedSrs],
   )
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
@@ -213,21 +214,53 @@ export function Profile() {
                 tone="gold"
               />
               {n5Readiness && (
-                <div className={styles.readiness}>
-                  <p className={styles.readinessTitle}>
-                    {t.profile.n5ReadinessTitle(n5Readiness.percent)}
-                  </p>
-                  <ul className={styles.readinessParts}>
-                    <li>
-                      {t.profile.n5ReadinessPaws(n5Readiness.pawsDone, n5Readiness.pawsTotal)}
-                    </li>
-                    <li>
-                      {t.profile.n5ReadinessMemory(n5Readiness.memoryDone, n5Readiness.memoryTotal)}
-                    </li>
-                    <li>{t.profile.n5ReadinessSim(n5Readiness.bestSimPercent)}</li>
+                <>
+                  <ul className={styles.readiness}>
+                    {[
+                      {
+                        key: 'ready',
+                        value: `${n5Readiness.percent}%`,
+                        label: t.profile.n5Readiness,
+                        full: t.profile.n5ReadinessLabel(n5Readiness.percent),
+                      },
+                      {
+                        key: 'memory',
+                        value: `${n5Readiness.memoryTotal ? Math.round((n5Readiness.memoryDone / n5Readiness.memoryTotal) * 100) : 0}%`,
+                        label: t.profile.n5Memory,
+                        full: t.profile.n5MemoryLabel(
+                          n5Readiness.memoryDone,
+                          n5Readiness.memoryTotal,
+                        ),
+                      },
+                      {
+                        key: 'sim',
+                        value:
+                          n5Readiness.bestSimPercent === null
+                            ? '–'
+                            : `${n5Readiness.bestSimPercent}%`,
+                        label: t.profile.n5Sim,
+                        full: t.profile.n5SimLabel(n5Readiness.bestSimPercent),
+                      },
+                    ].map(({ key, value, label, full }) => (
+                      <li
+                        key={key}
+                        className={cx(
+                          styles.readinessCell,
+                          key === 'ready' && styles.readinessMain,
+                        )}
+                      >
+                        <span className="sr-only">{full}</span>
+                        <span className={styles.readinessValue} aria-hidden="true">
+                          {value}
+                        </span>
+                        <span className={styles.readinessLabel} aria-hidden="true">
+                          {label}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
                   <p className={styles.readinessNote}>{t.profile.n5ReadinessNote}</p>
-                </div>
+                </>
               )}
               {levelExam?.unlocked && (
                 <Button

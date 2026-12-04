@@ -1342,12 +1342,14 @@ export const t = {
       `${level}: ${done} dari ${total} unit selesai`,
     levelPaws: (level: string, done: number, total: number) =>
       `${level}: ${done} dari ${total} Paw selesai`,
-    n5ReadinessTitle: (percent: number) => `Perkiraan kesiapan materi N5 · ${percent}%`,
-    n5ReadinessPaws: (done: number, total: number) => `Paw N5 ${done}/${total}`,
-    n5ReadinessMemory: (done: number, total: number) => `Hafalan ${done}/${total}`,
-    n5ReadinessSim: (percent: number | null) =>
-      percent === null ? 'Simulasi belum dicoba' : `Simulasi terbaik ${percent}%`,
-    n5ReadinessNote: 'Hitungan dari latihan di atum, bukan jaminan lulus ujian resmi.',
+    n5Readiness: 'Kesiapan',
+    n5Memory: 'Hafalan',
+    n5Sim: 'Simulasi',
+    n5ReadinessLabel: (percent: number) => `Perkiraan kesiapan materi N5 ${percent}%`,
+    n5MemoryLabel: (done: number, total: number) => `Hafalan N5: ${done} dari ${total}`,
+    n5SimLabel: (percent: number | null) =>
+      percent === null ? 'Simulasi N5 belum dicoba' : `Simulasi N5 terbaik ${percent}%`,
+    n5ReadinessNote: 'Perkiraan dari latihanmu, bukan jaminan lulus.',
     activityTitle: 'Aktivitas',
     weekCount: (days: number) => `${days} hari aktif minggu ini`,
     seeMonth: 'Lihat progres bulananmu',

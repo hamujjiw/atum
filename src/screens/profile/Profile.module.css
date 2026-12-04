@@ -452,30 +452,38 @@
   text-align: center;
 }
 
+/* Kesiapan N5: tiga sel kecil sejajar (kesiapan, hafalan, simulasi), angka besar dan label pendek. */
 .readiness {
   display: grid;
-  gap: var(--space-1);
-  padding-top: var(--space-2);
-  border-top: 2px solid var(--color-border);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readinessCell {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-2) var(--space-1);
+  border-radius: var(--radius-cell);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
   text-align: center;
 }
 
-.readinessTitle {
-  margin: 0;
+.readinessValue {
   color: var(--color-text);
-  font-size: var(--type-caption);
-  font-weight: var(--font-weight-strong);
-  line-height: var(--type-caption-leading);
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
 }
 
-.readinessParts {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-2);
+.readinessMain .readinessValue {
+  color: var(--color-done-strong);
+}
+
+.readinessLabel {
   color: var(--color-text-2);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
@@ -488,6 +496,7 @@
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
+  text-align: center;
 }
 
 .journeyCard {

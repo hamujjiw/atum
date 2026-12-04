@@ -1316,13 +1316,14 @@ export const t: Strings = {
       `${level}: ${done} of ${total} units completed`,
     levelPaws: (level: string, done: number, total: number) =>
       `${level}: ${done} of ${total} Paws completed`,
-    n5ReadinessTitle: (percent: number) => `Estimated N5 material readiness · ${percent}%`,
-    n5ReadinessPaws: (done: number, total: number) => `N5 Paws ${done}/${total}`,
-    n5ReadinessMemory: (done: number, total: number) => `Memory ${done}/${total}`,
-    n5ReadinessSim: (percent: number | null) =>
-      percent === null ? 'Simulation not tried yet' : `Best simulation ${percent}%`,
-    n5ReadinessNote:
-      'Based on your practice in atum, not a guarantee of passing the official exam.',
+    n5Readiness: 'Readiness',
+    n5Memory: 'Memory',
+    n5Sim: 'Simulation',
+    n5ReadinessLabel: (percent: number) => `Estimated N5 material readiness ${percent}%`,
+    n5MemoryLabel: (done: number, total: number) => `N5 memory: ${done} of ${total}`,
+    n5SimLabel: (percent: number | null) =>
+      percent === null ? 'N5 simulation not tried yet' : `Best N5 simulation ${percent}%`,
+    n5ReadinessNote: 'An estimate from your practice, not a pass guarantee.',
     activityTitle: 'Activity',
     weekCount: (days: number) => `${days} active ${plural(days, 'day', 'days')} this week`,
     seeMonth: 'See your monthly progress',
