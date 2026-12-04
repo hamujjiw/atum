@@ -206,11 +206,14 @@ export const N5_MEMORY_MIN_LEVEL = 2
 /**
  * Menghitung perkiraan kesiapan materi N5 dari Paw N5 selesai (Fukuoka + Hiroshima),
  * hafalan SRS kata dan kanji N5 (level >= 2), serta skor terbaik Simulasi N5 (`progress.units['jlpt-n5']`).
+ * `materialCoverage` (0..1) adalah cakupan materi N5 yang tampil di bilah tingkat Profil; bagian materi memakai
+ * yang lebih tinggi dari itu dan Paw selesai, supaya progres unit lama tidak membuat kesiapan 0% di samping N5 50%.
  */
 export function n5ReadinessOf(
   progress: ProgressDoc,
   srs: Readonly<Record<string, SrsItem>>,
   dictionary: Readonly<Record<string, Item>>,
+  materialCoverage = 0,
 ): N5Readiness {
   const n5Paws = [...pawsOfCity('fukuoka'), ...pawsOfCity('hiroshima')]
   const pawsTotal = n5Paws.length
@@ -239,7 +242,7 @@ export function n5ReadinessOf(
         : null
   const clampedSim = bestRatio === null ? null : Math.max(0, Math.min(1, bestRatio))
 
-  const pawRatio = pawsTotal > 0 ? pawsDone / pawsTotal : 0
+  const pawRatio = Math.max(pawsTotal > 0 ? pawsDone / pawsTotal : 0, materialCoverage)
   const memRatio = memoryTotal > 0 ? memoryDone / memoryTotal : 0
   const score =
     pawRatio * N5_READINESS_WEIGHTS.paws +

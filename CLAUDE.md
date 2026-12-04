@@ -7,7 +7,7 @@ Dokumen acuan (baca bila perlu detail):
 - `docs/PRD_Fase1_Mockup_Manabi.md`: apa yang dibangun di Fase 1 dan bagaimana tampilannya.
 - `docs/Master_Konsep_Kurikulum_V1_Manabi.md`: konsep produk, kurikulum, jenis latihan.
 - `docs/Landasan_Kurikulum_atum.md`: landasan kurikulum berbasis riset (prinsip, aturan per sesi, pelajaran, unit, dan kota) yang diikuti semua spesifikasi konten.
-- `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G43, berlaku sejak 14 November 2026); kalau berbeda dengan Landasan, Pedoman yang berlaku.
+- `docs/Pedoman_Kurikulum_atum.md`: **acuan tertinggi kurikulum** (G1 sampai G44, berlaku sejak 14 November 2026); kalau berbeda dengan Landasan, Pedoman yang berlaku.
 - `docs/Cetak_Biru_Kota_atum.md`: patokan bentuk, kepadatan, dan alur kota baru (diukur `node scripts/city-metrics.mjs`, diperiksa `check:content`) beserta pengecualian bernama dan daftar periksa PR kota baru.
 - `docs/Pemetaan_Kota1_atum.md`: kurikulum Kota 1 sekarang, 16 unit dalam 8 tahap, beserta keputusan bentuk soalnya.
 - `docs/Silabus_N5_atum.md`: silabus N5 lama (56 unit). Kurikulumnya sudah diganti, tapi ritme sesi dan algoritma soal di sana masih jadi latar.
@@ -120,6 +120,7 @@ Semua keputusan rinci ada di `docs/Keputusan_atum.md`. Baca bagian yang menyangk
 
 Aturan yang berlaku di hampir semua tugas:
 
+- **Soal cacat tidak pernah boleh lolos** (Pedoman G44): soal sesi Paw yang tidak melatih materi Paw itu atau 6 Paw sebelumnya (misalnya わたしはがくせいです di Paw 36), dan soal pilih yang pengecohnya tidak mirip jawaban. `check:content` harus gagal, tanpa pengecualian; sesi lebih pendek lebih baik daripada diisi soal cacat.
 - **Konten dibuat generator.** Jangan mengubah JSON di `content/` langsung: ubah spesifikasi di `tools/content-generator/`, jalankan `python3 tools/content-generator/build.py`, `npm run format`, lalu `npm run check:content`. Generator menolak butir yang belum dikenalkan.
 - **Teks Jepang di konten berubah** berarti `npm run voice` dijalankan ulang (butuh kunci Azure).
 - **Data progres berubah bentuk** berarti periksa `CURRICULUM_VERSION` di `src/domain/progressModel.ts` dan migrasi di `store.ts` serta `supabase/migrations/`.

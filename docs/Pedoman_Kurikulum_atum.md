@@ -1,12 +1,27 @@
 # Pedoman Kurikulum atum
 
-Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
+Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 pada 4 Desember 2026, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
 
 Pemicu: pemilik ingin pembelajaran yang "benar dan terarah, bukan hanya game tebak-tebakan kata dengan hadiah koban". Audit 14 November (`docs/Restrukturisasi_Kurikulum_atum.md` bagian 1) menemukan salam dan perkenalan baru muncul di sesi 49 dari 96, paw tanpa topik, satu butir diulang sampai 10 dari 12 soal, dan soal rancu.
 
 Ringkasan untuk pemilik (HP): artifact "Pedoman kurikulum atum" https://claude.ai/artifact/WnDD287UTyNf58yce3sFjL
 
 Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13 sampai 16 (ditambahkan 14 November 2026) berisi riset dan aturan untuk hiragana dan katakana (G24 sampai G30), kanji (G31 sampai G38), dan tab Kata (G39 sampai G43). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 9 di sini.
+
+## Larangan mutlak: soal cacat (G44)
+
+**G44. Soal cacat tidak pernah boleh lolos** (keputusan pemilik, 4 Desember 2026). Dua jenis soal di bawah ini cacat. Satu soal saja sudah cukup untuk menolak konten, di kota mana pun, termasuk konten yang sudah live.
+
+1. **Soal isian materi lama.** Setiap soal di sesi Paw (jari 1 sampai 4, telapak, dan ulangan Paw) harus melatih pola atau kata dari Paw itu atau paling jauh 6 Paw sebelumnya. Kata lama hanya boleh menjadi bahan kalimat yang melatih materi baru. Paw 1 sampai 6 boleh saling memakai karena itu awal belajar. Contoh cacat: わたしはがくせいです di Paw 36 atau Paw 70.
+2. **Pilihan salah yang tidak nyambung.** Pengecoh soal pilih (L02, L03, L04, dan sejenisnya) harus mirip jawabannya: pola sama, beda satu kata, partikel, atau bentuk. Jawaban tidak boleh bisa ditebak tanpa paham kalimatnya. Contoh cacat: わたしはがくせいです dengan pilihan "Saya selalu bangun jam enam".
+
+Penegakan:
+
+- `check:content` gagal untuk keduanya, bukan hanya memberi peringatan. Tidak ada pengecualian Cetak Biru dan tidak ada status "sedang dibangun" untuk aturan ini.
+- Kalau soal yang layak tidak cukup, sesi dibuat lebih pendek. Sesi tidak boleh diisi soal cacat supaya jumlahnya penuh.
+- Soal cacat yang ditemukan di konten live diperbaiki lebih dulu daripada pekerjaan lain.
+
+Asal aturan: audit 4 Desember 2026 menemukan わたしはがくせいです di sesi Paw 7 sampai 70. Penyebabnya, `tools/content-generator/sessions.py` menganggap semua Paw sebelumnya sama-sama "Paw lalu" lalu mengambil kalimat tertua lebih dulu. Pengecohnya juga diambil acak dari seluruh kalimat.
 
 ## 0. Tanda kekuatan bukti
 

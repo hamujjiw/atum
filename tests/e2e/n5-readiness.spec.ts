@@ -66,6 +66,13 @@ test('n5ReadinessOf: menggabungkan Paw N5, hafalan SRS level >= 2, dan simulasi 
   expect(result.percent).toBe(97)
 })
 
+test('n5ReadinessOf: cakupan materi dari unit lama ikut dihitung, bukan 0%', () => {
+  const result = n5ReadinessOf(emptyProgress(), {}, dictionary, 0.5)
+  expect(result.pawsDone).toBe(0)
+  // 45% x 50% = 22,5%, dibulatkan 23%
+  expect(result.percent).toBe(23)
+})
+
 test('Profil menampilkan perkiraan kesiapan materi N5 tanpa menjanjikan lulus ujian resmi', async ({
   page,
 }) => {
@@ -78,12 +85,14 @@ test('Profil menampilkan perkiraan kesiapan materi N5 tanpa menjanjikan lulus uj
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/profil')
 
-  await expect(page.getByText(/Perkiraan kesiapan materi N5/)).toBeVisible()
-  await expect(page.getByText('Simulasi terbaik 75%', { exact: true })).toBeVisible()
-  await expect(
-    page.getByText('Hitungan dari latihan di atum, bukan jaminan lulus ujian resmi.', {
-      exact: true,
-    }),
-  ).toBeVisible()
+  const readiness = page.getByRole('button', { name: /Perkiraan kesiapan materi N5 \d+%/ })
+  await expect(readiness).toContainText('Simulasi N5 terbaik 75%')
+  await expect(readiness).toContainText('75%')
+  // Catatan "bukan jaminan lulus" tidak tampil di kartu, hanya di lembar penjelasan.
+  await expect(page.getByText(/bukan jaminan lulus/)).toBeHidden()
+  await readiness.click()
+  const sheet = page.getByRole('dialog', { name: 'Kesiapan N5' })
+  await expect(sheet.getByText(/bukan jaminan lulus ujian resmi/)).toBeVisible()
+  await page.keyboard.press('Escape')
   await expectNoHorizontalScroll(page)
 })

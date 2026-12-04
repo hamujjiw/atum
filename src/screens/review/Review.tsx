@@ -42,6 +42,8 @@ export function Review() {
   )
 }
 
+const LEVEL_GROUPS = [[1], [2, 3], [4, 5], [MASTERED_LEVEL]]
+
 function ReviewPanel() {
   const navigate = useNavigate()
   const srs = useActiveSrs()
@@ -50,14 +52,18 @@ function ReviewPanel() {
   const all = Object.values(items)
   const upcoming = nextReview(items, now)
 
-  const levels = Array.from({ length: MASTERED_LEVEL }, (_, index) => {
-    const level = index + 1
-    const count = all.filter((item) => item.lvl === level).length
+  // Enam level SRS digabung jadi empat kelompok bernama, menurut jarak ulangnya (4 jam, 1 dan 3 hari, 1 dan 2 minggu, sebulan).
+  const levels = LEVEL_GROUPS.map((group, index) => {
+    const count = all.filter((item) =>
+      group.includes(Math.min(Math.max(item.lvl, 1), MASTERED_LEVEL)),
+    ).length
+    const { label, hint } = t.review.levelGroups[index]!
     return {
-      key: String(level),
-      label: t.review.levelShort(level),
+      key: label,
+      label,
       value: count,
-      description: t.review.levelBar(level, count),
+      description: t.review.levelBar(label, count, hint),
+      emphasis: index === LEVEL_GROUPS.length - 1,
     }
   })
 
