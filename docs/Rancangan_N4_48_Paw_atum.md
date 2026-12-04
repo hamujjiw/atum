@@ -1,9 +1,7 @@
 # Rancangan N4 48 Paw
 
-Status: **rancangan**; arah disetujui pemilik pada 3 Desember 2026 ("gedein, banyakin pawnya"). Pembagian pola per
-tahap baru menunggu persetujuan pemilik sebelum spesifikasi Paw ditulis. Acuan: `docs/Pedoman_Kurikulum_atum.md`
-(tertinggi), `docs/Cetak_Biru_Kota_atum.md`, `docs/Penyelarasan_Pola_N4_atum.md`, `docs/Pemetaan_Okayama_N4_atum.md`,
-dan `docs/Pemetaan_Kobe_N4_atum.md`.
+Status: **disetujui** pemilik pada 3 Desember 2026 ("gedein, banyakin pawnya"; susunan Okayama 24 Paw di bagian 3:
+"oke Okayama 24"). Kobe 61–84 menyusul dengan pola sisa N4 (bagian 4).
 
 ## 1. Keputusan
 
@@ -32,19 +30,48 @@ Alasannya, rancangan 32 Paw membuat N4 lebih padat daripada N5, padahal materiny
   sebelum Okayama 53–60 ditulis. Progres admin untuk nomor lama boleh hilang.
 - `CITIES` di `scripts/city-metrics.mjs` menjadi Okayama 37–60 dan Kobe 61–84.
 
-## 3. Okayama tahap 9–12 (Paw 53–60)
+## 3. Okayama 24 Paw (Paw 37–60)
 
-Okayama sekarang ditutup Paw 52 (pamit dari Okayama). Pamitan pindah ke Paw 60. Paw 52 diisi ulang sebagai Paw biasa
-tahap 8 (id tetap, isi berubah; pengguna yang sudah menyelesaikannya tetap dianggap selesai).
+Keputusan pemilik 3 Desember 2026 (lewat pilot): seluruh Okayama disusun ulang menjadi 24 Paw yang seringan N5. Belum ada
+pengguna yang membuka Paw Okayama, jadi isi dan id item Okayama boleh berubah; N5 (Paw 1–36) tidak disentuh.
 
-Usulan can-do tambahan, tetap A2 awal: pengguna sudah tinggal agak lama di Okayama dan mulai ikut kegiatan warga.
+- Okayama lama punya tepat 48 pola dan 96 kanji. Tiap Paw baru mengenalkan **2 pola** (jari 1 dan 2, diambil utuh dari
+  jari pola Paw lama beserta kata, kartu, dan soalnya), jari 3 **mengulang satu pola** dari beberapa Paw sebelumnya
+  sambil mengenalkan **4 kanji**, lalu jari 4, telapak, dan Ingat lagi disusun dari kalimat kedua pola itu.
+- Urutan pola dan kanji sama dengan susunan lama (beban naik tetap halus); tiap tahap lama (2 Paw) menjadi 3 Paw baru,
+  jadi Okayama punya 12 tahap. Ujian kota dan pamitan ada di akhir Paw 60.
+- Dibangun oleh `tools/content-generator/n4/okayama24.py` dari spesifikasi lama `n4/paw37.py` sampai `paw52.py`.
+- Pola dari Tabel 4 Penyelarasan (について, によると, として, おかげで, せいで, ようとする, ことにする, ことにしている,
+  ことになる, ことになっている, うちに, かわりに, dan seterusnya) pindah ke Kobe (bagian 4).
 
-| Tahap | Paw | Situasi | Pola (dari Tabel 4 Penyelarasan dan pola berat yang diulang) |
-| --- | --- | --- | --- |
-| 9 | 53–54 | kanal Kurashiki, ikut tur berpemandu | について; によると; として; ulang そうだ kabar |
-| 10 | 55–56 | festival Momotaro, ikut panitia | おかげで; せいで; ようとする; ようとしない |
-| 11 | 57–58 | kerja paruh waktu di toko oleh-oleh (kibidango) | ことにしている; ことになっている; ulang keigo toko (Paw 50–51) |
-| 12 | 59–60 | pamit dari Okayama, menulis surat terima kasih | うちに・ないうちに; かわりに; pamitan (isi lama Paw 52) |
+| Tahap | Paw | Pola baru 1 | Pola baru 2 | Ulang | Kanji |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 37 | んです | んですか | ulang N5 (です・ます, て-form) | 岡 道 近 遠 |
+| 1 | 38 | んですが | potensial | んですか | 乗 降 作 料 |
+| 2 | 39 | potensial negatif | もう〜ません・よかったら | んですか | 理 味 肉 桃 |
+| 2 | 40 | ながら | し〜し | potensial | 音 楽 静 便 |
+| 3 | 41 | それに・から | てあります | もう〜ません・よかったら | 利 室 開 閉 |
+| 3 | 42 | ておきます | てしまいました | し〜し | 旅 館 置 忘 |
+| 4 | 43 | volisional・と思っています | つもり | てあります | 決 計 画 島 |
+| 4 | 44 | てみます | たほうがいい | てしまいました | 船 試 病 院 |
+| 5 | 45 | ないほうがいい | でしょう・かもしれません | つもり | 薬 体 熱 晴 |
+| 5 | 46 | ば・なければ | 〜ばいいですか | たほうがいい | 急 城 橋 歩 |
+| 6 | 47 | なら | ように | でしょう・かもしれません | 渡 園 習 勉 |
+| 6 | 48 | ようになりました | ために・のに | 〜ばいいですか | 強 使 貯 通 |
+| 7 | 49 | そう (kelihatannya) | すぎます | ように | 重 軽 甘 買 |
+| 7 | 50 | やすい・にくい | そうです (katanya) | ために・のに | 物 選 祭 予 |
+| 8 | 51 | らしい | ようです・みたいです | すぎます | 報 風 雲 雪 |
+| 8 | 52 | pasif | pasif merugikan | そうです (katanya) | 落 怒 褒 盗 |
+| 9 | 53 | pasif (tempat/umum) | kausatif | ようです・みたいです | 壊 割 働 早 |
+| 9 | 54 | kausatif izin | させてください | pasif merugikan | 帰 許 頼 運 |
+| 10 | 55 | か・かどうか | のは・のが | kausatif | 知 考 質 問 |
+| 10 | 56 | ので | sonkeigo khusus | させてください | 調 美 客 席 |
+| 11 | 57 | おVください | おVになります | のは・のが | 待 座 茶 様 |
+| 11 | 58 | kenjougo khusus | おVします | sonkeigo khusus | 申 参 届 送 |
+| 12 | 59 | ていただけませんか | ところ | おVになります | 助 礼 始 終 |
+| 12 | 60 | たばかり | あいだに | おVします | 着 発 次 別 |
+
+Judul Paw ada di `TITLES` pada `okayama24.py`; judul tahap di `t.home.okayamaPawStages`.
 
 ## 4. Kobe tahap 1–12 (Paw 61–84)
 
@@ -66,24 +93,28 @@ pola N4 sehari-hari yang terlewat, dan pola yang lebih tepat di N3 tetap di Tabe
 - Cetak Biru mengukur "Paw per kota" dan "tahap per kota" terhadap rentang Fukuoka dan Hiroshima (18 Paw, 9 tahap).
   Kota N4 dengan 24 Paw dan 12 tahap butuh pengecualian bernama `kota-n4-24-paw` (alasan: materi N4 sekitar dua kali
   N5) yang dicatat di Cetak Biru bagian 3.
-- Pengecualian "laju kanji N4" tidak dipakai lagi: 192 kanji dibagi ulang ke 48 Paw (4 per Paw rata-rata, tetap
-  menurut kebutuhan situasi, paling banyak 8). Okayama 37–52 yang sudah rilis tidak diubah kanjinya; kanji yang belum
-  diajarkan dari rancangan Kobe dibagi ke Paw Kobe yang lebih banyak.
-- Kata baru per sesi tetap mengikuti G10 dan patokan.
+- Kanji: 192 kanji N4 dibagi ke 48 Paw, tepat 4 per Paw. Okayama memakai 96 kanji lamanya (4 per Paw, urutan lama);
+  Kobe memakai 96 kanji rancangan Kobe (4 per Paw rata-rata, menurut kebutuhan situasi).
+- Kata baru per sesi tetap mengikuti G10. Karena tiap Paw Okayama hanya 2 pola, kata baru per Paw (10 sampai 29) dan
+  rata-rata kata baru per sesi (sekitar 1,2) lebih rendah dari N5; batasnya dicatat di pengecualian `N4-beban-paw`,
+  begitu juga porsi jenis soal yang sedikit bergeser (L05, L06, L09). Rentang itu disetujui pemilik lewat pilot
+  pada 3 Desember 2026.
 - Warna tahap: `tahapOf` berputar per 8, jadi tahap 9–12 memakai warna 1–4 lagi; tahap berurutan tetap tidak
   sewarna.
 
 ## 6. Yang ikut berubah
 
-- Ujian kota Okayama pindah ke akhir Paw 60; tes tiket Okayama ke Kobe dan bagian Okayama di tes penempatan ikut
-  bertambah kelompok tahap 9–12.
-- Pengguna yang sudah lulus ujian kota Okayama tidak diminta ujian ulang; Paw 53–60 terbuka sebagai lanjutan.
+- Ujian kota Okayama pindah ke akhir Paw 60 (12 ujian tahap otomatis dari jumlah Paw); tes tiket Okayama ke Kobe
+  diperbarui di PR berikutnya; bagian Okayama di tes penempatan mengikuti 24 Paw dengan sendirinya.
+- Belum ada pengguna Okayama, jadi tidak ada progres lama yang perlu dijaga.
 - Profil: bobot N4 menjadi 24 + 24 langkah.
 - Obrolan, cerita, surat, dan papan untuk tahap baru mengikuti Cetak Biru (per kota, bukan per tahap).
 
 ## 7. Urutan kerja
 
-1. Pemilik menyetujui tabel bagian 3 dan 4.
-2. Pindahkan berkas Kobe ke nomor 61 dan seterusnya, perbarui `CITIES`, dan catat pengecualian Cetak Biru.
-3. Spesifikasi dan konten Okayama 53–60, lalu rilis (Okayama sudah terbuka di peta).
-4. Kobe 61–84, lalu rilis Kobe.
+1. Pemilik menyetujui tabel bagian 3 (selesai, 3 Desember 2026).
+2. Pindahkan berkas Kobe ke nomor 61 dan seterusnya, perbarui `CITIES`, dan catat pengecualian Cetak Biru (selesai, PR
+   #176).
+3. Okayama 24 Paw: susunan ulang 37–60 lewat `okayama24.py`, kanji 4 per Paw, judul tahap 9–12, suara (PR 1); ujian kota
+   dan tes tiket (PR 2); obrolan, cerita, surat, dan papan per 12 tahap (PR 3).
+4. Kobe 61–84 dengan pola Tabel 4 dan sisa N4, lalu rilis Kobe (PR 4 dan seterusnya).

@@ -348,7 +348,7 @@ const N4_OKAYAMA_KANJI_IDS = itemList
       item.jlpt === 'N4' &&
       item.paw !== undefined &&
       item.paw >= 37 &&
-      item.paw <= 52,
+      item.paw <= 60,
   )
   .map((item) => item.id)
 
@@ -440,7 +440,7 @@ function startingOkayama(now: number): AppState {
 }
 
 /**
- * Showcase lengkap Okayama: 52 Paw selesai (Fukuoka 1–18, Hiroshima 19–36, Okayama 37–52),
+ * Showcase lengkap Okayama: 60 Paw selesai (Fukuoka 1–18, Hiroshima 19–36, Okayama 37–60),
  * 196 Kanji (100 N5 + 96 N4 Okayama) di Rak Kanji, semua surat Tegami Okayama (surat-o1..o8) terbuka,
  * dan siap melangkah ke Kobe.
  */

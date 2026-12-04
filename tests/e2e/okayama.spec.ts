@@ -1,7 +1,7 @@
 import { expect, test } from './base.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 
-test('Okayama: peta 8 tahap Paw 37–52 dan mulai pelajaran Paw 37 tanpa gulir samping', async ({
+test('Okayama: peta 12 tahap Paw 37–60 dan mulai pelajaran Paw 37 tanpa gulir samping', async ({
   page,
 }) => {
   await applyPreset(page, /^Mulai Okayama/)
@@ -9,8 +9,9 @@ test('Okayama: peta 8 tahap Paw 37–52 dan mulai pelajaran Paw 37 tanpa gulir s
   const later = page.getByRole('button', { name: 'Lain kali', exact: true })
   if (await later.isVisible({ timeout: 2000 }).catch(() => false)) await later.click()
 
-  await expect(page.getByText('Jalan-jalan di kota')).toBeVisible()
-  await expect(page.getByText('Rendah hati dan pamitan')).toBeVisible()
+  // Okayama 24 Paw dalam 12 tahap (Rancangan N4 48 Paw).
+  await expect(page.getByText('Tiba dan minta tolong')).toBeVisible()
+  await expect(page.getByText('Pamit dari Okayama')).toBeVisible()
   await expectNoHorizontalScroll(page)
 
   await page.goto('/pelajaran/paw-37?langkah=one')
@@ -39,8 +40,8 @@ test('Okayama: tamat Okayama menampilkan 96 kanji Okayama di Rak Kanji, surat Te
   await expect(page.getByRole('button', { name: /Buka surat|Tutup|Kembali/ }).first()).toBeVisible()
   await expectNoHorizontalScroll(page)
 
-  // Ujian kota Okayama (stage 3008) bisa dimuat tanpa galat, dalam mode ujian tiga fase (Rancangan Ujian bagian 7)
-  await page.goto('/ujian-tahap/3008')
+  // Ujian kota Okayama (tahap 12, stage 3012) bisa dimuat tanpa galat, dalam mode ujian tiga fase (Rancangan Ujian bagian 7)
+  await page.goto('/ujian-tahap/3012')
   await expect(page.getByRole('button', { name: 'Mulai bagian 1' })).toBeVisible()
   await expectNoHorizontalScroll(page)
 })

@@ -49,6 +49,14 @@ import paw49 from '../../content/paw-49.json' with { type: 'json' }
 import paw50 from '../../content/paw-50.json' with { type: 'json' }
 import paw51 from '../../content/paw-51.json' with { type: 'json' }
 import paw52 from '../../content/paw-52.json' with { type: 'json' }
+import paw53 from '../../content/paw-53.json' with { type: 'json' }
+import paw54 from '../../content/paw-54.json' with { type: 'json' }
+import paw55 from '../../content/paw-55.json' with { type: 'json' }
+import paw56 from '../../content/paw-56.json' with { type: 'json' }
+import paw57 from '../../content/paw-57.json' with { type: 'json' }
+import paw58 from '../../content/paw-58.json' with { type: 'json' }
+import paw59 from '../../content/paw-59.json' with { type: 'json' }
+import paw60 from '../../content/paw-60.json' with { type: 'json' }
 import { ticketPassed } from './city'
 import { paw01, pawEvidence, pawWordId } from './paw01'
 import { paw02, paw02WordId } from './paw02'
@@ -166,6 +174,14 @@ export const okayamaPawCourse = [
   paw50,
   paw51,
   paw52,
+  paw53,
+  paw54,
+  paw55,
+  paw56,
+  paw57,
+  paw58,
+  paw59,
+  paw60,
 ] as CoursePaw[]
 
 export const pawCourse: CoursePaw[] = [
