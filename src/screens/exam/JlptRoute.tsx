@@ -67,70 +67,84 @@ function N5Panel() {
     })
 
   return (
-    <section className={hub.card} aria-labelledby="sim-title">
-      <h2 id="sim-title" className={hub.cardTitle}>
-        {t.exam.simTitle}
-      </h2>
-      <p className={hub.meta}>{t.exam.jlptBody}</p>
-      <p className={hub.meta}>{t.exam.simMeta}</p>
-      {!open ? (
-        <>
-          <span
-            className={hub.bar}
-            role="progressbar"
-            aria-label={t.exam.simTitle}
-            aria-valuemin={0}
-            aria-valuemax={paws.total}
-            aria-valuenow={paws.done}
-          >
-            <i style={{ width: `${(paws.done / paws.total) * 100}%` }} />
-          </span>
-          <p className={hub.meta}>{t.exam.simLocked(paws.done, paws.total)}</p>
-        </>
-      ) : (
-        <>
-          {sim.passed && (
-            <span className={cx(hub.status, hub.passed)}>
-              <Icon name="check" size={16} />
-              {t.exam.simPassed(Math.round(sim.best * 100))}
+    <>
+      <section className={hub.n5} aria-labelledby="sim-title">
+        <Cat mascot="atum" headband mood="idle" size={112} label="" />
+        <h2 id="sim-title" className={hub.cardTitle}>
+          {t.exam.simTitle}
+        </h2>
+        <p className={cx(hub.meta, hub.center)}>{t.exam.jlptBody}</p>
+        <p className={cx(hub.meta, hub.center)}>{t.exam.simMeta}</p>
+        {!open ? (
+          <>
+            <span
+              className={hub.bar}
+              role="progressbar"
+              aria-label={t.exam.simTitle}
+              aria-valuemin={0}
+              aria-valuemax={paws.total}
+              aria-valuenow={paws.done}
+            >
+              <i style={{ width: `${(paws.done / paws.total) * 100}%` }} />
             </span>
-          )}
-          {(sim.passed || hours > 0) && (
-            <p className={hub.meta}>{sim.passed ? t.exam.simPractice : t.exam.simCooling(hours)}</p>
-          )}
-          {recent.length > 0 && (
-            <div>
-              <h3 className={hub.subTitle}>{t.exam.historyTitle}</h3>
-              <ul className={hub.history}>
-                {recent.map((attempt) => {
-                  const kind = t.exam.attemptKind[attempt.official ? 'official' : 'practice']
-                  const score = Math.round(attempt.ratio * 100)
-                  return (
-                    <li
-                      key={`${attempt.at}:${attempt.set}`}
-                      aria-label={t.exam.attemptLabel(day(attempt.at), kind, score, attempt.passed)}
-                    >
-                      <span>{day(attempt.at)}</span>
-                      <span className={hub.kind}>{kind}</span>
-                      <b className={attempt.passed ? hub.ok : hub.low}>
-                        <Icon name={attempt.passed ? 'check' : 'alert'} size={14} />
-                        {score}%
-                      </b>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          )}
+            <p className={hub.meta}>{t.exam.simLocked(paws.done, paws.total)}</p>
+          </>
+        ) : (
+          <>
+            {sim.passed && (
+              <span className={cx(hub.status, hub.passed)}>
+                <Icon name="check" size={16} />
+                {t.exam.simPassed(Math.round(sim.best * 100))}
+              </span>
+            )}
+            {(sim.passed || hours > 0) && (
+              <p className={hub.meta}>
+                {sim.passed ? t.exam.simPractice : t.exam.simCooling(hours)}
+              </p>
+            )}
+            {recent.length > 0 && (
+              <div className={hub.historyBox}>
+                <h3 className={hub.subTitle}>{t.exam.historyTitle}</h3>
+                <ul className={hub.history}>
+                  {recent.map((attempt) => {
+                    const kind = t.exam.attemptKind[attempt.official ? 'official' : 'practice']
+                    const score = Math.round(attempt.ratio * 100)
+                    return (
+                      <li
+                        key={`${attempt.at}:${attempt.set}`}
+                        aria-label={t.exam.attemptLabel(
+                          day(attempt.at),
+                          kind,
+                          score,
+                          attempt.passed,
+                        )}
+                      >
+                        <span>{day(attempt.at)}</span>
+                        <span className={hub.kind}>{kind}</span>
+                        <b className={attempt.passed ? hub.ok : hub.low}>
+                          <Icon name={attempt.passed ? 'check' : 'alert'} size={14} />
+                          {score}%
+                        </b>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+      <div className={hub.n5Foot}>
+        {open && (
           <Button block onClick={() => navigate('/ujian/simulasi-n5')}>
             {sim.official ? t.exam.simStart : t.exam.practiceStart}
           </Button>
-        </>
-      )}
-      <Button variant="secondary" block onClick={() => navigate('/ujian/contoh')}>
-        {t.exam.sampleStart}
-      </Button>
-      {samples > 0 && <p className={cx(hub.meta, hub.center)}>{t.exam.sampleMeta(samples)}</p>}
-    </section>
+        )}
+        <Button variant="secondary" block onClick={() => navigate('/ujian/contoh')}>
+          {t.exam.sampleStart}
+        </Button>
+        {samples > 0 && <p className={cx(hub.meta, hub.center)}>{t.exam.sampleMeta(samples)}</p>}
+      </div>
+    </>
   )
 }
