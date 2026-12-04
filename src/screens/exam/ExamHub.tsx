@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Button, Icon } from '@/components/ui'
+import { useDemoTools } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { t } from '@/strings'
 import styles from './ExamHub.module.css'
@@ -9,6 +10,8 @@ import { practiceList } from './phaseTarget'
 export function ExamHub() {
   const navigate = useNavigate()
   const { progress } = useAppState()
+  // Belajar di rumah dikunci dulu, kecuali untuk admin dan mode demo (RequireHomeLearning).
+  const homeOpen = useDemoTools()
   const practice = practiceList(progress)
   const practiceOpen = practice.filter((entry) => entry.open)
   const practiceCities = [
@@ -24,16 +27,25 @@ export function ExamHub() {
     <div className={styles.hub}>
       <section className={styles.card} aria-labelledby="home-title">
         <div className={styles.row}>
-          <Icon name="book" size={26} className={styles.icon} />
+          {homeOpen ? (
+            <Icon name="book" size={26} className={styles.icon} />
+          ) : (
+            <span className={styles.lock} aria-hidden="true">
+              <Icon name="lock" size={20} />
+            </span>
+          )}
           <div className={styles.grow}>
             <h2 id="home-title" className={styles.cardTitle}>
               {t.homeCheck.cardTitle}
             </h2>
+            {!homeOpen && <p className={styles.meta}>{t.homeCheck.cardSoon}</p>}
           </div>
         </div>
-        <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
-          {t.homeCheck.cardStart}
-        </Button>
+        {homeOpen && (
+          <Button variant="secondary" block onClick={() => navigate('/ujian/rumah')}>
+            {t.homeCheck.cardStart}
+          </Button>
+        )}
       </section>
 
       <section className={styles.card} aria-labelledby="jlpt-title">

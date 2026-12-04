@@ -1306,6 +1306,7 @@ export const t = {
   homeCheck: {
     cardTitle: 'Belajar di rumah',
     cardStart: 'Cek hasil belajar',
+    cardSoon: 'Segera hadir',
     book: 'Buku Paw (PDF)',
     title: 'Cek hasil belajar',
     steps: [

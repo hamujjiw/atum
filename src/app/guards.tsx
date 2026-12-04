@@ -21,6 +21,14 @@ export function KanaLearningEntry({ children }: { children: ReactNode }) {
   return <RequireKana>{children}</RequireKana>
 }
 
+/**
+ * Belajar di rumah dan Buku Paw dikunci dulu (keputusan pemilik 5 Desember 2026, calon isi premium): hanya admin
+ * dan mode demo (pengembangan, tes, pratinjau) yang bisa membuka.
+ */
+export function RequireHomeLearning({ children }: { children: ReactNode }) {
+  return useDemoTools() ? children : <Navigate to="/ulangan" replace />
+}
+
 export function RootRedirect() {
   const { auth, user } = useAppState()
   if (auth.status === 'signedOut' || !user) return <Navigate to="/mulai" replace />
