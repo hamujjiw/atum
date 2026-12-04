@@ -67,7 +67,7 @@ from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as appl
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
 from n4.kanji_kobe import KANJI as N4_KOBE_KANJI, apply as apply_n4_kobe_kanji  # noqa: E402
-from n4.kobe_batch1 import build_kobe_batch1  # noqa: E402
+from n4.kobe24 import build_kobe24  # noqa: E402
 from n4.okayama24 import build_okayama24  # noqa: E402
 from pattern_markers import mislabeled  # noqa: E402
 
@@ -312,8 +312,17 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in [*paws, *okayama_paws]:
         dump(f"{root}/{paw['id']}.json", paw)
-    for paw in build_kobe_batch1(with_sessions=True, assume_clips=True):
+    kobe_paws = build_kobe24(with_sessions=True, assume_clips=True)
+    bad = [(paw['id'], *item) for paw in kobe_paws for item in mislabeled(paw)]
+    if bad:
+        raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
+    for paw in kobe_paws:
         dump(f"{root}/{paw['id']}.json", paw)
+    # Kobe 24 Paw: kanji juga dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.
+    kobe_kanji_paw = {c['char']: int(p['id'][4:]) for p in kobe_paws for c in p['carriers']}
+    for entry in N4_KOBE_KANJI:
+        entry['paw'] = kobe_kanji_paw[entry['char']]
+        entry['pawId'] = f"paw-{entry['paw']:02d}"
     units, focus, exams, checkpoints, chats, stories = rendered()
     kanji_words(units)
     apply_n5_kanji(core.ITEMS, core.en)
