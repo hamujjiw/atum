@@ -411,9 +411,10 @@ export const t = {
     xpUnit: 'XP',
     streakUnit: 'hari',
     kobanUnit: 'koban',
-    announce: (xp: number, streakUp: boolean, koban = 0) =>
-      (streakUp ? `Dapat ${xp} XP dan hari belajar bertambah 1 hari` : `Dapat ${xp} XP`) +
-      (koban > 0 ? `, ditambah ${koban} koban` : ''),
+    announce: (xp: number, streakDays?: number, koban = 0) =>
+      (streakDays && streakDays > 0
+        ? `Dapat ${xp} XP, hari beruntunmu jadi ${streakDays} hari`
+        : `Dapat ${xp} XP`) + (koban > 0 ? `, ditambah ${koban} koban` : ''),
   },
 
   comboPop: {
@@ -924,7 +925,7 @@ export const t = {
       `Target hari ini: ${done} dari ${goal} pelajaran`,
     reviewStart: 'Mulai',
     reviewEmpty: 'Ulangan beres',
-    streakLabel: (days: number) => `Hari belajar ${days} hari`,
+    streakLabel: (days: number) => `${days} hari beruntun`,
     xpLabel: (xp: number) => `${formatNumber(xp)} XP`,
     catLabel: (name: string) => name,
     stageBanner: (id: number) => `Tahap ${id}`,

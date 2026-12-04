@@ -394,9 +394,10 @@ export const t: Strings = {
     xpUnit: 'XP',
     streakUnit: 'days',
     kobanUnit: 'koban',
-    announce: (xp: number, streakUp: boolean, koban = 0) =>
-      (streakUp ? `Got ${xp} XP and your streak grew by 1 day` : `Got ${xp} XP`) +
-      (koban > 0 ? `, plus ${koban} koban` : ''),
+    announce: (xp: number, streakDays?: number, koban = 0) =>
+      (streakDays && streakDays > 0
+        ? `Got ${xp} XP, your streak is now ${streakDays} ${streakDays === 1 ? 'day' : 'days'}`
+        : `Got ${xp} XP`) + (koban > 0 ? `, plus ${koban} koban` : ''),
   },
 
   comboPop: {

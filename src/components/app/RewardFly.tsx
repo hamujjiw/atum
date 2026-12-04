@@ -215,7 +215,15 @@ function RewardStep({
  * menghitung naik, lalu melompat masuk ke ikon penghitung yang membesar sebentar dan baru bertambah saat
  * hadiah tiba. Streak yang bertambah tampil lebih dulu, lalu XP, lalu koban.
  */
-export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () => void }) {
+export function RewardFly({
+  rewards,
+  streak,
+  onDone,
+}: {
+  rewards: Reward[]
+  streak?: number
+  onDone: () => void
+}) {
   useRewardPresentation(rewards.length > 0, onDone)
   const [index, setIndex] = useState(0)
   const [landings, setLandings] = useState<Landing[]>([])
@@ -267,7 +275,7 @@ export function RewardFly({ rewards, onDone }: { rewards: Reward[]; onDone: () =
   return (
     <div className={styles.overlay} data-reward-fly>
       <span className="sr-only" role="status">
-        {t.reward.announce(total.xp, total.streak > 0, total.koban)}
+        {t.reward.announce(total.xp, total.streak > 0 ? streak : undefined, total.koban)}
       </span>
       {ready && reward && <RewardStep key={index} reward={reward} onLanded={landed} />}
       {landings.map((landing) => (

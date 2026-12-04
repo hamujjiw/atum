@@ -30,7 +30,7 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
         if (tab !== 'learn') await page.locator(`a[data-tab="${tab}"]:visible`).click()
         const header = page.getByRole('banner')
         await expect(header).toBeVisible()
-        const streak = header.getByRole('button', { name: 'Hari belajar 3 hari', exact: true })
+        const streak = header.getByRole('button', { name: '3 hari beruntun', exact: true })
         await expect(streak).toBeVisible()
         await expect(header.getByLabel('155 XP', { exact: true })).toHaveText('155')
         await expect(
@@ -58,9 +58,9 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
 
       await expect(page).toHaveURL(/\/profil$/)
       await expect(page.locator('[data-reward-target="xp"]:visible')).toHaveCount(0)
-      await expect(
-        page.getByRole('button', { name: 'Hari belajar 3 hari', exact: true }),
-      ).toHaveCount(0)
+      await expect(page.getByRole('button', { name: '3 hari beruntun', exact: true })).toHaveCount(
+        0,
+      )
       await expect(page.getByLabel('155 Total XP', { exact: true })).toBeVisible()
       await expect(page.getByRole('button', { name: '3 Hari beruntun', exact: true })).toBeVisible()
       await expectNoHorizontalScroll(page)

@@ -74,7 +74,7 @@ for (const account of ['new', 'migrated'] satisfies Account[]) {
       await page.goto('/belajar')
       await page
         .getByRole('banner')
-        .getByRole('button', { name: `Hari belajar ${scenario.days} hari` })
+        .getByRole('button', { name: `${scenario.days} hari beruntun` })
         .click()
       await expect(sheet(page).getByRole('img')).toHaveAttribute(
         'aria-label',
@@ -154,7 +154,7 @@ test('hari belajar: cap paw hidup dan target bergerak tanpa mengubah progres; se
   state.user!.history[TODAY] = { xp: 10, lessons: 1, reviews: 0 }
   await seedAccount(page, state)
   await page.goto('/belajar')
-  await page.getByRole('banner').getByRole('button', { name: 'Hari belajar 3 hari' }).click()
+  await page.getByRole('banner').getByRole('button', { name: '3 hari beruntun' }).click()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   await expect(sheet(page).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '50')
   const shape = pawStamp(page).locator('path').first()
@@ -177,7 +177,7 @@ test('hari belajar: cap paw hidup dan target bergerak tanpa mengubah progres; se
   await expect(page).toHaveURL(/\/belajar$/)
   await page.setViewportSize({ width: 1280, height: 900 })
   // Bar statistik kini berada di atas tab juga di desktop (permintaan pemilik, 29 November 2026).
-  await page.getByRole('banner').getByRole('button', { name: 'Hari belajar 3 hari' }).click()
+  await page.getByRole('banner').getByRole('button', { name: '3 hari beruntun' }).click()
   await expect(sheet(page)).toBeVisible()
   await expect(sheet(page).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '50')
   await page.setViewportSize({ width: 375, height: 660 })
@@ -185,7 +185,7 @@ test('hari belajar: cap paw hidup dan target bergerak tanpa mengubah progres; se
   await sheet(page).getByRole('button', { name: 'Lanjut belajar' }).click()
   await expect(sheet(page)).not.toBeVisible()
   await expect(
-    page.getByRole('banner').getByRole('button', { name: 'Hari belajar 3 hari' }),
+    page.getByRole('banner').getByRole('button', { name: '3 hari beruntun' }),
   ).toBeEnabled()
 })
 
@@ -214,7 +214,7 @@ test('hari istirahat (a): belajar 4 hari berturut-turut memberi 1 hari istirahat
   }
 
   await page.goto('/belajar')
-  await page.getByRole('banner').getByRole('button', { name: 'Hari belajar 4 hari' }).click()
+  await page.getByRole('banner').getByRole('button', { name: '4 hari beruntun' }).click()
   await expect(sheet(page).getByRole('img')).toHaveAttribute('aria-label', '4 hari beruntun')
   await expect(
     sheet(page).getByText('Hari istirahat tersisa: 1 dari 2 · Terisi lagi setelah 4 hari belajar'),
@@ -240,7 +240,7 @@ test('hari istirahat (b): bolong 1 hari dengan saldo 1 menjaga angka dan menanda
   }
   await seedAccount(page, state)
   await page.goto('/belajar')
-  await page.getByRole('banner').getByRole('button', { name: 'Hari belajar 4 hari' }).click()
+  await page.getByRole('banner').getByRole('button', { name: '4 hari beruntun' }).click()
   await expect(sheet(page).getByRole('img')).toHaveAttribute('aria-label', '4 hari beruntun')
   await expect(
     sheet(page).getByText('Kemarin kamu istirahat, kucingmu ikut tidur siang. Harimu tetap aman.'),
@@ -270,7 +270,7 @@ test('hari istirahat (b): bolong 1 hari dengan saldo 1 menjaga angka dan menanda
   await finishQuickReview(page, NOW)
   await page.goto('/belajar')
   await expect(
-    page.getByRole('banner').getByRole('button', { name: 'Hari belajar 5 hari' }),
+    page.getByRole('banner').getByRole('button', { name: '5 hari beruntun' }),
   ).toBeVisible()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('atum:v1')!))
   expect(saved.user.stats).toMatchObject({
@@ -301,12 +301,12 @@ test('hari istirahat (c): bolong 2 hari dengan saldo 1 memulai rangkaian dari 1 
   await seedAccount(page, state)
   await page.goto('/belajar')
   await expect(
-    page.getByRole('banner').getByRole('button', { name: 'Hari belajar 0 hari' }),
+    page.getByRole('banner').getByRole('button', { name: '0 hari beruntun' }),
   ).toBeVisible()
 
   await finishQuickReview(page, NOW)
   await page.goto('/belajar')
-  await page.getByRole('banner').getByRole('button', { name: 'Hari belajar 1 hari' }).click()
+  await page.getByRole('banner').getByRole('button', { name: '1 hari beruntun' }).click()
   await expect(sheet(page).getByRole('img')).toHaveAttribute('aria-label', '1 hari beruntun')
   await expect(
     sheet(page).getByText('Hari istirahat tersisa: 1 dari 2 · Terisi lagi setelah 3 hari belajar'),
