@@ -23,6 +23,7 @@ async function loadDue(items: Record<string, SrsItem>, taught: readonly string[]
     audioService.hasVoice,
     pool,
     taught,
+    true,
   )
   return questions.map((question) => question.id.slice(2))
 }
