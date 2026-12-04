@@ -1,6 +1,8 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
 import { CatLab } from '@/screens/dev/CatLab'
 import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
+import { BukuPawScreen } from '@/screens/buku/BukuPawScreen'
+import { ListenBookScreen } from '@/screens/buku/ListenBookScreen'
 import { ChatRoute } from '@/screens/chat/ChatRoute'
 import { CafeRoute } from '@/screens/chat/CafeRoute'
 import { CityPicker } from '@/screens/city/CityPicker'
@@ -65,6 +67,8 @@ const routes: RouteObject[] = [
       { path: 'tentang', element: <About /> },
       { path: 'tentang/sumber', element: <AboutSources /> },
       { path: 'tentang/privasi', element: <AboutPrivacy /> },
+      { path: 'buku-paw', element: <BukuPawScreen /> },
+      { path: 'dengar/:pawId', element: <ListenBookScreen /> },
       {
         element: <RequireGuestOrUser />,
         children: [
