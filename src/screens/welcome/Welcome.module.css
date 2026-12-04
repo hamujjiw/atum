@@ -212,6 +212,10 @@
   animation: scene-in 560ms var(--ease-out) 1000ms both;
 }
 
+.screen[data-intro] .tuft {
+  animation: tuft-in 560ms var(--ease-out) 1000ms both;
+}
+
 @keyframes intro-lift {
   from {
     transform: translate(var(--intro-x, 0), var(--intro-y, 0)) scale(1.12);
@@ -222,6 +226,13 @@
   from {
     opacity: 0;
     transform: translateY(48px);
+  }
+}
+
+@keyframes tuft-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 48px);
   }
 }
 
@@ -464,6 +475,7 @@
   .word span,
   .tagline,
   .meadow,
+  .tuft,
   .catPeek,
   .hop,
   .squish,
