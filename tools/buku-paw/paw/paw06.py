@@ -21,6 +21,7 @@ BOOK = Book(
         ('Alat makan', ['rice-bowl', 'chopsticks']),
     ],
     trace=['eat-masu', 'drink-masu', 'meal'],
+    trace_extra={'eat-masu': 1, 'drink-masu': 1},
     spell=['fish', 'vegetable', 'egg', 'chopsticks'],
     patterns=[
         Pattern(

@@ -22,6 +22,7 @@ BOOK = Book(
         ('Hitung orang', ['nin', 'hitori', 'futari']),
     ],
     trace=['hitotsu', 'futatsu'],
+    trace_extra={'hitotsu': 1, 'futatsu': 1},
     spell=['box', 'plate', 'hitori', 'futari'],
     patterns=[
         Pattern(

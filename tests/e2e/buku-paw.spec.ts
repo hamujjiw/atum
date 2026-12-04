@@ -146,3 +146,44 @@ test('halaman dengar publik /dengar/:pawId: terbuka tanpa akun dan muat tanpa gu
   await page.goto('/dengar/paw-99')
   await expect(page.getByRole('heading', { name: 'Audio Buku Paw belum tersedia' })).toBeVisible()
 })
+
+test.describe('bahasa halaman dengar /dengar/:pawId tanpa simpanan bahasa', () => {
+  test.use({ defaultLang: null, viewport: { width: 375, height: 660 } })
+
+  test('pengunjung baru dari QR melihat bahasa Indonesia, termasuk setelah muat ulang', async ({
+    page,
+  }) => {
+    await page.goto('/dengar/paw-03')
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id')
+    await expect(page.getByRole('heading', { name: 'Audio Buku Paw 3', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Kosakata', exact: true })).toBeVisible()
+    await expect(page.getByText('ini', { exact: true }).first()).toBeVisible()
+    expect(await page.evaluate(() => localStorage.getItem('atum:lang'))).toBeNull()
+
+    await page.reload()
+    await settled(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'id')
+    await expect(page.getByRole('heading', { name: 'Audio Buku Paw 3', exact: true })).toBeVisible()
+
+    // Bahasa bawaan aplikasi di luar /dengar/* tidak berubah (tetap Inggris).
+    await page.goto('/')
+    await settled(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.getByRole('button', { name: 'Start learning', exact: true })).toBeVisible()
+  })
+
+  test('pengunjung yang sudah memilih bahasa Inggris di aplikasi tetap melihat bahasa Inggris', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem('atum:lang', 'en'))
+    await page.goto('/dengar/paw-03')
+    await settled(page)
+    await expectNoHorizontalScroll(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.getByRole('heading', { name: 'Paw 3 Book Audio', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Vocabulary', exact: true })).toBeVisible()
+    await expect(page.getByText('this one', { exact: true }).first()).toBeVisible()
+  })
+})

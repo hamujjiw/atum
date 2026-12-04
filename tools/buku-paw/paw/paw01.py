@@ -22,6 +22,8 @@ BOOK = Book(
         ('Salam', ['hello', 'morning', 'evening', 'pleased', 'regards', 'thanks', 'sorry', 'please']),
     ],
     trace=['self', 'name', 'japan'],
+    trace_extra={'self': 1, 'name': 1},
+    kana_extra={'self': 2, 'student': 2, 'teacher': 2, 'hello': 2, 'thanks': 2},
     spell=['person', 'teacher', 'country', 'thanks'],
     patterns=[
         Pattern(

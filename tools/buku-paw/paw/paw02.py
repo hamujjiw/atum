@@ -22,6 +22,7 @@ BOOK = Book(
         ('Jawab dan pamit', ['yes', 'yeah', 'no', 'goodbye']),
     ],
     trace=['friend', 'family', 'father'],
+    trace_extra={'friend': 1, 'family': 1},
     spell=['mother', 'child', 'yes', 'no'],
     patterns=[
         Pattern(

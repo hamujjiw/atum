@@ -11,21 +11,28 @@ const RESUME_KEY = 'atum:lang-resume'
 
 const isLocale = (value: unknown): value is Locale => value === 'id' || value === 'en'
 
+/** Rute publik yang dibuka dari QR buku berbahasa Indonesia: jangan otomatis mengunci `atum:lang` ke Inggris. */
+const isIndonesianBookRoute = (): boolean =>
+  typeof window !== 'undefined' && window.location.pathname.startsWith('/dengar/')
+
 /** Bawaan bahasa Inggris. Pengguna lama (sudah ada progres tapi belum ada pilihan bahasa) tetap Indonesia dan itu disimpan sekali. */
-function read(): Locale {
+function read(): { locale: Locale; explicit: Locale | null } {
   try {
     const saved = window.localStorage.getItem(KEY)
-    if (isLocale(saved)) return saved
+    if (isLocale(saved)) return { locale: saved, explicit: saved }
     if (window.localStorage.getItem(PROGRESS_KEY) !== null) {
       window.localStorage.setItem(KEY, 'id')
-      return 'id'
+      return { locale: 'id', explicit: 'id' }
     }
     // Pengunjung baru: simpan juga, supaya progres yang tercatat sesudahnya tidak dikira pengguna lama.
-    window.localStorage.setItem(KEY, 'en')
+    // Khusus rute publik /dengar/* dari QR buku Indonesia, biarkan kosong agar kunjungan ulang tetap berbahasa Indonesia.
+    if (!isIndonesianBookRoute()) {
+      window.localStorage.setItem(KEY, 'en')
+    }
   } catch {
     // Penyimpanan diblokir: pakai bahasa Inggris.
   }
-  return 'en'
+  return { locale: 'en', explicit: null }
 }
 
 /** Penanda titipan sebelum muat ulang, misalnya langkah perkenalan yang dilanjutkan. Dibaca sekali lalu dihapus. */
@@ -39,13 +46,16 @@ function takeResume(): string | null {
   }
 }
 
-const current = read()
+const initial = read()
+const current = initial.locale
 const resume = takeResume()
 if (typeof document !== 'undefined') document.documentElement.lang = current
 
 export const localeService = {
   /** Bahasa yang dipakai sejak halaman dimuat. Teks dan konten dipilih sekali saat aplikasi dimulai. */
   locale: current,
+  /** Bahasa yang sudah dipilih pengguna di aplikasi (atau hasil migrasi pengguna lama), atau null untuk pengunjung baru. */
+  explicitLocale: initial.explicit,
   /** Penanda dari `set` sebelum halaman dimuat ulang, atau null. */
   resume,
   /** Simpan bahasa baru lalu muat ulang halaman supaya semua teks dan konten ikut berganti. */

@@ -21,6 +21,7 @@ BOOK = Book(
         ('Orang dan hewan', ['boy', 'girl', 'cat', 'dog', 'bird']),
     ],
     trace=['room', 'house', 'cat'],
+    trace_extra={'room': 1},
     spell=['window', 'garden', 'dog', 'bird'],
     patterns=[
         Pattern(

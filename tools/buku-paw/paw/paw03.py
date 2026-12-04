@@ -22,6 +22,7 @@ BOOK = Book(
                             'desk', 'chair', 'bag']),
     ],
     trace=['book', 'bag', 'desk'],
+    trace_extra={'bag': 1, 'desk': 1},
     spell=['paper', 'chair', 'dictionary', 'eraser'],
     patterns=[
         Pattern(
@@ -73,6 +74,7 @@ BOOK = Book(
         '何': [('何', 'なん', 'apa'), ('何ですか', 'なんですか', 'apa?')],
         '本': [('本', 'ほん', 'buku'), ('この本', 'このほん', 'buku ini')],
     },
+    kanji_extra=1,
     dialog={
         'title': 'Di ruang kelas',
         'intro': 'Rina dan Tanaka duduk bersebelahan. Baca keras-keras, lalu coba tutup terjemahannya.',

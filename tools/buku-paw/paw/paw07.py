@@ -21,6 +21,7 @@ BOOK = Book(
         ('Kata sifat な dan tanya', ['pretty', 'quiet', 'lively', 'convenient', 'healthy', 'sturdy', 'same', 'what-kind']),
     ],
     trace=['delicious', 'big', 'quiet'],
+    trace_extra={'delicious': 1, 'big': 1, 'quiet': 1},
     spell=['spicy', 'cheap', 'new', 'convenient'],
     patterns=[
         Pattern(

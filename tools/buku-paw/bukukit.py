@@ -21,7 +21,7 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CONTENT = os.path.join(ROOT, 'content')
 SITE = 'https://atum.pet'
-ROW = 13  # kotak tulis per baris (13 mm)
+ROW = 12  # kotak tulis maksimal per baris (13 mm)
 MAX_PAGES = 8
 
 JP_RUN = re.compile(r'[぀-ヿ㐀-鿿々〆々ー・、。＋〜]+')
@@ -161,7 +161,7 @@ class Pattern:
 
 class Book:
     def __init__(self, paw, series, goals, warmup, vocab, trace, spell, patterns, kanji_words, dialog, culture, final,
-                 can, minutes=40, title=None, kana_practice=()):
+                 can, minutes=40, title=None, kana_practice=(), trace_extra=0, kana_extra=0, kanji_extra=0):
         self.number = int(paw.split('-')[1])
         self.m = Material(self.number)
         self.title = title or self.m.paw.get('title', {}).get('id', f'Paw {self.number:02d}')
@@ -170,6 +170,9 @@ class Book:
         self.kanji_words, self.dialog, self.culture, self.final = kanji_words, dialog, culture, final
         self.can, self.minutes = can, minutes
         self.kana_practice = list(kana_practice)
+        self.trace_extra = trace_extra
+        self.kana_extra = kana_extra
+        self.kanji_extra = kanji_extra
         self.errors, self.warnings = [], []
 
     # ---------- pemeriksa ----------
@@ -359,14 +362,31 @@ def ja(text):
     return f'<span class="jp" lang="ja">{esc(text)}</span>'
 
 
-def cells(text='', trace=0, n=None):
+def cells(text='', trace=0, n=None, extra_rows=0):
+    if not text:
+        total = n if n is not None else ROW
+        return '<span class="grid" lang="ja">' + '<span class="kbox"></span>' * total + '</span>'
     chars = list(text)
-    out = [f'<span class="kbox solid">{esc(c)}</span>' for c in chars]
-    for _ in range(trace):
-        out += [f'<span class="kbox ghost">{esc(c)}</span>' for c in chars]
-    total = n if n is not None else ROW
-    out += ['<span class="kbox"></span>'] * max(total - len(out), 0)
-    return '<span class="grid" lang="ja">' + ''.join(out) + '</span>'
+    word_len = len(chars)
+    per_row = max(1, ROW // word_len)
+    slots = [('solid', chars)] + [('ghost', chars)] * trace
+    base_rows = math.ceil(len(slots) / per_row)
+    total_rows = base_rows + max(0, extra_rows)
+    total_slots = total_rows * per_row
+    slots += [('blank', [''] * word_len)] * (total_slots - len(slots))
+    rows_html = []
+    for row_index in range(total_rows):
+        chunk = slots[row_index * per_row : (row_index + 1) * per_row]
+        boxes = []
+        for kind, word_chars in chunk:
+            if kind == 'solid':
+                boxes += [f'<span class="kbox solid">{esc(c)}</span>' for c in word_chars]
+            elif kind == 'ghost':
+                boxes += [f'<span class="kbox ghost">{esc(c)}</span>' for c in word_chars]
+            else:
+                boxes += ['<span class="kbox"></span>'] * word_len
+        rows_html.append('<span class="grid" lang="ja">' + ''.join(boxes) + '</span>')
+    return '<span class="word-grid">' + ''.join(rows_html) + '</span>'
 
 
 def blank(n):
@@ -475,10 +495,16 @@ class Renderer:
             out.append(f'<svg viewBox="0 0 109 109" class="step"><g>{drawn}</g><text x="6" y="18">{i + 1}</text></svg>')
         return ''.join(out)
 
-    def write_boxes(self, char, n=10):
-        trace = ''.join(f'<path d="{d}"/>' for d in self.m.strokes[char])
-        boxes = [f'<svg viewBox="0 0 109 109" class="wbox trace"><g>{trace}</g></svg>'] * 3
-        return ''.join(boxes + ['<svg viewBox="0 0 109 109" class="wbox"></svg>'] * (n - 3))
+    def write_boxes(self, char, n=10, extra_rows=0):
+        paths = ''.join(f'<path d="{d}"/>' for d in self.m.strokes[char])
+        solid = f'<svg viewBox="0 0 109 109" class="wbox solid"><g>{paths}</g></svg>'
+        ghost = f'<svg viewBox="0 0 109 109" class="wbox trace"><g>{paths}</g></svg>'
+        blank_box = '<svg viewBox="0 0 109 109" class="wbox"></svg>'
+        first = solid + ghost * 2 + blank_box * max(0, n - 3)
+        rows = [f'<div class="write">{first}</div>']
+        for _ in range(max(0, extra_rows)):
+            rows.append(f'<div class="write">{blank_box * n}</div>')
+        return ''.join(rows)
 
     def kanji_cards(self):
         """Satu kartu per kanji (daftar, supaya judul bagian bisa dikunci bersama kartu pertama)."""
@@ -486,15 +512,16 @@ class Renderer:
         many = len(self.b.kanji_words) >= 6
         compact = len(self.b.kanji_words) >= 5
         card_class = 'kanji-card compact' if compact else 'kanji-card'
-        box_count = 6 if many else (8 if compact else 10)
+        box_count = 7 if many else (12 if compact else 10)
         for char, words in self.b.kanji_words.items():
             info = self.m.kanji[char]
             listed = ''.join(f'<li>{ja_ruby(jp, reading)} {esc(meaning)}</li>' for jp, reading, meaning in words)
+            extra = self.b.kanji_extra.get(char, 0) if isinstance(self.b.kanji_extra, dict) else self.b.kanji_extra
             out.append(f'''<div class="{card_class}"><div class="kbig" lang="ja">{char}</div><div>
   <div class="kmeta">dibaca {ja(info["reading"])} di {ja(info["jp"])} · {len(self.m.strokes[char])} goresan</div>
   <ul class="kwords">{listed}</ul>
   <div class="steps">{self.stroke_steps(char)}</div>
-  <div class="write">{self.write_boxes(char, box_count)}</div></div></div>''')
+  {self.write_boxes(char, box_count, extra)}</div></div>''')
         return out
 
     def listen(self, anchor, label):
@@ -515,7 +542,9 @@ class Renderer:
 
         vocab_cols = _split_columns(b.vocab, 3 if len(m.own_words) >= 35 else 2)
         vocab = ''.join('<div>' + ''.join(self.vocab_table(t, k) for t, k in col) + '</div>' for col in vocab_cols)
-        trace = ''.join(cells(m.word(k)['jp'], 2) for k in b.trace)
+        trace_extra_of = lambda key: b.trace_extra.get(key, 0) if isinstance(b.trace_extra, dict) else b.trace_extra
+        kana_extra_of = lambda key: b.kana_extra.get(key, 0) if isinstance(b.kana_extra, dict) else b.kana_extra
+        trace = ''.join(cells(m.word(k)['jp'], 2, extra_rows=trace_extra_of(k)) for k in b.trace)
         spell = ''.join(f'<span>{i}. {esc(m.word(k)["meaning"]["id"])} {cells(n=len(m.word(k)["jp"]))}</span>'
                         for i, k in enumerate(b.spell, 1))
         self._answer_list('Kosakata', [ja(m.word(k)['jp']) for k in b.spell])
@@ -524,11 +553,11 @@ class Renderer:
         if b.kana_practice:
             rows = []
             for label, keys in b.kana_practice:
-                grids = ''.join(cells(m.word(k)['jp'], 2) for k in keys)
+                grids = ''.join(cells(m.word(k)['jp'], 2, extra_rows=kana_extra_of(k)) for k in keys)
                 rows.append(f'<div class="keep"><p class="sub"><b>{rich(label)}</b></p><div class="answer">{grids}</div></div>')
             kana_section = (
                 '<div class="exercise"><span class="tag ex">Latihan tulis kana</span> '
-                'Tebalkan huruf abu-abu, lalu lanjutkan sendiri di kotak kosong.'
+                'Lihat contoh, tebalkan huruf abu-abu, lalu lanjutkan sendiri di kotak kosong.'
                 + ''.join(rows) + '</div>'
             )
 
@@ -593,13 +622,13 @@ class Renderer:
             if len(cards) >= 6:
                 kanji_html = (
                     f'''<div class="keep"><h2><span class="num">{num_kanji}</span>Kanji</h2>
-  <p class="hint">Merah = goresan yang sedang ditulis. Tebalkan tiga kotak abu-abu, lalu tulis sendiri.</p>
+  <p class="hint">Merah = goresan yang sedang ditulis. Lihat contoh, tebalkan dua kotak abu-abu, lalu tulis sendiri.</p>
   <div class="kanji-grid">{"".join(cards[:2])}</div></div><div class="kanji-grid">{"".join(cards[2:])}</div>'''
                 )
             else:
                 kanji_html = (
                     f'''<div class="keep"><h2><span class="num">{num_kanji}</span>Kanji</h2>
-  <p class="hint">Merah = goresan yang sedang ditulis. Tebalkan tiga kotak abu-abu, lalu tulis sendiri.</p>
+  <p class="hint">Merah = goresan yang sedang ditulis. Lihat contoh, tebalkan dua kotak abu-abu, lalu tulis sendiri.</p>
   {cards[0]}</div>{"".join(cards[1:])}'''
                 )
 
@@ -631,7 +660,7 @@ class Renderer:
   <div class="keep"><div class="h2row"><h2><span class="num">{num_vocab}</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
   <div class="{vocab_cls}">{vocab}</div>
   <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p></div>
-  <div class="exercise"><span class="tag ex">Latihan kosakata</span> Tebalkan yang abu-abu, lalu tulis sendiri di kotak kosong.
+  <div class="exercise"><span class="tag ex">Latihan kosakata</span> Lihat contoh, tebalkan yang abu-abu, lalu tulis sendiri di kotak kosong.
     <div class="answer">{trace}</div>
     <p class="sub">Tulis dalam kana, satu huruf satu kotak.</p><div class="spell">{spell}</div></div>
 
@@ -758,7 +787,8 @@ p{ margin:0 0 6pt }
 .toc li{ padding:5pt 0; border-bottom:.6pt dashed var(--line); counter-increment:t }
 .toc li::before{ content:counter(t) ". "; color:var(--tahap); font-weight:800 }
 
-.grid{ display:flex; flex-wrap:wrap; padding-left:.9pt; break-inside:avoid }
+.word-grid{ display:flex; flex-direction:column; gap:1.5pt; break-inside:avoid }
+.grid{ display:inline-flex; flex-wrap:nowrap; padding-left:.9pt; break-inside:avoid }
 .boxes{ display:inline-flex; vertical-align:middle; margin:0 4pt; padding-left:.9pt }
 .kbox{ position:relative; display:inline-grid; place-items:center; width:13mm; height:13mm; border:.9pt solid var(--box); margin:0 0 -.9pt -.9pt;
  font-family:var(--font-jp); font-weight:400; font-size:26pt; line-height:1 }
@@ -768,7 +798,7 @@ p{ margin:0 0 6pt }
 .kbox.ghost{ color:var(--ghost) }
 .kbox.mini{ width:5mm; height:5mm; margin:0 }
 .kbox.mini::before,.kbox.mini::after{ display:none }
-.answer{ display:grid; gap:3pt; margin-top:4pt; break-inside:avoid }
+.answer{ display:grid; gap:5pt; margin-top:4pt; break-inside:avoid }
 .spell{ display:grid; grid-template-columns:1fr 1fr; gap:6pt 14pt; font-size:9.5pt }
 .spell > span{ display:grid; gap:2pt; justify-items:start }
 .sub{ margin:8pt 0 2pt }
@@ -812,19 +842,21 @@ td.kana{ font-size:12pt; width:38% } td.kanji{ font-size:12pt; color:var(--tahap
 .cap{ display:grid; margin-top:4pt; line-height:1.3 }
 .cap .jp{ font-size:18pt; color:var(--tahap-edge) }
 
-.kanji-card{ display:grid; grid-template-columns:62pt 1fr; gap:10pt; border:1pt solid var(--line); border-radius:10pt; padding:8pt 10pt; margin-bottom:8pt; break-inside:avoid }
+.kanji-card{ display:grid; grid-template-columns:62pt 1fr; gap:10pt; border:1pt solid var(--line); border-radius:10pt; padding:6pt 10pt; margin-bottom:6pt; break-inside:avoid }
 .kbig{ font-family:var(--font-jp); font-size:48pt; line-height:1; text-align:center; color:var(--tahap-edge); align-self:center }
 .kmeta{ font-size:9.5pt }
 .kwords{ list-style:none; margin:3pt 0; padding:0; display:flex; flex-wrap:wrap; gap:3pt 14pt; font-size:9pt }
 .kwords .jp{ font-size:12pt }
-.steps,.write{ display:flex; flex-wrap:wrap; gap:3pt; margin-top:4pt }
-.write{ gap:0; padding-left:.9pt }
+.steps{ display:flex; flex-wrap:wrap; gap:3pt; margin-top:4pt }
+.write{ display:flex; flex-wrap:nowrap; gap:0; padding-left:.9pt; margin-top:4pt }
+.write + .write{ margin-top:1.5pt }
 svg.step{ width:30pt; height:30pt; border:.8pt solid var(--guide); border-radius:4pt; background:#fff }
 svg.step path{ fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
 svg.step path.done{ stroke:var(--sumi-2) } svg.step path.now{ stroke:var(--beni); stroke-width:6 }
 svg.step text{ font-size:15px; fill:var(--sumi-3); font-family:'Plus Jakarta Sans' }
-svg.wbox{ width:13mm; height:13mm; border:.9pt solid var(--box); margin:0 0 0 -.9pt;
+svg.wbox{ width:13mm; height:13mm; flex:none; border:.9pt solid var(--box); margin:0 0 0 -.9pt;
  background:linear-gradient(var(--guide),var(--guide)) center/100% .7pt no-repeat, linear-gradient(var(--guide),var(--guide)) center/.7pt 100% no-repeat }
+svg.wbox.solid path{ fill:none; stroke:var(--sumi); stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round }
 svg.wbox.trace path{ fill:none; stroke:var(--ghost); stroke-width:4; stroke-linecap:round; stroke-linejoin:round }
 .kanji-card.compact{ grid-template-columns:48pt 1fr; gap:8pt; padding:5pt 8pt; margin-bottom:5pt }
 .kanji-card.compact .kbig{ font-size:36pt }

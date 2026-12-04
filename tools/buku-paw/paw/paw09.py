@@ -21,6 +21,7 @@ BOOK = Book(
         ('Gedung dan pintu', ['building', 'way-in', 'way-out', 'first-floor', 'elevator']),
     ],
     trace=['top', 'under', 'inside'],
+    trace_extra={'top': 1, 'under': 1, 'inside': 1},
     spell=['front', 'behind', 'right', 'left'],
     patterns=[
         Pattern(

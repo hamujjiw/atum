@@ -20,6 +20,7 @@ BOOK = Book(
         ('Makanan dan minuman', ['food', 'drink', 'bread', 'water', 'milk', 'coffee', 'tea', 'juice']),
     ],
     trace=['how-much', 'money', 'wallet'],
+    trace_extra={'how-much': 1},
     spell=['shop', 'bread', 'water', 'tea'],
     patterns=[
         Pattern(
