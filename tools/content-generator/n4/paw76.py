@@ -104,9 +104,9 @@ def _build():
                'Padahal sudah terbiasa dengan Kobe, saya harus pindah.',
                'Just when I got used to Kobe, I have to move.', 'noni-padahal')
 
-    OSEWA = L('{kobe}では{osewaninarimashita}',
-              'Terima kasih atas bantuannya selama di Kobe.',
-              'Thank you for everything in Kobe.', None)
+    OSEWA = L('{osewaninarimashita}、{again-adv}{aeru}{toiidesune}',
+              'Terima kasih atas bantuannya, semoga kita bisa bertemu lagi.',
+              'Thank you for everything, I hope we can meet again.', 'to-ii')
     MUKAE = L('{station}まで{friend}が{mukaeni}{come-masu}',
               'Teman datang menjemput saya sampai stasiun.',
               'My friend comes to pick me up at the station.', None)

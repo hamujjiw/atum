@@ -323,24 +323,24 @@
           "kind": "listen",
           "lines": [
             {
-              "pattern": null,
-              "words": ["kafe", "friend", "japan", "movie", "story-n"],
-              "jp": "カフェでともだちとにほんのえいがのはなしをしました",
+              "pattern": "you-to-suru",
+              "words": ["kafe", "friend", "denwashiyou"],
+              "jp": "カフェからともだちにでんわしようとしました",
               "meaning": {
-                "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-                "en": "I talked about Japanese films with a friend at the café."
+                "id": "Dari kafe, saya mencoba menelepon teman.",
+                "en": "From the café, I tried to call my friend."
               }
             }
           ],
           "choices": [
             [
               {
-                "pattern": null,
-                "words": ["kafe", "friend", "japan", "movie", "story-n"],
-                "jp": "カフェでともだちとにほんのえいがのはなしをしました",
+                "pattern": "you-to-suru",
+                "words": ["kafe", "friend", "denwashiyou"],
+                "jp": "カフェからともだちにでんわしようとしました",
                 "meaning": {
-                  "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-                  "en": "I talked about Japanese films with a friend at the café."
+                  "id": "Dari kafe, saya mencoba menelepon teman.",
+                  "en": "From the café, I tried to call my friend."
                 }
               }
             ],
@@ -371,15 +371,15 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kafe", "friend", "japan", "movie", "story-n"],
+          "words": ["gomi", "wakenaoshimashita"],
           "meaning": {
-            "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-            "en": "I talked about Japanese films with a friend at the café."
+            "id": "Saya memilah ulang sampahnya.",
+            "en": "I sorted the garbage again."
           },
           "choices": [
-            "カフェでともだちとにほんのえいがのはなしをしました",
+            "ごみをわけなおしました",
             "よていをかんがえなおします",
-            "ごみのわけかたについてせつめいします"
+            "ごみぶくろをたくさんもたせられました"
           ],
           "answer": 0,
           "key": "one-01-l04"
@@ -388,28 +388,6 @@
           "key": "one-02-l05",
           "kind": "match",
           "words": ["neyou", "nemuremasendeshita", "utaou"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
-          "choices": [
-            {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
-            },
-            {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
-            },
-            {
-              "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
-              "en": "According to the notice, the cleanup starts in the morning."
-            }
-          ],
-          "answer": 0,
-          "key": "one-04-l02"
         },
         {
           "kind": "drill",
@@ -435,70 +413,51 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["name", "kakinaoshimashita"],
+          "jp": "なまえをかきなおしました",
+          "choices": [
+            {
+              "id": "Saya menulis ulang nama saya.",
+              "en": "I rewrote my name."
+            },
+            {
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
+            },
+            {
+              "id": "Saya disuruh membawa banyak kantong sampah.",
+              "en": "I was made to carry lots of garbage bags."
+            }
+          ],
+          "answer": 0,
+          "key": "one-12-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
-          "words": ["kafe", "friend", "japan", "movie", "story-n"],
+          "words": ["gomi", "wakenaoshimashita"],
           "meaning": {
-            "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-            "en": "I talked about Japanese films with a friend at the café."
+            "id": "Saya memilah ulang sampahnya.",
+            "en": "I sorted the garbage again."
           },
-          "tokens": [
-            "カフェ",
-            "で",
-            "ともだち",
-            "と",
-            "にほん",
-            "の",
-            "えいが",
-            "の",
-            "はなし",
-            "をしました"
-          ],
-          "distractors": ["がくせい"],
-          "alternatives": [
-            [
-              "ともだち",
-              "と",
-              "カフェ",
-              "で",
-              "にほん",
-              "の",
-              "えいが",
-              "の",
-              "はなし",
-              "をしました"
-            ]
-          ],
+          "tokens": ["ごみ", "を", "わけなおしました"],
+          "distractors": ["こうみんかん"],
           "key": "one-05-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sleep-v", "before-n", "book", "read-masu"],
+          "words": ["sagyou", "sat", "busy", "one-day"],
           "meaning": {
-            "id": "Sebelum tidur saya membaca buku.",
-            "en": "Before going to bed, I read a book."
+            "id": "Sabtu kerja bakti itu sibuk seharian.",
+            "en": "The Saturday of the cleanup was a busy day."
           },
-          "before": "ねるまえにほん",
-          "after": "よみます",
-          "choices": ["を", "も", "の"],
+          "before": "さぎょう",
+          "after": "どようびはいそがしいいちにちでした",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-14-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "student"],
-          "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
-          },
-          "choices": [
-            "わたしはがくせいです",
-            "カフェでともだちとにほんのえいがのはなしをしました",
-            "おしらせによると、さぎょうはあさからだそうです"
-          ],
-          "answer": 0,
-          "key": "one-09-l04"
+          "key": "one-22-l09"
         },
         {
           "kind": "drill",
@@ -521,6 +480,22 @@
           ],
           "answer": 0,
           "key": "one-08-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["name", "kakinaoshimashita"],
+          "meaning": {
+            "id": "Saya menulis ulang nama saya.",
+            "en": "I rewrote my name."
+          },
+          "choices": [
+            "なまえをかきなおしました",
+            "よていをかんがえなおします",
+            "ごみぶくろをたくさんもたせられました"
+          ],
+          "answer": 0,
+          "key": "one-09-l04"
         },
         {
           "kind": "drill",
@@ -547,50 +522,50 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["sagyou", "sat", "busy", "one-day"],
           "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
+            "id": "Sabtu kerja bakti itu sibuk seharian.",
+            "en": "The Saturday of the cleanup was a busy day."
           },
-          "tokens": ["わたし", "は", "せんせい", "です"],
-          "distractors": ["ねよう"],
+          "tokens": ["さぎょう", "の", "どようび", "は", "いそがしい", "いちにち", "でした"],
+          "distractors": ["いわれています"],
           "key": "one-21-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
           "meaning": {
-            "id": "Sebelum membeli tiket, tekan tombol ini.",
-            "en": "Before buying a ticket, press this button."
+            "id": "Saya jelaskan tentang cara memilah sampah.",
+            "en": "I will explain how to sort the garbage."
           },
-          "before": "きっぷ",
-          "after": "かうまえにこのボタンをおします",
-          "choices": ["を", "も", "の"],
+          "before": "ごみ",
+          "after": "わけかたについてせつめいします",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-22-l09"
+          "key": "one-30-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["self", "pupil"],
-          "jp": "わたしはせいとです",
+          "type": "L03",
+          "words": ["utaou"],
+          "jp": "うたおう",
           "choices": [
             {
-              "id": "Saya adalah murid.",
-              "en": "I am a pupil."
+              "id": "mau bernyanyi (volisional)",
+              "en": "let me sing (volitional)"
             },
             {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
+              "id": "tidak bisa tidur",
+              "en": "could not sleep"
             },
             {
-              "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
-              "en": "According to the weather forecast, it will rain this afternoon."
+              "id": "menjelaskan",
+              "en": "will explain"
             }
           ],
           "answer": 0,
-          "key": "one-20-l02"
+          "key": "one-23-l03"
         },
         {
           "kind": "drill",
@@ -607,79 +582,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kafe", "friend", "japan", "movie", "story-n"],
-          "jp": "カフェでともだちとにほんのえいがのはなしをしました",
-          "meaning": {
-            "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-            "en": "I talked about Japanese films with a friend at the café."
-          },
-          "decoys": [
-            {
-              "id": "murid",
-              "en": "pupil"
-            }
-          ],
-          "key": "one-46-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tea", "drink-ta"],
-          "meaning": {
-            "id": "Minum teh.",
-            "en": "Drank tea."
-          },
-          "before": "おちゃ",
-          "after": "のんだ",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-63-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["utaou"],
-          "meaning": {
-            "id": "mau bernyanyi (volisional)",
-            "en": "let me sing (volitional)"
-          },
-          "choices": ["うたおう", "でんわしよう", "ねむれませんでした"],
-          "answer": 0,
-          "key": "one-64-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "rain", "copula-datta"],
-          "meaning": {
-            "id": "Kemarin hujan.",
-            "en": "It was rainy yesterday."
-          },
-          "before": "きのう",
-          "after": "あめだった",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-67-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
-          },
-          "choices": [
-            "わたしはせんせいです",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした",
-            "うたをうたおうとしましたが、こえがでませんでした"
-          ],
-          "answer": 0,
-          "key": "one-65-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["song", "utaou", "koe", "demasendeshita"],
           "meaning": {
             "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
@@ -690,45 +592,63 @@
           "alternatives": [
             ["うたおう", "としましたが、", "こえ", "が", "うた", "を", "でませんでした"]
           ],
-          "key": "one-79-l06"
+          "key": "one-47-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["kafe", "friend", "denwashiyou"],
+          "meaning": {
+            "id": "Dari kafe, saya mencoba menelepon teman.",
+            "en": "From the café, I tried to call my friend."
+          },
+          "before": "カフェ",
+          "after": "ともだちにでんわしようとしました",
+          "choices": ["から", "は", "も"],
+          "answer": 0,
+          "key": "one-63-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "pupil"],
+          "words": ["sagyou", "sat", "busy", "one-day"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Sabtu kerja bakti itu sibuk seharian.",
+            "en": "The Saturday of the cleanup was a busy day."
           },
           "choices": [
-            "わたしはせいとです",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした",
-            "よていをかんがえなおします"
+            "さぎょうのどようびはいそがしいいちにちでした",
+            "さぎょうにはぐんてがひつようです",
+            "うたをうたおうとしましたが、こえがでませんでした"
           ],
           "answer": 0,
-          "key": "one-87-l04"
+          "key": "one-69-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hayaku", "neyou", "nemuremasendeshita"],
-          "jp": "はやくねようとしましたが、ねむれませんでした",
+          "words": ["name", "kakinaoshimashita"],
           "meaning": {
-            "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-            "en": "I tried to go to sleep early, but I could not sleep."
+            "id": "Saya menulis ulang nama saya.",
+            "en": "I rewrote my name."
           },
-          "decoys": [
-            {
-              "id": "kamu",
-              "en": "you"
-            }
-          ],
-          "key": "one-80-l06j"
+          "tokens": ["なまえ", "を", "かきなおしました"],
+          "distractors": ["ねむれませんでした"],
+          "key": "one-54-l06"
         },
         {
-          "key": "one-88-l05",
-          "kind": "match",
-          "words": ["nemuremasendeshita", "utaou", "demasendeshita", "denwashiyou"]
+          "kind": "drill",
+          "type": "L09",
+          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
+          "meaning": {
+            "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+            "en": "According to the weather forecast, it will rain this afternoon."
+          },
+          "before": "てんきよほうによると、ごご",
+          "after": "あめだそうです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-67-l09"
         },
         {
           "kind": "drill",
@@ -751,25 +671,76 @@
           "alternatives": [
             ["でんわしよう", "としましたが、", "ともだち", "は", "ともだち", "に", "でませんでした"]
           ],
+          "key": "one-79-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["window", "arainaoshimashita"],
+          "meaning": {
+            "id": "Saya mencuci ulang jendelanya.",
+            "en": "I washed the windows again."
+          },
+          "choices": [
+            "まどをあらいなおしました",
+            "よていをかんがえなおします",
+            "ごみぶくろをたくさんもたせられました"
+          ],
+          "answer": 0,
+          "key": "one-87-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hayaku", "neyou", "nemuremasendeshita"],
+          "jp": "はやくねようとしましたが、ねむれませんでした",
+          "meaning": {
+            "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+            "en": "I tried to go to sleep early, but I could not sleep."
+          },
+          "decoys": [
+            {
+              "id": "dikatakan, disebut",
+              "en": "is said to be"
+            }
+          ],
+          "key": "one-80-l06j"
+        },
+        {
+          "key": "one-88-l05",
+          "kind": "match",
+          "words": ["nemuremasendeshita", "utaou", "demasendeshita", "denwashiyou"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kafe", "friend", "denwashiyou"],
+          "meaning": {
+            "id": "Dari kafe, saya mencoba menelepon teman.",
+            "en": "From the café, I tried to call my friend."
+          },
+          "tokens": ["カフェ", "から", "ともだち", "に", "でんわしよう", "としました"],
+          "distractors": ["いわれています"],
+          "alternatives": [["ともだち", "に", "カフェ", "から", "でんわしよう", "としました"]],
           "key": "one-81-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
+          "words": ["gomi", "wakenaoshimashita"],
+          "jp": "ごみをわけなおしました",
           "choices": [
             {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
+              "id": "Saya memilah ulang sampahnya.",
+              "en": "I sorted the garbage again."
             },
             {
-              "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-              "en": "I tried to call my friend, but they did not pick up."
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
             },
             {
-              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-              "en": "I tried to sing, but my voice would not come out."
+              "id": "Saya disuruh mencuci jendela.",
+              "en": "I was made to wash the windows."
             }
           ],
           "answer": 0,
@@ -778,20 +749,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kafe", "friend", "japan", "movie", "story-n"],
-          "jp": "カフェでともだちとにほんのえいがのはなしをしました",
+          "words": ["song", "utaou", "koe", "demasendeshita"],
+          "jp": "うたをうたおうとしましたが、こえがでませんでした",
           "choices": [
             {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
+              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+              "en": "I tried to sing, but my voice would not come out."
             },
             {
-              "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-              "en": "I tried to call my friend, but they did not pick up."
+              "id": "Dari kafe, saya mencoba menelepon teman.",
+              "en": "From the café, I tried to call my friend."
             },
             {
-              "id": "Saya punya pertanyaan tentang latihan.",
-              "en": "I have a question about the drill."
+              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+              "en": "I tried to go to sleep early, but I could not sleep."
             }
           ],
           "answer": 0,
@@ -800,14 +771,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["breakfast", "eat", "hours-time"],
+          "words": ["road", "souji", "saseraremashita"],
           "meaning": {
-            "id": "Saya tidak punya waktu untuk sarapan.",
-            "en": "I have no time to eat breakfast."
+            "id": "Saya disuruh membersihkan jalan.",
+            "en": "I was made to clean the street."
           },
-          "before": "あさごはん",
-          "after": "たべるじかんがありません",
-          "choices": ["を", "も", "の"],
+          "before": "みち",
+          "after": "そうじをさせられました",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-92-l09"
         },
@@ -826,20 +797,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self"],
-          "jp": "わたし",
+          "words": ["wakenaoshimashita"],
+          "jp": "わけなおしました",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "memilah ulang",
+              "en": "sorted again"
             },
             {
               "id": "mau menelepon (volisional)",
               "en": "let me call (volitional)"
             },
             {
-              "id": "menjelaskan",
-              "en": "will explain"
+              "id": "mau tidur (volisional)",
+              "en": "let me sleep (volitional)"
             }
           ],
           "answer": 0,
@@ -856,12 +827,12 @@
               "en": "I tried to sing, but my voice would not come out."
             },
             {
-              "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-              "en": "I tried to call my friend, but they did not pick up."
+              "id": "Dari kafe, saya mencoba menelepon teman.",
+              "en": "From the café, I tried to call my friend."
             },
             {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
+              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+              "en": "I tried to go to sleep early, but I could not sleep."
             }
           ],
           "answer": 0,
@@ -878,16 +849,16 @@
           "exercises": [
             "one-01-l04",
             "one-02-l05",
-            "one-04-l02",
             "one-07-l03",
+            "one-12-l02",
             "one-05-l06",
-            "one-14-l09",
-            "one-09-l04",
+            "one-22-l09",
             "one-08-l02",
+            "one-09-l04",
             "one-15-l03",
             "one-21-l06",
-            "one-22-l09",
-            "one-20-l02"
+            "one-30-l09",
+            "one-23-l03"
           ]
         },
         {
@@ -928,15 +899,15 @@
             "s1-write-neru",
             "one-45-l06",
             "s1-write-uta",
-            "one-46-l06j",
+            "one-47-l06",
             "s1-read-denwa",
             "s1-listen-neru",
             "s1-match-try",
             "one-63-l09",
-            "one-64-l04",
-            "s1-listen-kafe",
+            "one-69-l04",
+            "one-54-l06",
             "one-67-l09",
-            "one-65-l04"
+            "s1-listen-kafe"
           ]
         },
         {
@@ -1037,12 +1008,12 @@
             ],
             [
               {
-                "pattern": "you-to-suru",
-                "words": ["hayaku", "neyou", "nemuremasendeshita"],
-                "jp": "はやくねようとしましたが、ねむれませんでした",
+                "pattern": "to-shitara",
+                "words": ["movie", "watch-v", "toshitara", "youga"],
+                "jp": "えいがをみるとしたら、ようががいいです",
                 "meaning": {
-                  "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-                  "en": "I tried to go to sleep early, but I could not sleep."
+                  "id": "Seandainya nonton film, saya pilih film Barat.",
+                  "en": "If I watched a movie, I would pick a western film."
                 }
               }
             ]
@@ -1158,8 +1129,8 @@
           },
           "choices": [
             "はやくねようとしましたが、ねむれませんでした",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした",
-            "うたをうたおうとしましたが、こえがでませんでした"
+            "カフェからともだちにでんわしようとしました",
+            "ともだちにでんわしようとしましたが、ともだちはでませんでした"
           ],
           "answer": 0,
           "key": "two-128-l04"
@@ -1167,20 +1138,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["song", "utaou", "koe", "demasendeshita"],
-          "jp": "うたをうたおうとしましたが、こえがでませんでした",
+          "words": ["kafe", "friend", "denwashiyou"],
+          "jp": "カフェからともだちにでんわしようとしました",
           "choices": [
             {
-              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-              "en": "I tried to sing, but my voice would not come out."
+              "id": "Dari kafe, saya mencoba menelepon teman.",
+              "en": "From the café, I tried to call my friend."
             },
             {
               "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
               "en": "I tried to call my friend, but they did not pick up."
             },
             {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
+              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+              "en": "I tried to sing, but my voice would not come out."
             }
           ],
           "answer": 0,
@@ -1197,12 +1168,12 @@
               "en": "I tried to call my friend, but they did not pick up."
             },
             {
-              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-              "en": "I tried to sing, but my voice would not come out."
+              "id": "Dari kafe, saya mencoba menelepon teman.",
+              "en": "From the café, I tried to call my friend."
             },
             {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
+              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
+              "en": "I tried to go to sleep early, but I could not sleep."
             }
           ],
           "answer": 0,
@@ -1211,26 +1182,26 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["window", "arainaoshimashita"],
           "meaning": {
-            "id": "Saya adalah mahasiswa.",
-            "en": "I am a college student."
+            "id": "Saya mencuci ulang jendelanya.",
+            "en": "I washed the windows again."
           },
-          "tokens": ["わたし", "は", "がくせい", "です"],
-          "distractors": ["としたら"],
+          "tokens": ["まど", "を", "あらいなおしました"],
+          "distractors": ["うたおう"],
           "key": "two-132-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["grandma", "sweets", "give-me-mashita"],
+          "words": ["hinanbasho", "ike"],
           "meaning": {
-            "id": "Nenek memberi saya camilan.",
-            "en": "Grandma gave me sweets."
+            "id": "Pergi ke tempat evakuasi!",
+            "en": "Go to the evacuation site!"
           },
-          "before": "おばあさん",
-          "after": "おかしをくれました",
-          "choices": ["が", "も", "の"],
+          "before": "ひなんばしょ",
+          "after": "いけ",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "two-133-l09"
         },
@@ -1266,8 +1237,8 @@
           },
           "choices": [
             "うたをうたおうとしましたが、こえがでませんでした",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした",
-            "カフェでともだちとにほんのえいがのはなしをしました"
+            "カフェからともだちにでんわしようとしました",
+            "はやくねようとしましたが、ねむれませんでした"
           ],
           "answer": 0,
           "key": "two-136-l04"
@@ -1275,20 +1246,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "exchange"],
-          "jp": "わたしはりゅうがくせいです",
+          "words": ["sagyou", "sat", "busy", "one-day"],
+          "jp": "さぎょうのどようびはいそがしいいちにちでした",
           "choices": [
             {
-              "id": "Saya adalah pelajar asing.",
-              "en": "I am a foreign student."
+              "id": "Sabtu kerja bakti itu sibuk seharian.",
+              "en": "The Saturday of the cleanup was a busy day."
             },
             {
-              "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-              "en": "I tried to call my friend, but they did not pick up."
+              "id": "Untuk kerja bakti perlu sarung tangan kerja.",
+              "en": "You need work gloves for the cleanup."
             },
             {
-              "id": "Saya ngobrol soal film Jepang dengan teman di kafe.",
-              "en": "I talked about Japanese films with a friend at the café."
+              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+              "en": "I tried to sing, but my voice would not come out."
             }
           ],
           "answer": 0,
@@ -1297,26 +1268,26 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
           "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
+            "id": "Saya jelaskan tentang cara memilah sampah.",
+            "en": "I will explain how to sort the garbage."
           },
-          "tokens": ["わたし", "は", "せいと", "です"],
-          "distractors": ["ねよう"],
+          "tokens": ["ごみ", "の", "わけかた", "について", "せつめいします"],
+          "distractors": ["としたら"],
           "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "father", "camera", "receive-mashita"],
+          "words": ["jishin", "baai", "park", "nigete"],
           "meaning": {
-            "id": "Saya menerima kamera dari ayah.",
-            "en": "I received a camera from my father."
+            "id": "Kalau terjadi gempa, menyelamatkan dirilah ke taman.",
+            "en": "In case of an earthquake, evacuate to the park."
           },
-          "before": "わたし",
-          "after": "ちちにカメラをもらいました",
-          "choices": ["は", "の", "に"],
+          "before": "じしん",
+          "after": "ばあいはこうえんににげてください",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "two-141-l09"
         },
@@ -1369,6 +1340,34 @@
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["friend", "denwashiyou", "demasendeshita"],
+          "meaning": {
+            "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
+            "en": "I tried to call my friend, but they did not pick up."
+          },
+          "choices": [
+            "ともだちにでんわしようとしましたが、ともだちはでませんでした",
+            "カフェからともだちにでんわしようとしました",
+            "はやくねようとしましたが、ねむれませんでした"
+          ],
+          "answer": 0,
+          "key": "two-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
+          "meaning": {
+            "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+            "en": "According to the weather forecast, it will rain this afternoon."
+          },
+          "tokens": ["てんきよほう", "によると、", "ごご", "は", "あめ", "だそうです"],
+          "distractors": ["ねよう"],
+          "key": "two-173-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["youga"],
           "meaning": {
             "id": "film Barat",
@@ -1380,30 +1379,33 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["japanese-lang", "useful-na", "think-masu"],
+          "type": "L06",
+          "words": ["song", "utaou", "koe", "demasendeshita"],
+          "jp": "うたをうたおうとしましたが、こえがでませんでした",
           "meaning": {
-            "id": "Menurut saya bahasa Jepang bermanfaat.",
-            "en": "I think Japanese is useful."
+            "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+            "en": "I tried to sing, but my voice would not come out."
           },
-          "before": "にほんご",
-          "after": "やくにたつとおもいます",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-187-l09"
+          "decoys": [
+            {
+              "id": "film Barat",
+              "en": "western film"
+            }
+          ],
+          "key": "two-174-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["friend", "denwashiyou", "demasendeshita"],
+          "words": ["kafe", "friend", "denwashiyou"],
           "meaning": {
-            "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-            "en": "I tried to call my friend, but they did not pick up."
+            "id": "Dari kafe, saya mencoba menelepon teman.",
+            "en": "From the café, I tried to call my friend."
           },
           "choices": [
+            "カフェからともだちにでんわしようとしました",
             "ともだちにでんわしようとしましたが、ともだちはでませんでした",
-            "うたをうたおうとしましたが、こえがでませんでした",
-            "えいがをみるとしたら、ようががいいです"
+            "うたをうたおうとしましたが、こえがでませんでした"
           ],
           "answer": 0,
           "key": "two-185-l04"
@@ -1411,56 +1413,30 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["oshirase", "niyoruto", "sagyou", "morning-t"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+            "en": "According to the notice, the cleanup starts in the morning."
           },
-          "tokens": ["わたし", "は", "りゅうがくせい", "です"],
-          "distractors": ["うたおう"],
-          "key": "two-173-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["weather-forecast", "warm", "say-te-imasu"],
-          "meaning": {
-            "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-            "en": "The weather forecast says it is warm."
-          },
-          "before": "てんきよほう",
-          "after": "あたたかいといっています",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-191-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "tokens": ["わたし", "は", "にほんじん", "です"],
-          "distractors": ["ねむれませんでした"],
-          "key": "two-206-l06"
+          "tokens": ["おしらせ", "によると、", "さぎょう", "は", "あさ", "からだそうです"],
+          "distractors": ["ねよう"],
+          "key": "two-203-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "exchange"],
+          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
           "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
+            "id": "Saya jelaskan tentang cara memilah sampah.",
+            "en": "I will explain how to sort the garbage."
           },
           "choices": [
-            "わたしはりゅうがくせいです",
-            "えいがをみるとしたら、ようががいいです",
-            "うたをうたおうとしましたが、こえがでませんでした"
+            "ごみのわけかたについてせつめいします",
+            "くんれんについてしつもんがあります",
+            "てんきよほうによると、ごごはあめだそうです"
           ],
           "answer": 0,
-          "key": "two-214-l04"
+          "key": "two-211-l04"
         },
         {
           "kind": "drill",
@@ -1477,82 +1453,63 @@
               "en": "western film"
             }
           ],
-          "key": "two-207-l06j"
-        },
-        {
-          "key": "two-215-l05",
-          "kind": "match",
-          "words": ["corner", "train", "subway", "shinkansen"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "indonesian"],
-          "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
-          },
-          "tokens": ["わたし", "は", "インドネシアじん", "です"],
-          "distractors": ["うたおう"],
-          "key": "two-208-l06"
+          "key": "two-204-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "japanese"],
-          "jp": "わたしはにほんじんです",
+          "words": ["movie", "watch-v", "toshitara", "youga"],
+          "jp": "えいがをみるとしたら、ようががいいです",
           "choices": [
-            {
-              "id": "Saya adalah orang Jepang.",
-              "en": "I am a Japanese person."
-            },
             {
               "id": "Seandainya nonton film, saya pilih film Barat.",
               "en": "If I watched a movie, I would pick a western film."
             },
-            {
-              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-              "en": "I tried to go to sleep early, but I could not sleep."
-            }
-          ],
-          "answer": 0,
-          "key": "two-216-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
-          "jp": "がいこくにいくとしたら、どこにいきたいですか",
-          "choices": [
             {
               "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
               "en": "If you went abroad, where would you like to go?"
             },
             {
-              "id": "Seandainya nonton film, saya pilih film Barat.",
-              "en": "If I watched a movie, I would pick a western film."
-            },
-            {
-              "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-              "en": "I tried to call my friend, but they did not pick up."
+              "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+              "en": "According to the notice, the cleanup starts in the morning."
             }
           ],
           "answer": 0,
-          "key": "two-217-l03"
+          "key": "two-212-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
+          "type": "L06",
+          "words": ["kunren", "about-n", "question-n"],
           "meaning": {
-            "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-            "en": "You must be lonely not being able to see your family, right?"
+            "id": "Saya punya pertanyaan tentang latihan.",
+            "en": "I have a question about the drill."
           },
-          "before": "かぞく",
-          "after": "あうことができなくて、さびしいでしょう？",
-          "choices": ["と", "は", "も"],
+          "tokens": ["くんれん", "について", "しつもん", "があります"],
+          "distractors": ["ようが"],
+          "key": "two-205-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["gomi", "wakenaoshimashita"],
+          "jp": "ごみをわけなおしました",
+          "choices": [
+            {
+              "id": "Saya memilah ulang sampahnya.",
+              "en": "I sorted the garbage again."
+            },
+            {
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
+            },
+            {
+              "id": "Saya disuruh mencuci jendela.",
+              "en": "I was made to wash the windows."
+            }
+          ],
           "answer": 0,
-          "key": "two-219-l09"
+          "key": "two-213-l03"
         },
         {
           "kind": "drill",
@@ -1564,17 +1521,39 @@
           },
           "choices": ["としたら", "いきたいですか", "ようが"],
           "answer": 0,
-          "key": "two-221-l04"
+          "key": "two-216-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wakenaoshimashita"],
+          "jp": "わけなおしました",
+          "choices": [
+            {
+              "id": "memilah ulang",
+              "en": "sorted again"
+            },
+            {
+              "id": "mau pergi?",
+              "en": "would you like to go?"
+            },
+            {
+              "id": "tidak keluar",
+              "en": "did not come out"
+            }
+          ],
+          "answer": 0,
+          "key": "two-217-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["you"],
-          "jp": "あなた",
+          "words": ["kakinaoshimashita"],
+          "jp": "かきなおしました",
           "choices": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "menulis ulang",
+              "en": "rewrote"
             },
             {
               "id": "mau pergi?",
@@ -1586,21 +1565,45 @@
             }
           ],
           "answer": 0,
-          "key": "two-220-l03"
+          "key": "two-215-l03"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
+          "type": "L04",
+          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
           "meaning": {
-            "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-            "en": "My younger sister said she will study abroad in Japan."
+            "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+            "en": "According to the weather forecast, it will rain this afternoon."
           },
-          "before": "いもうと",
-          "after": "にほんへりゅうがくするといいました",
-          "choices": ["は", "の", "に"],
+          "choices": [
+            "てんきよほうによると、ごごはあめだそうです",
+            "くんれんについてしつもんがあります",
+            "おしらせによると、さぎょうはあさからだそうです"
+          ],
           "answer": 0,
-          "key": "two-228-l09"
+          "key": "two-225-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["window", "arainaoshimashita"],
+          "jp": "まどをあらいなおしました",
+          "choices": [
+            {
+              "id": "Saya mencuci ulang jendelanya.",
+              "en": "I washed the windows again."
+            },
+            {
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
+            },
+            {
+              "id": "Saya disuruh membawa banyak kantong sampah.",
+              "en": "I was made to carry lots of garbage bags."
+            }
+          ],
+          "answer": 0,
+          "key": "two-219-l02"
         }
       ],
       "sessions": [
@@ -1663,29 +1666,29 @@
             "two-171-l06",
             "s2-match-call",
             "s2-listen-gaikoku",
-            "two-184-l04",
+            "two-181-l04",
             "s2-read-eiga",
-            "two-187-l09",
-            "two-185-l04",
             "two-173-l06",
-            "two-191-l09"
+            "two-184-l04",
+            "two-174-l06j",
+            "two-185-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s2-write-eiga",
-            "two-206-l06",
-            "two-214-l04",
-            "two-207-l06j",
-            "two-215-l05",
-            "two-208-l06",
-            "two-216-l02",
-            "two-217-l03",
-            "two-219-l09",
-            "two-221-l04",
-            "two-220-l03",
-            "two-228-l09"
+            "two-203-l06",
+            "two-211-l04",
+            "two-204-l06j",
+            "two-212-l02",
+            "two-205-l06",
+            "two-213-l03",
+            "two-216-l04",
+            "two-217-l02",
+            "two-215-l03",
+            "two-225-l04",
+            "two-219-l02"
           ]
         }
       ]
@@ -1887,60 +1890,6 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
-          "meaning": {
-            "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
-            "en": "If you went abroad, where would you like to go?"
-          },
-          "choices": [
-            "がいこくにいくとしたら、どこにいきたいですか",
-            "えいがをみるとしたら、ようががいいです",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした"
-          ],
-          "answer": 0,
-          "key": "three-255-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "です"],
-          "distractors": ["うたおう"],
-          "key": "three-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hiroshima", "memory-n", "most", "good", "experience"],
-          "meaning": {
-            "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
-            "en": "Memories of Hiroshima were the best experience."
-          },
-          "before": "ひろしま",
-          "after": "おもいではいちばんよいけいけんでした",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-260-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
-          "tokens": ["あなた", "は", "せんせい", "です"],
-          "distractors": ["ねむれませんでした"],
-          "key": "three-272-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["movie", "watch-v", "toshitara", "youga"],
           "meaning": {
             "id": "Seandainya nonton film, saya pilih film Barat.",
@@ -1949,79 +1898,72 @@
           "choices": [
             "えいがをみるとしたら、ようががいいです",
             "がいこくにいくとしたら、どこにいきたいですか",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした"
+            "おしらせによると、さぎょうはあさからだそうです"
           ],
           "answer": 0,
-          "key": "three-280-l04"
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["song", "utaou", "koe", "demasendeshita"],
-          "jp": "うたをうたおうとしましたが、こえがでませんでした",
+          "words": ["yotei", "kangaenaoshimasu"],
           "meaning": {
-            "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-            "en": "I tried to sing, but my voice would not come out."
+            "id": "Saya akan memikirkan ulang rencananya.",
+            "en": "I will rethink the plan."
           },
-          "decoys": [
+          "tokens": ["よてい", "を", "かんがえなおします"],
+          "distractors": ["うたおう"],
+          "key": "three-255-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
+          "jp": "ごみのわけかたについてせつめいします",
+          "choices": [
             {
-              "id": "seandainya",
-              "en": "supposing"
+              "id": "Saya jelaskan tentang cara memilah sampah.",
+              "en": "I will explain how to sort the garbage."
+            },
+            {
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
+            },
+            {
+              "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+              "en": "According to the weather forecast, it will rain this afternoon."
             }
           ],
-          "key": "three-273-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["farewell-n", "lonely-a", "again-adv", "meet-mashou"],
-          "meaning": {
-            "id": "Perpisahan memang sedih, tetapi ayo bertemu lagi.",
-            "en": "Parting is lonely, but let us meet again."
-          },
-          "before": "おわかれ",
-          "after": "さびしいですが、またあいましょう",
-          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-282-l09"
+          "key": "three-254-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "pupil"],
+          "words": ["takai-basho", "nigero"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Lari ke tempat yang tinggi!",
+            "en": "Run to high ground!"
           },
-          "tokens": ["あなた", "は", "せいと", "です"],
-          "distractors": ["としたら"],
-          "key": "three-274-l06"
+          "tokens": ["たかいところ", "へ", "にげろ"],
+          "distractors": ["うたおう"],
+          "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nemuremasendeshita"],
+          "words": ["oshirase", "niyoruto", "sagyou", "morning-t"],
           "meaning": {
-            "id": "tidak bisa tidur",
-            "en": "could not sleep"
+            "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+            "en": "According to the notice, the cleanup starts in the morning."
           },
-          "choices": ["ねむれませんでした", "いきたいですか", "でませんでした"],
+          "choices": [
+            "おしらせによると、さぎょうはあさからだそうです",
+            "くんれんについてしつもんがあります",
+            "さぎょうのどようびはいそがしいいちにちでした"
+          ],
           "answer": 0,
-          "key": "three-283-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hiroshima", "friend", "various", "teach-te", "thanks-past"],
-          "meaning": {
-            "id": "Teman-teman Hiroshima, terima kasih banyak sudah mengajari berbagai hal.",
-            "en": "Hiroshima friends, thank you very much for teaching me so many things."
-          },
-          "before": "ひろしま",
-          "after": "ともだち、いろいろおしえてくれてありがとうございました",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-286-l09"
+          "key": "three-277-l04"
         },
         {
           "kind": "drill",
@@ -2038,77 +1980,104 @@
               "en": "western film"
             }
           ],
-          "key": "three-275-l06j"
+          "key": "three-270-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "japanese"],
+          "words": ["nemuremasendeshita"],
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "tidak bisa tidur",
+            "en": "could not sleep"
           },
-          "choices": [
-            "わたしはにほんじんです",
-            "えいがをみるとしたら、ようががいいです",
-            "はやくねようとしましたが、ねむれませんでした"
-          ],
+          "choices": ["ねむれませんでした", "いきたいですか", "でませんでした"],
           "answer": 0,
-          "key": "three-284-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["stomach", "suita"],
-          "meaning": {
-            "id": "Saya lapar.",
-            "en": "I'm hungry."
-          },
-          "before": "おなか",
-          "after": "すいたんです",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "three-290-l09"
+          "key": "three-279-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "exchange"],
+          "words": ["tomare"],
           "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
+            "id": "Di sini tertulis: berhenti!",
+            "en": "It says \"stop!\" here."
           },
-          "tokens": ["あなた", "は", "りゅうがくせい", "です"],
+          "tokens": ["ここに", "とまれ", "とかいてあります"],
           "distractors": ["ねむれませんでした"],
-          "key": "three-276-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "japanese"],
-          "meaning": {
-            "id": "Kamu adalah orang Jepang.",
-            "en": "You are a Japanese person."
-          },
-          "tokens": ["あなた", "は", "にほんじん", "です"],
-          "distractors": ["ねよう"],
-          "key": "three-321-l06"
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "indonesian"],
+          "words": ["kunren", "about-n", "question-n"],
           "meaning": {
-            "id": "Saya adalah orang Indonesia.",
-            "en": "I am an Indonesian person."
+            "id": "Saya punya pertanyaan tentang latihan.",
+            "en": "I have a question about the drill."
           },
           "choices": [
-            "わたしはインドネシアじんです",
-            "えいがをみるとしたら、ようががいいです",
-            "はやくねようとしましたが、ねむれませんでした"
+            "くんれんについてしつもんがあります",
+            "てんきよほうによると、ごごはあめだそうです",
+            "ごみのわけかたについてせつめいします"
           ],
           "answer": 0,
-          "key": "three-329-l04"
+          "key": "three-280-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kafe", "friend", "denwashiyou"],
+          "jp": "カフェからともだちにでんわしようとしました",
+          "meaning": {
+            "id": "Dari kafe, saya mencoba menelepon teman.",
+            "en": "From the café, I tried to call my friend."
+          },
+          "decoys": [
+            {
+              "id": "mau pergi?",
+              "en": "would you like to go?"
+            }
+          ],
+          "key": "three-272-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["utaou"],
+          "meaning": {
+            "id": "mau bernyanyi (volisional)",
+            "en": "let me sing (volitional)"
+          },
+          "choices": ["うたおう", "いきたいですか", "としたら"],
+          "answer": 0,
+          "key": "three-282-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sat", "morning-t", "kusatori", "saseraremashita"],
+          "meaning": {
+            "id": "Sabtu pagi saya disuruh mencabut rumput.",
+            "en": "On Saturday morning I was made to pull weeds."
+          },
+          "tokens": ["どようび", "の", "あさ、", "くさとり", "を", "させられました"],
+          "distractors": ["でませんでした"],
+          "key": "three-273-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yotei", "kangaenaoshimasu"],
+          "meaning": {
+            "id": "Saya akan memikirkan ulang rencananya.",
+            "en": "I will rethink the plan."
+          },
+          "choices": [
+            "よていをかんがえなおします",
+            "かいちゅうでんとうをじゅんびするひつようがあります",
+            "ひなんばしょをかくにんするひつようがあります"
+          ],
+          "answer": 0,
+          "key": "three-283-l04"
         },
         {
           "kind": "drill",
@@ -2121,103 +2090,125 @@
           },
           "decoys": [
             {
-              "id": "mahasiswa",
-              "en": "college student"
+              "id": "balai warga",
+              "en": "community hall"
             }
           ],
-          "key": "three-322-l06j"
-        },
-        {
-          "key": "three-330-l05",
-          "kind": "match",
-          "words": ["car", "taxi", "airplane", "ticket"]
+          "key": "three-274-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
+          "words": ["road", "souji", "saseraremashita"],
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya disuruh membersihkan jalan.",
+            "en": "I was made to clean the street."
           },
-          "tokens": ["あなた", "は", "インドネシアじん", "です"],
-          "distractors": ["ねむれませんでした"],
-          "key": "three-323-l06"
+          "tokens": ["みち", "の", "そうじ", "を", "させられました"],
+          "distractors": ["でんわしよう"],
+          "key": "three-310-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hayaku", "nigero"],
+          "meaning": {
+            "id": "Cepat, lari!",
+            "en": "Quick, run!"
+          },
+          "choices": ["はやくにげろ", "ひなんばしょへいけ", "あたまをまもれ"],
+          "answer": 0,
+          "key": "three-318-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kunren", "about-n", "question-n"],
+          "jp": "くんれんについてしつもんがあります",
+          "meaning": {
+            "id": "Saya punya pertanyaan tentang latihan.",
+            "en": "I have a question about the drill."
+          },
+          "decoys": [
+            {
+              "id": "tidak keluar",
+              "en": "did not come out"
+            }
+          ],
+          "key": "three-311-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "indonesian"],
-          "jp": "わたしはインドネシアじんです",
+          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
+          "jp": "てんきよほうによると、ごごはあめだそうです",
           "choices": [
             {
-              "id": "Saya adalah orang Indonesia.",
-              "en": "I am an Indonesian person."
+              "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+              "en": "According to the weather forecast, it will rain this afternoon."
             },
             {
-              "id": "Seandainya nonton film, saya pilih film Barat.",
-              "en": "If I watched a movie, I would pick a western film."
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
             },
             {
-              "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-              "en": "I tried to go to sleep early, but I could not sleep."
+              "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+              "en": "According to the notice, the cleanup starts in the morning."
             }
           ],
           "answer": 0,
-          "key": "three-331-l02"
+          "key": "three-319-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["pen", "ippon"],
-          "jp": "ペンはいっぽんです",
+          "words": ["gomibukuro", "many", "motaseraremashita"],
           "meaning": {
-            "id": "Penanya satu batang.",
-            "en": "There is one pen."
+            "id": "Saya disuruh membawa banyak kantong sampah.",
+            "en": "I was made to carry lots of garbage bags."
           },
-          "decoys": [
-            {
-              "id": "film Barat",
-              "en": "western film"
-            }
-          ],
-          "key": "three-324-l06j"
+          "tokens": ["ごみぶくろ", "を", "たくさん", "もたせられました"],
+          "distractors": ["でんわしよう"],
+          "key": "three-312-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "student"],
-          "jp": "わたしはがくせいです",
+          "words": ["name", "kakinaoshimashita"],
+          "jp": "なまえをかきなおしました",
           "choices": [
             {
-              "id": "Saya adalah mahasiswa.",
-              "en": "I am a college student."
+              "id": "Saya menulis ulang nama saya.",
+              "en": "I rewrote my name."
             },
             {
-              "id": "Seandainya nonton film, saya pilih film Barat.",
-              "en": "If I watched a movie, I would pick a western film."
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
             },
             {
-              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-              "en": "I tried to sing, but my voice would not come out."
+              "id": "Saya disuruh mencuci jendela.",
+              "en": "I was made to wash the windows."
             }
           ],
           "answer": 0,
-          "key": "three-332-l03"
+          "key": "three-320-l03"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["japan", "cooking", "tsukuremasu"],
+          "type": "L06",
+          "words": ["yotei", "kangaenaoshimasu"],
+          "jp": "よていをかんがえなおします",
           "meaning": {
-            "id": "Saya bisa membuat masakan Jepang.",
-            "en": "I can cook Japanese food."
+            "id": "Saya akan memikirkan ulang rencananya.",
+            "en": "I will rethink the plan."
           },
-          "before": "にほん",
-          "after": "りょうりがつくれます",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "three-334-l09"
+          "decoys": [
+            {
+              "id": "seandainya",
+              "en": "supposing"
+            }
+          ],
+          "key": "three-313-l06j"
         },
         {
           "kind": "drill",
@@ -2229,17 +2220,39 @@
           },
           "choices": ["でませんでした", "いきたいですか", "うたおう"],
           "answer": 0,
-          "key": "three-336-l04"
+          "key": "three-323-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["student"],
-          "jp": "がくせい",
+          "words": ["arainaoshimashita"],
+          "jp": "あらいなおしました",
           "choices": [
             {
-              "id": "mahasiswa",
-              "en": "college student"
+              "id": "mencuci ulang",
+              "en": "washed again"
+            },
+            {
+              "id": "mau pergi?",
+              "en": "would you like to go?"
+            },
+            {
+              "id": "tidak keluar",
+              "en": "did not come out"
+            }
+          ],
+          "answer": 0,
+          "key": "three-322-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kakinaoshimashita"],
+          "jp": "かきなおしました",
+          "choices": [
+            {
+              "id": "menulis ulang",
+              "en": "rewrote"
             },
             {
               "id": "mau pergi?",
@@ -2251,29 +2264,45 @@
             }
           ],
           "answer": 0,
-          "key": "three-335-l03"
+          "key": "three-324-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["self"],
-          "jp": "わたし",
+          "type": "L04",
+          "words": ["tomare"],
+          "meaning": {
+            "id": "Di sini tertulis: berhenti!",
+            "en": "It says \"stop!\" here."
+          },
+          "choices": [
+            "ここにとまれとかいてあります",
+            "くんれんについてしつもんがあります",
+            "じゅうみんいがいもまつりにさんかできます"
+          ],
+          "answer": 0,
+          "key": "three-325-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sagyou", "sat", "busy", "one-day"],
+          "jp": "さぎょうのどようびはいそがしいいちにちでした",
           "choices": [
             {
-              "id": "saya",
-              "en": "I"
+              "id": "Sabtu kerja bakti itu sibuk seharian.",
+              "en": "The Saturday of the cleanup was a busy day."
             },
             {
-              "id": "mau pergi?",
-              "en": "would you like to go?"
+              "id": "Untuk kerja bakti perlu sarung tangan kerja.",
+              "en": "You need work gloves for the cleanup."
             },
             {
-              "id": "mau bernyanyi (volisional)",
-              "en": "let me sing (volitional)"
+              "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+              "en": "I tried to sing, but my voice would not come out."
             }
           ],
           "answer": 0,
-          "key": "three-337-l02"
+          "key": "three-327-l03"
         }
       ],
       "sessions": [
@@ -2299,46 +2328,46 @@
             "s3-carrier-洋",
             "s3-match-1",
             "s3-carrier-有",
-            "three-255-l04",
+            "three-252-l04",
             "s3-carrier-私",
-            "three-259-l06",
+            "three-255-l06",
             "s3-write-b",
             "s3-read-ulang",
-            "three-260-l09"
+            "three-254-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-272-l06",
+            "three-269-l06",
+            "three-277-l04",
+            "three-270-l06j",
+            "three-279-l04",
+            "three-271-l06",
             "three-280-l04",
-            "three-273-l06j",
-            "three-282-l09",
-            "three-274-l06",
+            "three-272-l06j",
+            "three-282-l04",
+            "three-273-l06",
             "three-283-l04",
-            "three-286-l09",
-            "three-275-l06j",
-            "three-284-l04",
-            "three-290-l09",
-            "three-276-l06"
+            "three-274-l06j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-321-l06",
-            "three-329-l04",
-            "three-322-l06j",
-            "three-330-l05",
-            "three-323-l06",
-            "three-331-l02",
-            "three-324-l06j",
-            "three-332-l03",
-            "three-334-l09",
-            "three-336-l04",
-            "three-335-l03",
-            "three-337-l02"
+            "three-310-l06",
+            "three-318-l04",
+            "three-311-l06j",
+            "three-319-l02",
+            "three-312-l06",
+            "three-320-l03",
+            "three-313-l06j",
+            "three-323-l04",
+            "three-322-l03",
+            "three-324-l02",
+            "three-325-l04",
+            "three-327-l03"
           ]
         }
       ]
@@ -2476,12 +2505,12 @@
             ],
             [
               {
-                "pattern": "to-shitara",
-                "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
-                "jp": "がいこくにいくとしたら、どこにいきたいですか",
+                "pattern": "you-to-suru",
+                "words": ["friend", "denwashiyou", "demasendeshita"],
+                "jp": "ともだちにでんわしようとしましたが、ともだちはでませんでした",
                 "meaning": {
-                  "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
-                  "en": "If you went abroad, where would you like to go?"
+                  "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
+                  "en": "I tried to call my friend, but they did not pick up."
                 }
               }
             ]
@@ -2540,12 +2569,12 @@
             ],
             [
               {
-                "pattern": "you-to-suru",
-                "words": ["song", "utaou", "koe", "demasendeshita"],
-                "jp": "うたをうたおうとしましたが、こえがでませんでした",
+                "pattern": "to-shitara",
+                "words": ["movie", "watch-v", "toshitara", "youga"],
+                "jp": "えいがをみるとしたら、ようががいいです",
                 "meaning": {
-                  "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-                  "en": "I tried to sing, but my voice would not come out."
+                  "id": "Seandainya nonton film, saya pilih film Barat.",
+                  "en": "If I watched a movie, I would pick a western film."
                 }
               }
             ]
@@ -2695,52 +2724,60 @@
           "choices": [
             "こうべにすむとしたら、みなとのちかくがいいです",
             "えいがをみるとしたら、ようががいいです",
-            "はやくねようとしましたが、ねむれませんでした"
+            "さぎょうにはぐんてがひつようです"
           ],
           "answer": 0,
-          "key": "four-373-l04"
+          "key": "four-362-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "teacher"],
+          "words": ["sagyou", "gunte", "hitsuyou"],
           "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
+            "id": "Untuk kerja bakti perlu sarung tangan kerja.",
+            "en": "You need work gloves for the cleanup."
           },
-          "tokens": ["わたし", "は", "せんせい", "じゃないです"],
-          "distractors": ["うたおう"],
-          "key": "four-385-l06"
+          "tokens": ["さぎょう", "には", "ぐんて", "が", "ひつよう", "です"],
+          "distractors": ["ねむれませんでした"],
+          "key": "four-372-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["info-desk", "go-tai", "near-a"],
-          "meaning": {
-            "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
-            "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
-          },
-          "before": "あんないじょ",
-          "after": "いきたいんですが、ちかいですか",
-          "choices": ["へ", "は", "も"],
+          "type": "L02",
+          "words": ["oshirase", "niyoruto", "sagyou", "morning-t"],
+          "jp": "おしらせによると、さぎょうはあさからだそうです",
+          "choices": [
+            {
+              "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+              "en": "According to the notice, the cleanup starts in the morning."
+            },
+            {
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
+            },
+            {
+              "id": "Seandainya nonton film, saya pilih film Barat.",
+              "en": "If I watched a movie, I would pick a western film."
+            }
+          ],
           "answer": 0,
-          "key": "four-386-l09"
+          "key": "four-371-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "student"],
+          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
           "meaning": {
-            "id": "Kamu adalah mahasiswa.",
-            "en": "You are a college student."
+            "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
+            "en": "If you went abroad, where would you like to go?"
           },
           "choices": [
-            "あなたはがくせいです",
+            "がいこくにいくとしたら、どこにいきたいですか",
             "こうべにすむとしたら、みなとのちかくがいいです",
-            "はやくねようとしましたが、ねむれませんでした"
+            "えいがをみるとしたら、ようががいいです"
           ],
           "answer": 0,
-          "key": "four-390-l04"
+          "key": "four-379-l04"
         },
         {
           "kind": "drill",
@@ -2752,21 +2789,51 @@
           },
           "tokens": ["こうべ", "に", "すむ", "としたら、", "みなと", "の", "ちかく", "がいいです"],
           "distractors": ["ねよう"],
-          "key": "four-391-l06"
+          "key": "four-380-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["bus", "noritai", "ekiin", "where"],
-          "meaning": {
-            "id": "Permisi, saya mau naik bus, petugas stasiunnya di mana ya?",
-            "en": "Excuse me, I'd like to take the bus; where is the station staff?"
-          },
-          "before": "バス",
-          "after": "のりたいんですが、えきいんはどこですか",
-          "choices": ["に", "は", "も"],
+          "type": "L03",
+          "words": ["demasendeshita"],
+          "jp": "でませんでした",
+          "choices": [
+            {
+              "id": "tidak keluar",
+              "en": "did not come out"
+            },
+            {
+              "id": "mau pergi?",
+              "en": "would you like to go?"
+            },
+            {
+              "id": "mau bernyanyi (volisional)",
+              "en": "let me sing (volitional)"
+            }
+          ],
           "answer": 0,
-          "key": "four-392-l09"
+          "key": "four-417-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nemuremasendeshita"],
+          "jp": "ねむれませんでした",
+          "choices": [
+            {
+              "id": "tidak bisa tidur",
+              "en": "could not sleep"
+            },
+            {
+              "id": "mau pergi?",
+              "en": "would you like to go?"
+            },
+            {
+              "id": "tidak keluar",
+              "en": "did not come out"
+            }
+          ],
+          "answer": 0,
+          "key": "four-419-l02"
         },
         {
           "kind": "drill",
@@ -2778,113 +2845,122 @@
           },
           "choices": ["でんわしよう", "いきたいですか", "ねむれませんでした"],
           "answer": 0,
-          "key": "four-393-l04"
+          "key": "four-381-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "pupil"],
+          "words": ["head", "mamore"],
           "meaning": {
-            "id": "Saya bukan murid.",
-            "en": "I’m not a pupil."
+            "id": "Lindungi kepala!",
+            "en": "Protect your head!"
           },
-          "tokens": ["わたし", "は", "せいと", "じゃないです"],
-          "distractors": ["ねよう"],
-          "key": "four-395-l06"
+          "tokens": ["あたま", "を", "まもれ"],
+          "distractors": ["ねむれませんでした"],
+          "key": "four-383-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["pork", "taberaremasen"],
-          "meaning": {
-            "id": "Saya tidak bisa makan daging babi.",
-            "en": "I can't eat pork."
-          },
-          "before": "ぶたにく",
-          "after": "たべられません",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "four-396-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "teacher"],
-          "meaning": {
-            "id": "Kamu adalah guru.",
-            "en": "You are a teacher."
-          },
+          "type": "L03",
+          "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
+          "jp": "がいこくにいくとしたら、どこにいきたいですか",
           "choices": [
-            "あなたはせんせいです",
-            "こうべにすむとしたら、みなとのちかくがいいです",
-            "ともだちにでんわしようとしましたが、ともだちはでませんでした"
+            {
+              "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
+              "en": "If you went abroad, where would you like to go?"
+            },
+            {
+              "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
+              "en": "If I lived in Kobe, I would want to be near the port."
+            },
+            {
+              "id": "Seandainya nonton film, saya pilih film Barat.",
+              "en": "If I watched a movie, I would pick a western film."
+            }
           ],
           "answer": 0,
-          "key": "four-394-l04"
+          "key": "four-413-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["self", "exchange"],
-          "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
-          },
-          "tokens": ["わたし", "は", "りゅうがくせい", "じゃないです"],
-          "distractors": ["うたおう"],
-          "key": "four-399-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
-          "meaning": {
-            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
-            "en": "I can't eat spicy food at all."
-          },
-          "before": "からいりょうり",
-          "after": "ぜんぜんたべられません",
-          "choices": ["が", "も", "の"],
+          "type": "L02",
+          "words": ["kobe", "live-v", "toshitara", "minato", "near"],
+          "jp": "こうべにすむとしたら、みなとのちかくがいいです",
+          "choices": [
+            {
+              "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
+              "en": "If I lived in Kobe, I would want to be near the port."
+            },
+            {
+              "id": "Seandainya nonton film, saya pilih film Barat.",
+              "en": "If I watched a movie, I would pick a western film."
+            },
+            {
+              "id": "Untuk kerja bakti perlu sarung tangan kerja.",
+              "en": "You need work gloves for the cleanup."
+            }
+          ],
           "answer": 0,
-          "key": "four-400-l09"
+          "key": "four-414-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ikitaidesuka"],
+          "words": ["sat", "morning-t", "kusatori", "saseraremashita"],
           "meaning": {
-            "id": "mau pergi?",
-            "en": "would you like to go?"
+            "id": "Sabtu pagi saya disuruh mencabut rumput.",
+            "en": "On Saturday morning I was made to pull weeds."
           },
-          "choices": ["いきたいですか", "ようが", "でんわしよう"],
+          "choices": [
+            "どようびのあさ、くさとりをさせられました",
+            "カフェからともだちにでんわしようとしました",
+            "うたをうたおうとしましたが、こえがでませんでした"
+          ],
           "answer": 0,
-          "key": "four-397-l04"
+          "key": "four-382-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese"],
+          "words": ["hinanbasho", "ike"],
           "meaning": {
-            "id": "Saya bukan orang Jepang.",
-            "en": "I’m not a Japanese person."
+            "id": "Pergi ke tempat evakuasi!",
+            "en": "Go to the evacuation site!"
           },
-          "tokens": ["わたし", "は", "にほんじん", "じゃないです"],
-          "distractors": ["ねむれませんでした"],
-          "key": "four-403-l06"
+          "tokens": ["ひなんばしょ", "へ", "いけ"],
+          "distractors": ["でんわしよう"],
+          "key": "four-386-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["car", "untendekimasen"],
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "before": "くるま",
-          "after": "うんてんできません",
-          "choices": ["は", "の", "に"],
+          "type": "L02",
+          "words": ["neyou"],
+          "jp": "ねよう",
+          "choices": ["ねよう", "いきたいですか", "うたおう"],
           "answer": 0,
-          "key": "four-404-l09"
+          "key": "four-420-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["window", "arainaoshimashita"],
+          "jp": "まどをあらいなおしました",
+          "choices": [
+            {
+              "id": "Saya mencuci ulang jendelanya.",
+              "en": "I washed the windows again."
+            },
+            {
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
+            },
+            {
+              "id": "Saya disuruh membawa banyak kantong sampah.",
+              "en": "I was made to carry lots of garbage bags."
+            }
+          ],
+          "answer": 0,
+          "key": "four-422-l03"
         }
       ],
       "sessions": [
@@ -2895,31 +2971,31 @@
             "s4-read-a",
             "s4-write-a",
             "s4-match-1",
-            "four-373-l04",
+            "four-362-l04",
             "s4-write-b",
-            "four-385-l06",
+            "four-372-l06",
             "s4-read-mix",
             "s4-write-a2",
             "s4-read-b",
             "s4-write-b2",
-            "four-386-l09"
+            "four-371-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-390-l04",
-            "four-391-l06",
-            "four-392-l09",
-            "four-393-l04",
-            "four-395-l06",
-            "four-396-l09",
-            "four-394-l04",
-            "four-399-l06",
-            "four-400-l09",
-            "four-397-l04",
-            "four-403-l06",
-            "four-404-l09"
+            "four-379-l04",
+            "four-380-l06",
+            "four-417-l03",
+            "four-419-l02",
+            "four-381-l04",
+            "four-383-l06",
+            "four-413-l03",
+            "four-414-l02",
+            "four-382-l04",
+            "four-386-l06",
+            "four-420-l02j",
+            "four-422-l03"
           ]
         }
       ]
@@ -3032,21 +3108,21 @@
             ],
             [
               {
-                "pattern": "to-shitara",
-                "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
-                "jp": "がいこくにいくとしたら、どこにいきたいですか",
+                "pattern": "you-to-suru",
+                "words": ["friend", "denwashiyou", "demasendeshita"],
+                "jp": "ともだちにでんわしようとしましたが、ともだちはでませんでした",
                 "meaning": {
-                  "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
-                  "en": "If you went abroad, where would you like to go?"
+                  "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
+                  "en": "I tried to call my friend, but they did not pick up."
                 }
               },
               {
-                "pattern": "you-to-suru",
-                "words": ["song", "utaou", "koe", "demasendeshita"],
-                "jp": "うたをうたおうとしましたが、こえがでませんでした",
+                "pattern": "to-shitara",
+                "words": ["movie", "watch-v", "toshitara", "youga"],
+                "jp": "えいがをみるとしたら、ようががいいです",
                 "meaning": {
-                  "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
-                  "en": "I tried to sing, but my voice would not come out."
+                  "id": "Seandainya nonton film, saya pilih film Barat.",
+                  "en": "If I watched a movie, I would pick a western film."
                 }
               }
             ],
@@ -3075,114 +3151,135 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "indonesian"],
+          "words": ["window", "arawaseraremashita"],
           "meaning": {
-            "id": "Saya bukan orang Indonesia.",
-            "en": "I’m not an Indonesian person."
+            "id": "Saya disuruh mencuci jendela.",
+            "en": "I was made to wash the windows."
           },
-          "tokens": ["わたし", "は", "インドネシアじん", "じゃないです"],
-          "distractors": ["うたおう"],
-          "key": "palm-434-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
-          "meaning": {
-            "id": "Saya mengobrol dengan teman sambil makan parfait.",
-            "en": "I chat with my friend while eating a parfait."
-          },
-          "before": "パフェ",
-          "after": "たべながら、ともだちとはなします",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "palm-436-l09"
+          "tokens": ["まど", "を", "あらわせられました"],
+          "distractors": ["ねむれませんでした"],
+          "key": "palm-423-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["you", "pupil"],
+          "words": ["road", "souji", "saseraremashita"],
           "meaning": {
-            "id": "Kamu adalah murid.",
-            "en": "You are a pupil."
+            "id": "Saya disuruh membersihkan jalan.",
+            "en": "I was made to clean the street."
           },
           "choices": [
-            "あなたはせいとです",
-            "こうべにすむとしたら、みなとのちかくがいいです",
-            "えいがをみるとしたら、ようががいいです"
+            "みちのそうじをさせられました",
+            "ごみをわけなおしました",
+            "ごみぶくろをたくさんもたせられました"
           ],
           "answer": 0,
-          "key": "palm-437-l04"
+          "key": "palm-425-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "teacher"],
-          "jp": "わたしはせんせいです",
+          "words": ["gomi", "wakekata", "about-n", "setsumeishimasu"],
+          "jp": "ごみのわけかたについてせつめいします",
           "choices": [
             {
-              "id": "Saya adalah guru.",
-              "en": "I am a teacher."
+              "id": "Saya jelaskan tentang cara memilah sampah.",
+              "en": "I will explain how to sort the garbage."
             },
             {
-              "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
-              "en": "If I lived in Kobe, I would want to be near the port."
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
             },
             {
-              "id": "Seandainya nonton film, saya pilih film Barat.",
-              "en": "If I watched a movie, I would pick a western film."
+              "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+              "en": "According to the weather forecast, it will rain this afternoon."
             }
           ],
           "answer": 0,
-          "key": "palm-438-l03"
+          "key": "palm-426-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["movie", "watch-v", "toshitara", "youga"],
-          "jp": "えいがをみるとしたら、ようががいいです",
+          "words": ["kunren", "about-n", "question-n"],
+          "jp": "くんれんについてしつもんがあります",
           "choices": [
             {
-              "id": "Seandainya nonton film, saya pilih film Barat.",
-              "en": "If I watched a movie, I would pick a western film."
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
             },
             {
-              "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
-              "en": "If I lived in Kobe, I would want to be near the port."
+              "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+              "en": "According to the weather forecast, it will rain this afternoon."
             },
             {
-              "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
-              "en": "If you went abroad, where would you like to go?"
+              "id": "Saya jelaskan tentang cara memilah sampah.",
+              "en": "I will explain how to sort the garbage."
             }
           ],
           "answer": 0,
-          "key": "palm-435-l02"
+          "key": "palm-424-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "student"],
+          "words": ["jishin", "baai", "desk", "under", "enter-te"],
           "meaning": {
-            "id": "Saya bukan mahasiswa.",
-            "en": "I’m not a college student."
+            "id": "Kalau terjadi gempa, masuklah ke bawah meja.",
+            "en": "In case of an earthquake, get under a desk."
           },
-          "tokens": ["わたし", "は", "がくせい", "じゃないです"],
-          "distractors": ["でませんでした"],
-          "key": "palm-439-l06"
+          "tokens": [
+            "じしん",
+            "の",
+            "ばあい",
+            "は",
+            "つくえ",
+            "の",
+            "した",
+            "に",
+            "はいって",
+            "ください"
+          ],
+          "distractors": ["としたら"],
+          "key": "palm-427-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["classroom", "memoshinagara", "listen-v"],
+          "type": "L04",
+          "words": ["gomibukuro", "many", "motaseraremashita"],
           "meaning": {
-            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-            "en": "In the classroom I listen while taking notes."
+            "id": "Saya disuruh membawa banyak kantong sampah.",
+            "en": "I was made to carry lots of garbage bags."
           },
-          "before": "きょうしつ",
-          "after": "メモしながらきく",
-          "choices": ["で", "は", "も"],
+          "choices": [
+            "ごみぶくろをたくさんもたせられました",
+            "カフェからともだちにでんわしようとしました",
+            "うたをうたおうとしましたが、こえがでませんでした"
+          ],
           "answer": 0,
-          "key": "palm-441-l09"
+          "key": "palm-429-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["weather-forecast", "niyoruto", "pm", "rain"],
+          "jp": "てんきよほうによると、ごごはあめだそうです",
+          "choices": [
+            {
+              "id": "Menurut prakiraan cuaca, katanya sore nanti hujan.",
+              "en": "According to the weather forecast, it will rain this afternoon."
+            },
+            {
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
+            },
+            {
+              "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+              "en": "According to the notice, the cleanup starts in the morning."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-430-l03"
         }
       ],
       "sessions": [
@@ -3191,16 +3288,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-434-l06",
-            "palm-436-l09",
-            "palm-437-l04",
+            "palm-423-l06",
+            "palm-425-l04",
+            "palm-426-l03",
             "palm-write-b",
-            "palm-438-l03",
+            "palm-424-l02",
             "palm-write-a2",
-            "palm-435-l02",
+            "palm-427-l06",
             "palm-write-b2",
-            "palm-439-l06",
-            "palm-441-l09"
+            "palm-429-l04",
+            "palm-430-l03"
           ]
         }
       ]
@@ -3266,12 +3363,12 @@
             ],
             [
               {
-                "pattern": "to-shitara",
-                "words": ["kobe", "live-v", "toshitara", "minato", "near"],
-                "jp": "こうべにすむとしたら、みなとのちかくがいいです",
+                "pattern": "you-to-suru",
+                "words": ["song", "utaou", "koe", "demasendeshita"],
+                "jp": "うたをうたおうとしましたが、こえがでませんでした",
                 "meaning": {
-                  "id": "Seandainya tinggal di Kobe, saya mau di dekat pelabuhan.",
-                  "en": "If I lived in Kobe, I would want to be near the port."
+                  "id": "Saya mencoba bernyanyi, tapi suara saya tidak keluar.",
+                  "en": "I tried to sing, but my voice would not come out."
                 }
               }
             ]
@@ -3328,12 +3425,12 @@
             ],
             [
               {
-                "pattern": "you-to-suru",
-                "words": ["hayaku", "neyou", "nemuremasendeshita"],
-                "jp": "はやくねようとしましたが、ねむれませんでした",
+                "pattern": "to-shitara",
+                "words": ["foreign", "go-v", "toshitara", "ikitaidesuka"],
+                "jp": "がいこくにいくとしたら、どこにいきたいですか",
                 "meaning": {
-                  "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-                  "en": "I tried to go to sleep early, but I could not sleep."
+                  "id": "Seandainya pergi ke luar negeri, kamu mau ke mana?",
+                  "en": "If you went abroad, where would you like to go?"
                 }
               }
             ]
@@ -3382,11 +3479,11 @@
             },
             {
               "pattern": "you-to-suru",
-              "words": ["friend", "denwashiyou", "demasendeshita"],
-              "jp": "ともだちにでんわしようとしましたが、ともだちはでませんでした",
+              "words": ["kafe", "friend", "denwashiyou"],
+              "jp": "カフェからともだちにでんわしようとしました",
               "meaning": {
-                "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-                "en": "I tried to call my friend, but they did not pick up."
+                "id": "Dari kafe, saya mencoba menelepon teman.",
+                "en": "From the café, I tried to call my friend."
               }
             }
           ],
@@ -3403,31 +3500,11 @@
               },
               {
                 "pattern": "you-to-suru",
-                "words": ["friend", "denwashiyou", "demasendeshita"],
-                "jp": "ともだちにでんわしようとしましたが、ともだちはでませんでした",
+                "words": ["kafe", "friend", "denwashiyou"],
+                "jp": "カフェからともだちにでんわしようとしました",
                 "meaning": {
-                  "id": "Saya mencoba menelepon teman, tapi dia tidak mengangkat.",
-                  "en": "I tried to call my friend, but they did not pick up."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "you-to-suru",
-                "words": ["hayaku", "neyou", "nemuremasendeshita"],
-                "jp": "はやくねようとしましたが、ねむれませんでした",
-                "meaning": {
-                  "id": "Saya mencoba tidur lebih awal, tapi tidak bisa tidur.",
-                  "en": "I tried to go to sleep early, but I could not sleep."
-                }
-              },
-              {
-                "pattern": "to-shitara",
-                "words": ["movie", "watch-v", "toshitara", "youga"],
-                "jp": "えいがをみるとしたら、ようががいいです",
-                "meaning": {
-                  "id": "Seandainya nonton film, saya pilih film Barat.",
-                  "en": "If I watched a movie, I would pick a western film."
+                  "id": "Dari kafe, saya mencoba menelepon teman.",
+                  "en": "From the café, I tried to call my friend."
                 }
               }
             ],
@@ -3466,14 +3543,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self"],
+          "words": ["ikitaidesuka"],
           "meaning": {
-            "id": "saya",
-            "en": "I"
+            "id": "mau pergi?",
+            "en": "would you like to go?"
           },
-          "choices": ["わたし", "いきたいですか", "うたおう"],
+          "choices": ["いきたいですか", "ようが", "でんわしよう"],
           "answer": 0,
-          "key": "review-468-l04"
+          "key": "review-457-l04"
         },
         {
           "kind": "drill",
@@ -3488,49 +3565,7 @@
           "alternatives": [
             ["とろう", "としましたが、", "あめ", "が", "しゃしん", "を", "ふりだしました"]
           ],
-          "key": "review-466-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["rajio", "kikinagara", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar sambil mendengarkan radio.",
-            "en": "I study while listening to the radio."
-          },
-          "before": "ラジオ",
-          "after": "ききながら、べんきょうします",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "review-475-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "choices": [
-            "あなたはりゅうがくせいです",
-            "しゃしんをとろうとしましたが、あめがふりだしました",
-            "うたをうたおうとしましたが、こえがでませんでした"
-          ],
-          "answer": 0,
-          "key": "review-471-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["you", "student"],
-          "meaning": {
-            "id": "Kamu bukan mahasiswa.",
-            "en": "You aren’t a college student."
-          },
-          "tokens": ["あなた", "は", "がくせい", "じゃないです"],
-          "distractors": ["としたら"],
-          "key": "review-474-l06"
+          "key": "review-455-l06"
         },
         {
           "kind": "drill",
@@ -3552,21 +3587,88 @@
             }
           ],
           "answer": 0,
-          "key": "review-478-l02"
+          "key": "review-459-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["saabisu", "good", "kind-na"],
+          "type": "L04",
+          "words": ["sagyou", "gunte", "hitsuyou"],
           "meaning": {
-            "id": "Pelayanannya bagus, ramah pula.",
-            "en": "The service is good, and the staff are kind too."
+            "id": "Untuk kerja bakti perlu sarung tangan kerja.",
+            "en": "You need work gloves for the cleanup."
           },
-          "before": "サービス",
-          "after": "よいし、しんせつだし",
-          "choices": ["も", "の", "が"],
+          "choices": [
+            "さぎょうにはぐんてがひつようです",
+            "さぎょうのどようびはいそがしいいちにちでした",
+            "えいがをみるとしたら、ようががいいです"
+          ],
           "answer": 0,
-          "key": "review-483-l09"
+          "key": "review-460-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaji", "baai", "elevator", "tsukawanaide"],
+          "meaning": {
+            "id": "Kalau terjadi kebakaran, jangan memakai lift.",
+            "en": "In case of fire, do not use the elevator."
+          },
+          "tokens": [
+            "かじ",
+            "の",
+            "ばあい",
+            "は",
+            "エレベーター",
+            "を",
+            "つかわないで",
+            "ください"
+          ],
+          "distractors": ["でませんでした"],
+          "key": "review-463-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oshirase", "niyoruto", "sagyou", "morning-t"],
+          "jp": "おしらせによると、さぎょうはあさからだそうです",
+          "choices": [
+            {
+              "id": "Menurut pengumuman, katanya kerja baktinya mulai pagi.",
+              "en": "According to the notice, the cleanup starts in the morning."
+            },
+            {
+              "id": "Saya punya pertanyaan tentang latihan.",
+              "en": "I have a question about the drill."
+            },
+            {
+              "id": "Seandainya nonton film, saya pilih film Barat.",
+              "en": "If I watched a movie, I would pick a western film."
+            }
+          ],
+          "answer": 0,
+          "key": "review-454-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yotei", "kangaenaoshimasu"],
+          "jp": "よていをかんがえなおします",
+          "choices": [
+            {
+              "id": "Saya akan memikirkan ulang rencananya.",
+              "en": "I will rethink the plan."
+            },
+            {
+              "id": "Saya mencuci ulang jendelanya.",
+              "en": "I washed the windows again."
+            },
+            {
+              "id": "Perlu menyiapkan senter.",
+              "en": "You need to prepare a flashlight."
+            }
+          ],
+          "answer": 0,
+          "key": "review-461-l02"
         }
       ],
       "sessions": [
@@ -3577,18 +3679,18 @@
             "rev-read-a",
             "rev-listen",
             "rev-match-1",
-            "review-468-l04",
-            "review-466-l06",
-            "review-475-l09",
+            "review-457-l04",
+            "review-455-l06",
             "rev-write-b",
             "rev-read-b",
             "rev-match-2",
-            "review-471-l04",
+            "review-459-l02",
+            "review-460-l04",
             "rev-write-a2",
-            "review-474-l06",
+            "review-463-l06",
             "rev-write-b2",
-            "review-478-l02",
-            "review-483-l09"
+            "review-454-l03",
+            "review-461-l02"
           ]
         }
       ]

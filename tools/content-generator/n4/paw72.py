@@ -107,9 +107,9 @@ def _build():
     GUNTE = L('{sagyou}には{gunte}が{hitsuyou}です',
               'Untuk kerja bakti perlu sarung tangan kerja.',
               'You need work gloves for the cleanup.', None)
-    ISOGASHII = L('{sat}は{busy}{one-day}でした',
-                  'Hari Sabtu sibuk seharian.',
-                  'Saturday was a busy day.', None)
+    ISOGASHII = L('{sagyou}の{sat}は{busy}{one-day}でした',
+                  'Sabtu kerja bakti itu sibuk seharian.',
+                  'The Saturday of the cleanup was a busy day.', None)
 
     groups = {
         'made': ['sagyou', 'kusatori', 'saseraremashita', 'arawaseraremashita'],

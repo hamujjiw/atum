@@ -70,15 +70,99 @@ def sense(meaning):
     return re.sub(r'^to ', '', re.sub(r'\s*\(.*\)$', '', meaning)).lower()
 
 
+# G44 (Pedoman): soal sesi Paw hanya melatih materi Paw itu atau paling jauh 6 Paw sebelumnya; Paw 1 sampai 6 boleh
+# saling memakai. Pengecoh soal pilih harus mirip jawabannya.
+WINDOW = 6
+SIMILAR = 0.6
+SHAPE_PARTICLES = ('は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで')
+
+
+class _Born(dict):
+    """Tabel kata atau kalimat yang mencatat nomor Paw tempat tiap entri pertama kali masuk."""
+
+    def __init__(self, owner, *args):
+        super().__init__(*args)
+        self.owner = owner
+
+    def __setitem__(self, key, value):
+        if key not in self:
+            self.owner.born.setdefault((id(self), key), self.owner.current)
+        super().__setitem__(key, value)
+
+
+def _ending(jp):
+    return re.sub(r'[。？！?!、\s]+$', '', jp)[-2:]
+
+
+def _lcs_ratio(a, b):
+    if not a or not b:
+        return 0
+    row = [0] * (len(b) + 1)
+    for ca in a:
+        prev = 0
+        for j, cb in enumerate(b, 1):
+            prev, row[j] = row[j], prev + 1 if ca == cb else max(row[j], row[j - 1])
+    return row[-1] / max(len(a), len(b))
+
+
+def similar_lines(a, b):
+    """G44: pengecoh mirip jawabannya (pola sama, berbagi kata, bentuk kalimat sama, atau teks hampir sama)."""
+    if a.get('pattern') and a.get('pattern') == b.get('pattern'):
+        return True
+    if set(a.get('words', [])) & set(b.get('words', [])):
+        return True
+    ja, jb = a['jp'], b['jp']
+    if _ending(ja) == _ending(jb) and any(p in ja and p in jb for p in SHAPE_PARTICLES):
+        return True
+    return _lcs_ratio(ja, jb) >= SIMILAR
+
+
+class _BornSet(set):
+    """Pola yang sudah dikenalkan, dengan nomor Paw tempat pola itu pertama masuk."""
+
+    def __init__(self, owner, *args):
+        super().__init__(*args)
+        self.owner = owner
+
+    def add(self, key):
+        # Pola yang diajarkan lagi di Paw lain dihitung dari Paw terbarunya.
+        born = self.owner.born
+        born[('pattern', key)] = max(born.get(('pattern', key), 0), self.owner.current)
+        super().add(key)
+
+
 class Pool:
-    """Kata dan kalimat yang sudah dikenalkan, dengan asalnya (0 jari ini, 1 jari lain di Paw ini, 2 Paw lalu)."""
+    """Kata dan kalimat yang sudah dikenalkan, dengan asalnya (0 jari ini, 1 jari lain di Paw ini, 2 Paw lalu)
+    dan nomor Paw tempat pertama dikenalkan (`born`, untuk jendela G44)."""
 
     def __init__(self):
-        self.words = {}
-        self.lines = {}
-        self.patterns = set()
+        self.current = 0
+        self.born = {}
+        self.words = _Born(self)
+        self.lines = _Born(self)
+        self.patterns = _BornSet(self)
         self._ver = 0
         self._cache = {}
+
+    def born_of(self, is_word, key):
+        table = self.words if is_word else self.lines
+        return self.born.get((id(table), key), 0)
+
+    def fresh(self, is_word, key):
+        """Masih di jendela G44 untuk Paw yang sedang dibangun. Kalimat dinilai dari materinya: paling tidak satu
+        kata atau polanya dikenalkan di jendela itu."""
+        if self.current <= WINDOW:
+            return True
+        floor = self.current - WINDOW
+        if is_word:
+            return self.born_of(True, key) >= floor
+        entry = self.lines.get(key)
+        line = entry[0] if entry else None
+        if not line:
+            return False
+        if line.get('pattern') and self.born.get(('pattern', line['pattern']), 0) >= floor:
+            return True
+        return any(self.born_of(True, w) >= floor for w in line.get('words', []) if w in self.words)
 
     def bump(self):
         self._ver += 1
@@ -86,7 +170,12 @@ class Pool:
 
     def copy(self):
         other = Pool()
-        other.words, other.lines, other.patterns = dict(self.words), dict(self.lines), set(self.patterns)
+        other.current = self.current
+        other.words, other.lines = _Born(other, self.words), _Born(other, self.lines)
+        other.patterns = _BornSet(other, self.patterns)
+        other.born = {(id(other.words), key): self.born_of(True, key) for key in self.words}
+        other.born.update({(id(other.lines), key): self.born_of(False, key) for key in self.lines})
+        other.born.update({key: value for key, value in self.born.items() if key[0] == 'pattern'})
         return other
 
     def age(self, rank):
@@ -100,8 +189,11 @@ class Pool:
         cached = self._cache.get(key)
         if cached is None:
             source = self.words if is_word else self.lines
-            cached = [(age, -n, other) for n, (other, age) in enumerate(source.values()) if other is not None]
-            cached.sort(key=lambda entry: entry[:2])
+            cached = [(age, -self.born_of(is_word, key), -n, other)
+                      for n, (key, (other, age)) in enumerate(source.items())
+                      if other is not None and self.fresh(is_word, key)]
+            cached.sort(key=lambda entry: entry[:3])
+            cached = [(entry[0], entry[2], entry[3]) for entry in cached]
             self._cache[key] = cached
         return cached
 
@@ -109,7 +201,8 @@ class Pool:
         key = 'sorted_words'
         cached = self._cache.get(key)
         if cached is None:
-            cached = [w for w, _ in sorted(self.words.values(), key=lambda pair: pair[1]) if w is not None]
+            cached = [w for key, (w, _) in sorted(self.words.items(), key=lambda pair: pair[1][1])
+                      if w is not None and self.fresh(True, key)]
             self._cache[key] = cached
         return cached
 
@@ -277,6 +370,8 @@ class Builder:
 
     def paw(self, paw, pool):
         self.current = paw
+        pool.current = int(paw['id'].split('-')[1])
+        pool.bump()
         self.local = set()
         for exercise in (e for step in paw['steps'] for e in step['exercises']):
             self.used.add(signature(exercise))
@@ -366,11 +461,75 @@ class Builder:
             sessions[-1]['exercises'] = self.arrange([e for e in merged if e['kind'] != 'drill' and e in step['exercises']],
                                                      [e for e in merged if not (e['kind'] != 'drill' and e in step['exercises'])],
                                                      len(merged))
+        flawed = self.similar_choices(step, pool)
+        if flawed:
+            # G44: soal tanpa pengecoh yang layak dibuang; sesinya jadi lebih pendek.
+            step['exercises'] = [e for e in step['exercises'] if id(e) not in flawed]
+            for session in sessions:
+                left = [e for e in session['exercises'] if id(e) not in flawed]
+                # Soal yang dibuang tidak boleh membuat dua L06 berdampingan (G19).
+                for n in range(1, len(left)):
+                    if player_type(left[n]) == 'L06' == player_type(left[n - 1]):
+                        swap = next((m for m in range(n + 1, len(left)) if player_type(left[m]) != 'L06'), None)
+                        if swap is not None:
+                            left.insert(n, left.pop(swap))
+                session['exercises'] = left
         self.spread_matches(sessions, known)
         for session in sessions:
             step['exercises'] += [e for e in session['exercises'] if e not in step['exercises']]
             session['exercises'] = [e['key'] for e in session['exercises']]
         step['sessions'] = sessions
+
+    def similar_choices(self, step, pool):
+        """G44: pengecoh soal baca dan dengar karangan yang tidak mirip jawabannya diganti kalimat lain yang sudah
+        diajarkan di jendela 6 Paw dan mirip jawabannya (pola sama dulu). Kalau tidak ada, pilihan itu dibuang selama
+        masih ada dua pilihan."""
+        lines = [line for key, (line, _) in pool.lines.items() if line and pool.fresh(False, key)]
+
+        def resolved(line):
+            # Kalimat ulangan tanpa label pola tetap dinilai dengan pola asalnya.
+            known = pool.lines.get(line['jp'], (None,))[0]
+            return known if known and not line.get('pattern') else line
+
+        flawed = set()
+        own = {card['pattern'] for st in self.current['steps'] for card in st['cards'] if 'pattern' in card}
+        for exercise in step['exercises']:
+            if exercise['kind'] not in ('read', 'listen') or len(exercise.get('choices', [])) < 2:
+                continue
+            if not all('jp' in line for choice in exercise['choices'] for line in choice):
+                continue
+            answer = exercise['choices'][0]
+            used = {line['jp'] for choice in exercise['choices'] for line in choice}
+            meanings = {sense(line['meaning']['id']) for line in answer}
+            kept = [answer]
+            for choice in exercise['choices'][1:]:
+                # Pilihan dialog cukup mirip di salah satu kalimatnya.
+                if any(similar_lines(resolved(answer[i]), resolved(line))
+                       for i, line in enumerate(choice) if i < len(answer)):
+                    kept.append(choice)
+                    continue
+                fixed = []
+                for index, line in enumerate(choice):
+                    target = answer[index] if index < len(answer) else answer[-1]
+                    if similar_lines(resolved(target), resolved(line)):
+                        fixed.append(line)
+                        continue
+                    pick = next((other for other in sorted(lines, key=lambda o: o.get('pattern') != target.get('pattern'))
+                                 if other['jp'] not in used and sense(other['meaning']['id']) not in meanings
+                                 and similar_lines(target, other)), None)
+                    if not pick:
+                        fixed = None
+                        break
+                    used.add(pick['jp'])
+                    # Label pola Paw lain dilepas, seperti kalimat pola lama di soal karangan.
+                    fixed.append(pick if pick.get('pattern') in own else {**pick, 'pattern': None})
+                if fixed:
+                    kept.append(fixed)
+            if len(kept) >= 2:
+                exercise['choices'] = kept
+            else:
+                flawed.add(id(exercise))
+        return flawed
 
     def spread_matches(self, sessions, known):
         """G19: pasangan karangan yang menumpuk di satu sesi pindah ke sesi lain jari ini yang belum punya L05."""
@@ -536,9 +695,13 @@ class Builder:
             return self.match(pool, ranks, step)
         base = kind.replace('w', '')
         source = pool.words if words else pool.lines
+        # G44: hanya materi di jendela 6 Paw, yang terbaru dulu.
+        entries = sorted(((key, item, age) for key, (item, age) in source.items()
+                          if item is not None and pool.fresh(words, key)),
+                         key=lambda entry: -pool.born_of(words, entry[0]))
         for rank in ranks:
-            for key, (item, age) in source.items():
-                if age != rank or item is None:
+            for key, item, age in entries:
+                if age != rank:
                     continue
                 quick = (base, 'w', item['jp']) if words else (base, item['jp'])
                 if quick in self.local or quick in self.failed:
@@ -562,8 +725,12 @@ class Builder:
         return None
 
     def match(self, pool, ranks, step):
-        for rank in ranks:
-            keys = [k for k, (w, age) in pool.words.items() if w is not None and age == rank]
+        # Kalau satu peringkat tidak cukup, kata dari semua peringkat di jendela G44 digabung (terbaru dulu).
+        for rank in (*ranks, None):
+            keys = [k for k, (w, age) in pool.words.items()
+                    if w is not None and (rank is None or age == rank) and pool.fresh(True, k)]
+            if rank is None:
+                keys.sort(key=lambda k: -pool.born_of(True, k))
             # G20: ubin pasangan tidak boleh kembar, baik artinya maupun bunyinya (よんで: panggil dan baca).
             meanings, sounds = set(), set()
             keys = [k for k in keys if not (pool.words[k][0]['meaning']['id'] in meanings
@@ -713,6 +880,8 @@ class Builder:
                 continue
             oen = sense(other['meaning']['en'])
             if oen == item_en or oen in found_ens:
+                continue
+            if not is_word and not similar_lines(item, other):
                 continue
             same = not is_word and other.get('pattern') == item_pattern
             found.append((not same, other))

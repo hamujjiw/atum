@@ -103,9 +103,9 @@ def _build():
                'Demi kesehatan, saya membiasakan diri jalan kaki setiap hari.',
                'For my health, I make it a rule to walk every day.', 'koto-ni-shiteiru')
 
-    KAFE = L('{kafe}で{friend}と{japan}の{movie}の{story-n}をしました',
-             'Saya ngobrol soal film Jepang dengan teman di kafe.',
-             'I talked about Japanese films with a friend at the café.', None)
+    KAFE = L('{kafe}から{friend}に{denwashiyou}としました',
+             'Dari kafe, saya mencoba menelepon teman.',
+             'From the café, I tried to call my friend.', 'you-to-suru')
 
     groups = {
         'try': ['neyou', 'nemuremasendeshita', 'utaou', 'demasendeshita'],
