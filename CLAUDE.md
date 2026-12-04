@@ -120,7 +120,7 @@ Semua keputusan rinci ada di `docs/Keputusan_atum.md`. Baca bagian yang menyangk
 
 Aturan yang berlaku di hampir semua tugas:
 
-- **Soal cacat tidak pernah boleh lolos** (Pedoman G44): soal sesi Paw yang tidak melatih materi Paw itu atau 6 Paw sebelumnya (misalnya わたしはがくせいです di Paw 36), dan soal pilih yang pengecohnya tidak mirip jawaban. `check:content` harus gagal, tanpa pengecualian; sesi lebih pendek lebih baik daripada diisi soal cacat.
+- **Soal cacat tidak pernah boleh lolos** (Pedoman G44): soal sesi Paw yang tidak melatih materi Paw itu atau 6 Paw sebelumnya (misalnya わたしはがくせいです di Paw 36), soal pilih yang pengecohnya tidak mirip jawaban, dan soal pilih kalimat yang jawabannya satu-satunya pilihan berisi kata kunci soal (pokok kalimat harus sama di semua pilihan). `check:content` harus gagal, tanpa pengecualian; sesi lebih pendek lebih baik daripada diisi soal cacat.
 - **Kalimat Paw memakai kanji** (Pedoman G45): mulai Paw 3, kata yang lazim berkanji ditulis kanji dengan furigana untuk kanji yang belum dipelajari; kanji yang sudah diajarkan tidak kembali ditulis kana.
 - **Konten dibuat generator.** Jangan mengubah JSON di `content/` langsung: ubah spesifikasi di `tools/content-generator/`, jalankan `python3 tools/content-generator/build.py`, `npm run format`, lalu `npm run check:content`. Generator menolak butir yang belum dikenalkan.
 - **Teks Jepang di konten berubah** berarti `npm run voice` dijalankan ulang (butuh kunci Azure).
