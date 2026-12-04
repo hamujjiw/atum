@@ -1,0 +1,50 @@
+"""Bangun Buku Paw: python3 tools/buku-paw/build.py paw-03 [paw-04 ...] [--out dist-buku] [--check]
+
+Memeriksa spesifikasi, lalu menulis <out>/paw-NN.html. PDF dibuat render.mjs dari HTML itu.
+--check hanya memeriksa, tanpa menulis.
+"""
+import importlib
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'paw'))
+
+
+def main(args):
+    out = 'dist-buku'
+    if '--out' in args:
+        index = args.index('--out')
+        out = args[index + 1]
+        del args[index:index + 2]
+    only_check = '--check' in args
+    names = [a for a in args if not a.startswith('--')]
+    if not names:
+        names = sorted(f[:-3].replace('paw', 'paw-') for f in os.listdir(os.path.join(HERE, 'paw')) if f.endswith('.py'))
+    failed = False
+    for name in names:
+        module = importlib.import_module(name.replace('-', ''))
+        book = module.BOOK
+        errors = book.check()
+        for warning in book.warnings:
+            print(f'{name}: peringatan: {warning}')
+        if errors:
+            failed = True
+            print(f'{name}: {len(errors)} masalah')
+            for error in errors:
+                print(f'  - {error}')
+            continue
+        if only_check:
+            print(f'{name}: lolos pemeriksaan')
+            continue
+        os.makedirs(out, exist_ok=True)
+        path = os.path.join(out, f'{name}.html')
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(book.build())
+        print(f'{name}: {path}')
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

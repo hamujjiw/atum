@@ -1,0 +1,728 @@
+"""Pembuat Buku Paw: lembar belajar A4 satu Paw, dicetak ke PDF oleh render.mjs.
+
+Isi Jepang diambil dari content/paw-*.json, tidak dikarang di sini. Spesifikasi tiap Paw (paw/pawNN.py) hanya
+memilih kalimat dan kata dari materi, lalu menambahkan teks Indonesia: penjelasan, "Sering keliru", soal, budaya.
+Pemeriksa (`check`) menolak buku kalau ada kalimat di luar materi, kanji yang belum dipelajari, atau kunci
+jawaban yang tidak cocok. Kalimat tanpa rekaman Azure hanya diperingatkan (npm run voice). Panduan lengkap: docs/Panduan_Buku_Paw_atum.md.
+
+Teks Indonesia di spesifikasi memakai tanda kecil:
+- *tebal*                 huruf tebal
+- ✗{どれは}               contoh salah (dicoret, tidak diperiksa ke materi)
+Huruf Jepang di teks dibungkus <span lang="ja"> otomatis dan diperiksa ke materi Paw sampai Paw ini.
+"""
+import base64
+import html
+import io
+import json
+import math
+import os
+import re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+CONTENT = os.path.join(ROOT, 'content')
+SITE = 'https://atum.pet'
+ROW = 13  # kotak tulis per baris (13 mm)
+MAX_PAGES = 8
+
+JP_RUN = re.compile(r'[぀-ヿ㐀-鿿々〆々ー・、。＋〜]+')
+KANJI = re.compile(r'[㐀-鿿々]')
+
+
+# ---------- data materi ----------
+
+def _load(name):
+    with open(os.path.join(CONTENT, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def norm(jp):
+    return jp.replace(' ', '').replace('　', '').rstrip('。')
+
+
+def _walk(node, out):
+    if isinstance(node, dict):
+        if isinstance(node.get('jp'), str) and isinstance(node.get('meaning'), dict):
+            out.setdefault(norm(node['jp']), node['meaning'])
+        if node.get('kind') == 'write' and isinstance(node.get('example'), str):
+            out.setdefault(norm(node['example']), None)
+        for value in node.values():
+            _walk(value, out)
+    elif isinstance(node, list):
+        for value in node:
+            _walk(value, out)
+
+
+class Material:
+    """Semua yang sudah dikenalkan sampai Paw `number`."""
+
+    def __init__(self, number):
+        self.number = number
+        self.paw = _load(f'paw-{number:02d}.json')
+        self.words = {}
+        self.sentences = {}
+        self.kanji = {}
+        for n in range(1, number + 1):
+            data = _load(f'paw-{n:02d}.json')
+            for word in data.get('words', []):
+                self.words.setdefault(word['key'], {**word, 'paw': n})
+            for carrier in data.get('carriers', []):
+                self.kanji.setdefault(carrier['char'], {**carrier, 'paw': n})
+            if n >= 2:
+                _walk(data.get('steps', []), self.sentences)
+        self.own_words = [w['key'] for w in self.paw.get('words', [])]
+        voice = _load('../src/assets/voice/index.json')
+        self.clips = {key.split('|', 1)[-1] for key in voice['clips']}
+        strokes = _load('strokes-kanji.json')
+        self.strokes = strokes['strokes']
+        self.corpus = [*self.sentences, *(w['jp'] for w in self.words.values()),
+                       *(c['jp'] for c in self.kanji.values()),
+                       *(s for w in self.words.values() for s in w.get('spellings', []))]
+
+    def word(self, key):
+        assert key in self.words, f'kata "{key}" belum dikenalkan sampai Paw {self.number}'
+        return self.words[key]
+
+    def meaning(self, jp):
+        return self.sentences.get(norm(jp))
+
+    def learned(self, text):
+        return all(ch in self.kanji for ch in KANJI.findall(text))
+
+    def kanji_form(self, word):
+        """Ejaan kanji kata ini kalau semua kanjinya sudah dipelajari, selain itu kosong."""
+        for spelling in word.get('spellings', []):
+            if KANJI.search(spelling) and self.learned(spelling):
+                return spelling
+        return ''
+
+
+# ---------- butir soal ----------
+
+class Item:
+    kind = ''
+
+
+class Fill(Item):
+    """Kalimat materi dengan satu bagian dikosongkan: `fill('リナさんはわたしのともだちです', 'の', 'Rina teman saya')`."""
+    kind = 'fill'
+
+    def __init__(self, sentence, answer, hint='', lead=''):
+        self.sentence, self.answer, self.hint, self.lead = sentence, answer, hint, lead
+
+
+class Write(Item):
+    """Perintah Indonesia, jawabannya kalimat materi."""
+    kind = 'write'
+
+    def __init__(self, prompt, sentence, lead=''):
+        self.prompt, self.sentence, self.lead = prompt, sentence, lead
+
+
+class Order(Item):
+    """Susun potongan jadi kalimat materi. Potongan ditulis urut benar; buku mengacaknya tetap."""
+    kind = 'order'
+
+    def __init__(self, sentence, parts):
+        self.sentence, self.parts = sentence, parts
+
+
+class Read(Item):
+    """Baca kalimat materi, tulis artinya. Kunci = arti dari materi."""
+    kind = 'read'
+
+    def __init__(self, sentence):
+        self.sentence = sentence
+
+
+class KanjiWrite(Item):
+    """Tulis kata dengan kanji yang sudah dipelajari: `KanjiWrite('ほん', '本')`."""
+    kind = 'kanji'
+
+    def __init__(self, *pairs):
+        self.pairs = pairs
+
+
+class Ask(Item):
+    """Pertanyaan pemahaman berbahasa Indonesia dengan kunci bebas."""
+    kind = 'ask'
+
+    def __init__(self, question, answer):
+        self.question, self.answer = question, answer
+
+
+fill, write, order, read, kanji_write, ask = Fill, Write, Order, Read, KanjiWrite, Ask
+
+
+class Pattern:
+    def __init__(self, key, heading, formula, examples, body, tips=(), exercise=(), scene=None, exercise_title=None):
+        self.key, self.heading, self.formula = key, heading, formula
+        self.examples, self.body, self.tips = examples, body, list(tips)
+        self.exercise, self.scene, self.exercise_title = list(exercise), scene, exercise_title
+
+
+class Book:
+    def __init__(self, paw, series, goals, warmup, vocab, trace, spell, patterns, kanji_words, dialog, culture, final,
+                 can, minutes=40):
+        self.number = int(paw.split('-')[1])
+        self.m = Material(self.number)
+        self.series, self.goals, self.warmup, self.vocab = series, goals, warmup, vocab
+        self.trace, self.spell, self.patterns = trace, spell, patterns
+        self.kanji_words, self.dialog, self.culture, self.final = kanji_words, dialog, culture, final
+        self.can, self.minutes = can, minutes
+        self.errors, self.warnings = [], []
+
+    # ---------- pemeriksa ----------
+
+    def _err(self, message):
+        self.errors.append(message)
+
+    def _sentence(self, jp, where, audio=True):
+        key = norm(jp)
+        if key not in self.m.sentences:
+            self._err(f'{where}: kalimat 「{jp}」 tidak ada di materi Paw 2–{self.number}')
+        elif audio and not self.m.sentences[key]:
+            self._err(f'{where}: 「{jp}」 hanya contoh jawaban, tidak punya arti di materi')
+        elif audio and key not in self.m.clips:
+            self.warnings.append(f'{where}: 「{jp}」 belum punya rekaman (halaman dengar memakai suara perangkat)')
+        if not self.m.learned(jp):
+            self._err(f'{where}: 「{jp}」 memakai kanji yang belum dipelajari')
+
+    def _free_text(self, text, where):
+        stripped = re.sub(r'✗\{[^}]*\}', '', text)
+        for run in JP_RUN.findall(stripped):
+            for piece in re.split(r'[・、。＋〜/／]+', run):
+                if not piece or piece in 'はもののをがかですじゃないです':
+                    continue
+                if not any(piece in known for known in self.m.corpus):
+                    self._err(f'{where}: 「{piece}」 tidak ditemukan di materi sampai Paw {self.number}')
+                if not self.m.learned(piece):
+                    self._err(f'{where}: 「{piece}」 memakai kanji yang belum dipelajari')
+
+    def _item(self, item, where):
+        if isinstance(item, Fill):
+            self._sentence(item.sentence, where, audio=False)
+            if item.answer not in norm(item.sentence):
+                self._err(f'{where}: jawaban 「{item.answer}」 tidak ada di 「{item.sentence}」')
+            self._free_text(item.hint + item.lead, where)
+        elif isinstance(item, Write):
+            self._sentence(item.sentence, where, audio=False)
+            self._free_text(item.prompt + item.lead, where)
+        elif isinstance(item, Order):
+            self._sentence(item.sentence, where, audio=False)
+            if ''.join(item.parts) != norm(item.sentence):
+                self._err(f'{where}: potongan {item.parts} tidak membentuk 「{item.sentence}」')
+        elif isinstance(item, Read):
+            self._sentence(item.sentence, where)
+            if not self.m.meaning(item.sentence):
+                self._err(f'{where}: 「{item.sentence}」 tidak punya arti di materi')
+        elif isinstance(item, KanjiWrite):
+            for kana, kanji in item.pairs:
+                if not self.m.learned(kanji):
+                    self._err(f'{where}: {kanji} memakai kanji yang belum dipelajari')
+                if not any(w['jp'] == kana and kanji in w.get('spellings', [kanji]) for w in self.m.words.values()) \
+                        and not any(c['jp'] == kanji for c in self.m.kanji.values()):
+                    self._err(f'{where}: {kana} → {kanji} tidak cocok dengan kata di materi')
+        elif isinstance(item, Ask):
+            self._free_text(item.question + item.answer, where)
+
+    def check(self):
+        self.errors, self.warnings = [], []
+        for text in self.goals + self.can:
+            self._free_text(text, 'target')
+        for i, item in enumerate(self.warmup, 1):
+            self._item(item, f'pemanasan {i}')
+        for _, keys in self.vocab:
+            for key in keys:
+                word = self.m.word(key)
+                if key not in self.m.own_words:
+                    self._err(f'kosakata: "{key}" bukan kata Paw ini')
+                if word['jp'] not in self.m.clips:
+                    self.warnings.append(f'kosakata: {word["jp"]} belum punya rekaman')
+        listed = {key for _, keys in self.vocab for key in keys}
+        missing = [key for key in self.m.own_words if key not in listed]
+        if missing:
+            self._err(f'kosakata: kata Paw ini belum ditampilkan: {missing}')
+        for key in self.trace + self.spell:
+            self.m.word(key)
+        for pattern in self.patterns:
+            where = f'pola {pattern.key}'
+            for example in pattern.examples:
+                self._sentence(example, where)
+            self._free_text(pattern.heading + pattern.formula + pattern.body + ''.join(pattern.tips), where)
+            for i, item in enumerate(pattern.exercise, 1):
+                self._item(item, f'{where} soal {i}')
+        for char, words in self.kanji_words.items():
+            if char not in self.m.kanji or self.m.kanji[char]['paw'] != self.number:
+                self._err(f'kanji {char}: bukan kanji Paw ini')
+            if char not in self.m.strokes:
+                self._err(f'kanji {char}: tidak ada data goresan')
+            for jp, reading, _ in words:
+                if not self.m.learned(jp):
+                    self._err(f'kanji {char}: contoh {jp} memakai kanji yang belum dipelajari')
+                self._free_text(reading, f'kanji {char}')
+        own = [c for c, v in self.m.kanji.items() if v['paw'] == self.number]
+        for char in own:
+            if char not in self.kanji_words:
+                self._err(f'kanji {char} dari Paw ini belum ditampilkan')
+        for speaker, line in self.dialog['lines']:
+            self._sentence(line, 'percakapan')
+        for i, item in enumerate(self.dialog['questions'], 1):
+            self._item(item, f'pemahaman {i}')
+        for title, body in self.culture:
+            self._free_text(title + body, 'budaya')
+        for i, item in enumerate(self.final, 1):
+            self._item(item, f'cek akhir {i}')
+        return self.errors
+
+    # ---------- tampilan ----------
+
+    def build(self):
+        return Renderer(self).html()
+
+
+# ---------- render HTML ----------
+
+def esc(value):
+    return html.escape(value, quote=False)
+
+
+def rich(text):
+    """Teks spesifikasi → HTML: *tebal*, ✗{salah}, huruf Jepang diberi lang="ja"."""
+    out = esc(text)
+    out = re.sub(r'✗\{([^}]*)\}', lambda m: f'<s class="wrong">{m.group(1)}</s> ✗', out)
+    out = re.sub(r'\*([^*]+)\*', r'<b>\1</b>', out)
+    return JP_RUN.sub(lambda m: f'<span class="jp" lang="ja">{m.group(0)}</span>', out)
+
+
+def ja(text):
+    return f'<span class="jp" lang="ja">{esc(text)}</span>'
+
+
+def cells(text='', trace=0, n=None):
+    chars = list(text)
+    out = [f'<span class="kbox solid">{esc(c)}</span>' for c in chars]
+    for _ in range(trace):
+        out += [f'<span class="kbox ghost">{esc(c)}</span>' for c in chars]
+    total = n if n is not None else ROW
+    out += ['<span class="kbox"></span>'] * max(total - len(out), 0)
+    return '<span class="grid" lang="ja">' + ''.join(out) + '</span>'
+
+
+def blank(n):
+    return '<span class="boxes">' + '<span class="kbox"></span>' * n + '</span>'
+
+
+def answer_rows(text):
+    rows = max(1, math.ceil(len(norm(text)) / ROW))
+    return '<span class="answer">' + ''.join(cells() for _ in range(rows)) + '</span>'
+
+
+def _asset(path):
+    with open(os.path.join(ROOT, path), 'rb') as f:
+        return f.read()
+
+
+def _cat(name):
+    svg = _asset(f'src/assets/cat/rig/{name}-remaja.svg').decode()
+    face = ('<style>.face-idle,.face-sad,.face-sleep,.sparks,.zzz,.streams,.mark,.tear,.eyes-look{opacity:0}'
+            '.face-happy{opacity:1}</style>')
+    svg = svg.replace('>', '>' + face, 1)
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode()).decode()
+
+
+def _font(weight):
+    path = f'node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-{weight}-normal.woff2'
+    data = base64.b64encode(_asset(path)).decode()
+    return f"@font-face{{font-family:'Plus Jakarta Sans';font-weight:{weight};src:url(data:font/woff2;base64,{data}) format('woff2')}}"
+
+
+def qr(url):
+    try:
+        import qrcode
+        import qrcode.image.svg
+    except ImportError as error:
+        raise SystemExit('Pasang dulu: pip install qrcode') from error
+    image = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=0)
+    buffer = io.BytesIO()
+    image.save(buffer)
+    return buffer.getvalue().decode().split('?>', 1)[-1]
+
+
+PAW_MARK = ('<svg viewBox="0 0 64 64" class="pawmark"><path d="M32 30C38.5 30 43.5 33.5 47 38.5 49.5 42 51.5 45 51.5 49 51.5 53.5 48.5 56.5 44.5 56.5 41.5 56.5 40 55 37.8 55 36.3 56.8 34.3 57.8 32 57.8S27.7 56.8 26.2 55C24 55 22.5 56.5 19.5 56.5 15.5 56.5 12.5 53.5 12.5 49 12.5 45 14.5 42 17 38.5 20.5 33.5 25.5 30 32 30z"/>'
+            '<ellipse cx="13" cy="28.5" rx="5.4" ry="6.8" transform="rotate(-32 13 28.5)"/><ellipse cx="24.5" cy="18" rx="5.8" ry="7.4" transform="rotate(-10 24.5 18)"/>'
+            '<ellipse cx="39.5" cy="18" rx="5.8" ry="7.4" transform="rotate(10 39.5 18)"/><ellipse cx="51" cy="28.5" rx="5.4" ry="6.8" transform="rotate(32 51 28.5)"/></svg>')
+
+
+def _shuffle(parts):
+    """Urutan acak yang tetap: selang-seling dari belakang, dijamin tidak sama dengan urutan benar."""
+    shown = parts[1::2][::-1] + parts[0::2]
+    return shown if shown != parts else parts[::-1]
+
+
+class Renderer:
+    def __init__(self, book):
+        self.b = book
+        self.m = book.m
+        self.key = []  # (judul, [jawaban])
+
+    def _answer_list(self, title, items):
+        self.key.append((title, items))
+
+    # butir soal → (html, kunci)
+    def item(self, item):
+        m = self.m
+        if isinstance(item, Fill):
+            sentence = norm(item.sentence)
+            before, after = sentence.split(item.answer, 1)
+            hint = f' <span class="hint-inline">({rich(item.hint)})</span>' if item.hint else ''
+            lead = rich(item.lead) + ' ' if item.lead else ''
+            return f'{lead}{ja(before)}{blank(len(item.answer))}{ja(after + "。")}{hint}', ja(item.answer)
+        if isinstance(item, Write):
+            lead = rich(item.lead) + ' ' if item.lead else ''
+            return f'{lead}{rich(item.prompt)} {answer_rows(item.sentence)}', ja(norm(item.sentence) + '。')
+        if isinstance(item, Order):
+            shown = ' ／ '.join(_shuffle(item.parts))
+            return f'Susun jadi kalimat: {ja(shown)} {answer_rows(item.sentence)}', ja(norm(item.sentence) + '。')
+        if isinstance(item, Read):
+            meaning = m.meaning(item.sentence)
+            return (f'<b>Baca</b>: {ja(norm(item.sentence) + "。")} Artinya: <span class="line"></span>',
+                    esc(meaning['id']))
+        if isinstance(item, KanjiWrite):
+            parts = ' &nbsp; '.join(f'{ja(kana)} → {blank(len(kanji))}' for kana, kanji in item.pairs)
+            return f'<b>Tulis kanji</b>: {parts}', ', '.join(ja(kanji) for _, kanji in item.pairs)
+        if isinstance(item, Ask):
+            return f'{rich(item.question)} <span class="line"></span>', rich(item.answer)
+        raise TypeError(item)
+
+    def exercise(self, tag, items, intro='', title=None):
+        rows, keys = [], []
+        for item in items:
+            body, key = self.item(item)
+            rows.append(f'<li>{body}</li>')
+            keys.append(key)
+        self._answer_list(title or tag, keys)
+        intro = f' {rich(intro)}' if intro else ''
+        return f'<div class="exercise"><span class="tag ex">{esc(tag)}</span>{intro}<ol>{"".join(rows)}</ol></div>'
+
+    def vocab_table(self, title, keys):
+        rows = []
+        for key in keys:
+            word = self.m.word(key)
+            rows.append(f'<tr><td class="kana">{ja(word["jp"])}</td><td class="kanji">{ja(self.m.kanji_form(word))}</td>'
+                        f'<td>{esc(word["meaning"]["id"])}</td></tr>')
+        return (f'<div class="vgroup"><h4>{esc(title)}</h4><table class="vocab"><thead><tr><th>Kata</th><th>Kanji</th>'
+                f'<th>Arti</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
+
+    def stroke_steps(self, char):
+        paths = self.m.strokes[char]
+        out = []
+        for i in range(len(paths)):
+            drawn = ''.join(f'<path d="{d}" class="{"now" if j == i else "done"}"/>' for j, d in enumerate(paths[: i + 1]))
+            out.append(f'<svg viewBox="0 0 109 109" class="step"><g>{drawn}</g><text x="6" y="18">{i + 1}</text></svg>')
+        return ''.join(out)
+
+    def write_boxes(self, char, n=10):
+        trace = ''.join(f'<path d="{d}"/>' for d in self.m.strokes[char])
+        boxes = [f'<svg viewBox="0 0 109 109" class="wbox trace"><g>{trace}</g></svg>'] * 3
+        return ''.join(boxes + ['<svg viewBox="0 0 109 109" class="wbox"></svg>'] * (n - 3))
+
+    def kanji_cards(self):
+        out = []
+        for char, words in self.b.kanji_words.items():
+            info = self.m.kanji[char]
+            listed = ''.join(f'<li>{ja_ruby(jp, reading)} {esc(meaning)}</li>' for jp, reading, meaning in words)
+            out.append(f'''<div class="kanji-card"><div class="kbig" lang="ja">{char}</div><div>
+  <div class="kmeta">dibaca {ja(info["reading"])} di {ja(info["jp"])} · {len(self.m.strokes[char])} goresan</div>
+  <ul class="kwords">{listed}</ul>
+  <div class="steps">{self.stroke_steps(char)}</div>
+  <div class="write">{self.write_boxes(char)}</div></div></div>''')
+        return ''.join(out)
+
+    def listen(self, anchor, label):
+        url = f'{SITE}/dengar/paw-{self.b.number:02d}#{anchor}'
+        return f'<div class="qrbox">{qr(url)}<span>{esc(label)}</span></div>'
+
+    def html(self):
+        b, m = self.b, self.m
+        title = m.paw['title']['id']
+        number = b.number
+        cat = _cat('atum')
+        miko = _cat('miko')
+        tahap = _tahap_of(number)
+
+        warm = self.exercise('Pemanasan', b.warmup, title='Pemanasan')
+
+        vocab_cols = _split_columns(b.vocab)
+        vocab = ''.join('<div>' + ''.join(self.vocab_table(t, k) for t, k in col) + '</div>' for col in vocab_cols)
+        trace = ''.join(cells(m.word(k)['jp'], 2) for k in b.trace)
+        spell = ''.join(f'<span>{i}. {esc(m.word(k)["meaning"]["id"])} {cells(n=len(m.word(k)["jp"]))}</span>'
+                        for i, k in enumerate(b.spell, 1))
+        self._answer_list('Kosakata', [ja(m.word(k)['jp']) for k in b.spell])
+
+        patterns = []
+        for index, p in enumerate(b.patterns):
+            letter = chr(65 + index)
+            examples = ''.join(
+                f'<div class="ex">{ja(norm(e) + "。")}<span class="id">{esc(m.meaning(e)["id"])}</span></div>' for e in p.examples)
+            tips = ''.join(f'<div class="note"><img class="note-cat" src="{miko}" alt=""><div><span class="tag tip">Sering keliru</span><br>{rich(t)}</div></div>' for t in p.tips)
+            scene = SCENES[p.scene](cat, miko) if p.scene else ''
+            ex = self.exercise(p.exercise_title or f'Latihan {letter}', p.exercise) if p.exercise else ''
+            patterns.append(f'''<section class="pattern-sec">
+  <h3>{letter}. {rich(p.heading)}</h3>
+  <div class="pattern"><div class="formula">{rich(p.formula)}</div></div>
+  {scene}{examples}
+  <p class="body">{rich(p.body)}</p>{tips}{ex}</section>''')
+
+        dialog = ''.join(f'<div class="turn"><div class="who">{esc(who)}</div><div>{ja(norm(line) + "。")}'
+                         f'<div class="id">{esc(m.meaning(line)["id"])}</div></div></div>' for who, line in b.dialog['lines'])
+        understand = self.exercise('Pemahaman', b.dialog['questions'])
+        culture = ''.join(f'<div><b>{rich(t)}</b>{rich(body)}</div>' for t, body in b.culture)
+        final = self.exercise('Cek akhir bab', b.final, title='Cek akhir bab')
+        key = ''.join(f'<div class="keyblock"><h4>{esc(t)}</h4><ol>{"".join(f"<li>{a}</li>" for a in answers)}</ol></div>'
+                      for t, answers in self.key)
+        goals = ''.join(f'<li>{rich(g)}</li>' for g in b.goals)
+        can = ''.join(f'<li>{rich(c)}</li>' for c in b.can)
+        kanji_list = ' '.join(b.kanji_words)
+        pattern_titles = ', '.join(m.paw['patterns'][p.key]['title'] for p in b.patterns if p.key in m.paw.get('patterns', {}))
+
+        tokens = _asset('src/styles/tokens.css').decode()
+        return f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Buku Paw {number}</title>
+<style>{_font(600)}{_font(700)}{_font(800)}{tokens}{CSS}</style></head>
+<body data-tahap="{tahap}">
+<div class="page">
+  <div class="cover"><div><div class="series">{esc(b.series)}</div><h1>{esc(title)}</h1><div class="paw">Paw {number:02d}</div></div>
+    <img class="cover-cat" src="{cat}" alt=""></div>
+  <div class="goal"><b>Setelah bab ini kamu bisa</b><ul>{goals}</ul></div>
+  <div class="guide"><h3>Cara memakai bab ini</h3>
+    <div class="ways">
+      <div class="way"><div class="wayh">Kalau dicetak</div><p>Cetak di kertas A4, hitam putih pun cukup. Tulis jawaban langsung di kotak. Satu kotak untuk satu huruf, jadi tulisanmu boleh besar.</p></div>
+      <div class="way"><div class="wayh">Kalau tidak dicetak</div><p>Baca dari HP, tablet, atau laptop. Siapkan <b>buku tulis atau kertas</b> untuk semua latihan menulis. Tulis nomor soalnya, lalu jawabanmu. Menulis dengan tangan bikin bentuk kana dan kanji lebih nempel.</p></div>
+    </div>
+    <div class="legend"><span><span class="kbox mini"></span> satu huruf per kotak</span><span>huruf <b class="ghost-text">abu-abu</b> = tebalkan dulu</span>
+      <span><span class="tag ex">Latihan</span> kerjakan sebelum lanjut</span><span><span class="tag tip">Sering keliru</span> salah yang sering terjadi</span>
+      <span><b>QR</b> pindai untuk mendengar suaranya</span></div>
+    <p class="hint">Urutannya: pemanasan → kosakata → pola kalimat → kanji → percakapan → cek akhir bab. Kunci jawaban ada di halaman terakhir. Cocokkan setelah selesai, bukan sebelumnya. Kira-kira {b.minutes} menit.</p>
+  </div>
+  <div class="toc"><h3>Isi bab</h3><ol>
+    <li>Pemanasan dari Paw sebelumnya</li><li>Kosakata · {len(m.own_words)} kata, lalu latihan menulisnya</li>
+    <li>Pola kalimat · {rich(pattern_titles)}</li><li>Kanji · {rich(kanji_list)}</li>
+    <li>Percakapan dan budaya</li><li>Cek akhir bab dan kunci jawaban</li></ol></div>
+</div>
+
+<div class="flow">
+  {warm}
+  <div class="h2row"><h2><span class="num">1</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
+  <div class="cols">{vocab}</div>
+  <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p>
+  <div class="exercise"><span class="tag ex">Latihan kosakata</span> Tebalkan yang abu-abu, lalu tulis sendiri di kotak kosong.
+    <div class="answer">{trace}</div>
+    <p class="sub">Tulis dalam kana, satu huruf satu kotak.</p><div class="spell">{spell}</div></div>
+
+  <div class="h2row"><h2><span class="num">2</span>Pola kalimat</h2>{self.listen('pola', 'Pindai untuk mendengar contoh kalimat.')}</div>
+  {''.join(patterns)}
+
+  <h2><span class="num">3</span>Kanji</h2>
+  <p class="hint">Merah = goresan yang sedang ditulis. Tebalkan tiga kotak abu-abu, lalu tulis sendiri.</p>
+  {self.kanji_cards()}
+
+  <div class="keep"><div class="h2row"><h2><span class="num">4</span>Percakapan · {esc(b.dialog["title"])}</h2>{self.listen('percakapan', 'Pindai untuk mendengar percakapan.')}</div>
+  <p class="hint">{rich(b.dialog["intro"])}</p>
+  <div class="dialog">{dialog}</div></div>
+  {understand}
+  <h2><span class="num">5</span>Budaya</h2>
+  <div class="culture">{culture}</div>
+</div>
+
+<div class="page-last">
+  <h2><span class="num">6</span>Cek akhir bab</h2>
+  {final}
+  <div class="stamp-row"><div><h4>Aku sudah bisa</h4><ul class="can">{can}</ul></div>
+    <div class="stamp">{PAW_MARK}<span>Cap Paw {number}</span><small>tempel atau gambar cap di sini setelah semua tercentang</small></div></div>
+  <div class="app"><b>Sudah lancar?</b> Buktikan di aplikasi atum lewat "Sudah belajar di rumah?" supaya Paw {number} tercatat di peta.</div>
+  <div class="key"><h2 class="keyhead"><span class="num">✓</span>Kunci jawaban</h2><div class="keys">{key}</div></div>
+</div>
+</body></html>'''
+
+
+def ja_ruby(jp, reading):
+    if jp == reading:
+        return ja(jp)
+    return f'<span class="jp" lang="ja"><ruby>{esc(jp)}<rt>{esc(reading)}</rt></ruby></span>'
+
+
+def _split_columns(groups):
+    """Bagi kelompok kosakata ke dua kolom setinggi mungkin sama."""
+    sizes = [len(keys) + 2 for _, keys in groups]
+    best, cut = None, 1
+    for i in range(1, len(groups) + 1):
+        diff = abs(sum(sizes[:i]) - sum(sizes[i:]))
+        if best is None or diff < best:
+            best, cut = diff, i
+    return [groups[:cut], groups[cut:]]
+
+
+def _tahap_of(number):
+    # Fukuoka dan Hiroshima: 2 Paw per tahap, warna mengikuti nomor tahap di kotanya (CLAUDE.md aturan 4).
+    city_index = (number - 1) % 18
+    stage = city_index // 2 + 1
+    return ((stage - 1) % 8) + 1
+
+
+def _scene_kosoa(cat, miko):
+    return f'''<div class="scene">
+  <div class="fig"><img src="{cat}" alt=""><div class="hold">{BOOK_SVG}</div><div class="cap">{ja("これ")}<span>dekat <b>aku</b> (yang bicara)</span></div></div>
+  <div class="fig"><img src="{miko}" alt=""><div class="hold">{PENCIL_SVG}</div><div class="cap">{ja("それ")}<span>dekat <b>kamu</b> (lawan bicara)</span></div></div>
+  <div class="fig">{SCHOOL_SVG}<div class="cap">{ja("あれ")}<span>jauh dari <b>kita berdua</b></span></div></div>
+</div>'''
+
+
+BOOK_SVG = ('<svg viewBox="0 0 60 44" class="prop"><rect x="4" y="4" width="52" height="36" rx="4" class="fill-yama"/>'
+            '<line x1="30" y1="6" x2="30" y2="38"/><line x1="10" y1="14" x2="24" y2="14" class="thin"/><line x1="10" y1="22" x2="24" y2="22" class="thin"/>'
+            '<line x1="36" y1="14" x2="50" y2="14" class="thin"/></svg>')
+PENCIL_SVG = ('<svg viewBox="0 0 70 24" class="prop"><path d="M6 12 18 4h42a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H18z" class="fill-beni"/>'
+              '<path d="M6 12 18 4v16z" class="fill-washi"/><line x1="52" y1="4" x2="52" y2="20"/></svg>')
+SCHOOL_SVG = ('<svg viewBox="0 0 120 90" class="school"><path d="M10 40h100v46H10z" class="fill-ai"/><path d="M44 40V22h32v18" class="fill-ai"/>'
+              '<circle cx="60" cy="31" r="5" class="fill-white"/>' +
+              ''.join(f'<rect x="{x}" y="{y}" width="12" height="10" rx="1" class="fill-white"/>' for x in (18, 38, 70, 90) for y in (48, 66)) +
+              '<rect x="53" y="64" width="14" height="22" class="fill-white"/></svg>')
+
+SCENES = {'kosoa': _scene_kosoa}
+
+
+CSS = '''
+@page { size: A4; margin: 15mm 15mm 16mm 15mm; }
+:root{ --box: var(--sumi-3); --guide: color-mix(in srgb, var(--sumi-3) 45%, #fff); --ghost: color-mix(in srgb, var(--sumi-3) 42%, #fff); }
+*{ box-sizing:border-box }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; background:#fff }
+body{ margin:0; background:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:600; color:var(--sumi); font-size:10pt; line-height:1.55 }
+.jp{ font-family:var(--font-jp); font-weight:500 }
+rt{ font-size:.5em }
+h1,h2,h3,h4{ margin:0 }
+h2{ break-after:avoid; font-weight:800; font-size:15pt; color:var(--tahap-edge); margin:12pt 0 6pt; display:flex; align-items:center; gap:8pt }
+h2 .num{ display:inline-grid; place-items:center; width:20pt; height:20pt; border-radius:6pt; background:var(--tahap); color:#fff; font-size:10pt }
+h3{ font-weight:700; font-size:11.5pt; margin:10pt 0 4pt; break-after:avoid }
+h4{ font-weight:700; font-size:9pt; color:var(--sumi-3); text-transform:uppercase; letter-spacing:.06em; margin:8pt 0 3pt; break-after:avoid }
+p{ margin:0 0 6pt }
+.page{ break-after:page }
+.keep{ break-inside:avoid }
+.page-last{ break-before:page }
+.h2row{ display:flex; justify-content:space-between; align-items:center; break-after:avoid; margin-top:12pt }
+.h2row h2{ margin:0 }
+.qrbox{ display:flex; flex-direction:row-reverse; gap:8pt; align-items:center; text-align:right; font-size:8pt; color:var(--sumi-3); max-width:60mm; line-height:1.3 }
+.qrbox svg{ width:15mm; height:15mm; flex:none }
+
+.cover{ background:var(--tahap); color:#fff; border-radius:12pt; padding:14pt 16pt; display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:10pt; overflow:hidden }
+.cover .series{ font-size:8.5pt; opacity:.9; letter-spacing:.08em; text-transform:uppercase }
+.cover h1{ font-weight:800; font-size:22pt; line-height:1.15; margin-top:4pt }
+.cover .paw{ font-weight:800; font-size:40pt; line-height:1; opacity:.92 }
+.cover-cat{ width:112pt; margin:-18pt -6pt -30pt 0 }
+.goal{ background:var(--tahap-soft); border:1pt solid var(--tahap); border-radius:10pt; padding:7pt 12pt; margin-bottom:8pt }
+.goal b{ color:var(--tahap-edge) }
+.goal ul{ margin:4pt 0 0 16pt; padding:0 }
+.guide,.toc{ border:1pt solid var(--line); border-radius:12pt; padding:12pt 14pt; margin-bottom:10pt }
+.ways{ display:grid; grid-template-columns:1fr 1fr; gap:10pt; margin:6pt 0 8pt }
+.way{ background:var(--washi); border:1pt solid var(--line); border-radius:10pt; padding:10pt 12pt }
+.wayh{ font-weight:800; font-size:11pt; margin-bottom:4pt }
+.legend{ display:flex; flex-wrap:wrap; gap:6pt 16pt; font-size:9pt; align-items:center; margin-bottom:6pt }
+.legend > span{ display:inline-flex; align-items:center; gap:5pt }
+.legend .tag{ margin:0 }
+.ghost-text{ color:var(--ghost) }
+.hint{ font-size:9pt; color:var(--sumi-2) }
+.hint-inline{ color:var(--sumi-2); font-size:9pt }
+.toc ol{ margin:4pt 0 0; padding:0; list-style:none; counter-reset:t }
+.toc li{ padding:5pt 0; border-bottom:.6pt dashed var(--line); counter-increment:t }
+.toc li::before{ content:counter(t) ". "; color:var(--tahap); font-weight:800 }
+
+.grid{ display:flex; flex-wrap:wrap; padding-left:.9pt; break-inside:avoid }
+.boxes{ display:inline-flex; vertical-align:middle; margin:0 4pt; padding-left:.9pt }
+.kbox{ position:relative; display:inline-grid; place-items:center; width:13mm; height:13mm; border:.9pt solid var(--box); margin:0 0 -.9pt -.9pt;
+ font-family:var(--font-jp); font-weight:400; font-size:26pt; line-height:1 }
+.kbox::before,.kbox::after{ content:''; position:absolute; border:0 dashed var(--guide) }
+.kbox::before{ left:50%; top:0; bottom:0; border-left-width:.7pt }
+.kbox::after{ top:50%; left:0; right:0; border-top-width:.7pt }
+.kbox.ghost{ color:var(--ghost) }
+.kbox.mini{ width:5mm; height:5mm; margin:0 }
+.kbox.mini::before,.kbox.mini::after{ display:none }
+.answer{ display:grid; gap:3pt; margin-top:4pt; break-inside:avoid }
+.spell{ display:grid; grid-template-columns:1fr 1fr; gap:6pt 14pt; font-size:9.5pt }
+.spell > span{ display:grid; gap:2pt; justify-items:start }
+.sub{ margin:8pt 0 2pt }
+
+.tag{ display:inline-block; font-size:7.5pt; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:2pt 7pt; border-radius:99pt; border:.8pt solid var(--sumi-3); background:var(--washi-2); color:var(--sumi-2); margin-bottom:4pt }
+.tag.ex{ background:var(--yama-100); border-color:var(--yama-edge); color:var(--yama-800) }
+.tag.tip{ background:var(--beni-100); border-color:var(--beni-600); color:var(--beni-800) }
+
+.cols{ display:grid; grid-template-columns:1fr 1fr; gap:12pt }
+table.vocab{ width:100%; border-collapse:collapse; font-size:9.5pt }
+table.vocab th{ text-align:left; font-size:7.5pt; color:var(--sumi-3); font-weight:700; text-transform:uppercase; letter-spacing:.05em; border-bottom:1pt solid var(--sumi-3); padding:2pt 4pt }
+table.vocab td{ border-bottom:.6pt solid var(--line); padding:2pt 4pt }
+td.kana{ font-size:12pt; width:38% } td.kanji{ font-size:12pt; color:var(--tahap-edge); width:14% }
+.vgroup{ break-inside:avoid }
+
+.pattern{ background:var(--ai-50); border-left:4pt solid var(--ai-600); border-radius:0 10pt 10pt 0; padding:8pt 12pt; margin:4pt 0 8pt; break-after:avoid }
+.formula{ font-size:13pt; font-weight:700 }
+.formula .jp{ font-size:14pt }
+.ex{ margin:3pt 0 }
+.ex .jp{ font-size:12.5pt }
+.ex .id{ color:var(--sumi-2); font-size:9pt; margin-left:6pt }
+.body{ margin-top:6pt }
+.wrong{ text-decoration-color:var(--beni-600) }
+.note{ display:grid; grid-template-columns:34pt 1fr; gap:8pt; align-items:start; background:var(--beni-100); border:1pt solid var(--beni-300); border-radius:10pt; padding:7pt 11pt; margin:6pt 0; font-size:9.3pt; break-inside:avoid }
+.note-cat{ width:34pt; margin-top:-2pt }
+.exercise{ border:1pt solid var(--line); border-radius:10pt; padding:8pt 12pt; margin:6pt 0 10pt; break-inside:avoid }
+.exercise ol{ margin:4pt 0 0 16pt; padding:0 }
+.exercise li{ margin:7pt 0; break-inside:avoid }
+.line{ display:block; border-bottom:1pt solid var(--sumi-3); height:22pt }
+
+.scene{ display:grid; grid-template-columns:1fr 1fr 1fr; align-items:end; gap:8pt; border:1pt solid var(--line); border-radius:12pt; padding:10pt 10pt 8pt;
+ background:linear-gradient(transparent 70%, var(--washi) 70%); margin:4pt 0; break-inside:avoid }
+.fig{ position:relative; display:grid; justify-items:center; text-align:center; font-size:8.5pt }
+.fig img{ width:78pt; height:78pt; object-fit:contain }
+.fig .hold{ position:absolute; top:46pt; right:10pt }
+.prop{ width:38pt }
+.prop line,.prop path,.prop rect,.school path,.school rect,.school circle{ stroke:var(--sumi); stroke-width:2.4; stroke-linejoin:round }
+.prop line.thin{ stroke:var(--sumi-3) }
+.fill-yama{ fill:var(--yama-100) } .fill-beni{ fill:var(--beni-100) } .fill-washi{ fill:var(--washi-2) } .fill-ai{ fill:var(--ai-100) } .fill-white{ fill:#fff }
+.school{ width:62pt; margin-bottom:12pt }
+.cap{ display:grid; margin-top:4pt; line-height:1.3 }
+.cap .jp{ font-size:18pt; color:var(--tahap-edge) }
+
+.kanji-card{ display:grid; grid-template-columns:62pt 1fr; gap:10pt; border:1pt solid var(--line); border-radius:10pt; padding:8pt 10pt; margin-bottom:8pt; break-inside:avoid }
+.kbig{ font-family:var(--font-jp); font-size:48pt; line-height:1; text-align:center; color:var(--tahap-edge); align-self:center }
+.kmeta{ font-size:9.5pt }
+.kwords{ list-style:none; margin:3pt 0; padding:0; display:flex; flex-wrap:wrap; gap:3pt 14pt; font-size:9pt }
+.kwords .jp{ font-size:12pt }
+.steps,.write{ display:flex; flex-wrap:wrap; gap:3pt; margin-top:4pt }
+.write{ gap:0; padding-left:.9pt }
+svg.step{ width:30pt; height:30pt; border:.8pt solid var(--guide); border-radius:4pt; background:#fff }
+svg.step path{ fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
+svg.step path.done{ stroke:var(--sumi-2) } svg.step path.now{ stroke:var(--beni); stroke-width:6 }
+svg.step text{ font-size:15px; fill:var(--sumi-3); font-family:'Plus Jakarta Sans' }
+svg.wbox{ width:13mm; height:13mm; border:.9pt solid var(--box); margin:0 0 0 -.9pt;
+ background:linear-gradient(var(--guide),var(--guide)) center/100% .7pt no-repeat, linear-gradient(var(--guide),var(--guide)) center/.7pt 100% no-repeat }
+svg.wbox.trace path{ fill:none; stroke:var(--ghost); stroke-width:4; stroke-linecap:round; stroke-linejoin:round }
+
+.dialog{ border-radius:10pt; background:var(--washi); border:1pt solid var(--line); padding:8pt 12pt; break-inside:avoid }
+.turn{ display:grid; grid-template-columns:52pt 1fr; gap:6pt; margin:5pt 0 }
+.who{ font-weight:700; color:var(--tahap-edge); font-size:9pt; padding-top:3pt }
+.turn .jp{ font-size:12.5pt } .turn .id{ color:var(--sumi-2); font-size:8.8pt }
+.culture{ display:grid; grid-template-columns:1fr 1fr; gap:10pt; break-inside:avoid }
+.culture div{ background:var(--washi); border:1pt solid var(--line); border-radius:10pt; padding:8pt 11pt; font-size:9.3pt }
+.culture b{ display:block; margin-bottom:2pt }
+
+.page-last h2:first-child{ margin-top:0 }
+.stamp-row{ display:grid; grid-template-columns:1fr 104pt; gap:12pt; align-items:center; break-inside:avoid }
+.stamp{ border:1.4pt dashed var(--tahap); border-radius:50%; width:96pt; height:96pt; display:grid; place-items:center; text-align:center; padding:10pt; color:var(--tahap-edge) }
+.stamp .pawmark{ width:26pt; height:26pt; fill:var(--tahap-soft); stroke:var(--tahap); stroke-width:1.5 }
+.stamp span{ font-weight:800; font-size:10pt } .stamp small{ font-size:7pt; color:var(--sumi-3); line-height:1.3 }
+.can{ list-style:none; padding:0; margin:4pt 0 }
+.can li{ margin:2pt 0 } .can li::before{ content:'☐ '; color:var(--tahap) }
+.app{ background:var(--ai-100); border:1pt solid var(--ai-300); border-radius:10pt; padding:8pt 12pt; font-size:9pt; margin-top:8pt }
+.key{ border-top:1.4pt dashed var(--sumi-3); margin-top:10pt; padding-top:6pt; break-inside:avoid }
+.keyhead{ font-size:12pt; margin:0 0 4pt }
+.keys{ columns:3; column-gap:14pt; font-size:8.5pt; line-height:1.4 }
+.keyblock{ break-inside:avoid }
+.keys h4{ font-size:8pt; margin:3pt 0 1pt }
+.keys ol{ margin:0 0 4pt 16pt; padding:0 }
+.keys .jp{ font-size:9.5pt }
+'''
