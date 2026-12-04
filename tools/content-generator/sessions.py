@@ -14,7 +14,7 @@ import math
 import os
 import re
 
-from pawkit import KNOWN, TEMPLATES, text
+from pawkit import KNOWN, KNOWN_SPELLINGS, TEMPLATES, text
 from pawkit import hira as hira_of
 
 BASE = {'one': 3, 'two': 3, 'three': 3, 'four': 2, 'palm': 1, 'review': 1}
@@ -94,6 +94,7 @@ def _ending(jp):
     return re.sub(r'[。？！?!、\s]+$', '', jp)[-2:]
 
 
+@functools.lru_cache(maxsize=None)
 def _lcs_ratio(a, b):
     if not a or not b:
         return 0
@@ -291,6 +292,177 @@ def paw01_extra(paw, words):
     return [paw01_line(paw, {'pattern': p, 'topic': t, 'predicate': r})
             for t in ('self', 'you') if t in words for r in roles if r in words
             for p in ('identity', 'deny')]
+
+
+# G44 poin 3: jawaban tidak boleh ketahuan dari satu kata. Pokok kalimat (kata sebelum は/が) sama di semua pilihan,
+# dan setiap kata isi jawaban (benda, nama, tempat, angka, waktu) muncul juga di minimal satu pengecoh.
+CONTENT_CLASSES = ('noun', 'time')
+
+
+def _forms(key):
+    entry = KNOWN.get(key)
+    if not entry:
+        return []
+    return [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
+
+
+def subject_of(line):
+    return _subject(line['jp'], tuple(line.get('words', [])))
+
+
+@functools.lru_cache(maxsize=None)
+def _subject(jp, words):
+    ends = [f for k in words for f in _forms(k) if f]
+    for i in range(1, len(jp)):
+        if jp[i] in 'はが' and any(jp[:i].endswith(f) for f in ends):
+            return jp[:i]
+    return ''
+
+
+def is_content(entry):
+    """Kata isi: benda, nama, tempat, angka, dan waktu. Kata bertanda bentuk (form) ikut dihitung kalau bukan bentuk
+    kata kerja atau sifat, misalnya nama tempat おおはらびじゅつかん."""
+    kind = word_class(entry)
+    return kind in CONTENT_CLASSES or (kind == 'form' and not form_of(hira_of(entry['jp'])))
+
+
+def content_keys(line):
+    return [k for k in line.get('words', []) if k in KNOWN and is_content(KNOWN[k])]
+
+
+def fair_pair(answer, candidates):
+    """Dua pengecoh berpokok sama yang bersama-sama memuat semua kata isi jawaban, atau None."""
+    subject = subject_of(answer)
+    same = [c for c in candidates if subject_of(c) == subject]
+    need = content_keys(answer)
+    for i, first in enumerate(same):
+        for second in same[i + 1:]:
+            if all(k in first.get('words', []) or k in second.get('words', []) for k in need):
+                return [first, second]
+    return None
+
+
+# Varian jawaban untuk soal pilih kalimat Jepang (L04): bentuk akhir lain dari pola yang sudah diajarkan, jadi
+# pokok dan kata isinya sama tetapi artinya salah. Pasangan (akhiran, ganti, Paw paling awal).
+VARIANT_ENDINGS = [
+    ('ませんでした', 'ました', 17), ('ませんでした', 'ません', 17),
+    ('ました', 'ませんでした', 17), ('ました', 'ます', 17),
+    ('ません', 'ます', 11), ('ません', 'ませんでした', 17),
+    ('ます', 'ません', 11), ('ます', 'ました', 17),
+    ('くなかったです', 'かったです', 20), ('くなかったです', 'くないです', 20),
+    ('かったです', 'くなかったです', 20), ('かったです', 'いです', 20),
+    ('くないです', 'いです', 19), ('くないです', 'かったです', 20),
+    ('じゃなかったです', 'でした', 18), ('じゃなかったです', 'じゃないです', 18),
+    ('じゃないです', 'です', 3), ('じゃないです', 'でした', 18),
+    ('でした', 'じゃなかったです', 18), ('でした', 'です', 18),
+    ('いです', 'くないです', 19), ('いです', 'かったです', 20),
+    ('です', 'じゃないです', 3), ('です', 'でした', 18),
+]
+# Ganti pola mirip yang sudah diajarkan sampai Paw itu, didahulukan dari bentuk waktu/sangkal: pelajar membedakan
+# pola Paw ini, bukan hanya positif dan negatif. Tiap kelompok: (akhiran, Paw pola). Bentuk sebelum akhiran tetap sama,
+# dan artinya memang beda (bukan sinonim yang juga benar).
+PATTERN_SWAPS = [
+    # sesudah bentuk biasa: dikatakan / kabarnya / menurutku / mungkin / seharusnya
+    [('といわれています', 73), ('と言われています', 73), ('そうです', 50), ('とおもいます', 35), ('と思います', 35),
+     ('かもしれません', 45)],
+    [('ことにしました', 61), ('ことになりました', 61)],
+    [('ことにします', 61), ('ことになります', 61)],
+    [('ことにしています', 80), ('ようにしています', 62)],
+    [('てしまいました', 42), ('ておきました', 42), ('てみました', 44)],
+    [('でしまいました', 42), ('でおきました', 42), ('でみました', 44)],
+    [('つもりです', 43), ('よていです', 62), ('予定です', 62)],
+    [('たことがあります', 30), ('たばかりです', 60), ('たところです', 59)],
+    [('だことがあります', 30), ('だばかりです', 60), ('だところです', 59)],
+    [('なければなりません', 28), ('なくてもいいです', 28)],
+    [('てくれました', 34), ('てもらいました', 34)],
+    [('ようになりました', 48), ('ようにしています', 62)],
+]
+
+
+def pattern_variants(body, paw):
+    out = []
+    for group in PATTERN_SWAPS:
+        found = next(((e, n) for e, n in group if body.endswith(e) and n <= paw), None)
+        if not found:
+            continue
+        stem = body[:-len(found[0])]
+        # Kata benda + だ sebelum そうです/と思います boleh, tetapi かもしれません tidak memakai だ.
+        for other, since in group:
+            if other == found[0] or since > paw or (other == 'かもしれません' and stem.endswith('だ')):
+                continue
+            # Ejaan yang sama dengan ejaan lain (と言われています/といわれています) bukan pengecoh.
+            if other.replace('言', 'い') == found[0].replace('言', 'い') or other.replace('予定', 'よてい') == found[0].replace('予定', 'よてい'):
+                continue
+            out.append(stem + other)
+        break
+    return out
+
+
+_TAIL = re.compile(r'(か)?([。？?！!]*)$')
+
+
+def choice_trains(lines):
+    """Pola kalimat pengecoh (sejajar dengan pilihan sesudah jawaban), untuk check:content seperti `trains`."""
+    trains = [line.get('pattern') for line in lines]
+    return {'choiceTrains': trains} if any(trains) else {}
+
+
+def fair_choices(choices):
+    """Pilihan soal baca/dengar karangan (daftar dialog) adil menurut kalimat pertamanya."""
+    if len(choices[0]) > 1:
+        # Pilihan dialog: kata isi dialog jawaban muncul juga di dialog pengecoh mana pun. Pokok tiap kalimat boleh
+        # beda, karena bedanya sering justru yang diuji (これ/それ di dialog kosoa).
+        others = [line for choice in choices[1:] for line in choice]
+        return all(any(k in o.get('words', []) for o in others)
+                   for line in choices[0] for k in content_keys(line))
+    answer, others = choices[0][0], [choice[0] for choice in choices[1:]]
+    subject = subject_of(answer)
+    return all(subject_of(o) == subject for o in others) and all(
+        any(k in o.get('words', []) for o in others) for k in content_keys(answer))
+
+
+_SPELL_NORM = [('言', 'い'), ('思', 'おも'), ('予定', 'よてい')]
+
+
+def _norm(text):
+    for kanji, kana in _SPELL_NORM:
+        text = text.replace(kanji, kana)
+    return text
+
+
+I_ADJ_ENDINGS = ('くなかったです', 'かったです', 'くないです', 'いです')
+NOUN_ENDINGS = ('じゃなかったです', 'じゃないです', 'でした', 'です')
+
+
+def answer_variants(item, paw):
+    """Varian jawaban L04: pola mirip yang sudah diajarkan dulu, lalu bentuk waktu atau sangkal. Kalimat tanya ですか/
+    ますか, いいです, dan kalimat tanpa akhiran sopan tidak diberi varian waktu/sangkal."""
+    jp = item['jp']
+    tail = _TAIL.search(jp)
+    body, ka, mark = jp[:tail.start()], tail.group(1) or '', tail.group(2) or ''
+    out, seen = [], {_norm(jp)}
+
+    def add(variant):
+        if _norm(variant) not in seen:
+            seen.add(_norm(variant))
+            out.append(variant)
+
+    for variant in pattern_variants(body, paw):
+        add(variant + ka + mark)
+    if body.endswith('いいです') or (ka and body.endswith(('です', 'ます'))):
+        return out
+    # 〜いです bisa kata sifat い (たかいです) atau kata benda (がくせいです), jadi tidak diberi varian bentuk.
+    if body.endswith('いです') and not body.endswith(('くないです', 'じゃないです')):
+        return out
+    matched = max((e for e, _, _ in VARIANT_ENDINGS if body.endswith(e)), key=len, default=None)
+    for ending, other, since in VARIANT_ENDINGS:
+        if paw < since or ending != matched:
+            continue
+        # くないです/かったです pasti kata sifat い; です/じゃないです/でした pasti kata benda atau sifat な.
+        if ending.endswith('です') and (ending in I_ADJ_ENDINGS) != (other in I_ADJ_ENDINGS):
+            continue
+        add(body[:-len(ending)] + other + ka + mark)
+    return out
 
 
 _TOKENS_CACHE = {}
@@ -513,6 +685,8 @@ class Builder:
                 session['exercises'] = left
         self.spread_matches(sessions, known)
         for session in sessions:
+            # Soal yang tidak bisa dibuat (G44 poin 3) bisa membuat dua jenis soal sama berdampingan.
+            session['exercises'] = reorder_safely(session['exercises'])
             step['exercises'] += [e for e in session['exercises'] if e not in step['exercises']]
             session['exercises'] = [e['key'] for e in session['exercises']]
         step['sessions'] = sessions
@@ -562,6 +736,36 @@ class Builder:
                     fixed.append(pick if pick.get('pattern') in own else {**pick, 'pattern': None})
                 if fixed:
                     kept.append(fixed)
+            if len(kept) >= 2 and not fair_choices(kept):
+                # G44 poin 3: pengecoh diganti dua kalimat berpokok sama yang memuat kata isi jawaban.
+                def label(line):
+                    return line if line.get('pattern') in own else {**line, 'pattern': None}
+
+                def swap_for(target, taken):
+                    return next((o for o in sorted(lines, key=lambda o: o.get('pattern') != target.get('pattern'))
+                                 if o['jp'] not in taken and sense(o['meaning']['id']) not in meanings
+                                 and similar_lines(target, o)), None)
+
+                if len(answer) == 1:
+                    candidates = [o for o in sorted(lines, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
+                                  if o['jp'] != answer[0]['jp'] and sense(o['meaning']['id']) not in meanings
+                                  and similar_lines(answer[0], o)]
+                    pair = fair_pair(answer[0], candidates)
+                    kept = [answer, *[[label(p)] for p in pair]] if pair else []
+                else:
+                    # Dialog: tiap pengecoh mempertahankan satu kalimat jawaban dan mengganti kalimat lain dengan
+                    # kalimat mirip yang sudah diajarkan, jadi kata isi jawaban ada di pengecoh dan bedanya harus
+                    # didengar.
+                    taken = {line['jp'] for line in answer}
+                    kept = [answer]
+                    for index in range(len(answer)):
+                        pick = swap_for(answer[index], taken)
+                        if not pick:
+                            kept = []
+                            break
+                        taken.add(pick['jp'])
+                        kept.append([label(pick) if i == index else line for i, line in enumerate(answer)])
+                    kept = kept[:3] if kept and fair_choices(kept[:3]) else []
             if len(kept) >= 2:
                 exercise['choices'] = kept
             else:
@@ -796,6 +1000,10 @@ class Builder:
         words = [item['key']] if is_word else list(item['words'])
         sig = (kind, jp) if not is_word else (kind, 'w', jp)
         base = {'kind': 'drill', 'type': kind, 'words': words, 'sig': sig}
+        # Pola yang dilatih soal kalimat ikut dicatat: soal karangan yang membawa labelnya bisa dibuang (G44 poin 3),
+        # dan check:content tetap harus tahu pola itu. Bukan `pattern`, supaya tidak dibaca sebagai label pola Paw ini.
+        if not is_word and item.get('pattern'):
+            base['trains'] = item['pattern']
         if kind in ('L03', 'L02', 'L02j', 'L04'):
             if kind in ('L02', 'L02j') and not has_slow_clip(jp):
                 return None
@@ -804,8 +1012,32 @@ class Builder:
                 if len(others) < 2 + shift:
                     return None
                 others = others[shift:]
+            if not is_word:
+                fair = fair_pair(item, others)
+                if not fair:
+                    # Pasangan adil jarang ada di 6 kalimat terdekat; baru cari lebih jauh kalau perlu.
+                    wider = self.others(item, is_word, pool, limit=40, subject=subject_of(item))
+                    others = wider[shift:] if shift else wider
+                    fair = fair_pair(item, others)
+                if fair:
+                    others = fair
+                elif kind == 'L04':
+                    # Tanpa pasangan kalimat yang adil, pengecohnya varian bentuk akhir jawaban itu sendiri.
+                    subject = subject_of(item)
+                    real = [o for o in others if subject_of(o) == subject
+                            and all(k in o.get('words', []) for k in content_keys(item))][:1]
+                    variants = answer_variants(item, pool.current or 0)
+                    choices = [*[o['jp'] for o in real], *variants][:2]
+                    if len(choices) < 2:
+                        return None
+                    return {**base, 'meaning': meaning, 'choices': [jp, *choices], 'answer': 0,
+                            **choice_trains(real)}
+                else:
+                    return None
             if len(others) < 2:
                 return None
+            if not is_word:
+                base = {**base, **choice_trains(others[:2])}
             if kind in ('L03', 'L02'):
                 return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
             if kind == 'L02j':
@@ -897,7 +1129,7 @@ class Builder:
                     'choices': [token, *wrong[:2]], 'answer': 0, 'sig': ('L09', item['jp'], index)}
         return None
 
-    def others(self, item, is_word, pool):
+    def others(self, item, is_word, pool, limit=6, subject=None):
         """Pengecoh: materi terbaru dulu, pola yang sama dulu, digilir supaya tidak selalu sama."""
         entries = pool.sorted_entries(is_word)
         item_jp = item['jp']
@@ -918,6 +1150,8 @@ class Builder:
             oen = sense(other['meaning']['en'])
             if oen == item_en or oen in found_ens:
                 continue
+            if subject is not None and subject_of(other) != subject:
+                continue
             if not is_word and not similar_lines(item, other):
                 continue
             if is_word and word_class(other) != word_class(item):
@@ -929,7 +1163,7 @@ class Builder:
             found_jps.add(ojp)
             found_ids.add(oid)
             found_ens.add(oen)
-            if len(found) >= 6:
+            if len(found) >= limit:
                 break
         found.sort(key=lambda pair: pair[0])
         picks = [o for _, o in found]
@@ -948,7 +1182,7 @@ def _drill_text(exercise):
 
 
 def _fits_order(order, nxt):
-    if order and player_type(nxt) in ('L05', 'L06') and player_type(nxt) == player_type(order[-1]):
+    if order and player_type(nxt) == player_type(order[-1]):
         return False
     text = _drill_text(nxt)
     if not text:
@@ -958,7 +1192,7 @@ def _fits_order(order, nxt):
 
 
 def reorder_safely(exercises):
-    """Susun ulang seperlunya supaya L05/L06 tidak berdampingan dan kalimat drill tidak berulang rapat."""
+    """Susun ulang seperlunya supaya jenis soal yang sama tidak berdampingan dan kalimat drill tidak berulang rapat."""
     ordered = []
     for index, exercise in enumerate(exercises):
         if not _fits_order(ordered, exercise):
@@ -966,15 +1200,30 @@ def reorder_safely(exercises):
         ordered.append(exercise)
     else:
         return exercises
-    rest = list(exercises)
-    out = []
-    while rest:
-        pick = next((e for e in rest if _fits_order(out, e)), None)
-        if pick is None:
-            return exercises
-        out.append(pick)
-        rest.remove(pick)
-    return out
+    # Cari urutan yang sah dengan runut balik (dibatasi): jenis yang paling banyak tersisa dicoba lebih dulu.
+    budget = [20000]
+
+    def search(out, rest):
+        if not rest:
+            return out
+        budget[0] -= 1
+        if budget[0] < 0:
+            return None
+        left = {}
+        for e in rest:
+            left[player_type(e)] = left.get(player_type(e), 0) + 1
+        tried = set()
+        for e in sorted(rest, key=lambda e: (-left[player_type(e)], rest.index(e))):
+            sig = (player_type(e), _drill_text(e))
+            if sig in tried or not _fits_order(out, e):
+                continue
+            tried.add(sig)
+            found = search(out + [e], [r for r in rest if r is not e])
+            if found:
+                return found
+        return None
+
+    return search([], list(exercises)) or exercises
 
 
 def session_role(key, index, total):
@@ -1032,3 +1281,61 @@ def split_cards(cards, base, toe):
 def add_sessions(paws):
     Builder(paws).build()
     return paws
+
+
+def type_ranges(city):
+    """Rentang proporsi jenis soal per Paw dari pengecualian Cetak Biru kota (scripts/city-blueprint-exceptions.json)."""
+    with open(os.path.join(ROOT, 'scripts', 'city-blueprint-exceptions.json'), encoding='utf-8') as file:
+        data = json.load(file)
+    return {e['metric'][5:]: tuple(e['range']) for e in data['exceptions']
+            if e['city'] == city and e['metric'].startswith('type:')}
+
+
+def trim_to_ranges(paw, ranges, limit=12):
+    """Soal pilih yang dibuang (G44) bisa menggeser proporsi jenis soal satu Paw keluar rentang Cetak Biru. Buang
+    seperlunya drill hasil generator (jenis yang kelebihan, atau jenis terbanyak kalau ada jenis yang kurang) dari sesi
+    terpanjang, sampai semua proporsi kembali di rentang. Soal karangan tidak pernah dibuang di sini."""
+    for _ in range(limit):
+        counts, total, where = {}, 0, []
+        for step in paw['steps']:
+            by_key = {e['key']: e for e in step['exercises']}
+            for session in step.get('sessions', []):
+                for key in session['exercises']:
+                    exercise = by_key[key]
+                    kind = player_type(exercise)
+                    counts[kind] = counts.get(kind, 0) + 1
+                    total += 1
+                    if exercise['kind'] == 'drill':
+                        where.append((len(session['exercises']), kind, step, session, key))
+        share = {k: counts.get(k, 0) / total for k in ranges}
+        over = [k for k, (lo, hi) in ranges.items() if share[k] > hi]
+        under = [k for k, (lo, hi) in ranges.items() if share[k] < lo]
+        if not over and not under:
+            return
+        if over:
+            target = over[0]
+        else:
+            # Jenis yang paling jauh di atas batas bawahnya, selama membuangnya tidak membuat jenis itu kurang.
+            spare = [k for k, (lo, hi) in ranges.items() if k not in under
+                     and (counts.get(k, 0) - 1) / (total - 1) >= lo]
+            if not spare:
+                return
+            target = max(spare, key=lambda k: share[k] - ranges[k][0])
+        def keeps_build(w):
+            # Jari 1–3 tetap minimal sepertiga L06/L07 (Cetak Biru).
+            _, kind, step, session, _ = w
+            if kind not in ('L06', 'L07') or step['key'] not in ('one', 'two', 'three'):
+                return True
+            by_key = {e['key']: e for e in step['exercises']}
+            built = sum(player_type(by_key[k]) in ('L06', 'L07') for k in session['exercises'])
+            return (built - 1) * 3 >= len(session['exercises']) - 1
+
+        options = sorted((w for w in where if w[1] == target and keeps_build(w)), key=lambda w: -w[0])
+        if not options:
+            return
+        _, _, step, session, key = options[0]
+        session['exercises'] = [k for k in session['exercises'] if k != key]
+        if not any(key in other['exercises'] for other in step['sessions']):
+            step['exercises'] = [e for e in step['exercises'] if e['key'] != key]
+        by_key = {e['key']: e for e in step['exercises']}
+        session['exercises'] = [e['key'] for e in reorder_safely([by_key[k] for k in session['exercises']])]

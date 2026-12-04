@@ -247,106 +247,6 @@
       ],
       "exercises": [
         {
-          "key": "s2-listen-kyoka",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "shieki-kyoka",
-              "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-              "jp": "てんちょうはスタッフをきゅうけいでやすませました",
-              "meaning": {
-                "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                "en": "The shop manager let the staff rest during the break."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-                "jp": "てんちょうはスタッフをきゅうけいでやすませました",
-                "meaning": {
-                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                  "en": "The shop manager let the staff rest during the break."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-                "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
-                "meaning": {
-                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-                  "en": "The manager lets the staff choose their shifts freely."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
-                "meaning": {
-                  "id": "Manajer toko menyuruh staf mengangkut kotak.",
-                  "en": "The shop manager had the staff carry the boxes."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s2-read-erabu",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "shieki-kyoka",
-              "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-              "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
-              "meaning": {
-                "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-                "en": "The manager lets the staff choose their shifts freely."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-                "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
-                "meaning": {
-                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-                  "en": "The manager lets the staff choose their shifts freely."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
-                "meaning": {
-                  "id": "Manajer toko menyuruh staf mengangkut kotak.",
-                  "en": "The shop manager had the staff carry the boxes."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-                "jp": "てんちょうはスタッフをきゅうけいでやすませました",
-                "meaning": {
-                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                  "en": "The shop manager let the staff rest during the break."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-erabu",
           "kind": "write",
           "target": "shieki-kyoka",
@@ -380,24 +280,39 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-          "jp": "おいしそうももはおかやまでつくられています",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられました",
           "choices": [
             {
-              "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-              "en": "Delicious-looking peaches are produced in Okayama."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             },
             {
-              "id": "Keramik Bizen dikenal di seluruh dunia.",
-              "en": "Bizen pottery is known around the world."
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
             },
             {
-              "id": "Selai persik maupun jelinya kelihatannya enak.",
-              "en": "Both the peach jam and jelly look delicious."
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
             }
           ],
           "answer": 0,
           "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
+            "en": "Delicious-looking peaches are produced in Okayama."
+          },
+          "tokens": ["おいしそう", "もも", "は", "おかやま", "で", "つくられています"],
+          "distractors": ["えらばせます"],
+          "key": "one-04-l06"
         },
         {
           "kind": "drill",
@@ -423,8 +338,87 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Di museum seni sedang diadakan acara.",
+            "en": "An event is being held at the art museum."
+          },
+          "before": "びじゅつかん",
+          "after": "イベントがひらかれています",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-12-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["homework", "wasurete", "teacher", "shikararemashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "tameni-noni"],
+          "jp": "しゅくだいをわすれて、せんせいにしかられました",
+          "choices": [
+            {
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
+            },
+            {
+              "id": "Demi target, saya mengerjakan PR dan belajar setiap hari.",
+              "en": "For my goal, I study my homework every day."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられました",
+          "choices": [
+            {
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
+            },
+            {
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
+            "en": "Delicious-looking peaches are produced in Okayama."
+          },
+          "before": "おいしそうもも",
+          "after": "おかやまでつくられています",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-05-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["bijutsukan", "ibento", "hirakareteimasu"],
+          "trains": "ukemi-de",
           "meaning": {
             "id": "Di museum seni sedang diadakan acara.",
             "en": "An event is being held at the art museum."
@@ -433,42 +427,6 @@
           "distractors": ["はなせる"],
           "alternatives": [["イベント", "が", "びじゅつかん", "で", "ひらかれています"]],
           "key": "one-11-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-          "meaning": {
-            "id": "Keramik Bizen dikenal di seluruh dunia.",
-            "en": "Bizen pottery is known around the world."
-          },
-          "before": "びぜんやき",
-          "after": "せかいじゅうでしられています",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-19-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-          "jp": "おいしそうももはおかやまでつくられています",
-          "choices": [
-            {
-              "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-              "en": "Delicious-looking peaches are produced in Okayama."
-            },
-            {
-              "id": "Keramik Bizen dikenal di seluruh dunia.",
-              "en": "Bizen pottery is known around the world."
-            },
-            {
-              "id": "Selai persik maupun jelinya kelihatannya enak.",
-              "en": "Both the peach jam and jelly look delicious."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -494,22 +452,33 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-          "meaning": {
-            "id": "Di museum seni sedang diadakan acara.",
-            "en": "An event is being held at the art museum."
-          },
-          "before": "びじゅつかん",
-          "after": "イベントがひらかれています",
-          "choices": ["で", "は", "も"],
+          "type": "L02",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられましたから、ほっとしました",
+          "choices": [
+            {
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
+            },
+            {
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
+            }
+          ],
           "answer": 0,
-          "key": "one-12-l09"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
+          "trains": "ukemi-de",
           "meaning": {
             "id": "Keramik Bizen dikenal di seluruh dunia.",
             "en": "Bizen pottery is known around the world."
@@ -520,65 +489,9 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["yasumasemashita"],
-          "jp": "やすませました",
-          "choices": [
-            {
-              "id": "mengizinkan beristirahat",
-              "en": "let (someone) rest"
-            },
-            {
-              "id": "menyuruh membantu",
-              "en": "made (someone) help"
-            },
-            {
-              "id": "dipecahkan",
-              "en": "got broken/cracked"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["erabasemasu"],
-          "jp": "えらばせます",
-          "choices": [
-            {
-              "id": "membiarkan memilih",
-              "en": "lets (someone) choose"
-            },
-            {
-              "id": "mempercayakan (sopan)",
-              "en": "entrust to (polite)"
-            },
-            {
-              "id": "menyuruh bekerja",
-              "en": "makes (someone) work"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-          "meaning": {
-            "id": "Manajer toko menyuruh staf mengangkut kotak.",
-            "en": "The shop manager had the staff carry the boxes."
-          },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "はこ", "を", "はこばせました"],
-          "distractors": ["じゆうに"],
-          "alternatives": [["てんちょう", "は", "はこ", "を", "スタッフ", "に", "はこばせました"]],
-          "key": "one-25-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
+          "trains": "shieki-kyoka",
           "meaning": {
             "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
             "en": "The shop manager let the staff rest during the break."
@@ -589,35 +502,6 @@
             ["てんちょう", "は", "きゅうけい", "で", "スタッフ", "を", "やすませました"]
           ],
           "key": "one-42-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-          "meaning": {
-            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-            "en": "Delicious-looking peaches are produced in Okayama."
-          },
-          "tokens": ["おいしそう", "もも", "は", "おかやま", "で", "つくられています"],
-          "distractors": ["えらばせます"],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manager", "self", "reji", "tetsudawasemashita"],
-          "jp": "てんちょうはわたしにレジをてつだわせました",
-          "meaning": {
-            "id": "Manajer toko menyuruh saya membantu di kasir.",
-            "en": "The shop manager had me help at the register."
-          },
-          "decoys": [
-            {
-              "id": "percakapan",
-              "en": "conversation"
-            }
-          ],
-          "key": "one-47-l06j"
         },
         {
           "kind": "drill",
@@ -633,22 +517,51 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Manajer toko menyuruh staf mengangkut kotak.",
+            "en": "The shop manager had the staff carry the boxes."
+          },
+          "tokens": ["てんちょう", "は", "スタッフ", "に", "はこ", "を", "はこばせました"],
+          "distractors": ["じゆうに"],
+          "alternatives": [["てんちょう", "は", "はこ", "を", "スタッフ", "に", "はこばせました"]],
+          "key": "one-46-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "meaning": {
+            "id": "Karena dipuji guru, saya merasa lega.",
+            "en": "Since I was praised by the teacher, I felt relieved."
+          },
+          "before": "せんせい",
+          "after": "ほめられましたから、ほっとしました",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-64-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
           "meaning": {
             "id": "Saya dipuji oleh guru.",
             "en": "I was praised by the teacher."
           },
-          "before": "せんせい",
-          "after": "ほめられました",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-68-l09"
+          "tokens": ["せんせい", "に", "ほめられました"],
+          "distractors": ["ゆるす"],
+          "key": "one-55-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["friend", "matsuri", "sasowaremashita"],
+          "trains": "ukemi",
           "meaning": {
             "id": "Saya diajak teman pergi ke festival.",
             "en": "I was invited to the festival by my friend."
@@ -661,15 +574,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
           "meaning": {
-            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-            "en": "Delicious-looking peaches are produced in Okayama."
+            "id": "Saya dipuji oleh guru.",
+            "en": "I was praised by the teacher."
           },
           "choices": [
-            "おいしそうももはおかやまでつくられています",
-            "もものジャムもゼリーもおいしそうです",
-            "おかやまのマスカットはおいしそうです"
+            "せんせいにほめられました",
+            "しゅくだいをわすれて、せんせいにしかられました",
+            "ともだちにまつりへさそわれました"
           ],
           "answer": 0,
           "key": "one-58-l04"
@@ -677,21 +592,23 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["teacher", "homeraremashita", "hotto-suru"],
+          "words": ["child", "cup", "plate", "wararemashita"],
+          "trains": "ukemi-meiwaku",
           "meaning": {
-            "id": "Karena dipuji guru, saya merasa lega.",
-            "en": "Since I was praised by the teacher, I feel relieved."
+            "id": "Gelas dan piring saya dipecahkan anak-anak.",
+            "en": "My glass and plate were broken by a child."
           },
-          "before": "せんせい",
-          "after": "ほめられましたから、ほっとする",
+          "before": "こども",
+          "after": "コップとおさらをわられました",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-72-l09"
+          "key": "one-68-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+          "trains": "shieki-kyoka",
           "meaning": {
             "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
             "en": "The manager lets the staff choose their shifts freely."
@@ -710,10 +627,10 @@
           "alternatives": [
             ["てんちょう", "は", "じゆうに", "シフト", "を", "スタッフ", "に", "えらばせます"]
           ],
-          "key": "one-82-l06"
+          "key": "one-79-l06"
         },
         {
-          "key": "one-90-l05",
+          "key": "one-87-l05",
           "kind": "match",
           "words": ["yasumasemashita", "erabasemasu", "yurusu-v", "matasaremashita"]
         },
@@ -721,6 +638,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
+          "trains": "shieki-kyoka",
           "jp": "てんちょうはスタッフをきゅうけいでやすませました",
           "meaning": {
             "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
@@ -732,28 +650,37 @@
               "en": "to allow, to forgive"
             }
           ],
-          "key": "one-83-l06j"
+          "key": "one-80-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-          "meaning": {
-            "id": "Di museum seni sedang diadakan acara.",
-            "en": "An event is being held at the art museum."
-          },
+          "type": "L02",
+          "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにおこられました",
           "choices": [
-            "びじゅつかんでイベントがひらかれています",
-            "どうやらあしたのイベントもこむらしいです",
-            "ポスターによると、イベントでパレードとおどりがあるそうです"
+            {
+              "id": "Saya dimarahi oleh guru.",
+              "en": "I was scolded by the teacher."
+            },
+            {
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
+            }
           ],
           "answer": 0,
-          "key": "one-92-l04"
+          "key": "one-88-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["manager", "sutaffu", "shop", "soujisaseru"],
+          "trains": "shieki",
           "meaning": {
             "id": "Manajer toko menyuruh staf membersihkan toko.",
             "en": "The shop manager has the staff clean the shop."
@@ -761,89 +688,58 @@
           "tokens": ["てんちょう", "は", "スタッフ", "に", "みせ", "を", "そうじさせます"],
           "distractors": ["ゆるす"],
           "alternatives": [["てんちょう", "は", "みせ", "を", "スタッフ", "に", "そうじさせます"]],
-          "key": "one-84-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-          "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
-          "choices": [
-            {
-              "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-              "en": "The manager lets the staff choose their shifts freely."
-            },
-            {
-              "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-              "en": "The shop manager let the staff rest during the break."
-            },
-            {
-              "id": "Membuat staf bekerja saat lembur.",
-              "en": "Making the staff work overtime."
-            }
-          ],
-          "answer": 0,
-          "key": "one-91-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "homeraremashita"],
-          "meaning": {
-            "id": "Saya dipuji oleh guru.",
-            "en": "I was praised by the teacher."
-          },
-          "tokens": ["せんせい", "に", "ほめられました"],
-          "distractors": ["ゆるす"],
-          "key": "one-88-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-          "jp": "びじゅつかんでイベントがひらかれています",
-          "choices": [
-            {
-              "id": "Di museum seni sedang diadakan acara.",
-              "en": "An event is being held at the art museum."
-            },
-            {
-              "id": "Keramik Bizen dikenal di seluruh dunia.",
-              "en": "Bizen pottery is known around the world."
-            },
-            {
-              "id": "Tampaknya acara besok juga katanya bakal ramai.",
-              "en": "Apparently tomorrow's event is also going to be crowded."
-            }
-          ],
-          "answer": 0,
-          "key": "one-93-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["teacher", "okoraremashita"],
-          "meaning": {
-            "id": "Saya dimarahi oleh guru.",
-            "en": "I was scolded by the teacher."
-          },
-          "before": "せんせい",
-          "after": "おこられました",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-95-l09"
+          "key": "one-81-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["jiyuuni"],
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
           "meaning": {
-            "id": "dengan bebas",
-            "en": "freely"
+            "id": "Karena dipuji guru, saya merasa lega.",
+            "en": "Since I was praised by the teacher, I felt relieved."
           },
-          "choices": ["じゆうに", "きょうりょく", "そうじ"],
+          "choices": [
+            "せんせいにほめられましたから、ほっとしました",
+            "しゅくだいをわすれて、せんせいにしかられました",
+            "ともだちにまつりへさそわれました"
+          ],
           "answer": 0,
-          "key": "one-97-l04"
+          "key": "one-89-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+          "trains": "shieki-kyoka",
+          "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
+          "meaning": {
+            "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+            "en": "The manager lets the staff choose their shifts freely."
+          },
+          "decoys": [
+            {
+              "id": "pelafalan, pengucapan",
+              "en": "pronunciation"
+            }
+          ],
+          "key": "one-82-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["gyouretsu", "be-thing", "hontouni", "delicious"],
+          "trains": "you-mitai",
+          "meaning": {
+            "id": "Karena ada antrean panjang, sepertinya sungguh enak.",
+            "en": "Since there is a long line, it seems truly delicious."
+          },
+          "before": "ぎょうれつ",
+          "after": "あるから、ほんとうにおいしいみたいです",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-92-l09"
         },
         {
           "kind": "drill",
@@ -865,21 +761,58 @@
             }
           ],
           "answer": 0,
-          "key": "one-96-l03"
+          "key": "one-93-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jiyuuni"],
+          "meaning": {
+            "id": "dengan bebas",
+            "en": "freely"
+          },
+          "choices": ["じゆうに", "きょうりょく", "そうじ"],
+          "answer": 0,
+          "key": "one-94-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["moshikashitara", "kaminari", "come-v"],
+          "words": ["this-n", "jiinzu", "sturdy", "hakiyasui"],
+          "trains": "yasui-nikui",
           "meaning": {
-            "id": "Jangan-jangan sepertinya mau ada petir.",
-            "en": "It seems thunder might be coming."
+            "id": "Celana jin ini kuat dan nyaman dipakai.",
+            "en": "These jeans are sturdy and comfortable to wear."
           },
-          "before": "もしかしたらかみなり",
-          "after": "くるみたいです",
-          "choices": ["が", "も", "の"],
+          "before": "このジーンズ",
+          "after": "じょうぶではきやすいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-104-l09"
+          "key": "one-100-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられましたから、ほっとしました",
+          "choices": [
+            {
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
+            },
+            {
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
+            }
+          ],
+          "answer": 0,
+          "key": "one-90-l03"
         }
       ],
       "sessions": [
@@ -892,16 +825,16 @@
           "exercises": [
             "s2-match-shieki",
             "one-01-l03",
+            "one-04-l06",
             "one-07-l02",
-            "one-11-l06",
-            "one-19-l09",
-            "one-03-l02",
-            "one-06-l03",
             "one-12-l09",
-            "one-18-l06",
-            "one-13-l03",
-            "one-21-l02",
-            "one-25-l06"
+            "one-08-l03",
+            "one-03-l02",
+            "one-05-l09",
+            "one-11-l06",
+            "one-06-l03",
+            "one-10-l02",
+            "one-18-l06"
           ]
         },
         {
@@ -939,35 +872,33 @@
             }
           ],
           "exercises": [
-            "s3-write-erabu",
             "one-42-l06",
-            "s2-match-perm",
-            "one-46-l06",
-            "s2-read-erabu",
-            "one-47-l06j",
-            "s2-listen-kyoka",
             "one-57-l04",
-            "one-68-l09",
+            "one-46-l06",
+            "one-64-l09",
+            "one-55-l06",
+            "s3-write-erabu",
+            "s2-match-perm",
             "one-59-l06",
             "one-58-l04",
-            "one-72-l09"
+            "one-68-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-82-l06",
-            "one-90-l05",
-            "one-83-l06j",
-            "one-92-l04",
-            "one-84-l06",
-            "one-91-l02",
-            "one-88-l06",
+            "one-79-l06",
+            "one-87-l05",
+            "one-80-l06j",
+            "one-88-l02",
+            "one-81-l06",
+            "one-89-l04",
+            "one-82-l06j",
+            "one-92-l09",
             "one-93-l03",
-            "one-95-l09",
-            "one-97-l04",
-            "one-96-l03",
-            "one-104-l09"
+            "one-94-l04",
+            "one-100-l09",
+            "one-90-l03"
           ]
         }
       ]
@@ -1021,184 +952,6 @@
         }
       ],
       "exercises": [
-        {
-          "key": "s2-read-izin",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sasete-kudasai",
-              "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-              "jp": "あした、はやくかえらせていただけませんか",
-              "meaning": {
-                "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                "en": "Tomorrow, could you please let me leave early?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
-                "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-                "jp": "ざいこのそうじをてつだわせてください",
-                "meaning": {
-                  "id": "Izinkan saya membantu membersihkan stok barang.",
-                  "en": "Please let me help clean the stock area."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s2-read-shouchi",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
-              "jp": "しょうちしました、れんらくしてくれてたすかります",
-              "meaning": {
-                "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
-                "en": "Understood; thank you for letting me know—that really helps."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
-                "jp": "しょうちしました、れんらくしてくれてたすかります",
-                "meaning": {
-                  "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
-                  "en": "Understood; thank you for letting me know—that really helps."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-                "jp": "てつだわせてください、きょうりょくすればたすかります",
-                "meaning": {
-                  "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-                  "en": "Please let me help; cooperating will really help."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-listen-contrast",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["reji", "little", "matasaremashita"],
-              "jp": "レジですこしまたされました",
-              "meaning": {
-                "id": "Di kasir saya sempat dibuat menunggu sebentar.",
-                "en": "I was made to wait a little at the register."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["reji", "little", "matasaremashita"],
-                "jp": "レジですこしまたされました",
-                "meaning": {
-                  "id": "Di kasir saya sempat dibuat menunggu sebentar.",
-                  "en": "I was made to wait a little at the register."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["manager", "self", "reji", "tetsudawasemashita"],
-                "jp": "てんちょうはわたしにレジをてつだわせました",
-                "meaning": {
-                  "id": "Manajer toko menyuruh saya membantu di kasir.",
-                  "en": "The shop manager had me help at the register."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-tasukaru",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sasete-kudasai",
-              "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-              "jp": "てつだわせてください、きょうりょくすればたすかります",
-              "meaning": {
-                "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-                "en": "Please let me help; cooperating will really help."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-                "jp": "てつだわせてください、きょうりょくすればたすかります",
-                "meaning": {
-                  "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-                  "en": "Please let me help; cooperating will really help."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["today", "hayaku", "kaerasete-kudasai"],
-                "jp": "きょうははやくかえらせてください",
-                "meaning": {
-                  "id": "Hari ini izinkan saya pulang lebih awal.",
-                  "en": "Please let me go home early today."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "s2-write-kaeru",
           "kind": "write",
@@ -1268,51 +1021,31 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-          "jp": "びぜんやきはせかいじゅうでしられています",
+          "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにおこられました",
           "choices": [
             {
-              "id": "Keramik Bizen dikenal di seluruh dunia.",
-              "en": "Bizen pottery is known around the world."
+              "id": "Saya dimarahi oleh guru.",
+              "en": "I was scolded by the teacher."
             },
             {
-              "id": "Di museum seni sedang diadakan acara.",
-              "en": "An event is being held at the art museum."
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
             },
             {
-              "id": "Desain keramik Bizen itu kelihatannya bagus.",
-              "en": "The design of that Bizen pottery looks good."
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-131-l03"
         },
         {
-          "key": "two-135-l05",
+          "key": "two-132-l05",
           "kind": "match",
           "words": ["hayaku", "kaerasete-kudasai", "kaerasete-itadakemasenka"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-          "jp": "びじゅつかんでイベントがひらかれています",
-          "choices": [
-            {
-              "id": "Di museum seni sedang diadakan acara.",
-              "en": "An event is being held at the art museum."
-            },
-            {
-              "id": "Tampaknya acara besok juga katanya bakal ramai.",
-              "en": "Apparently tomorrow's event is also going to be crowded."
-            },
-            {
-              "id": "Menurut poster, katanya di acara itu ada parade dan tarian.",
-              "en": "According to the poster, there will be a parade and dance at the event."
-            }
-          ],
-          "answer": 0,
-          "key": "two-136-l02"
         },
         {
           "kind": "drill",
@@ -1324,21 +1057,29 @@
           },
           "tokens": ["レジ", "で", "すこし", "またされました"],
           "distractors": ["はやく"],
-          "key": "two-137-l06"
+          "key": "two-133-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["that-n", "box", "omosasou"],
-          "meaning": {
-            "id": "Kotak itu kelihatannya berat.",
-            "en": "That box looks heavy."
-          },
-          "before": "そのはこ",
-          "after": "おもそうです",
-          "choices": ["は", "の", "に"],
+          "type": "L02",
+          "words": ["yasumasemashita"],
+          "jp": "やすませました",
+          "choices": [
+            {
+              "id": "mengizinkan beristirahat",
+              "en": "let (someone) rest"
+            },
+            {
+              "id": "dibuat menunggu (kausatif-pasif)",
+              "en": "was made to wait"
+            },
+            {
+              "id": "ditangisi (terganggu tangisan)",
+              "en": "got cried on"
+            }
+          ],
           "answer": 0,
-          "key": "two-145-l09"
+          "key": "two-136-l02"
         },
         {
           "kind": "drill",
@@ -1364,7 +1105,57 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Membuat staf bekerja saat lembur.",
+            "en": "Making the staff work overtime."
+          },
+          "tokens": ["ざんぎょう", "で", "スタッフ", "を", "はたらかせます"],
+          "distractors": ["えらばせます"],
+          "alternatives": [["スタッフ", "を", "ざんぎょう", "で", "はたらかせます"]],
+          "key": "two-138-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["reji", "little", "matasaremashita"],
+          "meaning": {
+            "id": "Di kasir saya sempat dibuat menunggu sebentar.",
+            "en": "I was made to wait a little at the register."
+          },
+          "before": "レジ",
+          "after": "すこしまたされました",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "two-134-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
+          "words": ["matasaremashita"],
+          "jp": "またされました",
+          "choices": [
+            {
+              "id": "dibuat menunggu (kausatif-pasif)",
+              "en": "was made to wait"
+            },
+            {
+              "id": "mengizinkan beristirahat",
+              "en": "let (someone) rest"
+            },
+            {
+              "id": "menyuruh membantu",
+              "en": "made (someone) help"
+            }
+          ],
+          "answer": 0,
+          "key": "two-144-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["yasumasemashita"],
           "jp": "やすませました",
           "choices": [
@@ -1382,83 +1173,13 @@
             }
           ],
           "answer": 0,
-          "key": "two-140-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["reji", "little", "matasaremashita"],
-          "meaning": {
-            "id": "Di kasir saya sempat dibuat menunggu sebentar.",
-            "en": "I was made to wait a little at the register."
-          },
-          "before": "レジ",
-          "after": "すこしまたされました",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "two-138-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-          "meaning": {
-            "id": "Membuat staf bekerja saat lembur.",
-            "en": "Making the staff work overtime."
-          },
-          "tokens": ["ざんぎょう", "で", "スタッフ", "を", "はたらかせます"],
-          "distractors": ["えらばせます"],
-          "alternatives": [["スタッフ", "を", "ざんぎょう", "で", "はたらかせます"]],
-          "key": "two-144-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-          "jp": "てんちょうはスタッフにはこをはこばせました",
-          "choices": [
-            {
-              "id": "Manajer toko menyuruh staf mengangkut kotak.",
-              "en": "The shop manager had the staff carry the boxes."
-            },
-            {
-              "id": "Manajer toko menyuruh saya membantu di kasir.",
-              "en": "The shop manager had me help at the register."
-            },
-            {
-              "id": "Manajer toko menyuruh staf membersihkan toko.",
-              "en": "The shop manager has the staff clean the shop."
-            }
-          ],
-          "answer": 0,
-          "key": "two-141-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-          "jp": "びぜんやきはせかいじゅうでしられています",
-          "choices": [
-            {
-              "id": "Keramik Bizen dikenal di seluruh dunia.",
-              "en": "Bizen pottery is known around the world."
-            },
-            {
-              "id": "Desain keramik Bizen itu kelihatannya bagus.",
-              "en": "The design of that Bizen pottery looks good."
-            },
-            {
-              "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-              "en": "Delicious-looking peaches are produced in Okayama."
-            }
-          ],
-          "answer": 0,
-          "key": "two-143-l02"
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["manager", "self", "reji", "tetsudawasemashita"],
+          "trains": "shieki",
           "meaning": {
             "id": "Manajer toko menyuruh saya membantu di kasir.",
             "en": "The shop manager had me help at the register."
@@ -1466,7 +1187,51 @@
           "tokens": ["てんちょう", "は", "わたし", "に", "レジ", "を", "てつだわせました"],
           "distractors": ["やすませました"],
           "alternatives": [["てんちょう", "は", "レジ", "を", "わたし", "に", "てつだわせました"]],
-          "key": "two-151-l06"
+          "key": "two-142-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["erabasemasu"],
+          "jp": "えらばせます",
+          "choices": [
+            {
+              "id": "membiarkan memilih",
+              "en": "lets (someone) choose"
+            },
+            {
+              "id": "mempercayakan (sopan)",
+              "en": "entrust to (polite)"
+            },
+            {
+              "id": "menyuruh bekerja",
+              "en": "makes (someone) work"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["matasaremashita"],
+          "jp": "またされました",
+          "choices": [
+            {
+              "id": "dibuat menunggu (kausatif-pasif)",
+              "en": "was made to wait"
+            },
+            {
+              "id": "mengizinkan beristirahat",
+              "en": "let (someone) rest"
+            },
+            {
+              "id": "menyuruh membantu",
+              "en": "made (someone) help"
+            }
+          ],
+          "answer": 0,
+          "key": "two-143-l03"
         },
         {
           "kind": "drill",
@@ -1483,12 +1248,13 @@
               "en": "early (adverb)"
             }
           ],
-          "key": "two-179-l06j"
+          "key": "two-176-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["homework", "wasurete", "teacher", "shikararemashita"],
+          "trains": "ukemi",
           "meaning": {
             "id": "Karena lupa PR, saya ditegur guru.",
             "en": "Because I forgot my homework, I was scolded by the teacher."
@@ -1496,35 +1262,38 @@
           "tokens": ["しゅくだい", "を", "わすれて、", "せんせい", "に", "しかられました"],
           "distractors": ["かえらせてください"],
           "alternatives": [["わすれて、", "せんせい", "に", "しゅくだい", "を", "しかられました"]],
-          "key": "two-182-l06"
+          "key": "two-179-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["reji", "little", "matasaremashita"],
+          "meaning": {
+            "id": "Di kasir saya sempat dibuat menunggu sebentar.",
+            "en": "I was made to wait a little at the register."
+          },
+          "choices": [
+            "レジですこしまたされました",
+            "レジですこしまたされませんでした",
+            "レジですこしまたされます"
+          ],
+          "answer": 0,
+          "key": "two-183-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
           "words": ["today", "hayaku", "kaerasete-kudasai"],
+          "trains": "sasete-kudasai",
           "meaning": {
             "id": "Hari ini izinkan saya pulang lebih awal.",
             "en": "Please let me go home early today."
           },
-          "choices": [
-            "きょうははやくかえらせてください",
-            "あした、はやくかえらせていただけませんか",
-            "きょうのカフェはすいているようです"
-          ],
+          "before": "きょう",
+          "after": "はやくかえらせてください",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-186-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "homeraremashita", "hotto-suru"],
-          "meaning": {
-            "id": "Karena dipuji guru, saya merasa lega.",
-            "en": "Since I was praised by the teacher, I feel relieved."
-          },
-          "tokens": ["せんせい", "に", "ほめられました", "から、", "ほっとする"],
-          "distractors": ["かえらせていただけませんか"],
-          "key": "two-184-l06"
+          "key": "two-185-l09"
         },
         {
           "kind": "drill",
@@ -1536,24 +1305,20 @@
           },
           "choices": ["かえらせてください", "てつだわせてください", "かえらせていただけませんか"],
           "answer": 0,
-          "key": "two-189-l04"
+          "key": "two-186-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-          "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
           "meaning": {
-            "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-            "en": "The manager lets the staff choose their shifts freely."
+            "id": "Karena dipuji guru, saya merasa lega.",
+            "en": "Since I was praised by the teacher, I felt relieved."
           },
-          "decoys": [
-            {
-              "id": "izinkan saya membantu",
-              "en": "please let me help"
-            }
-          ],
-          "key": "two-185-l06j"
+          "tokens": ["せんせい", "に", "ほめられました", "から、", "ほっとしました"],
+          "distractors": ["かえらせてください"],
+          "key": "two-181-l06"
         },
         {
           "kind": "drill",
@@ -1565,121 +1330,38 @@
           },
           "choices": ["やすませてください", "てつだわせてください", "かえらせてください"],
           "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-189-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["road", "rain", "furaremashita"],
+          "words": ["manager", "self", "reji", "tetsudawasemashita"],
+          "trains": "shieki",
+          "jp": "てんちょうはわたしにレジをてつだわせました",
           "meaning": {
-            "id": "Saya kehujanan di jalan.",
-            "en": "I got caught in the rain on the road."
+            "id": "Manajer toko menyuruh saya membantu di kasir.",
+            "en": "The shop manager had me help at the register."
           },
-          "tokens": ["みち", "で", "あめ", "に", "ふられました"],
-          "distractors": ["じゆうに"],
-          "alternatives": [["あめ", "に", "みち", "で", "ふられました"]],
-          "key": "two-187-l06"
+          "decoys": [
+            {
+              "id": "dengan bebas",
+              "en": "freely"
+            }
+          ],
+          "key": "two-182-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["today", "hayaku", "kaerasete-kudasai"],
+          "trains": "sasete-kudasai",
           "meaning": {
             "id": "Hari ini izinkan saya pulang lebih awal.",
             "en": "Please let me go home early today."
           },
           "tokens": ["きょう", "は", "はやく", "かえらせてください"],
           "distractors": ["てつだわせてください"],
-          "key": "two-211-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-          "meaning": {
-            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-            "en": "Tomorrow, could you please let me leave early?"
-          },
-          "tokens": ["あした、", "はやく", "かえらせていただけませんか"],
-          "distractors": ["しょうちしました"],
-          "key": "two-213-l06"
-        },
-        {
-          "key": "two-219-l05",
-          "kind": "match",
-          "words": ["hayaku", "kaerasete-kudasai", "kaerasete-itadakemasenka", "yasumasete-kudasai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-          "meaning": {
-            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-            "en": "Please let me help; cooperating will really help."
-          },
-          "tokens": ["てつだわせてください、", "きょうりょく", "すれば", "たすかります"],
-          "distractors": ["はやく"],
-          "key": "two-217-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-          "meaning": {
-            "id": "Keramik Bizen dikenal di seluruh dunia.",
-            "en": "Bizen pottery is known around the world."
-          },
-          "choices": [
-            "びぜんやきはせかいじゅうでしられています",
-            "びぜんやきのデザインがよさそうです",
-            "おいしそうももはおかやまでつくられています"
-          ],
-          "answer": 0,
-          "key": "two-221-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaerasete-kudasai"],
-          "jp": "かえらせてください",
-          "choices": [
-            {
-              "id": "izinkan saya pulang",
-              "en": "please let me go home"
-            },
-            {
-              "id": "izinkan saya membantu",
-              "en": "please let me help"
-            },
-            {
-              "id": "bolehkah saya izin pulang (sangat sopan)",
-              "en": "could you please let me go home"
-            }
-          ],
-          "answer": 0,
-          "key": "two-226-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-          "jp": "てんちょうはスタッフにみせをそうじさせます",
-          "choices": [
-            {
-              "id": "Manajer toko menyuruh staf membersihkan toko.",
-              "en": "The shop manager has the staff clean the shop."
-            },
-            {
-              "id": "Manajer toko menyuruh saya membantu di kasir.",
-              "en": "The shop manager had me help at the register."
-            },
-            {
-              "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-              "en": "The shop manager let the staff rest during the break."
-            }
-          ],
-          "answer": 0,
-          "key": "two-230-l03"
+          "key": "two-207-l06"
         },
         {
           "kind": "drill",
@@ -1691,7 +1373,20 @@
           },
           "choices": ["びじゅつかん", "はやびき", "じゆうに"],
           "answer": 0,
-          "key": "two-225-l04"
+          "key": "two-219-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+            "en": "Tomorrow, could you please let me leave early?"
+          },
+          "tokens": ["あした、", "はやく", "かえらせていただけませんか"],
+          "distractors": ["しょうちしました"],
+          "key": "two-209-l06"
         },
         {
           "kind": "drill",
@@ -1713,29 +1408,117 @@
             }
           ],
           "answer": 0,
-          "key": "two-234-l02"
+          "key": "two-226-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-          "jp": "ざんぎょうでスタッフをはたらかせます",
+          "words": ["tetsudawasete-kudasai"],
+          "jp": "てつだわせてください",
           "choices": [
             {
-              "id": "Membuat staf bekerja saat lembur.",
-              "en": "Making the staff work overtime."
+              "id": "izinkan saya membantu",
+              "en": "please let me help"
             },
             {
-              "id": "Manajer toko menyuruh saya membantu di kasir.",
-              "en": "The shop manager had me help at the register."
+              "id": "izinkan saya libur/istirahat",
+              "en": "please let me take off / rest"
             },
             {
-              "id": "Manajer toko menyuruh staf mengangkut kotak.",
-              "en": "The shop manager had the staff carry the boxes."
+              "id": "izinkan saya pulang",
+              "en": "please let me go home"
             }
           ],
           "answer": 0,
-          "key": "two-238-l03"
+          "key": "two-230-l03"
+        },
+        {
+          "key": "two-215-l05",
+          "kind": "match",
+          "words": [
+            "kaerasete-kudasai",
+            "kaerasete-itadakemasenka",
+            "yasumasete-kudasai",
+            "tetsudawasete-kudasai"
+          ]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "hayaku", "kaerasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "jp": "きょうははやくかえらせてください",
+          "meaning": {
+            "id": "Hari ini izinkan saya pulang lebih awal.",
+            "en": "Please let me go home early today."
+          },
+          "decoys": [
+            {
+              "id": "dengan bebas",
+              "en": "freely"
+            }
+          ],
+          "key": "two-208-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
+          "meaning": {
+            "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
+            "en": "Understood; thank you for letting me know—that really helps."
+          },
+          "choices": [
+            "しょうちしました、れんらくしてくれてたすかります",
+            "しょうちしました、れんらくしてくれてたすかりません",
+            "しょうちしました、れんらくしてくれてたすかりました"
+          ],
+          "answer": 0,
+          "key": "two-222-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shouchishimashita"],
+          "jp": "しょうちしました",
+          "choices": [
+            {
+              "id": "baik, dimengerti (sopan kerja)",
+              "en": "understood, certainly"
+            },
+            {
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
+            },
+            {
+              "id": "bersih-bersih",
+              "en": "cleaning"
+            }
+          ],
+          "answer": 0,
+          "key": "two-238-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yasumasete-kudasai"],
+          "jp": "やすませてください",
+          "choices": [
+            {
+              "id": "izinkan saya libur/istirahat",
+              "en": "please let me take off / rest"
+            },
+            {
+              "id": "izinkan saya membantu",
+              "en": "please let me help"
+            },
+            {
+              "id": "izinkan saya pulang",
+              "en": "please let me go home"
+            }
+          ],
+          "answer": 0,
+          "key": "two-224-l03"
         },
         {
           "kind": "drill",
@@ -1747,48 +1530,30 @@
           },
           "tokens": ["しょうちしました、", "れんらく", "してくれて", "たすかります"],
           "distractors": ["てつだわせてください"],
-          "key": "two-257-l06"
+          "key": "two-253-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["today", "hayaku", "kaerasete-kudasai"],
-          "jp": "きょうははやくかえらせてください",
+          "type": "L04",
+          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+          "trains": "sasete-kudasai",
           "meaning": {
-            "id": "Hari ini izinkan saya pulang lebih awal.",
-            "en": "Please let me go home early today."
+            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+            "en": "Tomorrow, could you please let me leave early?"
           },
-          "decoys": [
-            {
-              "id": "terlambat",
-              "en": "being late, tardiness"
-            }
+          "choices": [
+            "あした、はやくかえらせていただけませんか",
+            "あした、はやくかえらせていただけますか",
+            "あした、はやくかえらせていただけませんでしたか"
           ],
-          "key": "two-258-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manindensha", "person", "foot", "fumaremashita"],
-          "meaning": {
-            "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-            "en": "On the packed train, someone stepped on my foot."
-          },
-          "tokens": ["まんいんでんしゃ", "で", "ひと", "に", "あし", "を", "ふまれました"],
-          "distractors": ["てつだわせてください"],
-          "alternatives": [
-            ["まんいんでんしゃ", "で", "あし", "を", "ひと", "に", "ふまれました"],
-            ["ひと", "に", "まんいんでんしゃ", "で", "あし", "を", "ふまれました"],
-            ["ひと", "に", "あし", "を", "まんいんでんしゃ", "で", "ふまれました"],
-            ["あし", "を", "まんいんでんしゃ", "で", "ひと", "に", "ふまれました"],
-            ["あし", "を", "ひと", "に", "まんいんでんしゃ", "で", "ふまれました"]
-          ],
-          "key": "two-259-l06"
+          "answer": 0,
+          "key": "two-262-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+          "trains": "sasete-kudasai",
           "jp": "あした、はやくかえらせていただけませんか",
           "meaning": {
             "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
@@ -1800,45 +1565,7 @@
               "en": "being late, tardiness"
             }
           ],
-          "key": "two-260-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-          "meaning": {
-            "id": "Manajer toko menyuruh staf mengangkut kotak.",
-            "en": "The shop manager had the staff carry the boxes."
-          },
-          "choices": [
-            "てんちょうはスタッフにはこをはこばせました",
-            "てんちょうはわたしにレジをてつだわせました",
-            "てんちょうはスタッフにみせをそうじさせます"
-          ],
-          "answer": 0,
-          "key": "two-267-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["today", "hayaku", "kaerasete-kudasai"],
-          "jp": "きょうははやくかえらせてください",
-          "choices": [
-            {
-              "id": "Hari ini izinkan saya pulang lebih awal.",
-              "en": "Please let me go home early today."
-            },
-            {
-              "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-              "en": "Please let me help; cooperating will really help."
-            },
-            {
-              "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-              "en": "Tomorrow, could you please let me leave early?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-266-l02"
+          "key": "two-254-l06j"
         },
         {
           "kind": "drill",
@@ -1860,19 +1587,38 @@
             }
           ],
           "answer": 0,
-          "key": "two-270-l03"
+          "key": "two-264-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tsukurareteimasu"],
+          "type": "L06",
+          "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
+          "jp": "しょうちしました、れんらくしてくれてたすかります",
           "meaning": {
-            "id": "dibuat (pasif fakta)",
-            "en": "is made / produced"
+            "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
+            "en": "Understood; thank you for letting me know—that really helps."
           },
-          "choices": ["つくられています", "ちょきんしています", "かよっています"],
-          "answer": 0,
-          "key": "two-271-l04"
+          "decoys": [
+            {
+              "id": "terlambat",
+              "en": "being late, tardiness"
+            }
+          ],
+          "key": "two-256-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["road", "rain", "furaremashita"],
+          "trains": "ukemi-meiwaku",
+          "meaning": {
+            "id": "Saya kehujanan di jalan.",
+            "en": "I got caught in the rain on the road."
+          },
+          "tokens": ["みち", "で", "あめ", "に", "ふられました"],
+          "distractors": ["しょうちしました"],
+          "alternatives": [["あめ", "に", "みち", "で", "ふられました"]],
+          "key": "two-257-l06"
         },
         {
           "kind": "drill",
@@ -1898,138 +1644,19 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["rain", "furaremashita", "all-n", "nuremashita"],
-          "meaning": {
-            "id": "Karena kehujanan, semuanya basah kuyup.",
-            "en": "Because I got rained on, everything got soaked."
-          },
-          "tokens": ["あめ", "に", "ふられました", "から、", "ぜんぶ", "ぬれました"],
-          "distractors": ["はやく"],
-          "key": "two-300-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
-          "jp": "しょうちしました、れんらくしてくれてたすかります",
-          "meaning": {
-            "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
-            "en": "Understood; thank you for letting me know—that really helps."
-          },
-          "decoys": [
-            {
-              "id": "terlambat",
-              "en": "being late, tardiness"
-            }
-          ],
-          "key": "two-301-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-          "jp": "あした、はやくかえらせていただけませんか",
-          "choices": [
-            {
-              "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-              "en": "Tomorrow, could you please let me leave early?"
-            },
-            {
-              "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-              "en": "Please let me help; cooperating will really help."
-            },
-            {
-              "id": "Hari ini izinkan saya pulang lebih awal.",
-              "en": "Please let me go home early today."
-            }
-          ],
-          "answer": 0,
-          "key": "two-309-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "cup", "plate", "wararemashita"],
-          "meaning": {
-            "id": "Gelas dan piring saya dipecahkan anak-anak.",
-            "en": "My glass and plate were broken by a child."
-          },
-          "tokens": ["こども", "に", "コップ", "とお", "さら", "を", "わられました"],
-          "distractors": ["かえらせていただけませんか"],
-          "alternatives": [["コップ", "とお", "さら", "を", "こども", "に", "わられました"]],
-          "key": "two-302-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
+          "words": ["tsukurareteimasu"],
           "meaning": {
-            "id": "Manajer toko menyuruh staf membersihkan toko.",
-            "en": "The shop manager has the staff clean the shop."
+            "id": "dibuat (pasif fakta)",
+            "en": "is made / produced"
           },
-          "choices": [
-            "てんちょうはスタッフにみせをそうじさせます",
-            "てんちょうはわたしにレジをてつだわせました",
-            "てんちょうはスタッフをきゅうけいでやすませました"
-          ],
+          "choices": ["つくられています", "ちょきんしています", "かよっています"],
           "answer": 0,
-          "key": "two-310-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-          "jp": "てつだわせてください、きょうりょくすればたすかります",
-          "meaning": {
-            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-            "en": "Please let me help; cooperating will really help."
-          },
-          "decoys": [
-            {
-              "id": "lebih awal, cepat-cepat",
-              "en": "early (adverb)"
-            }
-          ],
-          "key": "two-303-l06j"
+          "key": "two-265-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["today", "hayaku", "kaerasete-kudasai"],
-          "jp": "きょうははやくかえらせてください",
-          "choices": [
-            {
-              "id": "Hari ini izinkan saya pulang lebih awal.",
-              "en": "Please let me go home early today."
-            },
-            {
-              "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-              "en": "Please let me help; cooperating will really help."
-            },
-            {
-              "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-              "en": "Tomorrow, could you please let me leave early?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-311-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hirakareteimasu"],
-          "meaning": {
-            "id": "diadakan (pasif fakta)",
-            "en": "is held"
-          },
-          "choices": ["ひらかれています", "かよっています", "つくられています"],
-          "answer": 0,
-          "key": "two-314-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["shouchishimashita"],
           "jp": "しょうちしました",
           "choices": [
@@ -2047,45 +1674,201 @@
             }
           ],
           "answer": 0,
-          "key": "two-315-l02"
+          "key": "two-270-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
+            "en": "Please let me help; cooperating will really help."
+          },
+          "tokens": ["てつだわせてください、", "きょうりょく", "すれば", "たすかります"],
+          "distractors": ["はやく"],
+          "key": "two-296-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manindensha", "person", "foot", "fumaremashita"],
+          "trains": "ukemi-meiwaku",
+          "meaning": {
+            "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
+            "en": "On the packed train, someone stepped on my foot."
+          },
+          "tokens": ["まんいんでんしゃ", "で", "ひと", "に", "あし", "を", "ふまれました"],
+          "distractors": ["てつだわせてください"],
+          "alternatives": [
+            ["まんいんでんしゃ", "で", "あし", "を", "ひと", "に", "ふまれました"],
+            ["ひと", "に", "まんいんでんしゃ", "で", "あし", "を", "ふまれました"],
+            ["ひと", "に", "あし", "を", "まんいんでんしゃ", "で", "ふまれました"],
+            ["あし", "を", "まんいんでんしゃ", "で", "ひと", "に", "ふまれました"],
+            ["あし", "を", "ひと", "に", "まんいんでんしゃ", "で", "ふまれました"]
+          ],
+          "key": "two-298-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "meaning": {
+            "id": "Saya dimarahi oleh guru.",
+            "en": "I was scolded by the teacher."
+          },
+          "choices": [
+            "せんせいにおこられました",
+            "しゅくだいをわすれて、せんせいにしかられました",
+            "ともだちにまつりへさそわれました"
+          ],
+          "answer": 0,
+          "key": "two-304-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
+          "trains": "sasete-kudasai",
+          "jp": "てつだわせてください、きょうりょくすればたすかります",
+          "meaning": {
+            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
+            "en": "Please let me help; cooperating will really help."
+          },
+          "decoys": [
+            {
+              "id": "lebih awal, cepat-cepat",
+              "en": "early (adverb)"
+            }
+          ],
+          "key": "two-297-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yasumasete-kudasai"],
-          "jp": "やすませてください",
+          "words": ["tsukurareteimasu"],
+          "jp": "つくられています",
           "choices": [
             {
-              "id": "izinkan saya libur/istirahat",
-              "en": "please let me take off / rest"
+              "id": "dibuat (pasif fakta)",
+              "en": "is made / produced"
+            },
+            {
+              "id": "dikenal (pasif fakta)",
+              "en": "is known"
+            },
+            {
+              "id": "sedang menabung",
+              "en": "am saving money"
+            }
+          ],
+          "answer": 0,
+          "key": "two-306-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rain", "furaremashita", "all-n", "nuremashita"],
+          "trains": "ukemi-meiwaku",
+          "meaning": {
+            "id": "Karena kehujanan, semuanya basah kuyup.",
+            "en": "Because I got rained on, everything got soaked."
+          },
+          "tokens": ["あめ", "に", "ふられました", "から、", "ぜんぶ", "ぬれました"],
+          "distractors": ["はやく"],
+          "key": "two-299-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bijutsukan"],
+          "jp": "びじゅつかん",
+          "choices": [
+            {
+              "id": "museum seni",
+              "en": "art museum"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
+            }
+          ],
+          "answer": 0,
+          "key": "two-308-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tetsudawasete-kudasai"],
+          "meaning": {
+            "id": "izinkan saya membantu",
+            "en": "please let me help"
+          },
+          "choices": ["てつだわせてください", "やすませてください", "かえらせてください"],
+          "answer": 0,
+          "key": "two-307-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tasukarimasu"],
+          "jp": "たすかります",
+          "choices": [
+            {
+              "id": "sangat terbantu (sopan)",
+              "en": "that really helps"
+            },
+            {
+              "id": "membiarkan memilih",
+              "en": "lets (someone) choose"
+            },
+            {
+              "id": "mempercayakan (sopan)",
+              "en": "entrust to (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-311-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaerasete-kudasai"],
+          "jp": "かえらせてください",
+          "choices": [
+            {
+              "id": "izinkan saya pulang",
+              "en": "please let me go home"
             },
             {
               "id": "izinkan saya membantu",
               "en": "please let me help"
             },
             {
-              "id": "izinkan saya pulang",
-              "en": "please let me go home"
+              "id": "bolehkah saya izin pulang (sangat sopan)",
+              "en": "could you please let me go home"
             }
           ],
           "answer": 0,
-          "key": "two-313-l03"
+          "key": "two-313-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+          "words": ["hirakareteimasu"],
           "meaning": {
-            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-            "en": "Tomorrow, could you please let me leave early?"
+            "id": "diadakan (pasif fakta)",
+            "en": "is held"
           },
-          "choices": [
-            "あした、はやくかえらせていただけませんか",
-            "てつだわせてください、きょうりょくすればたすかります",
-            "きょうははやくかえらせてください"
-          ],
+          "choices": ["ひらかれています", "かよっています", "つくられています"],
           "answer": 0,
-          "key": "two-317-l04"
+          "key": "two-312-l04"
         }
       ],
       "sessions": [
@@ -2096,18 +1879,18 @@
             }
           ],
           "exercises": [
-            "two-134-l03",
-            "two-135-l05",
+            "two-131-l03",
+            "two-132-l05",
+            "two-133-l06",
             "two-136-l02",
-            "two-137-l06",
-            "two-145-l09",
             "two-139-l03",
+            "two-138-l06",
+            "two-134-l09",
+            "two-144-l02",
+            "two-135-l03",
+            "two-142-l06",
             "two-140-l02",
-            "two-138-l09",
-            "two-144-l06",
-            "two-141-l03",
-            "two-143-l02",
-            "two-151-l06"
+            "two-143-l03"
           ]
         },
         {
@@ -2146,17 +1929,16 @@
           ],
           "exercises": [
             "s2-write-kaeru",
-            "two-179-l06j",
+            "two-176-l06j",
             "s2-write-polite",
-            "two-182-l06",
+            "two-179-l06",
             "s3-match-izin",
+            "two-183-l04",
+            "two-185-l09",
             "two-186-l04",
-            "s2-read-izin",
-            "two-184-l06",
+            "two-181-l06",
             "two-189-l04",
-            "two-185-l06j",
-            "two-192-l04",
-            "two-187-l06"
+            "two-182-l06j"
           ]
         },
         {
@@ -2166,18 +1948,17 @@
             }
           ],
           "exercises": [
-            "s3-write-yasumu",
-            "two-211-l06",
-            "s2-read-shouchi",
-            "two-213-l06",
-            "two-219-l05",
-            "two-217-l06",
-            "two-221-l04",
+            "two-207-l06",
+            "two-219-l04",
+            "two-209-l06",
             "two-226-l02",
             "two-230-l03",
-            "two-225-l04",
-            "two-234-l02",
-            "two-238-l03"
+            "s3-write-yasumu",
+            "two-215-l05",
+            "two-208-l06j",
+            "two-222-l04",
+            "two-238-l02",
+            "two-224-l03"
           ]
         },
         {
@@ -2187,35 +1968,33 @@
             }
           ],
           "exercises": [
-            "two-257-l06",
-            "s3-listen-contrast",
-            "two-258-l06j",
-            "s3-read-tasukaru",
-            "two-259-l06",
+            "two-253-l06",
+            "two-262-l04",
+            "two-254-l06j",
+            "two-264-l03",
+            "two-256-l06j",
             "s3-match-etiquette",
-            "two-260-l06j",
-            "two-267-l04",
-            "two-266-l02",
-            "two-270-l03",
-            "two-271-l04",
-            "two-272-l02"
+            "two-257-l06",
+            "two-272-l02",
+            "two-265-l04",
+            "two-270-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-300-l06",
+            "two-296-l06",
             "s3-match-greetings",
-            "two-301-l06j",
-            "two-309-l02",
-            "two-302-l06",
-            "two-310-l04",
-            "two-303-l06j",
+            "two-298-l06",
+            "two-304-l04",
+            "two-297-l06j",
+            "two-306-l03",
+            "two-299-l06",
+            "two-308-l02",
+            "two-307-l04",
             "two-311-l03",
-            "two-314-l04",
-            "two-315-l02",
-            "two-313-l03",
-            "two-317-l04"
+            "two-313-l02",
+            "two-312-l04"
           ]
         }
       ]
@@ -2270,106 +2049,6 @@
           "choices": ["hakobu-v", "okayama", "road"]
         },
         {
-          "key": "s3-listen-ulang",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["road", "rain", "furaremashita"],
-              "jp": "みちであめにふられました",
-              "meaning": {
-                "id": "Saya kehujanan di jalan.",
-                "en": "I got caught in the rain on the road."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["road", "rain", "furaremashita"],
-                "jp": "みちであめにふられました",
-                "meaning": {
-                  "id": "Saya kehujanan di jalan.",
-                  "en": "I got caught in the rain on the road."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["manindensha", "person", "foot", "fumaremashita"],
-                "jp": "まんいんでんしゃでひとにあしをふまれました",
-                "meaning": {
-                  "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-                  "en": "On the packed train, someone stepped on my foot."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["station", "near", "bicycle", "nusumaremashita"],
-                "jp": "えきのちかくでじてんしゃをぬすまれました",
-                "meaning": {
-                  "id": "Di dekat stasiun sepeda saya dicuri.",
-                  "en": "My bicycle was stolen near the station."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-ulang",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["manindensha", "person", "foot", "fumaremashita"],
-              "jp": "まんいんでんしゃでひとにあしをふまれました",
-              "meaning": {
-                "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-                "en": "On the packed train, someone stepped on my foot."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["manindensha", "person", "foot", "fumaremashita"],
-                "jp": "まんいんでんしゃでひとにあしをふまれました",
-                "meaning": {
-                  "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-                  "en": "On the packed train, someone stepped on my foot."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["station", "near", "bicycle", "nusumaremashita"],
-                "jp": "えきのちかくでじてんしゃをぬすまれました",
-                "meaning": {
-                  "id": "Di dekat stasiun sepeda saya dicuri.",
-                  "en": "My bicycle was stolen near the station."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["road", "rain", "furaremashita"],
-                "jp": "みちであめにふられました",
-                "meaning": {
-                  "id": "Saya kehujanan di jalan.",
-                  "en": "I got caught in the rain on the road."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-a",
           "kind": "write",
           "target": "shieki-kyoka",
@@ -2419,41 +2098,91 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["child", "cup", "plate", "wararemashita"],
+          "trains": "ukemi-meiwaku",
+          "meaning": {
+            "id": "Gelas dan piring saya dipecahkan anak-anak.",
+            "en": "My glass and plate were broken by a child."
+          },
+          "tokens": ["こども", "に", "コップ", "とお", "さら", "を", "わられました"],
+          "distractors": ["えらばせます"],
+          "alternatives": [["コップ", "とお", "さら", "を", "こども", "に", "わられました"]],
+          "key": "three-345-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
+          "trains": "shieki-kyoka",
+          "meaning": {
+            "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
+            "en": "The shop manager let the staff rest during the break."
+          },
+          "choices": [
+            "てんちょうはスタッフをきゅうけいでやすませました",
+            "てんちょうはスタッフをきゅうけいでやすませませんでした",
+            "てんちょうはスタッフをきゅうけいでやすませます"
+          ],
+          "answer": 0,
+          "key": "three-360-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tasukarimasu"],
+          "jp": "たすかります",
+          "choices": [
+            {
+              "id": "sangat terbantu (sopan)",
+              "en": "that really helps"
+            },
+            {
+              "id": "membiarkan memilih",
+              "en": "lets (someone) choose"
+            },
+            {
+              "id": "mempercayakan (sopan)",
+              "en": "entrust to (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-347-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
           "meaning": {
             "id": "Saya dimarahi oleh guru.",
             "en": "I was scolded by the teacher."
           },
           "tokens": ["せんせい", "に", "おこられました"],
           "distractors": ["またされました"],
-          "key": "three-351-l06"
+          "key": "three-362-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-          "jp": "てつだわせてください、きょうりょくすればたすかります",
+          "type": "L04",
+          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+          "trains": "shieki-kyoka",
+          "meaning": {
+            "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+            "en": "The manager lets the staff choose their shifts freely."
+          },
           "choices": [
-            {
-              "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-              "en": "Please let me help; cooperating will really help."
-            },
-            {
-              "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-              "en": "Tomorrow, could you please let me leave early?"
-            },
-            {
-              "id": "Hari ini izinkan saya pulang lebih awal.",
-              "en": "Please let me go home early today."
-            }
+            "てんちょうはスタッフにじゆうにシフトをえらばせます",
+            "てんちょうはスタッフにじゆうにシフトをえらばせません",
+            "てんちょうはスタッフにじゆうにシフトをえらばせました"
           ],
           "answer": 0,
-          "key": "three-350-l02"
+          "key": "three-370-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "near", "bicycle", "nusumaremashita"],
+          "trains": "ukemi-meiwaku",
           "meaning": {
             "id": "Di dekat stasiun sepeda saya dicuri.",
             "en": "My bicycle was stolen near the station."
@@ -2461,19 +2190,57 @@
           "tokens": ["えき", "の", "ちかく", "で", "じてんしゃ", "を", "ぬすまれました"],
           "distractors": ["ゆるす"],
           "alternatives": [["じてんしゃ", "を", "えき", "の", "ちかく", "で", "ぬすまれました"]],
-          "key": "three-356-l06"
+          "key": "three-363-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられました",
+          "choices": [
+            "せんせいにほめられました",
+            "しゅくだいをわすれて、せんせいにしかられました",
+            "ともだちにまつりへさそわれました"
+          ],
+          "answer": 0,
+          "key": "three-395-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["uwasa", "that-n", "raamenya", "heiten"],
+          "trains": "rashii",
           "meaning": {
             "id": "Menurut rumor, katanya kedai ramen itu tutup.",
             "en": "Rumor has it that ramen shop is closing."
           },
           "tokens": ["うわさ", "では、", "その", "ラーメンや", "は", "へいてん", "らしいです"],
           "distractors": ["やすませました"],
-          "key": "three-366-l06"
+          "key": "three-364-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hayabiki"],
+          "jp": "はやびき",
+          "choices": [
+            {
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "dengan bebas",
+              "en": "freely"
+            }
+          ],
+          "answer": 0,
+          "key": "three-396-l03"
         },
         {
           "kind": "drill",
@@ -2485,12 +2252,83 @@
           },
           "choices": ["えらばせます", "たすかります", "やくにたちます"],
           "answer": 0,
-          "key": "three-376-l04"
+          "key": "three-372-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["jiyuuni"],
+          "jp": "じゆうに",
+          "choices": ["じゆうに", "しつれいします", "はやびき"],
+          "answer": 0,
+          "key": "three-399-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chikoku"],
+          "jp": "ちこく",
+          "choices": [
+            {
+              "id": "terlambat",
+              "en": "being late, tardiness"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "kerja sama",
+              "en": "cooperation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-402-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
+            "en": "Please let me help; cooperating will really help."
+          },
+          "choices": [
+            "てつだわせてください、きょうりょくすればたすかります",
+            "てつだわせてください、きょうりょくすればたすかりません",
+            "てつだわせてください、きょうりょくすればたすかりました"
+          ],
+          "answer": 0,
+          "key": "three-373-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hayabiki"],
+          "jp": "はやびき",
+          "choices": [
+            {
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "dengan bebas",
+              "en": "freely"
+            }
+          ],
+          "answer": 0,
+          "key": "three-398-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["netto", "delicious", "raamenya", "gyouretsu", "can-v", "rashiiyo"],
+          "trains": "rashii",
           "meaning": {
             "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
             "en": "According to the internet, that delicious ramen shop gets a long line."
@@ -2507,28 +2345,35 @@
             "らしいよ"
           ],
           "distractors": ["えらばせます"],
-          "key": "three-367-l06"
+          "key": "three-403-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-          "meaning": {
-            "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-            "en": "The shop manager let the staff rest during the break."
-          },
+          "type": "L03",
+          "words": ["shitsureishimasu"],
+          "jp": "しつれいします",
           "choices": [
-            "てんちょうはスタッフをきゅうけいでやすませました",
-            "てんちょうはスタッフにじゆうにシフトをえらばせます",
-            "てんちょうはスタッフにみせをそうじさせます"
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "terlambat",
+              "en": "being late, tardiness"
+            },
+            {
+              "id": "kerja sama",
+              "en": "cooperation"
+            }
           ],
           "answer": 0,
-          "key": "three-374-l04"
+          "key": "three-412-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kumo", "many-a", "wind", "strong-a"],
+          "trains": "you-mitai",
           "meaning": {
             "id": "Awannya banyak, dan sepertinya anginnya kencang.",
             "en": "There are lots of clouds, and it looks like the wind is strong."
@@ -2536,28 +2381,25 @@
           "tokens": ["くも", "が", "おおい", "し、", "かぜ", "が", "つよい", "みたいです"],
           "distractors": ["またされました"],
           "alternatives": [["おおい", "し、", "かぜ", "が", "くも", "が", "つよい", "みたいです"]],
-          "key": "three-368-l06"
+          "key": "three-404-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+          "words": ["sekaijuu"],
           "meaning": {
-            "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-            "en": "The manager lets the staff choose their shifts freely."
+            "id": "di seluruh dunia",
+            "en": "around the world"
           },
-          "choices": [
-            "てんちょうはスタッフにじゆうにシフトをえらばせます",
-            "てんちょうはスタッフをきゅうけいでやすませました",
-            "ざんぎょうでスタッフをはたらかせます"
-          ],
+          "choices": ["せかいじゅう", "しつれいします", "じゆうに"],
           "answer": 0,
-          "key": "three-377-l04"
+          "key": "three-413-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["douyara", "night", "snow", "futta"],
+          "trains": "you-mitai",
           "meaning": {
             "id": "Tampaknya tadi malam turun salju.",
             "en": "Apparently it snowed during the night."
@@ -2565,261 +2407,132 @@
           "tokens": ["どうやら", "よる", "に", "ゆき", "が", "ふった", "ようです"],
           "distractors": ["またされました"],
           "alternatives": [["ゆき", "が", "どうやら", "よる", "に", "ふった", "ようです"]],
-          "key": "three-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["matasaremashita"],
-          "meaning": {
-            "id": "dibuat menunggu (kausatif-pasif)",
-            "en": "was made to wait"
-          },
-          "choices": ["またされました", "やすませました", "てつだわせました"],
-          "answer": 0,
-          "key": "three-379-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "kafe", "suiteiru"],
-          "meaning": {
-            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
-            "en": "Today the café seems uncrowded."
-          },
-          "tokens": ["きょう", "の", "カフェ", "は", "すいている", "ようです"],
-          "distractors": ["またされました"],
-          "key": "three-370-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-          "meaning": {
-            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-            "en": "Please let me help; cooperating will really help."
-          },
-          "choices": [
-            "てつだわせてください、きょうりょくすればたすかります",
-            "あした、はやくかえらせていただけませんか",
-            "きょうははやくかえらせてください"
-          ],
-          "answer": 0,
-          "key": "three-380-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "raamenya", "hontouni", "delicious"],
-          "meaning": {
-            "id": "Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).",
-            "en": "I heard that ramen shop is truly delicious."
-          },
-          "tokens": ["その", "ラーメンや", "は", "ほんとうに", "おいしい", "そうです"],
-          "distractors": ["またされました"],
-          "key": "three-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gyouretsu", "be-thing", "hontouni", "delicious"],
-          "meaning": {
-            "id": "Karena ada antrean panjang, sepertinya sungguh enak.",
-            "en": "Since there is a long line, it seems truly delicious."
-          },
-          "tokens": ["ぎょうれつ", "が", "ある", "から、", "ほんとうに", "おいしい", "みたいです"],
-          "distractors": ["やすませました"],
-          "key": "three-407-l06"
+          "key": "three-405-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-          "jp": "てんちょうはスタッフにはこをはこばせました",
+          "words": ["chikoku"],
+          "jp": "ちこく",
           "choices": [
             {
-              "id": "Manajer toko menyuruh staf mengangkut kotak.",
-              "en": "The shop manager had the staff carry the boxes."
-            },
-            {
-              "id": "Manajer toko menyuruh saya membantu di kasir.",
-              "en": "The shop manager had me help at the register."
-            },
-            {
-              "id": "Manajer toko menyuruh staf membersihkan toko.",
-              "en": "The shop manager has the staff clean the shop."
-            }
-          ],
-          "answer": 0,
-          "key": "three-415-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["douyara", "tomorrow", "ibento", "komu-v"],
-          "meaning": {
-            "id": "Tampaknya acara besok juga katanya bakal ramai.",
-            "en": "Apparently tomorrow's event is also going to be crowded."
-          },
-          "tokens": ["どうやら", "あした", "の", "イベント", "も", "こむ", "らしいです"],
-          "distractors": ["ゆるす"],
-          "key": "three-408-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-          "meaning": {
-            "id": "Membuat staf bekerja saat lembur.",
-            "en": "Making the staff work overtime."
-          },
-          "choices": [
-            "ざんぎょうでスタッフをはたらかせます",
-            "てんちょうはわたしにレジをてつだわせました",
-            "てんちょうはスタッフにはこをはこばせました"
-          ],
-          "answer": 0,
-          "key": "three-416-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["moshikashitara", "kaminari", "come-v"],
-          "meaning": {
-            "id": "Jangan-jangan sepertinya mau ada petir.",
-            "en": "It seems thunder might be coming."
-          },
-          "tokens": ["もしかしたら", "かみなり", "が", "くる", "みたいです"],
-          "distractors": ["ゆるす"],
-          "key": "three-409-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["manager", "self", "reji", "tetsudawasemashita"],
-          "jp": "てんちょうはわたしにレジをてつだわせました",
-          "choices": [
-            {
-              "id": "Manajer toko menyuruh saya membantu di kasir.",
-              "en": "The shop manager had me help at the register."
-            },
-            {
-              "id": "Membuat staf bekerja saat lembur.",
-              "en": "Making the staff work overtime."
-            },
-            {
-              "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-              "en": "The manager lets the staff choose their shifts freely."
-            }
-          ],
-          "answer": 0,
-          "key": "three-417-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "box", "light-a", "mochiyasui"],
-          "meaning": {
-            "id": "Kotak ini ringan dan mudah dibawa.",
-            "en": "This box is light and easy to carry."
-          },
-          "tokens": ["この", "はこ", "は", "かるい", "し、", "もちやすい", "です"],
-          "distractors": ["またされました"],
-          "key": "three-410-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tetsudawasete-kudasai"],
-          "meaning": {
-            "id": "izinkan saya membantu",
-            "en": "please let me help"
-          },
-          "choices": ["てつだわせてください", "やすませてください", "かえらせてください"],
-          "answer": 0,
-          "key": "three-420-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tsukurareteimasu"],
-          "jp": "つくられています",
-          "choices": [
-            {
-              "id": "dibuat (pasif fakta)",
-              "en": "is made / produced"
-            },
-            {
-              "id": "dikenal (pasif fakta)",
-              "en": "is known"
-            },
-            {
-              "id": "sedang menabung",
-              "en": "am saving money"
-            }
-          ],
-          "answer": 0,
-          "key": "three-419-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bijutsukan"],
-          "jp": "びじゅつかん",
-          "choices": [
-            {
-              "id": "museum seni",
-              "en": "art museum"
+              "id": "terlambat",
+              "en": "being late, tardiness"
             },
             {
               "id": "permisi (masuk/pamit)",
               "en": "excuse me"
             },
             {
-              "id": "pulang lebih awal (izin kerja)",
-              "en": "leaving work early"
+              "id": "kerja sama",
+              "en": "cooperation"
             }
           ],
           "answer": 0,
-          "key": "three-421-l02"
+          "key": "three-414-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["manager", "self", "reji", "tetsudawasemashita"],
+          "type": "L06",
+          "words": ["today", "kafe", "suiteiru"],
+          "trains": "you-mitai",
           "meaning": {
-            "id": "Manajer toko menyuruh saya membantu di kasir.",
-            "en": "The shop manager had me help at the register."
+            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
+            "en": "Today the café seems uncrowded."
           },
-          "choices": [
-            "てんちょうはわたしにレジをてつだわせました",
-            "ざんぎょうでスタッフをはたらかせます",
-            "てんちょうはスタッフにじゆうにシフトをえらばせます"
-          ],
-          "answer": 0,
-          "key": "three-423-l04"
+          "tokens": ["きょう", "の", "カフェ", "は", "すいている", "ようです"],
+          "distractors": ["またされました"],
+          "key": "three-406-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teacher", "homeraremashita"],
-          "jp": "せんせいにほめられました",
+          "words": ["hirakareteimasu"],
+          "jp": "ひらかれています",
           "choices": [
             {
-              "id": "Saya dipuji oleh guru.",
-              "en": "I was praised by the teacher."
+              "id": "diadakan (pasif fakta)",
+              "en": "is held"
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "rutin berangkat / les",
+              "en": "am commuting / attending"
             },
             {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
+              "id": "dibuat (pasif fakta)",
+              "en": "is made / produced"
             }
           ],
           "answer": 0,
-          "key": "three-424-l03"
+          "key": "three-416-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["aishite-rarete"],
+          "meaning": {
+            "id": "dikenal (pasif fakta)",
+            "en": "is known"
+          },
+          "choices": ["しられています", "かよっています", "つくられています"],
+          "answer": 0,
+          "key": "three-417-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shitsureishimasu"],
+          "jp": "しつれいします",
+          "choices": [
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "terlambat",
+              "en": "being late, tardiness"
+            },
+            {
+              "id": "kerja sama",
+              "en": "cooperation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-418-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sekaijuu"],
+          "jp": "せかいじゅう",
+          "choices": [
+            {
+              "id": "di seluruh dunia",
+              "en": "around the world"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "dengan bebas",
+              "en": "freely"
+            }
+          ],
+          "answer": 0,
+          "key": "three-420-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sutaffu"],
+          "meaning": {
+            "id": "staf, karyawan",
+            "en": "staff"
+          },
+          "choices": ["スタッフ", "しつれいします", "はやびき"],
+          "answer": 0,
+          "key": "three-421-l04"
         }
       ],
       "sessions": [
@@ -2840,51 +2553,49 @@
           ],
           "exercises": [
             "s3-carrier-帰",
-            "s3-listen-ulang",
             "s3-write-a",
             "s3-carrier-許",
             "s3-match-1",
             "s3-carrier-頼",
-            "three-351-l06",
+            "three-345-l06",
             "s3-carrier-運",
+            "three-360-l04",
             "s3-write-b",
-            "s3-read-ulang",
-            "three-350-l02",
-            "three-356-l06"
+            "three-347-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-366-l06",
-            "three-376-l04",
-            "three-367-l06",
-            "three-374-l04",
-            "three-368-l06",
-            "three-377-l04",
-            "three-369-l06",
-            "three-379-l04",
-            "three-370-l06",
-            "three-380-l04",
-            "three-371-l06"
+            "three-362-l06",
+            "three-370-l04",
+            "three-363-l06",
+            "three-395-l02j",
+            "three-364-l06",
+            "three-396-l03",
+            "three-372-l04",
+            "three-399-l02j",
+            "three-402-l03",
+            "three-373-l04",
+            "three-398-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-407-l06",
-            "three-415-l02",
-            "three-408-l06",
-            "three-416-l04",
-            "three-409-l06",
-            "three-417-l03",
-            "three-410-l06",
-            "three-420-l04",
-            "three-419-l03",
-            "three-421-l02",
-            "three-423-l04",
-            "three-424-l03"
+            "three-403-l06",
+            "three-412-l03",
+            "three-404-l06",
+            "three-413-l04",
+            "three-405-l06",
+            "three-414-l02",
+            "three-406-l06",
+            "three-416-l03",
+            "three-417-l04",
+            "three-418-l02",
+            "three-420-l03",
+            "three-421-l04"
           ]
         }
       ]
@@ -2953,11 +2664,11 @@
               },
               {
                 "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
+                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+                "jp": "あした、はやくかえらせていただけませんか",
                 "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
+                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+                  "en": "Tomorrow, could you please let me leave early?"
                 }
               }
             ],
@@ -2973,61 +2684,11 @@
               },
               {
                 "pattern": "sasete-kudasai",
-                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-                "jp": "ざいこのそうじをてつだわせてください",
+                "words": ["today", "hayaku", "kaerasete-kudasai"],
+                "jp": "きょうははやくかえらせてください",
                 "meaning": {
-                  "id": "Izinkan saya membantu membersihkan stok barang.",
-                  "en": "Please let me help clean the stock area."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s4-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "shieki-kyoka",
-              "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-              "jp": "てんちょうはスタッフをきゅうけいでやすませました",
-              "meaning": {
-                "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                "en": "The shop manager let the staff rest during the break."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-                "jp": "てんちょうはスタッフをきゅうけいでやすませました",
-                "meaning": {
-                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                  "en": "The shop manager let the staff rest during the break."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-                "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
-                "meaning": {
-                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-                  "en": "The manager lets the staff choose their shifts freely."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
-                "meaning": {
-                  "id": "Manajer toko menyuruh staf mengangkut kotak.",
-                  "en": "The shop manager had the staff carry the boxes."
+                  "id": "Hari ini izinkan saya pulang lebih awal.",
+                  "en": "Please let me go home early today."
                 }
               }
             ]
@@ -3046,56 +2707,6 @@
           ],
           "example": "てんちょうはスタッフにじゆうにシフトをえらばせます",
           "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"]
-        },
-        {
-          "key": "s4-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sasete-kudasai",
-              "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-              "jp": "あしたのアルバイトをやすませてください",
-              "meaning": {
-                "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                "en": "Please let me take tomorrow off from my part-time job."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
-                "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["today", "hayaku", "kaerasete-kudasai"],
-                "jp": "きょうははやくかえらせてください",
-                "meaning": {
-                  "id": "Hari ini izinkan saya pulang lebih awal.",
-                  "en": "Please let me go home early today."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-b",
@@ -3156,31 +2767,31 @@
             [
               {
                 "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
+                "words": ["today", "hayaku", "kaerasete-kudasai"],
+                "jp": "きょうははやくかえらせてください",
                 "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
+                  "id": "Hari ini izinkan saya pulang lebih awal.",
+                  "en": "Please let me go home early today."
                 }
               },
               {
                 "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-                "jp": "てんちょうはスタッフをきゅうけいでやすませました",
+                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+                "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
                 "meaning": {
-                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-                  "en": "The shop manager let the staff rest during the break."
+                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+                  "en": "The manager lets the staff choose their shifts freely."
                 }
               }
             ],
             [
               {
                 "pattern": "sasete-kudasai",
-                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-                "jp": "ざいこのそうじをてつだわせてください",
+                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+                "jp": "あしたのアルバイトをやすませてください",
                 "meaning": {
-                  "id": "Izinkan saya membantu membersihkan stok barang.",
-                  "en": "Please let me help clean the stock area."
+                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+                  "en": "Please let me take tomorrow off from my part-time job."
                 }
               },
               {
@@ -3232,119 +2843,123 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+          "trains": "sasete-kudasai",
           "meaning": {
             "id": "Izinkan saya libur dari kerja paruh waktu besok.",
             "en": "Please let me take tomorrow off from my part-time job."
           },
           "tokens": ["あした", "の", "アルバイト", "を", "やすませてください"],
           "distractors": ["やすませました"],
-          "key": "four-461-l06"
+          "key": "four-455-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["matasaremashita"],
-          "jp": "またされました",
+          "words": ["tsukurareteimasu"],
+          "jp": "つくられています",
           "choices": [
             {
-              "id": "dibuat menunggu (kausatif-pasif)",
-              "en": "was made to wait"
+              "id": "dibuat (pasif fakta)",
+              "en": "is made / produced"
             },
             {
-              "id": "mengizinkan beristirahat",
-              "en": "let (someone) rest"
+              "id": "dikenal (pasif fakta)",
+              "en": "is known"
             },
             {
-              "id": "menyuruh membantu",
-              "en": "made (someone) help"
+              "id": "sedang menabung",
+              "en": "am saving money"
             }
           ],
           "answer": 0,
-          "key": "four-464-l02"
+          "key": "four-458-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["heavy-a", "box", "mochinikui"],
+          "words": ["that-n", "raamenya", "hontouni", "delicious"],
           "meaning": {
-            "id": "Kotak yang berat sulit dibawa.",
-            "en": "A heavy box is hard to carry."
+            "id": "Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).",
+            "en": "I heard that ramen shop is truly delicious."
           },
-          "tokens": ["おもい", "はこ", "は", "もちにくい", "です"],
-          "distractors": ["えらばせます"],
-          "key": "four-467-l06"
+          "tokens": ["その", "ラーメンや", "は", "ほんとうに", "おいしい", "そうです"],
+          "distractors": ["またされました"],
+          "key": "four-459-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gyouretsu", "be-thing", "hontouni", "delicious"],
+          "trains": "you-mitai",
+          "meaning": {
+            "id": "Karena ada antrean panjang, sepertinya sungguh enak.",
+            "en": "Since there is a long line, it seems truly delicious."
+          },
+          "tokens": ["ぎょうれつ", "が", "ある", "から、", "ほんとうに", "おいしい", "みたいです"],
+          "distractors": ["やすませました"],
+          "key": "four-472-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+          "words": ["matasaremashita"],
           "meaning": {
-            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-            "en": "Please let me take tomorrow off from my part-time job."
+            "id": "dibuat menunggu (kausatif-pasif)",
+            "en": "was made to wait"
           },
-          "choices": [
-            "あしたのアルバイトをやすませてください",
-            "てつだわせてください、きょうりょくすればたすかります",
-            "きょうははやくかえらせてください"
-          ],
+          "choices": ["またされました", "やすませました", "てつだわせました"],
           "answer": 0,
-          "key": "four-476-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saizu", "pittari", "hakiyasui"],
-          "meaning": {
-            "id": "Ukurannya pas sekali dan nyaman dipakai.",
-            "en": "The size is a perfect fit and comfortable to wear."
-          },
-          "tokens": ["サイズ", "が", "ぴったり", "で、", "はきやすい", "です"],
-          "distractors": ["またされました"],
-          "key": "four-477-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["friend", "matsuri", "sasowaremashita"],
-          "jp": "ともだちにまつりへさそわれました",
-          "choices": [
-            {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
-            },
-            {
-              "id": "Katanya malam ini ada festival di Okayama.",
-              "en": "I heard there is a festival in Okayama tonight."
-            },
-            {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I feel relieved."
-            }
-          ],
-          "answer": 0,
-          "key": "four-509-l03"
+          "key": "four-473-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tasukarimasu"],
-          "jp": "たすかります",
+          "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにおこられました",
+          "choices": [
+            "せんせいにおこられました",
+            "せんせいにほめられましたから、ほっとしました",
+            "せんせいにほめられました"
+          ],
+          "answer": 0,
+          "key": "four-495-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["aishite-rarete"],
+          "jp": "しられています",
           "choices": [
             {
-              "id": "sangat terbantu (sopan)",
-              "en": "that really helps"
+              "id": "dikenal (pasif fakta)",
+              "en": "is known"
             },
             {
-              "id": "membiarkan memilih",
-              "en": "lets (someone) choose"
+              "id": "rutin berangkat / les",
+              "en": "am commuting / attending"
             },
             {
-              "id": "mempercayakan (sopan)",
-              "en": "entrust to (polite)"
+              "id": "dibuat (pasif fakta)",
+              "en": "is made / produced"
             }
           ],
           "answer": 0,
-          "key": "four-516-l02"
+          "key": "four-496-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["douyara", "tomorrow", "ibento", "komu-v"],
+          "trains": "rashii",
+          "meaning": {
+            "id": "Tampaknya acara besok juga katanya bakal ramai.",
+            "en": "Apparently tomorrow's event is also going to be crowded."
+          },
+          "tokens": ["どうやら", "あした", "の", "イベント", "も", "こむ", "らしいです"],
+          "distractors": ["ゆるす"],
+          "key": "four-474-l06"
         },
         {
           "kind": "drill",
@@ -3356,55 +2971,99 @@
           },
           "choices": ["しょうちしました", "しつれいします", "きょうりょく"],
           "answer": 0,
-          "key": "four-478-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
-          "meaning": {
-            "id": "Saya lebih suka selai manis daripada selai asam.",
-            "en": "I liked the sweet jam better than the sour jam."
-          },
-          "tokens": ["すっぱい", "ジャム", "より", "あまい", "ジャム", "が", "きにいりました"],
-          "distractors": ["やすませました"],
-          "key": "four-480-l06"
+          "key": "four-475-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-          "jp": "あしたのアルバイトをやすませてください",
+          "words": ["hirakareteimasu"],
+          "jp": "ひらかれています",
           "choices": [
             {
-              "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-              "en": "Please let me take tomorrow off from my part-time job."
+              "id": "diadakan (pasif fakta)",
+              "en": "is held"
             },
             {
-              "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-              "en": "Please let me help; cooperating will really help."
+              "id": "rutin berangkat / les",
+              "en": "am commuting / attending"
             },
             {
-              "id": "Hari ini izinkan saya pulang lebih awal.",
-              "en": "Please let me go home early today."
+              "id": "dibuat (pasif fakta)",
+              "en": "is made / produced"
             }
           ],
           "answer": 0,
-          "key": "four-511-l02"
+          "key": "four-498-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["matasaremashita"],
-          "jp": "またされました",
+          "words": ["sutaffu"],
+          "jp": "スタッフ",
           "choices": [
+            {
+              "id": "staf, karyawan",
+              "en": "staff"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
+            }
+          ],
+          "answer": 0,
+          "key": "four-501-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["moshikashitara", "kaminari", "come-v"],
+          "trains": "you-mitai",
+          "meaning": {
+            "id": "Jangan-jangan sepertinya mau ada petir.",
+            "en": "It seems thunder might be coming."
+          },
+          "tokens": ["もしかしたら", "かみなり", "が", "くる", "みたいです"],
+          "distractors": ["ゆるす"],
+          "key": "four-476-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tasukarimasu"],
+          "meaning": {
+            "id": "sangat terbantu (sopan)",
+            "en": "that really helps"
+          },
+          "choices": ["たすかります", "えらばせます", "まかせます"],
+          "answer": 0,
+          "key": "four-477-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yasumasemashita"],
+          "jp": "やすませました",
+          "choices": ["やすませました", "やすませてください", "はこばせました"],
+          "answer": 0,
+          "key": "four-499-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hakobasemashita"],
+          "jp": "はこばせました",
+          "choices": [
+            {
+              "id": "menyuruh mengangkut",
+              "en": "made (someone) carry"
+            },
             {
               "id": "dibuat menunggu (kausatif-pasif)",
               "en": "was made to wait"
-            },
-            {
-              "id": "mengizinkan beristirahat",
-              "en": "let (someone) rest"
             },
             {
               "id": "menyuruh membantu",
@@ -3412,67 +3071,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-514-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teacher", "homeraremashita"],
-          "meaning": {
-            "id": "Saya dipuji oleh guru.",
-            "en": "I was praised by the teacher."
-          },
-          "choices": [
-            "せんせいにほめられました",
-            "しゅくだいをわすれて、せんせいにしかられました",
-            "ともだちにまつりへさそわれました"
-          ],
-          "answer": 0,
-          "key": "four-479-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tonight", "okayama", "matsuri", "be-thing"],
-          "meaning": {
-            "id": "Katanya malam ini ada festival di Okayama.",
-            "en": "I heard there is a festival in Okayama tonight."
-          },
-          "tokens": ["こんばん", "おかやま", "で", "まつり", "が", "ある", "そうです"],
-          "distractors": ["やすませました"],
-          "alternatives": [["まつり", "が", "こんばん", "おかやま", "で", "ある", "そうです"]],
-          "key": "four-483-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jiyuuni"],
-          "jp": "じゆうに",
-          "choices": ["じゆうに", "しつれいします", "はやびき"],
-          "answer": 0,
-          "key": "four-517-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["homework", "wasurete", "teacher", "shikararemashita"],
-          "jp": "しゅくだいをわすれて、せんせいにしかられました",
-          "choices": [
-            {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
-            },
-            {
-              "id": "Sekarang saya sudah bisa bercakap dengan guru.",
-              "en": "I have become able to chat with the teacher."
-            },
-            {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I feel relieved."
-            }
-          ],
-          "answer": 0,
-          "key": "four-518-l03"
+          "key": "four-506-l03"
         }
       ],
       "sessions": [
@@ -3480,34 +3079,32 @@
           "cards": [],
           "exercises": [
             "s4-listen-mix",
-            "s4-read-a",
             "s4-write-a",
             "s4-match-1",
-            "four-461-l06",
+            "four-455-l06",
             "s4-write-b",
             "s4-read-mix",
             "s4-write-a2",
-            "four-464-l02",
-            "s4-read-b",
+            "four-458-l02",
             "s4-write-b2",
-            "four-467-l06"
+            "four-459-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-476-l04",
-            "four-477-l06",
-            "four-509-l03",
-            "four-516-l02",
-            "four-478-l04",
-            "four-480-l06",
-            "four-511-l02",
-            "four-514-l03",
-            "four-479-l04",
-            "four-483-l06",
-            "four-517-l02j",
-            "four-518-l03"
+            "four-472-l06",
+            "four-473-l04",
+            "four-495-l02j",
+            "four-496-l03",
+            "four-474-l06",
+            "four-475-l04",
+            "four-498-l02",
+            "four-501-l03",
+            "four-476-l06",
+            "four-477-l04",
+            "four-499-l02j",
+            "four-506-l03"
           ]
         }
       ]
@@ -3620,12 +3217,32 @@
             ],
             [
               {
-                "pattern": null,
-                "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
+                "pattern": "shieki-kyoka",
+                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+                "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
                 "meaning": {
-                  "id": "Manajer toko menyuruh staf mengangkut kotak.",
-                  "en": "The shop manager had the staff carry the boxes."
+                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
+                  "en": "The manager lets the staff choose their shifts freely."
+                }
+              },
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+                "jp": "あしたのアルバイトをやすませてください",
+                "meaning": {
+                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+                  "en": "Please let me take tomorrow off from my part-time job."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "shieki-kyoka",
+                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
+                "jp": "てんちょうはスタッフをきゅうけいでやすませました",
+                "meaning": {
+                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
+                  "en": "The shop manager let the staff rest during the break."
                 }
               },
               {
@@ -3637,150 +3254,124 @@
                   "en": "Please let me go home early today."
                 }
               }
-            ],
-            [
-              {
-                "pattern": "shieki-kyoka",
-                "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-                "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
-                "meaning": {
-                  "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-                  "en": "The manager lets the staff choose their shifts freely."
-                }
-              },
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              }
             ]
           ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["weather-forecast", "tomorrow", "taifuu", "come-v"],
+          "words": ["this-n", "box", "light-a", "mochiyasui"],
+          "trains": "yasui-nikui",
           "meaning": {
-            "id": "Menurut prakiraan cuaca, katanya besok angin topan datang.",
-            "en": "According to the weather forecast, a typhoon is coming tomorrow."
+            "id": "Kotak ini ringan dan mudah dibawa.",
+            "en": "This box is light and easy to carry."
           },
-          "tokens": ["てんきよほう", "によると、", "あした", "たいふう", "が", "くる", "そうです"],
-          "distractors": ["やすませました"],
-          "key": "palm-520-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["friend", "matsuri", "sasowaremashita"],
-          "meaning": {
-            "id": "Saya diajak teman pergi ke festival.",
-            "en": "I was invited to the festival by my friend."
-          },
-          "choices": [
-            "ともだちにまつりへさそわれました",
-            "せんせいにほめられましたから、ほっとする",
-            "しゅくだいをわすれて、せんせいにしかられました"
-          ],
-          "answer": 0,
-          "key": "palm-522-l04"
+          "tokens": ["この", "はこ", "は", "かるい", "し、", "もちやすい", "です"],
+          "distractors": ["またされました"],
+          "key": "palm-516-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teacher", "homeraremashita", "hotto-suru"],
-          "jp": "せんせいにほめられましたから、ほっとする",
+          "words": ["shifuto"],
+          "jp": "シフト",
           "choices": [
             {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I feel relieved."
+              "id": "jadwal shift kerja",
+              "en": "work shift"
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
             },
             {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
+              "id": "terlambat",
+              "en": "being late, tardiness"
             }
           ],
           "answer": 0,
-          "key": "palm-523-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-          "jp": "てんちょうはスタッフにみせをそうじさせます",
-          "choices": [
-            {
-              "id": "Manajer toko menyuruh staf membersihkan toko.",
-              "en": "The shop manager has the staff clean the shop."
-            },
-            {
-              "id": "Manajer toko menyuruh saya membantu di kasir.",
-              "en": "The shop manager had me help at the register."
-            },
-            {
-              "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-              "en": "The shop manager let the staff rest during the break."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-521-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["news-n", "kion", "sagaru-v"],
-          "meaning": {
-            "id": "Menurut berita, katanya suhu udara akan turun.",
-            "en": "According to the news, the temperature will drop."
-          },
-          "tokens": ["ニュース", "によると、", "きおん", "が", "さがる", "そうです"],
-          "distractors": ["ゆるす"],
-          "key": "palm-524-l06"
+          "key": "palm-525-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["homework", "wasurete", "teacher", "shikararemashita"],
+          "words": ["hayabiki"],
           "meaning": {
-            "id": "Karena lupa PR, saya ditegur guru.",
-            "en": "Because I forgot my homework, I was scolded by the teacher."
+            "id": "pulang lebih awal (izin kerja)",
+            "en": "leaving work early"
           },
-          "choices": [
-            "しゅくだいをわすれて、せんせいにしかられました",
-            "せんせいにほめられましたから、ほっとする",
-            "ともだちにまつりへさそわれました"
-          ],
+          "choices": ["はやびき", "しつれいします", "じゆうに"],
           "answer": 0,
           "key": "palm-526-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["road", "rain", "furaremashita"],
-          "jp": "みちであめにふられました",
+          "type": "L06",
+          "words": ["heavy-a", "box", "mochinikui"],
+          "trains": "yasui-nikui",
+          "meaning": {
+            "id": "Kotak yang berat sulit dibawa.",
+            "en": "A heavy box is hard to carry."
+          },
+          "tokens": ["おもい", "はこ", "は", "もちにくい", "です"],
+          "distractors": ["えらばせます"],
+          "key": "palm-517-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sekaijuu"],
+          "jp": "せかいじゅう",
           "choices": [
             {
-              "id": "Saya kehujanan di jalan.",
-              "en": "I got caught in the rain on the road."
+              "id": "di seluruh dunia",
+              "en": "around the world"
             },
             {
-              "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-              "en": "On the packed train, someone stepped on my foot."
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
             },
             {
-              "id": "Gelas dan piring saya dipecahkan anak-anak.",
-              "en": "My glass and plate were broken by a child."
+              "id": "dengan bebas",
+              "en": "freely"
             }
           ],
           "answer": 0,
-          "key": "palm-527-l03"
+          "key": "palm-527-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["zangyou"],
+          "jp": "ざんぎょう",
+          "choices": [
+            {
+              "id": "lembur",
+              "en": "overtime work"
+            },
+            {
+              "id": "permisi (masuk/pamit)",
+              "en": "excuse me"
+            },
+            {
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-530-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chikoku"],
+          "meaning": {
+            "id": "terlambat",
+            "en": "being late, tardiness"
+          },
+          "choices": ["ちこく", "しつれいします", "きょうりょく"],
+          "answer": 0,
+          "key": "palm-531-l04"
         }
       ],
       "sessions": [
@@ -3789,16 +3380,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-520-l06",
-            "palm-522-l04",
-            "palm-523-l03",
-            "palm-write-b",
-            "palm-521-l02",
-            "palm-write-a2",
-            "palm-524-l06",
-            "palm-write-b2",
+            "palm-516-l06",
+            "palm-525-l03",
             "palm-526-l04",
-            "palm-527-l03"
+            "palm-write-b",
+            "palm-517-l06",
+            "palm-write-a2",
+            "palm-527-l02",
+            "palm-write-b2",
+            "palm-530-l03",
+            "palm-531-l04"
           ]
         }
       ]
@@ -3838,56 +3429,6 @@
           ],
           "example": "ざいこのそうじをてつだわせてください",
           "words": ["zaiko", "souji", "tetsudawasete-kudasai"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sasete-kudasai",
-              "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-              "jp": "ざいこのそうじをてつだわせてください",
-              "meaning": {
-                "id": "Izinkan saya membantu membersihkan stok barang.",
-                "en": "Please let me help clean the stock area."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-                "jp": "ざいこのそうじをてつだわせてください",
-                "meaning": {
-                  "id": "Izinkan saya membantu membersihkan stok barang.",
-                  "en": "Please let me help clean the stock area."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
-                "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["today", "hayaku", "kaerasete-kudasai"],
-                "jp": "きょうははやくかえらせてください",
-                "meaning": {
-                  "id": "Hari ini izinkan saya pulang lebih awal.",
-                  "en": "Please let me go home early today."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3970,32 +3511,32 @@
                 }
               },
               {
-                "pattern": null,
-                "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
-                "meaning": {
-                  "id": "Manajer toko menyuruh staf mengangkut kotak.",
-                  "en": "The shop manager had the staff carry the boxes."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sasete-kudasai",
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
-                "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
-                }
-              },
-              {
                 "pattern": "shieki-kyoka",
                 "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
                 "jp": "てんちょうはスタッフにじゆうにシフトをえらばせます",
                 "meaning": {
                   "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
                   "en": "The manager lets the staff choose their shifts freely."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sasete-kudasai",
+                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+                "jp": "あした、はやくかえらせていただけませんか",
+                "meaning": {
+                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+                  "en": "Tomorrow, could you please let me leave early?"
+                }
+              },
+              {
+                "pattern": "shieki-kyoka",
+                "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
+                "jp": "てんちょうはスタッフをきゅうけいでやすませました",
+                "meaning": {
+                  "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
+                  "en": "The shop manager let the staff rest during the break."
                 }
               }
             ]
@@ -4029,107 +3570,95 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tasukarimasu"],
+          "words": ["shitsureishimasu"],
           "meaning": {
-            "id": "sangat terbantu (sopan)",
-            "en": "that really helps"
+            "id": "permisi (masuk/pamit)",
+            "en": "excuse me"
           },
-          "choices": ["たすかります", "えらばせます", "まかせます"],
+          "choices": ["しつれいします", "ちこく", "きょうりょく"],
           "answer": 0,
-          "key": "review-554-l04"
+          "key": "review-547-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bizenyaki", "wareyasui", "fukuro", "oite"],
+          "words": ["saizu", "pittari", "hakiyasui"],
+          "trains": "yasui-nikui",
           "meaning": {
-            "id": "Karena keramik Bizen mudah pecah, sudah ditaruh di kantong.",
-            "en": "Because Bizen pottery is fragile, it has been put in a bag."
+            "id": "Ukurannya pas sekali dan nyaman dipakai.",
+            "en": "The size is a perfect fit and comfortable to wear."
           },
-          "tokens": [
-            "びぜんやき",
-            "は",
-            "われやすい",
-            "から、",
-            "ふくろ",
-            "に",
-            "おいて",
-            "あります"
-          ],
+          "tokens": ["サイズ", "が", "ぴったり", "で、", "はきやすい", "です"],
           "distractors": ["またされました"],
-          "key": "review-560-l06"
+          "key": "review-550-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["rain", "furaremashita", "all-n", "nuremashita"],
-          "jp": "あめにふられましたから、ぜんぶぬれました",
+          "words": ["reji"],
+          "jp": "レジ",
           "choices": [
             {
-              "id": "Karena kehujanan, semuanya basah kuyup.",
-              "en": "Because I got rained on, everything got soaked."
-            },
-            {
-              "id": "Gelas dan piring saya dipecahkan anak-anak.",
-              "en": "My glass and plate were broken by a child."
-            },
-            {
-              "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-              "en": "On the packed train, someone stepped on my foot."
-            }
-          ],
-          "answer": 0,
-          "key": "review-551-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hayabiki"],
-          "jp": "はやびき",
-          "choices": [
-            {
-              "id": "pulang lebih awal (izin kerja)",
-              "en": "leaving work early"
+              "id": "kasir",
+              "en": "cash register"
             },
             {
               "id": "permisi (masuk/pamit)",
               "en": "excuse me"
             },
             {
-              "id": "dengan bebas",
-              "en": "freely"
+              "id": "pulang lebih awal (izin kerja)",
+              "en": "leaving work early"
             }
           ],
           "answer": 0,
-          "key": "review-556-l02"
+          "key": "review-548-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["aishite-rarete"],
+          "jp": "しられています",
+          "choices": [
+            {
+              "id": "dikenal (pasif fakta)",
+              "en": "is known"
+            },
+            {
+              "id": "rutin berangkat / les",
+              "en": "am commuting / attending"
+            },
+            {
+              "id": "dibuat (pasif fakta)",
+              "en": "is made / produced"
+            }
+          ],
+          "answer": 0,
+          "key": "review-549-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teacher", "homeraremashita", "hotto-suru"],
+          "words": ["hakobasemashita"],
           "meaning": {
-            "id": "Karena dipuji guru, saya merasa lega.",
-            "en": "Since I was praised by the teacher, I feel relieved."
+            "id": "menyuruh mengangkut",
+            "en": "made (someone) carry"
           },
-          "choices": [
-            "せんせいにほめられましたから、ほっとする",
-            "しゅくだいをわすれて、せんせいにしかられました",
-            "ともだちにまつりへさそわれました"
-          ],
+          "choices": ["はこばせました", "またされました", "てつだわせました"],
           "answer": 0,
-          "key": "review-557-l04"
+          "key": "review-551-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "jiinzu", "sturdy", "hakiyasui"],
+          "words": ["suppai-a", "jamu", "sweet", "kiniirimashita"],
           "meaning": {
-            "id": "Celana jin ini kuat dan nyaman dipakai.",
-            "en": "These jeans are sturdy and comfortable to wear."
+            "id": "Saya lebih suka selai manis daripada selai asam.",
+            "en": "I liked the sweet jam better than the sour jam."
           },
-          "tokens": ["この", "ジーンズ", "は", "じょうぶ", "で", "はきやすい", "です"],
-          "distractors": ["じゆうに"],
-          "key": "review-567-l06"
+          "tokens": ["すっぱい", "ジャム", "より", "あまい", "ジャム", "が", "きにいりました"],
+          "distractors": ["やすませました"],
+          "key": "review-554-l06"
         }
       ],
       "sessions": [
@@ -4137,21 +3666,20 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-b",
             "rev-listen",
             "rev-match-1",
-            "review-554-l04",
-            "review-560-l06",
+            "review-547-l04",
+            "review-550-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-551-l03",
-            "review-556-l02",
-            "review-557-l04",
+            "review-548-l03",
+            "review-549-l02",
+            "review-551-l04",
             "rev-write-a2",
             "rev-match-3",
             "rev-write-b2",
             "rev-match-4",
-            "review-567-l06"
+            "review-554-l06"
           ]
         }
       ]

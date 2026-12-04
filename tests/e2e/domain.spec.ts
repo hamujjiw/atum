@@ -2015,3 +2015,91 @@ test('G44: soal isian materi lama dan pengecoh yang tidak mirip ditolak', async 
   expect(strayKeys).toContain('stray')
   expect(strayKeys).not.toContain('good')
 })
+
+test('G44 poin 3: jawaban yang ketahuan dari satu kata ditolak, varian bentuk akhir lolos', async () => {
+  const checker = '../../scripts/check-g44.mjs'
+  const { checkG44 } = await import(/* @vite-ignore */ checker)
+  const line = (jp: string, words: string[], id: string) => ({
+    jp,
+    words,
+    pattern: 'to-iwarete-iru',
+    meaning: { id, en: id },
+  })
+  const answer = line('こうべはみなとのまちだといわれています', ['kobe', 'port', 'town'], 'Kobe.')
+  const summit = line('ちょうじょうからまちがみえます', ['summit', 'town'], 'Puncak.')
+  const festival = line(
+    'みなとのまつりはにぎやかだといわれています',
+    ['port', 'festival'],
+    'Festival.',
+  )
+  const mountain = line(
+    'こうべはやまのまちだといわれています',
+    ['kobe', 'mountain', 'town'],
+    'Gunung.',
+  )
+  const big = line('こうべはおおきいまちだといわれています', ['kobe', 'big', 'town'], 'Besar.')
+  const kana: Record<string, string> = {
+    kobe: 'こうべ',
+    port: 'みなと',
+    town: 'まち',
+    summit: 'ちょうじょう',
+    festival: 'まつり',
+    mountain: 'やま',
+    big: 'おおきい',
+  }
+  const l04 = (key: string, choices: string[]) => ({
+    key,
+    kind: 'drill',
+    type: 'L04',
+    words: answer.words,
+    meaning: answer.meaning,
+    choices,
+    answer: 0,
+  })
+  const exercises = [
+    { key: 'lines', kind: 'read', lines: [answer], choices: [[answer], [mountain], [festival]] },
+    l04('subject', [answer.jp, summit.jp, festival.jp]),
+    l04('content', [answer.jp, mountain.jp, big.jp]),
+    l04('variants', [
+      answer.jp,
+      'こうべはみなとのまちだそうです',
+      'こうべはみなとのまちだとおもいます',
+    ]),
+    {
+      key: 'meaning',
+      kind: 'drill',
+      type: 'L03',
+      words: answer.words,
+      jp: answer.jp,
+      choices: [answer.meaning, summit.meaning, festival.meaning],
+      answer: 0,
+    },
+    { key: 'other-lines', kind: 'read', lines: [summit], choices: [[summit], [big]] },
+  ]
+  const paws = [
+    {
+      id: 'paw-73',
+      words: Object.entries(kana).map(([key, jp]) => ({ key, jp, meaning: { id: key, en: key } })),
+      patterns: { 'to-iwarete-iru': {} },
+      carriers: [],
+      steps: [
+        {
+          key: 'one',
+          cards: [],
+          exercises,
+          // Soal baca hanya untuk mengindeks kalimat, di luar sesi.
+          sessions: [{ exercises: exercises.slice(1, -1).map((e) => e.key) }],
+        },
+      ],
+    },
+  ]
+  const { given } = checkG44(paws)
+  const keys = given.map((q: { exercise: { key: string } }) => q.exercise.key)
+  // Pokok beda (ちょうじょう, みなとのまつり) dan kata isi みなと yang hanya ada di jawaban sama-sama cacat.
+  expect(keys.sort()).toEqual(['content', 'meaning', 'subject'])
+  const reasons = Object.fromEntries(
+    given.map((q: { exercise: { key: string }; reason: string }) => [q.exercise.key, q.reason]),
+  )
+  expect(reasons.subject).toMatch(/pokok kalimat/)
+  expect(reasons.content).toMatch(/port/)
+})

@@ -477,156 +477,6 @@
       ],
       "exercises": [
         {
-          "key": "invite-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "masenka",
-              "words": ["together", "movie", "watch-masenka"],
-              "jp": "いっしょにえいがをみませんか",
-              "meaning": {
-                "id": "Apakah kamu mau nonton film bersama?",
-                "en": "Want to watch a movie together?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "masenka",
-                "words": ["together", "movie", "watch-masenka"],
-                "jp": "いっしょにえいがをみませんか",
-                "meaning": {
-                  "id": "Apakah kamu mau nonton film bersama?",
-                  "en": "Want to watch a movie together?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "masenka",
-                "words": ["kissaten", "coffee", "drink-masenka"],
-                "jp": "きっさてんでコーヒーをのみませんか",
-                "meaning": {
-                  "id": "Apakah kamu mau minum kopi di kafe?",
-                  "en": "Want to have coffee at a café?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "masenka",
-                "words": ["pool", "swim-masenka"],
-                "jp": "プールでおよぎませんか",
-                "meaning": {
-                  "id": "Apakah kamu mau berenang di kolam renang?",
-                  "en": "Want to swim at the pool?"
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "invite-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "masenka",
-              "words": ["together", "play-masenka"],
-              "jp": "いっしょにあそびませんか",
-              "meaning": {
-                "id": "Apakah kamu mau main bareng?",
-                "en": "Want to hang out?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "masenka",
-                "words": ["together", "play-masenka"],
-                "jp": "いっしょにあそびませんか",
-                "meaning": {
-                  "id": "Apakah kamu mau main bareng?",
-                  "en": "Want to hang out?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "masenka",
-                "words": ["pool", "swim-masenka"],
-                "jp": "プールでおよぎませんか",
-                "meaning": {
-                  "id": "Apakah kamu mau berenang di kolam renang?",
-                  "en": "Want to swim at the pool?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "masenka",
-                "words": ["tomorrow", "tennis", "do-masenka"],
-                "jp": "あしたテニスをしませんか",
-                "meaning": {
-                  "id": "Apakah besok kamu mau main tenis?",
-                  "en": "Want to play tennis tomorrow?"
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "lets-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "mashou",
-              "words": ["cinema", "go-mashou"],
-              "jp": "えいがかんにいきましょう",
-              "meaning": {
-                "id": "Ayo pergi ke bioskop.",
-                "en": "Let's go to the cinema."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mashou",
-                "words": ["cinema", "go-mashou"],
-                "jp": "えいがかんにいきましょう",
-                "meaning": {
-                  "id": "Ayo pergi ke bioskop.",
-                  "en": "Let's go to the cinema."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mashou",
-                "words": ["coffee", "drink-mashou"],
-                "jp": "コーヒーをのみましょう",
-                "meaning": {
-                  "id": "Ayo minum kopi.",
-                  "en": "Let's have coffee."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mashou",
-                "words": ["movie", "watch-mashou"],
-                "jp": "えいがをみましょう",
-                "meaning": {
-                  "id": "Ayo nonton film.",
-                  "en": "Let's watch a movie."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-mi",
           "kind": "carrier",
           "target": "watch-v",
@@ -688,24 +538,40 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["train", "school", "go-masu"],
-          "jp": "でんしゃでがっこうにいきます",
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "jp": "としょかんでべんきょうします",
           "choices": [
             {
-              "id": "Saya pergi ke sekolah naik kereta.",
-              "en": "I go to school by train."
+              "id": "Saya belajar di perpustakaan.",
+              "en": "I study at the library."
             },
             {
-              "id": "Saya naik shinkansen.",
-              "en": "I'm going by bullet train."
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
             },
             {
-              "id": "Saya naik kereta di stasiun.",
-              "en": "I get on the train at the station."
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
             }
           ],
           "answer": 0,
           "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["train", "school", "go-masu"],
+          "trains": "de-tool",
+          "meaning": {
+            "id": "Saya pergi ke sekolah naik kereta.",
+            "en": "I go to school by train."
+          },
+          "tokens": ["でんしゃ", "で", "がっこう", "に", "いきます"],
+          "distractors": ["えいがかん"],
+          "alternatives": [["がっこう", "に", "でんしゃ", "で", "いきます"]],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -731,8 +597,87 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["airplane", "japan", "go-masu"],
+          "trains": "de-tool",
+          "meaning": {
+            "id": "Saya pergi ke Jepang naik pesawat.",
+            "en": "I go to Japan by plane."
+          },
+          "before": "ひこうき",
+          "after": "にほんにいきます",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-11-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "jp": "えきでおります",
+          "choices": [
+            {
+              "id": "Saya turun di stasiun.",
+              "en": "I get off at the station."
+            },
+            {
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
+            },
+            {
+              "id": "Saya tiba di stasiun jam delapan.",
+              "en": "I arrive at the station at eight."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "jp": "としょかんでべんきょうします",
+          "choices": [
+            {
+              "id": "Saya belajar di perpustakaan.",
+              "en": "I study at the library."
+            },
+            {
+              "id": "Saya naik kereta di stasiun.",
+              "en": "I get on the train at the station."
+            },
+            {
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["train", "school", "go-masu"],
+          "trains": "de-tool",
+          "meaning": {
+            "id": "Saya pergi ke sekolah naik kereta.",
+            "en": "I go to school by train."
+          },
+          "before": "でんしゃ",
+          "after": "がっこうにいきます",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-04-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["airplane", "japan", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya pergi ke Jepang naik pesawat.",
             "en": "I go to Japan by plane."
@@ -741,42 +686,6 @@
           "distractors": ["おんがく"],
           "alternatives": [["にほん", "に", "ひこうき", "で", "いきます"]],
           "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["bicycle", "park", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke taman naik sepeda.",
-            "en": "I go to the park by bike."
-          },
-          "before": "じてんしゃ",
-          "after": "こうえんにいきます",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["train", "school", "go-masu"],
-          "jp": "でんしゃでがっこうにいきます",
-          "choices": [
-            {
-              "id": "Saya pergi ke sekolah naik kereta.",
-              "en": "I go to school by train."
-            },
-            {
-              "id": "Saya naik shinkansen.",
-              "en": "I'm going by bullet train."
-            },
-            {
-              "id": "Saya naik kereta di stasiun.",
-              "en": "I get on the train at the station."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -802,8 +711,33 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "de-place"],
+          "jp": "えきでおります",
+          "choices": [
+            {
+              "id": "Saya turun di stasiun.",
+              "en": "I get off at the station."
+            },
+            {
+              "id": "Saya naik kereta di stasiun.",
+              "en": "I get on the train at the station."
+            },
+            {
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
+            }
+          ],
+          "answer": 0,
+          "key": "one-10-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["taxi", "house", "return-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya pulang naik taksi.",
             "en": "I go home by taxi."
@@ -815,110 +749,36 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["library", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar di perpustakaan.",
-            "en": "I study at the library."
-          },
-          "before": "としょかん",
-          "after": "べんきょうします",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "one-32-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["music"],
-          "jp": "おんがく",
-          "choices": [
-            {
-              "id": "musik",
-              "en": "music"
-            },
-            {
-              "id": "bioskop",
-              "en": "cinema"
-            },
-            {
-              "id": "lurus",
-              "en": "straight"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sports"],
-          "jp": "スポーツ",
-          "choices": [
-            {
-              "id": "olahraga",
-              "en": "sports"
-            },
-            {
-              "id": "bioskop",
-              "en": "cinema"
-            },
-            {
-              "id": "musik",
-              "en": "music"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["taxi", "house", "return-masu"],
-          "meaning": {
-            "id": "Saya pulang naik taksi.",
-            "en": "I go home by taxi."
-          },
-          "before": "タクシー",
-          "after": "いえにかえります",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "one-25-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["train", "school", "go-masu"],
+          "words": ["bicycle", "park", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
-            "id": "Saya pergi ke sekolah naik kereta.",
-            "en": "I go to school by train."
+            "id": "Saya pergi ke taman naik sepeda.",
+            "en": "I go to the park by bike."
           },
-          "tokens": ["でんしゃ", "で", "がっこう", "に", "いきます"],
-          "distractors": ["えいがかん"],
-          "alternatives": [["がっこう", "に", "でんしゃ", "で", "いきます"]],
+          "tokens": ["じてんしゃ", "で", "こうえん", "に", "いきます"],
+          "distractors": ["テニス"],
+          "alternatives": [["こうえん", "に", "じてんしゃ", "で", "いきます"]],
           "key": "one-42-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["airplane", "japan", "go-masu"],
-          "jp": "ひこうきでにほんにいきます",
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
           "meaning": {
-            "id": "Saya pergi ke Jepang naik pesawat.",
-            "en": "I go to Japan by plane."
+            "id": "Saya belajar di perpustakaan.",
+            "en": "I study at the library."
           },
-          "decoys": [
-            {
-              "id": "musik",
-              "en": "music"
-            }
-          ],
-          "key": "one-43-l06j"
+          "tokens": ["としょかん", "で", "べんきょうします"],
+          "distractors": ["テニス"],
+          "key": "one-44-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["park", "walk-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya berjalan kaki di taman.",
             "en": "I walk in the park."
@@ -933,56 +793,19 @@
           "kind": "drill",
           "type": "L06",
           "words": ["bicycle", "park", "go-masu"],
+          "trains": "de-tool",
+          "jp": "じてんしゃでこうえんにいきます",
           "meaning": {
             "id": "Saya pergi ke taman naik sepeda.",
             "en": "I go to the park by bike."
           },
-          "tokens": ["じてんしゃ", "で", "こうえん", "に", "いきます"],
-          "distractors": ["テニス"],
-          "alternatives": [["こうえん", "に", "じてんしゃ", "で", "いきます"]],
-          "key": "one-44-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["train", "school", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke sekolah naik kereta.",
-            "en": "I go to school by train."
-          },
-          "choices": [
-            "でんしゃでがっこうにいきます",
-            "しんかんせんでいきます",
-            "えきででんしゃにのります"
+          "decoys": [
+            {
+              "id": "tenis",
+              "en": "tennis"
+            }
           ],
-          "answer": 0,
-          "key": "one-50-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["library", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar di perpustakaan.",
-            "en": "I study at the library."
-          },
-          "tokens": ["としょかん", "で", "べんきょうします"],
-          "distractors": ["テニス"],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["bus", "bus-stop", "stop-masu"],
-          "meaning": {
-            "id": "Busnya berhenti di halte.",
-            "en": "The bus stops at the bus stop."
-          },
-          "before": "バス",
-          "after": "バスていでとまります",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-56-l09"
+          "key": "one-43-l06j"
         },
         {
           "kind": "drill",
@@ -999,19 +822,81 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["park", "walk-masu"],
-          "jp": "こうえんであるきます",
+          "words": ["taxi", "house", "return-masu"],
+          "trains": "de-tool",
+          "jp": "タクシーでいえにかえります",
           "meaning": {
-            "id": "Saya berjalan kaki di taman.",
-            "en": "I walk in the park."
+            "id": "Saya pulang naik taksi.",
+            "en": "I go home by taxi."
           },
           "decoys": [
             {
-              "id": "film",
-              "en": "movie"
+              "id": "musik",
+              "en": "music"
             }
           ],
-          "key": "one-47-l06j"
+          "key": "one-45-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["bus", "bus-stop", "stop-masu"],
+          "trains": "de-place",
+          "meaning": {
+            "id": "Busnya berhenti di halte.",
+            "en": "The bus stops at the bus stop."
+          },
+          "before": "バス",
+          "after": "バスていでとまります",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-56-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "meaning": {
+            "id": "Saya belajar di perpustakaan.",
+            "en": "I study at the library."
+          },
+          "choices": [
+            "としょかんでべんきょうします",
+            "こうえんであるきます",
+            "としょかんにいきます"
+          ],
+          "answer": 0,
+          "key": "one-50-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "meaning": {
+            "id": "Saya turun di stasiun.",
+            "en": "I get off at the station."
+          },
+          "tokens": ["えき", "で", "おります"],
+          "distractors": ["おんがく"],
+          "key": "one-46-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["friend", "park", "go-masu"],
+          "trains": "to",
+          "meaning": {
+            "id": "Saya pergi ke taman dengan teman.",
+            "en": "I go to the park with a friend."
+          },
+          "before": "ともだち",
+          "after": "こうえんにいきます",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "one-60-l09"
         },
         {
           "kind": "drill",
@@ -1028,19 +913,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["station", "get-off-masu"],
-          "meaning": {
-            "id": "Saya turun di stasiun.",
-            "en": "I get off at the station."
-          },
-          "tokens": ["えき", "で", "おります"],
-          "distractors": ["おんがく"],
-          "key": "one-48-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["tomorrow", "tennis", "do-masenka"],
+          "trains": "masenka",
           "meaning": {
             "id": "Apakah besok kamu mau main tenis?",
             "en": "Want to play tennis tomorrow?"
@@ -1065,6 +939,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["park", "walk-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya berjalan kaki di taman.",
             "en": "I walk in the park."
@@ -1076,24 +951,27 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["airplane", "japan", "go-masu"],
+          "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
           "meaning": {
-            "id": "Saya pergi ke Jepang naik pesawat.",
-            "en": "I go to Japan by plane."
+            "id": "Saya turun di stasiun.",
+            "en": "I get off at the station."
           },
-          "choices": ["ひこうきでにほんにいきます", "しんかんせんでいきます", "くるまでいきます"],
+          "choices": ["えきでおります", "こうえんであるきます", "はちじにえきにつきます"],
           "answer": 0,
           "key": "one-101-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tomorrow", "station", "go-masu"],
+          "words": ["library", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Besok saya pergi ke stasiun.",
-            "en": "I'm going to the station tomorrow."
+            "id": "Saya pergi ke perpustakaan.",
+            "en": "I'm going to the library."
           },
-          "before": "あしたえき",
+          "before": "としょかん",
           "after": "いきます",
           "choices": ["に", "は", "も"],
           "answer": 0,
@@ -1102,20 +980,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tomorrow", "tennis", "do-masenka"],
-          "jp": "あしたテニスをしませんか",
+          "words": ["park", "walk-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "to"],
+          "jp": "こうえんであるきます",
           "choices": [
             {
-              "id": "Apakah besok kamu mau main tenis?",
-              "en": "Want to play tennis tomorrow?"
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
             },
             {
-              "id": "Apakah kamu mau main bareng?",
-              "en": "Want to hang out?"
+              "id": "Saya naik kereta di stasiun.",
+              "en": "I get on the train at the station."
             },
             {
-              "id": "Besok saya pergi ke stasiun.",
-              "en": "I'm going to the station tomorrow."
+              "id": "Saya pergi ke taman dengan teman.",
+              "en": "I go to the park with a friend."
             }
           ],
           "answer": 0,
@@ -1124,20 +1004,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sports"],
-          "jp": "スポーツ",
+          "words": ["music"],
+          "jp": "おんがく",
           "choices": [
             {
-              "id": "olahraga",
-              "en": "sports"
+              "id": "musik",
+              "en": "music"
             },
             {
               "id": "bersama",
               "en": "together"
             },
             {
-              "id": "kafe",
-              "en": "coffee shop"
+              "id": "bioskop",
+              "en": "cinema"
             }
           ],
           "answer": 0,
@@ -1159,6 +1039,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["together", "movie", "watch-masenka"],
+          "trains": "masenka",
           "meaning": {
             "id": "Apakah kamu mau nonton film bersama?",
             "en": "Want to watch a movie together?"
@@ -1184,6 +1065,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["together", "play-masenka"],
+          "trains": "masenka",
           "meaning": {
             "id": "Apakah kamu mau main bareng?",
             "en": "Want to hang out?"
@@ -1194,37 +1076,23 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["bicycle", "park", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke taman naik sepeda.",
-            "en": "I go to the park by bike."
-          },
-          "choices": [
-            "じてんしゃでこうえんにいきます",
-            "しんかんせんでいきます",
-            "かぞくといきます"
-          ],
-          "answer": 0,
-          "key": "one-141-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["together", "play-masenka"],
-          "jp": "いっしょにあそびませんか",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "えいがをみましょう",
           "choices": [
             {
-              "id": "Apakah kamu mau main bareng?",
-              "en": "Want to hang out?"
+              "id": "Ayo nonton film.",
+              "en": "Let's watch a movie."
             },
             {
-              "id": "Apakah besok kamu mau main tenis?",
-              "en": "Want to play tennis tomorrow?"
+              "id": "Ayo pergi ke bioskop.",
+              "en": "Let's go to the cinema."
             },
             {
-              "id": "Ayo makan bersama.",
-              "en": "Let's eat together."
+              "id": "Apakah kamu mau nonton film bersama?",
+              "en": "Want to watch a movie together?"
             }
           ],
           "answer": 0,
@@ -1232,8 +1100,27 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["park", "walk-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "to"],
+          "meaning": {
+            "id": "Saya berjalan kaki di taman.",
+            "en": "I walk in the park."
+          },
+          "choices": [
+            "こうえんであるきます",
+            "としょかんでべんきょうします",
+            "ともだちとこうえんにいきます"
+          ],
+          "answer": 0,
+          "key": "one-141-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["tomorrow", "tennis", "do-masenka"],
+          "trains": "masenka",
           "meaning": {
             "id": "Apakah besok kamu mau main tenis?",
             "en": "Want to play tennis tomorrow?"
@@ -1282,6 +1169,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
           "meaning": {
             "id": "Ayo nonton film.",
             "en": "Let's watch a movie."
@@ -1294,6 +1182,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["together", "movie", "watch-masenka"],
+          "trains": "masenka",
           "jp": "いっしょにえいがをみませんか",
           "meaning": {
             "id": "Apakah kamu mau nonton film bersama?",
@@ -1309,37 +1198,15 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["taxi", "house", "return-masu"],
-          "meaning": {
-            "id": "Saya pulang naik taksi.",
-            "en": "I go home by taxi."
-          },
-          "choices": ["タクシーでいえにかえります", "しんかんせんでいきます", "くるまでいきます"],
-          "answer": 0,
-          "key": "one-181-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["together", "eat-mashou"],
-          "meaning": {
-            "id": "Ayo makan bersama.",
-            "en": "Let's eat together."
-          },
-          "tokens": ["いっしょ", "に", "たべましょう"],
-          "distractors": ["スポーツ"],
-          "key": "one-173-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["movie", "watch-mashou"],
-          "jp": "えいがをみましょう",
+          "words": ["together", "eat-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "いっしょにたべましょう",
           "choices": [
             {
-              "id": "Ayo nonton film.",
-              "en": "Let's watch a movie."
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
             },
             {
               "id": "Ayo pergi ke bioskop.",
@@ -1357,6 +1224,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "tennis", "do-masenka"],
+          "trains": "masenka",
           "jp": "あしたテニスをしませんか",
           "meaning": {
             "id": "Apakah besok kamu mau main tenis?",
@@ -1372,8 +1240,40 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["bus", "bus-stop", "stop-masu"],
+          "trains": "de-place",
+          "meaning": {
+            "id": "Busnya berhenti di halte.",
+            "en": "The bus stops at the bus stop."
+          },
+          "choices": [
+            "バスはバスていでとまります",
+            "バスはバスていからでます",
+            "バスはバスていでとまりません"
+          ],
+          "answer": 0,
+          "choiceTrains": ["kara-kuru"],
+          "key": "one-181-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cinema", "go-mashou"],
+          "trains": "mashou",
+          "meaning": {
+            "id": "Ayo pergi ke bioskop.",
+            "en": "Let's go to the cinema."
+          },
+          "tokens": ["えいがかん", "に", "いきましょう"],
+          "distractors": ["きっさてん"],
+          "key": "one-175-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["together", "play-masenka"],
+          "trains": "masenka",
           "meaning": {
             "id": "Apakah kamu mau main bareng?",
             "en": "Want to hang out?"
@@ -1387,20 +1287,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["airplane", "japan", "go-masu"],
-          "jp": "ひこうきでにほんにいきます",
+          "words": ["park", "walk-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "to"],
+          "jp": "こうえんであるきます",
           "choices": [
             {
-              "id": "Saya pergi ke Jepang naik pesawat.",
-              "en": "I go to Japan by plane."
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
             },
             {
-              "id": "Saya naik shinkansen.",
-              "en": "I'm going by bullet train."
+              "id": "Saya belajar di perpustakaan.",
+              "en": "I study at the library."
             },
             {
-              "id": "Saya naik mobil.",
-              "en": "I'm going by car."
+              "id": "Saya pergi ke taman dengan teman.",
+              "en": "I go to the park with a friend."
             }
           ],
           "answer": 0,
@@ -1421,20 +1323,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tennis"],
-          "jp": "テニス",
+          "words": ["sports"],
+          "jp": "スポーツ",
           "choices": [
             {
-              "id": "tenis",
-              "en": "tennis"
+              "id": "olahraga",
+              "en": "sports"
             },
             {
               "id": "bersama",
               "en": "together"
             },
             {
-              "id": "restoran",
-              "en": "restaurant"
+              "id": "kafe",
+              "en": "coffee shop"
             }
           ],
           "answer": 0,
@@ -1443,14 +1345,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["library", "go-masu"],
+          "words": ["town", "go-masu"],
+          "trains": "he-iku",
           "meaning": {
-            "id": "Saya pergi ke perpustakaan.",
-            "en": "I'm going to the library."
+            "id": "Saya pergi ke kota.",
+            "en": "I'm going into town."
           },
-          "before": "としょかん",
+          "before": "まち",
           "after": "いきます",
-          "choices": ["に", "は", "も"],
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-191-l09"
         }
@@ -1465,16 +1368,16 @@
           "exercises": [
             "fun-words",
             "one-01-l03",
+            "one-02-l06",
             "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
+            "one-11-l09",
+            "one-08-l03",
             "one-03-l02",
+            "one-04-l09",
+            "one-09-l06",
             "one-06-l03",
-            "one-23-l06",
-            "one-32-l09",
-            "one-13-l03",
-            "one-21-l02",
-            "one-25-l09"
+            "one-10-l02",
+            "one-23-l06"
           ]
         },
         {
@@ -1486,16 +1389,16 @@
           "exercises": [
             "one-42-l06",
             "place-words",
-            "one-43-l06j",
-            "one-52-l09",
             "one-44-l06",
+            "one-52-l09",
+            "one-43-l06j",
+            "one-53-l04",
+            "one-45-l06j",
+            "one-56-l09",
             "one-50-l04",
             "one-46-l06",
-            "one-56-l09",
-            "one-53-l04",
-            "one-47-l06j",
-            "one-57-l04",
-            "one-48-l06"
+            "one-60-l09",
+            "one-57-l04"
           ]
         },
         {
@@ -1543,9 +1446,7 @@
             "one-94-l06",
             "one-92-l07",
             "one-98-l06",
-            "invite-listen",
             "invite-words",
-            "invite-read",
             "one-101-l04",
             "one-111-l09",
             "one-100-l02",
@@ -1595,10 +1496,9 @@
             "one-131-l06",
             "one-132-l07",
             "one-134-l06",
-            "lets-read",
             "lets-words",
-            "one-141-l04",
             "one-140-l02",
+            "one-141-l04",
             "one-142-l09",
             "carrier-mi",
             "one-145-l04",
@@ -1611,10 +1511,10 @@
             "one-171-l06",
             "move-words",
             "one-172-l06j",
-            "one-181-l04",
-            "one-173-l06",
             "one-180-l02",
             "one-174-l06j",
+            "one-181-l04",
+            "one-175-l06",
             "one-182-l09",
             "one-183-l03",
             "one-185-l04",
@@ -1737,12 +1637,12 @@
             ],
             [
               {
-                "pattern": "mashouka",
-                "words": ["eat-mashouka"],
-                "jp": "なにをたべましょうか",
+                "pattern": null,
+                "words": ["nanji"],
+                "jp": "なんじですか",
                 "meaning": {
-                  "id": "Kita makan apa?",
-                  "en": "What shall we eat?"
+                  "id": "Jam berapa?",
+                  "en": "What time is it?"
                 }
               }
             ]
@@ -1799,106 +1699,6 @@
           ]
         },
         {
-          "key": "ka-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ka",
-              "words": ["hitori", "futari"],
-              "jp": "ひとりかふたりです",
-              "meaning": {
-                "id": "Satu atau dua orang.",
-                "en": "One or two people."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ka",
-                "words": ["hitori", "futari"],
-                "jp": "ひとりかふたりです",
-                "meaning": {
-                  "id": "Satu atau dua orang.",
-                  "en": "One or two people."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ka",
-                "words": ["tea", "coffee", "drink-mashou"],
-                "jp": "おちゃかコーヒーをのみましょう",
-                "meaning": {
-                  "id": "Ayo minum teh atau kopi.",
-                  "en": "Let's have tea or coffee."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ka",
-                "words": ["coffee", "juice", "drink-masu"],
-                "jp": "コーヒーかジュースをのみます",
-                "meaning": {
-                  "id": "Saya minum kopi atau jus.",
-                  "en": "I drink coffee or juice."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "lets2-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "mashou",
-              "words": ["soredewa", "station", "meet-mashou"],
-              "jp": "それではえきであいましょう",
-              "meaning": {
-                "id": "Kalau begitu, ayo bertemu di stasiun.",
-                "en": "Well then, let's meet at the station."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mashou",
-                "words": ["soredewa", "station", "meet-mashou"],
-                "jp": "それではえきであいましょう",
-                "meaning": {
-                  "id": "Kalau begitu, ayo bertemu di stasiun.",
-                  "en": "Well then, let's meet at the station."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mashou",
-                "words": ["jaa", "park", "run-mashou"],
-                "jp": "じゃあこうえんではしりましょう",
-                "meaning": {
-                  "id": "Kalau begitu, ayo lari di taman.",
-                  "en": "So let's run in the park."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mashou",
-                "words": ["park", "stroll-mashou"],
-                "jp": "こうえんでさんぽしましょう",
-                "meaning": {
-                  "id": "Ayo jalan-jalan di taman.",
-                  "en": "Let's take a walk in the park."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "mashouka-guided",
           "kind": "write",
           "target": "mashouka",
@@ -1947,6 +1747,82 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["who", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["to", "de-tool"],
+          "jp": "だれといきますか",
+          "choices": [
+            {
+              "id": "Pergi dengan siapa?",
+              "en": "Who are you going with?"
+            },
+            {
+              "id": "Dengan keluarga.",
+              "en": "With my family."
+            },
+            {
+              "id": "Pergi naik apa?",
+              "en": "How are you going?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-222-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hitori", "futari"],
+          "trains": "ka",
+          "meaning": {
+            "id": "Satu atau dua orang.",
+            "en": "One or two people."
+          },
+          "tokens": ["ひとり", "か", "ふたり", "です"],
+          "distractors": ["あそぶ"],
+          "key": "two-228-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["coffee", "juice", "drink-masu"],
+          "trains": "ka",
+          "meaning": {
+            "id": "Saya minum kopi atau jus.",
+            "en": "I drink coffee or juice."
+          },
+          "before": "コーヒーかジュース",
+          "after": "のみます",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-223-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "えいがをみましょう",
+          "choices": [
+            {
+              "id": "Ayo nonton film.",
+              "en": "Let's watch a movie."
+            },
+            {
+              "id": "Ayo pergi ke bioskop.",
+              "en": "Let's go to the cinema."
+            },
+            {
+              "id": "Apakah kamu mau nonton film bersama?",
+              "en": "Want to watch a movie together?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-220-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["meet-v"],
           "jp": "あう",
           "choices": [
@@ -1968,99 +1844,55 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["hitori", "futari"],
-          "meaning": {
-            "id": "Satu atau dua orang.",
-            "en": "One or two people."
-          },
-          "tokens": ["ひとり", "か", "ふたり", "です"],
-          "distractors": ["あそぶ"],
-          "key": "two-228-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["coffee", "juice", "drink-masu"],
+          "words": ["together", "eat-mashou"],
+          "trains": "mashou",
           "meaning": {
-            "id": "Saya minum kopi atau jus.",
-            "en": "I drink coffee or juice."
+            "id": "Ayo makan bersama.",
+            "en": "Let's eat together."
           },
-          "before": "コーヒーかジュース",
-          "after": "のみます",
-          "choices": ["を", "も", "の"],
+          "before": "いっしょ",
+          "after": "たべましょう",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-223-l09"
+          "key": "two-230-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["together", "movie", "watch-masenka"],
-          "jp": "いっしょにえいがをみませんか",
-          "choices": [
-            {
-              "id": "Apakah kamu mau nonton film bersama?",
-              "en": "Want to watch a movie together?"
-            },
-            {
-              "id": "Apakah kamu mau main bareng?",
-              "en": "Want to hang out?"
-            },
-            {
-              "id": "Ayo nonton film.",
-              "en": "Let's watch a movie."
-            }
-          ],
-          "answer": 0,
-          "key": "two-227-l03"
+          "type": "L06",
+          "words": ["bus", "bus-stop", "stop-masu"],
+          "trains": "de-place",
+          "meaning": {
+            "id": "Busnya berhenti di halte.",
+            "en": "The bus stops at the bus stop."
+          },
+          "tokens": ["バス", "は", "バスてい", "で", "とまります"],
+          "distractors": ["あそぶ"],
+          "key": "two-242-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["together", "eat-mashou"],
-          "jp": "いっしょにたべましょう",
+          "words": ["friend", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["to", "to"],
+          "jp": "ともだちといきます",
           "choices": [
             {
-              "id": "Ayo makan bersama.",
-              "en": "Let's eat together."
+              "id": "Dengan teman.",
+              "en": "With a friend."
             },
             {
-              "id": "Ayo pergi ke bioskop.",
-              "en": "Let's go to the cinema."
+              "id": "Dengan keluarga.",
+              "en": "With my family."
             },
             {
-              "id": "Apakah kamu mau nonton film bersama?",
-              "en": "Want to watch a movie together?"
+              "id": "Saya pergi ke taman dengan teman.",
+              "en": "I go to the park with a friend."
             }
           ],
           "answer": 0,
           "key": "two-229-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cinema", "go-mashou"],
-          "meaning": {
-            "id": "Ayo pergi ke bioskop.",
-            "en": "Let's go to the cinema."
-          },
-          "tokens": ["えいがかん", "に", "いきましょう"],
-          "distractors": ["はしる"],
-          "key": "two-235-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hospital", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke rumah sakit.",
-            "en": "I'm going to the hospital."
-          },
-          "before": "びょういん",
-          "after": "いきます",
-          "choices": ["へ", "は", "も"],
-          "answer": 0,
-          "key": "two-244-l09"
         },
         {
           "kind": "drill",
@@ -2086,6 +1918,182 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["coffee", "juice", "drink-masu"],
+          "trains": "ka",
+          "meaning": {
+            "id": "Saya minum kopi atau jus.",
+            "en": "I drink coffee or juice."
+          },
+          "tokens": ["コーヒー", "か", "ジュース", "を", "のみます"],
+          "distractors": ["はしる"],
+          "key": "two-255-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hitori", "futari"],
+          "trains": "ka",
+          "jp": "ひとりかふたりです",
+          "meaning": {
+            "id": "Satu atau dua orang.",
+            "en": "One or two people."
+          },
+          "decoys": [
+            {
+              "id": "bermain",
+              "en": "to play"
+            }
+          ],
+          "key": "two-258-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["coffee", "juice", "drink-masu"],
+          "trains": "ka",
+          "jp": "コーヒーかジュースをのみます",
+          "meaning": {
+            "id": "Saya minum kopi atau jus.",
+            "en": "I drink coffee or juice."
+          },
+          "decoys": [
+            {
+              "id": "berlari",
+              "en": "to run"
+            }
+          ],
+          "key": "two-256-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["station", "meet-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "ni-iku"],
+          "meaning": {
+            "id": "Bagaimana kalau bertemu di stasiun?",
+            "en": "Shall we meet at the station?"
+          },
+          "choices": ["えきであいましょうか", "なんじにあいましょうか", "はちじにえきにつきます"],
+          "answer": 0,
+          "key": "two-263-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["nanji", "meet-mashouka"],
+          "trains": "mashouka",
+          "meaning": {
+            "id": "Kita bertemu jam berapa?",
+            "en": "What time shall we meet?"
+          },
+          "before": "なんじ",
+          "after": "あいましょうか",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-269-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["together", "eat-mashou"],
+          "trains": "mashou",
+          "meaning": {
+            "id": "Ayo makan bersama.",
+            "en": "Let's eat together."
+          },
+          "tokens": ["いっしょ", "に", "たべましょう"],
+          "distractors": ["さんぽする"],
+          "key": "two-261-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meet-v"],
+          "meaning": {
+            "id": "bertemu",
+            "en": "to meet"
+          },
+          "choices": ["あう", "かう", "あらう"],
+          "answer": 0,
+          "key": "two-266-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["where", "come-masu"],
+          "trains": "kara-kuru",
+          "meaning": {
+            "id": "Datang dari mana?",
+            "en": "Where are you coming from?"
+          },
+          "before": "どこ",
+          "after": "きますか",
+          "choices": ["から", "は", "も"],
+          "answer": 0,
+          "key": "two-273-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eat-mashouka"],
+          "trains": "mashouka",
+          "jp": "なにをたべましょうか",
+          "meaning": {
+            "id": "Kita makan apa?",
+            "en": "What shall we eat?"
+          },
+          "decoys": [
+            {
+              "id": "bertemu",
+              "en": "to meet"
+            }
+          ],
+          "key": "two-262-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "meet-mashouka"],
+          "trains": "mashouka",
+          "meaning": {
+            "id": "Bagaimana kalau bertemu di stasiun?",
+            "en": "Shall we meet at the station?"
+          },
+          "tokens": ["えき", "で", "あいましょうか"],
+          "distractors": ["かう"],
+          "key": "two-298-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["friend", "park", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["de-place", "to"],
+          "meaning": {
+            "id": "Saya pergi ke taman dengan teman.",
+            "en": "I go to the park with a friend."
+          },
+          "choices": ["ともだちとこうえんにいきます", "こうえんであるきます", "ともだちといきます"],
+          "answer": 0,
+          "key": "two-308-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nanji", "meet-mashouka"],
+          "trains": "mashouka",
+          "meaning": {
+            "id": "Kita bertemu jam berapa?",
+            "en": "What time shall we meet?"
+          },
+          "tokens": ["なんじ", "に", "あいましょうか"],
+          "distractors": ["あそぶ"],
+          "key": "two-301-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["stroll-v"],
           "jp": "さんぽする",
@@ -2104,141 +2112,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-233-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["coffee", "juice", "drink-masu"],
-          "meaning": {
-            "id": "Saya minum kopi atau jus.",
-            "en": "I drink coffee or juice."
-          },
-          "tokens": ["コーヒー", "か", "ジュース", "を", "のみます"],
-          "distractors": ["はしる"],
-          "key": "two-255-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hitori", "futari"],
-          "jp": "ひとりかふたりです",
-          "meaning": {
-            "id": "Satu atau dua orang.",
-            "en": "One or two people."
-          },
-          "decoys": [
-            {
-              "id": "bermain",
-              "en": "to play"
-            }
-          ],
-          "key": "two-258-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["coffee", "juice", "drink-masu"],
-          "jp": "コーヒーかジュースをのみます",
-          "meaning": {
-            "id": "Saya minum kopi atau jus.",
-            "en": "I drink coffee or juice."
-          },
-          "decoys": [
-            {
-              "id": "berlari",
-              "en": "to run"
-            }
-          ],
-          "key": "two-256-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["station", "meet-mashouka"],
-          "meaning": {
-            "id": "Bagaimana kalau bertemu di stasiun?",
-            "en": "Shall we meet at the station?"
-          },
-          "before": "えき",
-          "after": "あいましょうか",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "two-265-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meet-v"],
-          "meaning": {
-            "id": "bertemu",
-            "en": "to meet"
-          },
-          "choices": ["あう", "かう", "あらう"],
-          "answer": 0,
-          "key": "two-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nanji", "meet-mashouka"],
-          "meaning": {
-            "id": "Kita bertemu jam berapa?",
-            "en": "What time shall we meet?"
-          },
-          "tokens": ["なんじ", "に", "あいましょうか"],
-          "distractors": ["あそぶ"],
-          "key": "two-259-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["town", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke kota.",
-            "en": "I'm going into town."
-          },
-          "before": "まち",
-          "after": "いきます",
-          "choices": ["へ", "は", "も"],
-          "answer": 0,
-          "key": "two-273-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["stroll-v"],
-          "meaning": {
-            "id": "jalan-jalan",
-            "en": "to take a walk"
-          },
-          "choices": ["さんぽする", "はしる", "まがる"],
-          "answer": 0,
-          "key": "two-270-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bus", "bus-stop", "stop-masu"],
-          "meaning": {
-            "id": "Busnya berhenti di halte.",
-            "en": "The bus stops at the bus stop."
-          },
-          "tokens": ["バス", "は", "バスてい", "で", "とまります"],
-          "distractors": ["あそぶ"],
-          "key": "two-261-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "meet-mashouka"],
-          "meaning": {
-            "id": "Bagaimana kalau bertemu di stasiun?",
-            "en": "Shall we meet at the station?"
-          },
-          "tokens": ["えき", "で", "あいましょうか"],
-          "distractors": ["かう"],
-          "key": "two-298-l06"
+          "key": "two-313-l02"
         },
         {
           "kind": "write",
@@ -2255,24 +2129,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["eat-mashouka"],
-          "jp": "なにをたべましょうか",
-          "meaning": {
-            "id": "Kita makan apa?",
-            "en": "What shall we eat?"
-          },
-          "decoys": [
-            {
-              "id": "bertemu",
-              "en": "to meet"
-            }
-          ],
-          "key": "two-302-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["station", "meet-mashouka"],
+          "trains": "mashouka",
           "jp": "えきであいましょうか",
           "meaning": {
             "id": "Bagaimana kalau bertemu di stasiun?",
@@ -2288,52 +2146,15 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["coffee", "juice", "drink-masu"],
-          "jp": "コーヒーかジュースをのみます",
-          "choices": [
-            {
-              "id": "Saya minum kopi atau jus.",
-              "en": "I drink coffee or juice."
-            },
-            {
-              "id": "Satu atau dua orang.",
-              "en": "One or two people."
-            },
-            {
-              "id": "Siang saya minum kopi.",
-              "en": "I drink coffee at noon."
-            }
-          ],
-          "answer": 0,
-          "key": "two-307-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["library", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar di perpustakaan.",
-            "en": "I study at the library."
-          },
-          "choices": [
-            "としょかんでべんきょうします",
-            "えきででんしゃにのります",
-            "バスはバスていでとまります"
-          ],
-          "answer": 0,
-          "key": "two-308-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["this", "brown", "shoes"],
+          "words": ["summer-break", "when-q"],
+          "trains": "itsu",
           "meaning": {
-            "id": "Ini sepatu cokelat.",
-            "en": "These are brown shoes."
+            "id": "Libur musim panas mulai kapan?",
+            "en": "When does summer break start?"
           },
-          "before": "これ",
-          "after": "ちゃいろのくつです",
+          "before": "なつやすみ",
+          "after": "いつからですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-318-l09"
@@ -2353,29 +2174,32 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["buy-v"],
-          "jp": "かう",
+          "words": ["go-masu"],
+          "trains": "de-tool",
+          "choiceTrains": ["de-tool", "de-tool"],
+          "jp": "なにでいきますか",
           "choices": [
             {
-              "id": "membeli",
-              "en": "to buy"
+              "id": "Pergi naik apa?",
+              "en": "How are you going?"
             },
             {
-              "id": "bertemu",
-              "en": "to meet"
+              "id": "Saya naik shinkansen.",
+              "en": "I'm going by bullet train."
             },
             {
-              "id": "mencuci",
-              "en": "to wash"
+              "id": "Saya naik mobil.",
+              "en": "I'm going by car."
             }
           ],
           "answer": 0,
-          "key": "two-313-l02"
+          "key": "two-316-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["dochira", "buy-mashouka"],
+          "trains": "mashouka",
           "meaning": {
             "id": "Kita beli yang mana?",
             "en": "Which one shall we buy?"
@@ -2388,6 +2212,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["nanji", "meet-mashouka"],
+          "trains": "mashouka",
           "jp": "なんじにあいましょうか",
           "meaning": {
             "id": "Kita bertemu jam berapa?",
@@ -2405,6 +2230,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["station", "meet-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "de-place"],
           "jp": "えきであいましょうか",
           "choices": [
             {
@@ -2427,6 +2254,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["soredewa", "station", "meet-mashou"],
+          "trains": "mashou",
           "meaning": {
             "id": "Kalau begitu, ayo bertemu di stasiun.",
             "en": "Well then, let's meet at the station."
@@ -2438,12 +2266,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["station", "get-off-masu"],
+          "words": ["who", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["to", "de-tool"],
           "meaning": {
-            "id": "Saya turun di stasiun.",
-            "en": "I get off at the station."
+            "id": "Pergi dengan siapa?",
+            "en": "Who are you going with?"
           },
-          "choices": ["えきでおります", "えきででんしゃにのります", "バスはバスていでとまります"],
+          "choices": ["だれといきますか", "かぞくといきます", "なにでいきますか"],
           "answer": 0,
           "key": "two-351-l04"
         },
@@ -2451,6 +2281,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["dochira", "buy-mashouka"],
+          "trains": "mashouka",
           "jp": "どちらをかいましょうか",
           "meaning": {
             "id": "Kita beli yang mana?",
@@ -2463,54 +2294,6 @@
             }
           ],
           "key": "two-344-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bicycle", "park", "go-masu"],
-          "jp": "じてんしゃでこうえんにいきます",
-          "choices": [
-            {
-              "id": "Saya pergi ke taman naik sepeda.",
-              "en": "I go to the park by bike."
-            },
-            {
-              "id": "Saya naik shinkansen.",
-              "en": "I'm going by bullet train."
-            },
-            {
-              "id": "Dengan keluarga.",
-              "en": "With my family."
-            }
-          ],
-          "answer": 0,
-          "key": "two-353-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["soredewa", "station", "meet-mashou"],
-          "meaning": {
-            "id": "Kalau begitu, ayo bertemu di stasiun.",
-            "en": "Well then, let's meet at the station."
-          },
-          "before": "それではえき",
-          "after": "あいましょう",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "two-352-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["car"],
-          "meaning": {
-            "id": "mobil",
-            "en": "car"
-          },
-          "choices": ["くるま", "じゃあ", "プール"],
-          "answer": 0,
-          "key": "two-355-l04"
         },
         {
           "kind": "drill",
@@ -2536,21 +2319,72 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["run-v"],
-          "jp": "はしる",
+          "type": "L09",
+          "words": ["soredewa", "station", "meet-mashou"],
+          "trains": "mashou",
+          "meaning": {
+            "id": "Kalau begitu, ayo bertemu di stasiun.",
+            "en": "Well then, let's meet at the station."
+          },
+          "before": "それではえき",
+          "after": "あいましょう",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "two-352-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["car"],
+          "meaning": {
+            "id": "mobil",
+            "en": "car"
+          },
+          "choices": ["くるま", "じゃあ", "プール"],
+          "answer": 0,
+          "key": "two-355-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["who", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["to", "de-tool"],
+          "jp": "だれといきますか",
           "choices": [
             {
-              "id": "berlari",
-              "en": "to run"
+              "id": "Pergi dengan siapa?",
+              "en": "Who are you going with?"
             },
             {
-              "id": "jalan-jalan",
-              "en": "to take a walk"
+              "id": "Dengan keluarga.",
+              "en": "With my family."
             },
             {
-              "id": "menyeberang",
-              "en": "to cross"
+              "id": "Pergi naik apa?",
+              "en": "How are you going?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-353-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["buy-v"],
+          "jp": "かう",
+          "choices": [
+            {
+              "id": "membeli",
+              "en": "to buy"
+            },
+            {
+              "id": "bertemu",
+              "en": "to meet"
+            },
+            {
+              "id": "mencuci",
+              "en": "to wash"
             }
           ],
           "answer": 0,
@@ -2584,18 +2418,17 @@
             }
           ],
           "exercises": [
-            "ka-read",
             "ka-guided",
             "verb-words",
-            "two-226-l02",
+            "two-222-l02",
             "two-228-l06",
             "two-223-l09",
-            "two-227-l03",
+            "two-220-l03",
+            "two-226-l02",
+            "two-230-l09",
+            "two-242-l06",
             "two-229-l02",
-            "two-235-l06",
-            "two-244-l09",
-            "two-225-l03",
-            "two-233-l02"
+            "two-225-l03"
           ]
         },
         {
@@ -2645,12 +2478,12 @@
             "two-258-l06j",
             "lets2-words",
             "two-256-l06j",
-            "two-265-l09",
+            "two-263-l04",
+            "two-269-l09",
+            "two-261-l06",
             "two-266-l04",
-            "two-259-l06",
             "two-273-l09",
-            "two-270-l04",
-            "two-261-l06"
+            "two-262-l06j"
           ]
         },
         {
@@ -2661,17 +2494,16 @@
           ],
           "exercises": [
             "two-298-l06",
+            "two-308-l04",
+            "two-301-l06",
+            "two-313-l02",
             "two-299-l07",
-            "two-302-l06j",
-            "lets2-read",
             "two-300-l06j",
             "shall-words",
-            "two-307-l02",
-            "two-308-l04",
             "two-318-l09",
             "shall-read",
             "two-312-l04",
-            "two-313-l02"
+            "two-316-l02"
           ]
         },
         {
@@ -2684,10 +2516,10 @@
             "two-343-l06",
             "two-351-l04",
             "two-344-l06j",
-            "two-353-l03",
+            "two-354-l03",
             "two-352-l09",
             "two-355-l04",
-            "two-354-l03",
+            "two-353-l03",
             "two-356-l02"
           ]
         }
@@ -2820,56 +2652,6 @@
           ]
         },
         {
-          "key": "list-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to-ya",
-              "words": ["cinema", "restaurant", "go-masu"],
-              "jp": "えいがかんやレストランにいきます",
-              "meaning": {
-                "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
-                "en": "I go to cinemas, restaurants and so on."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-ya",
-                "words": ["cinema", "restaurant", "go-masu"],
-                "jp": "えいがかんやレストランにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
-                  "en": "I go to cinemas, restaurants and so on."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-ya",
-                "words": ["sweets", "juice", "buy-masu"],
-                "jp": "おかしやジュースをかいます",
-                "meaning": {
-                  "id": "Saya beli kue, jus, dan lain-lain.",
-                  "en": "I buy sweets, juice and so on."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-ya",
-                "words": ["bread", "egg", "eat-masu"],
-                "jp": "パンとたまごをたべます",
-                "meaning": {
-                  "id": "Saya makan roti dan telur.",
-                  "en": "I eat bread and eggs."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "to-guided",
           "kind": "write",
           "target": "to-ya",
@@ -2911,6 +2693,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sweets", "juice", "buy-masu"],
+          "trains": "to-ya",
           "meaning": {
             "id": "Saya beli kue, jus, dan lain-lain.",
             "en": "I buy sweets, juice and so on."
@@ -2924,6 +2707,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["cinema", "restaurant", "go-masu"],
+          "trains": "to-ya",
           "meaning": {
             "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
             "en": "I go to cinemas, restaurants and so on."
@@ -2933,94 +2717,6 @@
           "choices": ["や", "は", "も"],
           "answer": 0,
           "key": "three-414-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bread", "egg", "eat-masu"],
-          "jp": "パンとたまごをたべます",
-          "choices": [
-            {
-              "id": "Saya makan roti dan telur.",
-              "en": "I eat bread and eggs."
-            },
-            {
-              "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
-              "en": "I go to cinemas, restaurants and so on."
-            },
-            {
-              "id": "Saya beli kue, jus, dan lain-lain.",
-              "en": "I buy sweets, juice and so on."
-            }
-          ],
-          "answer": 0,
-          "key": "three-390-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["other"],
-          "jp": "ほか",
-          "choices": [
-            {
-              "id": "yang lain",
-              "en": "other"
-            },
-            {
-              "id": "kue, camilan",
-              "en": "sweets"
-            },
-            {
-              "id": "kolam renang",
-              "en": "pool"
-            }
-          ],
-          "answer": 0,
-          "key": "three-403-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tomorrow", "tennis", "do-masenka"],
-          "jp": "あしたテニスをしませんか",
-          "choices": [
-            {
-              "id": "Apakah besok kamu mau main tenis?",
-              "en": "Want to play tennis tomorrow?"
-            },
-            {
-              "id": "Apakah kamu mau main bareng?",
-              "en": "Want to hang out?"
-            },
-            {
-              "id": "Besok saya pergi ke stasiun.",
-              "en": "I'm going to the station tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "three-411-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["cinema"],
-          "jp": "えいがかん",
-          "choices": [
-            {
-              "id": "bioskop",
-              "en": "cinema"
-            },
-            {
-              "id": "yang lain",
-              "en": "other"
-            },
-            {
-              "id": "restoran",
-              "en": "restaurant"
-            }
-          ],
-          "answer": 0,
-          "key": "three-417-l02"
         },
         {
           "kind": "drill",
@@ -3048,6 +2744,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["bread", "egg", "eat-masu"],
+          "trains": "to-ya",
           "meaning": {
             "id": "Saya makan roti dan telur.",
             "en": "I eat bread and eggs."
@@ -3055,6 +2752,88 @@
           "tokens": ["パン", "と", "たまご", "を", "たべます"],
           "distractors": ["おんがく"],
           "alternatives": [["たまご", "を", "パン", "と", "たべます"]],
+          "key": "three-391-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["cinema", "go-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "to-ya"],
+          "jp": "えいがかんにいきましょう",
+          "choices": [
+            {
+              "id": "Ayo pergi ke bioskop.",
+              "en": "Let's go to the cinema."
+            },
+            {
+              "id": "Kalau begitu, ayo bertemu di stasiun.",
+              "en": "Well then, let's meet at the station."
+            },
+            {
+              "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
+              "en": "I go to cinemas, restaurants and so on."
+            }
+          ],
+          "answer": 0,
+          "key": "three-406-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["together", "eat-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "いっしょにたべましょう",
+          "choices": [
+            {
+              "id": "Ayo makan bersama.",
+              "en": "Let's eat together."
+            },
+            {
+              "id": "Kalau begitu, ayo bertemu di stasiun.",
+              "en": "Well then, let's meet at the station."
+            },
+            {
+              "id": "Apakah kamu mau main bareng?",
+              "en": "Want to hang out?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-404-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["other"],
+          "jp": "ほか",
+          "choices": [
+            {
+              "id": "yang lain",
+              "en": "other"
+            },
+            {
+              "id": "kue, camilan",
+              "en": "sweets"
+            },
+            {
+              "id": "kolam renang",
+              "en": "pool"
+            }
+          ],
+          "answer": 0,
+          "key": "three-403-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["other", "buy-masu"],
+          "meaning": {
+            "id": "Beli apa lagi?",
+            "en": "What else are you buying?"
+          },
+          "tokens": ["ほか", "になにを", "かいます", "か"],
+          "distractors": ["えいがかん"],
           "key": "three-419-l06"
         },
         {
@@ -3072,19 +2851,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["other", "buy-masu"],
-          "meaning": {
-            "id": "Beli apa lagi?",
-            "en": "What else are you buying?"
-          },
-          "tokens": ["ほか", "になにを", "かいます", "か"],
-          "distractors": ["えいがかん"],
-          "key": "three-422-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["bread", "egg", "eat-masu"],
+          "trains": "to-ya",
           "jp": "パンとたまごをたべます",
           "meaning": {
             "id": "Saya makan roti dan telur.",
@@ -3097,6 +2865,24 @@
             }
           ],
           "key": "three-421-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sweets", "juice", "buy-masu"],
+          "trains": "to-ya",
+          "jp": "おかしやジュースをかいます",
+          "meaning": {
+            "id": "Saya beli kue, jus, dan lain-lain.",
+            "en": "I buy sweets, juice and so on."
+          },
+          "decoys": [
+            {
+              "id": "yang lain",
+              "en": "other"
+            }
+          ],
+          "key": "three-423-l06j"
         },
         {
           "kind": "drill",
@@ -3113,19 +2899,16 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sweets", "juice", "buy-masu"],
-          "jp": "おかしやジュースをかいます",
+          "words": ["cinema", "restaurant", "go-masu"],
+          "trains": "to-ya",
           "meaning": {
-            "id": "Saya beli kue, jus, dan lain-lain.",
-            "en": "I buy sweets, juice and so on."
+            "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
+            "en": "I go to cinemas, restaurants and so on."
           },
-          "decoys": [
-            {
-              "id": "yang lain",
-              "en": "other"
-            }
-          ],
-          "key": "three-423-l06j"
+          "tokens": ["えいがかん", "や", "レストラン", "に", "いきます"],
+          "distractors": ["スポーツ"],
+          "alternatives": [["レストラン", "に", "えいがかん", "や", "いきます"]],
+          "key": "three-424-l06"
         },
         {
           "kind": "drill",
@@ -3159,6 +2942,38 @@
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "meaning": {
+            "id": "Ayo nonton film.",
+            "en": "Let's watch a movie."
+          },
+          "choices": [
+            "えいがをみましょう",
+            "それではえきであいましょう",
+            "いっしょにえいがをみませんか"
+          ],
+          "answer": 0,
+          "key": "three-433-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "park", "go-masu"],
+          "trains": "to",
+          "meaning": {
+            "id": "Saya pergi ke taman dengan teman.",
+            "en": "I go to the park with a friend."
+          },
+          "tokens": ["ともだち", "と", "こうえん", "に", "いきます"],
+          "distractors": ["かいます"],
+          "alternatives": [["こうえん", "に", "ともだち", "と", "いきます"]],
+          "key": "three-426-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
           "words": ["buy-masu"],
           "meaning": {
             "id": "membeli (sopan)",
@@ -3171,32 +2986,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cinema", "restaurant", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
-            "en": "I go to cinemas, restaurants and so on."
-          },
-          "tokens": ["えいがかん", "や", "レストラン", "に", "いきます"],
-          "distractors": ["スポーツ"],
-          "alternatives": [["レストラン", "に", "えいがかん", "や", "いきます"]],
-          "key": "three-426-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sports"],
-          "meaning": {
-            "id": "olahraga",
-            "en": "sports"
-          },
-          "choices": ["スポーツ", "ほか", "じゃあ"],
-          "answer": 0,
-          "key": "three-438-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["sweets", "juice"],
+          "trains": "to-ya",
           "meaning": {
             "id": "Kue dan jus.",
             "en": "Sweets and juice."
@@ -3208,20 +2999,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bread", "egg", "eat-masu"],
-          "jp": "パンとたまごをたべます",
+          "words": ["sweets", "juice", "buy-masu"],
+          "trains": "to-ya",
+          "choiceTrains": ["to-ya", "to-ya"],
+          "jp": "おかしやジュースをかいます",
           "choices": [
             {
-              "id": "Saya makan roti dan telur.",
-              "en": "I eat bread and eggs."
+              "id": "Saya beli kue, jus, dan lain-lain.",
+              "en": "I buy sweets, juice and so on."
             },
             {
               "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
               "en": "I go to cinemas, restaurants and so on."
             },
             {
-              "id": "Saya beli kue, jus, dan lain-lain.",
-              "en": "I buy sweets, juice and so on."
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
             }
           ],
           "answer": 0,
@@ -3230,29 +3023,28 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "park", "go-masu"],
+          "words": ["mother", "shop", "go-masu"],
+          "trains": "to",
           "meaning": {
-            "id": "Saya pergi ke taman dengan teman.",
-            "en": "I go to the park with a friend."
+            "id": "Saya pergi ke toko dengan ibu.",
+            "en": "I go to the shop with my mother."
           },
-          "tokens": ["ともだち", "と", "こうえん", "に", "いきます"],
-          "distractors": ["かいます"],
-          "alternatives": [["こうえん", "に", "ともだち", "と", "いきます"]],
+          "tokens": ["はは", "と", "みせ", "に", "いきます"],
+          "distractors": ["えいが"],
+          "alternatives": [["みせ", "に", "はは", "と", "いきます"]],
           "key": "three-462-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["park", "walk-masu"],
+          "words": ["friend", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["to", "to"],
           "meaning": {
-            "id": "Saya berjalan kaki di taman.",
-            "en": "I walk in the park."
+            "id": "Dengan teman.",
+            "en": "With a friend."
           },
-          "choices": [
-            "こうえんであるきます",
-            "えきででんしゃにのります",
-            "としょかんでべんきょうします"
-          ],
+          "choices": ["ともだちといきます", "かぞくといきます", "ともだちとこうえんにいきます"],
           "answer": 0,
           "key": "three-470-l04"
         },
@@ -3260,6 +3052,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sweets", "juice"],
+          "trains": "to-ya",
           "jp": "おかしとジュースです",
           "meaning": {
             "id": "Kue dan jus.",
@@ -3277,6 +3070,8 @@
           "kind": "drill",
           "type": "L03",
           "words": ["sweets", "juice", "buy-masu"],
+          "trains": "to-ya",
+          "choiceTrains": ["to-ya", "to-ya"],
           "jp": "おかしやジュースをかいます",
           "choices": [
             {
@@ -3288,8 +3083,8 @@
               "en": "I go to cinemas, restaurants and so on."
             },
             {
-              "id": "Beli apa lagi?",
-              "en": "What else are you buying?"
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
             }
           ],
           "answer": 0,
@@ -3299,6 +3094,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["cinema", "restaurant", "go-masu"],
+          "trains": "to-ya",
           "jp": "えいがかんやレストランにいきます",
           "meaning": {
             "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
@@ -3342,12 +3138,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tennis"],
+          "words": ["sports"],
           "meaning": {
-            "id": "tenis",
-            "en": "tennis"
+            "id": "olahraga",
+            "en": "sports"
           },
-          "choices": ["テニス", "ほか", "おかし"],
+          "choices": ["スポーツ", "ほか", "じゃあ"],
           "answer": 0,
           "key": "three-473-l04"
         },
@@ -3376,24 +3172,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["movie", "watch-mashou"],
-          "jp": "えいがをみましょう",
+          "words": ["shinkansen"],
+          "jp": "しんかんせん",
           "choices": [
             {
-              "id": "Ayo nonton film.",
-              "en": "Let's watch a movie."
+              "id": "shinkansen",
+              "en": "bullet train"
             },
             {
-              "id": "Kalau begitu, ayo bertemu di stasiun.",
-              "en": "Well then, let's meet at the station."
+              "id": "yang lain",
+              "en": "other"
             },
             {
-              "id": "Apakah kamu mau nonton film bersama?",
-              "en": "Want to watch a movie together?"
+              "id": "bersama",
+              "en": "together"
             }
           ],
           "answer": 0,
-          "key": "three-487-l03"
+          "key": "three-488-l03"
         }
       ],
       "sessions": [
@@ -3433,17 +3229,16 @@
           ],
           "exercises": [
             "list-listen",
-            "list-read",
             "to-guided",
             "snack-words",
             "three-398-l06",
             "three-414-l09",
-            "three-390-l03",
-            "three-403-l02",
+            "three-402-l03",
+            "three-391-l06",
             "ya-guided",
-            "three-411-l03",
-            "three-417-l02",
-            "three-402-l03"
+            "three-406-l02",
+            "three-404-l03",
+            "three-403-l02"
           ]
         },
         {
@@ -3451,16 +3246,16 @@
           "exercises": [
             "three-419-l06",
             "three-420-l07",
-            "three-422-l06",
-            "other-words",
             "three-421-l06j",
-            "three-429-l04",
+            "other-words",
             "three-423-l06j",
+            "three-429-l04",
+            "three-424-l06",
             "three-432-l04",
             "three-425-l06j",
-            "three-435-l04",
+            "three-433-l04",
             "three-426-l06",
-            "three-438-l04"
+            "three-435-l04"
           ]
         },
         {
@@ -3477,7 +3272,7 @@
             "three-472-l03",
             "three-473-l04",
             "three-482-l02",
-            "three-487-l03"
+            "three-488-l03"
           ]
         }
       ]
@@ -3490,106 +3285,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "mix-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ka",
-              "words": ["restaurant", "kissaten", "meet-mashou"],
-              "jp": "レストランかきっさてんであいましょう",
-              "meaning": {
-                "id": "Ayo bertemu di restoran atau kafe.",
-                "en": "Let's meet at a restaurant or a café."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ka",
-                "words": ["restaurant", "kissaten", "meet-mashou"],
-                "jp": "レストランかきっさてんであいましょう",
-                "meaning": {
-                  "id": "Ayo bertemu di restoran atau kafe.",
-                  "en": "Let's meet at a restaurant or a café."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ka",
-                "words": ["coffee", "juice", "drink-masu"],
-                "jp": "コーヒーかジュースをのみます",
-                "meaning": {
-                  "id": "Saya minum kopi atau jus.",
-                  "en": "I drink coffee or juice."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ka",
-                "words": ["hitori", "futari"],
-                "jp": "ひとりかふたりです",
-                "meaning": {
-                  "id": "Satu atau dua orang.",
-                  "en": "One or two people."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "mashou",
-              "words": ["soredewa", "station", "meet-mashou"],
-              "jp": "それではえきであいましょう",
-              "meaning": {
-                "id": "Kalau begitu, ayo bertemu di stasiun.",
-                "en": "Well then, let's meet at the station."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mashou",
-                "words": ["soredewa", "station", "meet-mashou"],
-                "jp": "それではえきであいましょう",
-                "meaning": {
-                  "id": "Kalau begitu, ayo bertemu di stasiun.",
-                  "en": "Well then, let's meet at the station."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mashouka",
-                "words": ["station", "meet-mashouka"],
-                "jp": "えきであいましょうか",
-                "meaning": {
-                  "id": "Bagaimana kalau bertemu di stasiun?",
-                  "en": "Shall we meet at the station?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ka",
-                "words": ["restaurant", "kissaten", "meet-mashou"],
-                "jp": "レストランかきっさてんであいましょう",
-                "meaning": {
-                  "id": "Ayo bertemu di restoran atau kafe.",
-                  "en": "Let's meet at a restaurant or a café."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "masenka-transfer",
           "kind": "write",
@@ -3638,6 +3333,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["restaurant", "kissaten", "meet-mashou"],
+          "trains": "ka",
           "meaning": {
             "id": "Ayo bertemu di restoran atau kafe.",
             "en": "Let's meet at a restaurant or a café."
@@ -3648,25 +3344,282 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["cinema", "go-mashou"],
-          "jp": "えいがかんにいきましょう",
+          "type": "L03",
+          "words": ["coffee", "juice", "drink-masu"],
+          "trains": "ka",
+          "choiceTrains": ["amari", "to-ya"],
+          "jp": "コーヒーかジュースをのみます",
           "choices": [
             {
-              "id": "Ayo pergi ke bioskop.",
-              "en": "Let's go to the cinema."
+              "id": "Saya minum kopi atau jus.",
+              "en": "I drink coffee or juice."
             },
             {
-              "id": "Kalau begitu, ayo bertemu di stasiun.",
-              "en": "Well then, let's meet at the station."
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             },
             {
-              "id": "Ayo nonton film.",
-              "en": "Let's watch a movie."
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
+            }
+          ],
+          "answer": 0,
+          "key": "four-512-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tennis"],
+          "jp": "テニス",
+          "choices": [
+            {
+              "id": "tenis",
+              "en": "tennis"
+            },
+            {
+              "id": "yang lain",
+              "en": "other"
+            },
+            {
+              "id": "kue, camilan",
+              "en": "sweets"
+            }
+          ],
+          "answer": 0,
+          "key": "four-518-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["who", "go-masu"],
+          "trains": "to",
+          "meaning": {
+            "id": "Pergi dengan siapa?",
+            "en": "Who are you going with?"
+          },
+          "tokens": ["だれ", "と", "いきます", "か"],
+          "distractors": ["おんがく"],
+          "key": "four-520-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["coffee", "juice", "drink-masu"],
+          "trains": "ka",
+          "choiceTrains": ["amari", "to-ya"],
+          "jp": "コーヒーかジュースをのみます",
+          "choices": [
+            {
+              "id": "Saya minum kopi atau jus.",
+              "en": "I drink coffee or juice."
+            },
+            {
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
+            },
+            {
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
             }
           ],
           "answer": 0,
           "key": "four-514-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sports"],
+          "jp": "スポーツ",
+          "choices": [
+            {
+              "id": "olahraga",
+              "en": "sports"
+            },
+            {
+              "id": "yang lain",
+              "en": "other"
+            },
+            {
+              "id": "kalau begitu",
+              "en": "so then"
+            }
+          ],
+          "answer": 0,
+          "key": "four-517-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["together", "eat-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "meaning": {
+            "id": "Ayo makan bersama.",
+            "en": "Let's eat together."
+          },
+          "choices": [
+            "いっしょにたべましょう",
+            "それではえきであいましょう",
+            "いっしょにあそびませんか"
+          ],
+          "answer": 0,
+          "key": "four-541-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "go-masu"],
+          "trains": "to",
+          "meaning": {
+            "id": "Dengan teman.",
+            "en": "With a friend."
+          },
+          "tokens": ["ともだち", "と", "いきます"],
+          "distractors": ["テニス"],
+          "key": "four-542-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["station", "meet-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "de-place"],
+          "jp": "えきであいましょうか",
+          "choices": [
+            {
+              "id": "Bagaimana kalau bertemu di stasiun?",
+              "en": "Shall we meet at the station?"
+            },
+            {
+              "id": "Kita beli yang mana?",
+              "en": "Which one shall we buy?"
+            },
+            {
+              "id": "Saya naik kereta di stasiun.",
+              "en": "I get on the train at the station."
+            }
+          ],
+          "answer": 0,
+          "key": "four-574-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["eat-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "mashouka"],
+          "jp": "なにをたべましょうか",
+          "choices": [
+            {
+              "id": "Kita makan apa?",
+              "en": "What shall we eat?"
+            },
+            {
+              "id": "Kita beli yang mana?",
+              "en": "Which one shall we buy?"
+            },
+            {
+              "id": "Kita bertemu jam berapa?",
+              "en": "What time shall we meet?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-576-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tennis"],
+          "meaning": {
+            "id": "tenis",
+            "en": "tennis"
+          },
+          "choices": ["テニス", "ほか", "おかし"],
+          "answer": 0,
+          "key": "four-543-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["family", "eat-masu"],
+          "trains": "to",
+          "meaning": {
+            "id": "Saya makan dengan keluarga.",
+            "en": "I eat with my family."
+          },
+          "tokens": ["かぞく", "と", "たべます"],
+          "distractors": ["テニス"],
+          "key": "four-545-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["movie", "watch-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "masenka"],
+          "jp": "えいがをみましょう",
+          "choices": [
+            "えいがをみましょう",
+            "それではえきであいましょう",
+            "いっしょにえいがをみませんか"
+          ],
+          "answer": 0,
+          "key": "four-578-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eat-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "mashouka"],
+          "jp": "なにをたべましょうか",
+          "choices": [
+            {
+              "id": "Kita makan apa?",
+              "en": "What shall we eat?"
+            },
+            {
+              "id": "Kita beli yang mana?",
+              "en": "Which one shall we buy?"
+            },
+            {
+              "id": "Kita bertemu jam berapa?",
+              "en": "What time shall we meet?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-583-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cinema", "go-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "to-ya"],
+          "meaning": {
+            "id": "Ayo pergi ke bioskop.",
+            "en": "Let's go to the cinema."
+          },
+          "choices": [
+            "えいがかんにいきましょう",
+            "それではえきであいましょう",
+            "えいがかんやレストランにいきます"
+          ],
+          "answer": 0,
+          "key": "four-544-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["go-masu"],
+          "trains": "de-tool",
+          "meaning": {
+            "id": "Pergi naik apa?",
+            "en": "How are you going?"
+          },
+          "tokens": ["なにで", "いきます", "か"],
+          "distractors": ["おんがく"],
+          "key": "four-548-l06"
         },
         {
           "kind": "drill",
@@ -3688,118 +3641,11 @@
             }
           ],
           "answer": 0,
-          "key": "four-517-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mother", "shop", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke toko dengan ibu.",
-            "en": "I go to the shop with my mother."
-          },
-          "tokens": ["はは", "と", "みせ", "に", "いきます"],
-          "distractors": ["テニス"],
-          "alternatives": [["みせ", "に", "はは", "と", "いきます"]],
-          "key": "four-520-l06"
+          "key": "four-579-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["pool"],
-          "jp": "プール",
-          "choices": [
-            {
-              "id": "kolam renang",
-              "en": "pool"
-            },
-            {
-              "id": "yang lain",
-              "en": "other"
-            },
-            {
-              "id": "kalau begitu",
-              "en": "so then"
-            }
-          ],
-          "answer": 0,
-          "key": "four-518-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["together", "eat-mashou"],
-          "jp": "いっしょにたべましょう",
-          "choices": [
-            {
-              "id": "Ayo makan bersama.",
-              "en": "Let's eat together."
-            },
-            {
-              "id": "Kalau begitu, ayo bertemu di stasiun.",
-              "en": "Well then, let's meet at the station."
-            },
-            {
-              "id": "Apakah kamu mau main bareng?",
-              "en": "Want to hang out?"
-            }
-          ],
-          "answer": 0,
-          "key": "four-519-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["restaurant", "kissaten", "meet-mashou"],
-          "meaning": {
-            "id": "Ayo bertemu di restoran atau kafe.",
-            "en": "Let's meet at a restaurant or a café."
-          },
-          "choices": [
-            "レストランかきっさてんであいましょう",
-            "ひとりかふたりです",
-            "コーヒーかジュースをのみます"
-          ],
-          "answer": 0,
-          "key": "four-541-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["who", "go-masu"],
-          "meaning": {
-            "id": "Pergi dengan siapa?",
-            "en": "Who are you going with?"
-          },
-          "tokens": ["だれ", "と", "いきます", "か"],
-          "distractors": ["おんがく"],
-          "key": "four-542-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hitori", "futari"],
-          "jp": "ひとりかふたりです",
-          "choices": [
-            {
-              "id": "Satu atau dua orang.",
-              "en": "One or two people."
-            },
-            {
-              "id": "Ayo bertemu di restoran atau kafe.",
-              "en": "Let's meet at a restaurant or a café."
-            },
-            {
-              "id": "Saya minum kopi atau jus.",
-              "en": "I drink coffee or juice."
-            }
-          ],
-          "answer": 0,
-          "key": "four-576-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["cinema"],
           "jp": "えいがかん",
           "choices": [
@@ -3817,152 +3663,23 @@
             }
           ],
           "answer": 0,
-          "key": "four-579-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["together", "movie", "watch-masenka"],
-          "meaning": {
-            "id": "Apakah kamu mau nonton film bersama?",
-            "en": "Want to watch a movie together?"
-          },
-          "choices": [
-            "いっしょにえいがをみませんか",
-            "いっしょにあそびませんか",
-            "えいがをみましょう"
-          ],
-          "answer": 0,
-          "key": "four-544-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "go-masu"],
-          "meaning": {
-            "id": "Dengan teman.",
-            "en": "With a friend."
-          },
-          "tokens": ["ともだち", "と", "いきます"],
-          "distractors": ["テニス"],
-          "key": "four-545-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["restaurant", "kissaten", "meet-mashou"],
-          "jp": "レストランかきっさてんであいましょう",
-          "choices": [
-            {
-              "id": "Ayo bertemu di restoran atau kafe.",
-              "en": "Let's meet at a restaurant or a café."
-            },
-            {
-              "id": "Satu atau dua orang.",
-              "en": "One or two people."
-            },
-            {
-              "id": "Saya minum kopi atau jus.",
-              "en": "I drink coffee or juice."
-            }
-          ],
-          "answer": 0,
-          "key": "four-574-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kissaten"],
-          "jp": "きっさてん",
-          "choices": [
-            {
-              "id": "kafe",
-              "en": "coffee shop"
-            },
-            {
-              "id": "yang lain",
-              "en": "other"
-            },
-            {
-              "id": "kue, camilan",
-              "en": "sweets"
-            }
-          ],
-          "answer": 0,
           "key": "four-581-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cinema"],
-          "meaning": {
-            "id": "bioskop",
-            "en": "cinema"
-          },
-          "choices": ["えいがかん", "ほか", "レストラン"],
-          "answer": 0,
-          "key": "four-543-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "eat-masu"],
-          "meaning": {
-            "id": "Saya makan dengan keluarga.",
-            "en": "I eat with my family."
-          },
-          "tokens": ["かぞく", "と", "たべます"],
-          "distractors": ["テニス"],
-          "key": "four-548-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["movie"],
-          "jp": "えいが",
-          "choices": ["えいが", "ほか", "おかし"],
-          "answer": 0,
-          "key": "four-582-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["coffee", "juice", "drink-masu"],
-          "jp": "コーヒーかジュースをのみます",
-          "choices": [
-            {
-              "id": "Saya minum kopi atau jus.",
-              "en": "I drink coffee or juice."
-            },
-            {
-              "id": "Ayo bertemu di restoran atau kafe.",
-              "en": "Let's meet at a restaurant or a café."
-            },
-            {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
-            }
-          ],
-          "answer": 0,
-          "key": "four-583-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "mix-listen",
-            "mix-read",
             "masenka-transfer",
             "four-516-l05",
             "four-513-l06",
             "mashou-transfer",
-            "four-514-l02",
-            "four-517-l03",
+            "four-512-l03",
+            "four-518-l02",
             "four-520-l06",
             "ka-transfer",
-            "four-518-l02",
-            "four-519-l03"
+            "four-514-l02",
+            "four-517-l03"
           ]
         },
         {
@@ -3970,16 +3687,16 @@
           "exercises": [
             "four-541-l04",
             "four-542-l06",
-            "four-576-l02",
-            "four-579-l03",
-            "four-544-l04",
-            "four-545-l06",
             "four-574-l03",
-            "four-581-l02",
+            "four-576-l02",
             "four-543-l04",
+            "four-545-l06",
+            "four-578-l02j",
+            "four-583-l03",
+            "four-544-l04",
             "four-548-l06",
-            "four-582-l02j",
-            "four-583-l03"
+            "four-579-l03",
+            "four-581-l02"
           ]
         }
       ]
@@ -4100,6 +3817,26 @@
             ],
             [
               {
+                "pattern": "to-ya",
+                "words": ["sweets", "juice", "buy-masu"],
+                "jp": "おかしやジュースをかいます",
+                "meaning": {
+                  "id": "Saya beli kue, jus, dan lain-lain.",
+                  "en": "I buy sweets, juice and so on."
+                }
+              },
+              {
+                "pattern": "to-ya",
+                "words": ["bread", "egg"],
+                "jp": "パンやたまごです",
+                "meaning": {
+                  "id": "Roti, telur, dan lain-lain.",
+                  "en": "Bread, eggs and so on."
+                }
+              }
+            ],
+            [
+              {
                 "pattern": null,
                 "words": ["other", "buy-masu"],
                 "jp": "ほかになにをかいますか",
@@ -4110,31 +3847,11 @@
               },
               {
                 "pattern": "to-ya",
-                "words": ["sweets", "juice"],
-                "jp": "おかしとジュースです",
+                "words": ["bread", "egg", "eat-masu"],
+                "jp": "パンとたまごをたべます",
                 "meaning": {
-                  "id": "Kue dan jus.",
-                  "en": "Sweets and juice."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mashouka",
-                "words": ["eat-mashouka"],
-                "jp": "なにをたべましょうか",
-                "meaning": {
-                  "id": "Kita makan apa?",
-                  "en": "What shall we eat?"
-                }
-              },
-              {
-                "pattern": "to-ya",
-                "words": ["sweets", "juice"],
-                "jp": "おかしとジュースです",
-                "meaning": {
-                  "id": "Kue dan jus.",
-                  "en": "Sweets and juice."
+                  "id": "Saya makan roti dan telur.",
+                  "en": "I eat bread and eggs."
                 }
               }
             ]
@@ -4144,6 +3861,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["bread", "egg"],
+          "trains": "to-ya",
           "meaning": {
             "id": "Roti, telur, dan lain-lain.",
             "en": "Bread, eggs and so on."
@@ -4155,15 +3873,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tomorrow", "tennis", "do-masenka"],
+          "words": ["coffee", "juice", "drink-masu"],
+          "trains": "ka",
+          "choiceTrains": ["amari", "to-ya"],
           "meaning": {
-            "id": "Apakah besok kamu mau main tenis?",
-            "en": "Want to play tennis tomorrow?"
+            "id": "Saya minum kopi atau jus.",
+            "en": "I drink coffee or juice."
           },
           "choices": [
-            "あしたテニスをしませんか",
-            "いっしょにあそびませんか",
-            "あしたえきにいきます"
+            "コーヒーかジュースをのみます",
+            "あまりコーヒーをのみません",
+            "おかしとジュースです"
           ],
           "answer": 0,
           "key": "palm-592-l04"
@@ -4172,6 +3892,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["bread", "egg"],
+          "trains": "to-ya",
           "meaning": {
             "id": "Roti, telur, dan lain-lain.",
             "en": "Bread, eggs and so on."
@@ -4185,20 +3906,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["station", "meet-mashouka"],
-          "jp": "えきであいましょうか",
+          "words": ["nanji", "meet-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "ji"],
+          "jp": "なんじにあいましょうか",
           "choices": [
             {
-              "id": "Bagaimana kalau bertemu di stasiun?",
-              "en": "Shall we meet at the station?"
+              "id": "Kita bertemu jam berapa?",
+              "en": "What time shall we meet?"
             },
             {
               "id": "Kita beli yang mana?",
               "en": "Which one shall we buy?"
             },
             {
-              "id": "Saya naik kereta di stasiun.",
-              "en": "I get on the train at the station."
+              "id": "Jam berapa?",
+              "en": "What time is it?"
             }
           ],
           "answer": 0,
@@ -4207,25 +3930,24 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["go-masu"],
+          "words": ["car", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
-            "id": "Pergi naik apa?",
-            "en": "How are you going?"
+            "id": "Saya naik mobil.",
+            "en": "I'm going by car."
           },
-          "tokens": ["なにで", "いきます", "か"],
-          "distractors": ["おんがく"],
+          "tokens": ["くるま", "で", "いきます"],
+          "distractors": ["テニス"],
           "key": "palm-590-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["eat-mashouka"],
-          "jp": "なにをたべましょうか",
+          "words": ["dochira", "buy-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "mashouka"],
+          "jp": "どちらをかいましょうか",
           "choices": [
-            {
-              "id": "Kita makan apa?",
-              "en": "What shall we eat?"
-            },
             {
               "id": "Kita beli yang mana?",
               "en": "Which one shall we buy?"
@@ -4233,6 +3955,10 @@
             {
               "id": "Kita bertemu jam berapa?",
               "en": "What time shall we meet?"
+            },
+            {
+              "id": "Bagaimana kalau bertemu di stasiun?",
+              "en": "Shall we meet at the station?"
             }
           ],
           "answer": 0,
@@ -4389,31 +4115,31 @@
               },
               {
                 "pattern": "mashou",
-                "words": ["movie", "watch-mashou"],
-                "jp": "えいがをみましょう",
+                "words": ["go-mashou"],
+                "jp": "いきましょう",
                 "meaning": {
-                  "id": "Ayo nonton film.",
-                  "en": "Let's watch a movie."
+                  "id": "Ayo pergi.",
+                  "en": "Let's go."
                 }
               }
             ],
             [
               {
                 "pattern": "masenka",
-                "words": ["tomorrow", "tennis", "do-masenka"],
-                "jp": "あしたテニスをしませんか",
+                "words": ["together", "play-masenka"],
+                "jp": "いっしょにあそびませんか",
                 "meaning": {
-                  "id": "Apakah besok kamu mau main tenis?",
-                  "en": "Want to play tennis tomorrow?"
+                  "id": "Apakah kamu mau main bareng?",
+                  "en": "Want to hang out?"
                 }
               },
               {
                 "pattern": "mashou",
-                "words": ["together", "eat-mashou"],
-                "jp": "いっしょにたべましょう",
+                "words": ["movie", "watch-mashou"],
+                "jp": "えいがをみましょう",
                 "meaning": {
-                  "id": "Ayo makan bersama.",
-                  "en": "Let's eat together."
+                  "id": "Ayo nonton film.",
+                  "en": "Let's watch a movie."
                 }
               }
             ]
@@ -4473,6 +4199,8 @@
           "kind": "drill",
           "type": "L04",
           "words": ["go-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "mashou"],
           "meaning": {
             "id": "Ayo pergi.",
             "en": "Let's go."
@@ -4484,32 +4212,34 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["car", "go-masu"],
+          "words": ["station", "train", "ride-masu"],
+          "trains": "de-place",
           "meaning": {
-            "id": "Saya naik mobil.",
-            "en": "I'm going by car."
+            "id": "Saya naik kereta di stasiun.",
+            "en": "I get on the train at the station."
           },
-          "tokens": ["くるま", "で", "いきます"],
-          "distractors": ["テニス"],
+          "tokens": ["えき", "で", "でんしゃ", "に", "のります"],
+          "distractors": ["えいが"],
+          "alternatives": [["でんしゃ", "に", "えき", "で", "のります"]],
           "key": "review-613-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pool"],
-          "jp": "プール",
+          "words": ["cinema"],
+          "jp": "えいがかん",
           "choices": [
             {
-              "id": "kolam renang",
-              "en": "pool"
+              "id": "bioskop",
+              "en": "cinema"
             },
             {
               "id": "yang lain",
               "en": "other"
             },
             {
-              "id": "kalau begitu",
-              "en": "so then"
+              "id": "restoran",
+              "en": "restaurant"
             }
           ],
           "answer": 0,
@@ -4519,6 +4249,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["go-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "mashou"],
           "jp": "いきましょう",
           "choices": [
             {
@@ -4540,45 +4272,47 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pool"],
+          "words": ["cinema"],
           "meaning": {
-            "id": "kolam renang",
-            "en": "pool"
+            "id": "bioskop",
+            "en": "cinema"
           },
-          "choices": ["プール", "ほか", "じゃあ"],
+          "choices": ["えいがかん", "ほか", "レストラン"],
           "answer": 0,
           "key": "review-616-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["station", "train", "ride-masu"],
+          "words": ["family", "go-masu"],
+          "trains": "to",
           "meaning": {
-            "id": "Saya naik kereta di stasiun.",
-            "en": "I get on the train at the station."
+            "id": "Dengan keluarga.",
+            "en": "With my family."
           },
-          "tokens": ["えき", "で", "でんしゃ", "に", "のります"],
-          "distractors": ["えいが"],
-          "alternatives": [["でんしゃ", "に", "えき", "で", "のります"]],
+          "tokens": ["かぞく", "と", "いきます"],
+          "distractors": ["えいがかん"],
           "key": "review-621-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["eat-mashouka"],
-          "jp": "なにをたべましょうか",
+          "words": ["bread", "egg", "eat-masu"],
+          "trains": "to-ya",
+          "choiceTrains": ["to-ya", "to-ya"],
+          "jp": "パンとたまごをたべます",
           "choices": [
             {
-              "id": "Kita makan apa?",
-              "en": "What shall we eat?"
+              "id": "Saya makan roti dan telur.",
+              "en": "I eat bread and eggs."
             },
             {
-              "id": "Kita beli yang mana?",
-              "en": "Which one shall we buy?"
+              "id": "Roti, telur, dan lain-lain.",
+              "en": "Bread, eggs and so on."
             },
             {
-              "id": "Kita bertemu jam berapa?",
-              "en": "What time shall we meet?"
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
             }
           ],
           "answer": 0,
@@ -4587,20 +4321,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["restaurant"],
-          "jp": "レストラン",
+          "words": ["pool"],
+          "jp": "プール",
           "choices": [
             {
-              "id": "restoran",
-              "en": "restaurant"
+              "id": "kolam renang",
+              "en": "pool"
             },
             {
               "id": "yang lain",
               "en": "other"
             },
             {
-              "id": "bersama",
-              "en": "together"
+              "id": "kalau begitu",
+              "en": "so then"
             }
           ],
           "answer": 0,
@@ -4609,36 +4343,36 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["together", "play-masenka"],
+          "words": ["eat-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "mashouka"],
           "meaning": {
-            "id": "Apakah kamu mau main bareng?",
-            "en": "Want to hang out?"
+            "id": "Kita makan apa?",
+            "en": "What shall we eat?"
           },
-          "choices": [
-            "いっしょにあそびませんか",
-            "あしたテニスをしませんか",
-            "いっしょにたべましょう"
-          ],
+          "choices": ["なにをたべましょうか", "どちらをかいましょうか", "なんじにあいましょうか"],
           "answer": 0,
           "key": "review-643-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["dochira", "buy-mashouka"],
-          "jp": "どちらをかいましょうか",
+          "words": ["bread", "egg", "eat-masu"],
+          "trains": "to-ya",
+          "choiceTrains": ["to-ya", "to-ya"],
+          "jp": "パンとたまごをたべます",
           "choices": [
             {
-              "id": "Kita beli yang mana?",
-              "en": "Which one shall we buy?"
+              "id": "Saya makan roti dan telur.",
+              "en": "I eat bread and eggs."
             },
             {
-              "id": "Kita bertemu jam berapa?",
-              "en": "What time shall we meet?"
+              "id": "Roti, telur, dan lain-lain.",
+              "en": "Bread, eggs and so on."
             },
             {
-              "id": "Bagaimana kalau bertemu di stasiun?",
-              "en": "Shall we meet at the station?"
+              "id": "Kue dan jus.",
+              "en": "Sweets and juice."
             }
           ],
           "answer": 0,
@@ -4647,19 +4381,22 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["family", "go-masu"],
+          "words": ["shinkansen", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
-            "id": "Dengan keluarga.",
-            "en": "With my family."
+            "id": "Saya naik shinkansen.",
+            "en": "I'm going by bullet train."
           },
-          "tokens": ["かぞく", "と", "いきます"],
-          "distractors": ["えいがかん"],
+          "tokens": ["しんかんせん", "で", "いきます"],
+          "distractors": ["プール"],
           "key": "review-645-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["go-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "mashou"],
           "jp": "いきましょう",
           "choices": [
             {
@@ -4681,40 +4418,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kissaten"],
+          "words": ["pool"],
           "meaning": {
-            "id": "kafe",
-            "en": "coffee shop"
+            "id": "kolam renang",
+            "en": "pool"
           },
-          "choices": ["きっさてん", "ほか", "おかし"],
+          "choices": ["プール", "ほか", "じゃあ"],
           "answer": 0,
           "key": "review-648-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["together"],
-          "jp": "いっしょ",
-          "choices": [
-            {
-              "id": "bersama",
-              "en": "together"
-            },
-            {
-              "id": "yang lain",
-              "en": "other"
-            },
-            {
-              "id": "kalau begitu",
-              "en": "so then"
-            }
-          ],
-          "answer": 0,
-          "key": "review-650-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["kissaten"],
           "jp": "きっさてん",
           "choices": [
@@ -4732,18 +4447,41 @@
             }
           ],
           "answer": 0,
+          "key": "review-650-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["pool"],
+          "jp": "プール",
+          "choices": [
+            {
+              "id": "kolam renang",
+              "en": "pool"
+            },
+            {
+              "id": "yang lain",
+              "en": "other"
+            },
+            {
+              "id": "kalau begitu",
+              "en": "so then"
+            }
+          ],
+          "answer": 0,
           "key": "review-649-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinkansen", "go-masu"],
+          "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Saya naik shinkansen.",
-            "en": "I'm going by bullet train."
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
           },
-          "tokens": ["しんかんせん", "で", "いきます"],
-          "distractors": ["プール"],
+          "tokens": ["あした", "えき", "に", "いきます"],
+          "distractors": ["えいが"],
           "key": "review-653-l06"
         }
       ],

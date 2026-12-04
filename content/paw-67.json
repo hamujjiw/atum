@@ -277,56 +277,6 @@
             [
               {
                 "pattern": "ku-suru",
-                "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-                "jp": "よるはへやをしずかにします",
-                "meaning": {
-                  "id": "Malam hari saya membuat kamar tenang.",
-                  "en": "At night I keep the room quiet."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-                "jp": "だんぼうでへやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar dengan pemanas.",
-                  "en": "I warm the room with the heater."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-danbou",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ku-suru",
-              "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-              "jp": "だんぼうでへやをあたたかくします",
-              "meaning": {
-                "id": "Saya menghangatkan kamar dengan pemanas.",
-                "en": "I warm the room with the heater."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-                "jp": "だんぼうでへやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar dengan pemanas.",
-                  "en": "I warm the room with the heater."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ku-suru",
                 "words": ["eakon", "room", "warm-ku", "shimasu-make"],
                 "jp": "エアコンでへやをあたたかくします",
                 "meaning": {
@@ -338,11 +288,11 @@
             [
               {
                 "pattern": "ku-suru",
-                "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-                "jp": "よるはへやをしずかにします",
+                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+                "jp": "だんぼうでへやをあたたかくします",
                 "meaning": {
-                  "id": "Malam hari saya membuat kamar tenang.",
-                  "en": "At night I keep the room quiet."
+                  "id": "Saya menghangatkan kamar dengan pemanas.",
+                  "en": "I warm the room with the heater."
                 }
               }
             ]
@@ -383,56 +333,6 @@
           "words": ["ondo", "shitsudo", "kashitsuki", "kansou-suru"]
         },
         {
-          "key": "s1-listen-eakon",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ku-suru",
-              "words": ["eakon", "room", "warm-ku", "shimasu-make"],
-              "jp": "エアコンでへやをあたたかくします",
-              "meaning": {
-                "id": "Saya menghangatkan kamar dengan AC.",
-                "en": "I warm the room with the air conditioner."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["eakon", "room", "warm-ku", "shimasu-make"],
-                "jp": "エアコンでへやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar dengan AC.",
-                  "en": "I warm the room with the air conditioner."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-                "jp": "だんぼうでへやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar dengan pemanas.",
-                  "en": "I warm the room with the heater."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["room", "warm-ku", "shimasu-make"],
-                "jp": "へやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar.",
-                  "en": "I make the room warm."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "one-02-l05",
           "kind": "match",
           "words": ["saihaitatsu", "kanrinin", "uketoru-v", "hazuganai"]
@@ -440,20 +340,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-          "jp": "よるはへやをしずかにします",
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "choiceTrains": ["youni-iwareta", "youni-shiteiru"],
+          "jp": "おおやさんにきまりをまもるようにいわれました",
           "choices": [
             {
-              "id": "Malam hari saya membuat kamar tenang.",
-              "en": "At night I keep the room quiet."
+              "id": "Saya diminta pemilik rumah menaati peraturan.",
+              "en": "The landlord told me to follow the rules."
             },
             {
-              "id": "Saya menghangatkan kamar dengan AC.",
-              "en": "I warm the room with the air conditioner."
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
             },
             {
-              "id": "Malam hari saya berusaha tidur lebih awal.",
-              "en": "I try to go to bed early at night."
+              "id": "Saya berusaha menaati peraturan kota.",
+              "en": "I try to follow the town rules."
             }
           ],
           "answer": 0,
@@ -485,6 +387,7 @@
           "kind": "drill",
           "type": "L04",
           "words": ["room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
             "id": "Saya menghangatkan kamar.",
             "en": "I make the room warm."
@@ -492,37 +395,63 @@
           "choices": [
             "へやをあたたかくします",
             "エアコンでへやをあたたかくします",
-            "よるはへやをしずかにします"
+            "へやをあたたかくしません"
           ],
           "answer": 0,
+          "choiceTrains": ["ku-suru"],
           "key": "one-01-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
-            "id": "Saya menghangatkan kamar dengan AC.",
-            "en": "I warm the room with the air conditioner."
+            "id": "Malam hari saya membuat kamar tenang.",
+            "en": "At night I keep the room quiet."
           },
-          "tokens": ["エアコン", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["てんきん"],
-          "alternatives": [["へや", "を", "エアコン", "で", "あたたかく", "します"]],
-          "key": "one-21-l06"
+          "tokens": ["よる", "は", "へや", "を", "しずかに", "します"],
+          "distractors": ["しききん"],
+          "key": "one-13-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["luggage", "chigau-v", "hazuganai"],
+          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
-            "id": "Tidak mungkin barangnya salah.",
-            "en": "There is no way it is the wrong package."
+            "id": "Saya menghangatkan kamar dengan AC.",
+            "en": "I warm the room with the air conditioner."
           },
-          "before": "にもつ",
-          "after": "ちがうはずがありません",
-          "choices": ["が", "も", "の"],
+          "before": "エアコン",
+          "after": "へやをあたたかくします",
+          "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "one-30-l09"
+          "key": "one-20-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "choiceTrains": ["youni-iwareta", "youni-shiteiru"],
+          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choices": [
+            {
+              "id": "Saya diminta pemilik rumah menaati peraturan.",
+              "en": "The landlord told me to follow the rules."
+            },
+            {
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
+            },
+            {
+              "id": "Saya berusaha menaati peraturan kota.",
+              "en": "I try to follow the town rules."
+            }
+          ],
+          "answer": 0,
+          "key": "one-04-l02"
         },
         {
           "kind": "drill",
@@ -548,74 +477,51 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["okureru-v"],
-          "jp": "おくれる",
+          "type": "L04",
+          "words": ["luggage", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin barangnya salah.",
+            "en": "There is no way it is the wrong package."
+          },
           "choices": [
-            {
-              "id": "terlambat",
-              "en": "to be late"
-            },
-            {
-              "id": "memeriksa ulang",
-              "en": "to confirm"
-            },
-            {
-              "id": "menerima",
-              "en": "to receive"
-            }
+            "にもつがちがうはずがありません",
+            "にもつはドアのまえにあるはずです",
+            "にもつがちがうはずがあります"
           ],
           "answer": 0,
-          "key": "one-16-l02"
+          "choiceTrains": ["hazu-da"],
+          "key": "one-23-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["machigai"],
-          "jp": "まちがい",
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["ku-suru", "youni-shitekudasai"],
+          "jp": "よるははやくねるようにしています",
           "choices": [
             {
-              "id": "kesalahan",
-              "en": "mistake"
+              "id": "Malam hari saya berusaha tidur lebih awal.",
+              "en": "I try to go to bed early at night."
             },
             {
-              "id": "pengirim",
-              "en": "sender"
+              "id": "Malam hari saya membuat kamar tenang.",
+              "en": "At night I keep the room quiet."
             },
             {
-              "id": "papan nama rumah",
-              "en": "nameplate"
+              "id": "Malam hari tolong usahakan menutup jendela.",
+              "en": "Please make sure to close the window at night."
             }
           ],
           "answer": 0,
-          "key": "one-23-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kakunin-suru"],
-          "jp": "かくにんする",
-          "choices": [
-            {
-              "id": "memeriksa ulang",
-              "en": "to confirm"
-            },
-            {
-              "id": "terlambat",
-              "en": "to be late"
-            },
-            {
-              "id": "menerima",
-              "en": "to receive"
-            }
-          ],
-          "answer": 0,
-          "key": "one-32-l02"
+          "key": "one-11-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
             "id": "Saya menghangatkan kamar.",
             "en": "I make the room warm."
@@ -623,42 +529,6 @@
           "tokens": ["へや", "を", "あたたかく", "します"],
           "distractors": ["しずかに"],
           "key": "one-39-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-          "meaning": {
-            "id": "Malam hari saya membuat kamar tenang.",
-            "en": "At night I keep the room quiet."
-          },
-          "tokens": ["よる", "は", "へや", "を", "しずかに", "します"],
-          "distractors": ["てんきん"],
-          "key": "one-41-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["haitatsu", "okureru-v", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin pengantarannya terlambat.",
-            "en": "There is no way the delivery is late."
-          },
-          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
-          "distractors": ["ことにしました"],
-          "key": "one-45-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin barangnya salah.",
-            "en": "There is no way it is the wrong package."
-          },
-          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
-          "distractors": ["しずかに"],
-          "key": "one-48-l06"
         },
         {
           "kind": "drill",
@@ -674,17 +544,58 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["machigai", "be-thing", "hazuganai"],
+          "type": "L06",
+          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
-            "id": "Tidak mungkin ada kesalahan.",
-            "en": "There is no way there is a mistake."
+            "id": "Saya menghangatkan kamar dengan AC.",
+            "en": "I warm the room with the air conditioner."
           },
-          "before": "まちがい",
-          "after": "あるはずがありません",
-          "choices": ["が", "も", "の"],
+          "tokens": ["エアコン", "で", "へや", "を", "あたたかく", "します"],
+          "distractors": ["おんど"],
+          "alternatives": [["へや", "を", "エアコン", "で", "あたたかく", "します"]],
+          "key": "one-41-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin alamat di label pengirimannya salah.",
+            "en": "There is no way the address on the label is wrong."
+          },
+          "before": "おくりじょう",
+          "after": "じゅうしょがちがうはずがありません",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-53-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["haitatsu", "okureru-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin pengantarannya terlambat.",
+            "en": "There is no way the delivery is late."
+          },
+          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
+          "distractors": ["ことにしました"],
+          "key": "one-45-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["luggage", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin barangnya salah.",
+            "en": "There is no way it is the wrong package."
+          },
+          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
+          "distractors": ["しずかに"],
+          "key": "one-48-l06"
         },
         {
           "kind": "drill",
@@ -701,14 +612,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
+          "words": ["box", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
           "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
+            "id": "Hanya ada satu kotak.",
+            "en": "There is only one box."
           },
-          "before": "おくりじょう",
-          "after": "じゅうしょがちがうはずがありません",
-          "choices": ["の", "は", "も"],
+          "before": "はこ",
+          "after": "ひとつしかありません",
+          "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-57-l09"
         },
@@ -716,6 +628,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
             "id": "Saya menghangatkan kamar dengan pemanas.",
             "en": "I warm the room with the heater."
@@ -723,12 +636,13 @@
           "tokens": ["だんぼう", "で", "へや", "を", "あたたかく", "します"],
           "distractors": ["しずかに"],
           "alternatives": [["へや", "を", "だんぼう", "で", "あたたかく", "します"]],
-          "key": "one-79-l06"
+          "key": "one-76-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "jp": "へやをあたたかくします",
           "meaning": {
             "id": "Saya menghangatkan kamar.",
@@ -740,62 +654,68 @@
               "en": "quiet (as a change)"
             }
           ],
-          "key": "one-80-l06j"
+          "key": "one-77-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["haitatsu", "okureru-v", "hazuganai"],
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "choiceTrains": ["youni-iwareta", "youni-shiteiru"],
           "meaning": {
-            "id": "Tidak mungkin pengantarannya terlambat.",
-            "en": "There is no way the delivery is late."
+            "id": "Saya diminta pemilik rumah menaati peraturan.",
+            "en": "The landlord told me to follow the rules."
           },
           "choices": [
-            "はいたつがおくれるはずがありません",
-            "なかみがちがうはずがありません",
-            "にもつがちがうはずがありません"
+            "おおやさんにきまりをまもるようにいわれました",
+            "でんごんをおおやさんにつたえるようにいわれました",
+            "まちのきまりをまもるようにしています"
           ],
           "answer": 0,
-          "key": "one-87-l04"
+          "key": "one-84-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["machigai", "be-thing", "hazuganai"],
+          "trains": "hazu-ga-nai",
           "meaning": {
             "id": "Tidak mungkin ada kesalahan.",
             "en": "There is no way there is a mistake."
           },
           "tokens": ["まちがい", "が", "ある", "はずがありません"],
           "distractors": ["しつど"],
-          "key": "one-81-l06"
+          "key": "one-78-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
-          "jp": "エアコンでへやをあたたかくします",
+          "type": "L02",
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["ku-suru", "youni-shitekudasai"],
+          "jp": "よるははやくねるようにしています",
           "choices": [
             {
-              "id": "Saya menghangatkan kamar dengan AC.",
-              "en": "I warm the room with the air conditioner."
+              "id": "Malam hari saya berusaha tidur lebih awal.",
+              "en": "I try to go to bed early at night."
             },
             {
-              "id": "Saya menghangatkan kamar dengan pemanas.",
-              "en": "I warm the room with the heater."
+              "id": "Malam hari saya membuat kamar tenang.",
+              "en": "At night I keep the room quiet."
             },
             {
-              "id": "Saya menghangatkan kamar.",
-              "en": "I make the room warm."
+              "id": "Malam hari tolong usahakan menutup jendela.",
+              "en": "Please make sure to close the window at night."
             }
           ],
           "answer": 0,
-          "key": "one-90-l03"
+          "key": "one-86-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["night", "room", "shizuka-ni", "shimasu-make"],
+          "trains": "ku-suru",
           "jp": "よるはへやをしずかにします",
           "meaning": {
             "id": "Malam hari saya membuat kamar tenang.",
@@ -807,99 +727,93 @@
               "en": "decided to"
             }
           ],
-          "key": "one-82-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["haitatsu", "okureru-v", "hazuganai"],
-          "jp": "はいたつがおくれるはずがありません",
-          "choices": [
-            {
-              "id": "Tidak mungkin pengantarannya terlambat.",
-              "en": "There is no way the delivery is late."
-            },
-            {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
-            },
-            {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
-            }
-          ],
-          "answer": 0,
-          "key": "one-89-l02"
+          "key": "one-79-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
-            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-            "en": "I was told to pass the message on to the landlord."
+            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
+            "en": "I was asked to look after a package while they were away."
           },
-          "before": "でんごん",
-          "after": "おおやさんにつたえるようにいわれました",
-          "choices": ["を", "も", "の"],
+          "before": "るす",
+          "after": "あいだにこづつみをあずかるようにいわれました",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-92-l09"
+          "key": "one-88-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okureru-v"],
-          "jp": "おくれる",
+          "words": ["danbou"],
+          "jp": "だんぼう",
           "choices": [
             {
-              "id": "terlambat",
-              "en": "to be late"
-            },
-            {
-              "id": "kering (udara)",
-              "en": "to be dry (air)"
-            },
-            {
-              "id": "membuang",
-              "en": "to throw away"
-            }
-          ],
-          "answer": 0,
-          "key": "one-93-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shitsudo"],
-          "meaning": {
-            "id": "kelembapan",
-            "en": "humidity"
-          },
-          "choices": ["しつど", "かしつき", "だんぼう"],
-          "answer": 0,
-          "key": "one-94-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["machigai"],
-          "jp": "まちがい",
-          "choices": [
-            {
-              "id": "kesalahan",
-              "en": "mistake"
+              "id": "pemanas ruangan",
+              "en": "heater"
             },
             {
               "id": "pelembap udara",
               "en": "humidifier"
             },
             {
-              "id": "papan nama rumah",
-              "en": "nameplate"
+              "id": "nomor kamar",
+              "en": "room number"
             }
           ],
           "answer": 0,
-          "key": "one-95-l02"
+          "key": "one-89-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okureru-v"],
+          "meaning": {
+            "id": "terlambat",
+            "en": "to be late"
+          },
+          "choices": ["おくれる", "かんそうする", "すてる"],
+          "answer": 0,
+          "key": "one-90-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["today", "luggage", "todoku-v", "hazudesu"],
+          "trains": "hazu-da",
+          "meaning": {
+            "id": "Barangnya seharusnya sampai hari ini.",
+            "en": "The package should arrive today."
+          },
+          "before": "きょうにもつ",
+          "after": "とどくはずです",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-95-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ondo"],
+          "jp": "おんど",
+          "choices": [
+            {
+              "id": "suhu",
+              "en": "temperature"
+            },
+            {
+              "id": "pelembap udara",
+              "en": "humidifier"
+            },
+            {
+              "id": "kelembapan",
+              "en": "humidity"
+            }
+          ],
+          "answer": 0,
+          "key": "one-103-l03"
         }
       ],
       "sessions": [
@@ -943,13 +857,13 @@
             "one-03-l03",
             "one-08-l02",
             "one-01-l04",
-            "one-21-l06",
-            "one-30-l09",
-            "s1-write-shizuka",
+            "one-13-l06",
+            "one-20-l09",
+            "one-04-l02",
             "one-07-l03",
-            "one-16-l02",
-            "one-23-l03",
-            "one-32-l02"
+            "s1-write-shizuka",
+            "one-23-l04",
+            "one-11-l03"
           ]
         },
         {
@@ -960,15 +874,13 @@
           ],
           "exercises": [
             "one-39-l06",
-            "s1-read-danbou",
+            "one-50-l04",
             "one-41-l06",
-            "s1-match-make",
+            "one-53-l09",
             "one-45-l06",
+            "s1-match-make",
             "s1-listen-heya",
             "one-48-l06",
-            "one-50-l04",
-            "one-53-l09",
-            "s1-listen-eakon",
             "one-54-l04",
             "one-57-l09"
           ]
@@ -980,18 +892,18 @@
             }
           ],
           "exercises": [
-            "one-79-l06",
+            "one-76-l06",
             "s1-match-room",
-            "one-80-l06j",
-            "one-87-l04",
-            "one-81-l06",
-            "one-90-l03",
-            "one-82-l06j",
-            "one-89-l02",
-            "one-92-l09",
-            "one-93-l03",
-            "one-94-l04",
-            "one-95-l02"
+            "one-77-l06j",
+            "one-84-l04",
+            "one-78-l06",
+            "one-86-l02",
+            "one-79-l06j",
+            "one-88-l09",
+            "one-89-l03",
+            "one-90-l04",
+            "one-95-l09",
+            "one-103-l03"
           ]
         }
       ]
@@ -1093,56 +1005,6 @@
           ]
         },
         {
-          "key": "s2-read-denki",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "mama",
-              "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-              "jp": "でんきをつけたままねます",
-              "meaning": {
-                "id": "Saya tidur dengan lampu tetap menyala.",
-                "en": "I sleep with the light left on."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mama",
-                "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-                "jp": "でんきをつけたままねます",
-                "meaning": {
-                  "id": "Saya tidur dengan lampu tetap menyala.",
-                  "en": "I sleep with the light left on."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mama",
-                "words": ["eakon", "tsuketa", "mama", "sleep-masu"],
-                "jp": "エアコンをつけたままねます",
-                "meaning": {
-                  "id": "Saya tidur dengan AC tetap menyala.",
-                  "en": "I sleep with the air conditioner left on."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mama",
-                "words": ["window", "aketa", "mama"],
-                "jp": "まどをあけたままです",
-                "meaning": {
-                  "id": "Jendelanya masih dibiarkan terbuka.",
-                  "en": "The window is still left open."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s2-write-mado",
           "kind": "write",
           "target": "mama",
@@ -1230,96 +1092,77 @@
           "kind": "drill",
           "type": "L04",
           "words": ["night", "room", "shizuka-ni", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
           "choices": [
             "よるはへやをしずかにします",
-            "だんぼうでへやをあたたかくします",
-            "よるはまどをしめるようにしてください"
+            "よるはへやをしずかにしません",
+            "よるはへやをしずかにしました"
           ],
           "answer": 0,
-          "key": "two-128-l04"
+          "key": "two-125-l04"
         },
         {
-          "key": "two-129-l05",
+          "key": "two-126-l05",
           "kind": "match",
           "words": ["mama", "aketa", "tsuketa"]
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["haitatsu", "okureru-v", "hazuganai"],
-          "jp": "はいたつがおくれるはずがありません",
-          "choices": [
-            {
-              "id": "Tidak mungkin pengantarannya terlambat.",
-              "en": "There is no way the delivery is late."
-            },
-            {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
-            },
-            {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
-            }
-          ],
-          "answer": 0,
-          "key": "two-130-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
           "meaning": {
             "id": "Tidak mungkin alamat di label pengirimannya salah.",
             "en": "There is no way the address on the label is wrong."
           },
           "tokens": ["おくりじょう", "の", "じゅうしょ", "が", "ちがう", "はずがありません"],
           "distractors": ["あけた"],
-          "key": "two-132-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-          "jp": "よるはへやをしずかにします",
-          "choices": [
-            {
-              "id": "Malam hari saya membuat kamar tenang.",
-              "en": "At night I keep the room quiet."
-            },
-            {
-              "id": "Saya menghangatkan kamar dengan pemanas.",
-              "en": "I warm the room with the heater."
-            },
-            {
-              "id": "Malam hari tolong usahakan menutup jendela.",
-              "en": "Please make sure to close the window at night."
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l02"
+          "key": "two-127-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
+          "words": ["gomi", "bunbetsu-suru", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
           "meaning": {
-            "id": "Malam hari saya ingin kamu tidak menelepon.",
-            "en": "At night I want you not to call."
+            "id": "Tolong usahakan memilah sampah.",
+            "en": "Please make sure to sort the garbage."
           },
-          "before": "よる",
-          "after": "でんわしないでほしいです",
+          "before": "ごみ",
+          "after": "ぶんべつするようにしてください",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-133-l09"
+          "key": "two-128-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["shitsudo"],
+          "jp": "しつど",
+          "choices": [
+            {
+              "id": "kelembapan",
+              "en": "humidity"
+            },
+            {
+              "id": "pelembap udara",
+              "en": "humidifier"
+            },
+            {
+              "id": "pemanas ruangan",
+              "en": "heater"
+            }
+          ],
+          "answer": 0,
+          "key": "two-129-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["danbou"],
           "jp": "だんぼう",
           "choices": [
@@ -1337,117 +1180,139 @@
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-130-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "meaning": {
             "id": "Saya menghangatkan kamar dengan AC.",
             "en": "I warm the room with the air conditioner."
           },
           "choices": [
             "エアコンでへやをあたたかくします",
-            "だんぼうでへやをあたたかくします",
-            "へやをあたたかくします"
+            "エアコンでへやをあたたかくしません",
+            "エアコンでへやをあたたかくしました"
           ],
           "answer": 0,
-          "key": "two-136-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-          "jp": "だんぼうでへやをあたたかくします",
-          "choices": [
-            {
-              "id": "Saya menghangatkan kamar dengan pemanas.",
-              "en": "I warm the room with the heater."
-            },
-            {
-              "id": "Saya menghangatkan kamar dengan AC.",
-              "en": "I warm the room with the air conditioner."
-            },
-            {
-              "id": "Malam hari saya membuat kamar tenang.",
-              "en": "At night I keep the room quiet."
-            }
-          ],
-          "answer": 0,
-          "key": "two-139-l02"
+          "key": "two-131-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["box", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
           "meaning": {
             "id": "Hanya ada satu kotak.",
             "en": "There is only one box."
           },
           "tokens": ["はこ", "が", "ひとつ", "しか", "ありません"],
           "distractors": ["しずかに"],
-          "key": "two-140-l06"
+          "key": "two-133-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kagi", "kaeshite", "kurenai"],
+          "words": ["night", "window", "close-tr", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
           "meaning": {
-            "id": "Bisa kembalikan kuncinya?",
-            "en": "Can you give the key back?"
+            "id": "Malam hari tolong usahakan menutup jendela.",
+            "en": "Please make sure to close the window at night."
           },
-          "before": "かぎ",
-          "after": "かえしてくれない",
-          "choices": ["を", "も", "の"],
+          "before": "よる",
+          "after": "まどをしめるようにしてください",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-141-l09"
+          "key": "two-134-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kashitsuki"],
+          "jp": "かしつき",
+          "choices": [
+            {
+              "id": "pelembap udara",
+              "en": "humidifier"
+            },
+            {
+              "id": "kelembapan",
+              "en": "humidity"
+            },
+            {
+              "id": "pemanas ruangan",
+              "en": "heater"
+            }
+          ],
+          "answer": 0,
+          "key": "two-135-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["danbou"],
-          "jp": "だんぼう",
+          "words": ["ondo"],
+          "jp": "おんど",
           "choices": [
             {
-              "id": "pemanas ruangan",
-              "en": "heater"
+              "id": "suhu",
+              "en": "temperature"
             },
             {
               "id": "pelembap udara",
               "en": "humidifier"
             },
             {
-              "id": "nomor kamar",
-              "en": "room number"
+              "id": "kelembapan",
+              "en": "humidity"
             }
           ],
           "answer": 0,
-          "key": "two-135-l02"
+          "key": "two-136-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
+          "meaning": {
+            "id": "Saya menghangatkan kamar dengan pemanas.",
+            "en": "I warm the room with the heater."
+          },
+          "choices": [
+            "だんぼうでへやをあたたかくします",
+            "だんぼうでへやをあたたかくしません",
+            "だんぼうでへやをあたたかくしました"
+          ],
+          "answer": 0,
+          "key": "two-137-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+          "trains": "mama",
           "meaning": {
             "id": "Saya tidur dengan lampu tetap menyala.",
             "en": "I sleep with the light left on."
           },
           "tokens": ["でんき", "を", "つけた", "まま", "ねます"],
           "distractors": ["すずしく"],
-          "key": "two-174-l06"
+          "key": "two-171-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["window", "shimeta", "mama"],
+          "trains": "mama",
           "meaning": {
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
           "tokens": ["まど", "を", "しめた", "まま", "です"],
           "distractors": ["しずかに"],
-          "key": "two-176-l06"
+          "key": "two-173-l06"
         },
         {
           "kind": "drill",
@@ -1459,40 +1324,44 @@
           },
           "choices": ["しめた", "つけた", "あけた"],
           "answer": 0,
-          "key": "two-191-l04"
+          "key": "two-188-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
           "meaning": {
             "id": "Barangnya hanya ada satu.",
             "en": "There is only one package."
           },
           "tokens": ["にもつ", "は", "ひとつ", "しか", "ありません"],
           "distractors": ["つけた"],
-          "key": "two-178-l06"
+          "key": "two-175-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["ku-suru", "youni-shitekudasai"],
           "meaning": {
-            "id": "Saya menghangatkan kamar dengan pemanas.",
-            "en": "I warm the room with the heater."
+            "id": "Malam hari saya berusaha tidur lebih awal.",
+            "en": "I try to go to bed early at night."
           },
           "choices": [
-            "だんぼうでへやをあたたかくします",
-            "エアコンでへやをあたたかくします",
-            "よるはへやをしずかにします"
+            "よるははやくねるようにしています",
+            "よるはへやをしずかにします",
+            "よるはまどをしめるようにしてください"
           ],
           "answer": 0,
-          "key": "two-192-l04"
+          "key": "two-189-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "jp": "エアコンでへやをあたたかくします",
           "meaning": {
             "id": "Saya menghangatkan kamar dengan AC.",
@@ -1504,52 +1373,61 @@
               "en": "closed"
             }
           ],
-          "key": "two-179-l06j"
+          "key": "two-176-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["window", "aketa", "mama"],
+          "trains": "mama",
           "meaning": {
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
           "tokens": ["まど", "を", "あけた", "まま", "です"],
           "distractors": ["しめた"],
-          "key": "two-204-l06"
+          "key": "two-198-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
           "meaning": {
             "id": "Di papan nama hanya ada satu nama.",
             "en": "There is only one name on the nameplate."
           },
           "tokens": ["ひょうさつ", "には", "なまえ", "が", "ひとつ", "しか", "ありません"],
           "distractors": ["つけた"],
-          "key": "two-206-l06"
+          "key": "two-200-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin barangnya salah.",
-            "en": "There is no way it is the wrong package."
-          },
+          "type": "L03",
+          "words": ["okureru-v"],
+          "jp": "おくれる",
           "choices": [
-            "にもつがちがうはずがありません",
-            "なかみがちがうはずがありません",
-            "まちがいがあるはずがありません"
+            {
+              "id": "terlambat",
+              "en": "to be late"
+            },
+            {
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
+            },
+            {
+              "id": "membuang",
+              "en": "to throw away"
+            }
           ],
           "answer": 0,
-          "key": "two-212-l04"
+          "key": "two-210-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["window", "aketa", "mama"],
+          "trains": "mama",
           "jp": "まどをあけたままです",
           "meaning": {
             "id": "Jendelanya masih dibiarkan terbuka.",
@@ -1561,34 +1439,25 @@
               "en": "closed"
             }
           ],
-          "key": "two-205-l06j"
+          "key": "two-199-l06j"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L04",
           "words": ["aketa"],
-          "jp": "あけた",
-          "choices": [
-            {
-              "id": "yang sudah dibuka",
-              "en": "opened"
-            },
-            {
-              "id": "yang sudah ditutup",
-              "en": "closed"
-            },
-            {
-              "id": "yang sudah dinyalakan",
-              "en": "turned on"
-            }
-          ],
+          "meaning": {
+            "id": "yang sudah dibuka",
+            "en": "opened"
+          },
+          "choices": ["あけた", "しめた", "つけた"],
           "answer": 0,
-          "key": "two-217-l03"
+          "key": "two-211-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+          "trains": "mama",
           "jp": "でんきをつけたままねます",
           "meaning": {
             "id": "Saya tidur dengan lampu tetap menyala.",
@@ -1600,67 +1469,89 @@
               "en": "to get very cold"
             }
           ],
-          "key": "two-207-l06j"
+          "key": "two-201-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "jp": "にもつがちがうはずがありません",
+          "words": ["okureru-v"],
+          "jp": "おくれる",
           "choices": [
             {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
+              "id": "terlambat",
+              "en": "to be late"
             },
             {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
             },
             {
-              "id": "Tidak mungkin ada kesalahan.",
-              "en": "There is no way there is a mistake."
+              "id": "membuang",
+              "en": "to throw away"
             }
           ],
           "answer": 0,
-          "key": "two-214-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okureru-v"],
-          "meaning": {
-            "id": "terlambat",
-            "en": "to be late"
-          },
-          "choices": ["おくれる", "かんそうする", "すてる"],
-          "answer": 0,
-          "key": "two-218-l04"
+          "key": "two-212-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tsuketa"],
-          "jp": "つけた",
+          "words": ["machigai"],
+          "jp": "まちがい",
           "choices": [
             {
-              "id": "yang sudah dinyalakan",
-              "en": "turned on"
+              "id": "kesalahan",
+              "en": "mistake"
             },
             {
-              "id": "yang sudah ditutup",
-              "en": "closed"
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
             },
             {
-              "id": "yang sudah dibuka",
-              "en": "opened"
+              "id": "suhu",
+              "en": "temperature"
             }
           ],
           "answer": 0,
-          "key": "two-225-l03"
+          "key": "two-216-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tsuketa"],
+          "meaning": {
+            "id": "yang sudah dinyalakan",
+            "en": "turned on"
+          },
+          "choices": ["つけた", "しめた", "あけた"],
+          "answer": 0,
+          "key": "two-217-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["kakunin-suru"],
+          "jp": "かくにんする",
+          "choices": [
+            {
+              "id": "memeriksa ulang",
+              "en": "to confirm"
+            },
+            {
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
+            },
+            {
+              "id": "membuang",
+              "en": "to throw away"
+            }
+          ],
+          "answer": 0,
+          "key": "two-224-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["aketa"],
           "jp": "あけた",
           "choices": [
@@ -1678,23 +1569,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-219-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["machigai", "be-thing", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin ada kesalahan.",
-            "en": "There is no way there is a mistake."
-          },
-          "choices": [
-            "まちがいがあるはずがありません",
-            "なかみがちがうはずがありません",
-            "にもつがちがうはずがありません"
-          ],
-          "answer": 0,
-          "key": "two-220-l04"
+          "key": "two-227-l03"
         }
       ],
       "sessions": [
@@ -1705,18 +1580,18 @@
             }
           ],
           "exercises": [
-            "two-128-l04",
-            "two-129-l05",
-            "two-130-l03",
-            "two-132-l06",
-            "two-131-l02",
-            "two-133-l09",
-            "two-134-l03",
-            "two-136-l04",
-            "two-139-l02",
-            "two-140-l06",
-            "two-141-l09",
-            "two-135-l02"
+            "two-125-l04",
+            "two-126-l05",
+            "two-127-l06",
+            "two-128-l09",
+            "two-129-l03",
+            "two-130-l02",
+            "two-131-l04",
+            "two-133-l06",
+            "two-134-l09",
+            "two-135-l03",
+            "two-136-l02",
+            "two-137-l04"
           ]
         },
         {
@@ -1755,17 +1630,16 @@
           ],
           "exercises": [
             "s2-write-mado",
-            "two-174-l06",
+            "two-171-l06",
             "s2-write-eakon",
-            "two-176-l06",
+            "two-173-l06",
             "s2-listen-mado",
-            "s2-read-denki",
             "s2-match-mama",
-            "two-191-l04",
+            "two-188-l04",
             "s2-listen-shimeta",
-            "two-178-l06",
-            "two-192-l04",
-            "two-179-l06j"
+            "two-175-l06",
+            "two-189-l04",
+            "two-176-l06j"
           ]
         },
         {
@@ -1775,18 +1649,18 @@
             }
           ],
           "exercises": [
-            "two-204-l06",
+            "two-198-l06",
             "s2-match-warm",
-            "two-206-l06",
-            "two-212-l04",
-            "two-205-l06j",
-            "two-217-l03",
-            "two-207-l06j",
-            "two-214-l02",
-            "two-218-l04",
-            "two-225-l03",
-            "two-219-l02",
-            "two-220-l04"
+            "two-200-l06",
+            "two-210-l03",
+            "two-199-l06j",
+            "two-211-l04",
+            "two-201-l06j",
+            "two-212-l02",
+            "two-216-l03",
+            "two-217-l04",
+            "two-224-l02",
+            "two-227-l03"
           ]
         }
       ]
@@ -1834,106 +1708,6 @@
           "choices": ["isha", "live-v", "house"]
         },
         {
-          "key": "s3-listen-ulang",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["today", "luggage", "todoku-v", "hazudesu"],
-              "jp": "きょうにもつがとどくはずです",
-              "meaning": {
-                "id": "Barangnya seharusnya sampai hari ini.",
-                "en": "The package should arrive today."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
-                "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["atesaki", "chigau-v", "hazudesu"],
-                "jp": "あてさきがちがうはずです",
-                "meaning": {
-                  "id": "Alamat tujuannya pasti salah.",
-                  "en": "The address must be wrong."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-ulang",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-              "jp": "さいはいたつはあしたくるはずです",
-              "meaning": {
-                "id": "Pengantaran ulangnya seharusnya datang besok.",
-                "en": "The redelivery should come tomorrow."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
-                "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["atesaki", "chigau-v", "hazudesu"],
-                "jp": "あてさきがちがうはずです",
-                "meaning": {
-                  "id": "Alamat tujuannya pasti salah.",
-                  "en": "The address must be wrong."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-a",
           "kind": "write",
           "target": "ku-suru",
@@ -1978,92 +1752,100 @@
           "kind": "drill",
           "type": "L04",
           "words": ["window", "aketa", "mama"],
+          "trains": "mama",
+          "choiceTrains": ["mama", "mama"],
           "meaning": {
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "choices": [
-            "まどをあけたままです",
-            "まどをしめたままです",
-            "よるはまどをしめるようにしてください"
-          ],
+          "choices": ["まどをあけたままです", "まどをしめたままです", "でんきをつけたままねます"],
           "answer": 0,
-          "key": "three-253-l04"
+          "key": "three-247-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["uketoru-v", "person", "hitori", "shika-only", "imasen"],
+          "trains": "shika-nai",
           "meaning": {
             "id": "Yang menerima hanya satu orang.",
             "en": "Only one person can receive it."
           },
           "tokens": ["うけとる", "ひと", "は", "ひとり", "しか", "いません"],
           "distractors": ["しつど"],
-          "key": "three-257-l06"
+          "key": "three-249-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-          "jp": "でんきをつけたままねます",
+          "words": ["shitsudo"],
+          "jp": "しつど",
           "choices": [
             {
-              "id": "Saya tidur dengan lampu tetap menyala.",
-              "en": "I sleep with the light left on."
+              "id": "kelembapan",
+              "en": "humidity"
             },
             {
-              "id": "Jendelanya tetap tertutup.",
-              "en": "The window stays closed."
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
             },
             {
-              "id": "Jendelanya masih dibiarkan terbuka.",
-              "en": "The window is still left open."
+              "id": "selimut",
+              "en": "blanket"
             }
           ],
           "answer": 0,
-          "key": "three-256-l02"
+          "key": "three-251-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+          "trains": "mama",
+          "meaning": {
+            "id": "Saya tidur dengan lampu tetap menyala.",
+            "en": "I sleep with the light left on."
+          },
+          "choices": [
+            "でんきをつけたままねます",
+            "でんきをつけたままねません",
+            "でんきをつけたままねました"
+          ],
+          "answer": 0,
+          "key": "three-252-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kanrinin", "shika-only", "imasen"],
+          "trains": "shika-nai",
           "meaning": {
             "id": "Hanya ada pengelola gedung.",
             "en": "Only the building manager is here."
           },
           "tokens": ["かんりにん", "しか", "いません"],
           "distractors": ["すずしく"],
-          "key": "three-264-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nakami", "chigau-v", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin isinya berbeda.",
-            "en": "There is no way the contents are different."
-          },
-          "tokens": ["なかみ", "が", "ちがう", "はずがありません"],
-          "distractors": ["すずしく"],
-          "key": "three-273-l06"
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+          "words": ["window", "shimeta", "mama"],
+          "trains": "mama",
+          "choiceTrains": ["mama", "mama"],
           "meaning": {
-            "id": "Saya tidur dengan lampu tetap menyala.",
-            "en": "I sleep with the light left on."
+            "id": "Jendelanya tetap tertutup.",
+            "en": "The window stays closed."
           },
-          "choices": ["でんきをつけたままねます", "まどをしめたままです", "まどをあけたままです"],
+          "choices": ["まどをしめたままです", "でんきをつけたままねます", "まどをあけたままです"],
           "answer": 0,
-          "key": "three-281-l04"
+          "key": "three-275-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
           "jp": "だんぼうでへやをあたたかくします",
           "meaning": {
             "id": "Saya menghangatkan kamar dengan pemanas.",
@@ -2075,234 +1857,14 @@
               "en": "quiet (as a change)"
             }
           ],
-          "key": "three-274-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kashitsuki"],
-          "meaning": {
-            "id": "pelembap udara",
-            "en": "humidifier"
-          },
-          "choices": ["かしつき", "あつぎ", "もうふ"],
-          "answer": 0,
-          "key": "three-283-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
-          "meaning": {
-            "id": "Saya diminta pemilik rumah menaati peraturan.",
-            "en": "The landlord told me to follow the rules."
-          },
-          "tokens": ["おおやさん", "に", "きまり", "を", "まもる", "ようにいわれました"],
-          "distractors": ["しずかに"],
-          "alternatives": [["きまり", "を", "おおやさん", "に", "まもる", "ようにいわれました"]],
-          "key": "three-275-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["window", "shimeta", "mama"],
-          "meaning": {
-            "id": "Jendelanya tetap tertutup.",
-            "en": "The window stays closed."
-          },
-          "choices": ["まどをしめたままです", "でんきをつけたままねます", "まどをあけたままです"],
-          "answer": 0,
-          "key": "three-284-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-          "meaning": {
-            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-            "en": "I was told to pass the message on to the landlord."
-          },
-          "tokens": ["でんごん", "を", "おおやさん", "に", "つたえる", "ようにいわれました"],
-          "distractors": ["すずしく"],
-          "alternatives": [
-            ["おおやさん", "に", "でんごん", "を", "つたえる", "ようにいわれました"]
-          ],
-          "key": "three-277-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kansou-suru"],
-          "meaning": {
-            "id": "kering (udara)",
-            "en": "to be dry (air)"
-          },
-          "choices": ["かんそうする", "かくにんする", "うけとる"],
-          "answer": 0,
-          "key": "three-286-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanrinin", "shika-only", "imasen"],
-          "jp": "かんりにんしかいません",
-          "meaning": {
-            "id": "Hanya ada pengelola gedung.",
-            "en": "Only the building manager is here."
-          },
-          "decoys": [
-            {
-              "id": "jadi sejuk",
-              "en": "cool (as a change)"
-            }
-          ],
-          "key": "three-278-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
-          },
-          "choices": [
-            "おくりじょうのじゅうしょがちがうはずがありません",
-            "なかみがちがうはずがありません",
-            "あてさきがちがうはずです"
-          ],
-          "answer": 0,
-          "key": "three-287-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["window", "shimeta", "mama"],
-          "jp": "まどをしめたままです",
-          "meaning": {
-            "id": "Jendelanya tetap tertutup.",
-            "en": "The window stays closed."
-          },
-          "decoys": [
-            {
-              "id": "suhu",
-              "en": "temperature"
-            }
-          ],
-          "key": "three-276-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-          "meaning": {
-            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-            "en": "I was asked to look after a package while they were away."
-          },
-          "tokens": [
-            "るす",
-            "の",
-            "あいだ",
-            "に",
-            "こづつみ",
-            "を",
-            "あずかる",
-            "ようにいわれました"
-          ],
-          "distractors": ["します"],
-          "alternatives": [
-            ["こづつみ", "を", "るす", "の", "あいだ", "に", "あずかる", "ようにいわれました"]
-          ],
-          "key": "three-314-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["box", "hitotsu", "shika-only", "arimasen"],
-          "meaning": {
-            "id": "Hanya ada satu kotak.",
-            "en": "There is only one box."
-          },
-          "choices": [
-            "はこがひとつしかありません",
-            "かんりにんしかいません",
-            "ひょうさつにはなまえがひとつしかありません"
-          ],
-          "answer": 0,
-          "key": "three-322-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nakami", "chigau-v", "hazuganai"],
-          "jp": "なかみがちがうはずがありません",
-          "meaning": {
-            "id": "Tidak mungkin isinya berbeda.",
-            "en": "There is no way the contents are different."
-          },
-          "decoys": [
-            {
-              "id": "jadi sejuk",
-              "en": "cool (as a change)"
-            }
-          ],
-          "key": "three-315-l06j"
-        },
-        {
-          "key": "three-323-l05",
-          "kind": "match",
-          "words": ["saihaitatsu", "kanrinin", "uketoru-v", "hoshii-te"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "luggage", "todoku-v", "hazudesu"],
-          "meaning": {
-            "id": "Barangnya seharusnya sampai hari ini.",
-            "en": "The package should arrive today."
-          },
-          "tokens": ["きょう", "にもつ", "が", "とどく", "はずです"],
-          "distractors": ["すずしく"],
-          "key": "three-316-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["machigai", "be-thing", "hazuganai"],
-          "jp": "まちがいがあるはずがありません",
-          "choices": [
-            {
-              "id": "Tidak mungkin ada kesalahan.",
-              "en": "There is no way there is a mistake."
-            },
-            {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
-            },
-            {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
-            }
-          ],
-          "answer": 0,
-          "key": "three-324-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-          "meaning": {
-            "id": "Barangnya seharusnya ada di depan pintu.",
-            "en": "The package should be in front of the door."
-          },
-          "tokens": ["にもつ", "は", "ドア", "の", "まえ", "に", "ある", "はずです"],
-          "distractors": ["します"],
-          "key": "three-317-l06"
+          "key": "three-268-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["window", "aketa", "mama"],
+          "trains": "mama",
+          "choiceTrains": ["mama", "mama"],
           "jp": "まどをあけたままです",
           "choices": [
             {
@@ -2314,12 +1876,184 @@
               "en": "The window stays closed."
             },
             {
-              "id": "Malam hari tolong usahakan menutup jendela.",
-              "en": "Please make sure to close the window at night."
+              "id": "Saya tidur dengan lampu tetap menyala.",
+              "en": "I sleep with the light left on."
             }
           ],
           "answer": 0,
-          "key": "three-325-l03"
+          "key": "three-298-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nakami", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin isinya berbeda.",
+            "en": "There is no way the contents are different."
+          },
+          "tokens": ["なかみ", "が", "ちがう", "はずがありません"],
+          "distractors": ["すずしく"],
+          "key": "three-269-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
+          "choiceTrains": ["ku-suru", "ku-suru"],
+          "jp": "へやをあたたかくします",
+          "choices": [
+            "へやをあたたかくします",
+            "だんぼうでへやをあたたかくします",
+            "エアコンでへやをあたたかくします"
+          ],
+          "answer": 0,
+          "key": "three-300-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shitsudo"],
+          "meaning": {
+            "id": "kelembapan",
+            "en": "humidity"
+          },
+          "choices": ["しつど", "あつぎ", "もうふ"],
+          "answer": 0,
+          "key": "three-277-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kansou-suru"],
+          "jp": "かんそうする",
+          "choices": [
+            {
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
+            },
+            {
+              "id": "memeriksa ulang",
+              "en": "to confirm"
+            },
+            {
+              "id": "menerima",
+              "en": "to receive"
+            }
+          ],
+          "answer": 0,
+          "key": "three-301-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kashitsuki"],
+          "jp": "かしつき",
+          "choices": [
+            {
+              "id": "pelembap udara",
+              "en": "humidifier"
+            },
+            {
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
+            },
+            {
+              "id": "selimut",
+              "en": "blanket"
+            }
+          ],
+          "answer": 0,
+          "key": "three-303-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["moufu"],
+          "meaning": {
+            "id": "selimut",
+            "en": "blanket"
+          },
+          "choices": ["もうふ", "あつぎ", "かしつき"],
+          "answer": 0,
+          "key": "three-283-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsuketa"],
+          "jp": "つけた",
+          "choices": [
+            {
+              "id": "yang sudah dinyalakan",
+              "en": "turned on"
+            },
+            {
+              "id": "yang sudah ditutup",
+              "en": "closed"
+            },
+            {
+              "id": "yang sudah dibuka",
+              "en": "opened"
+            }
+          ],
+          "answer": 0,
+          "key": "three-307-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "meaning": {
+            "id": "Saya diminta pemilik rumah menaati peraturan.",
+            "en": "The landlord told me to follow the rules."
+          },
+          "tokens": ["おおやさん", "に", "きまり", "を", "まもる", "ようにいわれました"],
+          "distractors": ["しずかに"],
+          "alternatives": [["きまり", "を", "おおやさん", "に", "まもる", "ようにいわれました"]],
+          "key": "three-308-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shimeta"],
+          "jp": "しめた",
+          "choices": [
+            {
+              "id": "yang sudah ditutup",
+              "en": "closed"
+            },
+            {
+              "id": "yang sudah dinyalakan",
+              "en": "turned on"
+            },
+            {
+              "id": "yang sudah dibuka",
+              "en": "opened"
+            }
+          ],
+          "answer": 0,
+          "key": "three-317-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["window", "shimeta", "mama"],
+          "trains": "mama",
+          "jp": "まどをしめたままです",
+          "meaning": {
+            "id": "Jendelanya tetap tertutup.",
+            "en": "The window stays closed."
+          },
+          "decoys": [
+            {
+              "id": "suhu",
+              "en": "temperature"
+            }
+          ],
+          "key": "three-309-l06j"
         },
         {
           "kind": "drill",
@@ -2331,67 +2065,153 @@
           },
           "choices": ["まちがい", "あつぎ", "おんど"],
           "answer": 0,
-          "key": "three-328-l04"
+          "key": "three-318-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "meaning": {
+            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+            "en": "I was told to pass the message on to the landlord."
+          },
+          "tokens": ["でんごん", "を", "おおやさん", "に", "つたえる", "ようにいわれました"],
+          "distractors": ["すずしく"],
+          "alternatives": [
+            ["おおやさん", "に", "でんごん", "を", "つたえる", "ようにいわれました"]
+          ],
+          "key": "three-310-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ondo"],
-          "jp": "おんど",
+          "words": ["kansou-suru"],
+          "jp": "かんそうする",
           "choices": [
             {
-              "id": "suhu",
-              "en": "temperature"
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
+            },
+            {
+              "id": "memeriksa ulang",
+              "en": "to confirm"
+            },
+            {
+              "id": "menerima",
+              "en": "to receive"
+            }
+          ],
+          "answer": 0,
+          "key": "three-319-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanrinin", "shika-only", "imasen"],
+          "trains": "shika-nai",
+          "jp": "かんりにんしかいません",
+          "meaning": {
+            "id": "Hanya ada pengelola gedung.",
+            "en": "Only the building manager is here."
+          },
+          "decoys": [
+            {
+              "id": "jadi sejuk",
+              "en": "cool (as a change)"
+            }
+          ],
+          "key": "three-311-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["moufu"],
+          "jp": "もうふ",
+          "choices": [
+            {
+              "id": "selimut",
+              "en": "blanket"
             },
             {
               "id": "pakaian tebal berlapis",
               "en": "bundled-up clothes"
             },
             {
-              "id": "botol air panas",
-              "en": "hot-water bottle"
+              "id": "pelembap udara",
+              "en": "humidifier"
             }
           ],
           "answer": 0,
-          "key": "three-329-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "jp": "にもつがちがうはずがありません",
-          "choices": [
-            {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
-            },
-            {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
-            },
-            {
-              "id": "Tidak mungkin ada kesalahan.",
-              "en": "There is no way there is a mistake."
-            }
-          ],
-          "answer": 0,
-          "key": "three-333-l03"
+          "key": "three-321-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
+          "words": ["kakunin-suru"],
           "meaning": {
-            "id": "Barangnya hanya ada satu.",
-            "en": "There is only one package."
+            "id": "memeriksa ulang",
+            "en": "to confirm"
           },
+          "choices": ["かくにんする", "かんそうする", "すてる"],
+          "answer": 0,
+          "key": "three-322-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["aketa"],
+          "jp": "あけた",
           "choices": [
-            "にもつはひとつしかありません",
-            "かんりにんしかいません",
-            "にもつがちがうはずがありません"
+            {
+              "id": "yang sudah dibuka",
+              "en": "opened"
+            },
+            {
+              "id": "yang sudah ditutup",
+              "en": "closed"
+            },
+            {
+              "id": "yang sudah dinyalakan",
+              "en": "turned on"
+            }
           ],
           "answer": 0,
-          "key": "three-330-l04"
+          "key": "three-323-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yutanpo"],
+          "jp": "ゆたんぽ",
+          "choices": [
+            {
+              "id": "botol air panas",
+              "en": "hot-water bottle"
+            },
+            {
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
+            },
+            {
+              "id": "suhu",
+              "en": "temperature"
+            }
+          ],
+          "answer": 0,
+          "key": "three-325-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuzaihyou"],
+          "meaning": {
+            "id": "kertas pemberitahuan tidak di rumah",
+            "en": "missed delivery notice"
+          },
+          "choices": ["ふざいひょう", "あつぎ", "しつど"],
+          "answer": 0,
+          "key": "three-326-l04"
         }
       ],
       "sessions": [
@@ -2412,51 +2232,49 @@
           ],
           "exercises": [
             "s3-carrier-寝",
-            "s3-listen-ulang",
             "s3-write-a",
             "s3-match-1",
-            "three-253-l04",
+            "three-247-l04",
             "s3-carrier-窓",
-            "three-257-l06",
+            "three-249-l06",
             "s3-carrier-医",
             "s3-write-b",
-            "s3-read-ulang",
-            "three-256-l02",
-            "three-264-l06"
+            "three-251-l02",
+            "three-252-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-273-l06",
-            "three-281-l04",
-            "three-274-l06j",
+            "three-267-l06",
+            "three-275-l04",
+            "three-268-l06j",
+            "three-298-l03",
+            "three-269-l06",
+            "three-300-l02j",
+            "three-277-l04",
+            "three-301-l03",
+            "three-303-l02",
             "three-283-l04",
-            "three-275-l06",
-            "three-284-l04",
-            "three-277-l06",
-            "three-286-l04",
-            "three-278-l06j",
-            "three-287-l04",
-            "three-276-l06j"
+            "three-307-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-314-l06",
+            "three-308-l06",
+            "three-317-l03",
+            "three-309-l06j",
+            "three-318-l04",
+            "three-310-l06",
+            "three-319-l02",
+            "three-311-l06j",
+            "three-321-l03",
             "three-322-l04",
-            "three-315-l06j",
-            "three-323-l05",
-            "three-316-l06",
-            "three-324-l02",
-            "three-317-l06",
+            "three-323-l02",
             "three-325-l03",
-            "three-328-l04",
-            "three-329-l02",
-            "three-333-l03",
-            "three-330-l04"
+            "three-326-l04"
           ]
         }
       ]
@@ -2584,22 +2402,22 @@
             [
               {
                 "pattern": "ku-suru",
-                "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-                "jp": "よるはへやをしずかにします",
+                "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+                "jp": "エアコンでへやをあたたかくします",
                 "meaning": {
-                  "id": "Malam hari saya membuat kamar tenang.",
-                  "en": "At night I keep the room quiet."
+                  "id": "Saya menghangatkan kamar dengan AC.",
+                  "en": "I warm the room with the air conditioner."
                 }
               }
             ],
             [
               {
                 "pattern": "ku-suru",
-                "words": ["eakon", "room", "warm-ku", "shimasu-make"],
-                "jp": "エアコンでへやをあたたかくします",
+                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+                "jp": "だんぼうでへやをあたたかくします",
                 "meaning": {
-                  "id": "Saya menghangatkan kamar dengan AC.",
-                  "en": "I warm the room with the air conditioner."
+                  "id": "Saya menghangatkan kamar dengan pemanas.",
+                  "en": "I warm the room with the heater."
                 }
               }
             ]
@@ -2735,31 +2553,31 @@
               },
               {
                 "pattern": "ku-suru",
-                "words": ["room", "warm-ku", "shimasu-make"],
-                "jp": "へやをあたたかくします",
+                "words": ["night", "room", "shizuka-ni", "shimasu-make"],
+                "jp": "よるはへやをしずかにします",
                 "meaning": {
-                  "id": "Saya menghangatkan kamar.",
-                  "en": "I make the room warm."
+                  "id": "Malam hari saya membuat kamar tenang.",
+                  "en": "At night I keep the room quiet."
                 }
               }
             ],
             [
               {
                 "pattern": "mama",
-                "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-                "jp": "でんきをつけたままねます",
+                "words": ["window", "shimeta", "mama"],
+                "jp": "まどをしめたままです",
                 "meaning": {
-                  "id": "Saya tidur dengan lampu tetap menyala.",
-                  "en": "I sleep with the light left on."
+                  "id": "Jendelanya tetap tertutup.",
+                  "en": "The window stays closed."
                 }
               },
               {
                 "pattern": "ku-suru",
-                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-                "jp": "だんぼうでへやをあたたかくします",
+                "words": ["room", "warm-ku", "shimasu-make"],
+                "jp": "へやをあたたかくします",
                 "meaning": {
-                  "id": "Saya menghangatkan kamar dengan pemanas.",
-                  "en": "I warm the room with the heater."
+                  "id": "Saya menghangatkan kamar.",
+                  "en": "I make the room warm."
                 }
               }
             ]
@@ -2796,181 +2614,106 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
-          "meaning": {
-            "id": "Di papan nama hanya ada satu nama.",
-            "en": "There is only one name on the nameplate."
-          },
-          "choices": [
-            "ひょうさつにはなまえがひとつしかありません",
-            "はこがひとつしかありません",
-            "うけとるひとはひとりしかいません"
-          ],
-          "answer": 0,
-          "key": "four-366-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["atesaki", "chigau-v", "hazudesu"],
+          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
-            "id": "Alamat tujuannya pasti salah.",
-            "en": "The address must be wrong."
+            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
+            "en": "I was asked to look after a package while they were away."
           },
-          "tokens": ["あてさき", "が", "ちがう", "はずです"],
-          "distractors": ["おんど"],
-          "key": "four-370-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "jp": "おくりじょうのじゅうしょがちがうはずがありません",
-          "choices": [
-            {
-              "id": "Tidak mungkin alamat di label pengirimannya salah.",
-              "en": "There is no way the address on the label is wrong."
-            },
-            {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
-            },
-            {
-              "id": "Alamat tujuannya pasti salah.",
-              "en": "The address must be wrong."
-            }
+          "tokens": [
+            "るす",
+            "の",
+            "あいだ",
+            "に",
+            "こづつみ",
+            "を",
+            "あずかる",
+            "ようにいわれました"
           ],
-          "answer": 0,
-          "key": "four-369-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["uketoru-v", "person", "hitori", "shika-only", "imasen"],
-          "meaning": {
-            "id": "Yang menerima hanya satu orang.",
-            "en": "Only one person can receive it."
-          },
-          "choices": [
-            "うけとるひとはひとりしかいません",
-            "にもつはひとつしかありません",
-            "はこがひとつしかありません"
-          ],
-          "answer": 0,
-          "key": "four-383-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-          "meaning": {
-            "id": "Pengantaran ulangnya seharusnya datang besok.",
-            "en": "The redelivery should come tomorrow."
-          },
-          "tokens": ["さいはいたつ", "は", "あした", "くる", "はずです"],
-          "distractors": ["だんぼう"],
-          "key": "four-384-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["machigai", "be-thing", "hazuganai"],
-          "jp": "まちがいがあるはずがありません",
-          "choices": [
-            {
-              "id": "Tidak mungkin ada kesalahan.",
-              "en": "There is no way there is a mistake."
-            },
-            {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
-            },
-            {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
-            }
-          ],
-          "answer": 0,
-          "key": "four-417-l03"
-        },
-        {
-          "key": "four-418-l05",
-          "kind": "match",
-          "words": ["moenai-gomi", "shigen-gomi", "sodai-gomi", "kotonishimashita"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["box", "hitotsu", "shika-only", "arimasen"],
-          "jp": "はこがひとつしかありません",
-          "choices": [
-            {
-              "id": "Hanya ada satu kotak.",
-              "en": "There is only one box."
-            },
-            {
-              "id": "Hanya ada pengelola gedung.",
-              "en": "Only the building manager is here."
-            },
-            {
-              "id": "Di papan nama hanya ada satu nama.",
-              "en": "There is only one name on the nameplate."
-            }
-          ],
-          "answer": 0,
-          "key": "four-419-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["aketa"],
-          "meaning": {
-            "id": "yang sudah dibuka",
-            "en": "opened"
-          },
-          "choices": ["あけた", "しめた", "つけた"],
-          "answer": 0,
-          "key": "four-385-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-          "meaning": {
-            "id": "Saya diminta orang sebelah mengembalikan buku.",
-            "en": "The person next door told me to return the book."
-          },
-          "tokens": ["となり", "の", "ひと", "に", "ほん", "を", "かえす", "ようにいわれました"],
-          "distractors": ["しずかに"],
+          "distractors": ["します"],
           "alternatives": [
-            ["ほん", "を", "となり", "の", "ひと", "に", "かえす", "ようにいわれました"]
+            ["こづつみ", "を", "るす", "の", "あいだ", "に", "あずかる", "ようにいわれました"]
           ],
-          "key": "four-387-l06"
+          "key": "four-360-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["room", "warm-ku", "shimasu-make"],
-          "jp": "へやをあたたかくします",
+          "words": ["tsuketa"],
+          "jp": "つけた",
           "choices": [
-            "へやをあたたかくします",
-            "だんぼうでへやをあたたかくします",
-            "エアコンでへやをあたたかくします"
+            {
+              "id": "yang sudah dinyalakan",
+              "en": "turned on"
+            },
+            {
+              "id": "yang sudah ditutup",
+              "en": "closed"
+            },
+            {
+              "id": "yang sudah dibuka",
+              "en": "opened"
+            }
           ],
           "answer": 0,
-          "key": "four-421-l02j"
+          "key": "four-362-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "luggage", "todoku-v", "hazudesu"],
+          "trains": "hazu-da",
+          "meaning": {
+            "id": "Barangnya seharusnya sampai hari ini.",
+            "en": "The package should arrive today."
+          },
+          "tokens": ["きょう", "にもつ", "が", "とどく", "はずです"],
+          "distractors": ["すずしく"],
+          "key": "four-363-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
+          "trains": "hazu-da",
+          "meaning": {
+            "id": "Barangnya seharusnya ada di depan pintu.",
+            "en": "The package should be in front of the door."
+          },
+          "tokens": ["にもつ", "は", "ドア", "の", "まえ", "に", "ある", "はずです"],
+          "distractors": ["します"],
+          "key": "four-377-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kashitsuki"],
+          "meaning": {
+            "id": "pelembap udara",
+            "en": "humidifier"
+          },
+          "choices": ["かしつき", "あつぎ", "もうふ"],
+          "answer": 0,
+          "key": "four-378-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["window", "aketa", "mama"],
+          "trains": "mama",
+          "choiceTrains": ["mama", "mama"],
+          "jp": "まどをあけたままです",
+          "choices": ["まどをあけたままです", "まどをしめたままです", "でんきをつけたままねます"],
+          "answer": 0,
+          "key": "four-400-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ondo"],
-          "jp": "おんど",
+          "words": ["atsugi"],
+          "jp": "あつぎ",
           "choices": [
-            {
-              "id": "suhu",
-              "en": "temperature"
-            },
             {
               "id": "pakaian tebal berlapis",
               "en": "bundled-up clothes"
@@ -2978,60 +2721,139 @@
             {
               "id": "botol air panas",
               "en": "hot-water bottle"
+            },
+            {
+              "id": "suhu",
+              "en": "temperature"
             }
           ],
           "answer": 0,
-          "key": "four-422-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanrinin", "shika-only", "imasen"],
-          "meaning": {
-            "id": "Hanya ada pengelola gedung.",
-            "en": "Only the building manager is here."
-          },
-          "choices": [
-            "かんりにんしかいません",
-            "はこがひとつしかありません",
-            "ひょうさつにはなまえがひとつしかありません"
-          ],
-          "answer": 0,
-          "key": "four-386-l04"
+          "key": "four-401-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["umbrella", "lend-te", "hoshii-te"],
+          "words": ["atesaki", "chigau-v", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
-            "id": "Saya ingin kamu meminjamkan payung.",
-            "en": "I want you to lend me an umbrella."
+            "id": "Alamat tujuannya pasti salah.",
+            "en": "The address must be wrong."
           },
-          "tokens": ["かさ", "を", "かして", "ほしい", "です"],
-          "distractors": ["すずしく"],
-          "key": "four-390-l06"
+          "tokens": ["あてさき", "が", "ちがう", "はずです"],
+          "distractors": ["おんど"],
+          "key": "four-379-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kansou-suru"],
+          "meaning": {
+            "id": "kering (udara)",
+            "en": "to be dry (air)"
+          },
+          "choices": ["かんそうする", "かくにんする", "うけとる"],
+          "answer": 0,
+          "key": "four-380-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shitsudo"],
-          "jp": "しつど",
+          "words": ["shimeta"],
+          "jp": "しめた",
           "choices": [
             {
-              "id": "kelembapan",
-              "en": "humidity"
+              "id": "yang sudah ditutup",
+              "en": "closed"
+            },
+            {
+              "id": "yang sudah dinyalakan",
+              "en": "turned on"
+            },
+            {
+              "id": "yang sudah dibuka",
+              "en": "opened"
+            }
+          ],
+          "answer": 0,
+          "key": "four-403-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kakunin-suru"],
+          "jp": "かくにんする",
+          "choices": [
+            {
+              "id": "memeriksa ulang",
+              "en": "to confirm"
+            },
+            {
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
+            },
+            {
+              "id": "membuang",
+              "en": "to throw away"
+            }
+          ],
+          "answer": 0,
+          "key": "four-407-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
+          "trains": "hazu-da",
+          "meaning": {
+            "id": "Pengantaran ulangnya seharusnya datang besok.",
+            "en": "The redelivery should come tomorrow."
+          },
+          "tokens": ["さいはいたつ", "は", "あした", "くる", "はずです"],
+          "distractors": ["だんぼう"],
+          "key": "four-381-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yutanpo"],
+          "meaning": {
+            "id": "botol air panas",
+            "en": "hot-water bottle"
+          },
+          "choices": ["ゆたんぽ", "あつぎ", "おんど"],
+          "answer": 0,
+          "key": "four-382-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["danbou"],
+          "jp": "だんぼう",
+          "choices": ["だんぼう", "あつぎ", "おんど"],
+          "answer": 0,
+          "key": "four-404-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["fuzaihyou"],
+          "jp": "ふざいひょう",
+          "choices": [
+            {
+              "id": "kertas pemberitahuan tidak di rumah",
+              "en": "missed delivery notice"
             },
             {
               "id": "pakaian tebal berlapis",
               "en": "bundled-up clothes"
             },
             {
-              "id": "selimut",
-              "en": "blanket"
+              "id": "kelembapan",
+              "en": "humidity"
             }
           ],
           "answer": 0,
-          "key": "four-424-l02"
+          "key": "four-413-l03"
         }
       ],
       "sessions": [
@@ -3042,31 +2864,31 @@
             "s4-read-a",
             "s4-write-b",
             "s4-match-1",
-            "four-366-l04",
+            "four-360-l06",
             "s4-write-a",
-            "four-370-l06",
             "s4-read-b",
             "s4-write-a2",
+            "four-362-l02",
             "s4-read-mix",
             "s4-write-b2",
-            "four-369-l02"
+            "four-363-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-383-l04",
-            "four-384-l06",
-            "four-417-l03",
-            "four-418-l05",
-            "four-419-l02",
-            "four-385-l04",
-            "four-387-l06",
-            "four-421-l02j",
-            "four-422-l03",
-            "four-386-l04",
-            "four-390-l06",
-            "four-424-l02"
+            "four-377-l06",
+            "four-378-l04",
+            "four-400-l02j",
+            "four-401-l03",
+            "four-379-l06",
+            "four-380-l04",
+            "four-403-l02",
+            "four-407-l03",
+            "four-381-l06",
+            "four-382-l04",
+            "four-404-l02j",
+            "four-413-l03"
           ]
         }
       ]
@@ -3216,124 +3038,110 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
+          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
-            "id": "Malam hari saya ingin kamu tidak menelepon.",
-            "en": "At night I want you not to call."
+            "id": "Saya diminta orang sebelah mengembalikan buku.",
+            "en": "The person next door told me to return the book."
           },
-          "tokens": ["よる", "は", "でんわ", "しないで", "ほしい", "です"],
-          "distractors": ["しつど"],
-          "key": "palm-427-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nakami", "chigau-v", "hazuganai"],
-          "meaning": {
-            "id": "Tidak mungkin isinya berbeda.",
-            "en": "There is no way the contents are different."
-          },
-          "choices": [
-            "なかみがちがうはずがありません",
-            "まちがいがあるはずがありません",
-            "にもつがちがうはずがありません"
+          "tokens": ["となり", "の", "ひと", "に", "ほん", "を", "かえす", "ようにいわれました"],
+          "distractors": ["しずかに"],
+          "alternatives": [
+            ["ほん", "を", "となり", "の", "ひと", "に", "かえす", "ようにいわれました"]
           ],
-          "answer": 0,
-          "key": "palm-429-l04"
+          "key": "palm-421-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "jp": "おくりじょうのじゅうしょがちがうはずがありません",
+          "words": ["sashidashinin"],
+          "jp": "さしだしにん",
           "choices": [
             {
-              "id": "Tidak mungkin alamat di label pengirimannya salah.",
-              "en": "There is no way the address on the label is wrong."
+              "id": "pengirim",
+              "en": "sender"
             },
             {
-              "id": "Tidak mungkin isinya berbeda.",
-              "en": "There is no way the contents are different."
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
             },
             {
-              "id": "Alamat tujuannya pasti salah.",
-              "en": "The address must be wrong."
+              "id": "pelembap udara",
+              "en": "humidifier"
             }
           ],
           "answer": 0,
-          "key": "palm-430-l03"
+          "key": "palm-431-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
-          "jp": "にもつはひとつしかありません",
-          "choices": [
-            {
-              "id": "Barangnya hanya ada satu.",
-              "en": "There is only one package."
-            },
-            {
-              "id": "Hanya ada pengelola gedung.",
-              "en": "Only the building manager is here."
-            },
-            {
-              "id": "Tidak mungkin barangnya salah.",
-              "en": "There is no way it is the wrong package."
-            }
-          ],
+          "type": "L04",
+          "words": ["atsugi"],
+          "meaning": {
+            "id": "pakaian tebal berlapis",
+            "en": "bundled-up clothes"
+          },
+          "choices": ["あつぎ", "ゆたんぽ", "おんど"],
           "answer": 0,
-          "key": "palm-428-l02"
+          "key": "palm-432-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chotto", "help-te", "kurenai"],
+          "words": ["umbrella", "lend-te", "hoshii-te"],
+          "trains": "te-hoshii",
           "meaning": {
-            "id": "Bisa bantu aku sebentar?",
-            "en": "Can you help me for a bit?"
+            "id": "Saya ingin kamu meminjamkan payung.",
+            "en": "I want you to lend me an umbrella."
           },
-          "tokens": ["ちょっと", "てつだって", "くれない"],
-          "distractors": ["しずかに"],
-          "key": "palm-431-l06"
+          "tokens": ["かさ", "を", "かして", "ほしい", "です"],
+          "distractors": ["すずしく"],
+          "key": "palm-422-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
-          "meaning": {
-            "id": "Saya diminta pemilik rumah menaati peraturan.",
-            "en": "The landlord told me to follow the rules."
-          },
-          "choices": [
-            "おおやさんにきまりをまもるようにいわれました",
-            "おおやさんとけいやくすることになりました",
-            "るすのあいだにこづつみをあずかるようにいわれました"
-          ],
+          "type": "L02",
+          "words": ["window", "shimeta", "mama"],
+          "trains": "mama",
+          "choiceTrains": ["mama", "mama"],
+          "jp": "まどをしめたままです",
+          "choices": ["まどをしめたままです", "でんきをつけたままねます", "まどをあけたままです"],
           "answer": 0,
-          "key": "palm-433-l04"
+          "key": "palm-430-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["box", "hitotsu", "shika-only", "arimasen"],
-          "jp": "はこがひとつしかありません",
+          "words": ["okurijou"],
+          "jp": "おくりじょう",
           "choices": [
             {
-              "id": "Hanya ada satu kotak.",
-              "en": "There is only one box."
+              "id": "label pengiriman",
+              "en": "shipping label"
             },
             {
-              "id": "Hanya ada pengelola gedung.",
-              "en": "Only the building manager is here."
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
             },
             {
-              "id": "Di papan nama hanya ada satu nama.",
-              "en": "There is only one name on the nameplate."
+              "id": "pelembap udara",
+              "en": "humidifier"
             }
           ],
           "answer": 0,
-          "key": "palm-434-l03"
+          "key": "palm-437-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sashidashinin"],
+          "meaning": {
+            "id": "pengirim",
+            "en": "sender"
+          },
+          "choices": ["さしだしにん", "あつぎ", "かしつき"],
+          "answer": 0,
+          "key": "palm-438-l04"
         }
       ],
       "sessions": [
@@ -3342,16 +3150,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-427-l06",
-            "palm-429-l04",
-            "palm-430-l03",
+            "palm-421-l06",
+            "palm-431-l03",
+            "palm-432-l04",
             "palm-write-b",
-            "palm-428-l02",
+            "palm-422-l06",
             "palm-write-a2",
-            "palm-431-l06",
+            "palm-430-l02j",
             "palm-write-b2",
-            "palm-433-l04",
-            "palm-434-l03"
+            "palm-437-l03",
+            "palm-438-l04"
           ]
         }
       ]
@@ -3377,56 +3185,6 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"]
         },
         {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ku-suru",
-              "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-              "jp": "だんぼうでへやをあたたかくします",
-              "meaning": {
-                "id": "Saya menghangatkan kamar dengan pemanas.",
-                "en": "I warm the room with the heater."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-                "jp": "だんぼうでへやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar dengan pemanas.",
-                  "en": "I warm the room with the heater."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["room", "warm-ku", "shimasu-make"],
-                "jp": "へやをあたたかくします",
-                "meaning": {
-                  "id": "Saya menghangatkan kamar.",
-                  "en": "I make the room warm."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ku-suru",
-                "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-                "jp": "よるはへやをしずかにします",
-                "meaning": {
-                  "id": "Malam hari saya membuat kamar tenang.",
-                  "en": "At night I keep the room quiet."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-write-b",
           "kind": "write",
           "target": "mama",
@@ -3437,56 +3195,6 @@
           "accept": ["^(?:まど|窓)を(?:しめた)(?:まま)です$"],
           "example": "まどをしめたままです",
           "words": ["window", "shimeta", "mama"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "mama",
-              "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-              "jp": "でんきをつけたままねます",
-              "meaning": {
-                "id": "Saya tidur dengan lampu tetap menyala.",
-                "en": "I sleep with the light left on."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mama",
-                "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-                "jp": "でんきをつけたままねます",
-                "meaning": {
-                  "id": "Saya tidur dengan lampu tetap menyala.",
-                  "en": "I sleep with the light left on."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mama",
-                "words": ["window", "shimeta", "mama"],
-                "jp": "まどをしめたままです",
-                "meaning": {
-                  "id": "Jendelanya tetap tertutup.",
-                  "en": "The window stays closed."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mama",
-                "words": ["window", "aketa", "mama"],
-                "jp": "まどをあけたままです",
-                "meaning": {
-                  "id": "Jendelanya masih dibiarkan terbuka.",
-                  "en": "The window is still left open."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3620,77 +3328,75 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "type": "L06",
+          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
+          "trains": "te-hoshii",
           "meaning": {
-            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-            "en": "I was told to pass the message on to the landlord."
+            "id": "Malam hari saya ingin kamu tidak menelepon.",
+            "en": "At night I want you not to call."
           },
-          "choices": [
-            "でんごんをおおやさんにつたえるようにいわれました",
-            "るすのあいだにこづつみをあずかるようにいわれました",
-            "おおやさんにきまりをまもるようにいわれました"
-          ],
-          "answer": 0,
-          "key": "review-456-l04"
+          "tokens": ["よる", "は", "でんわ", "しないで", "ほしい", "です"],
+          "distractors": ["しつど"],
+          "key": "review-450-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["bicycle", "lend-te", "moraenai"],
+          "type": "L04",
+          "words": ["okurijou"],
           "meaning": {
-            "id": "Bisa pinjamin sepedanya?",
-            "en": "Could you lend me the bicycle?"
+            "id": "label pengiriman",
+            "en": "shipping label"
           },
-          "tokens": ["じてんしゃ", "を", "かして", "もらえない"],
-          "distractors": ["すずしく"],
-          "key": "review-459-l06"
+          "choices": ["おくりじょう", "あつぎ", "かしつき"],
+          "answer": 0,
+          "key": "review-451-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
-          "jp": "ひょうさつにはなまえがひとつしかありません",
+          "words": ["moufu"],
+          "jp": "もうふ",
           "choices": [
             {
-              "id": "Di papan nama hanya ada satu nama.",
-              "en": "There is only one name on the nameplate."
+              "id": "selimut",
+              "en": "blanket"
             },
             {
-              "id": "Hanya ada satu kotak.",
-              "en": "There is only one box."
+              "id": "pakaian tebal berlapis",
+              "en": "bundled-up clothes"
             },
             {
-              "id": "Yang menerima hanya satu orang.",
-              "en": "Only one person can receive it."
+              "id": "pelembap udara",
+              "en": "humidifier"
             }
           ],
           "answer": 0,
-          "key": "review-457-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tsuketa"],
-          "meaning": {
-            "id": "yang sudah dinyalakan",
-            "en": "turned on"
-          },
-          "choices": ["つけた", "しめた", "あけた"],
-          "answer": 0,
-          "key": "review-460-l04"
+          "key": "review-453-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kagi", "kaeshite", "kurenai"],
+          "words": ["chotto", "help-te", "kurenai"],
+          "trains": "te-kurenai",
           "meaning": {
-            "id": "Bisa kembalikan kuncinya?",
-            "en": "Can you give the key back?"
+            "id": "Bisa bantu aku sebentar?",
+            "en": "Can you help me for a bit?"
           },
-          "tokens": ["かぎ", "を", "かえして", "くれない"],
-          "distractors": ["すずしく"],
-          "key": "review-466-l06"
+          "tokens": ["ちょっと", "てつだって", "くれない"],
+          "distractors": ["しずかに"],
+          "key": "review-454-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nakami"],
+          "meaning": {
+            "id": "isi",
+            "en": "contents"
+          },
+          "choices": ["なかみ", "あつぎ", "かしつき"],
+          "answer": 0,
+          "key": "review-455-l04"
         }
       ],
       "sessions": [
@@ -3698,21 +3404,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-a",
             "rev-listen",
             "rev-match-1",
-            "review-456-l04",
-            "review-459-l06",
+            "review-450-l06",
+            "review-451-l04",
             "rev-write-b",
-            "rev-read-b",
             "rev-match-2",
-            "review-457-l02",
-            "review-460-l04",
+            "review-453-l02",
+            "review-454-l06",
             "rev-write-a2",
             "rev-match-3",
             "rev-write-b2",
             "rev-match-4",
-            "review-466-l06"
+            "review-455-l04"
           ]
         }
       ]

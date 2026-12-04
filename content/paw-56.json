@@ -297,23 +297,23 @@
             ],
             [
               {
-                "pattern": "node",
-                "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-                "jp": "てんじにきょうみがありますので、くらしきへきました",
+                "pattern": null,
+                "words": ["road", "rain", "furaremashita"],
+                "jp": "みちであめにふられました",
                 "meaning": {
-                  "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-                  "en": "Since I am interested in the exhibition, I came to Kurashiki."
+                  "id": "Saya kehujanan di jalan.",
+                  "en": "I got caught in the rain on the road."
                 }
               }
             ],
             [
               {
-                "pattern": "node",
-                "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-                "jp": "さつえいはきんしなので、しゃしんをみません",
+                "pattern": null,
+                "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+                "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
                 "meaning": {
-                  "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-                  "en": "Since photography is prohibited, I do not take photos here."
+                  "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+                  "en": "Viewing artworks at the Ohara Museum of Art is fun."
                 }
               }
             ]
@@ -388,6 +388,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
+          "trains": "node",
           "meaning": {
             "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
             "en": "Since I am interested in the exhibition, I came to Kurashiki."
@@ -417,6 +418,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
+          "trains": "ka-dou-ka",
           "meaning": {
             "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
             "en": "I will check whether the art museum is open tomorrow."
@@ -430,24 +432,26 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kyoumi"],
-          "jp": "きょうみ",
+          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
+          "choiceTrains": ["node", "no-wa-ga"],
+          "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
           "choices": [
             {
-              "id": "minat, ketertarikan",
-              "en": "interest"
+              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+              "en": "Viewing artworks at the Ohara Museum of Art is fun."
             },
             {
-              "id": "pemotretan, mengambil foto",
-              "en": "photography, filming"
+              "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+              "en": "Since it is raining, I came to the Ohara Museum of Art."
             },
             {
-              "id": "tidak salah lagi, pasti benar",
-              "en": "no doubt, unmistakable"
+              "id": "Menyadari alasan di balik karya seni itu menarik.",
+              "en": "Noticing the reason behind an artwork is interesting."
             }
           ],
           "answer": 0,
-          "key": "one-06-l03"
+          "key": "one-01-l03"
         },
         {
           "kind": "drill",
@@ -473,8 +477,24 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
+          "trains": "node",
+          "meaning": {
+            "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
+            "en": "Since I am interested in the exhibition, I came to Kurashiki."
+          },
+          "before": "てんじ",
+          "after": "きょうみがありますので、くらしきへきました",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-12-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["boat", "what", "hour-o", "leave-v", "shitteimasuka"],
+          "trains": "ka-dou-ka",
           "meaning": {
             "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
             "en": "Do you know what time the boat leaves?"
@@ -486,66 +506,57 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kaijou", "photo", "toreru-n4", "uketsuke", "tashikamemasu"],
-          "meaning": {
-            "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-            "en": "I will confirm at reception whether photos can be taken in the venue."
-          },
-          "before": "かいじょう",
-          "after": "しゃしんがとれるかどうか、うけつけでたしかめます",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "one-26-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
-          "jp": "あした、びじゅつかんがあいているかどうか、しらべます",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられました",
           "choices": [
             {
-              "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-              "en": "I will check whether the art museum is open tomorrow."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             },
             {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
             },
             {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
             }
           ],
           "answer": 0,
-          "key": "one-15-l03"
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shirabemasu"],
-          "jp": "しらべます",
+          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
+          "choiceTrains": ["node", "no-wa-ga"],
+          "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
           "choices": [
             {
-              "id": "mencari tahu, memeriksa (sopan)",
-              "en": "will check (polite)"
+              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+              "en": "Viewing artworks at the Ohara Museum of Art is fun."
             },
             {
-              "id": "memikirkan (sopan)",
-              "en": "will think about (polite)"
+              "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+              "en": "Since it is raining, I came to the Ohara Museum of Art."
             },
             {
-              "id": "memastikan (sopan)",
-              "en": "will confirm (polite)"
+              "id": "Menyadari alasan di balik karya seni itu menarik.",
+              "en": "Noticing the reason behind an artwork is interesting."
             }
           ],
           "answer": 0,
-          "key": "one-21-l02"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["rain", "oohara", "come-mashita"],
+          "trains": "node",
           "meaning": {
             "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
             "en": "Since it is raining, I came to the Ohara Museum of Art."
@@ -583,6 +594,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["rain", "oohara", "come-mashita"],
+          "trains": "node",
           "jp": "あめなので、おおはらびじゅつかんへきました",
           "meaning": {
             "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
@@ -599,14 +611,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
+          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
           "meaning": {
-            "id": "Saya suka melihat lukisan di museum seni.",
-            "en": "I like looking at paintings at the art museum."
+            "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+            "en": "Viewing artworks at the Ohara Museum of Art is fun."
           },
-          "before": "びじゅつかん",
-          "after": "えをみるのがすきです",
-          "choices": ["で", "は", "も"],
+          "before": "おおはらびじゅつかん",
+          "after": "さくひんをみるのはたのしいです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-50-l09"
         },
@@ -614,6 +627,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
+          "trains": "node",
           "jp": "てんじにきょうみがありますので、くらしきへきました",
           "meaning": {
             "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
@@ -657,6 +671,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
+          "trains": "ka-dou-ka",
           "meaning": {
             "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
             "en": "I will check whether the art museum is open tomorrow."
@@ -669,14 +684,15 @@
           "kind": "drill",
           "type": "L04",
           "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
+          "trains": "node",
           "meaning": {
             "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
             "en": "Since I am interested in the exhibition, I came to Kurashiki."
           },
           "choices": [
             "てんじにきょうみがありますので、くらしきへきました",
-            "あめなので、おおはらびじゅつかんへきました",
-            "ガイドはてんじをせつめいするのがじょうずです"
+            "てんじにきょうみがありますので、くらしきへきませんでした",
+            "てんじにきょうみがありますので、くらしきへきます"
           ],
           "answer": 0,
           "key": "one-48-l04"
@@ -685,6 +701,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
+          "trains": "no-wa-ga",
           "meaning": {
             "id": "Menyadari alasan di balik karya seni itu menarik.",
             "en": "Noticing the reason behind an artwork is interesting."
@@ -699,6 +716,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["kaijou", "photo", "toreru-n4", "uketsuke", "tashikamemasu"],
+          "trains": "ka-dou-ka",
           "meaning": {
             "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
             "en": "I will confirm at reception whether photos can be taken in the venue."
@@ -776,8 +794,27 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
+          "choiceTrains": ["node", "no-wa-ga"],
+          "meaning": {
+            "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+            "en": "Viewing artworks at the Ohara Museum of Art is fun."
+          },
+          "choices": [
+            "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+            "あめなので、おおはらびじゅつかんへきました",
+            "さくひんのりゆうにきづくのはおもしろいです"
+          ],
+          "answer": 0,
+          "key": "one-95-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
+          "trains": "no-wa-ga",
           "meaning": {
             "id": "Saya suka melihat lukisan di museum seni.",
             "en": "I like looking at paintings at the art museum."
@@ -789,24 +826,33 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["boat", "what", "hour-o", "leave-v", "shitteimasuka"],
-          "meaning": {
-            "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
-            "en": "Do you know what time the boat leaves?"
-          },
+          "type": "L03",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられましたから、ほっとしました",
           "choices": [
-            "ふねがなんじにでるか、しっていますか",
-            "ガイドのせつめいがいつか、わかりません",
-            "かいじょうでしゃしんがとれるかどうか、うけつけでたしかめます"
+            {
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
+            },
+            {
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
+            }
           ],
           "answer": 0,
-          "key": "one-95-l04"
+          "key": "one-96-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["gaido", "setsumei", "when-q", "understand-masen"],
+          "trains": "ka-dou-ka",
           "jp": "ガイドのせつめいがいつか、わかりません",
           "meaning": {
             "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
@@ -822,37 +868,16 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-          "jp": "てんじにきょうみがありますので、くらしきへきました",
-          "choices": [
-            {
-              "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-              "en": "Since I am interested in the exhibition, I came to Kurashiki."
-            },
-            {
-              "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-              "en": "Since it is raining, I came to the Ohara Museum of Art."
-            },
-            {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["manindensha", "person", "foot", "fumaremashita"],
+          "words": ["today", "kafe", "suiteiru"],
+          "trains": "you-mitai",
           "meaning": {
-            "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-            "en": "On the packed train, someone stepped on my foot."
+            "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
+            "en": "Today the café seems uncrowded."
           },
-          "before": "まんいんでんしゃ",
-          "after": "ひとにあしをふまれました",
-          "choices": ["で", "は", "も"],
+          "before": "きょう",
+          "after": "カフェはすいているようです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-98-l09"
         },
@@ -860,6 +885,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["rain", "oohara", "come-mashita"],
+          "trains": "node",
+          "choiceTrains": ["ukemi-meiwaku", "no-wa-ga"],
           "jp": "あめなので、おおはらびじゅつかんへきました",
           "choices": [
             {
@@ -867,12 +894,12 @@
               "en": "Since it is raining, I came to the Ohara Museum of Art."
             },
             {
-              "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-              "en": "Since I am interested in the exhibition, I came to Kurashiki."
-            },
-            {
               "id": "Karena kehujanan, semuanya basah kuyup.",
               "en": "Because I got rained on, everything got soaked."
+            },
+            {
+              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+              "en": "Viewing artworks at the Ohara Museum of Art is fun."
             }
           ],
           "answer": 0,
@@ -955,12 +982,12 @@
             "one-11-l06",
             "s2-write-ame",
             "one-19-l09",
-            "one-06-l03",
+            "one-01-l03",
             "one-14-l02",
+            "one-12-l09",
             "one-18-l06",
-            "one-26-l09",
-            "one-15-l03",
-            "one-21-l02"
+            "one-08-l03",
+            "one-10-l02"
           ]
         },
         {
@@ -991,13 +1018,13 @@
             }
           ],
           "exercises": [
-            "s3-write-ojama",
             "one-85-l06",
-            "s3-match-visit",
-            "one-87-l06",
             "one-95-l04",
-            "one-88-l06j",
+            "one-87-l06",
             "one-96-l03",
+            "s3-write-ojama",
+            "s3-match-visit",
+            "one-88-l06j",
             "one-98-l09",
             "one-94-l02",
             "one-99-l03",
@@ -1056,106 +1083,6 @@
       ],
       "exercises": [
         {
-          "key": "s1-listen-sensei",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "sonkeigo-tokushu",
-              "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
-              "jp": "せんせいはあしたおかやまへいらっしゃいます",
-              "meaning": {
-                "id": "Guru akan datang ke Okayama besok (hormat).",
-                "en": "The teacher is coming to Okayama tomorrow (honorific)."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
-                "jp": "せんせいはあしたおかやまへいらっしゃいます",
-                "meaning": {
-                  "id": "Guru akan datang ke Okayama besok (hormat).",
-                  "en": "The teacher is coming to Okayama tomorrow (honorific)."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["okyakusama", "tea", "meshiagarimasuka"],
-                "jp": "おきゃくさま、おちゃをめしあがりますか",
-                "meaning": {
-                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-                  "en": "Dear guest, would you like some tea?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["boss", "ryokan", "irasshaimashita"],
-                "jp": "しゃちょうはりょかんにいらっしゃいました",
-                "meaning": {
-                  "id": "Pak Direktur telah tiba di penginapan tradisional.",
-                  "en": "The company president has arrived at the ryokan."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-ossharu",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sonkeigo-tokushu",
-              "words": ["teacher", "kibidango", "osshaimashita"],
-              "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-              "meaning": {
-                "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-                "en": "The teacher said that kibidango is delicious (honorific)."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "kibidango", "osshaimashita"],
-                "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-                "meaning": {
-                  "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-                  "en": "The teacher said that kibidango is delicious (honorific)."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["okyakusama", "korakuen", "goranninarimashita"],
-                "jp": "おきゃくさまはこうらくえんをごらんになりました",
-                "meaning": {
-                  "id": "Tamu telah melihat Taman Korakuen (hormat).",
-                  "en": "The guest saw Korakuen Garden (honorific)."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["youkoso", "okayama", "ryokan", "irasshaimashita"],
-                "jp": "ようこそ、おかやまのりょかんへいらっしゃいました",
-                "meaning": {
-                  "id": "Selamat datang di penginapan tradisional Okayama.",
-                  "en": "Welcome to our Okayama ryokan."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s1-write-sensei",
           "kind": "write",
           "target": "sonkeigo-tokushu",
@@ -1194,20 +1121,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["boat", "what", "hour-o", "leave-v", "shitteimasuka"],
-          "jp": "ふねがなんじにでるか、しっていますか",
+          "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにおこられました",
           "choices": [
             {
-              "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
-              "en": "Do you know what time the boat leaves?"
+              "id": "Saya dimarahi oleh guru.",
+              "en": "I was scolded by the teacher."
             },
             {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
             },
             {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             }
           ],
           "answer": 0,
@@ -1221,20 +1150,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-          "jp": "てんじにきょうみがありますので、くらしきへきました",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられました",
           "choices": [
             {
-              "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-              "en": "Since I am interested in the exhibition, I came to Kurashiki."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             },
             {
-              "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-              "en": "Since it is raining, I came to the Ohara Museum of Art."
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
             },
             {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
+              "id": "Karena lupa PR, saya ditegur guru.",
+              "en": "Because I forgot my homework, I was scolded by the teacher."
             }
           ],
           "answer": 0,
@@ -1244,6 +1175,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
           "meaning": {
             "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
             "en": "Viewing artworks at the Ohara Museum of Art is fun."
@@ -1260,6 +1192,24 @@
           ],
           "distractors": ["めしあがりますか"],
           "key": "two-131-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rain", "oohara", "come-mashita"],
+          "trains": "node",
+          "choiceTrains": ["ukemi-meiwaku", "no-wa-ga"],
+          "meaning": {
+            "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+            "en": "Since it is raining, I came to the Ohara Museum of Art."
+          },
+          "choices": [
+            "あめなので、おおはらびじゅつかんへきました",
+            "あめにふられましたから、ぜんぶぬれました",
+            "おおはらびじゅつかんのさくひんをみるのはたのしいです"
+          ],
+          "answer": 0,
+          "key": "two-171-l04"
         },
         {
           "kind": "drill",
@@ -1286,58 +1236,61 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["boat", "what", "hour-o", "leave-v", "shitteimasuka"],
-          "jp": "ふねがなんじにでるか、しっていますか",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられましたから、ほっとしました",
           "choices": [
             {
-              "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
-              "en": "Do you know what time the boat leaves?"
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
             },
             {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
             },
             {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             }
           ],
           "answer": 0,
-          "key": "two-136-l02"
+          "key": "two-135-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
+          "trains": "no-wa-ga",
           "meaning": {
             "id": "Menyadari alasan di balik karya seni itu menarik.",
             "en": "Noticing the reason behind an artwork is interesting."
           },
           "tokens": ["さくひん", "の", "りゆう", "に", "きづく", "のは", "おもしろい", "です"],
           "distractors": ["おきゃくさま"],
-          "key": "two-137-l06"
+          "key": "two-136-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kaijou", "photo", "toreru-n4", "uketsuke", "tashikamemasu"],
-          "jp": "かいじょうでしゃしんがとれるかどうか、うけつけでたしかめます",
+          "words": ["irasshaimasu"],
+          "jp": "いらっしゃいます",
           "choices": [
             {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
+              "id": "ada / datang / pergi (hormat sopan)",
+              "en": "is / comes / goes (honorific)"
             },
             {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
+              "id": "bisa mendengarkan",
+              "en": "can listen to"
             },
             {
-              "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-              "en": "I will check whether the art museum is open tomorrow."
+              "id": "membiarkan memilih",
+              "en": "lets (someone) choose"
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
@@ -1365,62 +1318,42 @@
           "kind": "drill",
           "type": "L06",
           "words": ["gaido", "setsumei", "when-q", "understand-masen"],
+          "trains": "ka-dou-ka",
           "meaning": {
             "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
             "en": "I do not know when the guide explanation is."
           },
           "tokens": ["ガイド", "の", "せつめい", "が", "いつ", "か、", "わかりません"],
           "distractors": ["きけます"],
-          "key": "two-143-l06"
+          "key": "two-141-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["irasshaimasu"],
-          "jp": "いらっしゃいます",
+          "words": ["kyoumi"],
+          "jp": "きょうみ",
           "choices": [
             {
-              "id": "ada / datang / pergi (hormat sopan)",
-              "en": "is / comes / goes (honorific)"
+              "id": "minat, ketertarikan",
+              "en": "interest"
             },
             {
-              "id": "bisa mendengarkan",
-              "en": "can listen to"
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
             },
             {
-              "id": "membiarkan memilih",
-              "en": "lets (someone) choose"
+              "id": "kesan, pendapat",
+              "en": "impression, thoughts"
             }
           ],
           "answer": 0,
-          "key": "two-138-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
-          "jp": "あした、びじゅつかんがあいているかどうか、しらべます",
-          "choices": [
-            {
-              "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-              "en": "I will check whether the art museum is open tomorrow."
-            },
-            {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
-            },
-            {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
-            }
-          ],
-          "answer": 0,
-          "key": "two-142-l02"
+          "key": "two-142-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["okyakusama", "tea", "meshiagarimasuka"],
+          "trains": "sonkeigo-tokushu",
           "meaning": {
             "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
             "en": "Dear guest, would you like some tea?"
@@ -1433,6 +1366,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["gaido", "tenji", "setsumei", "skilled"],
+          "trains": "no-wa-ga",
           "meaning": {
             "id": "Pemandunya pandai menjelaskan pameran.",
             "en": "The guide is good at explaining the exhibition."
@@ -1445,17 +1379,45 @@
           "kind": "drill",
           "type": "L04",
           "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+          "trains": "sonkeigo-tokushu",
           "meaning": {
             "id": "Guru akan datang ke Okayama besok (hormat).",
             "en": "The teacher is coming to Okayama tomorrow (honorific)."
           },
           "choices": [
             "せんせいはあしたおかやまへいらっしゃいます",
-            "おきゃくさま、おちゃをめしあがりますか",
-            "あしたのアルバイトをやすませてください"
+            "せんせいはあしたおかやまへいらっしゃいません",
+            "せんせいはあしたおかやまへいらっしゃいました"
           ],
           "answer": 0,
           "key": "two-180-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["rain", "oohara", "come-mashita"],
+          "trains": "node",
+          "choiceTrains": ["ukemi-meiwaku", "no-wa-ga"],
+          "jp": "あめなので、おおはらびじゅつかんへきました",
+          "choices": [
+            "あめなので、おおはらびじゅつかんへきました",
+            "あめにふられましたから、ぜんぶぬれました",
+            "おおはらびじゅつかんのさくひんをみるのはたのしいです"
+          ],
+          "answer": 0,
+          "key": "two-206-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okyakusama"],
+          "meaning": {
+            "id": "tamu, pelanggan (hormat)",
+            "en": "guest, customer (honorific)"
+          },
+          "choices": ["おきゃくさま", "ようこそ", "せき"],
+          "answer": 0,
+          "key": "two-183-l04"
         },
         {
           "kind": "drill",
@@ -1477,19 +1439,25 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okyakusama"],
+          "words": ["gaido", "setsumei", "when-q", "understand-masen"],
+          "trains": "ka-dou-ka",
           "meaning": {
-            "id": "tamu, pelanggan (hormat)",
-            "en": "guest, customer (honorific)"
+            "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
+            "en": "I do not know when the guide explanation is."
           },
-          "choices": ["おきゃくさま", "ようこそ", "せき"],
+          "choices": [
+            "ガイドのせつめいがいつか、わかりません",
+            "ガイドのせつめいがいつか、わかります",
+            "ガイドのせつめいがいつか、わかりませんでした"
+          ],
           "answer": 0,
-          "key": "two-183-l04"
+          "key": "two-184-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
+          "trains": "shieki-kyoka",
           "meaning": {
             "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
             "en": "The shop manager let the staff rest during the break."
@@ -1500,39 +1468,6 @@
             ["てんちょう", "は", "きゅうけい", "で", "スタッフ", "を", "やすませました"]
           ],
           "key": "two-178-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rain", "oohara", "come-mashita"],
-          "meaning": {
-            "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-            "en": "Since it is raining, I came to the Ohara Museum of Art."
-          },
-          "choices": [
-            "あめなので、おおはらびじゅつかんへきました",
-            "てんじにきょうみがありますので、くらしきへきました",
-            "あめにふられましたから、ぜんぶぬれました"
-          ],
-          "answer": 0,
-          "key": "two-184-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gaido", "tenji", "setsumei", "skilled"],
-          "jp": "ガイドはてんじをせつめいするのがじょうずです",
-          "meaning": {
-            "id": "Pemandunya pandai menjelaskan pameran.",
-            "en": "The guide is good at explaining the exhibition."
-          },
-          "decoys": [
-            {
-              "id": "tempat duduk, kursi",
-              "en": "seat"
-            }
-          ],
-          "key": "two-179-l06j"
         },
         {
           "kind": "drill",
@@ -1550,18 +1485,20 @@
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+          "trains": "sonkeigo-tokushu",
           "meaning": {
             "id": "Guru akan datang ke Okayama besok (hormat).",
             "en": "The teacher is coming to Okayama tomorrow (honorific)."
           },
           "tokens": ["せんせい", "は", "あした", "おかやま", "へ", "いらっしゃいます"],
           "distractors": ["おきゃくさま"],
-          "key": "two-209-l06"
+          "key": "two-207-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
+          "trains": "shieki-kyoka",
           "meaning": {
             "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
             "en": "The manager lets the staff choose their shifts freely."
@@ -1580,34 +1517,30 @@
           "alternatives": [
             ["てんちょう", "は", "じゆうに", "シフト", "を", "スタッフ", "に", "えらばせます"]
           ],
-          "key": "two-211-l06"
+          "key": "two-209-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["kaijou", "photo", "toreru-n4", "uketsuke", "tashikamemasu"],
-          "jp": "かいじょうでしゃしんがとれるかどうか、うけつけでたしかめます",
+          "type": "L04",
+          "words": ["gaido", "tenji", "setsumei", "skilled"],
+          "trains": "no-wa-ga",
+          "meaning": {
+            "id": "Pemandunya pandai menjelaskan pameran.",
+            "en": "The guide is good at explaining the exhibition."
+          },
           "choices": [
-            {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
-            },
-            {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
-            },
-            {
-              "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-              "en": "I will check whether the art museum is open tomorrow."
-            }
+            "ガイドはてんじをせつめいするのがじょうずです",
+            "ガイドはてんじをせつめいするのがじょうずじゃないです",
+            "ガイドはてんじをせつめいするのがじょうずでした"
           ],
           "answer": 0,
-          "key": "two-218-l02"
+          "key": "two-216-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+          "trains": "sonkeigo-tokushu",
           "jp": "せんせいはあしたおかやまへいらっしゃいます",
           "meaning": {
             "id": "Guru akan datang ke Okayama besok (hormat).",
@@ -1619,40 +1552,7 @@
               "en": "seat"
             }
           ],
-          "key": "two-210-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "bijutsukan", "aiteiru", "shirabemasu"],
-          "meaning": {
-            "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-            "en": "I will check whether the art museum is open tomorrow."
-          },
-          "choices": [
-            "あした、びじゅつかんがあいているかどうか、しらべます",
-            "ガイドのせつめいがいつか、わかりません",
-            "かいじょうでしゃしんがとれるかどうか、うけつけでたしかめます"
-          ],
-          "answer": 0,
-          "key": "two-219-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okyakusama", "tea", "meshiagarimasuka"],
-          "jp": "おきゃくさま、おちゃをめしあがりますか",
-          "meaning": {
-            "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-            "en": "Dear guest, would you like some tea?"
-          },
-          "decoys": [
-            {
-              "id": "selamat datang",
-              "en": "welcome"
-            }
-          ],
-          "key": "two-212-l06j"
+          "key": "two-208-l06j"
         },
         {
           "kind": "drill",
@@ -1674,19 +1574,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-222-l03"
+          "key": "two-218-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shirabemasu"],
+          "type": "L06",
+          "words": ["okyakusama", "tea", "meshiagarimasuka"],
+          "trains": "sonkeigo-tokushu",
+          "jp": "おきゃくさま、おちゃをめしあがりますか",
           "meaning": {
-            "id": "mencari tahu, memeriksa (sopan)",
-            "en": "will check (polite)"
+            "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
+            "en": "Dear guest, would you like some tea?"
           },
-          "choices": ["しらべます", "いらっしゃいます", "きけます"],
-          "answer": 0,
-          "key": "two-223-l04"
+          "decoys": [
+            {
+              "id": "selamat datang",
+              "en": "welcome"
+            }
+          ],
+          "key": "two-210-l06j"
         },
         {
           "kind": "drill",
@@ -1708,158 +1614,94 @@
             }
           ],
           "answer": 0,
-          "key": "two-224-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
-          "jp": "びじゅつかんでえをみるのがすきです",
-          "choices": [
-            {
-              "id": "Saya suka melihat lukisan di museum seni.",
-              "en": "I like looking at paintings at the art museum."
-            },
-            {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
-            },
-            {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
-            }
-          ],
-          "answer": 0,
-          "key": "two-228-l03"
+          "key": "two-220-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kaijou", "photo", "toreru-n4", "uketsuke", "tashikamemasu"],
+          "words": ["shirabemasu"],
           "meaning": {
-            "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-            "en": "I will confirm at reception whether photos can be taken in the venue."
+            "id": "mencari tahu, memeriksa (sopan)",
+            "en": "will check (polite)"
           },
+          "choices": ["しらべます", "いらっしゃいます", "きけます"],
+          "answer": 0,
+          "key": "two-219-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["youkoso"],
+          "jp": "ようこそ",
           "choices": [
-            "かいじょうでしゃしんがとれるかどうか、うけつけでたしかめます",
-            "ガイドのせつめいがいつか、わかりません",
-            "あした、びじゅつかんがあいているかどうか、しらべます"
+            {
+              "id": "selamat datang",
+              "en": "welcome"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
+            }
           ],
           "answer": 0,
-          "key": "two-227-l04"
+          "key": "two-224-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["seki-seat"],
+          "jp": "せき",
+          "choices": [
+            {
+              "id": "tempat duduk, kursi",
+              "en": "seat"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
+            }
+          ],
+          "answer": 0,
+          "key": "two-226-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "meaning": {
+            "id": "Saya dipuji oleh guru.",
+            "en": "I was praised by the teacher."
+          },
+          "choices": [
+            "せんせいにほめられました",
+            "ともだちにまつりへさそわれました",
+            "せんせいにほめられましたから、ほっとしました"
+          ],
+          "answer": 0,
+          "key": "two-222-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "kibidango", "osshaimashita"],
+          "trains": "sonkeigo-tokushu",
           "meaning": {
             "id": "Guru berkata bahwa kibidango itu enak (hormat).",
             "en": "The teacher said that kibidango is delicious (honorific)."
           },
           "tokens": ["せんせい", "は", "きびだんご", "がおいしいと", "おっしゃいました"],
           "distractors": ["せき"],
-          "key": "two-258-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["reji", "little", "matasaremashita"],
-          "meaning": {
-            "id": "Di kasir saya sempat dibuat menunggu sebentar.",
-            "en": "I was made to wait a little at the register."
-          },
-          "tokens": ["レジ", "で", "すこし", "またされました"],
-          "distractors": ["おきゃくさま"],
-          "key": "two-260-l06"
-        },
-        {
-          "key": "two-266-l05",
-          "kind": "match",
-          "words": ["irassharu-v", "meshiagaru-v", "oagarikudasai", "irasshaimashita"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "hayaku", "kaerasete-kudasai"],
-          "meaning": {
-            "id": "Hari ini izinkan saya pulang lebih awal.",
-            "en": "Please let me go home early today."
-          },
-          "tokens": ["きょう", "は", "はやく", "かえらせてください"],
-          "distractors": ["めしあがりますか"],
-          "key": "two-261-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-          "meaning": {
-            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-            "en": "Tomorrow, could you please let me leave early?"
-          },
-          "tokens": ["あした、", "はやく", "かえらせていただけませんか"],
-          "distractors": ["せき"],
-          "key": "two-262-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
-          "meaning": {
-            "id": "Saya suka melihat lukisan di museum seni.",
-            "en": "I like looking at paintings at the art museum."
-          },
-          "choices": [
-            "びじゅつかんでえをみるのがすきです",
-            "ガイドはてんじをせつめいするのがじょうずです",
-            "おおはらびじゅつかんのさくひんをみるのはたのしいです"
-          ],
-          "answer": 0,
-          "key": "two-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okyakusama", "tea", "meshiagarimasuka"],
-          "jp": "おきゃくさま、おちゃをめしあがりますか",
-          "choices": [
-            {
-              "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-              "en": "Dear guest, would you like some tea?"
-            },
-            {
-              "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-              "en": "The teacher said that kibidango is delicious (honorific)."
-            },
-            {
-              "id": "Guru akan datang ke Okayama besok (hormat).",
-              "en": "The teacher is coming to Okayama tomorrow (honorific)."
-            }
-          ],
-          "answer": 0,
-          "key": "two-267-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
-          "jp": "せんせいはあしたおかやまへいらっしゃいます",
-          "choices": [
-            {
-              "id": "Guru akan datang ke Okayama besok (hormat).",
-              "en": "The teacher is coming to Okayama tomorrow (honorific)."
-            },
-            {
-              "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-              "en": "The teacher said that kibidango is delicious (honorific)."
-            },
-            {
-              "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
-              "en": "I will check whether the art museum is open tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "two-269-l03"
+          "key": "two-256-l06"
         },
         {
           "kind": "drill",
@@ -1871,11 +1713,23 @@
           },
           "choices": ["せき", "おあがりください", "てみやげ"],
           "answer": 0,
-          "key": "two-273-l04"
+          "key": "two-269-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
+          "words": ["reji", "little", "matasaremashita"],
+          "meaning": {
+            "id": "Di kasir saya sempat dibuat menunggu sebentar.",
+            "en": "I was made to wait a little at the register."
+          },
+          "tokens": ["レジ", "で", "すこし", "またされました"],
+          "distractors": ["おきゃくさま"],
+          "key": "two-258-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["kangaeru-v"],
           "jp": "かんがえる",
           "choices": [
@@ -1893,7 +1747,105 @@
             }
           ],
           "answer": 0,
-          "key": "two-274-l02"
+          "key": "two-268-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gaido", "tenji", "setsumei", "skilled"],
+          "trains": "no-wa-ga",
+          "jp": "ガイドはてんじをせつめいするのがじょうずです",
+          "meaning": {
+            "id": "Pemandunya pandai menjelaskan pameran.",
+            "en": "The guide is good at explaining the exhibition."
+          },
+          "decoys": [
+            {
+              "id": "tempat duduk, kursi",
+              "en": "seat"
+            }
+          ],
+          "key": "two-259-l06j"
+        },
+        {
+          "key": "two-264-l05",
+          "kind": "match",
+          "words": ["irassharu-v", "meshiagaru-v", "oagarikudasai", "irasshaimashita"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "hayaku", "kaerasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Hari ini izinkan saya pulang lebih awal.",
+            "en": "Please let me go home early today."
+          },
+          "tokens": ["きょう", "は", "はやく", "かえらせてください"],
+          "distractors": ["めしあがりますか"],
+          "key": "two-260-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shirabemasu"],
+          "jp": "しらべます",
+          "choices": [
+            {
+              "id": "mencari tahu, memeriksa (sopan)",
+              "en": "will check (polite)"
+            },
+            {
+              "id": "ada / datang / pergi (hormat sopan)",
+              "en": "is / comes / goes (honorific)"
+            },
+            {
+              "id": "bisa mendengarkan",
+              "en": "can listen to"
+            }
+          ],
+          "answer": 0,
+          "key": "two-270-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "meaning": {
+            "id": "Karena dipuji guru, saya merasa lega.",
+            "en": "Since I was praised by the teacher, I felt relieved."
+          },
+          "choices": [
+            "せんせいにほめられましたから、ほっとしました",
+            "ともだちにまつりへさそわれました",
+            "せんせいにほめられました"
+          ],
+          "answer": 0,
+          "key": "two-272-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mondai"],
+          "jp": "もんだい",
+          "choices": [
+            {
+              "id": "masalah, soal",
+              "en": "problem, question"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "ternyata, di luar dugaan",
+              "en": "surprisingly, unexpectedly"
+            }
+          ],
+          "answer": 0,
+          "key": "two-274-l03"
         }
       ],
       "sessions": [
@@ -1908,14 +1860,14 @@
             "two-129-l05",
             "two-130-l02",
             "two-131-l06",
+            "two-171-l04",
             "two-132-l03",
-            "two-136-l02",
-            "two-137-l06",
-            "two-134-l03",
+            "two-135-l02",
+            "two-136-l06",
+            "two-137-l03",
             "two-133-l02",
-            "two-143-l06",
-            "two-138-l03",
-            "two-142-l02"
+            "two-141-l06",
+            "two-142-l03"
           ]
         },
         {
@@ -1959,11 +1911,11 @@
             "two-176-l06",
             "two-180-l04",
             "s1-write-tea",
-            "two-177-l06j",
+            "two-206-l02j",
             "two-183-l04",
-            "two-178-l06",
+            "two-177-l06j",
             "two-184-l04",
-            "two-179-l06j",
+            "two-178-l06",
             "two-187-l04"
           ]
         },
@@ -1974,18 +1926,18 @@
             }
           ],
           "exercises": [
-            "two-209-l06",
+            "two-207-l06",
             "s1-match-honorifics",
-            "two-211-l06",
-            "two-218-l02",
+            "two-209-l06",
+            "two-216-l04",
+            "two-208-l06j",
+            "two-218-l03",
             "two-210-l06j",
+            "two-220-l02",
             "two-219-l04",
-            "two-212-l06j",
-            "two-222-l03",
-            "two-223-l04",
-            "two-224-l02",
-            "two-228-l03",
-            "two-227-l04"
+            "two-224-l03",
+            "two-226-l02",
+            "two-222-l04"
           ]
         },
         {
@@ -1995,18 +1947,16 @@
             }
           ],
           "exercises": [
+            "two-256-l06",
+            "two-269-l04",
             "two-258-l06",
-            "s1-listen-sensei",
+            "two-268-l03",
+            "two-259-l06j",
+            "two-264-l05",
             "two-260-l06",
-            "two-266-l05",
-            "two-261-l06",
-            "s1-read-ossharu",
-            "two-262-l06",
-            "two-268-l04",
-            "two-267-l02",
-            "two-269-l03",
-            "two-273-l04",
-            "two-274-l02"
+            "two-270-l02",
+            "two-272-l04",
+            "two-274-l03"
           ]
         }
       ]
@@ -2061,106 +2011,6 @@
           "choices": ["seki-seat", "okayama", "road"]
         },
         {
-          "key": "s3-listen-ulang",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-              "jp": "あした、はやくかえらせていただけませんか",
-              "meaning": {
-                "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                "en": "Tomorrow, could you please let me leave early?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
-                "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-                "jp": "ざいこのそうじをてつだわせてください",
-                "meaning": {
-                  "id": "Izinkan saya membantu membersihkan stok barang.",
-                  "en": "Please let me help clean the stock area."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-ulang",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-              "jp": "あしたのアルバイトをやすませてください",
-              "meaning": {
-                "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                "en": "Please let me take tomorrow off from my part-time job."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-                "jp": "あしたのアルバイトをやすませてください",
-                "meaning": {
-                  "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-                  "en": "Please let me take tomorrow off from my part-time job."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-                "jp": "ざいこのそうじをてつだわせてください",
-                "meaning": {
-                  "id": "Izinkan saya membantu membersihkan stok barang.",
-                  "en": "Please let me help clean the stock area."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-                "jp": "あした、はやくかえらせていただけませんか",
-                "meaning": {
-                  "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-                  "en": "Tomorrow, could you please let me leave early?"
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-a",
           "kind": "write",
           "target": "node",
@@ -2210,6 +2060,58 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+            "en": "Tomorrow, could you please let me leave early?"
+          },
+          "tokens": ["あした、", "はやく", "かえらせていただけませんか"],
+          "distractors": ["おじゃまします"],
+          "key": "three-302-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teacher", "kibidango", "osshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Guru berkata bahwa kibidango itu enak (hormat).",
+            "en": "The teacher said that kibidango is delicious (honorific)."
+          },
+          "choices": [
+            "せんせいはきびだんごがおいしいとおっしゃいました",
+            "せんせいはきびだんごがおいしいとおっしゃいませんでした",
+            "せんせいはきびだんごがおいしいとおっしゃいます"
+          ],
+          "answer": 0,
+          "key": "three-317-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kikemasu"],
+          "jp": "きけます",
+          "choices": [
+            {
+              "id": "bisa mendengarkan",
+              "en": "can listen to"
+            },
+            {
+              "id": "ada / datang / pergi (hormat sopan)",
+              "en": "is / comes / goes (honorific)"
+            },
+            {
+              "id": "memikirkan (sopan)",
+              "en": "will think about (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-304-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
           "meaning": {
             "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
@@ -2217,86 +2119,7 @@
           },
           "tokens": ["しょうちしました、", "れんらく", "してくれて", "たすかります"],
           "distractors": ["てみやげ"],
-          "key": "three-307-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teacher", "kibidango", "osshaimashita"],
-          "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-          "choices": [
-            {
-              "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-              "en": "The teacher said that kibidango is delicious (honorific)."
-            },
-            {
-              "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-              "en": "Dear guest, would you like some tea?"
-            },
-            {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I feel relieved."
-            }
-          ],
-          "answer": 0,
-          "key": "three-306-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
-          "meaning": {
-            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
-            "en": "Please let me help; cooperating will really help."
-          },
-          "tokens": ["てつだわせてください、", "きょうりょく", "すれば", "たすかります"],
-          "distractors": ["きょうみ"],
-          "key": "three-313-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-          "meaning": {
-            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-            "en": "Please let me take tomorrow off from my part-time job."
-          },
-          "tokens": ["あした", "の", "アルバイト", "を", "やすませてください"],
-          "distractors": ["さつえい"],
-          "key": "three-321-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okyakusama", "tea", "meshiagarimasuka"],
-          "meaning": {
-            "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-            "en": "Dear guest, would you like some tea?"
-          },
-          "choices": [
-            "おきゃくさま、おちゃをめしあがりますか",
-            "せんせいはきびだんごがおいしいとおっしゃいました",
-            "せんせいはあしたおかやまへいらっしゃいます"
-          ],
-          "answer": 0,
-          "key": "three-329-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "kibidango", "osshaimashita"],
-          "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-          "meaning": {
-            "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-            "en": "The teacher said that kibidango is delicious (honorific)."
-          },
-          "decoys": [
-            {
-              "id": "buah tangan saat bertamu",
-              "en": "small gift for a host"
-            }
-          ],
-          "key": "three-322-l06j"
+          "key": "three-319-l06"
         },
         {
           "kind": "drill",
@@ -2308,19 +2131,75 @@
           },
           "choices": ["おじゃまします", "おあがりください", "おきゃくさま"],
           "answer": 0,
-          "key": "three-331-l04"
+          "key": "three-328-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
+          "words": ["teacher", "kibidango", "osshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
           "meaning": {
-            "id": "Izinkan saya membantu membersihkan stok barang.",
-            "en": "Please let me help clean the stock area."
+            "id": "Guru berkata bahwa kibidango itu enak (hormat).",
+            "en": "The teacher said that kibidango is delicious (honorific)."
           },
-          "tokens": ["ざいこ", "の", "そうじ", "を", "てつだわせてください"],
-          "distractors": ["きけます"],
-          "key": "three-323-l06"
+          "decoys": [
+            {
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
+            }
+          ],
+          "key": "three-320-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+          "trains": "no-wa-ga",
+          "choiceTrains": ["node", "no-wa-ga"],
+          "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+          "choices": [
+            "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+            "あめなので、おおはらびじゅつかんへきました",
+            "さくひんのりゆうにきづくのはおもしろいです"
+          ],
+          "answer": 0,
+          "key": "three-350-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tetsudawasete-kudasai", "kyouryoku", "tasukarimasu"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
+            "en": "Please let me help; cooperating will really help."
+          },
+          "tokens": ["てつだわせてください、", "きょうりょく", "すれば", "たすかります"],
+          "distractors": ["きょうみ"],
+          "key": "three-321-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["satsuei"],
+          "jp": "さつえい",
+          "choices": [
+            {
+              "id": "pemotretan, mengambil foto",
+              "en": "photography, filming"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-351-l03"
         },
         {
           "kind": "drill",
@@ -2332,188 +2211,51 @@
           },
           "choices": ["てみやげ", "おあがりください", "ようこそ"],
           "answer": 0,
-          "key": "three-334-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-          "meaning": {
-            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-            "en": "Delicious-looking peaches are produced in Okayama."
-          },
-          "tokens": ["おいしそう", "もも", "は", "おかやま", "で", "つくられています"],
-          "distractors": ["きけます"],
-          "key": "three-324-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teacher", "kibidango", "osshaimashita"],
-          "meaning": {
-            "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-            "en": "The teacher said that kibidango is delicious (honorific)."
-          },
-          "choices": [
-            "せんせいはきびだんごがおいしいとおっしゃいました",
-            "おきゃくさま、おちゃをめしあがりますか",
-            "せんせいにほめられましたから、ほっとする"
-          ],
-          "answer": 0,
-          "key": "three-332-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-          "meaning": {
-            "id": "Di museum seni sedang diadakan acara.",
-            "en": "An event is being held at the art museum."
-          },
-          "tokens": ["びじゅつかん", "で", "イベント", "が", "ひらかれています"],
-          "distractors": ["てみやげ"],
-          "alternatives": [["イベント", "が", "びじゅつかん", "で", "ひらかれています"]],
-          "key": "three-325-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
-          "meaning": {
-            "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-            "en": "Viewing artworks at the Ohara Museum of Art is fun."
-          },
-          "choices": [
-            "おおはらびじゅつかんのさくひんをみるのはたのしいです",
-            "ガイドはてんじをせつめいするのがじょうずです",
-            "あめなので、おおはらびじゅつかんへきました"
-          ],
-          "answer": 0,
-          "key": "three-335-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-          "meaning": {
-            "id": "Keramik Bizen dikenal di seluruh dunia.",
-            "en": "Bizen pottery is known around the world."
-          },
-          "tokens": ["びぜんやき", "は", "せかいじゅう", "で", "しられています"],
-          "distractors": ["かんそう"],
-          "key": "three-326-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-          "meaning": {
-            "id": "Manajer toko menyuruh staf mengangkut kotak.",
-            "en": "The shop manager had the staff carry the boxes."
-          },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "はこ", "を", "はこばせました"],
-          "distractors": ["きょうみ"],
-          "alternatives": [["てんちょう", "は", "はこ", "を", "スタッフ", "に", "はこばせました"]],
-          "key": "three-362-l06"
+          "key": "three-330-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bijutsukan", "picture-n", "watch-v", "like-na"],
-          "jp": "びじゅつかんでえをみるのがすきです",
+          "words": ["ojamashimasu"],
+          "jp": "おじゃまします",
           "choices": [
             {
-              "id": "Saya suka melihat lukisan di museum seni.",
-              "en": "I like looking at paintings at the art museum."
+              "id": "permisi (saat bertamu ke rumah orang)",
+              "en": "excuse me for intruding"
             },
             {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
             },
             {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
             }
           ],
           "answer": 0,
-          "key": "three-370-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-          "meaning": {
-            "id": "Manajer toko menyuruh staf membersihkan toko.",
-            "en": "The shop manager has the staff clean the shop."
-          },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "みせ", "を", "そうじさせます"],
-          "distractors": ["おじゃまします"],
-          "alternatives": [["てんちょう", "は", "みせ", "を", "スタッフ", "に", "そうじさせます"]],
-          "key": "three-363-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
-          "meaning": {
-            "id": "Menyadari alasan di balik karya seni itu menarik.",
-            "en": "Noticing the reason behind an artwork is interesting."
-          },
-          "choices": [
-            "さくひんのりゆうにきづくのはおもしろいです",
-            "ガイドはてんじをせつめいするのがじょうずです",
-            "おおはらびじゅつかんのさくひんをみるのはたのしいです"
-          ],
-          "answer": 0,
-          "key": "three-371-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-          "meaning": {
-            "id": "Membuat staf bekerja saat lembur.",
-            "en": "Making the staff work overtime."
-          },
-          "tokens": ["ざんぎょう", "で", "スタッフ", "を", "はたらかせます"],
-          "distractors": ["かんそう"],
-          "alternatives": [["スタッフ", "を", "ざんぎょう", "で", "はたらかせます"]],
-          "key": "three-364-l06"
+          "key": "three-353-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
-          "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+          "words": ["kikemasu"],
+          "jp": "きけます",
           "choices": [
             {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
+              "id": "bisa mendengarkan",
+              "en": "can listen to"
             },
             {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
+              "id": "ada / datang / pergi (hormat sopan)",
+              "en": "is / comes / goes (honorific)"
             },
             {
-              "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-              "en": "Since it is raining, I came to the Ohara Museum of Art."
+              "id": "memikirkan (sopan)",
+              "en": "will think about (polite)"
             }
           ],
           "answer": 0,
-          "key": "three-372-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manager", "self", "reji", "tetsudawasemashita"],
-          "meaning": {
-            "id": "Manajer toko menyuruh saya membantu di kasir.",
-            "en": "The shop manager had me help at the register."
-          },
-          "tokens": ["てんちょう", "は", "わたし", "に", "レジ", "を", "てつだわせました"],
-          "distractors": ["てみやげ"],
-          "alternatives": [["てんちょう", "は", "レジ", "を", "わたし", "に", "てつだわせました"]],
-          "key": "three-365-l06"
+          "key": "three-357-l03"
         },
         {
           "kind": "drill",
@@ -2525,89 +2267,215 @@
           },
           "choices": ["かんそう", "おあがりください", "おきゃくさま"],
           "answer": 0,
-          "key": "three-375-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kangaeru-v"],
-          "jp": "かんがえる",
-          "choices": [
-            {
-              "id": "berpikir, memikirkan",
-              "en": "to think, to consider"
-            },
-            {
-              "id": "makan, minum (hormat)",
-              "en": "to eat, to drink (honorific)"
-            },
-            {
-              "id": "memecahkan (transitif)",
-              "en": "to crack, to break (glass/plate)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-374-l03"
+          "key": "three-332-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mondai"],
-          "jp": "もんだい",
+          "words": ["kyoumi"],
+          "jp": "きょうみ",
+          "choices": ["きょうみ", "おあがりください", "せき"],
+          "answer": 0,
+          "key": "three-354-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+            "en": "Please let me take tomorrow off from my part-time job."
+          },
+          "tokens": ["あした", "の", "アルバイト", "を", "やすませてください"],
+          "distractors": ["さつえい"],
+          "key": "three-360-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ojamashimasu"],
+          "jp": "おじゃまします",
           "choices": [
             {
-              "id": "masalah, soal",
-              "en": "problem, question"
+              "id": "permisi (saat bertamu ke rumah orang)",
+              "en": "excuse me for intruding"
             },
             {
               "id": "silakan masuk ke dalam rumah/penginapan",
               "en": "please come inside"
             },
             {
-              "id": "ternyata, di luar dugaan",
-              "en": "surprisingly, unexpectedly"
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
             }
           ],
           "answer": 0,
-          "key": "three-376-l02"
+          "key": "three-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya membantu membersihkan stok barang.",
+            "en": "Please let me help clean the stock area."
+          },
+          "tokens": ["ざいこ", "の", "そうじ", "を", "てつだわせてください"],
+          "distractors": ["きけます"],
+          "key": "three-361-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gaido", "setsumei", "when-q", "understand-masen"],
+          "words": ["kangaeru-v"],
           "meaning": {
-            "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-            "en": "I do not know when the guide explanation is."
+            "id": "berpikir, memikirkan",
+            "en": "to think, to consider"
           },
+          "choices": ["かんがえる", "めしあがる", "わる"],
+          "answer": 0,
+          "key": "three-370-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
+            "en": "Delicious-looking peaches are produced in Okayama."
+          },
+          "tokens": ["おいしそう", "もも", "は", "おかやま", "で", "つくられています"],
+          "distractors": ["きけます"],
+          "key": "three-362-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["temiyage"],
+          "jp": "てみやげ",
           "choices": [
-            "ガイドのせつめいがいつか、わかりません",
-            "かいじょうでしゃしんがとれるかどうか、うけつけでたしかめます",
-            "ガイドはてんじをせつめいするのがじょうずです"
+            {
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "selamat datang",
+              "en": "welcome"
+            }
           ],
+          "answer": 0,
+          "key": "three-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Di museum seni sedang diadakan acara.",
+            "en": "An event is being held at the art museum."
+          },
+          "tokens": ["びじゅつかん", "で", "イベント", "が", "ひらかれています"],
+          "distractors": ["てみやげ"],
+          "alternatives": [["イベント", "が", "びじゅつかん", "で", "ひらかれています"]],
+          "key": "three-363-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mondai"],
+          "meaning": {
+            "id": "masalah, soal",
+            "en": "problem, question"
+          },
+          "choices": ["もんだい", "おあがりください", "いがいと"],
+          "answer": 0,
+          "key": "three-374-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kansou"],
+          "jp": "かんそう",
+          "choices": [
+            {
+              "id": "kesan, pendapat",
+              "en": "impression, thoughts"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-375-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["temiyage"],
+          "jp": "てみやげ",
+          "choices": [
+            {
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "selamat datang",
+              "en": "welcome"
+            }
+          ],
+          "answer": 0,
+          "key": "three-373-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shiraberu-v"],
+          "meaning": {
+            "id": "memeriksa, mencari tahu",
+            "en": "to look up, to check"
+          },
+          "choices": ["しらべる", "めしあがる", "たしかめる"],
           "answer": 0,
           "key": "three-378-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
-          "jp": "さくひんのりゆうにきづくのはおもしろいです",
+          "type": "L02",
+          "words": ["igaito"],
+          "jp": "いがいと",
           "choices": [
             {
-              "id": "Menyadari alasan di balik karya seni itu menarik.",
-              "en": "Noticing the reason behind an artwork is interesting."
+              "id": "ternyata, di luar dugaan",
+              "en": "surprisingly, unexpectedly"
             },
             {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
             },
             {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
+              "id": "kesan, pendapat",
+              "en": "impression, thoughts"
             }
           ],
           "answer": 0,
-          "key": "three-379-l03"
+          "key": "three-379-l02"
         }
       ],
       "sessions": [
@@ -2628,51 +2496,49 @@
           ],
           "exercises": [
             "s3-carrier-調",
-            "s3-listen-ulang",
             "s3-write-a",
             "s3-carrier-美",
             "s3-match-1",
             "s3-carrier-客",
-            "three-307-l06",
+            "three-302-l06",
             "s3-carrier-席",
+            "three-317-l04",
             "s3-write-b",
-            "s3-read-ulang",
-            "three-306-l02",
-            "three-313-l06"
+            "three-304-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
+            "three-319-l06",
+            "three-328-l04",
+            "three-320-l06j",
+            "three-350-l02j",
             "three-321-l06",
-            "three-329-l04",
-            "three-322-l06j",
-            "three-331-l04",
-            "three-323-l06",
-            "three-334-l04",
-            "three-324-l06",
+            "three-351-l03",
+            "three-330-l04",
+            "three-353-l02",
+            "three-357-l03",
             "three-332-l04",
-            "three-325-l06",
-            "three-335-l04",
-            "three-326-l06"
+            "three-354-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-360-l06",
+            "three-369-l03",
+            "three-361-l06",
+            "three-370-l04",
             "three-362-l06",
-            "three-370-l02",
+            "three-371-l02",
             "three-363-l06",
-            "three-371-l04",
-            "three-364-l06",
-            "three-372-l03",
-            "three-365-l06",
-            "three-375-l04",
-            "three-374-l03",
-            "three-376-l02",
+            "three-374-l04",
+            "three-375-l02",
+            "three-373-l03",
             "three-378-l04",
-            "three-379-l03"
+            "three-379-l02"
           ]
         }
       ]
@@ -2741,31 +2607,31 @@
               },
               {
                 "pattern": "sonkeigo-tokushu",
-                "words": ["okyakusama", "tea", "meshiagarimasuka"],
-                "jp": "おきゃくさま、おちゃをめしあがりますか",
+                "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+                "jp": "せんせいはあしたおかやまへいらっしゃいます",
                 "meaning": {
-                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-                  "en": "Dear guest, would you like some tea?"
+                  "id": "Guru akan datang ke Okayama besok (hormat).",
+                  "en": "The teacher is coming to Okayama tomorrow (honorific)."
                 }
               }
             ],
             [
               {
                 "pattern": "node",
-                "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-                "jp": "さつえいはきんしなので、しゃしんをみません",
+                "words": ["rain", "oohara", "come-mashita"],
+                "jp": "あめなので、おおはらびじゅつかんへきました",
                 "meaning": {
-                  "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-                  "en": "Since photography is prohibited, I do not take photos here."
+                  "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+                  "en": "Since it is raining, I came to the Ohara Museum of Art."
                 }
               },
               {
                 "pattern": "sonkeigo-tokushu",
-                "words": ["boss", "ryokan", "irasshaimashita"],
-                "jp": "しゃちょうはりょかんにいらっしゃいました",
+                "words": ["okyakusama", "tea", "meshiagarimasuka"],
+                "jp": "おきゃくさま、おちゃをめしあがりますか",
                 "meaning": {
-                  "id": "Pak Direktur telah tiba di penginapan tradisional.",
-                  "en": "The company president has arrived at the ryokan."
+                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
+                  "en": "Dear guest, would you like some tea?"
                 }
               }
             ]
@@ -2799,23 +2665,23 @@
             ],
             [
               {
-                "pattern": "node",
-                "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-                "jp": "てんじにきょうみがありますので、くらしきへきました",
-                "meaning": {
-                  "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-                  "en": "Since I am interested in the exhibition, I came to Kurashiki."
-                }
-              }
-            ],
-            [
-              {
                 "pattern": null,
                 "words": ["road", "rain", "furaremashita"],
                 "jp": "みちであめにふられました",
                 "meaning": {
                   "id": "Saya kehujanan di jalan.",
                   "en": "I got caught in the rain on the road."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": null,
+                "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
+                "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+                "meaning": {
+                  "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
+                  "en": "Viewing artworks at the Ohara Museum of Art is fun."
                 }
               }
             ]
@@ -2834,56 +2700,6 @@
           ],
           "example": "あめなので、おおはらびじゅつかんへきました",
           "words": ["rain", "oohara", "come-mashita"]
-        },
-        {
-          "key": "s4-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sonkeigo-tokushu",
-              "words": ["okyakusama", "tea", "meshiagarimasuka"],
-              "jp": "おきゃくさま、おちゃをめしあがりますか",
-              "meaning": {
-                "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-                "en": "Dear guest, would you like some tea?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["okyakusama", "tea", "meshiagarimasuka"],
-                "jp": "おきゃくさま、おちゃをめしあがりますか",
-                "meaning": {
-                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-                  "en": "Dear guest, would you like some tea?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
-                "jp": "せんせいはあしたおかやまへいらっしゃいます",
-                "meaning": {
-                  "id": "Guru akan datang ke Okayama besok (hormat).",
-                  "en": "The teacher is coming to Okayama tomorrow (honorific)."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "kibidango", "osshaimashita"],
-                "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-                "meaning": {
-                  "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-                  "en": "The teacher said that kibidango is delicious (honorific)."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-b",
@@ -2953,31 +2769,31 @@
               },
               {
                 "pattern": "node",
-                "words": ["rain", "oohara", "come-mashita"],
-                "jp": "あめなので、おおはらびじゅつかんへきました",
+                "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
+                "jp": "てんじにきょうみがありますので、くらしきへきました",
                 "meaning": {
-                  "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-                  "en": "Since it is raining, I came to the Ohara Museum of Art."
+                  "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
+                  "en": "Since I am interested in the exhibition, I came to Kurashiki."
                 }
               }
             ],
             [
               {
                 "pattern": "sonkeigo-tokushu",
-                "words": ["boss", "ryokan", "irasshaimashita"],
-                "jp": "しゃちょうはりょかんにいらっしゃいました",
+                "words": ["okyakusama", "tea", "meshiagarimasuka"],
+                "jp": "おきゃくさま、おちゃをめしあがりますか",
                 "meaning": {
-                  "id": "Pak Direktur telah tiba di penginapan tradisional.",
-                  "en": "The company president has arrived at the ryokan."
+                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
+                  "en": "Dear guest, would you like some tea?"
                 }
               },
               {
                 "pattern": "node",
-                "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-                "jp": "さつえいはきんしなので、しゃしんをみません",
+                "words": ["rain", "oohara", "come-mashita"],
+                "jp": "あめなので、おおはらびじゅつかんへきました",
                 "meaning": {
-                  "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-                  "en": "Since photography is prohibited, I do not take photos here."
+                  "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+                  "en": "Since it is raining, I came to the Ohara Museum of Art."
                 }
               }
             ]
@@ -3024,122 +2840,65 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "homeraremashita"],
+          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
+          "trains": "ukemi-de",
           "meaning": {
-            "id": "Saya dipuji oleh guru.",
-            "en": "I was praised by the teacher."
+            "id": "Keramik Bizen dikenal di seluruh dunia.",
+            "en": "Bizen pottery is known around the world."
           },
-          "tokens": ["せんせい", "に", "ほめられました"],
-          "distractors": ["おじゃまします"],
-          "key": "four-416-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
-          "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
-          "choices": [
-            {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
-            },
-            {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
-            },
-            {
-              "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-              "en": "Since it is raining, I came to the Ohara Museum of Art."
-            }
-          ],
-          "answer": 0,
-          "key": "four-415-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "matsuri", "sasowaremashita"],
-          "meaning": {
-            "id": "Saya diajak teman pergi ke festival.",
-            "en": "I was invited to the festival by my friend."
-          },
-          "tokens": ["ともだち", "に", "まつり", "へ", "さそわれました"],
+          "tokens": ["びぜんやき", "は", "せかいじゅう", "で", "しられています"],
           "distractors": ["かんそう"],
-          "alternatives": [["まつり", "へ", "ともだち", "に", "さそわれました"]],
-          "key": "four-421-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gaido", "tenji", "setsumei", "skilled"],
-          "meaning": {
-            "id": "Pemandunya pandai menjelaskan pameran.",
-            "en": "The guide is good at explaining the exhibition."
-          },
-          "choices": [
-            "ガイドはてんじをせつめいするのがじょうずです",
-            "さくひんのりゆうにきづくのはおもしろいです",
-            "おおはらびじゅつかんのさくひんをみるのはたのしいです"
-          ],
-          "answer": 0,
-          "key": "four-431-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["homework", "wasurete", "teacher", "shikararemashita"],
-          "meaning": {
-            "id": "Karena lupa PR, saya ditegur guru.",
-            "en": "Because I forgot my homework, I was scolded by the teacher."
-          },
-          "tokens": ["しゅくだい", "を", "わすれて、", "せんせい", "に", "しかられました"],
-          "distractors": ["さつえい"],
-          "alternatives": [["わすれて、", "せんせい", "に", "しゅくだい", "を", "しかられました"]],
-          "key": "four-432-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["gaido", "setsumei", "when-q", "understand-masen"],
-          "jp": "ガイドのせつめいがいつか、わかりません",
-          "choices": [
-            {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
-            },
-            {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
-            },
-            {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
-            }
-          ],
-          "answer": 0,
-          "key": "four-464-l03"
+          "key": "four-412-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
-          "jp": "さくひんのりゆうにきづくのはおもしろいです",
+          "words": ["youkoso"],
+          "jp": "ようこそ",
           "choices": [
             {
-              "id": "Menyadari alasan di balik karya seni itu menarik.",
-              "en": "Noticing the reason behind an artwork is interesting."
+              "id": "selamat datang",
+              "en": "welcome"
             },
             {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
             },
             {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
             }
           ],
           "answer": 0,
-          "key": "four-466-l02"
+          "key": "four-414-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Manajer toko menyuruh staf mengangkut kotak.",
+            "en": "The shop manager had the staff carry the boxes."
+          },
+          "tokens": ["てんちょう", "は", "スタッフ", "に", "はこ", "を", "はこばせました"],
+          "distractors": ["きょうみ"],
+          "alternatives": [["てんちょう", "は", "はこ", "を", "スタッフ", "に", "はこばせました"]],
+          "key": "four-415-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Manajer toko menyuruh staf membersihkan toko.",
+            "en": "The shop manager has the staff clean the shop."
+          },
+          "tokens": ["てんちょう", "は", "スタッフ", "に", "みせ", "を", "そうじさせます"],
+          "distractors": ["おじゃまします"],
+          "alternatives": [["てんちょう", "は", "みせ", "を", "スタッフ", "に", "そうじさせます"]],
+          "key": "four-429-l06"
         },
         {
           "kind": "drill",
@@ -3151,42 +2910,32 @@
           },
           "choices": ["いがいと", "おあがりください", "かんそう"],
           "answer": 0,
-          "key": "four-433-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "homeraremashita", "hotto-suru"],
-          "meaning": {
-            "id": "Karena dipuji guru, saya merasa lega.",
-            "en": "Since I was praised by the teacher, I feel relieved."
-          },
-          "tokens": ["せんせい", "に", "ほめられました", "から、", "ほっとする"],
-          "distractors": ["きけます"],
-          "key": "four-435-l06"
+          "key": "four-430-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["rain", "oohara", "come-mashita"],
-          "jp": "あめなので、おおはらびじゅつかんへきました",
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられました",
           "choices": [
-            "あめなので、おおはらびじゅつかんへきました",
-            "てんじにきょうみがありますので、くらしきへきました",
-            "あめにふられましたから、ぜんぶぬれました"
+            "せんせいにほめられました",
+            "せんせいにおこられました",
+            "ともだちにまつりへさそわれました"
           ],
           "answer": 0,
-          "key": "four-468-l02j"
+          "key": "four-452-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["satsuei"],
-          "jp": "さつえい",
+          "words": ["kansou"],
+          "jp": "かんそう",
           "choices": [
             {
-              "id": "pemotretan, mengambil foto",
-              "en": "photography, filming"
+              "id": "kesan, pendapat",
+              "en": "impression, thoughts"
             },
             {
               "id": "silakan masuk ke dalam rumah/penginapan",
@@ -3198,93 +2947,146 @@
             }
           ],
           "answer": 0,
-          "key": "four-469-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-          "meaning": {
-            "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-            "en": "The shop manager let the staff rest during the break."
-          },
-          "choices": [
-            "てんちょうはスタッフをきゅうけいでやすませました",
-            "てんちょうはスタッフにはこをはこばせました",
-            "てんちょうはわたしにレジをてつだわせました"
-          ],
-          "answer": 0,
-          "key": "four-434-l04"
+          "key": "four-453-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["road", "rain", "furaremashita"],
+          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
+          "trains": "shieki",
           "meaning": {
-            "id": "Saya kehujanan di jalan.",
-            "en": "I got caught in the rain on the road."
+            "id": "Membuat staf bekerja saat lembur.",
+            "en": "Making the staff work overtime."
           },
-          "tokens": ["みち", "で", "あめ", "に", "ふられました"],
+          "tokens": ["ざんぎょう", "で", "スタッフ", "を", "はたらかせます"],
           "distractors": ["かんそう"],
-          "alternatives": [["あめ", "に", "みち", "で", "ふられました"]],
-          "key": "four-438-l06"
+          "alternatives": [["スタッフ", "を", "ざんぎょう", "で", "はたらかせます"]],
+          "key": "four-431-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["youkoso"],
+          "meaning": {
+            "id": "selamat datang",
+            "en": "welcome"
+          },
+          "choices": ["ようこそ", "おあがりください", "てみやげ"],
+          "answer": 0,
+          "key": "four-432-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kikemasu"],
-          "jp": "きけます",
+          "words": ["irassharu-v"],
+          "jp": "いらっしゃる",
           "choices": [
             {
-              "id": "bisa mendengarkan",
-              "en": "can listen to"
+              "id": "ada, datang, pergi (hormat)",
+              "en": "to be, to come, to go (honorific)"
             },
             {
-              "id": "ada / datang / pergi (hormat sopan)",
-              "en": "is / comes / goes (honorific)"
+              "id": "makan, minum (hormat)",
+              "en": "to eat, to drink (honorific)"
             },
             {
-              "id": "memikirkan (sopan)",
-              "en": "will think about (polite)"
+              "id": "memecahkan (transitif)",
+              "en": "to crack, to break (glass/plate)"
             }
           ],
           "answer": 0,
-          "key": "four-471-l02"
+          "key": "four-455-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["igaito"],
+          "jp": "いがいと",
+          "choices": [
+            {
+              "id": "ternyata, di luar dugaan",
+              "en": "surprisingly, unexpectedly"
+            },
+            {
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
+            },
+            {
+              "id": "kesan, pendapat",
+              "en": "impression, thoughts"
+            }
+          ],
+          "answer": 0,
+          "key": "four-459-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "self", "reji", "tetsudawasemashita"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Manajer toko menyuruh saya membantu di kasir.",
+            "en": "The shop manager had me help at the register."
+          },
+          "tokens": ["てんちょう", "は", "わたし", "に", "レジ", "を", "てつだわせました"],
+          "distractors": ["てみやげ"],
+          "alternatives": [["てんちょう", "は", "レジ", "を", "わたし", "に", "てつだわせました"]],
+          "key": "four-433-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meshiagaru-v"],
+          "meaning": {
+            "id": "makan, minum (hormat)",
+            "en": "to eat, to drink (honorific)"
+          },
+          "choices": ["めしあがる", "いらっしゃる", "かんがえる"],
+          "answer": 0,
+          "key": "four-436-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["satsuei"],
+          "jp": "さつえい",
+          "choices": ["さつえい", "おあがりください", "おきゃくさま"],
+          "answer": 0,
+          "key": "four-456-l02j"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "s4-read-a",
             "s4-write-b",
-            "s4-match-1",
-            "four-416-l06",
+            "s4-listen-mix",
             "s4-write-a",
-            "s4-read-b",
+            "s4-read-a",
+            "four-412-l06",
             "s4-write-a2",
-            "four-415-l02",
+            "s4-match-1",
+            "four-414-l02",
             "s4-read-mix",
             "s4-write-b2",
-            "four-421-l06"
+            "four-415-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s4-match-2",
-            "four-431-l04",
-            "four-432-l06",
-            "four-464-l03",
-            "four-466-l02",
-            "four-433-l04",
-            "four-435-l06",
-            "four-468-l02j",
-            "four-469-l03",
-            "four-434-l04",
-            "four-438-l06",
-            "four-471-l02"
+            "four-429-l06",
+            "four-430-l04",
+            "four-452-l02j",
+            "four-453-l03",
+            "four-431-l06",
+            "four-432-l04",
+            "four-455-l02",
+            "four-459-l03",
+            "four-433-l06",
+            "four-436-l04",
+            "four-456-l02j"
           ]
         }
       ]
@@ -3399,32 +3201,32 @@
             ],
             [
               {
-                "pattern": null,
-                "words": ["road", "rain", "furaremashita"],
-                "jp": "みちであめにふられました",
-                "meaning": {
-                  "id": "Saya kehujanan di jalan.",
-                  "en": "I got caught in the rain on the road."
-                }
-              },
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "kibidango", "osshaimashita"],
-                "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-                "meaning": {
-                  "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-                  "en": "The teacher said that kibidango is delicious (honorific)."
-                }
-              }
-            ],
-            [
-              {
                 "pattern": "node",
                 "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
                 "jp": "てんじにきょうみがありますので、くらしきへきました",
                 "meaning": {
                   "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
                   "en": "Since I am interested in the exhibition, I came to Kurashiki."
+                }
+              },
+              {
+                "pattern": "sonkeigo-tokushu",
+                "words": ["okyakusama", "tea", "meshiagarimasuka"],
+                "jp": "おきゃくさま、おちゃをめしあがりますか",
+                "meaning": {
+                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
+                  "en": "Dear guest, would you like some tea?"
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "node",
+                "words": ["rain", "oohara", "come-mashita"],
+                "jp": "あめなので、おおはらびじゅつかんへきました",
+                "meaning": {
+                  "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+                  "en": "Since it is raining, I came to the Ohara Museum of Art."
                 }
               },
               {
@@ -3442,131 +3244,112 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["manindensha", "person", "foot", "fumaremashita"],
+          "words": ["teacher", "homeraremashita"],
+          "trains": "ukemi",
           "meaning": {
-            "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
-            "en": "On the packed train, someone stepped on my foot."
+            "id": "Saya dipuji oleh guru.",
+            "en": "I was praised by the teacher."
           },
-          "tokens": ["まんいんでんしゃ", "で", "ひと", "に", "あし", "を", "ふまれました"],
-          "distractors": ["てみやげ"],
-          "alternatives": [
-            ["まんいんでんしゃ", "で", "あし", "を", "ひと", "に", "ふまれました"],
-            ["ひと", "に", "まんいんでんしゃ", "で", "あし", "を", "ふまれました"],
-            ["ひと", "に", "あし", "を", "まんいんでんしゃ", "で", "ふまれました"],
-            ["あし", "を", "まんいんでんしゃ", "で", "ひと", "に", "ふまれました"],
-            ["あし", "を", "ひと", "に", "まんいんでんしゃ", "で", "ふまれました"]
-          ],
-          "key": "palm-472-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["manager", "sutaffu", "jiyuuni", "shifuto", "erabasemasu"],
-          "meaning": {
-            "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
-            "en": "The manager lets the staff choose their shifts freely."
-          },
-          "choices": [
-            "てんちょうはスタッフにじゆうにシフトをえらばせます",
-            "てんちょうはスタッフにみせをそうじさせます",
-            "てんちょうはスタッフにはこをはこばせました"
-          ],
-          "answer": 0,
-          "key": "palm-474-l04"
+          "tokens": ["せんせい", "に", "ほめられました"],
+          "distractors": ["おじゃまします"],
+          "key": "palm-470-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gaido", "tenji", "setsumei", "skilled"],
-          "jp": "ガイドはてんじをせつめいするのがじょうずです",
+          "words": ["irassharu-v"],
+          "jp": "いらっしゃる",
           "choices": [
             {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
+              "id": "ada, datang, pergi (hormat)",
+              "en": "to be, to come, to go (honorific)"
             },
             {
-              "id": "Menyadari alasan di balik karya seni itu menarik.",
-              "en": "Noticing the reason behind an artwork is interesting."
+              "id": "makan, minum (hormat)",
+              "en": "to eat, to drink (honorific)"
             },
             {
-              "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
-              "en": "Viewing artworks at the Ohara Museum of Art is fun."
+              "id": "memecahkan (transitif)",
+              "en": "to crack, to break (glass/plate)"
             }
           ],
           "answer": 0,
-          "key": "palm-475-l03"
+          "key": "palm-480-l03"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["gaido", "setsumei", "when-q", "understand-masen"],
-          "jp": "ガイドのせつめいがいつか、わかりません",
-          "choices": [
-            {
-              "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-              "en": "I do not know when the guide explanation is."
-            },
-            {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
-            },
-            {
-              "id": "Pemandunya pandai menjelaskan pameran.",
-              "en": "The guide is good at explaining the exhibition."
-            }
-          ],
+          "type": "L04",
+          "words": ["oagarikudasai"],
+          "meaning": {
+            "id": "silakan masuk ke dalam rumah/penginapan",
+            "en": "please come inside"
+          },
+          "choices": ["おあがりください", "ようこそ", "おきゃくさま"],
           "answer": 0,
-          "key": "palm-473-l02"
+          "key": "palm-487-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "furaremashita", "all-n", "nuremashita"],
+          "words": ["friend", "matsuri", "sasowaremashita"],
+          "trains": "ukemi",
           "meaning": {
-            "id": "Karena kehujanan, semuanya basah kuyup.",
-            "en": "Because I got rained on, everything got soaked."
+            "id": "Saya diajak teman pergi ke festival.",
+            "en": "I was invited to the festival by my friend."
           },
-          "tokens": ["あめ", "に", "ふられました", "から、", "ぜんぶ", "ぬれました"],
-          "distractors": ["きょうみ"],
-          "key": "palm-476-l06"
+          "tokens": ["ともだち", "に", "まつり", "へ", "さそわれました"],
+          "distractors": ["かんそう"],
+          "alternatives": [["まつり", "へ", "ともだち", "に", "さそわれました"]],
+          "key": "palm-471-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi"],
+          "jp": "せんせいにほめられましたから、ほっとしました",
+          "choices": [
+            "せんせいにほめられましたから、ほっとしました",
+            "ともだちにまつりへさそわれました",
+            "せんせいにほめられました"
+          ],
+          "answer": 0,
+          "key": "palm-479-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["today", "hayaku", "kaerasete-kudasai"],
+          "words": ["irassharu-v"],
           "meaning": {
-            "id": "Hari ini izinkan saya pulang lebih awal.",
-            "en": "Please let me go home early today."
+            "id": "ada, datang, pergi (hormat)",
+            "en": "to be, to come, to go (honorific)"
           },
-          "choices": [
-            "きょうははやくかえらせてください",
-            "あしたのアルバイトをやすませてください",
-            "てつだわせてください、きょうりょくすればたすかります"
-          ],
+          "choices": ["いらっしゃる", "めしあがる", "わる"],
           "answer": 0,
-          "key": "palm-478-l04"
+          "key": "palm-481-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["manager", "sutaffu", "break-n", "yasumasemashita"],
-          "jp": "てんちょうはスタッフをきゅうけいでやすませました",
+          "words": ["meshiagaru-v"],
+          "jp": "めしあがる",
           "choices": [
             {
-              "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
-              "en": "The shop manager let the staff rest during the break."
+              "id": "makan, minum (hormat)",
+              "en": "to eat, to drink (honorific)"
             },
             {
-              "id": "Manajer toko menyuruh staf membersihkan toko.",
-              "en": "The shop manager has the staff clean the shop."
+              "id": "ada, datang, pergi (hormat)",
+              "en": "to be, to come, to go (honorific)"
             },
             {
-              "id": "Manajer toko menyuruh staf mengangkut kotak.",
-              "en": "The shop manager had the staff carry the boxes."
+              "id": "berpikir, memikirkan",
+              "en": "to think, to consider"
             }
           ],
           "answer": 0,
-          "key": "palm-479-l03"
+          "key": "palm-486-l03"
         }
       ],
       "sessions": [
@@ -3575,16 +3358,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-472-l06",
-            "palm-474-l04",
-            "palm-475-l03",
+            "palm-470-l06",
+            "palm-480-l03",
+            "palm-487-l04",
             "palm-write-b",
-            "palm-473-l02",
+            "palm-471-l06",
             "palm-write-a2",
-            "palm-476-l06",
+            "palm-479-l02j",
             "palm-write-b2",
-            "palm-478-l04",
-            "palm-479-l03"
+            "palm-481-l04",
+            "palm-486-l03"
           ]
         }
       ]
@@ -3612,56 +3395,6 @@
           "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"]
         },
         {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "node",
-              "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-              "jp": "さつえいはきんしなので、しゃしんをみません",
-              "meaning": {
-                "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-                "en": "Since photography is prohibited, I do not take photos here."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "node",
-                "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-                "jp": "さつえいはきんしなので、しゃしんをみません",
-                "meaning": {
-                  "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-                  "en": "Since photography is prohibited, I do not take photos here."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "node",
-                "words": ["rain", "oohara", "come-mashita"],
-                "jp": "あめなので、おおはらびじゅつかんへきました",
-                "meaning": {
-                  "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
-                  "en": "Since it is raining, I came to the Ohara Museum of Art."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "node",
-                "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-                "jp": "てんじにきょうみがありますので、くらしきへきました",
-                "meaning": {
-                  "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-                  "en": "Since I am interested in the exhibition, I came to Kurashiki."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-write-b",
           "kind": "write",
           "target": "sonkeigo-tokushu",
@@ -3674,56 +3407,6 @@
           ],
           "example": "おきゃくさまはこうらくえんをごらんになりました",
           "words": ["okyakusama", "korakuen", "goranninarimashita"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "sonkeigo-tokushu",
-              "words": ["boss", "ryokan", "irasshaimashita"],
-              "jp": "しゃちょうはりょかんにいらっしゃいました",
-              "meaning": {
-                "id": "Pak Direktur telah tiba di penginapan tradisional.",
-                "en": "The company president has arrived at the ryokan."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["boss", "ryokan", "irasshaimashita"],
-                "jp": "しゃちょうはりょかんにいらっしゃいました",
-                "meaning": {
-                  "id": "Pak Direktur telah tiba di penginapan tradisional.",
-                  "en": "The company president has arrived at the ryokan."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["okyakusama", "tea", "meshiagarimasuka"],
-                "jp": "おきゃくさま、おちゃをめしあがりますか",
-                "meaning": {
-                  "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
-                  "en": "Dear guest, would you like some tea?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
-                "jp": "せんせいはあしたおかやまへいらっしゃいます",
-                "meaning": {
-                  "id": "Guru akan datang ke Okayama besok (hormat).",
-                  "en": "The teacher is coming to Okayama tomorrow (honorific)."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3798,26 +3481,6 @@
             [
               {
                 "pattern": "sonkeigo-tokushu",
-                "words": ["teacher", "kibidango", "osshaimashita"],
-                "jp": "せんせいはきびだんごがおいしいとおっしゃいました",
-                "meaning": {
-                  "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-                  "en": "The teacher said that kibidango is delicious (honorific)."
-                }
-              },
-              {
-                "pattern": "node",
-                "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-                "jp": "さつえいはきんしなので、しゃしんをみません",
-                "meaning": {
-                  "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-                  "en": "Since photography is prohibited, I do not take photos here."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "sonkeigo-tokushu",
                 "words": ["okyakusama", "tea", "meshiagarimasuka"],
                 "jp": "おきゃくさま、おちゃをめしあがりますか",
                 "meaning": {
@@ -3827,11 +3490,31 @@
               },
               {
                 "pattern": "node",
-                "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-                "jp": "てんじにきょうみがありますので、くらしきへきました",
+                "words": ["uketsuke", "setsumei", "kikemasu", "question-n"],
+                "jp": "うけつけでせつめいがきけますので、しつもんします",
                 "meaning": {
-                  "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-                  "en": "Since I am interested in the exhibition, I came to Kurashiki."
+                  "id": "Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.",
+                  "en": "Since we can hear an explanation at reception, I will ask a question."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "sonkeigo-tokushu",
+                "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+                "jp": "せんせいはあしたおかやまへいらっしゃいます",
+                "meaning": {
+                  "id": "Guru akan datang ke Okayama besok (hormat).",
+                  "en": "The teacher is coming to Okayama tomorrow (honorific)."
+                }
+              },
+              {
+                "pattern": "node",
+                "words": ["rain", "oohara", "come-mashita"],
+                "jp": "あめなので、おおはらびじゅつかんへきました",
+                "meaning": {
+                  "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
+                  "en": "Since it is raining, I came to the Ohara Museum of Art."
                 }
               }
             ]
@@ -3867,31 +3550,33 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["youkoso"],
+          "words": ["irasshaimashita"],
           "meaning": {
-            "id": "selamat datang",
-            "en": "welcome"
+            "id": "telah datang / tiba (hormat lampau)",
+            "en": "came / arrived (honorific)"
           },
-          "choices": ["ようこそ", "おあがりください", "てみやげ"],
+          "choices": ["いらっしゃいました", "ごらんになりました", "おっしゃいました"],
           "answer": 0,
-          "key": "review-506-l04"
+          "key": "review-502-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["satsuei", "prohibited", "photo", "watch-masen"],
+          "trains": "node",
           "meaning": {
             "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
             "en": "Since photography is prohibited, I do not take photos here."
           },
           "tokens": ["さつえい", "は", "きんし", "なので、", "しゃしん", "を", "みません"],
           "distractors": ["おじゃまします"],
-          "key": "review-504-l06"
+          "key": "review-500-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["boss", "ryokan", "irasshaimashita"],
+          "trains": "sonkeigo-tokushu",
           "meaning": {
             "id": "Pak Direktur telah tiba di penginapan tradisional.",
             "en": "The company president has arrived at the ryokan."
@@ -3900,25 +3585,25 @@
           "after": "りょかんにいらっしゃいました",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "review-513-l09"
+          "key": "review-507-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["uketsuke", "setsumei", "kikemasu", "question-n"],
-          "jp": "うけつけでせつめいがきけますので、しつもんします",
+          "words": ["oagarikudasai"],
+          "jp": "おあがりください",
           "choices": [
             {
-              "id": "Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.",
-              "en": "Since we can hear an explanation at reception, I will ask a question."
+              "id": "silakan masuk ke dalam rumah/penginapan",
+              "en": "please come inside"
             },
             {
-              "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-              "en": "Since photography is prohibited, I do not take photos here."
+              "id": "selamat datang",
+              "en": "welcome"
             },
             {
-              "id": "Saya akan memastikan di resepsionis apakah boleh memotret di ruang pameran.",
-              "en": "I will confirm at reception whether photos can be taken in the venue."
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
             }
           ],
           "answer": 0,
@@ -3927,24 +3612,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ojamashimasu"],
-          "jp": "おじゃまします",
+          "words": ["meshiagaru-v"],
+          "jp": "めしあがる",
           "choices": [
             {
-              "id": "permisi (saat bertamu ke rumah orang)",
-              "en": "excuse me for intruding"
+              "id": "makan, minum (hormat)",
+              "en": "to eat, to drink (honorific)"
             },
             {
-              "id": "silakan masuk ke dalam rumah/penginapan",
-              "en": "please come inside"
+              "id": "ada, datang, pergi (hormat)",
+              "en": "to be, to come, to go (honorific)"
             },
             {
-              "id": "tamu, pelanggan (hormat)",
-              "en": "guest, customer (honorific)"
+              "id": "berpikir, memikirkan",
+              "en": "to think, to consider"
             }
           ],
           "answer": 0,
-          "key": "review-508-l02"
+          "key": "review-504-l02"
         }
       ],
       "sessions": [
@@ -3952,19 +3637,17 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-a",
             "rev-listen",
             "rev-match-1",
-            "review-506-l04",
-            "review-504-l06",
-            "review-513-l09",
+            "review-502-l04",
+            "review-500-l06",
+            "review-507-l09",
             "rev-write-b",
             "rev-match-2",
             "review-503-l03",
-            "review-508-l02",
+            "review-504-l02",
             "rev-write-a2",
             "rev-match-3",
-            "rev-read-b",
             "rev-write-b2",
             "rev-match-4"
           ]

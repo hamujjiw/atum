@@ -208,106 +208,6 @@
       ],
       "exercises": [
         {
-          "key": "s3-listen-soreni",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "soreni-kara",
-              "words": ["station", "near-a", "soreni", "quiet"],
-              "jp": "えきからちかいです、それにしずかです",
-              "meaning": {
-                "id": "Dekat dari stasiun, lagipula tenang.",
-                "en": "It's near the station, and besides it's quiet."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["station", "near-a", "soreni", "quiet"],
-                "jp": "えきからちかいです、それにしずかです",
-                "meaning": {
-                  "id": "Dekat dari stasiun, lagipula tenang.",
-                  "en": "It's near the station, and besides it's quiet."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-                "jp": "このカフェはひろいです、それにパフェがおいしいです",
-                "meaning": {
-                  "id": "Kafe ini luas, lagipula parfait-nya enak.",
-                  "en": "This café is spacious, and besides the parfait is delicious."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["quiet", "this-n", "kafe", "study-masu"],
-                "jp": "しずかだから、このカフェでべんきょうします",
-                "meaning": {
-                  "id": "Karena tenang, saya belajar di kafe ini.",
-                  "en": "Because it's quiet, I study at this café."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-kara",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "soreni-kara",
-              "words": ["lively", "friend", "go-masu"],
-              "jp": "にぎやかだから、ともだちといきます",
-              "meaning": {
-                "id": "Karena ramai, saya pergi bersama teman.",
-                "en": "Because it's lively, I go with my friend."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["lively", "friend", "go-masu"],
-                "jp": "にぎやかだから、ともだちといきます",
-                "meaning": {
-                  "id": "Karena ramai, saya pergi bersama teman.",
-                  "en": "Because it's lively, I go with my friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["scenery", "good", "ochitsuku-v"],
-                "jp": "けしきがよいから、おちつく",
-                "meaning": {
-                  "id": "Karena pemandangannya bagus, rasanya menenangkan.",
-                  "en": "Because the view is nice, it feels relaxing."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["sounanda", "kafe", "work-v"],
-                "jp": "そうなんだ、カフェではたらくんですか",
-                "meaning": {
-                  "id": "Oh gitu, kamu bekerja di kafe ya?",
-                  "en": "Oh I see, you work at a café?"
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-soreni",
           "kind": "write",
           "target": "soreni-kara",
@@ -340,18 +240,20 @@
           "kind": "drill",
           "type": "L06",
           "words": ["music", "kikinagara", "study-masu"],
+          "trains": "nagara",
           "meaning": {
             "id": "Saya belajar sambil mendengarkan musik.",
             "en": "I study while listening to music."
           },
           "tokens": ["おんがく", "を", "ききながら、", "べんきょうします"],
           "distractors": ["それに"],
-          "key": "one-25-l06"
+          "key": "one-19-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["lively", "friend", "go-masu"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Karena ramai, saya pergi bersama teman.",
             "en": "Because it's lively, I go with my friend."
@@ -360,33 +262,35 @@
           "after": "いきます",
           "choices": ["と", "は", "も"],
           "answer": 0,
-          "key": "one-19-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
-          "jp": "しずかだから、このカフェでべんきょうします",
-          "choices": [
-            {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
-            },
-            {
-              "id": "Karena ramai, saya pergi bersama teman.",
-              "en": "Because it's lively, I go with my friend."
-            },
-            {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
+          "key": "one-15-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["shi-shi", "soreni-kara"],
+          "jp": "えきについたら、れんらくします",
+          "choices": [
+            {
+              "id": "Kalau sudah sampai di stasiun, saya hubungi.",
+              "en": "When I get to the station, I will get in touch."
+            },
+            {
+              "id": "Dekat dari stasiun, praktis pula.",
+              "en": "It's close to the station, and convenient too."
+            },
+            {
+              "id": "Dekat dari stasiun, lagipula tenang.",
+              "en": "It's near the station, and besides it's quiet."
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["soreni"],
           "jp": "それに",
           "choices": [
@@ -404,78 +308,65 @@
             }
           ],
           "answer": 0,
-          "key": "one-06-l03"
+          "key": "one-07-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["quiet", "this-n", "kafe", "study-masu"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Karena tenang, saya belajar di kafe ini.",
+            "en": "Because it's quiet, I study at this café."
+          },
+          "tokens": ["しずか", "だから、", "この", "カフェ", "で", "べんきょうします"],
+          "distractors": ["ニュース"],
+          "key": "one-09-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["classroom", "memoshinagara", "listen-v"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
+            "en": "In the classroom I listen while taking notes."
+          },
+          "before": "きょうしつ",
+          "after": "メモしながらきく",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-25-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sounanda"],
-          "jp": "そうなんだ",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["shi-shi", "soreni-kara"],
+          "jp": "えきについたら、れんらくします",
           "choices": [
             {
-              "id": "oh begitu ya (santai)",
-              "en": "oh, I see (casual)"
+              "id": "Kalau sudah sampai di stasiun, saya hubungi.",
+              "en": "When I get to the station, I will get in touch."
             },
             {
-              "id": "lagipula, selain itu",
-              "en": "besides, moreover"
+              "id": "Dekat dari stasiun, praktis pula.",
+              "en": "It's close to the station, and convenient too."
             },
             {
-              "id": "radio",
-              "en": "radio"
+              "id": "Dekat dari stasiun, lagipula tenang.",
+              "en": "It's near the station, and besides it's quiet."
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
-          "jp": "パフェをたべながら、ともだちとはなします",
-          "choices": [
-            {
-              "id": "Saya mengobrol dengan teman sambil makan parfait.",
-              "en": "I chat with my friend while eating a parfait."
-            },
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            },
-            {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
-            }
-          ],
-          "answer": 0,
-          "key": "one-15-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["dezaato"],
-          "jp": "デザート",
-          "choices": [
-            {
-              "id": "hidangan penutup",
-              "en": "dessert"
-            },
-            {
-              "id": "oh begitu ya (santai)",
-              "en": "oh, I see (casual)"
-            },
-            {
-              "id": "lagipula, selain itu",
-              "en": "besides, moreover"
-            }
-          ],
-          "answer": 0,
-          "key": "one-28-l02"
+          "key": "one-03-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "near-a", "soreni", "quiet"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Dekat dari stasiun, lagipula tenang.",
             "en": "It's near the station, and besides it's quiet."
@@ -487,27 +378,29 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kafe", "coffee", "nominagara", "book", "read-masu"],
+          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
+          "trains": "shi-shi",
           "meaning": {
-            "id": "Di kafe saya membaca buku sambil minum kopi.",
-            "en": "At the café I read a book while drinking coffee."
+            "id": "Kamarnya luas, terang, dan menenangkan.",
+            "en": "The room is spacious, bright, and relaxing."
           },
-          "before": "カフェ",
-          "after": "コーヒーをのみながら、ほんをよみます",
-          "choices": ["で", "は", "も"],
+          "before": "へや",
+          "after": "ひろいし、あかるいし、おちつく",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-40-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
+          "words": ["lively", "friend", "go-masu"],
+          "trains": "soreni-kara",
           "meaning": {
-            "id": "Karena tenang, saya belajar di kafe ini.",
-            "en": "Because it's quiet, I study at this café."
+            "id": "Karena ramai, saya pergi bersama teman.",
+            "en": "Because it's lively, I go with my friend."
           },
-          "tokens": ["しずか", "だから、", "この", "カフェ", "で", "べんきょうします"],
-          "distractors": ["ニュース"],
+          "tokens": ["にぎやか", "だから、", "ともだち", "と", "いきます"],
+          "distractors": ["いう"],
           "key": "one-32-l06"
         },
         {
@@ -526,6 +419,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["station", "near-a", "soreni", "quiet"],
+          "trains": "soreni-kara",
           "jp": "えきからちかいです、それにしずかです",
           "meaning": {
             "id": "Dekat dari stasiun, lagipula tenang.",
@@ -542,14 +436,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
+          "words": ["station", "near-a", "convenient"],
+          "trains": "shi-shi",
           "meaning": {
-            "id": "Saya mengobrol dengan teman sambil makan parfait.",
-            "en": "I chat with my friend while eating a parfait."
+            "id": "Dekat dari stasiun, praktis pula.",
+            "en": "It's close to the station, and convenient too."
           },
-          "before": "パフェ",
-          "after": "たべながら、ともだちとはなします",
-          "choices": ["を", "も", "の"],
+          "before": "えき",
+          "after": "ちかいし、べんりだし",
+          "choices": ["から", "は", "も"],
           "answer": 0,
           "key": "one-44-l09"
         },
@@ -557,6 +452,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["quiet", "this-n", "kafe", "study-masu"],
+          "trains": "soreni-kara",
           "jp": "しずかだから、このカフェでべんきょうします",
           "meaning": {
             "id": "Karena tenang, saya belajar di kafe ini.",
@@ -585,59 +481,23 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["classroom", "memoshinagara", "listen-v"],
+          "words": ["rajio", "kikinagara", "study-masu"],
+          "trains": "nagara",
           "meaning": {
-            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-            "en": "In the classroom I listen while taking notes."
+            "id": "Saya belajar sambil mendengarkan radio.",
+            "en": "I study while listening to the radio."
           },
-          "before": "きょうしつ",
-          "after": "メモしながらきく",
-          "choices": ["で", "は", "も"],
+          "before": "ラジオ",
+          "after": "ききながら、べんきょうします",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-48-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["lively", "friend", "go-masu"],
-          "meaning": {
-            "id": "Karena ramai, saya pergi bersama teman.",
-            "en": "Because it's lively, I go with my friend."
-          },
-          "tokens": ["にぎやか", "だから、", "ともだち", "と", "いきます"],
-          "distractors": ["いう"],
-          "key": "one-34-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kafe"],
-          "meaning": {
-            "id": "kafe",
-            "en": "café"
-          },
-          "choices": ["カフェ", "そうなんだ", "それに"],
-          "answer": 0,
-          "key": "one-49-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
-          "meaning": {
-            "id": "Kamarnya luas, terang, dan menenangkan.",
-            "en": "The room is spacious, bright, and relaxing."
-          },
-          "before": "へや",
-          "after": "ひろいし、あかるいし、おちつく",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["kafe", "coffee", "nominagara", "book", "read-masu"],
+          "trains": "nagara",
           "meaning": {
             "id": "Di kafe saya membaca buku sambil minum kopi.",
             "en": "At the café I read a book while drinking coffee."
@@ -651,17 +511,72 @@
             ["のみながら、", "ほん", "を", "カフェ", "で", "コーヒー", "を", "よみます"],
             ["のみながら、", "ほん", "を", "コーヒー", "を", "カフェ", "で", "よみます"]
           ],
-          "key": "one-82-l06"
+          "key": "one-34-l06"
         },
         {
-          "key": "one-90-l05",
-          "kind": "match",
-          "words": ["safe-na", "effort-v", "dream-n", "memory-n"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["quiet", "this-n", "kafe", "study-masu"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Karena tenang, saya belajar di kafe ini.",
+            "en": "Because it's quiet, I study at this café."
+          },
+          "choices": [
+            "しずかだから、このカフェでべんきょうします",
+            "しずかだから、このカフェでべんきょうしません",
+            "しずかだから、このカフェでべんきょうしました"
+          ],
+          "answer": 0,
+          "key": "one-42-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["saabisu", "good", "kind-na"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Pelayanannya bagus, ramah pula.",
+            "en": "The service is good, and the staff are kind too."
+          },
+          "before": "サービス",
+          "after": "よいし、しんせつだし",
+          "choices": ["も", "の", "が"],
+          "answer": 0,
+          "key": "one-52-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Saya mengobrol dengan teman sambil makan parfait.",
+            "en": "I chat with my friend while eating a parfait."
+          },
+          "tokens": ["パフェ", "を", "たべながら、", "ともだち", "と", "はなします"],
+          "distractors": ["いけん"],
+          "alternatives": [["たべながら、", "ともだち", "と", "パフェ", "を", "はなします"]],
+          "key": "one-76-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["already", "taberaremasen"],
+          "trains": "mou-kanou-neg",
+          "meaning": {
+            "id": "Saya sudah tidak sanggup makan lagi.",
+            "en": "I can't eat anymore."
+          },
+          "choices": ["もうたべられません", "もうたべられます", "もうたべられませんでした"],
+          "answer": 0,
+          "key": "one-84-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["lively", "friend", "go-masu"],
+          "trains": "soreni-kara",
           "jp": "にぎやかだから、ともだちといきます",
           "meaning": {
             "id": "Karena ramai, saya pergi bersama teman.",
@@ -673,55 +588,63 @@
               "en": "to think"
             }
           ],
-          "key": "one-83-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["music", "kikinagara", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar sambil mendengarkan musik.",
-            "en": "I study while listening to music."
-          },
-          "choices": [
-            "おんがくをききながら、べんきょうします",
-            "ラジオをききながら、べんきょうします",
-            "きょうしつでメモしながらきく"
-          ],
-          "answer": 0,
-          "key": "one-92-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
-          "meaning": {
-            "id": "Saya mengobrol dengan teman sambil makan parfait.",
-            "en": "I chat with my friend while eating a parfait."
-          },
-          "tokens": ["パフェ", "を", "たべながら、", "ともだち", "と", "はなします"],
-          "distractors": ["いけん"],
-          "alternatives": [["たべながら、", "ともだち", "と", "パフェ", "を", "はなします"]],
-          "key": "one-84-l06"
+          "key": "one-77-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["okayama", "arrive-tara", "contact-masu"],
+          "words": ["farewell-n", "lonely-a", "again-adv", "meet-mashou"],
+          "trains": "hiroshima-bye",
           "meaning": {
-            "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
-            "en": "Once I arrive in Okayama, I will contact you."
+            "id": "Perpisahan memang sedih, tetapi ayo bertemu lagi.",
+            "en": "Parting is lonely, but let us meet again."
           },
-          "before": "おかやま",
-          "after": "ついたら、れんらくしますね",
-          "choices": ["に", "は", "も"],
+          "before": "おわかれ",
+          "after": "さびしいですが、またあいましょう",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-95-l09"
+          "key": "one-86-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["classroom", "memoshinagara", "listen-v"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
+            "en": "In the classroom I listen while taking notes."
+          },
+          "tokens": ["きょうしつ", "で", "メモしながら", "きく"],
+          "distractors": ["そうなんだ"],
+          "key": "one-78-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["soreni"],
+          "jp": "それに",
+          "choices": [
+            {
+              "id": "lagipula, selain itu",
+              "en": "besides, moreover"
+            },
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            },
+            {
+              "id": "parfait buah Okayama",
+              "en": "fruit parfait"
+            }
+          ],
+          "answer": 0,
+          "key": "one-87-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "near-a", "convenient"],
+          "trains": "shi-shi",
           "jp": "えきからちかいし、べんりだし",
           "meaning": {
             "id": "Dekat dari stasiun, praktis pula.",
@@ -733,73 +656,66 @@
               "en": "besides, moreover"
             }
           ],
-          "key": "one-85-l06j"
+          "key": "one-79-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["lively", "friend", "go-masu"],
-          "jp": "にぎやかだから、ともだちといきます",
+          "words": ["sounanda"],
+          "jp": "そうなんだ",
           "choices": [
             {
-              "id": "Karena ramai, saya pergi bersama teman.",
-              "en": "Because it's lively, I go with my friend."
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
             },
             {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
+              "id": "lagipula, selain itu",
+              "en": "besides, moreover"
             },
             {
-              "id": "Dekat dari stasiun, lagipula tenang.",
-              "en": "It's near the station, and besides it's quiet."
+              "id": "radio",
+              "en": "radio"
             }
           ],
           "answer": 0,
-          "key": "one-91-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["music", "kikinagara", "study-masu"],
-          "jp": "おんがくをききながら、べんきょうします",
-          "choices": [
-            {
-              "id": "Saya belajar sambil mendengarkan musik.",
-              "en": "I study while listening to music."
-            },
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            },
-            {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
-            }
-          ],
-          "answer": 0,
-          "key": "one-93-l03"
+          "key": "one-89-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dezaato"],
+          "words": ["kafe"],
           "meaning": {
-            "id": "hidangan penutup",
-            "en": "dessert"
+            "id": "kafe",
+            "en": "café"
           },
-          "choices": ["デザート", "そうなんだ", "それに"],
+          "choices": ["カフェ", "そうなんだ", "それに"],
           "answer": 0,
-          "key": "one-97-l04"
+          "key": "one-88-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "trains": "to-omou",
+          "meaning": {
+            "id": "Menurut saya besok turun hujan.",
+            "en": "I think it will rain tomorrow."
+          },
+          "before": "あした",
+          "after": "あめがふるとおもいます",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-92-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kafe"],
-          "jp": "カフェ",
+          "words": ["dezaato"],
+          "jp": "デザート",
           "choices": [
             {
-              "id": "kafe",
-              "en": "café"
+              "id": "hidangan penutup",
+              "en": "dessert"
             },
             {
               "id": "oh begitu ya (santai)",
@@ -811,29 +727,29 @@
             }
           ],
           "answer": 0,
-          "key": "one-98-l02"
+          "key": "one-101-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kafe", "coffee", "nominagara", "book", "read-masu"],
-          "jp": "カフェでコーヒーをのみながら、ほんをよみます",
+          "words": ["sounanda"],
+          "jp": "そうなんだ",
           "choices": [
             {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
             },
             {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
+              "id": "lagipula, selain itu",
+              "en": "besides, moreover"
             },
             {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
+              "id": "radio",
+              "en": "radio"
             }
           ],
           "answer": 0,
-          "key": "one-102-l03"
+          "key": "one-93-l03"
         }
       ],
       "sessions": [
@@ -872,18 +788,16 @@
             }
           ],
           "exercises": [
-            "s3-listen-soreni",
-            "s3-read-kara",
             "s3-write-kara",
             "s3-match-conn",
-            "one-25-l06",
-            "one-19-l09",
+            "one-19-l06",
+            "one-15-l09",
             "s3-write-soreni",
-            "one-03-l02",
-            "one-06-l03",
-            "one-14-l02",
-            "one-15-l03",
-            "one-28-l02"
+            "one-01-l03",
+            "one-07-l02",
+            "one-09-l06",
+            "one-25-l09",
+            "one-03-l02"
           ]
         },
         {
@@ -899,25 +813,25 @@
             "one-45-l04",
             "one-48-l09",
             "one-34-l06",
-            "one-49-l04",
+            "one-42-l04",
             "one-52-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-82-l06",
-            "one-90-l05",
-            "one-83-l06j",
-            "one-92-l04",
-            "one-84-l06",
-            "one-95-l09",
-            "one-85-l06j",
-            "one-91-l02",
-            "one-93-l03",
-            "one-97-l04",
-            "one-98-l02",
-            "one-102-l03"
+            "one-76-l06",
+            "one-84-l04",
+            "one-77-l06j",
+            "one-86-l09",
+            "one-78-l06",
+            "one-87-l03",
+            "one-79-l06j",
+            "one-89-l02",
+            "one-88-l04",
+            "one-92-l09",
+            "one-101-l02",
+            "one-93-l03"
           ]
         }
       ]
@@ -972,106 +886,6 @@
       ],
       "exercises": [
         {
-          "key": "s1-listen-mado",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-arimasu",
-              "words": ["window", "open-te"],
-              "jp": "まどがあけてあります",
-              "meaning": {
-                "id": "Jendelanya sudah dibuka (sengaja).",
-                "en": "The window has been left open."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["window", "open-te"],
-                "jp": "まどがあけてあります",
-                "meaning": {
-                  "id": "Jendelanya sudah dibuka (sengaja).",
-                  "en": "The window has been left open."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["door", "close-te"],
-                "jp": "ドアがしめてあります",
-                "meaning": {
-                  "id": "Pintunya sudah ditutup.",
-                  "en": "The door has been closed."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["room", "katazukete"],
-                "jp": "へやがかたづけてあります",
-                "meaning": {
-                  "id": "Kamarnya sudah dibereskan.",
-                  "en": "The room has been tidied up."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-futon",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-arimasu",
-              "words": ["ryokan", "futon", "narabete"],
-              "jp": "りょかんにふとんがならべてあります",
-              "meaning": {
-                "id": "Di ryokan futon-nya sudah ditata.",
-                "en": "Futons have been laid out at the ryokan."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["ryokan", "futon", "narabete"],
-                "jp": "りょかんにふとんがならべてあります",
-                "meaning": {
-                  "id": "Di ryokan futon-nya sudah ditata.",
-                  "en": "Futons have been laid out at the ryokan."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["ryokan", "yoyakushite"],
-                "jp": "りょかんはよやくしてあります",
-                "meaning": {
-                  "id": "Ryokan-nya sudah dipesan.",
-                  "en": "The ryokan has already been reserved."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["window", "open-te"],
-                "jp": "まどがあけてあります",
-                "meaning": {
-                  "id": "Jendelanya sudah dibuka (sengaja).",
-                  "en": "The window has been left open."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s1-write-mado",
           "kind": "write",
           "target": "te-arimasu",
@@ -1106,35 +920,13 @@
           "words": ["oite", "narabete", "katazukete"]
         },
         {
+          "key": "two-128-l05",
+          "kind": "match",
+          "words": ["soreni", "sounanda", "oite", "taoru"]
+        },
+        {
           "kind": "drill",
           "type": "L03",
-          "words": ["room", "taoru", "oite"],
-          "jp": "へやにタオルがおいてあります",
-          "choices": [
-            {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
-            },
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            },
-            {
-              "id": "Kamarnya luas, terang, dan menenangkan.",
-              "en": "The room is spacious, bright, and relaxing."
-            }
-          ],
-          "answer": 0,
-          "key": "two-134-l03"
-        },
-        {
-          "key": "two-135-l05",
-          "kind": "match",
-          "words": ["effort-masu", "suita", "mayotta", "suku-v"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["taoru"],
           "jp": "タオル",
           "choices": [
@@ -1152,82 +944,64 @@
             }
           ],
           "answer": 0,
-          "key": "two-140-l02"
+          "key": "two-131-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["window", "open-te"],
-          "meaning": {
-            "id": "Jendelanya sudah dibuka (sengaja).",
-            "en": "The window has been left open."
-          },
-          "tokens": ["まど", "が", "あけて", "あります"],
-          "distractors": ["そうなんだ"],
-          "key": "two-137-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
           "words": ["room", "taoru", "oite"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Di kamar sudah ditaruh handuk.",
             "en": "Towels have been placed in the room."
           },
-          "before": "へや",
-          "after": "タオルがおいてあります",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "two-145-l09"
+          "tokens": ["へや", "に", "タオル", "が", "おいて", "あります"],
+          "distractors": ["いう"],
+          "alternatives": [["タオル", "が", "へや", "に", "おいて", "あります"]],
+          "key": "two-134-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["classroom", "memoshinagara", "listen-v"],
-          "jp": "きょうしつでメモしながらきく",
-          "choices": [
-            {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
-            },
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            },
-            {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
-            }
-          ],
+          "type": "L09",
+          "words": ["window", "open-te"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Jendelanya sudah dibuka (sengaja).",
+            "en": "The window has been left open."
+          },
+          "before": "まど",
+          "after": "あけてあります",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "two-141-l03"
+          "key": "two-130-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["music", "kikinagara", "study-masu"],
-          "jp": "おんがくをききながら、べんきょうします",
+          "words": ["kafe"],
+          "jp": "カフェ",
           "choices": [
             {
-              "id": "Saya belajar sambil mendengarkan musik.",
-              "en": "I study while listening to music."
+              "id": "kafe",
+              "en": "café"
             },
             {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
+              "id": "handuk",
+              "en": "towel"
             },
             {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
             }
           ],
           "answer": 0,
-          "key": "two-143-l02"
+          "key": "two-137-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
+          "trains": "shi-shi",
           "meaning": {
             "id": "Kafe ini tenang, ada Wi-Fi juga.",
             "en": "This café is quiet, and it has Wi-Fi too."
@@ -1244,14 +1018,33 @@
             "し"
           ],
           "distractors": ["おいて"],
-          "key": "two-157-l06"
+          "key": "two-139-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["room", "taoru", "oite"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Di kamar sudah ditaruh handuk.",
+            "en": "Towels have been placed in the room."
+          },
+          "before": "へや",
+          "after": "タオルがおいてあります",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-135-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["taoru"],
-          "jp": "タオル",
+          "words": ["dezaato"],
+          "jp": "デザート",
           "choices": [
+            {
+              "id": "hidangan penutup",
+              "en": "dessert"
+            },
             {
               "id": "handuk",
               "en": "towel"
@@ -1259,61 +1052,80 @@
             {
               "id": "oh begitu ya (santai)",
               "en": "oh, I see (casual)"
-            },
-            {
-              "id": "lagipula, selain itu",
-              "en": "besides, moreover"
             }
           ],
           "answer": 0,
-          "key": "two-139-l03"
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["soreni"],
-          "jp": "それに",
+          "words": ["pafe"],
+          "jp": "パフェ",
           "choices": [
             {
-              "id": "lagipula, selain itu",
-              "en": "besides, moreover"
+              "id": "parfait buah Okayama",
+              "en": "fruit parfait"
             },
             {
               "id": "handuk",
               "en": "towel"
             },
             {
-              "id": "Wi-Fi",
-              "en": "Wi-Fi"
+              "id": "tidak praktis",
+              "en": "inconvenient"
             }
           ],
           "answer": 0,
-          "key": "two-147-l02"
+          "key": "two-141-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["classroom", "memoshinagara", "listen-v"],
+          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
+          "trains": "shi-shi",
           "meaning": {
-            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-            "en": "In the classroom I listen while taking notes."
+            "id": "Kamarnya luas, terang, dan menenangkan.",
+            "en": "The room is spacious, bright, and relaxing."
           },
-          "tokens": ["きょうしつ", "で", "メモしながら", "きく"],
-          "distractors": ["タオル"],
-          "key": "two-151-l06"
+          "tokens": ["へや", "は", "ひろい", "し、", "あかるい", "し、", "おちつく"],
+          "distractors": ["おいて"],
+          "key": "two-143-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kafe"],
+          "jp": "カフェ",
+          "choices": [
+            {
+              "id": "kafe",
+              "en": "café"
+            },
+            {
+              "id": "handuk",
+              "en": "towel"
+            },
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-136-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["room", "taoru", "oite"],
+          "words": ["window", "open-te"],
+          "trains": "te-arimasu",
           "meaning": {
-            "id": "Di kamar sudah ditaruh handuk.",
-            "en": "Towels have been placed in the room."
+            "id": "Jendelanya sudah dibuka (sengaja).",
+            "en": "The window has been left open."
           },
-          "tokens": ["へや", "に", "タオル", "が", "おいて", "あります"],
-          "distractors": ["かぎ"],
-          "alternatives": [["タオル", "が", "へや", "に", "おいて", "あります"]],
-          "key": "two-175-l06"
+          "tokens": ["まど", "が", "あけて", "あります"],
+          "distractors": ["おく"],
+          "key": "two-169-l06"
         },
         {
           "kind": "drill",
@@ -1325,12 +1137,31 @@
           },
           "choices": ["タオル", "かぎ", "りょかん"],
           "answer": 0,
-          "key": "two-185-l04"
+          "key": "two-179-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "near-a", "convenient"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Dekat dari stasiun, praktis pula.",
+            "en": "It's close to the station, and convenient too."
+          },
+          "tokens": ["えき", "から", "ちかい", "し、", "べんり", "だし"],
+          "distractors": ["おいて"],
+          "key": "two-171-l06"
+        },
+        {
+          "key": "two-204-l05",
+          "kind": "match",
+          "words": ["oite", "taoru", "ryokan", "oku-v"]
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["window", "open-te"],
+          "trains": "te-arimasu",
           "jp": "まどがあけてあります",
           "meaning": {
             "id": "Jendelanya sudah dibuka (sengaja).",
@@ -1342,170 +1173,28 @@
               "en": "key"
             }
           ],
-          "key": "two-176-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-          "jp": "このカフェはしずかだし、ワイファイもありますし",
-          "choices": [
-            {
-              "id": "Kafe ini tenang, ada Wi-Fi juga.",
-              "en": "This café is quiet, and it has Wi-Fi too."
-            },
-            {
-              "id": "Pelayanannya bagus, ramah pula.",
-              "en": "The service is good, and the staff are kind too."
-            },
-            {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
-            }
-          ],
-          "answer": 0,
-          "key": "two-216-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
-          "meaning": {
-            "id": "Kamarnya luas, terang, dan menenangkan.",
-            "en": "The room is spacious, bright, and relaxing."
-          },
-          "tokens": ["へや", "は", "ひろい", "し、", "あかるい", "し、", "おちつく"],
-          "distractors": ["おいて"],
-          "key": "two-177-l06"
+          "key": "two-170-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["room", "taoru", "oite"],
-          "jp": "へやにタオルがおいてあります",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["shi-shi", "soreni-kara"],
+          "jp": "えきについたら、れんらくします",
           "choices": [
-            {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
-            },
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            },
-            {
-              "id": "Kamarnya luas, terang, dan menenangkan.",
-              "en": "The room is spacious, bright, and relaxing."
-            }
+            "えきについたら、れんらくします",
+            "えきからちかいし、べんりだし",
+            "えきからちかいです、それにしずかです"
           ],
           "answer": 0,
-          "key": "two-218-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "near-a", "convenient"],
-          "meaning": {
-            "id": "Dekat dari stasiun, praktis pula.",
-            "en": "It's close to the station, and convenient too."
-          },
-          "tokens": ["えき", "から", "ちかい", "し、", "べんり", "だし"],
-          "distractors": ["おいて"],
-          "key": "two-179-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["station", "near-a", "soreni", "quiet"],
-          "meaning": {
-            "id": "Dekat dari stasiun, lagipula tenang.",
-            "en": "It's near the station, and besides it's quiet."
-          },
-          "choices": [
-            "えきからちかいです、それにしずかです",
-            "にぎやかだから、ともだちといきます",
-            "このカフェはしずかだし、ワイファイもありますし"
-          ],
-          "answer": 0,
-          "key": "two-186-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rajio", "kikinagara", "study-masu"],
-          "jp": "ラジオをききながら、べんきょうします",
-          "meaning": {
-            "id": "Saya belajar sambil mendengarkan radio.",
-            "en": "I study while listening to the radio."
-          },
-          "decoys": [
-            {
-              "id": "penginapan tradisional Jepang",
-              "en": "traditional Japanese inn"
-            }
-          ],
-          "key": "two-180-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryokan"],
-          "meaning": {
-            "id": "penginapan tradisional Jepang",
-            "en": "traditional Japanese inn"
-          },
-          "choices": ["りょかん", "かぎ", "それに"],
-          "answer": 0,
-          "key": "two-188-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saabisu", "good", "kind-na"],
-          "jp": "サービスもよいし、しんせつだし",
-          "meaning": {
-            "id": "Pelayanannya bagus, ramah pula.",
-            "en": "The service is good, and the staff are kind too."
-          },
-          "decoys": [
-            {
-              "id": "berkata, menyebut",
-              "en": "to say, to tell"
-            }
-          ],
-          "key": "two-182-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
-          "meaning": {
-            "id": "Karena tenang, saya belajar di kafe ini.",
-            "en": "Because it's quiet, I study at this café."
-          },
-          "choices": [
-            "しずかだから、このカフェでべんきょうします",
-            "にぎやかだから、ともだちといきます",
-            "カフェでコーヒーをのみながら、ほんをよみます"
-          ],
-          "answer": 0,
-          "key": "two-189-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rajio", "kikinagara", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar sambil mendengarkan radio.",
-            "en": "I study while listening to the radio."
-          },
-          "tokens": ["ラジオ", "を", "ききながら、", "べんきょうします"],
-          "distractors": ["タオル"],
-          "key": "two-219-l06"
+          "key": "two-206-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["room", "taoru", "oite"],
+          "trains": "te-arimasu",
           "jp": "へやにタオルがおいてあります",
           "meaning": {
             "id": "Di kamar sudah ditaruh handuk.",
@@ -1517,72 +1206,116 @@
               "en": "key"
             }
           ],
-          "key": "two-220-l06j"
+          "key": "two-172-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryokan"],
+          "jp": "りょかん",
+          "choices": [
+            {
+              "id": "penginapan tradisional Jepang",
+              "en": "traditional Japanese inn"
+            },
+            {
+              "id": "kunci",
+              "en": "key"
+            },
+            {
+              "id": "lagipula, selain itu",
+              "en": "besides, moreover"
+            }
+          ],
+          "answer": 0,
+          "key": "two-207-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["station", "near-a", "soreni", "quiet"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Dekat dari stasiun, lagipula tenang.",
+            "en": "It's near the station, and besides it's quiet."
+          },
+          "choices": [
+            "えきからちかいです、それにしずかです",
+            "えきからちかいです、それにしずかじゃないです",
+            "えきからちかいです、それにしずかでした"
+          ],
+          "answer": 0,
+          "key": "two-183-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kafe", "coffee", "nominagara", "book", "read-masu"],
-          "jp": "カフェでコーヒーをのみながら、ほんをよみます",
+          "words": ["taoru"],
+          "jp": "タオル",
           "choices": [
             {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
+              "id": "handuk",
+              "en": "towel"
             },
             {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
+              "id": "kunci",
+              "en": "key"
             },
             {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
+              "id": "penginapan tradisional Jepang",
+              "en": "traditional Japanese inn"
             }
           ],
           "answer": 0,
-          "key": "two-228-l02"
+          "key": "two-209-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rajio", "kikinagara", "study-masu"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Saya belajar sambil mendengarkan radio.",
+            "en": "I study while listening to the radio."
+          },
+          "tokens": ["ラジオ", "を", "ききながら、", "べんきょうします"],
+          "distractors": ["タオル"],
+          "key": "two-173-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryokan"],
+          "meaning": {
+            "id": "penginapan tradisional Jepang",
+            "en": "traditional Japanese inn"
+          },
+          "choices": ["りょかん", "かぎ", "それに"],
+          "answer": 0,
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["saabisu", "good", "kind-na"],
+          "trains": "shi-shi",
           "meaning": {
             "id": "Pelayanannya bagus, ramah pula.",
             "en": "The service is good, and the staff are kind too."
           },
           "tokens": ["サービス", "も", "よい", "し、", "しんせつ", "だし"],
           "distractors": ["でんき"],
-          "key": "two-221-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
-          "jp": "へやはひろいし、あかるいし、おちつく",
-          "choices": [
-            {
-              "id": "Kamarnya luas, terang, dan menenangkan.",
-              "en": "The room is spacious, bright, and relaxing."
-            },
-            {
-              "id": "Pelayanannya bagus, ramah pula.",
-              "en": "The service is good, and the staff are kind too."
-            },
-            {
-              "id": "Dekat dari stasiun, praktis pula.",
-              "en": "It's close to the station, and convenient too."
-            }
-          ],
-          "answer": 0,
-          "key": "two-230-l03"
+          "key": "two-213-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
-          "jp": "なつのひろしまはあついでしょう？",
+          "words": ["rajio", "kikinagara", "study-masu"],
+          "trains": "nagara",
+          "jp": "ラジオをききながら、べんきょうします",
           "meaning": {
-            "id": "Musim panas Hiroshima panas, kan?",
-            "en": "Hiroshima summers are hot, right?"
+            "id": "Saya belajar sambil mendengarkan radio.",
+            "en": "I study while listening to the radio."
           },
           "decoys": [
             {
@@ -1590,27 +1323,77 @@
               "en": "traditional Japanese inn"
             }
           ],
-          "key": "two-222-l06j"
+          "key": "two-214-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kafe", "coffee", "nominagara", "book", "read-masu"],
+          "words": ["window", "open-te"],
+          "trains": "te-arimasu",
           "meaning": {
-            "id": "Di kafe saya membaca buku sambil minum kopi.",
-            "en": "At the café I read a book while drinking coffee."
+            "id": "Jendelanya sudah dibuka (sengaja).",
+            "en": "The window has been left open."
           },
-          "choices": [
-            "カフェでコーヒーをのみながら、ほんをよみます",
-            "ラジオをききながら、べんきょうします",
-            "きょうしつでメモしながらきく"
-          ],
+          "choices": ["まどがあけてあります", "まどがあけてありません", "まどがあけてありました"],
           "answer": 0,
-          "key": "two-229-l04"
+          "key": "two-222-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["pork", "taberaremasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya tidak bisa makan daging babi.",
+            "en": "I can't eat pork."
+          },
+          "tokens": ["ぶたにく", "が", "たべられません"],
+          "distractors": ["おいて"],
+          "key": "two-215-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["oku-v"],
+          "jp": "おく",
+          "choices": [
+            {
+              "id": "meletakkan",
+              "en": "to place, to put"
+            },
+            {
+              "id": "nyaman, menenangkan",
+              "en": "to feel calm, relaxing"
+            },
+            {
+              "id": "kosong (perut)",
+              "en": "to get empty (stomach)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-224-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saabisu", "good", "kind-na"],
+          "trains": "shi-shi",
+          "jp": "サービスもよいし、しんせつだし",
+          "meaning": {
+            "id": "Pelayanannya bagus, ramah pula.",
+            "en": "The service is good, and the staff are kind too."
+          },
+          "decoys": [
+            {
+              "id": "lagipula, selain itu",
+              "en": "besides, moreover"
+            }
+          ],
+          "key": "two-216-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["ryokan"],
           "jp": "りょかん",
           "choices": [
@@ -1628,146 +1411,122 @@
             }
           ],
           "answer": 0,
-          "key": "two-232-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
-          "jp": "パフェをたべながら、ともだちとはなします",
-          "choices": [
-            {
-              "id": "Saya mengobrol dengan teman sambil makan parfait.",
-              "en": "I chat with my friend while eating a parfait."
-            },
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            },
-            {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
-            }
-          ],
-          "answer": 0,
-          "key": "two-236-l02"
+          "key": "two-226-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pafe"],
+          "words": ["dezaato"],
           "meaning": {
-            "id": "parfait buah Okayama",
-            "en": "fruit parfait"
+            "id": "hidangan penutup",
+            "en": "dessert"
           },
-          "choices": ["パフェ", "ふとん", "りょかん"],
+          "choices": ["デザート", "ふとん", "エアコン"],
           "answer": 0,
-          "key": "two-233-l04"
+          "key": "two-225-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["station", "near-a", "convenient"],
-          "jp": "えきからちかいし、べんりだし",
+          "words": ["kagi"],
+          "jp": "かぎ",
           "choices": [
             {
-              "id": "Dekat dari stasiun, praktis pula.",
-              "en": "It's close to the station, and convenient too."
+              "id": "kunci",
+              "en": "key"
             },
             {
-              "id": "Pelayanannya bagus, ramah pula.",
-              "en": "The service is good, and the staff are kind too."
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
             },
             {
-              "id": "Kamarnya luas, terang, dan menenangkan.",
-              "en": "The room is spacious, bright, and relaxing."
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
             }
           ],
           "answer": 0,
-          "key": "two-238-l03"
+          "key": "two-230-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["pork", "taberaremasen"],
-          "meaning": {
-            "id": "Saya tidak bisa makan daging babi.",
-            "en": "I can't eat pork."
-          },
-          "tokens": ["ぶたにく", "が", "たべられません"],
-          "distractors": ["おいて"],
-          "key": "two-270-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
-          "jp": "かぞくとあうことができなくて、さびしいでしょう？",
-          "meaning": {
-            "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-            "en": "You must be lonely not being able to see your family, right?"
-          },
-          "decoys": [
+          "type": "L02",
+          "words": ["oku-v"],
+          "jp": "おく",
+          "choices": [
             {
               "id": "meletakkan",
               "en": "to place, to put"
+            },
+            {
+              "id": "nyaman, menenangkan",
+              "en": "to feel calm, relaxing"
+            },
+            {
+              "id": "kosong (perut)",
+              "en": "to get empty (stomach)"
             }
           ],
-          "key": "two-271-l06j"
+          "answer": 0,
+          "key": "two-232-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["room", "taoru", "oite"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Di kamar sudah ditaruh handuk.",
+            "en": "Towels have been placed in the room."
+          },
+          "choices": [
+            "へやにタオルがおいてあります",
+            "へやにタオルがおいてありません",
+            "へやにタオルがおいてありました"
+          ],
+          "answer": 0,
+          "key": "two-228-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
+          "trains": "kanou-neg",
           "meaning": {
             "id": "Saya sama sekali tidak bisa makan masakan pedas.",
             "en": "I can't eat spicy food at all."
           },
           "tokens": ["からい", "りょうり", "が", "ぜんぜん", "たべられません"],
           "distractors": ["おいて"],
-          "key": "two-272-l06"
+          "key": "two-264-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pafe", "tabenagara", "friend", "speak-masu"],
+          "words": ["oite"],
           "meaning": {
-            "id": "Saya mengobrol dengan teman sambil makan parfait.",
-            "en": "I chat with my friend while eating a parfait."
+            "id": "meletakkan (bentuk -te)",
+            "en": "put (-te)"
           },
-          "choices": [
-            "パフェをたべながら、ともだちとはなします",
-            "ラジオをききながら、べんきょうします",
-            "カフェでコーヒーをのみながら、ほんをよみます"
-          ],
+          "choices": ["おいて", "よやくして", "ならべて"],
           "answer": 0,
-          "key": "two-278-l04"
+          "key": "two-275-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["car", "untendekimasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya tidak bisa menyetir mobil.",
+            "en": "I can't drive a car."
+          },
+          "tokens": ["くるま", "は", "うんてんできません"],
+          "distractors": ["タオル"],
+          "key": "two-265-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["window", "open-te"],
-          "jp": "まどがあけてあります",
-          "choices": [
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            },
-            {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
-            },
-            {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
-            }
-          ],
-          "answer": 0,
-          "key": "two-279-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["pafe"],
           "jp": "パフェ",
           "choices": [
@@ -1785,41 +1544,82 @@
             }
           ],
           "answer": 0,
-          "key": "two-284-l02"
+          "key": "two-274-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["oite"],
+          "type": "L06",
+          "words": ["onaka-ippai", "already", "taberaremasen"],
+          "trains": "mou-kanou-neg",
           "meaning": {
-            "id": "meletakkan (bentuk -te)",
-            "en": "put (-te)"
+            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
+            "en": "I'm completely full, I can't eat anymore."
           },
-          "choices": ["おいて", "よやくして", "ならべて"],
-          "answer": 0,
-          "key": "two-283-l04"
+          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
+          "distractors": ["でんき"],
+          "key": "two-266-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kafe"],
-          "jp": "カフェ",
+          "type": "L02",
+          "words": ["waifai"],
+          "jp": "ワイファイ",
           "choices": [
             {
-              "id": "kafe",
-              "en": "café"
+              "id": "Wi-Fi",
+              "en": "Wi-Fi"
             },
             {
               "id": "futon (kasur lipat Jepang)",
               "en": "futon"
             },
             {
-              "id": "AC (pendingin ruangan)",
-              "en": "air conditioner"
+              "id": "lampu, listrik",
+              "en": "light, electricity"
             }
           ],
           "answer": 0,
-          "key": "two-282-l03"
+          "key": "two-276-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["shi-shi", "soreni-kara"],
+          "meaning": {
+            "id": "Kalau sudah sampai di stasiun, saya hubungi.",
+            "en": "When I get to the station, I will get in touch."
+          },
+          "choices": [
+            "えきについたら、れんらくします",
+            "えきからちかいし、べんりだし",
+            "えきからちかいです、それにしずかです"
+          ],
+          "answer": 0,
+          "key": "two-278-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rajio"],
+          "jp": "ラジオ",
+          "choices": [
+            {
+              "id": "radio",
+              "en": "radio"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            }
+          ],
+          "answer": 0,
+          "key": "two-286-l03"
         }
       ],
       "sessions": [
@@ -1859,17 +1659,17 @@
           ],
           "exercises": [
             "s1-write-mado",
-            "two-134-l03",
-            "two-135-l05",
-            "two-140-l02",
-            "two-137-l06",
-            "two-145-l09",
-            "two-141-l03",
-            "two-143-l02",
-            "two-157-l06",
-            "two-139-l03",
-            "two-147-l02",
-            "two-151-l06"
+            "two-128-l05",
+            "two-131-l03",
+            "two-134-l06",
+            "two-130-l09",
+            "two-137-l02",
+            "two-139-l06",
+            "two-135-l09",
+            "two-140-l03",
+            "two-141-l02",
+            "two-143-l06",
+            "two-136-l03"
           ]
         },
         {
@@ -1879,18 +1679,18 @@
             }
           ],
           "exercises": [
-            "two-175-l06",
-            "two-185-l04",
-            "two-176-l06j",
-            "two-216-l03",
-            "two-177-l06",
-            "two-218-l02",
-            "two-179-l06",
-            "two-186-l04",
-            "two-180-l06j",
-            "two-188-l04",
-            "two-182-l06j",
-            "two-189-l04"
+            "two-169-l06",
+            "two-179-l04",
+            "two-171-l06",
+            "two-204-l05",
+            "two-170-l06j",
+            "two-206-l02j",
+            "two-172-l06j",
+            "two-207-l03",
+            "two-183-l04",
+            "two-209-l02",
+            "two-173-l06",
+            "two-182-l04"
           ]
         },
         {
@@ -1900,18 +1700,18 @@
             }
           ],
           "exercises": [
-            "two-219-l06",
+            "two-213-l06",
             "s1-match-room",
-            "two-220-l06j",
-            "two-228-l02",
-            "two-221-l06",
+            "two-214-l06j",
+            "two-222-l04",
+            "two-215-l06",
+            "two-224-l03",
+            "two-216-l06j",
+            "two-226-l02",
+            "two-225-l04",
             "two-230-l03",
-            "two-222-l06j",
-            "two-229-l04",
-            "two-232-l03",
-            "two-236-l02",
-            "two-233-l04",
-            "two-238-l03"
+            "two-232-l02",
+            "two-228-l04"
           ]
         },
         {
@@ -1921,18 +1721,16 @@
             }
           ],
           "exercises": [
+            "two-264-l06",
+            "two-275-l04",
+            "two-265-l06",
+            "two-274-l03",
             "s1-write-futon",
-            "two-270-l06",
-            "s1-listen-mado",
-            "two-271-l06j",
-            "s1-read-futon",
-            "two-272-l06",
+            "two-266-l06",
             "s1-match-te1",
+            "two-276-l02",
             "two-278-l04",
-            "two-279-l03",
-            "two-284-l02",
-            "two-283-l04",
-            "two-282-l03"
+            "two-286-l03"
           ]
         }
       ]
@@ -1987,106 +1785,6 @@
           "choices": ["close-tr", "okayama", "road"]
         },
         {
-          "key": "s3-listen-ulang",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["onaka-ippai", "already", "taberaremasen"],
-              "jp": "おなかいっぱいです、もうたべられません",
-              "meaning": {
-                "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-                "en": "I'm completely full, I can't eat anymore."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
-                "meaning": {
-                  "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-                  "en": "I'm completely full, I can't eat anymore."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["yokattara", "kibidango", "taberaremasu"],
-                "jp": "よかったらきびだんごがたべられますよ",
-                "meaning": {
-                  "id": "Kalau mau, kamu bisa makan kibidango lho.",
-                  "en": "If you like, you can have some kibidango."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["already", "taberaremasen"],
-                "jp": "もうたべられません",
-                "meaning": {
-                  "id": "Saya sudah tidak sanggup makan lagi.",
-                  "en": "I can't eat anymore."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-ulang",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["yokattara", "kibidango", "taberaremasu"],
-              "jp": "よかったらきびだんごがたべられますよ",
-              "meaning": {
-                "id": "Kalau mau, kamu bisa makan kibidango lho.",
-                "en": "If you like, you can have some kibidango."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["yokattara", "kibidango", "taberaremasu"],
-                "jp": "よかったらきびだんごがたべられますよ",
-                "meaning": {
-                  "id": "Kalau mau, kamu bisa makan kibidango lho.",
-                  "en": "If you like, you can have some kibidango."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["already", "taberaremasen"],
-                "jp": "もうたべられません",
-                "meaning": {
-                  "id": "Saya sudah tidak sanggup makan lagi.",
-                  "en": "I can't eat anymore."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["onaka-ippai", "already", "taberaremasen"],
-                "jp": "おなかいっぱいです、もうたべられません",
-                "meaning": {
-                  "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-                  "en": "I'm completely full, I can't eat anymore."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-a",
           "kind": "write",
           "target": "soreni-kara",
@@ -2131,6 +1829,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["ryokan", "futon", "narabete"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Di ryokan futon-nya sudah ditata.",
             "en": "Futons have been laid out at the ryokan."
@@ -2138,349 +1837,24 @@
           "tokens": ["りょかん", "に", "ふとん", "が", "ならべて", "あります"],
           "distractors": ["かぎ"],
           "alternatives": [["ふとん", "が", "りょかん", "に", "ならべて", "あります"]],
-          "key": "three-311-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ryokan", "futon", "narabete"],
-          "jp": "りょかんにふとんがならべてあります",
-          "choices": [
-            {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
-            },
-            {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
-            },
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            }
-          ],
-          "answer": 0,
-          "key": "three-310-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["car", "untendekimasen"],
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "tokens": ["くるま", "は", "うんてんできません"],
-          "distractors": ["そうなんだ"],
-          "key": "three-317-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["onaka-ippai", "already", "taberaremasen"],
-          "meaning": {
-            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-            "en": "I'm completely full, I can't eat anymore."
-          },
-          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
-          "distractors": ["おく"],
-          "key": "three-325-l06"
+          "key": "three-303-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["lively", "friend", "go-masu"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Karena ramai, saya pergi bersama teman.",
             "en": "Because it's lively, I go with my friend."
           },
           "choices": [
             "にぎやかだから、ともだちといきます",
-            "しずかだから、このカフェでべんきょうします",
-            "えきからちかいです、それにしずかです"
+            "にぎやかだから、ともだちといきません",
+            "にぎやかだから、ともだちといきました"
           ],
           "answer": 0,
-          "key": "three-333-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ryokan", "futon", "narabete"],
-          "jp": "りょかんにふとんがならべてあります",
-          "meaning": {
-            "id": "Di ryokan futon-nya sudah ditata.",
-            "en": "Futons have been laid out at the ryokan."
-          },
-          "decoys": [
-            {
-              "id": "berkata, menyebut",
-              "en": "to say, to tell"
-            }
-          ],
-          "key": "three-326-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oku-v"],
-          "meaning": {
-            "id": "meletakkan",
-            "en": "to place, to put"
-          },
-          "choices": ["おく", "おちつく", "すく"],
-          "answer": 0,
-          "key": "three-335-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokattara", "kibidango", "taberaremasu"],
-          "meaning": {
-            "id": "Kalau mau, kamu bisa makan kibidango lho.",
-            "en": "If you like, you can have some kibidango."
-          },
-          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
-          "distractors": ["そうなんだ"],
-          "key": "three-327-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["window", "open-te"],
-          "meaning": {
-            "id": "Jendelanya sudah dibuka (sengaja).",
-            "en": "The window has been left open."
-          },
-          "choices": [
-            "まどがあけてあります",
-            "りょかんにふとんがならべてあります",
-            "へやにタオルがおいてあります"
-          ],
-          "answer": 0,
-          "key": "three-336-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
-          "jp": "いもうとはにほんへりゅうがくするといいました",
-          "meaning": {
-            "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-            "en": "My younger sister said she will study abroad in Japan."
-          },
-          "decoys": [
-            {
-              "id": "penginapan tradisional Jepang",
-              "en": "traditional Japanese inn"
-            }
-          ],
-          "key": "three-328-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kagi"],
-          "meaning": {
-            "id": "kunci",
-            "en": "key"
-          },
-          "choices": ["かぎ", "ふとん", "そうなんだ"],
-          "answer": 0,
-          "key": "three-338-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "kibidango", "momo", "kaemasu"],
-          "meaning": {
-            "id": "Di stasiun bisa beli kibidango dan buah persik.",
-            "en": "You can buy kibidango and peaches at the station."
-          },
-          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
-          "distractors": ["そうなんだ"],
-          "alternatives": [
-            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
-            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
-            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
-            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
-            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
-          ],
-          "key": "three-329-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["room", "taoru", "oite"],
-          "meaning": {
-            "id": "Di kamar sudah ditaruh handuk.",
-            "en": "Towels have been placed in the room."
-          },
-          "choices": [
-            "へやにタオルがおいてあります",
-            "りょかんにふとんがならべてあります",
-            "まどがあけてあります"
-          ],
-          "answer": 0,
-          "key": "three-339-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nattou", "not-yet", "taberaremasen"],
-          "meaning": {
-            "id": "Saya belum bisa makan natto.",
-            "en": "I still can't eat natto."
-          },
-          "tokens": ["なっとう", "が", "まだ", "たべられません"],
-          "distractors": ["りょかん"],
-          "key": "three-330-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wasabi", "taberaremasen"],
-          "meaning": {
-            "id": "Saya tidak bisa makan wasabi.",
-            "en": "I can't eat wasabi."
-          },
-          "tokens": ["わさび", "が", "たべられません"],
-          "distractors": ["りょかん"],
-          "key": "three-366-l06"
-        },
-        {
-          "key": "three-374-l05",
-          "kind": "match",
-          "words": ["narabete", "katazukete", "yoyakushite", "kafe"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "go-tai", "noriba", "where"],
-          "meaning": {
-            "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
-            "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
-          },
-          "tokens": [
-            "こうらくえん",
-            "へ",
-            "いきたい",
-            "んですが、",
-            "のりば",
-            "は",
-            "どこ",
-            "ですか"
-          ],
-          "distractors": ["それに"],
-          "alternatives": [
-            ["いきたい", "んですが、", "のりば", "は", "こうらくえん", "へ", "どこ", "ですか"]
-          ],
-          "key": "three-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["classroom", "memoshinagara", "listen-v"],
-          "jp": "きょうしつでメモしながらきく",
-          "choices": [
-            {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
-            },
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            },
-            {
-              "id": "Di kafe saya membaca buku sambil minum kopi.",
-              "en": "At the café I read a book while drinking coffee."
-            }
-          ],
-          "answer": 0,
-          "key": "three-375-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
-          "meaning": {
-            "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
-            "en": "Excuse me, I'd like to buy a ticket; please show me how."
-          },
-          "tokens": ["きっぷ", "を", "かいたい", "んですが、", "おしえてください"],
-          "distractors": ["おいて"],
-          "key": "three-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["rajio", "kikinagara", "study-masu"],
-          "jp": "ラジオをききながら、べんきょうします",
-          "choices": [
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            },
-            {
-              "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-              "en": "In the classroom I listen while taking notes."
-            },
-            {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
-            }
-          ],
-          "answer": 0,
-          "key": "three-377-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanji-n", "little", "yomemasu"],
-          "meaning": {
-            "id": "Saya bisa membaca sedikit kanji.",
-            "en": "I can read a little kanji."
-          },
-          "tokens": ["かんじ", "が", "すこし", "よめます"],
-          "distractors": ["タオル"],
-          "key": "three-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["classroom", "memoshinagara", "listen-v"],
-          "meaning": {
-            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-            "en": "In the classroom I listen while taking notes."
-          },
-          "choices": [
-            "きょうしつでメモしながらきく",
-            "ラジオをききながら、べんきょうします",
-            "カフェでコーヒーをのみながら、ほんをよみます"
-          ],
-          "answer": 0,
-          "key": "three-376-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sounanda"],
-          "jp": "そうなんだ",
-          "choices": [
-            {
-              "id": "oh begitu ya (santai)",
-              "en": "oh, I see (casual)"
-            },
-            {
-              "id": "futon (kasur lipat Jepang)",
-              "en": "futon"
-            },
-            {
-              "id": "kunci",
-              "en": "key"
-            }
-          ],
-          "answer": 0,
-          "key": "three-379-l03"
+          "key": "three-318-l04"
         },
         {
           "kind": "drill",
@@ -2502,7 +1876,328 @@
             }
           ],
           "answer": 0,
-          "key": "three-381-l02"
+          "key": "three-305-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokattara", "kibidango", "taberaremasu"],
+          "trains": "mou-kanou-neg",
+          "meaning": {
+            "id": "Kalau mau, kamu bisa makan kibidango lho.",
+            "en": "If you like, you can have some kibidango."
+          },
+          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
+          "distractors": ["そうなんだ"],
+          "key": "three-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryokan", "futon", "narabete"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Di ryokan futon-nya sudah ditata.",
+            "en": "Futons have been laid out at the ryokan."
+          },
+          "choices": [
+            "りょかんにふとんがならべてあります",
+            "りょかんにふとんがならべてありません",
+            "りょかんにふとんがならべてありました"
+          ],
+          "answer": 0,
+          "key": "three-327-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "kibidango", "momo", "kaemasu"],
+          "meaning": {
+            "id": "Di stasiun bisa beli kibidango dan buah persik.",
+            "en": "You can buy kibidango and peaches at the station."
+          },
+          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
+          "distractors": ["そうなんだ"],
+          "alternatives": [
+            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
+            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
+            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
+            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
+            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
+          ],
+          "key": "three-321-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oite"],
+          "jp": "おいて",
+          "choices": [
+            {
+              "id": "meletakkan (bentuk -te)",
+              "en": "put (-te)"
+            },
+            {
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
+            },
+            {
+              "id": "menata (bentuk -te)",
+              "en": "arrange (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-351-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nattou", "not-yet", "taberaremasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya belum bisa makan natto.",
+            "en": "I still can't eat natto."
+          },
+          "tokens": ["なっとう", "が", "まだ", "たべられません"],
+          "distractors": ["りょかん"],
+          "key": "three-322-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kagi"],
+          "jp": "かぎ",
+          "choices": [
+            {
+              "id": "kunci",
+              "en": "key"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-353-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["oku-v"],
+          "meaning": {
+            "id": "meletakkan",
+            "en": "to place, to put"
+          },
+          "choices": ["おく", "おちつく", "すく"],
+          "answer": 0,
+          "key": "three-329-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["denki"],
+          "jp": "でんき",
+          "choices": [
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "kunci",
+              "en": "key"
+            }
+          ],
+          "answer": 0,
+          "key": "three-356-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["soreni"],
+          "jp": "それに",
+          "choices": ["それに", "ふとん", "タオル"],
+          "answer": 0,
+          "key": "three-354-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kagi"],
+          "meaning": {
+            "id": "kunci",
+            "en": "key"
+          },
+          "choices": ["かぎ", "ふとん", "そうなんだ"],
+          "answer": 0,
+          "key": "three-331-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ryokan", "futon", "narabete"],
+          "trains": "te-arimasu",
+          "jp": "りょかんにふとんがならべてあります",
+          "meaning": {
+            "id": "Di ryokan futon-nya sudah ditata.",
+            "en": "Futons have been laid out at the ryokan."
+          },
+          "decoys": [
+            {
+              "id": "berkata, menyebut",
+              "en": "to say, to tell"
+            }
+          ],
+          "key": "three-320-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["wasabi", "taberaremasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya tidak bisa makan wasabi.",
+            "en": "I can't eat wasabi."
+          },
+          "tokens": ["わさび", "が", "たべられません"],
+          "distractors": ["りょかん"],
+          "key": "three-360-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eakon"],
+          "jp": "エアコン",
+          "choices": [
+            {
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-369-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["korakuen", "go-tai", "noriba", "where"],
+          "trains": "ndesuga",
+          "meaning": {
+            "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
+            "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
+          },
+          "tokens": [
+            "こうらくえん",
+            "へ",
+            "いきたい",
+            "んですが、",
+            "のりば",
+            "は",
+            "どこ",
+            "ですか"
+          ],
+          "distractors": ["それに"],
+          "alternatives": [
+            ["いきたい", "んですが、", "のりば", "は", "こうらくえん", "へ", "どこ", "ですか"]
+          ],
+          "key": "three-361-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pafe"],
+          "meaning": {
+            "id": "parfait buah Okayama",
+            "en": "fruit parfait"
+          },
+          "choices": ["パフェ", "ふとん", "りょかん"],
+          "answer": 0,
+          "key": "three-370-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+          "trains": "ndesuga",
+          "meaning": {
+            "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
+            "en": "Excuse me, I'd like to buy a ticket; please show me how."
+          },
+          "tokens": ["きっぷ", "を", "かいたい", "んですが、", "おしえてください"],
+          "distractors": ["おいて"],
+          "key": "three-362-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["denki"],
+          "jp": "でんき",
+          "choices": [
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "kunci",
+              "en": "key"
+            }
+          ],
+          "answer": 0,
+          "key": "three-371-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "little", "yomemasu"],
+          "trains": "kanou",
+          "meaning": {
+            "id": "Saya bisa membaca sedikit kanji.",
+            "en": "I can read a little kanji."
+          },
+          "tokens": ["かんじ", "が", "すこし", "よめます"],
+          "distractors": ["タオル"],
+          "key": "three-363-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["futon"],
+          "jp": "ふとん",
+          "choices": [
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
+            },
+            {
+              "id": "penginapan tradisional Jepang",
+              "en": "traditional Japanese inn"
+            }
+          ],
+          "answer": 0,
+          "key": "three-373-l03"
         },
         {
           "kind": "drill",
@@ -2514,29 +2209,63 @@
           },
           "choices": ["ワイファイ", "ふとん", "でんき"],
           "answer": 0,
-          "key": "three-380-l04"
+          "key": "three-374-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["eakon"],
+          "jp": "エアコン",
+          "choices": [
+            {
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-375-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["saabisu", "good", "kind-na"],
-          "jp": "サービスもよいし、しんせつだし",
+          "words": ["narabete"],
+          "jp": "ならべて",
           "choices": [
             {
-              "id": "Pelayanannya bagus, ramah pula.",
-              "en": "The service is good, and the staff are kind too."
+              "id": "menata (bentuk -te)",
+              "en": "arrange (-te)"
             },
             {
-              "id": "Dekat dari stasiun, praktis pula.",
-              "en": "It's close to the station, and convenient too."
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
             },
             {
-              "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
-              "en": "Memories of Hiroshima were the best experience."
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
             }
           ],
           "answer": 0,
-          "key": "three-385-l03"
+          "key": "three-377-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rajio"],
+          "meaning": {
+            "id": "radio",
+            "en": "radio"
+          },
+          "choices": ["ラジオ", "ふとん", "でんき"],
+          "answer": 0,
+          "key": "three-378-l04"
         }
       ],
       "sessions": [
@@ -2557,51 +2286,49 @@
           ],
           "exercises": [
             "s3-carrier-利",
-            "s3-listen-ulang",
             "s3-write-a",
             "s3-carrier-室",
             "s3-match-1",
             "s3-carrier-開",
-            "three-311-l06",
+            "three-303-l06",
             "s3-carrier-閉",
+            "three-318-l04",
             "s3-write-b",
-            "s3-read-ulang",
-            "three-310-l02",
-            "three-317-l06"
+            "three-305-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-325-l06",
-            "three-333-l04",
-            "three-326-l06j",
-            "three-335-l04",
-            "three-327-l06",
-            "three-336-l04",
-            "three-328-l06j",
-            "three-338-l04",
-            "three-329-l06",
-            "three-339-l04",
-            "three-330-l06"
+            "three-319-l06",
+            "three-327-l04",
+            "three-321-l06",
+            "three-351-l03",
+            "three-322-l06",
+            "three-353-l02",
+            "three-329-l04",
+            "three-356-l03",
+            "three-354-l02j",
+            "three-331-l04",
+            "three-320-l06j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-366-l06",
-            "three-374-l05",
-            "three-367-l06",
+            "three-360-l06",
+            "three-369-l03",
+            "three-361-l06",
+            "three-370-l04",
+            "three-362-l06",
+            "three-371-l02",
+            "three-363-l06",
+            "three-373-l03",
+            "three-374-l04",
             "three-375-l02",
-            "three-368-l06",
             "three-377-l03",
-            "three-369-l06",
-            "three-376-l04",
-            "three-379-l03",
-            "three-381-l02",
-            "three-380-l04",
-            "three-385-l03"
+            "three-378-l04"
           ]
         }
       ]
@@ -2661,26 +2388,6 @@
             [
               {
                 "pattern": "soreni-kara",
-                "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-                "jp": "このカフェはひろいです、それにパフェがおいしいです",
-                "meaning": {
-                  "id": "Kafe ini luas, lagipula parfait-nya enak.",
-                  "en": "This café is spacious, and besides the parfait is delicious."
-                }
-              },
-              {
-                "pattern": "te-arimasu",
-                "words": ["door", "close-te"],
-                "jp": "ドアがしめてあります",
-                "meaning": {
-                  "id": "Pintunya sudah ditutup.",
-                  "en": "The door has been closed."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
                 "words": ["quiet", "this-n", "kafe", "study-masu"],
                 "jp": "しずかだから、このカフェでべんきょうします",
                 "meaning": {
@@ -2690,31 +2397,14 @@
               },
               {
                 "pattern": "te-arimasu",
-                "words": ["room", "katazukete"],
-                "jp": "へやがかたづけてあります",
+                "words": ["window", "open-te"],
+                "jp": "まどがあけてあります",
                 "meaning": {
-                  "id": "Kamarnya sudah dibereskan.",
-                  "en": "The room has been tidied up."
+                  "id": "Jendelanya sudah dibuka (sengaja).",
+                  "en": "The window has been left open."
                 }
               }
-            ]
-          ]
-        },
-        {
-          "key": "s4-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "soreni-kara",
-              "words": ["station", "near-a", "soreni", "quiet"],
-              "jp": "えきからちかいです、それにしずかです",
-              "meaning": {
-                "id": "Dekat dari stasiun, lagipula tenang.",
-                "en": "It's near the station, and besides it's quiet."
-              }
-            }
-          ],
-          "choices": [
+            ],
             [
               {
                 "pattern": "soreni-kara",
@@ -2724,27 +2414,14 @@
                   "id": "Dekat dari stasiun, lagipula tenang.",
                   "en": "It's near the station, and besides it's quiet."
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "soreni-kara",
-                "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-                "jp": "このカフェはひろいです、それにパフェがおいしいです",
+                "pattern": "te-arimasu",
+                "words": ["room", "taoru", "oite"],
+                "jp": "へやにタオルがおいてあります",
                 "meaning": {
-                  "id": "Kafe ini luas, lagipula parfait-nya enak.",
-                  "en": "This café is spacious, and besides the parfait is delicious."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["quiet", "this-n", "kafe", "study-masu"],
-                "jp": "しずかだから、このカフェでべんきょうします",
-                "meaning": {
-                  "id": "Karena tenang, saya belajar di kafe ini.",
-                  "en": "Because it's quiet, I study at this café."
+                  "id": "Di kamar sudah ditaruh handuk.",
+                  "en": "Towels have been placed in the room."
                 }
               }
             ]
@@ -2761,56 +2438,6 @@
           "accept": ["^(?:えき|駅)から(?:ちかい|近い)です(?:それに)(?:しずか|静か)です$"],
           "example": "えきからちかいです、それにしずかです",
           "words": ["station", "near-a", "soreni", "quiet"]
-        },
-        {
-          "key": "s4-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-arimasu",
-              "words": ["door", "close-te"],
-              "jp": "ドアがしめてあります",
-              "meaning": {
-                "id": "Pintunya sudah ditutup.",
-                "en": "The door has been closed."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["door", "close-te"],
-                "jp": "ドアがしめてあります",
-                "meaning": {
-                  "id": "Pintunya sudah ditutup.",
-                  "en": "The door has been closed."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["window", "open-te"],
-                "jp": "まどがあけてあります",
-                "meaning": {
-                  "id": "Jendelanya sudah dibuka (sengaja).",
-                  "en": "The window has been left open."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["room", "taoru", "oite"],
-                "jp": "へやにタオルがおいてあります",
-                "meaning": {
-                  "id": "Di kamar sudah ditaruh handuk.",
-                  "en": "Towels have been placed in the room."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-b",
@@ -2880,31 +2507,31 @@
               },
               {
                 "pattern": "soreni-kara",
-                "words": ["station", "near-a", "soreni", "quiet"],
-                "jp": "えきからちかいです、それにしずかです",
+                "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
+                "jp": "このカフェはひろいです、それにパフェがおいしいです",
                 "meaning": {
-                  "id": "Dekat dari stasiun, lagipula tenang.",
-                  "en": "It's near the station, and besides it's quiet."
+                  "id": "Kafe ini luas, lagipula parfait-nya enak.",
+                  "en": "This café is spacious, and besides the parfait is delicious."
                 }
               }
             ],
             [
               {
                 "pattern": "te-arimasu",
-                "words": ["room", "katazukete"],
-                "jp": "へやがかたづけてあります",
+                "words": ["door", "close-te"],
+                "jp": "ドアがしめてあります",
                 "meaning": {
-                  "id": "Kamarnya sudah dibereskan.",
-                  "en": "The room has been tidied up."
+                  "id": "Pintunya sudah ditutup.",
+                  "en": "The door has been closed."
                 }
               },
               {
                 "pattern": "soreni-kara",
-                "words": ["quiet", "this-n", "kafe", "study-masu"],
-                "jp": "しずかだから、このカフェでべんきょうします",
+                "words": ["station", "near-a", "soreni", "quiet"],
+                "jp": "えきからちかいです、それにしずかです",
                 "meaning": {
-                  "id": "Karena tenang, saya belajar di kafe ini.",
-                  "en": "Because it's quiet, I study at this café."
+                  "id": "Dekat dari stasiun, lagipula tenang.",
+                  "en": "It's near the station, and besides it's quiet."
                 }
               }
             ]
@@ -2943,78 +2570,68 @@
           "kind": "drill",
           "type": "L06",
           "words": ["door", "close-te"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Pintunya sudah ditutup.",
             "en": "The door has been closed."
           },
           "tokens": ["ドア", "が", "しめて", "あります"],
           "distractors": ["それに"],
-          "key": "four-421-l06"
+          "key": "four-412-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ryokan"],
-          "jp": "りょかん",
+          "words": ["futon"],
+          "jp": "ふとん",
           "choices": [
-            {
-              "id": "penginapan tradisional Jepang",
-              "en": "traditional Japanese inn"
-            },
             {
               "id": "futon (kasur lipat Jepang)",
               "en": "futon"
             },
             {
-              "id": "kunci",
-              "en": "key"
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
+            },
+            {
+              "id": "penginapan tradisional Jepang",
+              "en": "traditional Japanese inn"
             }
           ],
           "answer": 0,
-          "key": "four-424-l02"
+          "key": "four-415-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["oku-v"],
-          "jp": "おく",
-          "choices": [
-            {
-              "id": "meletakkan",
-              "en": "to place, to put"
-            },
-            {
-              "id": "nyaman, menenangkan",
-              "en": "to feel calm, relaxing"
-            },
-            {
-              "id": "kosong (perut)",
-              "en": "to get empty (stomach)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-431-l02"
+          "type": "L06",
+          "words": ["japan", "cooking", "tsukuremasu"],
+          "trains": "kanou",
+          "meaning": {
+            "id": "Saya bisa membuat masakan Jepang.",
+            "en": "I can cook Japanese food."
+          },
+          "tokens": ["にほん", "の", "りょうり", "が", "つくれます"],
+          "distractors": ["それに"],
+          "key": "four-420-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["door", "close-te"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Pintunya sudah ditutup.",
             "en": "The door has been closed."
           },
-          "choices": [
-            "ドアがしめてあります",
-            "りょかんにふとんがならべてあります",
-            "へやにタオルがおいてあります"
-          ],
+          "choices": ["ドアがしめてあります", "ドアがしめてありません", "ドアがしめてありました"],
           "answer": 0,
-          "key": "four-435-l04"
+          "key": "four-429-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Kafe ini luas, lagipula parfait-nya enak.",
             "en": "This café is spacious, and besides the parfait is delicious."
@@ -3032,22 +2649,17 @@
             "です"
           ],
           "distractors": ["りょかん"],
-          "key": "four-436-l06"
-        },
-        {
-          "key": "four-472-l05",
-          "kind": "match",
-          "words": ["oyogemasu", "utaemasu", "hikemasu", "suita"]
+          "key": "four-430-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oite"],
-          "jp": "おいて",
+          "words": ["katazukete"],
+          "jp": "かたづけて",
           "choices": [
             {
-              "id": "meletakkan (bentuk -te)",
-              "en": "put (-te)"
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
             },
             {
               "id": "memesan reservasi (bentuk -te)",
@@ -3059,43 +2671,29 @@
             }
           ],
           "answer": 0,
-          "key": "four-475-l03"
+          "key": "four-453-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["door", "close-te"],
-          "jp": "ドアがしめてあります",
+          "words": ["narabete"],
+          "jp": "ならべて",
           "choices": [
             {
-              "id": "Pintunya sudah ditutup.",
-              "en": "The door has been closed."
+              "id": "menata (bentuk -te)",
+              "en": "arrange (-te)"
             },
             {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
             },
             {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
             }
           ],
           "answer": 0,
-          "key": "four-471-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-          "meaning": {
-            "id": "Kafe ini luas, lagipula parfait-nya enak.",
-            "en": "This café is spacious, and besides the parfait is delicious."
-          },
-          "before": "このカフェ",
-          "after": "ひろいです、それにパフェがおいしいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "four-437-l09"
+          "key": "four-455-l02"
         },
         {
           "kind": "drill",
@@ -3107,41 +2705,51 @@
           },
           "choices": ["でんき", "ふとん", "かぎ"],
           "answer": 0,
-          "key": "four-438-l04"
+          "key": "four-431-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japan", "cooking", "tsukuremasu"],
+          "words": ["piano", "hikemasu"],
+          "trains": "kanou",
           "meaning": {
-            "id": "Saya bisa membuat masakan Jepang.",
-            "en": "I can cook Japanese food."
+            "id": "Saya bisa bermain piano.",
+            "en": "I can play the piano."
           },
-          "tokens": ["にほん", "の", "りょうり", "が", "つくれます"],
-          "distractors": ["それに"],
-          "key": "four-440-l06"
+          "tokens": ["ピアノ", "が", "ひけます"],
+          "distractors": ["りょかん"],
+          "key": "four-432-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kagi"],
-          "jp": "かぎ",
+          "words": ["sounanda"],
+          "jp": "そうなんだ",
+          "choices": ["そうなんだ", "ふとん", "かぎ"],
+          "answer": 0,
+          "key": "four-456-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yoyakushite"],
+          "jp": "よやくして",
           "choices": [
             {
-              "id": "kunci",
-              "en": "key"
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
             },
             {
-              "id": "futon (kasur lipat Jepang)",
-              "en": "futon"
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
             },
             {
-              "id": "oh begitu ya (santai)",
-              "en": "oh, I see (casual)"
+              "id": "menata (bentuk -te)",
+              "en": "arrange (-te)"
             }
           ],
           "answer": 0,
-          "key": "four-477-l02"
+          "key": "four-458-l03"
         },
         {
           "kind": "drill",
@@ -3153,28 +2761,65 @@
           },
           "choices": ["エアコン", "ふとん", "そうなんだ"],
           "answer": 0,
-          "key": "four-441-l04"
+          "key": "four-433-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["piano", "hikemasu"],
+          "words": ["hiragana-n", "katakana-n", "yomemasu"],
+          "trains": "kanou",
           "meaning": {
-            "id": "Saya bisa bermain piano.",
-            "en": "I can play the piano."
+            "id": "Saya bisa membaca hiragana dan katakana.",
+            "en": "I can read hiragana and katakana."
           },
-          "tokens": ["ピアノ", "が", "ひけます"],
+          "tokens": ["ひらがな", "と", "カタカナ", "が", "よめます"],
           "distractors": ["りょかん"],
-          "key": "four-443-l06"
+          "alternatives": [["カタカナ", "が", "ひらがな", "と", "よめます"]],
+          "key": "four-434-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["soreni"],
-          "jp": "それに",
-          "choices": ["それに", "ふとん", "タオル"],
+          "words": ["katazukete"],
+          "jp": "かたづけて",
+          "choices": [
+            {
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
+            },
+            {
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
+            },
+            {
+              "id": "menata (bentuk -te)",
+              "en": "arrange (-te)"
+            }
+          ],
           "answer": 0,
-          "key": "four-478-l02j"
+          "key": "four-460-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["waifai"],
+          "jp": "ワイファイ",
+          "choices": [
+            {
+              "id": "Wi-Fi",
+              "en": "Wi-Fi"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            },
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            }
+          ],
+          "answer": 0,
+          "key": "four-463-l03"
         }
       ],
       "sessions": [
@@ -3182,34 +2827,32 @@
           "cards": [],
           "exercises": [
             "s4-listen-mix",
-            "s4-read-a",
             "s4-write-b",
             "s4-match-1",
-            "four-421-l06",
+            "four-412-l06",
             "s4-write-a",
             "s4-read-mix",
             "s4-write-a2",
-            "four-424-l02",
-            "s4-read-b",
+            "four-415-l02",
             "s4-write-b2",
-            "four-431-l02"
+            "four-420-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-435-l04",
-            "four-436-l06",
-            "four-472-l05",
-            "four-475-l03",
-            "four-471-l02",
-            "four-437-l09",
-            "four-438-l04",
-            "four-440-l06",
-            "four-477-l02",
-            "four-441-l04",
-            "four-443-l06",
-            "four-478-l02j"
+            "four-429-l04",
+            "four-430-l06",
+            "four-453-l03",
+            "four-455-l02",
+            "four-431-l04",
+            "four-432-l06",
+            "four-456-l02j",
+            "four-458-l03",
+            "four-433-l04",
+            "four-434-l06",
+            "four-460-l02",
+            "four-463-l03"
           ]
         }
       ]
@@ -3328,22 +2971,22 @@
               },
               {
                 "pattern": "te-arimasu",
-                "words": ["room", "taoru", "oite"],
-                "jp": "へやにタオルがおいてあります",
+                "words": ["door", "close-te"],
+                "jp": "ドアがしめてあります",
                 "meaning": {
-                  "id": "Di kamar sudah ditaruh handuk.",
-                  "en": "Towels have been placed in the room."
+                  "id": "Pintunya sudah ditutup.",
+                  "en": "The door has been closed."
                 }
               }
             ],
             [
               {
                 "pattern": "soreni-kara",
-                "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-                "jp": "このカフェはひろいです、それにパフェがおいしいです",
+                "words": ["station", "near-a", "soreni", "quiet"],
+                "jp": "えきからちかいです、それにしずかです",
                 "meaning": {
-                  "id": "Kafe ini luas, lagipula parfait-nya enak.",
-                  "en": "This café is spacious, and besides the parfait is delicious."
+                  "id": "Dekat dari stasiun, lagipula tenang.",
+                  "en": "It's near the station, and besides it's quiet."
                 }
               },
               {
@@ -3361,49 +3004,33 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hiragana-n", "katakana-n", "yomemasu"],
+          "words": ["korakuen", "oritai", "tsugi"],
+          "trains": "ndesuga",
           "meaning": {
-            "id": "Saya bisa membaca hiragana dan katakana.",
-            "en": "I can read hiragana and katakana."
+            "id": "Permisi, saya mau turun di Korakuen, apakah di halte berikutnya?",
+            "en": "Excuse me, I'd like to get off at Korakuen; is it the next stop?"
           },
-          "tokens": ["ひらがな", "と", "カタカナ", "が", "よめます"],
-          "distractors": ["りょかん"],
-          "alternatives": [["カタカナ", "が", "ひらがな", "と", "よめます"]],
-          "key": "palm-479-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryokan", "futon", "narabete"],
-          "meaning": {
-            "id": "Di ryokan futon-nya sudah ditata.",
-            "en": "Futons have been laid out at the ryokan."
-          },
-          "choices": [
-            "りょかんにふとんがならべてあります",
-            "ドアがしめてあります",
-            "まどがあけてあります"
-          ],
-          "answer": 0,
-          "key": "palm-481-l04"
+          "tokens": ["こうらくえん", "で", "おりたい", "んですが、", "つぎ", "ですか"],
+          "distractors": ["そうなんだ"],
+          "key": "palm-473-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-          "jp": "このカフェはひろいです、それにパフェがおいしいです",
+          "words": ["tabenagara"],
+          "jp": "たべながら",
           "choices": [
             {
-              "id": "Kafe ini luas, lagipula parfait-nya enak.",
-              "en": "This café is spacious, and besides the parfait is delicious."
+              "id": "sambil makan",
+              "en": "while eating"
             },
             {
-              "id": "Karena ramai, saya pergi bersama teman.",
-              "en": "Because it's lively, I go with my friend."
+              "id": "sesudah makan",
+              "en": "after eating"
             },
             {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
+              "id": "bisa makan",
+              "en": "can eat"
             }
           ],
           "answer": 0,
@@ -3411,33 +3038,46 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "oritai", "tsugi"],
+          "type": "L04",
+          "words": ["futon"],
           "meaning": {
-            "id": "Permisi, saya mau turun di Korakuen, apakah di halte berikutnya?",
-            "en": "Excuse me, I'd like to get off at Korakuen; is it the next stop?"
+            "id": "futon (kasur lipat Jepang)",
+            "en": "futon"
           },
-          "tokens": ["こうらくえん", "で", "おりたい", "んですが、", "つぎ", "ですか"],
-          "distractors": ["そうなんだ"],
-          "key": "palm-483-l06"
+          "choices": ["ふとん", "エアコン", "りょかん"],
+          "answer": 0,
+          "key": "palm-483-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["info-desk", "go-tai", "near-a"],
+          "trains": "ndesuga",
+          "meaning": {
+            "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
+            "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
+          },
+          "tokens": ["あんないじょ", "へ", "いきたい", "んですが、", "ちかい", "ですか"],
+          "distractors": ["おく"],
+          "key": "palm-474-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-          "jp": "このカフェはしずかだし、ワイファイもありますし",
+          "words": ["yoyakushite"],
+          "jp": "よやくして",
           "choices": [
             {
-              "id": "Kafe ini tenang, ada Wi-Fi juga.",
-              "en": "This café is quiet, and it has Wi-Fi too."
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
             },
             {
-              "id": "Pelayanannya bagus, ramah pula.",
-              "en": "The service is good, and the staff are kind too."
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
             },
             {
-              "id": "Kafe ini luas, lagipula parfait-nya enak.",
-              "en": "This café is spacious, and besides the parfait is delicious."
+              "id": "menata (bentuk -te)",
+              "en": "arrange (-te)"
             }
           ],
           "answer": 0,
@@ -3446,40 +3086,36 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["pork", "taberaremasen"],
-          "jp": "ぶたにくがたべられません",
+          "words": ["ochitsuku-v"],
+          "jp": "おちつく",
           "choices": [
             {
-              "id": "Saya tidak bisa makan daging babi.",
-              "en": "I can't eat pork."
+              "id": "nyaman, menenangkan",
+              "en": "to feel calm, relaxing"
             },
             {
-              "id": "Saya sudah tidak sanggup makan lagi.",
-              "en": "I can't eat anymore."
+              "id": "meletakkan",
+              "en": "to place, to put"
             },
             {
-              "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-              "en": "I'm completely full, I can't eat anymore."
+              "id": "kosong (perut)",
+              "en": "to get empty (stomach)"
             }
           ],
           "answer": 0,
-          "key": "palm-486-l03"
+          "key": "palm-487-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
+          "words": ["narabete"],
           "meaning": {
-            "id": "Kamarnya luas, terang, dan menenangkan.",
-            "en": "The room is spacious, bright, and relaxing."
+            "id": "menata (bentuk -te)",
+            "en": "arrange (-te)"
           },
-          "choices": [
-            "へやはひろいし、あかるいし、おちつく",
-            "サービスもよいし、しんせつだし",
-            "えきからちかいし、べんりだし"
-          ],
+          "choices": ["ならべて", "よやくして", "かたづけて"],
           "answer": 0,
-          "key": "palm-493-l04"
+          "key": "palm-488-l04"
         }
       ],
       "sessions": [
@@ -3488,16 +3124,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-479-l06",
-            "palm-481-l04",
+            "palm-473-l06",
             "palm-482-l03",
-            "palm-write-b2",
-            "palm-483-l06",
+            "palm-483-l04",
             "palm-write-b",
-            "palm-484-l02",
+            "palm-474-l06",
             "palm-write-a2",
-            "palm-486-l03",
-            "palm-493-l04"
+            "palm-484-l02",
+            "palm-write-b2",
+            "palm-487-l03",
+            "palm-488-l04"
           ]
         }
       ]
@@ -3523,56 +3159,6 @@
           "words": ["lively", "friend", "go-masu"]
         },
         {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "soreni-kara",
-              "words": ["quiet", "this-n", "kafe", "study-masu"],
-              "jp": "しずかだから、このカフェでべんきょうします",
-              "meaning": {
-                "id": "Karena tenang, saya belajar di kafe ini.",
-                "en": "Because it's quiet, I study at this café."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["quiet", "this-n", "kafe", "study-masu"],
-                "jp": "しずかだから、このカフェでべんきょうします",
-                "meaning": {
-                  "id": "Karena tenang, saya belajar di kafe ini.",
-                  "en": "Because it's quiet, I study at this café."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["station", "near-a", "soreni", "quiet"],
-                "jp": "えきからちかいです、それにしずかです",
-                "meaning": {
-                  "id": "Dekat dari stasiun, lagipula tenang.",
-                  "en": "It's near the station, and besides it's quiet."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "soreni-kara",
-                "words": ["lively", "friend", "go-masu"],
-                "jp": "にぎやかだから、ともだちといきます",
-                "meaning": {
-                  "id": "Karena ramai, saya pergi bersama teman.",
-                  "en": "Because it's lively, I go with my friend."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-write-b",
           "kind": "write",
           "target": "te-arimasu",
@@ -3583,56 +3169,6 @@
           "accept": ["^(?:へや|部屋)が(?:かたづけて|片付けて)あります$"],
           "example": "へやがかたづけてあります",
           "words": ["room", "katazukete"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-arimasu",
-              "words": ["room", "katazukete"],
-              "jp": "へやがかたづけてあります",
-              "meaning": {
-                "id": "Kamarnya sudah dibereskan.",
-                "en": "The room has been tidied up."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["room", "katazukete"],
-                "jp": "へやがかたづけてあります",
-                "meaning": {
-                  "id": "Kamarnya sudah dibereskan.",
-                  "en": "The room has been tidied up."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["door", "close-te"],
-                "jp": "ドアがしめてあります",
-                "meaning": {
-                  "id": "Pintunya sudah ditutup.",
-                  "en": "The door has been closed."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-arimasu",
-                "words": ["window", "open-te"],
-                "jp": "まどがあけてあります",
-                "meaning": {
-                  "id": "Jendelanya sudah dibuka (sengaja).",
-                  "en": "The window has been left open."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3705,40 +3241,40 @@
             [
               {
                 "pattern": "te-arimasu",
-                "words": ["ryokan", "futon", "narabete"],
-                "jp": "りょかんにふとんがならべてあります",
+                "words": ["room", "taoru", "oite"],
+                "jp": "へやにタオルがおいてあります",
                 "meaning": {
-                  "id": "Di ryokan futon-nya sudah ditata.",
-                  "en": "Futons have been laid out at the ryokan."
+                  "id": "Di kamar sudah ditaruh handuk.",
+                  "en": "Towels have been placed in the room."
                 }
               },
               {
                 "pattern": "soreni-kara",
-                "words": ["quiet", "this-n", "kafe", "study-masu"],
-                "jp": "しずかだから、このカフェでべんきょうします",
+                "words": ["sounanda", "kafe", "work-v"],
+                "jp": "そうなんだ、カフェではたらくんですか",
                 "meaning": {
-                  "id": "Karena tenang, saya belajar di kafe ini.",
-                  "en": "Because it's quiet, I study at this café."
+                  "id": "Oh gitu, kamu bekerja di kafe ya?",
+                  "en": "Oh I see, you work at a café?"
                 }
               }
             ],
             [
               {
                 "pattern": "te-arimasu",
-                "words": ["door", "close-te"],
-                "jp": "ドアがしめてあります",
+                "words": ["window", "open-te"],
+                "jp": "まどがあけてあります",
                 "meaning": {
-                  "id": "Pintunya sudah ditutup.",
-                  "en": "The door has been closed."
+                  "id": "Jendelanya sudah dibuka (sengaja).",
+                  "en": "The window has been left open."
                 }
               },
               {
                 "pattern": "soreni-kara",
-                "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-                "jp": "このカフェはひろいです、それにパフェがおいしいです",
+                "words": ["station", "near-a", "soreni", "quiet"],
+                "jp": "えきからちかいです、それにしずかです",
                 "meaning": {
-                  "id": "Kafe ini luas, lagipula parfait-nya enak.",
-                  "en": "This café is spacious, and besides the parfait is delicious."
+                  "id": "Dekat dari stasiun, lagipula tenang.",
+                  "en": "It's near the station, and besides it's quiet."
                 }
               }
             ]
@@ -3762,53 +3298,55 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["futon"],
+          "words": ["katazukete"],
           "meaning": {
-            "id": "futon (kasur lipat Jepang)",
-            "en": "futon"
+            "id": "membereskan (bentuk -te)",
+            "en": "tidy up (-te)"
           },
-          "choices": ["ふとん", "エアコン", "りょかん"],
+          "choices": ["かたづけて", "よやくして", "ならべて"],
           "answer": 0,
-          "key": "review-513-l04"
+          "key": "review-505-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["sounanda", "kafe", "work-v"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Oh gitu, kamu bekerja di kafe ya?",
             "en": "Oh I see, you work at a café?"
           },
           "tokens": ["そうなんだ、", "カフェ", "で", "はたらく", "んですか"],
           "distractors": ["かぎ"],
-          "key": "review-519-l06"
+          "key": "review-508-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["oku-v"],
-          "jp": "おく",
+          "words": ["fuben"],
+          "jp": "ふべん",
           "choices": [
             {
-              "id": "meletakkan",
-              "en": "to place, to put"
+              "id": "tidak praktis",
+              "en": "inconvenient"
             },
             {
-              "id": "nyaman, menenangkan",
-              "en": "to feel calm, relaxing"
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
             },
             {
-              "id": "kosong (perut)",
-              "en": "to get empty (stomach)"
+              "id": "handuk",
+              "en": "towel"
             }
           ],
           "answer": 0,
-          "key": "review-514-l03"
+          "key": "review-506-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["sounanda", "kafe", "work-v"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Oh gitu, kamu bekerja di kafe ya?",
             "en": "Oh I see, you work at a café?"
@@ -3817,41 +3355,41 @@
           "after": "はたらくんですか",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "review-520-l09"
+          "key": "review-509-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["denki"],
-          "jp": "でんき",
+          "words": ["rajio"],
+          "jp": "ラジオ",
           "choices": [
             {
-              "id": "lampu, listrik",
-              "en": "light, electricity"
+              "id": "radio",
+              "en": "radio"
             },
             {
               "id": "futon (kasur lipat Jepang)",
               "en": "futon"
             },
             {
-              "id": "kunci",
-              "en": "key"
+              "id": "lampu, listrik",
+              "en": "light, electricity"
             }
           ],
           "answer": 0,
-          "key": "review-515-l02"
+          "key": "review-507-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["narabete"],
+          "words": ["yoyakushite"],
           "meaning": {
-            "id": "menata (bentuk -te)",
-            "en": "arrange (-te)"
+            "id": "memesan reservasi (bentuk -te)",
+            "en": "reserve (-te)"
           },
-          "choices": ["ならべて", "よやくして", "かたづけて"],
+          "choices": ["よやくして", "かたづけて", "ならべて"],
           "answer": 0,
-          "key": "review-521-l04"
+          "key": "review-510-l04"
         }
       ],
       "sessions": [
@@ -3859,19 +3397,17 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-a",
             "rev-listen",
             "rev-match-1",
-            "review-513-l04",
-            "review-519-l06",
+            "review-505-l04",
+            "review-508-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-514-l03",
-            "review-520-l09",
-            "review-515-l02",
+            "review-506-l03",
+            "review-509-l09",
+            "review-507-l02",
             "rev-write-a2",
-            "review-521-l04",
-            "rev-read-b",
+            "review-510-l04",
             "rev-match-3",
             "rev-write-b2"
           ]

@@ -606,14 +606,16 @@ const blueprint = checkCities()
 
 // G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.
 {
-  const { stale, stray } = checkG44()
+  const { stale, stray, given } = checkG44()
   const label = (q) => `${q.pawId} ${q.step}#${q.session + 1} ${q.exercise.key}`
   for (const q of stale)
     problems.push(`G44 soal isian materi lama (lebih dari 6 Paw sebelumnya): ${label(q)}`)
   for (const q of stray)
     problems.push(`G44 pengecoh tidak mirip jawaban: ${label(q)} (${q.pair.join(' / ')})`)
+  for (const q of given)
+    problems.push(`G44 jawaban ketahuan dari satu kata: ${label(q)} (${q.reason})`)
   console.log(
-    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip.`,
+    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip, ${given.length} jawaban ketahuan dari satu kata.`,
   )
 }
 

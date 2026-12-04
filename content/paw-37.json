@@ -223,156 +223,6 @@
       ],
       "exercises": [
         {
-          "key": "s1-listen-onaka",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ndesu",
-              "words": ["stomach", "suita"],
-              "jp": "おなかがすいたんです",
-              "meaning": {
-                "id": "Saya lapar.",
-                "en": "I'm hungry."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["stomach", "suita"],
-                "jp": "おなかがすいたんです",
-                "meaning": {
-                  "id": "Saya lapar.",
-                  "en": "I'm hungry."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
-                "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["head", "painful"],
-                "jp": "あたまがいたいんです",
-                "meaning": {
-                  "id": "Kepala saya sakit.",
-                  "en": "I have a headache."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-mayotta",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ndesu",
-              "words": ["road", "mayotta"],
-              "jp": "みちにまよったんです",
-              "meaning": {
-                "id": "Saya tersesat di jalan.",
-                "en": "I got lost on the way."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["road", "mayotta"],
-                "jp": "みちにまよったんです",
-                "meaning": {
-                  "id": "Saya tersesat di jalan.",
-                  "en": "I got lost on the way."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["wallet", "nakushita"],
-                "jp": "さいふをなくしたんです",
-                "meaning": {
-                  "id": "Dompet saya hilang.",
-                  "en": "I lost my wallet."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["ticket", "wasureta"],
-                "jp": "きっぷをわすれたんです",
-                "meaning": {
-                  "id": "Tiket saya ketinggalan.",
-                  "en": "I forgot my ticket."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-okayama",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ndesu",
-              "words": ["okayama", "hajimete"],
-              "jp": "おかやまははじめてなんです",
-              "meaning": {
-                "id": "Ini pertama kalinya saya ke Okayama.",
-                "en": "It's my first time in Okayama."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["okayama", "hajimete"],
-                "jp": "おかやまははじめてなんです",
-                "meaning": {
-                  "id": "Ini pertama kalinya saya ke Okayama.",
-                  "en": "It's my first time in Okayama."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["chotto", "tsukareta"],
-                "jp": "ちょっとつかれたんです",
-                "meaning": {
-                  "id": "Saya agak lelah.",
-                  "en": "I'm a bit tired."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
-                "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s1-write-onaka",
           "kind": "write",
           "target": "ndesu",
@@ -409,20 +259,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okayama", "arrive-tara", "contact-masu"],
-          "jp": "おかやまについたら、れんらくしますね",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["tara-cond", "douyatte"],
+          "jp": "えきについたら、れんらくします",
           "choices": [
-            {
-              "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
-              "en": "Once I arrive in Okayama, I will contact you."
-            },
             {
               "id": "Kalau sudah sampai di stasiun, saya hubungi.",
               "en": "When I get to the station, I will get in touch."
             },
             {
-              "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
-              "en": "Even if it rains, I will go to Okayama."
+              "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
+              "en": "Once I arrive in Okayama, I will contact you."
+            },
+            {
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
             }
           ],
           "answer": 0,
@@ -459,6 +311,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["stomach", "suita"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Saya lapar.",
             "en": "I'm hungry."
@@ -471,6 +324,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["road", "mayotta"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Saya tersesat di jalan.",
             "en": "I got lost on the way."
@@ -484,20 +338,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["okayama", "arrive-tara", "contact-masu"],
-          "jp": "おかやまについたら、れんらくしますね",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["tara-cond", "douyatte"],
+          "jp": "えきについたら、れんらくします",
           "choices": [
-            {
-              "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
-              "en": "Once I arrive in Okayama, I will contact you."
-            },
             {
               "id": "Kalau sudah sampai di stasiun, saya hubungi.",
               "en": "When I get to the station, I will get in touch."
             },
             {
-              "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
-              "en": "Even if it rains, I will go to Okayama."
+              "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
+              "en": "Once I arrive in Okayama, I will contact you."
+            },
+            {
+              "id": "Ke stasiun pergi dengan cara bagaimana?",
+              "en": "How do you get to the station?"
             }
           ],
           "answer": 0,
@@ -528,62 +384,60 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rain", "rain-tara", "house", "movie", "watch-mashou"],
+          "words": ["okayama", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
           "meaning": {
-            "id": "Kalau hujan, ayo nonton film di rumah.",
-            "en": "If it rains, let us watch a movie at home."
+            "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
+            "en": "Once I arrive in Okayama, I will contact you."
           },
-          "tokens": ["あめ", "が", "ふったら、", "いえ", "で", "えいが", "を", "みましょう"],
-          "distractors": ["ぬいぐるみ"],
-          "alternatives": [
-            ["あめ", "が", "えいが", "を", "ふったら、", "いえ", "で", "みましょう"],
-            ["ふったら、", "いえ", "で", "あめ", "が", "えいが", "を", "みましょう"],
-            ["ふったら、", "いえ", "で", "えいが", "を", "あめ", "が", "みましょう"],
-            ["えいが", "を", "あめ", "が", "ふったら、", "いえ", "で", "みましょう"],
-            ["えいが", "を", "ふったら、", "いえ", "で", "あめ", "が", "みましょう"]
-          ],
-          "key": "one-25-l06"
+          "tokens": ["おかやま", "に", "ついたら、", "れんらくします", "ね"],
+          "distractors": ["かわいい"],
+          "key": "one-18-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["if-moshi", "rain", "rain-tara", "dou"],
+          "words": ["rain", "rain-tara", "house", "movie", "watch-mashou"],
+          "trains": "tara-cond",
           "meaning": {
-            "id": "Seandainya hujan, kamu bagaimana?",
-            "en": "If it rains, what will you do?"
+            "id": "Kalau hujan, ayo nonton film di rumah.",
+            "en": "If it rains, let us watch a movie at home."
           },
-          "before": "もしあめ",
-          "after": "ふったら、どうしますか",
+          "before": "あめ",
+          "after": "ふったら、いえでえいがをみましょう",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "one-33-l09"
+          "key": "one-26-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mayotta"],
-          "jp": "まよった",
+          "words": ["tomorrow", "free-time"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["futsuu-q", "futsuu-adj"],
+          "jp": "あした、ひま？",
           "choices": [
             {
-              "id": "tersesat (lampau)",
-              "en": "got lost"
+              "id": "Besok senggang?",
+              "en": "Free tomorrow?"
             },
             {
-              "id": "lapar (lampau)",
-              "en": "got hungry"
+              "id": "Besok mau pergi ke warung tenda?",
+              "en": "Going to the food stall tomorrow?"
             },
             {
-              "id": "dulu enak (biasa)",
-              "en": "was delicious (plain)"
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["road", "mayotta"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Saya tersesat di jalan.",
             "en": "I got lost on the way."
@@ -596,6 +450,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["okayama", "hajimete"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Ini pertama kalinya saya ke Okayama.",
             "en": "It's my first time in Okayama."
@@ -608,11 +463,16 @@
           "kind": "drill",
           "type": "L04",
           "words": ["stomach", "suita"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Saya lapar.",
             "en": "I'm hungry."
           },
-          "choices": ["おなかがすいたんです", "おかやまははじめてなんです", "みちにまよったんです"],
+          "choices": [
+            "おなかがすいたんです",
+            "おなかがすいたんじゃないです",
+            "おなかがすいたんでした"
+          ],
           "answer": 0,
           "key": "one-47-l04"
         },
@@ -620,6 +480,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["road", "mayotta"],
+          "trains": "ndesu",
           "jp": "みちにまよったんです",
           "meaning": {
             "id": "Saya tersesat di jalan.",
@@ -637,6 +498,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
           "meaning": {
             "id": "Kalau sudah sampai di stasiun, saya hubungi.",
             "en": "When I get to the station, I will get in touch."
@@ -651,6 +513,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["okayama", "hajimete"],
+          "trains": "ndesu",
           "jp": "おかやまははじめてなんです",
           "meaning": {
             "id": "Ini pertama kalinya saya ke Okayama.",
@@ -680,6 +543,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["rain", "rain-temo", "okayama", "go-masu"],
+          "trains": "temo-conc",
           "meaning": {
             "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
             "en": "Even if it rains, I will go to Okayama."
@@ -693,13 +557,21 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okayama", "arrive-tara", "contact-masu"],
+          "words": ["rain", "rain-tara", "house", "movie", "watch-mashou"],
+          "trains": "tara-cond",
           "meaning": {
-            "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
-            "en": "Once I arrive in Okayama, I will contact you."
+            "id": "Kalau hujan, ayo nonton film di rumah.",
+            "en": "If it rains, let us watch a movie at home."
           },
-          "tokens": ["おかやま", "に", "ついたら、", "れんらくします", "ね"],
-          "distractors": ["て"],
+          "tokens": ["あめ", "が", "ふったら、", "いえ", "で", "えいが", "を", "みましょう"],
+          "distractors": ["はじめて"],
+          "alternatives": [
+            ["あめ", "が", "えいが", "を", "ふったら、", "いえ", "で", "みましょう"],
+            ["ふったら、", "いえ", "で", "あめ", "が", "えいが", "を", "みましょう"],
+            ["ふったら、", "いえ", "で", "えいが", "を", "あめ", "が", "みましょう"],
+            ["えいが", "を", "あめ", "が", "ふったら、", "いえ", "で", "みましょう"],
+            ["えいが", "を", "ふったら、", "いえ", "で", "あめ", "が", "みましょう"]
+          ],
           "key": "one-43-l06"
         },
         {
@@ -718,6 +590,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["kanji-n", "difficult-temo", "interesting"],
+          "trains": "temo-conc",
           "meaning": {
             "id": "Walaupun sulit, kanji itu menarik.",
             "en": "Even though kanji is difficult, it is interesting."
@@ -732,6 +605,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["if-moshi", "rain", "rain-tara", "dou"],
+          "trains": "tara-cond",
           "meaning": {
             "id": "Seandainya hujan, kamu bagaimana?",
             "en": "If it rains, what will you do?"
@@ -742,8 +616,27 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "choiceTrains": ["tara-cond", "douyatte"],
+          "meaning": {
+            "id": "Kalau sudah sampai di stasiun, saya hubungi.",
+            "en": "When I get to the station, I will get in touch."
+          },
+          "choices": [
+            "えきについたら、れんらくします",
+            "おかやまについたら、れんらくしますね",
+            "えきまでどうやっていきますか"
+          ],
+          "answer": 0,
+          "key": "one-98-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["okayama", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
           "jp": "おかやまについたら、れんらくしますね",
           "meaning": {
             "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
@@ -761,6 +654,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
           "meaning": {
             "id": "Kalau sudah sampai di stasiun, saya hubungi.",
             "en": "When I get to the station, I will get in touch."
@@ -771,8 +665,24 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
+          "trains": "to-iu",
+          "meaning": {
+            "id": "Berita bilang besok hujan.",
+            "en": "The news said it will rain tomorrow."
+          },
+          "before": "ニュース",
+          "after": "あしたはあめだといいました",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-101-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["rain", "rain-tara", "house", "movie", "watch-mashou"],
+          "trains": "tara-cond",
           "jp": "あめがふったら、いえでえいがをみましょう",
           "meaning": {
             "id": "Kalau hujan, ayo nonton film di rumah.",
@@ -788,51 +698,23 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["okayama", "arrive-tara", "contact-masu"],
-          "meaning": {
-            "id": "Kalau sudah sampai di Okayama, saya kabari ya.",
-            "en": "Once I arrive in Okayama, I will contact you."
-          },
-          "choices": [
-            "おかやまについたら、れんらくしますね",
-            "えきについたら、れんらくします",
-            "あめがふったら、いえでえいがをみましょう"
-          ],
-          "answer": 0,
-          "key": "one-98-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["true-na", "awesome", "think-masu"],
-          "meaning": {
-            "id": "Menurut saya benar-benar keren.",
-            "en": "I think it is really awesome."
-          },
-          "before": "ほんとう",
-          "after": "すごいとおもいます",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-101-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["road", "mayotta"],
-          "jp": "みちにまよったんです",
+          "words": ["tomorrow", "free-time"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["futsuu-q", "futsuu-adj"],
+          "jp": "あした、ひま？",
           "choices": [
             {
-              "id": "Saya tersesat di jalan.",
-              "en": "I got lost on the way."
+              "id": "Besok senggang?",
+              "en": "Free tomorrow?"
             },
             {
-              "id": "Ini pertama kalinya saya ke Okayama.",
-              "en": "It's my first time in Okayama."
+              "id": "Besok mau pergi ke warung tenda?",
+              "en": "Going to the food stall tomorrow?"
             },
             {
-              "id": "Saya lapar.",
-              "en": "I'm hungry."
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
             }
           ],
           "answer": 0,
@@ -841,20 +723,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["rain", "rain-tara", "house", "movie", "watch-mashou"],
-          "jp": "あめがふったら、いえでえいがをみましょう",
+          "words": ["cas-no", "come-nai"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "jp": "ううん、こない",
           "choices": [
             {
-              "id": "Kalau hujan, ayo nonton film di rumah.",
-              "en": "If it rains, let us watch a movie at home."
+              "id": "Nggak, nggak datang.",
+              "en": "Nah, she is not coming."
             },
             {
-              "id": "Kalau sudah sampai di stasiun, saya hubungi.",
-              "en": "When I get to the station, I will get in touch."
+              "id": "Iya, pergi.",
+              "en": "Yeah, I am going."
             },
             {
-              "id": "Seandainya hujan, kamu bagaimana?",
-              "en": "If it rains, what will you do?"
+              "id": "Nggak, nggak senggang.",
+              "en": "Nah, I am not free."
             }
           ],
           "answer": 0,
@@ -876,6 +760,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["rain", "rain-temo", "okayama", "go-masu"],
+          "trains": "temo-conc",
           "meaning": {
             "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
             "en": "Even if it rains, I will go to Okayama."
@@ -887,8 +772,33 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["cas-no", "come-nai"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "jp": "ううん、こない",
+          "choices": [
+            {
+              "id": "Nggak, nggak datang.",
+              "en": "Nah, she is not coming."
+            },
+            {
+              "id": "Iya, pergi.",
+              "en": "Yeah, I am going."
+            },
+            {
+              "id": "Nggak, nggak senggang.",
+              "en": "Nah, I am not free."
+            }
+          ],
+          "answer": 0,
+          "key": "one-140-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["if-moshi", "rain", "rain-tara", "dou"],
+          "trains": "tara-cond",
           "jp": "もしあめがふったら、どうしますか",
           "meaning": {
             "id": "Seandainya hujan, kamu bagaimana?",
@@ -903,14 +813,27 @@
           "key": "one-132-l06j"
         },
         {
-          "key": "one-139-l05",
-          "kind": "match",
-          "words": ["do-ta", "watch-ta", "buy-ta", "drink-ta"]
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rain", "rain-temo", "okayama", "go-masu"],
+          "trains": "temo-conc",
+          "meaning": {
+            "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
+            "en": "Even if it rains, I will go to Okayama."
+          },
+          "choices": [
+            "あめがふっても、おかやまへいきます",
+            "あめがふっても、おかやまへいきません",
+            "あめがふっても、おかやまへいきました"
+          ],
+          "answer": 0,
+          "key": "one-141-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kanji-n", "difficult-temo", "interesting"],
+          "trains": "temo-conc",
           "meaning": {
             "id": "Walaupun sulit, kanji itu menarik.",
             "en": "Even though kanji is difficult, it is interesting."
@@ -920,31 +843,15 @@
           "key": "one-133-l06"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okayama", "hajimete"],
-          "jp": "おかやまははじめてなんです",
-          "choices": [
-            {
-              "id": "Ini pertama kalinya saya ke Okayama.",
-              "en": "It's my first time in Okayama."
-            },
-            {
-              "id": "Saya tersesat di jalan.",
-              "en": "I got lost on the way."
-            },
-            {
-              "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
-              "en": "Even if it rains, I will go to Okayama."
-            }
-          ],
-          "answer": 0,
-          "key": "one-140-l02"
+          "key": "one-139-l05",
+          "kind": "match",
+          "words": ["do-ta", "watch-ta", "buy-ta", "drink-ta"]
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
           "jp": "えきについたら、れんらくします",
           "meaning": {
             "id": "Kalau sudah sampai di stasiun, saya hubungi.",
@@ -960,30 +867,15 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["rain", "rain-tara", "house", "movie", "watch-mashou"],
-          "meaning": {
-            "id": "Kalau hujan, ayo nonton film di rumah.",
-            "en": "If it rains, let us watch a movie at home."
-          },
-          "choices": [
-            "あめがふったら、いえでえいがをみましょう",
-            "えきについたら、れんらくします",
-            "もしあめがふったら、どうしますか"
-          ],
-          "answer": 0,
-          "key": "one-141-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
+          "words": ["work-n", "tough-na", "deshou"],
+          "trains": "deshou-q",
           "meaning": {
-            "id": "Berita bilang besok hujan.",
-            "en": "The news said it will rain tomorrow."
+            "id": "Pekerjaannya berat, kan?",
+            "en": "Work must be tough, right?"
           },
-          "before": "ニュース",
-          "after": "あしたはあめだといいました",
+          "before": "しごと",
+          "after": "たいへんでしょう？",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-144-l09"
@@ -991,24 +883,26 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fire-n"],
-          "jp": "ひ",
+          "words": ["cas-yes", "go-v"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "jp": "うん、いく",
           "choices": [
             {
-              "id": "api",
-              "en": "fire"
+              "id": "Iya, pergi.",
+              "en": "Yeah, I am going."
             },
             {
-              "id": "pertama kali",
-              "en": "for the first time"
+              "id": "Nggak, nggak datang.",
+              "en": "Nah, she is not coming."
             },
             {
-              "id": "mimpi, cita-cita",
-              "en": "dream"
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
             }
           ],
           "answer": 0,
-          "key": "one-145-l03"
+          "key": "one-142-l03"
         },
         {
           "kind": "drill",
@@ -1089,10 +983,10 @@
             "one-12-l09",
             "one-03-l02",
             "one-06-l03",
-            "one-25-l06",
+            "one-18-l06",
             "s1-write-mayotta",
-            "one-33-l09",
-            "one-13-l03"
+            "one-26-l09",
+            "one-08-l03"
           ]
         },
         {
@@ -1124,14 +1018,12 @@
           ],
           "exercises": [
             "one-88-l06",
-            "s1-listen-onaka",
-            "one-89-l06j",
-            "s1-read-okayama",
-            "one-90-l06",
-            "s1-match-forms1",
-            "one-91-l06j",
             "one-98-l04",
+            "one-89-l06j",
+            "s1-match-forms1",
+            "one-90-l06",
             "one-101-l09",
+            "one-91-l06j",
             "one-97-l02",
             "one-99-l03",
             "one-103-l04"
@@ -1145,15 +1037,14 @@
           ],
           "exercises": [
             "one-131-l06",
-            "s1-read-mayotta",
-            "one-132-l06j",
-            "one-139-l05",
-            "one-133-l06",
             "one-140-l02",
-            "one-134-l06j",
+            "one-132-l06j",
             "one-141-l04",
+            "one-133-l06",
+            "one-139-l05",
+            "one-134-l06j",
             "one-144-l09",
-            "one-145-l03",
+            "one-142-l03",
             "one-146-l04",
             "one-147-l02"
           ]
@@ -1259,81 +1150,31 @@
               },
               {
                 "pattern": "ndesu",
-                "words": ["no", "near-a"],
-                "jp": "いいえ、ちかいんです",
+                "words": ["stomach", "suita"],
+                "jp": "おなかがすいたんです",
                 "meaning": {
-                  "id": "Tidak, dekat kok.",
-                  "en": "No, it's close."
+                  "id": "Saya lapar.",
+                  "en": "I'm hungry."
                 }
               }
             ],
             [
               {
                 "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
+                "words": ["doushita"],
+                "jp": "どうしたんですか",
                 "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
+                  "id": "Ada apa?",
+                  "en": "What's wrong?"
                 }
               },
               {
                 "pattern": "ndesu",
-                "words": ["no", "near-a"],
-                "jp": "いいえ、ちかいんです",
+                "words": ["road", "mayotta"],
+                "jp": "みちにまよったんです",
                 "meaning": {
-                  "id": "Tidak, dekat kok.",
-                  "en": "No, it's close."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s2-read-tsugi",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ndesuka",
-              "words": ["tsugi", "bus-stop", "get-off-v"],
-              "jp": "つぎのバスていでおりるんですか",
-              "meaning": {
-                "id": "Apakah kamu turun di halte berikutnya?",
-                "en": "Are you getting off at the next bus stop?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ndesuka",
-                "words": ["tsugi", "bus-stop", "get-off-v"],
-                "jp": "つぎのバスていでおりるんですか",
-                "meaning": {
-                  "id": "Apakah kamu turun di halte berikutnya?",
-                  "en": "Are you getting off at the next bus stop?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesuka",
-                "words": ["noriba", "bus", "ride-v"],
-                "jp": "のりばからバスにのるんですか",
-                "meaning": {
-                  "id": "Apakah naik bus dari tempat naik itu?",
-                  "en": "Do you take the bus from that boarding stop?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesuka",
-                "words": ["town", "map", "watch-v"],
-                "jp": "まちのちずをみるんですか",
-                "meaning": {
-                  "id": "Kamu sedang melihat peta kota?",
-                  "en": "Are you looking at a map of the town?"
+                  "id": "Saya tersesat di jalan.",
+                  "en": "I got lost on the way."
                 }
               }
             ]
@@ -1395,31 +1236,31 @@
               },
               {
                 "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
+                "words": ["no", "near-a"],
+                "jp": "いいえ、ちかいんです",
                 "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
+                  "id": "Tidak, dekat kok.",
+                  "en": "No, it's close."
                 }
               }
             ],
             [
               {
                 "pattern": "ndesuka",
-                "words": ["where", "go-v"],
-                "jp": "どこへいくんですか",
+                "words": ["korakuen", "station", "far-a"],
+                "jp": "こうらくえんはえきからとおいんですか",
                 "meaning": {
-                  "id": "Kamu mau pergi ke mana?",
-                  "en": "Where are you headed?"
+                  "id": "Apakah Korakuen jauh dari stasiun?",
+                  "en": "Is Korakuen far from the station?"
                 }
               },
               {
                 "pattern": "ndesu",
-                "words": ["okayama", "hajimete"],
-                "jp": "おかやまははじめてなんです",
+                "words": ["stomach", "suita"],
+                "jp": "おなかがすいたんです",
                 "meaning": {
-                  "id": "Ini pertama kalinya saya ke Okayama.",
-                  "en": "It's my first time in Okayama."
+                  "id": "Saya lapar.",
+                  "en": "I'm hungry."
                 }
               }
             ]
@@ -1461,8 +1302,33 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["cas-no", "not-free"],
+          "trains": "futsuu-adj",
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "jp": "ううん、ひまじゃない",
+          "choices": [
+            {
+              "id": "Nggak, nggak senggang.",
+              "en": "Nah, I am not free."
+            },
+            {
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
+            },
+            {
+              "id": "Nggak, nggak datang.",
+              "en": "Nah, she is not coming."
+            }
+          ],
+          "answer": 0,
+          "key": "two-180-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["where", "go-v"],
+          "trains": "ndesuka",
           "meaning": {
             "id": "Kamu mau pergi ke mana?",
             "en": "Where are you headed?"
@@ -1473,30 +1339,9 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["doushita"],
-          "jp": "どうした",
-          "choices": [
-            {
-              "id": "kenapa, terjadi apa",
-              "en": "what happened"
-            },
-            {
-              "id": "lupa (lampau)",
-              "en": "forgot"
-            },
-            {
-              "id": "lapar (lampau)",
-              "en": "got hungry"
-            }
-          ],
-          "answer": 0,
-          "key": "two-185-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["korakuen", "station", "far-a"],
+          "trains": "ndesuka",
           "meaning": {
             "id": "Apakah Korakuen jauh dari stasiun?",
             "en": "Is Korakuen far from the station?"
@@ -1505,118 +1350,94 @@
           "after": "えきからとおいんですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-191-l09"
+          "key": "two-190-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["no", "near-a"],
-          "jp": "いいえ、ちかいんです",
+          "words": ["korakuen"],
+          "jp": "こうらくえん",
           "choices": [
             {
-              "id": "Tidak, dekat kok.",
-              "en": "No, it's close."
+              "id": "Taman Korakuen",
+              "en": "Korakuen Garden"
             },
             {
-              "id": "Ini pertama kalinya saya ke Okayama.",
-              "en": "It's my first time in Okayama."
+              "id": "pertama kali",
+              "en": "for the first time"
             },
             {
-              "id": "Toko tempat saya membeli mantel biru itu dekat.",
-              "en": "The shop where I bought the blue coat is near."
+              "id": "kenangan",
+              "en": "memory, recollection"
             }
           ],
           "answer": 0,
-          "key": "two-187-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "station", "far-a"],
-          "meaning": {
-            "id": "Apakah Korakuen jauh dari stasiun?",
-            "en": "Is Korakuen far from the station?"
-          },
-          "tokens": ["こうらくえん", "は", "えき", "から", "とおい", "んですか"],
-          "distractors": ["まよう"],
-          "key": "two-190-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tomorrow", "cold-weather", "deshou"],
-          "meaning": {
-            "id": "Besok juga dingin, kan?",
-            "en": "It will be cold tomorrow too, right?"
-          },
-          "before": "あした",
-          "after": "さむいでしょう？",
-          "choices": ["も", "の", "が"],
-          "answer": 0,
-          "key": "two-198-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["if-moshi", "rain", "rain-tara", "dou"],
-          "jp": "もしあめがふったら、どうしますか",
-          "choices": [
-            {
-              "id": "Seandainya hujan, kamu bagaimana?",
-              "en": "If it rains, what will you do?"
-            },
-            {
-              "id": "Kalau sudah sampai di stasiun, saya hubungi.",
-              "en": "When I get to the station, I will get in touch."
-            },
-            {
-              "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
-              "en": "Even if it rains, I will go to Okayama."
-            }
-          ],
-          "answer": 0,
-          "key": "two-194-l03"
+          "key": "two-191-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["no", "near-a"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Tidak, dekat kok.",
             "en": "No, it's close."
           },
           "tokens": ["いいえ、", "ちかい", "んです"],
-          "distractors": ["のりば"],
-          "key": "two-209-l06"
+          "distractors": ["すいた"],
+          "key": "two-195-l06"
         },
         {
-          "kind": "write",
-          "target": "ndesuka",
-          "prompt": {
-            "id": "Tulis: “Apakah Korakuen jauh dari stasiun?”",
-            "en": "Write: “Is Korakuen far from the station?”"
+          "kind": "drill",
+          "type": "L09",
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Dari siapa kamu menerima syal ini?",
+            "en": "Who did you receive this scarf from?"
           },
-          "accept": ["^(?:こうらくえん|後楽園)は(?:えき|駅)から(?:とおい|遠い)んですか$"],
-          "example": "こうらくえんはえきからとおいんですか",
-          "words": ["korakuen", "station", "far-a"],
-          "key": "two-210-l07"
+          "before": "だれ",
+          "after": "このマフラーをもらいましたか",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-196-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["cas-no", "not-free"],
+          "trains": "futsuu-adj",
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "jp": "ううん、ひまじゃない",
+          "choices": [
+            {
+              "id": "Nggak, nggak senggang.",
+              "en": "Nah, I am not free."
+            },
+            {
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
+            },
+            {
+              "id": "Nggak, nggak datang.",
+              "en": "Nah, she is not coming."
+            }
+          ],
+          "answer": 0,
+          "key": "two-194-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["where", "go-v"],
-          "jp": "どこへいくんですか",
+          "words": ["korakuen", "station", "far-a"],
+          "trains": "ndesuka",
           "meaning": {
-            "id": "Kamu mau pergi ke mana?",
-            "en": "Where are you headed?"
+            "id": "Apakah Korakuen jauh dari stasiun?",
+            "en": "Is Korakuen far from the station?"
           },
-          "decoys": [
-            {
-              "id": "pertama kali",
-              "en": "for the first time"
-            }
-          ],
-          "key": "two-211-l06j"
+          "tokens": ["こうらくえん", "は", "えき", "から", "とおい", "んですか"],
+          "distractors": ["まよった"],
+          "key": "two-209-l06"
         },
         {
           "kind": "write",
@@ -1632,8 +1453,40 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["where", "go-v"],
+          "trains": "ndesuka",
+          "jp": "どこへいくんですか",
+          "meaning": {
+            "id": "Kamu mau pergi ke mana?",
+            "en": "Where are you headed?"
+          },
+          "decoys": [
+            {
+              "id": "pertama kali",
+              "en": "for the first time"
+            }
+          ],
+          "key": "two-211-l06j"
+        },
+        {
+          "kind": "write",
+          "target": "ndesuka",
+          "prompt": {
+            "id": "Tulis: “Apakah Korakuen jauh dari stasiun?”",
+            "en": "Write: “Is Korakuen far from the station?”"
+          },
+          "accept": ["^(?:こうらくえん|後楽園)は(?:えき|駅)から(?:とおい|遠い)んですか$"],
+          "example": "こうらくえんはえきからとおいんですか",
+          "words": ["korakuen", "station", "far-a"],
+          "key": "two-210-l07"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["doushita"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
           "meaning": {
             "id": "Ada apa?",
             "en": "What's wrong?"
@@ -1646,6 +1499,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["tsugi", "bus-stop", "get-off-v"],
+          "trains": "ndesuka",
           "meaning": {
             "id": "Apakah kamu turun di halte berikutnya?",
             "en": "Are you getting off at the next bus stop?"
@@ -1659,19 +1513,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["korakuen", "station", "far-a"],
-          "jp": "こうらくえんはえきからとおいんですか",
+          "words": ["hiroshima", "memory-n", "most", "good", "experience"],
+          "trains": "hiroshima-bye",
           "meaning": {
-            "id": "Apakah Korakuen jauh dari stasiun?",
-            "en": "Is Korakuen far from the station?"
+            "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
+            "en": "Memories of Hiroshima were the best experience."
           },
-          "decoys": [
-            {
-              "id": "pertama kali",
-              "en": "for the first time"
-            }
-          ],
-          "key": "two-214-l06j"
+          "tokens": ["ひろしま", "の", "おもいで", "は", "いちばん", "よい", "けいけん", "でした"],
+          "distractors": ["のりば"],
+          "key": "two-215-l06"
         },
         {
           "kind": "drill",
@@ -1688,13 +1538,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["work-n", "tough-na", "deshou"],
+          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "trains": "te-ageru-morau",
           "meaning": {
-            "id": "Pekerjaannya berat, kan?",
-            "en": "Work must be tough, right?"
+            "id": "Saya meminjamkan payung kepada teman.",
+            "en": "I lent an umbrella to my friend."
           },
-          "before": "しごと",
-          "after": "たいへんでしょう？",
+          "before": "わたし",
+          "after": "ともだちにかさをかしてあげました",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-223-l09"
@@ -1702,36 +1553,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tired-temo", "every-day", "study-masu"],
-          "meaning": {
-            "id": "Walaupun lelah, saya belajar setiap hari.",
-            "en": "Even if I am tired, I study every day."
-          },
-          "tokens": ["つかれても、", "まいにち", "べんきょうします"],
-          "distractors": ["すいた"],
-          "key": "two-215-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tsugi", "bus-stop", "get-off-v"],
-          "meaning": {
-            "id": "Apakah kamu turun di halte berikutnya?",
-            "en": "Are you getting off at the next bus stop?"
-          },
-          "tokens": ["つぎ", "の", "バスてい", "で", "おりる", "んですか"],
-          "distractors": ["すいた"],
-          "key": "two-255-l06"
-        },
-        {
-          "key": "two-263-l05",
-          "kind": "match",
-          "words": ["speak-ta", "come-ta", "cas-yes", "cas-no"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["no", "near-a"],
+          "trains": "ndesu",
           "jp": "いいえ、ちかいんです",
           "meaning": {
             "id": "Tidak, dekat kok.",
@@ -1743,12 +1566,50 @@
               "en": "boarding stop"
             }
           ],
+          "key": "two-216-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsugi", "bus-stop", "get-off-v"],
+          "trains": "ndesuka",
+          "meaning": {
+            "id": "Apakah kamu turun di halte berikutnya?",
+            "en": "Are you getting off at the next bus stop?"
+          },
+          "tokens": ["つぎ", "の", "バスてい", "で", "おりる", "んですか"],
+          "distractors": ["すいた"],
+          "key": "two-255-l06"
+        },
+        {
+          "key": "two-263-l05",
+          "kind": "match",
+          "words": ["cas-yes", "cas-no", "copula-da", "copula-datta"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["korakuen", "station", "far-a"],
+          "trains": "ndesuka",
+          "jp": "こうらくえんはえきからとおいんですか",
+          "meaning": {
+            "id": "Apakah Korakuen jauh dari stasiun?",
+            "en": "Is Korakuen far from the station?"
+          },
+          "decoys": [
+            {
+              "id": "pertama kali",
+              "en": "for the first time"
+            }
+          ],
           "key": "two-256-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["doushita"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
           "jp": "どうしたんですか",
           "choices": [
             {
@@ -1770,27 +1631,29 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hiroshima", "memory-n", "most", "good", "experience"],
+          "words": ["farewell-n", "lonely-a", "again-adv", "meet-mashou"],
+          "trains": "hiroshima-bye",
           "meaning": {
-            "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
-            "en": "Memories of Hiroshima were the best experience."
+            "id": "Perpisahan memang sedih, tetapi ayo bertemu lagi.",
+            "en": "Parting is lonely, but let us meet again."
           },
-          "tokens": ["ひろしま", "の", "おもいで", "は", "いちばん", "よい", "けいけん", "でした"],
+          "tokens": ["おわかれ", "は", "さびしい", "ですが、", "また", "あいましょう"],
           "distractors": ["のりば"],
           "key": "two-257-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["if-moshi", "rain", "rain-tara", "dou"],
+          "words": ["hiroshima", "memory-n", "most", "good", "experience"],
+          "trains": "hiroshima-bye",
           "meaning": {
-            "id": "Seandainya hujan, kamu bagaimana?",
-            "en": "If it rains, what will you do?"
+            "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
+            "en": "Memories of Hiroshima were the best experience."
           },
           "choices": [
-            "もしあめがふったら、どうしますか",
-            "えきについたら、れんらくします",
-            "あめがふっても、おかやまへいきます"
+            "ひろしまのおもいではいちばんよいけいけんでした",
+            "ひろしまのおもいではいちばんよいけいけんじゃなかったです",
+            "ひろしまのおもいではいちばんよいけいけんです"
           ],
           "answer": 0,
           "key": "two-265-l04"
@@ -1799,6 +1662,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tsugi", "bus-stop", "get-off-v"],
+          "trains": "ndesuka",
           "jp": "つぎのバスていでおりるんですか",
           "meaning": {
             "id": "Apakah kamu turun di halte berikutnya?",
@@ -1816,6 +1680,8 @@
           "kind": "drill",
           "type": "L03",
           "words": ["doushita"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
           "jp": "どうしたんですか",
           "choices": [
             {
@@ -1837,14 +1703,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["mother", "receive-mashita"],
+          "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"],
+          "trains": "to-cond",
           "meaning": {
-            "id": "Saya menerimanya dari ibu.",
-            "en": "I received it from my mother."
+            "id": "Kalau menekan tombol ini, tiketnya keluar.",
+            "en": "When you press this button, the ticket comes out."
           },
-          "before": "はは",
-          "after": "もらいました",
-          "choices": ["に", "は", "も"],
+          "before": "このボタン",
+          "after": "おすと、きっぷがでます",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-268-l09"
         },
@@ -1863,20 +1730,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["soil-n"],
-          "jp": "つち",
+          "words": ["fire-n"],
+          "jp": "ひ",
           "choices": [
             {
-              "id": "tanah",
-              "en": "soil, earth"
+              "id": "api",
+              "en": "fire"
             },
             {
               "id": "berikutnya",
               "en": "next"
             },
             {
-              "id": "perpisahan",
-              "en": "farewell, parting"
+              "id": "pertama kali",
+              "en": "for the first time"
             }
           ],
           "answer": 0,
@@ -1944,15 +1811,15 @@
             "s2-listen-doushita",
             "s2-write-doushita",
             "s2-match-forms2",
+            "two-180-l03",
             "two-183-l06",
-            "two-185-l03",
-            "two-191-l09",
+            "two-190-l09",
             "s2-listen-tooi",
+            "two-191-l03",
             "s2-write-doko",
-            "two-187-l03",
-            "two-190-l06",
-            "two-198-l09",
-            "two-194-l03"
+            "two-195-l06",
+            "two-196-l09",
+            "two-194-l02"
           ]
         },
         {
@@ -1963,17 +1830,16 @@
           ],
           "exercises": [
             "two-209-l06",
-            "two-210-l07",
-            "two-211-l06j",
-            "s2-read-tsugi",
             "two-213-l07",
+            "two-211-l06j",
+            "two-210-l07",
             "s2-match-transit",
             "two-217-l04",
             "two-219-l09",
-            "two-214-l06j",
+            "two-215-l06",
             "two-220-l04",
             "two-223-l09",
-            "two-215-l06"
+            "two-216-l06j"
           ]
         },
         {
@@ -2089,6 +1955,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["where", "go-v"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
           "jp": "どこへいくんですか",
           "choices": [
             {
@@ -2105,33 +1973,36 @@
             }
           ],
           "answer": 0,
-          "key": "three-309-l02"
+          "key": "three-308-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["farewell-n", "lonely-a", "again-adv", "meet-mashou"],
+          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Perpisahan memang sedih, tetapi ayo bertemu lagi.",
-            "en": "Parting is lonely, but let us meet again."
+            "id": "Menurut saya besok turun hujan.",
+            "en": "I think it will rain tomorrow."
           },
-          "tokens": ["おわかれ", "は", "さびしい", "ですが、", "また", "あいましょう"],
-          "distractors": ["すく"],
-          "key": "three-310-l06"
+          "tokens": ["あした", "は", "あめ", "が", "ふる", "と", "おもいます"],
+          "distractors": ["まよった"],
+          "alternatives": [["あした", "は", "ふる", "と", "あめ", "が", "おもいます"]],
+          "key": "three-309-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
+          "words": ["this", "miyajima", "took-photo-ta", "photo"],
+          "trains": "mod-past",
           "meaning": {
-            "id": "Saya diajari kanji oleh guru.",
-            "en": "I had the teacher teach me kanji."
+            "id": "Ini adalah foto yang saya ambil di Miyajima.",
+            "en": "This is a photo I took at Miyajima."
           },
-          "before": "わたし",
-          "after": "せんせいにかんじをおしえてもらいました",
+          "before": "これ",
+          "after": "みやじまでとったしゃしんです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-311-l09"
+          "key": "three-310-l09"
         },
         {
           "kind": "drill",
@@ -2153,52 +2024,46 @@
             }
           ],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-312-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hiroshima", "friend", "various", "teach-te", "thanks-past"],
+          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Teman-teman Hiroshima, terima kasih banyak sudah mengajari berbagai hal.",
-            "en": "Hiroshima friends, thank you very much for teaching me so many things."
+            "id": "Menurut saya Miyajima sangat indah.",
+            "en": "I think Miyajima is very beautiful."
           },
-          "tokens": [
-            "ひろしま",
-            "の",
-            "ともだち、",
-            "いろいろ",
-            "おしえて",
-            "くれて",
-            "ありがとうございました"
-          ],
+          "tokens": ["みやじま", "は", "とても", "きれい", "だ", "と", "おもいます"],
           "distractors": ["すく"],
-          "key": "three-317-l06"
+          "key": "three-315-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Menurut saya besok turun hujan.",
-            "en": "I think it will rain tomorrow."
+            "id": "Bagaimana pendapatmu tentang desain ini?",
+            "en": "What do you think about this design?"
           },
-          "tokens": ["あした", "は", "あめ", "が", "ふる", "と", "おもいます"],
-          "distractors": ["まよった"],
-          "alternatives": [["あした", "は", "ふる", "と", "あめ", "が", "おもいます"]],
+          "tokens": ["この", "デザイン", "について、", "どう", "おもいます", "か"],
+          "distractors": ["すく"],
           "key": "three-330-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
+          "words": ["glasses", "wearing-glasses", "person", "boss"],
+          "trains": "mod-state",
           "meaning": {
-            "id": "Guru mengajari saya bahasa Jepang.",
-            "en": "The teacher taught me Japanese."
+            "id": "Orang yang memakai kacamata adalah atasan saya.",
+            "en": "The person wearing glasses is my boss."
           },
-          "before": "せんせい",
-          "after": "にほんごをおしえてくれました",
-          "choices": ["が", "も", "の"],
+          "before": "めがね",
+          "after": "かけているひとはしゃちょうです",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "three-340-l09"
         },
@@ -2206,6 +2071,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["rain", "rain-temo", "okayama", "go-masu"],
+          "trains": "temo-conc",
           "jp": "あめがふっても、おかやまへいきます",
           "meaning": {
             "id": "Walaupun hujan, saya tetap pergi ke Okayama.",
@@ -2223,37 +2089,45 @@
           "kind": "drill",
           "type": "L04",
           "words": ["road", "mayotta"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Saya tersesat di jalan.",
             "en": "I got lost on the way."
           },
-          "choices": ["みちにまよったんです", "いいえ、ちかいんです", "おかやまははじめてなんです"],
+          "choices": [
+            "みちにまよったんです",
+            "みちにまよったんじゃないです",
+            "みちにまよったんでした"
+          ],
           "answer": 0,
           "key": "three-338-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
+          "words": ["true-na", "awesome", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Menurut saya Miyajima sangat indah.",
-            "en": "I think Miyajima is very beautiful."
+            "id": "Menurut saya benar-benar keren.",
+            "en": "I think it is really awesome."
           },
-          "tokens": ["みやじま", "は", "とても", "きれい", "だ", "と", "おもいます"],
-          "distractors": ["すく"],
+          "tokens": ["ほんとう", "に", "すごい", "と", "おもいます"],
+          "distractors": ["まよう"],
+          "alternatives": [["すごい", "と", "ほんとう", "に", "おもいます"]],
           "key": "three-332-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
+          "words": ["blue-a", "hat", "wearing-hat", "person", "who"],
+          "trains": "mod-state",
           "meaning": {
-            "id": "Teman membawakan barang bawaan saya.",
-            "en": "My friend carried my luggage for me."
+            "id": "Siapa orang yang memakai topi biru?",
+            "en": "Who is the person wearing the blue hat?"
           },
-          "before": "ともだち",
-          "after": "にもつをもってくれました",
-          "choices": ["が", "も", "の"],
+          "before": "あおいぼうし",
+          "after": "かぶっているひとはだれですか",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "three-344-l09"
         },
@@ -2273,6 +2147,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["kanji-n", "difficult-temo", "interesting"],
+          "trains": "temo-conc",
           "jp": "かんじはむずかしくても、おもしろいです",
           "meaning": {
             "id": "Walaupun sulit, kanji itu menarik.",
@@ -2289,14 +2164,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
+          "words": ["breakfast", "eat", "hours-time"],
+          "trains": "mod-plain",
           "meaning": {
-            "id": "Siapa yang mengajarimu bahasa Jepang?",
-            "en": "Who taught you Japanese?"
+            "id": "Saya tidak punya waktu untuk sarapan.",
+            "en": "I have no time to eat breakfast."
           },
-          "before": "だれ",
-          "after": "にほんごをおしえてくれましたか",
-          "choices": ["が", "も", "の"],
+          "before": "あさごはん",
+          "after": "たべるじかんがありません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "three-348-l09"
         },
@@ -2304,57 +2180,66 @@
           "kind": "drill",
           "type": "L04",
           "words": ["okayama", "hajimete"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Ini pertama kalinya saya ke Okayama.",
             "en": "It's my first time in Okayama."
           },
-          "choices": ["おかやまははじめてなんです", "いいえ、ちかいんです", "おなかがすいたんです"],
+          "choices": [
+            "おかやまははじめてなんです",
+            "おかやまははじめてなんじゃないです",
+            "おかやまははじめてなんでした"
+          ],
           "answer": 0,
           "key": "three-342-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
+          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
+          "trains": "to-iu",
           "meaning": {
-            "id": "Bagaimana pendapatmu tentang desain ini?",
-            "en": "What do you think about this design?"
+            "id": "Berita bilang besok hujan.",
+            "en": "The news said it will rain tomorrow."
           },
-          "tokens": ["この", "デザイン", "について、", "どう", "おもいます", "か"],
-          "distractors": ["すく"],
+          "tokens": ["ニュース", "は", "あした", "は", "あめ", "だ", "と", "いいました"],
+          "distractors": ["すいた"],
+          "alternatives": [["ニュース", "は", "あめ", "だ", "と", "あした", "は", "いいました"]],
           "key": "three-334-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["true-na", "awesome", "think-masu"],
+          "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
+          "trains": "to-iu",
           "meaning": {
-            "id": "Menurut saya benar-benar keren.",
-            "en": "I think it is really awesome."
+            "id": "Guru bilang besok libur.",
+            "en": "The teacher said tomorrow is a day off."
           },
-          "tokens": ["ほんとう", "に", "すごい", "と", "おもいます"],
-          "distractors": ["まよう"],
-          "alternatives": [["すごい", "と", "ほんとう", "に", "おもいます"]],
+          "tokens": ["せんせい", "は", "あした", "は", "やすみ", "だ", "と", "いいました"],
+          "distractors": ["かわいた"],
+          "alternatives": [["せんせい", "は", "やすみ", "だ", "と", "あした", "は", "いいました"]],
           "key": "three-379-l06"
         },
         {
           "key": "three-387-l05",
           "kind": "match",
-          "words": ["copula-datta", "copula-janai", "was-interesting", "was-tasty"]
+          "words": ["not-busy", "not-free", "meeting-n", "colleague"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tired-temo", "every-day", "study-masu"],
-          "jp": "つかれても、まいにちべんきょうします",
+          "words": ["hiroshima", "memory-n", "most", "good", "experience"],
+          "trains": "hiroshima-bye",
+          "jp": "ひろしまのおもいではいちばんよいけいけんでした",
           "meaning": {
-            "id": "Walaupun lelah, saya belajar setiap hari.",
-            "en": "Even if I am tired, I study every day."
+            "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
+            "en": "Memories of Hiroshima were the best experience."
           },
           "decoys": [
             {
-              "id": "tempat naik kendaraan",
-              "en": "boarding stop"
+              "id": "kenapa, terjadi apa",
+              "en": "what happened"
             }
           ],
           "key": "three-380-l06j"
@@ -2362,20 +2247,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["korakuen", "station", "far-a"],
-          "jp": "こうらくえんはえきからとおいんですか",
+          "words": ["cas-yes", "go-v"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "jp": "うん、いく",
           "choices": [
             {
-              "id": "Apakah Korakuen jauh dari stasiun?",
-              "en": "Is Korakuen far from the station?"
+              "id": "Iya, pergi.",
+              "en": "Yeah, I am going."
             },
             {
-              "id": "Apakah kamu turun di halte berikutnya?",
-              "en": "Are you getting off at the next bus stop?"
+              "id": "Nggak, nggak datang.",
+              "en": "Nah, she is not coming."
             },
             {
-              "id": "Kamu mau pergi ke mana?",
-              "en": "Where are you headed?"
+              "id": "Iya, senggang.",
+              "en": "Yeah, I am free."
             }
           ],
           "answer": 0,
@@ -2384,28 +2271,29 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
+          "words": ["tomorrow", "cold-weather", "deshou"],
+          "trains": "deshou-q",
           "meaning": {
-            "id": "Menurut saya besok tidak turun hujan.",
-            "en": "I do not think it will rain tomorrow."
+            "id": "Besok juga dingin, kan?",
+            "en": "It will be cold tomorrow too, right?"
           },
-          "tokens": ["あした", "は", "あめ", "が", "ふらない", "と", "おもいます"],
+          "tokens": ["あした", "も", "さむい", "でしょう？"],
           "distractors": ["かわいた"],
-          "alternatives": [["あした", "は", "ふらない", "と", "あめ", "が", "おもいます"]],
           "key": "three-381-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["station", "arrive-tara", "contact-masu"],
+          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Kalau sudah sampai di stasiun, saya hubungi.",
-            "en": "When I get to the station, I will get in touch."
+            "id": "Menurut saya besok turun hujan.",
+            "en": "I think it will rain tomorrow."
           },
           "choices": [
-            "えきについたら、れんらくします",
-            "もしあめがふったら、どうしますか",
-            "こうらくえんはえきからとおいんですか"
+            "あしたはあめがふるとおもいます",
+            "あしたはあめがふるとおもいません",
+            "あしたはあめがふるとおもいました"
           ],
           "answer": 0,
           "key": "three-389-l04"
@@ -2413,11 +2301,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hiroshima", "memory-n", "most", "good", "experience"],
-          "jp": "ひろしまのおもいではいちばんよいけいけんでした",
+          "words": ["farewell-n", "lonely-a", "again-adv", "meet-mashou"],
+          "trains": "hiroshima-bye",
+          "jp": "おわかれはさびしいですが、またあいましょう",
           "meaning": {
-            "id": "Kenangan Hiroshima adalah pengalaman terbaik.",
-            "en": "Memories of Hiroshima were the best experience."
+            "id": "Perpisahan memang sedih, tetapi ayo bertemu lagi.",
+            "en": "Parting is lonely, but let us meet again."
           },
           "decoys": [
             {
@@ -2430,94 +2319,95 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["traffic-light", "right", "turn-right-v", "bank", "aru-masu"],
+          "words": ["younger-sister", "come-v"],
+          "trains": "futsuu-q",
           "meaning": {
-            "id": "Kalau belok kanan di lampu lalu lintas, ada bank.",
-            "en": "Turn right at the traffic light and you will find the bank."
+            "id": "Adik perempuanmu juga ikut?",
+            "en": "Is your younger sister coming too?"
           },
-          "before": "しんごう",
-          "after": "みぎへまがると、ぎんこうがあります",
-          "choices": ["を", "も", "の"],
+          "before": "いもうと",
+          "after": "くる？",
+          "choices": ["も", "の", "が"],
           "answer": 0,
-          "key": "three-392-l09"
+          "key": "three-391-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okayama"],
-          "jp": "おかやま",
+          "words": ["mayotta"],
+          "jp": "まよった",
           "choices": [
             {
-              "id": "Okayama",
-              "en": "Okayama"
+              "id": "tersesat (lampau)",
+              "en": "got lost"
             },
             {
-              "id": "berikutnya",
-              "en": "next"
+              "id": "kenapa, terjadi apa",
+              "en": "what happened"
             },
             {
-              "id": "kenangan",
-              "en": "memory, recollection"
+              "id": "haus (lampau)",
+              "en": "got thirsty"
             }
           ],
           "answer": 0,
-          "key": "three-393-l03"
+          "key": "three-392-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kawaita"],
+          "words": ["fire-n"],
           "meaning": {
-            "id": "haus (lampau)",
-            "en": "got thirsty"
+            "id": "api",
+            "en": "fire"
           },
-          "choices": ["かわいた", "どうした", "まよった"],
+          "choices": ["ひ", "つぎ", "はじめて"],
           "answer": 0,
-          "key": "three-394-l04"
+          "key": "three-393-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["if-moshi"],
-          "jp": "もし",
+          "words": ["suku-v"],
+          "jp": "すく",
           "choices": [
             {
-              "id": "seandainya, jikalau",
-              "en": "if (hypothetical)"
+              "id": "kosong (perut)",
+              "en": "to get empty (stomach)"
             },
             {
-              "id": "berikutnya",
-              "en": "next"
+              "id": "bergerak, beroperasi",
+              "en": "to move, to operate"
             },
             {
-              "id": "perpisahan",
-              "en": "farewell, parting"
+              "id": "memakai (celana, sepatu)",
+              "en": "to put on (trousers, shoes)"
             }
           ],
           "answer": 0,
-          "key": "three-395-l02"
+          "key": "three-394-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["station", "arrive-tara", "contact-masu"],
-          "jp": "えきについたら、れんらくします",
+          "words": ["mayou-v"],
+          "jp": "まよう",
           "choices": [
             {
-              "id": "Kalau sudah sampai di stasiun, saya hubungi.",
-              "en": "When I get to the station, I will get in touch."
+              "id": "tersesat",
+              "en": "to get lost"
             },
             {
-              "id": "Seandainya hujan, kamu bagaimana?",
-              "en": "If it rains, what will you do?"
+              "id": "berpikir, merasa",
+              "en": "to think"
             },
             {
-              "id": "Apakah Korakuen jauh dari stasiun?",
-              "en": "Is Korakuen far from the station?"
+              "id": "berkata, menyebut",
+              "en": "to say, to tell"
             }
           ],
           "answer": 0,
-          "key": "three-390-l03"
+          "key": "three-404-l03"
         }
       ],
       "sessions": [
@@ -2540,15 +2430,15 @@
             "s3-carrier-岡",
             "s3-write-a",
             "s3-match-1",
-            "three-309-l02",
-            "three-310-l06",
+            "three-308-l02",
+            "three-309-l06",
             "s3-carrier-道",
-            "three-311-l09",
+            "three-310-l09",
             "s3-carrier-近",
             "s3-write-b",
             "s3-carrier-遠",
-            "three-313-l02",
-            "three-317-l06"
+            "three-312-l02",
+            "three-315-l06"
           ]
         },
         {
@@ -2578,11 +2468,11 @@
             "three-381-l06",
             "three-389-l04",
             "three-382-l06j",
-            "three-392-l09",
-            "three-393-l03",
-            "three-394-l04",
-            "three-395-l02",
-            "three-390-l03"
+            "three-391-l09",
+            "three-392-l03",
+            "three-393-l04",
+            "three-394-l02",
+            "three-404-l03"
           ]
         }
       ]
@@ -2642,60 +2532,23 @@
             [
               {
                 "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
+                "words": ["road", "mayotta"],
+                "jp": "みちにまよったんです",
                 "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
+                  "id": "Saya tersesat di jalan.",
+                  "en": "I got lost on the way."
                 }
               },
               {
                 "pattern": "ndesuka",
-                "words": ["where", "go-v"],
-                "jp": "どこへいくんですか",
+                "words": ["doushita"],
+                "jp": "どうしたんですか",
                 "meaning": {
-                  "id": "Kamu mau pergi ke mana?",
-                  "en": "Where are you headed?"
+                  "id": "Ada apa?",
+                  "en": "What's wrong?"
                 }
               }
             ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["head", "painful"],
-                "jp": "あたまがいたいんです",
-                "meaning": {
-                  "id": "Kepala saya sakit.",
-                  "en": "I have a headache."
-                }
-              },
-              {
-                "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
-                "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s4-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ndesu",
-              "words": ["stomach", "suita"],
-              "jp": "おなかがすいたんです",
-              "meaning": {
-                "id": "Saya lapar.",
-                "en": "I'm hungry."
-              }
-            }
-          ],
-          "choices": [
             [
               {
                 "pattern": "ndesu",
@@ -2705,27 +2558,14 @@
                   "id": "Saya lapar.",
                   "en": "I'm hungry."
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
+                "pattern": "ndesuka",
+                "words": ["where", "go-v"],
+                "jp": "どこへいくんですか",
                 "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["road", "mayotta"],
-                "jp": "みちにまよったんです",
-                "meaning": {
-                  "id": "Saya tersesat di jalan.",
-                  "en": "I got lost on the way."
+                  "id": "Kamu mau pergi ke mana?",
+                  "en": "Where are you headed?"
                 }
               }
             ]
@@ -2783,11 +2623,11 @@
             [
               {
                 "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
+                "words": ["tsugi", "bus-stop", "get-off-v"],
+                "jp": "つぎのバスていでおりるんですか",
                 "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
+                  "id": "Apakah kamu turun di halte berikutnya?",
+                  "en": "Are you getting off at the next bus stop?"
                 }
               }
             ]
@@ -2861,31 +2701,31 @@
               },
               {
                 "pattern": "ndesu",
-                "words": ["stomach", "suita"],
-                "jp": "おなかがすいたんです",
+                "words": ["throat", "kawaita"],
+                "jp": "のどがかわいたんです",
                 "meaning": {
-                  "id": "Saya lapar.",
-                  "en": "I'm hungry."
+                  "id": "Saya haus.",
+                  "en": "I'm thirsty."
                 }
               }
             ],
             [
               {
                 "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
+                "words": ["where", "go-v"],
+                "jp": "どこへいくんですか",
                 "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
+                  "id": "Kamu mau pergi ke mana?",
+                  "en": "Where are you headed?"
                 }
               },
               {
                 "pattern": "ndesu",
-                "words": ["head", "painful"],
-                "jp": "あたまがいたいんです",
+                "words": ["stomach", "suita"],
+                "jp": "おなかがすいたんです",
                 "meaning": {
-                  "id": "Kepala saya sakit.",
-                  "en": "I have a headache."
+                  "id": "Saya lapar.",
+                  "en": "I'm hungry."
                 }
               }
             ]
@@ -2924,31 +2764,111 @@
           "kind": "drill",
           "type": "L06",
           "words": ["throat", "kawaita"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Saya haus.",
             "en": "I'm thirsty."
           },
           "tokens": ["のど", "が", "かわいた", "んです"],
           "distractors": ["まよう"],
-          "key": "four-434-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["station", "how-to-do", "go-masu"],
-          "meaning": {
-            "id": "Ke stasiun pergi dengan cara bagaimana?",
-            "en": "How do you get to the station?"
-          },
-          "before": "えき",
-          "after": "どうやっていきますか",
-          "choices": ["まで", "は", "も"],
-          "answer": 0,
-          "key": "four-442-l09"
+          "key": "four-432-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["mayou-v"],
+          "jp": "まよう",
+          "choices": [
+            {
+              "id": "tersesat",
+              "en": "to get lost"
+            },
+            {
+              "id": "berpikir, merasa",
+              "en": "to think"
+            },
+            {
+              "id": "berkata, menyebut",
+              "en": "to say, to tell"
+            }
+          ],
+          "answer": 0,
+          "key": "four-435-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["work-n", "tough-na", "deshou"],
+          "trains": "deshou-q",
+          "meaning": {
+            "id": "Pekerjaannya berat, kan?",
+            "en": "Work must be tough, right?"
+          },
+          "tokens": ["しごと", "は", "たいへん", "でしょう？"],
+          "distractors": ["すいた"],
+          "key": "four-437-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["throat", "kawaita"],
+          "trains": "ndesu",
+          "meaning": {
+            "id": "Saya haus.",
+            "en": "I'm thirsty."
+          },
+          "choices": [
+            "のどがかわいたんです",
+            "のどがかわいたんじゃないです",
+            "のどがかわいたんでした"
+          ],
+          "answer": 0,
+          "key": "four-448-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+          "trains": "deshou-q",
+          "meaning": {
+            "id": "Musim panas Hiroshima panas, kan?",
+            "en": "Hiroshima summers are hot, right?"
+          },
+          "tokens": ["なつ", "の", "ひろしま", "は", "あつい", "でしょう？"],
+          "distractors": ["まよった"],
+          "key": "four-450-l06"
+        },
+        {
+          "key": "four-483-l05",
+          "kind": "match",
+          "words": ["wear-shoes", "tie-n", "sweater-n", "wearing-hat"]
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["doushita"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
+          "jp": "どうしたんですか",
+          "choices": ["どうしたんですか", "つぎのバスていでおりるんですか", "どこへいくんですか"],
+          "answer": 0,
+          "key": "four-485-l02j"
+        },
+        {
+          "kind": "write",
+          "target": "ndesu",
+          "prompt": {
+            "id": "Tulis: “Saya haus.”",
+            "en": "Write: “I'm thirsty.”"
+          },
+          "accept": ["^(?:のど|喉)が(?:かわいた|乾いた)んです$"],
+          "example": "のどがかわいたんです",
+          "words": ["throat", "kawaita"],
+          "key": "four-449-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["suku-v"],
           "jp": "すく",
           "choices": [
@@ -2966,159 +2886,91 @@
             }
           ],
           "answer": 0,
-          "key": "four-437-l02"
+          "key": "four-486-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["throat", "kawaita"],
+          "words": ["kawaita"],
           "meaning": {
-            "id": "Saya haus.",
-            "en": "I'm thirsty."
+            "id": "haus (lampau)",
+            "en": "got thirsty"
           },
-          "choices": ["のどがかわいたんです", "いいえ、ちかいんです", "おかやまははじめてなんです"],
+          "choices": ["かわいた", "どうした", "まよった"],
           "answer": 0,
-          "key": "four-448-l04"
+          "key": "four-451-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japanese-lang", "useful-na", "think-masu"],
+          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
+          "trains": "give-receive",
           "meaning": {
-            "id": "Menurut saya bahasa Jepang bermanfaat.",
-            "en": "I think Japanese is useful."
+            "id": "Saya memberi buket bunga kepada ibu.",
+            "en": "I gave a bouquet of flowers to my mother."
           },
-          "tokens": ["にほんご", "は", "やくにたつ", "と", "おもいます"],
-          "distractors": ["すく"],
-          "key": "four-450-l06"
+          "tokens": ["わたし", "はは", "はに", "はなたば", "を", "あげました"],
+          "distractors": ["まよう"],
+          "key": "four-453-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["bridge-n", "cross-te", "left", "turn-te"],
-          "meaning": {
-            "id": "Seberangi jembatan, lalu belok kiri.",
-            "en": "Cross the bridge, then turn left."
-          },
-          "before": "はし",
-          "after": "わたって、ひだりへまがってください",
-          "choices": ["を", "も", "の"],
+          "type": "L02",
+          "words": ["hajimete"],
+          "jp": "はじめて",
+          "choices": [
+            {
+              "id": "pertama kali",
+              "en": "for the first time"
+            },
+            {
+              "id": "berikutnya",
+              "en": "next"
+            },
+            {
+              "id": "perpisahan",
+              "en": "farewell, parting"
+            }
+          ],
           "answer": 0,
-          "key": "four-451-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tsukareta"],
-          "meaning": {
-            "id": "lelah (lampau)",
-            "en": "got tired"
-          },
-          "choices": ["つかれた", "どうした", "かわいた"],
-          "answer": 0,
-          "key": "four-452-l04"
-        },
-        {
-          "kind": "write",
-          "target": "ndesu",
-          "prompt": {
-            "id": "Tulis: “Saya haus.”",
-            "en": "Write: “I'm thirsty.”"
-          },
-          "accept": ["^(?:のど|喉)が(?:かわいた|乾いた)んです$"],
-          "example": "のどがかわいたんです",
-          "words": ["throat", "kawaita"],
-          "key": "four-449-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
-          "meaning": {
-            "id": "Berita bilang besok hujan.",
-            "en": "The news said it will rain tomorrow."
-          },
-          "tokens": ["ニュース", "は", "あした", "は", "あめ", "だ", "と", "いいました"],
-          "distractors": ["すいた"],
-          "alternatives": [["ニュース", "は", "あめ", "だ", "と", "あした", "は", "いいました"]],
-          "key": "four-454-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this", "miyajima", "took-photo-ta", "photo"],
-          "meaning": {
-            "id": "Ini adalah foto yang saya ambil di Miyajima.",
-            "en": "This is a photo I took at Miyajima."
-          },
-          "before": "これ",
-          "after": "みやじまでとったしゃしんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "four-455-l09"
+          "key": "four-488-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["where", "go-v"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
           "meaning": {
             "id": "Kamu mau pergi ke mana?",
             "en": "Where are you headed?"
           },
           "choices": ["どこへいくんですか", "つぎのバスていでおりるんですか", "どうしたんですか"],
           "answer": 0,
-          "key": "four-453-l04"
+          "key": "four-452-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
+          "words": ["grandma", "sweets", "give-me-mashita"],
+          "trains": "give-receive",
           "meaning": {
-            "id": "Guru bilang besok libur.",
-            "en": "The teacher said tomorrow is a day off."
+            "id": "Nenek memberi saya camilan.",
+            "en": "Grandma gave me sweets."
           },
-          "tokens": ["せんせい", "は", "あした", "は", "やすみ", "だ", "と", "いいました"],
+          "tokens": ["おばあさん", "が", "おかし", "を", "くれました"],
           "distractors": ["かわいた"],
-          "alternatives": [["せんせい", "は", "やすみ", "だ", "と", "あした", "は", "いいました"]],
-          "key": "four-458-l06"
+          "alternatives": [["おかし", "を", "おばあさん", "が", "くれました"]],
+          "key": "four-456-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["that", "hiroshima", "buy-ta", "souvenir"],
-          "meaning": {
-            "id": "Itu adalah oleh-oleh yang saya beli di Hiroshima.",
-            "en": "That is the souvenir I bought in Hiroshima."
-          },
-          "before": "それ",
-          "after": "ひろしまでかったおみやげです",
-          "choices": ["は", "の", "に"],
+          "type": "L02",
+          "words": ["suita"],
+          "jp": "すいた",
+          "choices": ["すいた", "どうした", "なくした"],
           "answer": 0,
-          "key": "four-459-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nakushita"],
-          "meaning": {
-            "id": "kehilangan (lampau)",
-            "en": "lost"
-          },
-          "choices": ["なくした", "どうした", "すいた"],
-          "answer": 0,
-          "key": "four-456-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["weather-forecast", "warm", "say-te-imasu"],
-          "meaning": {
-            "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-            "en": "The weather forecast says it is warm."
-          },
-          "tokens": ["てんきよほう", "は", "あたたかい", "と", "いっています"],
-          "distractors": ["まよう"],
-          "key": "four-462-l06"
+          "key": "four-489-l02j"
         }
       ],
       "sessions": [
@@ -3126,17 +2978,16 @@
           "cards": [],
           "exercises": [
             "s4-listen-mix",
-            "s4-read-a",
             "s4-write-b",
             "s4-match-1",
-            "four-434-l06",
+            "four-432-l06",
             "s4-write-a",
-            "four-442-l09",
             "s4-read-b",
             "s4-write-a2",
+            "four-435-l02",
             "s4-read-mix",
-            "four-437-l02",
-            "s4-write-b2"
+            "s4-write-b2",
+            "four-437-l06"
           ]
         },
         {
@@ -3144,16 +2995,16 @@
           "exercises": [
             "four-448-l04",
             "four-450-l06",
-            "four-451-l09",
-            "four-452-l04",
+            "four-483-l05",
+            "four-485-l02j",
             "four-449-l07",
-            "four-454-l06",
-            "four-455-l09",
-            "four-453-l04",
-            "four-458-l06",
-            "four-459-l09",
-            "four-456-l04",
-            "four-462-l06"
+            "four-486-l03",
+            "four-451-l04",
+            "four-453-l06",
+            "four-488-l02",
+            "four-452-l04",
+            "four-456-l06",
+            "four-489-l02j"
           ]
         }
       ]
@@ -3270,22 +3121,22 @@
               },
               {
                 "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
+                "words": ["where", "go-v"],
+                "jp": "どこへいくんですか",
                 "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
+                  "id": "Kamu mau pergi ke mana?",
+                  "en": "Where are you headed?"
                 }
               }
             ],
             [
               {
                 "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
+                "words": ["stomach", "suita"],
+                "jp": "おなかがすいたんです",
                 "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
+                  "id": "Saya lapar.",
+                  "en": "I'm hungry."
                 }
               },
               {
@@ -3303,114 +3154,118 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "cold-weather", "deshou"],
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "trains": "give-receive",
           "meaning": {
-            "id": "Besok juga dingin, kan?",
-            "en": "It will be cold tomorrow too, right?"
+            "id": "Dari siapa kamu menerima syal ini?",
+            "en": "Who did you receive this scarf from?"
           },
-          "tokens": ["あした", "も", "さむい", "でしょう？"],
-          "distractors": ["かわいた"],
+          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
+          "distractors": ["はじめて"],
+          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
           "key": "palm-492-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["breakfast", "eat", "hours-time"],
+          "type": "L04",
+          "words": ["no", "near-a"],
+          "trains": "ndesu",
           "meaning": {
-            "id": "Saya tidak punya waktu untuk sarapan.",
-            "en": "I have no time to eat breakfast."
+            "id": "Tidak, dekat kok.",
+            "en": "No, it's close."
           },
-          "before": "あさごはん",
-          "after": "たべるじかんがありません",
-          "choices": ["を", "も", "の"],
+          "choices": [
+            "いいえ、ちかいんです",
+            "いいえ、ちかいんじゃないです",
+            "いいえ、ちかいんでした"
+          ],
           "answer": 0,
-          "key": "palm-494-l09"
+          "key": "palm-493-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hajimete"],
+          "jp": "はじめて",
+          "choices": [
+            {
+              "id": "pertama kali",
+              "en": "for the first time"
+            },
+            {
+              "id": "berikutnya",
+              "en": "next"
+            },
+            {
+              "id": "perpisahan",
+              "en": "farewell, parting"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-511-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["mother", "receive-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Saya menerimanya dari ibu.",
+            "en": "I received it from my mother."
+          },
+          "tokens": ["はは", "に", "もらいました"],
+          "distractors": ["すいた"],
+          "key": "palm-494-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["korakuen", "station", "far-a"],
+          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Apakah Korakuen jauh dari stasiun?",
-            "en": "Is Korakuen far from the station?"
+            "id": "Menurut saya Miyajima sangat indah.",
+            "en": "I think Miyajima is very beautiful."
           },
           "choices": [
-            "こうらくえんはえきからとおいんですか",
-            "つぎのバスていでおりるんですか",
-            "どこへいくんですか"
+            "みやじまはとてもきれいだとおもいます",
+            "みやじまはとてもきれいだとおもいません",
+            "みやじまはとてもきれいだとおもいました"
           ],
           "answer": 0,
           "key": "palm-495-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["throat", "kawaita"],
-          "jp": "のどがかわいたんです",
-          "choices": [
-            {
-              "id": "Saya haus.",
-              "en": "I'm thirsty."
-            },
-            {
-              "id": "Tidak, dekat kok.",
-              "en": "No, it's close."
-            },
-            {
-              "id": "Ini pertama kalinya saya ke Okayama.",
-              "en": "It's my first time in Okayama."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-496-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["no", "near-a"],
-          "jp": "いいえ、ちかいんです",
+          "words": ["where", "go-v"],
+          "trains": "ndesuka",
+          "choiceTrains": ["ndesuka", "ndesuka"],
+          "jp": "どこへいくんですか",
+          "choices": ["どこへいくんですか", "つぎのバスていでおりるんですか", "どうしたんですか"],
+          "answer": 0,
+          "key": "palm-510-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kawaita"],
+          "jp": "かわいた",
           "choices": [
             {
-              "id": "Tidak, dekat kok.",
-              "en": "No, it's close."
+              "id": "haus (lampau)",
+              "en": "got thirsty"
             },
             {
-              "id": "Saya haus.",
-              "en": "I'm thirsty."
+              "id": "kenapa, terjadi apa",
+              "en": "what happened"
             },
             {
-              "id": "Ini pertama kalinya saya ke Okayama.",
-              "en": "It's my first time in Okayama."
+              "id": "tersesat (lampau)",
+              "en": "got lost"
             }
           ],
           "answer": 0,
-          "key": "palm-493-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["work-n", "tough-na", "deshou"],
-          "meaning": {
-            "id": "Pekerjaannya berat, kan?",
-            "en": "Work must be tough, right?"
-          },
-          "tokens": ["しごと", "は", "たいへん", "でしょう？"],
-          "distractors": ["すいた"],
-          "key": "palm-497-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["today", "friend", "meet-v", "promise-n"],
-          "meaning": {
-            "id": "Hari ini saya ada janji bertemu teman.",
-            "en": "Today I have a promise to meet a friend."
-          },
-          "before": "きょう",
-          "after": "ともだちとあうやくそくがあります",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "palm-499-l09"
+          "key": "palm-518-l03"
         }
       ],
       "sessions": [
@@ -3420,15 +3275,15 @@
             "palm-write-a",
             "palm-listen",
             "palm-492-l06",
-            "palm-494-l09",
-            "palm-495-l04",
+            "palm-493-l04",
+            "palm-511-l03",
             "palm-write-b",
-            "palm-496-l03",
+            "palm-494-l06",
             "palm-write-a2",
-            "palm-493-l02",
+            "palm-495-l04",
             "palm-write-b2",
-            "palm-497-l06",
-            "palm-499-l09"
+            "palm-510-l02j",
+            "palm-518-l03"
           ]
         }
       ]
@@ -3454,56 +3309,6 @@
           "words": ["chotto", "tsukareta"]
         },
         {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ndesu",
-              "words": ["head", "painful"],
-              "jp": "あたまがいたいんです",
-              "meaning": {
-                "id": "Kepala saya sakit.",
-                "en": "I have a headache."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["head", "painful"],
-                "jp": "あたまがいたいんです",
-                "meaning": {
-                  "id": "Kepala saya sakit.",
-                  "en": "I have a headache."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["stomach", "suita"],
-                "jp": "おなかがすいたんです",
-                "meaning": {
-                  "id": "Saya lapar.",
-                  "en": "I'm hungry."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesu",
-                "words": ["road", "mayotta"],
-                "jp": "みちにまよったんです",
-                "meaning": {
-                  "id": "Saya tersesat di jalan.",
-                  "en": "I got lost on the way."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-write-b",
           "kind": "write",
           "target": "ndesuka",
@@ -3514,56 +3319,6 @@
           "accept": ["^(?:のりば|乗り場)から(?:ばす)に(?:のる|乗る)んですか$"],
           "example": "のりばからバスにのるんですか",
           "words": ["noriba", "bus", "ride-v"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ndesuka",
-              "words": ["korakuen", "station", "far-a"],
-              "jp": "こうらくえんはえきからとおいんですか",
-              "meaning": {
-                "id": "Apakah Korakuen jauh dari stasiun?",
-                "en": "Is Korakuen far from the station?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
-                "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesuka",
-                "words": ["where", "go-v"],
-                "jp": "どこへいくんですか",
-                "meaning": {
-                  "id": "Kamu mau pergi ke mana?",
-                  "en": "Where are you headed?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesuka",
-                "words": ["doushita"],
-                "jp": "どうしたんですか",
-                "meaning": {
-                  "id": "Ada apa?",
-                  "en": "What's wrong?"
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3636,26 +3391,6 @@
             [
               {
                 "pattern": "ndesuka",
-                "words": ["korakuen", "station", "far-a"],
-                "jp": "こうらくえんはえきからとおいんですか",
-                "meaning": {
-                  "id": "Apakah Korakuen jauh dari stasiun?",
-                  "en": "Is Korakuen far from the station?"
-                }
-              },
-              {
-                "pattern": "ndesu",
-                "words": ["road", "mayotta"],
-                "jp": "みちにまよったんです",
-                "meaning": {
-                  "id": "Saya tersesat di jalan.",
-                  "en": "I got lost on the way."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ndesuka",
                 "words": ["where", "go-v"],
                 "jp": "どこへいくんですか",
                 "meaning": {
@@ -3665,11 +3400,31 @@
               },
               {
                 "pattern": "ndesu",
-                "words": ["throat", "kawaita"],
-                "jp": "のどがかわいたんです",
+                "words": ["no", "near-a"],
+                "jp": "いいえ、ちかいんです",
                 "meaning": {
-                  "id": "Saya haus.",
-                  "en": "I'm thirsty."
+                  "id": "Tidak, dekat kok.",
+                  "en": "No, it's close."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "ndesuka",
+                "words": ["doushita"],
+                "jp": "どうしたんですか",
+                "meaning": {
+                  "id": "Ada apa?",
+                  "en": "What's wrong?"
+                }
+              },
+              {
+                "pattern": "ndesu",
+                "words": ["stomach", "suita"],
+                "jp": "おなかがすいたんです",
+                "meaning": {
+                  "id": "Saya lapar.",
+                  "en": "I'm hungry."
                 }
               }
             ]
@@ -3693,86 +3448,104 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wasureta"],
+          "words": ["tsukareta"],
           "meaning": {
-            "id": "lupa (lampau)",
-            "en": "forgot"
+            "id": "lelah (lampau)",
+            "en": "got tired"
           },
-          "choices": ["わすれた", "どうした", "すいた"],
+          "choices": ["つかれた", "どうした", "かわいた"],
           "answer": 0,
-          "key": "review-527-l04"
+          "key": "review-525-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["head", "painful"],
+          "trains": "ndesu",
           "meaning": {
             "id": "Kepala saya sakit.",
             "en": "I have a headache."
           },
           "tokens": ["あたま", "が", "いたい", "んです"],
           "distractors": ["まよう"],
-          "key": "review-525-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hand", "wash-v"],
-          "meaning": {
-            "id": "Mencuci tangan.",
-            "en": "Wash hands."
-          },
-          "before": "て",
-          "after": "あらう",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "review-534-l09"
+          "key": "review-523-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mayou-v"],
-          "jp": "まよう",
+          "words": ["kawaita"],
+          "jp": "かわいた",
           "choices": [
             {
-              "id": "tersesat",
-              "en": "to get lost"
+              "id": "haus (lampau)",
+              "en": "got thirsty"
             },
             {
-              "id": "berpikir, merasa",
-              "en": "to think"
+              "id": "kenapa, terjadi apa",
+              "en": "what happened"
             },
             {
-              "id": "berkata, menyebut",
-              "en": "to say, to tell"
+              "id": "tersesat (lampau)",
+              "en": "got lost"
             }
           ],
           "answer": 0,
-          "key": "review-529-l02"
+          "key": "review-527-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["no", "near-a"],
+          "words": ["true-na", "awesome", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Tidak, dekat kok.",
-            "en": "No, it's close."
+            "id": "Menurut saya benar-benar keren.",
+            "en": "I think it is really awesome."
           },
-          "choices": ["いいえ、ちかいんです", "あたまがいたいんです", "おなかがすいたんです"],
+          "choices": [
+            "ほんとうにすごいとおもいます",
+            "ほんとうにすごいとおもいません",
+            "ほんとうにすごいとおもいました"
+          ],
           "answer": 0,
-          "key": "review-530-l04"
+          "key": "review-528-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "trains": "te-ageru-morau",
           "meaning": {
-            "id": "Musim panas Hiroshima panas, kan?",
-            "en": "Hiroshima summers are hot, right?"
+            "id": "Saya meminjamkan payung kepada teman.",
+            "en": "I lent an umbrella to my friend."
           },
-          "tokens": ["なつ", "の", "ひろしま", "は", "あつい", "でしょう？"],
-          "distractors": ["まよった"],
-          "key": "review-533-l06"
+          "tokens": ["わたし", "は", "ともだち", "に", "かさ", "を", "かして", "あげました"],
+          "distractors": ["はじめて"],
+          "alternatives": [
+            ["わたし", "は", "かさ", "を", "ともだち", "に", "かして", "あげました"]
+          ],
+          "key": "review-529-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tsukareta"],
+          "jp": "つかれた",
+          "choices": [
+            {
+              "id": "lelah (lampau)",
+              "en": "got tired"
+            },
+            {
+              "id": "kenapa, terjadi apa",
+              "en": "what happened"
+            },
+            {
+              "id": "haus (lampau)",
+              "en": "got thirsty"
+            }
+          ],
+          "answer": 0,
+          "key": "review-526-l03"
         }
       ],
       "sessions": [
@@ -3780,21 +3553,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-a",
             "rev-listen",
             "rev-match-1",
-            "review-527-l04",
-            "review-525-l06",
-            "review-534-l09",
+            "review-525-l04",
+            "review-523-l06",
             "rev-write-b",
-            "rev-read-b",
             "rev-match-2",
-            "review-529-l02",
+            "review-527-l02",
+            "review-528-l04",
             "rev-write-a2",
-            "review-530-l04",
+            "review-529-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-533-l06"
+            "review-526-l03"
           ]
         }
       ]

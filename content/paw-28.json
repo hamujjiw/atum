@@ -434,156 +434,6 @@
       ],
       "exercises": [
         {
-          "key": "naide-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "naide",
-              "words": ["passport", "forget-nai"],
-              "jp": "パスポートをわすれないでください",
-              "meaning": {
-                "id": "Tolong jangan lupa paspornya.",
-                "en": "Please do not forget your passport."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "naide",
-                "words": ["passport", "forget-nai"],
-                "jp": "パスポートをわすれないでください",
-                "meaning": {
-                  "id": "Tolong jangan lupa paspornya.",
-                  "en": "Please do not forget your passport."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["worry-nai"],
-                "jp": "しんぱいしないでください",
-                "meaning": {
-                  "id": "Tolong jangan khawatir.",
-                  "en": "Please do not worry."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["here", "photo", "take-photo-nai"],
-                "jp": "ここでしゃしんをとらないでください",
-                "meaning": {
-                  "id": "Tolong jangan memotret di sini.",
-                  "en": "Please do not take photos here."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "naide-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "naide",
-              "words": ["sakura", "flower", "touch-nai"],
-              "jp": "さくらのはなにさわらないでください",
-              "meaning": {
-                "id": "Tolong jangan menyentuh bunga sakura.",
-                "en": "Please do not touch the cherry blossoms."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "naide",
-                "words": ["sakura", "flower", "touch-nai"],
-                "jp": "さくらのはなにさわらないでください",
-                "meaning": {
-                  "id": "Tolong jangan menyentuh bunga sakura.",
-                  "en": "Please do not touch the cherry blossoms."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["that-n", "fish", "eat-nai"],
-                "jp": "そのさかなをたべないでください",
-                "meaning": {
-                  "id": "Tolong jangan makan ikan itu.",
-                  "en": "Please do not eat that fish."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["passport", "forget-nai"],
-                "jp": "パスポートをわすれないでください",
-                "meaning": {
-                  "id": "Tolong jangan lupa paspornya.",
-                  "en": "Please do not forget your passport."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "naide-more",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "naide",
-              "words": ["cold", "drink", "drink-nai"],
-              "jp": "つめたいのみものをのまないでください",
-              "meaning": {
-                "id": "Tolong jangan minum minuman dingin.",
-                "en": "Please do not drink cold drinks."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "naide",
-                "words": ["cold", "drink", "drink-nai"],
-                "jp": "つめたいのみものをのまないでください",
-                "meaning": {
-                  "id": "Tolong jangan minum minuman dingin.",
-                  "en": "Please do not drink cold drinks."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["today", "outside", "go-nai"],
-                "jp": "きょうはそとへいかないでください",
-                "meaning": {
-                  "id": "Hari ini tolong jangan pergi ke luar.",
-                  "en": "Please do not go outside today."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["umbrella", "forget-nai"],
-                "jp": "かさをわすれないでください",
-                "meaning": {
-                  "id": "Tolong jangan lupa payungnya.",
-                  "en": "Please do not forget your umbrella."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-sakana",
           "kind": "carrier",
           "target": "fish",
@@ -651,24 +501,38 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shinkansen", "bus", "fast-a"],
-          "jp": "しんかんせんはバスよりはやいです",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "jp": "いいえ、しりません",
           "choices": [
             {
-              "id": "Shinkansen lebih cepat daripada bus.",
-              "en": "The shinkansen is faster than the bus."
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
             },
             {
-              "id": "Bus jauh lebih murah daripada taksi.",
-              "en": "The bus is much cheaper than a taxi."
+              "id": "Belum.",
+              "en": "No, not yet."
             },
             {
-              "id": "Kereta jauh lebih cepat.",
-              "en": "The train is much faster."
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
             }
           ],
           "answer": 0,
           "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinkansen", "bus", "fast-a"],
+          "trains": "yori",
+          "meaning": {
+            "id": "Shinkansen lebih cepat daripada bus.",
+            "en": "The shinkansen is faster than the bus."
+          },
+          "tokens": ["しんかんせん", "は", "バス", "より", "はやい", "です"],
+          "distractors": ["さくら"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -694,8 +558,86 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["kanji-n", "hiragana-n", "difficult-a"],
+          "trains": "yori",
+          "meaning": {
+            "id": "Kanji lebih sulit daripada hiragana.",
+            "en": "Kanji is more difficult than hiragana."
+          },
+          "before": "かんじ",
+          "after": "ひらがなよりむずかしいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-11-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "tai"],
+          "jp": "はい、しっています",
+          "choices": [
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            },
+            {
+              "id": "Saya tahu daerah dekat stasiun ini.",
+              "en": "I know the area near this station."
+            },
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "jp": "いいえ、しりません",
+          "choices": [
+            {
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
+            },
+            {
+              "id": "Belum.",
+              "en": "No, not yet."
+            },
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["shinkansen", "bus", "fast-a"],
+          "trains": "yori",
+          "meaning": {
+            "id": "Shinkansen lebih cepat daripada bus.",
+            "en": "The shinkansen is faster than the bus."
+          },
+          "before": "しんかんせん",
+          "after": "バスよりはやいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-04-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["kanji-n", "hiragana-n", "difficult-a"],
+          "trains": "yori",
           "meaning": {
             "id": "Kanji lebih sulit daripada hiragana.",
             "en": "Kanji is more difficult than hiragana."
@@ -703,42 +645,6 @@
           "tokens": ["かんじ", "は", "ひらがな", "より", "むずかしい", "です"],
           "distractors": ["わすれる"],
           "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "bag", "that-n", "heavy-a"],
-          "meaning": {
-            "id": "Tas ini lebih berat daripada tas itu.",
-            "en": "This bag is heavier than that bag."
-          },
-          "before": "このかばん",
-          "after": "そのかばんよりおもいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shinkansen", "bus", "fast-a"],
-          "jp": "しんかんせんはバスよりはやいです",
-          "choices": [
-            {
-              "id": "Shinkansen lebih cepat daripada bus.",
-              "en": "The shinkansen is faster than the bus."
-            },
-            {
-              "id": "Bus jauh lebih murah daripada taksi.",
-              "en": "The bus is much cheaper than a taxi."
-            },
-            {
-              "id": "Kereta jauh lebih cepat.",
-              "en": "The train is much faster."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -764,22 +670,33 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kanji-n", "hiragana-n", "difficult-a"],
-          "meaning": {
-            "id": "Kanji lebih sulit daripada hiragana.",
-            "en": "Kanji is more difficult than hiragana."
-          },
-          "before": "かんじ",
-          "after": "ひらがなよりむずかしいです",
-          "choices": ["は", "の", "に"],
+          "type": "L02",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "tai"],
+          "jp": "はい、しっています",
+          "choices": [
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            },
+            {
+              "id": "Saya tahu daerah dekat stasiun ini.",
+              "en": "I know the area near this station."
+            },
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            }
+          ],
           "answer": 0,
-          "key": "one-11-l09"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "bag", "that-n", "heavy-a"],
+          "trains": "yori",
           "meaning": {
             "id": "Tas ini lebih berat daripada tas itu.",
             "en": "This bag is heavier than that bag."
@@ -790,52 +707,9 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["sakura"],
-          "jp": "さくら",
-          "choices": [
-            {
-              "id": "bunga sakura",
-              "en": "cherry blossom"
-            },
-            {
-              "id": "paspor",
-              "en": "passport"
-            },
-            {
-              "id": "melihat bunga sakura",
-              "en": "cherry blossom viewing"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hanami"],
-          "jp": "はなみ",
-          "choices": [
-            {
-              "id": "melihat bunga sakura",
-              "en": "cherry blossom viewing"
-            },
-            {
-              "id": "paspor",
-              "en": "passport"
-            },
-            {
-              "id": "dunia",
-              "en": "world"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["summer", "winter", "dochira", "like-na"],
+          "trains": "dochira",
           "meaning": {
             "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
             "en": "Between summer and winter, which do you like better?"
@@ -849,24 +723,13 @@
             ["どちら", "が", "なつ", "と", "ふゆ", "と", "すき", "ですか"],
             ["どちら", "が", "ふゆ", "と", "なつ", "と", "すき", "ですか"]
           ],
-          "key": "one-23-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkansen", "bus", "fast-a"],
-          "meaning": {
-            "id": "Shinkansen lebih cepat daripada bus.",
-            "en": "The shinkansen is faster than the bus."
-          },
-          "tokens": ["しんかんせん", "は", "バス", "より", "はやい", "です"],
-          "distractors": ["さくら"],
           "key": "one-44-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["winter", "hou", "like-na"],
+          "trains": "dochira",
           "meaning": {
             "id": "Saya lebih suka musim dingin.",
             "en": "I like winter better."
@@ -878,16 +741,13 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkansen", "bus", "fast-a"],
+          "words": ["no", "not-know"],
+          "trains": "shitte",
           "meaning": {
-            "id": "Shinkansen lebih cepat daripada bus.",
-            "en": "The shinkansen is faster than the bus."
+            "id": "Tidak, saya tidak tahu.",
+            "en": "No, I do not know."
           },
-          "choices": [
-            "しんかんせんはバスよりはやいです",
-            "でんしゃのほうがずっとはやいです",
-            "でんしゃとバスとどちらがはやいですか"
-          ],
+          "choices": ["いいえ、しりません", "いいえ、まだです", "いいえ、だめです"],
           "answer": 0,
           "key": "one-50-l04"
         },
@@ -895,6 +755,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["passport", "forget-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan lupa paspornya.",
             "en": "Please do not forget your passport."
@@ -909,6 +770,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["worry-nai"],
+          "trains": "naide",
           "jp": "しんぱいしないでください",
           "meaning": {
             "id": "Tolong jangan khawatir.",
@@ -937,13 +799,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["season", "inside", "spring", "most", "like-na"],
+          "words": ["japan", "cooking", "inside", "okonomiyaki", "most", "delicious"],
+          "trains": "ichiban",
           "meaning": {
-            "id": "Di antara semua musim, saya paling suka musim semi.",
-            "en": "Among the seasons, I like spring the most."
+            "id": "Di antara masakan Jepang, okonomiyaki paling enak.",
+            "en": "Among Japanese dishes, okonomiyaki is the tastiest."
           },
-          "before": "きせつ",
-          "after": "なかではるがいちばんすきです",
+          "before": "にほん",
+          "after": "りょうりのなかでおこのみやきがいちばんおいしいです",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-56-l09"
@@ -952,6 +815,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["kanji-n", "hiragana-n", "difficult-a"],
+          "trains": "yori",
           "jp": "かんじはひらがなよりむずかしいです",
           "meaning": {
             "id": "Kanji lebih sulit daripada hiragana.",
@@ -968,19 +832,26 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakura"],
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "tai"],
           "meaning": {
-            "id": "bunga sakura",
-            "en": "cherry blossom"
+            "id": "Ya, saya tahu.",
+            "en": "Yes, I know."
           },
-          "choices": ["さくら", "しんぱい", "パスポート"],
+          "choices": [
+            "はい、しっています",
+            "このえきのちかくをしっています",
+            "はい、みやじまへいきたいです"
+          ],
           "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-54-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["passport", "forget-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan lupa paspornya.",
             "en": "Please do not forget your passport."
@@ -1007,6 +878,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sakura", "flower", "touch-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan menyentuh bunga sakura.",
             "en": "Please do not touch the cherry blossoms."
@@ -1030,15 +902,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kanji-n", "hiragana-n", "difficult-a"],
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
           "meaning": {
-            "id": "Kanji lebih sulit daripada hiragana.",
-            "en": "Kanji is more difficult than hiragana."
+            "id": "Tolong bantu sebentar.",
+            "en": "Please help me a moment."
           },
           "choices": [
-            "かんじはひらがなよりむずかしいです",
-            "バスはタクシーよりずっとやすいです",
-            "このかばんはそのかばんよりおもいです"
+            "ちょっとてつだってください",
+            "きっぷをみせてください",
+            "ちょっとまってください"
           ],
           "answer": 0,
           "key": "one-95-l04"
@@ -1047,6 +921,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["department", "shopping", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pergi ke toserba untuk berbelanja.",
             "en": "I go to the department store to shop."
@@ -1061,6 +936,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
           "jp": "しんぱいしないでください",
           "choices": [
             {
@@ -1095,6 +972,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["cold", "drink", "drink-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan minum minuman dingin.",
             "en": "Please do not drink cold drinks."
@@ -1107,6 +985,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["passport", "forget-nai"],
+          "trains": "naide",
           "jp": "パスポートをわすれないでください",
           "meaning": {
             "id": "Tolong jangan lupa paspornya.",
@@ -1124,6 +1003,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["yesterday", "wind", "weak-a"],
+          "trains": "yori",
           "meaning": {
             "id": "Anginnya lebih pelan daripada kemarin.",
             "en": "The wind is weaker than yesterday."
@@ -1135,20 +1015,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sakura", "flower", "touch-nai"],
-          "jp": "さくらのはなにさわらないでください",
+          "words": ["where", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "ni-iku"],
+          "jp": "どこにいきますか",
           "choices": [
             {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
             },
             {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
+              "id": "Saya pergi ke kota untuk makan ramen.",
+              "en": "I go to town to eat ramen."
             },
             {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
+              "id": "Saya pergi ke toserba untuk berbelanja.",
+              "en": "I go to the department store to shop."
             }
           ],
           "answer": 0,
@@ -1157,31 +1039,31 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["season", "inside", "spring", "most", "like-na"],
+          "words": ["sakura", "flower", "touch-nai"],
+          "trains": "naide",
+          "jp": "さくらのはなにさわらないでください",
           "meaning": {
-            "id": "Di antara semua musim, saya paling suka musim semi.",
-            "en": "Among the seasons, I like spring the most."
+            "id": "Tolong jangan menyentuh bunga sakura.",
+            "en": "Please do not touch the cherry blossoms."
           },
-          "tokens": ["きせつ", "の", "なか", "で", "はる", "が", "いちばん", "すき", "です"],
-          "distractors": ["はな"],
-          "alternatives": [
-            ["はる", "が", "きせつ", "の", "なか", "で", "いちばん", "すき", "です"]
+          "decoys": [
+            {
+              "id": "paspor",
+              "en": "passport"
+            }
           ],
-          "key": "one-129-l06"
+          "key": "one-128-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n", "bag", "that-n", "heavy-a"],
+          "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Tas ini lebih berat daripada tas itu.",
-            "en": "This bag is heavier than that bag."
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
           },
-          "choices": [
-            "このかばんはそのかばんよりおもいです",
-            "しんかんせんはバスよりはやいです",
-            "このへやはせまいですが、あかるいです"
-          ],
+          "choices": ["あしたえきにいきます", "あしたえきにいきません", "あしたえきにいきました"],
           "answer": 0,
           "key": "one-135-l04"
         },
@@ -1189,6 +1071,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["cold", "drink", "drink-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan minum minuman dingin.",
             "en": "Please do not drink cold drinks."
@@ -1207,7 +1090,7 @@
             "id": "luas",
             "en": "wide, spacious"
           },
-          "choices": ["ひろい", "よわい", "あかるい"],
+          "choices": ["ひろい", "あかるい", "やさしい"],
           "answer": 0,
           "key": "one-139-l04"
         }
@@ -1222,16 +1105,16 @@
           "exercises": [
             "spring-words",
             "one-01-l03",
+            "one-02-l06",
             "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
-            "one-03-l02",
-            "one-06-l03",
             "one-11-l09",
-            "one-16-l06",
-            "one-13-l03",
-            "one-21-l02",
-            "one-23-l06"
+            "one-08-l03",
+            "one-03-l02",
+            "one-04-l09",
+            "one-09-l06",
+            "one-06-l03",
+            "one-10-l02",
+            "one-16-l06"
           ]
         },
         {
@@ -1280,7 +1163,7 @@
             "one-53-l04",
             "one-56-l09",
             "one-47-l06j",
-            "one-57-l04"
+            "one-54-l04"
           ]
         },
         {
@@ -1295,11 +1178,8 @@
             "one-88-l06",
             "nai1-words",
             "one-92-l06",
-            "naide-listen",
-            "naide-read",
             "one-95-l04",
             "one-105-l09",
-            "naide-more",
             "one-94-l02",
             "one-99-l04"
           ]
@@ -1326,7 +1206,7 @@
             "nai2-words",
             "one-127-l06",
             "one-134-l02",
-            "one-129-l06",
+            "one-128-l06j",
             "carrier-hana",
             "one-135-l04",
             "carrier-ko",
@@ -1386,56 +1266,6 @@
         }
       ],
       "exercises": [
-        {
-          "key": "must-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "nakereba",
-              "words": ["every-day", "medicine", "drink-nakereba"],
-              "jp": "まいにちくすりをのまなければなりません",
-              "meaning": {
-                "id": "Setiap hari harus minum obat.",
-                "en": "You must take medicine every day."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nakereba",
-                "words": ["every-day", "medicine", "drink-nakereba"],
-                "jp": "まいにちくすりをのまなければなりません",
-                "meaning": {
-                  "id": "Setiap hari harus minum obat.",
-                  "en": "You must take medicine every day."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nakereba",
-                "words": ["tomorrow", "by-time", "book", "return-nakereba"],
-                "jp": "あしたまでにほんをかえさなければなりません",
-                "meaning": {
-                  "id": "Paling lambat besok harus mengembalikan bukunya.",
-                  "en": "You must return the book by tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nakereba",
-                "words": ["water", "drink-nakereba"],
-                "jp": "みずをのまなければなりません",
-                "meaning": {
-                  "id": "Harus minum air.",
-                  "en": "You must drink water."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "must-read",
           "kind": "read",
@@ -1525,20 +1355,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["passport", "forget-nai"],
-          "jp": "パスポートをわすれないでください",
+          "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
+          "jp": "しんぱいしないでください",
           "choices": [
             {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
+              "id": "Tolong jangan khawatir.",
+              "en": "Please do not worry."
             },
             {
               "id": "Tolong jangan minum minuman dingin.",
               "en": "Please do not drink cold drinks."
             },
             {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
+              "id": "Tolong jangan lupa paspornya.",
+              "en": "Please do not forget your passport."
             }
           ],
           "answer": 0,
@@ -1547,7 +1379,85 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["season", "inside", "spring", "most", "like-na"],
+          "trains": "ichiban",
+          "meaning": {
+            "id": "Di antara semua musim, saya paling suka musim semi.",
+            "en": "Among the seasons, I like spring the most."
+          },
+          "tokens": ["きせつ", "の", "なか", "で", "はる", "が", "いちばん", "すき", "です"],
+          "distractors": ["きめる"],
+          "alternatives": [
+            ["はる", "が", "きせつ", "の", "なか", "で", "いちばん", "すき", "です"]
+          ],
+          "key": "two-166-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["that-n", "bookstore", "know-te-imasu"],
+          "trains": "shitte",
+          "meaning": {
+            "id": "Apakah kamu tahu toko buku itu?",
+            "en": "Do you know that bookstore?"
+          },
+          "before": "そのほんや",
+          "after": "しっていますか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-167-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["decide-v"],
+          "jp": "きめる",
+          "choices": [
+            {
+              "id": "memutuskan",
+              "en": "to decide"
+            },
+            {
+              "id": "mengingat, menghafal",
+              "en": "to remember, to memorize"
+            },
+            {
+              "id": "mengetahui, mengenal",
+              "en": "to know"
+            }
+          ],
+          "answer": 0,
+          "key": "two-170-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["where", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "ni-iku"],
+          "jp": "どこにいきますか",
+          "choices": [
+            {
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
+            },
+            {
+              "id": "Saya pergi ke kota untuk makan ramen.",
+              "en": "I go to town to eat ramen."
+            },
+            {
+              "id": "Saya pergi ke toserba untuk berbelanja.",
+              "en": "I go to the department store to shop."
+            }
+          ],
+          "answer": 0,
+          "key": "two-171-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["japan", "cooking", "inside", "okonomiyaki", "most", "delicious"],
+          "trains": "ichiban",
           "meaning": {
             "id": "Di antara masakan Jepang, okonomiyaki paling enak.",
             "en": "Among Japanese dishes, okonomiyaki is the tastiest."
@@ -1581,43 +1491,43 @@
               "です"
             ]
           ],
-          "key": "two-166-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["cold", "drink", "drink-nai"],
-          "jp": "つめたいのみものをのまないでください",
-          "choices": [
-            {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
-            },
-            {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
-            },
-            {
-              "id": "Saya ingin minum sesuatu yang dingin.",
-              "en": "I want to drink something cold."
-            }
-          ],
-          "answer": 0,
-          "key": "two-167-l02"
+          "key": "two-172-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["here", "photo", "take-photo-te"],
+          "words": ["ticket-office", "platform", "near", "aru-masu"],
           "meaning": {
-            "id": "Bolehkah saya memotret di sini?",
-            "en": "May I take photos here?"
+            "id": "Loket tiket ada di dekat peron.",
+            "en": "The ticket office is near the platform."
           },
-          "before": "ここ",
-          "after": "しゃしんをとってもいいですか",
-          "choices": ["で", "は", "も"],
+          "before": "きっぷうりば",
+          "after": "ホームのちかくにあります",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-168-l09"
+          "key": "two-173-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keep-rule"],
+          "jp": "まもる",
+          "choices": [
+            {
+              "id": "mematuhi, menjaga",
+              "en": "to keep, to obey"
+            },
+            {
+              "id": "mengingat, menghafal",
+              "en": "to remember, to memorize"
+            },
+            {
+              "id": "mengetahui, mengenal",
+              "en": "to know"
+            }
+          ],
+          "answer": 0,
+          "key": "two-176-l02"
         },
         {
           "kind": "drill",
@@ -1639,116 +1549,41 @@
             }
           ],
           "answer": 0,
-          "key": "two-170-l03"
+          "key": "two-169-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["season", "inside", "most", "like-na"],
+          "trains": "ichiban",
           "meaning": {
             "id": "Di antara semua musim, kapan yang paling kamu suka?",
             "en": "Among the seasons, which time do you like most?"
           },
           "tokens": ["きせつ", "の", "なか", "でいつが", "いちばん", "すき", "ですか"],
           "distractors": ["はな"],
-          "key": "two-173-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kanji-n", "hiragana-n", "difficult-a"],
-          "jp": "かんじはひらがなよりむずかしいです",
-          "choices": [
-            {
-              "id": "Kanji lebih sulit daripada hiragana.",
-              "en": "Kanji is more difficult than hiragana."
-            },
-            {
-              "id": "Bus jauh lebih murah daripada taksi.",
-              "en": "The bus is much cheaper than a taxi."
-            },
-            {
-              "id": "Tas ini lebih berat daripada tas itu.",
-              "en": "This bag is heavier than that bag."
-            }
-          ],
-          "answer": 0,
-          "key": "two-174-l02"
+          "key": "two-177-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["today", "bank", "go-masu"],
+          "words": ["teacher", "song", "very", "skilled"],
+          "trains": "jouzu",
           "meaning": {
-            "id": "Hari ini saya pergi ke bank.",
-            "en": "I'm going to the bank today."
+            "id": "Guru sangat pandai menyanyi.",
+            "en": "The teacher is very good at singing."
           },
-          "before": "きょうぎんこう",
-          "after": "いきます",
-          "choices": ["に", "は", "も"],
+          "before": "せんせい",
+          "after": "うたがとてもじょうずです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-175-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["worry-nai"],
-          "jp": "しんぱいしないでください",
-          "choices": [
-            {
-              "id": "Tolong jangan khawatir.",
-              "en": "Please do not worry."
-            },
-            {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
-            },
-            {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
-            }
-          ],
-          "answer": 0,
-          "key": "two-172-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["decide-v"],
-          "jp": "きめる",
-          "choices": [
-            {
-              "id": "memutuskan",
-              "en": "to decide"
-            },
-            {
-              "id": "mengingat, menghafal",
-              "en": "to remember, to memorize"
-            },
-            {
-              "id": "mengetahui, mengenal",
-              "en": "to know"
-            }
-          ],
-          "answer": 0,
-          "key": "two-171-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["autumn", "most", "like-na"],
-          "meaning": {
-            "id": "Saya paling suka musim gugur.",
-            "en": "I like autumn the most."
-          },
-          "tokens": ["あき", "が", "いちばん", "すき", "です"],
-          "distractors": ["はな"],
-          "key": "two-180-l06"
+          "key": "two-178-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
             "id": "Paling lambat besok harus mengembalikan bukunya.",
             "en": "You must return the book by tomorrow."
@@ -1760,14 +1595,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["two", "price-n", "equal-same"],
+          "words": ["autumn", "most", "like-na"],
+          "trains": "ichiban",
           "meaning": {
-            "id": "Harga keduanya kira-kira sama.",
-            "en": "The prices of the two are about the same."
+            "id": "Saya paling suka musim gugur.",
+            "en": "I like autumn the most."
           },
-          "tokens": ["に", "つの", "ねだん", "は", "おなじくらい", "です"],
-          "distractors": ["きめる"],
-          "alternatives": [["つの", "ねだん", "は", "に", "おなじくらい", "です"]],
+          "tokens": ["あき", "が", "いちばん", "すき", "です"],
+          "distractors": ["ぜんぶ"],
           "key": "two-212-l06"
         },
         {
@@ -1785,16 +1620,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sakura", "flower", "touch-nai"],
-          "jp": "さくらのはなにさわらないでください",
+          "words": ["cold", "drink", "drink-nai"],
+          "trains": "naide",
+          "jp": "つめたいのみものをのまないでください",
           "meaning": {
-            "id": "Tolong jangan menyentuh bunga sakura.",
-            "en": "Please do not touch the cherry blossoms."
+            "id": "Tolong jangan minum minuman dingin.",
+            "en": "Please do not drink cold drinks."
           },
           "decoys": [
             {
-              "id": "mematuhi, menjaga",
-              "en": "to keep, to obey"
+              "id": "aturan",
+              "en": "rule"
             }
           ],
           "key": "two-213-l06j"
@@ -1814,20 +1650,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["train", "bus", "dochira", "fast-a"],
+          "words": ["two", "price-n", "equal-same"],
           "meaning": {
-            "id": "Antara kereta dan bus, mana yang lebih cepat?",
-            "en": "Between the train and the bus, which is faster?"
+            "id": "Harga keduanya kira-kira sama.",
+            "en": "The prices of the two are about the same."
           },
-          "tokens": ["でんしゃ", "と", "バス", "と", "どちら", "が", "はやい", "ですか"],
-          "distractors": ["までに"],
-          "alternatives": [
-            ["でんしゃ", "と", "どちら", "が", "バス", "と", "はやい", "ですか"],
-            ["バス", "と", "でんしゃ", "と", "どちら", "が", "はやい", "ですか"],
-            ["バス", "と", "どちら", "が", "でんしゃ", "と", "はやい", "ですか"],
-            ["どちら", "が", "でんしゃ", "と", "バス", "と", "はやい", "ですか"],
-            ["どちら", "が", "バス", "と", "でんしゃ", "と", "はやい", "ですか"]
-          ],
+          "tokens": ["に", "つの", "ねだん", "は", "おなじくらい", "です"],
+          "distractors": ["きめる"],
+          "alternatives": [["つの", "ねだん", "は", "に", "おなじくらい", "です"]],
           "key": "two-215-l06"
         },
         {
@@ -1846,6 +1676,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["every-day", "medicine", "drink-nakereba"],
+          "trains": "nakereba",
           "meaning": {
             "id": "Setiap hari harus minum obat.",
             "en": "You must take medicine every day."
@@ -1857,20 +1688,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
-          "jp": "あしたまでにほんをかえさなければなりません",
+          "words": ["this-n", "book", "borrow-te"],
+          "trains": "temoii",
+          "choiceTrains": ["nakereba", null],
+          "jp": "このほんをかりてもいいですか",
           "choices": [
+            {
+              "id": "Bolehkah saya meminjam buku ini?",
+              "en": "May I borrow this book?"
+            },
             {
               "id": "Paling lambat besok harus mengembalikan bukunya.",
               "en": "You must return the book by tomorrow."
             },
             {
-              "id": "Semuanya harus dikembalikan.",
-              "en": "You must return everything."
-            },
-            {
-              "id": "Besok saya pergi ke stasiun.",
-              "en": "I'm going to the station tomorrow."
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
             }
           ],
           "answer": 0,
@@ -1880,6 +1713,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["all-n", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
             "id": "Semuanya harus dikembalikan.",
             "en": "You must return everything."
@@ -1887,39 +1721,6 @@
           "tokens": ["ぜんぶ", "かえさなければ", "なりません"],
           "distractors": ["までに"],
           "key": "two-242-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["summer", "winter", "dochira", "like-na"],
-          "meaning": {
-            "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
-            "en": "Between summer and winter, which do you like better?"
-          },
-          "choices": [
-            "なつとふゆとどちらがすきですか",
-            "おちゃのほうがすきです",
-            "あきがいちばんすきです"
-          ],
-          "answer": 0,
-          "key": "two-250-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["every-day", "medicine", "drink-nakereba"],
-          "jp": "まいにちくすりをのまなければなりません",
-          "meaning": {
-            "id": "Setiap hari harus minum obat.",
-            "en": "You must take medicine every day."
-          },
-          "decoys": [
-            {
-              "id": "mengingat, menghafal",
-              "en": "to remember, to memorize"
-            }
-          ],
-          "key": "two-241-l06j"
         },
         {
           "kind": "drill",
@@ -1946,7 +1747,44 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["every-day", "medicine", "drink-nakereba"],
+          "trains": "nakereba",
+          "jp": "まいにちくすりをのまなければなりません",
+          "meaning": {
+            "id": "Setiap hari harus minum obat.",
+            "en": "You must take medicine every day."
+          },
+          "decoys": [
+            {
+              "id": "mengingat, menghafal",
+              "en": "to remember, to memorize"
+            }
+          ],
+          "key": "two-241-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "book", "borrow-te"],
+          "trains": "temoii",
+          "choiceTrains": ["nakereba", null],
+          "meaning": {
+            "id": "Bolehkah saya meminjam buku ini?",
+            "en": "May I borrow this book?"
+          },
+          "choices": [
+            "このほんをかりてもいいですか",
+            "あしたまでにほんをかえさなければなりません",
+            "このドアをおしてください"
+          ],
+          "answer": 0,
+          "key": "two-250-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "trains": "nakereba",
           "jp": "あしたまでにほんをかえさなければなりません",
           "meaning": {
             "id": "Paling lambat besok harus mengembalikan bukunya.",
@@ -2002,34 +1840,41 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wide-a"],
-          "jp": "ひろい",
+          "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["desuga", "nakereba"],
+          "jp": "あしたえきにいきます",
           "choices": [
             {
-              "id": "luas",
-              "en": "wide, spacious"
+              "id": "Besok saya pergi ke stasiun.",
+              "en": "I'm going to the station tomorrow."
             },
             {
-              "id": "lemah",
-              "en": "weak"
+              "id": "Dekat dengan stasiun, tetapi tenang.",
+              "en": "It is near the station, but quiet."
             },
             {
-              "id": "terang, ceria",
-              "en": "bright, cheerful"
+              "id": "Paling lambat besok harus mengembalikan bukunya.",
+              "en": "You must return the book by tomorrow."
             }
           ],
           "answer": 0,
-          "key": "two-260-l03"
+          "key": "two-259-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["winter", "hou", "like-na"],
+          "words": ["today", "bank", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Saya lebih suka musim dingin.",
-            "en": "I like winter better."
+            "id": "Hari ini saya pergi ke bank.",
+            "en": "I'm going to the bank today."
           },
-          "choices": ["ふゆのほうがすきです", "おちゃのほうがすきです", "あきがいちばんすきです"],
+          "choices": [
+            "きょうぎんこうにいきます",
+            "きょうぎんこうにいきません",
+            "きょうぎんこうにいきました"
+          ],
           "answer": 0,
           "key": "two-258-l04"
         }
@@ -2045,15 +1890,15 @@
             "verbs2-words",
             "two-165-l03",
             "two-166-l06",
-            "two-167-l02",
-            "two-168-l09",
-            "two-170-l03",
-            "two-173-l06",
-            "two-174-l02",
-            "two-175-l09",
-            "two-172-l03",
-            "two-171-l02",
-            "two-180-l06"
+            "two-167-l09",
+            "two-170-l02",
+            "two-171-l03",
+            "two-172-l06",
+            "two-173-l09",
+            "two-176-l02",
+            "two-169-l03",
+            "two-177-l06",
+            "two-178-l09"
           ]
         },
         {
@@ -2095,7 +1940,6 @@
             "two-208-l06",
             "must-read",
             "two-212-l06",
-            "must-listen",
             "must-return-guided",
             "adverbs-words",
             "two-217-l04",
@@ -2111,14 +1955,14 @@
             "two-240-l06",
             "two-249-l02",
             "two-242-l06",
-            "two-250-l04",
-            "two-241-l06j",
             "two-252-l03",
+            "two-241-l06j",
+            "two-250-l04",
             "two-243-l06j",
             "two-255-l05",
             "two-253-l04",
             "two-254-l02",
-            "two-260-l03",
+            "two-259-l03",
             "two-258-l04"
           ]
         }
@@ -2218,70 +2062,20 @@
             [
               {
                 "pattern": "nakutemo",
-                "words": ["money", "pay-nakutemo"],
-                "jp": "おかねをはらわなくてもいいですか",
-                "meaning": {
-                  "id": "Apakah tidak perlu membayar?",
-                  "en": "Do I not need to pay?"
-                }
-              },
-              {
-                "pattern": "nakutemo",
-                "words": ["yes", "pay-nakutemo"],
-                "jp": "はい、はらわなくてもいいです",
-                "meaning": {
-                  "id": "Ya, tidak perlu membayar.",
-                  "en": "Yes, you do not need to pay."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "nakutemo",
-                "words": ["tomorrow", "company", "go-nakutemo"],
-                "jp": "あしたはかいしゃへいかなくてもいいです",
-                "meaning": {
-                  "id": "Besok tidak perlu pergi ke perusahaan.",
-                  "en": "You do not have to go to the company tomorrow."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "neednt-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "nakutemo",
-              "words": ["child", "money", "pay-nakutemo"],
-              "jp": "こどもはおかねをはらわなくてもいいです",
-              "meaning": {
-                "id": "Anak-anak tidak perlu membayar uang.",
-                "en": "Children do not have to pay money."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "nakutemo",
                 "words": ["child", "money", "pay-nakutemo"],
                 "jp": "こどもはおかねをはらわなくてもいいです",
                 "meaning": {
                   "id": "Anak-anak tidak perlu membayar uang.",
                   "en": "Children do not have to pay money."
                 }
-              }
-            ],
-            [
+              },
               {
                 "pattern": "nakutemo",
-                "words": ["here", "shoes", "take-off-nakutemo"],
-                "jp": "ここでくつをぬがなくてもいいです",
+                "words": ["yes", "take-off-nakutemo"],
+                "jp": "はい、ぬがなくてもいいです",
                 "meaning": {
-                  "id": "Di sini tidak perlu melepas sepatu.",
-                  "en": "You do not have to take off your shoes here."
+                  "id": "Ya, tidak perlu dilepas.",
+                  "en": "Yes, you do not have to take them off."
                 }
               }
             ],
@@ -2293,6 +2087,15 @@
                 "meaning": {
                   "id": "Apakah tidak perlu melepas sepatu?",
                   "en": "Do I not need to take off my shoes?"
+                }
+              },
+              {
+                "pattern": "nakutemo",
+                "words": ["here", "shoes", "take-off-nakutemo"],
+                "jp": "ここでくつをぬがなくてもいいです",
+                "meaning": {
+                  "id": "Di sini tidak perlu melepas sepatu.",
+                  "en": "You do not have to take off your shoes here."
                 }
               }
             ]
@@ -2416,6 +2219,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Apakah tidak perlu melepas sepatu?",
             "en": "Do I not need to take off my shoes?"
@@ -2428,6 +2232,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Di sini tidak perlu melepas sepatu.",
             "en": "You do not have to take off your shoes here."
@@ -2463,6 +2268,30 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "nakutemo"],
+          "jp": "くつをぬがなくてもいいですか",
+          "choices": [
+            {
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
+            },
+            {
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
+            },
+            {
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
+            }
+          ],
+          "answer": 0,
+          "key": "three-301-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["return-obj-nai"],
           "jp": "かえさない",
           "choices": [
@@ -2480,25 +2309,11 @@
             }
           ],
           "answer": 0,
-          "key": "three-305-l02"
+          "key": "three-304-l03"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["shoes", "take-off-nakutemo"],
-          "meaning": {
-            "id": "Apakah tidak perlu melepas sepatu?",
-            "en": "Do I not need to take off my shoes?"
-          },
-          "before": "くつ",
-          "after": "ぬがなくてもいいですか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "three-309-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["take-off-nai"],
           "jp": "ぬがない",
           "choices": [
@@ -2516,34 +2331,37 @@
             }
           ],
           "answer": 0,
-          "key": "three-311-l03"
+          "key": "three-312-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["pay-nakutemo"],
-          "jp": "はらわなくても",
+          "type": "L03",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["nakutemo", "ni-iku"],
+          "jp": "はい、みやじまへいきたいです",
           "choices": [
             {
-              "id": "tidak perlu membayar (...いいです)",
-              "en": "need not pay (...いいです)"
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
             },
             {
-              "id": "tidak perlu melepas (...いいです)",
-              "en": "need not take off (...いいです)"
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
-              "id": "harus mengembalikan (...なりません)",
-              "en": "must return (...なりません)"
+              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+              "en": "I go to Miyajima to see the shrine."
             }
           ],
           "answer": 0,
-          "key": "three-319-l02"
+          "key": "three-313-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["child", "money", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Anak-anak tidak perlu membayar uang.",
             "en": "Children do not have to pay money."
@@ -2568,6 +2386,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Di sini tidak perlu melepas sepatu.",
             "en": "You do not have to take off your shoes here."
@@ -2592,34 +2411,6 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["child", "money", "pay-nakutemo"],
-          "meaning": {
-            "id": "Anak-anak tidak perlu membayar uang.",
-            "en": "Children do not have to pay money."
-          },
-          "choices": [
-            "こどもはおかねをはらわなくてもいいです",
-            "はい、ぬがなくてもいいです",
-            "ここでくつをぬがなくてもいいです"
-          ],
-          "answer": 0,
-          "key": "three-332-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["train", "hou", "zutto", "fast-a"],
-          "meaning": {
-            "id": "Kereta jauh lebih cepat.",
-            "en": "The train is much faster."
-          },
-          "tokens": ["でんしゃ", "の", "ほう", "が", "ずっと", "はやい", "です"],
-          "distractors": ["いかなくても"],
-          "key": "three-336-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["pay-nai"],
           "meaning": {
             "id": "tidak membayar (bentuk ない)",
@@ -2632,14 +2423,20 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bus", "taxi", "zutto", "cheap"],
+          "words": ["child", "money", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "jp": "こどもはおかねをはらわなくてもいいです",
           "meaning": {
-            "id": "Bus jauh lebih murah daripada taksi.",
-            "en": "The bus is much cheaper than a taxi."
+            "id": "Anak-anak tidak perlu membayar uang.",
+            "en": "Children do not have to pay money."
           },
-          "tokens": ["バス", "は", "タクシー", "より", "ずっと", "やすい", "です"],
-          "distractors": ["かえさない"],
-          "key": "three-339-l06"
+          "decoys": [
+            {
+              "id": "bunga sakura",
+              "en": "cherry blossom"
+            }
+          ],
+          "key": "three-326-l06j"
         },
         {
           "kind": "drill",
@@ -2656,7 +2453,40 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["train", "bus", "dochira", "fast-a"],
+          "trains": "dochira",
+          "meaning": {
+            "id": "Antara kereta dan bus, mana yang lebih cepat?",
+            "en": "Between the train and the bus, which is faster?"
+          },
+          "tokens": ["でんしゃ", "と", "バス", "と", "どちら", "が", "はやい", "ですか"],
+          "distractors": ["ぬがなくても"],
+          "alternatives": [
+            ["でんしゃ", "と", "どちら", "が", "バス", "と", "はやい", "ですか"],
+            ["バス", "と", "でんしゃ", "と", "どちら", "が", "はやい", "ですか"],
+            ["バス", "と", "どちら", "が", "でんしゃ", "と", "はやい", "ですか"],
+            ["どちら", "が", "でんしゃ", "と", "バス", "と", "はやい", "ですか"],
+            ["どちら", "が", "バス", "と", "でんしゃ", "と", "はやい", "ですか"]
+          ],
+          "key": "three-336-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["take-off-nai"],
+          "meaning": {
+            "id": "tidak melepas (bentuk ない)",
+            "en": "not take off (ない-form)"
+          },
+          "choices": ["ぬがない", "かえさない", "はらわない"],
+          "answer": 0,
+          "key": "three-340-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Ya, tidak perlu dilepas.",
             "en": "Yes, you do not have to take them off."
@@ -2668,20 +2498,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["child", "money", "pay-nakutemo"],
-          "jp": "こどもはおかねをはらわなくてもいいです",
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": [null, "temoii"],
+          "jp": "ここでくつをぬがなくてもいいです",
           "choices": [
-            {
-              "id": "Anak-anak tidak perlu membayar uang.",
-              "en": "Children do not have to pay money."
-            },
-            {
-              "id": "Ya, tidak perlu dilepas.",
-              "en": "Yes, you do not have to take them off."
-            },
             {
               "id": "Di sini tidak perlu melepas sepatu.",
               "en": "You do not have to take off your shoes here."
+            },
+            {
+              "id": "Tidak melepas sepatu.",
+              "en": "Not taking off shoes."
+            },
+            {
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
             }
           ],
           "answer": 0,
@@ -2702,15 +2534,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n", "room", "narrow-a", "bright-a"],
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["nakutemo", "ni-iku"],
           "meaning": {
-            "id": "Kamar ini sempit, tetapi terang.",
-            "en": "This room is small, but bright."
+            "id": "Ya, saya ingin pergi ke Miyajima.",
+            "en": "Yes, I want to go to Miyajima."
           },
           "choices": [
-            "このへやはせまいですが、あかるいです",
-            "このドアをおしてください",
-            "このほんをかりてもいいですか"
+            "はい、みやじまへいきたいです",
+            "はい、ぬがなくてもいいです",
+            "みやじまへじんじゃをみにいきます"
           ],
           "answer": 0,
           "key": "three-369-l04"
@@ -2718,16 +2552,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "shoes", "take-off-nakutemo"],
-          "jp": "ここでくつをぬがなくてもいいです",
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "jp": "くつをぬがなくてもいいですか",
           "meaning": {
-            "id": "Di sini tidak perlu melepas sepatu.",
-            "en": "You do not have to take off your shoes here."
+            "id": "Apakah tidak perlu melepas sepatu?",
+            "en": "Do I not need to take off my shoes?"
           },
           "decoys": [
             {
-              "id": "khawatir",
-              "en": "worry, concern"
+              "id": "paspor",
+              "en": "passport"
             }
           ],
           "key": "three-362-l06j"
@@ -2735,41 +2570,39 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["narrow-a"],
-          "jp": "せまい",
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": [null, "temoii"],
+          "jp": "ここでくつをぬがなくてもいいです",
           "choices": [
             {
-              "id": "sempit",
-              "en": "narrow, cramped"
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             },
             {
-              "id": "sulit, susah",
-              "en": "difficult, hard"
+              "id": "Tidak melepas sepatu.",
+              "en": "Not taking off shoes."
             },
             {
-              "id": "kuat",
-              "en": "strong"
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
             }
           ],
           "answer": 0,
-          "key": "three-371-l03"
+          "key": "three-370-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["child", "money", "pay-nakutemo"],
-          "jp": "こどもはおかねをはらわなくてもいいです",
+          "words": ["train", "hou", "zutto", "fast-a"],
+          "trains": "dochira",
           "meaning": {
-            "id": "Anak-anak tidak perlu membayar uang.",
-            "en": "Children do not have to pay money."
+            "id": "Kereta jauh lebih cepat.",
+            "en": "The train is much faster."
           },
-          "decoys": [
-            {
-              "id": "bunga sakura",
-              "en": "cherry blossom"
-            }
-          ],
-          "key": "three-360-l06j"
+          "tokens": ["でんしゃ", "の", "ほう", "が", "ずっと", "はやい", "です"],
+          "distractors": ["いかなくても"],
+          "key": "three-363-l06"
         },
         {
           "key": "three-374-l05",
@@ -2779,40 +2612,6 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["here", "shoes", "take-off-nakutemo"],
-          "jp": "ここでくつをぬがなくてもいいです",
-          "choices": [
-            {
-              "id": "Di sini tidak perlu melepas sepatu.",
-              "en": "You do not have to take off your shoes here."
-            },
-            {
-              "id": "Ya, tidak perlu dilepas.",
-              "en": "Yes, you do not have to take them off."
-            },
-            {
-              "id": "Anak-anak tidak perlu membayar uang.",
-              "en": "Children do not have to pay money."
-            }
-          ],
-          "answer": 0,
-          "key": "three-370-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["take-off-nai"],
-          "meaning": {
-            "id": "tidak melepas (bentuk ない)",
-            "en": "not take off (ない-form)"
-          },
-          "choices": ["ぬがない", "かえさない", "はらわない"],
-          "answer": 0,
-          "key": "three-372-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["wide-a"],
           "jp": "ひろい",
           "choices": [
@@ -2830,7 +2629,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-373-l02"
+          "key": "three-371-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pay-nakutemo"],
+          "meaning": {
+            "id": "tidak perlu membayar (...いいです)",
+            "en": "need not pay (...いいです)"
+          },
+          "choices": ["はらわなくても", "いかなくても", "ずっと"],
+          "answer": 0,
+          "key": "three-372-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["narrow-a"],
+          "jp": "せまい",
+          "choices": [
+            {
+              "id": "sempit",
+              "en": "narrow, cramped"
+            },
+            {
+              "id": "sulit, susah",
+              "en": "difficult, hard"
+            },
+            {
+              "id": "kuat",
+              "en": "strong"
+            }
+          ],
+          "answer": 0,
+          "key": "three-381-l02"
         },
         {
           "kind": "drill",
@@ -2852,7 +2685,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-379-l03"
+          "key": "three-387-l03"
         }
       ],
       "sessions": [
@@ -2897,7 +2730,6 @@
             }
           ],
           "exercises": [
-            "neednt-read",
             "neednt-shoes-guided",
             "nai3-words",
             "three-298-l02",
@@ -2905,10 +2737,10 @@
             "three-302-l09",
             "neednt-pay-guided",
             "three-297-l03",
-            "three-305-l02",
-            "three-309-l09",
-            "three-311-l03",
-            "three-319-l02"
+            "three-301-l02",
+            "three-304-l03",
+            "three-312-l02",
+            "three-313-l03"
           ]
         },
         {
@@ -2925,11 +2757,11 @@
             "neednt-listen",
             "neednt-more",
             "must-words",
-            "three-332-l04",
-            "three-336-l06",
             "three-334-l04",
-            "three-339-l06",
-            "three-337-l04"
+            "three-326-l06j",
+            "three-337-l04",
+            "three-336-l06",
+            "three-340-l04"
           ]
         },
         {
@@ -2940,13 +2772,13 @@
             "three-361-l06",
             "three-369-l04",
             "three-362-l06j",
-            "three-371-l03",
-            "three-360-l06j",
-            "three-374-l05",
             "three-370-l03",
+            "three-363-l06",
+            "three-374-l05",
+            "three-371-l03",
             "three-372-l04",
-            "three-373-l02",
-            "three-379-l03"
+            "three-381-l02",
+            "three-387-l03"
           ]
         }
       ]
@@ -3037,56 +2869,6 @@
           ]
         },
         {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "naide",
-              "words": ["sakura", "flower", "touch-nai"],
-              "jp": "さくらのはなにさわらないでください",
-              "meaning": {
-                "id": "Tolong jangan menyentuh bunga sakura.",
-                "en": "Please do not touch the cherry blossoms."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "naide",
-                "words": ["sakura", "flower", "touch-nai"],
-                "jp": "さくらのはなにさわらないでください",
-                "meaning": {
-                  "id": "Tolong jangan menyentuh bunga sakura.",
-                  "en": "Please do not touch the cherry blossoms."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["passport", "forget-nai"],
-                "jp": "パスポートをわすれないでください",
-                "meaning": {
-                  "id": "Tolong jangan lupa paspornya.",
-                  "en": "Please do not forget your passport."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "naide",
-                "words": ["worry-nai"],
-                "jp": "しんぱいしないでください",
-                "meaning": {
-                  "id": "Tolong jangan khawatir.",
-                  "en": "Please do not worry."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "naide-transfer",
           "kind": "write",
           "target": "naide",
@@ -3126,6 +2908,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["money", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Apakah tidak perlu membayar?",
             "en": "Do I not need to pay?"
@@ -3137,34 +2920,37 @@
         {
           "key": "four-415-l05",
           "kind": "match",
-          "words": ["pay-nakutemo", "take-off-nakutemo", "go-nakutemo", "many-a"]
+          "words": ["go-nakutemo", "many-a", "few-a", "wide-a"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hanami"],
-          "jp": "はなみ",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "tai"],
+          "jp": "はい、はらわなくてもいいです",
           "choices": [
             {
-              "id": "melihat bunga sakura",
-              "en": "cherry blossom viewing"
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
             },
             {
-              "id": "pasti, selalu",
-              "en": "certainly, without fail"
+              "id": "Apakah tidak perlu membayar?",
+              "en": "Do I not need to pay?"
             },
             {
-              "id": "khawatir",
-              "en": "worry, concern"
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
             }
           ],
           "answer": 0,
-          "key": "four-416-l03"
+          "key": "four-411-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["money", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
             "id": "Apakah tidak perlu membayar?",
             "en": "Do I not need to pay?"
@@ -3200,115 +2986,57 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["coffee", "tea", "dochira", "like-na"],
+          "words": ["bus", "taxi", "zutto", "cheap"],
+          "trains": "yori",
           "meaning": {
-            "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
-            "en": "Between coffee and tea, which do you prefer?"
+            "id": "Bus jauh lebih murah daripada taksi.",
+            "en": "The bus is much cheaper than a taxi."
           },
-          "tokens": ["コーヒー", "と", "おちゃ", "と", "どちら", "が", "すき", "ですか"],
+          "tokens": ["バス", "は", "タクシー", "より", "ずっと", "やすい", "です"],
           "distractors": ["さくら"],
-          "alternatives": [
-            ["コーヒー", "と", "どちら", "が", "おちゃ", "と", "すき", "ですか"],
-            ["おちゃ", "と", "コーヒー", "と", "どちら", "が", "すき", "ですか"],
-            ["おちゃ", "と", "どちら", "が", "コーヒー", "と", "すき", "ですか"],
-            ["どちら", "が", "コーヒー", "と", "おちゃ", "と", "すき", "ですか"],
-            ["どちら", "が", "おちゃ", "と", "コーヒー", "と", "すき", "ですか"]
-          ],
-          "key": "four-425-l06"
+          "key": "four-424-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["passport"],
-          "jp": "パスポート",
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "nakutemo"],
+          "jp": "くつをぬがなくてもいいですか",
           "choices": [
             {
-              "id": "paspor",
-              "en": "passport"
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
             },
             {
-              "id": "pasti, selalu",
-              "en": "certainly, without fail"
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
             },
             {
-              "id": "aturan",
-              "en": "rule"
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             }
           ],
           "answer": 0,
-          "key": "four-422-l03"
+          "key": "four-418-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["money", "pay-nakutemo"],
-          "meaning": {
-            "id": "Apakah tidak perlu membayar?",
-            "en": "Do I not need to pay?"
-          },
-          "choices": [
-            "おかねをはらわなくてもいいですか",
-            "はい、はらわなくてもいいです",
-            "こどもはおかねをはらわなくてもいいです"
-          ],
-          "answer": 0,
-          "key": "four-440-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "tai"],
           "meaning": {
             "id": "Ya, tidak perlu membayar.",
             "en": "Yes, you do not need to pay."
           },
-          "tokens": ["はい、", "はらわなくても", "いいです"],
-          "distractors": ["はなみ"],
-          "key": "four-441-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["forget-v"],
-          "jp": "わすれる",
           "choices": [
-            {
-              "id": "lupa",
-              "en": "to forget"
-            },
-            {
-              "id": "mengingat, menghafal",
-              "en": "to remember, to memorize"
-            },
-            {
-              "id": "mendaki",
-              "en": "to climb"
-            }
+            "はい、はらわなくてもいいです",
+            "おかねをはらわなくてもいいですか",
+            "はい、みやじまへいきたいです"
           ],
           "answer": 0,
-          "key": "four-480-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["passport"],
-          "jp": "パスポート",
-          "choices": [
-            {
-              "id": "paspor",
-              "en": "passport"
-            },
-            {
-              "id": "pasti, selalu",
-              "en": "certainly, without fail"
-            },
-            {
-              "id": "aturan",
-              "en": "rule"
-            }
-          ],
-          "answer": 0,
-          "key": "four-482-l02"
+          "key": "four-440-l04"
         },
         {
           "kind": "write",
@@ -3324,13 +3052,81 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hanami"],
+          "type": "L06",
+          "words": ["coffee", "tea", "dochira", "like-na"],
+          "trains": "dochira",
           "meaning": {
-            "id": "melihat bunga sakura",
-            "en": "cherry blossom viewing"
+            "id": "Antara kopi dan teh, mana yang lebih kamu suka?",
+            "en": "Between coffee and tea, which do you prefer?"
           },
-          "choices": ["はなみ", "かならず", "しんぱい"],
+          "tokens": ["コーヒー", "と", "おちゃ", "と", "どちら", "が", "すき", "ですか"],
+          "distractors": ["さくら"],
+          "alternatives": [
+            ["コーヒー", "と", "どちら", "が", "おちゃ", "と", "すき", "ですか"],
+            ["おちゃ", "と", "コーヒー", "と", "どちら", "が", "すき", "ですか"],
+            ["おちゃ", "と", "どちら", "が", "コーヒー", "と", "すき", "ですか"],
+            ["どちら", "が", "コーヒー", "と", "おちゃ", "と", "すき", "ですか"],
+            ["どちら", "が", "おちゃ", "と", "コーヒー", "と", "すき", "ですか"]
+          ],
+          "key": "four-445-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "tai"],
+          "jp": "はい、ぬがなくてもいいです",
+          "choices": [
+            {
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
+            },
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            }
+          ],
+          "answer": 0,
+          "key": "four-475-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "tai"],
+          "jp": "はい、はらわなくてもいいです",
+          "choices": [
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Apakah tidak perlu membayar?",
+              "en": "Do I not need to pay?"
+            },
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            }
+          ],
+          "answer": 0,
+          "key": "four-477-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sakura"],
+          "meaning": {
+            "id": "bunga sakura",
+            "en": "cherry blossom"
+          },
+          "choices": ["さくら", "かならず", "ぜんぶ"],
           "answer": 0,
           "key": "four-443-l04"
         },
@@ -3338,25 +3134,89 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tea", "hou", "like-na"],
+          "trains": "dochira",
           "meaning": {
             "id": "Saya lebih suka teh.",
             "en": "I prefer tea."
           },
           "tokens": ["おちゃ", "の", "ほう", "が", "すき", "です"],
           "distractors": ["さくら"],
-          "key": "four-445-l06"
+          "key": "four-449-l06"
         },
         {
-          "kind": "write",
-          "target": "nakutemo",
-          "prompt": {
-            "id": "Tulis: “Ya, tidak perlu membayar.”",
-            "en": "Write: “Yes, you do not need to pay.”"
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanami"],
+          "jp": "はなみ",
+          "choices": [
+            {
+              "id": "melihat bunga sakura",
+              "en": "cherry blossom viewing"
+            },
+            {
+              "id": "pasti, selalu",
+              "en": "certainly, without fail"
+            },
+            {
+              "id": "khawatir",
+              "en": "worry, concern"
+            }
+          ],
+          "answer": 0,
+          "key": "four-482-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
+          "meaning": {
+            "id": "Tolong jangan khawatir.",
+            "en": "Please do not worry."
           },
-          "accept": ["^(?:はい)(?:はらわなくても|払わなくても)いいです$"],
-          "example": "はい、はらわなくてもいいです",
-          "words": ["yes", "pay-nakutemo"],
-          "key": "four-446-l07"
+          "choices": [
+            "しんぱいしないでください",
+            "つめたいのみものをのまないでください",
+            "パスポートをわすれないでください"
+          ],
+          "answer": 0,
+          "key": "four-444-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sakura"],
+          "jp": "さくら",
+          "choices": [
+            {
+              "id": "bunga sakura",
+              "en": "cherry blossom"
+            },
+            {
+              "id": "pasti, selalu",
+              "en": "certainly, without fail"
+            },
+            {
+              "id": "semuanya",
+              "en": "all, everything"
+            }
+          ],
+          "answer": 0,
+          "key": "four-480-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "new", "camera", "want-thing"],
+          "trains": "hoshii",
+          "meaning": {
+            "id": "Saya ingin kamera baru.",
+            "en": "I want a new camera."
+          },
+          "tokens": ["わたし", "は", "あたらしい", "カメラ", "が", "ほしい", "です"],
+          "distractors": ["はな"],
+          "key": "four-452-l06"
         },
         {
           "kind": "drill",
@@ -3366,46 +3226,6 @@
           "choices": ["はな", "かならず", "しんぱい"],
           "answer": 0,
           "key": "four-483-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["passport"],
-          "meaning": {
-            "id": "paspor",
-            "en": "passport"
-          },
-          "choices": ["パスポート", "かならず", "ルール"],
-          "answer": 0,
-          "key": "four-447-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "new", "camera", "want-thing"],
-          "meaning": {
-            "id": "Saya ingin kamera baru.",
-            "en": "I want a new camera."
-          },
-          "tokens": ["わたし", "は", "あたらしい", "カメラ", "が", "ほしい", "です"],
-          "distractors": ["はな"],
-          "key": "four-449-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["passport", "forget-nai"],
-          "meaning": {
-            "id": "Tolong jangan lupa paspornya.",
-            "en": "Please do not forget your passport."
-          },
-          "choices": [
-            "パスポートをわすれないでください",
-            "つめたいのみものをのまないでください",
-            "さくらのはなにさわらないでください"
-          ],
-          "answer": 0,
-          "key": "four-448-l04"
         }
       ],
       "sessions": [
@@ -3413,34 +3233,33 @@
           "cards": [],
           "exercises": [
             "mix-listen",
-            "mix-read",
             "naide-transfer",
             "four-412-l06",
             "four-415-l05",
             "must-transfer",
-            "four-416-l03",
+            "four-411-l03",
             "four-414-l09",
             "four-417-l02",
             "neednt-transfer",
-            "four-425-l06",
-            "four-422-l03"
+            "four-424-l06",
+            "four-418-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-440-l04",
-            "four-441-l06",
-            "four-480-l03",
-            "four-482-l02",
             "four-442-l07",
-            "four-443-l04",
             "four-445-l06",
-            "four-446-l07",
-            "four-483-l02j",
-            "four-447-l04",
+            "four-475-l03",
+            "four-477-l02",
+            "four-443-l04",
             "four-449-l06",
-            "four-448-l04"
+            "four-482-l02",
+            "four-444-l04",
+            "four-480-l03",
+            "four-452-l06",
+            "four-483-l02j"
           ]
         }
       ]
@@ -3538,31 +3357,40 @@
             [
               {
                 "pattern": "nakutemo",
-                "words": ["money", "pay-nakutemo"],
-                "jp": "おかねをはらわなくてもいいですか",
+                "words": ["child", "money", "pay-nakutemo"],
+                "jp": "こどもはおかねをはらわなくてもいいです",
                 "meaning": {
-                  "id": "Apakah tidak perlu membayar?",
-                  "en": "Do I not need to pay?"
+                  "id": "Anak-anak tidak perlu membayar uang.",
+                  "en": "Children do not have to pay money."
                 }
               },
               {
                 "pattern": "nakutemo",
-                "words": ["yes", "pay-nakutemo"],
-                "jp": "はい、はらわなくてもいいです",
+                "words": ["yes", "take-off-nakutemo"],
+                "jp": "はい、ぬがなくてもいいです",
                 "meaning": {
-                  "id": "Ya, tidak perlu membayar.",
-                  "en": "Yes, you do not need to pay."
+                  "id": "Ya, tidak perlu dilepas.",
+                  "en": "Yes, you do not have to take them off."
                 }
               }
             ],
             [
               {
                 "pattern": "nakutemo",
-                "words": ["child", "money", "pay-nakutemo"],
-                "jp": "こどもはおかねをはらわなくてもいいです",
+                "words": ["shoes", "take-off-nakutemo"],
+                "jp": "くつをぬがなくてもいいですか",
                 "meaning": {
-                  "id": "Anak-anak tidak perlu membayar uang.",
-                  "en": "Children do not have to pay money."
+                  "id": "Apakah tidak perlu melepas sepatu?",
+                  "en": "Do I not need to take off my shoes?"
+                }
+              },
+              {
+                "pattern": "nakutemo",
+                "words": ["here", "shoes", "take-off-nakutemo"],
+                "jp": "ここでくつをぬがなくてもいいです",
+                "meaning": {
+                  "id": "Di sini tidak perlu melepas sepatu.",
+                  "en": "You do not have to take off your shoes here."
                 }
               }
             ]
@@ -3571,28 +3399,29 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["birthday", "present", "want-thing"],
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Saat ulang tahun saya ingin hadiah.",
-            "en": "I want a present for my birthday."
+            "id": "Ya, tidak perlu membayar.",
+            "en": "Yes, you do not need to pay."
           },
-          "tokens": ["たんじょうび", "に", "プレゼント", "が", "ほしい", "です"],
-          "distractors": ["パスポート"],
-          "alternatives": [["プレゼント", "が", "たんじょうび", "に", "ほしい", "です"]],
+          "tokens": ["はい、", "はらわなくても", "いいです"],
+          "distractors": ["はなみ"],
           "key": "palm-484-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["worry-nai"],
+          "words": ["every-day", "medicine", "drink-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Tolong jangan khawatir.",
-            "en": "Please do not worry."
+            "id": "Setiap hari harus minum obat.",
+            "en": "You must take medicine every day."
           },
           "choices": [
-            "しんぱいしないでください",
-            "つめたいのみものをのまないでください",
-            "パスポートをわすれないでください"
+            "まいにちくすりをのまなければなりません",
+            "まいにちくすりをのまなくてもいいです",
+            "まいにちくすりをのまなければなります"
           ],
           "answer": 0,
           "key": "palm-486-l04"
@@ -3600,20 +3429,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["every-day", "medicine", "drink-nakereba"],
-          "jp": "まいにちくすりをのまなければなりません",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "nakutemo"],
+          "jp": "ここにはいってもいいですか",
           "choices": [
             {
-              "id": "Setiap hari harus minum obat.",
-              "en": "You must take medicine every day."
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
             },
             {
-              "id": "Semuanya harus dikembalikan.",
-              "en": "You must return everything."
+              "id": "Bolehkah saya meminjam buku ini?",
+              "en": "May I borrow this book?"
             },
             {
-              "id": "Saya bernyanyi setiap hari.",
-              "en": "I sing songs every day."
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             }
           ],
           "answer": 0,
@@ -3622,20 +3453,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["all-n", "return-nakereba"],
-          "jp": "ぜんぶかえさなければなりません",
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "tai"],
+          "jp": "はい、ぬがなくてもいいです",
           "choices": [
             {
-              "id": "Semuanya harus dikembalikan.",
-              "en": "You must return everything."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
-              "id": "Paling lambat besok harus mengembalikan bukunya.",
-              "en": "You must return the book by tomorrow."
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
             },
             {
-              "id": "Setiap hari harus minum obat.",
-              "en": "You must take medicine every day."
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
             }
           ],
           "answer": 0,
@@ -3644,27 +3477,30 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["now-t", "most", "want-thing"],
+          "words": ["birthday", "present", "want-thing"],
+          "trains": "hoshii",
           "meaning": {
-            "id": "Sekarang apa yang paling kamu inginkan?",
-            "en": "What do you want most right now?"
+            "id": "Saat ulang tahun saya ingin hadiah.",
+            "en": "I want a present for my birthday."
           },
-          "tokens": ["いま", "なにが", "いちばん", "ほしい", "ですか"],
-          "distractors": ["はな"],
+          "tokens": ["たんじょうび", "に", "プレゼント", "が", "ほしい", "です"],
+          "distractors": ["パスポート"],
+          "alternatives": [["プレゼント", "が", "たんじょうび", "に", "ほしい", "です"]],
           "key": "palm-488-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sakura", "flower", "touch-nai"],
+          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Tolong jangan menyentuh bunga sakura.",
-            "en": "Please do not touch the cherry blossoms."
+            "id": "Paling lambat besok harus mengembalikan bukunya.",
+            "en": "You must return the book by tomorrow."
           },
           "choices": [
-            "さくらのはなにさわらないでください",
-            "つめたいのみものをのまないでください",
-            "パスポートをわすれないでください"
+            "あしたまでにほんをかえさなければなりません",
+            "あしたまでにほんをかえさなくてもいいです",
+            "あしたまでにほんをかえさなければなります"
           ],
           "answer": 0,
           "key": "palm-490-l04"
@@ -3672,20 +3508,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
-          "jp": "あしたまでにほんをかえさなければなりません",
+          "words": ["this-n", "book", "borrow-te"],
+          "trains": "temoii",
+          "choiceTrains": ["nakereba", null],
+          "jp": "このほんをかりてもいいですか",
           "choices": [
+            {
+              "id": "Bolehkah saya meminjam buku ini?",
+              "en": "May I borrow this book?"
+            },
             {
               "id": "Paling lambat besok harus mengembalikan bukunya.",
               "en": "You must return the book by tomorrow."
             },
             {
-              "id": "Semuanya harus dikembalikan.",
-              "en": "You must return everything."
-            },
-            {
-              "id": "Besok saya pergi ke stasiun.",
-              "en": "I'm going to the station tomorrow."
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
             }
           ],
           "answer": 0,
@@ -3694,20 +3532,21 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["here", "shoes", "take-off-nakutemo"],
-          "jp": "ここでくつをぬがなくてもいいです",
+          "words": ["shoes", "take-off-nai"],
+          "choiceTrains": ["nakutemo", "nakutemo"],
+          "jp": "くつをぬがない",
           "choices": [
+            {
+              "id": "Tidak melepas sepatu.",
+              "en": "Not taking off shoes."
+            },
+            {
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
+            },
             {
               "id": "Di sini tidak perlu melepas sepatu.",
               "en": "You do not have to take off your shoes here."
-            },
-            {
-              "id": "Ya, tidak perlu membayar.",
-              "en": "Yes, you do not need to pay."
-            },
-            {
-              "id": "Ya, tidak perlu dilepas.",
-              "en": "Yes, you do not have to take them off."
             }
           ],
           "answer": 0,
@@ -3904,15 +3743,16 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cold", "drink", "drink-nai"],
+          "words": ["all-n", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Tolong jangan minum minuman dingin.",
-            "en": "Please do not drink cold drinks."
+            "id": "Semuanya harus dikembalikan.",
+            "en": "You must return everything."
           },
           "choices": [
-            "つめたいのみものをのまないでください",
-            "さくらのはなにさわらないでください",
-            "つめたいなにかをのみたいです"
+            "ぜんぶかえさなければなりません",
+            "ぜんぶかえさなくてもいいです",
+            "ぜんぶかえさなければなります"
           ],
           "answer": 0,
           "key": "review-516-l04"
@@ -3920,32 +3760,35 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["next-week", "miyajima", "go-tai"],
+          "words": ["now-t", "most", "want-thing"],
+          "trains": "hoshii",
           "meaning": {
-            "id": "Minggu depan saya ingin pergi ke Miyajima.",
-            "en": "I want to go to Miyajima next week."
+            "id": "Sekarang apa yang paling kamu inginkan?",
+            "en": "What do you want most right now?"
           },
-          "tokens": ["らいしゅう", "みやじま", "へ", "いきたい", "です"],
-          "distractors": ["わすれる"],
+          "tokens": ["いま", "なにが", "いちばん", "ほしい", "ですか"],
+          "distractors": ["はな"],
           "key": "review-518-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shoes", "take-off-nakutemo"],
-          "jp": "くつをぬがなくてもいいですか",
+          "words": ["here", "sit-te"],
+          "trains": "te-form",
+          "choiceTrains": ["nakutemo", "temoii"],
+          "jp": "ここにすわってください",
           "choices": [
             {
-              "id": "Apakah tidak perlu melepas sepatu?",
-              "en": "Do I not need to take off my shoes?"
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
             },
             {
-              "id": "Ya, tidak perlu membayar.",
-              "en": "Yes, you do not need to pay."
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             },
             {
-              "id": "Ya, tidak perlu dilepas.",
-              "en": "Yes, you do not have to take them off."
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
             }
           ],
           "answer": 0,
@@ -3953,15 +3796,27 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["forget-v"],
-          "meaning": {
-            "id": "lupa",
-            "en": "to forget"
-          },
-          "choices": ["わすれる", "おぼえる", "のぼる"],
+          "type": "L02",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["nakutemo", "ni-iku"],
+          "jp": "はい、みやじまへいきたいです",
+          "choices": [
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            },
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+              "en": "I go to Miyajima to see the shrine."
+            }
+          ],
           "answer": 0,
-          "key": "review-520-l04"
+          "key": "review-517-l02"
         }
       ],
       "sessions": [
@@ -3983,7 +3838,7 @@
             "review-words-nai3",
             "review-519-l03",
             "review-words-must",
-            "review-520-l04"
+            "review-517-l02"
           ]
         }
       ]
