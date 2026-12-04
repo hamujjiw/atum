@@ -1,7 +1,7 @@
 # Rancangan N4 48 Paw
 
 Status: **disetujui** pemilik pada 3 Desember 2026 ("gedein, banyakin pawnya"; susunan Okayama 24 Paw di bagian 3:
-"oke Okayama 24"). Kobe 61–84 menyusul dengan pola sisa N4 (bagian 4).
+"oke Okayama 24"). Susunan Kobe 24 Paw di bagian 4 disetujui pada hari yang sama (pilihan B, tujuh tukaran pola).
 
 ## 1. Keputusan
 
@@ -41,13 +41,12 @@ pengguna yang membuka Paw Okayama, jadi isi dan id item Okayama boleh berubah; N
 - Urutan pola dan kanji sama dengan susunan lama (beban naik tetap halus); tiap tahap lama (2 Paw) menjadi 3 Paw baru,
   jadi Okayama punya 12 tahap. Ujian kota dan pamitan ada di akhir Paw 60.
 - Dibangun oleh `tools/content-generator/n4/okayama24.py` dari spesifikasi lama `n4/paw37.py` sampai `paw52.py`.
-- Pola dari Tabel 4 Penyelarasan (について, によると, として, おかげで, せいで, ようとする, ことにする, ことにしている,
-  ことになる, ことになっている, うちに, かわりに, dan seterusnya) pindah ke Kobe (bagian 4).
+- Sebagian pola dari Tabel 4 Penyelarasan kembali ke N4 di Kobe (bagian 4); sisanya tetap calon pembuka N3.
 
 | Tahap | Paw | Pola baru 1 | Pola baru 2 | Ulang | Kanji |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 37 | んです | んですか | ulang N5 (です・ます, て-form) | 岡 道 近 遠 |
-| 1 | 38 | んですが | potensial | んですか | 乗 降 作 料 |
+| 1 | 37 | んです | んですか | — | 岡 道 近 遠 |
+| 1 | 38 | んですが | potensial | — | 乗 降 作 料 |
 | 2 | 39 | potensial negatif | もう〜ません・よかったら | んですか | 理 味 肉 桃 |
 | 2 | 40 | ながら | し〜し | potensial | 音 楽 静 便 |
 | 3 | 41 | それに・から | てあります | もう〜ません・よかったら | 利 室 開 閉 |
@@ -73,20 +72,62 @@ pengguna yang membuka Paw Okayama, jadi isi dan id item Okayama boleh berubah; N
 
 Judul Paw ada di `TITLES` pada `okayama24.py`; judul tahap di `t.home.okayamaPawStages`.
 
-## 4. Kobe tahap 1–12 (Paw 61–84)
+## 4. Kobe 24 Paw (Paw 61–84)
 
-Delapan tahap Kobe di `Pemetaan_Kobe_N4_atum.md` tetap urutannya dan menjadi tahap 1–8 (Paw 61–76). Empat tahap
-tambahan (Paw 77–84) sebelum pamitan:
+Keputusan pemilik 3 Desember 2026 (lewat pilot): Kobe memakai cara yang sama dengan Okayama 24 (pilihan B).
 
-| Tahap | Paw | Situasi | Pola |
-| --- | --- | --- | --- |
-| 9 | 77–78 | les memasak dan kebiasaan sehat | ば〜ほど; ほど〜ない; てばかりいる; ずに |
-| 10 | 79–80 | rapat warga dan aturan apartemen | べきだ・べきではない; としたら; ulang pasif dan kausatif (Okayama tahap 6) |
-| 11 | 81–82 | jalan-jalan sore dengan teman, cerita lama | っけ; なんか; っぽい; っぱなし |
-| 12 | 83–84 | perpisahan dan persiapan ke kota berikutnya | たびに; ついでに; isi lama Paw 68 (ばよかった, といい, のに) |
+- Rancangan Kobe di `Pemetaan_Kobe_N4_atum.md` punya 48 pola dan 96 kanji (tidak ada yang sudah diajarkan di N5 atau
+  Okayama). Tiap Paw mengenalkan **2 pola** dan **4 kanji** dengan urutan yang sama, jari 3 mengulang satu pola dari
+  Paw sebelumnya, dan 12 tahap masing-masing 2 Paw. Situasi mengikuti Pemetaan (apartemen, sampah, tetangga, paket,
+  rumah hangat, klinik, Rokko, cuaca, balai warga, kereta, siaga bencana, kerja bakti, kafe, Kitano, nabe,
+  perpisahan).
+- Tujuh slot Pemetaan diganti pola Tabel 4 yang kembali ke N4 (ditebalkan di tabel):
 
-Pembagian di tabel 3 dan 4 masih usulan: diperiksa lagi terhadap daftar N4 di Penyelarasan bagian 2 supaya tidak ada
-pola N4 sehari-hari yang terlewat, dan pola yang lebih tepat di N3 tetap di Tabel 4.
+  | Slot Pemetaan | Diganti |
+  | --- | --- |
+  | てすみません | おかげで・せいで |
+  | てくれてありがとう | について・によると |
+  | Vて (minta santai) | ようとする |
+  | とか | ことにしている |
+  | おきに | うちに |
+  | から作る・でできている | かわりに |
+  | って (kutipan) | としたら |
+
+- Pola yang keluar boleh tetap muncul sebagai ungkapan di obrolan, tanpa kartu pola dan tanpa diuji sebagai pola.
+- Sisa Tabel 4 (べきだ・べきではない, ば〜ほど, ほど〜ない, ほど・くらい (derajat), っけ, なんか, っぽい, っぱなし, てばかりいる, ずに, たびに,
+  ついでに, として, によって, ことになっている, わけだ, もう少しで〜ところだった, ようとしない) menjadi calon pembuka N3.
+- Spesifikasi `n4/paw61.py` sampai `paw68.py` (Pemetaan tahap 1–4) dipakai ulang; Pemetaan tahap 5–8 ditulis baru,
+  lalu semuanya dipecah oleh `n4/kobe24.py` seperti `okayama24.py`.
+
+| Tahap | Paw | Judul | Pola baru 1 | Pola baru 2 | Ulang | Kanji |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 61 | Mulai tinggal di Kobe | ことにする | ことになる | — | 住 家 部 屋 |
+| 1 | 62 | Jadwal dan kebiasaan baru | 予定だ | ようにしている | — | 町 所 守 貸 |
+| 2 | 63 | Aturan sampah | ようにしてください | までに | ことになる | 場 捨 返 借 |
+| 2 | 64 | Minta tolong tetangga | てほしい・ないでほしい | てくれない・てもらえない | ようにしている | 隣 親 荷 思 |
+| 3 | 65 | Pesan dan dugaan | ように言われた | はずだ | までに | 伝 遅 違 必 |
+| 3 | 66 | Paket salah alamat | はずがない | しか〜ない | てくれない・てもらえない | 方 冷 温 消 |
+| 4 | 67 | Rumah tetap hangat | くする・にする | まま | はずだ | 寝 窓 医 者 |
+| 4 | 68 | Ke klinik | 間 | ことがある | しか〜ない | 痛 悪 元 心 |
+| 5 | 69 | Gejala dan pelabuhan | がする | ないで | まま | 海 港 景 登 |
+| 5 | 70 | Mendaki Rokko | 見える | だけで | ことがある | 色 寒 暑 続 |
+| 6 | 71 | Cuaca mulai berubah | 形容詞+さ | V始める・続ける・終わる | ないで | 動 止 変 暗 |
+| 6 | 72 | Hujan tiba-tiba | V出す | てくる・ていく | だけで | 案 内 定 説 |
+| 7 | 73 | Papan balai warga | と言われている | ということ | V始める・続ける・終わる | 明 集 建 公 |
+| 7 | 74 | Pengumuman dan kereta | 以外 | てよかった | てくる・ていく | 合 転 自 走 |
+| 8 | 75 | Hampir ketinggalan kereta | **おかげで・せいで** | Vて・Nで (sebab) | ということ | 事 故 全 立 |
+| 8 | 76 | Siaga bencana | 場合は | 必要がある | てよかった | 危 険 逃 要 |
+| 9 | 77 | Latihan dan kerja bakti | 命令形 | させられる | Vて・Nで (sebab) | 地 洗 起 忙 |
+| 9 | 78 | Kerja bakti | V直す | **について・によると** | 必要がある | 仕 業 写 真 |
+| 10 | 79 | Ngobrol di kafe | **ようとする** | **としたら** | させられる | 映 洋 有 私 |
+| 10 | 80 | Kebiasaan dan Kitano | **ことにしている** | みたいなN・らしい | について・によると | 歌 春 夏 秋 |
+| 11 | 81 | Jalan-jalan di Kitano | に見える | がる・たがる | としたら | 冬 服 妹 野 |
+| 11 | 82 | Masak nabe | **うちに** | **かわりに** | みたいなN・らしい | 菜 切 飯 持 |
+| 12 | 83 | Sesudah makan | Vた後で | ばよかった | がる・たがる | 品 昼 神 戸 |
+| 12 | 84 | Sampai jumpa, Kobe | といい | のに (padahal) | かわりに | 残 念 世 迎 |
+
+Kanji yang kata pembawanya baru dikenalkan di Paw sesudahnya digeser ke Paw itu (G33), jadi urutan kanji sedikit
+berbeda dari Pemetaan; tiap Paw tetap 4 kanji. Paw pertama dan kedua tiap kota belum punya pola ulang.
 
 ## 5. Kepadatan dan Cetak Biru
 
@@ -117,4 +158,5 @@ pola N4 sehari-hari yang terlewat, dan pola yang lebih tepat di N3 tetap di Tabe
    #176).
 3. Okayama 24 Paw: susunan ulang 37–60 lewat `okayama24.py`, kanji 4 per Paw, judul tahap 9–12, suara (PR 1); ujian kota
    dan tes tiket (PR 2); obrolan, cerita, surat, dan papan per 12 tahap (PR 3).
-4. Kobe 61–84 dengan pola Tabel 4 dan sisa N4, lalu rilis Kobe (PR 4 dan seterusnya).
+4. Pemilik menyetujui tabel bagian 4 (selesai, 3 Desember 2026, pilihan B).
+5. Kobe 61–84 lewat `kobe24.py`, lalu rilis Kobe (PR 4 dan seterusnya).
