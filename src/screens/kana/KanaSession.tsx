@@ -25,6 +25,7 @@ export function KanaSession({ mode }: { mode: Mode }) {
   const { srs, progress, user } = useAppState()
   const view = useCourseView()
   const kanaScript = scriptOf(script)
+  const admin = useAdmin()
   const [plan] = useState(() => {
     if (kanaScript === 'kanji')
       return planKanjiSession(
@@ -33,10 +34,13 @@ export function KanaSession({ mode }: { mode: Mode }) {
         itemsById,
         citySigns,
         srs.kanji,
-        availableKanji(kanjiOrder(itemsById), course, progress, [
-          view.currentUnitId,
-          view.currentLessonId,
-        ]),
+        availableKanji(
+          kanjiOrder(itemsById),
+          course,
+          progress,
+          [view.currentUnitId, view.currentLessonId],
+          admin,
+        ),
       )
     return kanaScript
       ? planKanaSession(
@@ -52,7 +56,6 @@ export function KanaSession({ mode }: { mode: Mode }) {
   })
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
 
-  const admin = useAdmin()
   const back = () => navigate('/kana', { replace: true, state: { script: kanaScript } })
 
   if (kanaScript === 'kanji' && !admin && !kanaPassed(progress.kana))
