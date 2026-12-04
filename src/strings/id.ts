@@ -64,6 +64,7 @@ export const t = {
   },
   pawCourse: {
     locked: (title: string) => `Selesaikan telapak ${title} dulu.`,
+    unreleased: 'Paw ini belum rilis.',
     mastered: (n: number) => `Paw ${String(n).padStart(2, '0')} selesai!`,
     productionRetry: 'Coba lagi tugas ketiknya.',
     clarify: 'Tulis satu kalimat pendek.',

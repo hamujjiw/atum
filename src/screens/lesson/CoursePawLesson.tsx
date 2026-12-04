@@ -14,7 +14,7 @@ import {
   type CoursePawStep,
 } from '@/domain/pawCourse'
 import { useAdmin } from '@/hooks/useAdmin'
-import { nextIncompletePawId, PAW_MAP_CITIES, pawCityPaws } from '@/domain/pawMap'
+import { nextIncompletePawId, PAW_MAP_CITIES, pawCityPaws, pawReleased } from '@/domain/pawMap'
 import { useAppState } from '@/hooks/useAppState'
 import { itemsById } from '@/services/local/contentService'
 import { sessionQuestions, stepSessions } from '@/domain/pawDrill'
@@ -79,6 +79,15 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
   const navigate = useNavigate()
   // Admin membuka Paw mana pun untuk memeriksa soalnya, seperti pelajaran terkunci di peta.
   const admin = useAdmin()
+  if (!pawReleased(paw.id, admin)) {
+    const target = nextIncompletePawId(progress) ?? paw.prev
+    return (
+      <NotReady
+        message={copy.unreleased}
+        action={{ label: titleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }}
+      />
+    )
+  }
   if (!admin && !coursePawReady(paw, progress)) {
     // Langsung ke Paw pertama yang belum lulus, bukan mundur satu Paw demi satu Paw.
     const city = PAW_MAP_CITIES.find((id) => pawCityPaws[id].some((entry) => entry.id === paw.id))
@@ -92,7 +101,8 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
       />
     )
   }
-  const following = nextPaw(paw.id)
+  const next = nextPaw(paw.id)
+  const following = next && pawReleased(next.id, admin) ? next : undefined
   const items = itemsFor(paw)
   const sessions = paw.steps.map((step) => {
     const questions = coursePawQuestions(paw, step)

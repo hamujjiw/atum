@@ -14,6 +14,7 @@ import {
   okayamaPaws,
   PAW_MAP_CITY,
   pawCityOf,
+  pawIndexOf,
 } from '@/domain/pawMap'
 import { pawTeaching } from '@/domain/pawSteps'
 import type { LessonProgress, ProgressDoc } from '@/domain/progressModel'
@@ -565,7 +566,7 @@ function presetBase(preset: Preset, now: number): AppState {
       const state = presetBase('kana', now)
       const latest = releasedPaws.at(-1)!.id
       for (const { id, key } of pawTeaching)
-        if (id !== latest)
+        if (pawIndexOf(id) < pawIndexOf(latest))
           state.progress.lessons[`${id}:${key}`] = {
             completedAt: now - DAY,
             sessionsDone: 1,

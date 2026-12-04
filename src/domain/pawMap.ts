@@ -1,5 +1,5 @@
 import paw01Json from '../../content/paw-01.json' with { type: 'json' }
-import { cityOfStage } from './city'
+import { cityOfStage, HIDDEN_CITIES } from './city'
 import type { Course } from './content'
 import type { LessonView, StageView, UnitView } from './courseView'
 import { paw01, pawEvidence, pawReviewReady, pawStepId } from './paw01'
@@ -248,8 +248,13 @@ export function markPawsCompleted(
 }
 
 /** Paw pertama yang belum lulus telapaknya, atau null kalau semua Paw sudah selesai. */
+/** Paw dari kota yang belum rilis (`HIDDEN_CITIES`) hanya terbuka untuk admin. */
+export const pawReleased = (id: string, admin = false) =>
+  admin || !HIDDEN_CITIES.includes(pawCityOf(id) ?? '')
+
+/** Paw pertama yang telapaknya belum lulus; tanpa kota, hanya di antara Paw yang sudah rilis. */
 export function nextIncompletePawId(progress: ProgressDoc, city?: PawMapCity): string | null {
-  const list = city ? pawCityPaws[city] : allMapPaws
+  const list = city ? pawCityPaws[city] : allMapPaws.filter((paw) => pawReleased(paw.id))
   return list.find((paw) => !pawEvidence(progress, 'palm', paw.id))?.id ?? null
 }
 

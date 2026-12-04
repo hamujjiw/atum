@@ -50,3 +50,25 @@ test('Kobe: pengguna biasa yang tamat Okayama tetap tidak melihat Kobe', async (
   await expect(page.getByRole('button', { name: /Papan stasiun Kobe/ })).toHaveCount(0)
   await expect(page.getByText('Mulai tinggal di Kobe')).toHaveCount(0)
 })
+
+test('Kobe: Paw 60 tidak berlanjut ke Paw 61 dan Paw 61 tertutup untuk pengguna biasa', async ({
+  page,
+}) => {
+  await applyPreset(page, /^Tamat Okayama/)
+  await page.goto('/pelajaran/paw-60')
+  await expect(page.getByText('Paw 60 selesai!')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Mulai tinggal di Kobe' })).toHaveCount(0)
+
+  await page.goto('/pelajaran/paw-61?langkah=one')
+  await expect(page.getByText('Paw ini belum rilis.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Keluar dari pelajaran' })).toHaveCount(0)
+})
+
+test('Kobe: demo Siap Paw terbaru tidak menandai Paw Kobe selesai', async ({ page }) => {
+  await applyPreset(page, /^Siap Paw terbaru/)
+  const done = await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('atum:v1')!)
+    return Object.keys(state.progress.lessons).filter((key) => Number(key.slice(4, 6)) >= 60)
+  })
+  expect(done).toEqual([])
+})
