@@ -177,6 +177,8 @@ for (const file of readdirSync('content')
     for (const card of step.cards) for (const { jp } of card.examples ?? []) line(jp)
     for (const q of step.exercises) {
       if (q.kind === 'listen') for (const { jp } of q.lines) line(jp)
+      // Soal dengar hasil generator (L02) juga butuh klip, walau kalimatnya tidak lagi ada di soal karangan.
+      else if (q.kind === 'drill' && q.type === 'L02' && q.jp) line(q.jp)
       else if (extended && q.kind === 'read') for (const { jp } of q.lines) line(jp)
       else if (extended && q.kind === 'write') {
         if (q.example) line(q.example)

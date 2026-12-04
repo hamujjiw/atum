@@ -1958,3 +1958,60 @@ test('gabung lemari tamu ke akun: saldo terbesar, klaim digabung, today terbaru'
   // Penggabungan tidak mengubah masukan.
   expect(account.claims).toEqual({ 'unit:a': 1 })
 })
+
+test('G44: soal isian materi lama dan pengecoh yang tidak mirip ditolak', async () => {
+  const checker = '../../scripts/check-g44.mjs'
+  const { checkG44 } = await import(/* @vite-ignore */ checker)
+  const line = (jp: string, words: string[], pattern: string | null, id: string) => ({
+    jp,
+    words,
+    pattern,
+    meaning: { id, en: id },
+  })
+  const old = line('わたしはがくせいです', ['self', 'student'], 'desu', 'Saya murid.')
+  const fresh = line(
+    'こうべにすむことにしました',
+    ['kobe', 'live'],
+    'koto-ni-suru',
+    'Saya memutuskan.',
+  )
+  const near = line('きょうとにすむことにしました', ['kyoto', 'live'], 'koto-ni-suru', 'Ke Kyoto.')
+  const far = line('まいあさろくじにおきます', ['six', 'wake'], null, 'Saya bangun.')
+  const paw = (n: number, words: string[], pattern: string, exercises: unknown[]) => ({
+    id: `paw-${String(n).padStart(2, '0')}`,
+    words: words.map((key) => ({ key, jp: key, meaning: { id: key, en: key } })),
+    patterns: { [pattern]: {} },
+    carriers: [],
+    steps: [
+      {
+        key: 'one',
+        cards: [],
+        exercises,
+        sessions: [{ exercises: exercises.map((e) => (e as { key: string }).key) }],
+      },
+    ],
+  })
+  const paws = [
+    paw(1, ['self', 'student', 'six', 'wake'], 'desu', [
+      { key: 'a', kind: 'read', lines: [old], choices: [[old], [far]] },
+    ]),
+    paw(20, ['kobe', 'live', 'kyoto'], 'koto-ni-suru', [
+      {
+        key: 'stale',
+        kind: 'drill',
+        type: 'L03',
+        words: old.words,
+        jp: old.jp,
+        choices: [old.meaning, far.meaning],
+        answer: 0,
+      },
+      { key: 'good', kind: 'read', lines: [fresh], choices: [[fresh], [near]] },
+      { key: 'stray', kind: 'read', lines: [fresh], choices: [[fresh], [far]] },
+    ]),
+  ]
+  const { stale, stray } = checkG44(paws)
+  expect(stale.map((q: { exercise: { key: string } }) => q.exercise.key)).toEqual(['stale'])
+  const strayKeys = stray.map((q: { exercise: { key: string } }) => q.exercise.key)
+  expect(strayKeys).toContain('stray')
+  expect(strayKeys).not.toContain('good')
+})
