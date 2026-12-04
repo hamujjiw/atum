@@ -76,7 +76,7 @@ test('halaman admin saran & kritik menampilkan 50 per halaman (WIB, bahasa, akun
   await page.getByLabel('Email').fill(MEMBER.email)
   await page.getByLabel('Kata sandi', { exact: true }).fill(MEMBER.password!)
   await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
-  await expect(page).toHaveURL(/\/(belajar|persiapan-kana|kana)/)
+  await expect(page).toHaveURL(/\/(belajar|persiapan-kana|kana|tiba)/)
 
   await page.goto('/admin/saran')
   await expect(page).not.toHaveURL(/\/admin\/saran/)
@@ -86,7 +86,7 @@ test('halaman admin saran & kritik menampilkan 50 per halaman (WIB, bahasa, akun
   await page.getByLabel('Email').fill(ADMIN.email)
   await page.getByLabel('Kata sandi', { exact: true }).fill(ADMIN.password!)
   await page.locator('form').getByRole('button', { name: 'Masuk', exact: true }).click()
-  await expect(page).toHaveURL(/\/(belajar|persiapan-kana|kana)/)
+  await expect(page).toHaveURL(/\/(belajar|persiapan-kana|kana|tiba)/)
 
   await page.goto('/pengaturan')
   await page.getByRole('button', { name: 'Baca saran & kritik', exact: true }).click()

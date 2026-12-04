@@ -568,11 +568,12 @@ test('Okayama Paw Map 37-60: gerbang tiket, lompat tahap, ujian kota, Tegami, & 
     okayamaStageExams[1]!.id,
   ])
 
-  // 5. Tegami Okayama (surat-o1..surat-o8) terbuka mengikuti tahap Paw Okayama
+  // 5. Tegami Okayama (surat-o1..surat-o8) terbuka setelah tahap peta Paw yang memuat akhir materinya
+  // (Okayama 24 Paw: surat-o1 di tahap 2 = Paw 39–40, surat-o2 di tahap 3).
   const letters = (lettersJson as { letters: LetterScript[] }).letters
   const afterO1 = {
     ...viaTicket,
-    lessons: markPawsCompleted({}, ['paw-37', 'paw-38'], NOW),
+    lessons: markPawsCompleted({}, ['paw-37', 'paw-38', 'paw-39', 'paw-40'], NOW),
   }
   const unlockedO1 = unlockedLetters(course, afterO1, letters).map((letter) => letter.id)
   expect(unlockedO1).toContain('surat-o1')

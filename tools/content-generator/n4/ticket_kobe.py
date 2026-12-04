@@ -129,7 +129,7 @@ def build_ticket_kobe():
                 'このきっぷでバスに乗ったところです。',
             ],
             'このきっぷでバスに乗れますか。',
-            ['pattern:kanoukei', 'kanji:岡', 'kanji:乗', 'vocab:ticket'],
+            ['pattern:kanou', 'kanji:岡', 'kanji:乗', 'vocab:ticket'],
         ),
 
         # === Bagian 2: Persiapan & Saran Teman (Soal 4-6 · Can-do O1, O2) ===
@@ -171,7 +171,7 @@ def build_ticket_kobe():
             'から、傘を忘れないでね。',
             ['かもしれません', 'はずです', 'ところです'],
             'かもしれません',
-            ['pattern:kamoshiremasen', 'kanji:忘', 'kanji:晴', 'vocab:wasureru-v'],
+            ['pattern:kamoshiremasen', 'kanji:忘', 'kanji:晴', 'vocab:forget-v'],
         ),
 
         # === Bagian 3: Rute & Usaha (Soal 7-9 · Can-do O2, O6) ===
