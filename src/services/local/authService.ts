@@ -85,6 +85,12 @@ export const authService: AuthService = {
     return OK
   },
 
+  async requestEmailChange(email) {
+    await wait(SIMULATED_DELAY)
+    store.setState((state) => (state.user ? { ...state, user: { ...state.user, email } } : state))
+    return { status: 'confirmEmail' }
+  },
+
   async signOut() {
     store.replace(initialState())
   },

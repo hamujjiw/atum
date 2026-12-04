@@ -71,6 +71,8 @@ export async function fakeSupabase(
   const reports: Row[] = []
   const feedbacks: Row[] = []
   const recoveries: string[] = []
+  const emailChanges: string[] = []
+  let nextEmailError: { status: number; code: string; msg: string } | null = null
   const rejectOnce = new Set<string>()
   let current: FakeUser | null = null
   let googleAs: string | null = null
@@ -159,8 +161,23 @@ export async function fakeSupabase(
     }
     if (path === '/auth/v1/user' && request.method() === 'PUT') {
       if (!current) return json(route, 401, {})
-      const body = request.postDataJSON() as { password?: string }
+      const body = request.postDataJSON() as { password?: string; email?: string }
       if (body.password) current.password = body.password
+      if (body.email) {
+        if (nextEmailError) {
+          const err = nextEmailError
+          nextEmailError = null
+          return json(route, err.status, { code: err.code, error_code: err.code, msg: err.msg })
+        }
+        if (users.some((u) => u.id !== current?.id && u.email === body.email))
+          return json(route, 422, {
+            code: 'email_exists',
+            error_code: 'email_exists',
+            msg: 'A user with this email address has already been registered',
+          })
+        emailChanges.push(body.email)
+        return json(route, 200, { ...account(current), new_email: body.email })
+      }
       return json(route, 200, account(current))
     }
     if (path === '/auth/v1/user')
@@ -303,8 +320,14 @@ export async function fakeSupabase(
     feedbacks,
     /** Email yang meminta tautan atur ulang kata sandi. */
     recoveries,
+    /** Email baru yang diminta lewat updateUser({ email }). */
+    emailChanges,
     google,
     denied,
+    /** Permintaan ganti email berikutnya gagal sekali dengan kode galat Supabase tertentu. */
+    failNextEmailChange(code: string, status = 422, msg = code) {
+      nextEmailError = { status, code, msg }
+    },
     /** Jeda jawaban tabel (ms), seperti jaringan lambat, supaya sinkron yang berjalan bisa tumpang-tindih. */
     setLatency(ms: number) {
       latency = ms

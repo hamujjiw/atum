@@ -38,4 +38,18 @@ test('memilih Indonesia di /kenalan mengganti bahasa', async ({ page }) => {
   await button(page, 'Next').click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'id')
   expect(await page.evaluate(() => localStorage.getItem('atum:lang'))).toBe('id')
+  await expect(page.getByText('みず', { exact: true })).toBeVisible()
+  await expect(page.getByText('air', { exact: true })).toBeVisible()
+  await expect(page.getByText(/mizu/i)).toHaveCount(0)
+})
+
+test('slide 2 /kenalan mode Inggris menampilkan みず dan water tanpa romaji', async ({ page }) => {
+  await page.goto('/')
+  await button(page, 'Start learning').click()
+  await button(page, 'Next').click()
+  await button(page, 'Next').click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByText('みず', { exact: true })).toBeVisible()
+  await expect(page.getByText('water', { exact: true })).toBeVisible()
+  await expect(page.getByText(/mizu/i)).toHaveCount(0)
 })
