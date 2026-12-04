@@ -327,46 +327,12 @@ export function SeasonalHill({ className }: { className?: string }) {
 }
 
 const MEADOW_MARKS = [
-  { x: 24, y: 34, scale: 0.72 },
-  { x: 162, y: 28, scale: 0.68 },
-  { x: 356, y: 36, scale: 0.74 },
-  { x: 204, y: 88, scale: 0.88 },
-  { x: 332, y: 94, scale: 0.9 },
-  { x: 46, y: 128, scale: 0.96 },
-  { x: 186, y: 152, scale: 1.04 },
-  { x: 346, y: 174, scale: 1.12 },
-  { x: 74, y: 196, scale: 1.15 },
-  { x: 248, y: 206, scale: 1.18 },
-]
-
-const MEADOW_CLOVERS = [
-  { x: 36, y: 164, scale: 0.9, turn: -12 },
-  { x: 214, y: 186, scale: 1.0, turn: 16 },
-  { x: 358, y: 146, scale: 0.92, turn: -8 },
-]
-
-const MEADOW_BLOOMS = [
-  { x: 48, y: 66, scale: 0.82 },
-  { x: 342, y: 112, scale: 0.98 },
-]
-
-const MEADOW_PETALS = [
-  { x: 54, y: 54, scale: 0.34, turn: -28 },
-  { x: 188, y: 42, scale: 0.3, turn: 40 },
-  { x: 352, y: 68, scale: 0.36, turn: 18 },
-  { x: 42, y: 144, scale: 0.42, turn: -16 },
-  { x: 206, y: 126, scale: 0.38, turn: 55 },
-  { x: 338, y: 162, scale: 0.46, turn: -42 },
-  { x: 148, y: 192, scale: 0.44, turn: 24 },
-]
-
-const MEADOW_LEAVES = [
-  { x: 44, y: 62, scale: 0.24, turn: -24, alt: false },
-  { x: 192, y: 38, scale: 0.22, turn: 32, alt: true },
-  { x: 352, y: 84, scale: 0.26, turn: 18, alt: false },
-  { x: 50, y: 158, scale: 0.3, turn: -14, alt: true },
-  { x: 206, y: 172, scale: 0.32, turn: 46, alt: false },
-  { x: 348, y: 152, scale: 0.3, turn: -36, alt: true },
+  { x: 74, y: 36, scale: 0.72 },
+  { x: 186, y: 30, scale: 0.68 },
+  { x: 326, y: 38, scale: 0.74 },
+  { x: 204, y: 86, scale: 0.86 },
+  { x: 76, y: 120, scale: 0.92 },
+  { x: 324, y: 122, scale: 0.94 },
 ]
 
 const NIGHT_STARS = [
@@ -378,14 +344,6 @@ const NIGHT_STARS = [
   { x: 54, y: 112, r: 1.7 },
 ]
 
-const NIGHT_FIREFLIES = [
-  { x: 54, y: 58, r: 3.4 },
-  { x: 202, y: 102, r: 3.8 },
-  { x: 346, y: 84, r: 3.2 },
-  { x: 148, y: 176, r: 4.0 },
-  { x: 312, y: 168, r: 3.5 },
-]
-
 const PROFILE_STARS = [
   { x: 92, y: 20, r: 1.5 },
   { x: 146, y: 38, r: 1.4 },
@@ -394,7 +352,7 @@ const PROFILE_STARS = [
   { x: 74, y: 66, r: 1.6 },
 ]
 
-function NightSky({ season, profile = false }: { season: Season; profile?: boolean }) {
+function NightSky({ profile = false }: { profile?: boolean }) {
   const moonX = profile ? 28 : 346
   const moonY = profile ? 24 : 42
   const stars = profile ? PROFILE_STARS : NIGHT_STARS
@@ -405,7 +363,7 @@ function NightSky({ season, profile = false }: { season: Season; profile?: boole
       preserveAspectRatio="xMidYMin slice"
       fill="none"
     >
-      {/* Bintang halus di langit malam. */}
+      {/* Bintang halus dan bulan sabit lembut di langit malam. */}
       {stars.map((s) => (
         <circle
           key={`${s.x}-${s.y}`}
@@ -436,28 +394,30 @@ function NightSky({ season, profile = false }: { season: Season; profile?: boole
           />
         </>
       )}
-      {/* Bulan malam: purnama hangat di musim gugur (tsukimi), bulan sabit di musim lain. */}
-      {season === 'autumn' ? (
-        <g transform={`translate(${moonX} ${moonY}) scale(${profile ? 0.78 : 1})`}>
-          <circle r="21" fill="var(--season-moon)" opacity=".22" />
-          <circle
-            r="13"
-            fill="var(--season-moon)"
-            stroke="var(--season-moon-edge)"
-            strokeWidth="1.6"
-          />
-        </g>
+      <g transform={`translate(${moonX} ${moonY}) scale(${profile ? 0.78 : 1})`}>
+        <circle r="22" fill="var(--season-moon)" opacity=".15" />
+        <circle r="15" fill="var(--season-moon)" opacity=".12" />
+        <path
+          d="M4 -12A13 13 0 1 0 11 9A10 10 0 1 1 4 -12Z"
+          fill="var(--season-moon)"
+          stroke="var(--season-moon-edge)"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+      </g>
+      {/* Opsi A: awan pita malam tipis melayang di dekat bulan sabit (tanpa garis tepi berat). */}
+      {profile ? (
+        <path
+          d="M-6 44H68C74 44 77 40 76 36C75 32 70 30 64 32C60 25 49 24 42 29C36 25 24 27 20 34C10 33 2 37 -6 44Z"
+          fill="var(--season-night-cloud)"
+          opacity=".20"
+        />
       ) : (
-        <g transform={`translate(${moonX} ${moonY}) scale(${profile ? 0.78 : 1})`}>
-          <circle r="20" fill="var(--season-moon)" opacity=".18" />
-          <path
-            d="M4 -12A13 13 0 1 0 11 9A10 10 0 1 1 4 -12Z"
-            fill="var(--season-moon)"
-            stroke="var(--season-moon-edge)"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
-          />
-        </g>
+        <path
+          d="M276 68H370C378 68 383 63 382 57C381 51 374 48 367 50C362 41 348 39 338 45C330 40 316 42 312 51C302 50 293 55 291 62C284 62 276 64 276 68Z"
+          fill="var(--season-night-cloud)"
+          opacity=".20"
+        />
       )}
     </svg>
   )
@@ -471,7 +431,7 @@ function MeadowTree({ season }: { season: Season }) {
           d="M54 96V82H60V96Z"
           fill="var(--season-trunk)"
           stroke="var(--season-grass-ink)"
-          strokeWidth="2"
+          strokeWidth="1.8"
           strokeLinejoin="round"
         />
         {[
@@ -484,7 +444,7 @@ function MeadowTree({ season }: { season: Season }) {
               d={`M${57 - w!} ${y}Q57 ${y! + 3} ${57 + w!} ${y}L57 ${y! - h!}Z`}
               fill="var(--season-canopy)"
               stroke="var(--season-grass-ink)"
-              strokeWidth="2"
+              strokeWidth="1.8"
               strokeLinejoin="round"
             />
             <path
@@ -495,19 +455,36 @@ function MeadowTree({ season }: { season: Season }) {
         ))}
       </g>
     )
-  const blobs: [number, number, number][] = [
-    [43, 62, 13],
-    [57, 48, 16],
-    [71, 61, 13],
-    [57, 65, 13],
-  ]
+  const blobs: [number, number, number][] =
+    season === 'hanami'
+      ? [
+          [40, 62, 13],
+          [57, 49, 15],
+          [74, 61, 13],
+          [57, 65, 13],
+          [48, 53, 11],
+        ]
+      : season === 'summer'
+        ? [
+            [43, 60, 14],
+            [57, 44, 17],
+            [71, 60, 14],
+            [57, 64, 14],
+          ]
+        : [
+            [42, 64, 12],
+            [52, 50, 14],
+            [66, 52, 13],
+            [73, 64, 11],
+            [57, 66, 13],
+          ]
   return (
     <g>
       <path
         d="M54 96L55 72H59L60 96Z"
         fill="var(--season-trunk)"
         stroke="var(--season-grass-ink)"
-        strokeWidth="2"
+        strokeWidth="1.8"
         strokeLinejoin="round"
       />
       {blobs.map(([cx, cy, r]) => (
@@ -518,14 +495,14 @@ function MeadowTree({ season }: { season: Season }) {
           r={r}
           fill="var(--season-grass-ink)"
           stroke="var(--season-grass-ink)"
-          strokeWidth="3.6"
+          strokeWidth="3.4"
         />
       ))}
       {blobs.map(([cx, cy, r]) => (
         <circle key={`f${cx}${cy}`} cx={cx} cy={cy} r={r} fill="var(--season-canopy)" />
       ))}
       <path
-        d="M47 47Q52 38 62 39"
+        d={season === 'summer' ? 'M47 43Q53 33 64 35' : 'M47 47Q52 38 62 39'}
         stroke="var(--season-canopy-light)"
         strokeWidth="3"
         strokeLinecap="round"
@@ -535,45 +512,71 @@ function MeadowTree({ season }: { season: Season }) {
   )
 }
 
-/** Boneka salju mini (yukidaruma) di pinggir padang musim dingin. */
-function Snowman({ x = 348, y = 118, scale = 1 }: { x?: number; y?: number; scale?: number }) {
+function MeadowClover({
+  x,
+  y,
+  scale,
+  turn,
+}: {
+  x: number
+  y: number
+  scale: number
+  turn: number
+}) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${scale})`}>
+      <path d="M0 1V10" stroke="var(--season-grass-ink)" strokeWidth="1.6" strokeLinecap="round" />
+      <circle
+        cx="-4.2"
+        cy="-1.5"
+        r="4"
+        fill="var(--season-clover)"
+        stroke="var(--season-grass-ink)"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="4.2"
+        cy="-1.5"
+        r="4"
+        fill="var(--season-clover)"
+        stroke="var(--season-grass-ink)"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="0"
+        cy="-6.2"
+        r="4"
+        fill="var(--season-clover)"
+        stroke="var(--season-grass-ink)"
+        strokeWidth="1.5"
+      />
+    </g>
+  )
+}
+
+function MeadowBloom({ x, y, scale }: { x: number; y: number; scale: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <ellipse cx="0" cy="19" rx="13" ry="4" fill="var(--season-grass-2)" opacity=".7" />
-      <circle
-        cx="0"
-        cy="10"
-        r="11"
-        fill="var(--season-snow)"
-        stroke="var(--season-grass-ink)"
-        strokeWidth="1.8"
-      />
-      <circle
-        cx="0"
-        cy="-4"
-        r="8.2"
-        fill="var(--season-snow)"
-        stroke="var(--season-grass-ink)"
-        strokeWidth="1.8"
-      />
-      <path
-        d="M-7 2Q0 5 7 2"
-        stroke="var(--season-scarf)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <path d="M4 3L7 9" stroke="var(--season-scarf)" strokeWidth="2.8" strokeLinecap="round" />
-      <circle cx="-2.8" cy="-5" r="1.1" fill="var(--season-grass-ink)" />
-      <circle cx="2.8" cy="-5" r="1.1" fill="var(--season-grass-ink)" />
-      <circle cx="0" cy="-2.2" r="1.3" fill="var(--season-scarf)" />
+      {[0, 72, 144, 216, 288].map((a) => (
+        <circle
+          key={a}
+          transform={`rotate(${a})`}
+          cy="-4.6"
+          r="3.4"
+          fill="var(--season-bloom)"
+          stroke="var(--season-grass-ink)"
+          strokeWidth="1.3"
+        />
+      ))}
+      <circle r="2.6" fill="var(--season-flora-core)" />
     </g>
   )
 }
 
 /**
- * Padang bercakrawala lurus untuk Sambutan & Profil: awan duduk rata di garis cakrawala, pohon kecil di kiri, semak
- * kecil di cakrawala, serta padang yang dibedakan tiap musim (hanami: kelopak sakura, summer: semanggi + kunang-kunang
- * malam, autumn: daun momiji gugur, winter: salju bersih + yukidaruma + jejak kaki).
+ * Padang bercakrawala lurus untuk Sambutan & Profil: awan siang duduk rata di garis cakrawala (malam: awan pita
+ * lembut melayang Opsi A), pohon kecil di kiri, semak kecil di cakrawala, serta padang satu gradasi halus yang
+ * memudar ke latar halaman dengan tanda rumput dan paling banyak 2 semanggi/bunga kecil.
  */
 export function SeasonalMeadow({
   className,
@@ -586,7 +589,6 @@ export function SeasonalMeadow({
   const season = useJapanSeason()
   const maskId = useId()
   const gradId = `${maskId}-grad`
-  const tallCloud = season === 'summer' && !compact
   return (
     <div
       className={cx(styles.vars, styles.meadow, className)}
@@ -599,37 +601,62 @@ export function SeasonalMeadow({
         preserveAspectRatio="xMidYMax slice"
         fill="none"
       >
-        {/* Awan kecil terpotong di kiri, duduk rata di cakrawala (y=96). */}
-        <path
-          d="M-16 98V56C-6 44 10 42 22 50C32 38 52 40 60 56C72 56 80 68 78 98Z"
-          fill="var(--season-cloud)"
-          stroke="var(--season-cloud-line)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        {/* Awan besar berlapis di kanan (lebih tinggi & gembul di musim panas), duduk rata di cakrawala. */}
-        <path
-          d={
-            compact
-              ? 'M246 98C246 84 260 72 276 74C284 58 308 50 328 58C344 46 376 48 394 64C404 60 414 68 418 80V98Z'
-              : tallCloud
-                ? 'M212 98C210 76 226 60 244 62C250 38 274 26 296 36C308 10 346 4 370 22C388 12 410 22 418 42V98Z'
+        {/* Mode terang: awan duduk rata di cakrawala (kiri berhenti sebelum batang pohon, kanan berlapis lembut). */}
+        <g className={styles.dayOnly}>
+          <path
+            d="M-16 98V58C-6 46 8 44 20 52C28 42 44 44 48 60C50 68 49 82 48 98Z"
+            fill="var(--season-cloud)"
+            stroke="var(--season-cloud-line)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d={
+              compact
+                ? 'M246 98C246 84 260 72 276 74C284 58 308 50 328 58C344 46 376 48 394 64C404 60 414 68 418 80V98Z'
                 : 'M218 98C216 80 230 66 248 68C254 50 276 40 296 48C308 26 342 18 366 34C384 22 408 30 418 48V98Z'
-          }
-          fill="var(--season-cloud)"
-          stroke="var(--season-cloud-line)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path
-          d={
-            compact
-              ? 'M268 98C276 84 296 78 316 82C334 70 364 68 386 80C400 76 412 82 418 90V98Z'
-              : 'M244 98C252 80 272 74 292 78C308 62 338 58 360 70C378 62 402 68 418 82V98Z'
-          }
-          fill="var(--season-cloud-shade)"
-          opacity=".65"
-        />
+            }
+            fill="var(--season-cloud)"
+            stroke="var(--season-cloud-line)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d={
+              compact
+                ? 'M268 98C276 84 296 78 316 82C334 70 364 68 386 80C400 76 412 82 418 90V98Z'
+                : 'M244 98C252 80 272 74 292 78C308 62 338 58 360 70C378 62 402 68 418 82V98Z'
+            }
+            fill="var(--season-cloud-shade)"
+            opacity=".65"
+          />
+        </g>
+        {/* Mode gelap (Opsi A): awan pita malam tipis melayang semi-transparan, tanpa garis tepi berat. */}
+        <g className={styles.nightOnly}>
+          <path
+            d="M-12 36H104C112 36 116 31 114 25C112 20 105 18 98 20C93 11 79 9 70 15C62 8 46 9 40 19C30 17 20 22 18 29H-12Z"
+            fill="var(--season-night-cloud)"
+            opacity=".15"
+          />
+          <path
+            d={
+              compact
+                ? 'M252 64H410V48C398 42 382 44 374 52C364 40 340 38 326 48C316 42 298 45 292 55C280 54 270 59 268 64Z'
+                : 'M234 58H412V38C400 32 384 34 376 42C366 28 342 25 328 35C318 29 298 32 292 44C278 43 268 49 266 56H234Z'
+            }
+            fill="var(--season-night-cloud)"
+            opacity=".18"
+          />
+          <path
+            d={
+              compact
+                ? 'M284 64H410V56C396 51 378 54 366 59C350 53 326 55 312 61H284Z'
+                : 'M268 58H412V48C398 43 380 46 368 52C352 45 328 47 314 54H268Z'
+            }
+            fill="var(--season-star)"
+            opacity=".09"
+          />
+        </g>
         {/* Pohon kecil jauh di kiri, berdiri utuh di atas garis cakrawala. */}
         <MeadowTree season={season} />
         {/* Semak kecil (di Profil digeser ke kanan supaya mengapit kucing di tengah). */}
@@ -638,16 +665,9 @@ export function SeasonalMeadow({
             d="M174 96C174 86 184 80 194 83C200 75 214 76 218 85C224 85 229 90 229 96Z"
             fill="var(--season-bush)"
             stroke="var(--season-grass-ink)"
-            strokeWidth="2"
+            strokeWidth="1.8"
             strokeLinejoin="round"
           />
-          {season === 'hanami' && (
-            <g fill="var(--season-bloom)">
-              <circle cx="192" cy="88" r="2.6" />
-              <circle cx="208" cy="84" r="2.4" />
-              <circle cx="216" cy="91" r="2.2" />
-            </g>
-          )}
         </g>
       </svg>
 
@@ -661,8 +681,8 @@ export function SeasonalMeadow({
           <defs>
             <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="white" stopOpacity="1" />
-              <stop offset={compact ? '.48' : '.55'} stopColor="white" stopOpacity="1" />
-              <stop offset={compact ? '.98' : '.92'} stopColor="white" stopOpacity="0" />
+              <stop offset={compact ? '.48' : '.46'} stopColor="white" stopOpacity="1" />
+              <stop offset={compact ? '.96' : '.68'} stopColor="white" stopOpacity="0" />
             </linearGradient>
             <mask id={maskId}>
               <rect width="400" height={compact ? 84 : 280} fill={`url(#${gradId})`} />
@@ -671,28 +691,12 @@ export function SeasonalMeadow({
           <g mask={`url(#${maskId})`}>
             {compact ? (
               <>
-                <ellipse
-                  cx="72"
-                  cy="38"
-                  rx="82"
-                  ry="22"
-                  fill="var(--season-grass-2)"
-                  opacity=".4"
-                />
-                <ellipse
-                  cx="332"
-                  cy="42"
-                  rx="86"
-                  ry="24"
-                  fill="var(--season-grass-2)"
-                  opacity=".38"
-                />
                 {season !== 'winter' &&
                   [
-                    { x: 34, y: 22, scale: 0.78 },
-                    { x: 108, y: 36, scale: 0.84 },
+                    { x: 42, y: 24, scale: 0.78 },
+                    { x: 108, y: 38, scale: 0.84 },
                     { x: 294, y: 26, scale: 0.8 },
-                    { x: 364, y: 40, scale: 0.88 },
+                    { x: 356, y: 40, scale: 0.86 },
                   ].map((mark) => (
                     <g
                       key={`${mark.x}-${mark.y}`}
@@ -700,169 +704,33 @@ export function SeasonalMeadow({
                       stroke="var(--season-mark)"
                       strokeWidth="1.9"
                       strokeLinecap="round"
-                      opacity=".78"
+                      opacity=".75"
                     >
                       <path d="M-5 5L-7 -1M0 5L0 -2M5 5L7 -1" />
                     </g>
                   ))}
                 {season === 'hanami' && (
                   <>
-                    {[
-                      { x: 64, y: 30, scale: 0.34, turn: -24 },
-                      { x: 320, y: 34, scale: 0.38, turn: 28 },
-                      { x: 356, y: 18, scale: 0.3, turn: -36 },
-                    ].map((p) => (
-                      <path
-                        key={`${p.x}-${p.y}`}
-                        transform={`translate(${p.x} ${p.y}) rotate(${p.turn}) scale(${p.scale})`}
-                        d={BLOSSOM_PETAL}
-                        fill="var(--season-bloom)"
-                        stroke="var(--season-grass-ink)"
-                        strokeWidth="2.8"
-                      />
-                    ))}
-                    <g transform="translate(86 44) scale(.84)">
-                      {[0, 72, 144, 216, 288].map((a) => (
-                        <circle
-                          key={a}
-                          transform={`rotate(${a})`}
-                          cy="-4.6"
-                          r="3.4"
-                          fill="var(--season-bloom)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.3"
-                        />
-                      ))}
-                      <circle r="2.6" fill="var(--season-flora-core)" />
-                    </g>
+                    <MeadowBloom x={78} y={38} scale={0.82} />
+                    <MeadowBloom x={326} y={34} scale={0.84} />
                   </>
                 )}
                 {season === 'summer' && (
                   <>
-                    {[
-                      { x: 66, y: 36, scale: 0.88, turn: -10 },
-                      { x: 332, y: 34, scale: 0.9, turn: 12 },
-                    ].map((c) => (
-                      <g
-                        key={`${c.x}-${c.y}`}
-                        transform={`translate(${c.x} ${c.y}) rotate(${c.turn}) scale(${c.scale})`}
-                      >
-                        <path
-                          d="M0 1V10"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                        />
-                        <circle
-                          cx="-4.2"
-                          cy="-1.5"
-                          r="4"
-                          fill="var(--season-clover)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.5"
-                        />
-                        <circle
-                          cx="4.2"
-                          cy="-1.5"
-                          r="4"
-                          fill="var(--season-clover)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.5"
-                        />
-                        <circle
-                          cx="0"
-                          cy="-6.2"
-                          r="4"
-                          fill="var(--season-clover)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.5"
-                        />
-                      </g>
-                    ))}
-                    <g className={styles.nightOnly}>
-                      {[
-                        { x: 52, y: 20, r: 3.2 },
-                        { x: 112, y: 30, r: 2.8 },
-                        { x: 302, y: 24, r: 3.4 },
-                        { x: 358, y: 38, r: 2.8 },
-                      ].map((f) => (
-                        <g key={`${f.x}-${f.y}`} transform={`translate(${f.x} ${f.y})`}>
-                          <circle r={f.r * 2.2} fill="var(--season-firefly)" opacity=".28" />
-                          <circle r={f.r * 0.78} fill="var(--season-firefly)" opacity=".95" />
-                        </g>
-                      ))}
-                    </g>
+                    <MeadowClover x={76} y={36} scale={0.86} turn={-10} />
+                    <MeadowBloom x={328} y={34} scale={0.82} />
                   </>
                 )}
-                {season === 'autumn' &&
-                  [
-                    { x: 58, y: 30, scale: 0.24, turn: -22, alt: false },
-                    { x: 110, y: 42, scale: 0.22, turn: 34, alt: true },
-                    { x: 318, y: 30, scale: 0.26, turn: 18, alt: false },
-                    { x: 362, y: 42, scale: 0.22, turn: -30, alt: true },
-                  ].map((leaf) => (
-                    <g
-                      key={`${leaf.x}-${leaf.y}`}
-                      transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.turn}) scale(${leaf.scale})`}
-                    >
-                      <path
-                        d={MAPLE}
-                        fill={leaf.alt ? 'var(--season-flora-2)' : 'var(--season-flora)'}
-                        stroke="var(--season-grass-ink)"
-                        strokeWidth="4.2"
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                  ))}
-                {season === 'winter' && (
+                {season === 'autumn' && (
                   <>
-                    <Snowman x={342} y={24} scale={0.78} />
-                    <g fill="var(--season-grass-2)" opacity=".9">
-                      {[
-                        [56, 22, -16],
-                        [74, 34, -8],
-                        [64, 48, -14],
-                      ].map(([x, y, r]) => (
-                        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>
-                          <ellipse cx="0" cy="2" rx="4.2" ry="3.2" />
-                          <circle cx="-3.8" cy="-2.8" r="1.5" />
-                          <circle cx="0" cy="-4.2" r="1.5" />
-                          <circle cx="3.8" cy="-2.8" r="1.5" />
-                        </g>
-                      ))}
-                    </g>
+                    <MeadowBloom x={76} y={36} scale={0.82} />
+                    <MeadowClover x={328} y={36} scale={0.86} turn={12} />
                   </>
                 )}
               </>
             ) : (
               <>
-                {/* Bercak warna padang (atau undakan salju) lembut. */}
-                <ellipse
-                  cx="78"
-                  cy="118"
-                  rx="92"
-                  ry="38"
-                  fill="var(--season-grass-2)"
-                  opacity=".42"
-                />
-                <ellipse
-                  cx="322"
-                  cy="148"
-                  rx="108"
-                  ry="44"
-                  fill="var(--season-grass-2)"
-                  opacity=".38"
-                />
-                <ellipse
-                  cx="204"
-                  cy="54"
-                  rx="84"
-                  ry="22"
-                  fill="var(--season-grass-2)"
-                  opacity=".28"
-                />
-
-                {/* Tanda rumput 3 goresan tipis (tidak ada di padang salju winter). */}
+                {/* Tanda rumput 3 goresan tipis di area aman (tidak tembus ke lencana Gratis/tombol). */}
                 {season !== 'winter' &&
                   MEADOW_MARKS.map((mark) => (
                     <g
@@ -871,163 +739,29 @@ export function SeasonalMeadow({
                       stroke="var(--season-mark)"
                       strokeWidth="1.9"
                       strokeLinecap="round"
-                      opacity=".78"
+                      opacity=".75"
                     >
                       <path d="M-5 5L-7 -1M0 5L0 -2M5 5L7 -1" />
                     </g>
                   ))}
 
-                {/* Musim semi (hanami): kelopak sakura berserakan + 2 bunga kecil. */}
+                {/* Paling banyak 2 semanggi atau bunga kecil di area aman (winter bersih salju). */}
                 {season === 'hanami' && (
                   <>
-                    {MEADOW_PETALS.map((p) => (
-                      <path
-                        key={`${p.x}-${p.y}`}
-                        transform={`translate(${p.x} ${p.y}) rotate(${p.turn}) scale(${p.scale})`}
-                        d={BLOSSOM_PETAL}
-                        fill="var(--season-bloom)"
-                        stroke="var(--season-grass-ink)"
-                        strokeWidth="2.8"
-                      />
-                    ))}
-                    {MEADOW_BLOOMS.map((b) => (
-                      <g
-                        key={`${b.x}-${b.y}`}
-                        transform={`translate(${b.x} ${b.y}) scale(${b.scale})`}
-                      >
-                        {[0, 72, 144, 216, 288].map((a) => (
-                          <circle
-                            key={a}
-                            transform={`rotate(${a})`}
-                            cy="-4.6"
-                            r="3.4"
-                            fill="var(--season-bloom)"
-                            stroke="var(--season-grass-ink)"
-                            strokeWidth="1.3"
-                          />
-                        ))}
-                        <circle r="2.6" fill="var(--season-flora-core)" />
-                      </g>
-                    ))}
+                    <MeadowBloom x={80} y={82} scale={0.86} />
+                    <MeadowBloom x={322} y={102} scale={0.94} />
                   </>
                 )}
-
-                {/* Musim panas (summer): semanggi + 2 bunga kecil + kunang-kunang lembut saat mode gelap. */}
                 {season === 'summer' && (
                   <>
-                    {MEADOW_CLOVERS.map((c) => (
-                      <g
-                        key={`${c.x}-${c.y}`}
-                        transform={`translate(${c.x} ${c.y}) rotate(${c.turn}) scale(${c.scale})`}
-                      >
-                        <path
-                          d="M0 1V10"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.6"
-                          strokeLinecap="round"
-                        />
-                        <circle
-                          cx="-4.2"
-                          cy="-1.5"
-                          r="4"
-                          fill="var(--season-clover)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.5"
-                        />
-                        <circle
-                          cx="4.2"
-                          cy="-1.5"
-                          r="4"
-                          fill="var(--season-clover)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.5"
-                        />
-                        <circle
-                          cx="0"
-                          cy="-6.2"
-                          r="4"
-                          fill="var(--season-clover)"
-                          stroke="var(--season-grass-ink)"
-                          strokeWidth="1.5"
-                        />
-                      </g>
-                    ))}
-                    {MEADOW_BLOOMS.map((b) => (
-                      <g
-                        key={`${b.x}-${b.y}`}
-                        transform={`translate(${b.x} ${b.y}) scale(${b.scale})`}
-                      >
-                        {[0, 72, 144, 216, 288].map((a) => (
-                          <circle
-                            key={a}
-                            transform={`rotate(${a})`}
-                            cy="-4.6"
-                            r="3.4"
-                            fill="var(--season-bloom)"
-                            stroke="var(--season-grass-ink)"
-                            strokeWidth="1.3"
-                          />
-                        ))}
-                        <circle r="2.6" fill="var(--season-flora-core)" />
-                      </g>
-                    ))}
-                    <g className={styles.nightOnly}>
-                      {NIGHT_FIREFLIES.map((f) => (
-                        <g key={`${f.x}-${f.y}`} transform={`translate(${f.x} ${f.y})`}>
-                          <circle r={f.r * 2.4} fill="var(--season-firefly)" opacity=".28" />
-                          <circle r={f.r * 0.8} fill="var(--season-firefly)" opacity=".95" />
-                        </g>
-                      ))}
-                    </g>
+                    <MeadowClover x={82} y={106} scale={0.92} turn={-10} />
+                    <MeadowBloom x={322} y={88} scale={0.88} />
                   </>
                 )}
-
-                {/* Musim gugur (autumn): daun momiji gugur dua warna berserakan di padang keemasan. */}
-                {season === 'autumn' &&
-                  MEADOW_LEAVES.map((leaf) => (
-                    <g
-                      key={`${leaf.x}-${leaf.y}`}
-                      transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.turn}) scale(${leaf.scale})`}
-                    >
-                      <path
-                        d={MAPLE}
-                        fill={leaf.alt ? 'var(--season-flora-2)' : 'var(--season-flora)'}
-                        stroke="var(--season-grass-ink)"
-                        strokeWidth="4.2"
-                        strokeLinejoin="round"
-                      />
-                    </g>
-                  ))}
-
-                {/* Musim dingin (winter): padang salju bersih dengan yukidaruma dan jejak tapak kaki kucing. */}
-                {season === 'winter' && (
+                {season === 'autumn' && (
                   <>
-                    <Snowman />
-                    <g fill="var(--season-grass-2)" opacity=".88">
-                      {[
-                        [44, 72, -16],
-                        [58, 92, -8],
-                        [48, 114, -14],
-                        [198, 178, 12],
-                        [216, 194, 8],
-                      ].map(([x, y, r]) => (
-                        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) rotate(${r})`}>
-                          <ellipse cx="0" cy="2" rx="4.5" ry="3.4" />
-                          <circle cx="-4" cy="-3" r="1.6" />
-                          <circle cx="0" cy="-4.5" r="1.6" />
-                          <circle cx="4" cy="-3" r="1.6" />
-                        </g>
-                      ))}
-                    </g>
-                    <g
-                      stroke="var(--season-tuft)"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      opacity=".45"
-                    >
-                      <path d="M36 164Q56 158 76 164" />
-                      <path d="M182 140Q202 135 222 140" />
-                    </g>
+                    <MeadowBloom x={80} y={88} scale={0.86} />
+                    <MeadowClover x={320} y={106} scale={0.92} turn={12} />
                   </>
                 )}
               </>
@@ -1156,10 +890,10 @@ export function SeasonalBackdrop({
       data-intro={intro || undefined}
       aria-hidden="true"
     >
-      {variant === 'meadow' && <NightSky season={season} />}
+      {variant === 'meadow' && <NightSky />}
       {variant === 'profile' && (
         <>
-          <NightSky season={season} profile />
+          <NightSky profile />
           <SeasonalMeadow className={styles.profileMeadow} compact />
         </>
       )}

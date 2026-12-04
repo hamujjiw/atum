@@ -524,7 +524,7 @@
   }
 
   .art {
-    --cat-size: clamp(150px, 14 * var(--vw), 240px);
+    --cat-size: clamp(195px, 17.5 * var(--vw), 275px);
 
     grid-area: art;
     align-self: center;
@@ -536,13 +536,16 @@
   }
 
   .meadow {
-    --horizon: 195px;
+    --horizon: calc(150px + var(--cat-size) * 0.52);
 
-    top: -115px;
+    top: -150px;
     left: -10%;
     width: 120%;
-    height: calc(112% + 115px);
-    mask-image: linear-gradient(to right, transparent, black 16%, black 84%, transparent);
+    height: calc(130% + 150px);
+    mask-image:
+      linear-gradient(to right, transparent, black 14%, black 86%, transparent),
+      linear-gradient(to bottom, black 0%, black 66%, transparent 96%);
+    mask-composite: intersect;
   }
 
   .actions {
