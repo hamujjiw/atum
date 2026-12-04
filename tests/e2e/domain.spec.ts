@@ -2015,3 +2015,145 @@ test('G44: soal isian materi lama dan pengecoh yang tidak mirip ditolak', async 
   expect(strayKeys).toContain('stray')
   expect(strayKeys).not.toContain('good')
 })
+
+test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak', async () => {
+  const { isConfusableKanaPair, findConfusableWordPairs } =
+    await import('../../src/domain/confusable.ts')
+  const { wordConfusableAvailable, planWordConfusableSession } =
+    await import('../../src/domain/wordSession.ts')
+
+  // Empat ciri bunyi sesuai spesifikasi: vokal panjang, っ kecil, tenten/maru, dan ゃゅょ kecil.
+  expect(isConfusableKanaPair('おばさん', 'おばあさん')).toBe('long-vowel')
+  expect(isConfusableKanaPair('きて', 'きって')).toBe('sokuon')
+  expect(isConfusableKanaPair('かき', 'かぎ')).toBe('dakuten')
+  expect(isConfusableKanaPair('びょういん', 'びよういん')).toBe('yoon')
+  // Katakana vokal panjang (ー) dan handakuten (maru) juga dikenali.
+  expect(isConfusableKanaPair('カード', 'かど')).toBe('long-vowel')
+  expect(isConfusableKanaPair('パン', 'はん')).toBe('dakuten')
+  // Sama persis, beda dua ciri, atau tidak mirip ditolak.
+  expect(isConfusableKanaPair('みず', 'みず')).toBeNull()
+  expect(isConfusableKanaPair('かき', 'がぎ')).toBeNull()
+  expect(isConfusableKanaPair('みず', 'おちゃ')).toBeNull()
+  expect(isConfusableKanaPair('あし', 'いあし')).toBeNull()
+
+  const vocab = (id: string, jp: string, kana: string, meaning: string): Item => ({
+    id,
+    type: 'vocab',
+    jp,
+    kana,
+    audioText: kana,
+    meaning,
+  })
+  const words = [
+    vocab('vocab:obasan', 'おばさん', 'おばさん', 'bibi'),
+    vocab('vocab:obaasan', 'おばあさん', 'おばあさん', 'nenek'),
+    vocab('vocab:kaki', 'かき', 'かき', 'kesemek'),
+    vocab('vocab:kagi', 'かぎ', 'かぎ', 'kunci'),
+    vocab('vocab:mizu', 'みず', 'みず', 'air'),
+  ]
+  const pairs = findConfusableWordPairs(words)
+  expect(pairs).toHaveLength(2)
+  expect(pairs.map((p) => p.feature).sort()).toEqual(['dakuten', 'long-vowel'])
+
+  const done = { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }
+  // Tanpa pasangan yang dipelajari: terkunci dan tidak pernah membuat soal pengecoh acak.
+  const noPairProgress = { 'vocab:obasan': done, 'vocab:kaki': done, 'vocab:mizu': done }
+  expect(wordConfusableAvailable(noPairProgress, words)).toBe(false)
+  expect(planWordConfusableSession(noPairProgress, words).questions).toEqual([])
+
+  // Dengan satu pasangan dipelajari: soal L02 hanya memakai pasangannya sebagai pengecoh.
+  const onePairProgress = { 'vocab:obasan': done, 'vocab:obaasan': done, 'vocab:mizu': done }
+  expect(wordConfusableAvailable(onePairProgress, words)).toBe(true)
+  const plan = planWordConfusableSession(onePairProgress, words)
+  expect(plan.questions.length).toBe(2)
+  for (const q of plan.questions) {
+    expect(q.type).toBe('L02')
+    if (q.type !== 'L02') continue
+    expect(q.choices.sort()).toEqual(['おばあさん', 'おばさん'])
+    expect(q.choices).not.toContain('みず')
+  }
+})
+
+test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat lvl > 0', async () => {
+  const { KANJI_GROUPS } = await import('../../src/domain/confusable.ts')
+  const {
+    kanjiOrder,
+    confusableKanjiGroups,
+    kanjiConfusableAvailable,
+    planKanjiConfusableSession,
+    kanjiFlashAvailable,
+    buildKanjiFlashDeck,
+  } = await import('../../src/domain/kanjiSession.ts')
+
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const ordered = kanjiOrder(dictionary)
+  const allGlyphs = new Set(ordered.map((item) => item.jp))
+
+  // Semua kanji di 34 kelompok pilot benar-benar ada di kurikulum.
+  expect(KANJI_GROUPS).toHaveLength(34)
+  for (const group of KANJI_GROUPS) {
+    for (const ch of [...group]) {
+      expect(allGlyphs.has(ch), `Kanji ${ch} dari ${group}`).toBe(true)
+    }
+  }
+
+  // Kelompok dengan kurang dari 2 kanji tersedia tidak ikut; kanji tanpa pasangan tersedia tidak ikut.
+  const singleAvailable = new Set(['kanji:人', 'kanji:大', 'kanji:名'])
+  expect(confusableKanjiGroups(dictionary, singleAvailable)).toEqual([])
+  expect(kanjiConfusableAvailable(dictionary, singleAvailable)).toBe(false)
+  expect(planKanjiConfusableSession({}, dictionary, singleAvailable).questions).toEqual([])
+
+  // Kota tersembunyi (Kobe) tetap terkunci bagi non-admin.
+  const kobeOnly = ordered.filter((item) => item.paw !== undefined && item.paw > 60)
+  const kobeCourse = { stages: [] } as unknown as Course
+  const hiddenAvailable = availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], false)
+  expect(kanjiConfusableAvailable(dictionary, hiddenAvailable)).toBe(false)
+
+  // Dengan kelompok tersedia (人入八 dan 大犬), setiap soal L04 menampilkan bacaan+arti dan pengecoh dari kelompok yang sama.
+  const available = new Set([
+    'kanji:人',
+    'kanji:入',
+    'kanji:八',
+    'kanji:大',
+    'kanji:犬',
+    'kanji:名',
+  ])
+  expect(kanjiConfusableAvailable(dictionary, available)).toBe(true)
+  const plan = planKanjiConfusableSession({}, dictionary, available)
+  expect(plan.questions.length).toBe(5)
+  for (const q of plan.questions) {
+    expect(q.type).toBe('L04')
+    if (q.type !== 'L04') continue
+    expect(q.prompt.id.length).toBeGreaterThan(0)
+    expect(q.prompt.jp?.length ?? 0).toBeGreaterThan(0)
+    expect(q.choices).not.toContain('名')
+    const matchingGroups = KANJI_GROUPS.filter((g) => g.includes(q.answer))
+    const allowed = new Set(matchingGroups.flatMap((g) => [...g]))
+    for (const choice of q.choices) {
+      expect(allowed.has(choice), `pilihan ${choice} untuk jawaban ${q.answer}`).toBe(true)
+    }
+  }
+
+  // Kilat kanji: butuh minimal 4 kanji yang sudah dipelajari (lvl > 0).
+  const seenOnly = { lvl: 0, due: 0, ok: 0, ng: 0, last: 1 }
+  const learned = { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }
+  expect(
+    kanjiFlashAvailable(dictionary, {
+      'kanji:人': learned,
+      'kanji:大': learned,
+      'kanji:日': learned,
+      'kanji:本': seenOnly,
+    }),
+  ).toBe(false)
+  const fourLearned = {
+    'kanji:人': learned,
+    'kanji:大': learned,
+    'kanji:日': learned,
+    'kanji:本': learned,
+  }
+  expect(kanjiFlashAvailable(dictionary, fourLearned)).toBe(true)
+  const deck = buildKanjiFlashDeck(dictionary, fourLearned)
+  expect(deck.length).toBeGreaterThanOrEqual(40)
+  expect(deck.some((q) => q.type === 'L03' && q.bare === true)).toBe(true)
+  expect(deck.some((q) => q.type === 'L04' && q.reading === true)).toBe(true)
+})

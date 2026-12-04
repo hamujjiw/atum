@@ -1,4 +1,5 @@
-import type { ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
+import type { ChoiceQuestionL02, ChoiceQuestionL10, Item, MatchQuestion, Question } from './content'
+import { findConfusableWordPairs, type ConfusableWordPair } from './confusable'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sample, shuffle } from './shuffle'
 import type { SrsItem } from './srs'
@@ -6,6 +7,7 @@ import type { SrsItem } from './srs'
 /** Kata baru per sesi "Pelajari kata". */
 const WORD_BATCH = 3
 const PRACTICE_SIZE = 8
+const CONFUSABLE_SIZE = 10
 
 let counter = 0
 const nextId = () => `kt${(counter += 1)}`
@@ -62,6 +64,69 @@ function match(words: Item[]): MatchQuestion {
 interface WordPlan {
   questions: Question[]
   freshIds: string[]
+}
+
+/** Pasangan kata kurikulum yang sudah dipelajari dan kananya hanya beda satu ciri. */
+export function wordConfusablePairs(
+  progress: Record<string, SrsItem>,
+  words: readonly Item[],
+): ConfusableWordPair[] {
+  const learned = words.filter((item) => item.type === 'vocab' && Boolean(progress[item.id]))
+  return findConfusableWordPairs(learned)
+}
+
+export function wordConfusableAvailable(
+  progress: Record<string, SrsItem>,
+  words: readonly Item[],
+): boolean {
+  return wordConfusablePairs(progress, words).length > 0
+}
+
+/**
+ * Sesi Kata mirip: putar suara satu kata lalu pilih kata yang benar dari pasangannya.
+ * Tanpa pasangan yang sudah dipelajari, mengembalikan daftar kosong (tidak pernah mengisi pengecoh acak).
+ */
+export function planWordConfusableSession(
+  progress: Record<string, SrsItem>,
+  words: readonly Item[],
+): WordPlan {
+  const pairs = wordConfusablePairs(progress, words)
+  if (pairs.length === 0) return { questions: [], freshIds: [] }
+
+  const partners = new Map<string, { item: Item; mates: Item[] }>()
+  const addEdge = (from: Item, to: Item) => {
+    const entry = partners.get(from.id) ?? { item: from, mates: [] }
+    if (!entry.mates.some((mate) => mate.id === to.id)) entry.mates.push(to)
+    partners.set(from.id, entry)
+  }
+  for (const { a, b } of pairs) {
+    addEdge(a, b)
+    addEdge(b, a)
+  }
+
+  const ordered = [...partners.values()].sort((left, right) => {
+    const a = progress[left.item.id]
+    const b = progress[right.item.id]
+    return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
+  })
+
+  const questions: ChoiceQuestionL02[] = []
+  for (const entry of shuffle(ordered).slice(0, CONFUSABLE_SIZE)) {
+    const distractors = shuffle(entry.mates)
+      .map((mate) => mate.jp)
+      .filter((jp, index, list) => jp !== entry.item.jp && list.indexOf(jp) === index)
+      .slice(0, 3)
+    if (distractors.length === 0) continue
+    questions.push({
+      id: nextId(),
+      type: 'L02',
+      audioText: entry.item.audioText || entry.item.kana || entry.item.jp,
+      choices: shuffle([entry.item.jp, ...distractors]),
+      answer: entry.item.jp,
+      items: [entry.item.id],
+    })
+  }
+  return { questions, freshIds: [] }
 }
 
 /**

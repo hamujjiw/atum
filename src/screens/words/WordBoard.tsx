@@ -6,16 +6,20 @@ import { CollectionPicker } from '@/components/app/CollectionPicker'
 import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { exerciseSpelling, learnedKanjiOf } from '@/domain/exerciseDisplay'
+import { flashAvailable } from '@/domain/flash'
 import { pawWordCount, visiblePawWordSections, type PawWord } from '@/domain/pawWords'
 import { MASTERED_LEVEL } from '@/domain/srs'
+import { wordConfusableAvailable } from '@/domain/wordSession'
+import { useActiveSrs } from '@/hooks/useActiveSrs'
 import { useAppState } from '@/hooks/useAppState'
 import { useCollectionCity } from '@/hooks/useCollectionCity'
 import { cx } from '@/lib/cx'
 import { audioService } from '@/services'
+import { itemsById } from '@/services/local/contentService'
 import { localeService } from '@/services/local/localeService'
 import { TabHost } from '@/components/app/TabHost'
 import { t } from '@/strings'
-import { wordItem } from './words'
+import { wordItem, wordItems } from './words'
 import styles from './Words.module.css'
 
 const DOTS = MASTERED_LEVEL - 1
@@ -55,6 +59,12 @@ export function WordBoard() {
   const { shown, hidden } = visiblePawWordSections(progress, introduced, value, showAll)
   const { introduced: learned, total } = pawWordCount(new Set([value]), srs.items)
   const collected = pawWordCount(openCities, srs.items).introduced
+  const activeSrs = useActiveSrs()
+  const canConfusable = useMemo(
+    () => wordConfusableAvailable(srs.items, Object.values(wordItems)),
+    [srs.items],
+  )
+  const canFlash = useMemo(() => flashAvailable(activeSrs.items, itemsById), [activeSrs.items])
 
   // Kata yang tampil diunduh suaranya lebih awal; tanpa ini setiap ketukan menunggu klipnya diambil dulu.
   const shownKey = shown.map((section) => section.pawId).join()
@@ -98,6 +108,46 @@ export function WordBoard() {
             {t.words.practice}
           </Button>
         )}
+        <div className={styles.drillRow}>
+          {canConfusable ? (
+            <Button block variant="secondary" onClick={() => navigate('/latihan-kata/mirip')}>
+              {t.words.confusableTitle}
+            </Button>
+          ) : (
+            <Button
+              block
+              variant="secondary"
+              disabled
+              className={styles.drillLocked}
+              aria-label={`${t.words.confusableTitle}, ${t.words.confusableLocked}`}
+            >
+              <span className={styles.drillTitle}>
+                <Icon name="lock" size={14} />
+                {t.words.confusableTitle}
+              </span>
+              <span className={styles.drillHint}>{t.words.confusableLocked}</span>
+            </Button>
+          )}
+          {canFlash ? (
+            <Button block variant="secondary" onClick={() => navigate('/ulangan/kilat')}>
+              {t.kana.flashTitle}
+            </Button>
+          ) : (
+            <Button
+              block
+              variant="secondary"
+              disabled
+              className={styles.drillLocked}
+              aria-label={`${t.kana.flashTitle}, ${t.words.flashLocked}`}
+            >
+              <span className={styles.drillTitle}>
+                <Icon name="lock" size={14} />
+                {t.kana.flashTitle}
+              </span>
+              <span className={styles.drillHint}>{t.words.flashLocked}</span>
+            </Button>
+          )}
+        </div>
       </section>
       <TabHost tab="kata" lines={[t.hosts.words(collected)]} />
 

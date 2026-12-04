@@ -1,4 +1,5 @@
 import type {
+  ChoiceQuestion,
   ChoiceQuestionL03,
   ChoiceQuestionL04,
   CitySign,
@@ -9,7 +10,10 @@ import type {
   Question,
   TraceQuestion,
 } from './content'
+import { KANJI_GROUPS } from './confusable'
+import { FLASH_MIN_WORDS } from './flash'
 import { hasKanji } from './hints'
+import { kanjiGlyphReading } from './kanjiGlyph'
 import { SHELF_THEMES } from './kanjiShelves'
 import { MATCH_PAIRS, pickMatchItems } from './matchPairs'
 import { sample, shuffle } from './shuffle'
@@ -19,6 +23,8 @@ import { isKanjiLearned, type SrsItem } from './srs'
 const KANJI_BATCH = 2
 const PRACTICE_SIZE = 6
 const BARE_ENDING = 2
+const CONFUSABLE_SIZE = 10
+export const KANJI_FLASH_KEY = 'kilat-kanji'
 
 let counter = 0
 const nextId = () => `kj${(counter += 1)}`
@@ -368,4 +374,154 @@ export function planKanjiSession(
   for (const kanji of weakest.slice(0, 2))
     questions.push(pickKanji(kanji, pool, 3), trace(kanji, false))
   return { questions: withBareEnding(questions), freshIds: [] }
+}
+
+/** Kelompok kanji mirip yang punya minimal 2 kanji tersedia untuk pengguna (`availableKanji`). */
+export function confusableKanjiGroups(
+  dictionary: Record<string, Item>,
+  available: ReadonlySet<string>,
+): Item[][] {
+  const byGlyph = new Map<string, Item>()
+  for (const item of Object.values(dictionary)) {
+    if (item.type === 'kanji' && available.has(item.id)) byGlyph.set(item.jp, item)
+  }
+  const groups: Item[][] = []
+  for (const raw of KANJI_GROUPS) {
+    const members = [...new Set([...raw])]
+      .map((char) => byGlyph.get(char))
+      .filter((item): item is Item => item !== undefined)
+    if (members.length >= 2) groups.push(members)
+  }
+  return groups
+}
+
+export function kanjiConfusableAvailable(
+  dictionary: Record<string, Item>,
+  available: ReadonlySet<string>,
+): boolean {
+  return confusableKanjiGroups(dictionary, available).length > 0
+}
+
+/**
+ * Sesi Kanji mirip: tampilkan bacaan dan arti, pilih kanji yang benar dari anggota kelompoknya.
+ * Hanya kanji yang punya pasangan tersedia di kelompok yang sama; tidak pernah ditambah kanji acak.
+ */
+export function planKanjiConfusableSession(
+  srs: Record<string, SrsItem>,
+  dictionary: Record<string, Item>,
+  available: ReadonlySet<string>,
+): KanjiPlan {
+  const groups = confusableKanjiGroups(dictionary, available)
+  if (groups.length === 0) return { questions: [], freshIds: [] }
+
+  const matesById = new Map<string, { item: Item; mates: Item[] }>()
+  for (const members of groups) {
+    for (const item of members) {
+      const entry = matesById.get(item.id) ?? { item, mates: [] }
+      for (const other of members) {
+        if (other.id !== item.id && !entry.mates.some((mate) => mate.id === other.id)) {
+          entry.mates.push(other)
+        }
+      }
+      matesById.set(item.id, entry)
+    }
+  }
+
+  const ranked = [...matesById.values()].sort((left, right) => {
+    const a = srs[left.item.id]
+    const b = srs[right.item.id]
+    return (a?.lvl ?? 0) - (b?.lvl ?? 0) || (b?.ng ?? 0) - (a?.ng ?? 0)
+  })
+
+  const questions: ChoiceQuestionL04[] = []
+  for (const { item, mates } of shuffle(ranked).slice(0, CONFUSABLE_SIZE)) {
+    const distractors = shuffle(mates)
+      .map((mate) => mate.jp)
+      .filter((jp, index, list) => jp !== item.jp && list.indexOf(jp) === index)
+      .slice(0, 3)
+    if (distractors.length === 0) continue
+    questions.push({
+      id: nextId(),
+      type: 'L04',
+      prompt: { id: meaningOf(item), jp: kanjiGlyphReading(item) },
+      choices: shuffle([item.jp, ...distractors]),
+      answer: item.jp,
+      items: [item.id],
+    })
+  }
+  return { questions, freshIds: [] }
+}
+
+function learnedFlashKanji(dictionary: Record<string, Item>, srs: Record<string, SrsItem>): Item[] {
+  return kanjiOrder(dictionary).filter(
+    (item) => (srs[item.id]?.lvl ?? 0) > 0 && Boolean(item.meaning),
+  )
+}
+
+export function kanjiFlashAvailable(
+  dictionary: Record<string, Item>,
+  srs: Record<string, SrsItem>,
+): boolean {
+  return learnedFlashKanji(dictionary, srs).length >= FLASH_MIN_WORDS
+}
+
+/**
+ * Deret soal Kilat 1 menit untuk Kanji yang sudah dipelajari (`lvl > 0`): bergantian pilih arti
+ * dan pilih bacaan, tanpa furigana pada soalnya.
+ */
+export function buildKanjiFlashDeck(
+  dictionary: Record<string, Item>,
+  srs: Record<string, SrsItem>,
+): ChoiceQuestion[] {
+  const learned = learnedFlashKanji(dictionary, srs)
+  if (learned.length < FLASH_MIN_WORDS) return []
+  const allKanji = kanjiOrder(dictionary)
+  const deck: ChoiceQuestion[] = []
+  let round = 0
+  while (deck.length < 40) {
+    for (const item of shuffle(learned)) {
+      const id = `kilat-kj-${deck.length}`
+      const readMode = (deck.length + round) % 2 === 1
+      const glyphRead = kanjiGlyphReading(item)
+      if (readMode && glyphRead) {
+        const readDistractors = others(learned, item, 3, kanjiGlyphReading)
+        const fill =
+          readDistractors.length < 3
+            ? others(allKanji, item, 3, kanjiGlyphReading).filter(
+                (r) => r !== glyphRead && !readDistractors.includes(r),
+              )
+            : []
+        const choices = shuffle([glyphRead, ...readDistractors, ...fill].slice(0, 4))
+        deck.push({
+          id,
+          type: 'L04',
+          reading: true,
+          prompt: { id: meaningOf(item), jp: item.jp },
+          choices,
+          answer: glyphRead,
+          items: [item.id],
+        })
+      } else {
+        const meanDistractors = others(learned, item, 3, meaningOf)
+        const fill =
+          meanDistractors.length < 3
+            ? others(allKanji, item, 3, meaningOf).filter(
+                (m) => m !== meaningOf(item) && !meanDistractors.includes(m),
+              )
+            : []
+        const choices = shuffle([meaningOf(item), ...meanDistractors, ...fill].slice(0, 4))
+        deck.push({
+          id,
+          type: 'L03',
+          bare: true,
+          prompt: { jp: item.jp, audioText: item.audioText },
+          choices,
+          answer: meaningOf(item),
+          items: [item.id],
+        })
+      }
+    }
+    round += 1
+  }
+  return deck
 }
