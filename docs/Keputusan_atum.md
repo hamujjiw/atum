@@ -127,7 +127,7 @@ Tab Huruf mengikuti tab Karakter Duolingo, dengan pilihan Hiragana, Katakana, da
 
 ### Kanji kota tersembunyi
 
-Keputusan pemilik 4 Desember 2026: kanji yang Paw-nya milik kota di `HIDDEN_CITIES` (sekarang Kobe, Paw sesudah Paw peta terakhir) tidak dianggap tersedia untuk "Pelajari kanji" dan petak `KanjiBoard`, kecuali untuk admin (`availableKanji(..., admin)` dan `kanjiPawCity` di `src/domain/kanjiAvailability.ts`). Sebelumnya Paw yang belum masuk kursus selalu dianggap tersedia, jadi pengguna yang sudah menghabiskan kanji terbukanya (misalnya tamat Okayama) diajari 住 dan 家 dari Kobe Paw 61. Kota lain dan kanji lama tanpa Paw tidak berubah. Begitu kota keluar dari `HIDDEN_CITIES`, kanjinya kembali mengikuti aturan Paw biasa.
+Keputusan pemilik 4 Desember 2026: kanji yang Paw-nya milik kota di `HIDDEN_CITIES` (sekarang Kobe, Paw 61–84) tidak dianggap tersedia untuk "Pelajari kanji" dan petak `KanjiBoard`, kecuali untuk admin (`availableKanji(..., admin)` dan `kanjiPawCity` di `src/domain/kanjiAvailability.ts`). Sebelumnya Paw yang belum masuk kursus selalu dianggap tersedia, jadi pengguna yang sudah menghabiskan kanji terbukanya (misalnya tamat Okayama) diajari 住 dan 家 dari Kobe Paw 61. Kota lain dan kanji lama tanpa Paw tidak berubah. Begitu kota keluar dari `HIDDEN_CITIES`, kanjinya kembali mengikuti aturan Paw biasa.
 
 ### Kana
 

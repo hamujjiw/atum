@@ -55,7 +55,7 @@ export function kanjiLibrary(kanji: Item[]) {
     if (items) items.push(item)
     else byCity.set(city, [item])
   }
-  return ([...PAW_MAP_CITIES, 'kobe'] as const)
+  return PAW_MAP_CITIES
     .map((id) => {
       const items = byCity.get(id) ?? []
       const paws = new Map<number | undefined, Item[]>()
