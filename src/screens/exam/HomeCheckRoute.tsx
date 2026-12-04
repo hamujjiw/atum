@@ -213,7 +213,7 @@ export function HomeCheckRoute() {
     <div className={styles.screen}>
       {header}
       <main className={styles.main}>
-        <h1 className={styles.title}>{t.homeCheck.pickTitle}</h1>
+        <h1 className={cx(styles.title, styles.pickTitle)}>{t.homeCheck.pickTitle}</h1>
         {cities.length > 1 && city && (
           <Segmented<PawMapCity>
             label={t.homeCheck.cityLabel}
