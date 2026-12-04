@@ -190,6 +190,63 @@ export function wordClass(word) {
   return 'noun'
 }
 
+const FORM_ENDINGS = [
+  'ませんでした',
+  'ましょうか',
+  'ましょう',
+  'ました',
+  'ません',
+  'ますか',
+  'ます',
+  'なかった',
+  'ないで',
+  'ない',
+  'たかった',
+  'たいです',
+  'たい',
+  'ています',
+  'ている',
+  'ていた',
+  'てください',
+  'でください',
+  'すぎます',
+  'すぎる',
+  'そうです',
+  'そう',
+  'やすい',
+  'にくい',
+  'ければ',
+  'れば',
+  'えば',
+  'たら',
+  'だら',
+  'られます',
+  'られる',
+  'させます',
+  'させる',
+  'ろ',
+  'て',
+  'で',
+  'た',
+  'だ',
+  'う',
+  'る',
+  'く',
+  'い',
+].sort((a, b) => b.length - a.length)
+
+const hira = (text) =>
+  text.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+const formOf = (jp) =>
+  FORM_ENDINGS.find((ending) => jp.endsWith(ending) && jp.length > ending.length) ?? ''
+
+/** Pengecoh soal kata kerja, bentuk, atau sifat: kata dasar (dua huruf awal) atau bentuknya sama. */
+export function sameVerbOrForm(a, b) {
+  const ja = hira(a.jp)
+  const jb = hira(b.jp)
+  return ja.slice(0, 2) === jb.slice(0, 2) || (formOf(ja) !== '' && formOf(ja) === formOf(jb))
+}
+
 /** Kalimat ulangan tanpa label pola dinilai dengan pola asalnya. */
 const resolve = (line, index) =>
   line.pattern ? line : { ...line, pattern: index.line.get(line.jp)?.line.pattern ?? null }
@@ -225,11 +282,16 @@ export function strayChoices(exercise, index, paw) {
       const answerClass = index.wordEntry.get(exercise.words[0])
         ? wordClass(index.wordEntry.get(exercise.words[0]))
         : null
-      const fits = (key) =>
-        recent(key) &&
-        (!answerClass ||
-          !index.wordEntry.get(key) ||
-          wordClass(index.wordEntry.get(key)) === answerClass)
+      const answerEntry = index.wordEntry.get(exercise.words[0])
+      const fits = (key) => {
+        const entry = index.wordEntry.get(key)
+        if (!recent(key)) return false
+        if (!answerClass || !entry) return true
+        if (wordClass(entry) !== answerClass) return false
+        return (
+          !['form', 'verb', 'adjective'].includes(answerClass) || sameVerbOrForm(answerEntry, entry)
+        )
+      }
       if (keys.length && !keys.some(fits))
         stray.push([exercise.jp ?? answer, typeof other === 'string' ? other : other.id])
     }

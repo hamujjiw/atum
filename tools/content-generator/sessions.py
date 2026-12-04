@@ -121,6 +121,24 @@ TIME_EN = re.compile(r"\b(day|days|week|month|year|morning|noon|afternoon|evenin
                      r"spring|summer|autumn|winter|every|weekend|holiday|later|soon|already|still|before|after)\b")
 
 
+FORM_ENDINGS = sorted(['ませんでした', 'ましょうか', 'ましょう', 'ました', 'ません', 'ますか', 'ます', 'なかった', 'ないで',
+                       'ない', 'たかった', 'たいです', 'たい', 'ています', 'ている', 'ていた', 'てください', 'でください',
+                       'すぎます', 'すぎる', 'そうです', 'そう', 'やすい', 'にくい', 'ければ', 'れば', 'えば', 'たら', 'だら',
+                       'られます', 'られる', 'させます', 'させる', 'ろ', 'て', 'で', 'た', 'だ', 'う', 'る', 'く', 'い'],
+                      key=len, reverse=True)
+
+
+def form_of(jp):
+    """Akhiran bentuk kata kerja atau sifat (ましょう, ました, れば, ...), akhiran terpanjang yang cocok."""
+    return next((ending for ending in FORM_ENDINGS if jp.endswith(ending) and len(jp) > len(ending)), '')
+
+
+def same_verb_or_form(a, b):
+    """G44: pengecoh soal kata kerja, bentuk, atau sifat berbagi kata dasarnya (dua huruf awal) atau bentuknya."""
+    ja, jb = hira_of(a['jp']), hira_of(b['jp'])
+    return ja[:2] == jb[:2] or (form_of(ja) != '' and form_of(ja) == form_of(jb))
+
+
 def word_class(word):
     """G44: kelas kata kasar untuk pengecoh soal kata (penanda pola, bentuk, kata tanya, waktu, kerja, sifat, benda)."""
     mid, en, key = word['meaning']['id'], word['meaning']['en'].lower(), word['key']
@@ -903,6 +921,8 @@ class Builder:
             if not is_word and not similar_lines(item, other):
                 continue
             if is_word and word_class(other) != word_class(item):
+                continue
+            if is_word and word_class(item) in ('form', 'verb', 'adjective') and not same_verb_or_form(item, other):
                 continue
             same = not is_word and other.get('pattern') == item_pattern
             found.append((not same, other))
