@@ -1306,6 +1306,40 @@ export const t: Strings = {
     bodyNone: 'Open the Paws to review first, then test again tomorrow.',
   },
 
+  bukuPaw: {
+    title: 'Paw Books',
+    back: 'Back',
+    intro:
+      'Print on A4 paper or read on screen with a notebook. Each page is stamped with your account right in your browser.',
+    guestTitle: 'Sign in to download Paw Books',
+    guestBody:
+      'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
+    guestCta: 'Sign in or create account',
+    stageGroup: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    download: 'Download PDF',
+    downloading: 'Preparing...',
+    redownload: 'Download again',
+    downloaded: 'Downloaded',
+    soon: 'Soon',
+    listenLink: 'Listen',
+    downloadError: 'Could not prepare the PDF. Please try again.',
+    listenTitle: (paw: number) => `Paw ${paw} Book Audio`,
+    listenIntro: 'Tap a play button to hear the words and sentences in this chapter.',
+    listenNav: {
+      vocab: 'Vocabulary',
+      patterns: 'Patterns',
+      dialog: 'Dialogue',
+    },
+    listenPlay: (jp: string) => `Play ${jp}`,
+    listenSlow: (jp: string) => `Play slowly ${jp}`,
+    listenMissingTitle: 'Audio page not ready yet',
+    listenMissingBody:
+      'This Paw Book audio page has not been published yet. You can still study right in atum.',
+    openApp: 'Open atum',
+    allBooks: 'See all Paw Books',
+  },
+
   profile: {
     guest: 'Guest',
     guestBody: 'Make an account so your progress and cat stay safe.',

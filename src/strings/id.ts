@@ -1331,6 +1331,40 @@ export const t = {
     bodyNone: 'Buka Paw-nya dulu buat mengulang, lalu tes lagi besok.',
   },
 
+  bukuPaw: {
+    title: 'Buku Paw',
+    back: 'Kembali',
+    intro:
+      'Cetak di kertas A4 atau baca dari layar sambil mencatat di buku tulis. Setiap halaman diberi penanda akunmu langsung di perangkat ini.',
+    guestTitle: 'Masuk untuk mengunduh Buku Paw',
+    guestBody:
+      'Buku Paw PDF gratis untuk pengguna yang sudah masuk akun. Tidak ada data yang dikirim ke server saat mengunduh.',
+    guestCta: 'Masuk atau buat akun',
+    stageGroup: (city: string, stage: number) => `${city} · Tahap ${stage}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    download: 'Unduh PDF',
+    downloading: 'Menyiapkan...',
+    redownload: 'Unduh lagi',
+    downloaded: 'Sudah diunduh',
+    soon: 'Segera',
+    listenLink: 'Dengar audio',
+    downloadError: 'Gagal menyiapkan PDF. Coba lagi sebentar.',
+    listenTitle: (paw: number) => `Audio Buku Paw ${paw}`,
+    listenIntro: 'Ketuk tombol suara untuk mendengar pelafalan kata dan kalimat bab ini.',
+    listenNav: {
+      vocab: 'Kosakata',
+      patterns: 'Pola kalimat',
+      dialog: 'Percakapan',
+    },
+    listenPlay: (jp: string) => `Putar ${jp}`,
+    listenSlow: (jp: string) => `Putar pelan ${jp}`,
+    listenMissingTitle: 'Audio Buku Paw belum tersedia',
+    listenMissingBody:
+      'Halaman dengar untuk Paw ini belum terbit. Kamu tetap bisa belajar langsung di aplikasi atum.',
+    openApp: 'Buka atum',
+    allBooks: 'Lihat semua Buku Paw',
+  },
+
   profile: {
     guest: 'Tamu',
     guestBody: 'Buat akun supaya progres dan kucingmu aman.',
