@@ -276,7 +276,7 @@ test('skip: streak yang naik mendapat layar streak, sisanya layar target harian'
   await page.goto('/_ringkasan?mode=milestone&kind=skip&streak=1')
   await next(page).click()
   await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
-  await expect(page.getByText('hari streak', { exact: true })).toBeVisible()
+  await expect(page.getByText('hari beruntun', { exact: true })).toBeVisible()
   await next(page).click()
   await expect(page.locator('[data-milestone-step="rewards"]')).toBeVisible()
   await page.goto('/_ringkasan?mode=milestone&kind=skip')

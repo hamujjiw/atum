@@ -105,6 +105,9 @@ test('gabung sinkron: streak ikut hari belajar terbaru, lencana dan kota tetap d
       streakCurrent: 5,
       streakLongest: 5,
       lastGoalDate: '2026-11-30',
+      restBank: 1,
+      restEarn: 1,
+      restDates: ['2026-11-28'],
     })
     state.user!.badges = { 'langkah-pertama': 300 }
     state.user!.settings.arrivals = ['fukuoka']
@@ -115,6 +118,9 @@ test('gabung sinkron: streak ikut hari belajar terbaru, lencana dan kota tetap d
       streakCurrent: 6,
       streakLongest: 6,
       lastGoalDate: '2026-12-01',
+      restBank: 1,
+      restEarn: 2,
+      restDates: ['2026-11-28', '2026-11-29'],
     })
     state.user!.badges = { 'langkah-pertama': 200, 'unit-pertama': 400 }
     state.user!.settings.arrivals = ['fukuoka', 'hiroshima']
@@ -125,6 +131,9 @@ test('gabung sinkron: streak ikut hari belajar terbaru, lencana dan kota tetap d
     streakCurrent: 6,
     streakLongest: 6,
     lastGoalDate: '2026-12-01',
+    restBank: 1,
+    restEarn: 2,
+    restDates: ['2026-11-28', '2026-11-29'],
   })
   expect(merged.badges).toEqual({ 'langkah-pertama': 200, 'unit-pertama': 400 })
   expect(merged.settings.arrivals).toEqual(['fukuoka', 'hiroshima'])

@@ -528,7 +528,7 @@ export const t: Strings = {
     progressOf: (done: string, total: number) => `${done} of ${total}`,
     progressChange: (before: string, after: string) => `From ${before} to ${after}`,
     streakDays: 'day streak',
-    replayStreak: 'Replay streak flame animation',
+    replayStreak: 'Replay paw stamp animation',
     target: 'Daily goal',
     targetDone: 'Goal reached',
     score: 'Score',
@@ -1006,7 +1006,13 @@ export const t: Strings = {
 
   streak: {
     heading: 'Streak',
-    studyToday: 'Light your flame with one activity.',
+    studyToday: 'Start today with one study activity.',
+    restedYesterday:
+      'You took a rest day yesterday, so your cat napped too. Your streak is still safe.',
+    restCard: (remaining: number, max: number, toEarn: number) =>
+      remaining >= max
+        ? `Rest days left: ${remaining} of ${max} · Full`
+        : `Rest days left: ${remaining} of ${max} · Refills after ${toEarn} study ${plural(toEarn, 'day', 'days')}`,
     keepLearning: 'Keep learning',
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
@@ -1015,6 +1021,7 @@ export const t: Strings = {
     today: 'Today',
     longest: (days: number) => `Longest streak ${days} ${plural(days, 'day', 'days')}`,
     met: 'studied',
+    rested: 'rest day',
     notMet: 'not yet',
   },
 
@@ -1357,7 +1364,8 @@ export const t: Strings = {
     seeBadges: 'See all badges',
     calendarTitle: 'Calendar',
     calendarCount: (days: number) => `${days} active ${plural(days, 'day', 'days')}`,
-    calendarDay: (date: string, active: boolean) => `${date}, ${active ? 'studied' : 'no study'}`,
+    calendarDay: (date: string, active: boolean, rested = false) =>
+      `${date}, ${active ? 'studied' : rested ? 'rest day' : 'no study'}`,
     calendarWeek: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     calendarLabel: 'Study days over the last five weeks',
     pet: (cat: string) => `${cat}. Tap to pet`,
@@ -2248,7 +2256,7 @@ export const t: Strings = {
       },
       streak: {
         title: 'Daily Streak & Milestone',
-        detail: 'Streak flame ignites, counter ticks up to 7 days, and daily ring completes',
+        detail: 'Paw stamp lights up, counter ticks up to 7 days, and daily ring completes',
       },
       badges: {
         title: 'New Badge & Koban Rewards',

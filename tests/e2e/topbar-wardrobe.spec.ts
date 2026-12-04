@@ -27,7 +27,7 @@ test.describe('Top bar and wardrobe', () => {
     await seedAccount(page, state)
     await page.goto('/belajar')
     const header = page.getByRole('banner')
-    const streak = header.getByRole('button', { name: 'Streak 6 hari' })
+    const streak = header.getByRole('button', { name: 'Hari belajar 6 hari' })
     const xp = header.locator('[data-reward-target="xp"]')
     const shop = header.getByRole('link', { name: /^Toko, 300 koban/ })
     await expect(shop).toBeVisible()
@@ -165,7 +165,7 @@ test.describe('Top bar and wardrobe', () => {
       await expect(xp).toHaveText(xpAmount)
       await expect(xp.locator('svg')).toBeVisible()
       await expect(profile.locator('[data-reward-target="xp"]')).toHaveCount(0)
-      const streak = header.getByRole('button', { name: `Streak ${migrated ? 3 : 0} hari` })
+      const streak = header.getByRole('button', { name: `Hari belajar ${migrated ? 3 : 0} hari` })
       const balance = migrated ? 24 : 0
       const shop = header.getByRole('link', { name: `Toko, ${balance} koban`, exact: true })
       await expect(streak).toHaveText(migrated ? '3' : '0')

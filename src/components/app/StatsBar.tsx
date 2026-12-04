@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Cat, Icon, Logo } from '@/components/ui'
+import { Cat, Icon, Logo, Paw } from '@/components/ui'
 import { useCatName } from '@/hooks/useMascot'
 import { useRewardHold } from '@/hooks/useRewardHold'
 import { useStats } from '@/hooks/useStats'
@@ -46,7 +46,7 @@ export function StatsBar({
           aria-label={t.home.streakLabel(streak)}
           onClick={onStreak}
         >
-          <Icon name="flame" size={26} />
+          <Paw size={24} />
           <span data-reward-target="streak">{formatNumber(streak)}</span>
         </button>
         <span
