@@ -1,6 +1,6 @@
 # Pedoman Kurikulum atum
 
-Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 pada 4 Desember 2026, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
+Status: **berlaku**, disetujui pemilik 14 November 2026 (G1 sampai G43, ditambah G44 dan G45 pada 4 Desember 2026, termasuk keputusan 16.3 dengan romaji dan furigana hanya Nyala atau Mati). Dokumen ini menjadi acuan tertinggi untuk semua spesifikasi konten (`tools/content-generator/`), dokumen kurikulum per kota, dan rencana restrukturisasi. Kalau `docs/Landasan_Kurikulum_atum.md` bertentangan dengan dokumen ini, dokumen ini yang berlaku; Landasan tetap menyimpan catatan riset lama dan keputusan Kota 1 per 30 Oktober.
 
 Pemicu: pemilik ingin pembelajaran yang "benar dan terarah, bukan hanya game tebak-tebakan kata dengan hadiah koban". Audit 14 November (`docs/Restrukturisasi_Kurikulum_atum.md` bagian 1) menemukan salam dan perkenalan baru muncul di sesi 49 dari 96, paw tanpa topik, satu butir diulang sampai 10 dari 12 soal, dan soal rancu.
 
@@ -8,7 +8,7 @@ Ringkasan untuk pemilik (HP): artifact "Pedoman kurikulum atum" https://claude.a
 
 Cara memakai: bagian 2 sampai 10 berisi aturan bernomor (G1, G2, ...); bagian 13 sampai 16 (ditambahkan 14 November 2026) berisi riset dan aturan untuk hiragana dan katakana (G24 sampai G30), kanji (G31 sampai G38), dan tab Kata (G39 sampai G43). Setiap spesifikasi unit baru diperiksa dengan daftar di bagian 11. Ekonomi hadiah ada di `docs/Ekonomi_Koban_atum.md`, yang mengikuti bagian 9 di sini.
 
-## Larangan mutlak: soal cacat (G44)
+## Aturan mutlak (G44 dan G45)
 
 **G44. Soal cacat tidak pernah boleh lolos** (keputusan pemilik, 4 Desember 2026). Dua jenis soal di bawah ini cacat. Satu soal saja sudah cukup untuk menolak konten, di kota mana pun, termasuk konten yang sudah live.
 
@@ -22,6 +22,15 @@ Penegakan:
 - Soal cacat yang ditemukan di konten live diperbaiki lebih dulu daripada pekerjaan lain.
 
 Asal aturan: audit 4 Desember 2026 menemukan わたしはがくせいです di sesi Paw 7 sampai 70. Penyebabnya, `tools/content-generator/sessions.py` menganggap semua Paw sebelumnya sama-sama "Paw lalu" lalu mengambil kalimat tertua lebih dulu. Pengecohnya juga diambil acak dari seluruh kalimat.
+
+**G45. Kalimat Paw ditulis seperti tulisan Jepang biasa** (keputusan pemilik, 4 Desember 2026). Mulai Paw pertama yang punya kartu kanji (Paw 3), kata yang lazim ditulis dengan kanji ditulis dengan kanji di semua teks Paw: kartu, contoh, soal, pilihan, dan ulangan. Furigana menangani bacaannya: kanji yang belum dipelajari selalu berfurigana selama furigana Nyala (G36), yang sudah dipelajari tanpa furigana. Kanji tidak perlu menunggu kartunya untuk tampil di kalimat; kartu kanji (G33) tetap yang mengajarkan dan menguji kanjinya.
+
+- Yang tetap kana: Paw sebelum kartu kanji pertama, kata yang lazim ditulis kana (これ, ある, いる, ください, partikel), dan soal yang memang menguji kana atau bacaan.
+- Tingkat kanji mengikuti kebiasaan tulisan Jepang untuk pemelajar sampai N4. Kata yang biasanya tetap kana di bacaan N5/N4 tidak dipaksa kanji.
+- Kanji yang sudah diajarkan tidak boleh kembali ditulis kana di Paw sesudahnya. Contoh cacat: がくせい di Paw 36, padahal 学生 diajarkan di Paw 3.
+- Suara dibuat dari bacaan kananya (`kanaOf`), jadi bacaan setiap kata berkanji harus pasti. `check:content` gagal kalau ada kata berkanji tanpa bacaan atau kanji yang sudah diajarkan ditulis kana.
+
+Asal aturan: audit 4 Desember 2026 menemukan kalimat Paw hampir seluruhnya kana (Paw 80: 4 dari 137 teks berkanji), sehingga kanji diajarkan di kartu tetapi tidak dibaca di kalimat.
 
 ## 0. Tanda kekuatan bukti
 
