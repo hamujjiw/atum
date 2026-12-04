@@ -182,7 +182,11 @@ export function HomeCheckRoute() {
               )
             })}
           </div>
-          <Button block variant="secondary" onClick={() => navigate('/buku-paw')}>
+          <Button
+            block
+            variant="secondary"
+            onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
+          >
             {t.homeCheck.book}
           </Button>
           <Button block onClick={() => setStep('pick')}>
