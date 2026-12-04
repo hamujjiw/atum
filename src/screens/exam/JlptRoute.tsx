@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Segmented } from '@/components/app/Segmented'
-import { Button, Icon, IconButton } from '@/components/ui'
+import { Button, Cat, Icon, IconButton } from '@/components/ui'
 import { n5PawProgress, SIMULATION_UNIT, simulationState } from '@/domain/examMode'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -36,8 +36,9 @@ export function JlptRoute() {
         {level === 'N5' ? (
           <N5Panel />
         ) : (
-          <section className={hub.card}>
-            <p className={hub.meta}>{t.exam.jlptSoon(level)}</p>
+          <section className={hub.soon}>
+            <Cat mascot="atum" mood="sleep" size={128} label="" />
+            <p className={hub.soonText}>{t.exam.jlptSoon(level)}</p>
           </section>
         )}
       </main>
