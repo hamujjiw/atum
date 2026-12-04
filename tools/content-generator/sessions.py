@@ -106,15 +106,37 @@ def _lcs_ratio(a, b):
 
 
 def similar_lines(a, b):
-    """G44: pengecoh mirip jawabannya (pola sama, berbagi kata, bentuk kalimat sama, atau teks hampir sama)."""
+    """G44: pengecoh mirip jawabannya (pola sama, berbagi kata, atau teks hampir sama)."""
     if a.get('pattern') and a.get('pattern') == b.get('pattern'):
         return True
     if set(a.get('words', [])) & set(b.get('words', [])):
         return True
-    ja, jb = a['jp'], b['jp']
-    if _ending(ja) == _ending(jb) and any(p in ja and p in jb for p in SHAPE_PARTICLES):
-        return True
-    return _lcs_ratio(ja, jb) >= SIMILAR
+    return _lcs_ratio(a['jp'], b['jp']) >= SIMILAR
+
+
+QUESTION_JP = {'なに', 'なん', 'いつ', 'どこ', 'だれ', 'どなた', 'どう', 'どれ', 'どの', 'いくら', 'いくつ', 'どうして',
+               'なぜ', 'どちら', 'どっち', 'どんな', 'なんで', 'どのくらい', 'どうやって'}
+TIME_EN = re.compile(r"\b(day|days|week|month|year|morning|noon|afternoon|evening|night|today|tomorrow|yesterday|now|"
+                     r"o'clock|minute|minutes|hour|hours|monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+                     r"spring|summer|autumn|winter|every|weekend|holiday|later|soon|already|still|before|after)\b")
+
+
+def word_class(word):
+    """G44: kelas kata kasar untuk pengecoh soal kata (penanda pola, bentuk, kata tanya, waktu, kerja, sifat, benda)."""
+    mid, en, key = word['meaning']['id'], word['meaning']['en'].lower(), word['key']
+    if '...' in mid or '…' in mid or '...' in en or '…' in en:
+        return 'marker'
+    if word.get('form'):
+        return 'form'
+    if word['jp'] in QUESTION_JP or en.split(' ')[0] in ('what', 'when', 'where', 'who', 'how', 'which', 'why'):
+        return 'question'
+    if key.endswith('-t') or TIME_EN.search(en):
+        return 'time'
+    if en.startswith('to ') or key.endswith('-v'):
+        return 'verb'
+    if key.endswith('-a') or key.endswith('-na'):
+        return 'adjective'
+    return 'noun'
 
 
 class _BornSet(set):
@@ -467,12 +489,9 @@ class Builder:
             step['exercises'] = [e for e in step['exercises'] if id(e) not in flawed]
             for session in sessions:
                 left = [e for e in session['exercises'] if id(e) not in flawed]
-                # Soal yang dibuang tidak boleh membuat dua L06 berdampingan (G19).
-                for n in range(1, len(left)):
-                    if player_type(left[n]) == 'L06' == player_type(left[n - 1]):
-                        swap = next((m for m in range(n + 1, len(left)) if player_type(left[m]) != 'L06'), None)
-                        if swap is not None:
-                            left.insert(n, left.pop(swap))
+                # Soal yang dibuang tidak boleh membuat dua L05 atau dua L06 berdampingan atau kalimat drill
+                # berulang terlalu rapat (G19), jadi urutan sisanya disusun ulang seperlunya.
+                left = reorder_safely(left)
                 session['exercises'] = left
         self.spread_matches(sessions, known)
         for session in sessions:
@@ -883,6 +902,8 @@ class Builder:
                 continue
             if not is_word and not similar_lines(item, other):
                 continue
+            if is_word and word_class(other) != word_class(item):
+                continue
             same = not is_word and other.get('pattern') == item_pattern
             found.append((not same, other))
             found_jps.add(ojp)
@@ -896,6 +917,44 @@ class Builder:
             turn = sum(map(ord, item_jp)) % (len(picks) - 1)
             picks = [picks[0], *picks[1 + turn:], *picks[1:1 + turn]]
         return picks
+
+
+def _drill_text(exercise):
+    if exercise['kind'] != 'drill':
+        return None
+    if exercise.get('type') == 'L09' and 'before' in exercise:
+        return exercise['before'] + exercise['choices'][exercise['answer']] + exercise['after']
+    return exercise.get('jp')
+
+
+def _fits_order(order, nxt):
+    if order and player_type(nxt) in ('L05', 'L06') and player_type(nxt) == player_type(order[-1]):
+        return False
+    text = _drill_text(nxt)
+    if not text:
+        return True
+    seen = [n for n, e in enumerate(order) if _drill_text(e) == text]
+    return len(seen) < 2 and all(len(order) - n > 3 for n in seen)
+
+
+def reorder_safely(exercises):
+    """Susun ulang seperlunya supaya L05/L06 tidak berdampingan dan kalimat drill tidak berulang rapat."""
+    ordered = []
+    for index, exercise in enumerate(exercises):
+        if not _fits_order(ordered, exercise):
+            break
+        ordered.append(exercise)
+    else:
+        return exercises
+    rest = list(exercises)
+    out = []
+    while rest:
+        pick = next((e for e in rest if _fits_order(out, e)), None)
+        if pick is None:
+            return exercises
+        out.append(pick)
+        rest.remove(pick)
+    return out
 
 
 def session_role(key, index, total):

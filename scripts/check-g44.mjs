@@ -38,13 +38,16 @@ export function originIndex(paws) {
   const meaningLines = new Map()
   const wordJp = new Map()
   const wordMeaning = new Map()
+  const wordEntry = new Map()
   const first = (map, key, value) => {
     if (!map.has(key)) map.set(key, value)
   }
   for (const paw of paws) {
     const n = pawNumber(paw.id)
-    for (const { key, jp, meaning } of paw.words ?? []) {
+    for (const entry of paw.words ?? []) {
+      const { key, jp, meaning } = entry
       first(word, key, n)
+      first(wordEntry, key, entry)
       for (const [map, value] of [
         [wordJp, jp],
         [wordMeaning, meaning?.id],
@@ -78,7 +81,7 @@ export function originIndex(paws) {
       }
     }
   }
-  return { word, pattern, kanji, line, meaningLines, wordJp, wordMeaning }
+  return { word, pattern, kanji, line, meaningLines, wordJp, wordMeaning, wordEntry }
 }
 
 const sentenceOf = (exercise) => {
@@ -139,23 +142,53 @@ function similarText(a, b) {
   return dp[n] / Math.max(m, n) >= SIMILAR
 }
 
-const PARTICLES = ['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'から', 'まで']
-const ending = (jp) => jp.replace(/[。？！?!、\s]+$/u, '').slice(-2)
-
-/** Bentuk kalimat sama: akhiran sama dan paling tidak satu partikel yang sama. */
-const sameShape = (a, b) =>
-  ending(a) === ending(b) && PARTICLES.some((p) => a.includes(p) && b.includes(p))
-
 const shareWord = (a, b) => (a.words ?? []).some((w) => (b.words ?? []).includes(w))
 
-/** Pengecoh mirip jawabannya: pola sama, berbagi kata, bentuk kalimat sama, atau teksnya hampir sama. */
+/** Pengecoh mirip jawabannya: pola sama, berbagi kata, atau teksnya hampir sama. */
 export const similarLines = (a, b) =>
-  Boolean(
-    (a.pattern && a.pattern === b.pattern) ||
-    shareWord(a, b) ||
-    similarText(a.jp, b.jp) ||
-    sameShape(a.jp, b.jp),
+  Boolean((a.pattern && a.pattern === b.pattern) || shareWord(a, b) || similarText(a.jp, b.jp))
+
+const QUESTION_JP = new Set([
+  'なに',
+  'なん',
+  'いつ',
+  'どこ',
+  'だれ',
+  'どなた',
+  'どう',
+  'どれ',
+  'どの',
+  'いくら',
+  'いくつ',
+  'どうして',
+  'なぜ',
+  'どちら',
+  'どっち',
+  'どんな',
+  'なんで',
+  'どのくらい',
+  'どうやって',
+])
+const TIME_EN =
+  /\b(day|days|week|month|year|morning|noon|afternoon|evening|night|today|tomorrow|yesterday|now|o'clock|minute|minutes|hour|hours|monday|tuesday|wednesday|thursday|friday|saturday|sunday|spring|summer|autumn|winter|every|weekend|holiday|later|soon|already|still|before|after)\b/
+
+/** Kelas kata kasar, sama dengan `word_class` di sessions.py. */
+export function wordClass(word) {
+  const mid = word.meaning.id
+  const en = word.meaning.en.toLowerCase()
+  const key = word.key
+  if (/\.\.\.|…/.test(mid) || /\.\.\.|…/.test(en)) return 'marker'
+  if (word.form) return 'form'
+  if (
+    QUESTION_JP.has(word.jp) ||
+    ['what', 'when', 'where', 'who', 'how', 'which', 'why'].includes(en.split(' ')[0])
   )
+    return 'question'
+  if (key.endsWith('-t') || TIME_EN.test(en)) return 'time'
+  if (en.startsWith('to ') || key.endsWith('-v')) return 'verb'
+  if (key.endsWith('-a') || key.endsWith('-na')) return 'adjective'
+  return 'noun'
+}
 
 /** Kalimat ulangan tanpa label pola dinilai dengan pola asalnya. */
 const resolve = (line, index) =>
@@ -189,7 +222,15 @@ export function strayChoices(exercise, index, paw) {
       const keys =
         (typeof other === 'string' ? index.wordJp.get(other) : index.wordMeaning.get(other.id)) ??
         []
-      if (keys.length && !keys.some(recent))
+      const answerClass = index.wordEntry.get(exercise.words[0])
+        ? wordClass(index.wordEntry.get(exercise.words[0]))
+        : null
+      const fits = (key) =>
+        recent(key) &&
+        (!answerClass ||
+          !index.wordEntry.get(key) ||
+          wordClass(index.wordEntry.get(key)) === answerClass)
+      if (keys.length && !keys.some(fits))
         stray.push([exercise.jp ?? answer, typeof other === 'string' ? other : other.id])
     }
     return stray
