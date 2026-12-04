@@ -45,8 +45,8 @@ pengguna yang membuka Paw Okayama, jadi isi dan id item Okayama boleh berubah; N
 
 | Tahap | Paw | Pola baru 1 | Pola baru 2 | Ulang | Kanji |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 37 | んです | んですか | ulang N5 (です・ます, て-form) | 岡 道 近 遠 |
-| 1 | 38 | んですが | potensial | んですか | 乗 降 作 料 |
+| 1 | 37 | んです | んですか | — | 岡 道 近 遠 |
+| 1 | 38 | んですが | potensial | — | 乗 降 作 料 |
 | 2 | 39 | potensial negatif | もう〜ません・よかったら | んですか | 理 味 肉 桃 |
 | 2 | 40 | ながら | し〜し | potensial | 音 楽 静 便 |
 | 3 | 41 | それに・から | てあります | もう〜ません・よかったら | 利 室 開 閉 |
@@ -99,32 +99,35 @@ Keputusan pemilik 3 Desember 2026 (lewat pilot): Kobe memakai cara yang sama den
 - Spesifikasi `n4/paw61.py` sampai `paw68.py` (Pemetaan tahap 1–4) dipakai ulang; Pemetaan tahap 5–8 ditulis baru,
   lalu semuanya dipecah oleh `n4/kobe24.py` seperti `okayama24.py`.
 
-| Tahap | Paw | Pola baru 1 | Pola baru 2 | Ulang | Kanji |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 61 | ことにする | ことになる | ところ・たばかり (Okayama) | 住 家 部 屋 |
-| 1 | 62 | 予定だ | ようにしている | ことになる | 町 所 場 捨 |
-| 2 | 63 | ようにしてください | までに | ことになる | 守 貸 借 返 |
-| 2 | 64 | てほしい・ないでほしい | てくれない・てもらえない | ようにしている | 伝 隣 親 荷 |
-| 3 | 65 | ように言われた | はずだ | までに | 遅 違 必 思 |
-| 3 | 66 | はずがない | しか〜ない | てくれない・てもらえない | 方 冷 温 消 |
-| 4 | 67 | くする・にする | まま | はずだ | 寝 窓 医 者 |
-| 4 | 68 | 間 | ことがある | しか〜ない | 痛 悪 元 心 |
-| 5 | 69 | がする | ないで | まま | 海 港 景 色 |
-| 5 | 70 | 見える | だけで | ことがある | 登 寒 暑 続 |
-| 6 | 71 | 形容詞+さ | V始める・続ける・終わる | ないで | 変 動 暗 止 |
-| 6 | 72 | V出す | てくる・ていく | だけで | 案 内 定 説 |
-| 7 | 73 | と言われている | ということ | V始める・続ける・終わる | 明 集 建 公 |
-| 7 | 74 | 以外 | てよかった | てくる・ていく | 事 故 合 転 |
-| 8 | 75 | **おかげで・せいで** | Vて・Nで (sebab) | ということ | 自 走 全 危 |
-| 8 | 76 | 場合は | 必要がある | てよかった | 険 逃 立 要 |
-| 9 | 77 | 命令形 | させられる | Vて・Nで (sebab) | 地 洗 起 忙 |
-| 9 | 78 | V直す | **について・によると** | 必要がある | 仕 業 写 真 |
-| 10 | 79 | **ようとする** | **としたら** | させられる | 映 洋 有 私 |
-| 10 | 80 | **ことにしている** | みたいなN・らしい | について・によると | 歌 春 夏 秋 |
-| 11 | 81 | に見える | がる・たがる | としたら | 冬 服 妹 野 |
-| 11 | 82 | **うちに** | **かわりに** | みたいなN・らしい | 菜 切 飯 持 |
-| 12 | 83 | Vた後で | ばよかった | がる・たがる | 品 昼 神 戸 |
-| 12 | 84 | といい | のに (padahal) | かわりに | 残 世 念 迎 |
+| Tahap | Paw | Judul | Pola baru 1 | Pola baru 2 | Ulang | Kanji |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 61 | Mulai tinggal di Kobe | ことにする | ことになる | — | 住 家 部 屋 |
+| 1 | 62 | Jadwal dan kebiasaan baru | 予定だ | ようにしている | — | 町 所 守 貸 |
+| 2 | 63 | Aturan sampah | ようにしてください | までに | ことになる | 場 捨 返 借 |
+| 2 | 64 | Minta tolong tetangga | てほしい・ないでほしい | てくれない・てもらえない | ようにしている | 隣 親 荷 思 |
+| 3 | 65 | Pesan dan dugaan | ように言われた | はずだ | までに | 伝 遅 違 必 |
+| 3 | 66 | Paket salah alamat | はずがない | しか〜ない | てくれない・てもらえない | 方 冷 温 消 |
+| 4 | 67 | Rumah tetap hangat | くする・にする | まま | はずだ | 寝 窓 医 者 |
+| 4 | 68 | Ke klinik | 間 | ことがある | しか〜ない | 痛 悪 元 心 |
+| 5 | 69 | Gejala dan pelabuhan | がする | ないで | まま | 海 港 景 登 |
+| 5 | 70 | Mendaki Rokko | 見える | だけで | ことがある | 色 寒 暑 続 |
+| 6 | 71 | Cuaca mulai berubah | 形容詞+さ | V始める・続ける・終わる | ないで | 動 止 変 暗 |
+| 6 | 72 | Hujan tiba-tiba | V出す | てくる・ていく | だけで | 案 内 定 説 |
+| 7 | 73 | Papan balai warga | と言われている | ということ | V始める・続ける・終わる | 明 集 建 公 |
+| 7 | 74 | Pengumuman dan kereta | 以外 | てよかった | てくる・ていく | 合 転 自 走 |
+| 8 | 75 | Hampir ketinggalan kereta | **おかげで・せいで** | Vて・Nで (sebab) | ということ | 事 故 全 立 |
+| 8 | 76 | Siaga bencana | 場合は | 必要がある | てよかった | 危 険 逃 要 |
+| 9 | 77 | Latihan dan kerja bakti | 命令形 | させられる | Vて・Nで (sebab) | 地 洗 起 忙 |
+| 9 | 78 | Kerja bakti | V直す | **について・によると** | 必要がある | 仕 業 写 真 |
+| 10 | 79 | Ngobrol di kafe | **ようとする** | **としたら** | させられる | 映 洋 有 私 |
+| 10 | 80 | Kebiasaan dan Kitano | **ことにしている** | みたいなN・らしい | について・によると | 歌 春 夏 秋 |
+| 11 | 81 | Jalan-jalan di Kitano | に見える | がる・たがる | としたら | 冬 服 妹 野 |
+| 11 | 82 | Masak nabe | **うちに** | **かわりに** | みたいなN・らしい | 菜 切 飯 持 |
+| 12 | 83 | Sesudah makan | Vた後で | ばよかった | がる・たがる | 品 昼 神 戸 |
+| 12 | 84 | Sampai jumpa, Kobe | といい | のに (padahal) | かわりに | 残 念 世 迎 |
+
+Kanji yang kata pembawanya baru dikenalkan di Paw sesudahnya digeser ke Paw itu (G33), jadi urutan kanji sedikit
+berbeda dari Pemetaan; tiap Paw tetap 4 kanji. Paw pertama dan kedua tiap kota belum punya pola ulang.
 
 ## 5. Kepadatan dan Cetak Biru
 
