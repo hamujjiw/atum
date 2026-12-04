@@ -75,7 +75,7 @@ _DATA = """
 72|起|キ|お.きる|bangun|to get up|起きる|おきる|bangun|to get up
 72|忙|ボウ|いそが.しい|sibuk|busy|忙しい|いそがしい|sibuk|busy
 72|仕|シ|つか.える|melayani|to serve|仕事|しごと|pekerjaan|work
-72|業|ギョウ|わざ|pekerjaan; usaha|business; work|作業|さぎょう|pekerjaan (fisik), kerja bakti|work, task
+72|業|ギョウ|わざ|pekerjaan; usaha|business; work|作業|さぎょう|pekerjaan, tugas|work, task
 """
 
 KANJI = parse(_DATA)
