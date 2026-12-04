@@ -325,14 +325,14 @@ test('ringkasan: akurasi terbaca sebelum XP dan waktu, Lanjut tidak menunggu per
   await expect(next(page)).toBeEnabled()
   await next(page).click()
   await expect(page.locator('[data-summary-step="progress"]')).toBeVisible()
-  await expect(page.getByLabel('Streak 7 hari', { exact: true })).toHaveCount(0)
+  await expect(page.getByLabel('7 hari beruntun', { exact: true })).toHaveCount(0)
   await expect(page.getByText('+7 koban', { exact: true })).toHaveCount(0)
   await expect(
     page.getByRole('progressbar', { name: 'Kenalkan diri · Bagian selesai' }),
   ).toHaveAttribute('aria-valuenow', '17')
   await next(page).click()
   await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
-  await expect(page.getByLabel('Streak 7 hari', { exact: true })).toHaveText('7')
+  await expect(page.getByLabel('7 hari beruntun', { exact: true })).toHaveText('7')
   await expect(goal(page)).toHaveAttribute('aria-valuenow', '100')
   await expect(page.getByText('+7 koban', { exact: true })).toHaveCount(0)
   await next(page).click()
@@ -361,14 +361,14 @@ test('ringkasan: layar streak sekali sehari, sisanya layar target harian', async
   await page.goto('/_ringkasan?mode=review')
   await next(page).click()
   await expect(page.locator('[data-summary-step="streak"]')).toBeVisible()
-  await expect(page.getByText('hari streak', { exact: true })).toBeVisible()
+  await expect(page.getByText('hari beruntun', { exact: true })).toBeVisible()
   await page.goto('/_ringkasan?mode=review&streak=0')
   await next(page).click()
   const step = page.locator('[data-summary-step="goal"]')
   await expect(step).toBeVisible()
   await expect(page.locator('[data-summary-step="streak"]')).toHaveCount(0)
-  await expect(page.getByText('hari streak', { exact: true })).toHaveCount(0)
-  await expect(page.getByRole('list', { name: 'Streak', exact: true })).toHaveCount(0)
+  await expect(page.getByText('hari beruntun', { exact: true })).toHaveCount(0)
+  await expect(page.getByRole('list', { name: 'Hari belajar', exact: true })).toHaveCount(0)
   await expect(step.getByRole('heading', { name: '2/3 Target harian' })).toBeVisible()
   await expect(goal(page)).toHaveAttribute('aria-valuenow', '67')
   await page.goto('/_ringkasan?mode=reached&streak=0&step=streak')
@@ -401,9 +401,9 @@ test('ringkasan: gerak dikurangi langsung menampilkan hasil dan tidak mengubah s
     page.getByRole('region', { name: 'Kenalkan diri' }).getByRole('progressbar'),
   ).toHaveAttribute('aria-valuenow', '17')
   await next(page).click()
-  await expect(page.getByLabel('Streak 7 hari', { exact: true })).toHaveText('7')
+  await expect(page.getByLabel('7 hari beruntun', { exact: true })).toHaveText('7')
   await expect(goal(page)).toHaveAttribute('aria-valuenow', '100')
-  await expect(page.getByRole('button', { name: 'Ulangi animasi api streak' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Ulangi animasi cap paw' })).toBeDisabled()
   await expect
     .poll(async () =>
       page
@@ -522,7 +522,7 @@ test('ringkasan: api tumbuh di tempat dengan pangkal terkunci dan tidak keluar k
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/_ringkasan?mode=celebration&step=streak')
-  const flame = page.getByRole('button', { name: 'Ulangi animasi api streak' })
+  const flame = page.getByRole('button', { name: 'Ulangi animasi cap paw' })
   const samples = await flame.evaluate((button) => {
     const group = button.querySelector('g')!
     const animation = group.getAnimations()[0]
@@ -566,9 +566,9 @@ test('ringkasan: ketuk api hanya mengulang gerak, bukan menambah streak atau had
   await page.goto('/_ringkasan?mode=review')
   const saved = await page.evaluate(() => localStorage.getItem('atum:v1'))
   await next(page).click()
-  const streak = page.getByLabel('Streak 7 hari', { exact: true })
+  const streak = page.getByLabel('7 hari beruntun', { exact: true })
   await expect(streak).toHaveText('7')
-  const flame = page.getByRole('button', { name: 'Ulangi animasi api streak' })
+  const flame = page.getByRole('button', { name: 'Ulangi animasi cap paw' })
   await flame.click()
   await flame.click()
   await expect(streak).toHaveText('7')
@@ -601,7 +601,7 @@ test('ringkasan: Paw tetap 0→1/6; tanpa progres dan hadiah tidak menambah laya
   await page.goto('/_ringkasan?mode=empty&days=0&streak=0')
   await next(page).click()
   await expect(page.locator('[data-summary-step="goal"]')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Ulangi animasi api streak' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Ulangi animasi cap paw' })).toHaveCount(0)
   await next(page).click()
   await expect(page).toHaveURL(/\/(?:belajar|mulai)$/)
 })

@@ -139,7 +139,7 @@ import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { BADGE_IDS, CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
-import { applyStudied, displayStreak, type Stats } from '../../src/domain/goals.ts'
+import { applyStudied, displayStreak, streakView, type Stats } from '../../src/domain/goals.ts'
 import {
   aidOn,
   kanjiReadingMap,
@@ -1727,6 +1727,101 @@ test('streak: satu kegiatan belajar sehari sudah menghitung, tanpa target XP', (
   const restart = applyStudied(second, '2026-11-17')
   expect(restart.streakCurrent).toBe(1)
   expect(restart.streakLongest).toBe(2)
+})
+
+test('hari istirahat kucing: 4 hari belajar dapat 1 (maks 2), menutup bolong tanpa menambah angka', () => {
+  let stats: Stats = {
+    xpTotal: 0,
+    lessonsCompleted: 0,
+    streakCurrent: 0,
+    streakLongest: 0,
+    lastGoalDate: null,
+  }
+  // Belajar 4 hari berturut-turut: hari ke-4 memberi 1 hari istirahat dan restEarn kembali 0.
+  stats = applyStudied(stats, '2026-11-01')
+  expect({ s: stats.streakCurrent, b: stats.restBank, e: stats.restEarn }).toEqual({
+    s: 1,
+    b: 0,
+    e: 1,
+  })
+  stats = applyStudied(stats, '2026-11-02')
+  stats = applyStudied(stats, '2026-11-03')
+  expect({ s: stats.streakCurrent, b: stats.restBank, e: stats.restEarn }).toEqual({
+    s: 3,
+    b: 0,
+    e: 3,
+  })
+  stats = applyStudied(stats, '2026-11-04')
+  expect({ s: stats.streakCurrent, b: stats.restBank, e: stats.restEarn }).toEqual({
+    s: 4,
+    b: 1,
+    e: 0,
+  })
+
+  // Bolong 1 hari (Nov 5) dengan saldo 1: displayStreak & streakView di Nov 6 tetap 4, kemarin ditandai istirahat.
+  const preview = streakView(stats, '2026-11-06')
+  expect(preview.streak).toBe(4)
+  expect(preview.restBank).toBe(0)
+  expect(preview.restedYesterday).toBe(true)
+  expect(preview.restDates).toEqual(['2026-11-05'])
+  expect(displayStreak(stats, '2026-11-06')).toBe(4)
+
+  // Belajar lagi di Nov 6: hari istirahat terpakai, tidak menambah angka hari (4 -> 5, bukan 6).
+  const resumed = applyStudied(stats, '2026-11-06')
+  expect(resumed.streakCurrent).toBe(5)
+  expect(resumed.restBank).toBe(0)
+  expect(resumed.restEarn).toBe(1)
+  expect(resumed.restDates).toEqual(['2026-11-05'])
+
+  // Isi sampai penuh 2 hari istirahat (7 hari belajar lagi = total 8 hari belajar sejak Nov 6).
+  let full = resumed
+  for (let d = 7; d <= 13; d += 1) {
+    full = applyStudied(full, `2026-11-${String(d).padStart(2, '0')}`)
+  }
+  expect(full.restBank).toBe(2)
+  expect(full.restEarn).toBe(0)
+  // Saat sudah 2, belajar hari berikutnya menjaga restEarn berhenti di 0.
+  const capped = applyStudied(full, '2026-11-14')
+  expect(capped.restBank).toBe(2)
+  expect(capped.restEarn).toBe(0)
+
+  // Bolong 2 hari (Nov 15 & 16) dengan saldo 2: aman, keduanya tercatat di restDates.
+  expect(displayStreak(capped, '2026-11-17')).toBe(capped.streakCurrent)
+  const afterTwoRest = applyStudied(capped, '2026-11-17')
+  expect(afterTwoRest.streakCurrent).toBe(capped.streakCurrent + 1)
+  expect(afterTwoRest.restBank).toBe(0)
+  expect(afterTwoRest.restDates).toContain('2026-11-15')
+  expect(afterTwoRest.restDates).toContain('2026-11-16')
+
+  // Bolong 2 hari dengan saldo 1: putus ke 1, restBank tetap 1, restEarn direset sebelum kredit hari ini.
+  const withOne: Stats = {
+    ...stats,
+    streakCurrent: 6,
+    streakLongest: 6,
+    lastGoalDate: '2026-11-20',
+    restBank: 1,
+    restEarn: 3,
+    restDates: [],
+  }
+  expect(displayStreak(withOne, '2026-11-23')).toBe(0)
+  const broken = applyStudied(withOne, '2026-11-23')
+  expect(broken.streakCurrent).toBe(1)
+  expect(broken.streakLongest).toBe(6)
+  expect(broken.restBank).toBe(1)
+  expect(broken.restEarn).toBe(1)
+  expect(broken.restDates).toEqual([])
+
+  // restDates dibatasi paling banyak 14 tanggal terakhir.
+  const manyDates = Array.from(
+    { length: 16 },
+    (_, i) => `2026-10-${String(i + 1).padStart(2, '0')}`,
+  )
+  const trimmed = applyStudied(
+    { ...withOne, lastGoalDate: '2026-11-20', restBank: 1, restDates: manyDates },
+    '2026-11-22',
+  )
+  expect(trimmed.restDates).toHaveLength(14)
+  expect(trimmed.restDates!.at(-1)).toBe('2026-11-21')
 })
 
 test('awardKoban: klaim ganda dilewati dan sumber tanpa kunci selalu diberikan', () => {

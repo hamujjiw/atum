@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui'
-import { flamePath } from '@/components/ui/iconGlyphs'
+import { PAW_PAD, PAW_TOES } from '@/components/ui/pawShape'
 import { cx } from '@/lib/cx'
 import { reducedMotion } from '@/lib/motion'
 import { t } from '@/strings'
 import styles from './StreakFlame.module.css'
 
-const frames = [
-  flamePath,
-  'M12.4 2.7q-.6 4.6 3.6 7.1c5.1 4.8 1.4 11.2-3.8 11.2S3.2 15.2 6.7 10.4q.3 2.6 2.4 2.4t3.3-10.1zM10.2 14.3v3.7h3.6v-3.7l-1.8 1.3z',
-  'M11.5 1.5q.6 5.7 4.8 8.8c4.7 5.2.5 10.7-4.3 10.7S3 14.6 7.4 9.6q-.4 3.7 1.4 3.9t2.7-12zM9.9 13.8v4.2h4.2v-4.2l-2.1 1.6z',
-  flamePath,
+const padFrames = [
+  PAW_PAD,
+  'M32 28.6C38.7 28.6 43.8 32.5 47.4 37.8 49.9 41.5 52 44.7 52 48.8 52 53.4 48.8 56.5 44.7 56.5 41.6 56.5 40 55 37.8 55 36.3 56.8 34.3 57.8 32 57.8S27.7 56.8 26.2 55C24 55 22.4 56.5 19.3 56.5 15.2 56.5 12 53.4 12 48.8 12 44.7 14.1 41.5 16.6 37.8 20.2 32.5 25.3 28.6 32 28.6z',
+  'M32 30.8C38.3 30.8 43.2 34.1 46.7 39 49.1 42.3 51.1 45.2 51.1 49.2 51.1 53.6 48.2 56.5 44.3 56.5 41.4 56.5 40 55 37.8 55 36.3 56.8 34.3 57.8 32 57.8S27.7 56.8 26.2 55C24 55 22.6 56.5 19.7 56.5 15.8 56.5 12.9 53.6 12.9 49.2 12.9 45.2 14.9 42.3 17.3 39 20.8 34.1 25.7 30.8 32 30.8z',
+  PAW_PAD,
 ].join(';')
 
-/** Bentuk dan lubang ikon asli dipertahankan; hanya kontur lidahnya yang melentur. */
+/** Cap jejak paw asli ATUM dengan napas halus; durasi dan aturan gerak sama seperti nyala sebelumnya. */
 export function StreakFlame({
   increased = false,
   active = true,
@@ -44,7 +44,7 @@ export function StreakFlame({
     >
       <svg
         key={replay}
-        viewBox="0 0 24 24"
+        viewBox="4 8 56 54"
         width={size}
         height={size}
         aria-hidden="true"
@@ -56,18 +56,11 @@ export function StreakFlame({
             celebrate && styles.heroIgnite,
           )}
         >
-          <path
-            d={flamePath}
-            fillRule="evenodd"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
+          <path d={PAW_PAD}>
             {!still && active && (
               <animate
                 attributeName="d"
-                values={frames}
+                values={padFrames}
                 dur="1.7s"
                 repeatCount="indefinite"
                 calcMode="spline"
@@ -76,11 +69,21 @@ export function StreakFlame({
               />
             )}
           </path>
+          {PAW_TOES.map((toe) => (
+            <ellipse
+              key={toe.cx}
+              cx={toe.cx}
+              cy={toe.cy}
+              rx={toe.rx}
+              ry={toe.ry}
+              transform={`rotate(${toe.rotate} ${toe.cx} ${toe.cy})`}
+            />
+          ))}
           {!still && !celebrate && (increased || replay > 0) && (
             <g className={styles.embers} stroke="none">
-              <circle cx="5" cy="13" r=".65" />
-              <circle cx="18" cy="11" r=".55" />
-              <circle cx="14" cy="7" r=".5" />
+              <circle cx="9" cy="17" r="1.4" />
+              <circle cx="55" cy="16" r="1.2" />
+              <circle cx="32" cy="11.5" r="1.1" />
             </g>
           )}
         </g>

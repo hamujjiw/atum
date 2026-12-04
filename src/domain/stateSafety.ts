@@ -1,5 +1,6 @@
 import { CITY_IDS, FIRST_CITY, FIRST_UNIT, HIDDEN_CITIES } from './city'
 import { isSet, type SetId } from './costume'
+import { normalizeRestFields } from './goals'
 import { isPawId, mapPaws, nextIncompletePawId } from './pawMap'
 import { BADGE_IDS, emptyProgress, type BadgeId, type ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
@@ -238,6 +239,11 @@ export function sanitizeAppState(
       typeof rawStats?.timezone === 'string' && rawStats.timezone
         ? rawStats.timezone
         : Intl.DateTimeFormat().resolvedOptions().timeZone
+    const { restBank, restEarn, restDates } = normalizeRestFields(rawStats)
+    const sameDates =
+      Array.isArray(rawStats?.restDates) &&
+      rawStats.restDates.length === restDates.length &&
+      rawStats.restDates.every((date, i) => date === restDates[i])
     if (
       !rawStats ||
       xpTotal !== rawStats.xpTotal ||
@@ -245,11 +251,24 @@ export function sanitizeAppState(
       streakCurrent !== rawStats.streakCurrent ||
       streakLongest !== rawStats.streakLongest ||
       lastGoalDate !== rawStats.lastGoalDate ||
-      timezone !== rawStats.timezone
+      timezone !== rawStats.timezone ||
+      restBank !== rawStats.restBank ||
+      restEarn !== rawStats.restEarn ||
+      !sameDates
     ) {
       nextUser = {
         ...nextUser,
-        stats: { xpTotal, lessonsCompleted, streakCurrent, streakLongest, lastGoalDate, timezone },
+        stats: {
+          xpTotal,
+          lessonsCompleted,
+          streakCurrent,
+          streakLongest,
+          lastGoalDate,
+          restBank,
+          restEarn,
+          restDates,
+          timezone,
+        },
       }
       userChanged = true
     }

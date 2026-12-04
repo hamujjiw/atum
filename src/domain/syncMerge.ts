@@ -175,6 +175,9 @@ function mergeStats(
     streakCurrent: streak.streakCurrent,
     lastGoalDate: streak.lastGoalDate,
     streakLongest: Math.max(a.streakLongest, b.streakLongest, streak.streakCurrent),
+    restBank: streak.restBank ?? 0,
+    restEarn: streak.restEarn ?? 0,
+    restDates: [...(streak.restDates ?? [])],
   }
 }
 

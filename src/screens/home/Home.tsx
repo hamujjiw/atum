@@ -553,7 +553,9 @@ function HomeMap() {
       />
       <LetterOffer ready={popupsReady} />
       {toast}
-      {rewards && <RewardFly rewards={rewards} onDone={() => setRewards(null)} />}
+      {rewards && (
+        <RewardFly rewards={rewards} streak={stats.streak} onDone={() => setRewards(null)} />
+      )}
     </div>
   )
 }

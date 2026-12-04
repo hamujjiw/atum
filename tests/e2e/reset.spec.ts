@@ -166,7 +166,7 @@ test('reset rilis N5: sesudah klik Mulai lagi, streak, XP, koban, SRS, dan ulang
   await page.goto('/profil')
   await expect(page.getByRole('heading', { name: 'Kumo' })).toBeVisible()
   await expect(page.getByText('0 koban')).toBeVisible()
-  await expect(page.getByRole('button', { name: '0 Hari streak' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '0 Hari beruntun' })).toBeVisible()
   await expect(page.getByRole('img', { name: '0 Total XP' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'N5 · 0%' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
