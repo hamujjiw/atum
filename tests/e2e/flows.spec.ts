@@ -1247,7 +1247,7 @@ test('tantangan kilat: 60 detik, hasil tersimpan, dan bisa main lagi', async ({ 
     await page.getByText('Latihan pilihan', { exact: true }).click()
   await flashMode.click()
   await expect(page.getByRole('heading', { name: 'Tantangan kilat' })).toBeVisible()
-  await page.getByRole('radio', { name: 'Semua kata' }).click()
+  await page.getByRole('radio', { name: 'Semua' }).click()
   await page.getByRole('button', { name: 'Mulai', exact: true }).click()
   await expect(page.getByText(/^Skor/)).toBeVisible()
   await page.keyboard.press('1')

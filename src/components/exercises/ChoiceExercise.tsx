@@ -234,6 +234,8 @@ export function ChoiceExercise({
 
   const title = questionTitle(question)
   const spoken = 'prompt' in question && 'jp' in question.prompt ? (question.prompt.jp ?? '') : ''
+  const spokenAudio =
+    question.type === 'L04' && question.prompt.audioText ? question.prompt.audioText : spoken
   const single = kanjiDrill && [...spoken].length <= 2
   let utterance: ReactNode = null
   if (question.type === 'L03' && !question.sign) {
@@ -255,7 +257,7 @@ export function ChoiceExercise({
         title={title}
         before={<p className={styles.situation}>{question.prompt.id}</p>}
         text={spoken}
-        audio={spoken}
+        audio={spokenAudio}
         newIds={newIds}
         after={<p className={styles.situationAsk}>{t.questions.situationAsk}</p>}
       />
@@ -268,7 +270,7 @@ export function ChoiceExercise({
         context={spoken ? question.prompt.id : undefined}
         plain={spoken ? undefined : question.prompt.id}
         text={spoken || undefined}
-        audio={spoken && !question.reading ? spoken : undefined}
+        audio={spoken && !question.reading ? spokenAudio : undefined}
         newIds={newIds}
         hints={!question.reading}
         furigana={!question.reading}

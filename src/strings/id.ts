@@ -161,6 +161,8 @@ export const t = {
     /** Nama, pertanyaan, dan keterangan tiap bahasa ditulis dalam bahasanya sendiri, sama di semua versi. */
     names: { id: 'Bahasa Indonesia', en: 'English' },
     short: { id: 'ID', en: 'EN' },
+    /** Pilihan bahasa di Pengaturan, sependek pilihan lainnya. */
+    setting: { id: 'Indonesia', en: 'English' },
     question: {
       id: 'Mau belajar pakai bahasa apa?',
       en: 'Which language do you want to learn in?',
@@ -245,7 +247,7 @@ export const t = {
   },
 
   focus: {
-    reasons: { budaya: 'Budaya', kerja: 'Kerja', studi: 'Studi', penasaran: 'Jalan-jalan' },
+    reasons: { budaya: 'Budaya', kerja: 'Kerja', studi: 'Studi', penasaran: 'Wisata' },
     settingTitle: 'Tujuan belajar',
   },
 
@@ -1073,11 +1075,11 @@ export const t = {
     practiceDone: 'Latihan selesai!',
     flash: {
       name: 'Tantangan kilat',
-      body: 'Jawab sebanyak mungkin dalam 60 detik. Setiap kombo 5 menambah 2 detik.',
+      body: '60 detik',
       scopeLabel: 'Soalnya dari',
-      scopes: { recent: 'Yang baru dipelajari', all: 'Semua kata' },
+      scopes: { recent: 'Terbaru', all: 'Semua' },
+      scopeNote: 'Hanya kata yang sudah kamu pelajari.',
       best: (score: number) => `Skor terbaik: ${score}`,
-      noBest: 'Belum ada skor terbaik. Ayo pecahkan!',
       start: 'Mulai',
       seconds: (count: number) => `${count} detik`,
       timeLabel: 'Sisa waktu',
@@ -1117,9 +1119,8 @@ export const t = {
     simLocked: (done: number, total: number) => `Selesaikan Paw N5 dulu · ${done} / ${total}`,
     simStart: 'Mulai simulasi',
     practiceStart: 'Mulai latihan',
-    simReady: 'Percobaan resmi: lulus kalau total ≥ 70% dan tiap bagian ≥ 55%.',
     simPassed: (score: number) => `Lulus · ${score}%`,
-    simPractice: 'Kamu sudah lulus. Simulasi berikutnya jadi latihan.',
+    simPractice: 'Sekarang jadi latihan.',
     simCooling: (hours: number) =>
       `Percobaan resmi lagi dalam ${hours} jam. Sementara itu, latihan bebas.`,
     historyTitle: 'Percobaan sebelumnya',
@@ -1186,13 +1187,10 @@ export const t = {
     sectionMeta: (count: number, minutes: number) => `${count} soal · ${minutes} menit`,
     sampleMetaShort: (count: number) => `${count} soal · tanpa waktu`,
     rules: {
-      saved: 'Jawaban tersimpan saat dipilih. Benar dan salah tampil di akhir.',
-      flag: 'Tandai soal yang mau dicek lagi, pindah lewat nomor soal.',
-      time: 'Waktu habis: soal yang belum dijawab dihitung salah.',
-      bare: 'Tanpa furigana, romaji, dan petunjuk. Bagian ini tidak bisa dibuka lagi setelah selesai.',
-      sample: 'Contoh soal tidak dinilai dan tidak mengubah progres.',
-      listenOnce: 'Rekaman diputar sekali, tanpa teks dan tanpa ulang.',
-      noBack: 'Tidak bisa kembali ke soal sebelumnya. Nggak tahu? Lewati saja.',
+      time: 'Waktu habis, yang kosong dihitung salah.',
+      bare: 'Tanpa petunjuk. Tidak bisa diulang setelah selesai.',
+      listenOnce: 'Rekaman diputar sekali.',
+      noBack: 'Tidak bisa kembali. Nggak tahu? Lewati saja.',
     },
     listenPlaying: 'Rekaman sedang diputar',
     listenDone: 'Rekaman selesai',
@@ -1226,10 +1224,8 @@ export const t = {
     cityExam: (city: string) => `Ujian kota ${city}`,
     practiceTitle: 'Latihan ujian tahap',
     practiceCity: (city: string, count: number) => `${city} · ${count} ujian`,
-    practiceMeta: 'Ulang ujian tahap dan kota yang sudah tuntas. Tidak mengubah progres.',
     practiceNone: 'Belum ada yang bisa dilatih. Tuntaskan satu tahap di peta dulu.',
-    practiceLocked: (count: number) =>
-      count ? `${count} lagi terkunci sampai tahapnya tuntas.` : 'Semua sudah bisa dilatih.',
+    practiceLocked: (count: number) => (count ? `${count} lagi terkunci` : 'Semua terbuka'),
     stageExam: (stage: number, city: string) => `Ujian tahap ${stage} ${city}`,
     shareTitle: 'Hasil Simulasi N5',
     startSection: (part: number) => `Mulai bagian ${part}`,
@@ -1296,14 +1292,13 @@ export const t = {
 
   homeCheck: {
     cardTitle: 'Belajar di rumah',
-    cardBody: 'Sudah belajar sendiri? Buktikan lewat tes singkat, lalu Paw-nya tercatat di peta.',
     cardStart: 'Cek hasil belajar',
     bookSoon: 'Buku Paw (PDF) segera hadir.',
     title: 'Cek hasil belajar',
     steps: [
       'Centang Paw yang sudah kamu pelajari.',
-      'Kerjakan tes singkat, 3 sampai 4 soal per Paw.',
-      'Salah paling banyak satu per Paw: Paw itu tercatat selesai.',
+      'Tes singkat per Paw.',
+      'Lolos, Paw tercatat di peta.',
     ],
     levelLabel: 'Pilih level',
     level: (level: string, first: number, last: number) => `${level} · Paw ${first} sampai ${last}`,
@@ -1674,8 +1669,8 @@ export const t = {
     kanjiConfusableLocked: 'Belum ada pasangan mirip',
     kanjiFlashLocked: 'Pelajari 4 kanji dulu',
     flashTitle: 'Kilat 1 menit',
-    flashBody: '60 detik · Tebak huruf & kata pendek',
-    kanjiFlashBody: '60 detik · Tebak bacaan & arti kanji',
+    flashBody: '60 detik',
+    kanjiFlashBody: '60 detik',
     flashBest: (score: number) => `60 detik · Skor terbaik ${score}`,
     learnLabel: (script: string) => `Pelajari ${script.toLowerCase()}`,
     practiceLabel: (script: string) => `Latihan ${script.toLowerCase()}`,

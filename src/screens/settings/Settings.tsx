@@ -294,7 +294,7 @@ export function Settings() {
             <Segmented<Locale>
               label={t.language.label}
               value={localeService.locale}
-              options={LOCALES.map((value) => ({ value, label: t.language.names[value] }))}
+              options={LOCALES.map((value) => ({ value, label: t.language.setting[value] }))}
               onChange={(value) => localeService.set(value)}
             />
           </div>
