@@ -1,5 +1,6 @@
 import { expect, test } from './base.ts'
-import { pawCourse } from '../../src/domain/pawCourse.ts'
+// Soal lengkap tiap Paw, bukan ringkasan indeks yang dimuat aplikasi sejak awal.
+import { pawCourseFull as pawCourse } from '../../src/domain/pawCourseFull.ts'
 import { paw01, pawSessionsDone } from '../../src/domain/paw01.ts'
 import { drillQuestion, stepSessions } from '../../src/domain/pawDrill.ts'
 import { initialState } from '../../src/services/local/store.ts'

@@ -390,6 +390,7 @@ export const t: Strings = {
     showRomaji: 'Show romaji',
     notAvailable: 'This lesson is still being prepared',
     loadFailed: 'The lesson couldn’t load.',
+    offline: 'This Paw needs internet the first time you open it.',
   },
 
   reward: {

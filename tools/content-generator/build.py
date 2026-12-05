@@ -62,6 +62,7 @@ from paw33 import PAW33  # noqa: E402
 from paw34 import PAW34  # noqa: E402
 from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
+from paw_index import write_index as write_paw_index  # noqa: E402
 from sessions import add_sessions, trim_to_ranges, type_ranges  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
@@ -322,6 +323,8 @@ def write(root):
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))
     for paw in kobe_paws:
         dump(f"{root}/{paw['id']}.json", paw)
+    # Indeks ringkas untuk peta dan kata; isi soal lengkap tiap Paw dimuat aplikasi saat dibuka.
+    write_paw_index(root)
     # Kobe 24 Paw: kanji juga dibagi 4 per Paw, jadi nomor Paw-nya mengikuti susunan baru.
     kobe_kanji_paw = {c['char']: int(p['id'][4:]) for p in kobe_paws for c in p['carriers']}
     for entry in N4_KOBE_KANJI:

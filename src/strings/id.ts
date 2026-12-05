@@ -407,6 +407,7 @@ export const t = {
     showRomaji: 'Lihat romaji',
     notAvailable: 'Konten pelajaran ini sedang disiapkan',
     loadFailed: 'Pelajaran gagal dimuat.',
+    offline: 'Paw ini butuh internet saat pertama dibuka.',
   },
 
   reward: {
