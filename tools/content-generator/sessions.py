@@ -132,13 +132,50 @@ def yes_no_flip(a, b):
                 and not set(content_keys(b)) - WEAK_WORDS)
 
 
+VERBAL_CLASSES = ('verb', 'form', 'adjective')
+
+
+def _entry(key):
+    return KNOWN.get(key) or NAMES.get(key)
+
+
+def core_stems(line):
+    """Kata kerja, bentuk, dan kata sifat kalimat: kuncinya dan dua huruf awal bacaannya (たべます/たべた sama)."""
+    return _core_stems(tuple(line.get('words', [])))
+
+
+@functools.lru_cache(maxsize=None)
+def _core_stems(words):
+    keys = [k for k in words if _entry(k) and word_class(_entry(k)) in VERBAL_CLASSES]
+    return frozenset(keys), frozenset(hira_of(_entry(k)['jp'])[:2] for k in keys)
+
+
+def same_core(a, b):
+    keys_a, stems_a = core_stems(a)
+    keys_b, stems_b = core_stems(b)
+    return bool(keys_a & keys_b or stems_a & stems_b)
+
+
+@functools.lru_cache(maxsize=None)
+def _sentence_stem(jp):
+    body = re.sub(r'か$', '', re.sub(r'[。？?！!]+$', '', jp))
+    ending = max((e for e, _, _ in TENSE_ENDINGS if body.endswith(e) and len(body) > len(e)), key=len, default='')
+    return body[:len(body) - len(ending)] if ending else None
+
+
+def same_sentence(a, b):
+    """Kalimat yang sama, hanya beda sangkal, kala, atau tanya (あめじゃなかったです / あめでしたか)."""
+    stem = _sentence_stem(a['jp'])
+    return stem is not None and stem == _sentence_stem(b['jp'])
+
+
 def similar_lines(a, b):
-    """G44: pengecoh mirip jawabannya (pola sama, berbagi kata, atau teks hampir sama)."""
+    """G44 poin 2: pengecoh berbagi pola atau kata kerja inti dengan jawabannya, atau kalimat yang sama dengan sangkal,
+    kala, atau tanya lain, atau jawaban ya/tidak berlawanan, atau teksnya hampir sama. Berbagi kata benda saja tidak
+    cukup (やさいをきったあとで… / じゅんばんになべの…)."""
     if a.get('pattern') and a.get('pattern') == b.get('pattern'):
         return True
-    if (set(a.get('words', [])) & set(b.get('words', []))) - WEAK_WORDS:
-        return True
-    if yes_no_flip(a, b):
+    if same_core(a, b) or same_sentence(a, b) or yes_no_flip(a, b):
         return True
     return _lcs_ratio(a['jp'], b['jp']) >= SIMILAR
 
@@ -812,6 +849,11 @@ class Builder:
             candidates_all = lines + [line for choice in exercise['choices'][1:] for line in choice
                                       if line['jp'] not in known_jp and line.get('meaning')]
             meanings = {sense(line['meaning']['id']) for line in answer}
+            meanings_en = {sense(line['meaning']['en']) for line in answer}
+
+            def clash(line):
+                # Arti Indonesia atau Inggris yang sama dengan kalimat jawaban membuat pilihan kembar.
+                return sense(line['meaning']['id']) in meanings or sense(line['meaning']['en']) in meanings_en
             kept = [answer]
             for choice in exercise['choices'][1:]:
                 # Pilihan dialog cukup mirip di salah satu kalimatnya.
@@ -826,7 +868,7 @@ class Builder:
                         fixed.append(line)
                         continue
                     pick = next((other for other in sorted(candidates_all, key=lambda o: o.get('pattern') != target.get('pattern'))
-                                 if other['jp'] not in used and sense(other['meaning']['id']) not in meanings
+                                 if other['jp'] not in used and not clash(other)
                                  and similar_lines(target, other)), None)
                     if not pick:
                         fixed = None
@@ -846,12 +888,12 @@ class Builder:
                     order = sorted(candidates_all, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
                                                          len(o['meaning']['id'])))
                     return next((o for o in order
-                                 if o['jp'] not in taken and sense(o['meaning']['id']) not in meanings
+                                 if o['jp'] not in taken and not clash(o)
                                  and similar_lines(target, o) and not tense_only(target, o)), None)
 
                 if len(answer) == 1:
                     candidates = [o for o in sorted(candidates_all, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
-                                  if o['jp'] != answer[0]['jp'] and sense(o['meaning']['id']) not in meanings
+                                  if o['jp'] != answer[0]['jp'] and not clash(o)
                                   and similar_lines(answer[0], o)]
                     pair = fair_pair(answer[0], candidates)
                     kept = [answer, *[[label(p)] for p in pair]] if pair else []
@@ -865,25 +907,35 @@ class Builder:
                     def width(choices, lang):
                         return sum(len(' / '.join(l['meaning'][lang] for l in c)) for c in choices)
 
-                    def rebuild(shortest):
-                        taken = {line['jp'] for line in answer}
-                        built = [answer]
-                        for index in range(len(answer)):
-                            pick = swap_for(answer[index], taken, shortest)
-                            if not pick:
-                                return []
-                            taken.add(pick['jp'])
-                            built.append([label(pick) if i == index else line for i, line in enumerate(answer)])
-                        built = built[:3]
-                        # Soal baca juga menampilkan dialog Jepangnya, jadi pilihannya tidak boleh lebih panjang dari
-                        # pilihan karangan; soal dengar boleh 10% di atasnya atau sampai 340 karakter.
-                        def allowed(lang):
-                            original = width(exercise['choices'], lang)
-                            return original if exercise['kind'] == 'read' else max(1.1 * original, 340)
+                    # Soal baca juga menampilkan dialog Jepangnya, jadi pilihannya tidak boleh lebih panjang dari
+                    # pilihan karangan; soal dengar boleh 10% di atasnya atau sampai 340 karakter.
+                    def allowed(lang):
+                        original = width(exercise['choices'], lang)
+                        return original if exercise['kind'] == 'read' else max(1.1 * original, 340)
 
-                        if not fair_choices(built) or any(width(built, lang) > allowed(lang) for lang in ('id', 'en')):
-                            return []
-                        return built
+                    def rebuild(shortest):
+                        # Pengganti tiap kalimat (paling banyak tiga). Dua pengecoh boleh mengganti kalimat berbeda
+                        # (didahulukan) atau kalimat yang sama dengan dua pengganti berbeda, misalnya kalimat berpola
+                        # saat kalimat lainnya tidak punya padanan yang mirip.
+                        taken = {line['jp'] for line in answer}
+                        options = []
+                        for index in range(len(answer)):
+                            used_here = set(taken)
+                            for _ in range(3):
+                                pick = swap_for(answer[index], used_here, shortest)
+                                if not pick:
+                                    break
+                                used_here.add(pick['jp'])
+                                options.append((index, pick))
+                        pairs = [(a, b) for n, a in enumerate(options) for b in options[n + 1:]
+                                 if a[1]['jp'] != b[1]['jp']]
+                        pairs.sort(key=lambda pair: pair[0][0] == pair[1][0])
+                        for pair in pairs:
+                            built = [answer] + [[label(pick) if i == index else line for i, line in enumerate(answer)]
+                                                for index, pick in pair]
+                            if fair_choices(built) and all(width(built, lang) <= allowed(lang) for lang in ('id', 'en')):
+                                return built
+                        return []
 
                     kept = rebuild(False) or rebuild(True)
             if len(kept) >= 2:
