@@ -139,7 +139,7 @@ import { buildUnitPractice, UNIT_PRACTICE_SIZE } from '../../src/domain/practice
 import { TICKET_PER_STAGE } from '../../src/domain/city.ts'
 import { ticketQuestions } from '../../src/domain/ticket.ts'
 import { BADGE_IDS, CURRICULUM_VERSION } from '../../src/domain/progressModel.ts'
-import { applyStudied, displayStreak, type Stats } from '../../src/domain/goals.ts'
+import { applyStudied, displayStreak, streakView, type Stats } from '../../src/domain/goals.ts'
 import {
   aidOn,
   kanjiReadingMap,
@@ -1729,6 +1729,101 @@ test('streak: satu kegiatan belajar sehari sudah menghitung, tanpa target XP', (
   expect(restart.streakLongest).toBe(2)
 })
 
+test('hari istirahat kucing: 4 hari belajar dapat 1 (maks 2), menutup bolong tanpa menambah angka', () => {
+  let stats: Stats = {
+    xpTotal: 0,
+    lessonsCompleted: 0,
+    streakCurrent: 0,
+    streakLongest: 0,
+    lastGoalDate: null,
+  }
+  // Belajar 4 hari berturut-turut: hari ke-4 memberi 1 hari istirahat dan restEarn kembali 0.
+  stats = applyStudied(stats, '2026-11-01')
+  expect({ s: stats.streakCurrent, b: stats.restBank, e: stats.restEarn }).toEqual({
+    s: 1,
+    b: 0,
+    e: 1,
+  })
+  stats = applyStudied(stats, '2026-11-02')
+  stats = applyStudied(stats, '2026-11-03')
+  expect({ s: stats.streakCurrent, b: stats.restBank, e: stats.restEarn }).toEqual({
+    s: 3,
+    b: 0,
+    e: 3,
+  })
+  stats = applyStudied(stats, '2026-11-04')
+  expect({ s: stats.streakCurrent, b: stats.restBank, e: stats.restEarn }).toEqual({
+    s: 4,
+    b: 1,
+    e: 0,
+  })
+
+  // Bolong 1 hari (Nov 5) dengan saldo 1: displayStreak & streakView di Nov 6 tetap 4, kemarin ditandai istirahat.
+  const preview = streakView(stats, '2026-11-06')
+  expect(preview.streak).toBe(4)
+  expect(preview.restBank).toBe(0)
+  expect(preview.restedYesterday).toBe(true)
+  expect(preview.restDates).toEqual(['2026-11-05'])
+  expect(displayStreak(stats, '2026-11-06')).toBe(4)
+
+  // Belajar lagi di Nov 6: hari istirahat terpakai, tidak menambah angka hari (4 -> 5, bukan 6).
+  const resumed = applyStudied(stats, '2026-11-06')
+  expect(resumed.streakCurrent).toBe(5)
+  expect(resumed.restBank).toBe(0)
+  expect(resumed.restEarn).toBe(1)
+  expect(resumed.restDates).toEqual(['2026-11-05'])
+
+  // Isi sampai penuh 2 hari istirahat (7 hari belajar lagi = total 8 hari belajar sejak Nov 6).
+  let full = resumed
+  for (let d = 7; d <= 13; d += 1) {
+    full = applyStudied(full, `2026-11-${String(d).padStart(2, '0')}`)
+  }
+  expect(full.restBank).toBe(2)
+  expect(full.restEarn).toBe(0)
+  // Saat sudah 2, belajar hari berikutnya menjaga restEarn berhenti di 0.
+  const capped = applyStudied(full, '2026-11-14')
+  expect(capped.restBank).toBe(2)
+  expect(capped.restEarn).toBe(0)
+
+  // Bolong 2 hari (Nov 15 & 16) dengan saldo 2: aman, keduanya tercatat di restDates.
+  expect(displayStreak(capped, '2026-11-17')).toBe(capped.streakCurrent)
+  const afterTwoRest = applyStudied(capped, '2026-11-17')
+  expect(afterTwoRest.streakCurrent).toBe(capped.streakCurrent + 1)
+  expect(afterTwoRest.restBank).toBe(0)
+  expect(afterTwoRest.restDates).toContain('2026-11-15')
+  expect(afterTwoRest.restDates).toContain('2026-11-16')
+
+  // Bolong 2 hari dengan saldo 1: putus ke 1, restBank tetap 1, restEarn direset sebelum kredit hari ini.
+  const withOne: Stats = {
+    ...stats,
+    streakCurrent: 6,
+    streakLongest: 6,
+    lastGoalDate: '2026-11-20',
+    restBank: 1,
+    restEarn: 3,
+    restDates: [],
+  }
+  expect(displayStreak(withOne, '2026-11-23')).toBe(0)
+  const broken = applyStudied(withOne, '2026-11-23')
+  expect(broken.streakCurrent).toBe(1)
+  expect(broken.streakLongest).toBe(6)
+  expect(broken.restBank).toBe(1)
+  expect(broken.restEarn).toBe(1)
+  expect(broken.restDates).toEqual([])
+
+  // restDates dibatasi paling banyak 14 tanggal terakhir.
+  const manyDates = Array.from(
+    { length: 16 },
+    (_, i) => `2026-10-${String(i + 1).padStart(2, '0')}`,
+  )
+  const trimmed = applyStudied(
+    { ...withOne, lastGoalDate: '2026-11-20', restBank: 1, restDates: manyDates },
+    '2026-11-22',
+  )
+  expect(trimmed.restDates).toHaveLength(14)
+  expect(trimmed.restDates!.at(-1)).toBe('2026-11-21')
+})
+
 test('awardKoban: klaim ganda dilewati dan sumber tanpa kunci selalu diberikan', () => {
   const start = emptyCloset(CLOSET_VERSION)
   const first = awardKoban(
@@ -2014,6 +2109,148 @@ test('G44: soal isian materi lama dan pengecoh yang tidak mirip ditolak', async 
   const strayKeys = stray.map((q: { exercise: { key: string } }) => q.exercise.key)
   expect(strayKeys).toContain('stray')
   expect(strayKeys).not.toContain('good')
+})
+
+test('kata mirip: deteksi pasangan beda satu ciri dan sesi tanpa pengecoh acak', async () => {
+  const { isConfusableKanaPair, findConfusableWordPairs } =
+    await import('../../src/domain/confusable.ts')
+  const { wordConfusableAvailable, planWordConfusableSession } =
+    await import('../../src/domain/wordSession.ts')
+
+  // Empat ciri bunyi sesuai spesifikasi: vokal panjang, っ kecil, tenten/maru, dan ゃゅょ kecil.
+  expect(isConfusableKanaPair('おばさん', 'おばあさん')).toBe('long-vowel')
+  expect(isConfusableKanaPair('きて', 'きって')).toBe('sokuon')
+  expect(isConfusableKanaPair('かき', 'かぎ')).toBe('dakuten')
+  expect(isConfusableKanaPair('びょういん', 'びよういん')).toBe('yoon')
+  // Katakana vokal panjang (ー) dan handakuten (maru) juga dikenali.
+  expect(isConfusableKanaPair('カード', 'かど')).toBe('long-vowel')
+  expect(isConfusableKanaPair('パン', 'はん')).toBe('dakuten')
+  // Sama persis, beda dua ciri, atau tidak mirip ditolak.
+  expect(isConfusableKanaPair('みず', 'みず')).toBeNull()
+  expect(isConfusableKanaPair('かき', 'がぎ')).toBeNull()
+  expect(isConfusableKanaPair('みず', 'おちゃ')).toBeNull()
+  expect(isConfusableKanaPair('あし', 'いあし')).toBeNull()
+
+  const vocab = (id: string, jp: string, kana: string, meaning: string): Item => ({
+    id,
+    type: 'vocab',
+    jp,
+    kana,
+    audioText: kana,
+    meaning,
+  })
+  const words = [
+    vocab('vocab:obasan', 'おばさん', 'おばさん', 'bibi'),
+    vocab('vocab:obaasan', 'おばあさん', 'おばあさん', 'nenek'),
+    vocab('vocab:kaki', 'かき', 'かき', 'kesemek'),
+    vocab('vocab:kagi', 'かぎ', 'かぎ', 'kunci'),
+    vocab('vocab:mizu', 'みず', 'みず', 'air'),
+  ]
+  const pairs = findConfusableWordPairs(words)
+  expect(pairs).toHaveLength(2)
+  expect(pairs.map((p) => p.feature).sort()).toEqual(['dakuten', 'long-vowel'])
+
+  const done = { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }
+  // Tanpa pasangan yang dipelajari: terkunci dan tidak pernah membuat soal pengecoh acak.
+  const noPairProgress = { 'vocab:obasan': done, 'vocab:kaki': done, 'vocab:mizu': done }
+  expect(wordConfusableAvailable(noPairProgress, words)).toBe(false)
+  expect(planWordConfusableSession(noPairProgress, words).questions).toEqual([])
+
+  // Dengan satu pasangan dipelajari: soal L02 hanya memakai pasangannya sebagai pengecoh.
+  const onePairProgress = { 'vocab:obasan': done, 'vocab:obaasan': done, 'vocab:mizu': done }
+  expect(wordConfusableAvailable(onePairProgress, words)).toBe(true)
+  const plan = planWordConfusableSession(onePairProgress, words)
+  expect(plan.questions.length).toBe(2)
+  for (const q of plan.questions) {
+    expect(q.type).toBe('L02')
+    if (q.type !== 'L02') continue
+    expect(q.choices.sort()).toEqual(['おばあさん', 'おばさん'])
+    expect(q.choices).not.toContain('みず')
+  }
+})
+
+test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat lvl > 0', async () => {
+  const { KANJI_GROUPS } = await import('../../src/domain/confusable.ts')
+  const {
+    kanjiOrder,
+    confusableKanjiGroups,
+    kanjiConfusableAvailable,
+    planKanjiConfusableSession,
+    kanjiFlashAvailable,
+    buildKanjiFlashDeck,
+  } = await import('../../src/domain/kanjiSession.ts')
+
+  const dictionary = Object.fromEntries((itemsJson as Item[]).map((item) => [item.id, item]))
+  const ordered = kanjiOrder(dictionary)
+  const allGlyphs = new Set(ordered.map((item) => item.jp))
+
+  // Semua kanji di 34 kelompok pilot benar-benar ada di kurikulum.
+  expect(KANJI_GROUPS).toHaveLength(34)
+  for (const group of KANJI_GROUPS) {
+    for (const ch of [...group]) {
+      expect(allGlyphs.has(ch), `Kanji ${ch} dari ${group}`).toBe(true)
+    }
+  }
+
+  // Kelompok dengan kurang dari 2 kanji tersedia tidak ikut; kanji tanpa pasangan tersedia tidak ikut.
+  const singleAvailable = new Set(['kanji:人', 'kanji:大', 'kanji:名'])
+  expect(confusableKanjiGroups(dictionary, singleAvailable)).toEqual([])
+  expect(kanjiConfusableAvailable(dictionary, singleAvailable)).toBe(false)
+  expect(planKanjiConfusableSession({}, dictionary, singleAvailable).questions).toEqual([])
+
+  // Kota tersembunyi (Kobe) tetap terkunci bagi non-admin.
+  const kobeOnly = ordered.filter((item) => item.paw !== undefined && item.paw > 60)
+  const kobeCourse = { stages: [] } as unknown as Course
+  const hiddenAvailable = availableKanji(kobeOnly, kobeCourse, emptyProgress(), [null], false)
+  expect(kanjiConfusableAvailable(dictionary, hiddenAvailable)).toBe(false)
+
+  // Dengan kelompok tersedia (人入八 dan 大犬), setiap soal L04 menampilkan bacaan+arti dan pengecoh dari kelompok yang sama.
+  const available = new Set([
+    'kanji:人',
+    'kanji:入',
+    'kanji:八',
+    'kanji:大',
+    'kanji:犬',
+    'kanji:名',
+  ])
+  expect(kanjiConfusableAvailable(dictionary, available)).toBe(true)
+  const plan = planKanjiConfusableSession({}, dictionary, available)
+  expect(plan.questions.length).toBe(5)
+  for (const q of plan.questions) {
+    expect(q.type).toBe('L04')
+    if (q.type !== 'L04') continue
+    expect(q.prompt.id.length).toBeGreaterThan(0)
+    expect(q.prompt.jp?.length ?? 0).toBeGreaterThan(0)
+    expect(q.choices).not.toContain('名')
+    const matchingGroups = KANJI_GROUPS.filter((g) => g.includes(q.answer))
+    const allowed = new Set(matchingGroups.flatMap((g) => [...g]))
+    for (const choice of q.choices) {
+      expect(allowed.has(choice), `pilihan ${choice} untuk jawaban ${q.answer}`).toBe(true)
+    }
+  }
+
+  // Kilat kanji: butuh minimal 4 kanji yang sudah dipelajari (lvl > 0).
+  const seenOnly = { lvl: 0, due: 0, ok: 0, ng: 0, last: 1 }
+  const learned = { lvl: 1, due: 0, ok: 1, ng: 0, last: 1 }
+  expect(
+    kanjiFlashAvailable(dictionary, {
+      'kanji:人': learned,
+      'kanji:大': learned,
+      'kanji:日': learned,
+      'kanji:本': seenOnly,
+    }),
+  ).toBe(false)
+  const fourLearned = {
+    'kanji:人': learned,
+    'kanji:大': learned,
+    'kanji:日': learned,
+    'kanji:本': learned,
+  }
+  expect(kanjiFlashAvailable(dictionary, fourLearned)).toBe(true)
+  const deck = buildKanjiFlashDeck(dictionary, fourLearned)
+  expect(deck.length).toBeGreaterThanOrEqual(40)
+  expect(deck.some((q) => q.type === 'L03' && q.bare === true)).toBe(true)
+  expect(deck.some((q) => q.type === 'L04' && q.reading === true)).toBe(true)
 })
 
 test('G44 poin 3: jawaban yang ketahuan dari satu kata ditolak, varian bentuk akhir lolos', async () => {

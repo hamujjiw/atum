@@ -21,7 +21,7 @@ import re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CONTENT = os.path.join(ROOT, 'content')
 SITE = 'https://atum.pet'
-ROW = 13  # kotak tulis per baris (13 mm)
+ROW = 12  # kotak tulis maksimal per baris (13 mm)
 MAX_PAGES = 8
 
 JP_RUN = re.compile(r'[぀-ヿ㐀-鿿々〆々ー・、。＋〜]+')
@@ -67,8 +67,7 @@ class Material:
                 self.words.setdefault(word['key'], {**word, 'paw': n})
             for carrier in data.get('carriers', []):
                 self.kanji.setdefault(carrier['char'], {**carrier, 'paw': n})
-            if n >= 2:
-                _walk(data.get('steps', []), self.sentences)
+            _walk(data.get('steps', []), self.sentences)
         self.own_words = [w['key'] for w in self.paw.get('words', [])]
         voice = _load('../src/assets/voice/index.json')
         self.clips = {key.split('|', 1)[-1] for key in voice['clips']}
@@ -162,13 +161,18 @@ class Pattern:
 
 class Book:
     def __init__(self, paw, series, goals, warmup, vocab, trace, spell, patterns, kanji_words, dialog, culture, final,
-                 can, minutes=40):
+                 can, minutes=40, title=None, kana_practice=(), trace_extra=0, kana_extra=0, kanji_extra=0):
         self.number = int(paw.split('-')[1])
         self.m = Material(self.number)
+        self.title = title or self.m.paw.get('title', {}).get('id', f'Paw {self.number:02d}')
         self.series, self.goals, self.warmup, self.vocab = series, goals, warmup, vocab
         self.trace, self.spell, self.patterns = trace, spell, patterns
         self.kanji_words, self.dialog, self.culture, self.final = kanji_words, dialog, culture, final
         self.can, self.minutes = can, minutes
+        self.kana_practice = list(kana_practice)
+        self.trace_extra = trace_extra
+        self.kana_extra = kana_extra
+        self.kanji_extra = kanji_extra
         self.errors, self.warnings = [], []
 
     # ---------- pemeriksa ----------
@@ -179,7 +183,7 @@ class Book:
     def _sentence(self, jp, where, audio=True):
         key = norm(jp)
         if key not in self.m.sentences:
-            self._err(f'{where}: kalimat 「{jp}」 tidak ada di materi Paw 2–{self.number}')
+            self._err(f'{where}: kalimat 「{jp}」 tidak ada di materi Paw 1–{self.number}')
         elif audio and not self.m.sentences[key]:
             self._err(f'{where}: 「{jp}」 hanya contoh jawaban, tidak punya arti di materi')
         elif audio and key not in self.m.clips:
@@ -244,6 +248,12 @@ class Book:
             self._err(f'kosakata: kata Paw ini belum ditampilkan: {missing}')
         for key in self.trace + self.spell:
             self.m.word(key)
+        for label, keys in self.kana_practice:
+            self._free_text(label, 'latihan kana')
+            for key in keys:
+                if key not in self.m.own_words:
+                    self._err(f'latihan kana: "{key}" bukan kata Paw ini')
+                self.m.word(key)
         for pattern in self.patterns:
             where = f'pola {pattern.key}'
             for example in pattern.examples:
@@ -269,10 +279,64 @@ class Book:
         for i, item in enumerate(self.dialog['questions'], 1):
             self._item(item, f'pemahaman {i}')
         for title, body in self.culture:
-            self._free_text(title + body, 'budaya')
+            self._free_text(f'{title} {body}', 'budaya')
         for i, item in enumerate(self.final, 1):
             self._item(item, f'cek akhir {i}')
         return self.errors
+
+    def manifest(self):
+        """Data audio untuk halaman publik /dengar/paw-NN."""
+        vocab_items = []
+        for group_title, keys in self.vocab:
+            for key in keys:
+                word = self.m.word(key)
+                vocab_items.append({
+                    'key': key,
+                    'group': group_title,
+                    'jp': word['jp'],
+                    'kanji': self.m.kanji_form(word),
+                    'id': word['meaning']['id'],
+                    'en': word['meaning'].get('en', word['meaning']['id']),
+                })
+        pattern_items = []
+        for p in self.patterns:
+            examples = []
+            for example in p.examples:
+                text = norm(example)
+                meaning = self.m.meaning(example) or {'id': '', 'en': ''}
+                examples.append({
+                    'jp': text,
+                    'id': meaning['id'],
+                    'en': meaning.get('en', meaning['id']),
+                })
+            pattern_items.append({
+                'key': p.key,
+                'heading': p.heading,
+                'examples': examples,
+            })
+        dialog_lines = []
+        for who, line in self.dialog['lines']:
+            text = norm(line)
+            meaning = self.m.meaning(line) or {'id': '', 'en': ''}
+            dialog_lines.append({
+                'who': who,
+                'jp': text,
+                'id': meaning['id'],
+                'en': meaning.get('en', meaning['id']),
+            })
+        return {
+            'pawId': f'paw-{self.number:02d}',
+            'number': self.number,
+            'title': self.title,
+            'series': self.series,
+            'tahap': _tahap_of(self.number),
+            'vocab': vocab_items,
+            'patterns': pattern_items,
+            'dialog': {
+                'title': self.dialog['title'],
+                'lines': dialog_lines,
+            },
+        }
 
     # ---------- tampilan ----------
 
@@ -298,14 +362,31 @@ def ja(text):
     return f'<span class="jp" lang="ja">{esc(text)}</span>'
 
 
-def cells(text='', trace=0, n=None):
+def cells(text='', trace=0, n=None, extra_rows=0):
+    if not text:
+        total = n if n is not None else ROW
+        return '<span class="grid" lang="ja">' + '<span class="kbox"></span>' * total + '</span>'
     chars = list(text)
-    out = [f'<span class="kbox solid">{esc(c)}</span>' for c in chars]
-    for _ in range(trace):
-        out += [f'<span class="kbox ghost">{esc(c)}</span>' for c in chars]
-    total = n if n is not None else ROW
-    out += ['<span class="kbox"></span>'] * max(total - len(out), 0)
-    return '<span class="grid" lang="ja">' + ''.join(out) + '</span>'
+    word_len = len(chars)
+    per_row = max(1, ROW // word_len)
+    slots = [('solid', chars)] + [('ghost', chars)] * trace
+    base_rows = math.ceil(len(slots) / per_row)
+    total_rows = base_rows + max(0, extra_rows)
+    total_slots = total_rows * per_row
+    slots += [('blank', [''] * word_len)] * (total_slots - len(slots))
+    rows_html = []
+    for row_index in range(total_rows):
+        chunk = slots[row_index * per_row : (row_index + 1) * per_row]
+        boxes = []
+        for kind, word_chars in chunk:
+            if kind == 'solid':
+                boxes += [f'<span class="kbox solid">{esc(c)}</span>' for c in word_chars]
+            elif kind == 'ghost':
+                boxes += [f'<span class="kbox ghost">{esc(c)}</span>' for c in word_chars]
+            else:
+                boxes += ['<span class="kbox"></span>'] * word_len
+        rows_html.append('<span class="grid" lang="ja">' + ''.join(boxes) + '</span>')
+    return '<span class="word-grid">' + ''.join(rows_html) + '</span>'
 
 
 def blank(n):
@@ -337,15 +418,8 @@ def _font(weight):
 
 
 def qr(url):
-    try:
-        import qrcode
-        import qrcode.image.svg
-    except ImportError as error:
-        raise SystemExit('Pasang dulu: pip install qrcode') from error
-    image = qrcode.make(url, image_factory=qrcode.image.svg.SvgPathImage, box_size=10, border=0)
-    buffer = io.BytesIO()
-    image.save(buffer)
-    return buffer.getvalue().decode().split('?>', 1)[-1]
+    from qrsvg import qr_svg
+    return qr_svg(url)
 
 
 PAW_MARK = ('<svg viewBox="0 0 64 64" class="pawmark"><path d="M32 30C38.5 30 43.5 33.5 47 38.5 49.5 42 51.5 45 51.5 49 51.5 53.5 48.5 56.5 44.5 56.5 41.5 56.5 40 55 37.8 55 36.3 56.8 34.3 57.8 32 57.8S27.7 56.8 26.2 55C24 55 22.5 56.5 19.5 56.5 15.5 56.5 12.5 53.5 12.5 49 12.5 45 14.5 42 17 38.5 20.5 33.5 25.5 30 32 30z"/>'
@@ -421,45 +495,71 @@ class Renderer:
             out.append(f'<svg viewBox="0 0 109 109" class="step"><g>{drawn}</g><text x="6" y="18">{i + 1}</text></svg>')
         return ''.join(out)
 
-    def write_boxes(self, char, n=10):
-        trace = ''.join(f'<path d="{d}"/>' for d in self.m.strokes[char])
-        boxes = [f'<svg viewBox="0 0 109 109" class="wbox trace"><g>{trace}</g></svg>'] * 3
-        return ''.join(boxes + ['<svg viewBox="0 0 109 109" class="wbox"></svg>'] * (n - 3))
+    def write_boxes(self, char, n=10, extra_rows=0):
+        paths = ''.join(f'<path d="{d}"/>' for d in self.m.strokes[char])
+        solid = f'<svg viewBox="0 0 109 109" class="wbox solid"><g>{paths}</g></svg>'
+        ghost = f'<svg viewBox="0 0 109 109" class="wbox trace"><g>{paths}</g></svg>'
+        blank_box = '<svg viewBox="0 0 109 109" class="wbox"></svg>'
+        first = solid + ghost * 2 + blank_box * max(0, n - 3)
+        rows = [f'<div class="write">{first}</div>']
+        for _ in range(max(0, extra_rows)):
+            rows.append(f'<div class="write">{blank_box * n}</div>')
+        return ''.join(rows)
 
     def kanji_cards(self):
         """Satu kartu per kanji (daftar, supaya judul bagian bisa dikunci bersama kartu pertama)."""
         out = []
+        many = len(self.b.kanji_words) >= 6
+        compact = len(self.b.kanji_words) >= 5
+        card_class = 'kanji-card compact' if compact else 'kanji-card'
+        box_count = 7 if many else (12 if compact else 10)
         for char, words in self.b.kanji_words.items():
             info = self.m.kanji[char]
             listed = ''.join(f'<li>{ja_ruby(jp, reading)} {esc(meaning)}</li>' for jp, reading, meaning in words)
-            out.append(f'''<div class="kanji-card"><div class="kbig" lang="ja">{char}</div><div>
+            extra = self.b.kanji_extra.get(char, 0) if isinstance(self.b.kanji_extra, dict) else self.b.kanji_extra
+            out.append(f'''<div class="{card_class}"><div class="kbig" lang="ja">{char}</div><div>
   <div class="kmeta">dibaca {ja(info["reading"])} di {ja(info["jp"])} · {len(self.m.strokes[char])} goresan</div>
   <ul class="kwords">{listed}</ul>
   <div class="steps">{self.stroke_steps(char)}</div>
-  <div class="write">{self.write_boxes(char)}</div></div></div>''')
+  {self.write_boxes(char, box_count, extra)}</div></div>''')
         return out
 
     def listen(self, anchor, label):
-        url = f'{SITE}/dengar/paw-{self.b.number:02d}#{anchor}'
+        suffix = f'#{anchor}' if anchor else ''
+        url = f'{SITE}/dengar/paw-{self.b.number:02d}{suffix}'
         return f'<div class="qrbox">{qr(url)}<span>{esc(label)}</span></div>'
 
     def html(self):
         b, m = self.b, self.m
         cards = self.kanji_cards()
-        title = m.paw['title']['id']
+        title = b.title
         number = b.number
         cat = _cat('atum')
         miko = _cat('miko')
         tahap = _tahap_of(number)
 
-        warm = self.exercise('Pemanasan', b.warmup, title='Pemanasan')
+        warm = self.exercise('Pemanasan', b.warmup, title='Pemanasan') if b.warmup else ''
 
-        vocab_cols = _split_columns(b.vocab)
+        vocab_cols = _split_columns(b.vocab, 3 if len(m.own_words) >= 35 else 2)
         vocab = ''.join('<div>' + ''.join(self.vocab_table(t, k) for t, k in col) + '</div>' for col in vocab_cols)
-        trace = ''.join(cells(m.word(k)['jp'], 2) for k in b.trace)
+        trace_extra_of = lambda key: b.trace_extra.get(key, 0) if isinstance(b.trace_extra, dict) else b.trace_extra
+        kana_extra_of = lambda key: b.kana_extra.get(key, 0) if isinstance(b.kana_extra, dict) else b.kana_extra
+        trace = ''.join(cells(m.word(k)['jp'], 2, extra_rows=trace_extra_of(k)) for k in b.trace)
         spell = ''.join(f'<span>{i}. {esc(m.word(k)["meaning"]["id"])} {cells(n=len(m.word(k)["jp"]))}</span>'
                         for i, k in enumerate(b.spell, 1))
         self._answer_list('Kosakata', [ja(m.word(k)['jp']) for k in b.spell])
+
+        kana_section = ''
+        if b.kana_practice:
+            rows = []
+            for label, keys in b.kana_practice:
+                grids = ''.join(cells(m.word(k)['jp'], 2, extra_rows=kana_extra_of(k)) for k in keys)
+                rows.append(f'<div class="keep"><p class="sub"><b>{rich(label)}</b></p><div class="answer">{grids}</div></div>')
+            kana_section = (
+                '<div class="exercise"><span class="tag ex">Latihan tulis kana</span> '
+                'Lihat contoh, tebalkan huruf abu-abu, lalu lanjutkan sendiri di kotak kosong.'
+                + ''.join(rows) + '</div>'
+            )
 
         patterns = []
         for index, p in enumerate(b.patterns):
@@ -487,8 +587,52 @@ class Renderer:
         goals = ''.join(f'<li>{rich(g)}</li>' for g in b.goals)
         can = ''.join(f'<li>{rich(c)}</li>' for c in b.can)
         kanji_list = ' '.join(b.kanji_words)
-        pattern_titles = ', '.join(m.paw['patterns'][p.key]['title'] for p in b.patterns if p.key in m.paw.get('patterns', {}))
+        paw_patterns = m.paw.get('patterns', {})
+        pattern_titles = ', '.join(
+            (paw_patterns[p.key].get('title') if isinstance(paw_patterns.get(p.key), dict) and paw_patterns[p.key].get('title') else p.heading.split(':', 1)[0])
+            for p in b.patterns
+        )
 
+        # Nomor bagian dinamis supaya tetap urut rapi untuk Paw tanpa Kanji (Paw 1 & Paw 8).
+        sec = 1
+        num_vocab = sec; sec += 1
+        num_patterns = sec; sec += 1
+        num_kanji = sec if cards else None
+        if cards:
+            sec += 1
+        num_dialog = sec; sec += 1
+        num_culture = sec; sec += 1
+        num_final = sec
+
+        toc_items = []
+        if b.warmup:
+            toc_items.append('<li>Pemanasan dari Paw sebelumnya</li>')
+        elif b.kana_practice:
+            toc_items.append('<li>Latihan tulis kana dari kata perkenalan</li>')
+        toc_items.append(f'<li>Kosakata · {len(m.own_words)} kata, lalu latihan menulisnya</li>')
+        toc_items.append(f'<li>Pola kalimat · {rich(pattern_titles)}</li>')
+        if cards:
+            toc_items.append(f'<li>Kanji · {rich(kanji_list)}</li>')
+        toc_items.append('<li>Percakapan dan budaya</li>')
+        toc_items.append('<li>Cek akhir bab dan kunci jawaban</li>')
+
+        order_steps = (['pemanasan'] if b.warmup else []) + ['kosakata', 'pola kalimat'] + (['kanji'] if cards else []) + ['percakapan', 'cek akhir bab']
+        kanji_html = ''
+        if cards:
+            if len(cards) >= 6:
+                kanji_html = (
+                    f'''<div class="keep"><h2><span class="num">{num_kanji}</span>Kanji</h2>
+  <p class="hint">Merah = goresan yang sedang ditulis. Lihat contoh, tebalkan dua kotak abu-abu, lalu tulis sendiri.</p>
+  <div class="kanji-grid">{"".join(cards[:2])}</div></div><div class="kanji-grid">{"".join(cards[2:])}</div>'''
+                )
+            else:
+                kanji_html = (
+                    f'''<div class="keep"><h2><span class="num">{num_kanji}</span>Kanji</h2>
+  <p class="hint">Merah = goresan yang sedang ditulis. Lihat contoh, tebalkan dua kotak abu-abu, lalu tulis sendiri.</p>
+  {cards[0]}</div>{"".join(cards[1:])}'''
+                )
+
+        vocab_cls = 'cols dense' if len(m.own_words) >= 35 else 'cols'
         tokens = _asset('src/styles/tokens.css').decode()
         return f'''<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Buku Paw {number}</title>
 <style>{_font(600)}{_font(700)}{_font(800)}{tokens}{CSS}</style></head>
@@ -505,40 +649,36 @@ class Renderer:
     <div class="legend"><span><span class="kbox mini"></span> satu huruf per kotak</span><span>huruf <b class="ghost-text">abu-abu</b> = tebalkan dulu</span>
       <span><span class="tag ex">Latihan</span> kerjakan sebelum lanjut</span><span><span class="tag tip">Sering keliru</span> salah yang sering terjadi</span>
       <span><b>QR</b> pindai untuk mendengar suaranya</span></div>
-    <p class="hint">Urutannya: pemanasan → kosakata → pola kalimat → kanji → percakapan → cek akhir bab. Kunci jawaban ada di halaman terakhir. Cocokkan setelah selesai, bukan sebelumnya. Kira-kira {b.minutes} menit.</p>
+    <p class="hint">Urutannya: {" → ".join(order_steps)}. Kunci jawaban ada di halaman terakhir. Cocokkan setelah selesai, bukan sebelumnya. Kira-kira {b.minutes} menit.</p>
   </div>
-  <div class="toc"><h3>Isi bab</h3><ol>
-    <li>Pemanasan dari Paw sebelumnya</li><li>Kosakata · {len(m.own_words)} kata, lalu latihan menulisnya</li>
-    <li>Pola kalimat · {rich(pattern_titles)}</li><li>Kanji · {rich(kanji_list)}</li>
-    <li>Percakapan dan budaya</li><li>Cek akhir bab dan kunci jawaban</li></ol></div>
+  <div class="toc"><div class="toc-head"><h3>Isi bab</h3>{self.listen('', f'Pindai untuk halaman dengar Paw {number:02d}.')}</div><ol>{"".join(toc_items)}</ol></div>
 </div>
 
 <div class="flow">
   {warm}
-  <div class="keep"><div class="h2row"><h2><span class="num">1</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
-  <div class="cols">{vocab}</div>
+  {kana_section}
+  <div class="keep"><div class="h2row"><h2><span class="num">{num_vocab}</span>Kosakata</h2>{self.listen('kosakata', 'Pindai untuk mendengar semua kata bab ini.')}</div>
+  <div class="{vocab_cls}">{vocab}</div>
   <p class="hint">Kolom kanji hanya diisi kanji yang sudah kamu pelajari. Kata lain cukup ditulis dengan kana dulu.</p></div>
-  <div class="exercise"><span class="tag ex">Latihan kosakata</span> Tebalkan yang abu-abu, lalu tulis sendiri di kotak kosong.
+  <div class="exercise"><span class="tag ex">Latihan kosakata</span> Lihat contoh, tebalkan yang abu-abu, lalu tulis sendiri di kotak kosong.
     <div class="answer">{trace}</div>
     <p class="sub">Tulis dalam kana, satu huruf satu kotak.</p><div class="spell">{spell}</div></div>
 
-  <div class="keep"><div class="h2row"><h2><span class="num">2</span>Pola kalimat</h2>{self.listen('pola', 'Pindai untuk mendengar contoh kalimat.')}</div>
+  <div class="keep"><div class="h2row"><h2><span class="num">{num_patterns}</span>Pola kalimat</h2>{self.listen('pola', 'Pindai untuk mendengar contoh kalimat.')}</div>
   {patterns[0][0]}</div>{patterns[0][1]}{''.join(head + rest for head, rest in patterns[1:])}
 
-  <div class="keep"><h2><span class="num">3</span>Kanji</h2>
-  <p class="hint">Merah = goresan yang sedang ditulis. Tebalkan tiga kotak abu-abu, lalu tulis sendiri.</p>
-  {cards[0]}</div>{''.join(cards[1:])}
+  {kanji_html}
 
-  <div class="keep"><div class="h2row"><h2><span class="num">4</span>Percakapan · {esc(b.dialog["title"])}</h2>{self.listen('percakapan', 'Pindai untuk mendengar percakapan.')}</div>
+  <div class="keep"><div class="h2row"><h2><span class="num">{num_dialog}</span>Percakapan · {esc(b.dialog["title"])}</h2>{self.listen('percakapan', 'Pindai untuk mendengar percakapan.')}</div>
   <p class="hint">{rich(b.dialog["intro"])}</p>
   <div class="dialog">{dialog}</div></div>
   {understand}
-  <div class="keep"><h2><span class="num">5</span>Budaya</h2>
+  <div class="keep"><h2><span class="num">{num_culture}</span>Budaya</h2>
   <div class="culture">{culture}</div></div>
 </div>
 
 <div class="page-last">
-  <h2><span class="num">6</span>Cek akhir bab</h2>
+  <h2><span class="num">{num_final}</span>Cek akhir bab</h2>
   {final}
   <div class="stamp-row"><div><h4>Aku sudah bisa</h4><ul class="can">{can}</ul></div>
     <div class="stamp">{PAW_MARK}<span>Cap Paw {number}</span><small>tempel atau gambar cap di sini setelah semua tercentang</small></div></div>
@@ -554,8 +694,16 @@ def ja_ruby(jp, reading):
     return f'<span class="jp" lang="ja"><ruby>{esc(jp)}<rt>{esc(reading)}</rt></ruby></span>'
 
 
-def _split_columns(groups):
-    """Bagi kelompok kosakata ke dua kolom setinggi mungkin sama."""
+def _split_columns(groups, cols=2):
+    """Bagi kelompok kosakata ke beberapa kolom setinggi mungkin sama."""
+    if cols == 3 and len(groups) >= 3:
+        buckets = [[], [], []]
+        heights = [0, 0, 0]
+        for group in groups:
+            idx = heights.index(min(heights))
+            buckets[idx].append(group)
+            heights[idx] += len(group[1]) + 2
+        return [b for b in buckets if b]
     sizes = [len(keys) + 2 for _, keys in groups]
     best, cut = None, 1
     for i in range(1, len(groups) + 1):
@@ -633,11 +781,14 @@ p{ margin:0 0 6pt }
 .ghost-text{ color:var(--ghost) }
 .hint{ font-size:9pt; color:var(--sumi-2) }
 .hint-inline{ color:var(--sumi-2); font-size:9pt }
+.toc-head{ display:flex; justify-content:space-between; align-items:center; gap:10pt; margin-bottom:2pt }
+.toc-head h3{ margin:0 }
 .toc ol{ margin:4pt 0 0; padding:0; list-style:none; counter-reset:t }
 .toc li{ padding:5pt 0; border-bottom:.6pt dashed var(--line); counter-increment:t }
 .toc li::before{ content:counter(t) ". "; color:var(--tahap); font-weight:800 }
 
-.grid{ display:flex; flex-wrap:wrap; padding-left:.9pt; break-inside:avoid }
+.word-grid{ display:flex; flex-direction:column; gap:1.5pt; break-inside:avoid }
+.grid{ display:inline-flex; flex-wrap:nowrap; padding-left:.9pt; break-inside:avoid }
 .boxes{ display:inline-flex; vertical-align:middle; margin:0 4pt; padding-left:.9pt }
 .kbox{ position:relative; display:inline-grid; place-items:center; width:13mm; height:13mm; border:.9pt solid var(--box); margin:0 0 -.9pt -.9pt;
  font-family:var(--font-jp); font-weight:400; font-size:26pt; line-height:1 }
@@ -647,7 +798,7 @@ p{ margin:0 0 6pt }
 .kbox.ghost{ color:var(--ghost) }
 .kbox.mini{ width:5mm; height:5mm; margin:0 }
 .kbox.mini::before,.kbox.mini::after{ display:none }
-.answer{ display:grid; gap:3pt; margin-top:4pt; break-inside:avoid }
+.answer{ display:grid; gap:5pt; margin-top:4pt; break-inside:avoid }
 .spell{ display:grid; grid-template-columns:1fr 1fr; gap:6pt 14pt; font-size:9.5pt }
 .spell > span{ display:grid; gap:2pt; justify-items:start }
 .sub{ margin:8pt 0 2pt }
@@ -691,20 +842,36 @@ td.kana{ font-size:12pt; width:38% } td.kanji{ font-size:12pt; color:var(--tahap
 .cap{ display:grid; margin-top:4pt; line-height:1.3 }
 .cap .jp{ font-size:18pt; color:var(--tahap-edge) }
 
-.kanji-card{ display:grid; grid-template-columns:62pt 1fr; gap:10pt; border:1pt solid var(--line); border-radius:10pt; padding:8pt 10pt; margin-bottom:8pt; break-inside:avoid }
+.kanji-card{ display:grid; grid-template-columns:62pt 1fr; gap:10pt; border:1pt solid var(--line); border-radius:10pt; padding:6pt 10pt; margin-bottom:6pt; break-inside:avoid }
 .kbig{ font-family:var(--font-jp); font-size:48pt; line-height:1; text-align:center; color:var(--tahap-edge); align-self:center }
 .kmeta{ font-size:9.5pt }
 .kwords{ list-style:none; margin:3pt 0; padding:0; display:flex; flex-wrap:wrap; gap:3pt 14pt; font-size:9pt }
 .kwords .jp{ font-size:12pt }
-.steps,.write{ display:flex; flex-wrap:wrap; gap:3pt; margin-top:4pt }
-.write{ gap:0; padding-left:.9pt }
+.steps{ display:flex; flex-wrap:wrap; gap:3pt; margin-top:4pt }
+.write{ display:flex; flex-wrap:nowrap; gap:0; padding-left:.9pt; margin-top:4pt }
+.write + .write{ margin-top:1.5pt }
 svg.step{ width:30pt; height:30pt; border:.8pt solid var(--guide); border-radius:4pt; background:#fff }
 svg.step path{ fill:none; stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
 svg.step path.done{ stroke:var(--sumi-2) } svg.step path.now{ stroke:var(--beni); stroke-width:6 }
 svg.step text{ font-size:15px; fill:var(--sumi-3); font-family:'Plus Jakarta Sans' }
-svg.wbox{ width:13mm; height:13mm; border:.9pt solid var(--box); margin:0 0 0 -.9pt;
+svg.wbox{ width:13mm; height:13mm; flex:none; border:.9pt solid var(--box); margin:0 0 0 -.9pt;
  background:linear-gradient(var(--guide),var(--guide)) center/100% .7pt no-repeat, linear-gradient(var(--guide),var(--guide)) center/.7pt 100% no-repeat }
+svg.wbox.solid path{ fill:none; stroke:var(--sumi); stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round }
 svg.wbox.trace path{ fill:none; stroke:var(--ghost); stroke-width:4; stroke-linecap:round; stroke-linejoin:round }
+.kanji-card.compact{ grid-template-columns:48pt 1fr; gap:8pt; padding:5pt 8pt; margin-bottom:5pt }
+.kanji-card.compact .kbig{ font-size:36pt }
+.kanji-card.compact svg.step{ width:24pt; height:24pt }
+.kanji-card.compact svg.wbox{ width:11mm; height:11mm }
+.kanji-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6pt; margin-bottom:6pt }
+.kanji-grid .kanji-card.compact{ grid-template-columns:36pt 1fr; gap:6pt; margin-bottom:0 }
+.kanji-grid .kanji-card.compact .kbig{ font-size:30pt }
+.kanji-grid .kanji-card.compact svg.step{ width:20pt; height:20pt }
+.kanji-grid .kanji-card.compact svg.wbox{ width:9.5mm; height:9.5mm }
+.cols.dense{ grid-template-columns:1fr 1fr 1fr; gap:7pt }
+.cols.dense table.vocab{ font-size:8pt }
+.cols.dense table.vocab td{ padding:1pt 2.5pt }
+.cols.dense td.kana,.cols.dense td.kanji{ font-size:9.8pt }
+.cols.dense h4{ margin:4pt 0 2pt }
 
 .dialog{ border-radius:10pt; background:var(--washi); border:1pt solid var(--line); padding:8pt 12pt; break-inside:avoid }
 .turn{ display:grid; grid-template-columns:52pt 1fr; gap:6pt; margin:5pt 0 }

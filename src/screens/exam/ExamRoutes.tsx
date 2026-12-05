@@ -16,7 +16,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { contentService, progressService } from '@/services'
 import { t } from '@/strings'
 
-const back = '/ulangan'
+const back = '/ujian/jlpt'
 
 /**
  * Simulasi N5. Percobaan resmi menentukan kelulusan (total ≥ 70% dan tiap bagian ≥ 55%) dan berjeda 24 jam setelah

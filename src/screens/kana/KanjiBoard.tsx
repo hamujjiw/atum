@@ -4,11 +4,17 @@ import { useNavigate } from 'react-router'
 import { CollectionProgress } from '@/components/app/CollectionProgress'
 import page from '@/components/app/Page.module.css'
 import { CollectionPicker } from '@/components/app/CollectionPicker'
-import { BottomSheet, Button, Jp } from '@/components/ui'
+import { BottomSheet, Button, Icon, Jp } from '@/components/ui'
 import type { Item, KanjiWord } from '@/domain/content'
 import { ReadingWord } from '@/components/exercises/HintText'
 import { ListenButton } from '@/components/exercises/ListenButton'
-import { kanjiOrder, kanjiWordId, nextKanjiToLearn } from '@/domain/kanjiSession'
+import {
+  kanjiConfusableAvailable,
+  kanjiFlashAvailable,
+  kanjiOrder,
+  kanjiWordId,
+  nextKanjiToLearn,
+} from '@/domain/kanjiSession'
 import { kanjiLibrary } from '@/domain/kanjiShelves'
 import { kanjiGlyphReading } from '@/domain/kanjiGlyph'
 import { availableKanji } from '@/domain/kanjiAvailability'
@@ -61,6 +67,8 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
   const upcoming = nextKanjiToLearn(itemsById, srs.items, available)
   const next = new Set(upcoming.map((item) => item.id))
   const learned = kanji.filter((item) => level(item.id) > 0).length
+  const canConfusable = kanjiConfusableAvailable(itemsById, available)
+  const canFlash = kanjiFlashAvailable(itemsById, srs.items)
   const stampedCities = new Set(
     shelves.filter((shelf) => shelf.kanji.some((item) => level(item.id) > 0)).map(({ id }) => id),
   )
@@ -103,15 +111,56 @@ export function KanjiBoard({ host }: { host: ReactNode }) {
             {t.kana.learnNextKanji(upcoming.length)}
           </Button>
         )}
-        {learned > 0 && (
-          <Button
-            block
-            variant={upcoming.length > 0 ? 'ghost' : 'primary'}
-            onClick={() => navigate('/latihan-kana/kanji')}
-          >
+        {upcoming.length === 0 && learned > 0 && (
+          <Button block onClick={() => navigate('/latihan-kana/kanji')}>
             {t.kana.practiceTitle}
           </Button>
         )}
+        <div className={styles.drillRow}>
+          {upcoming.length > 0 && learned > 0 && (
+            <Button block variant="secondary" onClick={() => navigate('/latihan-kana/kanji')}>
+              {t.kana.practiceTitle}
+            </Button>
+          )}
+          {canConfusable ? (
+            <Button block variant="secondary" onClick={() => navigate('/latihan-kana/kanji/mirip')}>
+              {t.kana.kanjiConfusableTitle}
+            </Button>
+          ) : (
+            <Button
+              block
+              variant="secondary"
+              disabled
+              className={styles.drillLocked}
+              aria-label={`${t.kana.kanjiConfusableTitle}, ${t.kana.kanjiConfusableLocked}`}
+            >
+              <span className={styles.drillTitle}>
+                <Icon name="lock" size={14} />
+                {t.kana.kanjiConfusableTitle}
+              </span>
+              <span className={styles.drillHint}>{t.kana.kanjiConfusableLocked}</span>
+            </Button>
+          )}
+          {canFlash ? (
+            <Button block variant="secondary" onClick={() => navigate('/kana/kilat/kanji')}>
+              {t.kana.flashTitle}
+            </Button>
+          ) : (
+            <Button
+              block
+              variant="secondary"
+              disabled
+              className={styles.drillLocked}
+              aria-label={`${t.kana.flashTitle}, ${t.kana.kanjiFlashLocked}`}
+            >
+              <span className={styles.drillTitle}>
+                <Icon name="lock" size={14} />
+                {t.kana.flashTitle}
+              </span>
+              <span className={styles.drillHint}>{t.kana.kanjiFlashLocked}</span>
+            </Button>
+          )}
+        </div>
       </section>
 
       {host}

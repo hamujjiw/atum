@@ -69,9 +69,9 @@ for (const account of ['new', 'migrated'] as const) {
         }
       })
       expect(boxes).toEqual({ lines: 1, contained: true })
-      await expect(main.getByRole('button', { name: /^[\d.]+ Hari streak$/ })).toBeVisible()
+      await expect(main.getByRole('button', { name: /^[\d.]+ Hari beruntun$/ })).toBeVisible()
       await expect(main.getByRole('img', { name: /^[\d.]+ Total XP$/ })).toBeVisible()
-      for (const label of ['Hari streak', 'Total XP']) {
+      for (const label of ['Hari beruntun', 'Total XP']) {
         await expect(main.getByText(label, { exact: true })).toHaveCount(0)
       }
       const learned = main.locator('dl[aria-label="Sudah dipelajari"]')

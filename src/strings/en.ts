@@ -145,6 +145,8 @@ export const t: Strings = {
     label: 'Language',
     names: { id: 'Bahasa Indonesia', en: 'English' },
     short: { id: 'ID', en: 'EN' },
+    /** Pilihan bahasa di Pengaturan, sependek pilihan lainnya. */
+    setting: { id: 'Indonesia', en: 'English' },
     question: {
       id: 'Mau belajar pakai bahasa apa?',
       en: 'Which language do you want to learn in?',
@@ -394,9 +396,10 @@ export const t: Strings = {
     xpUnit: 'XP',
     streakUnit: 'days',
     kobanUnit: 'koban',
-    announce: (xp: number, streakUp: boolean, koban = 0) =>
-      (streakUp ? `Got ${xp} XP and your streak grew by 1 day` : `Got ${xp} XP`) +
-      (koban > 0 ? `, plus ${koban} koban` : ''),
+    announce: (xp: number, streakDays?: number, koban = 0) =>
+      (streakDays && streakDays > 0
+        ? `Got ${xp} XP, your streak is now ${streakDays} ${streakDays === 1 ? 'day' : 'days'}`
+        : `Got ${xp} XP`) + (koban > 0 ? `, plus ${koban} koban` : ''),
   },
 
   comboPop: {
@@ -528,7 +531,7 @@ export const t: Strings = {
     progressOf: (done: string, total: number) => `${done} of ${total}`,
     progressChange: (before: string, after: string) => `From ${before} to ${after}`,
     streakDays: 'day streak',
-    replayStreak: 'Replay streak flame animation',
+    replayStreak: 'Replay paw stamp animation',
     target: 'Daily goal',
     targetDone: 'Goal reached',
     score: 'Score',
@@ -1006,7 +1009,12 @@ export const t: Strings = {
 
   streak: {
     heading: 'Streak',
-    studyToday: 'Light your flame with one activity.',
+    studyToday: 'Start today with one study activity.',
+    restedYesterday: 'Rest day yesterday. Your streak is safe.',
+    restCard: (remaining: number, max: number, toEarn: number) =>
+      remaining >= max
+        ? `Rest days left ${remaining} of ${max} · full`
+        : `Rest days left ${remaining} of ${max} · refills after ${toEarn} study ${plural(toEarn, 'day', 'days')}`,
     keepLearning: 'Keep learning',
     title: (days: number) =>
       days > 0 ? `${days} ${plural(days, 'day', 'days')} in a row` : 'No streak yet',
@@ -1015,6 +1023,7 @@ export const t: Strings = {
     today: 'Today',
     longest: (days: number) => `Longest streak ${days} ${plural(days, 'day', 'days')}`,
     met: 'studied',
+    rested: 'rest day',
     notMet: 'not yet',
   },
 
@@ -1046,11 +1055,11 @@ export const t: Strings = {
     practiceDone: 'Practice done!',
     flash: {
       name: 'Speed challenge',
-      body: 'Answer as many as you can in 60 seconds. Every 5-answer combo adds 2 seconds.',
+      body: '60 seconds',
       scopeLabel: 'Questions from',
-      scopes: { recent: 'Recently learned', all: 'All words' },
+      scopes: { recent: 'Latest', all: 'All' },
+      scopeNote: "Only words you've learned.",
       best: (score: number) => `Best score: ${score}`,
-      noBest: 'No best score yet. Go set one!',
       start: 'Start',
       seconds: (count: number) => `${count} seconds`,
       timeLabel: 'Time left',
@@ -1090,9 +1099,8 @@ export const t: Strings = {
     simLocked: (done: number, total: number) => `Finish the N5 Paws first · ${done} / ${total}`,
     simStart: 'Start simulation',
     practiceStart: 'Start practice',
-    simReady: 'Official attempt: you pass with 70% overall and at least 55% in each part.',
     simPassed: (score: number) => `Passed · ${score}%`,
-    simPractice: "You've passed. From now on the simulation is practice.",
+    simPractice: 'Practice mode now.',
     simCooling: (hours: number) =>
       `Next official attempt in ${hours} hours. You can practice freely meanwhile.`,
     historyTitle: 'Past attempts',
@@ -1100,6 +1108,12 @@ export const t: Strings = {
     attemptLabel: (date: string, kind: string, score: number, passed: boolean) =>
       `${date}, ${kind}, ${score}%, ${passed ? 'passed' : 'not passed yet'}`,
     lockedLabel: 'Locked',
+    jlptTitle: 'JLPT simulation',
+    jlptMeta: 'N5 to N3',
+    jlptOpen: 'Choose a level',
+    jlptLevelLabel: 'JLPT level',
+    jlptBody: 'Same format as JLPT N5: vocabulary, grammar and reading, then listening.',
+    jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
     sampleMeta: (count: number) => `${count} questions · not scored`,
     sampleStart: 'Try sample questions',
@@ -1159,13 +1173,10 @@ export const t: Strings = {
     sectionMeta: (count: number, minutes: number) => `${count} questions · ${minutes} minutes`,
     sampleMetaShort: (count: number) => `${count} questions · no timer`,
     rules: {
-      saved: 'Your answer is saved when you pick it. Right and wrong show at the end.',
-      flag: 'Flag questions you want to check again, and jump around by number.',
-      time: 'When time runs out, unanswered questions count as wrong.',
-      bare: "No furigana, romaji, or hints. You can't reopen this part once it's done.",
-      sample: "Sample questions aren't scored and don't change your progress.",
-      listenOnce: 'Each recording plays once, with no text and no replay.',
-      noBack: "You can't go back to earlier questions. Not sure? Just skip.",
+      time: 'Blank answers count as wrong when time runs out.',
+      bare: "No hints. You can't retake this part.",
+      listenOnce: 'Each recording plays once.',
+      noBack: "You can't go back. Not sure? Skip it.",
     },
     listenPlaying: 'Recording playing',
     listenDone: 'Recording finished',
@@ -1199,12 +1210,8 @@ export const t: Strings = {
     cityExam: (city: string) => `${city} city exam`,
     practiceTitle: 'Stage exam practice',
     practiceCity: (city: string, count: number) => `${city} · ${count} exams`,
-    practiceMeta: "Retake stage and city exams you've cleared. Your progress stays the same.",
     practiceNone: 'Nothing to practice yet. Clear a stage on the map first.',
-    practiceLocked: (count: number) =>
-      count
-        ? `${count} more unlock once you clear their stages.`
-        : 'Everything is open for practice.',
+    practiceLocked: (count: number) => (count ? `${count} more locked` : 'All open'),
     stageExam: (stage: number, city: string) => `${city} stage ${stage} exam`,
     shareTitle: 'N5 Simulation Result',
     startSection: (part: number) => `Start part ${part}`,
@@ -1270,15 +1277,13 @@ export const t: Strings = {
 
   homeCheck: {
     cardTitle: 'Study at home',
-    cardBody:
-      'Studied on your own? Prove it with a short test and the Paw gets marked on your map.',
     cardStart: 'Check what I learned',
-    bookSoon: 'Paw books (PDF) are coming soon.',
+    book: 'Paw books (PDF)',
     title: 'Check what I learned',
     steps: [
       'Tick the Paws you studied.',
-      'Take a short test, 3 to 4 questions per Paw.',
-      'At most one mistake per Paw and that Paw is marked done.',
+      'Short test per Paw.',
+      'Pass and the Paw is marked on the map.',
     ],
     levelLabel: 'Pick a level',
     level: (level: string, first: number, last: number) => `${level} · Paw ${first} to ${last}`,
@@ -1304,6 +1309,39 @@ export const t: Strings = {
     bodyAll: 'Nice! They are all on your map now.',
     bodySome: 'The ones you passed are on your map. Try the rest again tomorrow.',
     bodyNone: 'Open the Paws to review first, then test again tomorrow.',
+  },
+
+  bukuPaw: {
+    title: 'Paw Books',
+    back: 'Back',
+    intro: 'Print on A4 or read on screen. Each page carries your account mark.',
+    guestTitle: 'Sign in to download Paw Books',
+    guestBody:
+      'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
+    guestCta: 'Sign in or create account',
+    stageGroup: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
+    download: 'Download PDF',
+    downloading: 'Preparing...',
+    redownload: 'Download again',
+    downloaded: 'Downloaded',
+    soon: 'Soon',
+    listenLink: 'Listen',
+    downloadError: 'Could not prepare the PDF. Please try again.',
+    listenTitle: (paw: number) => `Paw ${paw} Book Audio`,
+    listenIntro: 'Tap a play button to hear the words and sentences in this chapter.',
+    listenNav: {
+      vocab: 'Vocabulary',
+      patterns: 'Patterns',
+      dialog: 'Dialogue',
+    },
+    listenPlay: (jp: string) => `Play ${jp}`,
+    listenSlow: (jp: string) => `Play slowly ${jp}`,
+    listenMissingTitle: 'Audio page not ready yet',
+    listenMissingBody:
+      'This Paw Book audio page has not been published yet. You can still study right in atum.',
+    openApp: 'Open atum',
+    allBooks: 'See all Paw Books',
   },
 
   profile: {
@@ -1357,7 +1395,8 @@ export const t: Strings = {
     seeBadges: 'See all badges',
     calendarTitle: 'Calendar',
     calendarCount: (days: number) => `${days} active ${plural(days, 'day', 'days')}`,
-    calendarDay: (date: string, active: boolean) => `${date}, ${active ? 'studied' : 'no study'}`,
+    calendarDay: (date: string, active: boolean, rested = false) =>
+      `${date}, ${active ? 'studied' : rested ? 'rest day' : 'no study'}`,
     calendarWeek: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     calendarLabel: 'Study days over the last five weeks',
     pet: (cat: string) => `${cat}. Tap to pet`,
@@ -1610,6 +1649,10 @@ export const t: Strings = {
     flip: 'Flip the card',
     flipBack: 'Show the front',
     practiceLabel: 'Word practice',
+    confusableTitle: 'Similar words',
+    confusableLabel: 'Similar words',
+    confusableLocked: 'No similar pairs yet',
+    flashLocked: 'Learn 4 words first',
     practiceDone: 'Practice done!',
     practiceCount: (count: number) => `${count} practice ${plural(count, 'question', 'questions')}`,
     showMore: (paws: number) => (paws === 1 ? 'Show the next Paw' : `Show the next ${paws} Paws`),
@@ -1640,8 +1683,12 @@ export const t: Strings = {
     learn: 'Learn characters',
     practiceTitle: 'Practice',
     confusableTitle: 'Look-alikes',
+    kanjiConfusableTitle: 'Similar kanji',
+    kanjiConfusableLocked: 'No similar pairs yet',
+    kanjiFlashLocked: 'Learn 4 kanji first',
     flashTitle: '1-min quiz',
-    flashBody: '60 seconds · Characters & short words',
+    flashBody: '60 seconds',
+    kanjiFlashBody: '60 seconds',
     flashBest: (score: number) => `60 seconds · Best score ${score}`,
     learnLabel: (script: string) => `Learn ${script.toLowerCase()}`,
     practiceLabel: (script: string) => `Practice ${script.toLowerCase()}`,
@@ -2240,7 +2287,7 @@ export const t: Strings = {
       },
       streak: {
         title: 'Daily Streak & Milestone',
-        detail: 'Streak flame ignites, counter ticks up to 7 days, and daily ring completes',
+        detail: 'Paw stamp lights up, counter ticks up to 7 days, and daily ring completes',
       },
       badges: {
         title: 'New Badge & Koban Rewards',

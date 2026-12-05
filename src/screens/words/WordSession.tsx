@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { LessonPlayer, type PlayerResult } from '@/components/player/LessonPlayer'
-import { planWordSession } from '@/domain/wordSession'
+import { planWordConfusableSession, planWordSession } from '@/domain/wordSession'
 import { useAppState } from '@/hooks/useAppState'
 import { progressService } from '@/services'
 import type { Outcome } from '@/services/types'
@@ -11,13 +11,17 @@ import { Summary, SummaryButton } from '../lesson/Summary'
 import { wordItems, wordOrder } from './words'
 
 /**
- * Latihan tab Kata: kata Paw yang sudah dikenalkan di peta. Jawabannya dicatat di SRS yang sama dengan peta; kata
- * baru tidak dikenalkan di sini.
+ * Latihan tab Kata: kata Paw yang sudah dikenalkan di peta (atau pasangan Kata mirip). Jawabannya dicatat di SRS
+ * yang sama dengan peta; kata baru tidak dikenalkan di sini.
  */
-export function WordSession() {
+export function WordSession({ mode = 'practice' }: { mode?: 'practice' | 'confusable' }) {
   const navigate = useNavigate()
   const { srs } = useAppState()
-  const [plan] = useState(() => planWordSession('practice', srs.items, wordOrder))
+  const [plan] = useState(() =>
+    mode === 'confusable'
+      ? planWordConfusableSession(srs.items, Object.values(wordItems))
+      : planWordSession('practice', srs.items, wordOrder),
+  )
   const [done, setDone] = useState<{ outcome: Outcome; result: PlayerResult } | null>(null)
 
   const back = () => navigate('/kata', { replace: true })
@@ -42,7 +46,7 @@ export function WordSession() {
         questions={plan.questions}
         items={wordItems}
         mode="review"
-        label={t.words.practiceLabel}
+        label={mode === 'confusable' ? t.words.confusableLabel : t.words.practiceLabel}
         onExit={back}
         onFinish={finish}
       />

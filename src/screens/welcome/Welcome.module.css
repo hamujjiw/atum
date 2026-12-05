@@ -112,21 +112,15 @@
   margin: var(--space-6) 0 auto;
 }
 
-/* Bukit memanjang ke bawah panggung dan memudar ke latar di belakang tombol. */
-.hill {
+/* Padang memanjang ke bawah panggung dan memudar ke latar di belakang tombol; garis cakrawala 18% dari atas. */
+.meadow {
+  --horizon: 18%;
+
   position: absolute;
-  top: 6%;
+  top: 0;
   left: 0;
   width: 100%;
-  height: 150%;
-}
-
-.tree {
-  position: absolute;
-  right: -6%;
-  bottom: 56%;
-  width: auto;
-  height: calc(var(--cat-size) * 0.86);
+  height: 175%;
 }
 
 .cats {
@@ -141,35 +135,45 @@
   position: absolute;
   bottom: var(--y);
   left: var(--x);
-  width: calc(var(--size) * 0.656);
-  height: var(--size);
-  margin-left: calc(var(--size) * -0.328);
+  width: calc(var(--size) * 0.72);
+  height: calc(var(--size) * 0.78);
+  margin-left: calc(var(--size) * -0.36);
   padding: 0;
   border: 0;
   background: none;
-  animation: cat-in 380ms var(--ease-spring) calc(var(--delay) + var(--intro, 0ms)) both;
 }
 
-/* Bayangan tipis di kaki tiap kucing. */
-.catButton::before {
+/* Memotong tepat di garis rumput supaya bagian bawah badan kucing benar-benar terbenam, tapi lompatan ke atas utuh. */
+.catClip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(-70% -40% 0 -40%);
+}
+
+.catPeek {
   position: absolute;
-  bottom: calc(var(--size) * 0.03);
-  left: 50%;
-  width: calc(var(--size) * 0.62);
-  height: calc(var(--size) * 0.09);
-  margin-left: calc(var(--size) * -0.31);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-text) 13%, transparent);
-  content: '';
+  inset: 0;
+  display: block;
+  animation: cat-peek 380ms var(--ease-spring) calc(var(--delay) + var(--intro, 0ms)) both;
 }
 
 .cat {
   position: absolute;
-  bottom: 0;
-  left: calc(var(--size) * -0.172);
+  bottom: calc(var(--size) * -0.22);
+  left: calc(var(--size) * -0.14);
   display: block;
   width: var(--size);
-  transform-origin: 50% 93%;
+  transform-origin: 50% 90%;
+}
+
+.tuft {
+  position: absolute;
+  bottom: calc(var(--size) * -0.05);
+  left: 50%;
+  width: calc(var(--size) * 0.76);
+  transform: translateX(-50%);
 }
 
 .hop {
@@ -194,7 +198,7 @@
 
 /*
  * Pembuka menyambung (pengguna yang belum masuk): paw dicap di tengah langit, logo naik ke tempatnya,
- * bukit dan pohon muncul, lalu kucing, tagline, dan tombol menyusul. Ketukan melewatinya.
+ * padang masuk, lalu kucing muncul satu per satu dari balik rumput, disusul tagline dan tombol. Ketukan melewatinya.
  */
 .screen[data-intro] {
   --intro: 1150ms;
@@ -204,9 +208,12 @@
   animation: intro-lift 640ms var(--ease-out) 900ms both;
 }
 
-.screen[data-intro] .hill,
-.screen[data-intro] .tree {
+.screen[data-intro] .meadow {
   animation: scene-in 560ms var(--ease-out) 1000ms both;
+}
+
+.screen[data-intro] .tuft {
+  animation: tuft-in 560ms var(--ease-out) 1000ms both;
 }
 
 @keyframes intro-lift {
@@ -219,6 +226,13 @@
   from {
     opacity: 0;
     transform: translateY(48px);
+  }
+}
+
+@keyframes tuft-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 48px);
   }
 }
 
@@ -389,10 +403,9 @@
   }
 }
 
-@keyframes cat-in {
+@keyframes cat-peek {
   from {
-    opacity: 0;
-    transform: translateY(160px);
+    transform: translateY(105%);
   }
 }
 
@@ -449,7 +462,7 @@
   }
 }
 
-/* HP tinggi: kucing dan bukit lebih besar supaya tidak ada ruang kosong panjang di atas tombol. */
+/* HP tinggi: kucing dan padang lebih besar supaya tidak ada ruang kosong panjang di atas tombol. */
 @media (max-width: 1023px) and (min-height: 800px) {
   .art {
     --cat-size: min(144px, calc((100 * var(--vw) - var(--space-6)) / 2.55));
@@ -461,7 +474,9 @@
   .ring,
   .word span,
   .tagline,
-  .catButton,
+  .meadow,
+  .tuft,
+  .catPeek,
   .hop,
   .squish,
   .actions > * {
@@ -509,7 +524,7 @@
   }
 
   .art {
-    --cat-size: clamp(150px, 14 * var(--vw), 250px);
+    --cat-size: clamp(195px, 17.5 * var(--vw), 275px);
 
     grid-area: art;
     align-self: center;
@@ -520,11 +535,17 @@
     margin: 0;
   }
 
-  .hill {
-    left: -12%;
-    width: 124%;
-    height: 90%;
-    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+  .meadow {
+    --horizon: calc(165px + var(--cat-size) * 0.5);
+
+    top: -165px;
+    left: -14%;
+    width: 128%;
+    height: calc(130% + 165px);
+    mask-image:
+      linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+      linear-gradient(to bottom, black 0%, black 66%, transparent 96%);
+    mask-composite: intersect;
   }
 
   .actions {

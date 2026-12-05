@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { localDate } from '@/domain/dates'
-import { displayStreak } from '@/domain/goals'
+import { REST_EARN_DAYS, streakView } from '@/domain/goals'
 import { inCourse } from '@/domain/practice'
 import { MASTERED_LEVEL } from '@/domain/srs'
 import { itemsById } from '@/services/local/contentService'
@@ -20,11 +20,17 @@ export function useStats() {
     const xp = stats?.xpTotal ?? 0
     const goal = user?.onboarding?.dailyGoal ?? 2
     const items = inCourse(srs.items, itemsById)
+    const view = stats ? streakView(stats, today) : null
     return {
       today,
       xp,
-      streak: stats ? displayStreak(stats, today) : 0,
+      streak: view?.streak ?? 0,
       streakLongest: stats?.streakLongest ?? 0,
+      restBank: view?.restBank ?? 0,
+      restEarn: view?.restEarn ?? 0,
+      restDaysToEarn: view?.restDaysToEarn ?? REST_EARN_DAYS,
+      restDates: view?.restDates ?? [],
+      restedYesterday: view?.restedYesterday ?? false,
       lessonsCompleted: stats?.lessonsCompleted ?? 0,
       goal,
       goalDone: user?.history[today]?.lessons ?? 0,

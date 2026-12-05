@@ -4,6 +4,7 @@ Memeriksa spesifikasi, lalu menulis <out>/paw-NN.html. PDF dibuat render.mjs dar
 --check hanya memeriksa, tanpa menulis.
 """
 import importlib
+import json
 import os
 import sys
 
@@ -18,11 +19,17 @@ def main(args):
         index = args.index('--out')
         out = args[index + 1]
         del args[index:index + 2]
+    manifest_path = None
+    if '--manifest' in args:
+        index = args.index('--manifest')
+        manifest_path = args[index + 1]
+        del args[index:index + 2]
     only_check = '--check' in args
     names = [a for a in args if not a.startswith('--')]
     if not names:
         names = sorted(f[:-3].replace('paw', 'paw-') for f in os.listdir(os.path.join(HERE, 'paw')) if f.endswith('.py'))
     failed = False
+    manifests = []
     for name in names:
         module = importlib.import_module(name.replace('-', ''))
         book = module.BOOK
@@ -35,6 +42,7 @@ def main(args):
             for error in errors:
                 print(f'  - {error}')
             continue
+        manifests.append(book.manifest())
         if only_check:
             print(f'{name}: lolos pemeriksaan')
             continue
@@ -43,6 +51,13 @@ def main(args):
         with open(path, 'w', encoding='utf-8') as f:
             f.write(book.build())
         print(f'{name}: {path}')
+    if manifest_path and not failed:
+        manifests.sort(key=lambda entry: entry['number'])
+        os.makedirs(os.path.dirname(os.path.abspath(manifest_path)), exist_ok=True)
+        with open(manifest_path, 'w', encoding='utf-8') as f:
+            json.dump(manifests, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        print(f'manifest: {manifest_path} ({len(manifests)} Paw)')
     sys.exit(1 if failed else 0)
 
 

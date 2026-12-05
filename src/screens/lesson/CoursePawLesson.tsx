@@ -80,11 +80,16 @@ export function CoursePawLesson({ paw }: { paw: CoursePaw }) {
   // Admin membuka Paw mana pun untuk memeriksa soalnya, seperti pelajaran terkunci di peta.
   const admin = useAdmin()
   if (!pawReleased(paw.id, admin)) {
-    const target = nextIncompletePawId(progress) ?? paw.prev
+    // Tanpa Paw rilis yang belum lulus, NotReady memakai tombol kembali ke peta.
+    const target = nextIncompletePawId(progress)
     return (
       <NotReady
         message={copy.unreleased}
-        action={{ label: titleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }}
+        action={
+          target
+            ? { label: titleOf(target), onClick: () => navigate(`/pelajaran/${target}`) }
+            : undefined
+        }
       />
     )
   }

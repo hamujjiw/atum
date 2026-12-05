@@ -87,7 +87,8 @@ export interface ChoiceQuestionL03 extends QuestionBase {
 
 export interface ChoiceQuestionL04 extends QuestionBase {
   type: 'L04'
-  prompt: { id: string; jp?: string }
+  /** `audioText` mengganti teks yang diputar bila `jp` bukan kata utuh (□明 diputar せつめい). */
+  prompt: { id: string; jp?: string; audioText?: string }
   layout?: 'picture'
   /** Soal cara baca kanji: furigana pada soal disembunyikan. */
   reading?: boolean

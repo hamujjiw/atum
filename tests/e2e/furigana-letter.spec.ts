@@ -164,7 +164,7 @@ for (const size of SIZES)
                     .filter((base) =>
                       [...base].every(
                         (char) =>
-                          !/\p{Script=Han}/u.test(char) || (items[`kanji:${char}`]?.lvl ?? 0) > 0,
+                          !/\p{Script=Han}/u.test(char) || (items[`kanji:${char}`]?.lvl ?? 0) >= 4,
                       ),
                     )
                 }, LETTER_TEXT)

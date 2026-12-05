@@ -1,5 +1,7 @@
 // HTML Buku Paw → PDF A4: node tools/buku-paw/render.mjs dist-buku/paw-03.html [keluaran.pdf]
 // Menolak buku yang lebih dari MAX_PAGES halaman. PW_CHROMIUM menunjuk Chromium bila terpasang terpisah.
+import { readFileSync } from 'node:fs'
+import { PDFDocument } from 'pdf-lib'
 import { chromium } from 'playwright'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
@@ -33,7 +35,8 @@ let pages = 0
 try {
   pages = Number(/Pages:\s+(\d+)/.exec(execFileSync('pdfinfo', [target]).toString())?.[1] ?? 0)
 } catch {
-  console.warn('pdfinfo tidak ada, jumlah halaman tidak diperiksa')
+  const doc = await PDFDocument.load(readFileSync(target))
+  pages = doc.getPageCount()
 }
 console.log(`${target}${pages ? `: ${pages} halaman` : ''}`)
 if (pages > MAX_PAGES) {

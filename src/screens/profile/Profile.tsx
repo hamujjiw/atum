@@ -56,11 +56,14 @@ function CalendarGrid({
   days,
   today,
   active,
+  restDays = [],
 }: {
   days: string[]
   today: string
   active: (day: string) => boolean
+  restDays?: readonly string[]
 }) {
+  const restSet = new Set(restDays)
   return (
     <div className={styles.calendar} role="list" aria-label={t.profile.calendarLabel}>
       {t.profile.calendarWeek.map((name) => (
@@ -70,19 +73,27 @@ function CalendarGrid({
       ))}
       {days.map((day) => {
         const on = active(day)
+        const rested = !on && restSet.has(day)
         return (
           <span
             key={day}
             role="listitem"
-            aria-label={t.profile.calendarDay(day, on)}
+            aria-label={t.profile.calendarDay(day, on, rested)}
             className={cx(
               styles.calendarDay,
               on && styles.calendarOn,
+              rested && styles.calendarRest,
               day === today && styles.calendarToday,
               day > today && styles.calendarFuture,
             )}
           >
-            {on ? <Icon name="flame" size={16} /> : Number(day.slice(8))}
+            {on ? (
+              <Paw size={15} />
+            ) : rested ? (
+              <Cat face mood="sleep" size={20} animated={false} label="" />
+            ) : (
+              Number(day.slice(8))
+            )}
           </span>
         )
       })}
@@ -327,11 +338,7 @@ export function Profile() {
             aria-label={`${stats.streak} ${t.profile.stats.streak}`}
             onClick={() => setSheet('streak')}
           >
-            <Icon
-              name="flame"
-              size={26}
-              className={stats.streak > 0 ? styles.streakOn : styles.streakOff}
-            />
+            <Paw size={24} className={stats.streak > 0 ? styles.streakOn : styles.streakOff} />
             <span className={styles.statValue}>{stats.streak}</span>
           </button>
           <div
@@ -413,7 +420,12 @@ export function Profile() {
             </h2>
             <span className={page.small}>{t.profile.weekCount(week.filter(active).length)}</span>
           </div>
-          <CalendarGrid days={week} today={stats.today} active={active} />
+          <CalendarGrid
+            days={week}
+            today={stats.today}
+            active={active}
+            restDays={stats.restDates}
+          />
           <Button variant="ghost" onClick={() => setSheet('activity')}>
             {t.profile.seeMonth}
           </Button>
@@ -514,7 +526,12 @@ export function Profile() {
               : t.profile.chartTotal(weekXp)}
           </span>
           {activity === 'calendar' ? (
-            <CalendarGrid days={calendar} today={stats.today} active={active} />
+            <CalendarGrid
+              days={calendar}
+              today={stats.today}
+              active={active}
+              restDays={stats.restDates}
+            />
           ) : (
             <BarChart bars={bars} caption={t.profile.chartTitle} height={140} />
           )}

@@ -64,7 +64,7 @@ export function resolveChoiceAutoAudio(params: {
     return { text: meaningAudio }
   }
   if (question.type === 'L04' && question.prompt.jp && !question.reading && sound) {
-    return { text: question.prompt.jp }
+    return { text: question.prompt.audioText ?? question.prompt.jp }
   }
   if (question.type === 'L10' && question.face !== 'emoji' && sound && wordAudioText) {
     return { text: wordAudioText }

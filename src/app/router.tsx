@@ -1,6 +1,8 @@
 import { createBrowserRouter, createMemoryRouter, Navigate, type RouteObject } from 'react-router'
 import { CatLab } from '@/screens/dev/CatLab'
 import { About, AboutPrivacy, AboutSources } from '@/screens/about/About'
+import { BukuPawScreen } from '@/screens/buku/BukuPawScreen'
+import { ListenBookScreen } from '@/screens/buku/ListenBookScreen'
 import { ChatRoute } from '@/screens/chat/ChatRoute'
 import { CafeRoute } from '@/screens/chat/CafeRoute'
 import { CityPicker } from '@/screens/city/CityPicker'
@@ -16,6 +18,7 @@ import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
 import { PracticeExamRoute, StageExamSwitch } from '@/screens/exam/PhaseExamRoute'
 import { HomeCheckRoute } from '@/screens/exam/HomeCheckRoute'
+import { JlptRoute } from '@/screens/exam/JlptRoute'
 import { LevelExamRoute } from '@/screens/lesson/LevelExamRoute'
 import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
@@ -65,6 +68,8 @@ const routes: RouteObject[] = [
       { path: 'tentang', element: <About /> },
       { path: 'tentang/sumber', element: <AboutSources /> },
       { path: 'tentang/privasi', element: <AboutPrivacy /> },
+      { path: 'buku-paw', element: <BukuPawScreen /> },
+      { path: 'dengar/:pawId', element: <ListenBookScreen /> },
       {
         element: <RequireGuestOrUser />,
         children: [
@@ -119,6 +124,7 @@ const routes: RouteObject[] = [
           { path: 'surat/:id', element: <LetterRoute /> },
           { path: 'ulangan/sesi', element: <ReviewSession /> },
           { path: 'ulangan/kilat', element: <FlashChallenge /> },
+          { path: 'ujian/jlpt', element: <JlptRoute /> },
           { path: 'ujian/simulasi-n5', element: <SimulationRoute /> },
           { path: 'ujian/contoh', element: <SampleRoute /> },
           { path: 'ujian/latihan/:stageId', element: <PracticeExamRoute /> },
@@ -129,6 +135,7 @@ const routes: RouteObject[] = [
           { path: 'latihan-kana/:script/mirip', element: <KanaSession mode="confusable" /> },
           { path: 'kana/kilat/:script', element: <KanaFlashChallenge /> },
           { path: 'latihan-kata', element: <WordSession /> },
+          { path: 'latihan-kata/mirip', element: <WordSession mode="confusable" /> },
           {
             path: 'admin/saran',
             element: (

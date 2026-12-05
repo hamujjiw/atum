@@ -182,7 +182,13 @@ export function HomeCheckRoute() {
               )
             })}
           </div>
-          <p className={styles.meta}>{t.homeCheck.bookSoon}</p>
+          <Button
+            block
+            variant="secondary"
+            onClick={() => navigate('/buku-paw', { state: { fromHome: true } })}
+          >
+            {t.homeCheck.book}
+          </Button>
           <Button block onClick={() => setStep('pick')}>
             {t.homeCheck.next}
           </Button>
