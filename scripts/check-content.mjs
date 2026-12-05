@@ -654,6 +654,33 @@ const blueprint = checkCities()
   console.log(`Bentuk sangkal tetap mustahil: ${fixedFound.size}.`)
 }
 
+// Urutan lain soal susun kalimat (L06) tidak boleh memindah kepingan melewati klausa bawahan (〜たあとで、/〜て、):
+// isi setiap klausa (sampai keping bertanda koma) harus sama dengan urutan bakunya.
+{
+  const clauses = (tokens) => {
+    const out = []
+    let current = []
+    for (const token of tokens) {
+      current.push(token)
+      if (token.includes('、')) {
+        out.push(current.toSorted().join('|'))
+        current = []
+      }
+    }
+    return out.join('/')
+  }
+  const crossed = new Set()
+  for (const name of readdirSync(new URL('../content/', import.meta.url)))
+    if (/^paw-\d+\.json$/.test(name))
+      for (const step of read(name).steps ?? [])
+        for (const exercise of step.exercises ?? [])
+          for (const order of exercise.alternatives ?? [])
+            if (exercise.tokens && clauses(order) !== clauses(exercise.tokens))
+              crossed.add(`${name} ${exercise.key}: ${order.join('')}`)
+  for (const hit of crossed) problems.push(`Urutan lain lintas klausa: ${hit}`)
+  console.log(`Urutan lain lintas klausa: ${crossed.size}.`)
+}
+
 // G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.
 {
   const { stale, stray, given } = checkG44()

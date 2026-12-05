@@ -209,6 +209,13 @@ const QUESTION_JP = new Set([
 const TIME_EN =
   /\b(day|days|week|month|year|morning|noon|afternoon|evening|night|today|tomorrow|yesterday|now|o'clock|minute|minutes|hour|hours|monday|tuesday|wednesday|thursday|friday|saturday|sunday|spring|summer|autumn|winter|every|weekend|holiday|later|soon|already|still|before|after)\b/
 
+/** Kata sifat yang kuncinya tidak berakhiran -a/-na (tools/content-generator/kelas_kata.json). */
+const ADJECTIVE_KEYS = new Set(
+  JSON.parse(
+    readFileSync(new URL('../tools/content-generator/kelas_kata.json', import.meta.url), 'utf8'),
+  ).adjective,
+)
+
 /** Kelas kata kasar, sama dengan `word_class` di sessions.py. */
 export function wordClass(word) {
   const mid = word.meaning.id
@@ -223,7 +230,7 @@ export function wordClass(word) {
     return 'question'
   if (key.endsWith('-t') || TIME_EN.test(en)) return 'time'
   if (en.startsWith('to ') || key.endsWith('-v')) return 'verb'
-  if (key.endsWith('-a') || key.endsWith('-na')) return 'adjective'
+  if (key.endsWith('-a') || key.endsWith('-na') || ADJECTIVE_KEYS.has(key)) return 'adjective'
   return 'noun'
 }
 

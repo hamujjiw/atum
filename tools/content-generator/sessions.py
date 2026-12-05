@@ -169,6 +169,9 @@ def same_verb_or_form(a, b):
     return ja[:2] == jb[:2] or (form_of(ja) != '' and form_of(ja) == form_of(jb))
 
 
+ADJECTIVE_KEYS = frozenset(json.load(open(os.path.join(os.path.dirname(__file__), 'kelas_kata.json')))['adjective'])
+
+
 def word_class(word):
     """G44: kelas kata kasar untuk pengecoh soal kata (penanda pola, bentuk, kata tanya, waktu, kerja, sifat, benda)."""
     mid, en, key = word['meaning']['id'], word['meaning']['en'].lower(), word['key']
@@ -183,7 +186,7 @@ def word_class(word):
         return 'time'
     if en.startswith('to ') or key.endswith('-v'):
         return 'verb'
-    if key.endswith('-a') or key.endswith('-na'):
+    if key.endswith('-a') or key.endswith('-na') or key in ADJECTIVE_KEYS:
         return 'adjective'
     return 'noun'
 
@@ -583,8 +586,14 @@ def tokens_of(line):
     return out
 
 
-def reorders(tokens):
-    """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat."""
+def reorders(tokens, line=None):
+    """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat, hanya di
+    dalam klausa terakhir. Kepingan tidak pernah dipindah melewati klausa bawahan (〜たあとで、/〜て、/〜かわりに、), dan
+    frasa yang berintikan kata kerja atau kata sifat (〜てから tanpa koma) tidak dipindah."""
+    cut = max((i for i, token in enumerate(tokens) if '、' in token), default=-1)
+    prefix, tokens = list(tokens[:cut + 1]), list(tokens[cut + 1:])
+    verbal = {KNOWN[k]['jp'] for k in (line or {}).get('words', [])
+              if k in KNOWN and word_class(KNOWN[k]) in ('verb', 'form', 'adjective')}
     phrases, current = [], []
     for token in tokens:
         current.append(token)
@@ -594,7 +603,9 @@ def reorders(tokens):
     head = [phrases.pop(0)] if phrases and phrases[0][-1] in ('は', 'も') else []
     if len(phrases) < 2 or len(phrases) > 5:
         return []
-    fixed = [t for phrase in head for t in phrase]
+    if any(t in verbal for phrase in phrases for t in phrase[:-1]):
+        return []
+    fixed = prefix + [t for phrase in head for t in phrase]
     out = []
     for order in itertools.permutations(phrases):
         if list(order) != phrases:
@@ -1166,7 +1177,7 @@ class Builder:
         if kind == 'L06':
             if len(tokens) < 3 or ''.join(tokens) != jp:
                 return None
-            orders = reorders(tokens)
+            orders = reorders(tokens, item)
             decoy = self.decoy(item, tokens, pool, shift)
             if not decoy:
                 return None
