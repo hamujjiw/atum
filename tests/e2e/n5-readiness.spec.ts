@@ -140,6 +140,10 @@ test('Profil di kota N4 menampilkan kesiapan N4', async ({ page }) => {
   await seedAccount(page, state)
   await page.setViewportSize({ width: 375, height: 660 })
   await page.goto('/profil')
+  // Tahap mengikuti peta Paw kota itu (dua Paw per tahap), bukan tahap kurikulum lama.
+  await expect(page.getByRole('region', { name: 'Perjalanan belajar' })).toContainText(
+    `Okayama · Tahap 1 dari ${Math.ceil(pawsOfCity('okayama').length / 2)}`,
+  )
 
   const readiness = page.getByRole('button', { name: /Perkiraan kesiapan materi N4 \d+%/ })
   await expect(readiness).toContainText('Simulasi N4 terbaik 60%')

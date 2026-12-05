@@ -1,6 +1,8 @@
 import { expect, test } from './base.ts'
 import { HIDDEN_CITIES } from '../../src/domain/city.ts'
 import { pawWordSections } from '../../src/domain/pawWords.ts'
+import { pawStepId } from '../../src/domain/paw01.ts'
+import { pawsOfCity } from '../../src/domain/pawMap.ts'
 import { accountState, seedAccount } from './accounts.ts'
 import {
   cityLevelProgressOf,
@@ -356,3 +358,18 @@ for (const level of ['N3', 'N2']) {
     expect(state.progress.units['f-u1']).toBeUndefined()
   })
 }
+
+test('journeyOf: kota peta Paw menghitung tahap dari Paw, dua Paw per tahap', () => {
+  const state = accountState('new')
+  const paws = pawsOfCity('fukuoka')
+  for (const paw of paws.slice(0, 3))
+    state.progress.lessons[pawStepId('palm', paw.id)] = {
+      completedAt: 1,
+      bestAccuracy: 1,
+      timesCompleted: 1,
+      sessionsDone: 1,
+    }
+  const journey = journeyOf(course, state.progress, 2, '2026-12-05', 'fukuoka')
+  expect(journey.stageCount).toBe(Math.ceil(paws.length / 2))
+  expect(journey.stageNumber).toBe(2)
+})

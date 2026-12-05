@@ -5,7 +5,7 @@ import { sessionsForUnits } from './focus'
 import { SIMULATIONS, type SimulationLevel } from './examMode'
 import type { DailyGoal } from './goals'
 import { pawEvidence } from './paw01'
-import { pawsOfCity } from './pawMap'
+import { PAWS_PER_STAGE, pawsOfCity } from './pawMap'
 import { pawWordSections } from './pawWords'
 import type { ProgressDoc } from './progressModel'
 import type { SrsItem } from './srs'
@@ -40,10 +40,21 @@ export function journeyOf(
   const units = stages.flatMap((stage) => stage.units)
   const unitsDone = units.filter((unit) => progress.units[unit.id]?.status === 'completed').length
   const remaining = unitsTotal - unitsDone
+  // Kota peta Paw memakai tahap peta (dua Paw per tahap), kecuali pengguna hanya punya progres unit lama di kota itu.
+  const paws = pawsOfCity(city)
+  const pawIndex = paws.findIndex((paw) => !pawEvidence(progress, 'palm', paw.id))
+  const usePaws = paws.length > 0 && (unitsDone === 0 || pawIndex !== 0)
+  const pawStages = Math.ceil(paws.length / PAWS_PER_STAGE)
   return {
     city: citiesOf(course).find((entry) => entry.id === city)?.name ?? city,
-    stageNumber: current ? stageNumber(current) : 1,
-    stageCount: stages.length,
+    stageNumber: usePaws
+      ? pawIndex === -1
+        ? pawStages
+        : Math.floor(pawIndex / PAWS_PER_STAGE) + 1
+      : current
+        ? stageNumber(current)
+        : 1,
+    stageCount: usePaws ? pawStages : stages.length,
     unitsDone,
     unitsTotal,
     finishDay: remaining > 0 ? addDays(today, Math.ceil(sessionsForUnits(remaining) / goal)) : null,
