@@ -91,10 +91,10 @@ MY_NAME = line('self', 'name', 'Ini nama saya.', 'This is my name.', pattern='re
 # Pengecoh soal dengar dengan pokok dan kata isi yang sama dengan jawabannya (G44 poin 3).
 MY_FRIEND_PLAIN = line('self', 'friend', 'Dia adalah teman saya.', 'They are my friend.', pattern='relation')
 RINAS_FAMILY = line('rina', 'family', 'Mereka adalah keluarga Rina.', 'They are Rina’s family.', pattern='relation')
-RINA_MY_SISTER = line('self', 'older-sister', 'Rina adalah kakak perempuan saya.', 'Rina is my older sister.',
+RINA_MY_SISTER = line('self', 'older-sister', 'Rina adalah kakak saya.', 'Rina is my sister.',
                       pattern='relation', topic='rina')
-RINA_FRIENDS_SISTER = line('friend', 'your-older-sister', 'Rina adalah kakak perempuan teman saya.',
-                           'Rina is my friend’s older sister.', pattern='relation', topic='rina')
+RINA_FRIENDS_SISTER = line('friend', 'your-older-sister', 'Rina adalah kakak teman saya.',
+                           'Rina is my friend’s sister.', pattern='relation', topic='rina')
 ME_TOO = line('self', 'student', 'Saya juga mahasiswa.', 'I am a college student too.', pattern='also')
 FRIEND_TOO = line('friend', 'student', 'Teman saya juga mahasiswa.', 'My friend is a college student too.', pattern='also')
 ME_TEACHER_TOO = line('self', 'teacher', 'Saya juga guru.', 'I am a teacher too.', pattern='also')
