@@ -5,7 +5,7 @@ yang boleh dilewati di jawaban. Kalimat contoh memakai pilihan pertama dan melew
 """
 import re
 
-from ejaan import KANA_OF, display, register_run
+from ejaan import KANA_OF, carrier_spellings, display, register_carriers, register_context, register_run
 from paw01 import PAW01
 from paw02 import PAW02
 
@@ -74,6 +74,8 @@ class Paw:
 
     def render(self, template, kana=False):
         out, depth, run = '', 0, []
+        # Kartu kanji Paw ini bisa ditambahkan sesudah Paw dibuat (CARRIERS += [...]).
+        register_carriers(self.carriers)
         for kind, value in self._parts(template):
             if kind == '[':
                 depth += 1
@@ -85,6 +87,8 @@ class Paw:
                 run.append((shown, entry['jp'], entry))
                 out += shown
             elif depth == 0:
+                if run:
+                    register_context(run[-1][0], run[-1][1], run[-1][2], value)
                 register_run(run)
                 run = []
                 out += value
@@ -92,6 +96,7 @@ class Paw:
         return out
 
     def regex(self, template):
+        register_carriers(self.carriers)
         out = ''
         for kind, value in self._parts(template):
             if kind == '[':
@@ -105,7 +110,8 @@ class Paw:
                 forms = []
                 for key in value:
                     entry = KNOWN[key]
-                    forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
+                    forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, []),
+                              *carrier_spellings(key, entry['jp'])]
                 forms = sorted({hira(f) for f in forms}, key=lambda f: (-len(f), f))
                 out += '(?:' + '|'.join(re.escape(f) for f in forms) + ')'
         return f'^{out}$'

@@ -396,7 +396,8 @@ def write(root):
         form for i in core.ITEMS.values() if i['type'] == 'vocab' and not i.get('letter')
         for form in [i['jp'], i.get('kanji')] if form}
     for spelling, readings in ejaan.USED.items():
-        if spelling in read_words:
+        # Kanji berbacaan ganda (時 じ/とき) tidak diberi entri tunggal; bacaannya dari entri gabungan (時、, 何です).
+        if spelling in read_words or spelling in ejaan.DEFAULT_READING:
             continue
         kana, entry = next(iter(readings.items()))
         gloss = {'jp': spelling, 'kana': kana, 'romaji': core.romaji_of(kana), 'meaning': entry['meaning']['id']}

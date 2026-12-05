@@ -111,6 +111,12 @@ export function checkG45(kanaOf, paws = loadPaws()) {
       for (const key of line.words) {
         const word = words.get(key)
         if (!word || keep.has(word.jp) || !line.jp.includes(word.jp)) continue
+        // Kanji berbacaan ganda (時 じ/とき) yang berdiri sendiri tetap kana; bacaannya baru pasti di dalam kalimat.
+        if (
+          line.jp === word.jp &&
+          [...word.spellings].some((form) => form in (kanaTetap.bacaanGanda ?? {}))
+        )
+          continue
         const spelling = [...word.spellings].find(
           (form) => form.match(KANJI) && form.match(KANJI).every((char) => known.has(char)),
         )

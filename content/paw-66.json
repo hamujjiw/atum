@@ -212,7 +212,7 @@
             {
               "pattern": "hazu-ga-nai",
               "words": ["haitatsu", "okureru-v", "hazuganai"],
-              "jp": "はいたつがおくれるはずがありません",
+              "jp": "はいたつが遅れるはずがありません",
               "meaning": {
                 "id": "Tidak mungkin pengantarannya terlambat.",
                 "en": "There is no way the delivery is late."
@@ -221,7 +221,7 @@
             {
               "pattern": "hazu-ga-nai",
               "words": ["luggage", "chigau-v", "hazuganai"],
-              "jp": "にもつがちがうはずがありません",
+              "jp": "荷物が違うはずがありません",
               "meaning": {
                 "id": "Tidak mungkin barangnya salah.",
                 "en": "There is no way it is the wrong package."
@@ -240,7 +240,7 @@
             "en": "Say: there is no way the contents are different."
           },
           "accept": ["^(?:なかみ|中身)が(?:ちがう|違う)(?:はずがありません)$"],
-          "example": "なかみがちがうはずがありません",
+          "example": "なかみが違うはずがありません",
           "words": ["nakami", "chigau-v", "hazuganai"]
         },
         {
@@ -252,7 +252,7 @@
             "en": "Say: there is no way there is a mistake."
           },
           "accept": ["^(?:まちがい|間違い)が(?:ある|在る|有る)(?:はずがありません)$"],
-          "example": "まちがいがあるはずがありません",
+          "example": "間違いがあるはずがありません",
           "words": ["machigai", "be-thing", "hazuganai"]
         },
         {
@@ -275,9 +275,9 @@
             "en": "There is no way it is the wrong package."
           },
           "choices": [
-            "にもつがちがうはずがありません",
-            "にもつはドアのまえにあるはずです",
-            "にもつがちがうはずがあります"
+            "荷物が違うはずがありません",
+            "荷物はドアの前にあるはずです",
+            "荷物が違うはずがあります"
           ],
           "answer": 0,
           "choiceTrains": ["hazu-da"],
@@ -293,16 +293,16 @@
           "type": "L03",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
           "trains": "youni-iwareta",
-          "choiceTrains": ["koto-ni-naru", "youni-shiteiru"],
-          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choiceTrains": ["yotei-da", "youni-shiteiru"],
+          "jp": "大家さんに決まりを守るように言われました",
           "choices": [
             {
               "id": "Saya diminta pemilik rumah menaati peraturan.",
               "en": "The landlord told me to follow the rules."
             },
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
             },
             {
               "id": "Saya berusaha menaati peraturan kota.",
@@ -321,15 +321,15 @@
             "id": "Tidak mungkin pengantarannya terlambat.",
             "en": "There is no way the delivery is late."
           },
-          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
-          "distractors": ["はじまった"],
+          "tokens": ["はいたつ", "が", "遅れる", "はずがありません"],
+          "distractors": ["始まった"],
           "key": "one-05-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["okureru-v"],
-          "jp": "おくれる",
+          "jp": "遅れる",
           "choices": [
             {
               "id": "terlambat",
@@ -356,8 +356,8 @@
             "id": "Tidak mungkin barangnya salah.",
             "en": "There is no way it is the wrong package."
           },
-          "before": "にもつ",
-          "after": "ちがうはずがありません",
+          "before": "荷物",
+          "after": "違うはずがありません",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-14-l09"
@@ -367,15 +367,15 @@
           "type": "L04",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
           "trains": "youni-iwareta",
-          "choiceTrains": ["koto-ni-naru", "youni-shiteiru"],
+          "choiceTrains": ["yotei-da", "youni-shiteiru"],
           "meaning": {
             "id": "Saya diminta pemilik rumah menaati peraturan.",
             "en": "The landlord told me to follow the rules."
           },
           "choices": [
-            "おおやさんにきまりをまもるようにいわれました",
-            "おおやさんとけいやくすることになりました",
-            "まちのきまりをまもるようにしています"
+            "大家さんに決まりを守るように言われました",
+            "土曜日に大家さんとけいやくする予定です",
+            "町の決まりを守るようにしています"
           ],
           "answer": 0,
           "key": "one-09-l04"
@@ -383,22 +383,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "choiceTrains": ["youni-iwareta", "yotei-da"],
-          "jp": "おおやさんとけいやくすることになりました",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
+          "jp": "土曜日に大家さんとけいやくする予定です",
           "choices": [
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            },
-            {
-              "id": "Saya diminta pemilik rumah menaati peraturan.",
-              "en": "The landlord told me to follow the rules."
-            },
             {
               "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
               "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            },
+            {
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
+            },
+            {
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
             }
           ],
           "answer": 0,
@@ -414,7 +414,7 @@
             "en": "There is no way the delivery is late."
           },
           "before": "はいたつ",
-          "after": "おくれるはずがありません",
+          "after": "遅れるはずがありません",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-06-l09"
@@ -423,7 +423,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["tsutaeru-v"],
-          "jp": "つたえる",
+          "jp": "伝える",
           "choices": [
             {
               "id": "menyampaikan (pesan)",
@@ -450,18 +450,16 @@
             "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
             "en": "I was told to pass the message on to the landlord."
           },
-          "tokens": ["でんごん", "を", "おおやさん", "に", "つたえる", "ようにいわれました"],
-          "distractors": ["しゅっぱつ"],
-          "alternatives": [
-            ["おおやさん", "に", "でんごん", "を", "つたえる", "ようにいわれました"]
-          ],
-          "key": "one-25-l06"
+          "tokens": ["伝言", "を", "大家さん", "に", "伝える", "ように言われました"],
+          "distractors": ["していせき"],
+          "alternatives": [["大家さん", "に", "伝言", "を", "伝える", "ように言われました"]],
+          "key": "one-24-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["okureru-v"],
-          "jp": "おくれる",
+          "jp": "遅れる",
           "choices": [
             {
               "id": "terlambat",
@@ -488,24 +486,24 @@
             "id": "Tidak mungkin barangnya salah.",
             "en": "There is no way it is the wrong package."
           },
-          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
-          "distractors": ["まちがい"],
+          "tokens": ["荷物", "が", "違う", "はずがありません"],
+          "distractors": ["遅れる"],
           "key": "one-45-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "choiceTrains": ["youni-iwareta", "yotei-da"],
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
           "meaning": {
-            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-            "en": "It has been decided that I sign a contract with the landlord."
+            "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+            "en": "On Saturday I am scheduled to sign a contract with the landlord."
           },
           "choices": [
-            "おおやさんとけいやくすることになりました",
-            "おおやさんにきまりをまもるようにいわれました",
-            "どようびにおおやさんとけいやくするよていです"
+            "土曜日に大家さんとけいやくする予定です",
+            "土曜日にかぐを買う予定です",
+            "伝言を大家さんに伝えるように言われました"
           ],
           "answer": 0,
           "key": "one-53-l04"
@@ -515,7 +513,7 @@
           "type": "L06",
           "words": ["haitatsu", "okureru-v", "hazuganai"],
           "trains": "hazu-ga-nai",
-          "jp": "はいたつがおくれるはずがありません",
+          "jp": "はいたつが遅れるはずがありません",
           "meaning": {
             "id": "Tidak mungkin pengantarannya terlambat.",
             "en": "There is no way the delivery is late."
@@ -538,7 +536,7 @@
             "en": "The redelivery should come tomorrow."
           },
           "before": "さいはいたつ",
-          "after": "あしたくるはずです",
+          "after": "明日来るはずです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-58-l09"
@@ -552,9 +550,9 @@
             "id": "Saya diminta pemilik rumah menaati peraturan.",
             "en": "The landlord told me to follow the rules."
           },
-          "tokens": ["おおやさん", "に", "きまり", "を", "まもる", "ようにいわれました"],
-          "distractors": ["おくれる"],
-          "alternatives": [["きまり", "を", "おおやさん", "に", "まもる", "ようにいわれました"]],
+          "tokens": ["大家さん", "に", "決まり", "を", "守る", "ように言われました"],
+          "distractors": ["遅れる"],
+          "alternatives": [["決まり", "を", "大家さん", "に", "守る", "ように言われました"]],
           "key": "one-49-l06"
         },
         {
@@ -566,19 +564,10 @@
             "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
             "en": "I was asked to look after a package while they were away."
           },
-          "tokens": [
-            "るす",
-            "の",
-            "あいだ",
-            "に",
-            "こづつみ",
-            "を",
-            "あずかる",
-            "ようにいわれました"
-          ],
-          "distractors": ["はずがありません"],
+          "tokens": ["るす", "の", "間", "に", "こづつみ", "を", "あずかる", "ように言われました"],
+          "distractors": ["遅れる"],
           "alternatives": [
-            ["こづつみ", "を", "るす", "の", "あいだ", "に", "あずかる", "ようにいわれました"]
+            ["こづつみ", "を", "るす", "の", "間", "に", "あずかる", "ように言われました"]
           ],
           "key": "one-51-l06"
         },
@@ -590,7 +579,7 @@
             "id": "terlambat",
             "en": "to be late"
           },
-          "choices": ["おくれる", "かくにんする", "わかれる"],
+          "choices": ["遅れる", "かくにんする", "別れる"],
           "answer": 0,
           "key": "one-56-l04"
         },
@@ -603,8 +592,8 @@
             "id": "Saya diminta orang sebelah mengembalikan buku.",
             "en": "The person next door told me to return the book."
           },
-          "before": "となり",
-          "after": "ひとにほんをかえすようにいわれました",
+          "before": "隣",
+          "after": "人に本を返すように言われました",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-61-l09"
@@ -618,8 +607,8 @@
             "id": "Barangnya seharusnya sampai hari ini.",
             "en": "The package should arrive today."
           },
-          "tokens": ["きょう", "にもつ", "が", "とどく", "はずです"],
-          "distractors": ["まちがい"],
+          "tokens": ["今日", "荷物", "が", "届く", "はずです"],
+          "distractors": ["出発"],
           "key": "one-54-l06"
         },
         {
@@ -631,66 +620,61 @@
             "id": "Tidak mungkin ada kesalahan.",
             "en": "There is no way there is a mistake."
           },
-          "tokens": ["まちがい", "が", "ある", "はずがありません"],
-          "distractors": ["なかみ"],
+          "tokens": ["間違い", "が", "ある", "はずがありません"],
+          "distractors": ["遅れる"],
           "key": "one-81-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-naru", "yotei-da"],
-          "jp": "こうべのかいしゃではたらくことになりました",
+          "words": ["tsutaeru-v"],
+          "jp": "伝える",
           "choices": [
             {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
+              "id": "menyampaikan (pesan)",
+              "en": "to pass on (a message)"
             },
             {
-              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-              "en": "Because of a job transfer, I am moving to Kobe."
+              "id": "memeriksa ulang",
+              "en": "to confirm"
             },
             {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
+              "id": "membuang",
+              "en": "to throw away"
             }
           ],
           "answer": 0,
-          "key": "one-91-l03"
+          "key": "one-93-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["luggage", "chigau-v", "hazuganai"],
           "trains": "hazu-ga-nai",
-          "jp": "にもつがちがうはずがありません",
+          "jp": "荷物が違うはずがありません",
           "meaning": {
             "id": "Tidak mungkin barangnya salah.",
             "en": "There is no way it is the wrong package."
           },
           "decoys": [
             {
-              "id": "kesalahan",
-              "en": "mistake"
+              "id": "terlambat",
+              "en": "to be late"
             }
           ],
           "key": "one-82-l06j"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["sat", "kagu", "buy-v", "yotei"],
-          "trains": "yotei-da",
+          "type": "L04",
+          "words": ["machigai"],
           "meaning": {
-            "id": "Hari Sabtu saya berencana membeli perabot.",
-            "en": "On Saturday I plan to buy furniture."
+            "id": "kesalahan",
+            "en": "mistake"
           },
-          "before": "どようび",
-          "after": "かぐをかうよていです",
-          "choices": ["に", "は", "も"],
+          "choices": ["間違い", "なかみ", "さいはいたつ"],
           "answer": 0,
-          "key": "one-93-l09"
+          "key": "one-94-l04"
         },
         {
           "kind": "drill",
@@ -701,9 +685,24 @@
             "id": "Barangnya seharusnya ada di depan pintu.",
             "en": "The package should be in front of the door."
           },
-          "tokens": ["にもつ", "は", "ドア", "の", "まえ", "に", "ある", "はずです"],
+          "tokens": ["荷物", "は", "ドア", "の", "前", "に", "ある", "はずです"],
           "distractors": ["はずがありません"],
           "key": "one-85-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["moeru-gomi", "mon", "put-out-v", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
+          "meaning": {
+            "id": "Tolong keluarkan sampah yang bisa dibakar hari Senin.",
+            "en": "Please put out burnable garbage on Monday."
+          },
+          "before": "もえるごみ",
+          "after": "月曜日に出すようにしてください",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-99-l09"
         },
         {
           "kind": "drill",
@@ -713,15 +712,15 @@
             "id": "menyampaikan (pesan)",
             "en": "to pass on (a message)"
           },
-          "choices": ["つたえる", "かくにんする", "すてる"],
+          "choices": ["伝える", "かくにんする", "捨てる"],
           "answer": 0,
-          "key": "one-95-l04"
+          "key": "one-101-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["machigai"],
-          "jp": "まちがい",
+          "jp": "間違い",
           "choices": [
             {
               "id": "kesalahan",
@@ -737,22 +736,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-94-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "meaning": {
-            "id": "Saya berusaha menaati peraturan kota.",
-            "en": "I try to follow the town rules."
-          },
-          "before": "まち",
-          "after": "きまりをまもるようにしています",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "one-106-l09"
+          "key": "one-100-l03"
         }
       ],
       "sessions": [
@@ -772,7 +756,7 @@
                 {
                   "pattern": "hazu-ga-nai",
                   "words": ["haitatsu", "okureru-v", "hazuganai"],
-                  "jp": "はいたつがおくれるはずがありません",
+                  "jp": "はいたつが遅れるはずがありません",
                   "meaning": {
                     "id": "Tidak mungkin pengantarannya terlambat.",
                     "en": "There is no way the delivery is late."
@@ -781,7 +765,7 @@
                 {
                   "pattern": "hazu-ga-nai",
                   "words": ["luggage", "chigau-v", "hazuganai"],
-                  "jp": "にもつがちがうはずがありません",
+                  "jp": "荷物が違うはずがありません",
                   "meaning": {
                     "id": "Tidak mungkin barangnya salah.",
                     "en": "There is no way it is the wrong package."
@@ -801,7 +785,7 @@
             "one-11-l03",
             "one-06-l09",
             "one-16-l02",
-            "one-25-l06",
+            "one-24-l06",
             "one-07-l03"
           ]
         },
@@ -833,15 +817,15 @@
           ],
           "exercises": [
             "one-81-l06",
-            "one-91-l03",
+            "one-93-l03",
             "one-82-l06j",
-            "one-93-l09",
+            "one-94-l04",
             "s2-write-nakami",
             "s2-match-label",
             "one-85-l06",
-            "one-95-l04",
-            "one-94-l03",
-            "one-106-l09"
+            "one-99-l09",
+            "one-101-l04",
+            "one-100-l03"
           ]
         }
       ]
@@ -873,7 +857,7 @@
             {
               "pattern": "shika-nai",
               "words": ["box", "hitotsu", "shika-only", "arimasen"],
-              "jp": "はこがひとつしかありません",
+              "jp": "はこが一つしかありません",
               "meaning": {
                 "id": "Hanya ada satu kotak.",
                 "en": "There is only one box."
@@ -882,7 +866,7 @@
             {
               "pattern": "shika-nai",
               "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
-              "jp": "にもつはひとつしかありません",
+              "jp": "荷物は一つしかありません",
               "meaning": {
                 "id": "Barangnya hanya ada satu.",
                 "en": "There is only one package."
@@ -901,7 +885,7 @@
             "en": "Say: there is only one box."
           },
           "accept": ["^(?:はこ|箱)が(?:ひとつ|1つ|一つ)(?:しか)(?:ありません)$"],
-          "example": "はこがひとつしかありません",
+          "example": "はこが一つしかありません",
           "words": ["box", "hitotsu", "shika-only", "arimasen"]
         },
         {
@@ -936,20 +920,20 @@
           "type": "L03",
           "words": ["luggage", "chigau-v", "hazuganai"],
           "trains": "hazu-ga-nai",
-          "choiceTrains": ["shika-nai", "hazu-da"],
-          "jp": "にもつがちがうはずがありません",
+          "choiceTrains": ["hazu-da", "shika-nai"],
+          "jp": "荷物が違うはずがありません",
           "choices": [
             {
               "id": "Tidak mungkin barangnya salah.",
               "en": "There is no way it is the wrong package."
             },
             {
-              "id": "Barangnya hanya ada satu.",
-              "en": "There is only one package."
-            },
-            {
               "id": "Barangnya seharusnya ada di depan pintu.",
               "en": "The package should be in front of the door."
+            },
+            {
+              "id": "Barangnya hanya ada satu.",
+              "en": "There is only one package."
             }
           ],
           "answer": 0,
@@ -986,8 +970,8 @@
             "id": "Hanya ada satu kotak.",
             "en": "There is only one box."
           },
-          "tokens": ["はこ", "が", "ひとつ", "しか", "ありません"],
-          "distractors": ["ふざいひょう"],
+          "tokens": ["はこ", "が", "一つ", "しか", "ありません"],
+          "distractors": ["間違い"],
           "key": "two-124-l06"
         },
         {
@@ -999,8 +983,8 @@
             "id": "Barangnya hanya ada satu.",
             "en": "There is only one package."
           },
-          "before": "にもつ",
-          "after": "ひとつしかありません",
+          "before": "荷物",
+          "after": "一つしかありません",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-131-l09"
@@ -1010,20 +994,20 @@
           "type": "L02",
           "words": ["luggage", "chigau-v", "hazuganai"],
           "trains": "hazu-ga-nai",
-          "choiceTrains": ["shika-nai", "hazu-da"],
-          "jp": "にもつがちがうはずがありません",
+          "choiceTrains": ["hazu-da", "shika-nai"],
+          "jp": "荷物が違うはずがありません",
           "choices": [
             {
               "id": "Tidak mungkin barangnya salah.",
               "en": "There is no way it is the wrong package."
             },
             {
-              "id": "Barangnya hanya ada satu.",
-              "en": "There is only one package."
-            },
-            {
               "id": "Barangnya seharusnya ada di depan pintu.",
               "en": "The package should be in front of the door."
+            },
+            {
+              "id": "Barangnya hanya ada satu.",
+              "en": "There is only one package."
             }
           ],
           "answer": 0,
@@ -1053,21 +1037,6 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "meaning": {
-            "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-            "en": "It has been decided that I work at a company in Kobe."
-          },
-          "before": "こうべ",
-          "after": "かいしゃではたらくことになりました",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "two-137-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["atesaki", "chigau-v", "hazudesu"],
           "trains": "hazu-da",
@@ -1075,25 +1044,40 @@
             "id": "Alamat tujuannya pasti salah.",
             "en": "The address must be wrong."
           },
-          "tokens": ["あてさき", "が", "ちがう", "はずです"],
-          "distractors": ["まちがい"],
+          "tokens": ["あてさき", "が", "違う", "はずです"],
+          "distractors": ["しか"],
           "key": "two-141-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "meaning": {
+            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+            "en": "It has been decided that I sign a contract with the landlord."
+          },
+          "before": "大家さん",
+          "after": "けいやくすることになりました",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "two-142-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
           "trains": "youni-iwareta",
-          "choiceTrains": ["koto-ni-naru", "youni-shiteiru"],
-          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choiceTrains": ["yotei-da", "youni-shiteiru"],
+          "jp": "大家さんに決まりを守るように言われました",
           "choices": [
             {
               "id": "Saya diminta pemilik rumah menaati peraturan.",
               "en": "The landlord told me to follow the rules."
             },
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
             },
             {
               "id": "Saya berusaha menaati peraturan kota.",
@@ -1134,8 +1118,8 @@
             "id": "Barangnya hanya ada satu.",
             "en": "There is only one package."
           },
-          "tokens": ["にもつ", "は", "ひとつ", "しか", "ありません"],
-          "distractors": ["ひょうさつ"],
+          "tokens": ["荷物", "は", "一つ", "しか", "ありません"],
+          "distractors": ["はずがありません"],
           "key": "two-162-l06"
         },
         {
@@ -1159,8 +1143,8 @@
             "id": "Di papan nama hanya ada satu nama.",
             "en": "There is only one name on the nameplate."
           },
-          "tokens": ["ひょうさつ", "には", "なまえ", "が", "ひとつ", "しか", "ありません"],
-          "distractors": ["はずがありません"],
+          "tokens": ["ひょうさつ", "には", "名前", "が", "一つ", "しか", "ありません"],
+          "distractors": ["いません"],
           "key": "two-164-l06"
         },
         {
@@ -1172,8 +1156,8 @@
             "id": "Tidak mungkin alamat di label pengirimannya salah.",
             "en": "There is no way the address on the label is wrong."
           },
-          "tokens": ["おくりじょう", "の", "じゅうしょ", "が", "ちがう", "はずがありません"],
-          "distractors": ["いません"],
+          "tokens": ["おくりじょう", "の", "住所", "が", "違う", "はずがありません"],
+          "distractors": ["間違い"],
           "key": "two-168-l06"
         },
         {
@@ -1184,7 +1168,7 @@
             "id": "papan nama rumah",
             "en": "nameplate"
           },
-          "choices": ["ひょうさつ", "ごうしつ", "まちがい"],
+          "choices": ["ひょうさつ", "ごうしつ", "間違い"],
           "answer": 0,
           "key": "two-175-l04"
         },
@@ -1197,29 +1181,29 @@
             "id": "Pengantaran ulangnya seharusnya datang besok.",
             "en": "The redelivery should come tomorrow."
           },
-          "tokens": ["さいはいたつ", "は", "あした", "くる", "はずです"],
-          "distractors": ["ごうしつ"],
+          "tokens": ["さいはいたつ", "は", "明日", "来る", "はずです"],
+          "distractors": ["いません"],
           "key": "two-170-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "choiceTrains": ["youni-iwareta", "yotei-da"],
-          "jp": "おおやさんとけいやくすることになりました",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
+          "jp": "土曜日に大家さんとけいやくする予定です",
           "choices": [
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            },
-            {
-              "id": "Saya diminta pemilik rumah menaati peraturan.",
-              "en": "The landlord told me to follow the rules."
-            },
             {
               "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
               "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            },
+            {
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
+            },
+            {
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
             }
           ],
           "answer": 0,
@@ -1234,8 +1218,8 @@
             "id": "Yang menerima hanya satu orang.",
             "en": "Only one person can receive it."
           },
-          "tokens": ["うけとる", "ひと", "は", "ひとり", "しか", "いません"],
-          "distractors": ["おくれる"],
+          "tokens": ["うけとる", "人", "は", "一人", "しか", "いません"],
+          "distractors": ["ごうしつ"],
           "key": "two-191-l06"
         },
         {
@@ -1243,15 +1227,15 @@
           "type": "L06",
           "words": ["box", "hitotsu", "shika-only", "arimasen"],
           "trains": "shika-nai",
-          "jp": "はこがひとつしかありません",
+          "jp": "はこが一つしかありません",
           "meaning": {
             "id": "Hanya ada satu kotak.",
             "en": "There is only one box."
           },
           "decoys": [
             {
-              "id": "terlambat",
-              "en": "to be late"
+              "id": "seberang",
+              "en": "across the way"
             }
           ],
           "key": "two-192-l06j"
@@ -1259,20 +1243,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tsutaeru-v"],
-          "jp": "つたえる",
+          "words": ["dengon"],
+          "jp": "伝言",
           "choices": [
             {
-              "id": "menyampaikan (pesan)",
-              "en": "to pass on (a message)"
+              "id": "pesan titipan",
+              "en": "message (left for someone)"
             },
             {
-              "id": "memeriksa ulang",
-              "en": "to confirm"
+              "id": "seberang",
+              "en": "across the way"
             },
             {
-              "id": "membuang",
-              "en": "to throw away"
+              "id": "label pengiriman",
+              "en": "shipping label"
             }
           ],
           "answer": 0,
@@ -1287,11 +1271,9 @@
             "id": "Saya diminta orang sebelah mengembalikan buku.",
             "en": "The person next door told me to return the book."
           },
-          "tokens": ["となり", "の", "ひと", "に", "ほん", "を", "かえす", "ようにいわれました"],
-          "distractors": ["ありません"],
-          "alternatives": [
-            ["ほん", "を", "となり", "の", "ひと", "に", "かえす", "ようにいわれました"]
-          ],
+          "tokens": ["隣", "の", "人", "に", "本", "を", "返す", "ように言われました"],
+          "distractors": ["むかい"],
+          "alternatives": [["本", "を", "隣", "の", "人", "に", "返す", "ように言われました"]],
           "key": "two-193-l06"
         },
         {
@@ -1311,15 +1293,15 @@
           "type": "L06",
           "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
           "trains": "shika-nai",
-          "jp": "にもつはひとつしかありません",
+          "jp": "荷物は一つしかありません",
           "meaning": {
             "id": "Barangnya hanya ada satu.",
             "en": "There is only one package."
           },
           "decoys": [
             {
-              "id": "seberang",
-              "en": "across the way"
+              "id": "tidak mungkin",
+              "en": "there is no way"
             }
           ],
           "key": "two-194-l06j"
@@ -1328,7 +1310,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["dengon"],
-          "jp": "でんごん",
+          "jp": "伝言",
           "choices": [
             {
               "id": "pesan titipan",
@@ -1384,7 +1366,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["youni-iwaremashita"],
-          "jp": "ようにいわれました",
+          "jp": "ように言われました",
           "choices": [
             {
               "id": "diminta untuk",
@@ -1405,24 +1387,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["dengon"],
-          "jp": "でんごん",
+          "words": ["hyousatsu"],
+          "jp": "ひょうさつ",
           "choices": [
             {
-              "id": "pesan titipan",
-              "en": "message (left for someone)"
+              "id": "papan nama rumah",
+              "en": "nameplate"
             },
             {
               "id": "seberang",
               "en": "across the way"
             },
             {
-              "id": "label pengiriman",
-              "en": "shipping label"
+              "id": "kertas pemberitahuan tidak di rumah",
+              "en": "missed delivery notice"
             }
           ],
           "answer": 0,
-          "key": "two-211-l03"
+          "key": "two-216-l03"
         }
       ],
       "sessions": [
@@ -1442,7 +1424,7 @@
                 {
                   "pattern": "shika-nai",
                   "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                  "jp": "はこがひとつしかありません",
+                  "jp": "はこが一つしかありません",
                   "meaning": {
                     "id": "Hanya ada satu kotak.",
                     "en": "There is only one box."
@@ -1451,7 +1433,7 @@
                 {
                   "pattern": "shika-nai",
                   "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
-                  "jp": "にもつはひとつしかありません",
+                  "jp": "荷物は一つしかありません",
                   "meaning": {
                     "id": "Barangnya hanya ada satu.",
                     "en": "There is only one package."
@@ -1469,8 +1451,8 @@
             "two-131-l09",
             "two-123-l02",
             "two-126-l03",
-            "two-137-l09",
             "two-141-l06",
+            "two-142-l09",
             "two-129-l02",
             "two-132-l03"
           ]
@@ -1511,7 +1493,7 @@
             "two-206-l03",
             "two-212-l04",
             "two-213-l02",
-            "two-211-l03"
+            "two-216-l03"
           ]
         }
       ]
@@ -1574,7 +1556,7 @@
             "en": "Say: there is no way the delivery is late."
           },
           "accept": ["^(?:はいたつ|配達)が(?:おくれる|遅れる)(?:はずがありません)$"],
-          "example": "はいたつがおくれるはずがありません",
+          "example": "はいたつが遅れるはずがありません",
           "words": ["haitatsu", "okureru-v", "hazuganai"]
         },
         {
@@ -1588,7 +1570,7 @@
           "accept": [
             "^(?:ひょうさつ|表札)には(?:なまえ|名前)が(?:ひとつ|1つ|一つ)(?:しか)(?:ありません)$"
           ],
-          "example": "ひょうさつにはなまえがひとつしかありません",
+          "example": "ひょうさつには名前が一つしかありません",
           "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"]
         },
         {
@@ -1600,7 +1582,7 @@
             "en": "Say: there is no way there is a mistake."
           },
           "accept": ["^(?:まちがい|間違い)が(?:ある|在る|有る)(?:はずがありません)$"],
-          "example": "まちがいがあるはずがありません",
+          "example": "間違いがあるはずがありません",
           "words": ["machigai", "be-thing", "hazuganai"]
         },
         {
@@ -1617,15 +1599,15 @@
             "id": "Saya ingin kamu meminjamkan payung.",
             "en": "I want you to lend me an umbrella."
           },
-          "tokens": ["かさ", "を", "かして", "ほしい", "です"],
-          "distractors": ["まちがい"],
+          "tokens": ["かさ", "を", "貸して", "ほしい", "です"],
+          "distractors": ["さしだしにん"],
           "key": "three-240-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["machigai"],
-          "jp": "まちがい",
+          "jp": "間違い",
           "choices": [
             {
               "id": "kesalahan",
@@ -1652,8 +1634,8 @@
             "id": "Malam hari saya ingin kamu tidak menelepon.",
             "en": "At night I want you not to call."
           },
-          "tokens": ["よる", "は", "でんわ", "しないで", "ほしい", "です"],
-          "distractors": ["さしだしにん"],
+          "tokens": ["夜", "は", "電話", "しないで", "ほしい", "です"],
+          "distractors": ["遅れる"],
           "key": "three-243-l06"
         },
         {
@@ -1665,19 +1647,19 @@
             "id": "Bisa bantu aku sebentar?",
             "en": "Can you help me for a bit?"
           },
-          "tokens": ["ちょっと", "てつだって", "くれない"],
-          "distractors": ["おくれる"],
+          "tokens": ["ちょっと", "手伝って", "くれない"],
+          "distractors": ["さしだしにん"],
           "key": "three-257-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["machigai"],
+          "words": ["kakunin-suru"],
           "meaning": {
-            "id": "kesalahan",
-            "en": "mistake"
+            "id": "memeriksa ulang",
+            "en": "to confirm"
           },
-          "choices": ["まちがい", "むかい", "さしだしにん"],
+          "choices": ["かくにんする", "遅れる", "別れる"],
           "answer": 0,
           "key": "three-266-l04"
         },
@@ -1690,8 +1672,8 @@
             "id": "Bisa pinjamin sepedanya?",
             "en": "Could you lend me the bicycle?"
           },
-          "tokens": ["じてんしゃ", "を", "かして", "もらえない"],
-          "distractors": ["まちがい"],
+          "tokens": ["自転車", "を", "貸して", "もらえない"],
+          "distractors": ["はずがありません"],
           "key": "three-259-l06"
         },
         {
@@ -1699,12 +1681,12 @@
           "type": "L02",
           "words": ["luggage", "chigau-v", "hazuganai"],
           "trains": "hazu-ga-nai",
-          "choiceTrains": ["shika-nai", "hazu-da"],
-          "jp": "にもつがちがうはずがありません",
+          "choiceTrains": ["hazu-da", "shika-nai"],
+          "jp": "荷物が違うはずがありません",
           "choices": [
-            "にもつがちがうはずがありません",
-            "にもつはひとつしかありません",
-            "にもつはドアのまえにあるはずです"
+            "荷物が違うはずがありません",
+            "荷物はドアの前にあるはずです",
+            "荷物は一つしかありません"
           ],
           "answer": 0,
           "key": "three-288-l02j"
@@ -1714,15 +1696,15 @@
           "type": "L06",
           "words": ["machigai", "be-thing", "hazuganai"],
           "trains": "hazu-ga-nai",
-          "jp": "まちがいがあるはずがありません",
+          "jp": "間違いがあるはずがありません",
           "meaning": {
             "id": "Tidak mungkin ada kesalahan.",
             "en": "There is no way there is a mistake."
           },
           "decoys": [
             {
-              "id": "isi",
-              "en": "contents"
+              "id": "terlambat",
+              "en": "to be late"
             }
           ],
           "key": "three-258-l06j"
@@ -1752,55 +1734,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kakunin-suru"],
-          "meaning": {
-            "id": "memeriksa ulang",
-            "en": "to confirm"
-          },
-          "choices": ["かくにんする", "おくれる", "わかれる"],
-          "answer": 0,
-          "key": "three-268-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hazuganai"],
-          "jp": "はずがありません",
-          "choices": ["はずがありません", "いません", "はずです"],
-          "answer": 0,
-          "key": "three-292-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["sashidashinin"],
-          "jp": "さしだしにん",
-          "choices": [
-            {
-              "id": "pengirim",
-              "en": "sender"
-            },
-            {
-              "id": "seberang",
-              "en": "across the way"
-            },
-            {
-              "id": "isi",
-              "en": "contents"
-            }
-          ],
-          "answer": 0,
-          "key": "three-295-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["fuzaihyou"],
           "meaning": {
-            "id": "kertas pemberitahuan tidak di rumah",
-            "en": "missed delivery notice"
+            "id": "pengirim",
+            "en": "sender"
           },
-          "choices": ["ふざいひょう", "むかい", "おくりじょう"],
+          "choices": ["さしだしにん", "むかい", "なかみ"],
           "answer": 0,
           "key": "three-270-l04"
         },
@@ -1829,14 +1768,66 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "jp": "おくりじょうの住所が違うはずがありません",
+          "meaning": {
+            "id": "Tidak mungkin alamat di label pengirimannya salah.",
+            "en": "There is no way the address on the label is wrong."
+          },
+          "decoys": [
+            {
+              "id": "nomor kamar",
+              "en": "room number"
+            }
+          ],
+          "key": "three-260-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["fuzaihyou"],
+          "meaning": {
+            "id": "kertas pemberitahuan tidak di rumah",
+            "en": "missed delivery notice"
+          },
+          "choices": ["ふざいひょう", "むかい", "おくりじょう"],
+          "answer": 0,
+          "key": "three-268-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sashidashinin"],
+          "jp": "さしだしにん",
+          "choices": [
+            {
+              "id": "pengirim",
+              "en": "sender"
+            },
+            {
+              "id": "seberang",
+              "en": "across the way"
+            },
+            {
+              "id": "isi",
+              "en": "contents"
+            }
+          ],
+          "answer": 0,
+          "key": "three-295-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["kagi", "kaeshite", "kurenai"],
           "trains": "te-kurenai",
           "meaning": {
             "id": "Bisa kembalikan kuncinya?",
             "en": "Can you give the key back?"
           },
-          "tokens": ["かぎ", "を", "かえして", "くれない"],
-          "distractors": ["まちがい"],
+          "tokens": ["かぎ", "を", "返して", "くれない"],
+          "distractors": ["かくにんする"],
           "key": "three-298-l06"
         },
         {
@@ -1864,17 +1855,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "jp": "おくりじょうのじゅうしょがちがうはずがありません",
+          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
+          "jp": "ひょうさつには名前が一つしかありません",
           "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
+            "id": "Di papan nama hanya ada satu nama.",
+            "en": "There is only one name on the nameplate."
           },
           "decoys": [
             {
-              "id": "kesalahan",
-              "en": "mistake"
+              "id": "tidak mungkin",
+              "en": "there is no way"
             }
           ],
           "key": "three-299-l06j"
@@ -1887,7 +1878,7 @@
             "id": "pesan titipan",
             "en": "message (left for someone)"
           },
-          "choices": ["でんごん", "むかい", "おくりじょう"],
+          "choices": ["伝言", "むかい", "おくりじょう"],
           "answer": 0,
           "key": "three-308-l04"
         },
@@ -1900,8 +1891,8 @@
             "id": "Bisa pinjamin tangga lipatnya?",
             "en": "Can you lend me the ladder?"
           },
-          "tokens": ["はしご", "を", "かして", "くれない"],
-          "distractors": ["さしだしにん"],
+          "tokens": ["はしご", "を", "貸して", "くれない"],
+          "distractors": ["間違い"],
           "key": "three-300-l06"
         },
         {
@@ -1929,17 +1920,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
+          "words": ["uketoru-v", "person", "hitori", "shika-only", "imasen"],
           "trains": "shika-nai",
-          "jp": "ひょうさつにはなまえがひとつしかありません",
+          "jp": "うけとる人は一人しかいません",
           "meaning": {
-            "id": "Di papan nama hanya ada satu nama.",
-            "en": "There is only one name on the nameplate."
+            "id": "Yang menerima hanya satu orang.",
+            "en": "Only one person can receive it."
           },
           "decoys": [
             {
-              "id": "kesalahan",
-              "en": "mistake"
+              "id": "terlambat",
+              "en": "to be late"
             }
           ],
           "key": "three-301-l06j"
@@ -1974,7 +1965,7 @@
             "id": "diminta untuk",
             "en": "was told to"
           },
-          "choices": ["ようにいわれました", "みおくりました", "ようにしています"],
+          "choices": ["ように言われました", "見送りました", "ようにしています"],
           "answer": 0,
           "key": "three-312-l04"
         },
@@ -2003,20 +1994,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hyousatsu"],
-          "jp": "ひょうさつ",
+          "words": ["mukai"],
+          "jp": "むかい",
           "choices": [
-            {
-              "id": "papan nama rumah",
-              "en": "nameplate"
-            },
             {
               "id": "seberang",
               "en": "across the way"
             },
             {
-              "id": "kertas pemberitahuan tidak di rumah",
-              "en": "missed delivery notice"
+              "id": "papan nama rumah",
+              "en": "nameplate"
+            },
+            {
+              "id": "nomor kamar",
+              "en": "room number"
             }
           ],
           "answer": 0,
@@ -2074,11 +2065,11 @@
             "three-288-l02j",
             "three-258-l06j",
             "three-289-l03",
-            "three-268-l04",
-            "three-292-l02j",
-            "three-295-l03",
             "three-270-l04",
-            "three-291-l02"
+            "three-291-l02",
+            "three-260-l06j",
+            "three-268-l04",
+            "three-295-l03"
           ]
         },
         {
@@ -2115,7 +2106,7 @@
             {
               "pattern": "hazu-ga-nai",
               "words": ["haitatsu", "okureru-v", "hazuganai"],
-              "jp": "はいたつがおくれるはずがありません",
+              "jp": "はいたつが遅れるはずがありません",
               "meaning": {
                 "id": "Tidak mungkin pengantarannya terlambat.",
                 "en": "There is no way the delivery is late."
@@ -2124,7 +2115,7 @@
             {
               "pattern": "shika-nai",
               "words": ["box", "hitotsu", "shika-only", "arimasen"],
-              "jp": "はこがひとつしかありません",
+              "jp": "はこが一つしかありません",
               "meaning": {
                 "id": "Hanya ada satu kotak.",
                 "en": "There is only one box."
@@ -2136,7 +2127,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["haitatsu", "okureru-v", "hazuganai"],
-                "jp": "はいたつがおくれるはずがありません",
+                "jp": "はいたつが遅れるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin pengantarannya terlambat.",
                   "en": "There is no way the delivery is late."
@@ -2145,7 +2136,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                "jp": "はこがひとつしかありません",
+                "jp": "はこが一つしかありません",
                 "meaning": {
                   "id": "Hanya ada satu kotak.",
                   "en": "There is only one box."
@@ -2156,7 +2147,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["machigai", "be-thing", "hazuganai"],
-                "jp": "まちがいがあるはずがありません",
+                "jp": "間違いがあるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin ada kesalahan.",
                   "en": "There is no way there is a mistake."
@@ -2165,7 +2156,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                "jp": "はこがひとつしかありません",
+                "jp": "はこが一つしかありません",
                 "meaning": {
                   "id": "Hanya ada satu kotak.",
                   "en": "There is only one box."
@@ -2176,7 +2167,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["haitatsu", "okureru-v", "hazuganai"],
-                "jp": "はいたつがおくれるはずがありません",
+                "jp": "はいたつが遅れるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin pengantarannya terlambat.",
                   "en": "There is no way the delivery is late."
@@ -2185,7 +2176,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
-                "jp": "にもつはひとつしかありません",
+                "jp": "荷物は一つしかありません",
                 "meaning": {
                   "id": "Barangnya hanya ada satu.",
                   "en": "There is only one package."
@@ -2203,7 +2194,7 @@
             "en": "Say: there is no way the contents are different."
           },
           "accept": ["^(?:なかみ|中身)が(?:ちがう|違う)(?:はずがありません)$"],
-          "example": "なかみがちがうはずがありません",
+          "example": "なかみが違うはずがありません",
           "words": ["nakami", "chigau-v", "hazuganai"]
         },
         {
@@ -2215,7 +2206,7 @@
             "en": "Say: there is only one box."
           },
           "accept": ["^(?:はこ|箱)が(?:ひとつ|1つ|一つ)(?:しか)(?:ありません)$"],
-          "example": "はこがひとつしかありません",
+          "example": "はこが一つしかありません",
           "words": ["box", "hitotsu", "shika-only", "arimasen"]
         },
         {
@@ -2234,7 +2225,7 @@
             {
               "pattern": "hazu-ga-nai",
               "words": ["nakami", "chigau-v", "hazuganai"],
-              "jp": "なかみがちがうはずがありません",
+              "jp": "なかみが違うはずがありません",
               "meaning": {
                 "id": "Tidak mungkin isinya berbeda.",
                 "en": "There is no way the contents are different."
@@ -2255,7 +2246,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["nakami", "chigau-v", "hazuganai"],
-                "jp": "なかみがちがうはずがありません",
+                "jp": "なかみが違うはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin isinya berbeda.",
                   "en": "There is no way the contents are different."
@@ -2266,7 +2257,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                "jp": "はこがひとつしかありません",
+                "jp": "はこが一つしかありません",
                 "meaning": {
                   "id": "Hanya ada satu kotak.",
                   "en": "There is only one box."
@@ -2275,7 +2266,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["nakami", "chigau-v", "hazuganai"],
-                "jp": "なかみがちがうはずがありません",
+                "jp": "なかみが違うはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin isinya berbeda.",
                   "en": "There is no way the contents are different."
@@ -2295,7 +2286,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["machigai", "be-thing", "hazuganai"],
-                "jp": "まちがいがあるはずがありません",
+                "jp": "間違いがあるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin ada kesalahan.",
                   "en": "There is no way there is a mistake."
@@ -2313,7 +2304,7 @@
             "en": "Say: there is no way there is a mistake."
           },
           "accept": ["^(?:まちがい|間違い)が(?:ある|在る|有る)(?:はずがありません)$"],
-          "example": "まちがいがあるはずがありません",
+          "example": "間違いがあるはずがありません",
           "words": ["machigai", "be-thing", "hazuganai"]
         },
         {
@@ -2342,8 +2333,8 @@
             "id": "Saya ingin kamu mengembalikan buku besok.",
             "en": "I want you to return the book tomorrow."
           },
-          "tokens": ["あした", "ほん", "を", "かえして", "ほしい", "です"],
-          "distractors": ["はずがありません"],
+          "tokens": ["明日", "本", "を", "返して", "ほしい", "です"],
+          "distractors": ["ふざいひょう"],
           "key": "four-357-l06"
         },
         {
@@ -2356,7 +2347,7 @@
             "en": "There is no way the contents are different."
           },
           "before": "なかみ",
-          "after": "ちがうはずがありません",
+          "after": "違うはずがありません",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "four-351-l09"
@@ -2393,18 +2384,18 @@
             "en": "Only the building manager is here."
           },
           "tokens": ["かんりにん", "しか", "いません"],
-          "distractors": ["まちがい"],
+          "distractors": ["間違い"],
           "key": "four-367-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sashidashinin"],
+          "words": ["okurijou"],
           "meaning": {
-            "id": "pengirim",
-            "en": "sender"
+            "id": "label pengiriman",
+            "en": "shipping label"
           },
-          "choices": ["さしだしにん", "むかい", "なかみ"],
+          "choices": ["おくりじょう", "むかい", "なかみ"],
           "answer": 0,
           "key": "four-368-l04"
         },
@@ -2413,12 +2404,12 @@
           "type": "L02",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
           "trains": "youni-iwareta",
-          "choiceTrains": ["koto-ni-naru", "youni-shiteiru"],
-          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choiceTrains": ["yotei-da", "youni-shiteiru"],
+          "jp": "大家さんに決まりを守るように言われました",
           "choices": [
-            "おおやさんにきまりをまもるようにいわれました",
-            "おおやさんとけいやくすることになりました",
-            "まちのきまりをまもるようにしています"
+            "大家さんに決まりを守るように言われました",
+            "土曜日に大家さんとけいやくする予定です",
+            "町の決まりを守るようにしています"
           ],
           "answer": 0,
           "key": "four-390-l02j"
@@ -2426,20 +2417,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["mukai"],
-          "jp": "むかい",
+          "words": ["youni-iwaremashita"],
+          "jp": "ように言われました",
           "choices": [
             {
-              "id": "seberang",
-              "en": "across the way"
+              "id": "diminta untuk",
+              "en": "was told to"
             },
             {
-              "id": "papan nama rumah",
-              "en": "nameplate"
+              "id": "mengantar keberangkatan (lampau sopan)",
+              "en": "saw someone off (polite)"
             },
             {
-              "id": "nomor kamar",
-              "en": "room number"
+              "id": "berusaha untuk (rutin)",
+              "en": "try to (make a point of)"
             }
           ],
           "answer": 0,
@@ -2454,21 +2445,77 @@
             "id": "Tidak mungkin isinya berbeda.",
             "en": "There is no way the contents are different."
           },
-          "tokens": ["なかみ", "が", "ちがう", "はずがありません"],
-          "distractors": ["かくにんする"],
+          "tokens": ["なかみ", "が", "違う", "はずがありません"],
+          "distractors": ["さしだしにん"],
           "key": "four-369-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["okurijou"],
+          "words": ["nakami"],
           "meaning": {
-            "id": "label pengiriman",
-            "en": "shipping label"
+            "id": "isi",
+            "en": "contents"
           },
-          "choices": ["おくりじょう", "むかい", "なかみ"],
+          "choices": ["なかみ", "むかい", "おくりじょう"],
           "answer": 0,
           "key": "four-370-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hazuganai"],
+          "jp": "はずがありません",
+          "choices": ["はずがありません", "いません", "はずです"],
+          "answer": 0,
+          "key": "four-394-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rusu"],
+          "jp": "るす",
+          "choices": [
+            {
+              "id": "tidak ada di rumah",
+              "en": "being away from home"
+            },
+            {
+              "id": "seberang",
+              "en": "across the way"
+            },
+            {
+              "id": "pengirim",
+              "en": "sender"
+            }
+          ],
+          "answer": 0,
+          "key": "four-397-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dougu", "lend-te", "hoshii-te"],
+          "trains": "te-hoshii",
+          "meaning": {
+            "id": "Saya ingin dipinjami alatnya.",
+            "en": "I would like you to lend me the tool."
+          },
+          "tokens": ["どうぐ", "を", "貸して", "ほしい", "です"],
+          "distractors": ["ふざいひょう"],
+          "key": "four-371-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["takuhaibin"],
+          "meaning": {
+            "id": "paket kiriman kurir",
+            "en": "home delivery parcel"
+          },
+          "choices": ["たくはいびん", "むかい", "おくりじょう"],
+          "answer": 0,
+          "key": "four-372-l04"
         },
         {
           "kind": "drill",
@@ -2495,80 +2542,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["youni-iwaremashita"],
-          "jp": "ようにいわれました",
+          "words": ["kozutsumi"],
+          "jp": "こづつみ",
           "choices": [
             {
-              "id": "diminta untuk",
-              "en": "was told to"
-            },
-            {
-              "id": "mengantar keberangkatan (lampau sopan)",
-              "en": "saw someone off (polite)"
-            },
-            {
-              "id": "berusaha untuk (rutin)",
-              "en": "try to (make a point of)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-397-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dougu", "lend-te", "hoshii-te"],
-          "trains": "te-hoshii",
-          "meaning": {
-            "id": "Saya ingin dipinjami alatnya.",
-            "en": "I would like you to lend me the tool."
-          },
-          "tokens": ["どうぐ", "を", "かして", "ほしい", "です"],
-          "distractors": ["おくれる"],
-          "key": "four-371-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["takuhaibin"],
-          "meaning": {
-            "id": "paket kiriman kurir",
-            "en": "home delivery parcel"
-          },
-          "choices": ["たくはいびん", "むかい", "おくりじょう"],
-          "answer": 0,
-          "key": "four-374-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["okureru-v"],
-          "jp": "おくれる",
-          "choices": ["おくれる", "かくにんする", "わかれる"],
-          "answer": 0,
-          "key": "four-394-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["rusu"],
-          "jp": "るす",
-          "choices": [
-            {
-              "id": "tidak ada di rumah",
-              "en": "being away from home"
+              "id": "paket kecil",
+              "en": "small package"
             },
             {
               "id": "seberang",
               "en": "across the way"
             },
             {
-              "id": "pengirim",
-              "en": "sender"
+              "id": "label pengiriman",
+              "en": "shipping label"
             }
           ],
           "answer": 0,
-          "key": "four-403-l03"
+          "key": "four-409-l03"
         }
       ],
       "sessions": [
@@ -2596,12 +2587,12 @@
             "four-391-l03",
             "four-369-l06",
             "four-370-l04",
-            "four-393-l02",
+            "four-394-l02j",
             "four-397-l03",
             "four-371-l06",
-            "four-374-l04",
-            "four-394-l02j",
-            "four-403-l03"
+            "four-372-l04",
+            "four-393-l02",
+            "four-409-l03"
           ]
         }
       ]
@@ -2623,7 +2614,7 @@
             "en": "Say: there is no way there is a mistake."
           },
           "accept": ["^(?:まちがい|間違い)が(?:ある|在る|有る)(?:はずがありません)$"],
-          "example": "まちがいがあるはずがありません",
+          "example": "間違いがあるはずがありません",
           "words": ["machigai", "be-thing", "hazuganai"]
         },
         {
@@ -2647,7 +2638,7 @@
             "en": "Say: there is no way the delivery is late."
           },
           "accept": ["^(?:はいたつ|配達)が(?:おくれる|遅れる)(?:はずがありません)$"],
-          "example": "はいたつがおくれるはずがありません",
+          "example": "はいたつが遅れるはずがありません",
           "words": ["haitatsu", "okureru-v", "hazuganai"]
         },
         {
@@ -2661,7 +2652,7 @@
           "accept": [
             "^(?:ひょうさつ|表札)には(?:なまえ|名前)が(?:ひとつ|1つ|一つ)(?:しか)(?:ありません)$"
           ],
-          "example": "ひょうさつにはなまえがひとつしかありません",
+          "example": "ひょうさつには名前が一つしかありません",
           "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"]
         },
         {
@@ -2671,7 +2662,7 @@
             {
               "pattern": "hazu-ga-nai",
               "words": ["haitatsu", "okureru-v", "hazuganai"],
-              "jp": "はいたつがおくれるはずがありません",
+              "jp": "はいたつが遅れるはずがありません",
               "meaning": {
                 "id": "Tidak mungkin pengantarannya terlambat.",
                 "en": "There is no way the delivery is late."
@@ -2692,7 +2683,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["haitatsu", "okureru-v", "hazuganai"],
-                "jp": "はいたつがおくれるはずがありません",
+                "jp": "はいたつが遅れるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin pengantarannya terlambat.",
                   "en": "There is no way the delivery is late."
@@ -2712,7 +2703,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["machigai", "be-thing", "hazuganai"],
-                "jp": "まちがいがあるはずがありません",
+                "jp": "間違いがあるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin ada kesalahan.",
                   "en": "There is no way there is a mistake."
@@ -2732,7 +2723,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["haitatsu", "okureru-v", "hazuganai"],
-                "jp": "はいたつがおくれるはずがありません",
+                "jp": "はいたつが遅れるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin pengantarannya terlambat.",
                   "en": "There is no way the delivery is late."
@@ -2741,7 +2732,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                "jp": "はこがひとつしかありません",
+                "jp": "はこが一つしかありません",
                 "meaning": {
                   "id": "Hanya ada satu kotak.",
                   "en": "There is only one box."
@@ -2759,8 +2750,8 @@
             "id": "Tolong usahakan memilah sampah.",
             "en": "Please make sure to sort the garbage."
           },
-          "tokens": ["ごみ", "は", "ぶんべつする", "ようにしてください"],
-          "distractors": ["はずがありません"],
+          "tokens": ["ごみ", "は", "分別する", "ようにしてください"],
+          "distractors": ["かくにんする"],
           "key": "palm-411-l06"
         },
         {
@@ -2788,12 +2779,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nakami"],
+          "words": ["kozutsumi"],
           "meaning": {
-            "id": "isi",
-            "en": "contents"
+            "id": "paket kecil",
+            "en": "small package"
           },
-          "choices": ["なかみ", "むかい", "おくりじょう"],
+          "choices": ["こづつみ", "むかい", "おくりじょう"],
           "answer": 0,
           "key": "palm-422-l04"
         },
@@ -2806,21 +2797,21 @@
             "id": "Malam hari tolong usahakan menutup jendela.",
             "en": "Please make sure to close the window at night."
           },
-          "tokens": ["よる", "は", "まど", "を", "しめる", "ようにしてください"],
-          "distractors": ["ふざいひょう"],
+          "tokens": ["夜", "は", "窓", "を", "閉める", "ようにしてください"],
+          "distractors": ["さしだしにん"],
           "key": "palm-412-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "choiceTrains": ["koto-ni-suru", "youni-iwareta"],
-          "jp": "まちのきまりをまもるようにしています",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
+          "jp": "土曜日に大家さんとけいやくする予定です",
           "choices": [
-            "まちのきまりをまもるようにしています",
-            "ともだちとこうべのまちをあるくことにしました",
-            "おおやさんにきまりをまもるようにいわれました"
+            "土曜日に大家さんとけいやくする予定です",
+            "土曜日にかぐを買う予定です",
+            "伝言を大家さんに伝えるように言われました"
           ],
           "answer": 0,
           "key": "palm-420-l02j"
@@ -2828,20 +2819,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kozutsumi"],
-          "jp": "こづつみ",
+          "words": ["tashika"],
+          "jp": "たしか",
           "choices": [
             {
-              "id": "paket kecil",
-              "en": "small package"
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
             },
             {
               "id": "seberang",
               "en": "across the way"
             },
             {
-              "id": "label pengiriman",
-              "en": "shipping label"
+              "id": "nomor kamar",
+              "en": "room number"
             }
           ],
           "answer": 0,
@@ -2850,12 +2841,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tashika"],
+          "words": ["atesaki"],
           "meaning": {
-            "id": "kalau tidak salah",
-            "en": "if I remember right"
+            "id": "alamat tujuan",
+            "en": "delivery address"
           },
-          "choices": ["たしか", "むかい", "ごうしつ"],
+          "choices": ["あてさき", "むかい", "なかみ"],
           "answer": 0,
           "key": "palm-434-l04"
         }
@@ -2897,7 +2888,7 @@
             "en": "Say: there is no way the delivery is late."
           },
           "accept": ["^(?:はいたつ|配達)が(?:おくれる|遅れる)(?:はずがありません)$"],
-          "example": "はいたつがおくれるはずがありません",
+          "example": "はいたつが遅れるはずがありません",
           "words": ["haitatsu", "okureru-v", "hazuganai"]
         },
         {
@@ -2911,7 +2902,7 @@
           "accept": [
             "^(?:ひょうさつ|表札)には(?:なまえ|名前)が(?:ひとつ|1つ|一つ)(?:しか)(?:ありません)$"
           ],
-          "example": "ひょうさつにはなまえがひとつしかありません",
+          "example": "ひょうさつには名前が一つしかありません",
           "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"]
         },
         {
@@ -2923,7 +2914,7 @@
             "en": "Say: there is no way the contents are different."
           },
           "accept": ["^(?:なかみ|中身)が(?:ちがう|違う)(?:はずがありません)$"],
-          "example": "なかみがちがうはずがありません",
+          "example": "なかみが違うはずがありません",
           "words": ["nakami", "chigau-v", "hazuganai"]
         },
         {
@@ -2935,7 +2926,7 @@
             "en": "Say: there is only one box."
           },
           "accept": ["^(?:はこ|箱)が(?:ひとつ|1つ|一つ)(?:しか)(?:ありません)$"],
-          "example": "はこがひとつしかありません",
+          "example": "はこが一つしかありません",
           "words": ["box", "hitotsu", "shika-only", "arimasen"]
         },
         {
@@ -2945,7 +2936,7 @@
             {
               "pattern": "shika-nai",
               "words": ["box", "hitotsu", "shika-only", "arimasen"],
-              "jp": "はこがひとつしかありません",
+              "jp": "はこが一つしかありません",
               "meaning": {
                 "id": "Hanya ada satu kotak.",
                 "en": "There is only one box."
@@ -2954,7 +2945,7 @@
             {
               "pattern": "hazu-ga-nai",
               "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-              "jp": "おくりじょうのじゅうしょがちがうはずがありません",
+              "jp": "おくりじょうの住所が違うはずがありません",
               "meaning": {
                 "id": "Tidak mungkin alamat di label pengirimannya salah.",
                 "en": "There is no way the address on the label is wrong."
@@ -2966,7 +2957,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                "jp": "はこがひとつしかありません",
+                "jp": "はこが一つしかありません",
                 "meaning": {
                   "id": "Hanya ada satu kotak.",
                   "en": "There is only one box."
@@ -2975,7 +2966,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-                "jp": "おくりじょうのじゅうしょがちがうはずがありません",
+                "jp": "おくりじょうの住所が違うはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin alamat di label pengirimannya salah.",
                   "en": "There is no way the address on the label is wrong."
@@ -2986,7 +2977,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
-                "jp": "にもつはひとつしかありません",
+                "jp": "荷物は一つしかありません",
                 "meaning": {
                   "id": "Barangnya hanya ada satu.",
                   "en": "There is only one package."
@@ -2995,7 +2986,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-                "jp": "おくりじょうのじゅうしょがちがうはずがありません",
+                "jp": "おくりじょうの住所が違うはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin alamat di label pengirimannya salah.",
                   "en": "There is no way the address on the label is wrong."
@@ -3006,7 +2997,7 @@
               {
                 "pattern": "shika-nai",
                 "words": ["box", "hitotsu", "shika-only", "arimasen"],
-                "jp": "はこがひとつしかありません",
+                "jp": "はこが一つしかありません",
                 "meaning": {
                   "id": "Hanya ada satu kotak.",
                   "en": "There is only one box."
@@ -3015,7 +3006,7 @@
               {
                 "pattern": "hazu-ga-nai",
                 "words": ["machigai", "be-thing", "hazuganai"],
-                "jp": "まちがいがあるはずがありません",
+                "jp": "間違いがあるはずがありません",
                 "meaning": {
                   "id": "Tidak mungkin ada kesalahan.",
                   "en": "There is no way there is a mistake."
@@ -3047,40 +3038,40 @@
             "id": "Saya berusaha memilah kaleng dan botol kaca.",
             "en": "I try to sort cans and glass bottles."
           },
-          "tokens": ["かん", "と", "びん", "は", "ぶんべつする", "ようにしています"],
-          "distractors": ["まちがい"],
-          "alternatives": [["びん", "は", "かん", "と", "ぶんべつする", "ようにしています"]],
+          "tokens": ["かん", "と", "びん", "は", "分別する", "ようにしています"],
+          "distractors": ["さしだしにん"],
+          "alternatives": [["びん", "は", "かん", "と", "分別する", "ようにしています"]],
           "key": "review-440-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kozutsumi"],
+          "words": ["tashika"],
           "meaning": {
-            "id": "paket kecil",
-            "en": "small package"
+            "id": "kalau tidak salah",
+            "en": "if I remember right"
           },
-          "choices": ["こづつみ", "むかい", "おくりじょう"],
+          "choices": ["たしか", "むかい", "ごうしつ"],
           "answer": 0,
           "key": "review-441-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tashika"],
-          "jp": "たしか",
+          "words": ["atesaki"],
+          "jp": "あてさき",
           "choices": [
             {
-              "id": "kalau tidak salah",
-              "en": "if I remember right"
+              "id": "alamat tujuan",
+              "en": "delivery address"
             },
             {
               "id": "seberang",
               "en": "across the way"
             },
             {
-              "id": "nomor kamar",
-              "en": "room number"
+              "id": "isi",
+              "en": "contents"
             }
           ],
           "answer": 0,
@@ -3117,28 +3108,19 @@
             "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
             "en": "Please put the garbage out by Monday morning."
           },
-          "tokens": [
-            "ごみ",
-            "は",
-            "げつようび",
-            "の",
-            "あさ",
-            "までに",
-            "だす",
-            "ようにしてください"
-          ],
-          "distractors": ["おくれる"],
+          "tokens": ["ごみ", "は", "月曜日", "の", "朝", "までに", "出す", "ようにしてください"],
+          "distractors": ["かくにんする"],
           "key": "review-444-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["atesaki"],
+          "words": ["haitatsu"],
           "meaning": {
-            "id": "alamat tujuan",
-            "en": "delivery address"
+            "id": "pengantaran",
+            "en": "delivery"
           },
-          "choices": ["あてさき", "むかい", "なかみ"],
+          "choices": ["はいたつ", "むかい", "ごうしつ"],
           "answer": 0,
           "key": "review-445-l04"
         }

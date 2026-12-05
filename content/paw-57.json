@@ -282,7 +282,7 @@
             {
               "pattern": "o-kudasai",
               "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-              "jp": "どうぞ、こちらのせきにおすわりください",
+              "jp": "どうぞ、こちらの席にお座りください",
               "meaning": {
                 "id": "Silakan duduk di tempat duduk sebelah sini.",
                 "en": "Please have a seat over here."
@@ -291,7 +291,7 @@
             {
               "pattern": "o-kudasai",
               "words": ["furonto", "shoushou", "omachikudasai"],
-              "jp": "フロントでしょうしょうおまちください",
+              "jp": "フロントでしょうしょうお待ちください",
               "meaning": {
                 "id": "Mohon tunggu sebentar di meja resepsionis.",
                 "en": "Please wait a moment at the front desk."
@@ -310,7 +310,7 @@
             "en": "Invite the guest: please have a seat over here."
           },
           "accept": ["^(?:どうぞ)(?:こちら)の(?:せき|席)に(?:おすわりください|お座りください)$"],
-          "example": "どうぞ、こちらのせきにおすわりください",
+          "example": "どうぞ、こちらの席にお座りください",
           "words": ["please", "kochira", "seki-seat", "osuwarikudasai"]
         },
         {
@@ -322,7 +322,7 @@
             "en": "Say politely: please wait a moment at the front desk."
           },
           "accept": ["^(?:ふろんと)で(?:しょうしょう|少々)(?:おまちください|お待ちください)$"],
-          "example": "フロントでしょうしょうおまちください",
+          "example": "フロントでしょうしょうお待ちください",
           "words": ["furonto", "shoushou", "omachikudasai"]
         },
         {
@@ -336,7 +336,7 @@
           "accept": [
             "^(?:どうぞ)(?:おあがりください|お上がりください)(?:おしぼり|お絞り)と(?:おちゃ|お茶|ちゃ|茶)です$"
           ],
-          "example": "どうぞおあがりください、おしぼりとおちゃです",
+          "example": "どうぞお上がりください、おしぼりとお茶です",
           "words": ["please", "oagarikudasai", "oshibori", "tea"]
         },
         {
@@ -355,7 +355,7 @@
           "words": ["rain", "oohara", "come-mashita"],
           "trains": "node",
           "choiceTrains": ["no-wa-ga", "ukemi-meiwaku"],
-          "jp": "あめなので、おおはらびじゅつかんへきました",
+          "jp": "雨なので、おおはらびじゅつかんへ来ました",
           "choices": [
             {
               "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
@@ -381,22 +381,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["teacher", "homeraremashita"],
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に褒められましたから、ほっとしました",
           "choices": [
             {
-              "id": "Saya dipuji oleh guru.",
-              "en": "I was praised by the teacher."
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
             },
             {
               "id": "Saya dimarahi oleh guru.",
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
+              "id": "Karena kehujanan, semuanya basah kuyup.",
+              "en": "Because I got rained on, everything got soaked."
             }
           ],
           "answer": 0,
@@ -420,9 +420,9 @@
             "ので、",
             "くらしき",
             "へ",
-            "きました"
+            "来ました"
           ],
-          "distractors": ["ぎょうれつ"],
+          "distractors": ["閉店"],
           "key": "one-10-l06"
         },
         {
@@ -434,8 +434,8 @@
             "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
             "en": "Since it is raining, I came to the Ohara Museum of Art."
           },
-          "before": "あめなので、おおはらびじゅつかん",
-          "after": "きました",
+          "before": "雨なので、おおはらびじゅつかん",
+          "after": "来ました",
           "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "one-05-l09"
@@ -493,8 +493,8 @@
             "id": "Guru akan datang ke Okayama besok (hormat).",
             "en": "The teacher is coming to Okayama tomorrow (honorific)."
           },
-          "before": "せんせい",
-          "after": "あしたおかやまへいらっしゃいます",
+          "before": "先生",
+          "after": "明日岡山へいらっしゃいます",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-11-l09"
@@ -507,10 +507,10 @@
             "id": "Permisi masuk; saya membawa kibidango sebagai buah tangan.",
             "en": "Excuse me for intruding; I brought kibidango as a small gift."
           },
-          "tokens": ["おじゃまします、", "てみやげ", "に", "きびだんご", "を", "もった"],
-          "distractors": ["ぎょうれつ"],
-          "alternatives": [["おじゃまします、", "きびだんご", "を", "てみやげ", "に", "もった"]],
-          "key": "one-16-l06"
+          "tokens": ["おじゃまします、", "てみやげ", "に", "きびだんご", "を", "持った"],
+          "distractors": ["しょうしょう"],
+          "alternatives": [["おじゃまします、", "きびだんご", "を", "てみやげ", "に", "持った"]],
+          "key": "one-15-l06"
         },
         {
           "kind": "drill",
@@ -537,22 +537,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teacher", "homeraremashita"],
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に褒められましたから、ほっとしました",
           "choices": [
             {
-              "id": "Saya dipuji oleh guru.",
-              "en": "I was praised by the teacher."
+              "id": "Karena dipuji guru, saya merasa lega.",
+              "en": "Since I was praised by the teacher, I felt relieved."
             },
             {
               "id": "Saya dimarahi oleh guru.",
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Saya diajak teman pergi ke festival.",
-              "en": "I was invited to the festival by my friend."
+              "id": "Karena kehujanan, semuanya basah kuyup.",
+              "en": "Because I got rained on, everything got soaked."
             }
           ],
           "answer": 0,
@@ -567,11 +567,11 @@
             "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
             "en": "Dear guest, would you like some tea?"
           },
-          "before": "おきゃくさま、おちゃ",
+          "before": "お客様、お茶",
           "after": "めしあがりますか",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-17-l09"
+          "key": "one-16-l09"
         },
         {
           "kind": "drill",
@@ -582,8 +582,8 @@
             "id": "Mohon tunggu sebentar di meja resepsionis.",
             "en": "Please wait a moment at the front desk."
           },
-          "tokens": ["フロント", "で", "しょうしょう", "おまちください"],
-          "distractors": ["ラーメンや"],
+          "tokens": ["フロント", "で", "しょうしょう", "お待ちください"],
+          "distractors": ["こちら"],
           "key": "one-47-l06"
         },
         {
@@ -596,9 +596,9 @@
             "en": "Since we can hear an explanation at reception, I will ask a question."
           },
           "choices": [
-            "うけつけでせつめいがきけますので、しつもんします",
-            "うけつけでせつめいがきけますので、しつもんしません",
-            "うけつけでせつめいがきけますので、しつもんしました"
+            "うけつけで説明が聞けますので、質問します",
+            "うけつけで説明が聞けますので、質問しません",
+            "うけつけで説明が聞けますので、質問しました"
           ],
           "answer": 0,
           "key": "one-53-l04"
@@ -612,8 +612,8 @@
             "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
             "en": "Since it is raining, I came to the Ohara Museum of Art."
           },
-          "tokens": ["あめ", "なので、", "おおはらびじゅつかん", "へ", "きました"],
-          "distractors": ["おまちください"],
+          "tokens": ["雨", "なので、", "おおはらびじゅつかん", "へ", "来ました"],
+          "distractors": ["お座りください"],
           "key": "one-49-l06"
         },
         {
@@ -626,7 +626,7 @@
             "en": "Please have a seat over here."
           },
           "before": "どうぞ、こちら",
-          "after": "せきにおすわりください",
+          "after": "席にお座りください",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-55-l09"
@@ -646,14 +646,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["gaido", "setsumei", "when-q", "understand-masen"],
-          "trains": "ka-dou-ka",
+          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+          "trains": "sasete-kudasai",
           "meaning": {
-            "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
-            "en": "I do not know when the guide explanation is."
+            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+            "en": "Please let me take tomorrow off from my part-time job."
           },
-          "before": "ガイド",
-          "after": "せつめいがいつか、わかりません",
+          "before": "明日",
+          "after": "アルバイトを休ませてください",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-62-l09"
@@ -663,7 +663,7 @@
           "type": "L06",
           "words": ["satsuei", "prohibited", "photo", "watch-masen"],
           "trains": "node",
-          "jp": "さつえいはきんしなので、しゃしんをみません",
+          "jp": "さつえいはきんしなので、写真を見ません",
           "meaning": {
             "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
             "en": "Since photography is prohibited, I do not take photos here."
@@ -679,17 +679,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teacher", "homeraremashita"],
+          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
           "meaning": {
-            "id": "Saya dipuji oleh guru.",
-            "en": "I was praised by the teacher."
+            "id": "Karena dipuji guru, saya merasa lega.",
+            "en": "Since I was praised by the teacher, I felt relieved."
           },
           "choices": [
-            "せんせいにほめられました",
-            "せんせいにおこられました",
-            "ともだちにまつりへさそわれました"
+            "先生に褒められましたから、ほっとしました",
+            "先生に怒られました",
+            "雨に降られましたから、全部ぬれました"
           ],
           "answer": 0,
           "key": "one-57-l04"
@@ -697,14 +697,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+          "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
           "trains": "sasete-kudasai",
           "meaning": {
-            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-            "en": "Please let me take tomorrow off from my part-time job."
+            "id": "Izinkan saya membantu membersihkan stok barang.",
+            "en": "Please let me help clean the stock area."
           },
-          "before": "あした",
-          "after": "アルバイトをやすませてください",
+          "before": "ざいこ",
+          "after": "そうじを手伝わせてください",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-65-l09"
@@ -718,7 +718,7 @@
             "id": "Guru akan datang ke Okayama besok (hormat).",
             "en": "The teacher is coming to Okayama tomorrow (honorific)."
           },
-          "tokens": ["せんせい", "は", "あした", "おかやま", "へ", "いらっしゃいます"],
+          "tokens": ["先生", "は", "明日", "岡山", "へ", "いらっしゃいます"],
           "distractors": ["フロント"],
           "key": "one-51-l06"
         },
@@ -731,9 +731,9 @@
             "id": "Silakan duduk di tempat duduk sebelah sini.",
             "en": "Please have a seat over here."
           },
-          "tokens": ["どうぞ、", "こちら", "の", "せき", "に", "おすわりください"],
+          "tokens": ["どうぞ、", "こちら", "の", "席", "に", "お座りください"],
           "distractors": ["ざぶとん"],
-          "key": "one-84-l06"
+          "key": "one-83-l06"
         },
         {
           "kind": "drill",
@@ -744,29 +744,27 @@
             "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
             "en": "Dear guest, would you like some tea?"
           },
-          "tokens": ["おきゃくさま、", "おちゃ", "を", "めしあがりますか"],
+          "tokens": ["お客様、", "お茶", "を", "めしあがりますか"],
           "distractors": ["こちら"],
-          "key": "one-86-l06"
+          "key": "one-85-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
-          "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられましたから、ほっとしました",
+          "words": ["kyoumi"],
+          "jp": "きょうみ",
           "choices": [
             {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I felt relieved."
+              "id": "minat, ketertarikan",
+              "en": "interest"
             },
             {
-              "id": "Saya dipuji oleh guru.",
-              "en": "I was praised by the teacher."
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "handuk basah untuk tangan",
+              "en": "hot/wet hand towel"
             }
           ],
           "answer": 0,
@@ -777,227 +775,18 @@
           "type": "L06",
           "words": ["furonto", "shoushou", "omachikudasai"],
           "trains": "o-kudasai",
-          "jp": "フロントでしょうしょうおまちください",
+          "jp": "フロントでしょうしょうお待ちください",
           "meaning": {
             "id": "Mohon tunggu sebentar di meja resepsionis.",
             "en": "Please wait a moment at the front desk."
           },
           "decoys": [
             {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
-          "key": "one-87-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kyoumi"],
-          "meaning": {
-            "id": "minat, ketertarikan",
-            "en": "interest"
-          },
-          "choices": ["きょうみ", "あんない", "おしぼり"],
-          "answer": 0,
-          "key": "one-96-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kochira"],
-          "jp": "こちら",
-          "choices": [
-            {
-              "id": "sebelah sini (sopan)",
-              "en": "this way, here (polite)"
-            },
-            {
-              "id": "panduan, memandu",
-              "en": "guidance, showing around"
-            },
-            {
               "id": "handuk basah untuk tangan",
               "en": "hot/wet hand towel"
             }
           ],
-          "answer": 0,
-          "key": "one-95-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["shoushou"],
-          "jp": "しょうしょう",
-          "choices": [
-            {
-              "id": "sebentar, sedikit (sopan)",
-              "en": "a moment, a little (polite)"
-            },
-            {
-              "id": "panduan, memandu",
-              "en": "guidance, showing around"
-            },
-            {
-              "id": "sebelah sini (sopan)",
-              "en": "this way, here (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-97-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["satsuei"],
-          "meaning": {
-            "id": "pemotretan, mengambil foto",
-            "en": "photography, filming"
-          },
-          "choices": ["さつえい", "あんない", "しょうしょう"],
-          "answer": 0,
-          "key": "one-106-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kyoumi"],
-          "jp": "きょうみ",
-          "choices": [
-            {
-              "id": "minat, ketertarikan",
-              "en": "interest"
-            },
-            {
-              "id": "panduan, memandu",
-              "en": "guidance, showing around"
-            },
-            {
-              "id": "handuk basah untuk tangan",
-              "en": "hot/wet hand towel"
-            }
-          ],
-          "answer": 0,
-          "key": "one-100-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yukata", "onsen", "ohairikudasai"],
-          "trains": "o-kudasai",
-          "meaning": {
-            "id": "Silakan masuk ke pemandian air panas dengan mengenakan yukata.",
-            "en": "Please enter the hot spring wearing a yukata."
-          },
-          "tokens": ["ゆかた", "で", "おんせん", "に", "おはいりください"],
-          "distractors": ["フロント"],
-          "alternatives": [["おんせん", "に", "ゆかた", "で", "おはいりください"]],
-          "key": "one-127-l06"
-        },
-        {
-          "key": "one-135-l05",
-          "kind": "match",
-          "words": ["oshibori", "zabuton", "annai", "yukata"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-          "trains": "o-kudasai",
-          "jp": "どうぞ、こちらのせきにおすわりください",
-          "meaning": {
-            "id": "Silakan duduk di tempat duduk sebelah sini.",
-            "en": "Please have a seat over here."
-          },
-          "decoys": [
-            {
-              "id": "kedai ramen",
-              "en": "ramen shop"
-            }
-          ],
-          "key": "one-128-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shoushou"],
-          "jp": "しょうしょう",
-          "choices": [
-            {
-              "id": "sebentar, sedikit (sopan)",
-              "en": "a moment, a little (polite)"
-            },
-            {
-              "id": "baik, segera saya laksanakan (hormat)",
-              "en": "certainly, right away (honorific)"
-            },
-            {
-              "id": "bantal duduk tatami",
-              "en": "floor cushion"
-            }
-          ],
-          "answer": 0,
-          "key": "one-138-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "kibidango", "osshaimashita"],
-          "trains": "sonkeigo-tokushu",
-          "meaning": {
-            "id": "Guru berkata bahwa kibidango itu enak (hormat).",
-            "en": "The teacher said that kibidango is delicious (honorific)."
-          },
-          "tokens": ["せんせい", "は", "きびだんご", "がおいしいと", "おっしゃいました"],
-          "distractors": ["おすわりください"],
-          "key": "one-129-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kikemasu"],
-          "meaning": {
-            "id": "bisa mendengarkan",
-            "en": "can listen to"
-          },
-          "choices": ["きけます", "いらっしゃいます", "かんがえます"],
-          "answer": 0,
-          "key": "one-139-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["satsuei", "prohibited", "photo", "watch-masen"],
-          "trains": "node",
-          "meaning": {
-            "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
-            "en": "Since photography is prohibited, I do not take photos here."
-          },
-          "tokens": ["さつえい", "は", "きんし", "なので、", "しゃしん", "を", "みません"],
-          "distractors": ["しょうしょう"],
-          "key": "one-131-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["osuwarikudasai"],
-          "jp": "おすわりください",
-          "choices": [
-            {
-              "id": "silakan duduk (sopan hormat)",
-              "en": "please have a seat (honorific)"
-            },
-            {
-              "id": "silakan masuk (sopan hormat)",
-              "en": "please come in (honorific)"
-            },
-            {
-              "id": "mohon tunggu (sopan hormat)",
-              "en": "please wait (honorific)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-140-l02"
+          "key": "one-86-l06j"
         },
         {
           "kind": "drill",
@@ -1007,31 +796,9 @@
             "id": "sebelah sini (sopan)",
             "en": "this way, here (polite)"
           },
-          "choices": ["こちら", "かしこまりました", "あんない"],
+          "choices": ["こちら", "案内", "おしぼり"],
           "answer": 0,
-          "key": "one-144-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kyoumi"],
-          "jp": "きょうみ",
-          "choices": [
-            {
-              "id": "minat, ketertarikan",
-              "en": "interest"
-            },
-            {
-              "id": "baik, segera saya laksanakan (hormat)",
-              "en": "certainly, right away (honorific)"
-            },
-            {
-              "id": "panduan, memandu",
-              "en": "guidance, showing around"
-            }
-          ],
-          "answer": 0,
-          "key": "one-145-l02"
+          "key": "one-94-l04"
         },
         {
           "kind": "drill",
@@ -1044,53 +811,56 @@
               "en": "photography, filming"
             },
             {
-              "id": "baik, segera saya laksanakan (hormat)",
-              "en": "certainly, right away (honorific)"
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
             },
             {
-              "id": "bantal duduk tatami",
-              "en": "floor cushion"
+              "id": "sebentar, sedikit (sopan)",
+              "en": "a moment, a little (polite)"
             }
           ],
           "answer": 0,
-          "key": "one-143-l03"
+          "key": "one-103-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["boss", "ryokan", "irasshaimashita"],
-          "trains": "sonkeigo-tokushu",
-          "meaning": {
-            "id": "Pak Direktur telah tiba di penginapan tradisional.",
-            "en": "The company president has arrived at the ryokan."
-          },
-          "tokens": ["しゃちょう", "は", "りょかん", "に", "いらっしゃいました"],
-          "distractors": ["こちら"],
-          "key": "one-176-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yukata", "onsen", "ohairikudasai"],
-          "trains": "o-kudasai",
-          "jp": "ゆかたでおんせんにおはいりください",
-          "meaning": {
-            "id": "Silakan masuk ke pemandian air panas dengan mengenakan yukata.",
-            "en": "Please enter the hot spring wearing a yukata."
-          },
-          "decoys": [
+          "type": "L02",
+          "words": ["kyoumi"],
+          "jp": "きょうみ",
+          "choices": [
             {
-              "id": "meja resepsionis penginapan",
-              "en": "front desk"
+              "id": "minat, ketertarikan",
+              "en": "interest"
+            },
+            {
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
+            },
+            {
+              "id": "handuk basah untuk tangan",
+              "en": "hot/wet hand towel"
             }
           ],
-          "key": "one-177-l06j"
+          "answer": 0,
+          "key": "one-95-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shoushou"],
+          "meaning": {
+            "id": "sebentar, sedikit (sopan)",
+            "en": "a moment, a little (polite)"
+          },
+          "choices": ["しょうしょう", "案内", "こちら"],
+          "answer": 0,
+          "key": "one-104-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["kikemasu"],
-          "jp": "きけます",
+          "jp": "聞けます",
           "choices": [
             {
               "id": "bisa mendengarkan",
@@ -1106,59 +876,138 @@
             }
           ],
           "answer": 0,
-          "key": "one-186-l03"
+          "key": "one-113-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["uketsuke", "setsumei", "kikemasu", "question-n"],
-          "trains": "node",
+          "words": ["yukata", "onsen", "ohairikudasai"],
+          "trains": "o-kudasai",
           "meaning": {
-            "id": "Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.",
-            "en": "Since we can hear an explanation at reception, I will ask a question."
+            "id": "Silakan masuk ke pemandian air panas dengan mengenakan yukata.",
+            "en": "Please enter the hot spring wearing a yukata."
           },
-          "tokens": [
-            "うけつけ",
-            "で",
-            "せつめい",
-            "が",
-            "きけます",
-            "ので、",
-            "しつもん",
-            "します"
+          "tokens": ["ゆかた", "で", "おんせん", "に", "お入りください"],
+          "distractors": ["フロント"],
+          "alternatives": [["おんせん", "に", "ゆかた", "で", "お入りください"]],
+          "key": "one-126-l06"
+        },
+        {
+          "key": "one-134-l05",
+          "kind": "match",
+          "words": ["oshibori", "zabuton", "annai", "yukata"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
+          "trains": "o-kudasai",
+          "jp": "どうぞ、こちらの席にお座りください",
+          "meaning": {
+            "id": "Silakan duduk di tempat duduk sebelah sini.",
+            "en": "Please have a seat over here."
+          },
+          "decoys": [
+            {
+              "id": "kedai ramen",
+              "en": "ramen shop"
+            }
           ],
-          "distractors": ["しょうしょう"],
-          "key": "one-178-l06"
+          "key": "one-127-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kochira"],
+          "jp": "こちら",
+          "choices": [
+            {
+              "id": "sebelah sini (sopan)",
+              "en": "this way, here (polite)"
+            },
+            {
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
+            },
+            {
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
+            }
+          ],
+          "answer": 0,
+          "key": "one-137-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["teacher", "kibidango", "osshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Guru berkata bahwa kibidango itu enak (hormat).",
+            "en": "The teacher said that kibidango is delicious (honorific)."
+          },
+          "tokens": ["先生", "は", "きびだんご", "がおいしいと", "おっしゃいました"],
+          "distractors": ["お座りください"],
+          "key": "one-128-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shoushou"],
+          "words": ["kyoumi"],
           "meaning": {
-            "id": "sebentar, sedikit (sopan)",
-            "en": "a moment, a little (polite)"
+            "id": "minat, ketertarikan",
+            "en": "interest"
           },
-          "choices": ["しょうしょう", "かしこまりました", "ざぶとん"],
+          "choices": ["きょうみ", "かしこまりました", "案内"],
           "answer": 0,
-          "key": "one-187-l04"
+          "key": "one-138-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boss", "ryokan", "irasshaimashita"],
-          "trains": "sonkeigo-tokushu",
-          "jp": "しゃちょうはりょかんにいらっしゃいました",
+          "words": ["satsuei", "prohibited", "photo", "watch-masen"],
+          "trains": "node",
           "meaning": {
-            "id": "Pak Direktur telah tiba di penginapan tradisional.",
-            "en": "The company president has arrived at the ryokan."
+            "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
+            "en": "Since photography is prohibited, I do not take photos here."
           },
-          "decoys": [
+          "tokens": ["さつえい", "は", "きんし", "なので、", "写真", "を", "見ません"],
+          "distractors": ["しょうしょう"],
+          "key": "one-130-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoushou"],
+          "jp": "しょうしょう",
+          "choices": [
             {
-              "id": "handuk basah untuk tangan",
-              "en": "hot/wet hand towel"
+              "id": "sebentar, sedikit (sopan)",
+              "en": "a moment, a little (polite)"
+            },
+            {
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
+            },
+            {
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
             }
           ],
-          "key": "one-179-l06j"
+          "answer": 0,
+          "key": "one-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["osuwarikudasai"],
+          "meaning": {
+            "id": "silakan duduk (sopan hormat)",
+            "en": "please have a seat (honorific)"
+          },
+          "choices": ["お座りください", "お入りください", "お待ちください"],
+          "answer": 0,
+          "key": "one-143-l04"
         },
         {
           "kind": "drill",
@@ -1180,63 +1029,60 @@
             }
           ],
           "answer": 0,
-          "key": "one-188-l02"
+          "key": "one-144-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["osuwarikudasai"],
-          "jp": "おすわりください",
-          "choices": [
-            {
-              "id": "silakan duduk (sopan hormat)",
-              "en": "please have a seat (honorific)"
-            },
-            {
-              "id": "silakan lihat (sopan hormat)",
-              "en": "please take a look (honorific)"
-            },
-            {
-              "id": "silakan masuk (sopan hormat)",
-              "en": "please come in (honorific)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-191-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["ojamashimasu"],
-          "meaning": {
-            "id": "permisi (saat bertamu ke rumah orang)",
-            "en": "excuse me for intruding"
-          },
-          "choices": ["おじゃまします", "かしこまりました", "ざぶとん"],
-          "answer": 0,
-          "key": "one-192-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["omachikudasai"],
-          "jp": "おまちください",
+          "jp": "おじゃまします",
           "choices": [
             {
-              "id": "mohon tunggu (sopan hormat)",
-              "en": "please wait (honorific)"
+              "id": "permisi (saat bertamu ke rumah orang)",
+              "en": "excuse me for intruding"
             },
             {
-              "id": "silakan lihat (sopan hormat)",
-              "en": "please take a look (honorific)"
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
             },
             {
-              "id": "silakan duduk (sopan hormat)",
-              "en": "please have a seat (honorific)"
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
             }
           ],
           "answer": 0,
-          "key": "one-193-l02"
+          "key": "one-142-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boss", "ryokan", "irasshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Pak Direktur telah tiba di penginapan tradisional.",
+            "en": "The company president has arrived at the ryokan."
+          },
+          "tokens": ["しゃちょう", "は", "旅館", "に", "いらっしゃいました"],
+          "distractors": ["お座りください"],
+          "key": "one-175-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yukata", "onsen", "ohairikudasai"],
+          "trains": "o-kudasai",
+          "jp": "ゆかたでおんせんにお入りください",
+          "meaning": {
+            "id": "Silakan masuk ke pemandian air panas dengan mengenakan yukata.",
+            "en": "Please enter the hot spring wearing a yukata."
+          },
+          "decoys": [
+            {
+              "id": "meja resepsionis penginapan",
+              "en": "front desk"
+            }
+          ],
+          "key": "one-176-l06j"
         },
         {
           "kind": "drill",
@@ -1258,7 +1104,150 @@
             }
           ],
           "answer": 0,
-          "key": "one-206-l03"
+          "key": "one-185-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["uketsuke", "setsumei", "kikemasu", "question-n"],
+          "trains": "node",
+          "meaning": {
+            "id": "Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.",
+            "en": "Since we can hear an explanation at reception, I will ask a question."
+          },
+          "tokens": ["うけつけ", "で", "説明", "が", "聞けます", "ので、", "質問", "します"],
+          "distractors": ["お待ちください"],
+          "key": "one-177-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["omachikudasai"],
+          "meaning": {
+            "id": "mohon tunggu (sopan hormat)",
+            "en": "please wait (honorific)"
+          },
+          "choices": ["お待ちください", "ごらんください", "お座りください"],
+          "answer": 0,
+          "key": "one-186-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["boss", "ryokan", "irasshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "jp": "しゃちょうは旅館にいらっしゃいました",
+          "meaning": {
+            "id": "Pak Direktur telah tiba di penginapan tradisional.",
+            "en": "The company president has arrived at the ryokan."
+          },
+          "decoys": [
+            {
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
+            }
+          ],
+          "key": "one-178-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kikemasu"],
+          "jp": "聞けます",
+          "choices": [
+            {
+              "id": "bisa mendengarkan",
+              "en": "can listen to"
+            },
+            {
+              "id": "memikirkan (sopan)",
+              "en": "will think about (polite)"
+            },
+            {
+              "id": "memastikan (sopan)",
+              "en": "will confirm (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-187-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoushou"],
+          "jp": "しょうしょう",
+          "choices": [
+            {
+              "id": "sebentar, sedikit (sopan)",
+              "en": "a moment, a little (polite)"
+            },
+            {
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
+            },
+            {
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
+            }
+          ],
+          "answer": 0,
+          "key": "one-190-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["satsuei"],
+          "meaning": {
+            "id": "pemotretan, mengambil foto",
+            "en": "photography, filming"
+          },
+          "choices": ["さつえい", "かしこまりました", "ざぶとん"],
+          "answer": 0,
+          "key": "one-191-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["osuwarikudasai"],
+          "jp": "お座りください",
+          "choices": [
+            {
+              "id": "silakan duduk (sopan hormat)",
+              "en": "please have a seat (honorific)"
+            },
+            {
+              "id": "silakan lihat (sopan hormat)",
+              "en": "please take a look (honorific)"
+            },
+            {
+              "id": "silakan masuk (sopan hormat)",
+              "en": "please come in (honorific)"
+            }
+          ],
+          "answer": 0,
+          "key": "one-192-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kansou"],
+          "jp": "かんそう",
+          "choices": [
+            {
+              "id": "kesan, pendapat",
+              "en": "impression, thoughts"
+            },
+            {
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
+            },
+            {
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
+            }
+          ],
+          "answer": 0,
+          "key": "one-195-l03"
         }
       ],
       "sessions": [
@@ -1277,10 +1266,10 @@
             "one-06-l03",
             "one-13-l02",
             "one-11-l09",
-            "one-16-l06",
+            "one-15-l06",
             "one-07-l02",
             "one-08-l03",
-            "one-17-l09"
+            "one-16-l09"
           ]
         },
         {
@@ -1299,7 +1288,7 @@
                 {
                   "pattern": "o-kudasai",
                   "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-                  "jp": "どうぞ、こちらのせきにおすわりください",
+                  "jp": "どうぞ、こちらの席にお座りください",
                   "meaning": {
                     "id": "Silakan duduk di tempat duduk sebelah sini.",
                     "en": "Please have a seat over here."
@@ -1308,7 +1297,7 @@
                 {
                   "pattern": "o-kudasai",
                   "words": ["furonto", "shoushou", "omachikudasai"],
-                  "jp": "フロントでしょうしょうおまちください",
+                  "jp": "フロントでしょうしょうお待ちください",
                   "meaning": {
                     "id": "Mohon tunggu sebentar di meja resepsionis.",
                     "en": "Please wait a moment at the front desk."
@@ -1340,16 +1329,16 @@
           ],
           "exercises": [
             "s3-write-agaru",
-            "one-84-l06",
+            "one-83-l06",
             "s2-match-ryokan-a",
-            "one-86-l06",
+            "one-85-l06",
             "one-93-l03",
-            "one-87-l06j",
-            "one-96-l04",
-            "one-95-l03",
-            "one-97-l02",
-            "one-106-l04",
-            "one-100-l03"
+            "one-86-l06j",
+            "one-94-l04",
+            "one-103-l03",
+            "one-95-l02",
+            "one-104-l04",
+            "one-113-l03"
           ]
         },
         {
@@ -1359,17 +1348,17 @@
             }
           ],
           "exercises": [
-            "one-127-l06",
-            "one-135-l05",
-            "one-128-l06j",
-            "one-138-l03",
-            "one-129-l06",
-            "one-139-l04",
-            "one-131-l06",
-            "one-140-l02",
-            "one-144-l04",
-            "one-145-l02",
-            "one-143-l03"
+            "one-126-l06",
+            "one-134-l05",
+            "one-127-l06j",
+            "one-137-l03",
+            "one-128-l06",
+            "one-138-l04",
+            "one-130-l06",
+            "one-139-l02",
+            "one-143-l04",
+            "one-144-l02",
+            "one-142-l03"
           ]
         },
         {
@@ -1379,18 +1368,18 @@
             }
           ],
           "exercises": [
-            "one-176-l06",
+            "one-175-l06",
             "s2-match-forms-b",
-            "one-177-l06j",
-            "one-186-l03",
-            "one-178-l06",
-            "one-187-l04",
-            "one-179-l06j",
-            "one-188-l02",
-            "one-191-l03",
-            "one-192-l04",
-            "one-193-l02",
-            "one-206-l03"
+            "one-176-l06j",
+            "one-185-l03",
+            "one-177-l06",
+            "one-186-l04",
+            "one-178-l06j",
+            "one-187-l02",
+            "one-190-l03",
+            "one-191-l04",
+            "one-192-l02",
+            "one-195-l03"
           ]
         }
       ]
@@ -1422,7 +1411,7 @@
             {
               "pattern": "o-ni-narimasu",
               "words": ["boss", "tomorrow", "okaerininarimasu"],
-              "jp": "しゃちょうはあしたおかえりになります",
+              "jp": "しゃちょうは明日お帰りになります",
               "meaning": {
                 "id": "Pak Direktur akan pulang besok (hormat).",
                 "en": "The company president will return home tomorrow (honorific)."
@@ -1431,7 +1420,7 @@
             {
               "pattern": "o-ni-narimasu",
               "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-              "jp": "せんせいはりょかんのあんないをおよみになります",
+              "jp": "先生は旅館の案内をお読みになります",
               "meaning": {
                 "id": "Guru membaca panduan penginapan (hormat).",
                 "en": "The teacher reads the ryokan guide (honorific)."
@@ -1452,7 +1441,7 @@
           "accept": [
             "^(?:しゃちょう|社長)は(?:あした|明日)(?:おかえりになります|お帰りになります)$"
           ],
-          "example": "しゃちょうはあしたおかえりになります",
+          "example": "しゃちょうは明日お帰りになります",
           "words": ["boss", "tomorrow", "okaerininarimasu"]
         },
         {
@@ -1466,7 +1455,7 @@
           "accept": [
             "^(?:せんせい|先生)は(?:りょかん|旅館)の(?:あんない|案内)を(?:およみになります|お読みになります)$"
           ],
-          "example": "せんせいはりょかんのあんないをおよみになります",
+          "example": "先生は旅館の案内をお読みになります",
           "words": ["teacher", "ryokan", "annai", "oyomininarimasu"]
         },
         {
@@ -1508,24 +1497,24 @@
           "type": "L02",
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにおこられました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に怒られました",
           "choices": [
             {
               "id": "Saya dimarahi oleh guru.",
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I felt relieved."
-            },
-            {
               "id": "Karena lupa PR, saya ditegur guru.",
               "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya kehujanan di jalan.",
+              "en": "I got caught in the rain on the road."
             }
           ],
           "answer": 0,
-          "key": "two-227-l02"
+          "key": "two-226-l02"
         },
         {
           "kind": "drill",
@@ -1536,16 +1525,9 @@
             "id": "Silakan duduk di bantal tatami; apakah Anda berkenan mencicipi kibidango?",
             "en": "Please sit on the floor cushion; would you like some kibidango?"
           },
-          "tokens": [
-            "ざぶとん",
-            "に",
-            "おすわりください、",
-            "きびだんご",
-            "を",
-            "めしあがりますか"
-          ],
-          "distractors": ["フロント"],
-          "key": "two-238-l06"
+          "tokens": ["ざぶとん", "に", "お座りください、", "きびだんご", "を", "めしあがりますか"],
+          "distractors": ["お帰りになります"],
+          "key": "two-237-l06"
         },
         {
           "kind": "drill",
@@ -1556,17 +1538,17 @@
             "id": "Guru membaca panduan penginapan (hormat).",
             "en": "The teacher reads the ryokan guide (honorific)."
           },
-          "before": "せんせい",
-          "after": "りょかんのあんないをおよみになります",
+          "before": "先生",
+          "after": "旅館の案内をお読みになります",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-234-l09"
+          "key": "two-233-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["oyomininarimasu"],
-          "jp": "およみになります",
+          "jp": "お読みになります",
           "choices": [
             {
               "id": "membaca (hormat teratur)",
@@ -1582,13 +1564,13 @@
             }
           ],
           "answer": 0,
-          "key": "two-230-l03"
+          "key": "two-229-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["okaerininarimasu"],
-          "jp": "おかえりになります",
+          "jp": "お帰りになります",
           "choices": [
             {
               "id": "pulang (hormat teratur)",
@@ -1604,7 +1586,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-236-l02"
+          "key": "two-235-l02"
         },
         {
           "kind": "drill",
@@ -1616,10 +1598,10 @@
             "en": "Please sit on the floor cushion; would you like some kibidango?"
           },
           "before": "ざぶとん",
-          "after": "おすわりください、きびだんごをめしあがりますか",
+          "after": "お座りください、きびだんごをめしあがりますか",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-239-l09"
+          "key": "two-238-l09"
         },
         {
           "kind": "drill",
@@ -1630,31 +1612,31 @@
             "id": "Apakah kamu tahu kapalnya berangkat jam berapa?",
             "en": "Do you know what time the boat leaves?"
           },
-          "tokens": ["ふね", "が", "なん", "じ", "に", "でる", "か、", "しっていますか"],
+          "tokens": ["船", "が", "何", "時", "に", "出る", "か、", "知っていますか"],
           "distractors": ["しょうしょう"],
-          "key": "two-243-l06"
+          "key": "two-242-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["omachikudasai"],
-          "jp": "おまちください",
+          "words": ["osuwarikudasai"],
+          "jp": "お座りください",
           "choices": [
             {
-              "id": "mohon tunggu (sopan hormat)",
-              "en": "please wait (honorific)"
+              "id": "silakan duduk (sopan hormat)",
+              "en": "please have a seat (honorific)"
             },
             {
               "id": "silakan lihat (sopan hormat)",
               "en": "please take a look (honorific)"
             },
             {
-              "id": "silakan duduk (sopan hormat)",
-              "en": "please have a seat (honorific)"
+              "id": "silakan masuk (sopan hormat)",
+              "en": "please come in (honorific)"
             }
           ],
           "answer": 0,
-          "key": "two-240-l03"
+          "key": "two-239-l03"
         },
         {
           "kind": "drill",
@@ -1665,9 +1647,9 @@
             "id": "Pak Direktur akan pulang besok (hormat).",
             "en": "The company president will return home tomorrow (honorific)."
           },
-          "tokens": ["しゃちょう", "は", "あした", "おかえりになります"],
-          "distractors": ["フロント"],
-          "key": "two-257-l06"
+          "tokens": ["しゃちょう", "は", "明日", "お帰りになります"],
+          "distractors": ["チェックアウト"],
+          "key": "two-256-l06"
         },
         {
           "kind": "drill",
@@ -1678,11 +1660,11 @@
             "id": "Setelah sarapan, tamu melakukan check-out lalu pulang (hormat).",
             "en": "After breakfast, the guest checks out and heads home (honorific)."
           },
-          "before": "ちょうしょくのあと、おきゃくさま",
-          "after": "チェックアウトしておかえりになります",
+          "before": "朝食のあと、お客様",
+          "after": "チェックアウトしてお帰りになります",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-267-l09"
+          "key": "two-266-l09"
         },
         {
           "kind": "drill",
@@ -1693,9 +1675,9 @@
             "id": "Guru membaca panduan penginapan (hormat).",
             "en": "The teacher reads the ryokan guide (honorific)."
           },
-          "tokens": ["せんせい", "は", "りょかん", "の", "あんない", "を", "およみになります"],
-          "distractors": ["こちら"],
-          "key": "two-259-l06"
+          "tokens": ["先生", "は", "旅館", "の", "案内", "を", "お読みになります"],
+          "distractors": ["チェックアウト"],
+          "key": "two-258-l06"
         },
         {
           "kind": "drill",
@@ -1705,89 +1687,74 @@
             "id": "membaca (hormat teratur)",
             "en": "reads (honorific)"
           },
-          "choices": ["およみになります", "おかえりになります", "かんがえます"],
+          "choices": ["お読みになります", "お帰りになります", "考えます"],
           "answer": 0,
-          "key": "two-268-l04"
+          "key": "two-267-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["boss", "tomorrow", "okaerininarimasu"],
           "trains": "o-ni-narimasu",
-          "jp": "しゃちょうはあしたおかえりになります",
+          "jp": "しゃちょうは明日お帰りになります",
           "meaning": {
             "id": "Pak Direktur akan pulang besok (hormat).",
             "en": "The company president will return home tomorrow (honorific)."
           },
           "decoys": [
             {
-              "id": "bantal duduk tatami",
-              "en": "floor cushion"
+              "id": "meja resepsionis penginapan",
+              "en": "front desk"
             }
           ],
-          "key": "two-258-l06j"
+          "key": "two-257-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにおこられました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に怒られました",
           "choices": [
             {
               "id": "Saya dimarahi oleh guru.",
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Karena dipuji guru, saya merasa lega.",
-              "en": "Since I was praised by the teacher, I felt relieved."
-            },
-            {
               "id": "Karena lupa PR, saya ditegur guru.",
               "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya kehujanan di jalan.",
+              "en": "I got caught in the rain on the road."
             }
           ],
           "answer": 0,
-          "key": "two-290-l03"
+          "key": "two-289-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
           "trains": "o-ni-narimasu",
-          "jp": "せんせいはりょかんのあんないをおよみになります",
+          "jp": "先生は旅館の案内をお読みになります",
           "meaning": {
             "id": "Guru membaca panduan penginapan (hormat).",
             "en": "The teacher reads the ryokan guide (honorific)."
           },
           "decoys": [
             {
-              "id": "kedai ramen",
-              "en": "ramen shop"
+              "id": "meja resepsionis penginapan",
+              "en": "front desk"
             }
           ],
-          "key": "two-260-l06j"
+          "key": "two-259-l06j"
         },
         {
-          "key": "two-291-l05",
+          "key": "two-290-l05",
           "kind": "match",
           "words": ["oyomininarimasu", "okaerininarimasu", "chekkuin", "chekkuauto"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["teacher", "homeraremashita", "hotto-shimashita"],
-          "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられましたから、ほっとしました",
-          "choices": [
-            "せんせいにほめられましたから、ほっとしました",
-            "せんせいにほめられました",
-            "しゅくだいをわすれて、せんせいにしかられました"
-          ],
-          "answer": 0,
-          "key": "two-293-l02j"
         },
         {
           "kind": "drill",
@@ -1797,27 +1764,42 @@
             "id": "check-in penginapan",
             "en": "check-in"
           },
-          "choices": ["チェックイン", "ちょうしょく", "チェックアウト"],
+          "choices": ["チェックイン", "朝食", "チェックアウト"],
           "answer": 0,
-          "key": "two-273-l04"
+          "key": "two-272-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["teacher", "okoraremashita"],
+          "trains": "ukemi",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に怒られました",
+          "choices": [
+            "先生に怒られました",
+            "しゅくだいを忘れて、先生にしかられました",
+            "道で雨に降られました"
+          ],
+          "answer": 0,
+          "key": "two-292-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["zabuton", "osuwarikudasai", "kibidango", "meshiagarimasuka"],
           "trains": "o-kudasai",
-          "jp": "ざぶとんにおすわりください、きびだんごをめしあがりますか",
+          "jp": "ざぶとんにお座りください、きびだんごをめしあがりますか",
           "meaning": {
             "id": "Silakan duduk di bantal tatami; apakah Anda berkenan mencicipi kibidango?",
             "en": "Please sit on the floor cushion; would you like some kibidango?"
           },
           "decoys": [
             {
-              "id": "meja resepsionis penginapan",
-              "en": "front desk"
+              "id": "check-out penginapan",
+              "en": "check-out"
             }
           ],
-          "key": "two-262-l06j"
+          "key": "two-261-l06j"
         },
         {
           "kind": "drill",
@@ -1827,9 +1809,9 @@
             "id": "check-out penginapan",
             "en": "check-out"
           },
-          "choices": ["チェックアウト", "ちょうしょく", "ざぶとん"],
+          "choices": ["チェックアウト", "朝食", "ざぶとん"],
           "answer": 0,
-          "key": "two-275-l04"
+          "key": "two-274-l04"
         },
         {
           "kind": "drill",
@@ -1841,16 +1823,16 @@
             "en": "After breakfast, the guest checks out and heads home (honorific)."
           },
           "tokens": [
-            "ちょうしょく",
+            "朝食",
             "のあと、",
-            "おきゃくさま",
+            "お客様",
             "は",
             "チェックアウト",
             "して",
-            "おかえりになります"
+            "お帰りになります"
           ],
-          "distractors": ["おかきになりました"],
-          "key": "two-301-l06"
+          "distractors": ["フロント"],
+          "key": "two-300-l06"
         },
         {
           "kind": "drill",
@@ -1862,12 +1844,12 @@
             "en": "The company president will return home tomorrow (honorific)."
           },
           "choices": [
-            "しゃちょうはあしたおかえりになります",
-            "しゃちょうはあしたおかえりになりません",
-            "しゃちょうはあしたおかえりになりました"
+            "しゃちょうは明日お帰りになります",
+            "しゃちょうは明日お帰りになりません",
+            "しゃちょうは明日お帰りになりました"
           ],
           "answer": 0,
-          "key": "two-310-l04"
+          "key": "two-309-l04"
         },
         {
           "kind": "drill",
@@ -1878,15 +1860,15 @@
             "id": "Saya akan mencari tahu apakah besok museum seninya buka atau tidak.",
             "en": "I will check whether the art museum is open tomorrow."
           },
-          "tokens": ["あした、", "びじゅつかん", "が", "あいている", "かどうか、", "しらべます"],
-          "distractors": ["チェックイン"],
-          "key": "two-303-l06"
+          "tokens": ["明日、", "びじゅつかん", "が", "開いている", "かどうか、", "調べます"],
+          "distractors": ["ゆうしょく"],
+          "key": "two-302-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["okaerininarimasu"],
-          "jp": "おかえりになります",
+          "jp": "お帰りになります",
           "choices": [
             {
               "id": "pulang (hormat teratur)",
@@ -1902,25 +1884,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-312-l03"
+          "key": "two-311-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["uketsuke", "setsumei", "kikemasu", "question-n"],
           "trains": "node",
-          "jp": "うけつけでせつめいがきけますので、しつもんします",
+          "jp": "うけつけで説明が聞けますので、質問します",
           "meaning": {
             "id": "Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.",
             "en": "Since we can hear an explanation at reception, I will ask a question."
           },
           "decoys": [
             {
-              "id": "meja resepsionis penginapan",
-              "en": "front desk"
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
             }
           ],
-          "key": "two-304-l06j"
+          "key": "two-303-l06j"
         },
         {
           "kind": "drill",
@@ -1932,9 +1914,9 @@
             "en": "I will confirm at reception whether photos can be taken in the venue."
           },
           "tokens": [
-            "かいじょう",
+            "会場",
             "で",
-            "しゃしん",
+            "写真",
             "が",
             "とれる",
             "かどうか、",
@@ -1942,14 +1924,14 @@
             "で",
             "たしかめます"
           ],
-          "distractors": ["ちょうしょく"],
-          "key": "two-305-l06"
+          "distractors": ["お読みになります"],
+          "key": "two-304-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["oyomininarimasu"],
-          "jp": "およみになります",
+          "jp": "お読みになります",
           "choices": [
             {
               "id": "membaca (hormat teratur)",
@@ -1965,19 +1947,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-314-l02"
+          "key": "two-313-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["temiyage"],
+          "words": ["kikemasu"],
           "meaning": {
-            "id": "buah tangan saat bertamu",
-            "en": "small gift for a host"
+            "id": "bisa mendengarkan",
+            "en": "can listen to"
           },
-          "choices": ["てみやげ", "ゆうしょく", "ちょうしょく"],
+          "choices": ["聞けます", "お休みになります", "お帰りになります"],
           "answer": 0,
-          "key": "two-313-l04"
+          "key": "two-312-l04"
         },
         {
           "kind": "drill",
@@ -1999,7 +1981,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-318-l03"
+          "key": "two-317-l03"
         },
         {
           "kind": "drill",
@@ -2010,46 +1992,46 @@
             "id": "Saya suka melihat lukisan di museum seni.",
             "en": "I like looking at paintings at the art museum."
           },
-          "tokens": ["びじゅつかん", "で", "え", "を", "みる", "のが", "すき", "です"],
-          "distractors": ["おかえりになります"],
-          "alternatives": [["え", "を", "びじゅつかん", "で", "みる", "のが", "すき", "です"]],
-          "key": "two-344-l06"
+          "tokens": ["びじゅつかん", "で", "え", "を", "見る", "のが", "すき", "です"],
+          "distractors": ["チェックアウト"],
+          "alternatives": [["え", "を", "びじゅつかん", "で", "見る", "のが", "すき", "です"]],
+          "key": "two-343-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["choushoku", "okyakusama", "chekkuauto", "okaerininarimasu"],
           "trains": "o-ni-narimasu",
-          "jp": "ちょうしょくのあと、おきゃくさまはチェックアウトしておかえりになります",
+          "jp": "朝食のあと、お客様はチェックアウトしてお帰りになります",
           "meaning": {
             "id": "Setelah sarapan, tamu melakukan check-out lalu pulang (hormat).",
             "en": "After breakfast, the guest checks out and heads home (honorific)."
           },
           "decoys": [
             {
-              "id": "bantal duduk tatami",
-              "en": "floor cushion"
+              "id": "kedai ramen",
+              "en": "ramen shop"
             }
           ],
-          "key": "two-345-l06j"
+          "key": "two-344-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
           "meaning": {
             "id": "Saya dimarahi oleh guru.",
             "en": "I was scolded by the teacher."
           },
           "choices": [
-            "せんせいにおこられました",
-            "せんせいにほめられましたから、ほっとしました",
-            "しゅくだいをわすれて、せんせいにしかられました"
+            "先生に怒られました",
+            "しゅくだいを忘れて、先生にしかられました",
+            "道で雨に降られました"
           ],
           "answer": 0,
-          "key": "two-352-l04"
+          "key": "two-351-l04"
         },
         {
           "kind": "drill",
@@ -2060,40 +2042,31 @@
             "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
             "en": "Viewing artworks at the Ohara Museum of Art is fun."
           },
-          "tokens": [
-            "おおはらびじゅつかん",
-            "の",
-            "さくひん",
-            "を",
-            "みる",
-            "のは",
-            "たのしい",
-            "です"
-          ],
-          "distractors": ["チェックイン"],
-          "key": "two-346-l06"
+          "tokens": ["おおはらびじゅつかん", "の", "作品", "を", "見る", "のは", "楽しい", "です"],
+          "distractors": ["朝食"],
+          "key": "two-345-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ojamashimasu"],
-          "jp": "おじゃまします",
+          "words": ["igaito"],
+          "jp": "いがいと",
           "choices": [
             {
-              "id": "permisi (saat bertamu ke rumah orang)",
-              "en": "excuse me for intruding"
+              "id": "ternyata, di luar dugaan",
+              "en": "surprisingly, unexpectedly"
             },
             {
               "id": "makan malam (formal/penginapan)",
               "en": "dinner (formal)"
             },
             {
-              "id": "check-in penginapan",
-              "en": "check-in"
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
             }
           ],
           "answer": 0,
-          "key": "two-354-l03"
+          "key": "two-353-l03"
         },
         {
           "kind": "drill",
@@ -2104,65 +2077,9 @@
             "id": "Menyadari alasan di balik karya seni itu menarik.",
             "en": "Noticing the reason behind an artwork is interesting."
           },
-          "tokens": ["さくひん", "の", "りゆう", "に", "きづく", "のは", "おもしろい", "です"],
-          "distractors": ["およみになります"],
-          "key": "two-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kikemasu"],
-          "jp": "きけます",
-          "choices": [
-            {
-              "id": "bisa mendengarkan",
-              "en": "can listen to"
-            },
-            {
-              "id": "beristirahat / tidur (hormat)",
-              "en": "rests / sleeps (honorific)"
-            },
-            {
-              "id": "pulang (hormat teratur)",
-              "en": "returns home (honorific)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-356-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okaerininarimasu"],
-          "meaning": {
-            "id": "pulang (hormat teratur)",
-            "en": "returns home (honorific)"
-          },
-          "choices": ["おかえりになります", "おやすみになります", "いらっしゃいます"],
-          "answer": 0,
-          "key": "two-355-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kansou"],
-          "jp": "かんそう",
-          "choices": [
-            {
-              "id": "kesan, pendapat",
-              "en": "impression, thoughts"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "check-in penginapan",
-              "en": "check-in"
-            }
-          ],
-          "answer": 0,
-          "key": "two-358-l03"
+          "tokens": ["作品", "の", "りゆう", "に", "気づく", "のは", "おもしろい", "です"],
+          "distractors": ["チェックイン"],
+          "key": "two-346-l06"
         },
         {
           "kind": "drill",
@@ -2184,7 +2101,63 @@
             }
           ],
           "answer": 0,
-          "key": "two-360-l02"
+          "key": "two-355-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okaerininarimasu"],
+          "meaning": {
+            "id": "pulang (hormat teratur)",
+            "en": "returns home (honorific)"
+          },
+          "choices": ["お帰りになります", "お休みになります", "いらっしゃいます"],
+          "answer": 0,
+          "key": "two-354-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["okyakusama"],
+          "jp": "お客様",
+          "choices": [
+            {
+              "id": "tamu, pelanggan (hormat)",
+              "en": "guest, customer (honorific)"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "sarapan (formal/penginapan)",
+              "en": "breakfast (formal)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-357-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["temiyage"],
+          "jp": "てみやげ",
+          "choices": [
+            {
+              "id": "buah tangan saat bertamu",
+              "en": "small gift for a host"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "sarapan (formal/penginapan)",
+              "en": "breakfast (formal)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-359-l02"
         },
         {
           "kind": "drill",
@@ -2194,9 +2167,9 @@
             "id": "sarapan (formal/penginapan)",
             "en": "breakfast (formal)"
           },
-          "choices": ["ちょうしょく", "ゆうしょく", "チェックイン"],
+          "choices": ["朝食", "ゆうしょく", "チェックイン"],
           "answer": 0,
-          "key": "two-359-l04"
+          "key": "two-358-l04"
         }
       ],
       "sessions": [
@@ -2216,7 +2189,7 @@
                 {
                   "pattern": "o-ni-narimasu",
                   "words": ["boss", "tomorrow", "okaerininarimasu"],
-                  "jp": "しゃちょうはあしたおかえりになります",
+                  "jp": "しゃちょうは明日お帰りになります",
                   "meaning": {
                     "id": "Pak Direktur akan pulang besok (hormat).",
                     "en": "The company president will return home tomorrow (honorific)."
@@ -2225,7 +2198,7 @@
                 {
                   "pattern": "o-ni-narimasu",
                   "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-                  "jp": "せんせいはりょかんのあんないをおよみになります",
+                  "jp": "先生は旅館の案内をお読みになります",
                   "meaning": {
                     "id": "Guru membaca panduan penginapan (hormat).",
                     "en": "The teacher reads the ryokan guide (honorific)."
@@ -2237,15 +2210,15 @@
           "exercises": [
             "s3-write-yomu",
             "s3-match-forms-a",
-            "two-227-l02",
-            "two-238-l06",
-            "two-234-l09",
+            "two-226-l02",
+            "two-237-l06",
+            "two-233-l09",
             "s2-write-kaeru",
-            "two-230-l03",
-            "two-236-l02",
-            "two-239-l09",
-            "two-243-l06",
-            "two-240-l03"
+            "two-229-l03",
+            "two-235-l02",
+            "two-238-l09",
+            "two-242-l06",
+            "two-239-l03"
           ]
         },
         {
@@ -2255,18 +2228,18 @@
             }
           ],
           "exercises": [
-            "two-257-l06",
-            "two-267-l09",
-            "two-259-l06",
-            "two-268-l04",
-            "two-258-l06j",
-            "two-290-l03",
-            "two-260-l06j",
-            "two-291-l05",
-            "two-293-l02j",
-            "two-273-l04",
-            "two-262-l06j",
-            "two-275-l04"
+            "two-256-l06",
+            "two-266-l09",
+            "two-258-l06",
+            "two-267-l04",
+            "two-257-l06j",
+            "two-289-l03",
+            "two-259-l06j",
+            "two-290-l05",
+            "two-272-l04",
+            "two-292-l02j",
+            "two-261-l06j",
+            "two-274-l04"
           ]
         },
         {
@@ -2276,33 +2249,33 @@
             }
           ],
           "exercises": [
-            "two-301-l06",
-            "two-310-l04",
-            "two-303-l06",
-            "two-312-l03",
-            "two-304-l06j",
+            "two-300-l06",
+            "two-309-l04",
+            "two-302-l06",
+            "two-311-l03",
+            "two-303-l06j",
             "s2-match-ryokan-b",
-            "two-305-l06",
-            "two-314-l02",
-            "two-313-l04",
-            "two-318-l03"
+            "two-304-l06",
+            "two-313-l02",
+            "two-312-l04",
+            "two-317-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-344-l06",
+            "two-343-l06",
             "s3-match-forms-c",
-            "two-345-l06j",
-            "two-352-l04",
+            "two-344-l06j",
+            "two-351-l04",
+            "two-345-l06",
+            "two-353-l03",
             "two-346-l06",
-            "two-354-l03",
-            "two-347-l06",
-            "two-356-l02",
-            "two-355-l04",
-            "two-358-l03",
-            "two-360-l02",
-            "two-359-l04"
+            "two-355-l02",
+            "two-354-l04",
+            "two-357-l03",
+            "two-359-l02",
+            "two-358-l04"
           ]
         }
       ]
@@ -2363,7 +2336,7 @@
             {
               "pattern": null,
               "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
-              "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+              "jp": "おおはらびじゅつかんの作品を見るのは楽しいです",
               "meaning": {
                 "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
                 "en": "Viewing artworks at the Ohara Museum of Art is fun."
@@ -2375,7 +2348,7 @@
               {
                 "pattern": null,
                 "words": ["oohara", "sakuhin", "watch-v", "fun-a"],
-                "jp": "おおはらびじゅつかんのさくひんをみるのはたのしいです",
+                "jp": "おおはらびじゅつかんの作品を見るのは楽しいです",
                 "meaning": {
                   "id": "Melihat karya seni di Museum Seni Ohara itu menyenangkan.",
                   "en": "Viewing artworks at the Ohara Museum of Art is fun."
@@ -2386,7 +2359,7 @@
               {
                 "pattern": null,
                 "words": ["sakuhin", "riyuu", "kizuku-v", "interesting"],
-                "jp": "さくひんのりゆうにきづくのはおもしろいです",
+                "jp": "作品のりゆうに気づくのはおもしろいです",
                 "meaning": {
                   "id": "Menyadari alasan di balik karya seni itu menarik.",
                   "en": "Noticing the reason behind an artwork is interesting."
@@ -2397,7 +2370,7 @@
               {
                 "pattern": null,
                 "words": ["rain", "oohara", "come-mashita"],
-                "jp": "あめなので、おおはらびじゅつかんへきました",
+                "jp": "雨なので、おおはらびじゅつかんへ来ました",
                 "meaning": {
                   "id": "Karena hujan, saya datang ke Museum Seni Ohara.",
                   "en": "Since it is raining, I came to the Ohara Museum of Art."
@@ -2417,7 +2390,7 @@
           "accept": [
             "^(?:かしこまりました)(?:ちぇっくいん)の(?:あんない|案内)を(?:ごらんください|ご覧ください)$"
           ],
-          "example": "かしこまりました、チェックインのあんないをごらんください",
+          "example": "かしこまりました、チェックインの案内をごらんください",
           "words": ["kashikomarimashita", "chekkuin", "annai", "gorankudasai"]
         },
         {
@@ -2431,7 +2404,7 @@
           "accept": [
             "^(?:せんせい|先生)は(?:りょかん|旅館)の(?:あんない|案内)を(?:およみになります|お読みになります)$"
           ],
-          "example": "せんせいはりょかんのあんないをおよみになります",
+          "example": "先生は旅館の案内をお読みになります",
           "words": ["teacher", "ryokan", "annai", "oyomininarimasu"]
         },
         {
@@ -2443,7 +2416,7 @@
             "en": "Say politely: please wait a moment at the front desk."
           },
           "accept": ["^(?:ふろんと)で(?:しょうしょう|少々)(?:おまちください|お待ちください)$"],
-          "example": "フロントでしょうしょうおまちください",
+          "example": "フロントでしょうしょうお待ちください",
           "words": ["furonto", "shoushou", "omachikudasai"]
         },
         {
@@ -2460,31 +2433,31 @@
             "id": "Saya tidak tahu kapan penjelasan pemandunya dimulai.",
             "en": "I do not know when the guide explanation is."
           },
-          "tokens": ["ガイド", "の", "せつめい", "が", "いつ", "か、", "わかりません"],
-          "distractors": ["おしぼり"],
-          "key": "three-393-l06"
+          "tokens": ["ガイド", "の", "説明", "が", "いつ", "か、", "分かりません"],
+          "distractors": ["フロント"],
+          "key": "three-392-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["oshibori"],
-          "jp": "おしぼり",
+          "words": ["omachikudasai"],
+          "jp": "お待ちください",
           "choices": [
             {
-              "id": "handuk basah untuk tangan",
-              "en": "hot/wet hand towel"
+              "id": "mohon tunggu (sopan hormat)",
+              "en": "please wait (honorific)"
             },
             {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
+              "id": "silakan lihat (sopan hormat)",
+              "en": "please take a look (honorific)"
             },
             {
-              "id": "sarapan (formal/penginapan)",
-              "en": "breakfast (formal)"
+              "id": "silakan duduk (sopan hormat)",
+              "en": "please have a seat (honorific)"
             }
           ],
           "answer": 0,
-          "key": "three-395-l02"
+          "key": "three-394-l02"
         },
         {
           "kind": "drill",
@@ -2495,9 +2468,9 @@
             "id": "Pemandunya pandai menjelaskan pameran.",
             "en": "The guide is good at explaining the exhibition."
           },
-          "tokens": ["ガイド", "は", "てんじ", "を", "せつめい", "するのが", "じょうず", "です"],
+          "tokens": ["ガイド", "は", "てんじ", "を", "説明", "するのが", "上手", "です"],
           "distractors": ["フロント"],
-          "key": "three-396-l06"
+          "key": "three-395-l06"
         },
         {
           "kind": "drill",
@@ -2508,24 +2481,22 @@
             "id": "Manajer toko mengizinkan staf beristirahat saat jam istirahat.",
             "en": "The shop manager let the staff rest during the break."
           },
-          "tokens": ["てんちょう", "は", "スタッフ", "を", "きゅうけい", "で", "やすませました"],
-          "distractors": ["しょうしょう"],
-          "alternatives": [
-            ["てんちょう", "は", "きゅうけい", "で", "スタッフ", "を", "やすませました"]
-          ],
-          "key": "three-410-l06"
+          "tokens": ["店長", "は", "スタッフ", "を", "きゅうけい", "で", "休ませました"],
+          "distractors": ["こちら"],
+          "alternatives": [["店長", "は", "きゅうけい", "で", "スタッフ", "を", "休ませました"]],
+          "key": "three-409-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["osuwarikudasai"],
+          "words": ["oshibori"],
           "meaning": {
-            "id": "silakan duduk (sopan hormat)",
-            "en": "please have a seat (honorific)"
+            "id": "handuk basah untuk tangan",
+            "en": "hot/wet hand towel"
           },
-          "choices": ["おすわりください", "ごらんください", "おはいりください"],
+          "choices": ["おしぼり", "ゆうしょく", "朝食"],
           "answer": 0,
-          "key": "three-419-l04"
+          "key": "three-418-l04"
         },
         {
           "kind": "drill",
@@ -2536,36 +2507,34 @@
             "id": "Manajer membiarkan staf memilih jadwal shift dengan bebas.",
             "en": "The manager lets the staff choose their shifts freely."
           },
-          "tokens": [
-            "てんちょう",
-            "は",
-            "スタッフ",
-            "に",
-            "じゆうに",
-            "シフト",
-            "を",
-            "えらばせます"
-          ],
-          "distractors": ["おすわりください"],
+          "tokens": ["店長", "は", "スタッフ", "に", "じゆうに", "シフト", "を", "選ばせます"],
+          "distractors": ["おしぼり"],
           "alternatives": [
-            ["てんちょう", "は", "じゆうに", "シフト", "を", "スタッフ", "に", "えらばせます"]
+            ["店長", "は", "じゆうに", "シフト", "を", "スタッフ", "に", "選ばせます"]
           ],
-          "key": "three-411-l06"
+          "key": "three-410-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["teacher", "okoraremashita"],
-          "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにおこられました",
+          "type": "L03",
+          "words": ["omachikudasai"],
+          "jp": "お待ちください",
           "choices": [
-            "せんせいにおこられました",
-            "せんせいにほめられましたから、ほっとしました",
-            "しゅくだいをわすれて、せんせいにしかられました"
+            {
+              "id": "mohon tunggu (sopan hormat)",
+              "en": "please wait (honorific)"
+            },
+            {
+              "id": "silakan lihat (sopan hormat)",
+              "en": "please take a look (honorific)"
+            },
+            {
+              "id": "silakan duduk (sopan hormat)",
+              "en": "please have a seat (honorific)"
+            }
           ],
           "answer": 0,
-          "key": "three-441-l02j"
+          "key": "three-440-l03"
         },
         {
           "kind": "drill",
@@ -2575,9 +2544,102 @@
             "id": "Di kasir saya sempat dibuat menunggu sebentar.",
             "en": "I was made to wait a little at the register."
           },
-          "tokens": ["レジ", "で", "すこし", "またされました"],
+          "tokens": ["レジ", "で", "少し", "待たされました"],
           "distractors": ["フロント"],
+          "key": "three-411-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oshibori"],
+          "jp": "おしぼり",
+          "choices": [
+            {
+              "id": "handuk basah untuk tangan",
+              "en": "hot/wet hand towel"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "sarapan (formal/penginapan)",
+              "en": "breakfast (formal)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-442-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["zabuton"],
+          "meaning": {
+            "id": "bantal duduk tatami",
+            "en": "floor cushion"
+          },
+          "choices": ["ざぶとん", "ゆうしょく", "チェックイン"],
+          "answer": 0,
+          "key": "three-420-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "hayaku", "kaerasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Hari ini izinkan saya pulang lebih awal.",
+            "en": "Please let me go home early today."
+          },
+          "tokens": ["今日", "は", "早く", "帰らせてください"],
+          "distractors": ["しょうしょう"],
           "key": "three-412-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["furonto"],
+          "jp": "フロント",
+          "choices": ["フロント", "ゆうしょく", "朝食"],
+          "answer": 0,
+          "key": "three-443-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["annai"],
+          "meaning": {
+            "id": "panduan, memandu",
+            "en": "guidance, showing around"
+          },
+          "choices": ["案内", "ゆうしょく", "ゆかた"],
+          "answer": 0,
+          "key": "three-422-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
+            "en": "Tomorrow, could you please let me leave early?"
+          },
+          "tokens": ["明日、", "早く", "帰らせていただけませんか"],
+          "distractors": ["おしぼり"],
+          "key": "three-413-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
+          "meaning": {
+            "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
+            "en": "Understood; thank you for letting me know—that really helps."
+          },
+          "tokens": ["しょうちしました、", "れんらく", "してくれて", "助かります"],
+          "distractors": ["おしぼり"],
+          "key": "three-450-l06"
         },
         {
           "kind": "drill",
@@ -2599,134 +2661,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-442-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["omachikudasai"],
-          "meaning": {
-            "id": "mohon tunggu (sopan hormat)",
-            "en": "please wait (honorific)"
-          },
-          "choices": ["おまちください", "ごらんください", "おすわりください"],
-          "answer": 0,
-          "key": "three-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["zabuton"],
-          "jp": "ざぶとん",
-          "choices": [
-            {
-              "id": "bantal duduk tatami",
-              "en": "floor cushion"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "check-in penginapan",
-              "en": "check-in"
-            }
-          ],
-          "answer": 0,
-          "key": "three-444-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "hayaku", "kaerasete-kudasai"],
-          "trains": "sasete-kudasai",
-          "meaning": {
-            "id": "Hari ini izinkan saya pulang lebih awal.",
-            "en": "Please let me go home early today."
-          },
-          "tokens": ["きょう", "は", "はやく", "かえらせてください"],
-          "distractors": ["しょうしょう"],
-          "key": "three-413-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["oshibori"],
-          "meaning": {
-            "id": "handuk basah untuk tangan",
-            "en": "hot/wet hand towel"
-          },
-          "choices": ["おしぼり", "ゆうしょく", "ちょうしょく"],
-          "answer": 0,
-          "key": "three-423-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["furonto"],
-          "jp": "フロント",
-          "choices": ["フロント", "ゆうしょく", "ちょうしょく"],
-          "answer": 0,
-          "key": "three-445-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "hayaku", "kaerasete-itadakemasenka"],
-          "trains": "sasete-kudasai",
-          "meaning": {
-            "id": "Besok, bolehkah saya meminta izin pulang lebih awal?",
-            "en": "Tomorrow, could you please let me leave early?"
-          },
-          "tokens": ["あした、", "はやく", "かえらせていただけませんか"],
-          "distractors": ["おすわりください"],
-          "key": "three-451-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["zabuton"],
-          "jp": "ざぶとん",
-          "choices": [
-            {
-              "id": "bantal duduk tatami",
-              "en": "floor cushion"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "check-in penginapan",
-              "en": "check-in"
-            }
-          ],
-          "answer": 0,
-          "key": "three-460-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shouchishimashita", "contact-n", "tasukarimasu"],
-          "meaning": {
-            "id": "Baik dimengerti, terima kasih sudah menghubungi, sangat terbantu.",
-            "en": "Understood; thank you for letting me know—that really helps."
-          },
-          "tokens": ["しょうちしました、", "れんらく", "してくれて", "たすかります"],
-          "distractors": ["おまちください"],
-          "key": "three-452-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kansou"],
-          "meaning": {
-            "id": "kesan, pendapat",
-            "en": "impression, thoughts"
-          },
-          "choices": ["かんそう", "ゆうしょく", "チェックイン"],
-          "answer": 0,
-          "key": "three-461-l04"
+          "key": "three-459-l03"
         },
         {
           "kind": "drill",
@@ -2737,15 +2672,87 @@
             "id": "Izinkan saya membantu; kalau bekerja sama pasti sangat terbantu.",
             "en": "Please let me help; cooperating will really help."
           },
-          "tokens": ["てつだわせてください、", "きょうりょく", "すれば", "たすかります"],
+          "tokens": ["手伝わせてください、", "きょうりょく", "すれば", "助かります"],
+          "distractors": ["おしぼり"],
+          "key": "three-451-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ojamashimasu"],
+          "meaning": {
+            "id": "permisi (saat bertamu ke rumah orang)",
+            "en": "excuse me for intruding"
+          },
+          "choices": ["おじゃまします", "ゆうしょく", "チェックイン"],
+          "answer": 0,
+          "key": "three-460-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
+            "en": "Please let me take tomorrow off from my part-time job."
+          },
+          "tokens": ["明日", "の", "アルバイト", "を", "休ませてください"],
+          "distractors": ["しょうしょう"],
+          "key": "three-452-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["zabuton"],
+          "jp": "ざぶとん",
+          "choices": [
+            {
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "check-in penginapan",
+              "en": "check-in"
+            }
+          ],
+          "answer": 0,
+          "key": "three-461-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
+          "trains": "sasete-kudasai",
+          "meaning": {
+            "id": "Izinkan saya membantu membersihkan stok barang.",
+            "en": "Please let me help clean the stock area."
+          },
+          "tokens": ["ざいこ", "の", "そうじ", "を", "手伝わせてください"],
           "distractors": ["フロント"],
           "key": "three-453-l06"
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["temiyage"],
+          "meaning": {
+            "id": "buah tangan saat bertamu",
+            "en": "small gift for a host"
+          },
+          "choices": ["てみやげ", "ゆうしょく", "朝食"],
+          "answer": 0,
+          "key": "three-464-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["annai"],
-          "jp": "あんない",
+          "jp": "案内",
           "choices": [
             {
               "id": "panduan, memandu",
@@ -2761,32 +2768,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-462-l02"
+          "key": "three-465-l02"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "part-time", "yasumasete-kudasai"],
-          "trains": "sasete-kudasai",
-          "meaning": {
-            "id": "Izinkan saya libur dari kerja paruh waktu besok.",
-            "en": "Please let me take tomorrow off from my part-time job."
-          },
-          "tokens": ["あした", "の", "アルバイト", "を", "やすませてください"],
-          "distractors": ["こちら"],
-          "key": "three-454-l06"
+          "type": "L03",
+          "words": ["zabuton"],
+          "jp": "ざぶとん",
+          "choices": [
+            {
+              "id": "bantal duduk tatami",
+              "en": "floor cushion"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "check-in penginapan",
+              "en": "check-in"
+            }
+          ],
+          "answer": 0,
+          "key": "three-463-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["igaito"],
+          "words": ["kansou"],
           "meaning": {
-            "id": "ternyata, di luar dugaan",
-            "en": "surprisingly, unexpectedly"
+            "id": "kesan, pendapat",
+            "en": "impression, thoughts"
           },
-          "choices": ["いがいと", "ゆうしょく", "かしこまりました"],
+          "choices": ["かんそう", "ゆうしょく", "チェックイン"],
           "answer": 0,
-          "key": "three-465-l04"
+          "key": "three-468-l04"
         },
         {
           "kind": "drill",
@@ -2808,63 +2824,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-466-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["annai"],
-          "jp": "あんない",
-          "choices": [
-            {
-              "id": "panduan, memandu",
-              "en": "guidance, showing around"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "yukata (kimono santai penginapan)",
-              "en": "yukata"
-            }
-          ],
-          "answer": 0,
-          "key": "three-464-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okyakusama"],
-          "meaning": {
-            "id": "tamu, pelanggan (hormat)",
-            "en": "guest, customer (honorific)"
-          },
-          "choices": ["おきゃくさま", "ゆうしょく", "ちょうしょく"],
-          "answer": 0,
-          "key": "three-469-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kashikomarimashita"],
-          "jp": "かしこまりました",
-          "choices": [
-            {
-              "id": "baik, segera saya laksanakan (hormat)",
-              "en": "certainly, right away (honorific)"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "check-out penginapan",
-              "en": "check-out"
-            }
-          ],
-          "answer": 0,
-          "key": "three-470-l02"
+          "key": "three-469-l02"
         }
       ],
       "sessions": [
@@ -2889,46 +2849,46 @@
             "s3-carrier-座",
             "s3-match-1",
             "s3-carrier-茶",
-            "three-393-l06",
+            "three-392-l06",
             "s3-carrier-様",
             "s3-write-b",
             "s3-read-ulang",
-            "three-395-l02",
-            "three-396-l06"
+            "three-394-l02",
+            "three-395-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
+            "three-409-l06",
+            "three-418-l04",
             "three-410-l06",
-            "three-419-l04",
+            "three-440-l03",
             "three-411-l06",
-            "three-441-l02j",
+            "three-442-l02",
+            "three-420-l04",
             "three-412-l06",
-            "three-442-l03",
-            "three-421-l04",
-            "three-444-l02",
-            "three-413-l06",
-            "three-423-l04",
-            "three-445-l02j"
+            "three-443-l02j",
+            "three-422-l04",
+            "three-413-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-450-l06",
+            "three-459-l03",
             "three-451-l06",
-            "three-460-l03",
+            "three-460-l04",
             "three-452-l06",
-            "three-461-l04",
+            "three-461-l02",
             "three-453-l06",
-            "three-462-l02",
-            "three-454-l06",
-            "three-465-l04",
-            "three-466-l02",
-            "three-464-l03",
-            "three-469-l04",
-            "three-470-l02"
+            "three-464-l04",
+            "three-465-l02",
+            "three-463-l03",
+            "three-468-l04",
+            "three-469-l02"
           ]
         }
       ]
@@ -2948,7 +2908,7 @@
             {
               "pattern": "o-kudasai",
               "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-              "jp": "どうぞ、こちらのせきにおすわりください",
+              "jp": "どうぞ、こちらの席にお座りください",
               "meaning": {
                 "id": "Silakan duduk di tempat duduk sebelah sini.",
                 "en": "Please have a seat over here."
@@ -2957,7 +2917,7 @@
             {
               "pattern": "o-ni-narimasu",
               "words": ["boss", "tomorrow", "okaerininarimasu"],
-              "jp": "しゃちょうはあしたおかえりになります",
+              "jp": "しゃちょうは明日お帰りになります",
               "meaning": {
                 "id": "Pak Direktur akan pulang besok (hormat).",
                 "en": "The company president will return home tomorrow (honorific)."
@@ -2969,7 +2929,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-                "jp": "どうぞ、こちらのせきにおすわりください",
+                "jp": "どうぞ、こちらの席にお座りください",
                 "meaning": {
                   "id": "Silakan duduk di tempat duduk sebelah sini.",
                   "en": "Please have a seat over here."
@@ -2978,7 +2938,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["boss", "tomorrow", "okaerininarimasu"],
-                "jp": "しゃちょうはあしたおかえりになります",
+                "jp": "しゃちょうは明日お帰りになります",
                 "meaning": {
                   "id": "Pak Direktur akan pulang besok (hormat).",
                   "en": "The company president will return home tomorrow (honorific)."
@@ -2989,7 +2949,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["furonto", "shoushou", "omachikudasai"],
-                "jp": "フロントでしょうしょうおまちください",
+                "jp": "フロントでしょうしょうお待ちください",
                 "meaning": {
                   "id": "Mohon tunggu sebentar di meja resepsionis.",
                   "en": "Please wait a moment at the front desk."
@@ -2998,7 +2958,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["boss", "tomorrow", "okaerininarimasu"],
-                "jp": "しゃちょうはあしたおかえりになります",
+                "jp": "しゃちょうは明日お帰りになります",
                 "meaning": {
                   "id": "Pak Direktur akan pulang besok (hormat).",
                   "en": "The company president will return home tomorrow (honorific)."
@@ -3009,7 +2969,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-                "jp": "どうぞ、こちらのせきにおすわりください",
+                "jp": "どうぞ、こちらの席にお座りください",
                 "meaning": {
                   "id": "Silakan duduk di tempat duduk sebelah sini.",
                   "en": "Please have a seat over here."
@@ -3018,7 +2978,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-                "jp": "せんせいはりょかんのあんないをおよみになります",
+                "jp": "先生は旅館の案内をお読みになります",
                 "meaning": {
                   "id": "Guru membaca panduan penginapan (hormat).",
                   "en": "The teacher reads the ryokan guide (honorific)."
@@ -3036,7 +2996,7 @@
             "en": "Invite the guest: please have a seat over here."
           },
           "accept": ["^(?:どうぞ)(?:こちら)の(?:せき|席)に(?:おすわりください|お座りください)$"],
-          "example": "どうぞ、こちらのせきにおすわりください",
+          "example": "どうぞ、こちらの席にお座りください",
           "words": ["please", "kochira", "seki-seat", "osuwarikudasai"]
         },
         {
@@ -3050,7 +3010,7 @@
           "accept": [
             "^(?:しゃちょう|社長)は(?:あした|明日)(?:おかえりになります|お帰りになります)$"
           ],
-          "example": "しゃちょうはあしたおかえりになります",
+          "example": "しゃちょうは明日お帰りになります",
           "words": ["boss", "tomorrow", "okaerininarimasu"]
         },
         {
@@ -3060,7 +3020,7 @@
             {
               "pattern": "o-ni-narimasu",
               "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-              "jp": "せんせいはりょかんのあんないをおよみになります",
+              "jp": "先生は旅館の案内をお読みになります",
               "meaning": {
                 "id": "Guru membaca panduan penginapan (hormat).",
                 "en": "The teacher reads the ryokan guide (honorific)."
@@ -3069,7 +3029,7 @@
             {
               "pattern": "o-kudasai",
               "words": ["furonto", "shoushou", "omachikudasai"],
-              "jp": "フロントでしょうしょうおまちください",
+              "jp": "フロントでしょうしょうお待ちください",
               "meaning": {
                 "id": "Mohon tunggu sebentar di meja resepsionis.",
                 "en": "Please wait a moment at the front desk."
@@ -3081,7 +3041,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-                "jp": "せんせいはりょかんのあんないをおよみになります",
+                "jp": "先生は旅館の案内をお読みになります",
                 "meaning": {
                   "id": "Guru membaca panduan penginapan (hormat).",
                   "en": "The teacher reads the ryokan guide (honorific)."
@@ -3090,7 +3050,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["furonto", "shoushou", "omachikudasai"],
-                "jp": "フロントでしょうしょうおまちください",
+                "jp": "フロントでしょうしょうお待ちください",
                 "meaning": {
                   "id": "Mohon tunggu sebentar di meja resepsionis.",
                   "en": "Please wait a moment at the front desk."
@@ -3101,7 +3061,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["boss", "tomorrow", "okaerininarimasu"],
-                "jp": "しゃちょうはあしたおかえりになります",
+                "jp": "しゃちょうは明日お帰りになります",
                 "meaning": {
                   "id": "Pak Direktur akan pulang besok (hormat).",
                   "en": "The company president will return home tomorrow (honorific)."
@@ -3110,7 +3070,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["furonto", "shoushou", "omachikudasai"],
-                "jp": "フロントでしょうしょうおまちください",
+                "jp": "フロントでしょうしょうお待ちください",
                 "meaning": {
                   "id": "Mohon tunggu sebentar di meja resepsionis.",
                   "en": "Please wait a moment at the front desk."
@@ -3121,7 +3081,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-                "jp": "せんせいはりょかんのあんないをおよみになります",
+                "jp": "先生は旅館の案内をお読みになります",
                 "meaning": {
                   "id": "Guru membaca panduan penginapan (hormat).",
                   "en": "The teacher reads the ryokan guide (honorific)."
@@ -3130,7 +3090,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-                "jp": "どうぞ、こちらのせきにおすわりください",
+                "jp": "どうぞ、こちらの席にお座りください",
                 "meaning": {
                   "id": "Silakan duduk di tempat duduk sebelah sini.",
                   "en": "Please have a seat over here."
@@ -3148,7 +3108,7 @@
             "en": "Say politely: please wait a moment at the front desk."
           },
           "accept": ["^(?:ふろんと)で(?:しょうしょう|少々)(?:おまちください|お待ちください)$"],
-          "example": "フロントでしょうしょうおまちください",
+          "example": "フロントでしょうしょうお待ちください",
           "words": ["furonto", "shoushou", "omachikudasai"]
         },
         {
@@ -3162,7 +3122,7 @@
           "accept": [
             "^(?:せんせい|先生)は(?:りょかん|旅館)の(?:あんない|案内)を(?:およみになります|お読みになります)$"
           ],
-          "example": "せんせいはりょかんのあんないをおよみになります",
+          "example": "先生は旅館の案内をお読みになります",
           "words": ["teacher", "ryokan", "annai", "oyomininarimasu"]
         },
         {
@@ -3178,21 +3138,104 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["zaiko", "souji", "tetsudawasete-kudasai"],
-          "trains": "sasete-kudasai",
+          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
+          "trains": "ukemi-de",
           "meaning": {
-            "id": "Izinkan saya membantu membersihkan stok barang.",
-            "en": "Please let me help clean the stock area."
+            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
+            "en": "Delicious-looking peaches are produced in Okayama."
           },
-          "tokens": ["ざいこ", "の", "そうじ", "を", "てつだわせてください"],
+          "tokens": ["美味しそう", "桃", "は", "岡山", "で", "作られています"],
+          "distractors": ["フロント"],
+          "key": "four-502-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kashikomarimashita"],
+          "jp": "かしこまりました",
+          "choices": [
+            {
+              "id": "baik, segera saya laksanakan (hormat)",
+              "en": "certainly, right away (honorific)"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "check-out penginapan",
+              "en": "check-out"
+            }
+          ],
+          "answer": 0,
+          "key": "four-504-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Di museum seni sedang diadakan acara.",
+            "en": "An event is being held at the art museum."
+          },
+          "tokens": ["びじゅつかん", "で", "イベント", "が", "開かれています"],
           "distractors": ["しょうしょう"],
-          "key": "four-503-l06"
+          "alternatives": [["イベント", "が", "びじゅつかん", "で", "開かれています"]],
+          "key": "four-505-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
+          "trains": "ukemi-de",
+          "meaning": {
+            "id": "Keramik Bizen dikenal di seluruh dunia.",
+            "en": "Bizen pottery is known around the world."
+          },
+          "tokens": ["びぜんやき", "は", "せかいじゅう", "で", "知られています"],
+          "distractors": ["おしぼり"],
+          "key": "four-519-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yukata"],
+          "meaning": {
+            "id": "yukata (kimono santai penginapan)",
+            "en": "yukata"
+          },
+          "choices": ["ゆかた", "ゆうしょく", "かしこまりました"],
+          "answer": 0,
+          "key": "four-520-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["annai"],
+          "jp": "案内",
+          "choices": [
+            {
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "yukata (kimono santai penginapan)",
+              "en": "yukata"
+            }
+          ],
+          "answer": 0,
+          "key": "four-542-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["ohairikudasai"],
-          "jp": "おはいりください",
+          "jp": "お入りください",
           "choices": [
             {
               "id": "silakan masuk (sopan hormat)",
@@ -3208,46 +3251,42 @@
             }
           ],
           "answer": 0,
-          "key": "four-505-l02"
+          "key": "four-544-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-          "trains": "ukemi-de",
+          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
+          "trains": "shieki",
           "meaning": {
-            "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
-            "en": "Delicious-looking peaches are produced in Okayama."
+            "id": "Manajer toko menyuruh staf mengangkut kotak.",
+            "en": "The shop manager had the staff carry the boxes."
           },
-          "tokens": ["おいしそう", "もも", "は", "おかやま", "で", "つくられています"],
+          "tokens": ["店長", "は", "スタッフ", "に", "はこ", "を", "運ばせました"],
           "distractors": ["しょうしょう"],
-          "key": "four-506-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-          "trains": "ukemi-de",
-          "meaning": {
-            "id": "Di museum seni sedang diadakan acara.",
-            "en": "An event is being held at the art museum."
-          },
-          "tokens": ["びじゅつかん", "で", "イベント", "が", "ひらかれています"],
-          "distractors": ["おまちください"],
-          "alternatives": [["イベント", "が", "びじゅつかん", "で", "ひらかれています"]],
-          "key": "four-520-l06"
+          "alternatives": [["店長", "は", "はこ", "を", "スタッフ", "に", "運ばせました"]],
+          "key": "four-521-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["zabuton"],
+          "words": ["kashikomarimashita"],
           "meaning": {
-            "id": "bantal duduk tatami",
-            "en": "floor cushion"
+            "id": "baik, segera saya laksanakan (hormat)",
+            "en": "certainly, right away (honorific)"
           },
-          "choices": ["ざぶとん", "ゆうしょく", "チェックイン"],
+          "choices": ["かしこまりました", "ゆうしょく", "チェックアウト"],
           "answer": 0,
-          "key": "four-521-l04"
+          "key": "four-522-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kochira"],
+          "jp": "こちら",
+          "choices": ["こちら", "ゆうしょく", "チェックアウト"],
+          "answer": 0,
+          "key": "four-545-l02j"
         },
         {
           "kind": "drill",
@@ -3269,7 +3308,33 @@
             }
           ],
           "answer": 0,
-          "key": "four-543-l03"
+          "key": "four-547-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Manajer toko menyuruh staf membersihkan toko.",
+            "en": "The shop manager has the staff clean the shop."
+          },
+          "tokens": ["店長", "は", "スタッフ", "に", "店", "を", "そうじさせます"],
+          "distractors": ["こちら"],
+          "alternatives": [["店長", "は", "店", "を", "スタッフ", "に", "そうじさせます"]],
+          "key": "four-523-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ohairikudasai"],
+          "meaning": {
+            "id": "silakan masuk (sopan hormat)",
+            "en": "please come in (honorific)"
+          },
+          "choices": ["お入りください", "ごらんください", "お座りください"],
+          "answer": 0,
+          "key": "four-524-l04"
         },
         {
           "kind": "drill",
@@ -3291,41 +3356,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-545-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-          "trains": "ukemi-de",
-          "meaning": {
-            "id": "Keramik Bizen dikenal di seluruh dunia.",
-            "en": "Bizen pottery is known around the world."
-          },
-          "tokens": ["びぜんやき", "は", "せかいじゅう", "で", "しられています"],
-          "distractors": ["おしぼり"],
-          "key": "four-522-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["annai"],
-          "meaning": {
-            "id": "panduan, memandu",
-            "en": "guidance, showing around"
-          },
-          "choices": ["あんない", "ゆうしょく", "ゆかた"],
-          "answer": 0,
-          "key": "four-523-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kochira"],
-          "jp": "こちら",
-          "choices": ["こちら", "ゆうしょく", "チェックアウト"],
-          "answer": 0,
-          "key": "four-546-l02j"
+          "key": "four-549-l02"
         },
         {
           "kind": "drill",
@@ -3347,77 +3378,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-548-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-          "trains": "shieki",
-          "meaning": {
-            "id": "Manajer toko menyuruh staf mengangkut kotak.",
-            "en": "The shop manager had the staff carry the boxes."
-          },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "はこ", "を", "はこばせました"],
-          "distractors": ["フロント"],
-          "alternatives": [["てんちょう", "は", "はこ", "を", "スタッフ", "に", "はこばせました"]],
-          "key": "four-524-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yukata"],
-          "meaning": {
-            "id": "yukata (kimono santai penginapan)",
-            "en": "yukata"
-          },
-          "choices": ["ゆかた", "ゆうしょく", "かしこまりました"],
-          "answer": 0,
-          "key": "four-525-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chekkuin"],
-          "jp": "チェックイン",
-          "choices": [
-            {
-              "id": "check-in penginapan",
-              "en": "check-in"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "sarapan (formal/penginapan)",
-              "en": "breakfast (formal)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-550-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ohairikudasai"],
-          "jp": "おはいりください",
-          "choices": [
-            {
-              "id": "silakan masuk (sopan hormat)",
-              "en": "please come in (honorific)"
-            },
-            {
-              "id": "silakan lihat (sopan hormat)",
-              "en": "please take a look (honorific)"
-            },
-            {
-              "id": "silakan duduk (sopan hormat)",
-              "en": "please have a seat (honorific)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-553-l03"
+          "key": "four-552-l03"
         }
       ],
       "sessions": [
@@ -3427,30 +3388,30 @@
             "s4-write-b",
             "s4-listen-mix",
             "s4-write-a",
-            "four-503-l06",
+            "four-502-l06",
             "s4-write-a2",
             "s4-match-1",
-            "four-505-l02",
+            "four-504-l02",
             "s4-read-mix",
             "s4-write-b2",
-            "four-506-l06"
+            "four-505-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-520-l06",
-            "four-521-l04",
-            "four-543-l03",
-            "four-545-l02",
-            "four-522-l06",
-            "four-523-l04",
-            "four-546-l02j",
-            "four-548-l03",
-            "four-524-l06",
-            "four-525-l04",
-            "four-550-l02",
-            "four-553-l03"
+            "four-519-l06",
+            "four-520-l04",
+            "four-542-l03",
+            "four-544-l02",
+            "four-521-l06",
+            "four-522-l04",
+            "four-545-l02j",
+            "four-547-l03",
+            "four-523-l06",
+            "four-524-l04",
+            "four-549-l02",
+            "four-552-l03"
           ]
         }
       ]
@@ -3472,7 +3433,7 @@
             "en": "Say politely: please wait a moment at the front desk."
           },
           "accept": ["^(?:ふろんと)で(?:しょうしょう|少々)(?:おまちください|お待ちください)$"],
-          "example": "フロントでしょうしょうおまちください",
+          "example": "フロントでしょうしょうお待ちください",
           "words": ["furonto", "shoushou", "omachikudasai"]
         },
         {
@@ -3486,7 +3447,7 @@
           "accept": [
             "^(?:せんせい|先生)は(?:りょかん|旅館)の(?:あんない|案内)を(?:およみになります|お読みになります)$"
           ],
-          "example": "せんせいはりょかんのあんないをおよみになります",
+          "example": "先生は旅館の案内をお読みになります",
           "words": ["teacher", "ryokan", "annai", "oyomininarimasu"]
         },
         {
@@ -3500,7 +3461,7 @@
           "accept": [
             "^(?:どうぞ)(?:おあがりください|お上がりください)(?:おしぼり|お絞り)と(?:おちゃ|お茶|ちゃ|茶)です$"
           ],
-          "example": "どうぞおあがりください、おしぼりとおちゃです",
+          "example": "どうぞお上がりください、おしぼりとお茶です",
           "words": ["please", "oagarikudasai", "oshibori", "tea"]
         },
         {
@@ -3514,7 +3475,7 @@
           "accept": [
             "^(?:しゃちょう|社長)は(?:あした|明日)(?:おかえりになります|お帰りになります)$"
           ],
-          "example": "しゃちょうはあしたおかえりになります",
+          "example": "しゃちょうは明日お帰りになります",
           "words": ["boss", "tomorrow", "okaerininarimasu"]
         },
         {
@@ -3524,7 +3485,7 @@
             {
               "pattern": "o-kudasai",
               "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-              "jp": "どうぞ、こちらのせきにおすわりください",
+              "jp": "どうぞ、こちらの席にお座りください",
               "meaning": {
                 "id": "Silakan duduk di tempat duduk sebelah sini.",
                 "en": "Please have a seat over here."
@@ -3533,7 +3494,7 @@
             {
               "pattern": "o-ni-narimasu",
               "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-              "jp": "せんせいはりょかんのあんないをおよみになります",
+              "jp": "先生は旅館の案内をお読みになります",
               "meaning": {
                 "id": "Guru membaca panduan penginapan (hormat).",
                 "en": "The teacher reads the ryokan guide (honorific)."
@@ -3545,7 +3506,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-                "jp": "どうぞ、こちらのせきにおすわりください",
+                "jp": "どうぞ、こちらの席にお座りください",
                 "meaning": {
                   "id": "Silakan duduk di tempat duduk sebelah sini.",
                   "en": "Please have a seat over here."
@@ -3554,7 +3515,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-                "jp": "せんせいはりょかんのあんないをおよみになります",
+                "jp": "先生は旅館の案内をお読みになります",
                 "meaning": {
                   "id": "Guru membaca panduan penginapan (hormat).",
                   "en": "The teacher reads the ryokan guide (honorific)."
@@ -3565,7 +3526,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["furonto", "shoushou", "omachikudasai"],
-                "jp": "フロントでしょうしょうおまちください",
+                "jp": "フロントでしょうしょうお待ちください",
                 "meaning": {
                   "id": "Mohon tunggu sebentar di meja resepsionis.",
                   "en": "Please wait a moment at the front desk."
@@ -3574,7 +3535,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-                "jp": "せんせいはりょかんのあんないをおよみになります",
+                "jp": "先生は旅館の案内をお読みになります",
                 "meaning": {
                   "id": "Guru membaca panduan penginapan (hormat).",
                   "en": "The teacher reads the ryokan guide (honorific)."
@@ -3585,7 +3546,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
-                "jp": "どうぞ、こちらのせきにおすわりください",
+                "jp": "どうぞ、こちらの席にお座りください",
                 "meaning": {
                   "id": "Silakan duduk di tempat duduk sebelah sini.",
                   "en": "Please have a seat over here."
@@ -3594,7 +3555,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["boss", "tomorrow", "okaerininarimasu"],
-                "jp": "しゃちょうはあしたおかえりになります",
+                "jp": "しゃちょうは明日お帰りになります",
                 "meaning": {
                   "id": "Pak Direktur akan pulang besok (hormat).",
                   "en": "The company president will return home tomorrow (honorific)."
@@ -3606,16 +3567,86 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["manager", "sutaffu", "shop", "soujisaseru"],
+          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
           "trains": "shieki",
           "meaning": {
-            "id": "Manajer toko menyuruh staf membersihkan toko.",
-            "en": "The shop manager has the staff clean the shop."
+            "id": "Membuat staf bekerja saat lembur.",
+            "en": "Making the staff work overtime."
           },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "みせ", "を", "そうじさせます"],
-          "distractors": ["おすわりください"],
-          "alternatives": [["てんちょう", "は", "みせ", "を", "スタッフ", "に", "そうじさせます"]],
+          "tokens": ["残業", "で", "スタッフ", "を", "働かせます"],
+          "distractors": ["おしぼり"],
+          "alternatives": [["スタッフ", "を", "残業", "で", "働かせます"]],
+          "key": "palm-563-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ohairikudasai"],
+          "jp": "お入りください",
+          "choices": [
+            {
+              "id": "silakan masuk (sopan hormat)",
+              "en": "please come in (honorific)"
+            },
+            {
+              "id": "silakan lihat (sopan hormat)",
+              "en": "please take a look (honorific)"
+            },
+            {
+              "id": "silakan duduk (sopan hormat)",
+              "en": "please have a seat (honorific)"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-572-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gorankudasai"],
+          "meaning": {
+            "id": "silakan lihat (sopan hormat)",
+            "en": "please take a look (honorific)"
+          },
+          "choices": ["ごらんください", "お入りください", "お待ちください"],
+          "answer": 0,
+          "key": "palm-573-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["manager", "self", "reji", "tetsudawasemashita"],
+          "trains": "shieki",
+          "meaning": {
+            "id": "Manajer toko menyuruh saya membantu di kasir.",
+            "en": "The shop manager had me help at the register."
+          },
+          "tokens": ["店長", "は", "私", "に", "レジ", "を", "手伝わせました"],
+          "distractors": ["こちら"],
+          "alternatives": [["店長", "は", "レジ", "を", "私", "に", "手伝わせました"]],
           "key": "palm-564-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chekkuin"],
+          "jp": "チェックイン",
+          "choices": [
+            {
+              "id": "check-in penginapan",
+              "en": "check-in"
+            },
+            {
+              "id": "makan malam (formal/penginapan)",
+              "en": "dinner (formal)"
+            },
+            {
+              "id": "sarapan (formal/penginapan)",
+              "en": "breakfast (formal)"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-574-l02"
         },
         {
           "kind": "drill",
@@ -3637,89 +3668,19 @@
             }
           ],
           "answer": 0,
-          "key": "palm-573-l03"
+          "key": "palm-577-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kashikomarimashita"],
+          "words": ["yuushoku"],
           "meaning": {
-            "id": "baik, segera saya laksanakan (hormat)",
-            "en": "certainly, right away (honorific)"
+            "id": "makan malam (formal/penginapan)",
+            "en": "dinner (formal)"
           },
-          "choices": ["かしこまりました", "ゆうしょく", "チェックアウト"],
+          "choices": ["ゆうしょく", "朝食", "チェックアウト"],
           "answer": 0,
-          "key": "palm-574-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-          "trains": "shieki",
-          "meaning": {
-            "id": "Membuat staf bekerja saat lembur.",
-            "en": "Making the staff work overtime."
-          },
-          "tokens": ["ざんぎょう", "で", "スタッフ", "を", "はたらかせます"],
-          "distractors": ["おしぼり"],
-          "alternatives": [["スタッフ", "を", "ざんぎょう", "で", "はたらかせます"]],
-          "key": "palm-565-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chekkuauto"],
-          "jp": "チェックアウト",
-          "choices": [
-            {
-              "id": "check-out penginapan",
-              "en": "check-out"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "panduan, memandu",
-              "en": "guidance, showing around"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-575-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ohairikudasai"],
-          "meaning": {
-            "id": "silakan masuk (sopan hormat)",
-            "en": "please come in (honorific)"
-          },
-          "choices": ["おはいりください", "ごらんください", "おすわりください"],
-          "answer": 0,
-          "key": "palm-579-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["choushoku"],
-          "jp": "ちょうしょく",
-          "choices": [
-            {
-              "id": "sarapan (formal/penginapan)",
-              "en": "breakfast (formal)"
-            },
-            {
-              "id": "makan malam (formal/penginapan)",
-              "en": "dinner (formal)"
-            },
-            {
-              "id": "check-in penginapan",
-              "en": "check-in"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-583-l03"
+          "key": "palm-578-l04"
         }
       ],
       "sessions": [
@@ -3728,16 +3689,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-564-l06",
-            "palm-573-l03",
-            "palm-574-l04",
+            "palm-563-l06",
+            "palm-572-l03",
+            "palm-573-l04",
             "palm-write-b",
-            "palm-565-l06",
+            "palm-564-l06",
             "palm-write-a2",
-            "palm-575-l02",
+            "palm-574-l02",
             "palm-write-b2",
-            "palm-579-l04",
-            "palm-583-l03"
+            "palm-577-l03",
+            "palm-578-l04"
           ]
         }
       ]
@@ -3761,7 +3722,7 @@
           "accept": [
             "^(?:かしこまりました)(?:ちぇっくいん)の(?:あんない|案内)を(?:ごらんください|ご覧ください)$"
           ],
-          "example": "かしこまりました、チェックインのあんないをごらんください",
+          "example": "かしこまりました、チェックインの案内をごらんください",
           "words": ["kashikomarimashita", "chekkuin", "annai", "gorankudasai"]
         },
         {
@@ -3775,7 +3736,7 @@
           "accept": [
             "^(?:せんせい|先生)は(?:りょかん|旅館)の(?:あんない|案内)を(?:およみになります|お読みになります)$"
           ],
-          "example": "せんせいはりょかんのあんないをおよみになります",
+          "example": "先生は旅館の案内をお読みになります",
           "words": ["teacher", "ryokan", "annai", "oyomininarimasu"]
         },
         {
@@ -3787,7 +3748,7 @@
             "en": "Invite the guest: please have a seat over here."
           },
           "accept": ["^(?:どうぞ)(?:こちら)の(?:せき|席)に(?:おすわりください|お座りください)$"],
-          "example": "どうぞ、こちらのせきにおすわりください",
+          "example": "どうぞ、こちらの席にお座りください",
           "words": ["please", "kochira", "seki-seat", "osuwarikudasai"]
         },
         {
@@ -3801,7 +3762,7 @@
           "accept": [
             "^(?:しゃちょう|社長)は(?:あした|明日)(?:おかえりになります|お帰りになります)$"
           ],
-          "example": "しゃちょうはあしたおかえりになります",
+          "example": "しゃちょうは明日お帰りになります",
           "words": ["boss", "tomorrow", "okaerininarimasu"]
         },
         {
@@ -3811,7 +3772,7 @@
             {
               "pattern": "o-ni-narimasu",
               "words": ["boss", "tomorrow", "okaerininarimasu"],
-              "jp": "しゃちょうはあしたおかえりになります",
+              "jp": "しゃちょうは明日お帰りになります",
               "meaning": {
                 "id": "Pak Direktur akan pulang besok (hormat).",
                 "en": "The company president will return home tomorrow (honorific)."
@@ -3820,7 +3781,7 @@
             {
               "pattern": "o-kudasai",
               "words": ["kashikomarimashita", "chekkuin", "annai", "gorankudasai"],
-              "jp": "かしこまりました、チェックインのあんないをごらんください",
+              "jp": "かしこまりました、チェックインの案内をごらんください",
               "meaning": {
                 "id": "Baik, segera dilaksanakan; silakan lihat panduan check-in.",
                 "en": "Certainly; please take a look at the check-in guide."
@@ -3832,7 +3793,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["boss", "tomorrow", "okaerininarimasu"],
-                "jp": "しゃちょうはあしたおかえりになります",
+                "jp": "しゃちょうは明日お帰りになります",
                 "meaning": {
                   "id": "Pak Direktur akan pulang besok (hormat).",
                   "en": "The company president will return home tomorrow (honorific)."
@@ -3841,7 +3802,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["kashikomarimashita", "chekkuin", "annai", "gorankudasai"],
-                "jp": "かしこまりました、チェックインのあんないをごらんください",
+                "jp": "かしこまりました、チェックインの案内をごらんください",
                 "meaning": {
                   "id": "Baik, segera dilaksanakan; silakan lihat panduan check-in.",
                   "en": "Certainly; please take a look at the check-in guide."
@@ -3852,7 +3813,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["teacher", "name", "okakininarimashita"],
-                "jp": "せんせいはなまえをおかきになりました",
+                "jp": "先生は名前をお書きになりました",
                 "meaning": {
                   "id": "Guru telah menuliskan namanya (hormat).",
                   "en": "The teacher wrote their name (honorific)."
@@ -3861,7 +3822,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["kashikomarimashita", "chekkuin", "annai", "gorankudasai"],
-                "jp": "かしこまりました、チェックインのあんないをごらんください",
+                "jp": "かしこまりました、チェックインの案内をごらんください",
                 "meaning": {
                   "id": "Baik, segera dilaksanakan; silakan lihat panduan check-in.",
                   "en": "Certainly; please take a look at the check-in guide."
@@ -3872,7 +3833,7 @@
               {
                 "pattern": "o-ni-narimasu",
                 "words": ["boss", "tomorrow", "okaerininarimasu"],
-                "jp": "しゃちょうはあしたおかえりになります",
+                "jp": "しゃちょうは明日お帰りになります",
                 "meaning": {
                   "id": "Pak Direktur akan pulang besok (hormat).",
                   "en": "The company president will return home tomorrow (honorific)."
@@ -3881,7 +3842,7 @@
               {
                 "pattern": "o-kudasai",
                 "words": ["furonto", "shoushou", "omachikudasai"],
-                "jp": "フロントでしょうしょうおまちください",
+                "jp": "フロントでしょうしょうお待ちください",
                 "meaning": {
                   "id": "Mohon tunggu sebentar di meja resepsionis.",
                   "en": "Please wait a moment at the front desk."
@@ -3923,14 +3884,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["gorankudasai"],
+          "words": ["okakininarimashita"],
           "meaning": {
-            "id": "silakan lihat (sopan hormat)",
-            "en": "please take a look (honorific)"
+            "id": "menulis (hormat lampau)",
+            "en": "wrote (honorific)"
           },
-          "choices": ["ごらんください", "おはいりください", "おまちください"],
+          "choices": ["お書きになりました", "お帰りになります", "いらっしゃいました"],
           "answer": 0,
-          "key": "review-595-l04"
+          "key": "review-594-l04"
         },
         {
           "kind": "drill",
@@ -3941,9 +3902,9 @@
             "id": "Silakan masuk ke dalam; ini handuk hangat dan tehnya.",
             "en": "Please come inside; here is a warm towel and tea."
           },
-          "tokens": ["どうぞ", "おあがりください、", "おしぼり", "と", "おちゃ", "です"],
+          "tokens": ["どうぞ", "お上がりください、", "おしぼり", "と", "お茶", "です"],
           "distractors": ["ざぶとん"],
-          "key": "review-593-l06"
+          "key": "review-592-l06"
         },
         {
           "kind": "drill",
@@ -3954,33 +3915,33 @@
             "id": "Setelah makan malam, beliau beristirahat di kamar (hormat).",
             "en": "After dinner, they rest in the room (honorific)."
           },
-          "before": "ゆうしょくのあと、へや",
-          "after": "おやすみになります",
+          "before": "ゆうしょくのあと、部屋",
+          "after": "お休みになります",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "review-599-l09"
+          "key": "review-598-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["choushoku"],
-          "jp": "ちょうしょく",
+          "words": ["chekkuauto"],
+          "jp": "チェックアウト",
           "choices": [
             {
-              "id": "sarapan (formal/penginapan)",
-              "en": "breakfast (formal)"
+              "id": "check-out penginapan",
+              "en": "check-out"
             },
             {
               "id": "makan malam (formal/penginapan)",
               "en": "dinner (formal)"
             },
             {
-              "id": "check-in penginapan",
-              "en": "check-in"
+              "id": "panduan, memandu",
+              "en": "guidance, showing around"
             }
           ],
           "answer": 0,
-          "key": "review-597-l02"
+          "key": "review-596-l02"
         }
       ],
       "sessions": [
@@ -3990,9 +3951,9 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-595-l04",
-            "review-593-l06",
-            "review-599-l09",
+            "review-594-l04",
+            "review-592-l06",
+            "review-598-l09",
             "rev-match-2",
             "rev-write-b",
             "rev-match-3",
@@ -4000,7 +3961,7 @@
             "rev-match-4",
             "rev-write-b2",
             "rev-match-5",
-            "review-597-l02"
+            "review-596-l02"
           ]
         }
       ]

@@ -321,7 +321,7 @@
             {
               "pattern": "kara",
               "words": ["sat", "sun"],
-              "jp": "どようびからにちようびまでです",
+              "jp": "土曜日から日曜日までです",
               "meaning": {
                 "id": "Dari Sabtu sampai Minggu.",
                 "en": "From Saturday to Sunday."
@@ -382,7 +382,7 @@
           "accept": [
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
-          "example": "げつようびからきんようびまでべんきょうします",
+          "example": "月曜日から金曜日まで勉強します",
           "words": ["self", "mon", "fri", "study-masu"]
         },
         {
@@ -405,20 +405,20 @@
           "type": "L03",
           "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", "amari"],
-          "jp": "まいあさコーヒーをのみます",
+          "choiceTrains": ["masen", "freq"],
+          "jp": "毎朝コーヒーを飲みます",
           "choices": [
             {
               "id": "Setiap pagi saya minum kopi.",
               "en": "I drink coffee every morning."
             },
             {
-              "id": "Setiap pagi saya bangun jam enam.",
-              "en": "I get up at six every morning."
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             },
             {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             }
           ],
           "answer": 0,
@@ -432,21 +432,21 @@
             "id": "Siang hari saya minum kopi.",
             "en": "I drink coffee at noon."
           },
-          "tokens": ["ひる", "コーヒー", "を", "のみます"],
-          "distractors": ["すいようび"],
+          "tokens": ["昼", "コーヒー", "を", "飲みます"],
+          "distractors": ["食べる"],
           "key": "one-02-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["every-night", "ten", "hour-o", "sleep-masu"],
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "trains": "freq",
           "meaning": {
-            "id": "Setiap malam saya tidur jam sepuluh.",
-            "en": "I go to bed at ten every night."
+            "id": "Setiap pagi saya bangun jam enam.",
+            "en": "I get up at six every morning."
           },
-          "before": "まいばんじゅうじ",
-          "after": "ねます",
+          "before": "毎朝六時",
+          "after": "起きます",
           "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "one-04-l09"
@@ -461,20 +461,20 @@
           "type": "L02",
           "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", "amari"],
-          "jp": "まいあさコーヒーをのみます",
+          "choiceTrains": ["masen", "freq"],
+          "jp": "毎朝コーヒーを飲みます",
           "choices": [
             {
               "id": "Setiap pagi saya minum kopi.",
               "en": "I drink coffee every morning."
             },
             {
-              "id": "Setiap pagi saya bangun jam enam.",
-              "en": "I get up at six every morning."
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             },
             {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             }
           ],
           "answer": 0,
@@ -484,7 +484,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["am"],
-          "jp": "ごぜん",
+          "jp": "午前",
           "choices": [
             {
               "id": "pagi (a.m.)",
@@ -511,8 +511,8 @@
             "id": "Setiap malam saya tidur jam sepuluh.",
             "en": "I go to bed at ten every night."
           },
-          "tokens": ["まいばん", "じゅう", "じ", "に", "ねます"],
-          "distractors": ["かようび"],
+          "tokens": ["まいばん", "十", "時", "に", "寝ます"],
+          "distractors": ["食べる"],
           "key": "one-09-l06"
         },
         {
@@ -521,7 +521,7 @@
           "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "trains": "freq",
           "choiceTrains": ["freq", "freq"],
-          "jp": "まいあさろくじにおきます",
+          "jp": "毎朝六時に起きます",
           "choices": [
             {
               "id": "Setiap pagi saya bangun jam enam.",
@@ -549,16 +549,16 @@
             "en": "I don't drink coffee."
           },
           "before": "コーヒー",
-          "after": "のみません",
+          "after": "飲みません",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["pm"],
-          "jp": "ごご",
+          "jp": "午後",
           "choices": [
             {
               "id": "siang, sore (p.m.)",
@@ -580,7 +580,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["am"],
-          "jp": "ごぜん",
+          "jp": "午前",
           "choices": [
             {
               "id": "pagi (a.m.)",
@@ -601,17 +601,17 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["every-morning", "six", "hour-o", "wake-masu"],
-          "trains": "freq",
+          "words": ["breakfast", "eat-masen"],
+          "trains": "masen",
           "meaning": {
-            "id": "Setiap pagi saya bangun jam enam.",
-            "en": "I get up at six every morning."
+            "id": "Saya tidak sarapan.",
+            "en": "I don't eat breakfast."
           },
-          "before": "まいあさろくじ",
-          "after": "おきます",
-          "choices": ["に", "は", "も"],
+          "before": "朝ご飯",
+          "after": "食べません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-11-l09"
+          "key": "one-18-l09"
         },
         {
           "kind": "drill",
@@ -622,8 +622,8 @@
             "id": "Dari Sabtu sampai Minggu.",
             "en": "From Saturday to Sunday."
           },
-          "tokens": ["どようび", "から", "にちようび", "までです"],
-          "distractors": ["ごぜん"],
+          "tokens": ["土曜日", "から", "日曜日", "までです"],
+          "distractors": ["火曜日"],
           "key": "one-45-l06"
         },
         {
@@ -636,7 +636,7 @@
           "accept": [
             "^(?:みせ|店)は(?:ごぜん|午前)(?:じゅう|10|十)(?:じ|時)から(?:ごご|午後)(?:はち|8|八)(?:じ|時)までです$"
           ],
-          "example": "みせはごぜんじゅうじからごごはちじまでです",
+          "example": "店は午前十時から午後八時までです",
           "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
           "key": "one-46-l07"
         },
@@ -649,9 +649,9 @@
             "id": "Saya libur dari Selasa sampai Kamis.",
             "en": "I rest from Tuesday to Thursday."
           },
-          "tokens": ["かようび", "から", "もくようび", "まで", "やすみます"],
-          "distractors": ["きんようび"],
-          "alternatives": [["もくようび", "まで", "かようび", "から", "やすみます"]],
+          "tokens": ["火曜日", "から", "木曜日", "まで", "休みます"],
+          "distractors": ["午後"],
+          "alternatives": [["木曜日", "まで", "火曜日", "から", "休みます"]],
           "key": "one-48-l06"
         },
         {
@@ -659,16 +659,12 @@
           "type": "L04",
           "words": ["every-morning", "coffee", "drink-masu"],
           "trains": "freq",
-          "choiceTrains": ["freq", "amari"],
+          "choiceTrains": ["masen", "freq"],
           "meaning": {
             "id": "Setiap pagi saya minum kopi.",
             "en": "I drink coffee every morning."
           },
-          "choices": [
-            "まいあさコーヒーをのみます",
-            "まいあさろくじにおきます",
-            "あまりコーヒーをのみません"
-          ],
+          "choices": ["毎朝コーヒーを飲みます", "コーヒーを飲みません", "毎朝六時に起きます"],
           "answer": 0,
           "key": "one-53-l04"
         },
@@ -681,8 +677,8 @@
             "id": "Dari Sabtu sampai Minggu.",
             "en": "From Saturday to Sunday."
           },
-          "before": "どようび",
-          "after": "にちようびまでです",
+          "before": "土曜日",
+          "after": "日曜日までです",
           "choices": ["から", "は", "も"],
           "answer": 0,
           "key": "one-55-l09"
@@ -695,7 +691,7 @@
             "id": "pagi (a.m.)",
             "en": "a.m."
           },
-          "choices": ["ごぜん", "ごご", "よく"],
+          "choices": ["午前", "午後", "よく"],
           "answer": 0,
           "key": "one-56-l04"
         },
@@ -708,21 +704,21 @@
             "id": "Setiap pagi saya minum kopi.",
             "en": "I drink coffee every morning."
           },
-          "tokens": ["まいあさ", "コーヒー", "を", "のみます"],
-          "distractors": ["ごぜん"],
+          "tokens": ["毎朝", "コーヒー", "を", "飲みます"],
+          "distractors": ["午前"],
           "key": "one-52-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "tv", "watch-masen"],
+          "words": ["not-much", "coffee", "drink-masen"],
           "trains": "amari",
           "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
+            "id": "Saya jarang minum kopi.",
+            "en": "I don't drink much coffee."
           },
-          "before": "あまりテレビ",
-          "after": "みません",
+          "before": "あまりコーヒー",
+          "after": "飲みません",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-67-l09"
@@ -736,19 +732,8 @@
             "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
             "en": "The shop is open from 10 a.m. to 8 p.m."
           },
-          "tokens": [
-            "みせ",
-            "は",
-            "ごぜん",
-            "じゅう",
-            "じ",
-            "から",
-            "ごご",
-            "はち",
-            "じ",
-            "までです"
-          ],
-          "distractors": ["きんようび"],
+          "tokens": ["店", "は", "午前", "十", "時", "から", "午後", "八", "時", "までです"],
+          "distractors": ["金曜日"],
           "key": "one-85-l06"
         },
         {
@@ -756,15 +741,15 @@
           "type": "L06",
           "words": ["sat", "sun"],
           "trains": "kara",
-          "jp": "どようびからにちようびまでです",
+          "jp": "土曜日から日曜日までです",
           "meaning": {
             "id": "Dari Sabtu sampai Minggu.",
             "en": "From Saturday to Sunday."
           },
           "decoys": [
             {
-              "id": "Senin",
-              "en": "Monday"
+              "id": "Kamis",
+              "en": "Thursday"
             }
           ],
           "key": "one-86-l06j"
@@ -778,8 +763,8 @@
             "id": "Setiap pagi saya bangun jam enam.",
             "en": "I get up at six every morning."
           },
-          "tokens": ["まいあさ", "ろく", "じ", "に", "おきます"],
-          "distractors": ["すいようび"],
+          "tokens": ["毎朝", "六", "時", "に", "起きます"],
+          "distractors": ["水曜日"],
           "key": "one-87-l06"
         },
         {
@@ -787,15 +772,15 @@
           "type": "L06",
           "words": ["tue", "thu", "rest-masu"],
           "trains": "kara",
-          "jp": "かようびからもくようびまでやすみます",
+          "jp": "火曜日から木曜日まで休みます",
           "meaning": {
             "id": "Saya libur dari Selasa sampai Kamis.",
             "en": "I rest from Tuesday to Thursday."
           },
           "decoys": [
             {
-              "id": "Minggu",
-              "en": "Sunday"
+              "id": "Rabu",
+              "en": "Wednesday"
             }
           ],
           "key": "one-88-l06j"
@@ -806,7 +791,7 @@
           "words": ["coffee", "drink-masen"],
           "trains": "masen",
           "choiceTrains": ["masen", "amari"],
-          "jp": "コーヒーをのみません",
+          "jp": "コーヒーを飲みません",
           "choices": [
             {
               "id": "Saya tidak minum kopi.",
@@ -834,26 +819,22 @@
             "id": "Setiap pagi saya bangun jam enam.",
             "en": "I get up at six every morning."
           },
-          "choices": [
-            "まいあさろくじにおきます",
-            "いつもろくじにおきます",
-            "まいあさコーヒーをのみます"
-          ],
+          "choices": ["毎朝六時に起きます", "いつも六時に起きます", "毎朝コーヒーを飲みます"],
           "answer": 0,
           "key": "one-95-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["eight", "hour-o", "dinner", "eat-masu"],
-          "trains": "when",
+          "words": ["birthday", "three", "month-o"],
+          "trains": "date",
           "meaning": {
-            "id": "Saya makan malam jam delapan.",
-            "en": "I have dinner at eight."
+            "id": "Ulang tahunku bulan Maret.",
+            "en": "My birthday is in March."
           },
-          "before": "はちじ",
-          "after": "ばんごはんをたべます",
-          "choices": ["に", "は", "も"],
+          "before": "たんじょうび",
+          "after": "三月です",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-96-l09"
         },
@@ -866,8 +847,8 @@
             "id": "Saya tidak minum kopi.",
             "en": "I don't drink coffee."
           },
-          "tokens": ["コーヒー", "を", "のみません"],
-          "distractors": ["げつようび"],
+          "tokens": ["コーヒー", "を", "飲みません"],
+          "distractors": ["水曜日"],
           "key": "one-122-l06"
         },
         {
@@ -875,7 +856,7 @@
           "type": "L06",
           "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
           "trains": "kara",
-          "jp": "みせはごぜんじゅうじからごごはちじまでです",
+          "jp": "店は午前十時から午後八時までです",
           "meaning": {
             "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
             "en": "The shop is open from 10 a.m. to 8 p.m."
@@ -893,20 +874,20 @@
           "type": "L02",
           "words": ["tv", "watch-masen"],
           "trains": "masen",
-          "choiceTrains": ["masen", "freq"],
-          "jp": "テレビをみません",
+          "choiceTrains": ["freq", "amari"],
+          "jp": "テレビを見ません",
           "choices": [
             {
               "id": "Saya tidak menonton TV.",
               "en": "I don't watch TV."
             },
             {
-              "id": "Saya tidak minum kopi.",
-              "en": "I don't drink coffee."
-            },
-            {
               "id": "Kadang-kadang saya menonton TV.",
               "en": "I sometimes watch TV."
+            },
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
             }
           ],
           "answer": 0,
@@ -915,17 +896,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["book", "read-masen"],
+          "words": ["breakfast", "eat-masen"],
           "trains": "masen",
-          "jp": "ほんをよみません",
+          "jp": "朝ご飯を食べません",
           "meaning": {
-            "id": "Saya tidak membaca buku.",
-            "en": "I don't read books."
+            "id": "Saya tidak sarapan.",
+            "en": "I don't eat breakfast."
           },
           "decoys": [
             {
-              "id": "Sabtu",
-              "en": "Saturday"
+              "id": "Rabu",
+              "en": "Wednesday"
             }
           ],
           "key": "one-125-l06j"
@@ -940,38 +921,39 @@
             "id": "Saya tidak minum kopi.",
             "en": "I don't drink coffee."
           },
-          "choices": [
-            "コーヒーをのみません",
-            "あさごはんをたべません",
-            "あまりコーヒーをのみません"
-          ],
+          "choices": ["コーヒーを飲みません", "テレビを見ません", "あまりコーヒーを飲みません"],
           "answer": 0,
           "key": "one-132-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "eat-masen"],
+          "words": ["book", "read-masen"],
           "trains": "masen",
+          "jp": "本を読みません",
           "meaning": {
-            "id": "Saya tidak sarapan.",
-            "en": "I don't eat breakfast."
+            "id": "Saya tidak membaca buku.",
+            "en": "I don't read books."
           },
-          "tokens": ["あさごはん", "を", "たべません"],
-          "distractors": ["ごご"],
-          "key": "one-126-l06"
+          "decoys": [
+            {
+              "id": "Senin",
+              "en": "Monday"
+            }
+          ],
+          "key": "one-127-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "twenty-age"],
+          "words": ["child", "five", "age-o"],
           "trains": "age",
           "meaning": {
-            "id": "Umurku dua puluh tahun.",
-            "en": "I'm twenty."
+            "id": "Anak itu umur lima tahun.",
+            "en": "The child is five."
           },
-          "before": "わたし",
-          "after": "はたちです",
+          "before": "子ども",
+          "after": "五さいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-133-l09"
@@ -982,7 +964,7 @@
           "words": ["every-morning", "six", "hour-o", "wake-masu"],
           "trains": "freq",
           "choiceTrains": ["freq", "freq"],
-          "jp": "まいあさろくじにおきます",
+          "jp": "毎朝六時に起きます",
           "choices": [
             {
               "id": "Setiap pagi saya bangun jam enam.",
@@ -1008,7 +990,7 @@
             "id": "pagi",
             "en": "morning"
           },
-          "choices": ["あさ", "にちようび", "もくようび"],
+          "choices": ["朝", "日曜日", "木曜日"],
           "answer": 0,
           "key": "one-136-l04"
         },
@@ -1016,7 +998,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["pm"],
-          "jp": "ごご",
+          "jp": "午後",
           "choices": [
             {
               "id": "siang, sore (p.m.)",
@@ -1038,7 +1020,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["mon"],
-          "jp": "げつようび",
+          "jp": "月曜日",
           "choices": [
             {
               "id": "Senin",
@@ -1073,10 +1055,10 @@
             "one-06-l03",
             "one-09-l06",
             "one-10-l02",
-            "one-18-l09",
+            "one-11-l09",
             "one-13-l03",
             "one-07-l02",
-            "one-11-l09"
+            "one-18-l09"
           ]
         },
         {
@@ -1098,7 +1080,7 @@
                 {
                   "pattern": "kara",
                   "words": ["sat", "sun"],
-                  "jp": "どようびからにちようびまでです",
+                  "jp": "土曜日から日曜日までです",
                   "meaning": {
                     "id": "Dari Sabtu sampai Minggu.",
                     "en": "From Saturday to Sunday."
@@ -1156,7 +1138,7 @@
             "one-131-l02",
             "one-125-l06j",
             "one-132-l04",
-            "one-126-l06",
+            "one-127-l06j",
             "one-133-l09",
             "one-134-l03",
             "one-136-l04",
@@ -1198,7 +1180,7 @@
             {
               "pattern": "goro",
               "words": ["six", "hour-o", "wake-masu"],
-              "jp": "ろくじごろおきます",
+              "jp": "六時ごろ起きます",
               "meaning": {
                 "id": "Saya bangun sekitar jam enam.",
                 "en": "I get up around six."
@@ -1207,7 +1189,7 @@
             {
               "pattern": "goro",
               "words": ["one", "hours-time", "study-masu"],
-              "jp": "いちじかんくらいべんきょうします",
+              "jp": "一時間くらい勉強します",
               "meaning": {
                 "id": "Saya belajar sekitar satu jam.",
                 "en": "I study for about an hour."
@@ -1238,7 +1220,7 @@
           "accept": [
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:じ|時)ごろ(?:おきます|起きます)$"
           ],
-          "example": "ろくじごろおきます",
+          "example": "六時ごろ起きます",
           "words": ["self", "six", "hour-o", "wake-masu"]
         },
         {
@@ -1270,7 +1252,7 @@
             "id": "Pintu keluarnya di mana?",
             "en": "Where is the exit?"
           },
-          "before": "でぐち",
+          "before": "出口",
           "after": "どこですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
@@ -1280,7 +1262,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["hours-time"],
-          "jp": "じかん",
+          "jp": "時間",
           "choices": [
             {
               "id": "waktu, jam (lama)",
@@ -1307,8 +1289,8 @@
             "id": "Saya bangun sekitar jam enam.",
             "en": "I get up around six."
           },
-          "tokens": ["ろく", "じ", "ごろ", "おきます"],
-          "distractors": ["ごぜん"],
+          "tokens": ["六", "時", "ごろ", "起きます"],
+          "distractors": ["今"],
           "key": "two-172-l06"
         },
         {
@@ -1317,15 +1299,15 @@
           "words": ["coffee", "drink-masen"],
           "trains": "masen",
           "choiceTrains": ["masen", "amari"],
-          "jp": "コーヒーをのみません",
+          "jp": "コーヒーを飲みません",
           "choices": [
             {
               "id": "Saya tidak minum kopi.",
               "en": "I don't drink coffee."
             },
             {
-              "id": "Saya tidak sarapan.",
-              "en": "I don't eat breakfast."
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             },
             {
               "id": "Saya jarang minum kopi.",
@@ -1340,20 +1322,20 @@
           "type": "L02",
           "words": ["book", "read-masen"],
           "trains": "masen",
-          "choiceTrains": ["masen", "amari"],
-          "jp": "ほんをよみません",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "本を読みません",
           "choices": [
             {
               "id": "Saya tidak membaca buku.",
               "en": "I don't read books."
             },
             {
-              "id": "Saya tidak menonton TV.",
-              "en": "I don't watch TV."
-            },
-            {
               "id": "Saya jarang membaca buku.",
               "en": "I don't read much."
+            },
+            {
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             }
           ],
           "answer": 0,
@@ -1368,8 +1350,8 @@
             "id": "Saya belajar sekitar satu jam.",
             "en": "I study for about an hour."
           },
-          "tokens": ["いち", "じかん", "くらい", "べんきょうします"],
-          "distractors": ["あく"],
+          "tokens": ["一", "時間", "くらい", "勉強します"],
+          "distractors": ["始まる"],
           "key": "two-179-l06"
         },
         {
@@ -1391,7 +1373,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["hours-time"],
-          "jp": "じかん",
+          "jp": "時間",
           "choices": [
             {
               "id": "waktu, jam (lama)",
@@ -1413,7 +1395,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["now-t"],
-          "jp": "いま",
+          "jp": "今",
           "choices": [
             {
               "id": "sekarang",
@@ -1440,8 +1422,8 @@
             "id": "Saya istirahat sekitar dua jam.",
             "en": "I rest for about two hours."
           },
-          "tokens": ["に", "じかん", "くらい", "やすみます"],
-          "distractors": ["しまる"],
+          "tokens": ["二", "時間", "くらい", "休みます"],
+          "distractors": ["今"],
           "key": "two-206-l06"
         },
         {
@@ -1454,7 +1436,7 @@
           "accept": [
             "^(?:みせ|店)は(?:ごご|午後)(?:はち|8|八)(?:じ|時)ごろ(?:しまります|閉まります)$"
           ],
-          "example": "みせはごごはちじごろしまります",
+          "example": "店は午後八時ごろ閉まります",
           "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
           "key": "two-207-l07"
         },
@@ -1463,15 +1445,15 @@
           "type": "L06",
           "words": ["six", "hour-o", "wake-masu"],
           "trains": "goro",
-          "jp": "ろくじごろおきます",
+          "jp": "六時ごろ起きます",
           "meaning": {
             "id": "Saya bangun sekitar jam enam.",
             "en": "I get up around six."
           },
           "decoys": [
             {
-              "id": "Senin",
-              "en": "Monday"
+              "id": "mulai",
+              "en": "to begin"
             }
           ],
           "key": "two-208-l06j"
@@ -1481,15 +1463,15 @@
           "type": "L06",
           "words": ["one", "hours-time", "study-masu"],
           "trains": "goro",
-          "jp": "いちじかんくらいべんきょうします",
+          "jp": "一時間くらい勉強します",
           "meaning": {
             "id": "Saya belajar sekitar satu jam.",
             "en": "I study for about an hour."
           },
           "decoys": [
             {
-              "id": "buka",
-              "en": "to open"
+              "id": "mulai",
+              "en": "to begin"
             }
           ],
           "key": "two-210-l06j"
@@ -1504,25 +1486,21 @@
             "id": "Saya bangun sekitar jam enam.",
             "en": "I get up around six."
           },
-          "choices": [
-            "ろくじごろおきます",
-            "いちじかんくらいべんきょうします",
-            "いつもろくじにおきます"
-          ],
+          "choices": ["六時ごろ起きます", "二時間くらい休みます", "いつも六時に起きます"],
           "answer": 0,
           "key": "two-214-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that-n", "shop", "what-kind"],
-          "trains": "donna",
+          "words": ["ramen", "delicious"],
+          "trains": "i-adj",
           "meaning": {
-            "id": "Toko itu toko seperti apa?",
-            "en": "What kind of shop is that?"
+            "id": "Ramennya enak.",
+            "en": "The ramen is tasty."
           },
-          "before": "そのみせ",
-          "after": "どんなみせですか",
+          "before": "ラーメン",
+          "after": "おいしいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-220-l09"
@@ -1536,8 +1514,8 @@
             "id": "Saya tidak menonton TV.",
             "en": "I don't watch TV."
           },
-          "tokens": ["テレビ", "を", "みません"],
-          "distractors": ["あく"],
+          "tokens": ["テレビ", "を", "見ません"],
+          "distractors": ["時間"],
           "key": "two-211-l06"
         },
         {
@@ -1548,21 +1526,21 @@
             "id": "waktu, jam (lama)",
             "en": "time, hours"
           },
-          "choices": ["じかん", "いま", "すいようび"],
+          "choices": ["時間", "今", "水曜日"],
           "answer": 0,
           "key": "two-217-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["supermarket", "fruit", "cheap"],
-          "trains": "part",
+          "words": ["that-n", "shop", "what-kind"],
+          "trains": "donna",
           "meaning": {
-            "id": "Buah di supermarket murah.",
-            "en": "Fruit is cheap at the supermarket."
+            "id": "Toko itu toko seperti apa?",
+            "en": "What kind of shop is that?"
           },
-          "before": "スーパー",
-          "after": "くだものがやすいです",
+          "before": "その店",
+          "after": "どんな店ですか",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-224-l09"
@@ -1570,14 +1548,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["book", "read-masen"],
+          "words": ["breakfast", "eat-masen"],
           "trains": "masen",
           "meaning": {
-            "id": "Saya tidak membaca buku.",
-            "en": "I don't read books."
+            "id": "Saya tidak sarapan.",
+            "en": "I don't eat breakfast."
           },
-          "tokens": ["ほん", "を", "よみません"],
-          "distractors": ["しまる"],
+          "tokens": ["朝ご飯", "を", "食べません"],
+          "distractors": ["始まる"],
           "key": "two-213-l06"
         },
         {
@@ -1589,27 +1567,178 @@
             "id": "Tokonya tutup sekitar jam delapan malam.",
             "en": "The shop closes around 8 p.m."
           },
-          "tokens": ["みせ", "は", "ごご", "はち", "じ", "ごろ", "しまります"],
-          "distractors": ["じかん"],
-          "key": "two-247-l06"
+          "tokens": ["店", "は", "午後", "八", "時", "ごろ", "閉まります"],
+          "distractors": ["開く"],
+          "key": "two-252-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["two", "hours-time", "rest-masu"],
           "trains": "goro",
-          "jp": "にじかんくらいやすみます",
+          "jp": "二時間くらい休みます",
           "meaning": {
             "id": "Saya istirahat sekitar dua jam.",
             "en": "I rest for about two hours."
           },
           "decoys": [
             {
-              "id": "tutup",
-              "en": "to close"
+              "id": "sekarang",
+              "en": "now"
             }
           ],
-          "key": "two-248-l06j"
+          "key": "two-253-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["book", "read-masen"],
+          "trains": "masen",
+          "meaning": {
+            "id": "Saya tidak membaca buku.",
+            "en": "I don't read books."
+          },
+          "tokens": ["本", "を", "読みません"],
+          "distractors": ["時間"],
+          "key": "two-254-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["six", "hour-o", "wake-masu"],
+          "trains": "goro",
+          "choiceTrains": ["goro", "freq"],
+          "jp": "六時ごろ起きます",
+          "choices": [
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            },
+            {
+              "id": "Saya istirahat sekitar dua jam.",
+              "en": "I rest for about two hours."
+            },
+            {
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
+            }
+          ],
+          "answer": 0,
+          "key": "two-261-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "trains": "goro",
+          "jp": "店は午後八時ごろ閉まります",
+          "meaning": {
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
+          },
+          "decoys": [
+            {
+              "id": "Senin",
+              "en": "Monday"
+            }
+          ],
+          "key": "two-255-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tv", "watch-masen"],
+          "trains": "masen",
+          "choiceTrains": ["freq", "amari"],
+          "meaning": {
+            "id": "Saya tidak menonton TV.",
+            "en": "I don't watch TV."
+          },
+          "choices": ["テレビを見ません", "ときどきテレビを見ます", "あまりテレビを見ません"],
+          "answer": 0,
+          "key": "two-262-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["morning-t"],
+          "jp": "朝",
+          "choices": [
+            {
+              "id": "pagi",
+              "en": "morning"
+            },
+            {
+              "id": "sekarang",
+              "en": "now"
+            },
+            {
+              "id": "Sabtu",
+              "en": "Saturday"
+            }
+          ],
+          "answer": 0,
+          "key": "two-264-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
+          "choiceTrains": ["freq", "amari"],
+          "jp": "あまりテレビを見ません",
+          "choices": [
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            },
+            {
+              "id": "Kadang-kadang saya menonton TV.",
+              "en": "I sometimes watch TV."
+            },
+            {
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
+            }
+          ],
+          "answer": 0,
+          "key": "two-269-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["now-t"],
+          "meaning": {
+            "id": "sekarang",
+            "en": "now"
+          },
+          "choices": ["今", "時間", "日曜日"],
+          "answer": 0,
+          "key": "two-265-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["six", "hour-o", "wake-masu"],
+          "trains": "goro",
+          "choiceTrains": ["goro", "freq"],
+          "jp": "六時ごろ起きます",
+          "choices": [
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            },
+            {
+              "id": "Saya istirahat sekitar dua jam.",
+              "en": "I rest for about two hours."
+            },
+            {
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
+            }
+          ],
+          "answer": 0,
+          "key": "two-263-l03"
         },
         {
           "kind": "drill",
@@ -1620,192 +1749,83 @@
             "id": "Saya jarang menonton TV.",
             "en": "I don't watch much TV."
           },
-          "tokens": ["あまり", "テレビ", "を", "みません"],
-          "distractors": ["あく"],
-          "key": "two-249-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["six", "hour-o", "wake-masu"],
-          "trains": "goro",
-          "choiceTrains": ["goro", "freq"],
-          "jp": "ろくじごろおきます",
-          "choices": [
-            {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
-            },
-            {
-              "id": "Saya belajar sekitar satu jam.",
-              "en": "I study for about an hour."
-            },
-            {
-              "id": "Saya selalu bangun jam enam.",
-              "en": "I always get up at six."
-            }
-          ],
-          "answer": 0,
-          "key": "two-256-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "trains": "goro",
-          "jp": "みせはごごはちじごろしまります",
-          "meaning": {
-            "id": "Tokonya tutup sekitar jam delapan malam.",
-            "en": "The shop closes around 8 p.m."
-          },
-          "decoys": [
-            {
-              "id": "sekarang",
-              "en": "now"
-            }
-          ],
-          "key": "two-250-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tv", "watch-masen"],
-          "trains": "masen",
-          "choiceTrains": ["masen", "freq"],
-          "meaning": {
-            "id": "Saya tidak menonton TV.",
-            "en": "I don't watch TV."
-          },
-          "choices": ["テレビをみません", "コーヒーをのみません", "ときどきテレビをみます"],
-          "answer": 0,
-          "key": "two-257-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["morning-t"],
-          "jp": "あさ",
-          "choices": [
-            {
-              "id": "pagi",
-              "en": "morning"
-            },
-            {
-              "id": "sekarang",
-              "en": "now"
-            },
-            {
-              "id": "Sabtu",
-              "en": "Saturday"
-            }
-          ],
-          "answer": 0,
-          "key": "two-259-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["not-much", "tv", "watch-masen"],
-          "trains": "amari",
-          "choiceTrains": ["amari", "freq"],
-          "jp": "あまりテレビをみません",
-          "choices": [
-            {
-              "id": "Saya jarang menonton TV.",
-              "en": "I don't watch much TV."
-            },
-            {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
-            },
-            {
-              "id": "Kadang-kadang saya menonton TV.",
-              "en": "I sometimes watch TV."
-            }
-          ],
-          "answer": 0,
-          "key": "two-264-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["now-t"],
-          "meaning": {
-            "id": "sekarang",
-            "en": "now"
-          },
-          "choices": ["いま", "じかん", "にちようび"],
-          "answer": 0,
-          "key": "two-260-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["six", "hour-o", "wake-masu"],
-          "trains": "goro",
-          "choiceTrains": ["goro", "freq"],
-          "jp": "ろくじごろおきます",
-          "choices": [
-            {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
-            },
-            {
-              "id": "Saya belajar sekitar satu jam.",
-              "en": "I study for about an hour."
-            },
-            {
-              "id": "Saya selalu bangun jam enam.",
-              "en": "I always get up at six."
-            }
-          ],
-          "answer": 0,
-          "key": "two-258-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["not-much", "coffee", "drink-masen"],
-          "trains": "amari",
-          "meaning": {
-            "id": "Saya jarang minum kopi.",
-            "en": "I don't drink much coffee."
-          },
-          "tokens": ["あまり", "コーヒー", "を", "のみません"],
-          "distractors": ["はじまる"],
-          "key": "two-293-l06"
+          "tokens": ["あまり", "テレビ", "を", "見ません"],
+          "distractors": ["時間"],
+          "key": "two-298-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["every-day", "study-masu"],
           "trains": "freq",
-          "jp": "まいにちべんきょうします",
+          "jp": "毎日勉強します",
           "meaning": {
             "id": "Saya belajar setiap hari.",
             "en": "I study every day."
           },
           "decoys": [
             {
-              "id": "selesai",
-              "en": "to end"
+              "id": "mulai",
+              "en": "to begin"
             }
           ],
-          "key": "two-294-l06j"
+          "key": "two-299-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "あまりコーヒーを飲みません",
+          "choices": [
+            {
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
+            },
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            },
+            {
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
+            }
+          ],
+          "answer": 0,
+          "key": "two-307-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["always", "six", "hour-o", "wake-masu"],
+          "trains": "freq",
+          "jp": "いつも六時に起きます",
+          "meaning": {
+            "id": "Saya selalu bangun jam enam.",
+            "en": "I always get up at six."
+          },
+          "decoys": [
+            {
+              "id": "mulai",
+              "en": "to begin"
+            }
+          ],
+          "key": "two-301-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["book", "read-masen"],
           "trains": "masen",
-          "choiceTrains": ["masen", "amari"],
+          "choiceTrains": ["amari", "masen"],
           "meaning": {
             "id": "Saya tidak membaca buku.",
             "en": "I don't read books."
           },
-          "choices": ["ほんをよみません", "テレビをみません", "あまりほんをよみません"],
+          "choices": ["本を読みません", "あまり本を読みません", "テレビを見ません"],
           "answer": 0,
-          "key": "two-303-l04"
+          "key": "two-308-l04"
         },
         {
           "kind": "drill",
@@ -1816,25 +1836,25 @@
             "id": "Saya jarang membaca buku.",
             "en": "I don't read much."
           },
-          "tokens": ["あまり", "ほん", "を", "よみません"],
-          "distractors": ["しまる"],
-          "key": "two-295-l06"
+          "tokens": ["あまり", "本", "を", "読みません"],
+          "distractors": ["時間"],
+          "key": "two-302-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["not-much", "coffee", "drink-masen"],
-          "trains": "amari",
-          "choiceTrains": [null, "amari"],
-          "jp": "あまりコーヒーをのみません",
+          "type": "L03",
+          "words": ["tv", "watch-masen"],
+          "trains": "masen",
+          "choiceTrains": ["freq", "amari"],
+          "jp": "テレビを見ません",
           "choices": [
             {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
+              "id": "Kadang-kadang saya menonton TV.",
+              "en": "I sometimes watch TV."
             },
             {
               "id": "Saya jarang menonton TV.",
@@ -1842,49 +1862,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-302-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["always", "six", "hour-o", "wake-masu"],
-          "trains": "freq",
-          "jp": "いつもろくじにおきます",
-          "meaning": {
-            "id": "Saya selalu bangun jam enam.",
-            "en": "I always get up at six."
-          },
-          "decoys": [
-            {
-              "id": "Senin",
-              "en": "Monday"
-            }
-          ],
-          "key": "two-296-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tv", "watch-masen"],
-          "trains": "masen",
-          "choiceTrains": ["masen", "freq"],
-          "jp": "テレビをみません",
-          "choices": [
-            {
-              "id": "Saya tidak menonton TV.",
-              "en": "I don't watch TV."
-            },
-            {
-              "id": "Saya tidak minum kopi.",
-              "en": "I don't drink coffee."
-            },
-            {
-              "id": "Kadang-kadang saya menonton TV.",
-              "en": "I sometimes watch TV."
-            }
-          ],
-          "answer": 0,
-          "key": "two-304-l03"
+          "key": "two-309-l03"
         },
         {
           "kind": "drill",
@@ -1894,15 +1872,15 @@
             "id": "mulai",
             "en": "to begin"
           },
-          "choices": ["はじまる", "しまる", "きる"],
+          "choices": ["始まる", "閉まる", "着る"],
           "answer": 0,
-          "key": "two-306-l04"
+          "key": "two-311-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["morning-t"],
-          "jp": "あさ",
+          "jp": "朝",
           "choices": [
             {
               "id": "pagi",
@@ -1918,13 +1896,13 @@
             }
           ],
           "answer": 0,
-          "key": "two-307-l02"
+          "key": "two-312-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["noon"],
-          "jp": "ひる",
+          "jp": "昼",
           "choices": [
             {
               "id": "siang",
@@ -1940,25 +1918,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-305-l03"
+          "key": "two-310-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["not-much", "tv", "watch-masen"],
           "trains": "amari",
-          "choiceTrains": ["amari", "freq"],
+          "choiceTrains": ["freq", "amari"],
           "meaning": {
             "id": "Saya jarang menonton TV.",
             "en": "I don't watch much TV."
           },
           "choices": [
-            "あまりテレビをみません",
-            "あまりコーヒーをのみません",
-            "ときどきテレビをみます"
+            "あまりテレビを見ません",
+            "ときどきテレビを見ます",
+            "あまりコーヒーを飲みません"
           ],
           "answer": 0,
-          "key": "two-311-l04"
+          "key": "two-316-l04"
         }
       ],
       "sessions": [
@@ -1978,7 +1956,7 @@
                 {
                   "pattern": "goro",
                   "words": ["six", "hour-o", "wake-masu"],
-                  "jp": "ろくじごろおきます",
+                  "jp": "六時ごろ起きます",
                   "meaning": {
                     "id": "Saya bangun sekitar jam enam.",
                     "en": "I get up around six."
@@ -1987,7 +1965,7 @@
                 {
                   "pattern": "goro",
                   "words": ["one", "hours-time", "study-masu"],
-                  "jp": "いちじかんくらいべんきょうします",
+                  "jp": "一時間くらい勉強します",
                   "meaning": {
                     "id": "Saya belajar sekitar satu jam.",
                     "en": "I study for about an hour."
@@ -2037,35 +2015,35 @@
             }
           ],
           "exercises": [
-            "two-247-l06",
+            "two-252-l06",
             "carrier-kan",
-            "two-248-l06j",
+            "two-253-l06j",
             "verb-words",
-            "two-249-l06",
-            "two-256-l02",
-            "two-250-l06j",
-            "two-257-l04",
-            "two-259-l03",
-            "two-264-l02",
-            "two-260-l04",
-            "two-258-l03"
+            "two-254-l06",
+            "two-261-l02",
+            "two-255-l06j",
+            "two-262-l04",
+            "two-264-l03",
+            "two-269-l02",
+            "two-265-l04",
+            "two-263-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-293-l06",
+            "two-298-l06",
             "polite-words",
-            "two-294-l06j",
-            "two-303-l04",
-            "two-295-l06",
-            "two-302-l02",
-            "two-296-l06j",
-            "two-304-l03",
-            "two-306-l04",
+            "two-299-l06j",
             "two-307-l02",
-            "two-305-l03",
-            "two-311-l04"
+            "two-301-l06j",
+            "two-308-l04",
+            "two-302-l06",
+            "two-309-l03",
+            "two-311-l04",
+            "two-312-l02",
+            "two-310-l03",
+            "two-316-l04"
           ]
         }
       ]
@@ -2099,7 +2077,7 @@
             {
               "pattern": "itsu",
               "words": ["day-off", "when-q"],
-              "jp": "やすみはいつですか",
+              "jp": "休みはいつですか",
               "meaning": {
                 "id": "Liburnya kapan?",
                 "en": "When is your day off?"
@@ -2108,7 +2086,7 @@
             {
               "pattern": null,
               "words": ["sun"],
-              "jp": "にちようびです",
+              "jp": "日曜日です",
               "meaning": {
                 "id": "Hari Minggu.",
                 "en": "It's Sunday."
@@ -2125,7 +2103,7 @@
             {
               "pattern": "itsu",
               "words": ["when-q", "begin-masu"],
-              "jp": "いつはじまりますか",
+              "jp": "いつ始まりますか",
               "meaning": {
                 "id": "Kapan mulainya?",
                 "en": "When does it start?"
@@ -2134,7 +2112,7 @@
             {
               "pattern": null,
               "words": ["now-t", "begin-masu"],
-              "jp": "いまはじまります",
+              "jp": "今始まります",
               "meaning": {
                 "id": "Mulai sekarang.",
                 "en": "It starts now."
@@ -2146,7 +2124,7 @@
               {
                 "pattern": "itsu",
                 "words": ["when-q", "begin-masu"],
-                "jp": "いつはじまりますか",
+                "jp": "いつ始まりますか",
                 "meaning": {
                   "id": "Kapan mulainya?",
                   "en": "When does it start?"
@@ -2155,7 +2133,7 @@
               {
                 "pattern": null,
                 "words": ["now-t", "begin-masu"],
-                "jp": "いまはじまります",
+                "jp": "今始まります",
                 "meaning": {
                   "id": "Mulai sekarang.",
                   "en": "It starts now."
@@ -2166,7 +2144,7 @@
               {
                 "pattern": "itsu",
                 "words": ["day-off", "when-q"],
-                "jp": "やすみはいつですか",
+                "jp": "休みはいつですか",
                 "meaning": {
                   "id": "Liburnya kapan?",
                   "en": "When is your day off?"
@@ -2175,7 +2153,7 @@
               {
                 "pattern": null,
                 "words": ["now-t", "begin-masu"],
-                "jp": "いまはじまります",
+                "jp": "今始まります",
                 "meaning": {
                   "id": "Mulai sekarang.",
                   "en": "It starts now."
@@ -2186,7 +2164,7 @@
               {
                 "pattern": "itsu",
                 "words": ["when-q", "begin-masu"],
-                "jp": "いつはじまりますか",
+                "jp": "いつ始まりますか",
                 "meaning": {
                   "id": "Kapan mulainya?",
                   "en": "When does it start?"
@@ -2195,7 +2173,7 @@
               {
                 "pattern": null,
                 "words": ["sun"],
-                "jp": "にちようびです",
+                "jp": "日曜日です",
                 "meaning": {
                   "id": "Hari Minggu.",
                   "en": "It's Sunday."
@@ -2213,7 +2191,7 @@
             "en": "Ask when the day off is."
           },
           "accept": ["^(?:やすみ|休み)は(?:いつ)ですか$"],
-          "example": "やすみはいつですか",
+          "example": "休みはいつですか",
           "words": ["day-off", "when-q"]
         },
         {
@@ -2232,7 +2210,7 @@
           "words": ["book", "read-masen"],
           "trains": "masen",
           "choiceTrains": ["masen", "amari"],
-          "jp": "ほんをよみません",
+          "jp": "本を読みません",
           "choices": [
             {
               "id": "Saya tidak membaca buku.",
@@ -2248,20 +2226,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-342-l03"
+          "key": "three-347-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sometimes", "tv", "watch-masu"],
-          "trains": "freq",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
           "meaning": {
-            "id": "Kadang-kadang saya menonton TV.",
-            "en": "I sometimes watch TV."
+            "id": "Saya jarang minum kopi.",
+            "en": "I don't drink much coffee."
           },
-          "tokens": ["ときどき", "テレビ", "を", "みます"],
-          "distractors": ["あさって"],
-          "key": "three-343-l06"
+          "tokens": ["あまり", "コーヒー", "を", "飲みません"],
+          "distractors": ["毎月"],
+          "key": "three-348-l06"
         },
         {
           "kind": "drill",
@@ -2269,7 +2247,7 @@
           "words": ["not-much", "book", "read-masen"],
           "trains": "amari",
           "choiceTrains": ["amari", "masen"],
-          "jp": "あまりほんをよみません",
+          "jp": "あまり本を読みません",
           "choices": [
             {
               "id": "Saya jarang membaca buku.",
@@ -2285,7 +2263,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-344-l02"
+          "key": "three-349-l02"
         },
         {
           "kind": "drill",
@@ -2307,7 +2285,68 @@
             }
           ],
           "answer": 0,
-          "key": "three-346-l03"
+          "key": "three-351-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sometimes", "tv", "watch-masu"],
+          "trains": "freq",
+          "meaning": {
+            "id": "Kadang-kadang saya menonton TV.",
+            "en": "I sometimes watch TV."
+          },
+          "tokens": ["ときどき", "テレビ", "を", "見ます"],
+          "distractors": ["毎月"],
+          "key": "three-354-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["six", "hour-o", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "六時に食べます",
+          "choices": [
+            {
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
+            },
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
+            },
+            {
+              "id": "Setiap malam saya tidur jam sepuluh.",
+              "en": "I go to bed at ten every night."
+            }
+          ],
+          "answer": 0,
+          "key": "three-355-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
+          "choiceTrains": ["freq", "amari"],
+          "jp": "あまりテレビを見ません",
+          "choices": [
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            },
+            {
+              "id": "Kadang-kadang saya menonton TV.",
+              "en": "I sometimes watch TV."
+            },
+            {
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
+            }
+          ],
+          "answer": 0,
+          "key": "three-353-l03"
         },
         {
           "kind": "drill",
@@ -2318,70 +2357,9 @@
             "id": "Saya selalu bangun jam enam.",
             "en": "I always get up at six."
           },
-          "tokens": ["いつも", "ろく", "じ", "に", "おきます"],
-          "distractors": ["ごご"],
-          "key": "three-349-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["six", "hour-o", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["goro", "freq"],
-          "jp": "ろくじにたべます",
-          "choices": [
-            {
-              "id": "Saya makan jam enam.",
-              "en": "I eat at six."
-            },
-            {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
-            },
-            {
-              "id": "Saya selalu bangun jam enam.",
-              "en": "I always get up at six."
-            }
-          ],
-          "answer": 0,
-          "key": "three-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["not-much", "tv", "watch-masen"],
-          "trains": "amari",
-          "choiceTrains": ["amari", "freq"],
-          "jp": "あまりテレビをみません",
-          "choices": [
-            {
-              "id": "Saya jarang menonton TV.",
-              "en": "I don't watch much TV."
-            },
-            {
-              "id": "Saya jarang minum kopi.",
-              "en": "I don't drink much coffee."
-            },
-            {
-              "id": "Kadang-kadang saya menonton TV.",
-              "en": "I sometimes watch TV."
-            }
-          ],
-          "answer": 0,
-          "key": "three-348-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ten", "hour-o", "gofun"],
-          "trains": "ji",
-          "meaning": {
-            "id": "Jam sepuluh lewat lima.",
-            "en": "It's five past ten."
-          },
-          "tokens": ["じゅう", "じ", "ごふん", "です"],
-          "distractors": ["おととい"],
-          "key": "three-355-l06"
+          "tokens": ["いつも", "六", "時", "に", "起きます"],
+          "distractors": ["あさって"],
+          "key": "three-360-l06"
         },
         {
           "kind": "drill",
@@ -2403,7 +2381,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-347-l02"
+          "key": "three-352-l02"
         },
         {
           "kind": "drill",
@@ -2425,38 +2403,38 @@
             }
           ],
           "answer": 0,
-          "key": "three-352-l03"
+          "key": "three-357-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["six", "hour-o", "half"],
+          "words": ["ten", "hour-o", "gofun"],
           "trains": "ji",
           "meaning": {
-            "id": "Jam setengah tujuh.",
-            "en": "It's half past six."
+            "id": "Jam sepuluh lewat lima.",
+            "en": "It's five past ten."
           },
-          "tokens": ["ろく", "じ", "はん", "です"],
-          "distractors": ["あさって"],
-          "key": "three-361-l06"
+          "tokens": ["十", "時", "五分", "です"],
+          "distractors": ["まいしゅう"],
+          "key": "three-366-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["summer-break", "when-q"],
           "trains": "itsu",
-          "jp": "なつやすみはいつからですか",
+          "jp": "夏休みはいつからですか",
           "meaning": {
             "id": "Libur musim panas mulai kapan?",
             "en": "When does summer break start?"
           },
           "decoys": [
             {
-              "id": "Senin",
-              "en": "Monday"
+              "id": "Selasa",
+              "en": "Tuesday"
             }
           ],
-          "key": "three-384-l06j"
+          "key": "three-389-l06j"
         },
         {
           "kind": "drill",
@@ -2467,27 +2445,27 @@
             "id": "Kapan mulainya?",
             "en": "When does it start?"
           },
-          "tokens": ["いつ", "はじまります", "か"],
-          "distractors": ["まいつき"],
-          "key": "three-385-l06"
+          "tokens": ["いつ", "始まります", "か"],
+          "distractors": ["毎月"],
+          "key": "three-390-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "jp": "なんじにたべますか",
+          "words": ["child", "five", "age-o"],
+          "trains": "age",
+          "jp": "子どもは五さいです",
           "meaning": {
-            "id": "Jam berapa kamu makan?",
-            "en": "What time do you eat?"
+            "id": "Anak itu umur lima tahun.",
+            "en": "The child is five."
           },
           "decoys": [
             {
-              "id": "kapan",
-              "en": "when"
+              "id": "libur",
+              "en": "day off"
             }
           ],
-          "key": "three-386-l06j"
+          "key": "three-391-l06j"
         },
         {
           "kind": "drill",
@@ -2497,10 +2475,108 @@
             "id": "Hari Minggu.",
             "en": "It's Sunday."
           },
-          "choices": ["にちようびです", "どようびからにちようびまでです", "にちようびじゃないです"],
+          "choices": ["日曜日です", "土曜日から日曜日までです", "日曜日じゃないです"],
           "answer": 0,
           "choiceTrains": ["kara"],
-          "key": "three-391-l04"
+          "key": "three-396-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "jp": "何時に食べますか",
+          "meaning": {
+            "id": "Jam berapa kamu makan?",
+            "en": "What time do you eat?"
+          },
+          "decoys": [
+            {
+              "id": "setiap bulan",
+              "en": "every month"
+            }
+          ],
+          "key": "three-393-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "trains": "goro",
+          "meaning": {
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
+          },
+          "choices": [
+            "店は午後八時ごろ閉まります",
+            "店は午前十時から午後八時までです",
+            "店は午後八時ごろ閉まりません"
+          ],
+          "answer": 0,
+          "choiceTrains": ["kara"],
+          "key": "three-400-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["six", "hour-o", "half"],
+          "trains": "ji",
+          "meaning": {
+            "id": "Jam setengah tujuh.",
+            "en": "It's half past six."
+          },
+          "tokens": ["六", "時", "半", "です"],
+          "distractors": ["休み"],
+          "key": "three-394-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["two-days-ago"],
+          "meaning": {
+            "id": "kemarin lusa",
+            "en": "day before yesterday"
+          },
+          "choices": ["おととい", "夏休み", "まいしゅう"],
+          "answer": 0,
+          "key": "three-403-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["day-off", "when-q"],
+          "trains": "itsu",
+          "meaning": {
+            "id": "Liburnya kapan?",
+            "en": "When is your day off?"
+          },
+          "tokens": ["休み", "は", "いつ", "ですか"],
+          "distractors": ["夏休み"],
+          "key": "three-422-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["when", "ji"],
+          "jp": "何時に食べますか",
+          "choices": [
+            {
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
+            },
+            {
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
+            },
+            {
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-431-l02"
         },
         {
           "kind": "drill",
@@ -2518,123 +2594,25 @@
               "en": "every week"
             }
           ],
-          "key": "three-388-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "trains": "goro",
-          "meaning": {
-            "id": "Tokonya tutup sekitar jam delapan malam.",
-            "en": "The shop closes around 8 p.m."
-          },
-          "choices": [
-            "みせはごごはちじごろしまります",
-            "みせはごぜんじゅうじからごごはちじまでです",
-            "みせはごごはちじごろしまりません"
-          ],
-          "answer": 0,
-          "choiceTrains": ["kara"],
-          "key": "three-395-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["six", "hour-o", "eat-masu"],
-          "trains": "when",
-          "meaning": {
-            "id": "Saya makan jam enam.",
-            "en": "I eat at six."
-          },
-          "tokens": ["ろく", "じ", "に", "たべます"],
-          "distractors": ["いつ"],
-          "key": "three-389-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["two-days-ago"],
-          "meaning": {
-            "id": "kemarin lusa",
-            "en": "day before yesterday"
-          },
-          "choices": ["おととい", "なつやすみ", "まいしゅう"],
-          "answer": 0,
-          "key": "three-398-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["day-off", "when-q"],
-          "trains": "itsu",
-          "meaning": {
-            "id": "Liburnya kapan?",
-            "en": "When is your day off?"
-          },
-          "tokens": ["やすみ", "は", "いつ", "ですか"],
-          "distractors": ["おととい"],
-          "key": "three-417-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["ji", "ask"],
-          "jp": "なんじにたべますか",
-          "choices": [
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            },
-            {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
-            },
-            {
-              "id": "Apakah kamu makan bekal?",
-              "en": "Do you eat a boxed lunch?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-426-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["way-out", "where"],
-          "trains": "doko",
-          "jp": "でぐちはどこですか",
-          "meaning": {
-            "id": "Pintu keluarnya di mana?",
-            "en": "Where is the exit?"
-          },
-          "decoys": [
-            {
-              "id": "kapan",
-              "en": "when"
-            }
-          ],
-          "key": "three-418-l06j"
+          "key": "three-423-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["not-much", "coffee", "drink-masen"],
           "trains": "amari",
-          "choiceTrains": [null, "amari"],
+          "choiceTrains": ["amari", "masen"],
           "meaning": {
             "id": "Saya jarang minum kopi.",
             "en": "I don't drink much coffee."
           },
           "choices": [
-            "あまりコーヒーをのみません",
-            "きょうコーヒーをのみます",
-            "あまりテレビをみません"
+            "あまりコーヒーを飲みません",
+            "あまりテレビを見ません",
+            "コーヒーを飲みません"
           ],
           "answer": 0,
-          "key": "three-427-l04"
+          "key": "three-432-l04"
         },
         {
           "kind": "drill",
@@ -2645,15 +2623,15 @@
             "id": "Libur musim panas mulai kapan?",
             "en": "When does summer break start?"
           },
-          "tokens": ["なつやすみ", "は", "いつ", "からですか"],
-          "distractors": ["ごぜん"],
-          "key": "three-419-l06"
+          "tokens": ["夏休み", "は", "いつ", "からですか"],
+          "distractors": ["午後"],
+          "key": "three-424-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["night"],
-          "jp": "よる",
+          "jp": "夜",
           "choices": [
             {
               "id": "malam",
@@ -2669,28 +2647,28 @@
             }
           ],
           "answer": 0,
-          "key": "three-429-l03"
+          "key": "three-434-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["elevator", "way-in", "near", "aru-masu"],
           "trains": "wa-ni",
-          "jp": "エレベーターはいりぐちのちかくにあります",
+          "jp": "エレベーターは入口の近くにあります",
           "meaning": {
             "id": "Liftnya ada di dekat pintu masuk gedung.",
             "en": "The elevator is near the entrance."
           },
           "decoys": [
             {
-              "id": "setiap minggu",
-              "en": "every week"
+              "id": "kemarin lusa",
+              "en": "day before yesterday"
             }
           ],
-          "key": "three-420-l06j"
+          "key": "three-425-l06j"
         },
         {
-          "key": "three-432-l05",
+          "key": "three-437-l05",
           "kind": "match",
           "words": ["two-days-later", "every-week", "every-month", "day-off"]
         },
@@ -2699,24 +2677,24 @@
           "type": "L03",
           "words": ["not-much", "coffee", "drink-masen"],
           "trains": "amari",
-          "choiceTrains": [null, "amari"],
-          "jp": "あまりコーヒーをのみません",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "あまりコーヒーを飲みません",
           "choices": [
             {
               "id": "Saya jarang minum kopi.",
               "en": "I don't drink much coffee."
             },
             {
-              "id": "Hari ini saya minum kopi.",
-              "en": "I'll drink coffee today."
-            },
-            {
               "id": "Saya jarang menonton TV.",
               "en": "I don't watch much TV."
+            },
+            {
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             }
           ],
           "answer": 0,
-          "key": "three-428-l03"
+          "key": "three-433-l03"
         },
         {
           "kind": "drill",
@@ -2728,13 +2706,13 @@
           },
           "choices": ["いつ", "どこ", "どんな"],
           "answer": 0,
-          "key": "three-430-l04"
+          "key": "three-435-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["noon"],
-          "jp": "ひる",
+          "jp": "昼",
           "choices": [
             {
               "id": "siang",
@@ -2750,7 +2728,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-431-l02"
+          "key": "three-436-l02"
         },
         {
           "kind": "drill",
@@ -2758,7 +2736,7 @@
           "words": ["not-much", "book", "read-masen"],
           "trains": "amari",
           "choiceTrains": ["amari", "masen"],
-          "jp": "あまりほんをよみません",
+          "jp": "あまり本を読みません",
           "choices": [
             {
               "id": "Saya jarang membaca buku.",
@@ -2774,7 +2752,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-436-l03"
+          "key": "three-441-l03"
         }
       ],
       "sessions": [
@@ -2786,17 +2764,17 @@
           ],
           "exercises": [
             "day-words",
-            "three-342-l03",
-            "three-343-l06",
-            "three-344-l02",
-            "three-346-l03",
-            "three-349-l06",
-            "three-350-l02",
-            "three-348-l03",
-            "three-355-l06",
-            "three-347-l02",
-            "three-352-l03",
-            "three-361-l06"
+            "three-347-l03",
+            "three-348-l06",
+            "three-349-l02",
+            "three-351-l03",
+            "three-354-l06",
+            "three-355-l02",
+            "three-353-l03",
+            "three-360-l06",
+            "three-352-l02",
+            "three-357-l03",
+            "three-366-l06"
           ]
         },
         {
@@ -2815,7 +2793,7 @@
                 {
                   "pattern": "itsu",
                   "words": ["day-off", "when-q"],
-                  "jp": "やすみはいつですか",
+                  "jp": "休みはいつですか",
                   "meaning": {
                     "id": "Liburnya kapan?",
                     "en": "When is your day off?"
@@ -2824,7 +2802,7 @@
                 {
                   "pattern": null,
                   "words": ["sun"],
-                  "jp": "にちようびです",
+                  "jp": "日曜日です",
                   "meaning": {
                     "id": "Hari Minggu.",
                     "en": "It's Sunday."
@@ -2835,33 +2813,33 @@
           ],
           "exercises": [
             "itsu-guided",
-            "three-384-l06j",
+            "three-389-l06j",
             "itsu-listen",
-            "three-385-l06",
+            "three-390-l06",
             "every-words",
-            "three-386-l06j",
-            "three-391-l04",
-            "three-388-l06j",
-            "three-395-l04",
-            "three-389-l06",
-            "three-398-l04"
+            "three-391-l06j",
+            "three-396-l04",
+            "three-393-l06j",
+            "three-400-l04",
+            "three-394-l06",
+            "three-403-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-417-l06",
-            "three-426-l02",
-            "three-418-l06j",
-            "three-427-l04",
-            "three-419-l06",
-            "three-429-l03",
-            "three-420-l06j",
-            "three-432-l05",
-            "three-428-l03",
-            "three-430-l04",
+            "three-422-l06",
             "three-431-l02",
-            "three-436-l03"
+            "three-423-l06j",
+            "three-432-l04",
+            "three-424-l06",
+            "three-434-l03",
+            "three-425-l06j",
+            "three-437-l05",
+            "three-433-l03",
+            "three-435-l04",
+            "three-436-l02",
+            "three-441-l03"
           ]
         }
       ]
@@ -2881,7 +2859,7 @@
             {
               "pattern": "itsu",
               "words": ["summer-break", "when-q"],
-              "jp": "なつやすみはいつからですか",
+              "jp": "夏休みはいつからですか",
               "meaning": {
                 "id": "Libur musim panas mulai kapan?",
                 "en": "When does summer break start?"
@@ -2890,7 +2868,7 @@
             {
               "pattern": "kara",
               "words": ["summer-break", "eight", "month-o"],
-              "jp": "なつやすみははちがつからです",
+              "jp": "夏休みは八月からです",
               "meaning": {
                 "id": "Libur musim panas mulai bulan Agustus.",
                 "en": "Summer break starts in August."
@@ -2902,7 +2880,7 @@
               {
                 "pattern": "itsu",
                 "words": ["summer-break", "when-q"],
-                "jp": "なつやすみはいつからですか",
+                "jp": "夏休みはいつからですか",
                 "meaning": {
                   "id": "Libur musim panas mulai kapan?",
                   "en": "When does summer break start?"
@@ -2911,7 +2889,7 @@
               {
                 "pattern": "kara",
                 "words": ["summer-break", "eight", "month-o"],
-                "jp": "なつやすみははちがつからです",
+                "jp": "夏休みは八月からです",
                 "meaning": {
                   "id": "Libur musim panas mulai bulan Agustus.",
                   "en": "Summer break starts in August."
@@ -2922,7 +2900,7 @@
               {
                 "pattern": "itsu",
                 "words": ["day-off", "when-q"],
-                "jp": "やすみはいつですか",
+                "jp": "休みはいつですか",
                 "meaning": {
                   "id": "Liburnya kapan?",
                   "en": "When is your day off?"
@@ -2931,7 +2909,7 @@
               {
                 "pattern": "kara",
                 "words": ["summer-break", "eight", "month-o"],
-                "jp": "なつやすみははちがつからです",
+                "jp": "夏休みは八月からです",
                 "meaning": {
                   "id": "Libur musim panas mulai bulan Agustus.",
                   "en": "Summer break starts in August."
@@ -2942,7 +2920,7 @@
               {
                 "pattern": "itsu",
                 "words": ["summer-break", "when-q"],
-                "jp": "なつやすみはいつからですか",
+                "jp": "夏休みはいつからですか",
                 "meaning": {
                   "id": "Libur musim panas mulai kapan?",
                   "en": "When does summer break start?"
@@ -2951,7 +2929,7 @@
               {
                 "pattern": "kara",
                 "words": ["sat", "sun"],
-                "jp": "どようびからにちようびまでです",
+                "jp": "土曜日から日曜日までです",
                 "meaning": {
                   "id": "Dari Sabtu sampai Minggu.",
                   "en": "From Saturday to Sunday."
@@ -2969,7 +2947,7 @@
             "en": "Say from Saturday to Sunday."
           },
           "accept": ["^(?:どようび|土曜日|土曜)から(?:にちようび|日曜日|日曜)までです$"],
-          "example": "どようびからにちようびまでです",
+          "example": "土曜日から日曜日までです",
           "words": ["sat", "sun"]
         },
         {
@@ -2984,7 +2962,7 @@
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:2|に|二)(?:じかん|時間)くらい(?:やすみます|休みます)$",
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:2|に|二)(?:じかん|時間)ぐらい(?:やすみます|休みます)$"
           ],
-          "example": "にじかんくらいやすみます",
+          "example": "二時間くらい休みます",
           "words": ["self", "two", "hours-time", "rest-masu"]
         },
         {
@@ -2996,7 +2974,7 @@
             "en": "Ask when it starts."
           },
           "accept": ["^(?:いつ)(?:はじまります|始まります)か$"],
-          "example": "いつはじまりますか",
+          "example": "いつ始まりますか",
           "words": ["when-q", "begin-masu"]
         },
         {
@@ -3008,33 +2986,33 @@
             "id": "Libur musim panas mulai bulan Agustus.",
             "en": "Summer break starts in August."
           },
-          "tokens": ["なつやすみ", "は", "はち", "がつ", "からです"],
-          "distractors": ["ごご"],
-          "key": "four-470-l06"
+          "tokens": ["夏休み", "は", "八", "月", "からです"],
+          "distractors": ["午後"],
+          "key": "four-475-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["six", "hour-o", "eat-masu"],
           "trains": "when",
-          "choiceTrains": ["goro", "freq"],
-          "jp": "ろくじにたべます",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "六時に食べます",
           "choices": [
             {
               "id": "Saya makan jam enam.",
               "en": "I eat at six."
             },
             {
-              "id": "Saya bangun sekitar jam enam.",
-              "en": "I get up around six."
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             },
             {
-              "id": "Saya selalu bangun jam enam.",
-              "en": "I always get up at six."
+              "id": "Setiap malam saya tidur jam sepuluh.",
+              "en": "I go to bed at ten every night."
             }
           ],
           "answer": 0,
-          "key": "four-469-l03"
+          "key": "four-474-l03"
         },
         {
           "kind": "drill",
@@ -3042,15 +3020,15 @@
           "words": ["curry", "eat-masu"],
           "trains": "ask",
           "choiceTrains": ["when", null],
-          "jp": "カレーをたべますか",
+          "jp": "カレーを食べますか",
           "choices": [
             {
               "id": "Apakah kamu makan kari?",
               "en": "Do you eat curry?"
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             },
             {
               "id": "Besok saya makan kari.",
@@ -3058,7 +3036,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-471-l02"
+          "key": "four-476-l02"
         },
         {
           "kind": "drill",
@@ -3069,29 +3047,30 @@
             "id": "Libur musim panas mulai bulan Agustus.",
             "en": "Summer break starts in August."
           },
-          "before": "なつやすみ",
-          "after": "はちがつからです",
+          "before": "夏休み",
+          "after": "八月からです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-472-l09"
+          "key": "four-477-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "curry", "eat-masu"],
+          "words": ["six", "hour-o", "eat-masu"],
+          "trains": "when",
           "meaning": {
-            "id": "Besok saya makan kari.",
-            "en": "I'll eat curry tomorrow."
+            "id": "Saya makan jam enam.",
+            "en": "I eat at six."
           },
-          "tokens": ["あした", "カレー", "を", "たべます"],
-          "distractors": ["げつようび"],
-          "key": "four-476-l06"
+          "tokens": ["六", "時", "に", "食べます"],
+          "distractors": ["火曜日"],
+          "key": "four-481-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["tue"],
-          "jp": "かようび",
+          "jp": "火曜日",
           "choices": [
             {
               "id": "Selasa",
@@ -3107,13 +3086,13 @@
             }
           ],
           "answer": 0,
-          "key": "four-473-l03"
+          "key": "four-478-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["mon"],
-          "jp": "げつようび",
+          "jp": "月曜日",
           "choices": [
             {
               "id": "Senin",
@@ -3129,7 +3108,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-474-l02"
+          "key": "four-479-l02"
         },
         {
           "kind": "drill",
@@ -3141,9 +3120,93 @@
             "id": "Saya jarang membaca buku.",
             "en": "I don't read much."
           },
-          "choices": ["あまりほんをよみません", "あまりテレビをみません", "ほんをよみません"],
+          "choices": ["あまり本を読みません", "あまりテレビを見ません", "本を読みません"],
           "answer": 0,
-          "key": "four-498-l04"
+          "key": "four-503-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tomorrow", "curry", "eat-masu"],
+          "meaning": {
+            "id": "Besok saya makan kari.",
+            "en": "I'll eat curry tomorrow."
+          },
+          "tokens": ["明日", "カレー", "を", "食べます"],
+          "distractors": ["火曜日"],
+          "key": "four-504-l06"
+        },
+        {
+          "kind": "write",
+          "target": "kara",
+          "prompt": {
+            "id": "Tulis: “Libur musim panas mulai bulan Agustus.”",
+            "en": "Write: “Summer break starts in August.”"
+          },
+          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|8|八)(?:がつ|月)からです$"],
+          "example": "夏休みは八月からです",
+          "words": ["summer-break", "eight", "month-o"],
+          "key": "four-505-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["when", "ji"],
+          "jp": "何時に食べますか",
+          "choices": [
+            {
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
+            },
+            {
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
+            },
+            {
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-533-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["iru", "when"],
+          "jp": "はい、食べます",
+          "choices": [
+            {
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
+            },
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-534-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["pm"],
+          "meaning": {
+            "id": "siang, sore (p.m.)",
+            "en": "p.m."
+          },
+          "choices": ["午後", "午前", "はたち"],
+          "answer": 0,
+          "key": "four-506-l04"
         },
         {
           "kind": "drill",
@@ -3154,94 +3217,10 @@
             "id": "Saya makan malam jam delapan.",
             "en": "I have dinner at eight."
           },
-          "tokens": ["はち", "じ", "に", "ばんごはん", "を", "たべます"],
-          "distractors": ["かようび"],
-          "alternatives": [["ばんごはん", "を", "はち", "じ", "に", "たべます"]],
-          "key": "four-499-l06"
-        },
-        {
-          "kind": "write",
-          "target": "kara",
-          "prompt": {
-            "id": "Tulis: “Libur musim panas mulai bulan Agustus.”",
-            "en": "Write: “Summer break starts in August.”"
-          },
-          "accept": ["^(?:なつやすみ|夏休み)は(?:はち|8|八)(?:がつ|月)からです$"],
-          "example": "なつやすみははちがつからです",
-          "words": ["summer-break", "eight", "month-o"],
-          "key": "four-500-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nanji", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["ji", "ask"],
-          "jp": "なんじにたべますか",
-          "choices": [
-            {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
-            },
-            {
-              "id": "Jam berapa?",
-              "en": "What time is it?"
-            },
-            {
-              "id": "Apakah kamu makan bekal?",
-              "en": "Do you eat a boxed lunch?"
-            }
-          ],
-          "answer": 0,
-          "key": "four-529-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": [null, "iru"],
-          "jp": "はい、たべます",
-          "choices": [
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            },
-            {
-              "id": "Besok saya makan kari.",
-              "en": "I'll eat curry tomorrow."
-            },
-            {
-              "id": "Ya, ada.",
-              "en": "Yes, there is."
-            }
-          ],
-          "answer": 0,
-          "key": "four-530-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["pm"],
-          "meaning": {
-            "id": "siang, sore (p.m.)",
-            "en": "p.m."
-          },
-          "choices": ["ごご", "ごぜん", "はたち"],
-          "answer": 0,
-          "key": "four-501-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "coffee", "drink-masu"],
-          "meaning": {
-            "id": "Hari ini saya minum kopi.",
-            "en": "I'll drink coffee today."
-          },
-          "tokens": ["きょう", "コーヒー", "を", "のみます"],
-          "distractors": ["かようび"],
-          "key": "four-503-l06"
+          "tokens": ["八", "時", "に", "ばんごはん", "を", "食べます"],
+          "distractors": ["水曜日"],
+          "alternatives": [["ばんごはん", "を", "八", "時", "に", "食べます"]],
+          "key": "four-508-l06"
         },
         {
           "kind": "drill",
@@ -3249,20 +3228,16 @@
           "words": ["six", "hour-o", "wake-masu"],
           "trains": "goro",
           "choiceTrains": ["goro", "freq"],
-          "jp": "ろくじごろおきます",
-          "choices": [
-            "ろくじごろおきます",
-            "いちじかんくらいべんきょうします",
-            "いつもろくじにおきます"
-          ],
+          "jp": "六時ごろ起きます",
+          "choices": ["六時ごろ起きます", "二時間くらい休みます", "いつも六時に起きます"],
           "answer": 0,
-          "key": "four-532-l02j"
+          "key": "four-536-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["wed"],
-          "jp": "すいようび",
+          "jp": "水曜日",
           "choices": [
             {
               "id": "Rabu",
@@ -3278,40 +3253,37 @@
             }
           ],
           "answer": 0,
-          "key": "four-533-l03"
+          "key": "four-537-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["six", "hour-o", "eat-masu"],
-          "trains": "when",
-          "choiceTrains": ["goro", "freq"],
+          "words": ["mon"],
           "meaning": {
-            "id": "Saya makan jam enam.",
-            "en": "I eat at six."
+            "id": "Senin",
+            "en": "Monday"
           },
-          "choices": ["ろくじにたべます", "ろくじごろおきます", "いつもろくじにおきます"],
+          "choices": ["月曜日", "夏休み", "あさって"],
           "answer": 0,
-          "key": "four-502-l04"
+          "key": "four-509-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["birthday", "three", "month-o"],
-          "trains": "date",
+          "words": ["today", "coffee", "drink-masu"],
           "meaning": {
-            "id": "Ulang tahunku bulan Maret.",
-            "en": "My birthday is in March."
+            "id": "Hari ini saya minum kopi.",
+            "en": "I'll drink coffee today."
           },
-          "tokens": ["たんじょうび", "は", "さん", "がつ", "です"],
-          "distractors": ["もくようび"],
-          "key": "four-506-l06"
+          "tokens": ["今日", "コーヒー", "を", "飲みます"],
+          "distractors": ["午前"],
+          "key": "four-511-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["tue"],
-          "jp": "かようび",
+          "jp": "火曜日",
           "choices": [
             {
               "id": "Selasa",
@@ -3327,7 +3299,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-535-l02"
+          "key": "four-539-l02"
         }
       ],
       "sessions": [
@@ -3336,32 +3308,32 @@
           "exercises": [
             "mix-listen",
             "kara-transfer",
-            "four-470-l06",
-            "four-469-l03",
+            "four-475-l06",
+            "four-474-l03",
             "kurai-transfer",
-            "four-471-l02",
-            "four-472-l09",
-            "four-476-l06",
+            "four-476-l02",
+            "four-477-l09",
+            "four-481-l06",
             "itsu-transfer",
-            "four-473-l03",
-            "four-474-l02"
+            "four-478-l03",
+            "four-479-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-498-l04",
-            "four-499-l06",
-            "four-500-l07",
-            "four-529-l03",
-            "four-530-l02",
-            "four-501-l04",
-            "four-503-l06",
-            "four-532-l02j",
+            "four-503-l04",
+            "four-504-l06",
+            "four-505-l07",
             "four-533-l03",
-            "four-502-l04",
-            "four-506-l06",
-            "four-535-l02"
+            "four-534-l02",
+            "four-506-l04",
+            "four-508-l06",
+            "four-536-l02j",
+            "four-537-l03",
+            "four-509-l04",
+            "four-511-l06",
+            "four-539-l02"
           ]
         }
       ]
@@ -3385,7 +3357,7 @@
           "accept": [
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:かようび|火曜日|火曜)から(?:もくようび|木曜日|木曜)まで(?:やすみます|休みます)$"
           ],
-          "example": "かようびからもくようびまでやすみます",
+          "example": "火曜日から木曜日まで休みます",
           "words": ["self", "tue", "thu", "rest-masu"]
         },
         {
@@ -3400,7 +3372,7 @@
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|1|一)(?:じかん|時間)くらい(?:べんきょうします|勉強します)$",
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:いち|1|一)(?:じかん|時間)ぐらい(?:べんきょうします|勉強します)$"
           ],
-          "example": "いちじかんくらいべんきょうします",
+          "example": "一時間くらい勉強します",
           "words": ["self", "one", "hours-time", "study-masu"]
         },
         {
@@ -3412,7 +3384,7 @@
             "en": "Ask when summer break starts."
           },
           "accept": ["^(?:なつやすみ|夏休み)は(?:いつ)からですか$"],
-          "example": "なつやすみはいつからですか",
+          "example": "夏休みはいつからですか",
           "words": ["summer-break", "when-q"]
         },
         {
@@ -3422,7 +3394,7 @@
             {
               "pattern": "itsu",
               "words": ["day-off", "when-q"],
-              "jp": "やすみはいつですか",
+              "jp": "休みはいつですか",
               "meaning": {
                 "id": "Liburnya kapan?",
                 "en": "When is your day off?"
@@ -3431,7 +3403,7 @@
             {
               "pattern": null,
               "words": ["sun"],
-              "jp": "にちようびです",
+              "jp": "日曜日です",
               "meaning": {
                 "id": "Hari Minggu.",
                 "en": "It's Sunday."
@@ -3443,7 +3415,7 @@
               {
                 "pattern": "itsu",
                 "words": ["day-off", "when-q"],
-                "jp": "やすみはいつですか",
+                "jp": "休みはいつですか",
                 "meaning": {
                   "id": "Liburnya kapan?",
                   "en": "When is your day off?"
@@ -3452,7 +3424,7 @@
               {
                 "pattern": null,
                 "words": ["sun"],
-                "jp": "にちようびです",
+                "jp": "日曜日です",
                 "meaning": {
                   "id": "Hari Minggu.",
                   "en": "It's Sunday."
@@ -3463,7 +3435,7 @@
               {
                 "pattern": "itsu",
                 "words": ["day-off", "when-q"],
-                "jp": "やすみはいつですか",
+                "jp": "休みはいつですか",
                 "meaning": {
                   "id": "Liburnya kapan?",
                   "en": "When is your day off?"
@@ -3483,7 +3455,7 @@
               {
                 "pattern": "itsu",
                 "words": ["summer-break", "when-q"],
-                "jp": "なつやすみはいつからですか",
+                "jp": "夏休みはいつからですか",
                 "meaning": {
                   "id": "Libur musim panas mulai kapan?",
                   "en": "When does summer break start?"
@@ -3492,7 +3464,7 @@
               {
                 "pattern": null,
                 "words": ["sun"],
-                "jp": "にちようびです",
+                "jp": "日曜日です",
                 "meaning": {
                   "id": "Hari Minggu.",
                   "en": "It's Sunday."
@@ -3504,29 +3476,29 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["birthday", "nangatsu"],
+          "words": ["birthday", "three", "month-o"],
           "trains": "date",
           "meaning": {
-            "id": "Ulang tahunmu bulan apa?",
-            "en": "Which month is your birthday?"
+            "id": "Ulang tahunku bulan Maret.",
+            "en": "My birthday is in March."
           },
-          "tokens": ["たんじょうび", "は", "なんがつ", "ですか"],
-          "distractors": ["もくようび"],
-          "key": "palm-542-l06"
+          "tokens": ["たんじょうび", "は", "三", "月", "です"],
+          "distractors": ["月曜日"],
+          "key": "palm-547-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nanji", "eat-masu"],
+          "words": ["six", "hour-o", "eat-masu"],
           "trains": "when",
-          "choiceTrains": ["ji", "ask"],
+          "choiceTrains": ["freq", "freq"],
           "meaning": {
-            "id": "Jam berapa kamu makan?",
-            "en": "What time do you eat?"
+            "id": "Saya makan jam enam.",
+            "en": "I eat at six."
           },
-          "choices": ["なんじにたべますか", "なんじですか", "おべんとうをたべますか"],
+          "choices": ["六時に食べます", "毎朝六時に起きます", "まいばん十時に寝ます"],
           "answer": 0,
-          "key": "palm-544-l04"
+          "key": "palm-549-l04"
         },
         {
           "kind": "drill",
@@ -3534,15 +3506,15 @@
           "words": ["curry", "eat-masu"],
           "trains": "ask",
           "choiceTrains": ["when", null],
-          "jp": "カレーをたべますか",
+          "jp": "カレーを食べますか",
           "choices": [
             {
               "id": "Apakah kamu makan kari?",
               "en": "Do you eat curry?"
             },
             {
-              "id": "Jam berapa kamu makan?",
-              "en": "What time do you eat?"
+              "id": "Saya makan malam jam delapan.",
+              "en": "I have dinner at eight."
             },
             {
               "id": "Besok saya makan kari.",
@@ -3550,74 +3522,97 @@
             }
           ],
           "answer": 0,
-          "key": "palm-545-l03"
+          "key": "palm-550-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["coffee", "drink-masu"],
           "trains": "ask",
-          "choiceTrains": ["freq", null],
-          "jp": "コーヒーをのみますか",
+          "jp": "コーヒーを飲みますか",
           "choices": [
             {
               "id": "Apakah kamu minum kopi?",
               "en": "Do you drink coffee?"
             },
             {
-              "id": "Setiap pagi saya minum kopi.",
-              "en": "I drink coffee every morning."
-            },
-            {
               "id": "Siang hari saya minum kopi.",
               "en": "I drink coffee at noon."
+            },
+            {
+              "id": "Hari ini saya minum kopi.",
+              "en": "I'll drink coffee today."
             }
           ],
           "answer": 0,
-          "key": "palm-543-l02"
+          "key": "palm-548-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["six", "month-o"],
+          "words": ["birthday", "nangatsu"],
           "trains": "date",
           "meaning": {
-            "id": "Bulan Juni.",
-            "en": "It's in June."
+            "id": "Ulang tahunmu bulan apa?",
+            "en": "Which month is your birthday?"
           },
-          "tokens": ["ろく", "がつ", "です"],
-          "distractors": ["ごぜん"],
-          "key": "palm-546-l06"
+          "tokens": ["たんじょうび", "は", "何月", "ですか"],
+          "distractors": ["午後"],
+          "key": "palm-551-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "drink-masu"],
-          "trains": "masu",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": [null, "ji"],
           "meaning": {
-            "id": "Saya minum.",
-            "en": "I drink."
+            "id": "Jam berapa kamu makan?",
+            "en": "What time do you eat?"
           },
-          "choices": ["わたしはのみます", "わたしはたべます", "わたしはのみません"],
+          "choices": ["何時に食べますか", "明日カレーを食べます", "何時ですか"],
           "answer": 0,
-          "choiceTrains": ["masu"],
-          "key": "palm-547-l04"
+          "key": "palm-553-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["yes", "eat-masu"],
           "trains": "masu",
-          "choiceTrains": [null, "iru"],
-          "jp": "はい、たべます",
+          "choiceTrains": ["iru", "when"],
+          "jp": "はい、食べます",
           "choices": [
             {
               "id": "Ya, saya makan.",
               "en": "Yes, I do."
             },
             {
-              "id": "Besok saya makan kari.",
-              "en": "I'll eat curry tomorrow."
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-554-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "drink-masu"],
+          "trains": "masu",
+          "choiceTrains": ["freq", "iru"],
+          "jp": "はい、飲みます",
+          "choices": [
+            {
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
+            },
+            {
+              "id": "Setiap pagi saya minum kopi.",
+              "en": "I drink coffee every morning."
             },
             {
               "id": "Ya, ada.",
@@ -3625,20 +3620,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-548-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["birthday", "ten", "month-o"],
-          "trains": "date",
-          "meaning": {
-            "id": "Ulang tahunku bulan Oktober.",
-            "en": "My birthday is in October."
-          },
-          "tokens": ["たんじょうび", "は", "じゅう", "がつ", "です"],
-          "distractors": ["すいようび"],
-          "key": "palm-549-l06"
+          "key": "palm-552-l02"
         }
       ],
       "sessions": [
@@ -3647,16 +3629,16 @@
           "exercises": [
             "palm-kara",
             "palm-listen",
-            "palm-542-l06",
-            "palm-544-l04",
-            "palm-545-l03",
+            "palm-547-l06",
+            "palm-549-l04",
+            "palm-550-l03",
             "palm-goro",
-            "palm-543-l02",
-            "palm-546-l06",
-            "palm-547-l04",
+            "palm-548-l02",
+            "palm-551-l06",
+            "palm-553-l04",
             "palm-itsu",
-            "palm-548-l03",
-            "palm-549-l06"
+            "palm-554-l03",
+            "palm-552-l02"
           ]
         }
       ]
@@ -3680,7 +3662,7 @@
           "accept": [
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:げつようび|月曜日|月曜)から(?:きんようび|金曜日|金曜)まで(?:べんきょうします|勉強します)$"
           ],
-          "example": "げつようびからきんようびまでべんきょうします",
+          "example": "月曜日から金曜日まで勉強します",
           "words": ["self", "mon", "fri", "study-masu"]
         },
         {
@@ -3694,7 +3676,7 @@
           "accept": [
             "^(?:(?:わたし|ぼく|僕|私)は)?(?:ろく|6|六)(?:じ|時)ごろ(?:おきます|起きます)$"
           ],
-          "example": "ろくじごろおきます",
+          "example": "六時ごろ起きます",
           "words": ["self", "six", "hour-o", "wake-masu"]
         },
         {
@@ -3706,7 +3688,7 @@
             "en": "Ask when the day off is."
           },
           "accept": ["^(?:やすみ|休み)は(?:いつ)ですか$"],
-          "example": "やすみはいつですか",
+          "example": "休みはいつですか",
           "words": ["day-off", "when-q"]
         },
         {
@@ -3716,7 +3698,7 @@
             {
               "pattern": "itsu",
               "words": ["when-q", "begin-masu"],
-              "jp": "いつはじまりますか",
+              "jp": "いつ始まりますか",
               "meaning": {
                 "id": "Kapan mulainya?",
                 "en": "When does it start?"
@@ -3725,7 +3707,7 @@
             {
               "pattern": null,
               "words": ["now-t", "begin-masu"],
-              "jp": "いまはじまります",
+              "jp": "今始まります",
               "meaning": {
                 "id": "Mulai sekarang.",
                 "en": "It starts now."
@@ -3737,7 +3719,7 @@
               {
                 "pattern": "itsu",
                 "words": ["when-q", "begin-masu"],
-                "jp": "いつはじまりますか",
+                "jp": "いつ始まりますか",
                 "meaning": {
                   "id": "Kapan mulainya?",
                   "en": "When does it start?"
@@ -3746,7 +3728,7 @@
               {
                 "pattern": null,
                 "words": ["now-t", "begin-masu"],
-                "jp": "いまはじまります",
+                "jp": "今始まります",
                 "meaning": {
                   "id": "Mulai sekarang.",
                   "en": "It starts now."
@@ -3757,7 +3739,7 @@
               {
                 "pattern": "itsu",
                 "words": ["when-q", "begin-masu"],
-                "jp": "いつはじまりますか",
+                "jp": "いつ始まりますか",
                 "meaning": {
                   "id": "Kapan mulainya?",
                   "en": "When does it start?"
@@ -3766,7 +3748,7 @@
               {
                 "pattern": null,
                 "words": ["sun"],
-                "jp": "にちようびです",
+                "jp": "日曜日です",
                 "meaning": {
                   "id": "Hari Minggu.",
                   "en": "It's Sunday."
@@ -3777,7 +3759,7 @@
               {
                 "pattern": "itsu",
                 "words": ["day-off", "when-q"],
-                "jp": "やすみはいつですか",
+                "jp": "休みはいつですか",
                 "meaning": {
                   "id": "Liburnya kapan?",
                   "en": "When is your day off?"
@@ -3786,7 +3768,7 @@
               {
                 "pattern": null,
                 "words": ["now-t", "begin-masu"],
-                "jp": "いまはじまります",
+                "jp": "今始まります",
                 "meaning": {
                   "id": "Mulai sekarang.",
                   "en": "It starts now."
@@ -3845,58 +3827,57 @@
             "id": "Apakah kamu makan kari?",
             "en": "Do you eat curry?"
           },
-          "choices": ["カレーをたべますか", "ろくじにたべます", "あしたカレーをたべます"],
+          "choices": ["カレーを食べますか", "何時に食べますか", "明日カレーを食べます"],
           "answer": 0,
-          "key": "review-574-l04"
+          "key": "review-579-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "twenty-age"],
-          "trains": "age",
+          "words": ["six", "month-o"],
+          "trains": "date",
           "meaning": {
-            "id": "Umurku dua puluh tahun.",
-            "en": "I'm twenty."
+            "id": "Bulan Juni.",
+            "en": "It's in June."
           },
-          "tokens": ["わたし", "は", "はたち", "です"],
-          "distractors": ["ごご"],
-          "key": "review-575-l06"
+          "tokens": ["六", "月", "です"],
+          "distractors": ["午後"],
+          "key": "review-580-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["coffee", "drink-masu"],
           "trains": "ask",
-          "choiceTrains": ["freq", null],
-          "jp": "コーヒーをのみますか",
+          "jp": "コーヒーを飲みますか",
           "choices": [
             {
               "id": "Apakah kamu minum kopi?",
               "en": "Do you drink coffee?"
             },
             {
-              "id": "Setiap pagi saya minum kopi.",
-              "en": "I drink coffee every morning."
-            },
-            {
               "id": "Siang hari saya minum kopi.",
               "en": "I drink coffee at noon."
+            },
+            {
+              "id": "Hari ini saya minum kopi.",
+              "en": "I'll drink coffee today."
             }
           ],
           "answer": 0,
-          "key": "review-576-l03"
+          "key": "review-581-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["mon"],
+          "words": ["tue"],
           "meaning": {
-            "id": "Senin",
-            "en": "Monday"
+            "id": "Selasa",
+            "en": "Tuesday"
           },
-          "choices": ["げつようび", "なつやすみ", "あさって"],
+          "choices": ["火曜日", "夏休み", "あさって"],
           "answer": 0,
-          "key": "review-577-l04"
+          "key": "review-582-l04"
         }
       ],
       "sessions": [
@@ -3912,13 +3893,13 @@
             "review-words-verbs",
             "review-itsu",
             "review-words-polite",
-            "review-574-l04",
+            "review-579-l04",
             "review-words-span",
-            "review-575-l06",
+            "review-580-l06",
             "review-words-days",
-            "review-576-l03",
+            "review-581-l03",
             "review-words-every",
-            "review-577-l04"
+            "review-582-l04"
           ]
         }
       ]

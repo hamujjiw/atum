@@ -196,7 +196,7 @@
             {
               "pattern": "youni-narimashita",
               "words": ["kanji-n", "yomeru", "naru-mashita"],
-              "jp": "かんじがよめるようになりました",
+              "jp": "かんじが読めるようになりました",
               "meaning": {
                 "id": "Sekarang saya sudah bisa membaca kanji.",
                 "en": "I have become able to read kanji."
@@ -205,7 +205,7 @@
             {
               "pattern": "youni-narimashita",
               "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-              "jp": "せんせいとかいわがはなせるようになりました",
+              "jp": "先生と会話が話せるようになりました",
               "meaning": {
                 "id": "Sekarang saya sudah bisa bercakap dengan guru.",
                 "en": "I have become able to chat with the teacher."
@@ -224,7 +224,7 @@
             "en": "Share your progress: I have become able to read kanji."
           },
           "accept": ["^(?:かんじ|漢字)が(?:よめる|読める)ように(?:なりました)$"],
-          "example": "かんじがよめるようになりました",
+          "example": "かんじが読めるようになりました",
           "words": ["kanji-n", "yomeru", "naru-mashita"]
         },
         {
@@ -243,7 +243,7 @@
           "words": ["okayamajou", "dou", "ikeba", "good"],
           "trains": "ba-ii",
           "choiceTrains": ["nara", "nara"],
-          "jp": "おかやまじょうへどういけばよいですか",
+          "jp": "岡山城へどう行けばよいですか",
           "choices": [
             {
               "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
@@ -269,8 +269,60 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["which-n", "bridge-n", "watareba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["nara", "nara"],
+          "jp": "どの橋を渡ればよいですか",
+          "choices": [
+            {
+              "id": "Sebaiknya menyeberangi jembatan yang mana?",
+              "en": "Which bridge should I cross?"
+            },
+            {
+              "id": "Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.",
+              "en": "If you like history, you should go to Okayama Castle."
+            },
+            {
+              "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
+              "en": "If you are going to Okayama Castle, crossing the bridge is closer."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "yomeru", "naru-mashita"],
+          "trains": "youni-narimashita",
+          "meaning": {
+            "id": "Sekarang saya sudah bisa membaca kanji.",
+            "en": "I have become able to read kanji."
+          },
+          "tokens": ["かんじ", "が", "読める", "ように", "なりました"],
+          "distractors": ["会話"],
+          "key": "one-04-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
+          "trains": "youni-narimashita",
+          "meaning": {
+            "id": "Sekarang saya sudah bisa bercakap dengan guru.",
+            "en": "I have become able to chat with the teacher."
+          },
+          "before": "先生",
+          "after": "会話が話せるようになりました",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "one-12-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["kaiwa"],
-          "jp": "かいわ",
+          "jp": "会話",
           "choices": [
             {
               "id": "percakapan",
@@ -286,57 +338,31 @@
             }
           ],
           "answer": 0,
-          "key": "one-06-l02"
+          "key": "one-06-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kanji-n", "yomeru", "naru-mashita"],
-          "trains": "youni-narimashita",
-          "meaning": {
-            "id": "Sekarang saya sudah bisa membaca kanji.",
-            "en": "I have become able to read kanji."
-          },
-          "tokens": ["かんじ", "が", "よめる", "ように", "なりました"],
-          "distractors": ["ならべる"],
-          "key": "one-03-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-          "trains": "youni-narimashita",
-          "meaning": {
-            "id": "Sekarang saya sudah bisa bercakap dengan guru.",
-            "en": "I have become able to chat with the teacher."
-          },
-          "before": "せんせい",
-          "after": "かいわがはなせるようになりました",
-          "choices": ["と", "は", "も"],
-          "answer": 0,
-          "key": "one-09-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hanaseru"],
-          "jp": "はなせる",
+          "type": "L02",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "ba"],
+          "jp": "後楽園へ何に乗ればよいですか",
           "choices": [
             {
-              "id": "bisa berbicara (biasa)",
-              "en": "can speak (plain)"
+              "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+              "en": "What should I take to go to Korakuen?"
             },
             {
-              "id": "terdengar",
-              "en": "can be heard"
+              "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
+              "en": "How should I get to Okayama Castle?"
             },
             {
-              "id": "bisa membaca (biasa)",
-              "en": "can read (plain)"
+              "id": "Kalau jalan lurus terus, akan sampai di Taman Korakuen.",
+              "en": "If you walk straight, you will reach Korakuen Garden."
             }
           ],
           "answer": 0,
-          "key": "one-10-l03"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
@@ -349,29 +375,7 @@
           },
           "tokens": ["おみやげ", "なら、", "きびだんご", "が", "おすすめ", "です"],
           "distractors": ["スーツケース"],
-          "key": "one-13-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["osusume"],
-          "jp": "おすすめ",
-          "choices": [
-            {
-              "id": "rekomendasi",
-              "en": "recommendation"
-            },
-            {
-              "id": "percakapan",
-              "en": "conversation"
-            },
-            {
-              "id": "sejarah",
-              "en": "history"
-            }
-          ],
-          "answer": 0,
-          "key": "one-16-l02"
+          "key": "one-18-l06"
         },
         {
           "kind": "drill",
@@ -382,17 +386,17 @@
             "id": "Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.",
             "en": "I learn from my teacher every day so my experience in Okayama grows."
           },
-          "before": "おかやま",
-          "after": "けいけんがふえるように、まいにちならいます",
+          "before": "岡山",
+          "after": "けいけんがふえるように、毎日習います",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "one-19-l09"
+          "key": "one-24-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["kaiwa"],
-          "jp": "かいわ",
+          "jp": "会話",
           "choices": [
             {
               "id": "percakapan",
@@ -408,7 +412,31 @@
             }
           ],
           "answer": 0,
-          "key": "one-05-l03"
+          "key": "one-07-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "ba"],
+          "jp": "後楽園へ何に乗ればよいですか",
+          "choices": [
+            {
+              "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+              "en": "What should I take to go to Korakuen?"
+            },
+            {
+              "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
+              "en": "How should I get to Okayama Castle?"
+            },
+            {
+              "id": "Kalau jalan lurus terus, akan sampai di Taman Korakuen.",
+              "en": "If you walk straight, you will reach Korakuen Garden."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
@@ -419,23 +447,81 @@
             "id": "Sekarang saya sudah bisa bercakap dengan guru.",
             "en": "I have become able to chat with the teacher."
           },
-          "tokens": ["せんせい", "と", "かいわ", "が", "はなせる", "ように", "なりました"],
-          "distractors": ["ならべる"],
-          "alternatives": [["かいわ", "が", "せんせい", "と", "はなせる", "ように", "なりました"]],
-          "key": "one-08-l06"
+          "tokens": ["先生", "と", "会話", "が", "話せる", "ように", "なりました"],
+          "distractors": ["通っています"],
+          "alternatives": [["会話", "が", "先生", "と", "話せる", "ように", "なりました"]],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hanaseru"],
+          "meaning": {
+            "id": "bisa berbicara (biasa)",
+            "en": "can speak (plain)"
+          },
+          "choices": ["話せる", "聞こえる", "読める"],
+          "answer": 0,
+          "key": "one-57-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hatsuon", "nareru-v", "naru-mashita"],
+          "words": ["kanji-n", "yomeru", "naru-mashita"],
           "trains": "youni-narimashita",
+          "jp": "かんじが読めるようになりました",
           "meaning": {
-            "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
-            "en": "I have started getting used to the pronunciation."
+            "id": "Sekarang saya sudah bisa membaca kanji.",
+            "en": "I have become able to read kanji."
           },
-          "tokens": ["はつおん", "に", "なれる", "ように", "なりました"],
-          "distractors": ["はなせる"],
-          "key": "one-42-l06"
+          "decoys": [
+            {
+              "id": "percakapan",
+              "en": "conversation"
+            }
+          ],
+          "key": "one-43-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["which-n", "bridge-n", "watareba", "good"],
+          "trains": "ba-ii",
+          "meaning": {
+            "id": "Sebaiknya menyeberangi jembatan yang mana?",
+            "en": "Which bridge should I cross?"
+          },
+          "before": "どの橋",
+          "after": "渡ればよいですか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-60-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["teien", "korakuen", "famous"],
+          "trains": "nara",
+          "meaning": {
+            "id": "Kalau soal taman tradisional, Korakuen yang terkenal.",
+            "en": "If it is a traditional garden, Korakuen is famous."
+          },
+          "tokens": ["ていえん", "なら、", "後楽園", "が", "有名", "です"],
+          "distractors": ["会話"],
+          "key": "one-48-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rekishi", "okayamajou", "ikeba", "good"],
+          "trains": "nara",
+          "meaning": {
+            "id": "Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.",
+            "en": "If you like history, you should go to Okayama Castle."
+          },
+          "tokens": ["れきし", "なら、", "岡山城", "へ", "行けば", "よい", "です"],
+          "distractors": ["通う"],
+          "key": "one-51-l06"
         },
         {
           "kind": "drill",
@@ -448,24 +534,12 @@
             "en": "How should I get to Okayama Castle?"
           },
           "choices": [
-            "おかやまじょうへどういけばよいですか",
-            "おかやまじょうへいくなら、はしをわたればちかくです",
-            "れきしなら、おかやまじょうへいけばよいです"
+            "岡山城へどう行けばよいですか",
+            "岡山城へ行くなら、橋を渡れば近くです",
+            "れきしなら、岡山城へ行けばよいです"
           ],
           "answer": 0,
           "key": "one-58-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kaiwa", "hanaseru", "classroom", "kayotteimasu"],
-          "meaning": {
-            "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
-            "en": "I attend class regularly so that I can hold conversations."
-          },
-          "tokens": ["かいわ", "が", "はなせる", "ように、", "きょうしつ", "へ", "かよっています"],
-          "distractors": ["かよう"],
-          "key": "one-44-l06"
         },
         {
           "kind": "drill",
@@ -477,126 +551,164 @@
             "en": "If you turn right at the traffic light, there is a park."
           },
           "before": "しんごう",
-          "after": "みぎへまがれば、こうえんがあります",
+          "after": "右へまがれば、公園があります",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-60-l09"
+          "key": "one-64-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hatsuon", "nareru-v", "naru-mashita"],
+          "trains": "youni-narimashita",
+          "meaning": {
+            "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
+            "en": "I have started getting used to the pronunciation."
+          },
+          "tokens": ["発音", "に", "なれる", "ように", "なりました"],
+          "distractors": ["通う"],
+          "key": "one-80-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
           "trains": "youni-narimashita",
-          "jp": "せんせいとかいわがはなせるようになりました",
+          "jp": "先生と会話が話せるようになりました",
           "meaning": {
             "id": "Sekarang saya sudah bisa bercakap dengan guru.",
             "en": "I have become able to chat with the teacher."
           },
           "decoys": [
             {
-              "id": "koper",
-              "en": "suitcase"
+              "id": "oh, begitu ya",
+              "en": "I see, makes sense"
             }
           ],
-          "key": "one-45-l06j"
+          "key": "one-81-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
+          "choiceTrains": ["te-okimasu", "tsumori"],
+          "jp": "旅館をよやくしておきます",
+          "choices": [
+            {
+              "id": "Saya pesan ryokan dulu sebagai persiapan.",
+              "en": "I'll reserve the ryokan in advance."
+            },
+            {
+              "id": "Saya beli tiket terlebih dahulu.",
+              "en": "I'll buy the ticket in advance."
+            },
+            {
+              "id": "Saya berencana menginap di ryokan di Naoshima.",
+              "en": "I plan to stay at a ryokan on Naoshima."
+            }
+          ],
+          "answer": 0,
+          "key": "one-89-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teien", "korakuen", "famous"],
-          "trains": "nara",
+          "words": ["kaiwa", "hanaseru", "classroom", "kayotteimasu"],
           "meaning": {
-            "id": "Kalau soal taman tradisional, Korakuen yang terkenal.",
-            "en": "If it is a traditional garden, Korakuen is famous."
+            "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
+            "en": "I attend class regularly so that I can hold conversations."
           },
-          "tokens": ["ていえん", "なら、", "こうらくえん", "が", "ゆうめい", "です"],
-          "distractors": ["かいわ"],
-          "key": "one-46-l06"
+          "tokens": ["会話", "が", "話せる", "ように、", "きょうしつ", "へ", "通っています"],
+          "distractors": ["通う"],
+          "key": "one-82-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["osusume"],
-          "meaning": {
-            "id": "rekomendasi",
-            "en": "recommendation"
-          },
-          "choices": ["おすすめ", "はつおん", "べんきょう"],
-          "answer": 0,
-          "key": "one-64-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["korakuen", "what", "noreba", "good"],
+          "words": ["which-n", "bridge-n", "watareba", "good"],
           "trains": "ba-ii",
+          "choiceTrains": ["nara", "nara"],
           "meaning": {
-            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
-            "en": "What should I take to go to Korakuen?"
+            "id": "Sebaiknya menyeberangi jembatan yang mana?",
+            "en": "Which bridge should I cross?"
           },
-          "before": "こうらくえん",
-          "after": "なんにのればよいですか",
-          "choices": ["へ", "は", "も"],
+          "choices": [
+            "どの橋を渡ればよいですか",
+            "れきしなら、岡山城へ行けばよいです",
+            "岡山城へ行くなら、橋を渡れば近くです"
+          ],
           "answer": 0,
-          "key": "one-63-l09"
+          "key": "one-90-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["rekishi", "okayamajou", "ikeba", "good"],
-          "trains": "nara",
-          "meaning": {
-            "id": "Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.",
-            "en": "If you like history, you should go to Okayama Castle."
-          },
-          "tokens": ["れきし", "なら、", "おかやまじょう", "へ", "いけば", "よい", "です"],
-          "distractors": ["かよう"],
-          "key": "one-77-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanji-n", "yomeru", "naru-mashita"],
+          "words": ["hatsuon", "nareru-v", "naru-mashita"],
           "trains": "youni-narimashita",
-          "jp": "かんじがよめるようになりました",
+          "jp": "発音になれるようになりました",
           "meaning": {
-            "id": "Sekarang saya sudah bisa membaca kanji.",
-            "en": "I have become able to read kanji."
+            "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
+            "en": "I have started getting used to the pronunciation."
           },
           "decoys": [
             {
-              "id": "koper",
-              "en": "suitcase"
+              "id": "oh, begitu ya",
+              "en": "I see, makes sense"
             }
           ],
-          "key": "one-78-l06j"
+          "key": "one-83-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
+          "choiceTrains": ["te-okimasu", "tsumori"],
+          "jp": "旅館をよやくしておきます",
+          "choices": [
+            {
+              "id": "Saya pesan ryokan dulu sebagai persiapan.",
+              "en": "I'll reserve the ryokan in advance."
+            },
+            {
+              "id": "Saya beli tiket terlebih dahulu.",
+              "en": "I'll buy the ticket in advance."
+            },
+            {
+              "id": "Saya berencana menginap di ryokan di Naoshima.",
+              "en": "I plan to stay at a ryokan on Naoshima."
+            }
+          ],
+          "answer": 0,
+          "key": "one-91-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["body", "atatakaku-suru"],
+          "words": ["onaka-itai", "coffee", "drink-nai"],
+          "trains": "nai-hou-ga-ii",
           "meaning": {
-            "id": "Sebaiknya menghangatkan tubuh.",
-            "en": "You'd better keep your body warm."
+            "id": "Karena sakit perut, sebaiknya jangan minum kopi.",
+            "en": "Since your stomach hurts, you'd better not drink coffee."
           },
-          "before": "からだ",
-          "after": "あたたかくするほうがいいです",
-          "choices": ["を", "も", "の"],
+          "before": "おなかがいたいから、コーヒー",
+          "after": "飲まないほうがいいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-88-l09"
+          "key": "one-93-l09"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kanji-n", "yomeru", "every-day", "renshuushimasu"],
-          "trains": "youni",
+          "type": "L04",
+          "words": ["kaiwa"],
           "meaning": {
-            "id": "Supaya bisa membaca kanji, saya berlatih setiap hari.",
-            "en": "I practice every day so that I can read kanji."
+            "id": "percakapan",
+            "en": "conversation"
           },
-          "tokens": ["かんじ", "が", "よめる", "ように、", "まいにち", "れんしゅうします"],
-          "distractors": ["なるほどね"],
-          "key": "one-79-l06"
+          "choices": ["会話", "なるほどね", "発音"],
+          "answer": 0,
+          "key": "one-95-l04"
         },
         {
           "kind": "drill",
@@ -618,114 +730,21 @@
             }
           ],
           "answer": 0,
-          "key": "one-89-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hatsuon", "nareru-v", "naru-mashita"],
-          "trains": "youni-narimashita",
-          "jp": "はつおんになれるようになりました",
-          "meaning": {
-            "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
-            "en": "I have started getting used to the pronunciation."
-          },
-          "decoys": [
-            {
-              "id": "rutin berangkat / les",
-              "en": "am commuting / attending"
-            }
-          ],
-          "key": "one-80-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kanji-n", "yomeru", "naru-mashita"],
-          "trains": "youni-narimashita",
-          "meaning": {
-            "id": "Sekarang saya sudah bisa membaca kanji.",
-            "en": "I have become able to read kanji."
-          },
-          "choices": [
-            "かんじがよめるようになりました",
-            "かんじがよめるように、まいにちれんしゅうします",
-            "かんじがよめるようになりませんでした"
-          ],
-          "answer": 0,
-          "choiceTrains": ["youni"],
-          "key": "one-86-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["rekishi"],
-          "jp": "れきし",
-          "choices": [
-            {
-              "id": "sejarah",
-              "en": "history"
-            },
-            {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
-            },
-            {
-              "id": "suara",
-              "en": "voice"
-            }
-          ],
-          "answer": 0,
-          "key": "one-91-l02"
+          "key": "one-94-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["eakon", "kowarete"],
-          "trains": "te-shimaimashita",
+          "words": ["body", "atatakaku-suru"],
           "meaning": {
-            "id": "Yah, AC-nya rusak.",
-            "en": "Oh no, the air conditioner broke."
+            "id": "Sebaiknya menghangatkan tubuh.",
+            "en": "You'd better keep your body warm."
           },
-          "before": "エアコン",
-          "after": "こわれてしまいました",
-          "choices": ["が", "も", "の"],
+          "before": "体",
+          "after": "あたたかくするほうがいいです",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-95-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaiwa"],
-          "meaning": {
-            "id": "percakapan",
-            "en": "conversation"
-          },
-          "choices": ["かいわ", "なるほどね", "はつおん"],
-          "answer": 0,
-          "key": "one-90-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hatsuon"],
-          "jp": "はつおん",
-          "choices": [
-            {
-              "id": "pelafalan, pengucapan",
-              "en": "pronunciation"
-            },
-            {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
-            },
-            {
-              "id": "sejarah",
-              "en": "history"
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l03"
+          "key": "one-100-l09"
         }
       ],
       "sessions": [
@@ -745,7 +764,7 @@
                 {
                   "pattern": "youni-narimashita",
                   "words": ["kanji-n", "yomeru", "naru-mashita"],
-                  "jp": "かんじがよめるようになりました",
+                  "jp": "かんじが読めるようになりました",
                   "meaning": {
                     "id": "Sekarang saya sudah bisa membaca kanji.",
                     "en": "I have become able to read kanji."
@@ -754,7 +773,7 @@
                 {
                   "pattern": "youni-narimashita",
                   "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-                  "jp": "せんせいとかいわがはなせるようになりました",
+                  "jp": "先生と会話が話せるようになりました",
                   "meaning": {
                     "id": "Sekarang saya sudah bisa bercakap dengan guru.",
                     "en": "I have become able to chat with the teacher."
@@ -767,15 +786,15 @@
             "s1-write-nari",
             "one-01-l03",
             "one-02-l05",
-            "one-06-l02",
-            "one-03-l06",
-            "one-09-l09",
-            "one-10-l03",
-            "one-13-l06",
-            "one-16-l02",
-            "one-19-l09",
-            "one-05-l03",
-            "one-08-l06"
+            "one-03-l02",
+            "one-04-l06",
+            "one-12-l09",
+            "one-06-l03",
+            "one-10-l02",
+            "one-18-l06",
+            "one-24-l09",
+            "one-07-l02",
+            "one-08-l03"
           ]
         },
         {
@@ -786,14 +805,14 @@
           ],
           "exercises": [
             "one-42-l06",
-            "one-58-l04",
-            "one-44-l06",
+            "one-57-l04",
+            "one-43-l06j",
             "one-60-l09",
-            "one-45-l06j",
+            "one-48-l06",
             "s1-match-study",
-            "one-46-l06",
-            "one-64-l04",
-            "one-63-l09"
+            "one-51-l06",
+            "one-58-l04",
+            "one-64-l09"
           ]
         },
         {
@@ -803,18 +822,18 @@
             }
           ],
           "exercises": [
-            "one-77-l06",
+            "one-80-l06",
             "s3-match-nuance",
-            "one-78-l06j",
-            "one-88-l09",
-            "one-79-l06",
-            "one-89-l03",
-            "one-80-l06j",
-            "one-86-l04",
-            "one-91-l02",
-            "one-95-l09",
+            "one-81-l06j",
+            "one-89-l02",
+            "one-82-l06",
             "one-90-l04",
-            "one-96-l03"
+            "one-83-l06j",
+            "one-91-l03",
+            "one-93-l09",
+            "one-95-l04",
+            "one-94-l03",
+            "one-100-l09"
           ]
         }
       ]
@@ -846,7 +865,7 @@
             {
               "pattern": "tameni-noni",
               "words": ["kurashiki", "travel", "chokinshiteimasu"],
-              "jp": "くらしきのりょこうのために、ちょきんしています",
+              "jp": "くらしきの旅行のために、貯金しています",
               "meaning": {
                 "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                 "en": "I am saving money for the trip to Kurashiki."
@@ -855,7 +874,7 @@
             {
               "pattern": "tameni-noni",
               "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-              "jp": "このアプリはかんじをならうのにべんりです",
+              "jp": "このアプリはかんじを習うのに便利です",
               "meaning": {
                 "id": "Aplikasi ini praktis untuk belajar kanji.",
                 "en": "This app is convenient for learning kanji."
@@ -876,7 +895,7 @@
           "accept": [
             "^(?:くらしき|倉敷)の(?:りょこう|旅行)のために(?:ちょきんしています|貯金しています)$"
           ],
-          "example": "くらしきのりょこうのために、ちょきんしています",
+          "example": "くらしきの旅行のために、貯金しています",
           "words": ["kurashiki", "travel", "chokinshiteimasu"]
         },
         {
@@ -890,7 +909,7 @@
           "accept": [
             "^(?:この)(?:あぷり)は(?:かんじ|漢字)を(?:ならう|習う)のに(?:べんり|便利)です$"
           ],
-          "example": "このアプリはかんじをならうのにべんりです",
+          "example": "このアプリはかんじを習うのに便利です",
           "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"]
         },
         {
@@ -904,7 +923,7 @@
           "accept": [
             "^(?:しょうらい|将来)の(?:もくひょう|目標)のために(?:ちょきんしています|貯金しています)$"
           ],
-          "example": "しょうらいのもくひょうのために、ちょきんしています",
+          "example": "しょうらいのもくひょうのために、貯金しています",
           "words": ["shourai", "mokuhyou", "chokinshiteimasu"]
         },
         {
@@ -918,7 +937,7 @@
           "words": ["renshuushimasu", "chokinshiteimasu", "kayotteimasu", "yakunitachimasu"]
         },
         {
-          "key": "two-126-l05",
+          "key": "two-129-l05",
           "kind": "match",
           "words": ["kayou-v", "kayotteimasu", "naruhodone", "apuri"]
         },
@@ -942,7 +961,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-129-l03"
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
@@ -953,9 +972,9 @@
             "id": "Aplikasi ini praktis untuk belajar kanji.",
             "en": "This app is convenient for learning kanji."
           },
-          "tokens": ["この", "アプリ", "は", "かんじ", "を", "ならう", "のに", "べんり", "です"],
-          "distractors": ["はつおん"],
-          "key": "two-132-l06"
+          "tokens": ["この", "アプリ", "は", "かんじ", "を", "習う", "のに", "便利", "です"],
+          "distractors": ["貯金しています"],
+          "key": "two-135-l06"
         },
         {
           "kind": "drill",
@@ -967,16 +986,16 @@
             "en": "I am saving money for the trip to Kurashiki."
           },
           "before": "くらしき",
-          "after": "りょこうのために、ちょきんしています",
+          "after": "旅行のために、貯金しています",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "two-128-l09"
+          "key": "two-131-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["chokinshiteimasu"],
-          "jp": "ちょきんしています",
+          "jp": "貯金しています",
           "choices": [
             {
               "id": "sedang menabung",
@@ -992,7 +1011,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-135-l02"
+          "key": "two-138-l02"
         },
         {
           "kind": "drill",
@@ -1006,42 +1025,20 @@
             "むずかしい",
             "かんじ",
             "が",
-            "よめる",
+            "読める",
             "ように、",
             "アプリ",
             "を",
-            "つかいます"
+            "使います"
           ],
-          "distractors": ["かいわ"],
-          "key": "two-137-l06"
+          "distractors": ["貯金しています"],
+          "key": "two-140-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kayotteimasu"],
-          "jp": "かよっています",
-          "choices": [
-            {
-              "id": "rutin berangkat / les",
-              "en": "am commuting / attending"
-            },
-            {
-              "id": "sedang menabung",
-              "en": "am saving money"
-            },
-            {
-              "id": "sedang berpikir/berniat",
-              "en": "am thinking of"
-            }
-          ],
-          "answer": 0,
-          "key": "two-139-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["hanaseru"],
-          "jp": "はなせる",
+          "jp": "話せる",
           "choices": [
             {
               "id": "bisa berbicara (biasa)",
@@ -1057,7 +1054,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-140-l02"
+          "key": "two-142-l03"
         },
         {
           "kind": "drill",
@@ -1068,16 +1065,38 @@
             "en": "I use a notebook for practicing difficult studies."
           },
           "before": "ノート",
-          "after": "むずかしいべんきょうのれんしゅうにつかいます",
+          "after": "むずかしい勉強のれんしゅうに使います",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-143-l09"
+          "key": "two-146-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hatsuon"],
+          "jp": "発音",
+          "choices": [
+            {
+              "id": "pelafalan, pengucapan",
+              "en": "pronunciation"
+            },
+            {
+              "id": "aplikasi",
+              "en": "app"
+            },
+            {
+              "id": "belajar (kata benda)",
+              "en": "study"
+            }
+          ],
+          "answer": 0,
+          "key": "two-148-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["chokinshiteimasu"],
-          "jp": "ちょきんしています",
+          "jp": "貯金しています",
           "choices": [
             {
               "id": "sedang menabung",
@@ -1093,7 +1112,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-137-l03"
         },
         {
           "kind": "drill",
@@ -1104,26 +1123,27 @@
             "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
             "en": "I am saving money for the trip to Kurashiki."
           },
-          "tokens": ["くらしき", "の", "りょこう", "のために、", "ちょきんしています"],
-          "distractors": ["アプリ"],
-          "key": "two-164-l06"
+          "tokens": ["くらしき", "の", "旅行", "のために、", "貯金しています"],
+          "distractors": ["会話"],
+          "key": "two-167-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
+          "words": ["kanji-n", "yomeru", "naru-mashita"],
           "trains": "youni-narimashita",
           "meaning": {
-            "id": "Sekarang saya sudah bisa bercakap dengan guru.",
-            "en": "I have become able to chat with the teacher."
+            "id": "Sekarang saya sudah bisa membaca kanji.",
+            "en": "I have become able to read kanji."
           },
           "choices": [
-            "せんせいとかいわがはなせるようになりました",
-            "せんせいとかいわがはなせるようになりませんでした",
-            "せんせいとかいわがはなせるようになります"
+            "かんじが読めるようになりました",
+            "かんじが読めるように、毎日れんしゅうします",
+            "かんじが読めるようになりませんでした"
           ],
           "answer": 0,
-          "key": "two-172-l04"
+          "choiceTrains": ["youni"],
+          "key": "two-175-l04"
         },
         {
           "kind": "drill",
@@ -1133,24 +1153,63 @@
             "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
             "en": "I use a notebook for practicing difficult studies."
           },
-          "tokens": [
-            "ノート",
-            "は",
-            "むずかしい",
-            "べんきょう",
-            "の",
-            "れんしゅう",
-            "に",
-            "つかいます"
+          "tokens": ["ノート", "は", "むずかしい", "勉強", "の", "れんしゅう", "に", "使います"],
+          "distractors": ["会話"],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["apuri"],
+          "meaning": {
+            "id": "aplikasi",
+            "en": "app"
+          },
+          "choices": ["アプリ", "もくひょう", "ごうかく"],
+          "answer": 0,
+          "key": "two-177-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
+          "trains": "tameni-noni",
+          "jp": "このアプリはかんじを習うのに便利です",
+          "meaning": {
+            "id": "Aplikasi ini praktis untuk belajar kanji.",
+            "en": "This app is convenient for learning kanji."
+          },
+          "decoys": [
+            {
+              "id": "sedang menabung",
+              "en": "am saving money"
+            }
           ],
-          "distractors": ["ちょきんしています"],
-          "key": "two-166-l06"
+          "key": "two-170-l06j"
+        },
+        {
+          "key": "two-201-l05",
+          "kind": "match",
+          "words": ["apuri", "chokinshiteimasu", "chokin", "goukaku"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "yomeru", "every-day", "renshuushimasu"],
+          "trains": "youni",
+          "meaning": {
+            "id": "Supaya bisa membaca kanji, saya berlatih setiap hari.",
+            "en": "I practice every day so that I can read kanji."
+          },
+          "tokens": ["かんじ", "が", "読める", "ように、", "毎日", "れんしゅうします"],
+          "distractors": ["会話"],
+          "key": "two-171-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["chokin"],
-          "jp": "ちょきん",
+          "jp": "貯金",
           "choices": [
             {
               "id": "menabung, tabungan",
@@ -1166,42 +1225,56 @@
             }
           ],
           "answer": 0,
-          "key": "two-198-l03"
+          "key": "two-204-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["okayamajou", "dou", "ikeba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["nara", "nara"],
+          "jp": "岡山城へどう行けばよいですか",
+          "choices": [
+            "岡山城へどう行けばよいですか",
+            "岡山城へ行くなら、橋を渡れば近くです",
+            "れきしなら、岡山城へ行けばよいです"
+          ],
+          "answer": 0,
+          "key": "two-203-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-          "trains": "tameni-noni",
-          "jp": "このアプリはかんじをならうのにべんりです",
+          "words": ["difficult-a", "kanji-n", "yomeru", "apuri", "use-masu"],
+          "jp": "むずかしいかんじが読めるように、アプリを使います",
           "meaning": {
-            "id": "Aplikasi ini praktis untuk belajar kanji.",
-            "en": "This app is convenient for learning kanji."
+            "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
+            "en": "I use an app so that I can read difficult kanji."
           },
           "decoys": [
             {
-              "id": "percakapan",
-              "en": "conversation"
+              "id": "sedang menabung",
+              "en": "am saving money"
             }
           ],
-          "key": "two-167-l06j"
+          "key": "two-172-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["apuri"],
+          "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
+          "trains": "youni-narimashita",
           "meaning": {
-            "id": "aplikasi",
-            "en": "app"
+            "id": "Sekarang saya sudah bisa bercakap dengan guru.",
+            "en": "I have become able to chat with the teacher."
           },
-          "choices": ["アプリ", "もくひょう", "ごうかく"],
+          "choices": [
+            "先生と会話が話せるようになりました",
+            "先生と会話が話せるようになりませんでした",
+            "先生と会話が話せるようになります"
+          ],
           "answer": 0,
-          "key": "two-174-l04"
-        },
-        {
-          "key": "two-195-l05",
-          "kind": "match",
-          "words": ["apuri", "chokinshiteimasu", "chokin", "goukaku"]
+          "key": "two-178-l04"
         },
         {
           "kind": "drill",
@@ -1212,24 +1285,92 @@
             "id": "Supaya tidak lupa, saya menulisnya di buku catatan.",
             "en": "I write it down in my notebook so I will not forget."
           },
-          "tokens": ["わすれない", "ように、", "ノート", "に", "かきます"],
+          "tokens": ["忘れない", "ように、", "ノート", "に", "書きます"],
+          "distractors": ["ごうかく"],
+          "key": "two-208-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "ba"],
+          "meaning": {
+            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+            "en": "What should I take to go to Korakuen?"
+          },
+          "choices": [
+            "後楽園へ何に乗ればよいですか",
+            "岡山城へどう行けばよいですか",
+            "まっすぐ歩けば、後楽園に着きます"
+          ],
+          "answer": 0,
+          "key": "two-217-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kurashiki", "travel", "chokinshiteimasu"],
+          "trains": "tameni-noni",
+          "jp": "くらしきの旅行のために、貯金しています",
+          "meaning": {
+            "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
+            "en": "I am saving money for the trip to Kurashiki."
+          },
+          "decoys": [
+            {
+              "id": "masa depan",
+              "en": "future"
+            }
+          ],
+          "key": "two-209-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okayama", "experience", "fueru-v", "every-day", "learn-masu"],
+          "trains": "youni",
+          "meaning": {
+            "id": "Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.",
+            "en": "I learn from my teacher every day so my experience in Okayama grows."
+          },
+          "tokens": ["岡山", "で", "けいけん", "が", "ふえる", "ように、", "毎日", "習います"],
           "distractors": ["アプリ"],
-          "key": "two-168-l06"
+          "key": "two-210-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["okayamajou", "dou", "ikeba", "good"],
-          "trains": "ba-ii",
-          "choiceTrains": ["nara", "nara"],
-          "jp": "おかやまじょうへどういけばよいですか",
+          "words": ["apuri"],
+          "jp": "アプリ",
           "choices": [
-            "おかやまじょうへどういけばよいですか",
-            "おかやまじょうへいくなら、はしをわたればちかくです",
-            "れきしなら、おかやまじょうへいけばよいです"
+            {
+              "id": "aplikasi",
+              "en": "app"
+            },
+            {
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "target, tujuan",
+              "en": "goal, target"
+            }
           ],
           "answer": 0,
-          "key": "two-197-l02j"
+          "key": "two-221-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["osusume"],
+          "meaning": {
+            "id": "rekomendasi",
+            "en": "recommendation"
+          },
+          "choices": ["おすすめ", "しょうらい", "アプリ"],
+          "answer": 0,
+          "key": "two-220-l04"
         },
         {
           "kind": "drill",
@@ -1242,80 +1383,16 @@
               "en": "passing (an exam)"
             },
             {
-              "id": "target, tujuan",
-              "en": "goal, target"
+              "id": "masa depan",
+              "en": "future"
             },
             {
-              "id": "menabung, tabungan",
-              "en": "saving money, savings"
+              "id": "target, tujuan",
+              "en": "goal, target"
             }
           ],
           "answer": 0,
-          "key": "two-204-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chokinshiteimasu"],
-          "meaning": {
-            "id": "sedang menabung",
-            "en": "am saving money"
-          },
-          "choices": ["ちょきんしています", "かよっています", "おもっています"],
-          "answer": 0,
-          "key": "two-176-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "experience", "fueru-v", "every-day", "learn-masu"],
-          "trains": "youni",
-          "meaning": {
-            "id": "Supaya pengalaman di Okayama bertambah, saya belajar dari guru setiap hari.",
-            "en": "I learn from my teacher every day so my experience in Okayama grows."
-          },
-          "tokens": [
-            "おかやま",
-            "で",
-            "けいけん",
-            "が",
-            "ふえる",
-            "ように、",
-            "まいにち",
-            "ならいます"
-          ],
-          "distractors": ["ごうかく"],
-          "key": "two-205-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chokin"],
-          "meaning": {
-            "id": "menabung, tabungan",
-            "en": "saving money, savings"
-          },
-          "choices": ["ちょきん", "しょうらい", "なるほどね"],
-          "answer": 0,
-          "key": "two-216-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kurashiki", "travel", "chokinshiteimasu"],
-          "trains": "tameni-noni",
-          "jp": "くらしきのりょこうのために、ちょきんしています",
-          "meaning": {
-            "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
-            "en": "I am saving money for the trip to Kurashiki."
-          },
-          "decoys": [
-            {
-              "id": "aplikasi",
-              "en": "app"
-            }
-          ],
-          "key": "two-206-l06j"
+          "key": "two-219-l03"
         },
         {
           "kind": "drill",
@@ -1326,31 +1403,118 @@
             "id": "Kalau di sekitar sini, sewa sepeda sangat praktis.",
             "en": "Around this area, a rental bicycle is convenient."
           },
-          "tokens": ["この", "あたり", "なら、", "レンタサイクル", "が", "べんり", "です"],
-          "distractors": ["ごうかく"],
-          "key": "two-207-l06"
+          "tokens": ["この", "あたり", "なら、", "レンタサイクル", "が", "便利", "です"],
+          "distractors": ["しょうらい"],
+          "key": "two-245-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["notebook", "difficult-a", "benkyou", "practice-n", "use-masu"],
+          "jp": "ノートはむずかしい勉強のれんしゅうに使います",
+          "meaning": {
+            "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
+            "en": "I use a notebook for practicing difficult studies."
+          },
+          "decoys": [
+            {
+              "id": "percakapan",
+              "en": "conversation"
+            }
+          ],
+          "key": "two-246-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
+          "choiceTrains": ["te-okimasu", "tsumori"],
+          "meaning": {
+            "id": "Saya pesan ryokan dulu sebagai persiapan.",
+            "en": "I'll reserve the ryokan in advance."
+          },
+          "choices": [
+            "旅館をよやくしておきます",
+            "あらかじめきっぷを買っておきます",
+            "なおしまで旅館にとまるつもりです"
+          ],
+          "answer": 0,
+          "key": "two-254-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hakkiri", "kikoeru", "big", "koe", "speak-masu"],
+          "trains": "youni",
+          "meaning": {
+            "id": "Supaya terdengar jelas, saya berbicara dengan suara keras.",
+            "en": "I speak in a loud voice so it can be heard clearly."
+          },
+          "tokens": ["はっきり", "聞こえる", "ように、", "大きい", "こえ", "で", "話します"],
+          "distractors": ["貯金"],
+          "key": "two-247-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["mokuhyou"],
+          "jp": "もくひょう",
+          "choices": [
+            {
+              "id": "target, tujuan",
+              "en": "goal, target"
+            },
+            {
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "oh, begitu ya",
+              "en": "I see, makes sense"
+            }
+          ],
+          "answer": 0,
+          "key": "two-256-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kaiwa", "hanaseru", "classroom", "kayotteimasu"],
+          "jp": "会話が話せるように、きょうしつへ通っています",
+          "meaning": {
+            "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
+            "en": "I attend class regularly so that I can hold conversations."
+          },
+          "decoys": [
+            {
+              "id": "sedang menabung",
+              "en": "am saving money"
+            }
+          ],
+          "key": "two-248-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yomeru"],
-          "jp": "よめる",
+          "words": ["chokin"],
+          "jp": "貯金",
           "choices": [
             {
-              "id": "bisa membaca (biasa)",
-              "en": "can read (plain)"
+              "id": "menabung, tabungan",
+              "en": "saving money, savings"
             },
             {
-              "id": "bisa berbicara (biasa)",
-              "en": "can speak (plain)"
+              "id": "masa depan",
+              "en": "future"
             },
             {
-              "id": "terdengar",
-              "en": "can be heard"
+              "id": "oh, begitu ya",
+              "en": "I see, makes sense"
             }
           ],
           "answer": 0,
-          "key": "two-217-l02"
+          "key": "two-258-l02"
         },
         {
           "kind": "drill",
@@ -1362,161 +1526,13 @@
           },
           "choices": ["れきし", "しょうらい", "アプリ"],
           "answer": 0,
-          "key": "two-221-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["renshuushimasu"],
-          "jp": "れんしゅうします",
-          "choices": [
-            {
-              "id": "berlatih (sopan)",
-              "en": "to practice (polite)"
-            },
-            {
-              "id": "berguna (sopan)",
-              "en": "is useful (polite)"
-            },
-            {
-              "id": "sempat, tepat waktu (sopan)",
-              "en": "will make it in time"
-            }
-          ],
-          "answer": 0,
-          "key": "two-235-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hakkiri", "kikoeru", "big", "koe", "speak-masu"],
-          "trains": "youni",
-          "meaning": {
-            "id": "Supaya terdengar jelas, saya berbicara dengan suara keras.",
-            "en": "I speak in a loud voice so it can be heard clearly."
-          },
-          "tokens": ["はっきり", "きこえる", "ように、", "おおきい", "こえ", "で", "はなします"],
-          "distractors": ["ちょきん"],
-          "key": "two-242-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["difficult-a", "kanji-n", "yomeru", "apuri", "use-masu"],
-          "jp": "むずかしいかんじがよめるように、アプリをつかいます",
-          "meaning": {
-            "id": "Supaya bisa membaca kanji sulit, saya memakai aplikasi.",
-            "en": "I use an app so that I can read difficult kanji."
-          },
-          "decoys": [
-            {
-              "id": "menabung, tabungan",
-              "en": "saving money, savings"
-            }
-          ],
-          "key": "two-243-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["rekishi"],
-          "jp": "れきし",
-          "choices": [
-            {
-              "id": "sejarah",
-              "en": "history"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "aplikasi",
-              "en": "app"
-            }
-          ],
-          "answer": 0,
-          "key": "two-252-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
-          "trains": "nara",
-          "meaning": {
-            "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
-            "en": "If you are going to Okayama Castle, crossing the bridge is closer."
-          },
-          "tokens": [
-            "おかやまじょう",
-            "へ",
-            "いく",
-            "なら、",
-            "はし",
-            "を",
-            "わたれば",
-            "ちかく",
-            "です"
-          ],
-          "distractors": ["もくひょう"],
-          "key": "two-244-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["goukaku"],
-          "meaning": {
-            "id": "lulus (ujian)",
-            "en": "passing (an exam)"
-          },
-          "choices": ["ごうかく", "しょうらい", "もくひょう"],
-          "answer": 0,
-          "key": "two-253-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["notebook", "difficult-a", "benkyou", "practice-n", "use-masu"],
-          "jp": "ノートはむずかしいべんきょうのれんしゅうにつかいます",
-          "meaning": {
-            "id": "Buku catatan dipakai untuk latihan pelajaran yang sulit.",
-            "en": "I use a notebook for practicing difficult studies."
-          },
-          "decoys": [
-            {
-              "id": "sedang menabung",
-              "en": "am saving money"
-            }
-          ],
-          "key": "two-245-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["renshuushimasu"],
-          "jp": "れんしゅうします",
-          "choices": [
-            {
-              "id": "berlatih (sopan)",
-              "en": "to practice (polite)"
-            },
-            {
-              "id": "berguna (sopan)",
-              "en": "is useful (polite)"
-            },
-            {
-              "id": "sempat, tepat waktu (sopan)",
-              "en": "will make it in time"
-            }
-          ],
-          "answer": 0,
-          "key": "two-254-l02"
+          "key": "two-257-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["yomeru"],
-          "jp": "よめる",
+          "jp": "読める",
           "choices": [
             {
               "id": "bisa membaca (biasa)",
@@ -1532,63 +1548,41 @@
             }
           ],
           "answer": 0,
-          "key": "two-256-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mokuhyou"],
-          "meaning": {
-            "id": "target, tujuan",
-            "en": "goal, target"
-          },
-          "choices": ["もくひょう", "しょうらい", "なるほどね"],
-          "answer": 0,
-          "key": "two-257-l04"
+          "key": "two-265-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["benkyou"],
-          "jp": "べんきょう",
+          "words": ["osusume"],
+          "jp": "おすすめ",
           "choices": [
             {
-              "id": "belajar (kata benda)",
-              "en": "study"
+              "id": "rekomendasi",
+              "en": "recommendation"
             },
             {
               "id": "masa depan",
               "en": "future"
             },
             {
-              "id": "target, tujuan",
-              "en": "goal, target"
+              "id": "aplikasi",
+              "en": "app"
             }
           ],
           "answer": 0,
-          "key": "two-258-l02"
+          "key": "two-263-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["koe"],
-          "jp": "こえ",
-          "choices": [
-            {
-              "id": "suara",
-              "en": "voice"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "lulus (ujian)",
-              "en": "passing (an exam)"
-            }
-          ],
+          "type": "L04",
+          "words": ["chokinshiteimasu"],
+          "meaning": {
+            "id": "sedang menabung",
+            "en": "am saving money"
+          },
+          "choices": ["貯金しています", "通っています", "思っています"],
           "answer": 0,
-          "key": "two-264-l03"
+          "key": "two-262-l04"
         }
       ],
       "sessions": [
@@ -1608,7 +1602,7 @@
                 {
                   "pattern": "tameni-noni",
                   "words": ["kurashiki", "travel", "chokinshiteimasu"],
-                  "jp": "くらしきのりょこうのために、ちょきんしています",
+                  "jp": "くらしきの旅行のために、貯金しています",
                   "meaning": {
                     "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                     "en": "I am saving money for the trip to Kurashiki."
@@ -1617,7 +1611,7 @@
                 {
                   "pattern": "tameni-noni",
                   "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-                  "jp": "このアプリはかんじをならうのにべんりです",
+                  "jp": "このアプリはかんじを習うのに便利です",
                   "meaning": {
                     "id": "Aplikasi ini praktis untuk belajar kanji.",
                     "en": "This app is convenient for learning kanji."
@@ -1628,17 +1622,17 @@
           ],
           "exercises": [
             "s2-write-tameni",
-            "two-126-l05",
-            "two-129-l03",
-            "two-132-l06",
-            "two-128-l09",
-            "two-135-l02",
-            "two-137-l06",
+            "two-129-l05",
+            "two-132-l03",
+            "two-135-l06",
+            "two-131-l09",
+            "two-138-l02",
+            "two-140-l06",
             "s2-write-noni",
-            "two-139-l03",
-            "two-140-l02",
-            "two-143-l09",
-            "two-134-l03"
+            "two-142-l03",
+            "two-146-l09",
+            "two-148-l02",
+            "two-137-l03"
           ]
         },
         {
@@ -1648,17 +1642,17 @@
             }
           ],
           "exercises": [
-            "two-164-l06",
-            "two-172-l04",
-            "two-166-l06",
-            "two-198-l03",
-            "two-167-l06j",
-            "two-174-l04",
-            "two-195-l05",
-            "two-168-l06",
-            "two-197-l02j",
+            "two-167-l06",
+            "two-175-l04",
+            "two-169-l06",
+            "two-177-l04",
+            "two-170-l06j",
+            "two-201-l05",
+            "two-171-l06",
             "two-204-l03",
-            "two-176-l04"
+            "two-203-l02j",
+            "two-172-l06j",
+            "two-178-l04"
           ]
         },
         {
@@ -1668,32 +1662,32 @@
             }
           ],
           "exercises": [
-            "two-205-l06",
-            "two-216-l04",
-            "two-206-l06j",
+            "two-208-l06",
+            "two-217-l04",
+            "two-209-l06j",
             "s3-write-tameni-c",
-            "two-207-l06",
+            "two-210-l06",
             "s2-match-goals",
-            "two-217-l02",
-            "two-221-l04",
-            "two-235-l03"
+            "two-221-l02",
+            "two-220-l04",
+            "two-219-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-242-l06",
+            "two-245-l06",
             "s2-match-forms1",
-            "two-243-l06j",
-            "two-252-l03",
-            "two-244-l06",
-            "two-253-l04",
-            "two-245-l06j",
-            "two-254-l02",
+            "two-246-l06j",
+            "two-254-l04",
+            "two-247-l06",
             "two-256-l03",
-            "two-257-l04",
+            "two-248-l06j",
             "two-258-l02",
-            "two-264-l03"
+            "two-257-l04",
+            "two-265-l03",
+            "two-263-l02",
+            "two-262-l04"
           ]
         }
       ]
@@ -1754,7 +1748,7 @@
             {
               "pattern": null,
               "words": ["okayamajou", "dou", "ikeba", "good"],
-              "jp": "おかやまじょうへどういけばよいですか",
+              "jp": "岡山城へどう行けばよいですか",
               "meaning": {
                 "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
                 "en": "How should I get to Okayama Castle?"
@@ -1766,7 +1760,7 @@
               {
                 "pattern": null,
                 "words": ["okayamajou", "dou", "ikeba", "good"],
-                "jp": "おかやまじょうへどういけばよいですか",
+                "jp": "岡山城へどう行けばよいですか",
                 "meaning": {
                   "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
                   "en": "How should I get to Okayama Castle?"
@@ -1776,11 +1770,11 @@
             [
               {
                 "pattern": null,
-                "words": ["korakuen", "what", "noreba", "good"],
-                "jp": "こうらくえんへなんにのればよいですか",
+                "words": ["which-n", "bridge-n", "watareba", "good"],
+                "jp": "どの橋を渡ればよいですか",
                 "meaning": {
-                  "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
-                  "en": "What should I take to go to Korakuen?"
+                  "id": "Sebaiknya menyeberangi jembatan yang mana?",
+                  "en": "Which bridge should I cross?"
                 }
               }
             ],
@@ -1788,10 +1782,60 @@
               {
                 "pattern": null,
                 "words": ["rekishi", "okayamajou", "ikeba", "good"],
-                "jp": "れきしなら、おかやまじょうへいけばよいです",
+                "jp": "れきしなら、岡山城へ行けばよいです",
                 "meaning": {
                   "id": "Kalau soal sejarah, sebaiknya pergi ke Kastel Okayama.",
                   "en": "If you like history, you should go to Okayama Castle."
+                }
+              }
+            ]
+          ]
+        },
+        {
+          "key": "s3-read-ulang",
+          "kind": "read",
+          "lines": [
+            {
+              "pattern": null,
+              "words": ["which-n", "bridge-n", "watareba", "good"],
+              "jp": "どの橋を渡ればよいですか",
+              "meaning": {
+                "id": "Sebaiknya menyeberangi jembatan yang mana?",
+                "en": "Which bridge should I cross?"
+              }
+            }
+          ],
+          "choices": [
+            [
+              {
+                "pattern": null,
+                "words": ["which-n", "bridge-n", "watareba", "good"],
+                "jp": "どの橋を渡ればよいですか",
+                "meaning": {
+                  "id": "Sebaiknya menyeberangi jembatan yang mana?",
+                  "en": "Which bridge should I cross?"
+                }
+              }
+            ],
+            [
+              {
+                "pattern": null,
+                "words": ["okayamajou", "dou", "ikeba", "good"],
+                "jp": "岡山城へどう行けばよいですか",
+                "meaning": {
+                  "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
+                  "en": "How should I get to Okayama Castle?"
+                }
+              }
+            ],
+            [
+              {
+                "pattern": null,
+                "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
+                "jp": "岡山城へ行くなら、橋を渡れば近くです",
+                "meaning": {
+                  "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
+                  "en": "If you are going to Okayama Castle, crossing the bridge is closer."
                 }
               }
             ]
@@ -1806,7 +1850,7 @@
             "en": "Say you have started getting used to the pronunciation."
           },
           "accept": ["^(?:はつおん|発音)に(?:なれる|慣れる)ように(?:なりました)$"],
-          "example": "はつおんになれるようになりました",
+          "example": "発音になれるようになりました",
           "words": ["hatsuon", "nareru-v", "naru-mashita"]
         },
         {
@@ -1820,7 +1864,7 @@
           "accept": [
             "^(?:しけん|試験)の(?:ごうかく|合格)のために(?:べんきょう|勉強)を(?:れんしゅうします|練習します)$"
           ],
-          "example": "しけんのごうかくのために、べんきょうをれんしゅうします",
+          "example": "しけんのごうかくのために、勉強をれんしゅうします",
           "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"]
         },
         {
@@ -1834,7 +1878,7 @@
           "accept": [
             "^(?:せんせい|先生)と(?:かいわ|会話)が(?:はなせる|話せる)ように(?:なりました)$"
           ],
-          "example": "せんせいとかいわがはなせるようになりました",
+          "example": "先生と会話が話せるようになりました",
           "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"]
         },
         {
@@ -1845,21 +1889,127 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
+          "trains": "nara",
+          "meaning": {
+            "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
+            "en": "If you are going to Okayama Castle, crossing the bridge is closer."
+          },
+          "tokens": ["岡山城", "へ", "行く", "なら、", "橋", "を", "渡れば", "近く", "です"],
+          "distractors": ["通う"],
+          "key": "three-294-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanaseru"],
+          "jp": "話せる",
+          "choices": [
+            {
+              "id": "bisa berbicara (biasa)",
+              "en": "can speak (plain)"
+            },
+            {
+              "id": "terdengar",
+              "en": "can be heard"
+            },
+            {
+              "id": "bisa membaca (biasa)",
+              "en": "can read (plain)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-296-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["straight", "arukeba", "korakuen", "arrive-masu"],
           "trains": "ba",
           "meaning": {
             "id": "Kalau jalan lurus terus, akan sampai di Taman Korakuen.",
             "en": "If you walk straight, you will reach Korakuen Garden."
           },
-          "tokens": ["まっすぐ", "あるけば、", "こうらくえん", "に", "つきます"],
-          "distractors": ["はつおん"],
-          "key": "three-291-l06"
+          "tokens": ["まっすぐ", "歩けば、", "後楽園", "に", "着きます"],
+          "distractors": ["なるほどね"],
+          "key": "three-297-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["isoganakereba", "hours-time", "maniaimasen"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau tidak buru-buru, tidak akan tepat waktu.",
+            "en": "If we don't hurry, we won't make it on time."
+          },
+          "tokens": ["急がなければ、", "時間", "に", "間に合いません"],
+          "distractors": ["なるほどね"],
+          "key": "three-311-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hatsuon"],
+          "meaning": {
+            "id": "pelafalan, pengucapan",
+            "en": "pronunciation"
+          },
+          "choices": ["発音", "しょうらい", "なるほどね"],
+          "answer": 0,
+          "key": "three-320-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "atari", "rentasaikuru", "convenient"],
+          "trains": "nara",
+          "jp": "このあたりなら、レンタサイクルが便利です",
+          "meaning": {
+            "id": "Kalau di sekitar sini, sewa sepeda sangat praktis.",
+            "en": "Around this area, a rental bicycle is convenient."
+          },
+          "decoys": [
+            {
+              "id": "sedang menabung",
+              "en": "am saving money"
+            }
+          ],
+          "key": "three-312-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["which-n", "bridge-n", "watareba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "nara"],
+          "jp": "どの橋を渡ればよいですか",
+          "choices": [
+            "どの橋を渡ればよいですか",
+            "後楽園へ何に乗ればよいですか",
+            "岡山城へ行くなら、橋を渡れば近くです"
+          ],
+          "answer": 0,
+          "key": "three-342-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["isogeba", "train", "maniamasu"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau buru-buru, masih sempat naik kereta.",
+            "en": "If we hurry, we will make the train."
+          },
+          "tokens": ["急げば、", "電車", "に", "間に合います"],
+          "distractors": ["なるほどね"],
+          "key": "three-313-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["hatsuon"],
-          "jp": "はつおん",
+          "jp": "発音",
           "choices": [
             {
               "id": "pelafalan, pengucapan",
@@ -1875,62 +2025,93 @@
             }
           ],
           "answer": 0,
-          "key": "three-293-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["isoganakereba", "hours-time", "maniaimasen"],
-          "trains": "ba",
-          "meaning": {
-            "id": "Kalau tidak buru-buru, tidak akan tepat waktu.",
-            "en": "If we don't hurry, we won't make it on time."
-          },
-          "tokens": ["いそがなければ、", "じかん", "に", "まにあいません"],
-          "distractors": ["はなせる"],
-          "key": "three-294-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["isogeba", "train", "maniamasu"],
-          "trains": "ba",
-          "meaning": {
-            "id": "Kalau buru-buru, masih sempat naik kereta.",
-            "en": "If we hurry, we will make the train."
-          },
-          "tokens": ["いそげば、", "でんしゃ", "に", "まにあいます"],
-          "distractors": ["はなせる"],
-          "key": "three-308-l06"
+          "key": "three-343-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hanaseru"],
+          "words": ["kayotteimasu"],
           "meaning": {
-            "id": "bisa berbicara (biasa)",
-            "en": "can speak (plain)"
+            "id": "rutin berangkat / les",
+            "en": "am commuting / attending"
           },
-          "choices": ["はなせる", "きこえる", "よめる"],
+          "choices": ["通っています", "貯金しています", "思っています"],
           "answer": 0,
-          "key": "three-317-l04"
+          "key": "three-322-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kaiwa"],
+          "jp": "会話",
+          "choices": ["会話", "しょうらい", "もくひょう"],
+          "answer": 0,
+          "key": "three-346-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kaiwa", "hanaseru", "classroom", "kayotteimasu"],
-          "jp": "かいわがはなせるように、きょうしつへかよっています",
+          "words": ["hakkiri", "kikoeru", "big", "koe", "speak-masu"],
+          "trains": "youni",
+          "jp": "はっきり聞こえるように、大きいこえで話します",
           "meaning": {
-            "id": "Supaya bisa bercakap-cakap, saya rutin datang ke kelas.",
-            "en": "I attend class regularly so that I can hold conversations."
+            "id": "Supaya terdengar jelas, saya berbicara dengan suara keras.",
+            "en": "I speak in a loud voice so it can be heard clearly."
           },
           "decoys": [
             {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
+              "id": "rutin berangkat / les",
+              "en": "am commuting / attending"
             }
           ],
-          "key": "three-309-l06j"
+          "key": "three-314-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["naruhodone"],
+          "meaning": {
+            "id": "oh, begitu ya",
+            "en": "I see, makes sense"
+          },
+          "choices": ["なるほどね", "しょうらい", "貯金"],
+          "answer": 0,
+          "key": "three-324-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kayotteimasu"],
+          "jp": "通っています",
+          "choices": [
+            {
+              "id": "rutin berangkat / les",
+              "en": "am commuting / attending"
+            },
+            {
+              "id": "sedang menabung",
+              "en": "am saving money"
+            },
+            {
+              "id": "sedang berpikir/berniat",
+              "en": "am thinking of"
+            }
+          ],
+          "answer": 0,
+          "key": "three-349-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tsukiatari", "right", "magareba", "shiro", "miemasu"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau belok kanan di ujung jalan, kastelnya terlihat.",
+            "en": "If you turn right at the end of the street, the castle comes into view."
+          },
+          "tokens": ["つきあたり", "を", "右", "へ", "まがれば、", "城", "が", "見えます"],
+          "distractors": ["通っています"],
+          "key": "three-352-l06"
         },
         {
           "kind": "drill",
@@ -1952,26 +2133,56 @@
             }
           ],
           "answer": 0,
-          "key": "three-339-l03"
+          "key": "three-361-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tsukiatari", "right", "magareba", "shiro", "miemasu"],
-          "trains": "ba",
+          "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
+          "trains": "nara",
+          "jp": "岡山城へ行くなら、橋を渡れば近くです",
           "meaning": {
-            "id": "Kalau belok kanan di ujung jalan, kastelnya terlihat.",
-            "en": "If you turn right at the end of the street, the castle comes into view."
+            "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
+            "en": "If you are going to Okayama Castle, crossing the bridge is closer."
           },
-          "tokens": ["つきあたり", "を", "みぎ", "へ", "まがれば、", "しろ", "が", "みえます"],
-          "distractors": ["はつおん"],
-          "key": "three-310-l06"
+          "decoys": [
+            {
+              "id": "oh, begitu ya",
+              "en": "I see, makes sense"
+            }
+          ],
+          "key": "three-353-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yomeru"],
+          "meaning": {
+            "id": "bisa membaca (biasa)",
+            "en": "can read (plain)"
+          },
+          "choices": ["読める", "話せる", "聞こえる"],
+          "answer": 0,
+          "key": "three-362-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okayamajou", "dou", "ikeba", "good"],
+          "trains": "ba-ii",
+          "meaning": {
+            "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
+            "en": "How should I get to Okayama Castle?"
+          },
+          "tokens": ["岡山城", "へ", "どう", "行けば", "よい", "ですか"],
+          "distractors": ["なるほどね"],
+          "key": "three-354-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kayotteimasu"],
-          "jp": "かよっています",
+          "jp": "通っています",
           "choices": [
             {
               "id": "rutin berangkat / les",
@@ -1987,93 +2198,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-341-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hatsuon"],
-          "meaning": {
-            "id": "pelafalan, pengucapan",
-            "en": "pronunciation"
-          },
-          "choices": ["はつおん", "しょうらい", "なるほどね"],
-          "answer": 0,
-          "key": "three-319-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["mokuhyou"],
-          "jp": "もくひょう",
-          "choices": [
-            {
-              "id": "target, tujuan",
-              "en": "goal, target"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
-            }
-          ],
-          "answer": 0,
-          "key": "three-344-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kaiwa"],
-          "jp": "かいわ",
-          "choices": ["かいわ", "しょうらい", "もくひょう"],
-          "answer": 0,
-          "key": "three-342-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kayotteimasu"],
-          "meaning": {
-            "id": "rutin berangkat / les",
-            "en": "am commuting / attending"
-          },
-          "choices": ["かよっています", "ちょきんしています", "おもっています"],
-          "answer": 0,
-          "key": "three-321-l04"
+          "key": "three-363-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "atari", "rentasaikuru", "convenient"],
-          "trains": "nara",
-          "jp": "このあたりなら、レンタサイクルがべんりです",
-          "meaning": {
-            "id": "Kalau di sekitar sini, sewa sepeda sangat praktis.",
-            "en": "Around this area, a rental bicycle is convenient."
-          },
-          "decoys": [
-            {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
-            }
-          ],
-          "key": "three-311-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayamajou", "dou", "ikeba", "good"],
+          "words": ["nyuujouryou", "ticket", "where", "kaeba", "good"],
           "trains": "ba-ii",
           "meaning": {
-            "id": "Sebaiknya bagaimana cara pergi ke Kastel Okayama?",
-            "en": "How should I get to Okayama Castle?"
+            "id": "Sebaiknya beli tiket masuk di mana?",
+            "en": "Where should I buy the admission ticket?"
           },
-          "tokens": ["おかやまじょう", "へ", "どう", "いけば", "よい", "ですか"],
-          "distractors": ["なるほどね"],
-          "key": "three-349-l06"
+          "tokens": ["入場料", "の", "きっぷ", "は", "どこ", "で", "買えば", "よい", "ですか"],
+          "distractors": ["通う"],
+          "key": "three-355-l06"
         },
         {
           "kind": "drill",
@@ -2095,60 +2233,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-358-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hakkiri", "kikoeru", "big", "koe", "speak-masu"],
-          "trains": "youni",
-          "jp": "はっきりきこえるように、おおきいこえではなします",
-          "meaning": {
-            "id": "Supaya terdengar jelas, saya berbicara dengan suara keras.",
-            "en": "I speak in a loud voice so it can be heard clearly."
-          },
-          "decoys": [
-            {
-              "id": "rutin berangkat / les",
-              "en": "am commuting / attending"
-            }
-          ],
-          "key": "three-350-l06j"
+          "key": "three-365-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yomeru"],
+          "words": ["renshuushimasu"],
           "meaning": {
-            "id": "bisa membaca (biasa)",
-            "en": "can read (plain)"
+            "id": "berlatih (sopan)",
+            "en": "to practice (polite)"
           },
-          "choices": ["よめる", "はなせる", "きこえる"],
+          "choices": ["れんしゅうします", "やくにたちます", "間に合います"],
           "answer": 0,
-          "key": "three-359-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nyuujouryou", "ticket", "where", "kaeba", "good"],
-          "trains": "ba-ii",
-          "meaning": {
-            "id": "Sebaiknya beli tiket masuk di mana?",
-            "en": "Where should I buy the admission ticket?"
-          },
-          "tokens": [
-            "にゅうじょうりょう",
-            "の",
-            "きっぷ",
-            "は",
-            "どこ",
-            "で",
-            "かえば",
-            "よい",
-            "ですか"
-          ],
-          "distractors": ["なるほどね"],
-          "key": "three-351-l06"
+          "key": "three-366-l04"
         },
         {
           "kind": "drill",
@@ -2170,25 +2267,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-360-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayamajou", "go-v", "bridge-n", "watareba", "near"],
-          "trains": "nara",
-          "jp": "おかやまじょうへいくなら、はしをわたればちかくです",
-          "meaning": {
-            "id": "Kalau mau ke Kastel Okayama, menyeberangi jembatan lebih dekat.",
-            "en": "If you are going to Okayama Castle, crossing the bridge is closer."
-          },
-          "decoys": [
-            {
-              "id": "aplikasi",
-              "en": "app"
-            }
-          ],
-          "key": "three-352-l06j"
+          "key": "three-367-l02"
         },
         {
           "kind": "drill",
@@ -2210,75 +2289,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-362-l03"
+          "key": "three-369-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["renshuushimasu"],
-          "meaning": {
-            "id": "berlatih (sopan)",
-            "en": "to practice (polite)"
-          },
-          "choices": ["れんしゅうします", "やくにたちます", "まにあいます"],
-          "answer": 0,
-          "key": "three-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["apuri"],
-          "jp": "アプリ",
-          "choices": [
-            {
-              "id": "aplikasi",
-              "en": "app"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "target, tujuan",
-              "en": "goal, target"
-            }
-          ],
-          "answer": 0,
-          "key": "three-364-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["benkyou"],
-          "jp": "べんきょう",
-          "choices": [
-            {
-              "id": "belajar (kata benda)",
-              "en": "study"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "target, tujuan",
-              "en": "goal, target"
-            }
-          ],
-          "answer": 0,
-          "key": "three-366-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["koe"],
           "meaning": {
-            "id": "suara",
-            "en": "voice"
+            "id": "belajar (kata benda)",
+            "en": "study"
           },
-          "choices": ["こえ", "しょうらい", "ごうかく"],
+          "choices": ["勉強", "しょうらい", "もくひょう"],
           "answer": 0,
-          "key": "three-371-l04"
+          "key": "three-370-l04"
         }
       ],
       "sessions": [
@@ -2304,45 +2327,46 @@
             "s3-carrier-使",
             "s3-match-1",
             "s3-carrier-貯",
-            "three-291-l06",
+            "three-294-l06",
             "s3-carrier-通",
             "s3-write-b",
-            "three-293-l02",
-            "three-294-l06"
+            "s3-read-ulang",
+            "three-296-l02",
+            "three-297-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-308-l06",
-            "three-317-l04",
-            "three-309-l06j",
-            "three-339-l03",
-            "three-310-l06",
-            "three-341-l02",
-            "three-319-l04",
-            "three-344-l03",
+            "three-311-l06",
+            "three-320-l04",
+            "three-312-l06j",
             "three-342-l02j",
-            "three-321-l04",
-            "three-311-l06j"
+            "three-313-l06",
+            "three-343-l03",
+            "three-322-l04",
+            "three-346-l02j",
+            "three-314-l06j",
+            "three-324-l04",
+            "three-349-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-349-l06",
-            "three-358-l03",
-            "three-350-l06j",
-            "three-359-l04",
-            "three-351-l06",
-            "three-360-l02",
-            "three-352-l06j",
-            "three-362-l03",
-            "three-363-l04",
-            "three-364-l02",
-            "three-366-l03",
-            "three-371-l04"
+            "three-352-l06",
+            "three-361-l03",
+            "three-353-l06j",
+            "three-362-l04",
+            "three-354-l06",
+            "three-363-l02",
+            "three-355-l06",
+            "three-365-l03",
+            "three-366-l04",
+            "three-367-l02",
+            "three-369-l03",
+            "three-370-l04"
           ]
         }
       ]
@@ -2362,7 +2386,7 @@
             {
               "pattern": "youni-narimashita",
               "words": ["hatsuon", "nareru-v", "naru-mashita"],
-              "jp": "はつおんになれるようになりました",
+              "jp": "発音になれるようになりました",
               "meaning": {
                 "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
                 "en": "I have started getting used to the pronunciation."
@@ -2371,7 +2395,7 @@
             {
               "pattern": "tameni-noni",
               "words": ["kurashiki", "travel", "chokinshiteimasu"],
-              "jp": "くらしきのりょこうのために、ちょきんしています",
+              "jp": "くらしきの旅行のために、貯金しています",
               "meaning": {
                 "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                 "en": "I am saving money for the trip to Kurashiki."
@@ -2383,7 +2407,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["hatsuon", "nareru-v", "naru-mashita"],
-                "jp": "はつおんになれるようになりました",
+                "jp": "発音になれるようになりました",
                 "meaning": {
                   "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
                   "en": "I have started getting used to the pronunciation."
@@ -2392,7 +2416,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["kurashiki", "travel", "chokinshiteimasu"],
-                "jp": "くらしきのりょこうのために、ちょきんしています",
+                "jp": "くらしきの旅行のために、貯金しています",
                 "meaning": {
                   "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                   "en": "I am saving money for the trip to Kurashiki."
@@ -2403,7 +2427,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["kanji-n", "yomeru", "naru-mashita"],
-                "jp": "かんじがよめるようになりました",
+                "jp": "かんじが読めるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa membaca kanji.",
                   "en": "I have become able to read kanji."
@@ -2412,7 +2436,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["kurashiki", "travel", "chokinshiteimasu"],
-                "jp": "くらしきのりょこうのために、ちょきんしています",
+                "jp": "くらしきの旅行のために、貯金しています",
                 "meaning": {
                   "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                   "en": "I am saving money for the trip to Kurashiki."
@@ -2423,7 +2447,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["hatsuon", "nareru-v", "naru-mashita"],
-                "jp": "はつおんになれるようになりました",
+                "jp": "発音になれるようになりました",
                 "meaning": {
                   "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
                   "en": "I have started getting used to the pronunciation."
@@ -2432,7 +2456,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-                "jp": "このアプリはかんじをならうのにべんりです",
+                "jp": "このアプリはかんじを習うのに便利です",
                 "meaning": {
                   "id": "Aplikasi ini praktis untuk belajar kanji.",
                   "en": "This app is convenient for learning kanji."
@@ -2450,7 +2474,7 @@
             "en": "Say you have become able to read kanji."
           },
           "accept": ["^(?:かんじ|漢字)が(?:よめる|読める)ように(?:なりました)$"],
-          "example": "かんじがよめるようになりました",
+          "example": "かんじが読めるようになりました",
           "words": ["kanji-n", "yomeru", "naru-mashita"]
         },
         {
@@ -2464,7 +2488,7 @@
           "accept": [
             "^(?:くらしき|倉敷)の(?:りょこう|旅行)のために(?:ちょきんしています|貯金しています)$"
           ],
-          "example": "くらしきのりょこうのために、ちょきんしています",
+          "example": "くらしきの旅行のために、貯金しています",
           "words": ["kurashiki", "travel", "chokinshiteimasu"]
         },
         {
@@ -2474,7 +2498,7 @@
             {
               "pattern": "tameni-noni",
               "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-              "jp": "しけんのごうかくのために、べんきょうをれんしゅうします",
+              "jp": "しけんのごうかくのために、勉強をれんしゅうします",
               "meaning": {
                 "id": "Demi lulus ujian, saya rajin latihan belajar.",
                 "en": "I practice studying in order to pass the exam."
@@ -2483,7 +2507,7 @@
             {
               "pattern": "youni-narimashita",
               "words": ["kanji-n", "yomeru", "naru-mashita"],
-              "jp": "かんじがよめるようになりました",
+              "jp": "かんじが読めるようになりました",
               "meaning": {
                 "id": "Sekarang saya sudah bisa membaca kanji.",
                 "en": "I have become able to read kanji."
@@ -2495,7 +2519,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-                "jp": "しけんのごうかくのために、べんきょうをれんしゅうします",
+                "jp": "しけんのごうかくのために、勉強をれんしゅうします",
                 "meaning": {
                   "id": "Demi lulus ujian, saya rajin latihan belajar.",
                   "en": "I practice studying in order to pass the exam."
@@ -2504,7 +2528,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["kanji-n", "yomeru", "naru-mashita"],
-                "jp": "かんじがよめるようになりました",
+                "jp": "かんじが読めるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa membaca kanji.",
                   "en": "I have become able to read kanji."
@@ -2515,7 +2539,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-                "jp": "このアプリはかんじをならうのにべんりです",
+                "jp": "このアプリはかんじを習うのに便利です",
                 "meaning": {
                   "id": "Aplikasi ini praktis untuk belajar kanji.",
                   "en": "This app is convenient for learning kanji."
@@ -2524,7 +2548,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["kanji-n", "yomeru", "naru-mashita"],
-                "jp": "かんじがよめるようになりました",
+                "jp": "かんじが読めるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa membaca kanji.",
                   "en": "I have become able to read kanji."
@@ -2535,7 +2559,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-                "jp": "しけんのごうかくのために、べんきょうをれんしゅうします",
+                "jp": "しけんのごうかくのために、勉強をれんしゅうします",
                 "meaning": {
                   "id": "Demi lulus ujian, saya rajin latihan belajar.",
                   "en": "I practice studying in order to pass the exam."
@@ -2544,7 +2568,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-                "jp": "せんせいとかいわがはなせるようになりました",
+                "jp": "先生と会話が話せるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa bercakap dengan guru.",
                   "en": "I have become able to chat with the teacher."
@@ -2564,7 +2588,7 @@
           "accept": [
             "^(?:せんせい|先生)と(?:かいわ|会話)が(?:はなせる|話せる)ように(?:なりました)$"
           ],
-          "example": "せんせいとかいわがはなせるようになりました",
+          "example": "先生と会話が話せるようになりました",
           "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"]
         },
         {
@@ -2578,7 +2602,7 @@
           "accept": [
             "^(?:この)(?:あぷり)は(?:かんじ|漢字)を(?:ならう|習う)のに(?:べんり|便利)です$"
           ],
-          "example": "このアプリはかんじをならうのにべんりです",
+          "example": "このアプリはかんじを習うのに便利です",
           "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"]
         },
         {
@@ -2595,39 +2619,9 @@
             "id": "Demi lulus ujian, saya rajin latihan belajar.",
             "en": "I practice studying in order to pass the exam."
           },
-          "tokens": [
-            "しけん",
-            "の",
-            "ごうかく",
-            "のために、",
-            "べんきょう",
-            "を",
-            "れんしゅうします"
-          ],
-          "distractors": ["はつおん"],
-          "key": "four-401-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["chokin"],
-          "jp": "ちょきん",
-          "choices": [
-            {
-              "id": "menabung, tabungan",
-              "en": "saving money, savings"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
-            }
-          ],
-          "answer": 0,
-          "key": "four-404-l02"
+          "tokens": ["しけん", "の", "ごうかく", "のために、", "勉強", "を", "れんしゅうします"],
+          "distractors": ["発音"],
+          "key": "four-404-l06"
         },
         {
           "kind": "drill",
@@ -2638,160 +2632,9 @@
             "id": "Sebaiknya menyeberangi jembatan yang mana?",
             "en": "Which bridge should I cross?"
           },
-          "tokens": ["どの", "はし", "を", "わたれば", "よい", "ですか"],
-          "distractors": ["はつおん"],
-          "key": "four-405-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["bridge-n", "watareba", "okayamajou", "miemasu"],
-          "trains": "ba",
-          "meaning": {
-            "id": "Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.",
-            "en": "If you cross the bridge, you will see Okayama Castle."
-          },
-          "tokens": ["はし", "を", "わたれば、", "おかやまじょう", "が", "みえます"],
-          "distractors": ["かよう"],
-          "key": "four-418-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["naruhodone"],
-          "meaning": {
-            "id": "oh, begitu ya",
-            "en": "I see, makes sense"
-          },
-          "choices": ["なるほどね", "しょうらい", "ちょきん"],
-          "answer": 0,
-          "key": "four-419-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hakkiri"],
-          "jp": "はっきり",
-          "choices": [
-            {
-              "id": "dengan jelas",
-              "en": "clearly"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "menabung, tabungan",
-              "en": "saving money, savings"
-            }
-          ],
-          "answer": 0,
-          "key": "four-441-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["goukaku"],
-          "jp": "ごうかく",
-          "choices": [
-            {
-              "id": "lulus (ujian)",
-              "en": "passing (an exam)"
-            },
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "target, tujuan",
-              "en": "goal, target"
-            }
-          ],
-          "answer": 0,
-          "key": "four-443-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["traffic-light", "right", "magareba", "park", "aru-masu"],
-          "trains": "ba",
-          "meaning": {
-            "id": "Kalau belok kanan di lampu lalu lintas, ada taman.",
-            "en": "If you turn right at the traffic light, there is a park."
-          },
-          "tokens": ["しんごう", "を", "みぎ", "へ", "まがれば、", "こうえん", "が", "あります"],
-          "distractors": ["かよう"],
-          "key": "four-420-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shourai"],
-          "meaning": {
-            "id": "masa depan",
-            "en": "future"
-          },
-          "choices": ["しょうらい", "もくひょう", "アプリ"],
-          "answer": 0,
-          "key": "four-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hanaseru"],
-          "jp": "はなせる",
-          "choices": ["はなせる", "きこえる", "よめる"],
-          "answer": 0,
-          "key": "four-444-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["nareru-v"],
-          "jp": "なれる",
-          "choices": [
-            {
-              "id": "terbiasa",
-              "en": "to get used to"
-            },
-            {
-              "id": "diputuskan",
-              "en": "to be decided"
-            },
-            {
-              "id": "menjadi cerah",
-              "en": "to clear up (weather)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-446-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "what", "noreba", "good"],
-          "trains": "ba-ii",
-          "meaning": {
-            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
-            "en": "What should I take to go to Korakuen?"
-          },
-          "tokens": ["こうらくえん", "へ", "なん", "に", "のれば", "よい", "ですか"],
-          "distractors": ["なるほどね"],
-          "alternatives": [["なん", "に", "こうらくえん", "へ", "のれば", "よい", "ですか"]],
-          "key": "four-422-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yakunitachimasu"],
-          "meaning": {
-            "id": "berguna (sopan)",
-            "en": "is useful (polite)"
-          },
-          "choices": ["やくにたちます", "れんしゅうします", "まにあいます"],
-          "answer": 0,
-          "key": "four-423-l04"
+          "tokens": ["どの", "橋", "を", "渡れば", "よい", "ですか"],
+          "distractors": ["通っています"],
+          "key": "four-408-l06"
         },
         {
           "kind": "drill",
@@ -2813,29 +2656,195 @@
             }
           ],
           "answer": 0,
-          "key": "four-448-l02"
+          "key": "four-410-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bridge-n", "watareba", "okayamajou", "miemasu"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau menyeberangi jembatan, Kastel Okayama akan terlihat.",
+            "en": "If you cross the bridge, you will see Okayama Castle."
+          },
+          "tokens": ["橋", "を", "渡れば、", "岡山城", "が", "見えます"],
+          "distractors": ["話せる"],
+          "key": "four-421-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chokin"],
+          "meaning": {
+            "id": "menabung, tabungan",
+            "en": "saving money, savings"
+          },
+          "choices": ["貯金", "しょうらい", "なるほどね"],
+          "answer": 0,
+          "key": "four-422-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
+          "choiceTrains": ["ba-ii", "ba"],
+          "jp": "後楽園へ何に乗ればよいですか",
+          "choices": [
+            "後楽園へ何に乗ればよいですか",
+            "岡山城へどう行けばよいですか",
+            "まっすぐ歩けば、後楽園に着きます"
+          ],
+          "answer": 0,
+          "key": "four-444-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fueru-v"],
-          "jp": "ふえる",
+          "words": ["rekishi"],
+          "jp": "れきし",
           "choices": [
             {
-              "id": "bertambah",
-              "en": "to increase"
+              "id": "sejarah",
+              "en": "history"
             },
             {
-              "id": "menghangatkan diri",
-              "en": "to keep warm"
+              "id": "masa depan",
+              "en": "future"
             },
             {
-              "id": "memotret",
-              "en": "to take photos"
+              "id": "aplikasi",
+              "en": "app"
+            }
+          ],
+          "answer": 0,
+          "key": "four-445-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["traffic-light", "right", "magareba", "park", "aru-masu"],
+          "trains": "ba",
+          "meaning": {
+            "id": "Kalau belok kanan di lampu lalu lintas, ada taman.",
+            "en": "If you turn right at the traffic light, there is a park."
+          },
+          "tokens": ["しんごう", "を", "右", "へ", "まがれば、", "公園", "が", "あります"],
+          "distractors": ["話せる"],
+          "key": "four-423-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["goukaku"],
+          "meaning": {
+            "id": "lulus (ujian)",
+            "en": "passing (an exam)"
+          },
+          "choices": ["ごうかく", "しょうらい", "もくひょう"],
+          "answer": 0,
+          "key": "four-424-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hanaseru"],
+          "jp": "話せる",
+          "choices": ["話せる", "聞こえる", "読める"],
+          "answer": 0,
+          "key": "four-448-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["renshuushimasu"],
+          "jp": "れんしゅうします",
+          "choices": [
+            {
+              "id": "berlatih (sopan)",
+              "en": "to practice (polite)"
+            },
+            {
+              "id": "berguna (sopan)",
+              "en": "is useful (polite)"
+            },
+            {
+              "id": "sempat, tepat waktu (sopan)",
+              "en": "will make it in time"
             }
           ],
           "answer": 0,
           "key": "four-451-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["korakuen", "what", "noreba", "good"],
+          "trains": "ba-ii",
+          "meaning": {
+            "id": "Sebaiknya naik apa untuk pergi ke Korakuen?",
+            "en": "What should I take to go to Korakuen?"
+          },
+          "tokens": ["後楽園", "へ", "何", "に", "乗れば", "よい", "ですか"],
+          "distractors": ["話せる"],
+          "alternatives": [["何", "に", "後楽園", "へ", "乗れば", "よい", "ですか"]],
+          "key": "four-425-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["mokuhyou"],
+          "meaning": {
+            "id": "target, tujuan",
+            "en": "goal, target"
+          },
+          "choices": ["もくひょう", "しょうらい", "なるほどね"],
+          "answer": 0,
+          "key": "four-426-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["goukaku"],
+          "jp": "ごうかく",
+          "choices": [
+            {
+              "id": "lulus (ujian)",
+              "en": "passing (an exam)"
+            },
+            {
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "target, tujuan",
+              "en": "goal, target"
+            }
+          ],
+          "answer": 0,
+          "key": "four-447-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["benkyou"],
+          "jp": "勉強",
+          "choices": [
+            {
+              "id": "belajar (kata benda)",
+              "en": "study"
+            },
+            {
+              "id": "masa depan",
+              "en": "future"
+            },
+            {
+              "id": "target, tujuan",
+              "en": "goal, target"
+            }
+          ],
+          "answer": 0,
+          "key": "four-456-l03"
         }
       ],
       "sessions": [
@@ -2845,30 +2854,30 @@
             "s4-listen-mix",
             "s4-write-a",
             "s4-match-1",
-            "four-401-l06",
+            "four-404-l06",
             "s4-write-b",
             "s4-read-mix",
             "s4-write-a2",
-            "four-404-l02",
+            "four-408-l06",
             "s4-write-b2",
-            "four-405-l06"
+            "four-410-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-418-l06",
-            "four-419-l04",
-            "four-441-l03",
-            "four-443-l02",
-            "four-420-l06",
-            "four-421-l04",
+            "four-421-l06",
+            "four-422-l04",
             "four-444-l02j",
-            "four-446-l03",
-            "four-422-l06",
-            "four-423-l04",
-            "four-448-l02",
-            "four-451-l03"
+            "four-445-l03",
+            "four-423-l06",
+            "four-424-l04",
+            "four-448-l02j",
+            "four-451-l03",
+            "four-425-l06",
+            "four-426-l04",
+            "four-447-l02",
+            "four-456-l03"
           ]
         }
       ]
@@ -2892,7 +2901,7 @@
           "accept": [
             "^(?:せんせい|先生)と(?:かいわ|会話)が(?:はなせる|話せる)ように(?:なりました)$"
           ],
-          "example": "せんせいとかいわがはなせるようになりました",
+          "example": "先生と会話が話せるようになりました",
           "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"]
         },
         {
@@ -2906,7 +2915,7 @@
           "accept": [
             "^(?:この)(?:あぷり)は(?:かんじ|漢字)を(?:ならう|習う)のに(?:べんり|便利)です$"
           ],
-          "example": "このアプリはかんじをならうのにべんりです",
+          "example": "このアプリはかんじを習うのに便利です",
           "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"]
         },
         {
@@ -2918,7 +2927,7 @@
             "en": "Say you have started getting used to the pronunciation."
           },
           "accept": ["^(?:はつおん|発音)に(?:なれる|慣れる)ように(?:なりました)$"],
-          "example": "はつおんになれるようになりました",
+          "example": "発音になれるようになりました",
           "words": ["hatsuon", "nareru-v", "naru-mashita"]
         },
         {
@@ -2932,7 +2941,7 @@
           "accept": [
             "^(?:しょうらい|将来)の(?:もくひょう|目標)のために(?:ちょきんしています|貯金しています)$"
           ],
-          "example": "しょうらいのもくひょうのために、ちょきんしています",
+          "example": "しょうらいのもくひょうのために、貯金しています",
           "words": ["shourai", "mokuhyou", "chokinshiteimasu"]
         },
         {
@@ -2942,7 +2951,7 @@
             {
               "pattern": "youni-narimashita",
               "words": ["hatsuon", "nareru-v", "naru-mashita"],
-              "jp": "はつおんになれるようになりました",
+              "jp": "発音になれるようになりました",
               "meaning": {
                 "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
                 "en": "I have started getting used to the pronunciation."
@@ -2951,7 +2960,7 @@
             {
               "pattern": "tameni-noni",
               "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-              "jp": "しけんのごうかくのために、べんきょうをれんしゅうします",
+              "jp": "しけんのごうかくのために、勉強をれんしゅうします",
               "meaning": {
                 "id": "Demi lulus ujian, saya rajin latihan belajar.",
                 "en": "I practice studying in order to pass the exam."
@@ -2963,7 +2972,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["hatsuon", "nareru-v", "naru-mashita"],
-                "jp": "はつおんになれるようになりました",
+                "jp": "発音になれるようになりました",
                 "meaning": {
                   "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
                   "en": "I have started getting used to the pronunciation."
@@ -2972,7 +2981,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-                "jp": "しけんのごうかくのために、べんきょうをれんしゅうします",
+                "jp": "しけんのごうかくのために、勉強をれんしゅうします",
                 "meaning": {
                   "id": "Demi lulus ujian, saya rajin latihan belajar.",
                   "en": "I practice studying in order to pass the exam."
@@ -2983,7 +2992,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["kanji-n", "yomeru", "naru-mashita"],
-                "jp": "かんじがよめるようになりました",
+                "jp": "かんじが読めるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa membaca kanji.",
                   "en": "I have become able to read kanji."
@@ -2992,7 +3001,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-                "jp": "しけんのごうかくのために、べんきょうをれんしゅうします",
+                "jp": "しけんのごうかくのために、勉強をれんしゅうします",
                 "meaning": {
                   "id": "Demi lulus ujian, saya rajin latihan belajar.",
                   "en": "I practice studying in order to pass the exam."
@@ -3003,7 +3012,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["hatsuon", "nareru-v", "naru-mashita"],
-                "jp": "はつおんになれるようになりました",
+                "jp": "発音になれるようになりました",
                 "meaning": {
                   "id": "Sekarang saya mulai terbiasa dengan pelafalannya.",
                   "en": "I have started getting used to the pronunciation."
@@ -3012,7 +3021,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-                "jp": "このアプリはかんじをならうのにべんりです",
+                "jp": "このアプリはかんじを習うのに便利です",
                 "meaning": {
                   "id": "Aplikasi ini praktis untuk belajar kanji.",
                   "en": "This app is convenient for learning kanji."
@@ -3030,43 +3039,43 @@
             "id": "Karena demam, sebaiknya jangan memaksakan diri.",
             "en": "Since you have a fever, you'd better not overdo it."
           },
-          "tokens": ["ねつ", "が", "あります", "から、", "むりしない", "ほうがいいです"],
-          "distractors": ["はなせる"],
-          "key": "palm-462-l06"
+          "tokens": ["熱", "が", "あります", "から、", "むりしない", "ほうがいいです"],
+          "distractors": ["話せる"],
+          "key": "palm-465-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kikoeru"],
-          "jp": "きこえる",
+          "words": ["koe"],
+          "jp": "こえ",
           "choices": [
             {
-              "id": "terdengar",
-              "en": "can be heard"
+              "id": "suara",
+              "en": "voice"
             },
             {
-              "id": "bisa berbicara (biasa)",
-              "en": "can speak (plain)"
+              "id": "masa depan",
+              "en": "future"
             },
             {
-              "id": "bisa membaca (biasa)",
-              "en": "can read (plain)"
+              "id": "lulus (ujian)",
+              "en": "passing (an exam)"
             }
           ],
           "answer": 0,
-          "key": "palm-471-l03"
+          "key": "palm-475-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["benkyou"],
+          "words": ["shourai"],
           "meaning": {
-            "id": "belajar (kata benda)",
-            "en": "study"
+            "id": "masa depan",
+            "en": "future"
           },
-          "choices": ["べんきょう", "しょうらい", "もくひょう"],
+          "choices": ["しょうらい", "もくひょう", "アプリ"],
           "answer": 0,
-          "key": "palm-472-l04"
+          "key": "palm-476-l04"
         },
         {
           "kind": "drill",
@@ -3077,65 +3086,58 @@
             "id": "Hari ini sebaiknya jangan keluar rumah.",
             "en": "You'd better not go out today."
           },
-          "tokens": ["きょう", "は", "でかけない", "ほうがいいです"],
-          "distractors": ["はなせる"],
-          "key": "palm-463-l06"
+          "tokens": ["今日", "は", "出かけない", "ほうがいいです"],
+          "distractors": ["なるほどね"],
+          "key": "palm-466-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shourai"],
-          "jp": "しょうらい",
+          "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
+          "choiceTrains": ["te-okimasu", "tsumori"],
+          "jp": "旅館をよやくしておきます",
           "choices": [
-            {
-              "id": "masa depan",
-              "en": "future"
-            },
-            {
-              "id": "target, tujuan",
-              "en": "goal, target"
-            },
-            {
-              "id": "aplikasi",
-              "en": "app"
-            }
+            "旅館をよやくしておきます",
+            "あらかじめきっぷを買っておきます",
+            "なおしまで旅館にとまるつもりです"
           ],
           "answer": 0,
-          "key": "palm-473-l02"
+          "key": "palm-474-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shiro"],
-          "jp": "しろ",
+          "words": ["hakkiri"],
+          "jp": "はっきり",
           "choices": [
             {
-              "id": "kastel, benteng",
-              "en": "castle"
+              "id": "dengan jelas",
+              "en": "clearly"
             },
             {
               "id": "masa depan",
               "en": "future"
             },
             {
-              "id": "oh, begitu ya",
-              "en": "I see, makes sense"
+              "id": "menabung, tabungan",
+              "en": "saving money, savings"
             }
           ],
           "answer": 0,
-          "key": "palm-476-l03"
+          "key": "palm-480-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hakkiri"],
+          "words": ["yakunitachimasu"],
           "meaning": {
-            "id": "dengan jelas",
-            "en": "clearly"
+            "id": "berguna (sopan)",
+            "en": "is useful (polite)"
           },
-          "choices": ["はっきり", "しょうらい", "ちょきん"],
+          "choices": ["やくにたちます", "れんしゅうします", "間に合います"],
           "answer": 0,
-          "key": "palm-477-l04"
+          "key": "palm-481-l04"
         }
       ],
       "sessions": [
@@ -3144,16 +3146,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-462-l06",
-            "palm-471-l03",
-            "palm-472-l04",
+            "palm-465-l06",
+            "palm-475-l03",
+            "palm-476-l04",
             "palm-write-b",
-            "palm-463-l06",
+            "palm-466-l06",
             "palm-write-a2",
-            "palm-473-l02",
+            "palm-474-l02j",
             "palm-write-b2",
-            "palm-476-l03",
-            "palm-477-l04"
+            "palm-480-l03",
+            "palm-481-l04"
           ]
         }
       ]
@@ -3175,7 +3177,7 @@
             "en": "Say you have started getting used to the pronunciation."
           },
           "accept": ["^(?:はつおん|発音)に(?:なれる|慣れる)ように(?:なりました)$"],
-          "example": "はつおんになれるようになりました",
+          "example": "発音になれるようになりました",
           "words": ["hatsuon", "nareru-v", "naru-mashita"]
         },
         {
@@ -3189,7 +3191,7 @@
           "accept": [
             "^(?:しけん|試験)の(?:ごうかく|合格)のために(?:べんきょう|勉強)を(?:れんしゅうします|練習します)$"
           ],
-          "example": "しけんのごうかくのために、べんきょうをれんしゅうします",
+          "example": "しけんのごうかくのために、勉強をれんしゅうします",
           "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"]
         },
         {
@@ -3201,7 +3203,7 @@
             "en": "Say you have become able to read kanji."
           },
           "accept": ["^(?:かんじ|漢字)が(?:よめる|読める)ように(?:なりました)$"],
-          "example": "かんじがよめるようになりました",
+          "example": "かんじが読めるようになりました",
           "words": ["kanji-n", "yomeru", "naru-mashita"]
         },
         {
@@ -3215,7 +3217,7 @@
           "accept": [
             "^(?:くらしき|倉敷)の(?:りょこう|旅行)のために(?:ちょきんしています|貯金しています)$"
           ],
-          "example": "くらしきのりょこうのために、ちょきんしています",
+          "example": "くらしきの旅行のために、貯金しています",
           "words": ["kurashiki", "travel", "chokinshiteimasu"]
         },
         {
@@ -3225,7 +3227,7 @@
             {
               "pattern": "tameni-noni",
               "words": ["kurashiki", "travel", "chokinshiteimasu"],
-              "jp": "くらしきのりょこうのために、ちょきんしています",
+              "jp": "くらしきの旅行のために、貯金しています",
               "meaning": {
                 "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                 "en": "I am saving money for the trip to Kurashiki."
@@ -3234,7 +3236,7 @@
             {
               "pattern": "youni-narimashita",
               "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-              "jp": "せんせいとかいわがはなせるようになりました",
+              "jp": "先生と会話が話せるようになりました",
               "meaning": {
                 "id": "Sekarang saya sudah bisa bercakap dengan guru.",
                 "en": "I have become able to chat with the teacher."
@@ -3246,7 +3248,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["kurashiki", "travel", "chokinshiteimasu"],
-                "jp": "くらしきのりょこうのために、ちょきんしています",
+                "jp": "くらしきの旅行のために、貯金しています",
                 "meaning": {
                   "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                   "en": "I am saving money for the trip to Kurashiki."
@@ -3255,7 +3257,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-                "jp": "せんせいとかいわがはなせるようになりました",
+                "jp": "先生と会話が話せるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa bercakap dengan guru.",
                   "en": "I have become able to chat with the teacher."
@@ -3266,7 +3268,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["this-n", "apuri", "kanji-n", "learn-v", "convenient"],
-                "jp": "このアプリはかんじをならうのにべんりです",
+                "jp": "このアプリはかんじを習うのに便利です",
                 "meaning": {
                   "id": "Aplikasi ini praktis untuk belajar kanji.",
                   "en": "This app is convenient for learning kanji."
@@ -3275,7 +3277,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["teacher", "kaiwa", "hanaseru", "naru-mashita"],
-                "jp": "せんせいとかいわがはなせるようになりました",
+                "jp": "先生と会話が話せるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa bercakap dengan guru.",
                   "en": "I have become able to chat with the teacher."
@@ -3286,7 +3288,7 @@
               {
                 "pattern": "tameni-noni",
                 "words": ["kurashiki", "travel", "chokinshiteimasu"],
-                "jp": "くらしきのりょこうのために、ちょきんしています",
+                "jp": "くらしきの旅行のために、貯金しています",
                 "meaning": {
                   "id": "Demi perjalanan ke Kurashiki, saya sedang menabung.",
                   "en": "I am saving money for the trip to Kurashiki."
@@ -3295,7 +3297,7 @@
               {
                 "pattern": "youni-narimashita",
                 "words": ["kanji-n", "yomeru", "naru-mashita"],
-                "jp": "かんじがよめるようになりました",
+                "jp": "かんじが読めるようになりました",
                 "meaning": {
                   "id": "Sekarang saya sudah bisa membaca kanji.",
                   "en": "I have become able to read kanji."
@@ -3328,50 +3330,43 @@
             "id": "Demi target, saya mengerjakan PR dan belajar setiap hari.",
             "en": "For my goal, I study my homework every day."
           },
-          "tokens": [
-            "もくひょう",
-            "のために、",
-            "しゅくだい",
-            "を",
-            "まいにち",
-            "べんきょうします"
-          ],
-          "distractors": ["かよう"],
-          "key": "review-491-l06"
+          "tokens": ["もくひょう", "のために、", "しゅくだい", "を", "毎日", "勉強します"],
+          "distractors": ["発音"],
+          "key": "review-494-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nareru-v"],
+          "words": ["koe"],
           "meaning": {
-            "id": "terbiasa",
-            "en": "to get used to"
+            "id": "suara",
+            "en": "voice"
           },
-          "choices": ["なれる", "きまる", "はれる"],
+          "choices": ["こえ", "しょうらい", "ごうかく"],
           "answer": 0,
-          "key": "review-493-l04"
+          "key": "review-496-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yakunitachimasu"],
-          "jp": "やくにたちます",
+          "words": ["shourai"],
+          "jp": "しょうらい",
           "choices": [
             {
-              "id": "berguna (sopan)",
-              "en": "is useful (polite)"
+              "id": "masa depan",
+              "en": "future"
             },
             {
-              "id": "berlatih (sopan)",
-              "en": "to practice (polite)"
+              "id": "target, tujuan",
+              "en": "goal, target"
             },
             {
-              "id": "sempat, tepat waktu (sopan)",
-              "en": "will make it in time"
+              "id": "aplikasi",
+              "en": "app"
             }
           ],
           "answer": 0,
-          "key": "review-495-l02"
+          "key": "review-498-l02"
         },
         {
           "kind": "drill",
@@ -3382,43 +3377,43 @@
             "id": "Karena masuk angin, sebaiknya jangan pergi ke Kurashiki.",
             "en": "Since you have a cold, you'd better not go to Kurashiki."
           },
-          "tokens": ["かぜ", "だから、", "くらしき", "へ", "いかない", "ほうがいいです"],
-          "distractors": ["かいわ"],
-          "key": "review-496-l06"
+          "tokens": ["かぜ", "だから、", "くらしき", "へ", "行かない", "ほうがいいです"],
+          "distractors": ["会話"],
+          "key": "review-499-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fueru-v"],
+          "words": ["hakkiri"],
           "meaning": {
-            "id": "bertambah",
-            "en": "to increase"
+            "id": "dengan jelas",
+            "en": "clearly"
           },
-          "choices": ["ふえる", "あたたかくする", "しゃしんをとる"],
+          "choices": ["はっきり", "しょうらい", "貯金"],
           "answer": 0,
-          "key": "review-497-l04"
+          "key": "review-500-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okayamajou"],
-          "jp": "おかやまじょう",
+          "words": ["fueru-v"],
+          "jp": "ふえる",
           "choices": [
             {
-              "id": "Kastel Okayama",
-              "en": "Okayama Castle"
+              "id": "bertambah",
+              "en": "to increase"
             },
             {
-              "id": "masa depan",
-              "en": "future"
+              "id": "menghangatkan diri",
+              "en": "to keep warm"
             },
             {
-              "id": "lulus (ujian)",
-              "en": "passing (an exam)"
+              "id": "memotret",
+              "en": "to take photos"
             }
           ],
           "answer": 0,
-          "key": "review-494-l03"
+          "key": "review-501-l03"
         }
       ],
       "sessions": [
@@ -3428,17 +3423,17 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-491-l06",
-            "review-493-l04",
+            "review-494-l06",
+            "review-496-l04",
             "rev-write-b",
             "rev-match-2",
-            "review-495-l02",
-            "review-496-l06",
+            "review-498-l02",
+            "review-499-l06",
             "rev-write-a2",
-            "review-497-l04",
+            "review-500-l04",
             "rev-match-3",
             "rev-write-b2",
-            "review-494-l03"
+            "review-501-l03"
           ]
         }
       ]

@@ -202,7 +202,7 @@
             {
               "pattern": "te-hoshii",
               "words": ["umbrella", "lend-te", "hoshii-te"],
-              "jp": "かさをかしてほしいです",
+              "jp": "かさを貸してほしいです",
               "meaning": {
                 "id": "Saya ingin kamu meminjamkan payung.",
                 "en": "I want you to lend me an umbrella."
@@ -211,7 +211,7 @@
             {
               "pattern": "te-hoshii",
               "words": ["night", "phone-n", "shinaide", "hoshii-te"],
-              "jp": "よるはでんわしないでほしいです",
+              "jp": "夜は電話しないでほしいです",
               "meaning": {
                 "id": "Malam hari saya ingin kamu tidak menelepon.",
                 "en": "At night I want you not to call."
@@ -230,7 +230,7 @@
             "en": "Say: I want you to lend me an umbrella."
           },
           "accept": ["^(?:かさ|傘)を(?:かして|貸して)(?:ほしい)です$"],
-          "example": "かさをかしてほしいです",
+          "example": "かさを貸してほしいです",
           "words": ["umbrella", "lend-te", "hoshii-te"]
         },
         {
@@ -242,7 +242,7 @@
             "en": "Say: at night I want you not to call."
           },
           "accept": ["^(?:よる|夜)は(?:でんわ|電話)(?:しないで)(?:ほしい)です$"],
-          "example": "よるはでんわしないでほしいです",
+          "example": "夜は電話しないでほしいです",
           "words": ["night", "phone-n", "shinaide", "hoshii-te"]
         },
         {
@@ -260,15 +260,15 @@
           "type": "L04",
           "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
           "trains": "youni-shiteiru",
-          "choiceTrains": ["youni-shitekudasai", "te-hoshii"],
+          "choiceTrains": ["te-hoshii", "youni-shitekudasai"],
           "meaning": {
             "id": "Malam hari saya berusaha tidur lebih awal.",
             "en": "I try to go to bed early at night."
           },
           "choices": [
-            "よるははやくねるようにしています",
-            "よるはまどをしめるようにしてください",
-            "よるはでんわしないでほしいです"
+            "夜は早く寝るようにしています",
+            "夜は電話しないでほしいです",
+            "夜は窓を閉めるようにしてください"
           ],
           "answer": 0,
           "key": "one-01-l04"
@@ -276,27 +276,27 @@
         {
           "key": "one-02-l05",
           "kind": "match",
-          "words": ["tsuita", "owatta", "shuppatsu", "shiteiseki"]
+          "words": ["shuppatsushimasu", "hajimemasu", "tokoro", "noru-tokoro"]
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["gomi", "bunbetsu-suru", "youni-shitekudasai"],
           "trains": "youni-shitekudasai",
-          "choiceTrains": ["youni-shitekudasai", "made-ni"],
-          "jp": "ごみはぶんべつするようにしてください",
+          "choiceTrains": ["made-ni", "youni-shitekudasai"],
+          "jp": "ごみは分別するようにしてください",
           "choices": [
             {
               "id": "Tolong usahakan memilah sampah.",
               "en": "Please make sure to sort the garbage."
             },
             {
-              "id": "Tolong usahakan membuang sampah di tempat ini.",
-              "en": "Please make sure to throw garbage away at this place."
-            },
-            {
               "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
               "en": "Please put the garbage out by Monday morning."
+            },
+            {
+              "id": "Tolong usahakan membuang sampah di tempat ini.",
+              "en": "Please make sure to throw garbage away at this place."
             }
           ],
           "answer": 0,
@@ -311,15 +311,15 @@
             "id": "Saya ingin kamu meminjamkan payung.",
             "en": "I want you to lend me an umbrella."
           },
-          "tokens": ["かさ", "を", "かして", "ほしい", "です"],
-          "distractors": ["じこしょうかい"],
+          "tokens": ["かさ", "を", "貸して", "ほしい", "です"],
+          "distractors": ["お礼"],
           "key": "one-05-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["bunbetsu"],
-          "jp": "ぶんべつ",
+          "jp": "分別",
           "choices": [
             {
               "id": "pemilahan sampah",
@@ -346,8 +346,8 @@
             "id": "Malam hari saya ingin kamu tidak menelepon.",
             "en": "At night I want you not to call."
           },
-          "before": "よる",
-          "after": "でんわしないでほしいです",
+          "before": "夜",
+          "after": "電話しないでほしいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-14-l09"
@@ -357,15 +357,15 @@
           "type": "L04",
           "words": ["kobe", "live-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
-          "choiceTrains": ["yotei-da", "koto-ni-naru"],
+          "choiceTrains": ["koto-ni-naru", "koto-ni-suru"],
           "meaning": {
             "id": "Saya memutuskan untuk tinggal di Kobe.",
             "en": "I decided to live in Kobe."
           },
           "choices": [
-            "こうべにすむことにしました",
-            "らいげつからこうべのかいしゃではたらくよていです",
-            "こうべのかいしゃではたらくことになりました"
+            "神戸に住むことにしました",
+            "てんきんで神戸へひっこすことになりました",
+            "友だちと神戸の町を歩くことにしました"
           ],
           "answer": 0,
           "key": "one-09-l04"
@@ -375,20 +375,20 @@
           "type": "L02",
           "words": ["gomi", "bunbetsu-suru", "youni-shitekudasai"],
           "trains": "youni-shitekudasai",
-          "choiceTrains": ["youni-shitekudasai", "made-ni"],
-          "jp": "ごみはぶんべつするようにしてください",
+          "choiceTrains": ["made-ni", "youni-shitekudasai"],
+          "jp": "ごみは分別するようにしてください",
           "choices": [
             {
               "id": "Tolong usahakan memilah sampah.",
               "en": "Please make sure to sort the garbage."
             },
             {
-              "id": "Tolong usahakan membuang sampah di tempat ini.",
-              "en": "Please make sure to throw garbage away at this place."
-            },
-            {
               "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
               "en": "Please put the garbage out by Monday morning."
+            },
+            {
+              "id": "Tolong usahakan membuang sampah di tempat ini.",
+              "en": "Please make sure to throw garbage away at this place."
             }
           ],
           "answer": 0,
@@ -398,7 +398,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["bunbetsu"],
-          "jp": "ぶんべつ",
+          "jp": "分別",
           "choices": [
             {
               "id": "pemilahan sampah",
@@ -425,8 +425,8 @@
             "id": "Malam hari tolong usahakan menutup jendela.",
             "en": "Please make sure to close the window at night."
           },
-          "tokens": ["よる", "は", "まど", "を", "しめる", "ようにしてください"],
-          "distractors": ["まことに"],
+          "tokens": ["夜", "は", "窓", "を", "閉める", "ようにしてください"],
+          "distractors": ["どうぞよろしく"],
           "key": "one-27-l06"
         },
         {
@@ -438,8 +438,8 @@
             "id": "Malam hari saya ingin kamu tidak menelepon.",
             "en": "At night I want you not to call."
           },
-          "tokens": ["よる", "は", "でんわ", "しないで", "ほしい", "です"],
-          "distractors": ["まことに"],
+          "tokens": ["夜", "は", "電話", "しないで", "ほしい", "です"],
+          "distractors": ["おすそわけ"],
           "key": "one-39-l06"
         },
         {
@@ -447,15 +447,15 @@
           "type": "L04",
           "words": ["kobe", "company", "work-v", "kotoninarimashita"],
           "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-naru", "yotei-da"],
+          "choiceTrains": ["koto-ni-suru", "yotei-da"],
           "meaning": {
             "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
             "en": "It has been decided that I work at a company in Kobe."
           },
           "choices": [
-            "こうべのかいしゃではたらくことになりました",
-            "てんきんでこうべへひっこすことになりました",
-            "らいげつからこうべのかいしゃではたらくよていです"
+            "神戸のかいしゃで働くことになりました",
+            "神戸でひとりぐらしをすることにしました",
+            "来月から神戸のかいしゃで働く予定です"
           ],
           "answer": 0,
           "key": "one-47-l04"
@@ -469,8 +469,8 @@
             "id": "Tolong usahakan memilah sampah.",
             "en": "Please make sure to sort the garbage."
           },
-          "tokens": ["ごみ", "は", "ぶんべつする", "ようにしてください"],
-          "distractors": ["ほしい"],
+          "tokens": ["ごみ", "は", "分別する", "ようにしてください"],
+          "distractors": ["おすそわけ"],
           "key": "one-41-l06"
         },
         {
@@ -490,8 +490,8 @@
             "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
             "en": "Please leave your bicycle at this place by night."
           },
-          "before": "じてんしゃ",
-          "after": "よるまでにこのばしょにおくようにしてください",
+          "before": "自転車",
+          "after": "夜までにこの場所に置くようにしてください",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-49-l09"
@@ -504,32 +504,25 @@
             "id": "Saya berusaha memilah kaleng dan botol kaca.",
             "en": "I try to sort cans and glass bottles."
           },
-          "tokens": ["かん", "と", "びん", "は", "ぶんべつする", "ようにしています"],
-          "distractors": ["かえして"],
-          "alternatives": [["びん", "は", "かん", "と", "ぶんべつする", "ようにしています"]],
+          "tokens": ["かん", "と", "びん", "は", "分別する", "ようにしています"],
+          "distractors": ["あいさつ"],
+          "alternatives": [["びん", "は", "かん", "と", "分別する", "ようにしています"]],
           "key": "one-43-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": [
-            "sodai-gomi",
-            "shuushuubi",
-            "morning-t",
-            "by-time",
-            "put-out-v",
-            "youni-shitekudasai"
-          ],
-          "trains": "made-ni",
-          "jp": "そだいごみはしゅうしゅうびのあさまでにだすようにしてください",
+          "words": ["moeru-gomi", "mon", "put-out-v", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
+          "jp": "もえるごみは月曜日に出すようにしてください",
           "meaning": {
-            "id": "Tolong keluarkan sampah barang besar paling lambat pagi hari pengambilan.",
-            "en": "Please put out bulky garbage by the morning of collection day."
+            "id": "Tolong keluarkan sampah yang bisa dibakar hari Senin.",
+            "en": "Please put out burnable garbage on Monday."
           },
           "decoys": [
             {
-              "id": "balasan hadiah",
-              "en": "return gift"
+              "id": "perkenalan diri",
+              "en": "self-introduction"
             }
           ],
           "key": "one-44-l06j"
@@ -542,7 +535,7 @@
             "id": "berbagi kelebihan (makanan dll.)",
             "en": "sharing extras with others"
           },
-          "choices": ["おすそわけ", "おかえし", "そうおん"],
+          "choices": ["おすそわけ", "お返し", "そうおん"],
           "answer": 0,
           "key": "one-50-l04"
         },
@@ -555,17 +548,8 @@
             "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
             "en": "Please put the garbage out by Monday morning."
           },
-          "tokens": [
-            "ごみ",
-            "は",
-            "げつようび",
-            "の",
-            "あさ",
-            "までに",
-            "だす",
-            "ようにしてください"
-          ],
-          "distractors": ["しないで"],
+          "tokens": ["ごみ", "は", "月曜日", "の", "朝", "までに", "出す", "ようにしてください"],
+          "distractors": ["おすそわけ"],
           "key": "one-45-l06"
         },
         {
@@ -584,8 +568,8 @@
             "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
             "en": "I try to sort the garbage by tomorrow morning."
           },
-          "before": "あした",
-          "after": "あさまでにごみをぶんべつするようにしています",
+          "before": "明日",
+          "after": "朝までにごみを分別するようにしています",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-52-l09"
@@ -608,17 +592,17 @@
             "en": "Please leave your bicycle at this place by night."
           },
           "tokens": [
-            "じてんしゃ",
+            "自転車",
             "は",
-            "よる",
+            "夜",
             "までに",
             "この",
-            "ばしょ",
+            "場所",
             "に",
-            "おく",
+            "置く",
             "ようにしてください"
           ],
-          "distractors": ["かえして"],
+          "distractors": ["ほしい"],
           "key": "one-75-l06"
         },
         {
@@ -626,15 +610,15 @@
           "type": "L06",
           "words": ["umbrella", "lend-te", "hoshii-te"],
           "trains": "te-hoshii",
-          "jp": "かさをかしてほしいです",
+          "jp": "かさを貸してほしいです",
           "meaning": {
             "id": "Saya ingin kamu meminjamkan payung.",
             "en": "I want you to lend me an umbrella."
           },
           "decoys": [
             {
-              "id": "sama-sama saling membantu",
-              "en": "we are in the same boat"
+              "id": "mohon kerja sama dan bantuannya",
+              "en": "pleased to meet you / best regards"
             }
           ],
           "key": "one-76-l06j"
@@ -644,20 +628,20 @@
           "type": "L02",
           "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
           "trains": "youni-shiteiru",
-          "choiceTrains": ["youni-shitekudasai", "te-hoshii"],
-          "jp": "よるははやくねるようにしています",
+          "choiceTrains": ["te-hoshii", "youni-shitekudasai"],
+          "jp": "夜は早く寝るようにしています",
           "choices": [
             {
               "id": "Malam hari saya berusaha tidur lebih awal.",
               "en": "I try to go to bed early at night."
             },
             {
-              "id": "Malam hari tolong usahakan menutup jendela.",
-              "en": "Please make sure to close the window at night."
-            },
-            {
               "id": "Malam hari saya ingin kamu tidak menelepon.",
               "en": "At night I want you not to call."
+            },
+            {
+              "id": "Malam hari tolong usahakan menutup jendela.",
+              "en": "Please make sure to close the window at night."
             }
           ],
           "answer": 0,
@@ -679,17 +663,8 @@
             "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
             "en": "I try to sort the garbage by tomorrow morning."
           },
-          "tokens": [
-            "あした",
-            "の",
-            "あさ",
-            "までに",
-            "ごみ",
-            "を",
-            "ぶんべつする",
-            "ようにしています"
-          ],
-          "distractors": ["しないで"],
+          "tokens": ["明日", "の", "朝", "までに", "ごみ", "を", "分別する", "ようにしています"],
+          "distractors": ["おすそわけ"],
           "key": "one-77-l06"
         },
         {
@@ -697,20 +672,20 @@
           "type": "L03",
           "words": ["kobe", "live-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
-          "choiceTrains": ["yotei-da", "koto-ni-naru"],
-          "jp": "こうべにすむことにしました",
+          "choiceTrains": ["koto-ni-naru", "koto-ni-suru"],
+          "jp": "神戸に住むことにしました",
           "choices": [
             {
               "id": "Saya memutuskan untuk tinggal di Kobe.",
               "en": "I decided to live in Kobe."
             },
             {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
+              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+              "en": "Because of a job transfer, I am moving to Kobe."
             },
             {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
+              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+              "en": "I decided to walk around Kobe with a friend."
             }
           ],
           "answer": 0,
@@ -721,15 +696,15 @@
           "type": "L06",
           "words": ["night", "phone-n", "shinaide", "hoshii-te"],
           "trains": "te-hoshii",
-          "jp": "よるはでんわしないでほしいです",
+          "jp": "夜は電話しないでほしいです",
           "meaning": {
             "id": "Malam hari saya ingin kamu tidak menelepon.",
             "en": "At night I want you not to call."
           },
           "decoys": [
             {
-              "id": "mohon kerja sama dan bantuannya",
-              "en": "pleased to meet you / best regards"
+              "id": "merasa sungkan, mohon maaf",
+              "en": "sorry, inexcusable"
             }
           ],
           "key": "one-78-l06j"
@@ -743,8 +718,8 @@
             "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
             "en": "From next month I am scheduled to work at a company in Kobe."
           },
-          "before": "らいげつ",
-          "after": "こうべのかいしゃではたらくよていです",
+          "before": "来月",
+          "after": "神戸のかいしゃで働く予定です",
           "choices": ["から", "は", "も"],
           "answer": 0,
           "key": "one-87-l09"
@@ -757,7 +732,7 @@
             "id": "pemilahan sampah",
             "en": "sorting (garbage)"
           },
-          "choices": ["ぶんべつ", "おたがいさま", "そうおん"],
+          "choices": ["分別", "おたがいさま", "そうおん"],
           "answer": 0,
           "key": "one-89-l04"
         },
@@ -788,20 +763,20 @@
           "type": "L02",
           "words": ["kobe", "live-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
-          "choiceTrains": ["yotei-da", "koto-ni-naru"],
-          "jp": "こうべにすむことにしました",
+          "choiceTrains": ["koto-ni-naru", "koto-ni-suru"],
+          "jp": "神戸に住むことにしました",
           "choices": [
             {
               "id": "Saya memutuskan untuk tinggal di Kobe.",
               "en": "I decided to live in Kobe."
             },
             {
-              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-              "en": "From next month I am scheduled to work at a company in Kobe."
+              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+              "en": "Because of a job transfer, I am moving to Kobe."
             },
             {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
+              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+              "en": "I decided to walk around Kobe with a friend."
             }
           ],
           "answer": 0,
@@ -816,8 +791,8 @@
             "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
             "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
-          "before": "あしたやくしょ",
-          "after": "てつづきをするよていです",
+          "before": "明日やくしょ",
+          "after": "手続きをする予定です",
           "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "one-95-l09"
@@ -840,7 +815,7 @@
                 {
                   "pattern": "te-hoshii",
                   "words": ["umbrella", "lend-te", "hoshii-te"],
-                  "jp": "かさをかしてほしいです",
+                  "jp": "かさを貸してほしいです",
                   "meaning": {
                     "id": "Saya ingin kamu meminjamkan payung.",
                     "en": "I want you to lend me an umbrella."
@@ -849,7 +824,7 @@
                 {
                   "pattern": "te-hoshii",
                   "words": ["night", "phone-n", "shinaide", "hoshii-te"],
-                  "jp": "よるはでんわしないでほしいです",
+                  "jp": "夜は電話しないでほしいです",
                   "meaning": {
                     "id": "Malam hari saya ingin kamu tidak menelepon.",
                     "en": "At night I want you not to call."
@@ -942,7 +917,7 @@
             {
               "pattern": "te-kurenai",
               "words": ["chotto", "help-te", "kurenai"],
-              "jp": "ちょっとてつだってくれない",
+              "jp": "ちょっと手伝ってくれない",
               "meaning": {
                 "id": "Bisa bantu aku sebentar?",
                 "en": "Can you help me for a bit?"
@@ -951,7 +926,7 @@
             {
               "pattern": "te-kurenai",
               "words": ["bicycle", "lend-te", "moraenai"],
-              "jp": "じてんしゃをかしてもらえない",
+              "jp": "自転車を貸してもらえない",
               "meaning": {
                 "id": "Bisa pinjamin sepedanya?",
                 "en": "Could you lend me the bicycle?"
@@ -970,7 +945,7 @@
             "en": "Ask casually: could you lend me the bicycle?"
           },
           "accept": ["^(?:じてんしゃ|自転車)を(?:かして|貸して)(?:もらえない)$"],
-          "example": "じてんしゃをかしてもらえない",
+          "example": "自転車を貸してもらえない",
           "words": ["bicycle", "lend-te", "moraenai"]
         },
         {
@@ -982,7 +957,7 @@
             "en": "Ask casually: can you give the key back?"
           },
           "accept": ["^(?:かぎ|鍵)を(?:かえして|返して)(?:くれない)$"],
-          "example": "かぎをかえしてくれない",
+          "example": "かぎを返してくれない",
           "words": ["kagi", "kaeshite", "kurenai"]
         },
         {
@@ -1004,22 +979,22 @@
             "id": "Bisa bantu aku sebentar?",
             "en": "Can you help me for a bit?"
           },
-          "tokens": ["ちょっと", "てつだって", "くれない"],
-          "distractors": ["ほしい"],
+          "tokens": ["ちょっと", "手伝って", "くれない"],
+          "distractors": ["お返し"],
           "key": "two-127-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["okayama", "memory-n", "sakki", "hajimatta", "bakari"],
-          "trains": "ta-bakari",
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
-            "id": "Kenangan di Okayama rasanya seperti baru saja dimulai tadi.",
-            "en": "My memories of Okayama feel as if they just began a moment ago."
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
           },
-          "before": "おかやま",
-          "after": "おもいではさっきはじまったばかりのようです",
-          "choices": ["の", "は", "も"],
+          "before": "ふどうさんや",
+          "after": "アパートを借りることにしました",
+          "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "two-138-l09"
         },
@@ -1028,16 +1003,16 @@
           "type": "L03",
           "words": ["kobe", "company", "work-v", "kotoninarimashita"],
           "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-naru", "yotei-da"],
-          "jp": "こうべのかいしゃではたらくことになりました",
+          "choiceTrains": ["koto-ni-suru", "yotei-da"],
+          "jp": "神戸のかいしゃで働くことになりました",
           "choices": [
             {
               "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
               "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             },
             {
               "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
@@ -1056,8 +1031,8 @@
             "id": "Bisa pinjamin sepedanya?",
             "en": "Could you lend me the bicycle?"
           },
-          "before": "じてんしゃ",
-          "after": "かしてもらえない",
+          "before": "自転車",
+          "after": "貸してもらえない",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-128-l09"
@@ -1093,15 +1068,15 @@
             "id": "Tolong usahakan membuang sampah di tempat ini.",
             "en": "Please make sure to throw garbage away at this place."
           },
-          "tokens": ["ごみ", "は", "この", "ばしょ", "に", "すてる", "ようにしてください"],
-          "distractors": ["かえして"],
+          "tokens": ["ごみ", "は", "この", "場所", "に", "捨てる", "ようにしてください"],
+          "distractors": ["おすそわけ"],
           "key": "two-142-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["okaeshi"],
-          "jp": "おかえし",
+          "jp": "お返し",
           "choices": [
             {
               "id": "balasan hadiah",
@@ -1128,8 +1103,8 @@
             "id": "Bisa pinjamin sepedanya?",
             "en": "Could you lend me the bicycle?"
           },
-          "tokens": ["じてんしゃ", "を", "かして", "もらえない"],
-          "distractors": ["はしご"],
+          "tokens": ["自転車", "を", "貸して", "もらえない"],
+          "distractors": ["くれない"],
           "key": "two-153-l06"
         },
         {
@@ -1149,15 +1124,15 @@
           "type": "L06",
           "words": ["chotto", "help-te", "kurenai"],
           "trains": "te-kurenai",
-          "jp": "ちょっとてつだってくれない",
+          "jp": "ちょっと手伝ってくれない",
           "meaning": {
             "id": "Bisa bantu aku sebentar?",
             "en": "Can you help me for a bit?"
           },
           "decoys": [
             {
-              "id": "tangga lipat",
-              "en": "ladder"
+              "id": "sama-sama saling membantu",
+              "en": "we are in the same boat"
             }
           ],
           "key": "two-154-l06j"
@@ -1172,7 +1147,7 @@
             "en": "Can you lend me the ladder?"
           },
           "before": "はしご",
-          "after": "かしてくれない",
+          "after": "貸してくれない",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-162-l09"
@@ -1186,12 +1161,12 @@
             "id": "Bisa kembalikan kuncinya?",
             "en": "Can you give the key back?"
           },
-          "tokens": ["かぎ", "を", "かえして", "くれない"],
-          "distractors": ["はしご"],
+          "tokens": ["かぎ", "を", "返して", "くれない"],
+          "distractors": ["うるさい"],
           "key": "two-155-l06"
         },
         {
-          "key": "two-188-l05",
+          "key": "two-189-l05",
           "kind": "match",
           "words": ["kurenai", "moraenai", "dougu", "hashigo"]
         },
@@ -1200,15 +1175,15 @@
           "type": "L06",
           "words": ["bicycle", "lend-te", "moraenai"],
           "trains": "te-kurenai",
-          "jp": "じてんしゃをかしてもらえない",
+          "jp": "自転車を貸してもらえない",
           "meaning": {
             "id": "Bisa pinjamin sepedanya?",
             "en": "Could you lend me the bicycle?"
           },
           "decoys": [
             {
-              "id": "berisik",
-              "en": "noisy"
+              "id": "alat, perkakas",
+              "en": "tool"
             }
           ],
           "key": "two-156-l06j"
@@ -1233,20 +1208,20 @@
             }
           ],
           "answer": 0,
-          "key": "two-192-l03"
+          "key": "two-193-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sakki", "nizukuri", "owatta", "tokoro"],
-          "trains": "tokoro",
+          "words": ["ticket-gate", "tsuita", "bakari", "friend", "miokurimashita"],
+          "trains": "ta-bakari",
           "meaning": {
-            "id": "Tadi berkemasnya baru saja selesai.",
-            "en": "Packing just finished a moment ago."
+            "id": "Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.",
+            "en": "My friend who just arrived at the ticket gate saw me off."
           },
-          "before": "さっきにづくり",
-          "after": "おわったところです",
-          "choices": ["が", "も", "の"],
+          "before": "かいさつ",
+          "after": "着いたばかりの友だちが見送りました",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-165-l09"
         },
@@ -1267,16 +1242,16 @@
           "type": "L02",
           "words": ["kobe", "company", "work-v", "kotoninarimashita"],
           "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-naru", "yotei-da"],
-          "jp": "こうべのかいしゃではたらくことになりました",
+          "choiceTrains": ["koto-ni-suru", "yotei-da"],
+          "jp": "神戸のかいしゃで働くことになりました",
           "choices": [
             {
               "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
               "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-              "en": "Because of a job transfer, I am moving to Kobe."
+              "id": "Saya memutuskan untuk tinggal di Kobe.",
+              "en": "I decided to live in Kobe."
             },
             {
               "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
@@ -1284,7 +1259,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-189-l02"
+          "key": "two-190-l02"
         },
         {
           "kind": "drill",
@@ -1295,8 +1270,8 @@
             "id": "Bisa pinjamin tangga lipatnya?",
             "en": "Can you lend me the ladder?"
           },
-          "tokens": ["はしご", "を", "かして", "くれない"],
-          "distractors": ["しないで"],
+          "tokens": ["はしご", "を", "貸して", "くれない"],
+          "distractors": ["うるさい"],
           "key": "two-194-l06"
         },
         {
@@ -1304,15 +1279,15 @@
           "type": "L06",
           "words": ["kagi", "kaeshite", "kurenai"],
           "trains": "te-kurenai",
-          "jp": "かぎをかえしてくれない",
+          "jp": "かぎを返してくれない",
           "meaning": {
             "id": "Bisa kembalikan kuncinya?",
             "en": "Can you give the key back?"
           },
           "decoys": [
             {
-              "id": "berisik",
-              "en": "noisy"
+              "id": "menegur, memperingatkan",
+              "en": "to warn, to caution"
             }
           ],
           "key": "two-195-l06j"
@@ -1360,9 +1335,9 @@
             "は",
             "しゅうしゅうび",
             "の",
-            "あさ",
+            "朝",
             "までに",
-            "だす",
+            "出す",
             "ようにしてください"
           ],
           "distractors": ["くれない"],
@@ -1376,7 +1351,7 @@
             "id": "menegur, memperingatkan",
             "en": "to warn, to caution"
           },
-          "choices": ["ちゅういする", "すてる", "たすける"],
+          "choices": ["ちゅういする", "捨てる", "助ける"],
           "answer": 0,
           "key": "two-205-l04"
         },
@@ -1385,15 +1360,15 @@
           "type": "L06",
           "words": ["hashigo", "lend-te", "kurenai"],
           "trains": "te-kurenai",
-          "jp": "はしごをかしてくれない",
+          "jp": "はしごを貸してくれない",
           "meaning": {
             "id": "Bisa pinjamin tangga lipatnya?",
             "en": "Can you lend me the ladder?"
           },
           "decoys": [
             {
-              "id": "sama-sama saling membantu",
-              "en": "we are in the same boat"
+              "id": "menegur, memperingatkan",
+              "en": "to warn, to caution"
             }
           ],
           "key": "two-197-l06j"
@@ -1450,7 +1425,7 @@
             "id": "balasan hadiah",
             "en": "return gift"
           },
-          "choices": ["おかえし", "はしご", "どうぐ"],
+          "choices": ["お返し", "はしご", "どうぐ"],
           "answer": 0,
           "key": "two-215-l04"
         },
@@ -1516,7 +1491,7 @@
                 {
                   "pattern": "te-kurenai",
                   "words": ["chotto", "help-te", "kurenai"],
-                  "jp": "ちょっとてつだってくれない",
+                  "jp": "ちょっと手伝ってくれない",
                   "meaning": {
                     "id": "Bisa bantu aku sebentar?",
                     "en": "Can you help me for a bit?"
@@ -1525,7 +1500,7 @@
                 {
                   "pattern": "te-kurenai",
                   "words": ["bicycle", "lend-te", "moraenai"],
-                  "jp": "じてんしゃをかしてもらえない",
+                  "jp": "自転車を貸してもらえない",
                   "meaning": {
                     "id": "Bisa pinjamin sepedanya?",
                     "en": "Could you lend me the bicycle?"
@@ -1559,12 +1534,12 @@
             "two-154-l06j",
             "two-162-l09",
             "two-155-l06",
-            "two-188-l05",
+            "two-189-l05",
             "two-156-l06j",
-            "two-192-l03",
+            "two-193-l03",
             "two-165-l09",
             "two-166-l04",
-            "two-189-l02"
+            "two-190-l02"
           ]
         },
         {
@@ -1646,7 +1621,7 @@
             {
               "pattern": null,
               "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-              "jp": "よるははやくねるようにしています",
+              "jp": "夜は早く寝るようにしています",
               "meaning": {
                 "id": "Malam hari saya berusaha tidur lebih awal.",
                 "en": "I try to go to bed early at night."
@@ -1658,7 +1633,7 @@
               {
                 "pattern": null,
                 "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
+                "jp": "夜は早く寝るようにしています",
                 "meaning": {
                   "id": "Malam hari saya berusaha tidur lebih awal.",
                   "en": "I try to go to bed early at night."
@@ -1669,7 +1644,7 @@
               {
                 "pattern": null,
                 "words": ["night", "window", "close-tr", "youni-shitekudasai"],
-                "jp": "よるはまどをしめるようにしてください",
+                "jp": "夜は窓を閉めるようにしてください",
                 "meaning": {
                   "id": "Malam hari tolong usahakan menutup jendela.",
                   "en": "Please make sure to close the window at night."
@@ -1680,7 +1655,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["night", "phone-n", "shinaide", "hoshii-te"],
-                "jp": "よるはでんわしないでほしいです",
+                "jp": "夜は電話しないでほしいです",
                 "meaning": {
                   "id": "Malam hari saya ingin kamu tidak menelepon.",
                   "en": "At night I want you not to call."
@@ -1698,7 +1673,7 @@
             "en": "Say: I want you to return the book tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:ほん|本)を(?:かえして|返して)(?:ほしい)です$"],
-          "example": "あしたほんをかえしてほしいです",
+          "example": "明日本を返してほしいです",
           "words": ["tomorrow", "book", "kaeshite", "hoshii-te"]
         },
         {
@@ -1710,7 +1685,7 @@
             "en": "Ask casually: can you help me for a bit?"
           },
           "accept": ["^(?:ちょっと)(?:てつだって|手伝って)(?:くれない)$"],
-          "example": "ちょっとてつだってくれない",
+          "example": "ちょっと手伝ってくれない",
           "words": ["chotto", "help-te", "kurenai"]
         },
         {
@@ -1722,7 +1697,7 @@
             "en": "Say: at night I want you not to call."
           },
           "accept": ["^(?:よる|夜)は(?:でんわ|電話)(?:しないで)(?:ほしい)です$"],
-          "example": "よるはでんわしないでほしいです",
+          "example": "夜は電話しないでほしいです",
           "words": ["night", "phone-n", "shinaide", "hoshii-te"]
         },
         {
@@ -1739,15 +1714,15 @@
             "id": "Tolong keluarkan sampah yang bisa dibakar hari Senin.",
             "en": "Please put out burnable garbage on Monday."
           },
-          "tokens": ["もえるごみ", "は", "げつようび", "に", "だす", "ようにしてください"],
-          "distractors": ["かえして"],
+          "tokens": ["もえるごみ", "は", "月曜日", "に", "出す", "ようにしてください"],
+          "distractors": ["返して"],
           "key": "three-244-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["okaeshi"],
-          "jp": "おかえし",
+          "jp": "お返し",
           "choices": [
             {
               "id": "balasan hadiah",
@@ -1774,8 +1749,8 @@
             "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
             "en": "At the new home I plan to cook for myself every day."
           },
-          "tokens": ["しんきょ", "では", "まいにち", "じすいする", "よてい", "です"],
-          "distractors": ["しないで"],
+          "tokens": ["しんきょ", "では", "毎日", "じすいする", "予定", "です"],
+          "distractors": ["ほしい"],
           "key": "three-248-l06"
         },
         {
@@ -1787,8 +1762,8 @@
             "id": "Saya dijadwalkan pindah minggu depan.",
             "en": "I am scheduled to move next week."
           },
-          "tokens": ["らいしゅう", "ひっこす", "よてい", "です"],
-          "distractors": ["おかえし"],
+          "tokens": ["らいしゅう", "ひっこす", "予定", "です"],
+          "distractors": ["お返し"],
           "key": "three-260-l06"
         },
         {
@@ -1806,17 +1781,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["moeru-gomi", "mon", "put-out-v", "youni-shitekudasai"],
-          "trains": "youni-shitekudasai",
-          "jp": "もえるごみはげつようびにだすようにしてください",
+          "words": ["next-month", "kobe", "company", "work-v", "yotei"],
+          "trains": "yotei-da",
+          "jp": "来月から神戸のかいしゃで働く予定です",
           "meaning": {
-            "id": "Tolong keluarkan sampah yang bisa dibakar hari Senin.",
-            "en": "Please put out burnable garbage on Monday."
+            "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
+            "en": "From next month I am scheduled to work at a company in Kobe."
           },
           "decoys": [
             {
-              "id": "sama-sama saling membantu",
-              "en": "we are in the same boat"
+              "id": "merasa sungkan, mohon maaf",
+              "en": "sorry, inexcusable"
             }
           ],
           "key": "three-261-l06j"
@@ -1824,7 +1799,7 @@
         {
           "key": "three-290-l05",
           "kind": "match",
-          "words": ["sodai-gomi", "bunbetsu-suru", "youni-shitekudasai", "bunbetsu"]
+          "words": ["hiatari", "hitorigurashi", "jisui-suru", "tetsuzuki"]
         },
         {
           "kind": "drill",
@@ -1835,11 +1810,9 @@
             "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
             "en": "On Saturday I am scheduled to sign a contract with the landlord."
           },
-          "tokens": ["どようび", "に", "おおやさん", "と", "けいやくする", "よてい", "です"],
-          "distractors": ["おすそわけ"],
-          "alternatives": [
-            ["おおやさん", "と", "どようび", "に", "けいやくする", "よてい", "です"]
-          ],
+          "tokens": ["土曜日", "に", "大家さん", "と", "けいやくする", "予定", "です"],
+          "distractors": ["ほしい"],
+          "alternatives": [["大家さん", "と", "土曜日", "に", "けいやくする", "予定", "です"]],
           "key": "three-262-l06"
         },
         {
@@ -1847,12 +1820,12 @@
           "type": "L02",
           "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
           "trains": "youni-shiteiru",
-          "choiceTrains": ["youni-shitekudasai", "te-hoshii"],
-          "jp": "よるははやくねるようにしています",
+          "choiceTrains": ["te-hoshii", "youni-shitekudasai"],
+          "jp": "夜は早く寝るようにしています",
           "choices": [
-            "よるははやくねるようにしています",
-            "よるはまどをしめるようにしてください",
-            "よるはでんわしないでほしいです"
+            "夜は早く寝るようにしています",
+            "夜は電話しないでほしいです",
+            "夜は窓を閉めるようにしてください"
           ],
           "answer": 0,
           "key": "three-292-l02j"
@@ -1887,7 +1860,7 @@
             "id": "sama-sama saling membantu",
             "en": "we are in the same boat"
           },
-          "choices": ["おたがいさま", "はしご", "おかえし"],
+          "choices": ["おたがいさま", "はしご", "お返し"],
           "answer": 0,
           "key": "three-271-l04"
         },
@@ -1903,17 +1876,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["next-month", "kobe", "company", "work-v", "yotei"],
+          "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
           "trains": "yotei-da",
-          "jp": "らいげつからこうべのかいしゃではたらくよていです",
+          "jp": "明日やくしょで手続きをする予定です",
           "meaning": {
-            "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-            "en": "From next month I am scheduled to work at a company in Kobe."
+            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+            "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
           "decoys": [
             {
-              "id": "alat, perkakas",
-              "en": "tool"
+              "id": "merasa sungkan, mohon maaf",
+              "en": "sorry, inexcusable"
             }
           ],
           "key": "three-263-l06j"
@@ -1926,7 +1899,7 @@
             "id": "kaleng",
             "en": "can"
           },
-          "choices": ["かん", "はしご", "おかえし"],
+          "choices": ["かん", "はしご", "お返し"],
           "answer": 0,
           "key": "three-273-l04"
         },
@@ -1939,25 +1912,24 @@
             "id": "Hari Sabtu saya berencana membeli perabot.",
             "en": "On Saturday I plan to buy furniture."
           },
-          "tokens": ["どようび", "に", "かぐ", "を", "かう", "よてい", "です"],
-          "distractors": ["しないで"],
-          "alternatives": [["かぐ", "を", "どようび", "に", "かう", "よてい", "です"]],
+          "tokens": ["土曜日", "に", "かぐ", "を", "買う", "予定", "です"],
+          "distractors": ["もうしわけない"],
+          "alternatives": [["かぐ", "を", "土曜日", "に", "買う", "予定", "です"]],
           "key": "three-301-l06"
         },
         {
           "key": "three-309-l05",
           "kind": "match",
-          "words": ["urusai", "chuui-suru", "bunbetsu-suru", "youni-shitekudasai"]
+          "words": ["moenai-gomi", "shigen-gomi", "sodai-gomi", "bunbetsu-suru"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
-          "trains": "yotei-da",
-          "jp": "あしたやくしょでてつづきをするよていです",
+          "words": ["okayama", "osewaninarimashita", "ogenkide"],
+          "jp": "岡山ではお世話になりました、お元気で",
           "meaning": {
-            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
-            "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+            "id": "Terima kasih atas segala bantuan selama di Okayama; semoga sehat selalu.",
+            "en": "Thank you for everything in Okayama; please stay well."
           },
           "decoys": [
             {
@@ -1998,8 +1970,8 @@
             "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
             "en": "I make a point of taking out the garbage every morning."
           },
-          "tokens": ["まいあさ", "ごみ", "を", "だす", "ようにしています"],
-          "distractors": ["おかえし"],
+          "tokens": ["毎朝", "ごみ", "を", "出す", "ようにしています"],
+          "distractors": ["ほしい"],
           "key": "three-303-l06"
         },
         {
@@ -2010,23 +1982,24 @@
             "id": "botol kaca",
             "en": "glass bottle"
           },
-          "choices": ["びん", "はしご", "おかえし"],
+          "choices": ["びん", "はしご", "お返し"],
           "answer": 0,
           "key": "three-312-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okayama", "osewaninarimashita", "ogenkide"],
-          "jp": "おかやまではおせわになりました、おげんきで",
+          "words": ["ticket-gate", "tsuita", "bakari", "friend", "miokurimashita"],
+          "trains": "ta-bakari",
+          "jp": "かいさつを着いたばかりの友だちが見送りました",
           "meaning": {
-            "id": "Terima kasih atas segala bantuan selama di Okayama; semoga sehat selalu.",
-            "en": "Thank you for everything in Okayama; please stay well."
+            "id": "Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.",
+            "en": "My friend who just arrived at the ticket gate saw me off."
           },
           "decoys": [
             {
-              "id": "sama-sama saling membantu",
-              "en": "we are in the same boat"
+              "id": "tangga lipat",
+              "en": "ladder"
             }
           ],
           "key": "three-304-l06j"
@@ -2213,7 +2186,7 @@
             {
               "pattern": "te-hoshii",
               "words": ["umbrella", "lend-te", "hoshii-te"],
-              "jp": "かさをかしてほしいです",
+              "jp": "かさを貸してほしいです",
               "meaning": {
                 "id": "Saya ingin kamu meminjamkan payung.",
                 "en": "I want you to lend me an umbrella."
@@ -2222,7 +2195,7 @@
             {
               "pattern": "te-kurenai",
               "words": ["chotto", "help-te", "kurenai"],
-              "jp": "ちょっとてつだってくれない",
+              "jp": "ちょっと手伝ってくれない",
               "meaning": {
                 "id": "Bisa bantu aku sebentar?",
                 "en": "Can you help me for a bit?"
@@ -2234,7 +2207,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["umbrella", "lend-te", "hoshii-te"],
-                "jp": "かさをかしてほしいです",
+                "jp": "かさを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu meminjamkan payung.",
                   "en": "I want you to lend me an umbrella."
@@ -2243,7 +2216,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["chotto", "help-te", "kurenai"],
-                "jp": "ちょっとてつだってくれない",
+                "jp": "ちょっと手伝ってくれない",
                 "meaning": {
                   "id": "Bisa bantu aku sebentar?",
                   "en": "Can you help me for a bit?"
@@ -2254,7 +2227,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
-                "jp": "あしたほんをかえしてほしいです",
+                "jp": "明日本を返してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu mengembalikan buku besok.",
                   "en": "I want you to return the book tomorrow."
@@ -2263,7 +2236,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["chotto", "help-te", "kurenai"],
-                "jp": "ちょっとてつだってくれない",
+                "jp": "ちょっと手伝ってくれない",
                 "meaning": {
                   "id": "Bisa bantu aku sebentar?",
                   "en": "Can you help me for a bit?"
@@ -2274,7 +2247,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["umbrella", "lend-te", "hoshii-te"],
-                "jp": "かさをかしてほしいです",
+                "jp": "かさを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu meminjamkan payung.",
                   "en": "I want you to lend me an umbrella."
@@ -2283,7 +2256,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["bicycle", "lend-te", "moraenai"],
-                "jp": "じてんしゃをかしてもらえない",
+                "jp": "自転車を貸してもらえない",
                 "meaning": {
                   "id": "Bisa pinjamin sepedanya?",
                   "en": "Could you lend me the bicycle?"
@@ -2301,7 +2274,7 @@
             "en": "Say: I want you to lend me an umbrella."
           },
           "accept": ["^(?:かさ|傘)を(?:かして|貸して)(?:ほしい)です$"],
-          "example": "かさをかしてほしいです",
+          "example": "かさを貸してほしいです",
           "words": ["umbrella", "lend-te", "hoshii-te"]
         },
         {
@@ -2313,7 +2286,7 @@
             "en": "Ask casually: could you lend me the bicycle?"
           },
           "accept": ["^(?:じてんしゃ|自転車)を(?:かして|貸して)(?:もらえない)$"],
-          "example": "じてんしゃをかしてもらえない",
+          "example": "自転車を貸してもらえない",
           "words": ["bicycle", "lend-te", "moraenai"]
         },
         {
@@ -2325,7 +2298,7 @@
             "en": "Say: at night I want you not to call."
           },
           "accept": ["^(?:よる|夜)は(?:でんわ|電話)(?:しないで)(?:ほしい)です$"],
-          "example": "よるはでんわしないでほしいです",
+          "example": "夜は電話しないでほしいです",
           "words": ["night", "phone-n", "shinaide", "hoshii-te"]
         },
         {
@@ -2337,7 +2310,7 @@
             "en": "Ask casually: can you give the key back?"
           },
           "accept": ["^(?:かぎ|鍵)を(?:かえして|返して)(?:くれない)$"],
-          "example": "かぎをかえしてくれない",
+          "example": "かぎを返してくれない",
           "words": ["kagi", "kaeshite", "kurenai"]
         },
         {
@@ -2354,8 +2327,8 @@
             "id": "Saya ingin kamu mengembalikan buku besok.",
             "en": "I want you to return the book tomorrow."
           },
-          "tokens": ["あした", "ほん", "を", "かえして", "ほしい", "です"],
-          "distractors": ["しないで"],
+          "tokens": ["明日", "本", "を", "返して", "ほしい", "です"],
+          "distractors": ["おたがいさま"],
           "key": "four-354-l06"
         },
         {
@@ -2389,8 +2362,8 @@
             "id": "Saya berusaha menaati peraturan kota.",
             "en": "I try to follow the town rules."
           },
-          "tokens": ["まち", "の", "きまり", "を", "まもる", "ようにしています"],
-          "distractors": ["かえして"],
+          "tokens": ["町", "の", "決まり", "を", "守る", "ようにしています"],
+          "distractors": ["ほしい"],
           "key": "four-359-l06"
         },
         {
@@ -2402,8 +2375,8 @@
             "id": "Malam hari saya berusaha tidur lebih awal.",
             "en": "I try to go to bed early at night."
           },
-          "tokens": ["よる", "は", "はやく", "ねる", "ようにしています"],
-          "distractors": ["しないで"],
+          "tokens": ["夜", "は", "早く", "寝る", "ようにしています"],
+          "distractors": ["返して"],
           "key": "four-370-l06"
         },
         {
@@ -2421,19 +2394,19 @@
         {
           "key": "four-392-l05",
           "kind": "match",
-          "words": ["wakaremashita", "meishi", "denwabangou", "nimotsu-motsu"]
+          "words": ["hiatari", "hitorigurashi", "shuppatsu", "shiteiseki"]
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["kobe", "live-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
-          "choiceTrains": ["yotei-da", "koto-ni-naru"],
-          "jp": "こうべにすむことにしました",
+          "choiceTrains": ["koto-ni-naru", "koto-ni-suru"],
+          "jp": "神戸に住むことにしました",
           "choices": [
-            "こうべにすむことにしました",
-            "らいげつからこうべのかいしゃではたらくよていです",
-            "こうべのかいしゃではたらくことになりました"
+            "神戸に住むことにしました",
+            "てんきんで神戸へひっこすことになりました",
+            "友だちと神戸の町を歩くことにしました"
           ],
           "answer": 0,
           "key": "four-394-l02j"
@@ -2469,20 +2442,10 @@
             "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
             "en": "From next month I am scheduled to work at a company in Kobe."
           },
-          "tokens": [
-            "らいげつ",
-            "から",
-            "こうべ",
-            "の",
-            "かいしゃ",
-            "で",
-            "はたらく",
-            "よてい",
-            "です"
-          ],
-          "distractors": ["おすそわけ"],
+          "tokens": ["来月", "から", "神戸", "の", "かいしゃ", "で", "働く", "予定", "です"],
+          "distractors": ["しないで"],
           "alternatives": [
-            ["こうべ", "の", "かいしゃ", "で", "らいげつ", "から", "はたらく", "よてい", "です"]
+            ["神戸", "の", "かいしゃ", "で", "来月", "から", "働く", "予定", "です"]
           ],
           "key": "four-372-l06"
         },
@@ -2494,7 +2457,7 @@
             "id": "tempat, lokasi",
             "en": "place, location"
           },
-          "choices": ["ばしょ", "はしご", "おかえし"],
+          "choices": ["場所", "はしご", "お返し"],
           "answer": 0,
           "key": "four-373-l04"
         },
@@ -2524,7 +2487,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["suteru-v"],
-          "jp": "すてる",
+          "jp": "捨てる",
           "choices": [
             {
               "id": "membuang",
@@ -2551,11 +2514,9 @@
             "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
             "en": "Tomorrow I am scheduled to do the paperwork at the city office."
           },
-          "tokens": ["あした", "やくしょ", "で", "てつづき", "を", "する", "よてい", "です"],
-          "distractors": ["かえして"],
-          "alternatives": [
-            ["てつづき", "を", "あした", "やくしょ", "で", "する", "よてい", "です"]
-          ],
+          "tokens": ["明日", "やくしょ", "で", "手続き", "を", "する", "予定", "です"],
+          "distractors": ["しないで"],
+          "alternatives": [["手続き", "を", "明日", "やくしょ", "で", "する", "予定", "です"]],
           "key": "four-374-l06"
         },
         {
@@ -2574,8 +2535,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["okaeshi"],
-          "jp": "おかえし",
-          "choices": ["おかえし", "はしご", "どうぐ"],
+          "jp": "お返し",
+          "choices": ["お返し", "はしご", "どうぐ"],
           "answer": 0,
           "key": "four-398-l02j"
         }
@@ -2631,7 +2592,7 @@
             "en": "Say: at night I want you not to call."
           },
           "accept": ["^(?:よる|夜)は(?:でんわ|電話)(?:しないで)(?:ほしい)です$"],
-          "example": "よるはでんわしないでほしいです",
+          "example": "夜は電話しないでほしいです",
           "words": ["night", "phone-n", "shinaide", "hoshii-te"]
         },
         {
@@ -2643,7 +2604,7 @@
             "en": "Ask casually: can you give the key back?"
           },
           "accept": ["^(?:かぎ|鍵)を(?:かえして|返して)(?:くれない)$"],
-          "example": "かぎをかえしてくれない",
+          "example": "かぎを返してくれない",
           "words": ["kagi", "kaeshite", "kurenai"]
         },
         {
@@ -2655,7 +2616,7 @@
             "en": "Say: I want you to return the book tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:ほん|本)を(?:かえして|返して)(?:ほしい)です$"],
-          "example": "あしたほんをかえしてほしいです",
+          "example": "明日本を返してほしいです",
           "words": ["tomorrow", "book", "kaeshite", "hoshii-te"]
         },
         {
@@ -2667,7 +2628,7 @@
             "en": "Ask casually: can you help me for a bit?"
           },
           "accept": ["^(?:ちょっと)(?:てつだって|手伝って)(?:くれない)$"],
-          "example": "ちょっとてつだってくれない",
+          "example": "ちょっと手伝ってくれない",
           "words": ["chotto", "help-te", "kurenai"]
         },
         {
@@ -2677,7 +2638,7 @@
             {
               "pattern": "te-hoshii",
               "words": ["umbrella", "lend-te", "hoshii-te"],
-              "jp": "かさをかしてほしいです",
+              "jp": "かさを貸してほしいです",
               "meaning": {
                 "id": "Saya ingin kamu meminjamkan payung.",
                 "en": "I want you to lend me an umbrella."
@@ -2686,7 +2647,7 @@
             {
               "pattern": "te-kurenai",
               "words": ["bicycle", "lend-te", "moraenai"],
-              "jp": "じてんしゃをかしてもらえない",
+              "jp": "自転車を貸してもらえない",
               "meaning": {
                 "id": "Bisa pinjamin sepedanya?",
                 "en": "Could you lend me the bicycle?"
@@ -2698,7 +2659,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["umbrella", "lend-te", "hoshii-te"],
-                "jp": "かさをかしてほしいです",
+                "jp": "かさを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu meminjamkan payung.",
                   "en": "I want you to lend me an umbrella."
@@ -2707,7 +2668,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["bicycle", "lend-te", "moraenai"],
-                "jp": "じてんしゃをかしてもらえない",
+                "jp": "自転車を貸してもらえない",
                 "meaning": {
                   "id": "Bisa pinjamin sepedanya?",
                   "en": "Could you lend me the bicycle?"
@@ -2718,7 +2679,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
-                "jp": "あしたほんをかえしてほしいです",
+                "jp": "明日本を返してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu mengembalikan buku besok.",
                   "en": "I want you to return the book tomorrow."
@@ -2727,7 +2688,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["bicycle", "lend-te", "moraenai"],
-                "jp": "じてんしゃをかしてもらえない",
+                "jp": "自転車を貸してもらえない",
                 "meaning": {
                   "id": "Bisa pinjamin sepedanya?",
                   "en": "Could you lend me the bicycle?"
@@ -2738,7 +2699,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["umbrella", "lend-te", "hoshii-te"],
-                "jp": "かさをかしてほしいです",
+                "jp": "かさを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu meminjamkan payung.",
                   "en": "I want you to lend me an umbrella."
@@ -2747,7 +2708,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["chotto", "help-te", "kurenai"],
-                "jp": "ちょっとてつだってくれない",
+                "jp": "ちょっと手伝ってくれない",
                 "meaning": {
                   "id": "Bisa bantu aku sebentar?",
                   "en": "Can you help me for a bit?"
@@ -2765,15 +2726,15 @@
             "id": "Saya memutuskan untuk tinggal di Kobe.",
             "en": "I decided to live in Kobe."
           },
-          "tokens": ["こうべ", "に", "すむ", "ことにしました"],
-          "distractors": ["おすそわけ"],
+          "tokens": ["神戸", "に", "住む", "ことにしました"],
+          "distractors": ["もうしわけない"],
           "key": "palm-414-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["basho"],
-          "jp": "ばしょ",
+          "jp": "場所",
           "choices": [
             {
               "id": "tempat, lokasi",
@@ -2799,7 +2760,7 @@
             "id": "membuang",
             "en": "to throw away"
           },
-          "choices": ["すてる", "ちゅういする", "たすける"],
+          "choices": ["捨てる", "ちゅういする", "助ける"],
           "answer": 0,
           "key": "palm-425-l04"
         },
@@ -2812,7 +2773,7 @@
             "id": "Saya memutuskan menyewa apartemen.",
             "en": "I decided to rent an apartment."
           },
-          "tokens": ["アパート", "を", "かりる", "ことにしました"],
+          "tokens": ["アパート", "を", "借りる", "ことにしました"],
           "distractors": ["ほしい"],
           "key": "palm-415-l06"
         },
@@ -2821,12 +2782,12 @@
           "type": "L02",
           "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
-          "choiceTrains": ["yotei-da", "o-shimasu"],
-          "jp": "えきからちかいしんきょにすむことにしました",
+          "choiceTrains": ["o-shimasu", "yotei-da"],
+          "jp": "駅から近いしんきょに住むことにしました",
           "choices": [
-            "えきからちかいしんきょにすむことにしました",
-            "しんきょではまいにちじすいするよていです",
-            "えきまでおおくりします、ごえんりょなくどうぞ"
+            "駅から近いしんきょに住むことにしました",
+            "駅までお送りします、ごえんりょなくどうぞ",
+            "しんきょでは毎日じすいする予定です"
           ],
           "answer": 0,
           "key": "palm-423-l02j"
@@ -2903,7 +2864,7 @@
             "en": "Say: I want you to return the book tomorrow."
           },
           "accept": ["^(?:あした|明日)(?:ほん|本)を(?:かえして|返して)(?:ほしい)です$"],
-          "example": "あしたほんをかえしてほしいです",
+          "example": "明日本を返してほしいです",
           "words": ["tomorrow", "book", "kaeshite", "hoshii-te"]
         },
         {
@@ -2915,7 +2876,7 @@
             "en": "Ask casually: can you help me for a bit?"
           },
           "accept": ["^(?:ちょっと)(?:てつだって|手伝って)(?:くれない)$"],
-          "example": "ちょっとてつだってくれない",
+          "example": "ちょっと手伝ってくれない",
           "words": ["chotto", "help-te", "kurenai"]
         },
         {
@@ -2927,7 +2888,7 @@
             "en": "Say: I want you to lend me an umbrella."
           },
           "accept": ["^(?:かさ|傘)を(?:かして|貸して)(?:ほしい)です$"],
-          "example": "かさをかしてほしいです",
+          "example": "かさを貸してほしいです",
           "words": ["umbrella", "lend-te", "hoshii-te"]
         },
         {
@@ -2939,7 +2900,7 @@
             "en": "Ask casually: could you lend me the bicycle?"
           },
           "accept": ["^(?:じてんしゃ|自転車)を(?:かして|貸して)(?:もらえない)$"],
-          "example": "じてんしゃをかしてもらえない",
+          "example": "自転車を貸してもらえない",
           "words": ["bicycle", "lend-te", "moraenai"]
         },
         {
@@ -2949,7 +2910,7 @@
             {
               "pattern": "te-kurenai",
               "words": ["chotto", "help-te", "kurenai"],
-              "jp": "ちょっとてつだってくれない",
+              "jp": "ちょっと手伝ってくれない",
               "meaning": {
                 "id": "Bisa bantu aku sebentar?",
                 "en": "Can you help me for a bit?"
@@ -2958,7 +2919,7 @@
             {
               "pattern": "te-hoshii",
               "words": ["dougu", "lend-te", "hoshii-te"],
-              "jp": "どうぐをかしてほしいです",
+              "jp": "どうぐを貸してほしいです",
               "meaning": {
                 "id": "Saya ingin dipinjami alatnya.",
                 "en": "I would like you to lend me the tool."
@@ -2970,7 +2931,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["chotto", "help-te", "kurenai"],
-                "jp": "ちょっとてつだってくれない",
+                "jp": "ちょっと手伝ってくれない",
                 "meaning": {
                   "id": "Bisa bantu aku sebentar?",
                   "en": "Can you help me for a bit?"
@@ -2979,7 +2940,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["dougu", "lend-te", "hoshii-te"],
-                "jp": "どうぐをかしてほしいです",
+                "jp": "どうぐを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin dipinjami alatnya.",
                   "en": "I would like you to lend me the tool."
@@ -2990,7 +2951,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["bicycle", "lend-te", "moraenai"],
-                "jp": "じてんしゃをかしてもらえない",
+                "jp": "自転車を貸してもらえない",
                 "meaning": {
                   "id": "Bisa pinjamin sepedanya?",
                   "en": "Could you lend me the bicycle?"
@@ -2999,7 +2960,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["dougu", "lend-te", "hoshii-te"],
-                "jp": "どうぐをかしてほしいです",
+                "jp": "どうぐを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin dipinjami alatnya.",
                   "en": "I would like you to lend me the tool."
@@ -3010,7 +2971,7 @@
               {
                 "pattern": "te-kurenai",
                 "words": ["chotto", "help-te", "kurenai"],
-                "jp": "ちょっとてつだってくれない",
+                "jp": "ちょっと手伝ってくれない",
                 "meaning": {
                   "id": "Bisa bantu aku sebentar?",
                   "en": "Can you help me for a bit?"
@@ -3019,7 +2980,7 @@
               {
                 "pattern": "te-hoshii",
                 "words": ["umbrella", "lend-te", "hoshii-te"],
-                "jp": "かさをかしてほしいです",
+                "jp": "かさを貸してほしいです",
                 "meaning": {
                   "id": "Saya ingin kamu meminjamkan payung.",
                   "en": "I want you to lend me an umbrella."
@@ -3064,8 +3025,9 @@
             "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
             "en": "I decided to live in a new home near the station."
           },
-          "tokens": ["えき", "から", "ちかい", "しんきょ", "に", "すむ", "ことにしました"],
-          "distractors": ["かえして"],
+          "tokens": ["駅", "から", "近い", "しんきょ", "に", "住む", "ことにしました"],
+          "distractors": ["もうしわけない"],
+          "alternatives": [["近い", "しんきょ", "に", "駅", "から", "住む", "ことにしました"]],
           "key": "review-448-l06"
         },
         {
@@ -3098,7 +3060,7 @@
             "id": "prosedur, urusan administrasi",
             "en": "procedure, paperwork"
           },
-          "choices": ["てつづき", "はしご", "もうしわけない"],
+          "choices": ["手続き", "はしご", "もうしわけない"],
           "answer": 0,
           "key": "review-449-l04"
         },
@@ -3111,9 +3073,9 @@
             "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
             "en": "Because of a job transfer, I am moving to Kobe."
           },
-          "tokens": ["てんきん", "で", "こうべ", "へ", "ひっこす", "ことになりました"],
-          "distractors": ["もうしわけない"],
-          "alternatives": [["こうべ", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
+          "tokens": ["てんきん", "で", "神戸", "へ", "ひっこす", "ことになりました"],
+          "distractors": ["しないで"],
+          "alternatives": [["神戸", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
           "key": "review-452-l06"
         },
         {

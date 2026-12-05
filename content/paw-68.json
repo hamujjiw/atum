@@ -182,7 +182,7 @@
             {
               "pattern": "aida",
               "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-              "jp": "よるのあいだずっとだんぼうをつけています",
+              "jp": "夜の間ずっとだんぼうをつけています",
               "meaning": {
                 "id": "Sepanjang malam saya terus menyalakan pemanas.",
                 "en": "I keep the heater on all night."
@@ -191,7 +191,7 @@
             {
               "pattern": "aida",
               "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-              "jp": "ふゆのあいだずっとエアコンをつけています",
+              "jp": "冬の間ずっとエアコンをつけています",
               "meaning": {
                 "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                 "en": "I keep the air conditioner on all winter."
@@ -210,7 +210,7 @@
             "en": "Say: I keep the heater on all night."
           },
           "accept": ["^(?:よる|夜)の(?:あいだ|間)(?:ずっと)(?:だんぼう|暖房)を(?:つけています)$"],
-          "example": "よるのあいだずっとだんぼうをつけています",
+          "example": "夜の間ずっとだんぼうをつけています",
           "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"]
         },
         {
@@ -222,7 +222,7 @@
             "en": "Say: I keep the air conditioner on all winter."
           },
           "accept": ["^(?:ふゆ|冬)の(?:あいだ|間)(?:ずっと)(?:えあこん)を(?:つけています)$"],
-          "example": "ふゆのあいだずっとエアコンをつけています",
+          "example": "冬の間ずっとエアコンをつけています",
           "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"]
         },
         {
@@ -241,9 +241,9 @@
             "en": "I make the room warm."
           },
           "choices": [
-            "へやをあたたかくします",
-            "だんぼうでへやをあたたかくします",
-            "エアコンでへやをあたたかくします"
+            "部屋をあたたかくします",
+            "だんぼうで部屋をあたたかくします",
+            "エアコンで部屋をあたたかくします"
           ],
           "answer": 0,
           "key": "one-01-l04"
@@ -262,8 +262,8 @@
             "id": "Saya menghangatkan kamar.",
             "en": "I make the room warm."
           },
-          "tokens": ["へや", "を", "あたたかく", "します"],
-          "distractors": ["つけています"],
+          "tokens": ["部屋", "を", "あたたかく", "します"],
+          "distractors": ["手続き"],
           "key": "one-29-l06"
         },
         {
@@ -297,11 +297,7 @@
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
-          "choices": [
-            "まどをしめたままです",
-            "まどをあけたままです",
-            "まどをしめたままじゃないです"
-          ],
+          "choices": ["窓をしめたままです", "窓をあけたままです", "窓をしめたままじゃないです"],
           "answer": 0,
           "choiceTrains": ["mama"],
           "key": "one-25-l04"
@@ -337,8 +333,8 @@
             "id": "Sepanjang malam saya terus menyalakan pemanas.",
             "en": "I keep the heater on all night."
           },
-          "tokens": ["よる", "の", "あいだ", "ずっと", "だんぼう", "を", "つけています"],
-          "distractors": ["やくしょ"],
+          "tokens": ["夜", "の", "間", "ずっと", "だんぼう", "を", "つけています"],
+          "distractors": ["じすいする"],
           "key": "one-30-l06"
         },
         {
@@ -350,8 +346,8 @@
             "id": "Sepanjang musim dingin saya terus menyalakan AC.",
             "en": "I keep the air conditioner on all winter."
           },
-          "tokens": ["ふゆ", "の", "あいだ", "ずっと", "エアコン", "を", "つけています"],
-          "distractors": ["まどぎわ"],
+          "tokens": ["冬", "の", "間", "ずっと", "エアコン", "を", "つけています"],
+          "distractors": ["手続き"],
           "key": "one-32-l06"
         },
         {
@@ -365,9 +361,9 @@
             "en": "I warm the room with the air conditioner."
           },
           "choices": [
-            "エアコンでへやをあたたかくします",
-            "だんぼうでへやをあたたかくします",
-            "ふゆのあいだずっとエアコンをつけています"
+            "エアコンで部屋をあたたかくします",
+            "だんぼうで部屋をあたたかくします",
+            "冬の間ずっとエアコンをつけています"
           ],
           "answer": 0,
           "key": "one-38-l04"
@@ -377,15 +373,15 @@
           "type": "L06",
           "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
           "trains": "aida",
-          "jp": "よるのあいだずっとだんぼうをつけています",
+          "jp": "夜の間ずっとだんぼうをつけています",
           "meaning": {
             "id": "Sepanjang malam saya terus menyalakan pemanas.",
             "en": "I keep the heater on all night."
           },
           "decoys": [
             {
-              "id": "kantor pemerintah kota",
-              "en": "city office"
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
             }
           ],
           "key": "one-31-l06j"
@@ -399,7 +395,7 @@
             "id": "Saya menghangatkan kamar.",
             "en": "I make the room warm."
           },
-          "before": "へや",
+          "before": "部屋",
           "after": "あたたかくします",
           "choices": ["を", "も", "の"],
           "answer": 0,
@@ -414,8 +410,8 @@
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "tokens": ["よる", "は", "へや", "を", "しずかに", "します"],
-          "distractors": ["てつづき"],
+          "tokens": ["夜", "は", "部屋", "を", "しずかに", "します"],
+          "distractors": ["まどぎわ"],
           "key": "one-36-l06"
         },
         {
@@ -429,9 +425,9 @@
             "en": "I warm the room with the heater."
           },
           "choices": [
-            "だんぼうでへやをあたたかくします",
-            "エアコンでへやをあたたかくします",
-            "よるのあいだずっとだんぼうをつけています"
+            "だんぼうで部屋をあたたかくします",
+            "エアコンで部屋をあたたかくします",
+            "夜の間ずっとだんぼうをつけています"
           ],
           "answer": 0,
           "key": "one-42-l04"
@@ -445,7 +441,7 @@
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "before": "まど",
+          "before": "窓",
           "after": "あけたままです",
           "choices": ["を", "も", "の"],
           "answer": 0,
@@ -454,17 +450,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanrinin", "shika-only", "imasen"],
-          "trains": "shika-nai",
-          "jp": "かんりにんしかいません",
+          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "jp": "隣の人に本を返すように言われました",
           "meaning": {
-            "id": "Hanya ada pengelola gedung.",
-            "en": "Only the building manager is here."
+            "id": "Saya diminta orang sebelah mengembalikan buku.",
+            "en": "The person next door told me to return the book."
           },
           "decoys": [
             {
-              "id": "ganti udara",
-              "en": "airing out"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             }
           ],
           "key": "one-37-l06j"
@@ -490,8 +486,8 @@
             "id": "Saya tidur dengan lampu tetap menyala.",
             "en": "I sleep with the light left on."
           },
-          "before": "でんき",
-          "after": "つけたままねます",
+          "before": "電気",
+          "after": "つけたまま寝ます",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-57-l09"
@@ -505,24 +501,24 @@
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "tokens": ["ねている", "あいだ", "ずっと", "かしつき", "を", "つけています"],
-          "distractors": ["かんき"],
+          "tokens": ["ねている", "間", "ずっと", "かしつき", "を", "つけています"],
+          "distractors": ["手続き"],
           "key": "one-74-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "choiceTrains": ["ku-suru", "te-hoshii"],
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "choiceTrains": ["youni-iwareta", "youni-shiteiru"],
           "meaning": {
-            "id": "Malam hari saya berusaha tidur lebih awal.",
-            "en": "I try to go to bed early at night."
+            "id": "Saya diminta pemilik rumah menaati peraturan.",
+            "en": "The landlord told me to follow the rules."
           },
           "choices": [
-            "よるははやくねるようにしています",
-            "よるはへやをしずかにします",
-            "よるはでんわしないでほしいです"
+            "大家さんに決まりを守るように言われました",
+            "伝言を大家さんに伝えるように言われました",
+            "町の決まりを守るようにしています"
           ],
           "answer": 0,
           "key": "one-82-l04"
@@ -532,15 +528,15 @@
           "type": "L06",
           "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
           "trains": "aida",
-          "jp": "ふゆのあいだずっとエアコンをつけています",
+          "jp": "冬の間ずっとエアコンをつけています",
           "meaning": {
             "id": "Sepanjang musim dingin saya terus menyalakan AC.",
             "en": "I keep the air conditioner on all winter."
           },
           "decoys": [
             {
-              "id": "dekat jendela",
-              "en": "by the window"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             }
           ],
           "key": "one-75-l06j"
@@ -559,9 +555,9 @@
             "id": "Saya menghangatkan kamar dengan AC.",
             "en": "I warm the room with the air conditioner."
           },
-          "tokens": ["エアコン", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["まどぎわ"],
-          "alternatives": [["へや", "を", "エアコン", "で", "あたたかく", "します"]],
+          "tokens": ["エアコン", "で", "部屋", "を", "あたたかく", "します"],
+          "distractors": ["つけています"],
+          "alternatives": [["部屋", "を", "エアコン", "で", "あたたかく", "します"]],
           "key": "one-76-l06"
         },
         {
@@ -570,7 +566,7 @@
           "words": ["room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "ku-suru"],
-          "jp": "へやをあたたかくします",
+          "jp": "部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar.",
@@ -593,15 +589,15 @@
           "type": "L06",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
           "trains": "aida",
-          "jp": "ねているあいだずっとかしつきをつけています",
+          "jp": "ねている間ずっとかしつきをつけています",
           "meaning": {
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
           "decoys": [
             {
-              "id": "ganti udara",
-              "en": "airing out"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             }
           ],
           "key": "one-77-l06j"
@@ -615,8 +611,8 @@
             "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
             "en": "I was told to pass the message on to the landlord."
           },
-          "before": "でんごん",
-          "after": "おおやさんにつたえるようにいわれました",
+          "before": "伝言",
+          "after": "大家さんに伝えるように言われました",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-87-l09"
@@ -683,7 +679,7 @@
           "words": ["room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "ku-suru"],
-          "jp": "へやをあたたかくします",
+          "jp": "部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar.",
@@ -719,7 +715,7 @@
                 {
                   "pattern": "aida",
                   "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                  "jp": "よるのあいだずっとだんぼうをつけています",
+                  "jp": "夜の間ずっとだんぼうをつけています",
                   "meaning": {
                     "id": "Sepanjang malam saya terus menyalakan pemanas.",
                     "en": "I keep the heater on all night."
@@ -728,7 +724,7 @@
                 {
                   "pattern": "aida",
                   "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-                  "jp": "ふゆのあいだずっとエアコンをつけています",
+                  "jp": "冬の間ずっとエアコンをつけています",
                   "meaning": {
                     "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                     "en": "I keep the air conditioner on all winter."
@@ -815,7 +811,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["night", "fever", "come-out-v"],
-              "jp": "よるにねつがでることがあります",
+              "jp": "夜に熱が出ることがあります",
               "meaning": {
                 "id": "Kadang saya demam di malam hari.",
                 "en": "Sometimes I get a fever at night."
@@ -824,7 +820,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["breakfast", "eat-nai"],
-              "jp": "あさごはんをたべないことがあります",
+              "jp": "朝ご飯を食べないことがあります",
               "meaning": {
                 "id": "Kadang saya tidak sarapan.",
                 "en": "Sometimes I skip breakfast."
@@ -841,7 +837,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["night", "nemurenai"],
-              "jp": "よるにねむれないことがあります",
+              "jp": "夜にねむれないことがあります",
               "meaning": {
                 "id": "Kadang saya tidak bisa tidur di malam hari.",
                 "en": "Sometimes I cannot sleep at night."
@@ -853,7 +849,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "nemurenai"],
-                "jp": "よるにねむれないことがあります",
+                "jp": "夜にねむれないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak bisa tidur di malam hari.",
                   "en": "Sometimes I cannot sleep at night."
@@ -864,7 +860,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["breakfast", "eat-nai"],
-                "jp": "あさごはんをたべないことがあります",
+                "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
                   "en": "Sometimes I skip breakfast."
@@ -875,7 +871,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -893,7 +889,7 @@
             "en": "Say: sometimes I get a fever at night."
           },
           "accept": ["^(?:よる|夜)に(?:ねつ|熱)が(?:でる|出る)ことがあります$"],
-          "example": "よるにねつがでることがあります",
+          "example": "夜に熱が出ることがあります",
           "words": ["night", "fever", "come-out-v"]
         },
         {
@@ -905,7 +901,7 @@
             "en": "Say: sometimes I skip breakfast."
           },
           "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべない|食べない)ことがあります$"],
-          "example": "あさごはんをたべないことがあります",
+          "example": "朝ご飯を食べないことがあります",
           "words": ["breakfast", "eat-nai"]
         },
         {
@@ -932,9 +928,9 @@
             "id": "Kadang saya batuk di malam hari.",
             "en": "Sometimes I cough at night."
           },
-          "tokens": ["よる", "に", "せき", "が", "でる", "ことがあります"],
-          "distractors": ["つけています"],
-          "alternatives": [["せき", "が", "よる", "に", "でる", "ことがあります"]],
+          "tokens": ["夜", "に", "せき", "が", "出る", "ことがあります"],
+          "distractors": ["ねむれない"],
+          "alternatives": [["せき", "が", "夜", "に", "出る", "ことがあります"]],
           "key": "two-151-l06"
         },
         {
@@ -942,15 +938,15 @@
           "type": "L04",
           "words": ["night", "nemurenai"],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["koto-ga-aru", "aida"],
+          "choiceTrains": ["aida", "koto-ga-aru"],
           "meaning": {
             "id": "Kadang saya tidak bisa tidur di malam hari.",
             "en": "Sometimes I cannot sleep at night."
           },
           "choices": [
-            "よるにねむれないことがあります",
-            "あさごはんをたべないことがあります",
-            "よるのあいだずっとだんぼうをつけています"
+            "夜にねむれないことがあります",
+            "夜の間ずっとだんぼうをつけています",
+            "朝ご飯を食べないことがあります"
           ],
           "answer": 0,
           "key": "two-126-l04"
@@ -964,8 +960,8 @@
             "id": "Kadang saya tidak sarapan.",
             "en": "Sometimes I skip breakfast."
           },
-          "before": "あさごはん",
-          "after": "たべないことがあります",
+          "before": "朝ご飯",
+          "after": "食べないことがあります",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-138-l09"
@@ -976,7 +972,7 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "エアコンでへやをあたたかくします",
+          "jp": "エアコンで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan AC.",
@@ -1022,7 +1018,7 @@
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "だんぼうでへやをあたたかくします",
+          "jp": "だんぼうで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan pemanas.",
@@ -1049,9 +1045,9 @@
             "id": "Kadang saya demam di malam hari.",
             "en": "Sometimes I get a fever at night."
           },
-          "tokens": ["よる", "に", "ねつ", "が", "でる", "ことがあります"],
-          "distractors": ["かぜぎみ"],
-          "alternatives": [["ねつ", "が", "よる", "に", "でる", "ことがあります"]],
+          "tokens": ["夜", "に", "熱", "が", "出る", "ことがあります"],
+          "distractors": ["つけています"],
+          "alternatives": [["熱", "が", "夜", "に", "出る", "ことがあります"]],
           "key": "two-155-l06"
         },
         {
@@ -1063,8 +1059,8 @@
             "id": "Kadang saya tidak sarapan.",
             "en": "Sometimes I skip breakfast."
           },
-          "tokens": ["あさごはん", "を", "たべない", "ことがあります"],
-          "distractors": ["かぜぎみ"],
+          "tokens": ["朝ご飯", "を", "食べない", "ことがあります"],
+          "distractors": ["しょうじょう"],
           "key": "two-157-l06"
         },
         {
@@ -1076,8 +1072,8 @@
             "id": "Kadang saya batuk di malam hari.",
             "en": "Sometimes I cough at night."
           },
-          "before": "よる",
-          "after": "せきがでることがあります",
+          "before": "夜",
+          "after": "せきが出ることがあります",
           "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "two-164-l09"
@@ -1087,15 +1083,15 @@
           "type": "L06",
           "words": ["night", "fever", "come-out-v"],
           "trains": "koto-ga-aru",
-          "jp": "よるにねつがでることがあります",
+          "jp": "夜に熱が出ることがあります",
           "meaning": {
             "id": "Kadang saya demam di malam hari.",
             "en": "Sometimes I get a fever at night."
           },
           "decoys": [
             {
-              "id": "agak masuk angin",
-              "en": "a bit of a cold"
+              "id": "terus menyalakan",
+              "en": "keep (it) on"
             }
           ],
           "key": "two-156-l06j"
@@ -1117,15 +1113,15 @@
           "type": "L06",
           "words": ["breakfast", "eat-nai"],
           "trains": "koto-ga-aru",
-          "jp": "あさごはんをたべないことがあります",
+          "jp": "朝ご飯を食べないことがあります",
           "meaning": {
             "id": "Kadang saya tidak sarapan.",
             "en": "Sometimes I skip breakfast."
           },
           "decoys": [
             {
-              "id": "agak masuk angin",
-              "en": "a bit of a cold"
+              "id": "gejala",
+              "en": "symptom"
             }
           ],
           "key": "two-158-l06j"
@@ -1136,7 +1132,7 @@
           "words": ["window", "shimeta", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "まどをしめたままです",
+          "jp": "窓をしめたままです",
           "choices": [
             {
               "id": "Jendelanya tetap tertutup.",
@@ -1159,39 +1155,24 @@
           "type": "L02",
           "words": ["night", "nemurenai"],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["koto-ga-aru", "aida"],
-          "jp": "よるにねむれないことがあります",
+          "choiceTrains": ["aida", "koto-ga-aru"],
+          "jp": "夜にねむれないことがあります",
           "choices": [
             {
               "id": "Kadang saya tidak bisa tidur di malam hari.",
               "en": "Sometimes I cannot sleep at night."
             },
             {
-              "id": "Kadang saya tidak sarapan.",
-              "en": "Sometimes I skip breakfast."
-            },
-            {
               "id": "Sepanjang malam saya terus menyalakan pemanas.",
               "en": "I keep the heater on all night."
+            },
+            {
+              "id": "Kadang saya tidak sarapan.",
+              "en": "Sometimes I skip breakfast."
             }
           ],
           "answer": 0,
           "key": "two-190-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
-          "trains": "made-ni",
-          "meaning": {
-            "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
-            "en": "Please put the garbage out by Monday morning."
-          },
-          "before": "ごみ",
-          "after": "げつようびのあさまでにだすようにしてください",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-167-l09"
         },
         {
           "kind": "drill",
@@ -1204,6 +1185,21 @@
           "choices": ["かぜぎみ", "もんしんひょう", "あつぎ"],
           "answer": 0,
           "key": "two-168-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
+          "trains": "made-ni",
+          "meaning": {
+            "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
+            "en": "Please put the garbage out by Monday morning."
+          },
+          "before": "ごみ",
+          "after": "月曜日の朝までに出すようにしてください",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-170-l09"
         },
         {
           "kind": "drill",
@@ -1236,8 +1232,8 @@
             "id": "Kadang saya tidak bisa tidur di malam hari.",
             "en": "Sometimes I cannot sleep at night."
           },
-          "tokens": ["よる", "に", "ねむれない", "ことがあります"],
-          "distractors": ["しょうじょう"],
+          "tokens": ["夜", "に", "ねむれない", "ことがあります"],
+          "distractors": ["けんこう"],
           "key": "two-196-l06"
         },
         {
@@ -1249,9 +1245,9 @@
             "id": "Saya menghangatkan kamar dengan pemanas.",
             "en": "I warm the room with the heater."
           },
-          "tokens": ["だんぼう", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["ねむれない"],
-          "alternatives": [["へや", "を", "だんぼう", "で", "あたたかく", "します"]],
+          "tokens": ["だんぼう", "で", "部屋", "を", "あたたかく", "します"],
+          "distractors": ["けんこう"],
+          "alternatives": [["部屋", "を", "だんぼう", "で", "あたたかく", "します"]],
           "key": "two-198-l06"
         },
         {
@@ -1260,7 +1256,7 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "エアコンでへやをあたたかくします",
+          "jp": "エアコンで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan AC.",
@@ -1283,15 +1279,15 @@
           "type": "L06",
           "words": ["night", "nemurenai"],
           "trains": "koto-ga-aru",
-          "jp": "よるにねむれないことがあります",
+          "jp": "夜にねむれないことがあります",
           "meaning": {
             "id": "Kadang saya tidak bisa tidur di malam hari.",
             "en": "Sometimes I cannot sleep at night."
           },
           "decoys": [
             {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "kesehatan",
+              "en": "health"
             }
           ],
           "key": "two-197-l06j"
@@ -1301,20 +1297,20 @@
           "type": "L03",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
           "trains": "youni-iwareta",
-          "choiceTrains": ["youni-shiteiru", "yotei-da"],
-          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choiceTrains": ["youni-iwareta", "youni-shiteiru"],
+          "jp": "大家さんに決まりを守るように言われました",
           "choices": [
             {
               "id": "Saya diminta pemilik rumah menaati peraturan.",
               "en": "The landlord told me to follow the rules."
             },
             {
-              "id": "Saya berusaha menaati peraturan kota.",
-              "en": "I try to follow the town rules."
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
             },
             {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+              "id": "Saya berusaha menaati peraturan kota.",
+              "en": "I try to follow the town rules."
             }
           ],
           "answer": 0,
@@ -1325,15 +1321,15 @@
           "type": "L06",
           "words": ["night", "seki", "come-out-v"],
           "trains": "koto-ga-aru",
-          "jp": "よるにせきがでることがあります",
+          "jp": "夜にせきが出ることがあります",
           "meaning": {
             "id": "Kadang saya batuk di malam hari.",
             "en": "Sometimes I cough at night."
           },
           "decoys": [
             {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "tidak bisa tidur",
+              "en": "cannot sleep"
             }
           ],
           "key": "two-199-l06j"
@@ -1378,7 +1374,7 @@
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "だんぼうでへやをあたたかくします",
+          "jp": "だんぼうで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan pemanas.",
@@ -1399,38 +1395,36 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["danbou"],
+          "words": ["kenkou"],
           "meaning": {
-            "id": "pemanas ruangan",
-            "en": "heater"
+            "id": "kesehatan",
+            "en": "health"
           },
-          "choices": ["だんぼう", "ちゅうしゃ", "しょうじょう"],
+          "choices": ["けんこう", "ちゅうしゃ", "しょうじょう"],
           "answer": 0,
-          "key": "two-216-l04"
+          "key": "two-215-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "choiceTrains": ["te-hoshii", "ku-suru"],
-          "jp": "よるははやくねるようにしています",
+          "words": ["kashitsuki"],
+          "jp": "かしつき",
           "choices": [
             {
-              "id": "Malam hari saya berusaha tidur lebih awal.",
-              "en": "I try to go to bed early at night."
+              "id": "pelembap udara",
+              "en": "humidifier"
             },
             {
-              "id": "Malam hari saya ingin kamu tidak menelepon.",
-              "en": "At night I want you not to call."
+              "id": "suntikan",
+              "en": "injection"
             },
             {
-              "id": "Malam hari saya membuat kamar tenang.",
-              "en": "At night I keep the room quiet."
+              "id": "ruang tunggu",
+              "en": "waiting room"
             }
           ],
           "answer": 0,
-          "key": "two-213-l03"
+          "key": "two-214-l03"
         }
       ],
       "sessions": [
@@ -1450,7 +1444,7 @@
                 {
                   "pattern": "koto-ga-aru",
                   "words": ["night", "fever", "come-out-v"],
-                  "jp": "よるにねつがでることがあります",
+                  "jp": "夜に熱が出ることがあります",
                   "meaning": {
                     "id": "Kadang saya demam di malam hari.",
                     "en": "Sometimes I get a fever at night."
@@ -1459,7 +1453,7 @@
                 {
                   "pattern": "koto-ga-aru",
                   "words": ["breakfast", "eat-nai"],
-                  "jp": "あさごはんをたべないことがあります",
+                  "jp": "朝ご飯を食べないことがあります",
                   "meaning": {
                     "id": "Kadang saya tidak sarapan.",
                     "en": "Sometimes I skip breakfast."
@@ -1497,8 +1491,8 @@
             "two-158-l06j",
             "two-188-l03",
             "two-190-l02",
-            "two-167-l09",
             "two-168-l04",
+            "two-170-l09",
             "two-193-l03"
           ]
         },
@@ -1519,8 +1513,8 @@
             "two-209-l04",
             "two-208-l03",
             "two-212-l02",
-            "two-216-l04",
-            "two-213-l03"
+            "two-215-l04",
+            "two-214-l03"
           ]
         }
       ]
@@ -1583,7 +1577,7 @@
             "en": "Say: I keep the humidifier on the whole time I sleep."
           },
           "accept": ["^(?:ねている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"],
-          "example": "ねているあいだずっとかしつきをつけています",
+          "example": "ねている間ずっとかしつきをつけています",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"]
         },
         {
@@ -1595,7 +1589,7 @@
             "en": "Say: sometimes I cannot sleep at night."
           },
           "accept": ["^(?:よる|夜)に(?:ねむれない)ことがあります$"],
-          "example": "よるにねむれないことがあります",
+          "example": "夜にねむれないことがあります",
           "words": ["night", "nemurenai"]
         },
         {
@@ -1607,7 +1601,7 @@
             "en": "Say: I keep the air conditioner on all winter."
           },
           "accept": ["^(?:ふゆ|冬)の(?:あいだ|間)(?:ずっと)(?:えあこん)を(?:つけています)$"],
-          "example": "ふゆのあいだずっとエアコンをつけています",
+          "example": "冬の間ずっとエアコンをつけています",
           "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"]
         },
         {
@@ -1624,8 +1618,8 @@
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "tokens": ["まど", "を", "あけた", "まま", "です"],
-          "distractors": ["ねている"],
+          "tokens": ["窓", "を", "あけた", "まま", "です"],
+          "distractors": ["まどぎわ"],
           "key": "three-246-l06"
         },
         {
@@ -1634,7 +1628,7 @@
           "words": ["window", "aketa", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "まどをあけたままです",
+          "jp": "窓をあけたままです",
           "choices": [
             {
               "id": "Jendelanya masih dibiarkan terbuka.",
@@ -1661,8 +1655,8 @@
             "id": "Saya tidur dengan lampu tetap menyala.",
             "en": "I sleep with the light left on."
           },
-          "tokens": ["でんき", "を", "つけた", "まま", "ねます"],
-          "distractors": ["かぜぎみ"],
+          "tokens": ["電気", "を", "つけた", "まま", "寝ます"],
+          "distractors": ["かんき"],
           "key": "three-250-l06"
         },
         {
@@ -1674,8 +1668,8 @@
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
-          "tokens": ["まど", "を", "しめた", "まま", "です"],
-          "distractors": ["ねむれない"],
+          "tokens": ["窓", "を", "しめた", "まま", "です"],
+          "distractors": ["つけています"],
           "key": "three-262-l06"
         },
         {
@@ -1693,17 +1687,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nakami", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "jp": "なかみがちがうはずがありません",
+          "words": ["dougu", "lend-te", "hoshii-te"],
+          "trains": "te-hoshii",
+          "jp": "どうぐを貸してほしいです",
           "meaning": {
-            "id": "Tidak mungkin isinya berbeda.",
-            "en": "There is no way the contents are different."
+            "id": "Saya ingin dipinjami alatnya.",
+            "en": "I would like you to lend me the tool."
           },
           "decoys": [
             {
-              "id": "ganti udara",
-              "en": "airing out"
+              "id": "tidak bisa tidur",
+              "en": "cannot sleep"
             }
           ],
           "key": "three-263-l06j"
@@ -1713,12 +1707,12 @@
           "type": "L02",
           "words": ["night", "nemurenai"],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["koto-ga-aru", "aida"],
-          "jp": "よるにねむれないことがあります",
+          "choiceTrains": ["aida", "koto-ga-aru"],
+          "jp": "夜にねむれないことがあります",
           "choices": [
-            "よるにねむれないことがあります",
-            "あさごはんをたべないことがあります",
-            "よるのあいだずっとだんぼうをつけています"
+            "夜にねむれないことがあります",
+            "夜の間ずっとだんぼうをつけています",
+            "朝ご飯を食べないことがあります"
           ],
           "answer": 0,
           "key": "three-294-l02j"
@@ -1732,7 +1726,7 @@
             "id": "Tidak mungkin pengantarannya terlambat.",
             "en": "There is no way the delivery is late."
           },
-          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
+          "tokens": ["はいたつ", "が", "遅れる", "はずがありません"],
           "distractors": ["かぜぎみ"],
           "key": "three-264-l06"
         },
@@ -1761,12 +1755,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kenkou"],
+          "words": ["monshinhyou"],
           "meaning": {
-            "id": "kesehatan",
-            "en": "health"
+            "id": "formulir keluhan",
+            "en": "medical questionnaire"
           },
-          "choices": ["けんこう", "ちゅうしゃ", "しょうじょう"],
+          "choices": ["もんしんひょう", "ちゅうしゃ", "待合室"],
           "answer": 0,
           "key": "three-273-l04"
         },
@@ -1776,7 +1770,7 @@
           "words": ["window", "shimeta", "mama"],
           "trains": "mama",
           "choiceTrains": ["mama", "mama"],
-          "jp": "まどをしめたままです",
+          "jp": "窓をしめたままです",
           "choices": [
             {
               "id": "Jendelanya tetap tertutup.",
@@ -1819,12 +1813,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["monshinhyou"],
+          "words": ["machiaishitsu"],
           "meaning": {
-            "id": "formulir keluhan",
-            "en": "medical questionnaire"
+            "id": "ruang tunggu",
+            "en": "waiting room"
           },
-          "choices": ["もんしんひょう", "ちゅうしゃ", "まちあいしつ"],
+          "choices": ["待合室", "ちゅうしゃ", "けんこう"],
           "answer": 0,
           "key": "three-275-l04"
         },
@@ -1859,8 +1853,8 @@
             "id": "Tidak mungkin barangnya salah.",
             "en": "There is no way it is the wrong package."
           },
-          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
-          "distractors": ["ねている"],
+          "tokens": ["荷物", "が", "違う", "はずがありません"],
+          "distractors": ["つけています"],
           "key": "three-303-l06"
         },
         {
@@ -1868,64 +1862,24 @@
           "type": "L02",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
           "trains": "youni-iwareta",
-          "choiceTrains": ["youni-shiteiru", "yotei-da"],
-          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choiceTrains": ["youni-iwareta", "youni-shiteiru"],
+          "jp": "大家さんに決まりを守るように言われました",
           "choices": [
             {
               "id": "Saya diminta pemilik rumah menaati peraturan.",
               "en": "The landlord told me to follow the rules."
             },
             {
-              "id": "Saya berusaha menaati peraturan kota.",
-              "en": "I try to follow the town rules."
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
             },
             {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+              "id": "Saya berusaha menaati peraturan kota.",
+              "en": "I try to follow the town rules."
             }
           ],
           "answer": 0,
           "key": "three-311-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-          "trains": "youni-iwareta",
-          "jp": "となりのひとにほんをかえすようにいわれました",
-          "meaning": {
-            "id": "Saya diminta orang sebelah mengembalikan buku.",
-            "en": "The person next door told me to return the book."
-          },
-          "decoys": [
-            {
-              "id": "sedang tidur",
-              "en": "sleeping"
-            }
-          ],
-          "key": "three-304-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kashitsuki"],
-          "jp": "かしつき",
-          "choices": [
-            {
-              "id": "pelembap udara",
-              "en": "humidifier"
-            },
-            {
-              "id": "suntikan",
-              "en": "injection"
-            },
-            {
-              "id": "ruang tunggu",
-              "en": "waiting room"
-            }
-          ],
-          "answer": 0,
-          "key": "three-313-l03"
         },
         {
           "kind": "drill",
@@ -1936,39 +1890,69 @@
             "id": "Tidak mungkin ada kesalahan.",
             "en": "There is no way there is a mistake."
           },
-          "tokens": ["まちがい", "が", "ある", "はずがありません"],
+          "tokens": ["間違い", "が", "ある", "はずがありません"],
+          "distractors": ["つけています"],
+          "key": "three-304-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kansou-suru"],
+          "jp": "かんそうする",
+          "choices": [
+            {
+              "id": "kering (udara)",
+              "en": "to be dry (air)"
+            },
+            {
+              "id": "menerima",
+              "en": "to receive"
+            },
+            {
+              "id": "menyampaikan (pesan)",
+              "en": "to pass on (a message)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-313-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin alamat di label pengirimannya salah.",
+            "en": "There is no way the address on the label is wrong."
+          },
+          "tokens": ["おくりじょう", "の", "住所", "が", "違う", "はずがありません"],
           "distractors": ["かぜぎみ"],
           "key": "three-305-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["machiaishitsu"],
+          "words": ["kangoshi"],
           "meaning": {
-            "id": "ruang tunggu",
-            "en": "waiting room"
+            "id": "perawat",
+            "en": "nurse"
           },
-          "choices": ["まちあいしつ", "ちゅうしゃ", "けんこう"],
+          "choices": ["かんごし", "ちゅうしゃ", "待合室"],
           "answer": 0,
           "key": "three-314-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dougu", "lend-te", "hoshii-te"],
-          "trains": "te-hoshii",
-          "jp": "どうぐをかしてほしいです",
+          "words": ["box", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
           "meaning": {
-            "id": "Saya ingin dipinjami alatnya.",
-            "en": "I would like you to lend me the tool."
+            "id": "Hanya ada satu kotak.",
+            "en": "There is only one box."
           },
-          "decoys": [
-            {
-              "id": "sedang tidur",
-              "en": "sleeping"
-            }
-          ],
-          "key": "three-306-l06j"
+          "tokens": ["はこ", "が", "一つ", "しか", "ありません"],
+          "distractors": ["かんき"],
+          "key": "three-306-l06"
         },
         {
           "kind": "drill",
@@ -1995,82 +1979,80 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["madogiwa"],
-          "jp": "まどぎわ",
+          "words": ["tsuketa"],
+          "jp": "つけた",
           "choices": [
             {
-              "id": "dekat jendela",
-              "en": "by the window"
+              "id": "yang sudah dinyalakan",
+              "en": "turned on"
             },
             {
-              "id": "suntikan",
-              "en": "injection"
+              "id": "terus menyalakan",
+              "en": "keep (it) on"
             },
             {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "yang sudah ditutup",
+              "en": "closed"
             }
           ],
           "answer": 0,
-          "key": "three-318-l03"
+          "key": "three-317-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ondo"],
+          "words": ["chuusha"],
           "meaning": {
-            "id": "suhu",
-            "en": "temperature"
+            "id": "suntikan",
+            "en": "injection"
           },
-          "choices": ["おんど", "ちゅうしゃ", "かんごし"],
+          "choices": ["ちゅうしゃ", "かんごし", "しょうじょう"],
           "answer": 0,
-          "key": "three-319-l04"
+          "key": "three-318-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "choiceTrains": ["te-hoshii", "ku-suru"],
-          "jp": "よるははやくねるようにしています",
+          "words": ["kashitsuki"],
+          "jp": "かしつき",
           "choices": [
             {
-              "id": "Malam hari saya berusaha tidur lebih awal.",
-              "en": "I try to go to bed early at night."
-            },
-            {
-              "id": "Malam hari saya ingin kamu tidak menelepon.",
-              "en": "At night I want you not to call."
-            },
-            {
-              "id": "Malam hari saya membuat kamar tenang.",
-              "en": "At night I keep the room quiet."
-            }
-          ],
-          "answer": 0,
-          "key": "three-316-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kaze-gimi"],
-          "jp": "かぜぎみ",
-          "choices": [
-            {
-              "id": "agak masuk angin",
-              "en": "a bit of a cold"
+              "id": "pelembap udara",
+              "en": "humidifier"
             },
             {
               "id": "suntikan",
               "en": "injection"
             },
             {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "ruang tunggu",
+              "en": "waiting room"
             }
           ],
           "answer": 0,
-          "key": "three-322-l03"
+          "key": "three-319-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["moufu"],
+          "jp": "もうふ",
+          "choices": [
+            {
+              "id": "selimut",
+              "en": "blanket"
+            },
+            {
+              "id": "suntikan",
+              "en": "injection"
+            },
+            {
+              "id": "ruang tunggu",
+              "en": "waiting room"
+            }
+          ],
+          "answer": 0,
+          "key": "three-321-l03"
         }
       ],
       "sessions": [
@@ -2124,16 +2106,16 @@
           "exercises": [
             "three-303-l06",
             "three-311-l02",
-            "three-304-l06j",
+            "three-304-l06",
             "three-313-l03",
             "three-305-l06",
             "three-314-l04",
-            "three-306-l06j",
+            "three-306-l06",
             "three-315-l02",
-            "three-318-l03",
-            "three-319-l04",
-            "three-316-l02",
-            "three-322-l03"
+            "three-317-l03",
+            "three-318-l04",
+            "three-319-l02",
+            "three-321-l03"
           ]
         }
       ]
@@ -2153,7 +2135,7 @@
             {
               "pattern": "aida",
               "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-              "jp": "よるのあいだずっとだんぼうをつけています",
+              "jp": "夜の間ずっとだんぼうをつけています",
               "meaning": {
                 "id": "Sepanjang malam saya terus menyalakan pemanas.",
                 "en": "I keep the heater on all night."
@@ -2162,7 +2144,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["night", "fever", "come-out-v"],
-              "jp": "よるにねつがでることがあります",
+              "jp": "夜に熱が出ることがあります",
               "meaning": {
                 "id": "Kadang saya demam di malam hari.",
                 "en": "Sometimes I get a fever at night."
@@ -2174,7 +2156,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -2183,7 +2165,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "fever", "come-out-v"],
-                "jp": "よるにねつがでることがあります",
+                "jp": "夜に熱が出ることがあります",
                 "meaning": {
                   "id": "Kadang saya demam di malam hari.",
                   "en": "Sometimes I get a fever at night."
@@ -2194,7 +2176,7 @@
               {
                 "pattern": "aida",
                 "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-                "jp": "ふゆのあいだずっとエアコンをつけています",
+                "jp": "冬の間ずっとエアコンをつけています",
                 "meaning": {
                   "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                   "en": "I keep the air conditioner on all winter."
@@ -2203,7 +2185,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "fever", "come-out-v"],
-                "jp": "よるにねつがでることがあります",
+                "jp": "夜に熱が出ることがあります",
                 "meaning": {
                   "id": "Kadang saya demam di malam hari.",
                   "en": "Sometimes I get a fever at night."
@@ -2214,7 +2196,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -2223,7 +2205,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["breakfast", "eat-nai"],
-                "jp": "あさごはんをたべないことがあります",
+                "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
                   "en": "Sometimes I skip breakfast."
@@ -2241,7 +2223,7 @@
             "en": "Say: I keep the heater on all night."
           },
           "accept": ["^(?:よる|夜)の(?:あいだ|間)(?:ずっと)(?:だんぼう|暖房)を(?:つけています)$"],
-          "example": "よるのあいだずっとだんぼうをつけています",
+          "example": "夜の間ずっとだんぼうをつけています",
           "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"]
         },
         {
@@ -2253,7 +2235,7 @@
             "en": "Say: sometimes I get a fever at night."
           },
           "accept": ["^(?:よる|夜)に(?:ねつ|熱)が(?:でる|出る)ことがあります$"],
-          "example": "よるにねつがでることがあります",
+          "example": "夜に熱が出ることがあります",
           "words": ["night", "fever", "come-out-v"]
         },
         {
@@ -2263,7 +2245,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["night", "seki", "come-out-v"],
-              "jp": "よるにせきがでることがあります",
+              "jp": "夜にせきが出ることがあります",
               "meaning": {
                 "id": "Kadang saya batuk di malam hari.",
                 "en": "Sometimes I cough at night."
@@ -2272,7 +2254,7 @@
             {
               "pattern": "aida",
               "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-              "jp": "ふゆのあいだずっとエアコンをつけています",
+              "jp": "冬の間ずっとエアコンをつけています",
               "meaning": {
                 "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                 "en": "I keep the air conditioner on all winter."
@@ -2284,7 +2266,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "seki", "come-out-v"],
-                "jp": "よるにせきがでることがあります",
+                "jp": "夜にせきが出ることがあります",
                 "meaning": {
                   "id": "Kadang saya batuk di malam hari.",
                   "en": "Sometimes I cough at night."
@@ -2293,7 +2275,7 @@
               {
                 "pattern": "aida",
                 "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-                "jp": "ふゆのあいだずっとエアコンをつけています",
+                "jp": "冬の間ずっとエアコンをつけています",
                 "meaning": {
                   "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                   "en": "I keep the air conditioner on all winter."
@@ -2304,7 +2286,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["breakfast", "eat-nai"],
-                "jp": "あさごはんをたべないことがあります",
+                "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
                   "en": "Sometimes I skip breakfast."
@@ -2313,7 +2295,7 @@
               {
                 "pattern": "aida",
                 "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-                "jp": "ふゆのあいだずっとエアコンをつけています",
+                "jp": "冬の間ずっとエアコンをつけています",
                 "meaning": {
                   "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                   "en": "I keep the air conditioner on all winter."
@@ -2324,7 +2306,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "seki", "come-out-v"],
-                "jp": "よるにせきがでることがあります",
+                "jp": "夜にせきが出ることがあります",
                 "meaning": {
                   "id": "Kadang saya batuk di malam hari.",
                   "en": "Sometimes I cough at night."
@@ -2333,7 +2315,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -2351,7 +2333,7 @@
             "en": "Say: I keep the air conditioner on all winter."
           },
           "accept": ["^(?:ふゆ|冬)の(?:あいだ|間)(?:ずっと)(?:えあこん)を(?:つけています)$"],
-          "example": "ふゆのあいだずっとエアコンをつけています",
+          "example": "冬の間ずっとエアコンをつけています",
           "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"]
         },
         {
@@ -2363,7 +2345,7 @@
             "en": "Say: sometimes I skip breakfast."
           },
           "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべない|食べない)ことがあります$"],
-          "example": "あさごはんをたべないことがあります",
+          "example": "朝ご飯を食べないことがあります",
           "words": ["breakfast", "eat-nai"]
         },
         {
@@ -2374,14 +2356,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
+          "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
           "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
+            "id": "Barangnya hanya ada satu.",
+            "en": "There is only one package."
           },
-          "tokens": ["おくりじょう", "の", "じゅうしょ", "が", "ちがう", "はずがありません"],
-          "distractors": ["ねている"],
+          "tokens": ["荷物", "は", "一つ", "しか", "ありません"],
+          "distractors": ["まどぎわ"],
           "key": "four-355-l06"
         },
         {
@@ -2409,38 +2391,38 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "hitotsu", "shika-only", "arimasen"],
+          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
           "trains": "shika-nai",
           "meaning": {
-            "id": "Hanya ada satu kotak.",
-            "en": "There is only one box."
+            "id": "Di papan nama hanya ada satu nama.",
+            "en": "There is only one name on the nameplate."
           },
-          "tokens": ["はこ", "が", "ひとつ", "しか", "ありません"],
-          "distractors": ["ねむれない"],
+          "tokens": ["ひょうさつ", "には", "名前", "が", "一つ", "しか", "ありません"],
+          "distractors": ["つけています"],
           "key": "four-358-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
+          "words": ["uketoru-v", "person", "hitori", "shika-only", "imasen"],
           "trains": "shika-nai",
           "meaning": {
-            "id": "Barangnya hanya ada satu.",
-            "en": "There is only one package."
+            "id": "Yang menerima hanya satu orang.",
+            "en": "Only one person can receive it."
           },
-          "tokens": ["にもつ", "は", "ひとつ", "しか", "ありません"],
-          "distractors": ["かんき"],
+          "tokens": ["うけとる", "人", "は", "一人", "しか", "いません"],
+          "distractors": ["ねている"],
           "key": "four-372-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kangoshi"],
+          "words": ["danbou"],
           "meaning": {
-            "id": "perawat",
-            "en": "nurse"
+            "id": "pemanas ruangan",
+            "en": "heater"
           },
-          "choices": ["かんごし", "ちゅうしゃ", "まちあいしつ"],
+          "choices": ["だんぼう", "ちゅうしゃ", "しょうじょう"],
           "answer": 0,
           "key": "four-373-l04"
         },
@@ -2450,11 +2432,11 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "エアコンでへやをあたたかくします",
+          "jp": "エアコンで部屋をあたたかくします",
           "choices": [
-            "エアコンでへやをあたたかくします",
-            "だんぼうでへやをあたたかくします",
-            "ふゆのあいだずっとエアコンをつけています"
+            "エアコンで部屋をあたたかくします",
+            "だんぼうで部屋をあたたかくします",
+            "冬の間ずっとエアコンをつけています"
           ],
           "answer": 0,
           "key": "four-395-l02j"
@@ -2462,20 +2444,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shoujou"],
-          "jp": "しょうじょう",
+          "words": ["madogiwa"],
+          "jp": "まどぎわ",
           "choices": [
             {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "dekat jendela",
+              "en": "by the window"
             },
             {
               "id": "suntikan",
               "en": "injection"
             },
             {
-              "id": "kesehatan",
-              "en": "health"
+              "id": "gejala",
+              "en": "symptom"
             }
           ],
           "answer": 0,
@@ -2484,27 +2466,83 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hyousatsu", "name", "hitotsu", "shika-only", "arimasen"],
+          "words": ["kanrinin", "shika-only", "imasen"],
           "trains": "shika-nai",
           "meaning": {
-            "id": "Di papan nama hanya ada satu nama.",
-            "en": "There is only one name on the nameplate."
+            "id": "Hanya ada pengelola gedung.",
+            "en": "Only the building manager is here."
           },
-          "tokens": ["ひょうさつ", "には", "なまえ", "が", "ひとつ", "しか", "ありません"],
+          "tokens": ["かんりにん", "しか", "いません"],
           "distractors": ["かんき"],
           "key": "four-374-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["chuusha"],
+          "words": ["ondo"],
           "meaning": {
-            "id": "suntikan",
-            "en": "injection"
+            "id": "suhu",
+            "en": "temperature"
           },
-          "choices": ["ちゅうしゃ", "かんごし", "しょうじょう"],
+          "choices": ["おんど", "ちゅうしゃ", "かんごし"],
           "answer": 0,
           "key": "four-375-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsuketeimasu"],
+          "jp": "つけています",
+          "choices": ["つけています", "つけた", "ようにしています"],
+          "answer": 0,
+          "key": "four-399-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaze-gimi"],
+          "jp": "かぜぎみ",
+          "choices": [
+            {
+              "id": "agak masuk angin",
+              "en": "a bit of a cold"
+            },
+            {
+              "id": "suntikan",
+              "en": "injection"
+            },
+            {
+              "id": "gejala",
+              "en": "symptom"
+            }
+          ],
+          "answer": 0,
+          "key": "four-402-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nakami", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin isinya berbeda.",
+            "en": "There is no way the contents are different."
+          },
+          "tokens": ["なかみ", "が", "違う", "はずがありません"],
+          "distractors": ["ねむれない"],
+          "key": "four-376-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shitsudo"],
+          "meaning": {
+            "id": "kelembapan",
+            "en": "humidity"
+          },
+          "choices": ["しつど", "ちゅうしゃ", "待合室"],
+          "answer": 0,
+          "key": "four-377-l04"
         },
         {
           "kind": "drill",
@@ -2531,76 +2569,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kenkou"],
-          "jp": "けんこう",
+          "words": ["shoujou"],
+          "jp": "しょうじょう",
           "choices": [
-            {
-              "id": "kesehatan",
-              "en": "health"
-            },
-            {
-              "id": "suntikan",
-              "en": "injection"
-            },
             {
               "id": "gejala",
               "en": "symptom"
-            }
-          ],
-          "answer": 0,
-          "key": "four-402-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["uketoru-v", "person", "hitori", "shika-only", "imasen"],
-          "trains": "shika-nai",
-          "meaning": {
-            "id": "Yang menerima hanya satu orang.",
-            "en": "Only one person can receive it."
-          },
-          "tokens": ["うけとる", "ひと", "は", "ひとり", "しか", "いません"],
-          "distractors": ["かぜぎみ"],
-          "key": "four-376-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shitsudo"],
-          "meaning": {
-            "id": "kelembapan",
-            "en": "humidity"
-          },
-          "choices": ["しつど", "ちゅうしゃ", "まちあいしつ"],
-          "answer": 0,
-          "key": "four-377-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tsuketeimasu"],
-          "jp": "つけています",
-          "choices": ["つけています", "つけた", "ようにしています"],
-          "answer": 0,
-          "key": "four-399-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["monshinhyou"],
-          "jp": "もんしんひょう",
-          "choices": [
-            {
-              "id": "formulir keluhan",
-              "en": "medical questionnaire"
             },
             {
               "id": "suntikan",
               "en": "injection"
             },
             {
-              "id": "ruang tunggu",
-              "en": "waiting room"
+              "id": "kesehatan",
+              "en": "health"
             }
           ],
           "answer": 0,
@@ -2632,11 +2614,11 @@
             "four-396-l03",
             "four-374-l06",
             "four-375-l04",
-            "four-398-l02",
+            "four-399-l02j",
             "four-402-l03",
             "four-376-l06",
             "four-377-l04",
-            "four-399-l02j",
+            "four-398-l02",
             "four-408-l03"
           ]
         }
@@ -2659,7 +2641,7 @@
             "en": "Say: I keep the air conditioner on all winter."
           },
           "accept": ["^(?:ふゆ|冬)の(?:あいだ|間)(?:ずっと)(?:えあこん)を(?:つけています)$"],
-          "example": "ふゆのあいだずっとエアコンをつけています",
+          "example": "冬の間ずっとエアコンをつけています",
           "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"]
         },
         {
@@ -2671,7 +2653,7 @@
             "en": "Say: sometimes I skip breakfast."
           },
           "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべない|食べない)ことがあります$"],
-          "example": "あさごはんをたべないことがあります",
+          "example": "朝ご飯を食べないことがあります",
           "words": ["breakfast", "eat-nai"]
         },
         {
@@ -2683,7 +2665,7 @@
             "en": "Say: I keep the humidifier on the whole time I sleep."
           },
           "accept": ["^(?:ねている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"],
-          "example": "ねているあいだずっとかしつきをつけています",
+          "example": "ねている間ずっとかしつきをつけています",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"]
         },
         {
@@ -2695,7 +2677,7 @@
             "en": "Say: sometimes I cough at night."
           },
           "accept": ["^(?:よる|夜)に(?:せき|咳)が(?:でる|出る)ことがあります$"],
-          "example": "よるにせきがでることがあります",
+          "example": "夜にせきが出ることがあります",
           "words": ["night", "seki", "come-out-v"]
         },
         {
@@ -2705,7 +2687,7 @@
             {
               "pattern": "aida",
               "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-              "jp": "よるのあいだずっとだんぼうをつけています",
+              "jp": "夜の間ずっとだんぼうをつけています",
               "meaning": {
                 "id": "Sepanjang malam saya terus menyalakan pemanas.",
                 "en": "I keep the heater on all night."
@@ -2714,7 +2696,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["night", "seki", "come-out-v"],
-              "jp": "よるにせきがでることがあります",
+              "jp": "夜にせきが出ることがあります",
               "meaning": {
                 "id": "Kadang saya batuk di malam hari.",
                 "en": "Sometimes I cough at night."
@@ -2726,7 +2708,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -2735,7 +2717,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "seki", "come-out-v"],
-                "jp": "よるにせきがでることがあります",
+                "jp": "夜にせきが出ることがあります",
                 "meaning": {
                   "id": "Kadang saya batuk di malam hari.",
                   "en": "Sometimes I cough at night."
@@ -2746,7 +2728,7 @@
               {
                 "pattern": "aida",
                 "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-                "jp": "ふゆのあいだずっとエアコンをつけています",
+                "jp": "冬の間ずっとエアコンをつけています",
                 "meaning": {
                   "id": "Sepanjang musim dingin saya terus menyalakan AC.",
                   "en": "I keep the air conditioner on all winter."
@@ -2755,7 +2737,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "seki", "come-out-v"],
-                "jp": "よるにせきがでることがあります",
+                "jp": "夜にせきが出ることがあります",
                 "meaning": {
                   "id": "Kadang saya batuk di malam hari.",
                   "en": "Sometimes I cough at night."
@@ -2766,7 +2748,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -2775,7 +2757,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["breakfast", "eat-nai"],
-                "jp": "あさごはんをたべないことがあります",
+                "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
                   "en": "Sometimes I skip breakfast."
@@ -2787,33 +2769,34 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanrinin", "shika-only", "imasen"],
-          "trains": "shika-nai",
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
-            "id": "Hanya ada pengelola gedung.",
-            "en": "Only the building manager is here."
+            "id": "Saya diminta pemilik rumah menaati peraturan.",
+            "en": "The landlord told me to follow the rules."
           },
-          "tokens": ["かんりにん", "しか", "いません"],
-          "distractors": ["かんき"],
+          "tokens": ["大家さん", "に", "決まり", "を", "守る", "ように言われました"],
+          "distractors": ["ねている"],
+          "alternatives": [["決まり", "を", "大家さん", "に", "守る", "ように言われました"]],
           "key": "palm-416-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["machiaishitsu"],
-          "jp": "まちあいしつ",
+          "words": ["kenkou"],
+          "jp": "けんこう",
           "choices": [
             {
-              "id": "ruang tunggu",
-              "en": "waiting room"
+              "id": "kesehatan",
+              "en": "health"
             },
             {
               "id": "suntikan",
               "en": "injection"
             },
             {
-              "id": "kesehatan",
-              "en": "health"
+              "id": "gejala",
+              "en": "symptom"
             }
           ],
           "answer": 0,
@@ -2827,21 +2810,22 @@
             "id": "pelembap udara",
             "en": "humidifier"
           },
-          "choices": ["かしつき", "ちゅうしゃ", "まちあいしつ"],
+          "choices": ["かしつき", "ちゅうしゃ", "待合室"],
           "answer": 0,
           "key": "palm-427-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nakami", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
+          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
-            "id": "Tidak mungkin isinya berbeda.",
-            "en": "There is no way the contents are different."
+            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+            "en": "I was told to pass the message on to the landlord."
           },
-          "tokens": ["なかみ", "が", "ちがう", "はずがありません"],
-          "distractors": ["かんき"],
+          "tokens": ["伝言", "を", "大家さん", "に", "伝える", "ように言われました"],
+          "distractors": ["まどぎわ"],
+          "alternatives": [["大家さん", "に", "伝言", "を", "伝える", "ように言われました"]],
           "key": "palm-417-l06"
         },
         {
@@ -2850,11 +2834,11 @@
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "だんぼうでへやをあたたかくします",
+          "jp": "だんぼうで部屋をあたたかくします",
           "choices": [
-            "だんぼうでへやをあたたかくします",
-            "エアコンでへやをあたたかくします",
-            "よるのあいだずっとだんぼうをつけています"
+            "だんぼうで部屋をあたたかくします",
+            "エアコンで部屋をあたたかくします",
+            "夜の間ずっとだんぼうをつけています"
           ],
           "answer": 0,
           "key": "palm-425-l02j"
@@ -2862,12 +2846,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kangoshi"],
-          "jp": "かんごし",
+          "words": ["monshinhyou"],
+          "jp": "もんしんひょう",
           "choices": [
             {
-              "id": "perawat",
-              "en": "nurse"
+              "id": "formulir keluhan",
+              "en": "medical questionnaire"
             },
             {
               "id": "suntikan",
@@ -2889,7 +2873,7 @@
             "id": "kering (udara)",
             "en": "to be dry (air)"
           },
-          "choices": ["かんそうする", "うけとる", "つたえる"],
+          "choices": ["かんそうする", "うけとる", "伝える"],
           "answer": 0,
           "key": "palm-433-l04"
         }
@@ -2931,7 +2915,7 @@
             "en": "Say: I keep the humidifier on the whole time I sleep."
           },
           "accept": ["^(?:ねている)(?:あいだ|間)(?:ずっと)(?:かしつき|加湿器)を(?:つけています)$"],
-          "example": "ねているあいだずっとかしつきをつけています",
+          "example": "ねている間ずっとかしつきをつけています",
           "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"]
         },
         {
@@ -2943,7 +2927,7 @@
             "en": "Say: sometimes I cannot sleep at night."
           },
           "accept": ["^(?:よる|夜)に(?:ねむれない)ことがあります$"],
-          "example": "よるにねむれないことがあります",
+          "example": "夜にねむれないことがあります",
           "words": ["night", "nemurenai"]
         },
         {
@@ -2955,7 +2939,7 @@
             "en": "Say: I keep the heater on all night."
           },
           "accept": ["^(?:よる|夜)の(?:あいだ|間)(?:ずっと)(?:だんぼう|暖房)を(?:つけています)$"],
-          "example": "よるのあいだずっとだんぼうをつけています",
+          "example": "夜の間ずっとだんぼうをつけています",
           "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"]
         },
         {
@@ -2967,7 +2951,7 @@
             "en": "Say: sometimes I get a fever at night."
           },
           "accept": ["^(?:よる|夜)に(?:ねつ|熱)が(?:でる|出る)ことがあります$"],
-          "example": "よるにねつがでることがあります",
+          "example": "夜に熱が出ることがあります",
           "words": ["night", "fever", "come-out-v"]
         },
         {
@@ -2977,7 +2961,7 @@
             {
               "pattern": "koto-ga-aru",
               "words": ["night", "fever", "come-out-v"],
-              "jp": "よるにねつがでることがあります",
+              "jp": "夜に熱が出ることがあります",
               "meaning": {
                 "id": "Kadang saya demam di malam hari.",
                 "en": "Sometimes I get a fever at night."
@@ -2986,7 +2970,7 @@
             {
               "pattern": "aida",
               "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
-              "jp": "ねているあいだずっとかしつきをつけています",
+              "jp": "ねている間ずっとかしつきをつけています",
               "meaning": {
                 "id": "Selama tidur, saya terus menyalakan pelembap udara.",
                 "en": "I keep the humidifier on the whole time I sleep."
@@ -2998,7 +2982,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "fever", "come-out-v"],
-                "jp": "よるにねつがでることがあります",
+                "jp": "夜に熱が出ることがあります",
                 "meaning": {
                   "id": "Kadang saya demam di malam hari.",
                   "en": "Sometimes I get a fever at night."
@@ -3007,7 +2991,7 @@
               {
                 "pattern": "aida",
                 "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
-                "jp": "ねているあいだずっとかしつきをつけています",
+                "jp": "ねている間ずっとかしつきをつけています",
                 "meaning": {
                   "id": "Selama tidur, saya terus menyalakan pelembap udara.",
                   "en": "I keep the humidifier on the whole time I sleep."
@@ -3018,7 +3002,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["breakfast", "eat-nai"],
-                "jp": "あさごはんをたべないことがあります",
+                "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
                   "en": "Sometimes I skip breakfast."
@@ -3027,7 +3011,7 @@
               {
                 "pattern": "aida",
                 "words": ["neteiru", "aida", "zutto", "kashitsuki", "tsuketeimasu"],
-                "jp": "ねているあいだずっとかしつきをつけています",
+                "jp": "ねている間ずっとかしつきをつけています",
                 "meaning": {
                   "id": "Selama tidur, saya terus menyalakan pelembap udara.",
                   "en": "I keep the humidifier on the whole time I sleep."
@@ -3038,7 +3022,7 @@
               {
                 "pattern": "koto-ga-aru",
                 "words": ["night", "fever", "come-out-v"],
-                "jp": "よるにねつがでることがあります",
+                "jp": "夜に熱が出ることがあります",
                 "meaning": {
                   "id": "Kadang saya demam di malam hari.",
                   "en": "Sometimes I get a fever at night."
@@ -3047,7 +3031,7 @@
               {
                 "pattern": "aida",
                 "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
-                "jp": "よるのあいだずっとだんぼうをつけています",
+                "jp": "夜の間ずっとだんぼうをつけています",
                 "meaning": {
                   "id": "Sepanjang malam saya terus menyalakan pemanas.",
                   "en": "I keep the heater on all night."
@@ -3074,15 +3058,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
           "trains": "youni-iwareta",
           "meaning": {
-            "id": "Saya diminta pemilik rumah menaati peraturan.",
-            "en": "The landlord told me to follow the rules."
+            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
+            "en": "I was asked to look after a package while they were away."
           },
-          "tokens": ["おおやさん", "に", "きまり", "を", "まもる", "ようにいわれました"],
+          "tokens": ["るす", "の", "間", "に", "こづつみ", "を", "あずかる", "ように言われました"],
           "distractors": ["ねている"],
-          "alternatives": [["きまり", "を", "おおやさん", "に", "まもる", "ようにいわれました"]],
+          "alternatives": [
+            ["こづつみ", "を", "るす", "の", "間", "に", "あずかる", "ように言われました"]
+          ],
           "key": "review-445-l06"
         },
         {
@@ -3122,17 +3108,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-          "trains": "youni-iwareta",
+          "words": ["today", "luggage", "todoku-v", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
-            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-            "en": "I was told to pass the message on to the landlord."
+            "id": "Barangnya seharusnya sampai hari ini.",
+            "en": "The package should arrive today."
           },
-          "tokens": ["でんごん", "を", "おおやさん", "に", "つたえる", "ようにいわれました"],
-          "distractors": ["かんき"],
-          "alternatives": [
-            ["おおやさん", "に", "でんごん", "を", "つたえる", "ようにいわれました"]
-          ],
+          "tokens": ["今日", "荷物", "が", "届く", "はずです"],
+          "distractors": ["かぜぎみ"],
           "key": "review-449-l06"
         },
         {
@@ -3143,27 +3126,27 @@
             "id": "selimut",
             "en": "blanket"
           },
-          "choices": ["もうふ", "ちゅうしゃ", "まちあいしつ"],
+          "choices": ["もうふ", "ちゅうしゃ", "待合室"],
           "answer": 0,
           "key": "review-450-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chuusha"],
-          "jp": "ちゅうしゃ",
+          "words": ["machiaishitsu"],
+          "jp": "待合室",
           "choices": [
+            {
+              "id": "ruang tunggu",
+              "en": "waiting room"
+            },
             {
               "id": "suntikan",
               "en": "injection"
             },
             {
-              "id": "perawat",
-              "en": "nurse"
-            },
-            {
-              "id": "gejala",
-              "en": "symptom"
+              "id": "kesehatan",
+              "en": "health"
             }
           ],
           "answer": 0,

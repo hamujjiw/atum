@@ -192,7 +192,7 @@
             {
               "pattern": "ga-suru",
               "words": ["samuke"],
-              "jp": "さむけがします",
+              "jp": "寒気がします",
               "meaning": {
                 "id": "Saya merasa menggigil.",
                 "en": "I have the chills."
@@ -201,7 +201,7 @@
             {
               "pattern": "ga-suru",
               "words": ["medicine", "nioi"],
-              "jp": "くすりのにおいがします",
+              "jp": "薬のにおいがします",
               "meaning": {
                 "id": "Tercium bau obat.",
                 "en": "It smells like medicine."
@@ -232,7 +232,7 @@
             "en": "Say: it smells like medicine."
           },
           "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
-          "example": "くすりのにおいがします",
+          "example": "薬のにおいがします",
           "words": ["medicine", "nioi"]
         },
         {
@@ -256,9 +256,9 @@
             "en": "I warm the room with the air conditioner."
           },
           "choices": [
-            "エアコンでへやをあたたかくします",
-            "へやをあたたかくします",
-            "ふゆのあいだずっとエアコンをつけています"
+            "エアコンで部屋をあたたかくします",
+            "部屋をあたたかくします",
+            "冬の間ずっとエアコンをつけています"
           ],
           "answer": 0,
           "key": "one-01-l04"
@@ -273,20 +273,20 @@
           "type": "L03",
           "words": ["night", "nemurenai"],
           "trains": "koto-ga-aru",
-          "choiceTrains": ["koto-ga-aru", "aida"],
-          "jp": "よるにねむれないことがあります",
+          "choiceTrains": ["aida", "koto-ga-aru"],
+          "jp": "夜にねむれないことがあります",
           "choices": [
             {
               "id": "Kadang saya tidak bisa tidur di malam hari.",
               "en": "Sometimes I cannot sleep at night."
             },
             {
-              "id": "Kadang saya tidak sarapan.",
-              "en": "Sometimes I skip breakfast."
-            },
-            {
               "id": "Sepanjang malam saya terus menyalakan pemanas.",
               "en": "I keep the heater on all night."
+            },
+            {
+              "id": "Kadang saya tidak sarapan.",
+              "en": "Sometimes I skip breakfast."
             }
           ],
           "answer": 0,
@@ -301,8 +301,8 @@
             "id": "Tercium bau obat.",
             "en": "It smells like medicine."
           },
-          "tokens": ["くすり", "の", "におい", "がします"],
-          "distractors": ["びん"],
+          "tokens": ["薬", "の", "におい", "がします"],
+          "distractors": ["分別する"],
           "key": "one-05-l06"
         },
         {
@@ -311,7 +311,7 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "エアコンでへやをあたたかくします",
+          "jp": "エアコンで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan AC.",
@@ -338,8 +338,8 @@
             "id": "Sepanjang malam saya terus menyalakan pemanas.",
             "en": "I keep the heater on all night."
           },
-          "before": "よる",
-          "after": "あいだずっとだんぼうをつけています",
+          "before": "夜",
+          "after": "間ずっとだんぼうをつけています",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-14-l09"
@@ -348,7 +348,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["samuke"],
-          "jp": "さむけ",
+          "jp": "寒気",
           "choices": [
             {
               "id": "rasa menggigil",
@@ -377,9 +377,9 @@
             "en": "I warm the room with the heater."
           },
           "choices": [
-            "だんぼうでへやをあたたかくします",
-            "へやをあたたかくします",
-            "よるのあいだずっとだんぼうをつけています"
+            "だんぼうで部屋をあたたかくします",
+            "部屋をあたたかくします",
+            "夜の間ずっとだんぼうをつけています"
           ],
           "answer": 0,
           "key": "one-09-l04"
@@ -415,8 +415,8 @@
             "id": "Sepanjang malam saya terus menyalakan pemanas.",
             "en": "I keep the heater on all night."
           },
-          "tokens": ["よる", "の", "あいだ", "ずっと", "だんぼう", "を", "つけています"],
-          "distractors": ["かん"],
+          "tokens": ["夜", "の", "間", "ずっと", "だんぼう", "を", "つけています"],
+          "distractors": ["ようにしてください"],
           "key": "one-13-l06"
         },
         {
@@ -428,8 +428,8 @@
             "id": "Sepanjang musim dingin saya terus menyalakan AC.",
             "en": "I keep the air conditioner on all winter."
           },
-          "before": "ふゆ",
-          "after": "あいだずっとエアコンをつけています",
+          "before": "冬",
+          "after": "間ずっとエアコンをつけています",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-20-l09"
@@ -443,8 +443,8 @@
             "id": "Sepanjang musim dingin saya terus menyalakan AC.",
             "en": "I keep the air conditioner on all winter."
           },
-          "tokens": ["ふゆ", "の", "あいだ", "ずっと", "エアコン", "を", "つけています"],
-          "distractors": ["めまい"],
+          "tokens": ["冬", "の", "間", "ずっと", "エアコン", "を", "つけています"],
+          "distractors": ["ずきずき"],
           "key": "one-42-l06"
         },
         {
@@ -456,8 +456,8 @@
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "before": "よる",
-          "after": "へやをしずかにします",
+          "before": "夜",
+          "after": "部屋をしずかにします",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-51-l09"
@@ -471,8 +471,8 @@
             "id": "Selama tidur, saya terus menyalakan pelembap udara.",
             "en": "I keep the humidifier on the whole time I sleep."
           },
-          "tokens": ["ねている", "あいだ", "ずっと", "かしつき", "を", "つけています"],
-          "distractors": ["さむけ"],
+          "tokens": ["ねている", "間", "ずっと", "かしつき", "を", "つけています"],
+          "distractors": ["はきけ"],
           "key": "one-44-l06"
         },
         {
@@ -480,15 +480,15 @@
           "type": "L06",
           "words": ["medicine", "nioi"],
           "trains": "ga-suru",
-          "jp": "くすりのにおいがします",
+          "jp": "薬のにおいがします",
           "meaning": {
             "id": "Tercium bau obat.",
             "en": "It smells like medicine."
           },
           "decoys": [
             {
-              "id": "pemilahan sampah",
-              "en": "sorting (garbage)"
+              "id": "pusing berputar",
+              "en": "dizziness"
             }
           ],
           "key": "one-45-l06j"
@@ -501,7 +501,7 @@
             "id": "rasa menggigil",
             "en": "chills"
           },
-          "choices": ["さむけ", "ずきずき", "ちゅうしゃ"],
+          "choices": ["寒気", "ずきずき", "ちゅうしゃ"],
           "answer": 0,
           "key": "one-52-l04"
         },
@@ -515,7 +515,7 @@
             "en": "I warm the room with the heater."
           },
           "before": "だんぼう",
-          "after": "へやをあたたかくします",
+          "after": "部屋をあたたかくします",
           "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "one-54-l09"
@@ -529,9 +529,9 @@
             "id": "Kadang saya demam di malam hari.",
             "en": "Sometimes I get a fever at night."
           },
-          "tokens": ["よる", "に", "ねつ", "が", "でる", "ことがあります"],
-          "distractors": ["におい"],
-          "alternatives": [["ねつ", "が", "よる", "に", "でる", "ことがあります"]],
+          "tokens": ["夜", "に", "熱", "が", "出る", "ことがあります"],
+          "distractors": ["かゆい"],
+          "alternatives": [["熱", "が", "夜", "に", "出る", "ことがあります"]],
           "key": "one-71-l06"
         },
         {
@@ -539,15 +539,15 @@
           "type": "L06",
           "words": ["samuke"],
           "trains": "ga-suru",
-          "jp": "さむけがします",
+          "jp": "寒気がします",
           "meaning": {
             "id": "Saya merasa menggigil.",
             "en": "I have the chills."
           },
           "decoys": [
             {
-              "id": "bau",
-              "en": "smell"
+              "id": "gatal",
+              "en": "itchy"
             }
           ],
           "key": "one-72-l06j"
@@ -558,7 +558,7 @@
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "だんぼうでへやをあたたかくします",
+          "jp": "だんぼうで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan pemanas.",
@@ -585,8 +585,8 @@
             "id": "Kadang saya tidak sarapan.",
             "en": "Sometimes I skip breakfast."
           },
-          "tokens": ["あさごはん", "を", "たべない", "ことがあります"],
-          "distractors": ["におい"],
+          "tokens": ["朝ご飯", "を", "食べない", "ことがあります"],
+          "distractors": ["めまい"],
           "key": "one-73-l06"
         },
         {
@@ -595,7 +595,7 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "エアコンでへやをあたたかくします",
+          "jp": "エアコンで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan AC.",
@@ -641,7 +641,7 @@
             "en": "I was asked to look after a package while they were away."
           },
           "before": "るす",
-          "after": "あいだにこづつみをあずかるようにいわれました",
+          "after": "間にこづつみをあずかるように言われました",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-83-l09"
@@ -684,7 +684,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["samuke"],
-          "jp": "さむけ",
+          "jp": "寒気",
           "choices": [
             {
               "id": "rasa menggigil",
@@ -711,8 +711,8 @@
             "id": "Barangnya seharusnya sampai hari ini.",
             "en": "The package should arrive today."
           },
-          "before": "きょうにもつ",
-          "after": "とどくはずです",
+          "before": "今日荷物",
+          "after": "届くはずです",
           "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-90-l09"
@@ -735,7 +735,7 @@
                 {
                   "pattern": "ga-suru",
                   "words": ["samuke"],
-                  "jp": "さむけがします",
+                  "jp": "寒気がします",
                   "meaning": {
                     "id": "Saya merasa menggigil.",
                     "en": "I have the chills."
@@ -744,7 +744,7 @@
                 {
                   "pattern": "ga-suru",
                   "words": ["medicine", "nioi"],
-                  "jp": "くすりのにおいがします",
+                  "jp": "薬のにおいがします",
                   "meaning": {
                     "id": "Tercium bau obat.",
                     "en": "It smells like medicine."
@@ -832,7 +832,7 @@
             {
               "pattern": "naide",
               "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "あさごはんをたべないできました",
+              "jp": "朝ご飯をたべないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
                 "en": "I came without eating breakfast."
@@ -841,7 +841,7 @@
             {
               "pattern": "naide",
               "words": ["shinsatsuken", "motanaide", "come-mashita"],
-              "jp": "しんさつけんをもたないできました",
+              "jp": "しんさつけんをもたないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa membawa kartu periksa.",
                 "en": "I came without my patient card."
@@ -858,7 +858,7 @@
             {
               "pattern": "naide",
               "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "あさごはんをたべないできました",
+              "jp": "朝ご飯をたべないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
                 "en": "I came without eating breakfast."
@@ -870,7 +870,7 @@
               {
                 "pattern": "naide",
                 "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "あさごはんをたべないできました",
+                "jp": "朝ご飯をたべないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
                   "en": "I came without eating breakfast."
@@ -881,7 +881,7 @@
               {
                 "pattern": "naide",
                 "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "くすりをのまないでねました",
+                "jp": "薬をのまないでねました",
                 "meaning": {
                   "id": "Saya tidur tanpa minum obat.",
                   "en": "I slept without taking my medicine."
@@ -892,7 +892,7 @@
               {
                 "pattern": null,
                 "words": ["breakfast", "eat-nai"],
-                "jp": "あさごはんをたべないことがあります",
+                "jp": "朝ご飯を食べないことがあります",
                 "meaning": {
                   "id": "Kadang saya tidak sarapan.",
                   "en": "Sometimes I skip breakfast."
@@ -910,7 +910,7 @@
             "en": "Say: I slept without taking my medicine."
           },
           "accept": ["^(?:くすり|薬)を(?:のまないで)(?:ねました)$"],
-          "example": "くすりをのまないでねました",
+          "example": "薬をのまないでねました",
           "words": ["medicine", "nomanaide", "sleep-mashita"]
         },
         {
@@ -922,7 +922,7 @@
             "en": "Say: I came without my insurance card."
           },
           "accept": ["^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"],
-          "example": "ほけんしょうをもたないできました",
+          "example": "ほけんしょうをもたないで来ました",
           "words": ["hokenshou", "motanaide", "come-mashita"]
         },
         {
@@ -941,9 +941,9 @@
             "en": "I came without eating breakfast."
           },
           "choices": [
-            "あさごはんをたべないできました",
-            "ほけんしょうをもたないできました",
-            "あさごはんをたべないことがあります"
+            "朝ご飯をたべないで来ました",
+            "ほけんしょうをもたないで来ました",
+            "朝ご飯を食べないことがあります"
           ],
           "answer": 0,
           "key": "two-120-l04"
@@ -959,7 +959,7 @@
           "words": ["breakfast", "eat-nai"],
           "trains": "koto-ga-aru",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないことがあります",
+          "jp": "朝ご飯を食べないことがあります",
           "choices": [
             {
               "id": "Kadang saya tidak sarapan.",
@@ -986,8 +986,8 @@
             "id": "Saya datang tanpa membawa kartu periksa.",
             "en": "I came without my patient card."
           },
-          "tokens": ["しんさつけん", "を", "もたないで", "きました"],
-          "distractors": ["たべないで"],
+          "tokens": ["しんさつけん", "を", "もたないで", "来ました"],
+          "distractors": ["はきけ"],
           "key": "two-131-l06"
         },
         {
@@ -1023,9 +1023,9 @@
             "en": "Sometimes I skip breakfast."
           },
           "choices": [
-            "あさごはんをたべないことがあります",
-            "あさごはんをたべないできました",
-            "よるにねむれないことがあります"
+            "朝ご飯を食べないことがあります",
+            "朝ご飯をたべないで来ました",
+            "夜にねむれないことがあります"
           ],
           "answer": 0,
           "key": "two-128-l04"
@@ -1039,8 +1039,8 @@
             "id": "Kadang saya tidak bisa tidur di malam hari.",
             "en": "Sometimes I cannot sleep at night."
           },
-          "tokens": ["よる", "に", "ねむれない", "ことがあります"],
-          "distractors": ["もたないで"],
+          "tokens": ["夜", "に", "ねむれない", "ことがあります"],
+          "distractors": ["しんさつけん"],
           "key": "two-142-l06"
         },
         {
@@ -1049,7 +1049,7 @@
           "words": ["danbou", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "だんぼうでへやをあたたかくします",
+          "jp": "だんぼうで部屋をあたたかくします",
           "choices": [
             {
               "id": "Saya menghangatkan kamar dengan pemanas.",
@@ -1098,8 +1098,8 @@
             "id": "Saya datang tanpa sarapan.",
             "en": "I came without eating breakfast."
           },
-          "tokens": ["あさごはん", "を", "たべないで", "きました"],
-          "distractors": ["におい"],
+          "tokens": ["朝ご飯", "を", "たべないで", "来ました"],
+          "distractors": ["もたないで"],
           "key": "two-155-l06"
         },
         {
@@ -1111,8 +1111,8 @@
             "id": "Saya datang tanpa membawa kartu asuransi.",
             "en": "I came without my insurance card."
           },
-          "tokens": ["ほけんしょう", "を", "もたないで", "きました"],
-          "distractors": ["のまないで"],
+          "tokens": ["ほけんしょう", "を", "もたないで", "来ました"],
+          "distractors": ["たべないで"],
           "key": "two-157-l06"
         },
         {
@@ -1127,8 +1127,8 @@
           },
           "choices": [
             "しんぱいしないでください",
-            "ほけんしょうをもたないできました",
-            "しんさつけんをもたないできました"
+            "ほけんしょうをもたないで来ました",
+            "しんさつけんをもたないで来ました"
           ],
           "answer": 0,
           "key": "two-163-l04"
@@ -1138,15 +1138,15 @@
           "type": "L06",
           "words": ["shinsatsuken", "motanaide", "come-mashita"],
           "trains": "naide",
-          "jp": "しんさつけんをもたないできました",
+          "jp": "しんさつけんをもたないで来ました",
           "meaning": {
             "id": "Saya datang tanpa membawa kartu periksa.",
             "en": "I came without my patient card."
           },
           "decoys": [
             {
-              "id": "tanpa makan",
-              "en": "without eating"
+              "id": "bau",
+              "en": "smell"
             }
           ],
           "key": "two-158-l06j"
@@ -1161,7 +1161,7 @@
             "en": "Please do not forget your passport."
           },
           "before": "パスポート",
-          "after": "わすれないでください",
+          "after": "忘れないでください",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-165-l09"
@@ -1233,9 +1233,9 @@
             "id": "Kadang saya batuk di malam hari.",
             "en": "Sometimes I cough at night."
           },
-          "tokens": ["よる", "に", "せき", "が", "でる", "ことがあります"],
-          "distractors": ["しんさつけん"],
-          "alternatives": [["せき", "が", "よる", "に", "でる", "ことがあります"]],
+          "tokens": ["夜", "に", "せき", "が", "出る", "ことがあります"],
+          "distractors": ["たべないで"],
+          "alternatives": [["せき", "が", "夜", "に", "出る", "ことがあります"]],
           "key": "two-159-l06"
         },
         {
@@ -1247,8 +1247,8 @@
             "id": "Saya menghangatkan kamar.",
             "en": "I make the room warm."
           },
-          "tokens": ["へや", "を", "あたたかく", "します"],
-          "distractors": ["たべないで"],
+          "tokens": ["部屋", "を", "あたたかく", "します"],
+          "distractors": ["のまないで"],
           "key": "two-190-l06"
         },
         {
@@ -1261,15 +1261,15 @@
           "type": "L06",
           "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
-          "jp": "あさごはんをたべないできました",
+          "jp": "朝ご飯をたべないで来ました",
           "meaning": {
             "id": "Saya datang tanpa sarapan.",
             "en": "I came without eating breakfast."
           },
           "decoys": [
             {
-              "id": "bau",
-              "en": "smell"
+              "id": "tanpa membawa",
+              "en": "without bringing"
             }
           ],
           "key": "two-191-l06j"
@@ -1305,8 +1305,8 @@
             "id": "Malam hari saya membuat kamar tenang.",
             "en": "At night I keep the room quiet."
           },
-          "tokens": ["よる", "は", "へや", "を", "しずかに", "します"],
-          "distractors": ["さむけ"],
+          "tokens": ["夜", "は", "部屋", "を", "しずかに", "します"],
+          "distractors": ["のまないで"],
           "key": "two-192-l06"
         },
         {
@@ -1326,15 +1326,15 @@
           "type": "L06",
           "words": ["hokenshou", "motanaide", "come-mashita"],
           "trains": "naide",
-          "jp": "ほけんしょうをもたないできました",
+          "jp": "ほけんしょうをもたないで来ました",
           "meaning": {
             "id": "Saya datang tanpa membawa kartu asuransi.",
             "en": "I came without my insurance card."
           },
           "decoys": [
             {
-              "id": "tanpa minum",
-              "en": "without drinking"
+              "id": "tanpa makan",
+              "en": "without eating"
             }
           ],
           "key": "two-193-l06j"
@@ -1367,7 +1367,7 @@
           "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないできました",
+          "jp": "朝ご飯をたべないで来ました",
           "choices": [
             {
               "id": "Saya datang tanpa sarapan.",
@@ -1425,7 +1425,7 @@
           "words": ["breakfast", "eat-nai"],
           "trains": "koto-ga-aru",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないことがあります",
+          "jp": "朝ご飯を食べないことがあります",
           "choices": [
             {
               "id": "Kadang saya tidak sarapan.",
@@ -1480,7 +1480,7 @@
                 {
                   "pattern": "naide",
                   "words": ["breakfast", "tabenaide", "come-mashita"],
-                  "jp": "あさごはんをたべないできました",
+                  "jp": "朝ご飯をたべないで来ました",
                   "meaning": {
                     "id": "Saya datang tanpa sarapan.",
                     "en": "I came without eating breakfast."
@@ -1489,7 +1489,7 @@
                 {
                   "pattern": "naide",
                   "words": ["shinsatsuken", "motanaide", "come-mashita"],
-                  "jp": "しんさつけんをもたないできました",
+                  "jp": "しんさつけんをもたないで来ました",
                   "meaning": {
                     "id": "Saya datang tanpa membawa kartu periksa.",
                     "en": "I came without my patient card."
@@ -1588,7 +1588,7 @@
             {
               "pattern": null,
               "words": ["window", "aketa", "mama"],
-              "jp": "まどをあけたままです",
+              "jp": "窓をあけたままです",
               "meaning": {
                 "id": "Jendelanya masih dibiarkan terbuka.",
                 "en": "The window is still left open."
@@ -1600,7 +1600,7 @@
               {
                 "pattern": null,
                 "words": ["window", "aketa", "mama"],
-                "jp": "まどをあけたままです",
+                "jp": "窓をあけたままです",
                 "meaning": {
                   "id": "Jendelanya masih dibiarkan terbuka.",
                   "en": "The window is still left open."
@@ -1611,7 +1611,7 @@
               {
                 "pattern": null,
                 "words": ["window", "shimeta", "mama"],
-                "jp": "まどをしめたままです",
+                "jp": "窓をしめたままです",
                 "meaning": {
                   "id": "Jendelanya tetap tertutup.",
                   "en": "The window stays closed."
@@ -1622,7 +1622,7 @@
               {
                 "pattern": null,
                 "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-                "jp": "でんきをつけたままねます",
+                "jp": "電気をつけたまま寝ます",
                 "meaning": {
                   "id": "Saya tidur dengan lampu tetap menyala.",
                   "en": "I sleep with the light left on."
@@ -1638,7 +1638,7 @@
             {
               "pattern": null,
               "words": ["window", "shimeta", "mama"],
-              "jp": "まどをしめたままです",
+              "jp": "窓をしめたままです",
               "meaning": {
                 "id": "Jendelanya tetap tertutup.",
                 "en": "The window stays closed."
@@ -1650,7 +1650,7 @@
               {
                 "pattern": null,
                 "words": ["window", "shimeta", "mama"],
-                "jp": "まどをしめたままです",
+                "jp": "窓をしめたままです",
                 "meaning": {
                   "id": "Jendelanya tetap tertutup.",
                   "en": "The window stays closed."
@@ -1661,7 +1661,7 @@
               {
                 "pattern": null,
                 "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-                "jp": "でんきをつけたままねます",
+                "jp": "電気をつけたまま寝ます",
                 "meaning": {
                   "id": "Saya tidur dengan lampu tetap menyala.",
                   "en": "I sleep with the light left on."
@@ -1672,7 +1672,7 @@
               {
                 "pattern": null,
                 "words": ["window", "aketa", "mama"],
-                "jp": "まどをあけたままです",
+                "jp": "窓をあけたままです",
                 "meaning": {
                   "id": "Jendelanya masih dibiarkan terbuka.",
                   "en": "The window is still left open."
@@ -1702,7 +1702,7 @@
             "en": "Say: I came without eating breakfast."
           },
           "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべないで)(?:きました|来ました)$"],
-          "example": "あさごはんをたべないできました",
+          "example": "朝ご飯をたべないで来ました",
           "words": ["breakfast", "tabenaide", "come-mashita"]
         },
         {
@@ -1714,7 +1714,7 @@
             "en": "Say: it smells like medicine."
           },
           "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
-          "example": "くすりのにおいがします",
+          "example": "薬のにおいがします",
           "words": ["medicine", "nioi"]
         },
         {
@@ -1731,9 +1731,9 @@
             "id": "Saya menghangatkan kamar dengan AC.",
             "en": "I warm the room with the air conditioner."
           },
-          "tokens": ["エアコン", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["はきけ"],
-          "alternatives": [["へや", "を", "エアコン", "で", "あたたかく", "します"]],
+          "tokens": ["エアコン", "で", "部屋", "を", "あたたかく", "します"],
+          "distractors": ["寒気"],
+          "alternatives": [["部屋", "を", "エアコン", "で", "あたたかく", "します"]],
           "key": "three-243-l06"
         },
         {
@@ -1767,9 +1767,9 @@
             "id": "Saya menghangatkan kamar dengan pemanas.",
             "en": "I warm the room with the heater."
           },
-          "tokens": ["だんぼう", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["さむけ"],
-          "alternatives": [["へや", "を", "だんぼう", "で", "あたたかく", "します"]],
+          "tokens": ["だんぼう", "で", "部屋", "を", "あたたかく", "します"],
+          "distractors": ["はきけ"],
+          "alternatives": [["部屋", "を", "だんぼう", "で", "あたたかく", "します"]],
           "key": "three-246-l06"
         },
         {
@@ -1781,8 +1781,8 @@
             "id": "Jendelanya masih dibiarkan terbuka.",
             "en": "The window is still left open."
           },
-          "tokens": ["まど", "を", "あけた", "まま", "です"],
-          "distractors": ["におい"],
+          "tokens": ["窓", "を", "あけた", "まま", "です"],
+          "distractors": ["はきけ"],
           "key": "three-259-l06"
         },
         {
@@ -1848,8 +1848,8 @@
             "id": "Saya tidur dengan lampu tetap menyala.",
             "en": "I sleep with the light left on."
           },
-          "tokens": ["でんき", "を", "つけた", "まま", "ねます"],
-          "distractors": ["かゆい"],
+          "tokens": ["電気", "を", "つけた", "まま", "寝ます"],
+          "distractors": ["めまい"],
           "key": "three-261-l06"
         },
         {
@@ -1858,11 +1858,11 @@
           "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないできました",
+          "jp": "朝ご飯をたべないで来ました",
           "choices": [
-            "あさごはんをたべないできました",
-            "ほけんしょうをもたないできました",
-            "あさごはんをたべないことがあります"
+            "朝ご飯をたべないで来ました",
+            "ほけんしょうをもたないで来ました",
+            "朝ご飯を食べないことがあります"
           ],
           "answer": 0,
           "key": "three-291-l02j"
@@ -1905,8 +1905,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["samuke"],
-          "jp": "さむけ",
-          "choices": ["さむけ", "しんさつけん", "はきけ"],
+          "jp": "寒気",
+          "choices": ["寒気", "しんさつけん", "はきけ"],
           "answer": 0,
           "key": "three-295-l02j"
         },
@@ -1953,8 +1953,8 @@
             "id": "Jendelanya tetap tertutup.",
             "en": "The window stays closed."
           },
-          "tokens": ["まど", "を", "しめた", "まま", "です"],
-          "distractors": ["ずきずき"],
+          "tokens": ["窓", "を", "しめた", "まま", "です"],
+          "distractors": ["寒気"],
           "key": "three-300-l06"
         },
         {
@@ -1984,15 +1984,15 @@
           "type": "L06",
           "words": ["passport", "forget-nai"],
           "trains": "naide",
-          "jp": "パスポートをわすれないでください",
+          "jp": "パスポートを忘れないでください",
           "meaning": {
             "id": "Tolong jangan lupa paspornya.",
             "en": "Please do not forget your passport."
           },
           "decoys": [
             {
-              "id": "rasa menggigil",
-              "en": "chills"
+              "id": "gatal",
+              "en": "itchy"
             }
           ],
           "key": "three-301-l06j"
@@ -2018,7 +2018,7 @@
             "id": "Tidak mungkin pengantarannya terlambat.",
             "en": "There is no way the delivery is late."
           },
-          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
+          "tokens": ["はいたつ", "が", "遅れる", "はずがありません"],
           "distractors": ["かゆい"],
           "key": "three-302-l06"
         },
@@ -2235,7 +2235,7 @@
             {
               "pattern": "ga-suru",
               "words": ["samuke"],
-              "jp": "さむけがします",
+              "jp": "寒気がします",
               "meaning": {
                 "id": "Saya merasa menggigil.",
                 "en": "I have the chills."
@@ -2244,7 +2244,7 @@
             {
               "pattern": "naide",
               "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "あさごはんをたべないできました",
+              "jp": "朝ご飯をたべないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
                 "en": "I came without eating breakfast."
@@ -2256,7 +2256,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["samuke"],
-                "jp": "さむけがします",
+                "jp": "寒気がします",
                 "meaning": {
                   "id": "Saya merasa menggigil.",
                   "en": "I have the chills."
@@ -2265,7 +2265,7 @@
               {
                 "pattern": "naide",
                 "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "あさごはんをたべないできました",
+                "jp": "朝ご飯をたべないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
                   "en": "I came without eating breakfast."
@@ -2276,7 +2276,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["medicine", "nioi"],
-                "jp": "くすりのにおいがします",
+                "jp": "薬のにおいがします",
                 "meaning": {
                   "id": "Tercium bau obat.",
                   "en": "It smells like medicine."
@@ -2285,7 +2285,7 @@
               {
                 "pattern": "naide",
                 "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "あさごはんをたべないできました",
+                "jp": "朝ご飯をたべないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
                   "en": "I came without eating breakfast."
@@ -2296,7 +2296,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["samuke"],
-                "jp": "さむけがします",
+                "jp": "寒気がします",
                 "meaning": {
                   "id": "Saya merasa menggigil.",
                   "en": "I have the chills."
@@ -2335,7 +2335,7 @@
             "en": "Say: I slept without taking my medicine."
           },
           "accept": ["^(?:くすり|薬)を(?:のまないで)(?:ねました)$"],
-          "example": "くすりをのまないでねました",
+          "example": "薬をのまないでねました",
           "words": ["medicine", "nomanaide", "sleep-mashita"]
         },
         {
@@ -2345,7 +2345,7 @@
             {
               "pattern": "naide",
               "words": ["medicine", "nomanaide", "sleep-mashita"],
-              "jp": "くすりをのまないでねました",
+              "jp": "薬をのまないでねました",
               "meaning": {
                 "id": "Saya tidur tanpa minum obat.",
                 "en": "I slept without taking my medicine."
@@ -2366,7 +2366,7 @@
               {
                 "pattern": "naide",
                 "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "くすりをのまないでねました",
+                "jp": "薬をのまないでねました",
                 "meaning": {
                   "id": "Saya tidur tanpa minum obat.",
                   "en": "I slept without taking my medicine."
@@ -2406,7 +2406,7 @@
               {
                 "pattern": "naide",
                 "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "くすりをのまないでねました",
+                "jp": "薬をのまないでねました",
                 "meaning": {
                   "id": "Saya tidur tanpa minum obat.",
                   "en": "I slept without taking my medicine."
@@ -2415,7 +2415,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["medicine", "nioi"],
-                "jp": "くすりのにおいがします",
+                "jp": "薬のにおいがします",
                 "meaning": {
                   "id": "Tercium bau obat.",
                   "en": "It smells like medicine."
@@ -2433,7 +2433,7 @@
             "en": "Say: it smells like medicine."
           },
           "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
-          "example": "くすりのにおいがします",
+          "example": "薬のにおいがします",
           "words": ["medicine", "nioi"]
         },
         {
@@ -2445,7 +2445,7 @@
             "en": "Say: I came without my insurance card."
           },
           "accept": ["^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"],
-          "example": "ほけんしょうをもたないできました",
+          "example": "ほけんしょうをもたないで来ました",
           "words": ["hokenshou", "motanaide", "come-mashita"]
         },
         {
@@ -2462,8 +2462,8 @@
             "id": "Tidak mungkin barangnya salah.",
             "en": "There is no way it is the wrong package."
           },
-          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
-          "distractors": ["におい"],
+          "tokens": ["荷物", "が", "違う", "はずがありません"],
+          "distractors": ["寒気"],
           "key": "four-356-l06"
         },
         {
@@ -2497,8 +2497,8 @@
             "id": "Tidak mungkin ada kesalahan.",
             "en": "There is no way there is a mistake."
           },
-          "tokens": ["まちがい", "が", "ある", "はずがありません"],
-          "distractors": ["かゆい"],
+          "tokens": ["間違い", "が", "ある", "はずがありません"],
+          "distractors": ["寒気"],
           "key": "four-359-l06"
         },
         {
@@ -2510,8 +2510,8 @@
             "id": "Saya tidur tanpa minum obat.",
             "en": "I slept without taking my medicine."
           },
-          "tokens": ["くすり", "を", "のまないで", "ねました"],
-          "distractors": ["めまい"],
+          "tokens": ["薬", "を", "のまないで", "ねました"],
+          "distractors": ["ずきずき"],
           "key": "four-369-l06"
         },
         {
@@ -2532,11 +2532,11 @@
           "words": ["breakfast", "eat-nai"],
           "trains": "koto-ga-aru",
           "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないことがあります",
+          "jp": "朝ご飯を食べないことがあります",
           "choices": [
-            "あさごはんをたべないことがあります",
-            "あさごはんをたべないできました",
-            "よるにねむれないことがあります"
+            "朝ご飯を食べないことがあります",
+            "朝ご飯をたべないで来ました",
+            "夜にねむれないことがあります"
           ],
           "answer": 0,
           "key": "four-392-l02j"
@@ -2572,8 +2572,8 @@
             "id": "Tidak mungkin alamat di label pengirimannya salah.",
             "en": "There is no way the address on the label is wrong."
           },
-          "tokens": ["おくりじょう", "の", "じゅうしょ", "が", "ちがう", "はずがありません"],
-          "distractors": ["におい"],
+          "tokens": ["おくりじょう", "の", "住所", "が", "違う", "はずがありません"],
+          "distractors": ["かゆい"],
           "key": "four-371-l06"
         },
         {
@@ -2641,8 +2641,8 @@
             "id": "Hanya ada satu kotak.",
             "en": "There is only one box."
           },
-          "tokens": ["はこ", "が", "ひとつ", "しか", "ありません"],
-          "distractors": ["ずきずき"],
+          "tokens": ["はこ", "が", "一つ", "しか", "ありません"],
+          "distractors": ["めまい"],
           "key": "four-373-l06"
         },
         {
@@ -2741,7 +2741,7 @@
             "en": "Say: it smells like medicine."
           },
           "accept": ["^(?:くすり|薬)の(?:におい|匂い)がします$"],
-          "example": "くすりのにおいがします",
+          "example": "薬のにおいがします",
           "words": ["medicine", "nioi"]
         },
         {
@@ -2753,7 +2753,7 @@
             "en": "Say: I came without my insurance card."
           },
           "accept": ["^(?:ほけんしょう|保険証)を(?:もたないで)(?:きました|来ました)$"],
-          "example": "ほけんしょうをもたないできました",
+          "example": "ほけんしょうをもたないで来ました",
           "words": ["hokenshou", "motanaide", "come-mashita"]
         },
         {
@@ -2765,7 +2765,7 @@
             "en": "Say: I have the chills."
           },
           "accept": ["^(?:さむけ|寒気)がします$"],
-          "example": "さむけがします",
+          "example": "寒気がします",
           "words": ["samuke"]
         },
         {
@@ -2777,7 +2777,7 @@
             "en": "Say: I came without my patient card."
           },
           "accept": ["^(?:しんさつけん|診察券)を(?:もたないで)(?:きました|来ました)$"],
-          "example": "しんさつけんをもたないできました",
+          "example": "しんさつけんをもたないで来ました",
           "words": ["shinsatsuken", "motanaide", "come-mashita"]
         },
         {
@@ -2787,7 +2787,7 @@
             {
               "pattern": "ga-suru",
               "words": ["samuke"],
-              "jp": "さむけがします",
+              "jp": "寒気がします",
               "meaning": {
                 "id": "Saya merasa menggigil.",
                 "en": "I have the chills."
@@ -2796,7 +2796,7 @@
             {
               "pattern": "naide",
               "words": ["medicine", "nomanaide", "sleep-mashita"],
-              "jp": "くすりをのまないでねました",
+              "jp": "薬をのまないでねました",
               "meaning": {
                 "id": "Saya tidur tanpa minum obat.",
                 "en": "I slept without taking my medicine."
@@ -2808,7 +2808,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["samuke"],
-                "jp": "さむけがします",
+                "jp": "寒気がします",
                 "meaning": {
                   "id": "Saya merasa menggigil.",
                   "en": "I have the chills."
@@ -2817,7 +2817,7 @@
               {
                 "pattern": "naide",
                 "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "くすりをのまないでねました",
+                "jp": "薬をのまないでねました",
                 "meaning": {
                   "id": "Saya tidur tanpa minum obat.",
                   "en": "I slept without taking my medicine."
@@ -2828,7 +2828,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["medicine", "nioi"],
-                "jp": "くすりのにおいがします",
+                "jp": "薬のにおいがします",
                 "meaning": {
                   "id": "Tercium bau obat.",
                   "en": "It smells like medicine."
@@ -2837,7 +2837,7 @@
               {
                 "pattern": "naide",
                 "words": ["medicine", "nomanaide", "sleep-mashita"],
-                "jp": "くすりをのまないでねました",
+                "jp": "薬をのまないでねました",
                 "meaning": {
                   "id": "Saya tidur tanpa minum obat.",
                   "en": "I slept without taking my medicine."
@@ -2848,7 +2848,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["samuke"],
-                "jp": "さむけがします",
+                "jp": "寒気がします",
                 "meaning": {
                   "id": "Saya merasa menggigil.",
                   "en": "I have the chills."
@@ -2875,8 +2875,8 @@
             "id": "Barangnya hanya ada satu.",
             "en": "There is only one package."
           },
-          "tokens": ["にもつ", "は", "ひとつ", "しか", "ありません"],
-          "distractors": ["めまい"],
+          "tokens": ["荷物", "は", "一つ", "しか", "ありません"],
+          "distractors": ["はきけ"],
           "key": "palm-413-l06"
         },
         {
@@ -2922,8 +2922,8 @@
             "id": "Di papan nama hanya ada satu nama.",
             "en": "There is only one name on the nameplate."
           },
-          "tokens": ["ひょうさつ", "には", "なまえ", "が", "ひとつ", "しか", "ありません"],
-          "distractors": ["めまい"],
+          "tokens": ["ひょうさつ", "には", "名前", "が", "一つ", "しか", "ありません"],
+          "distractors": ["寒気"],
           "key": "palm-414-l06"
         },
         {
@@ -2932,11 +2932,11 @@
           "words": ["eakon", "room", "warm-ku", "shimasu-make"],
           "trains": "ku-suru",
           "choiceTrains": ["ku-suru", "aida"],
-          "jp": "エアコンでへやをあたたかくします",
+          "jp": "エアコンで部屋をあたたかくします",
           "choices": [
-            "エアコンでへやをあたたかくします",
-            "へやをあたたかくします",
-            "ふゆのあいだずっとエアコンをつけています"
+            "エアコンで部屋をあたたかくします",
+            "部屋をあたたかくします",
+            "冬の間ずっとエアコンをつけています"
           ],
           "answer": 0,
           "key": "palm-422-l02j"
@@ -3025,7 +3025,7 @@
             "en": "Say: I came without eating breakfast."
           },
           "accept": ["^(?:あさごはん|朝ごはん|朝ご飯)を(?:たべないで)(?:きました|来ました)$"],
-          "example": "あさごはんをたべないできました",
+          "example": "朝ご飯をたべないで来ました",
           "words": ["breakfast", "tabenaide", "come-mashita"]
         },
         {
@@ -3049,7 +3049,7 @@
             "en": "Say: I slept without taking my medicine."
           },
           "accept": ["^(?:くすり|薬)を(?:のまないで)(?:ねました)$"],
-          "example": "くすりをのまないでねました",
+          "example": "薬をのまないでねました",
           "words": ["medicine", "nomanaide", "sleep-mashita"]
         },
         {
@@ -3059,7 +3059,7 @@
             {
               "pattern": "naide",
               "words": ["breakfast", "tabenaide", "come-mashita"],
-              "jp": "あさごはんをたべないできました",
+              "jp": "朝ご飯をたべないで来ました",
               "meaning": {
                 "id": "Saya datang tanpa sarapan.",
                 "en": "I came without eating breakfast."
@@ -3068,7 +3068,7 @@
             {
               "pattern": "ga-suru",
               "words": ["medicine", "nioi"],
-              "jp": "くすりのにおいがします",
+              "jp": "薬のにおいがします",
               "meaning": {
                 "id": "Tercium bau obat.",
                 "en": "It smells like medicine."
@@ -3080,7 +3080,7 @@
               {
                 "pattern": "naide",
                 "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "あさごはんをたべないできました",
+                "jp": "朝ご飯をたべないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
                   "en": "I came without eating breakfast."
@@ -3089,7 +3089,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["medicine", "nioi"],
-                "jp": "くすりのにおいがします",
+                "jp": "薬のにおいがします",
                 "meaning": {
                   "id": "Tercium bau obat.",
                   "en": "It smells like medicine."
@@ -3109,7 +3109,7 @@
               {
                 "pattern": "ga-suru",
                 "words": ["medicine", "nioi"],
-                "jp": "くすりのにおいがします",
+                "jp": "薬のにおいがします",
                 "meaning": {
                   "id": "Tercium bau obat.",
                   "en": "It smells like medicine."
@@ -3120,7 +3120,7 @@
               {
                 "pattern": "naide",
                 "words": ["breakfast", "tabenaide", "come-mashita"],
-                "jp": "あさごはんをたべないできました",
+                "jp": "朝ご飯をたべないで来ました",
                 "meaning": {
                   "id": "Saya datang tanpa sarapan.",
                   "en": "I came without eating breakfast."
@@ -3162,8 +3162,8 @@
             "id": "Yang menerima hanya satu orang.",
             "en": "Only one person can receive it."
           },
-          "tokens": ["うけとる", "ひと", "は", "ひとり", "しか", "いません"],
-          "distractors": ["かゆい"],
+          "tokens": ["うけとる", "人", "は", "一人", "しか", "いません"],
+          "distractors": ["におい"],
           "key": "review-442-l06"
         },
         {
@@ -3199,7 +3199,7 @@
             "id": "ruang tunggu",
             "en": "waiting room"
           },
-          "choices": ["まちあいしつ", "しんさつけん", "ずきずき"],
+          "choices": ["待合室", "しんさつけん", "ずきずき"],
           "answer": 0,
           "key": "review-447-l04"
         },

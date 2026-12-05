@@ -14,7 +14,7 @@ import math
 import os
 import re
 
-from ejaan import display, kana_of
+from ejaan import DEFAULT_READING, KANA_OF, display, kana_of
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
@@ -298,6 +298,9 @@ def paw01_line(paw, line):
     pattern = paw['patterns'][line['pattern']]
     topic, predicate = words[line['topic']], words[line['predicate']]
     jp = f"{topic['jp']}{pattern['topic']}{predicate['jp']}{pattern['ending']}"
+    from paw02 import PARTS
+    PARTS.setdefault(jp, [(line['topic'], None), (None, pattern['topic']), (line['predicate'], None),
+                          (None, pattern['ending'])])
     pid, pen = predicate['meaning']['id'], predicate['meaning']['en']
     article = 'an' if pen[0].lower() in 'aeiou' else 'a'
     you = line['topic'] == 'you'
@@ -462,7 +465,10 @@ def pattern_variants(body, paw):
         if not found:
             continue
         stem = body[:-len(found[0])]
-        # Kata benda + だ sebelum そうです/と思います boleh, tetapi かもしれません tidak memakai だ.
+        # そうです sesudah pangkal kata sifat (甘そう, おいしそう) berarti "kelihatannya", bukan kabar; pangkal itu tidak
+        # bisa disambung かもしれません atau と思います (甘かもしれません mustahil). Tukar hanya sesudah bentuk biasa.
+        if found[0] == 'そうです' and not re.search(r'(?:[うくぐすつぬぶむるいただ]|ない)$', kana_of(stem)):
+            break
         for other, since in group:
             if other == found[0] or since > paw or (other == 'かもしれません' and stem.endswith('だ')):
                 continue
@@ -557,9 +563,25 @@ def answer_variants(item, paw):
 _TOKENS_CACHE = {}
 
 
+def at_paw(line, number):
+    """Kalimat Paw 2 (kana) yang dipakai lagi di Paw 3 ke atas ditulis ulang dengan ejaan Paw itu (Pedoman G45)."""
+    from paw02 import PARTS
+    parts = PARTS.get(line['jp'])
+    if not parts or number < 3:
+        return line
+    jp = ''.join(display(KNOWN.get(key) or NAMES[key], number, KNOWN_SPELLINGS.get(key, [])) if key else literal
+                 for key, literal in parts)
+    if jp == line['jp']:
+        return line
+    KANA_OF.setdefault(jp, line['jp'])
+    return {**line, 'jp': jp}
+
+
 def shown(word, pool):
-    """Ejaan kata di soal sesi Paw yang sedang disusun (Pedoman G45), sama dengan ejaannya di kalimat."""
-    return display(word, pool.current or 0, KNOWN_SPELLINGS.get(word['key'], []))
+    """Ejaan kata di soal sesi Paw yang sedang disusun (Pedoman G45), sama dengan ejaannya di kalimat. Kanji berbacaan
+    ganda (時 じ/とき) yang berdiri sendiri tetap kana, karena bacaannya baru pasti di dalam kalimat."""
+    spelling = display(word, pool.current or 0, KNOWN_SPELLINGS.get(word['key'], []))
+    return word['jp'] if spelling in DEFAULT_READING else spelling
 
 
 def tokens_of(line):
@@ -1124,6 +1146,8 @@ class Builder:
         return made
 
     def question(self, kind, item, is_word, pool, paw, step, shift):
+        if not is_word:
+            item = at_paw(item, pool.current or 0)
         jp, meaning = (shown(item, pool) if is_word else item['jp']), item['meaning']
         words = [item['key']] if is_word else list(item['words'])
         sig = (kind, jp) if not is_word else (kind, 'w', jp)
@@ -1302,7 +1326,7 @@ class Builder:
         if len(picks) > 2:
             turn = sum(map(ord, item_jp)) % (len(picks) - 1)
             picks = [picks[0], *picks[1 + turn:], *picks[1:1 + turn]]
-        return picks
+        return picks if is_word else [at_paw(o, pool.current or 0) for o in picks]
 
 
 def _drill_text(exercise):

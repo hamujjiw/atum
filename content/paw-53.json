@@ -268,7 +268,7 @@
             {
               "pattern": "ukemi-de",
               "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-              "jp": "おいしそうももはおかやまでつくられています",
+              "jp": "美味しそう桃は岡山で作られています",
               "meaning": {
                 "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                 "en": "Delicious-looking peaches are produced in Okayama."
@@ -277,7 +277,7 @@
             {
               "pattern": "ukemi-de",
               "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-              "jp": "びじゅつかんでイベントがひらかれています",
+              "jp": "びじゅつかんでイベントが開かれています",
               "meaning": {
                 "id": "Di museum seni sedang diadakan acara.",
                 "en": "An event is being held at the art museum."
@@ -298,7 +298,7 @@
           "accept": [
             "^(?:びぜんやき|備前焼)は(?:せかいじゅう|世界中)で(?:しられています|知られています)$"
           ],
-          "example": "びぜんやきはせかいじゅうでしられています",
+          "example": "びぜんやきはせかいじゅうで知られています",
           "words": ["bizenyaki", "sekaijuu", "aishite-rarete"]
         },
         {
@@ -312,7 +312,7 @@
           "accept": [
             "^(?:びじゅつかん|美術館)で(?:いべんと)が(?:ひらかれています|開かれています)$"
           ],
-          "example": "びじゅつかんでイベントがひらかれています",
+          "example": "びじゅつかんでイベントが開かれています",
           "words": ["bijutsukan", "ibento", "hirakareteimasu"]
         },
         {
@@ -336,8 +336,8 @@
           "type": "L03",
           "words": ["teacher", "homeraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に褒められました",
           "choices": [
             {
               "id": "Saya dipuji oleh guru.",
@@ -348,8 +348,8 @@
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "Saya kehujanan di jalan.",
+              "en": "I got caught in the rain on the road."
             }
           ],
           "answer": 0,
@@ -364,8 +364,8 @@
             "id": "Saya diajak teman pergi ke festival.",
             "en": "I was invited to the festival by my friend."
           },
-          "before": "ともだち",
-          "after": "まつりへさそわれました",
+          "before": "友だち",
+          "after": "祭りへさそわれました",
           "choices": ["に", "は", "も"],
           "answer": 0,
           "key": "one-05-l09"
@@ -401,15 +401,15 @@
             "id": "Karena lupa PR, saya ditegur guru.",
             "en": "Because I forgot my homework, I was scolded by the teacher."
           },
-          "tokens": ["しゅくだい", "を", "わすれて、", "せんせい", "に", "しかられました"],
-          "distractors": ["つくられています"],
+          "tokens": ["しゅくだい", "を", "忘れて、", "先生", "に", "しかられました"],
+          "distractors": ["読める"],
           "key": "one-18-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["tsukurareteimasu"],
-          "jp": "つくられています",
+          "jp": "作られています",
           "choices": [
             {
               "id": "dibuat (pasif fakta)",
@@ -432,8 +432,8 @@
           "type": "L02",
           "words": ["teacher", "homeraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に褒められました",
           "choices": [
             {
               "id": "Saya dipuji oleh guru.",
@@ -444,8 +444,8 @@
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "Saya kehujanan di jalan.",
+              "en": "I got caught in the rain on the road."
             }
           ],
           "answer": 0,
@@ -460,9 +460,9 @@
             "id": "Saya diajak teman pergi ke festival.",
             "en": "I was invited to the festival by my friend."
           },
-          "tokens": ["ともだち", "に", "まつり", "へ", "さそわれました"],
-          "distractors": ["よめる"],
-          "alternatives": [["まつり", "へ", "ともだち", "に", "さそわれました"]],
+          "tokens": ["友だち", "に", "祭り", "へ", "さそわれました"],
+          "distractors": ["作られています"],
+          "alternatives": [["祭り", "へ", "友だち", "に", "さそわれました"]],
           "key": "one-11-l06"
         },
         {
@@ -475,7 +475,7 @@
             "en": "Because I forgot my homework, I was scolded by the teacher."
           },
           "before": "しゅくだい",
-          "after": "わすれて、せんせいにしかられました",
+          "after": "忘れて、先生にしかられました",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-12-l09"
@@ -506,7 +506,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["tsukurareteimasu"],
-          "jp": "つくられています",
+          "jp": "作られています",
           "choices": [
             {
               "id": "dibuat (pasif fakta)",
@@ -534,7 +534,7 @@
             "en": "On the packed train, someone stepped on my foot."
           },
           "before": "まんいんでんしゃ",
-          "after": "ひとにあしをふまれました",
+          "after": "人にあしをふまれました",
           "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "one-26-l09"
@@ -548,8 +548,8 @@
             "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
             "en": "Delicious-looking peaches are produced in Okayama."
           },
-          "tokens": ["おいしそう", "もも", "は", "おかやま", "で", "つくられています"],
-          "distractors": ["せかいじゅう"],
+          "tokens": ["美味しそう", "桃", "は", "岡山", "で", "作られています"],
+          "distractors": ["びじゅつかん"],
           "key": "one-42-l06"
         },
         {
@@ -561,8 +561,8 @@
             "id": "Saya dipuji oleh guru.",
             "en": "I was praised by the teacher."
           },
-          "tokens": ["せんせい", "に", "ほめられました"],
-          "distractors": ["せかいじゅう"],
+          "tokens": ["先生", "に", "褒められました"],
+          "distractors": ["開かれています"],
           "key": "one-48-l06"
         },
         {
@@ -570,16 +570,12 @@
           "type": "L04",
           "words": ["teacher", "homeraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
           "meaning": {
             "id": "Saya dipuji oleh guru.",
             "en": "I was praised by the teacher."
           },
-          "choices": [
-            "せんせいにほめられました",
-            "せんせいにおこられました",
-            "しゅくだいをわすれて、せんせいにしかられました"
-          ],
+          "choices": ["先生に褒められました", "先生に怒られました", "道で雨に降られました"],
           "answer": 0,
           "key": "one-50-l04"
         },
@@ -592,8 +588,8 @@
             "id": "Di dekat stasiun sepeda saya dicuri.",
             "en": "My bicycle was stolen near the station."
           },
-          "before": "えき",
-          "after": "ちかくでじてんしゃをぬすまれました",
+          "before": "駅",
+          "after": "近くで自転車を盗まれました",
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-64-l09"
@@ -603,15 +599,15 @@
           "type": "L06",
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
-          "jp": "せんせいにおこられました",
+          "jp": "先生に怒られました",
           "meaning": {
             "id": "Saya dimarahi oleh guru.",
             "en": "I was scolded by the teacher."
           },
           "decoys": [
             {
-              "id": "suara",
-              "en": "voice"
+              "id": "sejarah",
+              "en": "history"
             }
           ],
           "key": "one-49-l06j"
@@ -627,9 +623,9 @@
             "en": "Because I forgot my homework, I was scolded by the teacher."
           },
           "choices": [
-            "しゅくだいをわすれて、せんせいにしかられました",
-            "せんせいにおこられました",
-            "もくひょうのために、しゅくだいをまいにちべんきょうします"
+            "しゅくだいを忘れて、先生にしかられました",
+            "先生に怒られました",
+            "もくひょうのために、しゅくだいを毎日勉強します"
           ],
           "answer": 0,
           "key": "one-54-l04"
@@ -643,8 +639,8 @@
             "id": "Menurut internet, katanya kedai ramen enak itu selalu ada antrean panjang lho.",
             "en": "According to the internet, that delicious ramen shop gets a long line."
           },
-          "before": "ネットによると、おいしいラーメンや",
-          "after": "ぎょうれつができるらしいよ",
+          "before": "ネットによると、おいしいラーメン屋",
+          "after": "ぎょうれつが出来るらしいよ",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-67-l09"
@@ -658,9 +654,9 @@
             "id": "Di museum seni sedang diadakan acara.",
             "en": "An event is being held at the art museum."
           },
-          "tokens": ["びじゅつかん", "で", "イベント", "が", "ひらかれています"],
-          "distractors": ["れきし"],
-          "alternatives": [["イベント", "が", "びじゅつかん", "で", "ひらかれています"]],
+          "tokens": ["びじゅつかん", "で", "イベント", "が", "開かれています"],
+          "distractors": ["知られています"],
+          "alternatives": [["イベント", "が", "びじゅつかん", "で", "開かれています"]],
           "key": "one-78-l06"
         },
         {
@@ -673,15 +669,15 @@
           "type": "L06",
           "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
           "trains": "ukemi-de",
-          "jp": "おいしそうももはおかやまでつくられています",
+          "jp": "美味しそう桃は岡山で作られています",
           "meaning": {
             "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
             "en": "Delicious-looking peaches are produced in Okayama."
           },
           "decoys": [
             {
-              "id": "rekomendasi",
-              "en": "recommendation"
+              "id": "museum seni",
+              "en": "art museum"
             }
           ],
           "key": "one-79-l06j"
@@ -692,7 +688,7 @@
           "words": ["homework", "wasurete", "teacher", "shikararemashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "tameni-noni"],
-          "jp": "しゅくだいをわすれて、せんせいにしかられました",
+          "jp": "しゅくだいを忘れて、先生にしかられました",
           "choices": [
             {
               "id": "Karena lupa PR, saya ditegur guru.",
@@ -719,8 +715,8 @@
             "id": "Keramik Bizen dikenal di seluruh dunia.",
             "en": "Bizen pottery is known around the world."
           },
-          "tokens": ["びぜんやき", "は", "せかいじゅう", "で", "しられています"],
-          "distractors": ["よめる"],
+          "tokens": ["びぜんやき", "は", "せかいじゅう", "で", "知られています"],
+          "distractors": ["読める"],
           "key": "one-80-l06"
         },
         {
@@ -734,9 +730,9 @@
             "en": "Since I was praised by the teacher, I felt relieved."
           },
           "choices": [
-            "せんせいにほめられましたから、ほっとしました",
-            "せんせいにおこられました",
-            "しゅくだいをわすれて、せんせいにしかられました"
+            "先生に褒められましたから、ほっとしました",
+            "先生に怒られました",
+            "先生に褒められました"
           ],
           "answer": 0,
           "key": "one-88-l04"
@@ -746,15 +742,15 @@
           "type": "L06",
           "words": ["bijutsukan", "ibento", "hirakareteimasu"],
           "trains": "ukemi-de",
-          "jp": "びじゅつかんでイベントがひらかれています",
+          "jp": "びじゅつかんでイベントが開かれています",
           "meaning": {
             "id": "Di museum seni sedang diadakan acara.",
             "en": "An event is being held at the art museum."
           },
           "decoys": [
             {
-              "id": "dengan jelas",
-              "en": "clearly"
+              "id": "sejarah",
+              "en": "history"
             }
           ],
           "key": "one-81-l06j"
@@ -765,7 +761,7 @@
           "words": ["homework", "wasurete", "teacher", "shikararemashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "tameni-noni"],
-          "jp": "しゅくだいをわすれて、せんせいにしかられました",
+          "jp": "しゅくだいを忘れて、先生にしかられました",
           "choices": [
             {
               "id": "Karena lupa PR, saya ditegur guru.",
@@ -814,7 +810,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["homeraremashita"],
-          "jp": "ほめられました",
+          "jp": "褒められました",
           "choices": [
             {
               "id": "dipuji",
@@ -838,7 +834,7 @@
           "words": ["teacher", "homeraremashita", "hotto-shimashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられましたから、ほっとしました",
+          "jp": "先生に褒められましたから、ほっとしました",
           "choices": [
             {
               "id": "Karena dipuji guru, saya merasa lega.",
@@ -849,8 +845,8 @@
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             }
           ],
           "answer": 0,
@@ -895,7 +891,7 @@
                 {
                   "pattern": "ukemi-de",
                   "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-                  "jp": "おいしそうももはおかやまでつくられています",
+                  "jp": "美味しそう桃は岡山で作られています",
                   "meaning": {
                     "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                     "en": "Delicious-looking peaches are produced in Okayama."
@@ -904,7 +900,7 @@
                 {
                   "pattern": "ukemi-de",
                   "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-                  "jp": "びじゅつかんでイベントがひらかれています",
+                  "jp": "びじゅつかんでイベントが開かれています",
                   "meaning": {
                     "id": "Di museum seni sedang diadakan acara.",
                     "en": "An event is being held at the art museum."
@@ -981,7 +977,7 @@
             {
               "pattern": "shieki",
               "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-              "jp": "てんちょうはスタッフにはこをはこばせました",
+              "jp": "店長はスタッフにはこを運ばせました",
               "meaning": {
                 "id": "Manajer toko menyuruh staf mengangkut kotak.",
                 "en": "The shop manager had the staff carry the boxes."
@@ -990,7 +986,7 @@
             {
               "pattern": "shieki",
               "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-              "jp": "てんちょうはスタッフにみせをそうじさせます",
+              "jp": "店長はスタッフに店をそうじさせます",
               "meaning": {
                 "id": "Manajer toko menyuruh staf membersihkan toko.",
                 "en": "The shop manager has the staff clean the shop."
@@ -1011,7 +1007,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:すたっふ)に(?:はこ|箱)を(?:はこばせました|運ばせました)$"
           ],
-          "example": "てんちょうはスタッフにはこをはこばせました",
+          "example": "店長はスタッフにはこを運ばせました",
           "words": ["manager", "sutaffu", "box", "hakobasemashita"]
         },
         {
@@ -1025,7 +1021,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:わたし|ぼく|僕|私)に(?:れじ)を(?:てつだわせました|手伝わせました)$"
           ],
-          "example": "てんちょうはわたしにレジをてつだわせました",
+          "example": "店長は私にレジを手伝わせました",
           "words": ["manager", "self", "reji", "tetsudawasemashita"]
         },
         {
@@ -1044,7 +1040,7 @@
           "words": ["teacher", "homeraremashita", "hotto-shimashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられましたから、ほっとしました",
+          "jp": "先生に褒められましたから、ほっとしました",
           "choices": [
             {
               "id": "Karena dipuji guru, saya merasa lega.",
@@ -1055,8 +1051,8 @@
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Karena lupa PR, saya ditegur guru.",
-              "en": "Because I forgot my homework, I was scolded by the teacher."
+              "id": "Saya dipuji oleh guru.",
+              "en": "I was praised by the teacher."
             }
           ],
           "answer": 0,
@@ -1073,19 +1069,19 @@
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにおこられました",
+          "jp": "先生に怒られました",
           "choices": [
             {
               "id": "Saya dimarahi oleh guru.",
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Saya dipuji oleh guru.",
-              "en": "I was praised by the teacher."
-            },
-            {
               "id": "Karena lupa PR, saya ditegur guru.",
               "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
             }
           ],
           "answer": 0,
@@ -1094,15 +1090,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["momo", "jamu", "zerii", "oishisou"],
+          "words": ["that-n", "box", "omosasou"],
           "trains": "sou-mitame",
           "meaning": {
-            "id": "Selai persik maupun jelinya kelihatannya enak.",
-            "en": "Both the peach jam and jelly look delicious."
+            "id": "Kotak itu kelihatannya berat.",
+            "en": "That box looks heavy."
           },
-          "before": "もも",
-          "after": "ジャムもゼリーもおいしそうです",
-          "choices": ["の", "は", "も"],
+          "before": "そのはこ",
+          "after": "重そうです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-134-l09"
         },
@@ -1115,8 +1111,8 @@
             "id": "Karena dipuji guru, saya merasa lega.",
             "en": "Since I was praised by the teacher, I felt relieved."
           },
-          "tokens": ["せんせい", "に", "ほめられました", "から、", "ほっとしました"],
-          "distractors": ["はこばせました"],
+          "tokens": ["先生", "に", "褒められました", "から、", "ほっとしました"],
+          "distractors": ["スタッフ"],
           "key": "two-133-l06"
         },
         {
@@ -1144,15 +1140,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["exam-n", "goukaku", "benkyou", "renshuushimasu"],
-          "trains": "tameni-noni",
+          "words": ["this-n", "jiinzu", "saizu", "ookisugimasu"],
+          "trains": "sugimasu",
           "meaning": {
-            "id": "Demi lulus ujian, saya rajin latihan belajar.",
-            "en": "I practice studying in order to pass the exam."
+            "id": "Celana jin ini ukurannya terlalu besar.",
+            "en": "These jeans are too big."
           },
-          "before": "しけん",
-          "after": "ごうかくのために、べんきょうをれんしゅうします",
-          "choices": ["の", "は", "も"],
+          "before": "このジーンズ",
+          "after": "サイズが大きすぎます",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-140-l09"
         },
@@ -1165,16 +1161,16 @@
             "id": "Saya kehujanan di jalan.",
             "en": "I got caught in the rain on the road."
           },
-          "tokens": ["みち", "で", "あめ", "に", "ふられました"],
-          "distractors": ["ひらかれています"],
-          "alternatives": [["あめ", "に", "みち", "で", "ふられました"]],
+          "tokens": ["道", "で", "雨", "に", "降られました"],
+          "distractors": ["開かれています"],
+          "alternatives": [["雨", "に", "道", "で", "降られました"]],
           "key": "two-139-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["hakobasemashita"],
-          "jp": "はこばせました",
+          "jp": "運ばせました",
           "choices": [
             {
               "id": "menyuruh mengangkut",
@@ -1198,19 +1194,19 @@
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにおこられました",
+          "jp": "先生に怒られました",
           "choices": [
             {
               "id": "Saya dimarahi oleh guru.",
               "en": "I was scolded by the teacher."
             },
             {
-              "id": "Saya dipuji oleh guru.",
-              "en": "I was praised by the teacher."
-            },
-            {
               "id": "Karena lupa PR, saya ditegur guru.",
               "en": "Because I forgot my homework, I was scolded by the teacher."
+            },
+            {
+              "id": "Saya diajak teman pergi ke festival.",
+              "en": "I was invited to the festival by my friend."
             }
           ],
           "answer": 0,
@@ -1225,14 +1221,14 @@
             "id": "Di kereta penuh sesak, kaki saya terinjak orang.",
             "en": "On the packed train, someone stepped on my foot."
           },
-          "tokens": ["まんいんでんしゃ", "で", "ひと", "に", "あし", "を", "ふまれました"],
-          "distractors": ["つくられています"],
+          "tokens": ["まんいんでんしゃ", "で", "人", "に", "あし", "を", "ふまれました"],
+          "distractors": ["そうじさせます"],
           "alternatives": [
-            ["まんいんでんしゃ", "で", "あし", "を", "ひと", "に", "ふまれました"],
-            ["ひと", "に", "まんいんでんしゃ", "で", "あし", "を", "ふまれました"],
-            ["ひと", "に", "あし", "を", "まんいんでんしゃ", "で", "ふまれました"],
-            ["あし", "を", "まんいんでんしゃ", "で", "ひと", "に", "ふまれました"],
-            ["あし", "を", "ひと", "に", "まんいんでんしゃ", "で", "ふまれました"]
+            ["まんいんでんしゃ", "で", "あし", "を", "人", "に", "ふまれました"],
+            ["人", "に", "まんいんでんしゃ", "で", "あし", "を", "ふまれました"],
+            ["人", "に", "あし", "を", "まんいんでんしゃ", "で", "ふまれました"],
+            ["あし", "を", "まんいんでんしゃ", "で", "人", "に", "ふまれました"],
+            ["あし", "を", "人", "に", "まんいんでんしゃ", "で", "ふまれました"]
           ],
           "key": "two-144-l06"
         },
@@ -1267,9 +1263,9 @@
             "id": "Manajer toko menyuruh staf membersihkan toko.",
             "en": "The shop manager has the staff clean the shop."
           },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "みせ", "を", "そうじさせます"],
-          "distractors": ["びじゅつかん"],
-          "alternatives": [["てんちょう", "は", "みせ", "を", "スタッフ", "に", "そうじさせます"]],
+          "tokens": ["店長", "は", "スタッフ", "に", "店", "を", "そうじさせます"],
+          "distractors": ["シフト"],
+          "alternatives": [["店長", "は", "店", "を", "スタッフ", "に", "そうじさせます"]],
           "key": "two-176-l06"
         },
         {
@@ -1281,7 +1277,7 @@
             "id": "Karena kehujanan, semuanya basah kuyup.",
             "en": "Because I got rained on, everything got soaked."
           },
-          "tokens": ["あめ", "に", "ふられました", "から、", "ぜんぶ", "ぬれました"],
+          "tokens": ["雨", "に", "降られました", "から、", "全部", "ぬれました"],
           "distractors": ["スタッフ"],
           "key": "two-178-l06"
         },
@@ -1296,9 +1292,9 @@
             "en": "I was scolded by the teacher."
           },
           "choices": [
-            "せんせいにおこられました",
-            "せんせいにほめられました",
-            "しゅくだいをわすれて、せんせいにしかられました"
+            "先生に怒られました",
+            "しゅくだいを忘れて、先生にしかられました",
+            "友だちに祭りへさそわれました"
           ],
           "answer": 0,
           "key": "two-182-l04"
@@ -1312,9 +1308,9 @@
             "id": "Manajer toko menyuruh staf mengangkut kotak.",
             "en": "The shop manager had the staff carry the boxes."
           },
-          "tokens": ["てんちょう", "は", "スタッフ", "に", "はこ", "を", "はこばせました"],
-          "distractors": ["そうじさせます"],
-          "alternatives": [["てんちょう", "は", "はこ", "を", "スタッフ", "に", "はこばせました"]],
+          "tokens": ["店長", "は", "スタッフ", "に", "はこ", "を", "運ばせました"],
+          "distractors": ["残業"],
+          "alternatives": [["店長", "は", "はこ", "を", "スタッフ", "に", "運ばせました"]],
           "key": "two-174-l06"
         },
         {
@@ -1322,13 +1318,9 @@
           "type": "L02",
           "words": ["teacher", "homeraremashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられました",
-          "choices": [
-            "せんせいにほめられました",
-            "せんせいにおこられました",
-            "しゅくだいをわすれて、せんせいにしかられました"
-          ],
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に褒められました",
+          "choices": ["先生に褒められました", "先生に怒られました", "道で雨に降られました"],
           "answer": 0,
           "key": "two-207-l02j"
         },
@@ -1336,7 +1328,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["hakobasemashita"],
-          "jp": "はこばせました",
+          "jp": "運ばせました",
           "choices": [
             {
               "id": "menyuruh mengangkut",
@@ -1362,7 +1354,7 @@
             "id": "jadwal shift kerja",
             "en": "work shift"
           },
-          "choices": ["シフト", "ざんぎょう", "スタッフ"],
+          "choices": ["シフト", "残業", "スタッフ"],
           "answer": 0,
           "key": "two-190-l04"
         },
@@ -1371,7 +1363,7 @@
           "type": "L06",
           "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
           "trains": "ukemi-de",
-          "jp": "びぜんやきはせかいじゅうでしられています",
+          "jp": "びぜんやきはせかいじゅうで知られています",
           "meaning": {
             "id": "Keramik Bizen dikenal di seluruh dunia.",
             "en": "Bizen pottery is known around the world."
@@ -1392,7 +1384,7 @@
             "id": "lembur",
             "en": "overtime work"
           },
-          "choices": ["ざんぎょう", "シフト", "せかいじゅう"],
+          "choices": ["残業", "シフト", "せかいじゅう"],
           "answer": 0,
           "key": "two-192-l04"
         },
@@ -1405,9 +1397,15 @@
             "id": "Gelas dan piring saya dipecahkan anak-anak.",
             "en": "My glass and plate were broken by a child."
           },
-          "tokens": ["こども", "に", "コップ", "とお", "さら", "を", "わられました"],
+          "tokens": ["子ども", "に", "コップ", "と", "おさら", "を", "割られました"],
           "distractors": ["そうじさせます"],
-          "alternatives": [["コップ", "とお", "さら", "を", "こども", "に", "わられました"]],
+          "alternatives": [
+            ["子ども", "に", "おさら", "を", "コップ", "と", "割られました"],
+            ["コップ", "と", "子ども", "に", "おさら", "を", "割られました"],
+            ["コップ", "と", "おさら", "を", "子ども", "に", "割られました"],
+            ["おさら", "を", "子ども", "に", "コップ", "と", "割られました"],
+            ["おさら", "を", "コップ", "と", "子ども", "に", "割られました"]
+          ],
           "key": "two-180-l06"
         },
         {
@@ -1419,8 +1417,8 @@
             "id": "Saya dimarahi oleh guru.",
             "en": "I was scolded by the teacher."
           },
-          "tokens": ["せんせい", "に", "おこられました"],
-          "distractors": ["ざんぎょう"],
+          "tokens": ["先生", "に", "怒られました"],
+          "distractors": ["シフト"],
           "key": "two-212-l06"
         },
         {
@@ -1433,15 +1431,15 @@
           "type": "L06",
           "words": ["manager", "sutaffu", "box", "hakobasemashita"],
           "trains": "shieki",
-          "jp": "てんちょうはスタッフにはこをはこばせました",
+          "jp": "店長はスタッフにはこを運ばせました",
           "meaning": {
             "id": "Manajer toko menyuruh staf mengangkut kotak.",
             "en": "The shop manager had the staff carry the boxes."
           },
           "decoys": [
             {
-              "id": "menyuruh membersihkan",
-              "en": "makes (someone) clean"
+              "id": "lembur",
+              "en": "overtime work"
             }
           ],
           "key": "two-213-l06j"
@@ -1477,9 +1475,9 @@
             "id": "Di dekat stasiun sepeda saya dicuri.",
             "en": "My bicycle was stolen near the station."
           },
-          "tokens": ["えき", "の", "ちかく", "で", "じてんしゃ", "を", "ぬすまれました"],
-          "distractors": ["シフト"],
-          "alternatives": [["じてんしゃ", "を", "えき", "の", "ちかく", "で", "ぬすまれました"]],
+          "tokens": ["駅", "の", "近く", "で", "自転車", "を", "盗まれました"],
+          "distractors": ["レジ"],
+          "alternatives": [["自転車", "を", "駅", "の", "近く", "で", "盗まれました"]],
           "key": "two-214-l06"
         },
         {
@@ -1499,15 +1497,15 @@
           "type": "L06",
           "words": ["manager", "sutaffu", "shop", "soujisaseru"],
           "trains": "shieki",
-          "jp": "てんちょうはスタッフにみせをそうじさせます",
+          "jp": "店長はスタッフに店をそうじさせます",
           "meaning": {
             "id": "Manajer toko menyuruh staf membersihkan toko.",
             "en": "The shop manager has the staff clean the shop."
           },
           "decoys": [
             {
-              "id": "kasir",
-              "en": "cash register"
+              "id": "jadwal shift kerja",
+              "en": "work shift"
             }
           ],
           "key": "two-215-l06j"
@@ -1516,7 +1514,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["homeraremashita"],
-          "jp": "ほめられました",
+          "jp": "褒められました",
           "choices": [
             {
               "id": "dipuji",
@@ -1564,7 +1562,7 @@
             "id": "menyuruh mengangkut",
             "en": "made (someone) carry"
           },
-          "choices": ["はこばせました", "なかれました", "こわされました"],
+          "choices": ["運ばせました", "なかれました", "壊されました"],
           "answer": 0,
           "key": "two-233-l04"
         },
@@ -1594,7 +1592,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["okoru-v"],
-          "jp": "おこる",
+          "jp": "怒る",
           "choices": [
             {
               "id": "marah, memarahi",
@@ -1621,15 +1619,15 @@
             "id": "Menurut rumor, katanya kedai ramen itu tutup.",
             "en": "Rumor has it that ramen shop is closing."
           },
-          "tokens": ["うわさ", "では、", "その", "ラーメンや", "は", "へいてん", "らしいです"],
-          "distractors": ["はこばせました"],
+          "tokens": ["うわさ", "では、", "その", "ラーメン屋", "は", "閉店", "らしいです"],
+          "distractors": ["運ばせました"],
           "key": "two-264-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["homeru-v"],
-          "jp": "ほめる",
+          "jp": "褒める",
           "choices": [
             {
               "id": "memuji",
@@ -1652,15 +1650,15 @@
           "type": "L06",
           "words": ["station", "near", "bicycle", "nusumaremashita"],
           "trains": "ukemi-meiwaku",
-          "jp": "えきのちかくでじてんしゃをぬすまれました",
+          "jp": "駅の近くで自転車を盗まれました",
           "meaning": {
             "id": "Di dekat stasiun sepeda saya dicuri.",
             "en": "My bicycle was stolen near the station."
           },
           "decoys": [
             {
-              "id": "jadwal shift kerja",
-              "en": "work shift"
+              "id": "kasir",
+              "en": "cash register"
             }
           ],
           "key": "two-265-l06j"
@@ -1673,7 +1671,7 @@
             "id": "kasir",
             "en": "cash register"
           },
-          "choices": ["レジ", "そうじ", "ざんぎょう"],
+          "choices": ["レジ", "そうじ", "残業"],
           "answer": 0,
           "key": "two-275-l04"
         },
@@ -1681,7 +1679,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["okoru-v"],
-          "jp": "おこる",
+          "jp": "怒る",
           "choices": [
             {
               "id": "marah, memarahi",
@@ -1712,11 +1710,11 @@
             "ネット",
             "によると、",
             "おいしい",
-            "ラーメンや",
+            "ラーメン屋",
             "は",
             "ぎょうれつ",
             "が",
-            "できる",
+            "出来る",
             "らしいよ"
           ],
           "distractors": ["そうじさせます"],
@@ -1726,7 +1724,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["zangyou"],
-          "jp": "ざんぎょう",
+          "jp": "残業",
           "choices": [
             {
               "id": "lembur",
@@ -1752,7 +1750,7 @@
             "id": "dipuji",
             "en": "was praised"
           },
-          "choices": ["ほめられました", "てつだわせました", "こわされました"],
+          "choices": ["褒められました", "手伝わせました", "壊されました"],
           "answer": 0,
           "key": "two-280-l04"
         },
@@ -1787,9 +1785,9 @@
             "id": "Membuat staf bekerja saat lembur.",
             "en": "Making the staff work overtime."
           },
-          "tokens": ["ざんぎょう", "で", "スタッフ", "を", "はたらかせます"],
+          "tokens": ["残業", "で", "スタッフ", "を", "働かせます"],
           "distractors": ["そうじ"],
-          "alternatives": [["スタッフ", "を", "ざんぎょう", "で", "はたらかせます"]],
+          "alternatives": [["スタッフ", "を", "残業", "で", "働かせます"]],
           "key": "two-307-l06"
         },
         {
@@ -1806,8 +1804,8 @@
             "id": "Awannya banyak, dan sepertinya anginnya kencang.",
             "en": "There are lots of clouds, and it looks like the wind is strong."
           },
-          "tokens": ["くも", "が", "おおい", "し、", "かぜ", "が", "つよい", "みたいです"],
-          "distractors": ["ざんぎょう"],
+          "tokens": ["雲", "が", "多い", "し、", "風", "が", "強い", "みたいです"],
+          "distractors": ["レジ"],
           "key": "two-309-l06"
         },
         {
@@ -1837,7 +1835,7 @@
           "type": "L06",
           "words": ["zangyou", "sutaffu", "hatarakasemasu"],
           "trains": "shieki",
-          "jp": "ざんぎょうでスタッフをはたらかせます",
+          "jp": "残業でスタッフを働かせます",
           "meaning": {
             "id": "Membuat staf bekerja saat lembur.",
             "en": "Making the staff work overtime."
@@ -1858,7 +1856,7 @@
             "id": "diajak",
             "en": "was invited"
           },
-          "choices": ["さそわれました", "てつだわせました", "はこばせました"],
+          "choices": ["さそわれました", "手伝わせました", "運ばせました"],
           "answer": 0,
           "key": "two-319-l04"
         },
@@ -1871,16 +1869,16 @@
             "id": "Tampaknya tadi malam turun salju.",
             "en": "Apparently it snowed during the night."
           },
-          "tokens": ["どうやら", "よる", "に", "ゆき", "が", "ふった", "ようです"],
-          "distractors": ["ざんぎょう"],
-          "alternatives": [["ゆき", "が", "どうやら", "よる", "に", "ふった", "ようです"]],
+          "tokens": ["どうやら", "夜", "に", "雪", "が", "降った", "ようです"],
+          "distractors": ["スタッフ"],
+          "alternatives": [["雪", "が", "どうやら", "夜", "に", "降った", "ようです"]],
           "key": "two-310-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["zangyou"],
-          "jp": "ざんぎょう",
+          "jp": "残業",
           "choices": [
             {
               "id": "lembur",
@@ -1928,7 +1926,7 @@
             "id": "stok barang",
             "en": "inventory, stock"
           },
-          "choices": ["ざいこ", "そうじ", "ざんぎょう"],
+          "choices": ["ざいこ", "そうじ", "残業"],
           "answer": 0,
           "key": "two-324-l04"
         },
@@ -1936,7 +1934,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["homeru-v"],
-          "jp": "ほめる",
+          "jp": "褒める",
           "choices": [
             {
               "id": "memuji",
@@ -1958,7 +1956,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["okoraremashita"],
-          "jp": "おこられました",
+          "jp": "怒られました",
           "choices": [
             {
               "id": "dimarahi",
@@ -1985,8 +1983,8 @@
             "id": "Hari ini kafenya sepertinya sedang sepi lengang.",
             "en": "Today the café seems uncrowded."
           },
-          "tokens": ["きょう", "の", "カフェ", "は", "すいている", "ようです"],
-          "distractors": ["ざんぎょう"],
+          "tokens": ["今日", "の", "カフェ", "は", "空いている", "ようです"],
+          "distractors": ["残業"],
           "key": "two-359-l06"
         },
         {
@@ -2009,8 +2007,8 @@
             "id": "Katanya kedai ramen itu sungguh enak (mendengar dari orang lain).",
             "en": "I heard that ramen shop is truly delicious."
           },
-          "tokens": ["その", "ラーメンや", "は", "ほんとうに", "おいしい", "そうです"],
-          "distractors": ["ざんぎょう"],
+          "tokens": ["その", "ラーメン屋", "は", "ほんとうに", "おいしい", "そうです"],
+          "distractors": ["シフト"],
           "key": "two-360-l06"
         },
         {
@@ -2045,7 +2043,7 @@
             "en": "Since there is a long line, it seems truly delicious."
           },
           "tokens": ["ぎょうれつ", "が", "ある", "から、", "ほんとうに", "おいしい", "みたいです"],
-          "distractors": ["はこばせました"],
+          "distractors": ["運ばせました"],
           "key": "two-361-l06"
         },
         {
@@ -2084,8 +2082,8 @@
             "id": "Tampaknya acara besok juga katanya bakal ramai.",
             "en": "Apparently tomorrow's event is also going to be crowded."
           },
-          "tokens": ["どうやら", "あした", "の", "イベント", "も", "こむ", "らしいです"],
-          "distractors": ["シフト"],
+          "tokens": ["どうやら", "明日", "の", "イベント", "も", "こむ", "らしいです"],
+          "distractors": ["スタッフ"],
           "key": "two-362-l06"
         },
         {
@@ -2096,7 +2094,7 @@
             "id": "marah, memarahi",
             "en": "to get angry, to scold"
           },
-          "choices": ["おこる", "まかせる", "わる"],
+          "choices": ["怒る", "まかせる", "割る"],
           "answer": 0,
           "key": "two-375-l04"
         },
@@ -2183,7 +2181,7 @@
                 {
                   "pattern": "shieki",
                   "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                  "jp": "てんちょうはスタッフにはこをはこばせました",
+                  "jp": "店長はスタッフにはこを運ばせました",
                   "meaning": {
                     "id": "Manajer toko menyuruh staf mengangkut kotak.",
                     "en": "The shop manager had the staff carry the boxes."
@@ -2192,7 +2190,7 @@
                 {
                   "pattern": "shieki",
                   "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-                  "jp": "てんちょうはスタッフにみせをそうじさせます",
+                  "jp": "店長はスタッフに店をそうじさせます",
                   "meaning": {
                     "id": "Manajer toko menyuruh staf membersihkan toko.",
                     "en": "The shop manager has the staff clean the shop."
@@ -2360,7 +2358,7 @@
           "accept": [
             "^(?:おいしそう|美味しそう)(?:もも|桃)は(?:おかやま|岡山)で(?:つくられています|作られています)$"
           ],
-          "example": "おいしそうももはおかやまでつくられています",
+          "example": "美味しそう桃は岡山で作られています",
           "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"]
         },
         {
@@ -2374,7 +2372,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:すたっふ)に(?:みせ|店)を(?:そうじさせます|掃除させます)$"
           ],
-          "example": "てんちょうはスタッフにみせをそうじさせます",
+          "example": "店長はスタッフに店をそうじさせます",
           "words": ["manager", "sutaffu", "shop", "soujisaseru"]
         },
         {
@@ -2388,7 +2386,7 @@
           "accept": [
             "^(?:びじゅつかん|美術館)で(?:いべんと)が(?:ひらかれています|開かれています)$"
           ],
-          "example": "びじゅつかんでイベントがひらかれています",
+          "example": "びじゅつかんでイベントが開かれています",
           "words": ["bijutsukan", "ibento", "hirakareteimasu"]
         },
         {
@@ -2405,15 +2403,15 @@
             "id": "Jangan-jangan sepertinya mau ada petir.",
             "en": "It seems thunder might be coming."
           },
-          "tokens": ["もしかしたら", "かみなり", "が", "くる", "みたいです"],
-          "distractors": ["せかいじゅう"],
+          "tokens": ["もしかしたら", "かみなり", "が", "来る", "みたいです"],
+          "distractors": ["スタッフ"],
           "key": "three-408-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["hirakareteimasu"],
-          "jp": "ひらかれています",
+          "jp": "開かれています",
           "choices": [
             {
               "id": "diadakan (pasif fakta)",
@@ -2440,8 +2438,8 @@
             "id": "Kotak ini ringan dan mudah dibawa.",
             "en": "This box is light and easy to carry."
           },
-          "tokens": ["この", "はこ", "は", "かるい", "し、", "もちやすい", "です"],
-          "distractors": ["しられています"],
+          "tokens": ["この", "はこ", "は", "軽い", "し、", "持ちやすい", "です"],
+          "distractors": ["開かれています"],
           "key": "three-411-l06"
         },
         {
@@ -2453,8 +2451,8 @@
             "id": "Kotak yang berat sulit dibawa.",
             "en": "A heavy box is hard to carry."
           },
-          "tokens": ["おもい", "はこ", "は", "もちにくい", "です"],
-          "distractors": ["ひらかれています"],
+          "tokens": ["重い", "はこ", "は", "持ちにくい", "です"],
+          "distractors": ["知られています"],
           "key": "three-425-l06"
         },
         {
@@ -2465,7 +2463,7 @@
             "id": "dibuat (pasif fakta)",
             "en": "is made / produced"
           },
-          "choices": ["つくられています", "しられています", "ちょきんしています"],
+          "choices": ["作られています", "知られています", "貯金しています"],
           "answer": 0,
           "key": "three-434-l04"
         },
@@ -2479,7 +2477,7 @@
             "en": "The size is a perfect fit and comfortable to wear."
           },
           "tokens": ["サイズ", "が", "ぴったり", "で、", "はきやすい", "です"],
-          "distractors": ["しられています"],
+          "distractors": ["知られています"],
           "key": "three-426-l06"
         },
         {
@@ -2488,11 +2486,11 @@
           "words": ["homework", "wasurete", "teacher", "shikararemashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "tameni-noni"],
-          "jp": "しゅくだいをわすれて、せんせいにしかられました",
+          "jp": "しゅくだいを忘れて、先生にしかられました",
           "choices": [
-            "しゅくだいをわすれて、せんせいにしかられました",
-            "せんせいにおこられました",
-            "もくひょうのために、しゅくだいをまいにちべんきょうします"
+            "しゅくだいを忘れて、先生にしかられました",
+            "先生に怒られました",
+            "もくひょうのために、しゅくだいを毎日勉強します"
           ],
           "answer": 0,
           "key": "three-456-l02j"
@@ -2505,15 +2503,15 @@
             "id": "Saya lebih suka selai manis daripada selai asam.",
             "en": "I liked the sweet jam better than the sour jam."
           },
-          "tokens": ["すっぱい", "ジャム", "より", "あまい", "ジャム", "が", "きにいりました"],
-          "distractors": ["つくられています"],
+          "tokens": ["すっぱい", "ジャム", "より", "甘い", "ジャム", "が", "気に入りました"],
+          "distractors": ["知られています"],
           "key": "three-427-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["hirakareteimasu"],
-          "jp": "ひらかれています",
+          "jp": "開かれています",
           "choices": [
             {
               "id": "diadakan (pasif fakta)",
@@ -2539,7 +2537,7 @@
             "id": "di seluruh dunia",
             "en": "around the world"
           },
-          "choices": ["せかいじゅう", "きょうりょく", "ざんぎょう"],
+          "choices": ["せかいじゅう", "きょうりょく", "残業"],
           "answer": 0,
           "key": "three-438-l04"
         },
@@ -2561,9 +2559,9 @@
             "id": "Katanya malam ini ada festival di Okayama.",
             "en": "I heard there is a festival in Okayama tonight."
           },
-          "tokens": ["こんばん", "おかやま", "で", "まつり", "が", "ある", "そうです"],
-          "distractors": ["つくられています"],
-          "alternatives": [["まつり", "が", "こんばん", "おかやま", "で", "ある", "そうです"]],
+          "tokens": ["こんばん", "岡山", "で", "祭り", "が", "ある", "そうです"],
+          "distractors": ["スタッフ"],
+          "alternatives": [["祭り", "が", "こんばん", "岡山", "で", "ある", "そうです"]],
           "key": "three-428-l06"
         },
         {
@@ -2574,7 +2572,7 @@
             "id": "diadakan (pasif fakta)",
             "en": "is held"
           },
-          "choices": ["ひらかれています", "しられています", "かよっています"],
+          "choices": ["開かれています", "知られています", "通っています"],
           "answer": 0,
           "key": "three-436-l04"
         },
@@ -2609,15 +2607,15 @@
             "id": "Menurut prakiraan cuaca, katanya besok angin topan datang.",
             "en": "According to the weather forecast, a typhoon is coming tomorrow."
           },
-          "tokens": ["てんきよほう", "によると、", "あした", "たいふう", "が", "くる", "そうです"],
-          "distractors": ["つくられています"],
+          "tokens": ["天気予報", "によると、", "明日", "たいふう", "が", "来る", "そうです"],
+          "distractors": ["開かれています"],
           "key": "three-466-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["aishite-rarete"],
-          "jp": "しられています",
+          "jp": "知られています",
           "choices": [
             {
               "id": "dikenal (pasif fakta)",
@@ -2644,7 +2642,7 @@
             "id": "Menurut berita, katanya suhu udara akan turun.",
             "en": "According to the news, the temperature will drop."
           },
-          "tokens": ["ニュース", "によると、", "きおん", "が", "さがる", "そうです"],
+          "tokens": ["ニュース", "によると、", "気温", "が", "下がる", "そうです"],
           "distractors": ["せかいじゅう"],
           "key": "three-467-l06"
         },
@@ -2656,7 +2654,7 @@
             "id": "memuji",
             "en": "to praise"
           },
-          "choices": ["ほめる", "まかせる", "わる"],
+          "choices": ["褒める", "まかせる", "割る"],
           "answer": 0,
           "key": "three-476-l04"
         },
@@ -2672,14 +2670,14 @@
           "tokens": [
             "びぜんやき",
             "は",
-            "われやすい",
+            "割れやすい",
             "から、",
             "ふくろ",
             "に",
-            "おいて",
+            "置いて",
             "あります"
           ],
-          "distractors": ["しられています"],
+          "distractors": ["作られています"],
           "key": "three-468-l06"
         },
         {
@@ -2747,7 +2745,7 @@
             "id": "menegur, memarahi",
             "en": "to scold"
           },
-          "choices": ["しかる", "まかせる", "わる"],
+          "choices": ["しかる", "まかせる", "割る"],
           "answer": 0,
           "key": "three-480-l04"
         },
@@ -2755,7 +2753,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["aishite-rarete"],
-          "jp": "しられています",
+          "jp": "知られています",
           "choices": [
             {
               "id": "dikenal (pasif fakta)",
@@ -2777,7 +2775,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["hayai-early"],
-          "jp": "はやい",
+          "jp": "早い",
           "choices": [
             {
               "id": "lebih awal, cepat (waktu)",
@@ -2803,7 +2801,7 @@
             "id": "dimarahi",
             "en": "was scolded"
           },
-          "choices": ["おこられました", "てつだわせました", "こわされました"],
+          "choices": ["怒られました", "手伝わせました", "壊されました"],
           "answer": 0,
           "key": "three-484-l04"
         }
@@ -2888,7 +2886,7 @@
             {
               "pattern": "ukemi-de",
               "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-              "jp": "おいしそうももはおかやまでつくられています",
+              "jp": "美味しそう桃は岡山で作られています",
               "meaning": {
                 "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                 "en": "Delicious-looking peaches are produced in Okayama."
@@ -2897,7 +2895,7 @@
             {
               "pattern": "shieki",
               "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-              "jp": "てんちょうはスタッフにはこをはこばせました",
+              "jp": "店長はスタッフにはこを運ばせました",
               "meaning": {
                 "id": "Manajer toko menyuruh staf mengangkut kotak.",
                 "en": "The shop manager had the staff carry the boxes."
@@ -2909,7 +2907,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-                "jp": "おいしそうももはおかやまでつくられています",
+                "jp": "美味しそう桃は岡山で作られています",
                 "meaning": {
                   "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                   "en": "Delicious-looking peaches are produced in Okayama."
@@ -2918,7 +2916,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
+                "jp": "店長はスタッフにはこを運ばせました",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf mengangkut kotak.",
                   "en": "The shop manager had the staff carry the boxes."
@@ -2929,7 +2927,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-                "jp": "びじゅつかんでイベントがひらかれています",
+                "jp": "びじゅつかんでイベントが開かれています",
                 "meaning": {
                   "id": "Di museum seni sedang diadakan acara.",
                   "en": "An event is being held at the art museum."
@@ -2938,7 +2936,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
+                "jp": "店長はスタッフにはこを運ばせました",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf mengangkut kotak.",
                   "en": "The shop manager had the staff carry the boxes."
@@ -2949,7 +2947,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-                "jp": "おいしそうももはおかやまでつくられています",
+                "jp": "美味しそう桃は岡山で作られています",
                 "meaning": {
                   "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                   "en": "Delicious-looking peaches are produced in Okayama."
@@ -2958,7 +2956,7 @@
               {
                 "pattern": "shieki",
                 "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-                "jp": "ざんぎょうでスタッフをはたらかせます",
+                "jp": "残業でスタッフを働かせます",
                 "meaning": {
                   "id": "Membuat staf bekerja saat lembur.",
                   "en": "Making the staff work overtime."
@@ -2978,7 +2976,7 @@
           "accept": [
             "^(?:びぜんやき|備前焼)は(?:せかいじゅう|世界中)で(?:しられています|知られています)$"
           ],
-          "example": "びぜんやきはせかいじゅうでしられています",
+          "example": "びぜんやきはせかいじゅうで知られています",
           "words": ["bizenyaki", "sekaijuu", "aishite-rarete"]
         },
         {
@@ -2992,7 +2990,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:すたっふ)に(?:はこ|箱)を(?:はこばせました|運ばせました)$"
           ],
-          "example": "てんちょうはスタッフにはこをはこばせました",
+          "example": "店長はスタッフにはこを運ばせました",
           "words": ["manager", "sutaffu", "box", "hakobasemashita"]
         },
         {
@@ -3002,7 +3000,7 @@
             {
               "pattern": "shieki",
               "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-              "jp": "てんちょうはスタッフにみせをそうじさせます",
+              "jp": "店長はスタッフに店をそうじさせます",
               "meaning": {
                 "id": "Manajer toko menyuruh staf membersihkan toko.",
                 "en": "The shop manager has the staff clean the shop."
@@ -3011,7 +3009,7 @@
             {
               "pattern": "ukemi-de",
               "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-              "jp": "びぜんやきはせかいじゅうでしられています",
+              "jp": "びぜんやきはせかいじゅうで知られています",
               "meaning": {
                 "id": "Keramik Bizen dikenal di seluruh dunia.",
                 "en": "Bizen pottery is known around the world."
@@ -3023,7 +3021,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-                "jp": "てんちょうはスタッフにみせをそうじさせます",
+                "jp": "店長はスタッフに店をそうじさせます",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf membersihkan toko.",
                   "en": "The shop manager has the staff clean the shop."
@@ -3032,7 +3030,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-                "jp": "びぜんやきはせかいじゅうでしられています",
+                "jp": "びぜんやきはせかいじゅうで知られています",
                 "meaning": {
                   "id": "Keramik Bizen dikenal di seluruh dunia.",
                   "en": "Bizen pottery is known around the world."
@@ -3043,7 +3041,7 @@
               {
                 "pattern": "shieki",
                 "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-                "jp": "ざんぎょうでスタッフをはたらかせます",
+                "jp": "残業でスタッフを働かせます",
                 "meaning": {
                   "id": "Membuat staf bekerja saat lembur.",
                   "en": "Making the staff work overtime."
@@ -3052,7 +3050,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-                "jp": "びぜんやきはせかいじゅうでしられています",
+                "jp": "びぜんやきはせかいじゅうで知られています",
                 "meaning": {
                   "id": "Keramik Bizen dikenal di seluruh dunia.",
                   "en": "Bizen pottery is known around the world."
@@ -3063,7 +3061,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-                "jp": "てんちょうはスタッフにみせをそうじさせます",
+                "jp": "店長はスタッフに店をそうじさせます",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf membersihkan toko.",
                   "en": "The shop manager has the staff clean the shop."
@@ -3072,7 +3070,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-                "jp": "びじゅつかんでイベントがひらかれています",
+                "jp": "びじゅつかんでイベントが開かれています",
                 "meaning": {
                   "id": "Di museum seni sedang diadakan acara.",
                   "en": "An event is being held at the art museum."
@@ -3092,7 +3090,7 @@
           "accept": [
             "^(?:びじゅつかん|美術館)で(?:いべんと)が(?:ひらかれています|開かれています)$"
           ],
-          "example": "びじゅつかんでイベントがひらかれています",
+          "example": "びじゅつかんでイベントが開かれています",
           "words": ["bijutsukan", "ibento", "hirakareteimasu"]
         },
         {
@@ -3106,7 +3104,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:わたし|ぼく|僕|私)に(?:れじ)を(?:てつだわせました|手伝わせました)$"
           ],
-          "example": "てんちょうはわたしにレジをてつだわせました",
+          "example": "店長は私にレジを手伝わせました",
           "words": ["manager", "self", "reji", "tetsudawasemashita"]
         },
         {
@@ -3236,8 +3234,8 @@
             "id": "Buah persik ini kelihatannya manis.",
             "en": "This peach looks sweet."
           },
-          "tokens": ["この", "もも", "は", "あまそう", "です"],
-          "distractors": ["つくられています"],
+          "tokens": ["この", "桃", "は", "甘そう", "です"],
+          "distractors": ["開かれています"],
           "key": "four-521-l06"
         },
         {
@@ -3250,7 +3248,7 @@
             "en": "The design of that Bizen pottery looks good."
           },
           "tokens": ["びぜんやき", "の", "デザイン", "が", "よさそう", "です"],
-          "distractors": ["つくられています"],
+          "distractors": ["作られています"],
           "key": "four-535-l06"
         },
         {
@@ -3261,7 +3259,7 @@
             "id": "dikenal (pasif fakta)",
             "en": "is known"
           },
-          "choices": ["しられています", "ひらかれています", "かよっています"],
+          "choices": ["知られています", "開かれています", "通っています"],
           "answer": 0,
           "key": "four-536-l04"
         },
@@ -3270,12 +3268,12 @@
           "type": "L02",
           "words": ["teacher", "homeraremashita", "hotto-shimashita"],
           "trains": "ukemi",
-          "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにほめられましたから、ほっとしました",
+          "choiceTrains": ["ukemi", "ukemi-meiwaku"],
+          "jp": "先生に褒められましたから、ほっとしました",
           "choices": [
-            "せんせいにほめられましたから、ほっとしました",
-            "しゅくだいをわすれて、せんせいにしかられました",
-            "ともだちにまつりへさそわれました"
+            "先生に褒められましたから、ほっとしました",
+            "先生に褒められました",
+            "雨に降られましたから、全部ぬれました"
           ],
           "answer": 0,
           "key": "four-558-l02j"
@@ -3284,7 +3282,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["tetsudawasemashita"],
-          "jp": "てつだわせました",
+          "jp": "手伝わせました",
           "choices": [
             {
               "id": "menyuruh membantu",
@@ -3311,8 +3309,8 @@
             "id": "Kibidango-nya empuk dan kelihatannya manis.",
             "en": "The kibidango is soft and looks sweet."
           },
-          "tokens": ["きびだんご", "は", "やわらかい", "し、", "あまそう", "です"],
-          "distractors": ["ひらかれています"],
+          "tokens": ["きびだんご", "は", "やわらかい", "し、", "甘そう", "です"],
+          "distractors": ["開かれています"],
           "key": "four-537-l06"
         },
         {
@@ -3323,7 +3321,7 @@
             "id": "lebih awal, cepat (waktu)",
             "en": "early"
           },
-          "choices": ["はやい", "ひどい", "やわらかい"],
+          "choices": ["早い", "ひどい", "やわらかい"],
           "answer": 0,
           "key": "four-538-l04"
         },
@@ -3353,7 +3351,7 @@
           "kind": "drill",
           "type": "L03",
           "words": ["hatarakasemasu"],
-          "jp": "はたらかせます",
+          "jp": "働かせます",
           "choices": [
             {
               "id": "menyuruh bekerja",
@@ -3380,8 +3378,8 @@
             "id": "Kotak itu kelihatannya berat.",
             "en": "That box looks heavy."
           },
-          "tokens": ["その", "はこ", "は", "おもそう", "です"],
-          "distractors": ["スタッフ"],
+          "tokens": ["その", "はこ", "は", "重そう", "です"],
+          "distractors": ["知られています"],
           "key": "four-539-l06"
         },
         {
@@ -3392,7 +3390,7 @@
             "id": "menyuruh membantu",
             "en": "made (someone) help"
           },
-          "choices": ["てつだわせました", "はこばせました", "おされました"],
+          "choices": ["手伝わせました", "運ばせました", "おされました"],
           "answer": 0,
           "key": "four-540-l04"
         },
@@ -3400,8 +3398,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["tsukurareteimasu"],
-          "jp": "つくられています",
-          "choices": ["つくられています", "しられています", "ちょきんしています"],
+          "jp": "作られています",
+          "choices": ["作られています", "知られています", "貯金しています"],
           "answer": 0,
           "key": "four-562-l02j"
         }
@@ -3460,7 +3458,7 @@
           "accept": [
             "^(?:びじゅつかん|美術館)で(?:いべんと)が(?:ひらかれています|開かれています)$"
           ],
-          "example": "びじゅつかんでイベントがひらかれています",
+          "example": "びじゅつかんでイベントが開かれています",
           "words": ["bijutsukan", "ibento", "hirakareteimasu"]
         },
         {
@@ -3474,7 +3472,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:わたし|ぼく|僕|私)に(?:れじ)を(?:てつだわせました|手伝わせました)$"
           ],
-          "example": "てんちょうはわたしにレジをてつだわせました",
+          "example": "店長は私にレジを手伝わせました",
           "words": ["manager", "self", "reji", "tetsudawasemashita"]
         },
         {
@@ -3488,7 +3486,7 @@
           "accept": [
             "^(?:おいしそう|美味しそう)(?:もも|桃)は(?:おかやま|岡山)で(?:つくられています|作られています)$"
           ],
-          "example": "おいしそうももはおかやまでつくられています",
+          "example": "美味しそう桃は岡山で作られています",
           "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"]
         },
         {
@@ -3502,7 +3500,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:すたっふ)に(?:みせ|店)を(?:そうじさせます|掃除させます)$"
           ],
-          "example": "てんちょうはスタッフにみせをそうじさせます",
+          "example": "店長はスタッフに店をそうじさせます",
           "words": ["manager", "sutaffu", "shop", "soujisaseru"]
         },
         {
@@ -3512,7 +3510,7 @@
             {
               "pattern": "ukemi-de",
               "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-              "jp": "おいしそうももはおかやまでつくられています",
+              "jp": "美味しそう桃は岡山で作られています",
               "meaning": {
                 "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                 "en": "Delicious-looking peaches are produced in Okayama."
@@ -3521,7 +3519,7 @@
             {
               "pattern": "shieki",
               "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-              "jp": "てんちょうはスタッフにみせをそうじさせます",
+              "jp": "店長はスタッフに店をそうじさせます",
               "meaning": {
                 "id": "Manajer toko menyuruh staf membersihkan toko.",
                 "en": "The shop manager has the staff clean the shop."
@@ -3533,7 +3531,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-                "jp": "おいしそうももはおかやまでつくられています",
+                "jp": "美味しそう桃は岡山で作られています",
                 "meaning": {
                   "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                   "en": "Delicious-looking peaches are produced in Okayama."
@@ -3542,7 +3540,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-                "jp": "てんちょうはスタッフにみせをそうじさせます",
+                "jp": "店長はスタッフに店をそうじさせます",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf membersihkan toko.",
                   "en": "The shop manager has the staff clean the shop."
@@ -3553,7 +3551,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-                "jp": "びじゅつかんでイベントがひらかれています",
+                "jp": "びじゅつかんでイベントが開かれています",
                 "meaning": {
                   "id": "Di museum seni sedang diadakan acara.",
                   "en": "An event is being held at the art museum."
@@ -3562,7 +3560,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "shop", "soujisaseru"],
-                "jp": "てんちょうはスタッフにみせをそうじさせます",
+                "jp": "店長はスタッフに店をそうじさせます",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf membersihkan toko.",
                   "en": "The shop manager has the staff clean the shop."
@@ -3573,7 +3571,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"],
-                "jp": "おいしそうももはおかやまでつくられています",
+                "jp": "美味しそう桃は岡山で作られています",
                 "meaning": {
                   "id": "Buah persik yang kelihatan enak dibuat/dihasilkan di Okayama.",
                   "en": "Delicious-looking peaches are produced in Okayama."
@@ -3582,7 +3580,7 @@
               {
                 "pattern": "shieki",
                 "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-                "jp": "ざんぎょうでスタッフをはたらかせます",
+                "jp": "残業でスタッフを働かせます",
                 "meaning": {
                   "id": "Membuat staf bekerja saat lembur.",
                   "en": "Making the staff work overtime."
@@ -3600,8 +3598,8 @@
             "id": "Barang ini harganya terlalu mahal.",
             "en": "This item is too expensive."
           },
-          "tokens": ["この", "しなもの", "は", "ねだん", "が", "たかすぎます"],
-          "distractors": ["つくられています"],
+          "tokens": ["この", "品物", "は", "ねだん", "が", "高すぎます"],
+          "distractors": ["びじゅつかん"],
           "key": "palm-576-l06"
         },
         {
@@ -3634,7 +3632,7 @@
             "id": "menyuruh bekerja",
             "en": "makes (someone) work"
           },
-          "choices": ["はたらかせます", "まかせます", "やくにたちます"],
+          "choices": ["働かせます", "まかせます", "やくにたちます"],
           "answer": 0,
           "key": "palm-587-l04"
         },
@@ -3647,8 +3645,8 @@
             "id": "Saya terlalu banyak makan kibidango.",
             "en": "I ate too much kibidango."
           },
-          "tokens": ["きびだんご", "を", "たべすぎました"],
-          "distractors": ["びじゅつかん"],
+          "tokens": ["きびだんご", "を", "食べすぎました"],
+          "distractors": ["知られています"],
           "key": "palm-577-l06"
         },
         {
@@ -3657,11 +3655,11 @@
           "words": ["teacher", "okoraremashita"],
           "trains": "ukemi",
           "choiceTrains": ["ukemi", "ukemi"],
-          "jp": "せんせいにおこられました",
+          "jp": "先生に怒られました",
           "choices": [
-            "せんせいにおこられました",
-            "せんせいにほめられましたから、ほっとしました",
-            "せんせいにほめられました"
+            "先生に怒られました",
+            "先生に褒められましたから、ほっとしました",
+            "しゅくだいを忘れて、先生にしかられました"
           ],
           "answer": 0,
           "key": "palm-585-l02j"
@@ -3696,7 +3694,7 @@
             "id": "mempercayakan, menyerahkan tugas",
             "en": "to entrust, to leave to someone"
           },
-          "choices": ["まかせる", "わる", "ほめる"],
+          "choices": ["まかせる", "割る", "褒める"],
           "answer": 0,
           "key": "palm-592-l04"
         }
@@ -3740,7 +3738,7 @@
           "accept": [
             "^(?:おいしそう|美味しそう)(?:もも|桃)は(?:おかやま|岡山)で(?:つくられています|作られています)$"
           ],
-          "example": "おいしそうももはおかやまでつくられています",
+          "example": "美味しそう桃は岡山で作られています",
           "words": ["oishisou", "momo", "okayama", "tsukurareteimasu"]
         },
         {
@@ -3754,7 +3752,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:すたっふ)に(?:みせ|店)を(?:そうじさせます|掃除させます)$"
           ],
-          "example": "てんちょうはスタッフにみせをそうじさせます",
+          "example": "店長はスタッフに店をそうじさせます",
           "words": ["manager", "sutaffu", "shop", "soujisaseru"]
         },
         {
@@ -3768,7 +3766,7 @@
           "accept": [
             "^(?:びぜんやき|備前焼)は(?:せかいじゅう|世界中)で(?:しられています|知られています)$"
           ],
-          "example": "びぜんやきはせかいじゅうでしられています",
+          "example": "びぜんやきはせかいじゅうで知られています",
           "words": ["bizenyaki", "sekaijuu", "aishite-rarete"]
         },
         {
@@ -3782,7 +3780,7 @@
           "accept": [
             "^(?:てんちょう|店長)は(?:すたっふ)に(?:はこ|箱)を(?:はこばせました|運ばせました)$"
           ],
-          "example": "てんちょうはスタッフにはこをはこばせました",
+          "example": "店長はスタッフにはこを運ばせました",
           "words": ["manager", "sutaffu", "box", "hakobasemashita"]
         },
         {
@@ -3792,7 +3790,7 @@
             {
               "pattern": "shieki",
               "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-              "jp": "てんちょうはスタッフにはこをはこばせました",
+              "jp": "店長はスタッフにはこを運ばせました",
               "meaning": {
                 "id": "Manajer toko menyuruh staf mengangkut kotak.",
                 "en": "The shop manager had the staff carry the boxes."
@@ -3801,7 +3799,7 @@
             {
               "pattern": "ukemi-de",
               "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-              "jp": "びじゅつかんでイベントがひらかれています",
+              "jp": "びじゅつかんでイベントが開かれています",
               "meaning": {
                 "id": "Di museum seni sedang diadakan acara.",
                 "en": "An event is being held at the art museum."
@@ -3813,7 +3811,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
+                "jp": "店長はスタッフにはこを運ばせました",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf mengangkut kotak.",
                   "en": "The shop manager had the staff carry the boxes."
@@ -3822,7 +3820,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-                "jp": "びじゅつかんでイベントがひらかれています",
+                "jp": "びじゅつかんでイベントが開かれています",
                 "meaning": {
                   "id": "Di museum seni sedang diadakan acara.",
                   "en": "An event is being held at the art museum."
@@ -3833,7 +3831,7 @@
               {
                 "pattern": "shieki",
                 "words": ["zangyou", "sutaffu", "hatarakasemasu"],
-                "jp": "ざんぎょうでスタッフをはたらかせます",
+                "jp": "残業でスタッフを働かせます",
                 "meaning": {
                   "id": "Membuat staf bekerja saat lembur.",
                   "en": "Making the staff work overtime."
@@ -3842,7 +3840,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bijutsukan", "ibento", "hirakareteimasu"],
-                "jp": "びじゅつかんでイベントがひらかれています",
+                "jp": "びじゅつかんでイベントが開かれています",
                 "meaning": {
                   "id": "Di museum seni sedang diadakan acara.",
                   "en": "An event is being held at the art museum."
@@ -3853,7 +3851,7 @@
               {
                 "pattern": "shieki",
                 "words": ["manager", "sutaffu", "box", "hakobasemashita"],
-                "jp": "てんちょうはスタッフにはこをはこばせました",
+                "jp": "店長はスタッフにはこを運ばせました",
                 "meaning": {
                   "id": "Manajer toko menyuruh staf mengangkut kotak.",
                   "en": "The shop manager had the staff carry the boxes."
@@ -3862,7 +3860,7 @@
               {
                 "pattern": "ukemi-de",
                 "words": ["bizenyaki", "sekaijuu", "aishite-rarete"],
-                "jp": "びぜんやきはせかいじゅうでしられています",
+                "jp": "びぜんやきはせかいじゅうで知られています",
                 "meaning": {
                   "id": "Keramik Bizen dikenal di seluruh dunia.",
                   "en": "Bizen pottery is known around the world."
@@ -3905,9 +3903,9 @@
             "id": "Manajer toko menyuruh saya membantu di kasir.",
             "en": "The shop manager had me help at the register."
           },
-          "tokens": ["てんちょう", "は", "わたし", "に", "レジ", "を", "てつだわせました"],
-          "distractors": ["しられています"],
-          "alternatives": [["てんちょう", "は", "レジ", "を", "わたし", "に", "てつだわせました"]],
+          "tokens": ["店長", "は", "私", "に", "レジ", "を", "手伝わせました"],
+          "distractors": ["作られています"],
+          "alternatives": [["店長", "は", "レジ", "を", "私", "に", "手伝わせました"]],
           "key": "review-605-l06"
         },
         {
@@ -3918,7 +3916,7 @@
             "id": "mempercayakan (sopan)",
             "en": "entrust to (polite)"
           },
-          "choices": ["まかせます", "はたらかせます", "れんしゅうします"],
+          "choices": ["まかせます", "働かせます", "れんしゅうします"],
           "answer": 0,
           "key": "review-607-l04"
         },
@@ -3926,7 +3924,7 @@
           "kind": "drill",
           "type": "L02",
           "words": ["hayai-early"],
-          "jp": "はやい",
+          "jp": "早い",
           "choices": [
             {
               "id": "lebih awal, cepat (waktu)",
@@ -3953,8 +3951,8 @@
             "id": "Jeli ini agak terlalu manis.",
             "en": "This jelly is a bit too sweet."
           },
-          "tokens": ["この", "ゼリー", "は", "ちょっと", "あますぎます"],
-          "distractors": ["つくられています"],
+          "tokens": ["この", "ゼリー", "は", "ちょっと", "甘すぎます"],
+          "distractors": ["作られています"],
           "key": "review-610-l06"
         }
       ],
