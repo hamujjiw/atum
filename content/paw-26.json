@@ -375,106 +375,6 @@
       ],
       "exercises": [
         {
-          "key": "hoshii-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "hoshii",
-              "words": ["self", "new", "camera", "want-thing"],
-              "jp": "わたしはあたらしいカメラがほしいです",
-              "meaning": {
-                "id": "Saya ingin kamera baru.",
-                "en": "I want a new camera."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hoshii",
-                "words": ["self", "new", "camera", "want-thing"],
-                "jp": "わたしはあたらしいカメラがほしいです",
-                "meaning": {
-                  "id": "Saya ingin kamera baru.",
-                  "en": "I want a new camera."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hoshii",
-                "words": ["birthday", "present", "want-thing"],
-                "jp": "たんじょうびにプレゼントがほしいです",
-                "meaning": {
-                  "id": "Saat ulang tahun saya ingin hadiah.",
-                  "en": "I want a present for my birthday."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hoshii",
-                "words": ["now-t", "hours-time", "want-thing"],
-                "jp": "いまじかんがほしいです",
-                "meaning": {
-                  "id": "Sekarang saya ingin waktu luang.",
-                  "en": "I want some time right now."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "hoshii-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "hoshii",
-              "words": ["now-t", "most", "want-thing"],
-              "jp": "いまなにがいちばんほしいですか",
-              "meaning": {
-                "id": "Sekarang apa yang paling kamu inginkan?",
-                "en": "What do you want most right now?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hoshii",
-                "words": ["now-t", "most", "want-thing"],
-                "jp": "いまなにがいちばんほしいですか",
-                "meaning": {
-                  "id": "Sekarang apa yang paling kamu inginkan?",
-                  "en": "What do you want most right now?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hoshii",
-                "words": ["now-t", "hours-time", "want-thing"],
-                "jp": "いまじかんがほしいです",
-                "meaning": {
-                  "id": "Sekarang saya ingin waktu luang.",
-                  "en": "I want some time right now."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hoshii",
-                "words": ["birthday", "present", "want-thing"],
-                "jp": "たんじょうびにプレゼントがほしいです",
-                "meaning": {
-                  "id": "Saat ulang tahun saya ingin hadiah.",
-                  "en": "I want a present for my birthday."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-yama",
           "kind": "carrier",
           "target": "mountain",
@@ -534,24 +434,39 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["now-t", "letter", "write-te-imasu"],
-          "jp": "いまてがみをかいています",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", null],
+          "jp": "いいえ、しりません",
           "choices": [
             {
-              "id": "Sekarang saya sedang menulis surat.",
-              "en": "I am writing a letter now."
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
             },
             {
-              "id": "Ibu saya sedang minum teh.",
-              "en": "My mother is drinking tea."
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
             },
             {
-              "id": "Di luar sedang turun salju.",
-              "en": "It is snowing outside."
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
             }
           ],
           "answer": 0,
           "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["now-t", "letter", "write-te-imasu"],
+          "trains": "te-imasu",
+          "meaning": {
+            "id": "Sekarang saya sedang menulis surat.",
+            "en": "I am writing a letter now."
+          },
+          "tokens": ["いま", "てがみ", "を", "かいています"],
+          "distractors": ["けしき"],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
@@ -577,8 +492,87 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["younger-brother", "room", "manga", "read-te-imasu"],
+          "trains": "te-imasu",
+          "meaning": {
+            "id": "Adik laki-laki saya sedang membaca manga di kamar.",
+            "en": "My younger brother is reading manga in his room."
+          },
+          "before": "おとうと",
+          "after": "へやでまんがをよんでいます",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-11-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "wakaru"],
+          "jp": "はい、しっています",
+          "choices": [
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            },
+            {
+              "id": "Apakah kamu tahu toko buku itu?",
+              "en": "Do you know that bookstore?"
+            },
+            {
+              "id": "Ya, saya mengerti sedikit.",
+              "en": "Yes, I understand a little."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", null],
+          "jp": "いいえ、しりません",
+          "choices": [
+            {
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            },
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["now-t", "letter", "write-te-imasu"],
+          "trains": "te-imasu",
+          "meaning": {
+            "id": "Sekarang saya sedang menulis surat.",
+            "en": "I am writing a letter now."
+          },
+          "before": "いまてがみ",
+          "after": "かいています",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-04-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["now-t", "rain", "fall-te-imasu"],
+          "trains": "te-imasu",
           "meaning": {
             "id": "Sekarang sedang turun hujan.",
             "en": "It is raining right now."
@@ -586,42 +580,6 @@
           "tokens": ["いま", "あめ", "が", "ふっています"],
           "distractors": ["ほしい"],
           "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["outside", "snow", "fall-te-imasu"],
-          "meaning": {
-            "id": "Di luar sedang turun salju.",
-            "en": "It is snowing outside."
-          },
-          "before": "そと",
-          "after": "ゆきがふっています",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["now-t", "letter", "write-te-imasu"],
-          "jp": "いまてがみをかいています",
-          "choices": [
-            {
-              "id": "Sekarang saya sedang menulis surat.",
-              "en": "I am writing a letter now."
-            },
-            {
-              "id": "Ibu saya sedang minum teh.",
-              "en": "My mother is drinking tea."
-            },
-            {
-              "id": "Di luar sedang turun salju.",
-              "en": "It is snowing outside."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -647,22 +605,33 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["now-t", "rain", "fall-te-imasu"],
-          "meaning": {
-            "id": "Sekarang sedang turun hujan.",
-            "en": "It is raining right now."
-          },
-          "before": "いまあめ",
-          "after": "ふっています",
-          "choices": ["が", "も", "の"],
+          "type": "L02",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "wakaru"],
+          "jp": "はい、しっています",
+          "choices": [
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            },
+            {
+              "id": "Apakah kamu tahu toko buku itu?",
+              "en": "Do you know that bookstore?"
+            },
+            {
+              "id": "Ya, saya mengerti sedikit.",
+              "en": "Yes, I understand a little."
+            }
+          ],
           "answer": 0,
-          "key": "one-11-l09"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["younger-brother", "room", "manga", "read-te-imasu"],
+          "trains": "te-imasu",
           "meaning": {
             "id": "Adik laki-laki saya sedang membaca manga di kamar.",
             "en": "My younger brother is reading manga in his room."
@@ -674,64 +643,9 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["river"],
-          "jp": "かわ",
-          "choices": [
-            {
-              "id": "sungai",
-              "en": "river"
-            },
-            {
-              "id": "ingin (benda)",
-              "en": "want (something)"
-            },
-            {
-              "id": "kacamata",
-              "en": "glasses"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["pond"],
-          "jp": "いけ",
-          "choices": [
-            {
-              "id": "kolam, telaga",
-              "en": "pond"
-            },
-            {
-              "id": "ingin (benda)",
-              "en": "want (something)"
-            },
-            {
-              "id": "pemandangan",
-              "en": "scenery, view"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["outside", "snow", "fall-te-imasu"],
-          "meaning": {
-            "id": "Di luar sedang turun salju.",
-            "en": "It is snowing outside."
-          },
-          "tokens": ["そと", "は", "ゆき", "が", "ふっています"],
-          "distractors": ["いけ"],
-          "key": "one-23-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["self", "new", "camera", "want-thing"],
+          "trains": "hoshii",
           "meaning": {
             "id": "Saya ingin kamera baru.",
             "en": "I want a new camera."
@@ -744,6 +658,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["now-t", "most", "want-thing"],
+          "trains": "hoshii",
           "meaning": {
             "id": "Sekarang apa yang paling kamu inginkan?",
             "en": "What do you want most right now?"
@@ -751,6 +666,35 @@
           "tokens": ["いま", "なにが", "いちばん", "ほしい", "ですか"],
           "distractors": ["やま"],
           "key": "one-47-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", null],
+          "meaning": {
+            "id": "Tidak, saya tidak tahu.",
+            "en": "No, I do not know."
+          },
+          "choices": ["いいえ、しりません", "このえきのちかくをしっています", "いいえ、だめです"],
+          "answer": 0,
+          "key": "one-50-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["that-n", "bookstore", "know-te-imasu"],
+          "trains": "shitte",
+          "meaning": {
+            "id": "Apakah kamu tahu toko buku itu?",
+            "en": "Do you know that bookstore?"
+          },
+          "before": "そのほんや",
+          "after": "しっていますか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-60-l09"
         },
         {
           "kind": "drill",
@@ -766,34 +710,9 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["that-n", "bookstore", "know-te-imasu"],
-          "meaning": {
-            "id": "Apakah kamu tahu toko buku itu?",
-            "en": "Do you know that bookstore?"
-          },
-          "before": "そのほんや",
-          "after": "しっていますか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-60-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["river"],
-          "meaning": {
-            "id": "sungai",
-            "en": "river"
-          },
-          "choices": ["かわ", "カメラ", "やま"],
-          "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["birthday", "present", "want-thing"],
+          "trains": "hoshii",
           "meaning": {
             "id": "Saat ulang tahun saya ingin hadiah.",
             "en": "I want a present for my birthday."
@@ -820,19 +739,21 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["now-t", "letter", "write-te-imasu"],
+          "words": ["outside", "snow", "fall-te-imasu"],
+          "trains": "te-imasu",
           "meaning": {
-            "id": "Sekarang saya sedang menulis surat.",
-            "en": "I am writing a letter now."
+            "id": "Di luar sedang turun salju.",
+            "en": "It is snowing outside."
           },
-          "tokens": ["いま", "てがみ", "を", "かいています"],
-          "distractors": ["けしき"],
+          "tokens": ["そと", "は", "ゆき", "が", "ふっています"],
+          "distractors": ["いけ"],
           "key": "one-76-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["birthday", "present", "want-thing"],
+          "trains": "hoshii",
           "jp": "たんじょうびにプレゼントがほしいです",
           "meaning": {
             "id": "Saat ulang tahun saya ingin hadiah.",
@@ -848,33 +769,97 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L02",
           "words": ["here", "sit-te"],
-          "meaning": {
-            "id": "Bolehkah saya duduk di sini?",
-            "en": "May I sit here?"
-          },
-          "before": "ここ",
-          "after": "すわってもいいですか",
-          "choices": ["に", "は", "も"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにすわってもいいですか",
+          "choices": [
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            },
+            {
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
+            },
+            {
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
+            }
+          ],
           "answer": 0,
-          "key": "one-84-l09"
+          "key": "one-82-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["now-t", "letter", "write-te-imasu"],
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "wakaru"],
           "meaning": {
-            "id": "Sekarang saya sedang menulis surat.",
-            "en": "I am writing a letter now."
+            "id": "Ya, saya tahu.",
+            "en": "Yes, I know."
           },
-          "choices": [
-            "いまてがみをかいています",
-            "はははおちゃをのんでいます",
-            "おとうとはへやでまんがをよんでいます"
-          ],
+          "choices": ["はい、しっています", "そのほんやをしっていますか", "はい、すこしわかります"],
           "answer": 0,
           "key": "one-83-l04"
+        },
+        {
+          "key": "one-89-l05",
+          "kind": "match",
+          "words": ["pond", "scenery", "want-thing", "present"]
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["here", "enter-te"],
+          "trains": "tewa-ikemasen",
+          "meaning": {
+            "id": "Dilarang masuk ke sini.",
+            "en": "You must not enter here."
+          },
+          "before": "ここ",
+          "after": "はいってはいけません",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-93-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにすわってもいいですか",
+          "choices": [
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            },
+            {
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
+            },
+            {
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
+            }
+          ],
+          "answer": 0,
+          "key": "one-85-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["letter"],
+          "meaning": {
+            "id": "surat",
+            "en": "letter"
+          },
+          "choices": ["てがみ", "カメラ", "かわ"],
+          "answer": 0,
+          "key": "one-87-l04"
         },
         {
           "kind": "drill",
@@ -897,59 +882,6 @@
           ],
           "answer": 0,
           "key": "one-88-l02"
-        },
-        {
-          "key": "one-89-l05",
-          "kind": "match",
-          "words": ["pond", "scenery", "want-thing", "present"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["now-t", "rain", "fall-te-imasu"],
-          "jp": "いまあめがふっています",
-          "choices": [
-            {
-              "id": "Sekarang sedang turun hujan.",
-              "en": "It is raining right now."
-            },
-            {
-              "id": "Ibu saya sedang minum teh.",
-              "en": "My mother is drinking tea."
-            },
-            {
-              "id": "Sekarang saya sedang menulis surat.",
-              "en": "I am writing a letter now."
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["letter"],
-          "meaning": {
-            "id": "surat",
-            "en": "letter"
-          },
-          "choices": ["てがみ", "カメラ", "かわ"],
-          "answer": 0,
-          "key": "one-87-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["here", "enter-te"],
-          "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
-          },
-          "before": "ここ",
-          "after": "はいってもいいですか",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-93-l09"
         }
       ],
       "sessions": [
@@ -962,16 +894,16 @@
           "exercises": [
             "nature-words",
             "one-01-l03",
+            "one-02-l06",
             "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
-            "one-03-l02",
-            "one-06-l03",
             "one-11-l09",
-            "one-16-l06",
-            "one-13-l03",
-            "one-21-l02",
-            "one-23-l06"
+            "one-08-l03",
+            "one-03-l02",
+            "one-04-l09",
+            "one-09-l06",
+            "one-06-l03",
+            "one-10-l02",
+            "one-16-l06"
           ]
         },
         {
@@ -1020,13 +952,11 @@
             "hoshii-present-guided",
             "one-47-l06",
             "carrier-yama",
-            "hoshii-listen",
             "want-n-words",
-            "hoshii-read",
-            "one-53-l04",
+            "one-50-l04",
             "carrier-kawa",
             "one-60-l09",
-            "one-57-l04"
+            "one-53-l04"
           ]
         },
         {
@@ -1041,13 +971,13 @@
             "one-76-l06",
             "carrier-shiro",
             "one-77-l06j",
-            "one-84-l09",
+            "one-82-l02",
             "one-83-l04",
-            "one-88-l02",
             "one-89-l05",
+            "one-93-l09",
             "one-85-l03",
             "one-87-l04",
-            "one-93-l09"
+            "one-88-l02"
           ]
         }
       ]
@@ -1109,156 +1039,6 @@
       ],
       "exercises": [
         {
-          "key": "tai-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "tai",
-              "words": ["next-week", "miyajima", "go-tai"],
-              "jp": "らいしゅうみやじまへいきたいです",
-              "meaning": {
-                "id": "Minggu depan saya ingin pergi ke Miyajima.",
-                "en": "I want to go to Miyajima next week."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tai",
-                "words": ["next-week", "miyajima", "go-tai"],
-                "jp": "らいしゅうみやじまへいきたいです",
-                "meaning": {
-                  "id": "Minggu depan saya ingin pergi ke Miyajima.",
-                  "en": "I want to go to Miyajima next week."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["hiroshima", "okonomiyaki", "eat-tai"],
-                "jp": "ひろしまでおこのみやきをたべたいです",
-                "meaning": {
-                  "id": "Saya ingin makan okonomiyaki di Hiroshima.",
-                  "en": "I want to eat okonomiyaki in Hiroshima."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["that-n", "mountain", "climb-tai"],
-                "jp": "そのやまにのぼりたいです",
-                "meaning": {
-                  "id": "Saya ingin mendaki gunung itu.",
-                  "en": "I want to climb that mountain."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "tai-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "tai",
-              "words": ["white-a", "mountain", "scenery", "see-tai"],
-              "jp": "しろいやまのけしきをみたいです",
-              "meaning": {
-                "id": "Saya ingin melihat pemandangan gunung putih.",
-                "en": "I want to see the scenery of the white mountain."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tai",
-                "words": ["white-a", "mountain", "scenery", "see-tai"],
-                "jp": "しろいやまのけしきをみたいです",
-                "meaning": {
-                  "id": "Saya ingin melihat pemandangan gunung putih.",
-                  "en": "I want to see the scenery of the white mountain."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["summer", "sea", "swim-tai"],
-                "jp": "なつはうみでおよぎたいです",
-                "meaning": {
-                  "id": "Saat musim panas saya ingin berenang di laut.",
-                  "en": "In summer I want to swim in the sea."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["hiroshima", "friend", "meet-tai"],
-                "jp": "ひろしまのともだちにあいたいです",
-                "meaning": {
-                  "id": "Saya ingin bertemu teman di Hiroshima.",
-                  "en": "I want to meet my friend in Hiroshima."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "tai-neg-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "tai",
-              "words": ["rain", "outside", "not-want-go"],
-              "jp": "あめですから、そとへいきたくないです",
-              "meaning": {
-                "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-                "en": "Because it is raining, I do not want to go outside."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tai",
-                "words": ["rain", "outside", "not-want-go"],
-                "jp": "あめですから、そとへいきたくないです",
-                "meaning": {
-                  "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-                  "en": "Because it is raining, I do not want to go outside."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["now-t", "not-want-eat"],
-                "jp": "いまなにもたべたくないです",
-                "meaning": {
-                  "id": "Sekarang saya tidak ingin makan apa pun.",
-                  "en": "I do not want to eat anything right now."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["osaka", "souvenir", "buy-tai"],
-                "jp": "おおさかでおみやげをかいたいです",
-                "meaning": {
-                  "id": "Saya ingin membeli oleh-oleh di Osaka.",
-                  "en": "I want to buy souvenirs in Osaka."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "tai-go-guided",
           "kind": "write",
           "target": "tai",
@@ -1317,20 +1097,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "new", "camera", "want-thing"],
-          "jp": "わたしはあたらしいカメラがほしいです",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにはいってもいいですか",
           "choices": [
             {
-              "id": "Saya ingin kamera baru.",
-              "en": "I want a new camera."
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
             },
             {
-              "id": "Sekarang apa yang paling kamu inginkan?",
-              "en": "What do you want most right now?"
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
             },
             {
-              "id": "Saat ulang tahun saya ingin hadiah.",
-              "en": "I want a present for my birthday."
+              "id": "Bolehkah saya memotret di sini?",
+              "en": "May I take photos here?"
             }
           ],
           "answer": 0,
@@ -1340,6 +1122,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["self", "this-n", "town", "live-te-imasu"],
+          "trains": "te-state",
           "meaning": {
             "id": "Saya tinggal di kota ini.",
             "en": "I live in this town."
@@ -1350,129 +1133,18 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["birthday", "present", "want-thing"],
-          "jp": "たんじょうびにプレゼントがほしいです",
-          "choices": [
-            {
-              "id": "Saat ulang tahun saya ingin hadiah.",
-              "en": "I want a present for my birthday."
-            },
-            {
-              "id": "Sekarang apa yang paling kamu inginkan?",
-              "en": "What do you want most right now?"
-            },
-            {
-              "id": "Saya ingin kamera baru.",
-              "en": "I want a new camera."
-            }
-          ],
-          "answer": 0,
-          "key": "two-124-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "room", "quiet", "pretty"],
+          "words": ["self", "tennis", "unskilled"],
+          "trains": "jouzu",
           "meaning": {
-            "id": "Kamar ini tenang dan bersih.",
-            "en": "This room is quiet and clean."
+            "id": "Saya kurang mahir bermain tenis.",
+            "en": "I am poor at tennis."
           },
-          "before": "このへや",
-          "after": "しずかできれいです",
+          "before": "わたし",
+          "after": "テニスがへたです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-125-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["miyajima"],
-          "jp": "みやじま",
-          "choices": [
-            {
-              "id": "Miyajima",
-              "en": "Miyajima"
-            },
-            {
-              "id": "Kyoto",
-              "en": "Kyoto"
-            },
-            {
-              "id": "Osaka",
-              "en": "Osaka"
-            }
-          ],
-          "answer": 0,
-          "key": "two-127-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "glasses", "glasses-te-imasu"],
-          "meaning": {
-            "id": "Guru sedang memakai kacamata.",
-            "en": "The teacher is wearing glasses."
-          },
-          "tokens": ["せんせい", "は", "めがね", "を", "かけています"],
-          "distractors": ["おおさか"],
-          "key": "two-130-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["now-t", "most", "want-thing"],
-          "jp": "いまなにがいちばんほしいですか",
-          "choices": [
-            {
-              "id": "Sekarang apa yang paling kamu inginkan?",
-              "en": "What do you want most right now?"
-            },
-            {
-              "id": "Saat ulang tahun saya ingin hadiah.",
-              "en": "I want a present for my birthday."
-            },
-            {
-              "id": "Saya ingin kamera baru.",
-              "en": "I want a new camera."
-            }
-          ],
-          "answer": 0,
-          "key": "two-131-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["birthday", "present", "want-thing"],
-          "jp": "たんじょうびにプレゼントがほしいです",
-          "choices": [
-            {
-              "id": "Saat ulang tahun saya ingin hadiah.",
-              "en": "I want a present for my birthday."
-            },
-            {
-              "id": "Sekarang apa yang paling kamu inginkan?",
-              "en": "What do you want most right now?"
-            },
-            {
-              "id": "Saya ingin kamera baru.",
-              "en": "I want a new camera."
-            }
-          ],
-          "answer": 0,
-          "key": "two-129-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "bookstore", "know-te-imasu"],
-          "meaning": {
-            "id": "Apakah kamu tahu toko buku itu?",
-            "en": "Do you know that bookstore?"
-          },
-          "tokens": ["その", "ほんや", "を", "しっています", "か"],
-          "distractors": ["やま"],
-          "key": "two-136-l06"
         },
         {
           "kind": "drill",
@@ -1499,12 +1171,87 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hiroshima"],
-          "jp": "ひろしま",
+          "words": ["this-n", "door", "push-te"],
+          "choiceTrains": ["shitte", "te-kudasai"],
+          "jp": "このドアをおしてください",
           "choices": [
             {
-              "id": "Hiroshima",
-              "en": "Hiroshima"
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
+            },
+            {
+              "id": "Saya tahu daerah dekat stasiun ini.",
+              "en": "I know the area near this station."
+            },
+            {
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
+            }
+          ],
+          "answer": 0,
+          "key": "two-129-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["teacher", "glasses", "glasses-te-imasu"],
+          "trains": "te-state",
+          "meaning": {
+            "id": "Guru sedang memakai kacamata.",
+            "en": "The teacher is wearing glasses."
+          },
+          "tokens": ["せんせい", "は", "めがね", "を", "かけています"],
+          "distractors": ["おおさか"],
+          "key": "two-130-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにはいってもいいですか",
+          "choices": [
+            {
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
+            },
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            },
+            {
+              "id": "Bolehkah saya memotret di sini?",
+              "en": "May I take photos here?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-124-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "japanese-lang", "little", "understand-masu"],
+          "trains": "wakaru",
+          "meaning": {
+            "id": "Saya sedikit mengerti bahasa Jepang.",
+            "en": "I understand a little Japanese."
+          },
+          "before": "わたし",
+          "after": "にほんごがすこしわかります",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-132-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["miyajima"],
+          "jp": "みやじま",
+          "choices": [
+            {
+              "id": "Miyajima",
+              "en": "Miyajima"
             },
             {
               "id": "Kyoto",
@@ -1516,12 +1263,49 @@
             }
           ],
           "answer": 0,
-          "key": "two-133-l03"
+          "key": "two-127-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["this-n", "door", "push-te"],
+          "choiceTrains": ["shitte", "te-kudasai"],
+          "jp": "このドアをおしてください",
+          "choices": [
+            {
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
+            },
+            {
+              "id": "Saya tahu daerah dekat stasiun ini.",
+              "en": "I know the area near this station."
+            },
+            {
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
+            }
+          ],
+          "answer": 0,
+          "key": "two-131-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that-n", "bookstore", "know-te-imasu"],
+          "trains": "shitte",
+          "meaning": {
+            "id": "Apakah kamu tahu toko buku itu?",
+            "en": "Do you know that bookstore?"
+          },
+          "tokens": ["その", "ほんや", "を", "しっています", "か"],
+          "distractors": ["やま"],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "station", "near", "know-te-imasu"],
+          "trains": "shitte",
           "meaning": {
             "id": "Saya tahu daerah dekat stasiun ini.",
             "en": "I know the area near this station."
@@ -1534,6 +1318,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["self", "new", "camera", "want-thing"],
+          "trains": "hoshii",
           "jp": "わたしはあたらしいカメラがほしいです",
           "meaning": {
             "id": "Saya ingin kamera baru.",
@@ -1550,19 +1335,26 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["miyajima"],
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
           "meaning": {
-            "id": "Miyajima",
-            "en": "Miyajima"
+            "id": "Bolehkah saya duduk di sini?",
+            "en": "May I sit here?"
           },
-          "choices": ["みやじま", "きょうと", "おおさか"],
+          "choices": [
+            "ここにすわってもいいですか",
+            "ここにはいってもいいですか",
+            "このペンをつかってもいいですか"
+          ],
           "answer": 0,
-          "key": "two-173-l04"
+          "key": "two-171-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["mother", "tea", "drink-te-imasu"],
+          "trains": "te-imasu",
           "meaning": {
             "id": "Ibu saya sedang minum teh.",
             "en": "My mother is drinking tea."
@@ -1573,24 +1365,33 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["birthday", "present", "want-thing"],
-          "meaning": {
-            "id": "Saat ulang tahun saya ingin hadiah.",
-            "en": "I want a present for my birthday."
-          },
+          "type": "L03",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", null],
+          "jp": "ドアをしめてください",
           "choices": [
-            "たんじょうびにプレゼントがほしいです",
-            "いまなにがいちばんほしいですか",
-            "わたしはあたらしいカメラがほしいです"
+            {
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
+            },
+            {
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
+            },
+            {
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
+            }
           ],
           "answer": 0,
-          "key": "two-174-l04"
+          "key": "two-198-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["now-t", "most", "want-thing"],
+          "trains": "hoshii",
           "jp": "いまなにがいちばんほしいですか",
           "meaning": {
             "id": "Sekarang apa yang paling kamu inginkan?",
@@ -1606,117 +1407,30 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["self", "new", "camera", "want-thing"],
-          "meaning": {
-            "id": "Saya ingin kamera baru.",
-            "en": "I want a new camera."
-          },
-          "choices": [
-            "わたしはあたらしいカメラがほしいです",
-            "いまなにがいちばんほしいですか",
-            "たんじょうびにプレゼントがほしいです"
-          ],
-          "answer": 0,
-          "key": "two-171-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "photo", "take-photo-te"],
-          "meaning": {
-            "id": "Bolehkah saya memotret di sini?",
-            "en": "May I take photos here?"
-          },
-          "tokens": ["ここ", "で", "しゃしん", "を", "とって", "もいいですか"],
-          "distractors": ["ひろしま"],
-          "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "もいいですか"]],
-          "key": "two-167-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hiroshima"],
-          "meaning": {
-            "id": "Hiroshima",
-            "en": "Hiroshima"
-          },
-          "choices": ["ひろしま", "きょうと", "おおさか"],
-          "answer": 0,
-          "key": "two-176-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["now-t", "rain", "fall-te-imasu"],
-          "jp": "いまあめがふっています",
-          "meaning": {
-            "id": "Sekarang sedang turun hujan.",
-            "en": "It is raining right now."
-          },
-          "decoys": [
-            {
-              "id": "Kyoto",
-              "en": "Kyoto"
-            }
-          ],
-          "key": "two-168-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tokyo"],
-          "meaning": {
-            "id": "Tokyo",
-            "en": "Tokyo"
-          },
-          "choices": ["とうきょう", "きょうと", "ひろしま"],
-          "answer": 0,
-          "key": "two-179-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rain", "outside", "not-want-go"],
-          "meaning": {
-            "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-            "en": "Because it is raining, I do not want to go outside."
-          },
-          "tokens": ["あめ", "ですから、", "そと", "へ", "いきたくない", "です"],
-          "distractors": ["みやじま"],
-          "key": "two-207-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["white-a", "mountain", "scenery", "see-tai"],
-          "meaning": {
-            "id": "Saya ingin melihat pemandangan gunung putih.",
-            "en": "I want to see the scenery of the white mountain."
-          },
-          "tokens": ["しろい", "やま", "の", "けしき", "を", "みたい", "です"],
-          "distractors": ["ひろしま"],
-          "key": "two-210-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["now-t", "rain", "fall-te-imasu"],
-          "meaning": {
-            "id": "Sekarang sedang turun hujan.",
-            "en": "It is raining right now."
-          },
-          "choices": [
-            "いまあめがふっています",
-            "はははおちゃをのんでいます",
-            "いまなにがいちばんほしいですか"
-          ],
-          "answer": 0,
-          "key": "two-214-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", null],
+          "jp": "いいえ、しりません",
+          "choices": ["いいえ、しりません", "はい、しっています", "いいえ、だめです"],
+          "answer": 0,
+          "key": "two-202-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["miyajima"],
+          "meaning": {
+            "id": "Miyajima",
+            "en": "Miyajima"
+          },
+          "choices": ["みやじま", "きょうと", "おおさか"],
+          "answer": 0,
+          "key": "two-173-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["hiroshima"],
           "jp": "ひろしま",
           "choices": [
@@ -1734,7 +1448,116 @@
             }
           ],
           "answer": 0,
-          "key": "two-219-l02"
+          "key": "two-203-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", null],
+          "jp": "ドアをしめてください",
+          "choices": [
+            {
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
+            },
+            {
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
+            },
+            {
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
+            }
+          ],
+          "answer": 0,
+          "key": "two-199-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "meaning": {
+            "id": "Bolehkah saya masuk ke sini?",
+            "en": "May I enter here?"
+          },
+          "choices": [
+            "ここにはいってもいいですか",
+            "ここにすわってもいいですか",
+            "ここでしゃしんをとってもいいですか"
+          ],
+          "answer": 0,
+          "key": "two-174-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rain", "outside", "not-want-go"],
+          "trains": "tai",
+          "meaning": {
+            "id": "Karena hujan, saya tidak ingin pergi ke luar.",
+            "en": "Because it is raining, I do not want to go outside."
+          },
+          "tokens": ["あめ", "ですから、", "そと", "へ", "いきたくない", "です"],
+          "distractors": ["みやじま"],
+          "key": "two-207-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["white-a", "mountain", "scenery", "see-tai"],
+          "trains": "tai",
+          "meaning": {
+            "id": "Saya ingin melihat pemandangan gunung putih.",
+            "en": "I want to see the scenery of the white mountain."
+          },
+          "tokens": ["しろい", "やま", "の", "けしき", "を", "みたい", "です"],
+          "distractors": ["ひろしま"],
+          "key": "two-210-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["this-n", "door", "push-te"],
+          "choiceTrains": ["shitte", "te-kudasai"],
+          "meaning": {
+            "id": "Tolong dorong pintu ini.",
+            "en": "Please push this door."
+          },
+          "choices": [
+            "このドアをおしてください",
+            "このえきのちかくをしっています",
+            "ドアをしめてください"
+          ],
+          "answer": 0,
+          "key": "two-214-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chotto", "wait-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "jp": "ちょっとまってください",
+          "choices": [
+            {
+              "id": "Tolong tunggu sebentar.",
+              "en": "Please wait a moment."
+            },
+            {
+              "id": "Silakan istirahat sejenak.",
+              "en": "Please take a short break."
+            },
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "two-213-l02"
         },
         {
           "kind": "drill",
@@ -1751,19 +1574,22 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "sit-te"],
+          "words": ["here", "photo", "take-photo-te"],
+          "trains": "temoii",
           "meaning": {
-            "id": "Bolehkah saya duduk di sini?",
-            "en": "May I sit here?"
+            "id": "Bolehkah saya memotret di sini?",
+            "en": "May I take photos here?"
           },
-          "tokens": ["ここ", "に", "すわって", "もいいですか"],
-          "distractors": ["おおさか"],
+          "tokens": ["ここ", "で", "しゃしん", "を", "とって", "もいいですか"],
+          "distractors": ["ひろしま"],
+          "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "もいいですか"]],
           "key": "two-212-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["next-week", "miyajima", "go-tai"],
+          "trains": "tai",
           "meaning": {
             "id": "Minggu depan saya ingin pergi ke Miyajima.",
             "en": "I want to go to Miyajima next week."
@@ -1787,48 +1613,35 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "pen", "use-te"],
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
           "meaning": {
-            "id": "Bolehkah saya memakai pena ini?",
-            "en": "May I use this pen?"
+            "id": "Bolehkah saya duduk di sini?",
+            "en": "May I sit here?"
           },
-          "tokens": ["この", "ペン", "を", "つかって", "もいいですか"],
-          "distractors": ["いきたい"],
+          "tokens": ["ここ", "に", "すわって", "もいいですか"],
+          "distractors": ["おおさか"],
           "key": "two-241-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["younger-brother", "room", "manga", "read-te-imasu"],
-          "meaning": {
-            "id": "Adik laki-laki saya sedang membaca manga di kamar.",
-            "en": "My younger brother is reading manga in his room."
-          },
-          "choices": [
-            "おとうとはへやでまんがをよんでいます",
-            "いまてがみをかいています",
-            "このへやはしずかできれいです"
-          ],
-          "answer": 0,
-          "key": "two-248-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["rain", "outside", "not-want-go"],
-          "jp": "あめですから、そとへいきたくないです",
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "jp": "ちょっとてつだってください",
           "choices": [
             {
-              "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-              "en": "Because it is raining, I do not want to go outside."
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
             },
             {
-              "id": "Saya ingin melihat pemandangan gunung putih.",
-              "en": "I want to see the scenery of the white mountain."
+              "id": "Tolong perlihatkan tiketnya.",
+              "en": "Please show your ticket."
             },
             {
-              "id": "Minggu depan saya ingin pergi ke Miyajima.",
-              "en": "I want to go to Miyajima next week."
+              "id": "Tolong tunggu sebentar.",
+              "en": "Please wait a moment."
             }
           ],
           "answer": 0,
@@ -1836,8 +1649,27 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", null],
+          "meaning": {
+            "id": "Tolong tutup pintunya.",
+            "en": "Please close the door."
+          },
+          "choices": [
+            "ドアをしめてください",
+            "ちょっとてつだってください",
+            "このドアをおしてください"
+          ],
+          "answer": 0,
+          "key": "two-248-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["white-a", "mountain", "scenery", "see-tai"],
+          "trains": "tai",
           "meaning": {
             "id": "Saya ingin melihat pemandangan gunung putih.",
             "en": "I want to see the scenery of the white mountain."
@@ -1885,42 +1717,44 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["now-t", "rain", "fall-te-imasu"],
-          "jp": "いまあめがふっています",
+          "words": ["hiroshima"],
+          "jp": "ひろしま",
           "choices": [
             {
-              "id": "Sekarang sedang turun hujan.",
-              "en": "It is raining right now."
+              "id": "Hiroshima",
+              "en": "Hiroshima"
             },
             {
-              "id": "Ibu saya sedang minum teh.",
-              "en": "My mother is drinking tea."
+              "id": "Kyoto",
+              "en": "Kyoto"
             },
             {
-              "id": "Sekarang apa yang paling kamu inginkan?",
-              "en": "What do you want most right now?"
+              "id": "Osaka",
+              "en": "Osaka"
             }
           ],
           "answer": 0,
-          "key": "two-256-l02"
+          "key": "two-253-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["younger-brother", "room", "manga", "read-te-imasu"],
-          "jp": "おとうとはへやでまんがをよんでいます",
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "jp": "ちょっとてつだってください",
           "choices": [
             {
-              "id": "Adik laki-laki saya sedang membaca manga di kamar.",
-              "en": "My younger brother is reading manga in his room."
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
             },
             {
-              "id": "Ibu saya sedang minum teh.",
-              "en": "My mother is drinking tea."
+              "id": "Tolong perlihatkan tiketnya.",
+              "en": "Please show your ticket."
             },
             {
-              "id": "Sekarang saya sedang menulis surat.",
-              "en": "I am writing a letter now."
+              "id": "Tolong tunggu sebentar.",
+              "en": "Please wait a moment."
             }
           ],
           "answer": 0,
@@ -1938,15 +1772,15 @@
             "cities-words",
             "two-122-l03",
             "two-123-l06",
-            "two-124-l02",
             "two-125-l09",
-            "two-127-l03",
-            "two-130-l06",
-            "two-131-l02",
-            "two-129-l03",
-            "two-136-l06",
             "two-128-l02",
-            "two-133-l03"
+            "two-129-l03",
+            "two-130-l06",
+            "two-124-l02",
+            "two-132-l09",
+            "two-127-l03",
+            "two-131-l02",
+            "two-137-l06"
           ]
         },
         {
@@ -1959,15 +1793,15 @@
             "two-163-l06",
             "tai1-words",
             "two-164-l06j",
-            "two-173-l04",
-            "two-165-l06",
-            "two-174-l04",
-            "two-166-l06j",
             "two-171-l04",
-            "two-167-l06",
-            "two-176-l04",
-            "two-168-l06j",
-            "two-179-l04"
+            "two-165-l06",
+            "two-198-l03",
+            "two-166-l06j",
+            "two-202-l02j",
+            "two-173-l04",
+            "two-203-l03",
+            "two-199-l02",
+            "two-174-l04"
           ]
         },
         {
@@ -2009,12 +1843,9 @@
             "two-207-l06",
             "tai-eat-guided",
             "two-210-l06",
-            "tai-listen",
-            "tai-neg-read",
             "tai2-words",
             "two-214-l04",
-            "tai-read",
-            "two-219-l02",
+            "two-213-l02",
             "two-218-l04",
             "two-212-l06"
           ]
@@ -2027,12 +1858,12 @@
             "two-239-l07",
             "two-241-l06",
             "tai-neg-words",
-            "two-248-l04",
             "two-247-l02",
+            "two-248-l04",
             "two-249-l09",
             "two-251-l03",
             "two-252-l04",
-            "two-256-l02",
+            "two-253-l02",
             "two-250-l03"
           ]
         }
@@ -2165,106 +1996,6 @@
           ]
         },
         {
-          "key": "purpose-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-iku",
-              "words": ["miyajima", "shrine", "go-masu"],
-              "jp": "みやじまへじんじゃをみにいきます",
-              "meaning": {
-                "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-                "en": "I go to Miyajima to see the shrine."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-iku",
-                "words": ["miyajima", "shrine", "go-masu"],
-                "jp": "みやじまへじんじゃをみにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-                  "en": "I go to Miyajima to see the shrine."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-iku",
-                "words": ["town", "ramen", "go-masu"],
-                "jp": "まちへラーメンをたべにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke kota untuk makan ramen.",
-                  "en": "I go to town to eat ramen."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-iku",
-                "words": ["pool", "go-masu"],
-                "jp": "プールへおよぎにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke kolam renang untuk berenang.",
-                  "en": "I go to the pool to swim."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "indef-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "tai",
-              "words": ["cold", "something", "drink-tai"],
-              "jp": "つめたいなにかをのみたいです",
-              "meaning": {
-                "id": "Saya ingin minum sesuatu yang dingin.",
-                "en": "I want to drink something cold."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tai",
-                "words": ["cold", "something", "drink-tai"],
-                "jp": "つめたいなにかをのみたいです",
-                "meaning": {
-                  "id": "Saya ingin minum sesuatu yang dingin.",
-                  "en": "I want to drink something cold."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["next-week", "miyajima", "go-tai"],
-                "jp": "らいしゅうみやじまへいきたいです",
-                "meaning": {
-                  "id": "Minggu depan saya ingin pergi ke Miyajima.",
-                  "en": "I want to go to Miyajima next week."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["summer-break", "tokyo", "go-tai"],
-                "jp": "なつやすみにとうきょうへいきたいです",
-                "meaning": {
-                  "id": "Saat libur musim panas saya ingin pergi ke Tokyo.",
-                  "en": "I want to go to Tokyo during summer break."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "purpose-shop-guided",
           "kind": "write",
           "target": "ni-iku",
@@ -2297,6 +2028,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["town", "ramen", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pergi ke kota untuk makan ramen.",
             "en": "I go to town to eat ramen."
@@ -2317,12 +2049,13 @@
           "after": "たべましたか",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "three-301-l09"
+          "key": "three-300-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["department", "shopping", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pergi ke toserba untuk berbelanja.",
             "en": "I go to the department store to shop."
@@ -2335,6 +2068,29 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["no", "dame-na"],
+          "choiceTrains": [null, "shitte"],
+          "jp": "いいえ、だめです",
+          "choices": [
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            },
+            {
+              "id": "Belum.",
+              "en": "No, not yet."
+            },
+            {
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
+            }
+          ],
+          "answer": 0,
+          "key": "three-286-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["something"],
           "jp": "なにか",
           "choices": [
@@ -2352,29 +2108,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-290-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["somewhere"],
-          "jp": "どこか",
-          "choices": [
-            {
-              "id": "suatu tempat",
-              "en": "somewhere"
-            },
-            {
-              "id": "sesuatu",
-              "en": "something"
-            },
-            {
-              "id": "Tokyo",
-              "en": "Tokyo"
-            }
-          ],
-          "answer": 0,
-          "key": "three-296-l03"
+          "key": "three-289-l03"
         },
         {
           "kind": "drill",
@@ -2416,6 +2150,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["department", "shopping", "go-masu"],
+          "trains": "ni-iku",
           "jp": "デパートへかいものにいきます",
           "meaning": {
             "id": "Saya pergi ke toserba untuk berbelanja.",
@@ -2443,8 +2178,26 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["rain", "outside", "not-want-go"],
+          "trains": "tai",
+          "meaning": {
+            "id": "Karena hujan, saya tidak ingin pergi ke luar.",
+            "en": "Because it is raining, I do not want to go outside."
+          },
+          "choices": [
+            "あめですから、そとへいきたくないです",
+            "あめですから、そとへいきたいです",
+            "あめですから、そとへいきたかったです"
+          ],
+          "answer": 0,
+          "key": "three-318-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["miyajima", "shrine", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pergi ke Miyajima untuk melihat kuil.",
             "en": "I go to Miyajima to see the shrine."
@@ -2454,6 +2207,58 @@
           "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "three-320-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["no", "dame-na"],
+          "choiceTrains": [null, "shitte"],
+          "jp": "いいえ、だめです",
+          "choices": [
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            },
+            {
+              "id": "Belum.",
+              "en": "No, not yet."
+            },
+            {
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
+            }
+          ],
+          "answer": 0,
+          "key": "three-347-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["where", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "ni-iku"],
+          "jp": "どこにいきますか",
+          "choices": [
+            {
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
+            },
+            {
+              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+              "en": "I go to Miyajima to see the shrine."
+            },
+            {
+              "id": "Saya pulang ke rumah jam enam.",
+              "en": "I go home at six."
+            }
+          ],
+          "answer": 0,
+          "key": "three-348-l02"
+        },
+        {
+          "key": "three-350-l05",
+          "kind": "match",
+          "words": ["somewhere", "already", "not-yet", "letter"]
         },
         {
           "kind": "drill",
@@ -2469,25 +2274,9 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["town", "ramen", "go-masu"],
-          "jp": "まちへラーメンをたべにいきます",
-          "meaning": {
-            "id": "Saya pergi ke kota untuk makan ramen.",
-            "en": "I go to town to eat ramen."
-          },
-          "decoys": [
-            {
-              "id": "suatu tempat",
-              "en": "somewhere"
-            }
-          ],
-          "key": "three-315-l06j"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["cold", "something", "drink-tai"],
+          "trains": "tai",
           "meaning": {
             "id": "Saya ingin minum sesuatu yang dingin.",
             "en": "I want to drink something cold."
@@ -2500,19 +2289,121 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["department", "shopping", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke toserba untuk berbelanja.",
-            "en": "I go to the department store to shop."
-          },
+          "type": "L02",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "wakaru"],
+          "jp": "はい、しっています",
           "choices": [
-            "デパートへかいものにいきます",
-            "みやじまへじんじゃをみにいきます",
-            "はちじにえきにつきます"
+            "はい、しっています",
+            "このえきのちかくをしっています",
+            "はい、すこしわかります"
           ],
           "answer": 0,
-          "key": "three-318-l04"
+          "key": "three-351-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["miyajima", "shrine", "go-masu"],
+          "trains": "ni-iku",
+          "meaning": {
+            "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+            "en": "I go to Miyajima to see the shrine."
+          },
+          "tokens": ["みやじま", "へ", "じんじゃ", "をみに", "いきます"],
+          "distractors": ["かわ"],
+          "key": "three-354-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["no", "dame-na"],
+          "choiceTrains": [null, "shitte"],
+          "meaning": {
+            "id": "Tidak, tidak boleh.",
+            "en": "No, that is not allowed."
+          },
+          "choices": ["いいえ、だめです", "いいえ、まだです", "いいえ、しりません"],
+          "answer": 0,
+          "key": "three-363-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["town", "ramen", "go-masu"],
+          "trains": "ni-iku",
+          "jp": "まちへラーメンをたべにいきます",
+          "meaning": {
+            "id": "Saya pergi ke kota untuk makan ramen.",
+            "en": "I go to town to eat ramen."
+          },
+          "decoys": [
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            }
+          ],
+          "key": "three-355-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tv", "turn-on-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "jp": "テレビをつけてください",
+          "choices": [
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            },
+            {
+              "id": "Silakan istirahat sejenak.",
+              "en": "Please take a short break."
+            },
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "three-364-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cold", "something", "drink-tai"],
+          "trains": "tai",
+          "meaning": {
+            "id": "Saya ingin minum sesuatu yang dingin.",
+            "en": "I want to drink something cold."
+          },
+          "tokens": ["つめたい", "なにか", "を", "のみたい", "です"],
+          "distractors": ["まだ"],
+          "key": "three-356-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["something"],
+          "jp": "なにか",
+          "choices": [
+            {
+              "id": "sesuatu",
+              "en": "something"
+            },
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            },
+            {
+              "id": "Tokyo",
+              "en": "Tokyo"
+            }
+          ],
+          "answer": 0,
+          "key": "three-367-l02"
         },
         {
           "kind": "drill",
@@ -2529,129 +2420,30 @@
               "en": "river"
             }
           ],
-          "key": "three-317-l06j"
+          "key": "three-357-l06j"
         },
         {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["somewhere"],
-          "meaning": {
-            "id": "suatu tempat",
-            "en": "somewhere"
-          },
-          "choices": ["どこか", "なにか", "とうきょう"],
-          "answer": 0,
-          "key": "three-325-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "photo", "take-photo-te"],
-          "meaning": {
-            "id": "Dilarang memotret di sini.",
-            "en": "You must not take photos here."
-          },
-          "tokens": ["ここ", "で", "しゃしん", "を", "とって", "はいけません"],
-          "distractors": ["もう"],
-          "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "はいけません"]],
-          "key": "three-319-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["miyajima", "shrine", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-            "en": "I go to Miyajima to see the shrine."
-          },
-          "tokens": ["みやじま", "へ", "じんじゃ", "をみに", "いきます"],
-          "distractors": ["かわ"],
-          "key": "three-354-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["department", "shopping", "go-masu"],
-          "jp": "デパートへかいものにいきます",
-          "choices": [
-            {
-              "id": "Saya pergi ke toserba untuk berbelanja.",
-              "en": "I go to the department store to shop."
-            },
-            {
-              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-              "en": "I go to Miyajima to see the shrine."
-            },
-            {
-              "id": "Saya tiba di stasiun jam delapan.",
-              "en": "I arrive at the station at eight."
-            }
-          ],
-          "answer": 0,
-          "key": "three-363-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cold", "something", "drink-tai"],
-          "meaning": {
-            "id": "Saya ingin minum sesuatu yang dingin.",
-            "en": "I want to drink something cold."
-          },
-          "tokens": ["つめたい", "なにか", "を", "のみたい", "です"],
-          "distractors": ["まだ"],
-          "key": "three-356-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["outside", "snow", "fall-te-imasu"],
-          "meaning": {
-            "id": "Di luar sedang turun salju.",
-            "en": "It is snowing outside."
-          },
-          "choices": [
-            "そとはゆきがふっています",
-            "はははおちゃをのんでいます",
-            "おとうとはへやでまんがをよんでいます"
-          ],
-          "answer": 0,
-          "key": "three-364-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["miyajima", "shrine", "go-masu"],
-          "jp": "みやじまへじんじゃをみにいきます",
-          "meaning": {
-            "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-            "en": "I go to Miyajima to see the shrine."
-          },
-          "decoys": [
-            {
-              "id": "sungai",
-              "en": "river"
-            }
-          ],
-          "key": "three-355-l06j"
+          "key": "three-368-l05",
+          "kind": "match",
+          "words": ["already", "not-yet", "letter", "newspaper"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["department", "shopping", "go-masu"],
-          "jp": "デパートへかいものにいきます",
+          "words": ["somewhere"],
+          "jp": "どこか",
           "choices": [
             {
-              "id": "Saya pergi ke toserba untuk berbelanja.",
-              "en": "I go to the department store to shop."
+              "id": "suatu tempat",
+              "en": "somewhere"
             },
             {
-              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-              "en": "I go to Miyajima to see the shrine."
+              "id": "sesuatu",
+              "en": "something"
             },
             {
-              "id": "Saya tiba di stasiun jam delapan.",
-              "en": "I arrive at the station at eight."
+              "id": "Tokyo",
+              "en": "Tokyo"
             }
           ],
           "answer": 0,
@@ -2659,29 +2451,19 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["cold", "something", "drink-tai"],
-          "jp": "つめたいなにかをのみたいです",
+          "type": "L04",
+          "words": ["manga"],
           "meaning": {
-            "id": "Saya ingin minum sesuatu yang dingin.",
-            "en": "I want to drink something cold."
+            "id": "komik manga",
+            "en": "manga"
           },
-          "decoys": [
-            {
-              "id": "belum, masih",
-              "en": "not yet, still"
-            }
-          ],
-          "key": "three-357-l06j"
-        },
-        {
-          "key": "three-369-l05",
-          "kind": "match",
-          "words": ["swim-tai", "not-want-eat", "not-want-go", "something"]
+          "choices": ["まんが", "どこか", "とうきょう"],
+          "answer": 0,
+          "key": "three-366-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["letter"],
           "jp": "てがみ",
           "choices": [
@@ -2699,63 +2481,31 @@
             }
           ],
           "answer": 0,
-          "key": "three-366-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["already"],
-          "meaning": {
-            "id": "sudah, lagi",
-            "en": "already, more"
-          },
-          "choices": ["もう", "まだ", "おだいじに"],
-          "answer": 0,
-          "key": "three-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["newspaper"],
-          "jp": "しんぶん",
-          "choices": [
-            {
-              "id": "koran",
-              "en": "newspaper"
-            },
-            {
-              "id": "suatu tempat",
-              "en": "somewhere"
-            },
-            {
-              "id": "Kyoto",
-              "en": "Kyoto"
-            }
-          ],
-          "answer": 0,
-          "key": "three-376-l02"
+          "key": "three-374-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["no", "not-yet"],
-          "jp": "いいえ、まだです",
+          "words": ["where", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "ni-iku"],
+          "jp": "どこにいきますか",
           "choices": [
             {
-              "id": "Belum.",
-              "en": "No, not yet."
+              "id": "Pergi ke mana?",
+              "en": "Where are you going?"
             },
             {
-              "id": "Tidak, tidak boleh.",
-              "en": "No, that is not allowed."
+              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+              "en": "I go to Miyajima to see the shrine."
             },
             {
-              "id": "Tidak, saya tidak tahu.",
-              "en": "No, I do not know."
+              "id": "Saya pulang ke rumah jam enam.",
+              "en": "I go home at six."
             }
           ],
           "answer": 0,
-          "key": "three-381-l03"
+          "key": "three-371-l03"
         }
       ],
       "sessions": [
@@ -2795,16 +2545,14 @@
           ],
           "exercises": [
             "purpose-listen",
-            "purpose-read",
             "purpose-shop-guided",
             "indef-words",
             "three-292-l06",
-            "three-301-l09",
-            "indef-read",
+            "three-300-l09",
             "three-285-l06",
             "purpose-ramen-guided",
-            "three-290-l02",
-            "three-296-l03",
+            "three-286-l02",
+            "three-289-l03",
             "three-299-l06"
           ]
         },
@@ -2815,31 +2563,31 @@
             "three-311-l07",
             "three-312-l06j",
             "three-314-l07",
-            "three-320-l09",
-            "three-321-l04",
-            "three-315-l06j",
-            "three-324-l09",
             "three-318-l04",
-            "three-317-l06j",
-            "three-325-l04",
-            "three-319-l06"
+            "three-320-l09",
+            "three-347-l03",
+            "three-348-l02",
+            "three-350-l05",
+            "three-321-l04",
+            "three-324-l09",
+            "three-351-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "three-354-l06",
-            "three-363-l02",
-            "three-356-l06",
-            "three-364-l04",
+            "three-363-l04",
             "three-355-l06j",
-            "three-365-l03",
+            "three-364-l03",
+            "three-356-l06",
+            "three-367-l02",
             "three-357-l06j",
-            "three-369-l05",
-            "three-366-l03",
-            "three-367-l04",
-            "three-376-l02",
-            "three-381-l03"
+            "three-368-l05",
+            "three-365-l03",
+            "three-366-l04",
+            "three-374-l02",
+            "three-371-l03"
           ]
         }
       ]
@@ -2899,52 +2647,33 @@
             [
               {
                 "pattern": "tai",
-                "words": ["next-week", "miyajima", "go-tai"],
-                "jp": "らいしゅうみやじまへいきたいです",
+                "words": ["cold", "something", "drink-tai"],
+                "jp": "つめたいなにかをのみたいです",
                 "meaning": {
-                  "id": "Minggu depan saya ingin pergi ke Miyajima.",
-                  "en": "I want to go to Miyajima next week."
+                  "id": "Saya ingin minum sesuatu yang dingin.",
+                  "en": "I want to drink something cold."
                 }
               },
               {
                 "pattern": "tai",
-                "words": ["rain", "outside", "not-want-go"],
-                "jp": "あめですから、そとへいきたくないです",
+                "words": ["yes", "miyajima", "go-tai"],
+                "jp": "はい、みやじまへいきたいです",
                 "meaning": {
-                  "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-                  "en": "Because it is raining, I do not want to go outside."
+                  "id": "Ya, saya ingin pergi ke Miyajima.",
+                  "en": "Yes, I want to go to Miyajima."
                 }
               }
             ],
             [
               {
                 "pattern": "tai",
-                "words": ["autumn", "kyoto", "go-tai"],
-                "jp": "あきにきょうとへいきたいです",
+                "words": ["summer-break", "somewhere", "go-tai"],
+                "jp": "なつやすみにどこかへいきたいですか",
                 "meaning": {
-                  "id": "Saat musim gugur saya ingin pergi ke Kyoto.",
-                  "en": "I want to go to Kyoto in autumn."
+                  "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
+                  "en": "Do you want to go somewhere during summer break?"
                 }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "tai",
-              "words": ["osaka", "souvenir", "buy-tai"],
-              "jp": "おおさかでおみやげをかいたいです",
-              "meaning": {
-                "id": "Saya ingin membeli oleh-oleh di Osaka.",
-                "en": "I want to buy souvenirs in Osaka."
-              }
-            }
-          ],
-          "choices": [
-            [
+              },
               {
                 "pattern": "tai",
                 "words": ["osaka", "souvenir", "buy-tai"],
@@ -2952,28 +2681,6 @@
                 "meaning": {
                   "id": "Saya ingin membeli oleh-oleh di Osaka.",
                   "en": "I want to buy souvenirs in Osaka."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["next-week", "miyajima", "go-tai"],
-                "jp": "らいしゅうみやじまへいきたいです",
-                "meaning": {
-                  "id": "Minggu depan saya ingin pergi ke Miyajima.",
-                  "en": "I want to go to Miyajima next week."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "tai",
-                "words": ["now-t", "not-want-eat"],
-                "jp": "いまなにもたべたくないです",
-                "meaning": {
-                  "id": "Sekarang saya tidak ingin makan apa pun.",
-                  "en": "I do not want to eat anything right now."
                 }
               }
             ]
@@ -3019,6 +2726,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["summer-break", "somewhere", "go-tai"],
+          "trains": "tai",
           "meaning": {
             "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
             "en": "Do you want to go somewhere during summer break?"
@@ -3029,14 +2737,10 @@
           "key": "four-407-l06"
         },
         {
-          "key": "four-410-l05",
-          "kind": "match",
-          "words": ["not-yet", "letter", "newspaper", "magazine"]
-        },
-        {
           "kind": "drill",
           "type": "L09",
           "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
           "meaning": {
             "id": "Ya, saya ingin pergi ke Miyajima.",
             "en": "Yes, I want to go to Miyajima."
@@ -3045,7 +2749,87 @@
           "after": "いきたいです",
           "choices": ["へ", "は", "も"],
           "answer": 0,
-          "key": "four-416-l09"
+          "key": "four-413-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["river"],
+          "jp": "かわ",
+          "choices": [
+            {
+              "id": "sungai",
+              "en": "river"
+            },
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            },
+            {
+              "id": "Hiroshima",
+              "en": "Hiroshima"
+            }
+          ],
+          "answer": 0,
+          "key": "four-410-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["pond"],
+          "jp": "いけ",
+          "choices": [
+            {
+              "id": "kolam, telaga",
+              "en": "pond"
+            },
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            },
+            {
+              "id": "sesuatu",
+              "en": "something"
+            }
+          ],
+          "answer": 0,
+          "key": "four-411-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["osaka", "souvenir", "buy-tai"],
+          "trains": "tai",
+          "meaning": {
+            "id": "Saya ingin membeli oleh-oleh di Osaka.",
+            "en": "I want to buy souvenirs in Osaka."
+          },
+          "tokens": ["おおさか", "で", "おみやげ", "を", "かいたい", "です"],
+          "distractors": ["やま"],
+          "alternatives": [["おみやげ", "を", "おおさか", "で", "かいたい", "です"]],
+          "key": "four-416-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["scenery"],
+          "jp": "けしき",
+          "choices": [
+            {
+              "id": "pemandangan",
+              "en": "scenery, view"
+            },
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            },
+            {
+              "id": "Hiroshima",
+              "en": "Hiroshima"
+            }
+          ],
+          "answer": 0,
+          "key": "four-415-l02"
         },
         {
           "kind": "drill",
@@ -3067,106 +2851,50 @@
             }
           ],
           "answer": 0,
-          "key": "four-411-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["scenery"],
-          "jp": "けしき",
-          "choices": [
-            {
-              "id": "pemandangan",
-              "en": "scenery, view"
-            },
-            {
-              "id": "suatu tempat",
-              "en": "somewhere"
-            },
-            {
-              "id": "Hiroshima",
-              "en": "Hiroshima"
-            }
-          ],
-          "answer": 0,
-          "key": "four-412-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["osaka", "souvenir", "buy-tai"],
-          "meaning": {
-            "id": "Saya ingin membeli oleh-oleh di Osaka.",
-            "en": "I want to buy souvenirs in Osaka."
-          },
-          "tokens": ["おおさか", "で", "おみやげ", "を", "かいたい", "です"],
-          "distractors": ["やま"],
-          "alternatives": [["おみやげ", "を", "おおさか", "で", "かいたい", "です"]],
-          "key": "four-420-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["want-thing"],
-          "jp": "ほしい",
-          "choices": [
-            {
-              "id": "ingin (benda)",
-              "en": "want (something)"
-            },
-            {
-              "id": "suatu tempat",
-              "en": "somewhere"
-            },
-            {
-              "id": "Osaka",
-              "en": "Osaka"
-            }
-          ],
-          "answer": 0,
-          "key": "four-418-l02"
+          "key": "four-414-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["summer-break", "somewhere", "go-tai"],
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["tai", "shitte"],
           "meaning": {
-            "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
-            "en": "Do you want to go somewhere during summer break?"
+            "id": "Ya, saya ingin pergi ke Miyajima.",
+            "en": "Yes, I want to go to Miyajima."
           },
           "choices": [
-            "なつやすみにどこかへいきたいですか",
-            "おおさかでおみやげをかいたいです",
-            "はい、みやじまへいきたいです"
+            "はい、みやじまへいきたいです",
+            "らいしゅうみやじまへいきたいです",
+            "はい、しっています"
           ],
           "answer": 0,
           "key": "four-435-l04"
         },
         {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yes", "miyajima", "go-tai"],
-          "meaning": {
-            "id": "Ya, saya ingin pergi ke Miyajima.",
-            "en": "Yes, I want to go to Miyajima."
-          },
-          "tokens": ["はい、", "みやじま", "へ", "いきたい", "です"],
-          "distractors": ["かわ"],
-          "key": "four-436-l06"
-        },
-        {
           "kind": "write",
           "target": "tai",
           "prompt": {
-            "id": "Tulis: “Saya ingin membeli oleh-oleh di Osaka.”",
-            "en": "Write: “I want to buy souvenirs in Osaka.”"
+            "id": "Tulis: “Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?”",
+            "en": "Write: “Do you want to go somewhere during summer break?”"
           },
-          "accept": [
-            "^(?:おおさか|大阪)で(?:おみやげ|お土産|みやげ|土産)を(?:かいたい|買いたい)です$"
-          ],
-          "example": "おおさかでおみやげをかいたいです",
-          "words": ["osaka", "souvenir", "buy-tai"],
-          "key": "four-445-l07"
+          "accept": ["^(?:なつやすみ|夏休み)に(?:どこか|何処か)へ(?:いきたい|行きたい)ですか$"],
+          "example": "なつやすみにどこかへいきたいですか",
+          "words": ["summer-break", "somewhere", "go-tai"],
+          "key": "four-437-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "pen", "use-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya memakai pena ini?",
+            "en": "May I use this pen?"
+          },
+          "tokens": ["この", "ペン", "を", "つかって", "もいいですか"],
+          "distractors": ["プレゼント"],
+          "key": "four-440-l06"
         },
         {
           "kind": "drill",
@@ -3188,75 +2916,81 @@
             }
           ],
           "answer": 0,
-          "key": "four-476-l03"
+          "key": "four-468-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["summer-break", "somewhere", "go-tai"],
-          "jp": "なつやすみにどこかへいきたいですか",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["tai", "shitte"],
+          "jp": "はい、みやじまへいきたいです",
           "choices": [
-            {
-              "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
-              "en": "Do you want to go somewhere during summer break?"
-            },
-            {
-              "id": "Saya ingin membeli oleh-oleh di Osaka.",
-              "en": "I want to buy souvenirs in Osaka."
-            },
             {
               "id": "Ya, saya ingin pergi ke Miyajima.",
               "en": "Yes, I want to go to Miyajima."
+            },
+            {
+              "id": "Minggu depan saya ingin pergi ke Miyajima.",
+              "en": "I want to go to Miyajima next week."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
             }
           ],
           "answer": 0,
-          "key": "four-473-l02"
+          "key": "four-465-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["pond"],
+          "words": ["river"],
           "meaning": {
-            "id": "kolam, telaga",
-            "en": "pond"
+            "id": "sungai",
+            "en": "river"
           },
-          "choices": ["いけ", "どこか", "なにか"],
+          "choices": ["かわ", "どこか", "ひろしま"],
           "answer": 0,
           "key": "four-438-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "enter-te"],
+          "words": ["here", "photo", "take-photo-te"],
+          "trains": "tewa-ikemasen",
           "meaning": {
-            "id": "Dilarang masuk ke sini.",
-            "en": "You must not enter here."
+            "id": "Dilarang memotret di sini.",
+            "en": "You must not take photos here."
           },
-          "tokens": ["ここ", "に", "はいって", "はいけません"],
-          "distractors": ["カメラ"],
-          "key": "four-440-l06"
+          "tokens": ["ここ", "で", "しゃしん", "を", "とって", "はいけません"],
+          "distractors": ["けしき"],
+          "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "はいけません"]],
+          "key": "four-444-l06"
         },
         {
           "kind": "write",
           "target": "tai",
           "prompt": {
-            "id": "Tulis: “Ya, saya ingin pergi ke Miyajima.”",
-            "en": "Write: “Yes, I want to go to Miyajima.”"
+            "id": "Tulis: “Saya ingin membeli oleh-oleh di Osaka.”",
+            "en": "Write: “I want to buy souvenirs in Osaka.”"
           },
-          "accept": ["^(?:はい)(?:みやじま|宮島)へ(?:いきたい|行きたい)です$"],
-          "example": "はい、みやじまへいきたいです",
-          "words": ["yes", "miyajima", "go-tai"],
-          "key": "four-441-l07"
+          "accept": [
+            "^(?:おおさか|大阪)で(?:おみやげ|お土産|みやげ|土産)を(?:かいたい|買いたい)です$"
+          ],
+          "example": "おおさかでおみやげをかいたいです",
+          "words": ["osaka", "souvenir", "buy-tai"],
+          "key": "four-445-l07"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["present"],
-          "jp": "プレゼント",
+          "words": ["want-thing"],
+          "jp": "ほしい",
           "choices": [
             {
-              "id": "hadiah",
-              "en": "present, gift"
+              "id": "ingin (benda)",
+              "en": "want (something)"
             },
             {
               "id": "suatu tempat",
@@ -3268,47 +3002,47 @@
             }
           ],
           "answer": 0,
-          "key": "four-478-l02"
+          "key": "four-470-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["scenery"],
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
           "meaning": {
-            "id": "pemandangan",
-            "en": "scenery, view"
+            "id": "Tolong bantu sebentar.",
+            "en": "Please help me a moment."
           },
-          "choices": ["けしき", "どこか", "ひろしま"],
+          "choices": [
+            "ちょっとてつだってください",
+            "きっぷをみせてください",
+            "ちょっとまってください"
+          ],
           "answer": 0,
-          "key": "four-442-l04"
+          "key": "four-439-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "enter-te"],
+          "trains": "tewa-ikemasen",
           "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
+            "id": "Dilarang masuk ke sini.",
+            "en": "You must not enter here."
           },
-          "tokens": ["ここ", "に", "はいって", "もいいですか"],
-          "distractors": ["ほしい"],
-          "key": "four-444-l06"
+          "tokens": ["ここ", "に", "はいって", "はいけません"],
+          "distractors": ["カメラ"],
+          "key": "four-448-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["osaka", "souvenir", "buy-tai"],
-          "meaning": {
-            "id": "Saya ingin membeli oleh-oleh di Osaka.",
-            "en": "I want to buy souvenirs in Osaka."
-          },
-          "choices": [
-            "おおさかでおみやげをかいたいです",
-            "はい、みやじまへいきたいです",
-            "あめですから、そとへいきたくないです"
-          ],
+          "type": "L02",
+          "words": ["mountain"],
+          "jp": "やま",
+          "choices": ["やま", "どこか", "ひろしま"],
           "answer": 0,
-          "key": "four-443-l04"
+          "key": "four-471-l02j"
         }
       ],
       "sessions": [
@@ -3316,34 +3050,33 @@
           "cards": [],
           "exercises": [
             "mix-listen",
-            "mix-read",
             "hoshii-transfer",
             "four-407-l06",
-            "four-410-l05",
-            "four-416-l09",
+            "four-413-l09",
             "tai-transfer",
-            "four-411-l03",
-            "four-412-l02",
+            "four-410-l03",
+            "four-411-l02",
+            "four-416-l06",
             "purpose-transfer",
-            "four-420-l06",
-            "four-418-l02"
+            "four-415-l02",
+            "four-414-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "four-435-l04",
-            "four-436-l06",
-            "four-445-l07",
-            "four-476-l03",
-            "four-473-l02",
-            "four-438-l04",
+            "four-437-l07",
             "four-440-l06",
-            "four-441-l07",
-            "four-478-l02",
-            "four-442-l04",
+            "four-468-l03",
+            "four-465-l02",
+            "four-438-l04",
             "four-444-l06",
-            "four-443-l04"
+            "four-445-l07",
+            "four-470-l02",
+            "four-439-l04",
+            "four-448-l06",
+            "four-471-l02j"
           ]
         }
       ]
@@ -3441,35 +3174,169 @@
             [
               {
                 "pattern": "tai",
-                "words": ["next-week", "miyajima", "go-tai"],
-                "jp": "らいしゅうみやじまへいきたいです",
+                "words": ["cold", "something", "drink-tai"],
+                "jp": "つめたいなにかをのみたいです",
                 "meaning": {
-                  "id": "Minggu depan saya ingin pergi ke Miyajima.",
-                  "en": "I want to go to Miyajima next week."
+                  "id": "Saya ingin minum sesuatu yang dingin.",
+                  "en": "I want to drink something cold."
                 }
               },
               {
                 "pattern": "tai",
-                "words": ["rain", "outside", "not-want-go"],
-                "jp": "あめですから、そとへいきたくないです",
+                "words": ["yes", "miyajima", "go-tai"],
+                "jp": "はい、みやじまへいきたいです",
                 "meaning": {
-                  "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-                  "en": "Because it is raining, I do not want to go outside."
+                  "id": "Ya, saya ingin pergi ke Miyajima.",
+                  "en": "Yes, I want to go to Miyajima."
                 }
               }
             ],
             [
               {
                 "pattern": "tai",
-                "words": ["white-a", "mountain", "scenery", "see-tai"],
-                "jp": "しろいやまのけしきをみたいです",
+                "words": ["summer-break", "somewhere", "go-tai"],
+                "jp": "なつやすみにどこかへいきたいですか",
                 "meaning": {
-                  "id": "Saya ingin melihat pemandangan gunung putih.",
-                  "en": "I want to see the scenery of the white mountain."
+                  "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
+                  "en": "Do you want to go somewhere during summer break?"
+                }
+              },
+              {
+                "pattern": "tai",
+                "words": ["osaka", "souvenir", "buy-tai"],
+                "jp": "おおさかでおみやげをかいたいです",
+                "meaning": {
+                  "id": "Saya ingin membeli oleh-oleh di Osaka.",
+                  "en": "I want to buy souvenirs in Osaka."
                 }
               }
             ]
           ]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "meaning": {
+            "id": "Ya, saya ingin pergi ke Miyajima.",
+            "en": "Yes, I want to go to Miyajima."
+          },
+          "tokens": ["はい、", "みやじま", "へ", "いきたい", "です"],
+          "distractors": ["かわ"],
+          "key": "palm-479-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
+          "meaning": {
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
+          },
+          "choices": ["あしたえきにいきます", "あしたえきにいきません", "あしたえきにいきました"],
+          "answer": 0,
+          "key": "palm-480-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["want-thing"],
+          "jp": "ほしい",
+          "choices": [
+            {
+              "id": "ingin (benda)",
+              "en": "want (something)"
+            },
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            },
+            {
+              "id": "Osaka",
+              "en": "Osaka"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-493-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya masuk ke sini?",
+            "en": "May I enter here?"
+          },
+          "tokens": ["ここ", "に", "はいって", "もいいですか"],
+          "distractors": ["ほしい"],
+          "key": "palm-482-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["tai", "shitte"],
+          "jp": "はい、みやじまへいきたいです",
+          "choices": [
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            },
+            {
+              "id": "Minggu depan saya ingin pergi ke Miyajima.",
+              "en": "I want to go to Miyajima next week."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-481-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["where", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "ni-iku"],
+          "meaning": {
+            "id": "Pergi ke mana?",
+            "en": "Where are you going?"
+          },
+          "choices": [
+            "どこにいきますか",
+            "みやじまへじんじゃをみにいきます",
+            "ろくじにいえにかえります"
+          ],
+          "answer": 0,
+          "key": "palm-483-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["present"],
+          "jp": "プレゼント",
+          "choices": [
+            {
+              "id": "hadiah",
+              "en": "present, gift"
+            },
+            {
+              "id": "suatu tempat",
+              "en": "somewhere"
+            },
+            {
+              "id": "Osaka",
+              "en": "Osaka"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-495-l02"
         },
         {
           "kind": "drill",
@@ -3481,130 +3348,7 @@
           },
           "tokens": ["いいえ、", "だめ", "です"],
           "distractors": ["いけ"],
-          "key": "palm-479-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["now-t", "most", "want-thing"],
-          "meaning": {
-            "id": "Sekarang apa yang paling kamu inginkan?",
-            "en": "What do you want most right now?"
-          },
-          "choices": [
-            "いまなにがいちばんほしいですか",
-            "たんじょうびにプレゼントがほしいです",
-            "わたしはあたらしいカメラがほしいです"
-          ],
-          "answer": 0,
-          "key": "palm-481-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["next-week", "miyajima", "go-tai"],
-          "jp": "らいしゅうみやじまへいきたいです",
-          "choices": [
-            {
-              "id": "Minggu depan saya ingin pergi ke Miyajima.",
-              "en": "I want to go to Miyajima next week."
-            },
-            {
-              "id": "Saya ingin membeli oleh-oleh di Osaka.",
-              "en": "I want to buy souvenirs in Osaka."
-            },
-            {
-              "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
-              "en": "Do you want to go somewhere during summer break?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-482-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["white-a", "mountain", "scenery", "see-tai"],
-          "jp": "しろいやまのけしきをみたいです",
-          "choices": [
-            {
-              "id": "Saya ingin melihat pemandangan gunung putih.",
-              "en": "I want to see the scenery of the white mountain."
-            },
-            {
-              "id": "Saya ingin membeli oleh-oleh di Osaka.",
-              "en": "I want to buy souvenirs in Osaka."
-            },
-            {
-              "id": "Saya ingin minum sesuatu yang dingin.",
-              "en": "I want to drink something cold."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-480-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "door", "push-te"],
-          "meaning": {
-            "id": "Tolong dorong pintu ini.",
-            "en": "Please push this door."
-          },
-          "tokens": ["この", "ドア", "を", "おして", "ください"],
-          "distractors": ["けしき"],
-          "key": "palm-483-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["next-week", "miyajima", "go-tai"],
-          "meaning": {
-            "id": "Minggu depan saya ingin pergi ke Miyajima.",
-            "en": "I want to go to Miyajima next week."
-          },
-          "choices": [
-            "らいしゅうみやじまへいきたいです",
-            "おおさかでおみやげをかいたいです",
-            "なつやすみにどこかへいきたいですか"
-          ],
-          "answer": 0,
-          "key": "palm-485-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["town", "ramen", "go-masu"],
-          "jp": "まちへラーメンをたべにいきます",
-          "choices": [
-            {
-              "id": "Saya pergi ke kota untuk makan ramen.",
-              "en": "I go to town to eat ramen."
-            },
-            {
-              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-              "en": "I go to Miyajima to see the shrine."
-            },
-            {
-              "id": "Saya pergi ke toserba untuk berbelanja.",
-              "en": "I go to the department store to shop."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-486-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["east-exit", "leave-te", "right", "turn-te"],
-          "meaning": {
-            "id": "Keluar dari pintu timur, lalu belok kanan.",
-            "en": "Exit the east gate, then turn right."
-          },
-          "tokens": ["ひがしぐち", "を", "でて、", "みぎ", "に", "まがって", "ください"],
-          "distractors": ["かわ"],
-          "alternatives": [["でて、", "みぎ", "に", "ひがしぐち", "を", "まがって", "ください"]],
-          "key": "palm-487-l06"
+          "key": "palm-484-l06"
         }
       ],
       "sessions": [
@@ -3614,15 +3358,15 @@
             "palm-hoshii",
             "palm-listen",
             "palm-479-l06",
-            "palm-481-l04",
-            "palm-482-l03",
+            "palm-480-l04",
+            "palm-493-l03",
             "palm-tai",
-            "palm-480-l02",
-            "palm-483-l06",
-            "palm-485-l04",
+            "palm-482-l06",
+            "palm-481-l03",
+            "palm-483-l04",
             "palm-purpose",
-            "palm-486-l03",
-            "palm-487-l06"
+            "palm-495-l02",
+            "palm-484-l06"
           ]
         }
       ]
@@ -3794,52 +3538,45 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["rain", "outside", "not-want-go"],
+          "type": "L06",
+          "words": ["this-n", "door", "push-te"],
           "meaning": {
-            "id": "Karena hujan, saya tidak ingin pergi ke luar.",
-            "en": "Because it is raining, I do not want to go outside."
+            "id": "Tolong dorong pintu ini.",
+            "en": "Please push this door."
           },
-          "choices": [
-            "あめですから、そとへいきたくないです",
-            "おおさかでおみやげをかいたいです",
-            "なつやすみにどこかへいきたいですか"
-          ],
-          "answer": 0,
-          "key": "review-511-l04"
+          "tokens": ["この", "ドア", "を", "おして", "ください"],
+          "distractors": ["けしき"],
+          "key": "review-511-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "type": "L04",
+          "words": ["pond"],
           "meaning": {
-            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-            "en": "Cross at the traffic light, then turn left."
+            "id": "kolam, telaga",
+            "en": "pond"
           },
-          "tokens": ["しんごう", "を", "わたって、", "ひだり", "に", "まがって", "ください"],
-          "distractors": ["やま"],
-          "alternatives": [
-            ["わたって、", "ひだり", "に", "しんごう", "を", "まがって", "ください"]
-          ],
-          "key": "review-513-l06"
+          "choices": ["いけ", "どこか", "なにか"],
+          "answer": 0,
+          "key": "review-513-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["summer-break", "somewhere", "go-tai"],
-          "jp": "なつやすみにどこかへいきたいですか",
+          "words": ["present"],
+          "jp": "プレゼント",
           "choices": [
             {
-              "id": "Saat libur musim panas apakah kamu ingin pergi ke suatu tempat?",
-              "en": "Do you want to go somewhere during summer break?"
+              "id": "hadiah",
+              "en": "present, gift"
             },
             {
-              "id": "Saya ingin membeli oleh-oleh di Osaka.",
-              "en": "I want to buy souvenirs in Osaka."
+              "id": "suatu tempat",
+              "en": "somewhere"
             },
             {
-              "id": "Ya, saya ingin pergi ke Miyajima.",
-              "en": "Yes, I want to go to Miyajima."
+              "id": "Osaka",
+              "en": "Osaka"
             }
           ],
           "answer": 0,
@@ -3848,36 +3585,38 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["town", "ramen", "go-masu"],
-          "jp": "まちへラーメンをたべにいきます",
+          "words": ["camera"],
+          "jp": "カメラ",
           "choices": [
             {
-              "id": "Saya pergi ke kota untuk makan ramen.",
-              "en": "I go to town to eat ramen."
+              "id": "kamera",
+              "en": "camera"
             },
             {
-              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
-              "en": "I go to Miyajima to see the shrine."
+              "id": "suatu tempat",
+              "en": "somewhere"
             },
             {
-              "id": "Saya pergi ke toserba untuk berbelanja.",
-              "en": "I go to the department store to shop."
+              "id": "Tokyo",
+              "en": "Tokyo"
             }
           ],
           "answer": 0,
-          "key": "review-512-l02"
+          "key": "review-515-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["want-thing"],
+          "type": "L06",
+          "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
           "meaning": {
-            "id": "ingin (benda)",
-            "en": "want (something)"
+            "id": "Keluar dari pintu timur, lalu belok kanan.",
+            "en": "Exit the east gate, then turn right."
           },
-          "choices": ["ほしい", "どこか", "おおさか"],
-          "answer": 0,
-          "key": "review-516-l04"
+          "tokens": ["ひがしぐち", "を", "でて、", "みぎ", "に", "まがって", "ください"],
+          "distractors": ["かわ"],
+          "alternatives": [["でて、", "みぎ", "に", "ひがしぐち", "を", "まがって", "ください"]],
+          "key": "review-516-l06"
         }
       ],
       "sessions": [
@@ -3888,18 +3627,18 @@
             "review-words-nature",
             "review-listen",
             "review-words-cities",
-            "review-511-l04",
+            "review-511-l06",
             "review-words-want-n",
-            "review-513-l06",
+            "review-513-l04",
             "review-words-indef",
             "review-514-l03",
             "review-words-tai1",
             "review-tai",
             "review-words-tai2",
-            "review-512-l02",
+            "review-515-l02",
             "review-purpose",
             "review-words-tai-neg",
-            "review-516-l04"
+            "review-516-l06"
           ]
         }
       ]

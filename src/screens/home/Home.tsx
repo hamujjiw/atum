@@ -24,6 +24,7 @@ import { useAdmin } from '@/hooks/useAdmin'
 import { useMascot } from '@/hooks/useMascot'
 import { useSplashDone } from '@/hooks/useSplashDone'
 import { useAppState } from '@/hooks/useAppState'
+import { usePawPrefetch } from '@/hooks/usePawPrefetch'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
@@ -68,6 +69,7 @@ export function Home() {
 
 function HomeMap() {
   const state = useAppState()
+  usePawPrefetch(state.progress)
   const mascot = useMascot()
   const chatOffer = nextChat(course, state.progress, mascot, chatUnitIds)
   const view = useCourseView()

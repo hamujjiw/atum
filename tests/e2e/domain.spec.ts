@@ -2252,3 +2252,117 @@ test('kanji mirip dan kilat kanji: kelompok pilot, ketersediaan kota, dan syarat
   expect(deck.some((q) => q.type === 'L03' && q.bare === true)).toBe(true)
   expect(deck.some((q) => q.type === 'L04' && q.reading === true)).toBe(true)
 })
+
+test('G44 poin 3: jawaban yang ketahuan dari satu kata ditolak, varian bentuk akhir lolos', async () => {
+  const checker = '../../scripts/check-g44.mjs'
+  const { checkG44 } = await import(/* @vite-ignore */ checker)
+  const line = (jp: string, words: string[], id: string) => ({
+    jp,
+    words,
+    pattern: 'to-iwarete-iru',
+    meaning: { id, en: id },
+  })
+  const answer = line('こうべはみなとのまちだといわれています', ['kobe', 'port', 'town'], 'Kobe.')
+  const summit = line('ちょうじょうからまちがみえます', ['summit', 'town'], 'Puncak.')
+  const festival = line(
+    'みなとのまつりはにぎやかだといわれています',
+    ['port', 'festival'],
+    'Festival.',
+  )
+  const mountain = line(
+    'こうべはやまのまちだといわれています',
+    ['kobe', 'mountain', 'town'],
+    'Gunung.',
+  )
+  const big = line('こうべはおおきいまちだといわれています', ['kobe', 'big', 'town'], 'Besar.')
+  const kana: Record<string, string> = {
+    kobe: 'こうべ',
+    port: 'みなと',
+    town: 'まち',
+    summit: 'ちょうじょう',
+    festival: 'まつり',
+    mountain: 'やま',
+    big: 'おおきい',
+  }
+  const l04 = (key: string, choices: string[]) => ({
+    key,
+    kind: 'drill',
+    type: 'L04',
+    words: answer.words,
+    meaning: answer.meaning,
+    choices,
+    answer: 0,
+  })
+  const exercises = [
+    { key: 'lines', kind: 'read', lines: [answer], choices: [[answer], [mountain], [festival]] },
+    l04('subject', [answer.jp, summit.jp, festival.jp]),
+    l04('content', [answer.jp, mountain.jp, big.jp]),
+    l04('variants', [
+      answer.jp,
+      'こうべはみなとのまちだそうです',
+      'こうべはみなとのまちだとおもいます',
+    ]),
+    {
+      key: 'meaning',
+      kind: 'drill',
+      type: 'L03',
+      words: answer.words,
+      jp: answer.jp,
+      choices: [answer.meaning, summit.meaning, festival.meaning],
+      answer: 0,
+    },
+    { key: 'other-lines', kind: 'read', lines: [summit], choices: [[summit], [big]] },
+  ]
+  const paws = [
+    {
+      id: 'paw-73',
+      words: Object.entries(kana).map(([key, jp]) => ({ key, jp, meaning: { id: key, en: key } })),
+      patterns: { 'to-iwarete-iru': {} },
+      carriers: [],
+      steps: [
+        {
+          key: 'one',
+          cards: [],
+          exercises,
+          // Soal baca hanya untuk mengindeks kalimat, di luar sesi.
+          sessions: [{ exercises: exercises.slice(1, -1).map((e) => e.key) }],
+        },
+      ],
+    },
+  ]
+  const { given } = checkG44(paws)
+  const keys = given.map((q: { exercise: { key: string } }) => q.exercise.key)
+  // Pokok beda (ちょうじょう, みなとのまつり) dan kata isi みなと yang hanya ada di jawaban sama-sama cacat.
+  expect(keys.sort()).toEqual(['content', 'meaning', 'subject'])
+  const reasons = Object.fromEntries(
+    given.map((q: { exercise: { key: string }; reason: string }) => [q.exercise.key, q.reason]),
+  )
+  expect(reasons.subject).toMatch(/pokok kalimat/)
+  expect(reasons.content).toMatch(/port/)
+})
+
+test('G44 poin 3: pengecoh yang hanya beda kala ditolak kecuali arti jawaban menandai waktunya', async () => {
+  const checker = '../../scripts/check-g44.mjs'
+  const { tenseTwin, tenseMarked } = await import(/* @vite-ignore */ checker)
+  // じゃないです ↔ じゃなかったです: sangkal sama, kala beda.
+  expect(tenseTwin('てんきははれじゃなかったです', 'てんきははれじゃないです')).toEqual({
+    past: true,
+  })
+  expect(tenseTwin('ことばのいみがわかります', 'ことばのいみがわかりました')).toEqual({
+    past: false,
+  })
+  // Beda sangkal bukan kembaran kala.
+  expect(tenseTwin('りんごをたべます', 'りんごをたべません')).toBeNull()
+  // "Cuacanya tidak cerah." tidak menandai kala; "Kemarin cuacanya tidak cerah." menandai lampau.
+  expect(tenseMarked('Cuacanya tidak cerah.', true)).toBe(false)
+  expect(tenseMarked('Kemarin cuacanya tidak cerah.', true)).toBe(true)
+  expect(tenseMarked('Walaupun lelah, saya belajar setiap hari.', false)).toBe(false)
+  expect(tenseMarked('Besok saya pergi ke Miyajima.', false)).toBe(true)
+  // Penanda di anak kalimat "yang ..." menerangkan kata benda, bukan kata kerja utama.
+  expect(
+    tenseMarked('Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.', true),
+  ).toBe(false)
+  // "lalu" hanya penanda dalam frasa waktu, bukan "kemudian".
+  expect(tenseMarked('Saya makan, lalu tidur.', true)).toBe(false)
+  expect(tenseMarked('Minggu lalu saya ke Hiroshima.', true)).toBe(true)
+})

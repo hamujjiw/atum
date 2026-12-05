@@ -358,106 +358,6 @@
       ],
       "exercises": [
         {
-          "key": "price-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "price",
-              "words": ["wallet", "thousand", "yen"],
-              "jp": "さいふはせんえんです",
-              "meaning": {
-                "id": "Dompetnya seribu yen.",
-                "en": "The wallet is a thousand yen."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "price",
-                "words": ["wallet", "thousand", "yen"],
-                "jp": "さいふはせんえんです",
-                "meaning": {
-                  "id": "Dompetnya seribu yen.",
-                  "en": "The wallet is a thousand yen."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "price",
-                "words": ["wallet", "sanbyaku", "yen"],
-                "jp": "さいふはさんびゃくえんです",
-                "meaning": {
-                  "id": "Dompetnya tiga ratus yen.",
-                  "en": "The wallet is three hundred yen."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "price",
-                "words": ["cup-k", "hundred", "yen"],
-                "jp": "カップはひゃくえんです",
-                "meaning": {
-                  "id": "Cangkirnya seratus yen.",
-                  "en": "The cup is a hundred yen."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "price-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "price",
-              "words": ["cup-k", "five", "hundred", "yen"],
-              "jp": "カップはごひゃくえんです",
-              "meaning": {
-                "id": "Cangkirnya lima ratus yen.",
-                "en": "The cup is five hundred yen."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "price",
-                "words": ["cup-k", "five", "hundred", "yen"],
-                "jp": "カップはごひゃくえんです",
-                "meaning": {
-                  "id": "Cangkirnya lima ratus yen.",
-                  "en": "The cup is five hundred yen."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "price",
-                "words": ["cup-k", "hundred", "yen"],
-                "jp": "カップはひゃくえんです",
-                "meaning": {
-                  "id": "Cangkirnya seratus yen.",
-                  "en": "The cup is a hundred yen."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "price",
-                "words": ["wallet", "sanbyaku", "yen"],
-                "jp": "さいふはさんびゃくえんです",
-                "meaning": {
-                  "id": "Dompetnya tiga ratus yen.",
-                  "en": "The wallet is three hundred yen."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "price-guided",
           "kind": "write",
           "target": "price",
@@ -490,6 +390,82 @@
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["also", "ask"],
+          "jp": "がくせいですか",
+          "choices": [
+            {
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
+            },
+            {
+              "id": "Saya juga mahasiswa.",
+              "en": "I am a college student too."
+            },
+            {
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["box", "how-many"],
+          "trains": "tsu",
+          "choiceTrains": ["tsu", "tsu"],
+          "jp": "はこはいくつですか",
+          "choices": [
+            {
+              "id": "Kotaknya berapa?",
+              "en": "How many boxes?"
+            },
+            {
+              "id": "Kotaknya empat.",
+              "en": "There are four boxes."
+            },
+            {
+              "id": "Kotaknya tiga.",
+              "en": "There are three boxes."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["wallet", "how-much"],
+          "trains": "price",
+          "meaning": {
+            "id": "Dompetnya berapa?",
+            "en": "How much is the wallet?"
+          },
+          "tokens": ["さいふ", "は", "いくら", "ですか"],
+          "distractors": ["みせ"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["wallet", "thousand", "yen"],
+          "trains": "price",
+          "meaning": {
+            "id": "Dompetnya seribu yen.",
+            "en": "The wallet is a thousand yen."
+          },
+          "before": "さいふ",
+          "after": "せんえんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-11-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["yen"],
           "jp": "えん",
           "choices": [
@@ -511,73 +487,55 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["wallet", "thousand", "yen"],
-          "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
-          },
-          "tokens": ["さいふ", "は", "せん", "えん", "です"],
-          "distractors": ["あなた"],
-          "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["wallet", "how-much"],
-          "jp": "さいふはいくらですか",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["also", "ask"],
+          "jp": "がくせいですか",
           "choices": [
             {
-              "id": "Dompetnya berapa?",
-              "en": "How much is the wallet?"
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
             },
             {
-              "id": "Dompetnya seribu yen.",
-              "en": "The wallet is a thousand yen."
+              "id": "Saya juga mahasiswa.",
+              "en": "I am a college student too."
             },
             {
-              "id": "Gelasnya berapa?",
-              "en": "How many glasses?"
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             }
           ],
           "answer": 0,
-          "key": "one-03-l02"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L06",
           "words": ["box", "how-many"],
+          "trains": "tsu",
           "meaning": {
             "id": "Kotaknya berapa?",
             "en": "How many boxes?"
           },
-          "before": "はこ",
-          "after": "いくつですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-18-l09"
+          "tokens": ["はこ", "は", "いくつ", "ですか"],
+          "distractors": ["さいふ"],
+          "key": "one-16-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["how-much"],
-          "jp": "いくら",
-          "choices": [
-            {
-              "id": "berapa (harga)",
-              "en": "how much"
-            },
-            {
-              "id": "yang mana (+ benda)",
-              "en": "which (+ noun)"
-            },
-            {
-              "id": "apa",
-              "en": "what"
-            }
-          ],
+          "type": "L09",
+          "words": ["box", "mittsu"],
+          "trains": "tsu",
+          "meaning": {
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
+          },
+          "before": "はこ",
+          "after": "みっつです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-25-l09"
         },
         {
           "kind": "drill",
@@ -603,47 +561,23 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["box", "mittsu"],
-          "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
-          },
-          "tokens": ["はこ", "は", "みっつ", "です"],
-          "distractors": ["いくら"],
-          "key": "one-23-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cup", "how-many"],
-          "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
-          },
-          "before": "コップ",
-          "after": "いくつですか",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-32-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["box", "how-many"],
-          "jp": "はこはいくつですか",
+          "words": ["self", "student"],
+          "trains": "also",
+          "choiceTrains": ["also", "relation"],
+          "jp": "わたしもがくせいです",
           "choices": [
             {
-              "id": "Kotaknya berapa?",
-              "en": "How many boxes?"
+              "id": "Saya juga mahasiswa.",
+              "en": "I am a college student too."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             },
             {
-              "id": "Gelasnya dua.",
-              "en": "There are two glasses."
+              "id": "Dia adalah kakak perempuan saya.",
+              "en": "They are my older sister."
             }
           ],
           "answer": 0,
@@ -651,104 +585,47 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["money"],
-          "jp": "おかね",
-          "choices": [
-            {
-              "id": "uang",
-              "en": "money"
-            },
-            {
-              "id": "toko",
-              "en": "shop"
-            },
-            {
-              "id": "gram",
-              "en": "gram"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["wallet", "how-much"],
+          "words": ["wallet", "thousand", "yen"],
+          "trains": "price",
           "meaning": {
-            "id": "Dompetnya berapa?",
-            "en": "How much is the wallet?"
+            "id": "Dompetnya seribu yen.",
+            "en": "The wallet is a thousand yen."
           },
-          "tokens": ["さいふ", "は", "いくら", "ですか"],
-          "distractors": ["みせ"],
+          "tokens": ["さいふ", "は", "せん", "えん", "です"],
+          "distractors": ["おつり"],
           "key": "one-39-l06"
         },
         {
           "kind": "write",
           "target": "price",
           "prompt": {
-            "id": "Tulis: “Dompetnya seribu yen.”",
-            "en": "Write: “The wallet is a thousand yen.”"
+            "id": "Tulis: “Cangkirnya lima ratus yen.”",
+            "en": "Write: “The cup is five hundred yen.”"
           },
-          "accept": ["^(?:さいふ|財布)は(?:1000|せん|千)(?:えん|円)です$"],
-          "example": "さいふはせんえんです",
-          "words": ["wallet", "thousand", "yen"],
-          "key": "one-40-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
+          "accept": ["^(?:かっぷ)は(?:5|ご|五)(?:100|ひゃく|百)(?:えん|円)です$"],
+          "example": "カップはごひゃくえんです",
           "words": ["cup-k", "five", "hundred", "yen"],
-          "meaning": {
-            "id": "Cangkirnya lima ratus yen.",
-            "en": "The cup is five hundred yen."
-          },
-          "tokens": ["カップ", "は", "ご", "ひゃく", "えん", "です"],
-          "distractors": ["おつり"],
-          "key": "one-42-l06"
+          "key": "one-43-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "how-many"],
+          "words": ["box", "mittsu"],
+          "trains": "tsu",
           "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
+            "id": "Kotaknya tiga.",
+            "en": "There are three boxes."
           },
-          "tokens": ["はこ", "は", "いくつ", "ですか"],
-          "distractors": ["さいふ"],
+          "tokens": ["はこ", "は", "みっつ", "です"],
+          "distractors": ["いくら"],
           "key": "one-45-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["cup", "futatsu"],
-          "meaning": {
-            "id": "Gelasnya dua.",
-            "en": "There are two glasses."
-          },
-          "before": "コップ",
-          "after": "ふたつです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-53-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["how-much"],
-          "meaning": {
-            "id": "berapa (harga)",
-            "en": "how much"
-          },
-          "choices": ["いくら", "どの", "なん"],
-          "answer": 0,
-          "key": "one-54-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["student", "futari"],
+          "trains": "people",
           "jp": "がくせいはふたりです",
           "meaning": {
             "id": "Mahasiswanya dua orang.",
@@ -764,8 +641,69 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["also", "ask"],
+          "meaning": {
+            "id": "Apakah kamu mahasiswa?",
+            "en": "Are you a college student?"
+          },
+          "choices": ["がくせいですか", "わたしもがくせいです", "はい、がくせいです"],
+          "answer": 0,
+          "key": "one-47-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["cup", "how-many"],
+          "trains": "tsu",
+          "meaning": {
+            "id": "Gelasnya berapa?",
+            "en": "How many glasses?"
+          },
+          "before": "コップ",
+          "after": "いくつですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-53-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["cup", "futatsu"],
+          "trains": "tsu",
+          "meaning": {
+            "id": "Gelasnya dua.",
+            "en": "There are two glasses."
+          },
+          "tokens": ["コップ", "は", "ふたつ", "です"],
+          "distractors": ["みせ"],
+          "key": "one-52-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rina", "friend"],
+          "trains": "relation",
+          "meaning": {
+            "id": "Dia adalah teman Rina.",
+            "en": "They are Rina’s friend."
+          },
+          "choices": [
+            "リナさんのともだちです",
+            "リナさんはわたしのともだちです",
+            "リナさんのともだちじゃないです"
+          ],
+          "answer": 0,
+          "choiceTrains": ["relation"],
+          "key": "one-51-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["plate", "itsutsu"],
+          "trains": "tsu",
           "meaning": {
             "id": "Piringnya lima.",
             "en": "There are five plates."
@@ -774,90 +712,83 @@
           "after": "いつつです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-57-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["money"],
-          "meaning": {
-            "id": "uang",
-            "en": "money"
-          },
-          "choices": ["おかね", "カップ", "みせ"],
-          "answer": 0,
-          "key": "one-58-l04"
+          "key": "one-61-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup", "how-many"],
+          "words": ["cup-k", "five", "hundred", "yen"],
+          "trains": "price",
           "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
+            "id": "Cangkirnya lima ratus yen.",
+            "en": "The cup is five hundred yen."
           },
-          "tokens": ["コップ", "は", "いくつ", "ですか"],
-          "distractors": ["おかね"],
+          "tokens": ["カップ", "は", "ご", "ひゃく", "えん", "です"],
+          "distractors": ["おつり"],
           "key": "one-82-l06"
         },
         {
           "kind": "write",
           "target": "price",
           "prompt": {
-            "id": "Tulis: “Cangkirnya lima ratus yen.”",
-            "en": "Write: “The cup is five hundred yen.”"
+            "id": "Tulis: “Dompetnya seribu yen.”",
+            "en": "Write: “The wallet is a thousand yen.”"
           },
-          "accept": ["^(?:かっぷ)は(?:5|ご|五)(?:100|ひゃく|百)(?:えん|円)です$"],
-          "example": "カップはごひゃくえんです",
-          "words": ["cup-k", "five", "hundred", "yen"],
+          "accept": ["^(?:さいふ|財布)は(?:1000|せん|千)(?:えん|円)です$"],
+          "example": "さいふはせんえんです",
+          "words": ["wallet", "thousand", "yen"],
           "key": "one-83-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["wallet", "thousand", "yen"],
-          "jp": "さいふはせんえんです",
+          "words": ["cup", "how-many"],
+          "trains": "tsu",
           "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
+            "id": "Gelasnya berapa?",
+            "en": "How many glasses?"
           },
-          "decoys": [
-            {
-              "id": "cangkir",
-              "en": "cup"
-            }
-          ],
-          "key": "one-84-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cup", "futatsu"],
-          "meaning": {
-            "id": "Gelasnya dua.",
-            "en": "There are two glasses."
-          },
-          "tokens": ["コップ", "は", "ふたつ", "です"],
-          "distractors": ["みせ"],
+          "tokens": ["コップ", "は", "いくつ", "ですか"],
+          "distractors": ["おかね"],
           "key": "one-85-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
           "words": ["cup-k", "five", "hundred", "yen"],
+          "trains": "price",
           "jp": "カップはごひゃくえんです",
+          "meaning": {
+            "id": "Cangkirnya lima ratus yen.",
+            "en": "The cup is five hundred yen."
+          },
+          "decoys": [
+            {
+              "id": "dua ratus",
+              "en": "two hundred"
+            }
+          ],
+          "key": "one-86-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "trains": "also",
+          "choiceTrains": ["also", "relation"],
+          "jp": "わたしもがくせいです",
           "choices": [
             {
-              "id": "Cangkirnya lima ratus yen.",
-              "en": "The cup is five hundred yen."
+              "id": "Saya juga mahasiswa.",
+              "en": "I am a college student too."
             },
             {
-              "id": "Dompetnya seribu yen.",
-              "en": "The wallet is a thousand yen."
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             },
             {
-              "id": "Dompetnya berapa?",
-              "en": "How much is the wallet?"
+              "id": "Dia adalah kakak perempuan saya.",
+              "en": "They are my older sister."
             }
           ],
           "answer": 0,
@@ -865,20 +796,9 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["box", "how-many"],
-          "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
-          },
-          "choices": ["はこはいくつですか", "はこはよっつです", "コップはふたつです"],
-          "answer": 0,
-          "key": "one-92-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["over", "notebook"],
+          "trains": "kosoa",
           "meaning": {
             "id": "Yang di sana adalah buku tulis.",
             "en": "That one over there is a notebook."
@@ -892,20 +812,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["box", "mittsu"],
-          "jp": "はこはみっつです",
+          "words": ["friend", "student"],
+          "trains": "also",
+          "choiceTrains": ["also", "relation"],
+          "jp": "ともだちもがくせいです",
           "choices": [
             {
-              "id": "Kotaknya tiga.",
-              "en": "There are three boxes."
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Saya juga mahasiswa.",
+              "en": "I am a college student too."
             },
             {
-              "id": "Kotaknya berapa?",
-              "en": "How many boxes?"
+              "id": "Dia adalah teman Rina.",
+              "en": "They are Rina’s friend."
             }
           ],
           "answer": 0,
@@ -947,25 +869,32 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["money"],
-          "jp": "おかね",
-          "choices": [
-            {
-              "id": "uang",
-              "en": "money"
-            },
-            {
-              "id": "cangkir",
-              "en": "cup"
-            },
-            {
-              "id": "toko",
-              "en": "shop"
-            }
-          ],
+          "type": "L09",
+          "words": ["that", "what"],
+          "trains": "ask",
+          "meaning": {
+            "id": "Itu apa?",
+            "en": "What is that?"
+          },
+          "before": "それ",
+          "after": "なんですか",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-95-l03"
+          "key": "one-102-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "student"],
+          "trains": "also",
+          "choiceTrains": ["also", "relation"],
+          "meaning": {
+            "id": "Saya juga mahasiswa.",
+            "en": "I am a college student too."
+          },
+          "choices": ["わたしもがくせいです", "ともだちもがくせいです", "わたしのあねです"],
+          "answer": 0,
+          "key": "one-92-l04"
         }
       ],
       "sessions": [
@@ -1006,16 +935,16 @@
           "exercises": [
             "price-guided",
             "price-words",
-            "one-06-l03",
-            "one-09-l06",
+            "one-01-l03",
             "one-03-l02",
-            "one-18-l09",
-            "one-13-l03",
+            "one-02-l06",
+            "one-11-l09",
+            "one-06-l03",
+            "one-10-l02",
+            "one-16-l06",
+            "one-25-l09",
             "one-07-l02",
-            "one-23-l06",
-            "one-32-l09",
-            "one-08-l03",
-            "one-21-l02"
+            "one-08-l03"
           ]
         },
         {
@@ -1026,17 +955,15 @@
           ],
           "exercises": [
             "one-39-l06",
-            "one-40-l07",
-            "one-42-l06",
-            "shop-words",
+            "one-43-l07",
             "one-45-l06",
-            "price-listen",
-            "price-read",
-            "one-53-l09",
-            "one-54-l04",
+            "shop-words",
             "one-46-l06j",
-            "one-57-l09",
-            "one-58-l04"
+            "one-47-l04",
+            "one-53-l09",
+            "one-52-l06",
+            "one-51-l04",
+            "one-61-l09"
           ]
         },
         {
@@ -1044,16 +971,16 @@
           "exercises": [
             "one-82-l06",
             "one-83-l07",
-            "one-84-l06j",
-            "hundred-words",
             "one-85-l06",
+            "hundred-words",
+            "one-86-l06j",
             "one-91-l02",
-            "one-92-l04",
             "one-93-l09",
             "one-94-l03",
             "one-96-l04",
             "one-97-l02",
-            "one-95-l03"
+            "one-102-l09",
+            "one-92-l04"
           ]
         }
       ]
@@ -1149,56 +1076,6 @@
           ]
         },
         {
-          "key": "order-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "order",
-              "words": ["juice", "mittsu"],
-              "jp": "ジュースをみっつください",
-              "meaning": {
-                "id": "Minta jus tiga.",
-                "en": "Three juices, please."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "order",
-                "words": ["juice", "mittsu"],
-                "jp": "ジュースをみっつください",
-                "meaning": {
-                  "id": "Minta jus tiga.",
-                  "en": "Three juices, please."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "order",
-                "words": ["juice"],
-                "jp": "ジュースをください",
-                "meaning": {
-                  "id": "Minta jus.",
-                  "en": "Juice, please."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "order",
-                "words": ["milk"],
-                "jp": "ぎゅうにゅうをください",
-                "meaning": {
-                  "id": "Minta susu.",
-                  "en": "Milk, please."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "order-guided",
           "kind": "write",
           "target": "order",
@@ -1223,20 +1100,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wallet", "how-much"],
-          "jp": "さいふはいくらですか",
+          "words": ["self", "student"],
+          "trains": "identity",
+          "choiceTrains": ["identity", "deny"],
+          "jp": "わたしはがくせいです",
           "choices": [
             {
-              "id": "Dompetnya berapa?",
-              "en": "How much is the wallet?"
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             },
             {
-              "id": "Cangkirnya lima ratus yen.",
-              "en": "The cup is five hundred yen."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
-              "id": "Kotaknya berapa?",
-              "en": "How many boxes?"
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             }
           ],
           "answer": 0,
@@ -1246,6 +1125,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["plate", "itsutsu"],
+          "trains": "tsu",
           "meaning": {
             "id": "Piringnya lima.",
             "en": "There are five plates."
@@ -1257,20 +1137,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["box", "how-many"],
-          "jp": "はこはいくつですか",
+          "words": ["friend", "student"],
+          "trains": "also",
+          "choiceTrains": ["also", "relation"],
+          "jp": "ともだちもがくせいです",
           "choices": [
             {
-              "id": "Kotaknya berapa?",
-              "en": "How many boxes?"
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Saya juga mahasiswa.",
+              "en": "I am a college student too."
             },
             {
-              "id": "Gelasnya dua.",
-              "en": "There are two glasses."
+              "id": "Dia adalah teman Rina.",
+              "en": "They are Rina’s friend."
             }
           ],
           "answer": 0,
@@ -1280,6 +1162,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["eraser", "which"],
+          "trains": "ask",
           "meaning": {
             "id": "Penghapusnya yang mana?",
             "en": "Which one is the eraser?"
@@ -1316,6 +1199,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["paper", "two", "mai"],
+          "trains": "counter",
           "meaning": {
             "id": "Kertasnya dua lembar.",
             "en": "There are two sheets of paper."
@@ -1327,20 +1211,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["box", "mittsu"],
-          "jp": "はこはみっつです",
+          "words": ["self", "student"],
+          "trains": "identity",
+          "choiceTrains": ["identity", "deny"],
+          "jp": "わたしはがくせいです",
           "choices": [
             {
-              "id": "Kotaknya tiga.",
-              "en": "There are three boxes."
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
-              "id": "Kotaknya berapa?",
-              "en": "How many boxes?"
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             }
           ],
           "answer": 0,
@@ -1350,6 +1236,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["this-n", "book", "dictionary"],
+          "trains": "kono",
           "meaning": {
             "id": "Buku ini adalah kamus.",
             "en": "This book is a dictionary."
@@ -1363,20 +1250,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wallet", "thousand", "yen"],
-          "jp": "さいふはせんえんです",
+          "words": ["you", "teacher"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "deny"],
+          "jp": "あなたはせんせいです",
           "choices": [
             {
-              "id": "Dompetnya seribu yen.",
-              "en": "The wallet is a thousand yen."
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
             },
             {
-              "id": "Cangkirnya lima ratus yen.",
-              "en": "The cup is five hundred yen."
+              "id": "Kamu bukan guru.",
+              "en": "You aren’t a teacher."
             },
             {
-              "id": "Dompetnya berapa?",
-              "en": "How much is the wallet?"
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
             }
           ],
           "answer": 0,
@@ -1408,6 +1297,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["pen", "ippon"],
+          "trains": "counter",
           "meaning": {
             "id": "Penanya satu batang.",
             "en": "There is one pen."
@@ -1420,6 +1310,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["coffee", "futatsu"],
+          "trains": "order",
           "meaning": {
             "id": "Minta kopi dua.",
             "en": "Two coffees, please."
@@ -1444,6 +1335,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["pencil", "sanbon"],
+          "trains": "counter",
           "meaning": {
             "id": "Pensilnya tiga batang.",
             "en": "There are three pencils."
@@ -1455,12 +1347,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bread"],
+          "words": ["friend", "student"],
+          "trains": "also",
+          "choiceTrains": ["also", "relation"],
           "meaning": {
-            "id": "Minta roti.",
-            "en": "Bread, please."
+            "id": "Teman saya juga mahasiswa.",
+            "en": "My friend is a college student too."
           },
-          "choices": ["パンをください", "ジュースをみっつください", "コーヒーをふたつください"],
+          "choices": ["ともだちもがくせいです", "わたしもがくせいです", "リナさんのともだちです"],
           "answer": 0,
           "key": "two-180-l04"
         },
@@ -1468,6 +1362,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["self", "student"],
+          "trains": "also",
           "meaning": {
             "id": "Saya juga mahasiswa.",
             "en": "I am a college student too."
@@ -1481,16 +1376,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cup-k", "five", "hundred", "yen"],
-          "jp": "カップはごひゃくえんです",
+          "words": ["wallet", "thousand", "yen"],
+          "trains": "price",
+          "jp": "さいふはせんえんです",
           "meaning": {
-            "id": "Cangkirnya lima ratus yen.",
-            "en": "The cup is five hundred yen."
+            "id": "Dompetnya seribu yen.",
+            "en": "The wallet is a thousand yen."
           },
           "decoys": [
             {
-              "id": "kopi",
-              "en": "coffee"
+              "id": "susu",
+              "en": "milk"
             }
           ],
           "key": "two-179-l06j"
@@ -1511,6 +1407,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["friend", "student"],
+          "trains": "also",
           "meaning": {
             "id": "Teman saya juga mahasiswa.",
             "en": "My friend is a college student too."
@@ -1525,6 +1422,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["juice", "mittsu"],
+          "trains": "order",
           "meaning": {
             "id": "Minta jus tiga.",
             "en": "Three juices, please."
@@ -1549,6 +1447,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["student", "futari"],
+          "trains": "people",
           "meaning": {
             "id": "Mahasiswanya dua orang.",
             "en": "There are two students."
@@ -1560,20 +1459,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bread"],
-          "jp": "パンをください",
+          "words": ["you", "teacher"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "deny"],
+          "jp": "あなたはせんせいです",
           "choices": [
             {
-              "id": "Minta roti.",
-              "en": "Bread, please."
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
             },
             {
-              "id": "Minta jus tiga.",
-              "en": "Three juices, please."
+              "id": "Kamu bukan guru.",
+              "en": "You aren’t a teacher."
             },
             {
-              "id": "Minta kopi dua.",
-              "en": "Two coffees, please."
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
             }
           ],
           "answer": 0,
@@ -1583,6 +1484,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["juice", "mittsu"],
+          "trains": "order",
           "jp": "ジュースをみっつください",
           "meaning": {
             "id": "Minta jus tiga.",
@@ -1599,19 +1501,50 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["box", "mittsu"],
+          "words": ["self", "student"],
+          "trains": "identity",
+          "choiceTrains": ["identity", "deny"],
           "meaning": {
-            "id": "Kotaknya tiga.",
-            "en": "There are three boxes."
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
           },
-          "choices": ["はこはみっつです", "はこはよっつです", "コップはいくつですか"],
+          "choices": [
+            "わたしはがくせいです",
+            "わたしはせんせいです",
+            "わたしはがくせいじゃないです"
+          ],
           "answer": 0,
           "key": "two-222-l04"
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["self", "teacher"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはせんせいじゃないです",
+          "choices": [
+            {
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
+            },
+            {
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
+            },
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            }
+          ],
+          "answer": 0,
+          "key": "two-224-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["you", "teacher"],
+          "trains": "identity",
           "meaning": {
             "id": "Kamu adalah guru.",
             "en": "You are a teacher."
@@ -1623,43 +1556,9 @@
           "key": "two-223-l09"
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["cup", "how-many"],
-          "jp": "コップはいくつですか",
-          "choices": [
-            {
-              "id": "Gelasnya berapa?",
-              "en": "How many glasses?"
-            },
-            {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
-            },
-            {
-              "id": "Dompetnya berapa?",
-              "en": "How much is the wallet?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-224-l03"
-        },
-        {
           "key": "two-228-l05",
           "kind": "match",
           "words": ["kokonotsu", "too", "mai", "ippon"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["one"],
-          "meaning": {
-            "id": "satu",
-            "en": "one"
-          },
-          "choices": ["いち", "ジュース", "コーヒー"],
-          "answer": 0,
-          "key": "two-226-l04"
         },
         {
           "kind": "drill",
@@ -1685,21 +1584,35 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["one"],
+          "meaning": {
+            "id": "satu",
+            "en": "one"
+          },
+          "choices": ["いち", "ジュース", "コーヒー"],
+          "answer": 0,
+          "key": "two-226-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
-          "words": ["cup", "how-many"],
-          "jp": "コップはいくつですか",
+          "words": ["self", "japanese"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "deny"],
+          "jp": "わたしはにほんじんです",
           "choices": [
             {
-              "id": "Gelasnya berapa?",
-              "en": "How many glasses?"
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
             },
             {
-              "id": "Dompetnya berapa?",
-              "en": "How much is the wallet?"
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
             }
           ],
           "answer": 0,
@@ -1769,7 +1682,6 @@
             "two-178-l06",
             "drink-words",
             "order-listen",
-            "order-read",
             "two-180-l04",
             "two-190-l09",
             "two-179-l06j",
@@ -1786,11 +1698,11 @@
             "two-221-l02",
             "two-216-l06j",
             "two-222-l04",
-            "two-223-l09",
             "two-224-l03",
+            "two-223-l09",
             "two-228-l05",
-            "two-226-l04",
             "two-225-l03",
+            "two-226-l04",
             "two-230-l02"
           ]
         }
@@ -1905,90 +1817,10 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "three", "nin"],
-          "meaning": {
-            "id": "Temannya tiga orang.",
-            "en": "There are three friends."
-          },
-          "tokens": ["ともだち", "は", "さん", "にん", "です"],
-          "distractors": ["かいもの"],
-          "key": "three-265-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "exchange"],
-          "meaning": {
-            "id": "Kamu adalah pelajar asing.",
-            "en": "You are a foreign student."
-          },
-          "before": "あなた",
-          "after": "りゅうがくせいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-267-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tea"],
-          "jp": "おちゃだけください",
-          "choices": [
-            {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
-            },
-            {
-              "id": "Minta air saja.",
-              "en": "Just water, please."
-            },
-            {
-              "id": "Air saja.",
-              "en": "Just water."
-            }
-          ],
-          "answer": 0,
-          "key": "three-264-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["department"],
-          "jp": "デパート",
-          "choices": [
-            {
-              "id": "toserba",
-              "en": "department store"
-            },
-            {
-              "id": "belanja",
-              "en": "shopping"
-            },
-            {
-              "id": "jus",
-              "en": "juice"
-            }
-          ],
-          "answer": 0,
-          "key": "three-270-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "hitori"],
-          "meaning": {
-            "id": "Gurunya satu orang.",
-            "en": "There is one teacher."
-          },
-          "tokens": ["せんせい", "は", "ひとり", "です"],
-          "distractors": ["デパート"],
-          "key": "three-272-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
           "words": ["water"],
+          "trains": "only",
+          "choiceTrains": ["only", "only"],
           "jp": "みずだけです",
           "choices": [
             {
@@ -2005,43 +1837,35 @@
             }
           ],
           "answer": 0,
-          "key": "three-271-l03"
+          "key": "three-264-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "three", "nin"],
+          "trains": "people",
+          "meaning": {
+            "id": "Temannya tiga orang.",
+            "en": "There are three friends."
+          },
+          "tokens": ["ともだち", "は", "さん", "にん", "です"],
+          "distractors": ["かいもの"],
+          "key": "three-265-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "japanese"],
+          "words": ["you", "exchange"],
+          "trains": "identity",
           "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
+            "id": "Kamu adalah pelajar asing.",
+            "en": "You are a foreign student."
           },
-          "before": "わたし",
-          "after": "にほんじんです",
+          "before": "あなた",
+          "after": "りゅうがくせいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-274-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["supermarket"],
-          "jp": "スーパー",
-          "choices": [
-            {
-              "id": "supermarket",
-              "en": "supermarket"
-            },
-            {
-              "id": "belanja",
-              "en": "shopping"
-            },
-            {
-              "id": "toko sayur",
-              "en": "greengrocer"
-            }
-          ],
-          "answer": 0,
-          "key": "three-277-l02"
+          "key": "three-267-l09"
         },
         {
           "kind": "drill",
@@ -2067,8 +1891,107 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["water"],
+          "trains": "only",
+          "choiceTrains": ["only", "only"],
+          "jp": "みずだけです",
+          "choices": [
+            {
+              "id": "Air saja.",
+              "en": "Just water."
+            },
+            {
+              "id": "Minta air saja.",
+              "en": "Just water, please."
+            },
+            {
+              "id": "Teh saja.",
+              "en": "Just tea, please."
+            }
+          ],
+          "answer": 0,
+          "key": "three-266-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["teacher", "hitori"],
+          "trains": "people",
+          "meaning": {
+            "id": "Gurunya satu orang.",
+            "en": "There is one teacher."
+          },
+          "tokens": ["せんせい", "は", "ひとり", "です"],
+          "distractors": ["デパート"],
+          "key": "three-272-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "japanese"],
+          "trains": "identity",
+          "meaning": {
+            "id": "Saya adalah orang Jepang.",
+            "en": "I am a Japanese person."
+          },
+          "before": "わたし",
+          "after": "にほんじんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-274-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["department"],
+          "jp": "デパート",
+          "choices": [
+            {
+              "id": "toserba",
+              "en": "department store"
+            },
+            {
+              "id": "belanja",
+              "en": "shopping"
+            },
+            {
+              "id": "jus",
+              "en": "juice"
+            }
+          ],
+          "answer": 0,
+          "key": "three-270-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["water"],
+          "trains": "only",
+          "choiceTrains": ["only", "only"],
+          "jp": "みずだけください",
+          "choices": [
+            {
+              "id": "Minta air saja.",
+              "en": "Just water, please."
+            },
+            {
+              "id": "Air saja.",
+              "en": "Just water."
+            },
+            {
+              "id": "Teh saja.",
+              "en": "Just tea, please."
+            }
+          ],
+          "answer": 0,
+          "key": "three-271-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["box", "yottsu"],
+          "trains": "tsu",
           "meaning": {
             "id": "Kotaknya empat.",
             "en": "There are four boxes."
@@ -2093,6 +2016,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["water"],
+          "trains": "only",
           "jp": "みずだけください",
           "meaning": {
             "id": "Minta air saja.",
@@ -2108,32 +2032,9 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tea"],
-          "meaning": {
-            "id": "Teh saja.",
-            "en": "Just tea, please."
-          },
-          "choices": ["おちゃだけください", "みずだけください", "みずだけです"],
-          "answer": 0,
-          "key": "three-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "book"],
-          "meaning": {
-            "id": "Ini adalah buku.",
-            "en": "This is a book."
-          },
-          "tokens": ["これ", "は", "ほん", "です"],
-          "distractors": ["かいもの"],
-          "key": "three-302-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["you", "indonesian"],
+          "trains": "identity",
           "meaning": {
             "id": "Kamu adalah orang Indonesia.",
             "en": "You are an Indonesian person."
@@ -2146,20 +2047,51 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["department"],
+          "type": "L06",
+          "words": ["this", "book"],
+          "trains": "kosoa",
           "meaning": {
-            "id": "toserba",
-            "en": "department store"
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
           },
-          "choices": ["デパート", "かいもの", "ジュース"],
+          "tokens": ["これ", "は", "ほん", "です"],
+          "distractors": ["かいもの"],
+          "key": "three-302-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["water"],
+          "trains": "only",
+          "choiceTrains": ["only", "only"],
+          "meaning": {
+            "id": "Air saja.",
+            "en": "Just water."
+          },
+          "choices": ["みずだけです", "みずだけください", "おちゃだけください"],
           "answer": 0,
-          "key": "three-310-l04"
+          "key": "three-307-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "teacher"],
+          "trains": "deny",
+          "meaning": {
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
+          },
+          "before": "わたし",
+          "after": "せんせいじゃないです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-313-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["coffee", "futatsu"],
+          "trains": "order",
           "jp": "コーヒーをふたつください",
           "meaning": {
             "id": "Minta kopi dua.",
@@ -2175,46 +2107,21 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["self", "teacher"],
-          "meaning": {
-            "id": "Saya bukan guru.",
-            "en": "I’m not a teacher."
-          },
-          "before": "わたし",
-          "after": "せんせいじゃないです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-313-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["water"],
+          "words": ["department"],
           "meaning": {
-            "id": "Air saja.",
-            "en": "Just water."
+            "id": "toserba",
+            "en": "department store"
           },
-          "choices": ["みずだけです", "みずだけください", "おちゃだけください"],
+          "choices": ["デパート", "かいもの", "ジュース"],
           "answer": 0,
-          "key": "three-311-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "pencil"],
-          "meaning": {
-            "id": "Itu adalah pensil.",
-            "en": "That is a pencil."
-          },
-          "tokens": ["それ", "は", "えんぴつ", "です"],
-          "distractors": ["いくら"],
-          "key": "three-304-l06"
+          "key": "three-310-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["self", "pupil"],
+          "trains": "deny",
           "meaning": {
             "id": "Saya bukan murid.",
             "en": "I’m not a pupil."
@@ -2228,7 +2135,35 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["that", "pencil"],
+          "trains": "kosoa",
+          "meaning": {
+            "id": "Itu adalah pensil.",
+            "en": "That is a pencil."
+          },
+          "tokens": ["それ", "は", "えんぴつ", "です"],
+          "distractors": ["いくら"],
+          "key": "three-304-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["water"],
+          "trains": "only",
+          "choiceTrains": ["only", "only"],
+          "meaning": {
+            "id": "Minta air saja.",
+            "en": "Just water, please."
+          },
+          "choices": ["みずだけください", "みずだけです", "おちゃだけください"],
+          "answer": 0,
+          "key": "three-311-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["over", "notebook"],
+          "trains": "kosoa",
           "meaning": {
             "id": "Yang di sana adalah buku tulis.",
             "en": "That one over there is a notebook."
@@ -2240,20 +2175,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tea"],
-          "jp": "おちゃだけください",
+          "words": ["self", "teacher"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはせんせいじゃないです",
           "choices": [
             {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
             },
             {
-              "id": "Minta air saja.",
-              "en": "Just water, please."
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
             },
             {
-              "id": "Air saja.",
-              "en": "Just water."
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             }
           ],
           "answer": 0,
@@ -2263,6 +2200,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["friend", "three", "nin"],
+          "trains": "people",
           "jp": "ともだちはさんにんです",
           "meaning": {
             "id": "Temannya tiga orang.",
@@ -2279,12 +2217,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cup", "how-many"],
+          "words": ["you", "teacher"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "deny"],
           "meaning": {
-            "id": "Gelasnya berapa?",
-            "en": "How many glasses?"
+            "id": "Kamu adalah guru.",
+            "en": "You are a teacher."
           },
-          "choices": ["コップはいくつですか", "はこはよっつです", "さいふはいくらですか"],
+          "choices": [
+            "あなたはせんせいです",
+            "あなたはせんせいじゃないです",
+            "あなたはがくせいじゃないです"
+          ],
           "answer": 0,
           "key": "three-361-l04"
         },
@@ -2292,6 +2236,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["that", "what"],
+          "trains": "ask",
           "meaning": {
             "id": "Itu apa?",
             "en": "What is that?"
@@ -2304,6 +2249,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["you", "exchange"],
+          "trains": "deny",
           "meaning": {
             "id": "Kamu bukan pelajar asing.",
             "en": "You aren’t a foreign student."
@@ -2318,6 +2264,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "hitori"],
+          "trains": "people",
           "jp": "せんせいはひとりです",
           "meaning": {
             "id": "Gurunya satu orang.",
@@ -2334,20 +2281,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["cup", "futatsu"],
-          "jp": "コップはふたつです",
+          "words": ["self", "pupil"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "identity"],
+          "jp": "わたしはせいとじゃないです",
           "choices": [
             {
-              "id": "Gelasnya dua.",
-              "en": "There are two glasses."
+              "id": "Saya bukan murid.",
+              "en": "I’m not a pupil."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             },
             {
-              "id": "Gelasnya berapa?",
-              "en": "How many glasses?"
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
             }
           ],
           "answer": 0,
@@ -2395,24 +2344,26 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["greengrocer"],
-          "jp": "やおや",
+          "words": ["self", "pupil"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "identity"],
+          "jp": "わたしはせいとじゃないです",
           "choices": [
             {
-              "id": "toko sayur",
-              "en": "greengrocer"
+              "id": "Saya bukan murid.",
+              "en": "I’m not a pupil."
             },
             {
-              "id": "belanja",
-              "en": "shopping"
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
             },
             {
-              "id": "jus",
-              "en": "juice"
+              "id": "Saya adalah murid.",
+              "en": "I am a pupil."
             }
           ],
           "answer": 0,
-          "key": "three-366-l02"
+          "key": "three-369-l02"
         }
       ],
       "sessions": [
@@ -2454,15 +2405,15 @@
             "only-listen",
             "only-guided",
             "place-words",
+            "three-264-l03",
             "three-265-l06",
             "three-267-l09",
-            "three-264-l03",
-            "three-270-l02",
+            "three-269-l03",
+            "three-266-l02",
             "three-272-l06",
-            "three-271-l03",
             "three-274-l09",
-            "three-277-l02",
-            "three-269-l03"
+            "three-270-l02",
+            "three-271-l03"
           ]
         },
         {
@@ -2471,15 +2422,15 @@
             "three-299-l06",
             "three-300-l07",
             "three-301-l06j",
-            "three-307-l04",
-            "three-302-l06",
             "three-309-l09",
-            "three-310-l04",
-            "three-303-l06j",
+            "three-302-l06",
+            "three-307-l04",
             "three-313-l09",
-            "three-311-l04",
+            "three-303-l06j",
+            "three-310-l04",
+            "three-317-l09",
             "three-304-l06",
-            "three-317-l09"
+            "three-311-l04"
           ]
         },
         {
@@ -2496,7 +2447,7 @@
             "three-367-l05",
             "three-365-l04",
             "three-364-l03",
-            "three-366-l02"
+            "three-369-l02"
           ]
         }
       ]
@@ -2596,6 +2547,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["dictionary", "which"],
+          "trains": "ask",
           "meaning": {
             "id": "Kamusnya yang mana?",
             "en": "Which one is the dictionary?"
@@ -2607,20 +2559,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["juice", "mittsu"],
-          "jp": "ジュースをみっつください",
+          "words": ["self", "exchange"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはりゅうがくせいじゃないです",
           "choices": [
             {
-              "id": "Minta jus tiga.",
-              "en": "Three juices, please."
+              "id": "Saya bukan pelajar asing.",
+              "en": "I’m not a foreign student."
             },
             {
-              "id": "Minta kopi dua.",
-              "en": "Two coffees, please."
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             },
             {
-              "id": "Minta roti.",
-              "en": "Bread, please."
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
             }
           ],
           "answer": 0,
@@ -2634,20 +2588,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["wallet"],
-          "jp": "さいふ",
+          "words": ["money"],
+          "jp": "おかね",
           "choices": [
             {
-              "id": "dompet",
-              "en": "wallet"
+              "id": "uang",
+              "en": "money"
             },
             {
               "id": "belanja",
               "en": "shopping"
             },
             {
-              "id": "teh",
-              "en": "tea"
+              "id": "toserba",
+              "en": "department store"
             }
           ],
           "answer": 0,
@@ -2657,6 +2611,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["this", "dictionary"],
+          "trains": "kosoa",
           "meaning": {
             "id": "Ini adalah kamus.",
             "en": "This is a dictionary."
@@ -2668,12 +2623,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wallet", "how-much"],
+          "words": ["you", "indonesian"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "deny"],
           "meaning": {
-            "id": "Dompetnya berapa?",
-            "en": "How much is the wallet?"
+            "id": "Kamu adalah orang Indonesia.",
+            "en": "You are an Indonesian person."
           },
-          "choices": ["さいふはいくらですか", "カップはごひゃくえんです", "はこはいくつですか"],
+          "choices": [
+            "あなたはインドネシアじんです",
+            "あなたはりゅうがくせいじゃないです",
+            "あなたはインドネシアじんじゃないです"
+          ],
           "answer": 0,
           "key": "four-426-l04"
         },
@@ -2681,6 +2642,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["eraser", "which"],
+          "trains": "ask",
           "meaning": {
             "id": "Penghapusnya yang mana?",
             "en": "Which one is the eraser?"
@@ -2692,20 +2654,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bread"],
-          "jp": "パンをください",
+          "words": ["self", "exchange"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはりゅうがくせいじゃないです",
           "choices": [
             {
-              "id": "Minta roti.",
-              "en": "Bread, please."
+              "id": "Saya bukan pelajar asing.",
+              "en": "I’m not a foreign student."
             },
             {
-              "id": "Minta jus tiga.",
-              "en": "Three juices, please."
+              "id": "Saya bukan murid.",
+              "en": "I’m not a pupil."
             },
             {
-              "id": "Minta kopi dua.",
-              "en": "Two coffees, please."
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
             }
           ],
           "answer": 0,
@@ -2714,20 +2678,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["water"],
-          "jp": "みずだけです",
+          "words": ["self", "japanese"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはにほんじんじゃないです",
           "choices": [
             {
-              "id": "Air saja.",
-              "en": "Just water."
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
             },
             {
-              "id": "Minta air saja.",
-              "en": "Just water, please."
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             },
             {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
             }
           ],
           "answer": 0,
@@ -2754,6 +2720,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "book", "dictionary"],
+          "trains": "kono",
           "meaning": {
             "id": "Buku ini adalah kamus.",
             "en": "This book is a dictionary."
@@ -2765,29 +2732,31 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["wallet", "how-much"],
-          "jp": "さいふはいくらですか",
-          "choices": ["さいふはいくらですか", "カップはごひゃくえんです", "はこはいくつですか"],
+          "words": ["water"],
+          "trains": "only",
+          "choiceTrains": ["only", "only"],
+          "jp": "みずだけです",
+          "choices": ["みずだけです", "みずだけください", "おちゃだけください"],
           "answer": 0,
           "key": "four-464-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wallet"],
-          "jp": "さいふ",
+          "words": ["how-much"],
+          "jp": "いくら",
           "choices": [
             {
-              "id": "dompet",
-              "en": "wallet"
+              "id": "berapa (harga)",
+              "en": "how much"
             },
             {
-              "id": "belanja",
-              "en": "shopping"
+              "id": "yang mana (+ benda)",
+              "en": "which (+ noun)"
             },
             {
-              "id": "teh",
-              "en": "tea"
+              "id": "apa",
+              "en": "what"
             }
           ],
           "answer": 0,
@@ -2796,12 +2765,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["wallet", "thousand", "yen"],
+          "words": ["self", "teacher"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
           "meaning": {
-            "id": "Dompetnya seribu yen.",
-            "en": "The wallet is a thousand yen."
+            "id": "Saya bukan guru.",
+            "en": "I’m not a teacher."
           },
-          "choices": ["さいふはせんえんです", "カップはごひゃくえんです", "さいふはいくらですか"],
+          "choices": [
+            "わたしはせんせいじゃないです",
+            "わたしはインドネシアじんじゃないです",
+            "わたしはせんせいです"
+          ],
           "answer": 0,
           "key": "four-429-l04"
         },
@@ -2809,6 +2784,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["over-n", "person", "teacher"],
+          "trains": "kono",
           "meaning": {
             "id": "Orang di sana itu adalah guru.",
             "en": "That person over there is a teacher."
@@ -2820,12 +2796,12 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shop"],
-          "jp": "みせ",
+          "words": ["wallet"],
+          "jp": "さいふ",
           "choices": [
             {
-              "id": "toko",
-              "en": "shop"
+              "id": "dompet",
+              "en": "wallet"
             },
             {
               "id": "belanja",
@@ -3027,6 +3003,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["milk", "how-much"],
+          "trains": "price",
           "meaning": {
             "id": "Susunya berapa?",
             "en": "How much is the milk?"
@@ -3038,41 +3015,46 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["nihyaku", "yen"],
+          "words": ["self", "pupil"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "identity"],
           "meaning": {
-            "id": "Dua ratus yen.",
-            "en": "Two hundred yen."
+            "id": "Saya bukan murid.",
+            "en": "I’m not a pupil."
           },
-          "choices": ["にひゃくえんです", "ぎゅうにゅうはいくらですか", "さいふはいくらですか"],
+          "choices": ["わたしはせいとじゃないです", "わたしはせんせいです", "わたしはせいとです"],
           "answer": 0,
-          "key": "palm-477-l04"
+          "key": "palm-473-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["coffee", "futatsu"],
-          "jp": "コーヒーをふたつください",
+          "words": ["self", "japanese"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはにほんじんじゃないです",
           "choices": [
             {
-              "id": "Minta kopi dua.",
-              "en": "Two coffees, please."
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
             },
             {
-              "id": "Minta jus tiga.",
-              "en": "Three juices, please."
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
             },
             {
-              "id": "Gelasnya dua.",
-              "en": "There are two glasses."
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
             }
           ],
           "answer": 0,
-          "key": "palm-482-l03"
+          "key": "palm-474-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["milk", "how-much"],
+          "trains": "price",
           "meaning": {
             "id": "Susunya berapa?",
             "en": "How much is the milk?"
@@ -3085,8 +3067,33 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["self", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはインドネシアじんじゃないです",
+          "choices": [
+            {
+              "id": "Saya bukan orang Indonesia.",
+              "en": "I’m not an Indonesian person."
+            },
+            {
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
+            },
+            {
+              "id": "Saya adalah orang Indonesia.",
+              "en": "I am an Indonesian person."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-471-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["nihyaku", "yen"],
+          "trains": "price",
           "meaning": {
             "id": "Dua ratus yen.",
             "en": "Two hundred yen."
@@ -3097,59 +3104,45 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["cup", "futatsu"],
-          "jp": "コップはふたつです",
+          "type": "L04",
+          "words": ["self", "exchange"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "meaning": {
+            "id": "Saya bukan pelajar asing.",
+            "en": "I’m not a foreign student."
+          },
           "choices": [
-            {
-              "id": "Gelasnya dua.",
-              "en": "There are two glasses."
-            },
-            {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
-            },
-            {
-              "id": "Gelasnya berapa?",
-              "en": "How many glasses?"
-            }
+            "わたしはりゅうがくせいじゃないです",
+            "わたしはせいとじゃないです",
+            "わたしはりゅうがくせいです"
           ],
           "answer": 0,
-          "key": "palm-480-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cup-k", "five", "hundred", "yen"],
-          "meaning": {
-            "id": "Cangkirnya lima ratus yen.",
-            "en": "The cup is five hundred yen."
-          },
-          "choices": ["カップはごひゃくえんです", "にひゃくえんです", "さいふはいくらですか"],
-          "answer": 0,
-          "key": "palm-481-l04"
+          "key": "palm-477-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["plate", "itsutsu"],
-          "jp": "さらはいつつです",
+          "words": ["you", "student"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "deny"],
+          "jp": "あなたはがくせいじゃないです",
           "choices": [
             {
-              "id": "Piringnya lima.",
-              "en": "There are five plates."
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
             },
             {
-              "id": "Kotaknya empat.",
-              "en": "There are four boxes."
+              "id": "Kamu adalah mahasiswa.",
+              "en": "You are a college student."
             },
             {
-              "id": "Gelasnya berapa?",
-              "en": "How many glasses?"
+              "id": "Kamu bukan orang Jepang.",
+              "en": "You aren’t a Japanese person."
             }
           ],
           "answer": 0,
-          "key": "palm-490-l03"
+          "key": "palm-486-l03"
         }
       ],
       "sessions": [
@@ -3159,15 +3152,15 @@
             "palm-price",
             "palm-listen",
             "palm-470-l06",
-            "palm-477-l04",
-            "palm-482-l03",
+            "palm-473-l04",
+            "palm-474-l03",
             "palm-order",
             "palm-472-l09",
+            "palm-471-l02",
             "palm-475-l06",
-            "palm-480-l02",
             "palm-only",
-            "palm-481-l04",
-            "palm-490-l03"
+            "palm-477-l04",
+            "palm-486-l03"
           ]
         }
       ]
@@ -3338,41 +3331,46 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["thousand", "yen"],
+          "words": ["nihyaku", "yen"],
+          "trains": "price",
           "meaning": {
-            "id": "Seribu yen.",
-            "en": "A thousand yen."
+            "id": "Dua ratus yen.",
+            "en": "Two hundred yen."
           },
-          "choices": ["せんえんです", "にひゃくえんです", "カップはごひゃくえんです"],
+          "choices": ["にひゃくえんです", "せんえんです", "にひゃくえんじゃないです"],
           "answer": 0,
+          "choiceTrains": ["price"],
           "key": "review-502-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["shop"],
-          "jp": "みせ",
+          "words": ["self", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはインドネシアじんじゃないです",
           "choices": [
             {
-              "id": "toko",
-              "en": "shop"
+              "id": "Saya bukan orang Indonesia.",
+              "en": "I’m not an Indonesian person."
             },
             {
-              "id": "belanja",
-              "en": "shopping"
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             },
             {
-              "id": "teh",
-              "en": "tea"
+              "id": "Saya adalah orang Indonesia.",
+              "en": "I am an Indonesian person."
             }
           ],
           "answer": 0,
-          "key": "review-508-l03"
+          "key": "review-505-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["that-n", "pen", "ballpoint"],
+          "trains": "kono",
           "meaning": {
             "id": "Pena itu adalah bolpoin.",
             "en": "That pen is a ballpoint pen."
@@ -3383,59 +3381,61 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["self", "student"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはがくせいじゃないです",
+          "choices": [
+            {
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
+            },
+            {
+              "id": "Saya bukan orang Indonesia.",
+              "en": "I’m not an Indonesian person."
+            },
+            {
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
+            }
+          ],
+          "answer": 0,
+          "key": "review-503-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
-          "words": ["wallet"],
+          "words": ["how-much"],
           "meaning": {
-            "id": "dompet",
-            "en": "wallet"
+            "id": "berapa (harga)",
+            "en": "how much"
           },
-          "choices": ["さいふ", "かいもの", "おちゃ"],
+          "choices": ["いくら", "どの", "なん"],
           "answer": 0,
           "key": "review-507-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["clerk"],
-          "jp": "てんいん",
+          "type": "L03",
+          "words": ["money"],
+          "jp": "おかね",
           "choices": [
             {
-              "id": "pegawai toko",
-              "en": "shop clerk"
+              "id": "uang",
+              "en": "money"
             },
             {
               "id": "belanja",
               "en": "shopping"
             },
             {
-              "id": "supermarket",
-              "en": "supermarket"
+              "id": "toserba",
+              "en": "department store"
             }
           ],
           "answer": 0,
-          "key": "review-509-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["water"],
-          "jp": "みずだけください",
-          "choices": [
-            {
-              "id": "Minta air saja.",
-              "en": "Just water, please."
-            },
-            {
-              "id": "Air saja.",
-              "en": "Just water."
-            },
-            {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
-            }
-          ],
-          "answer": 0,
-          "key": "review-513-l03"
+          "key": "review-508-l03"
         }
       ],
       "sessions": [
@@ -3446,18 +3446,18 @@
             "review-listen",
             "review-words-price",
             "review-502-l04",
-            "review-508-l03",
+            "review-505-l03",
             "review-words-shop",
             "review-512-l06",
             "review-words-hundreds",
             "review-order",
             "review-words-food",
-            "review-507-l04",
+            "review-503-l02",
             "review-words-drinks",
-            "review-509-l02",
+            "review-507-l04",
             "review-only",
             "review-words-places",
-            "review-513-l03"
+            "review-508-l03"
           ]
         }
       ]

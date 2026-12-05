@@ -43,6 +43,7 @@ import {
   RequireKana,
   RequireDemoTools,
   RequireGuestOrUser,
+  RequireHomeLearning,
   RequireSignedOut,
   RequireUser,
   RootRedirect,
@@ -62,7 +63,14 @@ const routes: RouteObject[] = [
       { path: 'tentang', element: <About /> },
       { path: 'tentang/sumber', element: <AboutSources /> },
       { path: 'tentang/privasi', element: <AboutPrivacy /> },
-      { path: 'buku-paw', element: <BukuPawScreen /> },
+      {
+        path: 'buku-paw',
+        element: (
+          <RequireHomeLearning>
+            <BukuPawScreen />
+          </RequireHomeLearning>
+        ),
+      },
       { path: 'dengar/:pawId', element: <ListenBookScreen /> },
       {
         element: <RequireGuestOrUser />,
@@ -154,9 +162,16 @@ const routes: RouteObject[] = [
           },
           {
             path: 'ujian/rumah',
-            lazy: async () => ({
-              Component: (await import('@/screens/exam/HomeCheckRoute')).HomeCheckRoute,
-            }),
+            lazy: async () => {
+              const { HomeCheckRoute } = await import('@/screens/exam/HomeCheckRoute')
+              return {
+                Component: () => (
+                  <RequireHomeLearning>
+                    <HomeCheckRoute />
+                  </RequireHomeLearning>
+                ),
+              }
+            },
           },
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },

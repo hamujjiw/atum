@@ -343,106 +343,6 @@
       ],
       "exercises": [
         {
-          "key": "tool-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "de-tool",
-              "words": ["bicycle", "park", "go-masu"],
-              "jp": "じてんしゃでこうえんにいきます",
-              "meaning": {
-                "id": "Saya pergi ke taman naik sepeda.",
-                "en": "I go to the park by bike."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["bicycle", "park", "go-masu"],
-                "jp": "じてんしゃでこうえんにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke taman naik sepeda.",
-                  "en": "I go to the park by bike."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["train", "school", "go-masu"],
-                "jp": "でんしゃでがっこうにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke sekolah naik kereta.",
-                  "en": "I go to school by train."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["airplane", "japan", "go-masu"],
-                "jp": "ひこうきでにほんにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke Jepang naik pesawat.",
-                  "en": "I go to Japan by plane."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "tool-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "de-tool",
-              "words": ["taxi", "house", "return-masu"],
-              "jp": "タクシーでいえにかえります",
-              "meaning": {
-                "id": "Saya pulang naik taksi.",
-                "en": "I go home by taxi."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["taxi", "house", "return-masu"],
-                "jp": "タクシーでいえにかえります",
-                "meaning": {
-                  "id": "Saya pulang naik taksi.",
-                  "en": "I go home by taxi."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["subway", "station", "go-masu"],
-                "jp": "ちかてつでえきにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke stasiun naik kereta bawah tanah.",
-                  "en": "I go to the station by subway."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["bicycle", "park", "go-masu"],
-                "jp": "じてんしゃでこうえんにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke taman naik sepeda.",
-                  "en": "I go to the park by bike."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-den",
           "kind": "carrier",
           "target": "train",
@@ -487,6 +387,8 @@
           "kind": "drill",
           "type": "L03",
           "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "he-iku"],
           "jp": "あしたえきにいきます",
           "choices": [
             {
@@ -494,12 +396,12 @@
               "en": "I'm going to the station tomorrow."
             },
             {
-              "id": "Saya pergi ke taman.",
-              "en": "I'm going to the park."
+              "id": "Saya tiba di stasiun jam delapan.",
+              "en": "I arrive at the station at eight."
             },
             {
-              "id": "Saya pergi ke kota.",
-              "en": "I'm going into town."
+              "id": "Besok saya pergi ke kedutaan.",
+              "en": "I'm going to the embassy tomorrow."
             }
           ],
           "answer": 0,
@@ -531,6 +433,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["today", "bank", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Hari ini saya pergi ke bank.",
             "en": "I'm going to the bank today."
@@ -543,6 +446,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["post-office", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pergi ke kantor pos.",
             "en": "I'm going to the post office."
@@ -551,12 +455,14 @@
           "after": "いきます",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "he-iku"],
           "jp": "あしたえきにいきます",
           "choices": [
             {
@@ -564,12 +470,12 @@
               "en": "I'm going to the station tomorrow."
             },
             {
-              "id": "Saya pergi ke taman.",
-              "en": "I'm going to the park."
+              "id": "Saya tiba di stasiun jam delapan.",
+              "en": "I arrive at the station at eight."
             },
             {
-              "id": "Saya pergi ke kota.",
-              "en": "I'm going into town."
+              "id": "Besok saya pergi ke kedutaan.",
+              "en": "I'm going to the embassy tomorrow."
             }
           ],
           "answer": 0,
@@ -601,6 +507,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["six", "hour-o", "house", "return-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pulang ke rumah jam enam.",
             "en": "I go home at six."
@@ -635,6 +542,30 @@
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["where", "come-masu"],
+          "trains": "kara-kuru",
+          "choiceTrains": ["kara-kuru", "kara-kuru"],
+          "jp": "どこからきますか",
+          "choices": [
+            {
+              "id": "Datang dari mana?",
+              "en": "Where are you coming from?"
+            },
+            {
+              "id": "Saya datang dari kota.",
+              "en": "I come from town."
+            },
+            {
+              "id": "Saya datang dari Jepang.",
+              "en": "I come from Japan."
+            }
+          ],
+          "answer": 0,
+          "key": "one-15-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["shinkansen"],
           "jp": "しんかんせん",
           "choices": [
@@ -652,11 +583,11 @@
             }
           ],
           "answer": 0,
-          "key": "one-20-l03"
+          "key": "one-21-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["bicycle"],
           "jp": "じてんしゃ",
           "choices": [
@@ -674,26 +605,13 @@
             }
           ],
           "answer": 0,
-          "key": "one-28-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["six", "hour-o", "house", "return-masu"],
-          "meaning": {
-            "id": "Saya pulang ke rumah jam enam.",
-            "en": "I go home at six."
-          },
-          "before": "ろくじ",
-          "after": "いえにかえります",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-32-l09"
+          "key": "one-27-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["airplane", "japan", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya pergi ke Jepang naik pesawat.",
             "en": "I go to Japan by plane."
@@ -719,6 +637,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["bicycle", "park", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya pergi ke taman naik sepeda.",
             "en": "I go to the park by bike."
@@ -731,59 +650,64 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["train", "school", "go-masu"],
+          "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": [null, "ni-iku"],
           "meaning": {
-            "id": "Saya pergi ke sekolah naik kereta.",
-            "en": "I go to school by train."
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
           },
-          "choices": [
-            "でんしゃでがっこうにいきます",
-            "タクシーでいえにかえります",
-            "どこにいきますか"
-          ],
+          "choices": ["あしたえきにいきます", "あしたカレーをたべます", "はちじにえきにつきます"],
           "answer": 0,
           "key": "one-50-l04"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["subway"],
-          "meaning": {
-            "id": "kereta bawah tanah",
-            "en": "subway"
-          },
-          "choices": ["ちかてつ", "じどうしゃ", "ひこうき"],
-          "answer": 0,
-          "key": "one-57-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
+          "type": "L09",
           "words": ["village", "return-masu"],
+          "trains": "he-iku",
           "meaning": {
             "id": "Saya pulang ke desa.",
             "en": "I'm going back to the village."
           },
-          "tokens": ["むら", "へ", "かえります"],
-          "distractors": ["じてんしゃ"],
-          "key": "one-75-l06"
+          "before": "むら",
+          "after": "かえります",
+          "choices": ["へ", "は", "も"],
+          "answer": 0,
+          "key": "one-72-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkansen"],
+          "words": ["train"],
           "meaning": {
-            "id": "shinkansen",
-            "en": "bullet train"
+            "id": "kereta",
+            "en": "train"
           },
-          "choices": ["しんかんせん", "じどうしゃ", "タクシー"],
+          "choices": ["でんしゃ", "じどうしゃ", "きっぷ"],
           "answer": 0,
-          "key": "one-61-l04"
+          "key": "one-53-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["indonesia", "come-masu"],
+          "trains": "kara-kuru",
+          "meaning": {
+            "id": "Saya datang dari Indonesia.",
+            "en": "I come from Indonesia."
+          },
+          "before": "インドネシア",
+          "after": "きます",
+          "choices": ["から", "は", "も"],
+          "answer": 0,
+          "key": "one-76-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["train", "school", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya pergi ke sekolah naik kereta.",
             "en": "I go to school by train."
@@ -797,6 +721,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["taxi", "house", "return-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya pulang naik taksi.",
             "en": "I go home by taxi."
@@ -808,20 +733,33 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "station", "go-masu"],
-          "meaning": {
-            "id": "Besok saya pergi ke stasiun.",
-            "en": "I'm going to the station tomorrow."
-          },
-          "choices": ["あしたえきにいきます", "こうえんにいきます", "でんしゃでがっこうにいきます"],
+          "type": "L02",
+          "words": ["six", "hour-o", "house", "return-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["freq", "de-tool"],
+          "jp": "ろくじにいえにかえります",
+          "choices": [
+            {
+              "id": "Saya pulang ke rumah jam enam.",
+              "en": "I go home at six."
+            },
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
+            },
+            {
+              "id": "Saya pulang naik taksi.",
+              "en": "I go home by taxi."
+            }
+          ],
           "answer": 0,
-          "key": "one-89-l04"
+          "key": "one-88-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["train", "school", "go-masu"],
+          "trains": "de-tool",
           "jp": "でんしゃでがっこうにいきます",
           "meaning": {
             "id": "Saya pergi ke sekolah naik kereta.",
@@ -838,25 +776,27 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["tomorrow", "embassy", "go-masu"],
+          "words": ["friend", "station", "come-masu"],
+          "trains": "kara-kuru",
           "meaning": {
-            "id": "Besok saya pergi ke kedutaan.",
-            "en": "I'm going to the embassy tomorrow."
+            "id": "Teman saya datang dari stasiun.",
+            "en": "My friend is coming from the station."
           },
-          "before": "あしたたいしかん",
-          "after": "いきます",
-          "choices": ["へ", "は", "も"],
+          "before": "ともだち",
+          "after": "えきからきます",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-90-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["taxi", "house", "return-masu"],
-          "jp": "タクシーでいえにかえります",
+          "words": ["airplane", "japan", "go-masu"],
+          "trains": "de-tool",
+          "jp": "ひこうきでにほんにいきます",
           "meaning": {
-            "id": "Saya pulang naik taksi.",
-            "en": "I go home by taxi."
+            "id": "Saya pergi ke Jepang naik pesawat.",
+            "en": "I go to Japan by plane."
           },
           "decoys": [
             {
@@ -864,29 +804,25 @@
               "en": "subway"
             }
           ],
-          "key": "one-86-l06j"
+          "key": "one-82-l06j"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["shinkansen"],
-          "jp": "しんかんせん",
+          "type": "L04",
+          "words": ["six", "hour-o", "house", "return-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["freq", "de-tool"],
+          "meaning": {
+            "id": "Saya pulang ke rumah jam enam.",
+            "en": "I go home at six."
+          },
           "choices": [
-            {
-              "id": "shinkansen",
-              "en": "bullet train"
-            },
-            {
-              "id": "kendaraan bermotor",
-              "en": "automobile"
-            },
-            {
-              "id": "taksi",
-              "en": "taxi"
-            }
+            "ろくじにいえにかえります",
+            "まいあさろくじにおきます",
+            "タクシーでいえにかえります"
           ],
           "answer": 0,
-          "key": "one-94-l02"
+          "key": "one-89-l04"
         },
         {
           "key": "one-95-l05",
@@ -929,17 +865,25 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["village", "return-masu"],
-          "meaning": {
-            "id": "Saya pulang ke desa.",
-            "en": "I'm going back to the village."
-          },
-          "before": "むら",
-          "after": "かえります",
-          "choices": ["へ", "は", "も"],
+          "type": "L02",
+          "words": ["bicycle"],
+          "jp": "じてんしゃ",
+          "choices": [
+            {
+              "id": "sepeda",
+              "en": "bicycle"
+            },
+            {
+              "id": "kendaraan bermotor",
+              "en": "automobile"
+            },
+            {
+              "id": "tiket",
+              "en": "ticket"
+            }
+          ],
           "answer": 0,
-          "key": "one-99-l09"
+          "key": "one-94-l02"
         }
       ],
       "sessions": [
@@ -954,14 +898,14 @@
             "one-01-l03",
             "one-07-l02",
             "one-09-l06",
-            "one-18-l09",
+            "one-11-l09",
             "one-03-l02",
             "one-06-l03",
             "one-30-l06",
             "one-14-l02",
-            "one-20-l03",
-            "one-28-l02",
-            "one-32-l09"
+            "one-15-l03",
+            "one-21-l02",
+            "one-27-l03"
           ]
         },
         {
@@ -1009,11 +953,9 @@
             "carrier-den",
             "ride-thing-words",
             "one-50-l04",
-            "tool-listen",
-            "tool-read",
-            "one-57-l04",
-            "one-75-l06",
-            "one-61-l04"
+            "one-72-l09",
+            "one-53-l04",
+            "one-76-l09"
           ]
         },
         {
@@ -1026,15 +968,15 @@
             "one-79-l06",
             "carrier-kuruma",
             "one-81-l06",
-            "one-89-l04",
+            "one-88-l02",
             "one-80-l06j",
             "one-90-l09",
-            "one-86-l06j",
-            "one-94-l02",
+            "one-82-l06j",
+            "one-89-l04",
             "one-95-l05",
             "one-92-l03",
             "one-93-l04",
-            "one-99-l09"
+            "one-94-l02"
           ]
         }
       ]
@@ -1132,62 +1074,12 @@
             ],
             [
               {
-                "pattern": "de-place",
-                "words": ["station", "get-off-masu"],
-                "jp": "えきでおります",
+                "pattern": null,
+                "words": ["park", "go-masu"],
+                "jp": "こうえんにいきます",
                 "meaning": {
-                  "id": "Saya turun di stasiun.",
-                  "en": "I get off at the station."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "place-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "de-place",
-              "words": ["bus", "bus-stop", "stop-masu"],
-              "jp": "バスはバスていでとまります",
-              "meaning": {
-                "id": "Busnya berhenti di halte.",
-                "en": "The bus stops at the bus stop."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "de-place",
-                "words": ["bus", "bus-stop", "stop-masu"],
-                "jp": "バスはバスていでとまります",
-                "meaning": {
-                  "id": "Busnya berhenti di halte.",
-                  "en": "The bus stops at the bus stop."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-place",
-                "words": ["station", "train", "ride-masu"],
-                "jp": "えきででんしゃにのります",
-                "meaning": {
-                  "id": "Saya naik kereta di stasiun.",
-                  "en": "I get on the train at the station."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-place",
-                "words": ["shop", "coffee", "drink-masu"],
-                "jp": "みせでコーヒーをのみます",
-                "meaning": {
-                  "id": "Saya minum kopi di toko.",
-                  "en": "I drink coffee at the shop."
+                  "id": "Saya pergi ke taman.",
+                  "en": "I'm going to the park."
                 }
               }
             ]
@@ -1232,20 +1124,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["train", "school", "go-masu"],
-          "jp": "でんしゃでがっこうにいきます",
+          "words": ["six", "hour-o", "house", "return-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["freq", "de-tool"],
+          "jp": "ろくじにいえにかえります",
           "choices": [
             {
-              "id": "Saya pergi ke sekolah naik kereta.",
-              "en": "I go to school by train."
+              "id": "Saya pulang ke rumah jam enam.",
+              "en": "I go home at six."
+            },
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             },
             {
               "id": "Saya pulang naik taksi.",
               "en": "I go home by taxi."
-            },
-            {
-              "id": "Pergi ke mana?",
-              "en": "Where are you going?"
             }
           ],
           "answer": 0,
@@ -1255,6 +1149,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Besok saya pergi ke stasiun.",
             "en": "I'm going to the station tomorrow."
@@ -1265,109 +1160,42 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["japan", "come-masu"],
-          "meaning": {
-            "id": "Saya datang dari Jepang.",
-            "en": "I come from Japan."
-          },
-          "before": "にほん",
-          "after": "きます",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "two-131-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["ride-v"],
-          "jp": "のる",
+          "words": ["town", "go-masu"],
+          "trains": "he-iku",
+          "choiceTrains": ["de-tool", "kara-kuru"],
+          "jp": "まちへいきます",
           "choices": [
             {
-              "id": "naik",
-              "en": "to ride"
-            },
-            {
-              "id": "berhenti",
-              "en": "to stop"
-            },
-            {
-              "id": "turun",
-              "en": "to get off"
-            }
-          ],
-          "answer": 0,
-          "key": "two-134-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["airplane", "japan", "go-masu"],
-          "jp": "ひこうきでにほんにいきます",
-          "choices": [
-            {
-              "id": "Saya pergi ke Jepang naik pesawat.",
-              "en": "I go to Japan by plane."
-            },
-            {
-              "id": "Saya pulang naik taksi.",
-              "en": "I go home by taxi."
+              "id": "Saya pergi ke kota.",
+              "en": "I'm going into town."
             },
             {
               "id": "Saya pergi ke taman naik sepeda.",
               "en": "I go to the park by bike."
+            },
+            {
+              "id": "Saya datang dari kota.",
+              "en": "I come from town."
             }
           ],
           "answer": 0,
-          "key": "two-135-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["post-office", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke kantor pos.",
-            "en": "I'm going to the post office."
-          },
-          "tokens": ["ゆうびんきょく", "に", "いきます"],
-          "distractors": ["のる"],
-          "key": "two-136-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["get-off-v"],
-          "jp": "おりる",
-          "choices": [
-            {
-              "id": "turun",
-              "en": "to get off"
-            },
-            {
-              "id": "berhenti",
-              "en": "to stop"
-            },
-            {
-              "id": "naik",
-              "en": "to ride"
-            }
-          ],
-          "answer": 0,
-          "key": "two-141-l02"
+          "key": "two-130-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "white-a", "hat"],
+          "words": ["town", "come-masu"],
+          "trains": "kara-kuru",
           "meaning": {
-            "id": "Ini topi putih.",
-            "en": "It's a white hat."
+            "id": "Saya datang dari kota.",
+            "en": "I come from town."
           },
-          "before": "これ",
-          "after": "しろいぼうしです",
-          "choices": ["は", "の", "に"],
+          "before": "まち",
+          "after": "きます",
+          "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "two-152-l09"
+          "key": "two-131-l09"
         },
         {
           "kind": "drill",
@@ -1393,44 +1221,120 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["post-office", "go-masu"],
+          "trains": "ni-iku",
+          "meaning": {
+            "id": "Saya pergi ke kantor pos.",
+            "en": "I'm going to the post office."
+          },
+          "tokens": ["ゆうびんきょく", "に", "いきます"],
+          "distractors": ["のる"],
+          "key": "two-136-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
-          "words": ["taxi", "house", "return-masu"],
-          "jp": "タクシーでいえにかえります",
+          "words": ["where", "come-masu"],
+          "trains": "kara-kuru",
+          "choiceTrains": ["kara-kuru", "kara-kuru"],
+          "jp": "どこからきますか",
           "choices": [
             {
-              "id": "Saya pulang naik taksi.",
-              "en": "I go home by taxi."
+              "id": "Datang dari mana?",
+              "en": "Where are you coming from?"
             },
             {
-              "id": "Saya pergi ke taman naik sepeda.",
-              "en": "I go to the park by bike."
+              "id": "Saya datang dari kota.",
+              "en": "I come from town."
             },
             {
-              "id": "Saya pergi ke Jepang naik pesawat.",
-              "en": "I go to Japan by plane."
+              "id": "Saya datang dari Jepang.",
+              "en": "I come from Japan."
             }
           ],
           "answer": 0,
-          "key": "two-144-l02"
+          "key": "two-137-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["over", "ookina", "bag"],
+          "words": ["park", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
-            "id": "Itu tas besar.",
-            "en": "That's a big bag."
+            "id": "Saya pergi ke taman.",
+            "en": "I'm going to the park."
           },
-          "before": "あれ",
-          "after": "おおきなかばんです",
+          "before": "こうえん",
+          "after": "いきます",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-138-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["get-off-v"],
+          "jp": "おりる",
+          "choices": [
+            {
+              "id": "turun",
+              "en": "to get off"
+            },
+            {
+              "id": "berhenti",
+              "en": "to stop"
+            },
+            {
+              "id": "naik",
+              "en": "to ride"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ride-v"],
+          "jp": "のる",
+          "choices": [
+            {
+              "id": "naik",
+              "en": "to ride"
+            },
+            {
+              "id": "berhenti",
+              "en": "to stop"
+            },
+            {
+              "id": "turun",
+              "en": "to get off"
+            }
+          ],
+          "answer": 0,
+          "key": "two-134-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this", "red-a", "shirt"],
+          "trains": "i-n",
+          "meaning": {
+            "id": "Ini kemeja merah.",
+            "en": "It's a red shirt."
+          },
+          "before": "これ",
+          "after": "あかいシャツです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-159-l09"
+          "key": "two-145-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "get-off-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya turun di stasiun.",
             "en": "I get off at the station."
@@ -1443,6 +1347,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["bus", "bus-stop", "stop-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Busnya berhenti di halte.",
             "en": "The bus stops at the bus stop."
@@ -1455,6 +1360,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["library", "study-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya belajar di perpustakaan.",
             "en": "I study at the library."
@@ -1479,6 +1385,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["station", "get-off-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya turun di stasiun.",
             "en": "I get off at the station."
@@ -1505,6 +1412,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["park", "walk-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya berjalan kaki di taman.",
             "en": "I walk in the park."
@@ -1516,14 +1424,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["color", "red-n"],
+          "words": ["green", "shirt"],
+          "trains": "iro",
           "meaning": {
-            "id": "Warnanya merah.",
-            "en": "The color is red."
+            "id": "Kemeja hijau.",
+            "en": "It's a green shirt."
           },
-          "before": "いろ",
-          "after": "あかです",
-          "choices": ["は", "の", "に"],
+          "before": "みどり",
+          "after": "シャツです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "two-195-l09"
         },
@@ -1531,6 +1440,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["library", "go-masu"],
+          "trains": "ni-iku",
           "meaning": {
             "id": "Saya pergi ke perpustakaan.",
             "en": "I'm going to the library."
@@ -1543,6 +1453,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["library", "study-masu"],
+          "trains": "de-place",
           "jp": "としょかんでべんきょうします",
           "meaning": {
             "id": "Saya belajar di perpustakaan.",
@@ -1560,6 +1471,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["hospital", "go-masu"],
+          "trains": "he-iku",
           "meaning": {
             "id": "Saya pergi ke rumah sakit.",
             "en": "I'm going to the hospital."
@@ -1571,16 +1483,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["today", "bank", "go-masu"],
+          "words": ["library", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "de-place"],
           "meaning": {
-            "id": "Hari ini saya pergi ke bank.",
-            "en": "I'm going to the bank today."
+            "id": "Saya pergi ke perpustakaan.",
+            "en": "I'm going to the library."
           },
-          "choices": [
-            "きょうぎんこうにいきます",
-            "こうえんにいきます",
-            "ひこうきでにほんにいきます"
-          ],
+          "choices": ["としょかんにいきます", "こうえんにいきます", "としょかんでべんきょうします"],
           "answer": 0,
           "key": "two-219-l04"
         },
@@ -1588,6 +1498,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["station", "get-off-masu"],
+          "trains": "de-place",
           "jp": "えきでおります",
           "meaning": {
             "id": "Saya turun di stasiun.",
@@ -1603,65 +1514,44 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["library", "study-masu"],
-          "jp": "としょかんでべんきょうします",
-          "choices": [
-            {
-              "id": "Saya belajar di perpustakaan.",
-              "en": "I study at the library."
-            },
-            {
-              "id": "Busnya berhenti di halte.",
-              "en": "The bus stops at the bus stop."
-            },
-            {
-              "id": "Saya berjalan kaki di taman.",
-              "en": "I walk in the park."
-            }
-          ],
-          "answer": 0,
-          "key": "two-218-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["day-off", "when-q"],
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
           "meaning": {
-            "id": "Liburnya kapan?",
-            "en": "When is your day off?"
+            "id": "Saya jarang minum kopi.",
+            "en": "I don't drink much coffee."
           },
-          "before": "やすみ",
-          "after": "いつですか",
-          "choices": ["は", "の", "に"],
+          "before": "あまりコーヒー",
+          "after": "のみません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-220-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["today", "bank", "go-masu"],
-          "jp": "きょうぎんこうにいきます",
+          "type": "L02",
+          "words": ["get-off-v"],
+          "jp": "おりる",
           "choices": [
             {
-              "id": "Hari ini saya pergi ke bank.",
-              "en": "I'm going to the bank today."
+              "id": "turun",
+              "en": "to get off"
             },
             {
-              "id": "Saya pergi ke taman.",
-              "en": "I'm going to the park."
+              "id": "berhenti",
+              "en": "to stop"
             },
             {
-              "id": "Saya pergi ke Jepang naik pesawat.",
-              "en": "I go to Japan by plane."
+              "id": "naik",
+              "en": "to ride"
             }
           ],
           "answer": 0,
-          "key": "two-221-l03"
+          "key": "two-224-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["walk-v"],
           "jp": "あるく",
           "choices": [
@@ -1679,19 +1569,32 @@
             }
           ],
           "answer": 0,
-          "key": "two-224-l02"
+          "key": "two-222-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["go-masu"],
+          "meaning": {
+            "id": "pergi (sopan)",
+            "en": "go (polite)"
+          },
+          "choices": ["いきます", "とまります", "のります"],
+          "answer": 0,
+          "key": "two-223-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["coffee", "drink-masen"],
+          "words": ["birthday", "three", "month-o"],
+          "trains": "date",
           "meaning": {
-            "id": "Saya tidak minum kopi.",
-            "en": "I don't drink coffee."
+            "id": "Ulang tahunku bulan Maret.",
+            "en": "My birthday is in March."
           },
-          "before": "コーヒー",
-          "after": "のみません",
-          "choices": ["を", "も", "の"],
+          "before": "たんじょうび",
+          "after": "さんがつです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-229-l09"
         }
@@ -1707,15 +1610,15 @@
             "move-words",
             "two-128-l03",
             "two-129-l06",
+            "two-130-l02",
             "two-131-l09",
-            "two-134-l02",
-            "two-135-l03",
-            "two-136-l06",
-            "two-141-l02",
-            "two-152-l09",
             "two-133-l03",
-            "two-144-l02",
-            "two-159-l09"
+            "two-136-l06",
+            "two-137-l02",
+            "two-138-l09",
+            "two-140-l03",
+            "two-134-l02",
+            "two-145-l09"
           ]
         },
         {
@@ -1760,7 +1663,6 @@
             "move-polite-words",
             "two-169-l06",
             "two-180-l04",
-            "place-read",
             "two-183-l09",
             "two-184-l04",
             "two-173-l06",
@@ -1781,10 +1683,10 @@
             "two-211-l06",
             "two-219-l04",
             "two-212-l06j",
-            "two-218-l02",
             "two-220-l09",
-            "two-221-l03",
             "two-224-l02",
+            "two-222-l03",
+            "two-223-l04",
             "two-229-l09"
           ]
         }
@@ -1877,6 +1779,26 @@
             [
               {
                 "pattern": "to",
+                "words": ["family", "eat-masu"],
+                "jp": "かぞくとたべます",
+                "meaning": {
+                  "id": "Saya makan dengan keluarga.",
+                  "en": "I eat with my family."
+                }
+              },
+              {
+                "pattern": "to",
+                "words": ["friend", "go-masu"],
+                "jp": "ともだちといきます",
+                "meaning": {
+                  "id": "Dengan teman.",
+                  "en": "With a friend."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "to",
                 "words": ["who", "go-masu"],
                 "jp": "だれといきますか",
                 "meaning": {
@@ -1886,81 +1808,11 @@
               },
               {
                 "pattern": "to",
-                "words": ["family", "go-masu"],
-                "jp": "かぞくといきます",
+                "words": ["mother", "shop", "go-masu"],
+                "jp": "ははとみせにいきます",
                 "meaning": {
-                  "id": "Dengan keluarga.",
-                  "en": "With my family."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["go-masu"],
-                "jp": "なにでいきますか",
-                "meaning": {
-                  "id": "Pergi naik apa?",
-                  "en": "How are you going?"
-                }
-              },
-              {
-                "pattern": "de-tool",
-                "words": ["bus", "go-masu"],
-                "jp": "バスでいきます",
-                "meaning": {
-                  "id": "Saya naik bus.",
-                  "en": "I'm going by bus."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "to-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to",
-              "words": ["family", "eat-masu"],
-              "jp": "かぞくとたべます",
-              "meaning": {
-                "id": "Saya makan dengan keluarga.",
-                "en": "I eat with my family."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to",
-                "words": ["family", "eat-masu"],
-                "jp": "かぞくとたべます",
-                "meaning": {
-                  "id": "Saya makan dengan keluarga.",
-                  "en": "I eat with my family."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to",
-                "words": ["friend", "study-masu"],
-                "jp": "ともだちとべんきょうします",
-                "meaning": {
-                  "id": "Saya belajar dengan teman.",
-                  "en": "I study with a friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to",
-                "words": ["friend", "park", "go-masu"],
-                "jp": "ともだちとこうえんにいきます",
-                "meaning": {
-                  "id": "Saya pergi ke taman dengan teman.",
-                  "en": "I go to the park with a friend."
+                  "id": "Saya pergi ke toko dengan ibu.",
+                  "en": "I go to the shop with my mother."
                 }
               }
             ]
@@ -1997,6 +1849,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["mother", "shop", "go-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Saya pergi ke toko dengan ibu.",
             "en": "I go to the shop with my mother."
@@ -2010,6 +1863,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["family", "eat-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Saya makan dengan keluarga.",
             "en": "I eat with my family."
@@ -2089,6 +1943,30 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "jp": "としょかんでべんきょうします",
+          "choices": [
+            {
+              "id": "Saya belajar di perpustakaan.",
+              "en": "I study at the library."
+            },
+            {
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
+            },
+            {
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
+            }
+          ],
+          "answer": 0,
+          "key": "three-278-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["near-a"],
           "jp": "ちかい",
           "choices": [
@@ -2106,12 +1984,35 @@
             }
           ],
           "answer": 0,
-          "key": "three-282-l02"
+          "key": "three-281-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["cross-v"],
+          "jp": "わたる",
+          "choices": [
+            {
+              "id": "menyeberang",
+              "en": "to cross"
+            },
+            {
+              "id": "belok",
+              "en": "to turn"
+            },
+            {
+              "id": "turun",
+              "en": "to get off"
+            }
+          ],
+          "answer": 0,
+          "key": "three-261-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["friend", "park", "go-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Saya pergi ke taman dengan teman.",
             "en": "I go to the park with a friend."
@@ -2137,6 +2038,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["who", "go-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Pergi dengan siapa?",
             "en": "Who are you going with?"
@@ -2160,14 +2062,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["child", "five", "age-o"],
+          "words": ["house", "behind", "garden", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Anak itu umur lima tahun.",
-            "en": "The child is five."
+            "id": "Ada taman di belakang rumah.",
+            "en": "There's a garden behind the house."
           },
-          "before": "こども",
-          "after": "ごさいです",
-          "choices": ["は", "の", "に"],
+          "before": "いえ",
+          "after": "うしろににわがあります",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "three-297-l09"
         },
@@ -2187,6 +2090,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["family", "eat-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Saya makan dengan keluarga.",
             "en": "I eat with my family."
@@ -2210,13 +2114,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["indonesia", "come-masu"],
+          "words": ["village", "return-masu"],
+          "trains": "he-iku",
           "meaning": {
-            "id": "Saya datang dari Indonesia.",
-            "en": "I come from Indonesia."
+            "id": "Saya pulang ke desa.",
+            "en": "I'm going back to the village."
           },
-          "tokens": ["インドネシア", "から", "きます"],
-          "distractors": ["わたる"],
+          "tokens": ["むら", "へ", "かえります"],
+          "distractors": ["ちかい"],
           "key": "three-306-l06"
         },
         {
@@ -2234,19 +2139,21 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "station", "come-masu"],
+          "words": ["indonesia", "come-masu"],
+          "trains": "kara-kuru",
           "meaning": {
-            "id": "Teman saya datang dari stasiun.",
-            "en": "My friend is coming from the station."
+            "id": "Saya datang dari Indonesia.",
+            "en": "I come from Indonesia."
           },
-          "tokens": ["ともだち", "は", "えき", "から", "きます"],
-          "distractors": ["ちかい"],
+          "tokens": ["インドネシア", "から", "きます"],
+          "distractors": ["わたる"],
           "key": "three-309-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["friend", "go-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Dengan teman.",
             "en": "With a friend."
@@ -2259,6 +2166,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["friend", "park", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["de-place", "to"],
           "jp": "ともだちとこうえんにいきます",
           "choices": [
             {
@@ -2266,12 +2175,12 @@
               "en": "I go to the park with a friend."
             },
             {
-              "id": "Saya makan dengan keluarga.",
-              "en": "I eat with my family."
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
             },
             {
-              "id": "Saya pergi ke toko dengan ibu.",
-              "en": "I go to the shop with my mother."
+              "id": "Dengan teman.",
+              "en": "With a friend."
             }
           ],
           "answer": 0,
@@ -2281,6 +2190,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["town", "go-masu"],
+          "trains": "he-iku",
           "meaning": {
             "id": "Saya pergi ke kota.",
             "en": "I'm going into town."
@@ -2288,30 +2198,6 @@
           "tokens": ["まち", "へ", "いきます"],
           "distractors": ["まがる"],
           "key": "three-331-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["post-office", "go-masu"],
-          "meaning": {
-            "id": "Saya pergi ke kantor pos.",
-            "en": "I'm going to the post office."
-          },
-          "choices": ["ゆうびんきょくにいきます", "ともだちといきます", "だれといきますか"],
-          "answer": 0,
-          "key": "three-339-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["where", "come-masu"],
-          "meaning": {
-            "id": "Datang dari mana?",
-            "en": "Where are you coming from?"
-          },
-          "tokens": ["どこ", "から", "きます", "か"],
-          "distractors": ["おそい"],
-          "key": "three-335-l06"
         },
         {
           "kind": "drill",
@@ -2338,11 +2224,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["family", "eat-masu"],
-          "jp": "かぞくとたべます",
+          "words": ["mother", "shop", "go-masu"],
+          "trains": "to",
+          "jp": "ははとみせにいきます",
           "meaning": {
-            "id": "Saya makan dengan keluarga.",
-            "en": "I eat with my family."
+            "id": "Saya pergi ke toko dengan ibu.",
+            "en": "I go to the shop with my mother."
           },
           "decoys": [
             {
@@ -2350,12 +2237,7 @@
               "en": "near"
             }
           ],
-          "key": "three-336-l06j"
-        },
-        {
-          "key": "three-344-l05",
-          "kind": "match",
-          "words": ["straight", "near-a", "far-a", "slow-a"]
+          "key": "three-332-l06j"
         },
         {
           "kind": "drill",
@@ -2368,6 +2250,24 @@
           "choices": ["ちかい", "はやい", "しろい"],
           "answer": 0,
           "key": "three-342-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "station", "come-masu"],
+          "trains": "kara-kuru",
+          "meaning": {
+            "id": "Teman saya datang dari stasiun.",
+            "en": "My friend is coming from the station."
+          },
+          "tokens": ["ともだち", "は", "えき", "から", "きます"],
+          "distractors": ["ちかい"],
+          "key": "three-335-l06"
+        },
+        {
+          "key": "three-344-l05",
+          "kind": "match",
+          "words": ["straight", "near-a", "far-a", "slow-a"]
         },
         {
           "kind": "drill",
@@ -2393,6 +2293,20 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["where", "come-masu"],
+          "trains": "kara-kuru",
+          "choiceTrains": ["kara-kuru", "kara-kuru"],
+          "meaning": {
+            "id": "Datang dari mana?",
+            "en": "Where are you coming from?"
+          },
+          "choices": ["どこからきますか", "まちからきます", "にほんからきます"],
+          "answer": 0,
+          "key": "three-347-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
           "words": ["station"],
           "jp": "えき",
@@ -2415,15 +2329,27 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["far-a"],
-          "meaning": {
-            "id": "jauh",
-            "en": "far"
-          },
-          "choices": ["とおい", "はやい", "おそい"],
+          "type": "L02",
+          "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "jp": "えきでおります",
+          "choices": [
+            {
+              "id": "Saya turun di stasiun.",
+              "en": "I get off at the station."
+            },
+            {
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
+            },
+            {
+              "id": "Saya tiba di stasiun jam delapan.",
+              "en": "I arrive at the station at eight."
+            }
+          ],
           "answer": 0,
-          "key": "three-350-l04"
+          "key": "three-362-l02"
         }
       ],
       "sessions": [
@@ -2463,7 +2389,6 @@
           ],
           "exercises": [
             "to-listen",
-            "to-read",
             "to-guided",
             "route-words",
             "three-263-l06",
@@ -2471,7 +2396,9 @@
             "three-260-l03",
             "three-268-l02",
             "three-274-l03",
-            "three-282-l02"
+            "three-278-l02",
+            "three-281-l03",
+            "three-261-l02"
           ]
         },
         {
@@ -2501,15 +2428,15 @@
             "three-329-l06",
             "three-338-l02",
             "three-331-l06",
-            "three-339-l04",
-            "three-335-l06",
             "three-341-l03",
-            "three-336-l06j",
-            "three-344-l05",
+            "three-332-l06j",
             "three-342-l04",
+            "three-335-l06",
+            "three-344-l05",
             "three-343-l02",
+            "three-347-l04",
             "three-357-l03",
-            "three-350-l04"
+            "three-362-l02"
           ]
         }
       ]
@@ -2569,6 +2496,26 @@
             [
               {
                 "pattern": "de-tool",
+                "words": ["taxi", "house", "return-masu"],
+                "jp": "タクシーでいえにかえります",
+                "meaning": {
+                  "id": "Saya pulang naik taksi.",
+                  "en": "I go home by taxi."
+                }
+              },
+              {
+                "pattern": "de-tool",
+                "words": ["car", "go-masu"],
+                "jp": "くるまでいきます",
+                "meaning": {
+                  "id": "Saya naik mobil.",
+                  "en": "I'm going by car."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "de-tool",
                 "words": ["go-masu"],
                 "jp": "なにでいきますか",
                 "meaning": {
@@ -2578,31 +2525,11 @@
               },
               {
                 "pattern": "de-tool",
-                "words": ["shinkansen", "go-masu"],
-                "jp": "しんかんせんでいきます",
+                "words": ["bicycle", "park", "go-masu"],
+                "jp": "じてんしゃでこうえんにいきます",
                 "meaning": {
-                  "id": "Saya naik shinkansen.",
-                  "en": "I'm going by bullet train."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to",
-                "words": ["who", "go-masu"],
-                "jp": "だれといきますか",
-                "meaning": {
-                  "id": "Pergi dengan siapa?",
-                  "en": "Who are you going with?"
-                }
-              },
-              {
-                "pattern": "to",
-                "words": ["family", "go-masu"],
-                "jp": "かぞくといきます",
-                "meaning": {
-                  "id": "Dengan keluarga.",
-                  "en": "With my family."
+                  "id": "Saya pergi ke taman naik sepeda.",
+                  "en": "I go to the park by bike."
                 }
               }
             ]
@@ -2647,12 +2574,12 @@
             ],
             [
               {
-                "pattern": "de-place",
-                "words": ["library", "study-masu"],
-                "jp": "としょかんでべんきょうします",
+                "pattern": "de-tool",
+                "words": ["train", "school", "go-masu"],
+                "jp": "でんしゃでがっこうにいきます",
                 "meaning": {
-                  "id": "Saya belajar di perpustakaan.",
-                  "en": "I study at the library."
+                  "id": "Saya pergi ke sekolah naik kereta.",
+                  "en": "I go to school by train."
                 }
               }
             ]
@@ -2703,6 +2630,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Pergi naik apa?",
             "en": "How are you going?"
@@ -2720,6 +2648,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["station", "train", "ride-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya naik kereta di stasiun.",
             "en": "I get on the train at the station."
@@ -2733,20 +2662,20 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bicycle"],
-          "jp": "じてんしゃ",
+          "words": ["shinkansen"],
+          "jp": "しんかんせん",
           "choices": [
             {
-              "id": "sepeda",
-              "en": "bicycle"
+              "id": "shinkansen",
+              "en": "bullet train"
             },
             {
               "id": "lurus",
               "en": "straight"
             },
             {
-              "id": "utara",
-              "en": "north"
+              "id": "kendaraan bermotor",
+              "en": "automobile"
             }
           ],
           "answer": 0,
@@ -2777,41 +2706,46 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japan", "come-masu"],
+          "words": ["where", "come-masu"],
+          "trains": "kara-kuru",
           "meaning": {
-            "id": "Saya datang dari Jepang.",
-            "en": "I come from Japan."
+            "id": "Datang dari mana?",
+            "en": "Where are you coming from?"
           },
-          "tokens": ["にほん", "から", "きます"],
+          "tokens": ["どこ", "から", "きます", "か"],
           "distractors": ["タクシー"],
           "key": "four-408-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["taxi"],
-          "jp": "タクシー",
+          "type": "L03",
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
+          "jp": "としょかんでべんきょうします",
           "choices": [
             {
-              "id": "taksi",
-              "en": "taxi"
+              "id": "Saya belajar di perpustakaan.",
+              "en": "I study at the library."
             },
             {
-              "id": "lurus",
-              "en": "straight"
+              "id": "Saya naik kereta di stasiun.",
+              "en": "I get on the train at the station."
             },
             {
-              "id": "tiket",
-              "en": "ticket"
+              "id": "Saya pergi ke perpustakaan.",
+              "en": "I'm going to the library."
             }
           ],
           "answer": 0,
-          "key": "four-394-l02"
+          "key": "four-388-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["go-masu"],
+          "trains": "de-tool",
+          "choiceTrains": ["de-tool", "de-tool"],
           "meaning": {
             "id": "Pergi naik apa?",
             "en": "How are you going?"
@@ -2824,6 +2758,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["car", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya naik mobil.",
             "en": "I'm going by car."
@@ -2853,6 +2788,8 @@
           "kind": "drill",
           "type": "L03",
           "words": ["go-masu"],
+          "trains": "de-tool",
+          "choiceTrains": ["de-tool", "de-tool"],
           "jp": "なにでいきますか",
           "choices": [
             {
@@ -2874,20 +2811,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["airplane"],
-          "jp": "ひこうき",
+          "words": ["taxi"],
+          "jp": "タクシー",
           "choices": [
             {
-              "id": "pesawat",
-              "en": "airplane"
+              "id": "taksi",
+              "en": "taxi"
             },
             {
               "id": "lurus",
               "en": "straight"
             },
             {
-              "id": "meter",
-              "en": "meter"
+              "id": "tiket",
+              "en": "ticket"
             }
           ],
           "answer": 0,
@@ -2908,12 +2845,12 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["train"],
+          "words": ["subway"],
           "meaning": {
-            "id": "kereta",
-            "en": "train"
+            "id": "kereta bawah tanah",
+            "en": "subway"
           },
-          "choices": ["でんしゃ", "まっすぐ", "きた"],
+          "choices": ["ちかてつ", "まっすぐ", "メートル"],
           "answer": 0,
           "key": "four-413-l04"
         },
@@ -2921,6 +2858,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["station", "train", "ride-masu"],
+          "trains": "de-place",
           "meaning": {
             "id": "Saya naik kereta di stasiun.",
             "en": "I get on the train at the station."
@@ -2955,25 +2893,26 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bicycle"],
+          "words": ["shinkansen"],
           "meaning": {
-            "id": "sepeda",
-            "en": "bicycle"
+            "id": "shinkansen",
+            "en": "bullet train"
           },
-          "choices": ["じてんしゃ", "まっすぐ", "きた"],
+          "choices": ["しんかんせん", "まっすぐ", "じどうしゃ"],
           "answer": 0,
           "key": "four-417-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bus", "bus-stop", "leave-masu"],
+          "words": ["japan", "come-masu"],
+          "trains": "kara-kuru",
           "meaning": {
-            "id": "Busnya berangkat dari halte.",
-            "en": "The bus leaves from the bus stop."
+            "id": "Saya datang dari Jepang.",
+            "en": "I come from Japan."
           },
-          "tokens": ["バス", "は", "バスてい", "から", "でます"],
-          "distractors": ["ちかてつ"],
+          "tokens": ["にほん", "から", "きます"],
+          "distractors": ["タクシー"],
           "key": "four-422-l06"
         }
       ],
@@ -2992,7 +2931,7 @@
             "four-387-l02",
             "to-transfer",
             "four-408-l06",
-            "four-394-l02"
+            "four-388-l03"
           ]
         },
         {
@@ -3109,6 +3048,26 @@
             [
               {
                 "pattern": "to",
+                "words": ["friend", "go-masu"],
+                "jp": "ともだちといきます",
+                "meaning": {
+                  "id": "Dengan teman.",
+                  "en": "With a friend."
+                }
+              },
+              {
+                "pattern": "to",
+                "words": ["family", "go-masu"],
+                "jp": "かぞくといきます",
+                "meaning": {
+                  "id": "Dengan keluarga.",
+                  "en": "With my family."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "to",
                 "words": ["who", "go-masu"],
                 "jp": "だれといきますか",
                 "meaning": {
@@ -3118,31 +3077,11 @@
               },
               {
                 "pattern": "to",
-                "words": ["friend", "go-masu"],
-                "jp": "ともだちといきます",
+                "words": ["family", "eat-masu"],
+                "jp": "かぞくとたべます",
                 "meaning": {
-                  "id": "Dengan teman.",
-                  "en": "With a friend."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "de-tool",
-                "words": ["go-masu"],
-                "jp": "なにでいきますか",
-                "meaning": {
-                  "id": "Pergi naik apa?",
-                  "en": "How are you going?"
-                }
-              },
-              {
-                "pattern": "de-tool",
-                "words": ["car", "go-masu"],
-                "jp": "くるまでいきます",
-                "meaning": {
-                  "id": "Saya naik mobil.",
-                  "en": "I'm going by car."
+                  "id": "Saya makan dengan keluarga.",
+                  "en": "I eat with my family."
                 }
               }
             ]
@@ -3152,6 +3091,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["family", "go-masu"],
+          "trains": "to",
           "meaning": {
             "id": "Dengan keluarga.",
             "en": "With my family."
@@ -3163,54 +3103,27 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["airplane", "japan", "go-masu"],
+          "words": ["library", "study-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "ni-iku"],
           "meaning": {
-            "id": "Saya pergi ke Jepang naik pesawat.",
-            "en": "I go to Japan by plane."
+            "id": "Saya belajar di perpustakaan.",
+            "en": "I study at the library."
           },
-          "choices": ["ひこうきでにほんにいきます", "くるまでいきます", "なにでいきますか"],
+          "choices": [
+            "としょかんでべんきょうします",
+            "えきででんしゃにのります",
+            "としょかんにいきます"
+          ],
           "answer": 0,
           "key": "palm-461-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["library", "study-masu"],
-          "jp": "としょかんでべんきょうします",
-          "choices": [
-            {
-              "id": "Saya belajar di perpustakaan.",
-              "en": "I study at the library."
-            },
-            {
-              "id": "Saya naik kereta di stasiun.",
-              "en": "I get on the train at the station."
-            },
-            {
-              "id": "Busnya berhenti di halte.",
-              "en": "The bus stops at the bus stop."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-466-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eight", "hour-o", "station", "arrive-masu"],
-          "meaning": {
-            "id": "Saya tiba di stasiun jam delapan.",
-            "en": "I arrive at the station at eight."
-          },
-          "tokens": ["はち", "じ", "に", "えき", "に", "つきます"],
-          "distractors": ["ちかてつ"],
-          "alternatives": [["えき", "に", "はち", "じ", "に", "つきます"]],
-          "key": "palm-467-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "de-place"],
           "jp": "えきでおります",
           "choices": [
             {
@@ -3222,29 +3135,61 @@
               "en": "I get on the train at the station."
             },
             {
-              "id": "Busnya berhenti di halte.",
-              "en": "The bus stops at the bus stop."
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
             }
           ],
           "answer": 0,
-          "key": "palm-468-l02"
+          "key": "palm-462-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["family", "go-masu"],
+          "trains": "to",
+          "meaning": {
+            "id": "Dengan keluarga.",
+            "en": "With my family."
+          },
+          "before": "かぞく",
+          "after": "いきます",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "palm-456-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["bus", "bus-stop", "leave-masu"],
+          "trains": "kara-kuru",
+          "meaning": {
+            "id": "Busnya berangkat dari halte.",
+            "en": "The bus leaves from the bus stop."
+          },
+          "tokens": ["バス", "は", "バスてい", "から", "でます"],
+          "distractors": ["ちかてつ"],
+          "key": "palm-463-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["taxi", "house", "return-masu"],
+          "words": ["station", "get-off-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "de-place"],
           "meaning": {
-            "id": "Saya pulang naik taksi.",
-            "en": "I go home by taxi."
+            "id": "Saya turun di stasiun.",
+            "en": "I get off at the station."
           },
-          "choices": ["タクシーでいえにかえります", "くるまでいきます", "なにでいきますか"],
+          "choices": ["えきでおります", "えきででんしゃにのります", "こうえんであるきます"],
           "answer": 0,
-          "key": "palm-469-l04"
+          "key": "palm-465-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["park", "walk-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "to"],
           "jp": "こうえんであるきます",
           "choices": [
             {
@@ -3256,24 +3201,36 @@
               "en": "I get on the train at the station."
             },
             {
-              "id": "Saya belajar di perpustakaan.",
-              "en": "I study at the library."
+              "id": "Saya pergi ke taman dengan teman.",
+              "en": "I go to the park with a friend."
             }
           ],
           "answer": 0,
-          "key": "palm-474-l03"
+          "key": "palm-466-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["town", "come-masu"],
-          "meaning": {
-            "id": "Saya datang dari kota.",
-            "en": "I come from town."
-          },
-          "tokens": ["まち", "から", "きます"],
-          "distractors": ["ちかてつ"],
-          "key": "palm-471-l06"
+          "type": "L02",
+          "words": ["family", "eat-masu"],
+          "trains": "to",
+          "choiceTrains": ["to", "to"],
+          "jp": "かぞくとたべます",
+          "choices": [
+            {
+              "id": "Saya makan dengan keluarga.",
+              "en": "I eat with my family."
+            },
+            {
+              "id": "Dengan keluarga.",
+              "en": "With my family."
+            },
+            {
+              "id": "Saya pergi ke toko dengan ibu.",
+              "en": "I go to the shop with my mother."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-468-l02"
         }
       ],
       "sessions": [
@@ -3284,14 +3241,14 @@
             "palm-listen",
             "palm-454-l06",
             "palm-461-l04",
-            "palm-466-l03",
+            "palm-462-l03",
             "palm-place",
-            "palm-467-l06",
-            "palm-468-l02",
-            "palm-469-l04",
+            "palm-456-l09",
+            "palm-463-l06",
+            "palm-465-l04",
             "palm-to",
-            "palm-474-l03",
-            "palm-471-l06"
+            "palm-466-l03",
+            "palm-468-l02"
           ]
         }
       ]
@@ -3394,6 +3351,26 @@
             [
               {
                 "pattern": "de-tool",
+                "words": ["car", "go-masu"],
+                "jp": "くるまでいきます",
+                "meaning": {
+                  "id": "Saya naik mobil.",
+                  "en": "I'm going by car."
+                }
+              },
+              {
+                "pattern": "de-tool",
+                "words": ["shinkansen", "go-masu"],
+                "jp": "しんかんせんでいきます",
+                "meaning": {
+                  "id": "Saya naik shinkansen.",
+                  "en": "I'm going by bullet train."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "de-tool",
                 "words": ["go-masu"],
                 "jp": "なにでいきますか",
                 "meaning": {
@@ -3403,31 +3380,11 @@
               },
               {
                 "pattern": "de-tool",
-                "words": ["bus", "go-masu"],
-                "jp": "バスでいきます",
+                "words": ["taxi", "house", "return-masu"],
+                "jp": "タクシーでいえにかえります",
                 "meaning": {
-                  "id": "Saya naik bus.",
-                  "en": "I'm going by bus."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to",
-                "words": ["who", "go-masu"],
-                "jp": "だれといきますか",
-                "meaning": {
-                  "id": "Pergi dengan siapa?",
-                  "en": "Who are you going with?"
-                }
-              },
-              {
-                "pattern": "to",
-                "words": ["friend", "go-masu"],
-                "jp": "ともだちといきます",
-                "meaning": {
-                  "id": "Dengan teman.",
-                  "en": "With a friend."
+                  "id": "Saya pulang naik taksi.",
+                  "en": "I go home by taxi."
                 }
               }
             ]
@@ -3471,14 +3428,69 @@
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["park", "walk-masu"],
+          "trains": "de-place",
+          "choiceTrains": ["de-place", "to"],
+          "meaning": {
+            "id": "Saya berjalan kaki di taman.",
+            "en": "I walk in the park."
+          },
+          "choices": [
+            "こうえんであるきます",
+            "えきででんしゃにのります",
+            "ともだちとこうえんにいきます"
+          ],
+          "answer": 0,
+          "key": "review-486-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["shinkansen", "go-masu"],
+          "trains": "de-tool",
           "meaning": {
             "id": "Saya naik shinkansen.",
             "en": "I'm going by bullet train."
           },
-          "choices": ["しんかんせんでいきます", "くるまでいきます", "なにでいきますか"],
+          "tokens": ["しんかんせん", "で", "いきます"],
+          "distractors": ["ひこうき"],
+          "key": "review-488-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["friend", "park", "go-masu"],
+          "trains": "to",
+          "choiceTrains": ["de-place", "to"],
+          "jp": "ともだちとこうえんにいきます",
+          "choices": [
+            {
+              "id": "Saya pergi ke taman dengan teman.",
+              "en": "I go to the park with a friend."
+            },
+            {
+              "id": "Saya berjalan kaki di taman.",
+              "en": "I walk in the park."
+            },
+            {
+              "id": "Dengan teman.",
+              "en": "With a friend."
+            }
+          ],
           "answer": 0,
-          "key": "review-486-l04"
+          "key": "review-489-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bicycle"],
+          "meaning": {
+            "id": "sepeda",
+            "en": "bicycle"
+          },
+          "choices": ["じてんしゃ", "まっすぐ", "きた"],
+          "answer": 0,
+          "key": "review-492-l04"
         },
         {
           "kind": "drill",
@@ -3501,52 +3513,6 @@
           ],
           "answer": 0,
           "key": "review-493-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkansen", "go-masu"],
-          "meaning": {
-            "id": "Saya naik shinkansen.",
-            "en": "I'm going by bullet train."
-          },
-          "tokens": ["しんかんせん", "で", "いきます"],
-          "distractors": ["ひこうき"],
-          "key": "review-488-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["car"],
-          "meaning": {
-            "id": "mobil",
-            "en": "car"
-          },
-          "choices": ["くるま", "まっすぐ", "きっぷ"],
-          "answer": 0,
-          "key": "review-492-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ticket"],
-          "jp": "きっぷ",
-          "choices": [
-            {
-              "id": "tiket",
-              "en": "ticket"
-            },
-            {
-              "id": "lurus",
-              "en": "straight"
-            },
-            {
-              "id": "taksi",
-              "en": "taxi"
-            }
-          ],
-          "answer": 0,
-          "key": "review-494-l02"
         }
       ],
       "sessions": [
@@ -3559,16 +3525,16 @@
             "review-words-ride-things",
             "review-486-l04",
             "review-words-moves",
-            "review-493-l03",
-            "review-words-moves-polite",
             "review-488-l06",
+            "review-words-moves-polite",
+            "review-489-l03",
             "review-words-misc",
             "review-place",
             "review-words-route",
             "review-492-l04",
             "review-to",
             "review-words-adj",
-            "review-494-l02"
+            "review-493-l03"
           ]
         }
       ]

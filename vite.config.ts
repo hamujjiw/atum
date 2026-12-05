@@ -46,7 +46,7 @@ export default defineConfig(({ mode }) => ({
                 groups: [
                   {
                     name: 'paw-full',
-                    test: /src[\\/]domain[\\/]pawCourseFull|content[\\/]paw-(?!0[12])\d\d\.json/,
+                    test: /src[\\/]domain[\\/]pawCourseFull|content[\\/]paw-(?!0[12])\d\d\.json$/,
                   },
                   { name: 'exam-bank', test: /src[\\/]screens[\\/]lesson[\\/]pawExam/ },
                 ],

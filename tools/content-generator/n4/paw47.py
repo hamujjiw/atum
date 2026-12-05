@@ -27,6 +27,7 @@ def _build():
         n4_word('saiaku', 'さいあく', 'parah sekali, sial banget', 'the worst', '最悪'),
         n4_word('bikkuri-suru', 'びっくりする', 'kaget, terkejut', 'to be surprised'),
         n4_word('hotto-suru', 'ほっとする', 'merasa lega', 'to feel relieved'),
+        form('hotto-shimashita', 'ほっとしました', 'merasa lega (sopan, lampau)', 'felt relieved (polite)'),
         n4_word('hidoi-a', 'ひどい', 'parah, keterlaluan', 'terrible, awful'),
         n4_word('meiwaku', 'めいわく', 'merepotkan, gangguan', 'trouble, annoyance', '迷惑'),
         # --- Bentuk pasif (ukemi) untuk templat kalimat ---
@@ -96,7 +97,7 @@ def _build():
     FRIEND_SASOU = L('{friend}に{matsuri}へ{sasowaremashita}', 'Saya diajak teman pergi ke festival.', 'I was invited to the festival by my friend.', 'ukemi')
     FRIEND_TANOMU = L('{friend}に{photo}を{tanomaremashita}', 'Saya dimintai tolong teman untuk memotret.', 'I was asked by my friend to take a photo.', 'ukemi')
     MINNA_WARAU = L('{machigaete}、{everyone}に{warawaremashita}', 'Karena keliru, saya ditertawakan semua orang.', 'Because I made a mistake, I was laughed at by everyone.', 'ukemi')
-    HOTTO_LINE = L('{teacher}に{homeraremashita}から、{hotto-suru}', 'Karena dipuji guru, saya merasa lega.', 'Since I was praised by the teacher, I feel relieved.', 'ukemi')
+    HOTTO_LINE = L('{teacher}に{homeraremashita}から、{hotto-shimashita}', 'Karena dipuji guru, saya merasa lega.', 'Since I was praised by the teacher, I felt relieved.', 'ukemi')
 
     # --- Langkah 2: ukemi-meiwaku (pasif merugikan) ---
     AME_FURARETA = L('{road}で{rain}に{furaremashita}', 'Saya kehujanan di jalan.', 'I got caught in the rain on the road.', 'ukemi-meiwaku')
@@ -137,7 +138,7 @@ def _build():
             'Dimarahi dan dipuji',
             'Scolded and praised',
             [
-                {'words': ['okoru-v', 'homeru-v', 'sasou-v', 'tanomu-v', 'shikaru-v', *groups['ukemi1'], 'hotto-suru', 'bikkuri-suru']},
+                {'words': ['okoru-v', 'homeru-v', 'sasou-v', 'tanomu-v', 'shikaru-v', *groups['ukemi1'], 'hotto-suru', 'hotto-shimashita', 'bikkuri-suru']},
                 p.pattern(
                     'ukemi',
                     'Ubah kata kerja ke pasif (〜られる / 〜れる) dan tandai pelakunya dengan に: せんせいにほめられました (dipuji guru).',
@@ -269,9 +270,9 @@ def _build():
                 p.write(
                     's4-write-hotto',
                     'ukemi',
-                    '{teacher}に{homeraremashita}から、{hotto-suru}',
+                    '{teacher}に{homeraremashita}から、{hotto-shimashita}',
                     'Tutup curhat dengan kabar baik: karena dipuji guru, saya merasa lega.',
-                    'End on a bright note: since I was praised by the teacher, I feel relieved.',
+                    'End on a bright note: since I was praised by the teacher, I felt relieved.',
                 ),
             ],
         ),

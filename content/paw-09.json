@@ -346,106 +346,6 @@
       ],
       "exercises": [
         {
-          "key": "ni-ga-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "ni-ga",
-              "words": ["garden", "dog", "iru-masu"],
-              "jp": "にわにいぬがいます",
-              "meaning": {
-                "id": "Ada anjing di taman.",
-                "en": "There's a dog in the garden."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["garden", "dog", "iru-masu"],
-                "jp": "にわにいぬがいます",
-                "meaning": {
-                  "id": "Ada anjing di taman.",
-                  "en": "There's a dog in the garden."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["outside", "bird", "iru-masu"],
-                "jp": "そとにとりがいます",
-                "meaning": {
-                  "id": "Ada burung di luar.",
-                  "en": "There's a bird outside."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["door", "front", "boy", "iru-masu"],
-                "jp": "ドアのまえにおとこのこがいます",
-                "meaning": {
-                  "id": "Ada anak laki-laki di depan pintu.",
-                  "en": "There's a boy in front of the door."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "ni-ga-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-ga",
-              "words": ["house", "behind", "garden", "aru-masu"],
-              "jp": "いえのうしろににわがあります",
-              "meaning": {
-                "id": "Ada taman di belakang rumah.",
-                "en": "There's a garden behind the house."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["house", "behind", "garden", "aru-masu"],
-                "jp": "いえのうしろににわがあります",
-                "meaning": {
-                  "id": "Ada taman di belakang rumah.",
-                  "en": "There's a garden behind the house."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["door", "front", "boy", "iru-masu"],
-                "jp": "ドアのまえにおとこのこがいます",
-                "meaning": {
-                  "id": "Ada anak laki-laki di depan pintu.",
-                  "en": "There's a boy in front of the door."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["garden", "dog", "iru-masu"],
-                "jp": "にわにいぬがいます",
-                "meaning": {
-                  "id": "Ada anjing di taman.",
-                  "en": "There's a dog in the garden."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-top",
           "kind": "carrier",
           "target": "top",
@@ -493,20 +393,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["desk", "top", "book", "aru-masu"],
-          "jp": "つくえのうえにほんがあります",
+          "words": ["yes", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["ask", "masu"],
+          "jp": "はい、あります",
           "choices": [
             {
-              "id": "Ada buku di atas meja.",
-              "en": "There's a book on the desk."
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             },
             {
-              "id": "Ada anjing di taman.",
-              "en": "There's a dog in the garden."
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             },
             {
-              "id": "Kamar ini ada jendelanya.",
-              "en": "This room has a window."
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             }
           ],
           "answer": 0,
@@ -515,29 +417,31 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chair", "under", "cat", "iru-masu"],
+          "words": ["desk", "top", "book", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Ada kucing di bawah kursi.",
-            "en": "There's a cat under the chair."
+            "id": "Ada buku di atas meja.",
+            "en": "There's a book on the desk."
           },
-          "tokens": ["いす", "の", "した", "に", "ねこ", "が", "います"],
-          "distractors": ["まえ"],
-          "alternatives": [["ねこ", "が", "いす", "の", "した", "に", "います"]],
-          "key": "one-09-l06"
+          "tokens": ["つくえ", "の", "うえ", "に", "ほん", "が", "あります"],
+          "distractors": ["なか"],
+          "alternatives": [["ほん", "が", "つくえ", "の", "うえ", "に", "あります"]],
+          "key": "one-02-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["garden", "dog", "iru-masu"],
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Ada anjing di taman.",
-            "en": "There's a dog in the garden."
+            "id": "Ada kucing di bawah kursi.",
+            "en": "There's a cat under the chair."
           },
-          "before": "にわ",
-          "after": "いぬがいます",
-          "choices": ["に", "は", "も"],
+          "before": "いす",
+          "after": "したにねこがいます",
+          "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
@@ -563,52 +467,87 @@
         },
         {
           "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["ask", "masu"],
+          "jp": "はい、あります",
+          "choices": [
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
+            },
+            {
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
-          "words": ["desk", "top", "book", "aru-masu"],
+          "words": ["garden", "dog", "iru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Ada buku di atas meja.",
-            "en": "There's a book on the desk."
+            "id": "Ada anjing di taman.",
+            "en": "There's a dog in the garden."
           },
-          "tokens": ["つくえ", "の", "うえ", "に", "ほん", "が", "あります"],
-          "distractors": ["なか"],
-          "alternatives": [["ほん", "が", "つくえ", "の", "うえ", "に", "あります"]],
-          "key": "one-02-l06"
+          "tokens": ["にわ", "に", "いぬ", "が", "います"],
+          "distractors": ["まえ"],
+          "alternatives": [["いぬ", "が", "にわ", "に", "います"]],
+          "key": "one-16-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yes", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["ask", "masu"],
+          "jp": "はい、います",
+          "choices": [
+            {
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
+            },
+            {
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
+            },
+            {
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["chair", "under", "cat", "iru-masu"],
-          "jp": "いすのしたにねこがいます",
+          "words": ["top"],
+          "jp": "うえ",
           "choices": [
             {
-              "id": "Ada kucing di bawah kursi.",
-              "en": "There's a cat under the chair."
+              "id": "atas",
+              "en": "on top"
             },
             {
-              "id": "Ada anjing di taman.",
-              "en": "There's a dog in the garden."
+              "id": "depan",
+              "en": "in front"
             },
             {
-              "id": "Apakah ada anjing?",
-              "en": "Is there a dog?"
+              "id": "burung",
+              "en": "bird"
             }
           ],
           "answer": 0,
-          "key": "one-10-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tv", "aru-masu"],
-          "meaning": {
-            "id": "Ada TV.",
-            "en": "There's a TV."
-          },
-          "before": "テレビ",
-          "after": "あります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-25-l09"
+          "key": "one-07-l02"
         },
         {
           "kind": "drill",
@@ -634,37 +573,16 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["inside"],
-          "jp": "なか",
-          "choices": [
-            {
-              "id": "dalam",
-              "en": "inside"
-            },
-            {
-              "id": "depan",
-              "en": "in front"
-            },
-            {
-              "id": "atas",
-              "en": "on top"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["garden", "dog", "iru-masu"],
+          "words": ["chair", "under", "cat", "iru-masu"],
+          "trains": "ni-ga",
           "meaning": {
-            "id": "Ada anjing di taman.",
-            "en": "There's a dog in the garden."
+            "id": "Ada kucing di bawah kursi.",
+            "en": "There's a cat under the chair."
           },
-          "tokens": ["にわ", "に", "いぬ", "が", "います"],
+          "tokens": ["いす", "の", "した", "に", "ねこ", "が", "います"],
           "distractors": ["まえ"],
-          "alternatives": [["いぬ", "が", "にわ", "に", "います"]],
+          "alternatives": [["ねこ", "が", "いす", "の", "した", "に", "います"]],
           "key": "one-36-l06"
         },
         {
@@ -683,6 +601,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["desk", "top", "book", "aru-masu"],
+          "trains": "ni-ga",
           "jp": "つくえのうえにほんがあります",
           "meaning": {
             "id": "Ada buku di atas meja.",
@@ -700,6 +619,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["chair", "under", "cat", "iru-masu"],
+          "trains": "ni-ga",
           "jp": "いすのしたにねこがいます",
           "meaning": {
             "id": "Ada kucing di bawah kursi.",
@@ -716,16 +636,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["desk", "top", "book", "aru-masu"],
+          "words": ["yes", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["ask", "masu"],
           "meaning": {
-            "id": "Ada buku di atas meja.",
-            "en": "There's a book on the desk."
+            "id": "Ya, ada.",
+            "en": "Yes, there is."
           },
-          "choices": [
-            "つくえのうえにほんがあります",
-            "いえのうしろににわがあります",
-            "トイレがありますか"
-          ],
+          "choices": ["はい、あります", "はい、がくせいです", "はい、たべます"],
           "answer": 0,
           "key": "one-44-l04"
         },
@@ -733,6 +651,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["cat", "iru-masu"],
+          "trains": "iru",
           "meaning": {
             "id": "Ada kucing.",
             "en": "There's a cat."
@@ -741,24 +660,27 @@
           "after": "います",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "one-70-l09"
+          "key": "one-62-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["inside"],
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "ask"],
           "meaning": {
-            "id": "dalam",
-            "en": "inside"
+            "id": "Ya, saya makan.",
+            "en": "Yes, I do."
           },
-          "choices": ["なか", "うしろ", "した"],
+          "choices": ["はい、たべます", "はい、のみます", "ラーメンをたべますか"],
           "answer": 0,
-          "key": "one-55-l04"
+          "key": "one-52-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["house", "behind", "garden", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
             "id": "Ada taman di belakang rumah.",
             "en": "There's a garden behind the house."
@@ -771,20 +693,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["desk", "top", "book", "aru-masu"],
-          "jp": "つくえのうえにほんがあります",
+          "words": ["yes", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["ask", "masu"],
+          "jp": "はい、います",
           "choices": [
             {
-              "id": "Ada buku di atas meja.",
-              "en": "There's a book on the desk."
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             },
             {
-              "id": "Ada taman di belakang rumah.",
-              "en": "There's a garden behind the house."
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             },
             {
-              "id": "Apakah ada toilet?",
-              "en": "Is there a toilet?"
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             }
           ],
           "answer": 0,
@@ -794,6 +718,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["garden", "dog", "iru-masu"],
+          "trains": "ni-ga",
           "jp": "にわにいぬがいます",
           "meaning": {
             "id": "Ada anjing di taman.",
@@ -809,13 +734,43 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L09",
+          "words": ["dog", "iru-masu"],
+          "trains": "iru",
+          "meaning": {
+            "id": "Apakah ada anjing?",
+            "en": "Is there a dog?"
+          },
+          "before": "いぬ",
+          "after": "いますか",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-84-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["tv", "aru-masu"],
+          "trains": "aru",
           "meaning": {
             "id": "Ada TV.",
             "en": "There's a TV."
           },
-          "choices": ["テレビがあります", "トイレがありますか", "つくえのうえにほんがあります"],
+          "tokens": ["テレビ", "が", "あります"],
+          "distractors": ["うえ"],
+          "key": "one-75-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["ask", "masu"],
+          "meaning": {
+            "id": "Ya, ada.",
+            "en": "Yes, there is."
+          },
+          "choices": ["はい、います", "はい、がくせいです", "はい、たべます"],
           "answer": 0,
           "key": "one-83-l04"
         },
@@ -823,6 +778,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["house", "behind", "garden", "aru-masu"],
+          "trains": "ni-ga",
           "jp": "いえのうしろににわがあります",
           "meaning": {
             "id": "Ada taman di belakang rumah.",
@@ -838,34 +794,44 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["boy", "iru-masu"],
-          "meaning": {
-            "id": "Ada anak laki-laki.",
-            "en": "There's a boy."
-          },
-          "before": "おとこのこ",
-          "after": "います",
-          "choices": ["が", "も", "の"],
+          "type": "L03",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "ask"],
+          "jp": "はい、たべます",
+          "choices": [
+            {
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
+            },
+            {
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
+            },
+            {
+              "id": "Apakah kamu makan ramen?",
+              "en": "Do you eat ramen?"
+            }
+          ],
           "answer": 0,
-          "key": "one-84-l09"
+          "key": "one-85-l03"
+        },
+        {
+          "key": "one-89-l05",
+          "kind": "match",
+          "words": ["same", "sturdy", "what-kind", "be-thing"]
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["dog", "iru-masu"],
-          "jp": "いぬがいますか",
+          "type": "L04",
+          "words": ["bed"],
           "meaning": {
-            "id": "Apakah ada anjing?",
-            "en": "Is there a dog?"
+            "id": "kasur",
+            "en": "bed"
           },
-          "decoys": [
-            {
-              "id": "depan",
-              "en": "in front"
-            }
-          ],
-          "key": "one-78-l06j"
+          "choices": ["ベッド", "うしろ", "なか"],
+          "answer": 0,
+          "key": "one-87-l04"
         },
         {
           "kind": "drill",
@@ -890,57 +856,26 @@
           "key": "one-86-l03"
         },
         {
-          "key": "one-89-l05",
-          "kind": "match",
-          "words": ["hai-counter", "satsu", "yen", "how-much"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bed"],
-          "meaning": {
-            "id": "kasur",
-            "en": "bed"
-          },
-          "choices": ["ベッド", "うしろ", "なか"],
-          "answer": 0,
-          "key": "one-87-l04"
-        },
-        {
           "kind": "drill",
           "type": "L02",
-          "words": ["top"],
-          "jp": "うえ",
+          "words": ["under"],
+          "jp": "した",
           "choices": [
             {
-              "id": "atas",
-              "en": "on top"
+              "id": "bawah",
+              "en": "under"
             },
             {
               "id": "belakang",
               "en": "behind"
             },
             {
-              "id": "bawah",
-              "en": "under"
+              "id": "atas",
+              "en": "on top"
             }
           ],
           "answer": 0,
           "key": "one-88-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["dog", "iru-masu"],
-          "meaning": {
-            "id": "Ada anjing.",
-            "en": "There's a dog."
-          },
-          "before": "いぬ",
-          "after": "います",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-93-l09"
         }
       ],
       "sessions": [
@@ -979,18 +914,17 @@
             }
           ],
           "exercises": [
-            "ni-ga-listen",
             "ni-ga-guided",
             "spot-words",
             "one-01-l03",
-            "one-09-l06",
-            "one-18-l09",
-            "one-06-l03",
             "one-02-l06",
-            "one-10-l02",
-            "one-25-l09",
-            "one-13-l03",
-            "one-21-l02"
+            "one-11-l09",
+            "one-06-l03",
+            "one-03-l02",
+            "one-16-l06",
+            "one-08-l03",
+            "one-07-l02",
+            "one-13-l03"
           ]
         },
         {
@@ -1014,13 +948,12 @@
             "one-38-l06j",
             "carrier-top",
             "one-40-l06j",
-            "ni-ga-read",
             "around-words",
             "carrier-under",
             "one-44-l04",
             "carrier-inside",
-            "one-70-l09",
-            "one-55-l04"
+            "one-62-l09",
+            "one-52-l04"
           ]
         },
         {
@@ -1029,15 +962,15 @@
             "one-73-l06",
             "one-82-l02",
             "one-74-l06j",
+            "one-84-l09",
+            "one-75-l06",
             "one-83-l04",
             "one-76-l06j",
-            "one-84-l09",
-            "one-78-l06j",
-            "one-86-l03",
+            "one-85-l03",
             "one-89-l05",
             "one-87-l04",
-            "one-88-l02",
-            "one-93-l09"
+            "one-86-l03",
+            "one-88-l02"
           ]
         }
       ]
@@ -1089,106 +1022,6 @@
       ],
       "exercises": [
         {
-          "key": "wa-ni-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "wa-ni",
-              "words": ["kitchen", "right", "aru-masu"],
-              "jp": "だいどころはみぎにあります",
-              "meaning": {
-                "id": "Dapurnya ada di kanan.",
-                "en": "The kitchen is on the right."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["kitchen", "right", "aru-masu"],
-                "jp": "だいどころはみぎにあります",
-                "meaning": {
-                  "id": "Dapurnya ada di kanan.",
-                  "en": "The kitchen is on the right."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["toilet", "left", "aru-masu"],
-                "jp": "トイレはひだりにあります",
-                "meaning": {
-                  "id": "Toiletnya ada di kiri.",
-                  "en": "The toilet is on the left."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["friend", "outside", "iru-masu"],
-                "jp": "ともだちはそとにいます",
-                "meaning": {
-                  "id": "Temanku ada di luar.",
-                  "en": "My friend is outside."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "side-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-ga",
-              "words": ["tv", "beside", "table", "aru-masu"],
-              "jp": "テレビのよこにテーブルがあります",
-              "meaning": {
-                "id": "Ada meja di samping TV.",
-                "en": "There's a table beside the TV."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["tv", "beside", "table", "aru-masu"],
-                "jp": "テレビのよこにテーブルがあります",
-                "meaning": {
-                  "id": "Ada meja di samping TV.",
-                  "en": "There's a table beside the TV."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["shop", "next-door", "supermarket", "aru-masu"],
-                "jp": "みせのとなりにスーパーがあります",
-                "meaning": {
-                  "id": "Ada supermarket di sebelah toko.",
-                  "en": "There's a supermarket next to the shop."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["window", "by", "bed", "aru-masu"],
-                "jp": "まどのそばにベッドがあります",
-                "meaning": {
-                  "id": "Ada kasur di sisi jendela.",
-                  "en": "There's a bed by the window."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "carrier-right",
           "kind": "carrier",
           "target": "right",
@@ -1232,20 +1065,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["cat", "room", "iru-masu"],
-          "jp": "ねこはへやにいます",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["iru", "wa-ni"],
+          "jp": "ねこがいます",
           "choices": [
+            {
+              "id": "Ada kucing.",
+              "en": "There's a cat."
+            },
+            {
+              "id": "Apakah ada kucing?",
+              "en": "Is there a cat?"
+            },
             {
               "id": "Kucingnya ada di kamar.",
               "en": "The cat is in the room."
-            },
-            {
-              "id": "Dapurnya ada di kanan.",
-              "en": "The kitchen is on the right."
-            },
-            {
-              "id": "Ada kucing di bawah kursi.",
-              "en": "There's a cat under the chair."
             }
           ],
           "answer": 0,
@@ -1254,28 +1089,30 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["toilet", "left", "aru-masu"],
+          "words": ["cat", "room", "iru-masu"],
+          "trains": "wa-ni",
           "meaning": {
-            "id": "Toiletnya ada di kiri.",
-            "en": "The toilet is on the left."
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
           },
-          "tokens": ["トイレ", "は", "ひだり", "に", "あります"],
-          "distractors": ["となり"],
-          "key": "two-133-l06"
+          "tokens": ["ねこ", "は", "へや", "に", "います"],
+          "distractors": ["よこ"],
+          "key": "two-126-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["kitchen", "right", "aru-masu"],
+          "words": ["toilet", "left", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
-            "id": "Dapurnya ada di kanan.",
-            "en": "The kitchen is on the right."
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
           },
-          "before": "だいどころ",
-          "after": "みぎにあります",
+          "before": "トイレ",
+          "after": "ひだりにあります",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-142-l09"
+          "key": "two-135-l09"
         },
         {
           "kind": "drill",
@@ -1301,61 +1138,13 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["cat", "room", "iru-masu"],
-          "meaning": {
-            "id": "Kucingnya ada di kamar.",
-            "en": "The cat is in the room."
-          },
-          "tokens": ["ねこ", "は", "へや", "に", "います"],
-          "distractors": ["よこ"],
-          "key": "two-126-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L02",
-          "words": ["toilet", "left", "aru-masu"],
-          "jp": "トイレはひだりにあります",
+          "words": ["left"],
+          "jp": "ひだり",
           "choices": [
             {
-              "id": "Toiletnya ada di kiri.",
-              "en": "The toilet is on the left."
-            },
-            {
-              "id": "Dapurnya ada di kanan.",
-              "en": "The kitchen is on the right."
-            },
-            {
-              "id": "Ada meja di samping TV.",
-              "en": "There's a table beside the TV."
-            }
-          ],
-          "answer": 0,
-          "key": "two-134-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "pen", "cheap"],
-          "meaning": {
-            "id": "Pulpen ini murah.",
-            "en": "This pen is cheap."
-          },
-          "before": "このペン",
-          "after": "やすいです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-156-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["next-door"],
-          "jp": "となり",
-          "choices": [
-            {
-              "id": "sebelah",
-              "en": "next to"
+              "id": "kiri",
+              "en": "left"
             },
             {
               "id": "dekat",
@@ -1367,70 +1156,96 @@
             }
           ],
           "answer": 0,
-          "key": "two-144-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["beside"],
-          "jp": "よこ",
-          "choices": [
-            {
-              "id": "samping",
-              "en": "beside"
-            },
-            {
-              "id": "dekat",
-              "en": "nearby"
-            },
-            {
-              "id": "sebelah",
-              "en": "next to"
-            }
-          ],
-          "answer": 0,
-          "key": "two-152-l02"
+          "key": "two-138-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kitchen", "right", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
             "id": "Dapurnya ada di kanan.",
             "en": "The kitchen is on the right."
           },
           "tokens": ["だいどころ", "は", "みぎ", "に", "あります"],
           "distractors": ["ちかく"],
-          "key": "two-160-l06"
+          "key": "two-140-l06"
         },
         {
-          "kind": "write",
-          "target": "wa-ni",
-          "prompt": {
-            "id": "Tulis: “Toiletnya ada di kiri.”",
-            "en": "Write: “The toilet is on the left.”"
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tv", "beside", "table", "aru-masu"],
+          "trains": "ni-ga",
+          "meaning": {
+            "id": "Ada meja di samping TV.",
+            "en": "There's a table beside the TV."
           },
-          "accept": ["^(?:といれ)は(?:ひだり|左)に(?:あります|在ります|有ります)$"],
-          "example": "トイレはひだりにあります",
-          "words": ["toilet", "left", "aru-masu"],
-          "key": "two-161-l07"
+          "before": "テレビ",
+          "after": "よこにテーブルがあります",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "two-149-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["coffee", "drink-masu"],
+          "trains": "ask",
+          "choiceTrains": ["order", "ask"],
+          "jp": "コーヒーをのみますか",
+          "choices": [
+            {
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
+            },
+            {
+              "id": "Minta kopi dua.",
+              "en": "Two coffees, please."
+            },
+            {
+              "id": "Apakah kamu makan ramen?",
+              "en": "Do you eat ramen?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "eat-masu"],
+          "trains": "masu",
+          "choiceTrains": ["masu", "ask"],
+          "jp": "はい、たべます",
+          "choices": [
+            {
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
+            },
+            {
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
+            },
+            {
+              "id": "Apakah kamu makan ramen?",
+              "en": "Do you eat ramen?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-141-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cat", "room", "iru-masu"],
-          "jp": "ねこはへやにいます",
+          "words": ["toilet", "left", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
-            "id": "Kucingnya ada di kamar.",
-            "en": "The cat is in the room."
+            "id": "Toiletnya ada di kiri.",
+            "en": "The toilet is on the left."
           },
-          "decoys": [
-            {
-              "id": "samping",
-              "en": "beside"
-            }
-          ],
-          "key": "two-162-l06j"
+          "tokens": ["トイレ", "は", "ひだり", "に", "あります"],
+          "distractors": ["となり"],
+          "key": "two-160-l06"
         },
         {
           "kind": "write",
@@ -1446,30 +1261,59 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["cat", "room", "iru-masu"],
+          "trains": "wa-ni",
+          "jp": "ねこはへやにいます",
           "meaning": {
             "id": "Kucingnya ada di kamar.",
             "en": "The cat is in the room."
           },
-          "choices": [
-            "ねこはへやにいます",
-            "だいどころはみぎにあります",
-            "いすのしたにねこがいます"
+          "decoys": [
+            {
+              "id": "samping",
+              "en": "beside"
+            }
           ],
+          "key": "two-162-l06j"
+        },
+        {
+          "kind": "write",
+          "target": "wa-ni",
+          "prompt": {
+            "id": "Tulis: “Toiletnya ada di kiri.”",
+            "en": "Write: “The toilet is on the left.”"
+          },
+          "accept": ["^(?:といれ)は(?:ひだり|左)に(?:あります|在ります|有ります)$"],
+          "example": "トイレはひだりにあります",
+          "words": ["toilet", "left", "aru-masu"],
+          "key": "two-161-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["iru", "wa-ni"],
+          "meaning": {
+            "id": "Ada kucing.",
+            "en": "There's a cat."
+          },
+          "choices": ["ねこがいます", "ねこがいますか", "ねこはへやにいます"],
           "answer": 0,
           "key": "two-168-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["classroom", "quiet"],
+          "words": ["supermarket", "fruit", "cheap"],
+          "trains": "part",
           "meaning": {
-            "id": "Kelasnya tenang.",
-            "en": "The classroom is quiet."
+            "id": "Buah di supermarket murah.",
+            "en": "Fruit is cheap at the supermarket."
           },
-          "before": "きょうしつ",
-          "after": "しずかです",
+          "before": "スーパー",
+          "after": "くだものがやすいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-170-l09"
@@ -1489,13 +1333,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "shop", "lively"],
+          "words": ["self", "eat-masu"],
+          "trains": "masu",
           "meaning": {
-            "id": "Toko ini ramai.",
-            "en": "This shop is lively."
+            "id": "Saya makan.",
+            "en": "I eat."
           },
-          "before": "このみせ",
-          "after": "にぎやかです",
+          "before": "わたし",
+          "after": "たべます",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-174-l09"
@@ -1504,6 +1349,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tv", "beside", "table", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
             "id": "Ada meja di samping TV.",
             "en": "There's a table beside the TV."
@@ -1511,12 +1357,13 @@
           "tokens": ["テレビ", "の", "よこ", "に", "テーブル", "が", "あります"],
           "distractors": ["ちかく"],
           "alternatives": [["テーブル", "が", "テレビ", "の", "よこ", "に", "あります"]],
-          "key": "two-200-l06"
+          "key": "two-197-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["toilet", "left", "aru-masu"],
+          "trains": "wa-ni",
           "jp": "トイレはひだりにあります",
           "meaning": {
             "id": "Toiletnya ada di kiri.",
@@ -1528,79 +1375,91 @@
               "en": "next to"
             }
           ],
-          "key": "two-201-l06j"
+          "key": "two-198-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["cat", "room", "iru-masu"],
-          "jp": "ねこはへやにいます",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["iru", "wa-ni"],
+          "jp": "ねこがいます",
           "choices": [
+            {
+              "id": "Ada kucing.",
+              "en": "There's a cat."
+            },
+            {
+              "id": "Apakah ada kucing?",
+              "en": "Is there a cat?"
+            },
             {
               "id": "Kucingnya ada di kamar.",
               "en": "The cat is in the room."
-            },
-            {
-              "id": "Dapurnya ada di kanan.",
-              "en": "The kitchen is on the right."
-            },
-            {
-              "id": "Ada kucing di bawah kursi.",
-              "en": "There's a cat under the chair."
             }
           ],
           "answer": 0,
-          "key": "two-209-l02"
+          "key": "two-206-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tv", "aru-masu"],
-          "meaning": {
-            "id": "Ada TV.",
-            "en": "There's a TV."
-          },
-          "tokens": ["テレビ", "が", "あります"],
-          "distractors": ["みぎ"],
-          "key": "two-202-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["bed", "aru-masu"],
+          "trains": "aru",
           "meaning": {
             "id": "Ada kasur.",
             "en": "There's a bed."
           },
-          "choices": ["ベッドがあります", "トイレがありますか", "トイレはひだりにあります"],
+          "tokens": ["ベッド", "が", "あります"],
+          "distractors": ["ちかく"],
+          "key": "two-199-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["iru", "wa-ni"],
+          "meaning": {
+            "id": "Apakah ada kucing?",
+            "en": "Is there a cat?"
+          },
+          "choices": ["ねこがいますか", "ねこがいます", "ねこはへやにいます"],
           "answer": 0,
-          "key": "two-210-l04"
+          "key": "two-207-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cat", "iru-masu"],
+          "words": ["kitchen", "right", "aru-masu"],
+          "trains": "wa-ni",
+          "jp": "だいどころはみぎにあります",
           "meaning": {
-            "id": "Ada kucing.",
-            "en": "There's a cat."
+            "id": "Dapurnya ada di kanan.",
+            "en": "The kitchen is on the right."
           },
-          "tokens": ["ねこ", "が", "います"],
-          "distractors": ["むこう"],
-          "key": "two-233-l06"
+          "decoys": [
+            {
+              "id": "dekat",
+              "en": "nearby"
+            }
+          ],
+          "key": "two-200-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this", "dictionary"],
+          "words": ["this", "book"],
+          "trains": "kosoa",
           "meaning": {
-            "id": "Ini adalah kamus.",
-            "en": "This is a dictionary."
+            "id": "Ini adalah buku.",
+            "en": "This is a book."
           },
           "before": "これ",
-          "after": "じしょです",
+          "after": "ほんです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-211-l09"
+          "key": "two-208-l09"
         },
         {
           "kind": "drill",
@@ -1622,7 +1481,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-213-l03"
+          "key": "two-210-l03"
         },
         {
           "kind": "drill",
@@ -1634,7 +1493,7 @@
           },
           "choices": ["テーブル", "そば", "ちかく"],
           "answer": 0,
-          "key": "two-214-l04"
+          "key": "two-211-l04"
         },
         {
           "kind": "drill",
@@ -1656,29 +1515,31 @@
             }
           ],
           "answer": 0,
-          "key": "two-215-l02"
+          "key": "two-212-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["beside"],
-          "jp": "よこ",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["iru", "wa-ni"],
+          "jp": "ねこがいますか",
           "choices": [
             {
-              "id": "samping",
-              "en": "beside"
+              "id": "Apakah ada kucing?",
+              "en": "Is there a cat?"
             },
             {
-              "id": "sisi",
-              "en": "by"
+              "id": "Ada kucing.",
+              "en": "There's a cat."
             },
             {
-              "id": "seberang",
-              "en": "across"
+              "id": "Kucingnya ada di kamar.",
+              "en": "The cat is in the room."
             }
           ],
           "answer": 0,
-          "key": "two-221-l03"
+          "key": "two-209-l03"
         }
       ],
       "sessions": [
@@ -1717,18 +1578,17 @@
             }
           ],
           "exercises": [
-            "wa-ni-listen",
             "wa-ni-guided",
             "side-words",
             "two-125-l03",
-            "two-133-l06",
-            "two-142-l09",
-            "two-130-l03",
             "two-126-l06",
-            "two-134-l02",
-            "two-156-l09",
-            "two-144-l03",
-            "two-152-l02"
+            "two-135-l09",
+            "two-130-l03",
+            "two-138-l02",
+            "two-140-l06",
+            "two-149-l09",
+            "two-139-l03",
+            "two-141-l02"
           ]
         },
         {
@@ -1745,13 +1605,12 @@
           ],
           "exercises": [
             "two-160-l06",
-            "two-161-l07",
-            "two-162-l06j",
             "two-164-l07",
+            "two-162-l06j",
             "carrier-right",
+            "two-161-l07",
             "distance-words",
             "two-168-l04",
-            "side-read",
             "two-170-l09",
             "carrier-left",
             "two-171-l04",
@@ -1761,18 +1620,18 @@
         {
           "cards": [],
           "exercises": [
-            "two-200-l06",
+            "two-197-l06",
             "by-words",
-            "two-201-l06j",
-            "two-209-l02",
-            "two-202-l06",
-            "two-210-l04",
-            "two-233-l06",
-            "two-211-l09",
-            "two-213-l03",
-            "two-214-l04",
-            "two-215-l02",
-            "two-221-l03"
+            "two-198-l06j",
+            "two-206-l02",
+            "two-199-l06",
+            "two-207-l04",
+            "two-200-l06j",
+            "two-208-l09",
+            "two-210-l03",
+            "two-211-l04",
+            "two-212-l02",
+            "two-209-l03"
           ]
         }
       ]
@@ -1914,56 +1773,6 @@
           ]
         },
         {
-          "key": "building-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "wa-ni",
-              "words": ["elevator", "way-in", "near", "aru-masu"],
-              "jp": "エレベーターはいりぐちのちかくにあります",
-              "meaning": {
-                "id": "Liftnya ada di dekat pintu masuk gedung.",
-                "en": "The elevator is near the entrance."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["elevator", "way-in", "near", "aru-masu"],
-                "jp": "エレベーターはいりぐちのちかくにあります",
-                "meaning": {
-                  "id": "Liftnya ada di dekat pintu masuk gedung.",
-                  "en": "The elevator is near the entrance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["shop", "first-floor", "aru-masu"],
-                "jp": "みせはいっかいにあります",
-                "meaning": {
-                  "id": "Tokonya ada di lantai satu.",
-                  "en": "The shop is on the first floor."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["teacher", "building", "inside", "iru-masu"],
-                "jp": "せんせいはたてもののなかにいます",
-                "meaning": {
-                  "id": "Gurunya ada di dalam gedung.",
-                  "en": "The teacher is inside the building."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "doko-guided",
           "kind": "write",
           "target": "doko",
@@ -2008,24 +1817,27 @@
             }
           ],
           "answer": 0,
-          "key": "three-254-l03"
+          "key": "three-251-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bed", "aru-masu"],
+          "words": ["table", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Ada kasur.",
-            "en": "There's a bed."
+            "id": "Ada meja makan.",
+            "en": "There's a table."
           },
-          "tokens": ["ベッド", "が", "あります"],
-          "distractors": ["いりぐち"],
-          "key": "three-257-l06"
+          "tokens": ["テーブル", "が", "あります"],
+          "distractors": ["あそこ"],
+          "key": "three-254-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["toilet", "where"],
+          "trains": "doko",
+          "choiceTrains": ["aru", "wa-ni"],
           "jp": "トイレはどこですか",
           "choices": [
             {
@@ -2033,50 +1845,53 @@
               "en": "Where is the toilet?"
             },
             {
-              "id": "Di sini.",
-              "en": "It's here."
-            },
-            {
               "id": "Apakah ada toilet?",
               "en": "Is there a toilet?"
+            },
+            {
+              "id": "Toiletnya ada di kiri.",
+              "en": "The toilet is on the left."
             }
           ],
           "answer": 0,
-          "key": "three-251-l02"
+          "key": "three-248-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yonder"],
-          "jp": "あそこです",
+          "words": ["toilet", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["doko", "wa-ni"],
+          "jp": "トイレがありますか",
           "choices": [
             {
-              "id": "Di sana.",
-              "en": "It's over there."
-            },
-            {
-              "id": "Di sini.",
-              "en": "It's here."
+              "id": "Apakah ada toilet?",
+              "en": "Is there a toilet?"
             },
             {
               "id": "Toiletnya di mana?",
               "en": "Where is the toilet?"
+            },
+            {
+              "id": "Toiletnya ada di kiri.",
+              "en": "The toilet is on the left."
             }
           ],
           "answer": 0,
-          "key": "three-256-l03"
+          "key": "three-253-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["table", "aru-masu"],
+          "words": ["fridge", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
+            "id": "Ada kulkas.",
+            "en": "There's a fridge."
           },
-          "tokens": ["テーブル", "が", "あります"],
+          "tokens": ["れいぞうこ", "が", "あります"],
           "distractors": ["あそこ"],
-          "key": "three-263-l06"
+          "key": "three-260-l06"
         },
         {
           "kind": "drill",
@@ -2098,7 +1913,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-255-l02"
+          "key": "three-252-l02"
         },
         {
           "kind": "drill",
@@ -2120,75 +1935,81 @@
             }
           ],
           "answer": 0,
-          "key": "three-260-l03"
+          "key": "three-257-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["fridge", "aru-masu"],
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Ada kulkas.",
-            "en": "There's a fridge."
+            "id": "Ada kucing.",
+            "en": "There's a cat."
           },
-          "tokens": ["れいぞうこ", "が", "あります"],
-          "distractors": ["あそこ"],
-          "key": "three-269-l06"
+          "tokens": ["ねこ", "が", "います"],
+          "distractors": ["うえ"],
+          "key": "three-277-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yonder"],
-          "jp": "あそこです",
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
+          "choiceTrains": ["iru", "wa-ni"],
+          "jp": "ねこがいますか",
           "choices": [
             {
-              "id": "Di sana.",
-              "en": "It's over there."
+              "id": "Apakah ada kucing?",
+              "en": "Is there a cat?"
             },
             {
-              "id": "Di sini.",
-              "en": "It's here."
+              "id": "Ada kucing.",
+              "en": "There's a cat."
             },
             {
-              "id": "Toiletnya di mana?",
-              "en": "Where is the toilet?"
+              "id": "Kucingnya ada di kamar.",
+              "en": "The cat is in the room."
             }
           ],
           "answer": 0,
-          "key": "three-258-l02"
+          "key": "three-261-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["here"],
-          "jp": "ここです",
+          "words": ["yes", "drink-masu"],
+          "trains": "masu",
+          "choiceTrains": ["ask", "iru"],
+          "jp": "はい、のみます",
           "choices": [
             {
-              "id": "Di sini.",
-              "en": "It's here."
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
             },
             {
-              "id": "Di sana.",
-              "en": "It's over there."
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             },
             {
-              "id": "Toiletnya di mana?",
-              "en": "Where is the toilet?"
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
-          "key": "three-262-l03"
+          "key": "three-259-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["toilet", "where"],
+          "trains": "doko",
           "meaning": {
             "id": "Toiletnya di mana?",
             "en": "Where is the toilet?"
           },
           "tokens": ["トイレ", "は", "どこ", "ですか"],
           "distractors": ["あそこ"],
-          "key": "three-287-l06"
+          "key": "three-284-l06"
         },
         {
           "kind": "write",
@@ -2200,19 +2021,20 @@
           "accept": ["^(?:あそこ)です$"],
           "example": "あそこです",
           "words": ["yonder"],
-          "key": "three-288-l07"
+          "key": "three-285-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["way-out", "where"],
+          "trains": "doko",
           "meaning": {
             "id": "Pintu keluarnya di mana?",
             "en": "Where is the exit?"
           },
           "tokens": ["でぐち", "は", "どこ", "ですか"],
           "distractors": ["ここ"],
-          "key": "three-290-l06"
+          "key": "three-287-l06"
         },
         {
           "kind": "write",
@@ -2224,36 +2046,51 @@
           "accept": ["^(?:ここ)です$"],
           "example": "ここです",
           "words": ["here"],
-          "key": "three-291-l07"
+          "key": "three-288-l07"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["toilet", "where"],
+          "trains": "doko",
+          "choiceTrains": ["wa-ni", "aru"],
           "meaning": {
             "id": "Toiletnya di mana?",
             "en": "Where is the toilet?"
           },
-          "choices": ["トイレはどこですか", "でぐちはどこですか", "トイレはひだりにあります"],
+          "choices": ["トイレはどこですか", "トイレはひだりにあります", "トイレがありますか"],
           "answer": 0,
-          "key": "three-295-l04"
+          "key": "three-292-l04"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["kitchen", "aru-masu"],
-          "meaning": {
-            "id": "Ada dapur.",
-            "en": "There's a kitchen."
-          },
-          "tokens": ["だいどころ", "が", "あります"],
-          "distractors": ["でぐち"],
-          "key": "three-296-l06"
+          "type": "L02",
+          "words": ["toilet", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["wa-ni", "doko"],
+          "jp": "トイレがありますか",
+          "choices": [
+            {
+              "id": "Apakah ada toilet?",
+              "en": "Is there a toilet?"
+            },
+            {
+              "id": "Toiletnya ada di kiri.",
+              "en": "The toilet is on the left."
+            },
+            {
+              "id": "Toiletnya di mana?",
+              "en": "Where is the toilet?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-318-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["elevator", "way-in", "near", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
             "id": "Liftnya ada di dekat pintu masuk gedung.",
             "en": "The elevator is near the entrance."
@@ -2262,7 +2099,7 @@
           "after": "いりぐちのちかくにあります",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-301-l09"
+          "key": "three-298-l09"
         },
         {
           "kind": "drill",
@@ -2274,58 +2111,63 @@
           },
           "choices": ["ここ", "たてもの", "でぐち"],
           "answer": 0,
-          "key": "three-298-l04"
+          "key": "three-295-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["bath", "aru-masu"],
+          "words": ["kitchen", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Apakah ada kamar mandi?",
-            "en": "Is there a bath?"
+            "id": "Ada dapur.",
+            "en": "There's a kitchen."
           },
-          "tokens": ["おふろ", "が", "あります", "か"],
-          "distractors": ["あそこ"],
-          "key": "three-300-l06"
+          "tokens": ["だいどころ", "が", "あります"],
+          "distractors": ["でぐち"],
+          "key": "three-293-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["elevator", "way-in", "near", "aru-masu"],
+          "trains": "wa-ni",
           "meaning": {
             "id": "Liftnya ada di dekat pintu masuk gedung.",
             "en": "The elevator is near the entrance."
           },
           "tokens": ["エレベーター", "は", "いりぐち", "の", "ちかく", "に", "あります"],
           "distractors": ["どこ"],
-          "key": "three-324-l06"
+          "key": "three-319-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["here"],
-          "jp": "ここです",
+          "words": ["coffee", "drink-masu"],
+          "trains": "ask",
+          "choiceTrains": ["order", "ask"],
+          "jp": "コーヒーをのみますか",
           "choices": [
             {
-              "id": "Di sini.",
-              "en": "It's here."
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             },
             {
-              "id": "Pintu keluarnya di mana?",
-              "en": "Where is the exit?"
+              "id": "Minta kopi dua.",
+              "en": "Two coffees, please."
             },
             {
-              "id": "Di sana.",
-              "en": "It's over there."
+              "id": "Apakah kamu makan ramen?",
+              "en": "Do you eat ramen?"
             }
           ],
           "answer": 0,
-          "key": "three-333-l02"
+          "key": "three-328-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["toilet", "where"],
+          "trains": "doko",
           "jp": "トイレはどこですか",
           "meaning": {
             "id": "Toiletnya di mana?",
@@ -2337,23 +2179,21 @@
               "en": "entrance"
             }
           ],
-          "key": "three-326-l06j"
+          "key": "three-321-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["table", "aru-masu"],
+          "words": ["toilet", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["wa-ni", "doko"],
           "meaning": {
-            "id": "Ada meja makan.",
-            "en": "There's a table."
+            "id": "Apakah ada toilet?",
+            "en": "Is there a toilet?"
           },
-          "choices": [
-            "テーブルがあります",
-            "エレベーターはいりぐちのちかくにあります",
-            "だいどころはみぎにあります"
-          ],
+          "choices": ["トイレがありますか", "トイレはひだりにあります", "トイレはどこですか"],
           "answer": 0,
-          "key": "three-334-l04"
+          "key": "three-329-l04"
         },
         {
           "kind": "write",
@@ -2367,24 +2207,27 @@
           ],
           "example": "エレベーターはいりぐちのちかくにあります",
           "words": ["elevator", "way-in", "near", "aru-masu"],
-          "key": "three-325-l07"
+          "key": "three-320-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["boy", "iru-masu"],
+          "words": ["bath", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Ada anak laki-laki.",
-            "en": "There's a boy."
+            "id": "Apakah ada kamar mandi?",
+            "en": "Is there a bath?"
           },
-          "tokens": ["おとこのこ", "が", "います"],
-          "distractors": ["どこ"],
-          "key": "three-327-l06"
+          "tokens": ["おふろ", "が", "あります", "か"],
+          "distractors": ["あそこ"],
+          "key": "three-322-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["toilet", "where"],
+          "trains": "doko",
+          "choiceTrains": ["wa-ni", "aru"],
           "jp": "トイレはどこですか",
           "choices": [
             {
@@ -2392,19 +2235,19 @@
               "en": "Where is the toilet?"
             },
             {
-              "id": "Pintu keluarnya di mana?",
-              "en": "Where is the exit?"
-            },
-            {
               "id": "Toiletnya ada di kiri.",
               "en": "The toilet is on the left."
+            },
+            {
+              "id": "Apakah ada toilet?",
+              "en": "Is there a toilet?"
             }
           ],
           "answer": 0,
-          "key": "three-335-l03"
+          "key": "three-330-l03"
         },
         {
-          "key": "three-339-l05",
+          "key": "three-334-l05",
           "kind": "match",
           "words": ["yonder", "where", "way-in", "way-out"]
         },
@@ -2418,7 +2261,7 @@
           },
           "choices": ["そこ", "たてもの", "でぐち"],
           "answer": 0,
-          "key": "three-337-l04"
+          "key": "three-332-l04"
         },
         {
           "kind": "drill",
@@ -2440,45 +2283,43 @@
             }
           ],
           "answer": 0,
-          "key": "three-336-l03"
+          "key": "three-331-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["way-out", "where"],
-          "jp": "でぐちはどこですか",
+          "words": ["yes", "drink-masu"],
+          "trains": "masu",
+          "choiceTrains": ["ask", "iru"],
+          "jp": "はい、のみます",
           "choices": [
             {
-              "id": "Pintu keluarnya di mana?",
-              "en": "Where is the exit?"
+              "id": "Ya, saya minum.",
+              "en": "Yes, I drink it."
             },
             {
-              "id": "Di sini.",
-              "en": "It's here."
+              "id": "Apakah kamu minum kopi?",
+              "en": "Do you drink coffee?"
             },
             {
-              "id": "Di sana.",
-              "en": "It's over there."
+              "id": "Ya, ada.",
+              "en": "Yes, there is."
             }
           ],
           "answer": 0,
-          "key": "three-341-l02"
+          "key": "three-336-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fridge", "aru-masu"],
+          "words": ["yonder"],
           "meaning": {
-            "id": "Ada kulkas.",
-            "en": "There's a fridge."
+            "id": "sana",
+            "en": "over there"
           },
-          "choices": [
-            "れいぞうこがあります",
-            "エレベーターはいりぐちのちかくにあります",
-            "テレビのよこにテーブルがあります"
-          ],
+          "choices": ["あそこ", "たてもの", "いっかい"],
           "answer": 0,
-          "key": "three-342-l04"
+          "key": "three-340-l04"
         }
       ],
       "sessions": [
@@ -2519,16 +2360,16 @@
           "exercises": [
             "doko-guided",
             "place-words",
-            "three-254-l03",
-            "three-257-l06",
-            "three-251-l02",
-            "three-256-l03",
-            "three-263-l06",
-            "three-255-l02",
-            "three-260-l03",
-            "three-269-l06",
-            "three-258-l02",
-            "three-262-l03"
+            "three-251-l03",
+            "three-254-l06",
+            "three-248-l02",
+            "three-253-l03",
+            "three-260-l06",
+            "three-252-l02",
+            "three-257-l03",
+            "three-277-l06",
+            "three-261-l02",
+            "three-259-l03"
           ]
         },
         {
@@ -2538,35 +2379,34 @@
             }
           ],
           "exercises": [
+            "three-284-l06",
+            "three-285-l07",
             "three-287-l06",
             "three-288-l07",
-            "three-290-l06",
-            "three-291-l07",
             "doko-listen",
-            "building-read",
             "building-words",
+            "three-292-l04",
+            "three-318-l02",
+            "three-298-l09",
             "three-295-l04",
-            "three-296-l06",
-            "three-301-l09",
-            "three-298-l04",
-            "three-300-l06"
+            "three-293-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-324-l06",
-            "three-333-l02",
-            "three-326-l06j",
-            "three-334-l04",
-            "three-325-l07",
-            "three-327-l06",
-            "three-335-l03",
-            "three-339-l05",
-            "three-337-l04",
-            "three-336-l03",
-            "three-341-l02",
-            "three-342-l04"
+            "three-319-l06",
+            "three-328-l02",
+            "three-321-l06j",
+            "three-329-l04",
+            "three-320-l07",
+            "three-322-l06",
+            "three-330-l03",
+            "three-334-l05",
+            "three-332-l04",
+            "three-331-l03",
+            "three-336-l02",
+            "three-340-l04"
           ]
         }
       ]
@@ -2579,56 +2419,6 @@
       },
       "cards": [],
       "exercises": [
-        {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "ni-ga",
-              "words": ["elevator", "far-side", "toilet", "aru-masu"],
-              "jp": "エレベーターのむこうにトイレがあります",
-              "meaning": {
-                "id": "Ada toilet di seberang lift.",
-                "en": "There's a toilet across from the elevator."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["elevator", "far-side", "toilet", "aru-masu"],
-                "jp": "エレベーターのむこうにトイレがあります",
-                "meaning": {
-                  "id": "Ada toilet di seberang lift.",
-                  "en": "There's a toilet across from the elevator."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "ni-ga",
-                "words": ["shop", "next-door", "supermarket", "aru-masu"],
-                "jp": "みせのとなりにスーパーがあります",
-                "meaning": {
-                  "id": "Ada supermarket di sebelah toko.",
-                  "en": "There's a supermarket next to the shop."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "wa-ni",
-                "words": ["dictionary", "desk", "top", "aru-masu"],
-                "jp": "じしょはつくえのうえにあります",
-                "meaning": {
-                  "id": "Kamusnya ada di atas meja.",
-                  "en": "The dictionary is on the desk."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "mix-listen",
           "kind": "listen",
@@ -2755,14 +2545,15 @@
           "words": ["way-out", "where", "aru-masu"]
         },
         {
-          "key": "four-380-l05",
+          "key": "four-375-l05",
           "kind": "match",
-          "words": ["first-floor", "elevator", "building", "be-thing"]
+          "words": ["elevator", "building", "be-thing", "aru-masu"]
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "trains": "ni-ga",
           "meaning": {
             "id": "Ada toilet di seberang lift.",
             "en": "There's a toilet across from the elevator."
@@ -2770,89 +2561,94 @@
           "tokens": ["エレベーター", "の", "むこう", "に", "トイレ", "が", "あります"],
           "distractors": ["うしろ"],
           "alternatives": [["トイレ", "が", "エレベーター", "の", "むこう", "に", "あります"]],
-          "key": "four-377-l06"
+          "key": "four-372-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["outside"],
-          "jp": "そと",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "ask"],
+          "jp": "がくせいですか",
           "choices": [
             {
-              "id": "luar",
-              "en": "outside"
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
             },
             {
-              "id": "gedung",
-              "en": "building"
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
             },
             {
-              "id": "pintu masuk gedung",
-              "en": "entrance"
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             }
           ],
           "answer": 0,
-          "key": "four-381-l03"
+          "key": "four-371-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["under"],
-          "jp": "した",
+          "words": ["inside"],
+          "jp": "なか",
           "choices": [
             {
-              "id": "bawah",
-              "en": "under"
+              "id": "dalam",
+              "en": "inside"
             },
             {
               "id": "gedung",
               "en": "building"
             },
             {
-              "id": "pintu masuk gedung",
-              "en": "entrance"
+              "id": "pintu keluar",
+              "en": "exit"
             }
           ],
           "answer": 0,
-          "key": "four-382-l02"
+          "key": "four-377-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["girl", "iru-masu"],
+          "words": ["boy", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Ada anak perempuan.",
-            "en": "There's a girl."
+            "id": "Ada anak laki-laki.",
+            "en": "There's a boy."
           },
-          "tokens": ["おんなのこ", "が", "います"],
+          "tokens": ["おとこのこ", "が", "います"],
           "distractors": ["そと"],
-          "key": "four-391-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["there-p"],
-          "jp": "そこです",
-          "choices": [
-            {
-              "id": "Di situ.",
-              "en": "It's there."
-            },
-            {
-              "id": "Liftnya di mana?",
-              "en": "Where is the elevator?"
-            },
-            {
-              "id": "Pintu keluarnya di mana?",
-              "en": "Where is the exit?"
-            }
-          ],
-          "answer": 0,
-          "key": "four-383-l03"
+          "key": "four-385-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "ask"],
+          "jp": "がくせいですか",
+          "choices": [
+            {
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
+            },
+            {
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
+            },
+            {
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
+            }
+          ],
+          "answer": 0,
+          "key": "four-373-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["outside"],
           "jp": "そと",
           "choices": [
@@ -2870,96 +2666,83 @@
             }
           ],
           "answer": 0,
-          "key": "four-389-l02"
+          "key": "four-376-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "words": ["yes", "drink-masu"],
+          "trains": "masu",
+          "choiceTrains": ["ask", "iru"],
           "meaning": {
-            "id": "Ada toilet di seberang lift.",
-            "en": "There's a toilet across from the elevator."
+            "id": "Ya, saya minum.",
+            "en": "Yes, I drink it."
           },
-          "choices": [
-            "エレベーターのむこうにトイレがあります",
-            "テレビのよこにテーブルがあります",
-            "エレベーターはいりぐちのちかくにあります"
-          ],
+          "choices": ["はい、のみます", "コーヒーをのみますか", "はい、います"],
           "answer": 0,
-          "key": "four-405-l04"
+          "key": "four-400-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["elevator", "where"],
+          "trains": "doko",
           "meaning": {
             "id": "Liftnya di mana?",
             "en": "Where is the elevator?"
           },
           "tokens": ["エレベーター", "は", "どこ", "ですか"],
           "distractors": ["まえ"],
-          "key": "four-406-l06"
+          "key": "four-401-l06"
         },
         {
           "kind": "write",
-          "target": "doko",
+          "target": "ni-ga",
           "prompt": {
-            "id": "Tulis: “Di situ.”",
-            "en": "Write: “It's there.”"
+            "id": "Tulis: “Ada toilet di seberang lift.”",
+            "en": "Write: “There's a toilet across from the elevator.”"
           },
-          "accept": ["^(?:そこ)です$"],
-          "example": "そこです",
-          "words": ["there-p"],
-          "key": "four-411-l07"
-        },
-        {
-          "key": "four-444-l05",
-          "kind": "match",
-          "words": ["hiki", "hai-counter", "satsu", "this"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["elevator", "far-side", "toilet", "aru-masu"],
-          "jp": "エレベーターのむこうにトイレがあります",
-          "choices": [
-            {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
-            },
-            {
-              "id": "Ada meja di samping TV.",
-              "en": "There's a table beside the TV."
-            },
-            {
-              "id": "Liftnya ada di dekat pintu masuk gedung.",
-              "en": "The elevator is near the entrance."
-            }
+          "accept": [
+            "^(?:えれべーたー)の(?:むこう|向こう)に(?:といれ)が(?:あります|在ります|有ります)$"
           ],
-          "answer": 0,
-          "key": "four-442-l02"
+          "example": "エレベーターのむこうにトイレがあります",
+          "words": ["elevator", "far-side", "toilet", "aru-masu"],
+          "key": "four-402-l07"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["elevator", "where"],
-          "jp": "エレベーターはどこですか",
+          "words": ["student", "yes"],
+          "trains": "ask",
+          "choiceTrains": ["masu", "ask"],
+          "jp": "はい、がくせいです",
           "choices": [
             {
-              "id": "Liftnya di mana?",
-              "en": "Where is the elevator?"
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             },
             {
-              "id": "Di situ.",
-              "en": "It's there."
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
             },
             {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
             }
           ],
           "answer": 0,
-          "key": "four-440-l03"
+          "key": "four-427-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["toilet", "where"],
+          "trains": "doko",
+          "choiceTrains": ["wa-ni", "aru"],
+          "jp": "トイレはどこですか",
+          "choices": ["トイレはどこですか", "トイレはひだりにあります", "トイレがありますか"],
+          "answer": 0,
+          "key": "four-430-l02j"
         },
         {
           "kind": "drill",
@@ -2971,19 +2754,56 @@
           },
           "choices": ["うえ", "たてもの", "いりぐち"],
           "answer": 0,
-          "key": "four-408-l04"
+          "key": "four-403-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dog", "iru-masu"],
+          "words": ["girl", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Ada anjing.",
-            "en": "There's a dog."
+            "id": "Ada anak perempuan.",
+            "en": "There's a girl."
           },
-          "tokens": ["いぬ", "が", "います"],
-          "distractors": ["した"],
-          "key": "four-410-l06"
+          "tokens": ["おんなのこ", "が", "います"],
+          "distractors": ["そと"],
+          "key": "four-405-l06"
+        },
+        {
+          "kind": "write",
+          "target": "doko",
+          "prompt": {
+            "id": "Tulis: “Di situ.”",
+            "en": "Write: “It's there.”"
+          },
+          "accept": ["^(?:そこ)です$"],
+          "example": "そこです",
+          "words": ["there-p"],
+          "key": "four-406-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["student", "yes"],
+          "trains": "ask",
+          "choiceTrains": ["masu", "ask"],
+          "jp": "はい、がくせいです",
+          "choices": [
+            {
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
+            },
+            {
+              "id": "Ya, saya makan.",
+              "en": "Yes, I do."
+            },
+            {
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
+            }
+          ],
+          "answer": 0,
+          "key": "four-428-l02"
         },
         {
           "kind": "drill",
@@ -3005,78 +2825,68 @@
             }
           ],
           "answer": 0,
-          "key": "four-446-l03"
+          "key": "four-431-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["under"],
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "ask"],
           "meaning": {
-            "id": "bawah",
-            "en": "under"
+            "id": "Apakah kamu mahasiswa?",
+            "en": "Are you a college student?"
           },
-          "choices": ["した", "たてもの", "いりぐち"],
+          "choices": ["がくせいですか", "カレーをたべますか", "はい、がくせいです"],
           "answer": 0,
-          "key": "four-412-l04"
+          "key": "four-404-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["dog", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Apakah ada anjing?",
-            "en": "Is there a dog?"
+            "id": "Ada anjing.",
+            "en": "There's a dog."
           },
-          "tokens": ["いぬ", "が", "います", "か"],
-          "distractors": ["まえ"],
-          "key": "four-414-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["there-p"],
-          "meaning": {
-            "id": "Di situ.",
-            "en": "It's there."
-          },
-          "choices": ["そこです", "エレベーターはどこですか", "でぐちはどこですか"],
-          "answer": 0,
-          "key": "four-413-l04"
+          "tokens": ["いぬ", "が", "います"],
+          "distractors": ["した"],
+          "key": "four-409-l06"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "mix-read",
             "mix-listen",
             "ni-ga-transfer",
-            "four-380-l05",
-            "four-377-l06",
+            "four-375-l05",
+            "four-372-l06",
             "wa-ni-transfer",
-            "four-381-l03",
-            "four-382-l02",
-            "four-391-l06",
+            "four-371-l03",
+            "four-377-l02",
+            "four-385-l06",
             "doko-transfer",
-            "four-383-l03",
-            "four-389-l02"
+            "four-373-l02",
+            "four-376-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-405-l04",
-            "four-406-l06",
-            "four-411-l07",
-            "four-444-l05",
-            "four-442-l02",
-            "four-440-l03",
-            "four-408-l04",
-            "four-410-l06",
-            "four-446-l03",
-            "four-412-l04",
-            "four-414-l06",
-            "four-413-l04"
+            "four-400-l04",
+            "four-401-l06",
+            "four-402-l07",
+            "four-427-l03",
+            "four-430-l02j",
+            "four-403-l04",
+            "four-405-l06",
+            "four-406-l07",
+            "four-428-l02",
+            "four-431-l03",
+            "four-404-l04",
+            "four-409-l06"
           ]
         }
       ]
@@ -3217,132 +3027,122 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["dog", "iru-masu"],
+          "trains": "iru",
+          "meaning": {
+            "id": "Apakah ada anjing?",
+            "en": "Is there a dog?"
+          },
+          "tokens": ["いぬ", "が", "います", "か"],
+          "distractors": ["まえ"],
+          "key": "palm-444-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["student", "yes"],
+          "trains": "ask",
+          "choiceTrains": ["masu", "ask"],
+          "meaning": {
+            "id": "Ya, saya adalah mahasiswa.",
+            "en": "Yes, I am a college student."
+          },
+          "choices": ["はい、がくせいです", "はい、たべます", "がくせいですか"],
+          "answer": 0,
+          "key": "palm-445-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["behind"],
+          "jp": "うしろ",
+          "choices": [
+            {
+              "id": "belakang",
+              "en": "behind"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "pintu keluar",
+              "en": "exit"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-455-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["this-n", "room", "window", "aru-masu"],
+          "trains": "aru",
           "meaning": {
             "id": "Kamar ini ada jendelanya.",
             "en": "This room has a window."
           },
           "tokens": ["この", "へや", "は", "まど", "が", "あります"],
           "distractors": ["まえ"],
-          "key": "palm-449-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chair", "under", "cat", "iru-masu"],
-          "meaning": {
-            "id": "Ada kucing di bawah kursi.",
-            "en": "There's a cat under the chair."
-          },
-          "choices": [
-            "いすのしたにねこがいます",
-            "エレベーターのむこうにトイレがあります",
-            "つくえのうえにほんがあります"
-          ],
-          "answer": 0,
-          "key": "palm-451-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["garden", "dog", "iru-masu"],
-          "jp": "にわにいぬがいます",
-          "choices": [
-            {
-              "id": "Ada anjing di taman.",
-              "en": "There's a dog in the garden."
-            },
-            {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
-            },
-            {
-              "id": "Kucingnya ada di kamar.",
-              "en": "The cat is in the room."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-456-l03"
+          "key": "palm-446-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["house", "behind", "garden", "aru-masu"],
-          "jp": "いえのうしろににわがあります",
-          "choices": [
-            {
-              "id": "Ada taman di belakang rumah.",
-              "en": "There's a garden behind the house."
-            },
-            {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
-            },
-            {
-              "id": "Liftnya ada di dekat pintu masuk gedung.",
-              "en": "The elevator is near the entrance."
-            }
-          ],
+          "words": ["yes", "aru-masu"],
+          "trains": "aru",
+          "choiceTrains": ["ask", "masu"],
+          "jp": "はい、あります",
+          "choices": ["はい、あります", "はい、がくせいです", "はい、たべます"],
           "answer": 0,
-          "key": "palm-450-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chair", "under", "cat", "iru-masu"],
-          "jp": "いすのしたにねこがいます",
-          "choices": [
-            {
-              "id": "Ada kucing di bawah kursi.",
-              "en": "There's a cat under the chair."
-            },
-            {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
-            },
-            {
-              "id": "Ada buku di atas meja.",
-              "en": "There's a book on the desk."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-452-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["toilet", "aru-masu"],
-          "meaning": {
-            "id": "Apakah ada toilet?",
-            "en": "Is there a toilet?"
-          },
-          "tokens": ["トイレ", "が", "あります", "か"],
-          "distractors": ["うえ"],
-          "key": "palm-453-l06"
+          "key": "palm-454-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yonder"],
+          "words": ["under"],
           "meaning": {
-            "id": "Di sana.",
-            "en": "It's over there."
+            "id": "bawah",
+            "en": "under"
           },
-          "choices": ["あそこです", "そこです", "ここです"],
+          "choices": ["した", "たてもの", "いりぐち"],
           "answer": 0,
-          "key": "palm-475-l04"
+          "key": "palm-456-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["next-door"],
+          "jp": "となり",
+          "choices": [
+            {
+              "id": "sebelah",
+              "en": "next to"
+            },
+            {
+              "id": "gedung",
+              "en": "building"
+            },
+            {
+              "id": "pintu keluar",
+              "en": "exit"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-461-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ramen", "delicious"],
+          "words": ["cat", "iru-masu"],
+          "trains": "iru",
           "meaning": {
-            "id": "Ramennya enak.",
-            "en": "The ramen is tasty."
+            "id": "Apakah ada kucing?",
+            "en": "Is there a cat?"
           },
-          "tokens": ["ラーメン", "は", "おいしい", "です"],
-          "distractors": ["うしろ"],
-          "key": "palm-461-l06"
+          "tokens": ["ねこ", "が", "います", "か"],
+          "distractors": ["なか"],
+          "key": "palm-448-l06"
         }
       ],
       "sessions": [
@@ -3351,16 +3151,16 @@
           "exercises": [
             "palm-ni-ga",
             "palm-listen",
-            "palm-449-l06",
-            "palm-451-l04",
-            "palm-456-l03",
+            "palm-444-l06",
+            "palm-445-l04",
+            "palm-455-l03",
             "palm-wa-ni",
-            "palm-450-l02",
-            "palm-452-l03",
-            "palm-453-l06",
+            "palm-446-l06",
+            "palm-454-l02j",
+            "palm-456-l04",
             "palm-doko",
-            "palm-475-l04",
-            "palm-461-l06"
+            "palm-461-l03",
+            "palm-448-l06"
           ]
         }
       ]
@@ -3535,87 +3335,85 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["garden", "dog", "iru-masu"],
+          "type": "L06",
+          "words": ["toilet", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Ada anjing di taman.",
-            "en": "There's a dog in the garden."
+            "id": "Apakah ada toilet?",
+            "en": "Is there a toilet?"
           },
-          "choices": [
-            "にわにいぬがいます",
-            "エレベーターのむこうにトイレがあります",
-            "ねこはへやにいます"
-          ],
-          "answer": 0,
-          "key": "review-481-l04"
+          "tokens": ["トイレ", "が", "あります", "か"],
+          "distractors": ["うえ"],
+          "key": "review-476-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["cat", "iru-masu"],
+          "type": "L04",
+          "words": ["inside"],
           "meaning": {
-            "id": "Apakah ada kucing?",
-            "en": "Is there a cat?"
+            "id": "dalam",
+            "en": "inside"
           },
-          "tokens": ["ねこ", "が", "います", "か"],
-          "distractors": ["なか"],
-          "key": "review-483-l06"
+          "choices": ["なか", "たてもの", "でぐち"],
+          "answer": 0,
+          "key": "review-477-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["toilet", "left", "aru-masu"],
-          "jp": "トイレはひだりにあります",
+          "words": ["beside"],
+          "jp": "よこ",
           "choices": [
             {
-              "id": "Toiletnya ada di kiri.",
-              "en": "The toilet is on the left."
+              "id": "samping",
+              "en": "beside"
             },
             {
-              "id": "Liftnya ada di dekat pintu masuk gedung.",
-              "en": "The elevator is near the entrance."
+              "id": "gedung",
+              "en": "building"
             },
             {
-              "id": "Kucingnya ada di kamar.",
-              "en": "The cat is in the room."
+              "id": "lift",
+              "en": "elevator"
             }
           ],
           "answer": 0,
-          "key": "review-484-l03"
+          "key": "review-478-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tv", "beside", "table", "aru-masu"],
-          "jp": "テレビのよこにテーブルがあります",
+          "words": ["outside"],
+          "jp": "そと",
           "choices": [
             {
-              "id": "Ada meja di samping TV.",
-              "en": "There's a table beside the TV."
+              "id": "luar",
+              "en": "outside"
             },
             {
-              "id": "Ada toilet di seberang lift.",
-              "en": "There's a toilet across from the elevator."
+              "id": "gedung",
+              "en": "building"
             },
             {
-              "id": "Dapurnya ada di kanan.",
-              "en": "The kitchen is on the right."
+              "id": "pintu masuk gedung",
+              "en": "entrance"
             }
           ],
           "answer": 0,
-          "key": "review-482-l02"
+          "key": "review-479-l02"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["outside"],
+          "type": "L06",
+          "words": ["ramen", "delicious"],
+          "trains": "i-adj",
           "meaning": {
-            "id": "luar",
-            "en": "outside"
+            "id": "Ramennya enak.",
+            "en": "The ramen is tasty."
           },
-          "choices": ["そと", "たてもの", "いりぐち"],
-          "answer": 0,
-          "key": "review-486-l04"
+          "tokens": ["ラーメン", "は", "おいしい", "です"],
+          "distractors": ["うしろ"],
+          "key": "review-480-l06"
         }
       ],
       "sessions": [
@@ -3626,18 +3424,18 @@
             "review-words-spots",
             "review-listen",
             "review-words-around",
-            "review-481-l04",
+            "review-476-l06",
             "review-words-sides",
-            "review-483-l06",
+            "review-477-l04",
             "review-words-distance",
-            "review-484-l03",
+            "review-478-l03",
             "review-words-by",
             "review-wa-ni",
             "review-words-places",
-            "review-482-l02",
+            "review-479-l02",
             "review-doko",
             "review-words-building",
-            "review-486-l04"
+            "review-480-l06"
           ]
         }
       ]

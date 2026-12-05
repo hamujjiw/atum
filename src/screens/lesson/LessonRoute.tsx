@@ -44,6 +44,14 @@ export function LessonRoute() {
 function CoursePawRoute({ pawId }: { pawId: string }) {
   const loaded = useAsync(() => loadCoursePaw(pawId), [pawId])
   if (loaded.status === 'loading') return <LessonSkeleton />
+  // Gagal muat (biasanya tanpa internet) dibedakan dari Paw yang memang tidak ada.
+  if (loaded.status === 'failed')
+    return (
+      <NotReady
+        message={t.lesson.offline}
+        action={{ label: t.common.retry, onClick: loaded.retry }}
+      />
+    )
   if (!loaded.data) return <NotReady />
   return <CoursePawLesson paw={loaded.data} />
 }
