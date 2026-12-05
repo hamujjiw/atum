@@ -1062,3 +1062,31 @@ test('akun: hapus akun menghapus data di server dan perangkat', async ({ page })
   expect(server.tables.profiles.has(RINA.id)).toBe(false)
   expect((await localState(page)).auth.status).toBe('signedOut')
 })
+
+test('akun: tautan konfirmasi daftar lewat email kembali ke halaman asal', async ({ page }) => {
+  await fakeSupabase(page, [])
+  let redirect = ''
+  await page.route('**/auth/v1/signup**', (route) => {
+    redirect = new URL(route.request().url()).searchParams.get('redirect_to') ?? ''
+    // Tanpa sesi: Supabase menunggu konfirmasi email.
+    return route.fulfill({
+      status: 200,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      contentType: 'application/json',
+      body: JSON.stringify({
+        id: 'baru',
+        aud: 'authenticated',
+        email: 'baru@contoh.id',
+        identities: [{ id: 'baru', provider: 'email' }],
+      }),
+    })
+  })
+  await start(page)
+  await page.goto(`/masuk?mode=daftar&dari=${encodeURIComponent('/ujian-jlpt/n5')}`)
+  await page.getByLabel('Nama').fill('Baru')
+  await page.getByLabel('Email').fill('baru@contoh.id')
+  await page.getByLabel('Kata sandi', { exact: true }).fill('sandibaru123')
+  await button(page, 'Buat akun').click()
+  await expect(page.getByText('Cek emailmu')).toBeVisible()
+  expect(new URL(redirect).searchParams.get('dari')).toBe('/ujian-jlpt/n5')
+})

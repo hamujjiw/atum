@@ -75,7 +75,7 @@ export function Login() {
     setFailed(null)
     const result =
       mode === 'daftar'
-        ? await authService.signUpWithEmail(name.trim(), email.trim(), password)
+        ? await authService.signUpWithEmail(name.trim(), email.trim(), password, returnTo)
         : await authService.signInWithEmail(email.trim(), password)
     setBusy(null)
     if (result.status === 'ok') done()
