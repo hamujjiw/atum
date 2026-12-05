@@ -20,7 +20,7 @@ import {
   journeyOf,
   learnedSrsOf,
   learningCounts,
-  n5ReadinessOf,
+  levelReadinessOf,
 } from '@/domain/journey'
 import { levelExamOf } from '@/domain/levelExam'
 import { paw01, pawEvidence } from '@/domain/paw01'
@@ -157,10 +157,15 @@ export function Profile() {
   const levelExam = levelProgress ? levelExamOf(course, progress, levelProgress.level, admin) : null
   const visited = user?.settings.arrivals ?? []
   const learnedSrs = useMemo(() => learnedSrsOf(srs.items, srs.words), [srs.items, srs.words])
-  const n5Coverage = levelProgress?.level === 'N5' ? levelProgress.percent / 100 : null
-  const n5Readiness = useMemo(
-    () => (n5Coverage === null ? null : n5ReadinessOf(progress, learnedSrs, itemsById, n5Coverage)),
-    [n5Coverage, progress, learnedSrs],
+  const level = levelProgress?.level
+  const readinessLevel = level === 'N5' ? 'N5' : level === 'N4' ? 'N4' : null
+  const coverage = (levelProgress?.percent ?? 0) / 100
+  const readiness = useMemo(
+    () =>
+      readinessLevel === null
+        ? null
+        : levelReadinessOf(readinessLevel, progress, learnedSrs, itemsById, coverage),
+    [readinessLevel, coverage, progress, learnedSrs],
   )
   const counts = useMemo(() => learningCounts(learnedSrs, itemsById), [learnedSrs])
   // Angka kata sama dengan tab Kata: kata Paw yang sudah dikenalkan di peta.
@@ -224,7 +229,7 @@ export function Profile() {
                   .join('; ')}
                 tone="gold"
               />
-              {n5Readiness && (
+              {readiness && readinessLevel && (
                 <>
                   <button
                     type="button"
@@ -234,27 +239,26 @@ export function Profile() {
                     {[
                       {
                         key: 'ready',
-                        value: `${n5Readiness.percent}%`,
+                        value: `${readiness.percent}%`,
                         label: t.profile.n5Readiness,
-                        full: t.profile.n5ReadinessLabel(n5Readiness.percent),
+                        full: t.profile.n5ReadinessLabel(readinessLevel, readiness.percent),
                       },
                       {
                         key: 'memory',
-                        value: `${n5Readiness.memoryTotal ? Math.round((n5Readiness.memoryDone / n5Readiness.memoryTotal) * 100) : 0}%`,
+                        value: `${readiness.memoryTotal ? Math.round((readiness.memoryDone / readiness.memoryTotal) * 100) : 0}%`,
                         label: t.profile.n5Memory,
                         full: t.profile.n5MemoryLabel(
-                          n5Readiness.memoryDone,
-                          n5Readiness.memoryTotal,
+                          readinessLevel,
+                          readiness.memoryDone,
+                          readiness.memoryTotal,
                         ),
                       },
                       {
                         key: 'sim',
                         value:
-                          n5Readiness.bestSimPercent === null
-                            ? '–'
-                            : `${n5Readiness.bestSimPercent}%`,
+                          readiness.bestSimPercent === null ? '–' : `${readiness.bestSimPercent}%`,
                         label: t.profile.n5Sim,
-                        full: t.profile.n5SimLabel(n5Readiness.bestSimPercent),
+                        full: t.profile.n5SimLabel(readinessLevel, readiness.bestSimPercent),
                       },
                     ].map(({ key, value, label, full }) => (
                       <span
@@ -497,10 +501,10 @@ export function Profile() {
       <BottomSheet
         open={sheet === 'readiness'}
         onClose={() => setSheet(null)}
-        title={t.profile.n5ReadinessTitle}
+        title={t.profile.n5ReadinessTitle(readinessLevel ?? 'N5')}
       >
         <ul className={styles.readinessHelp}>
-          {t.profile.n5ReadinessHelp.map((line) => (
+          {t.profile.n5ReadinessHelp(readinessLevel ?? 'N5').map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>

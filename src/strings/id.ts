@@ -1414,16 +1414,18 @@ export const t = {
     n5Readiness: 'Kesiapan',
     n5Memory: 'Hafalan',
     n5Sim: 'Simulasi',
-    n5ReadinessLabel: (percent: number) => `Perkiraan kesiapan materi N5 ${percent}%`,
-    n5MemoryLabel: (done: number, total: number) => `Hafalan N5: ${done} dari ${total}`,
-    n5SimLabel: (percent: number | null) =>
-      percent === null ? 'Simulasi N5 belum dicoba' : `Simulasi N5 terbaik ${percent}%`,
+    n5ReadinessLabel: (level: string, percent: number) =>
+      `Perkiraan kesiapan materi ${level} ${percent}%`,
+    n5MemoryLabel: (level: string, done: number, total: number) =>
+      `Hafalan ${level}: ${done} dari ${total}`,
+    n5SimLabel: (level: string, percent: number | null) =>
+      percent === null ? `Simulasi ${level} belum dicoba` : `Simulasi ${level} terbaik ${percent}%`,
     n5ReadinessMore: 'Ketuk untuk penjelasan',
-    n5ReadinessTitle: 'Kesiapan N5',
-    n5ReadinessHelp: [
-      'Kesiapan: perkiraan dari Paw N5 yang selesai, hafalan, dan nilai simulasi terbaikmu.',
-      'Hafalan: kata dan kanji N5 yang sudah kamu ingat di Ulangan.',
-      'Simulasi: nilai terbaik Simulasi N5.',
+    n5ReadinessTitle: (level: string) => `Kesiapan ${level}`,
+    n5ReadinessHelp: (level: string) => [
+      `Kesiapan: perkiraan dari Paw ${level} yang selesai, hafalan, dan nilai simulasi terbaikmu.`,
+      `Hafalan: kata dan kanji ${level} yang sudah kamu ingat di Ulangan.`,
+      `Simulasi: nilai terbaik Simulasi ${level}.`,
       'Ini perkiraan dari latihanmu, bukan jaminan lulus ujian resmi.',
     ],
     activityTitle: 'Aktivitas',
