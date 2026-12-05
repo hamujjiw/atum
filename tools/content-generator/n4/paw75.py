@@ -104,6 +104,9 @@ def _build():
     HIRU = L('{lunch}を{eat-ta}{later-adv}、{shopping}に{go-v}',
              'Sesudah makan siang, saya pergi belanja.',
              'After lunch, I go shopping.', 'ta-ato-de')
+    NABE = L('{nabe}を{eat-ta}{later-adv}、{plate}を{araimasu}',
+             'Sesudah makan nabe, saya mencuci piring.',
+             'After eating the hot pot, I wash the dishes.', 'ta-ato-de')
     TE = L('{hand}を{aratta}{later-adv}、{vegetable}を{kirimasu}',
            'Sesudah mencuci tangan, saya memotong sayur.',
            'After washing my hands, I cut the vegetables.', 'ta-ato-de')
@@ -231,7 +234,7 @@ def _build():
                 {'carrier': '昼'},
             ],
             [
-                understand('s3-listen-kitta', 'listen', [KITTA], [TE], [TOUFU]),
+                understand('s3-listen-kitta', 'listen', [KITTA], [TE], [NABE]),
                 understand('s3-read-hiru', 'read', [HIRU], [TABETA], [KITTA]),
                 p.carrier_q('s3-carrier-motsu', 'hold-v', ['hold-v', 'cut-v', 'put-in-v']),
                 p.carrier_q('s3-carrier-hiru', 'noon', ['noon', 'night', 'morning-t']),
