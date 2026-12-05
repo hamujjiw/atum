@@ -453,8 +453,9 @@ test('huruf: kanji dikenalkan lewat kartu kenalan dan dilatih di dalam kata', as
   await page.getByRole('radio', { name: 'Fukuoka', exact: true }).click()
   await expect(page.getByRole('progressbar', { name: 'Fukuoka: 2 / 54 tercap' })).toBeVisible()
   await expect(page.getByText('2 / 54', { exact: true })).toBeVisible()
+  // Furigana baru hilang di tingkat hafalan KANJI_READ_LEVEL (#199); kanji yang baru dipelajari masih berfurigana.
   for (const char of ['人', '名'])
-    await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(0)
+    await expect(button(page, new RegExp(`^${char},`)).locator('rt')).toHaveCount(1)
   await expect(button(page, /^国,/).locator('rt')).toHaveText('くに')
   // Paw yang belum dikirim tetap tersedia dari tab Kanji.
   await expect(page.getByText(/dibuka setelah Unit \d+/)).toHaveCount(0)

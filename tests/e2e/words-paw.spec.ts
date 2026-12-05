@@ -19,7 +19,8 @@ test('isi tab Kata: kata kartu Paw, tiap kata sekali, dengan id SRS yang sama de
   const ids = pawWordSections.flatMap((section) => section.words.map((word) => word.id))
   expect(new Set(ids).size).toBe(ids.length)
   expect(pawWordSections.map((section) => section.number)).toEqual(
-    Array.from({ length: 52 }, (_, index) => index + 1),
+    // Paw 1–84: Fukuoka, Hiroshima, Okayama 24 Paw, dan Kobe 24 Paw (Kobe masih tersembunyi di peta).
+    Array.from({ length: 84 }, (_, index) => index + 1),
   )
   for (const section of pawWordSections)
     for (const word of section.words) expect(word.id).toBe(coursePawWordId(word.key))

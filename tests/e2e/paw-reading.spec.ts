@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './base'
+import { KANJI_READ_LEVEL } from '../../src/domain/srs'
 import { accountState, seedAccount } from './accounts'
 
 async function expectNoRomaji(page: Page) {
@@ -147,11 +148,12 @@ for (const romaji of ['always', 'auto'] as const) {
     ).toBeGreaterThanOrEqual(0.95)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 
-    await page.evaluate(() => {
+    // Furigana kanji hilang setelah tingkat hafalan KANJI_READ_LEVEL (#199).
+    await page.evaluate((lvl) => {
       const state = JSON.parse(localStorage.getItem('atum:v1')!)
-      state.srs.items['kanji:私'] = { lvl: 1, due: 1, last: 1, ok: 1, ng: 0 }
+      state.srs.items['kanji:私'] = { lvl, due: 1, last: 1, ok: 1, ng: 0 }
       localStorage.setItem('atum:v1', JSON.stringify(state))
-    })
+    }, KANJI_READ_LEVEL)
     await page.reload()
     await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
     await expect(page.locator('ruby[data-furigana]').filter({ hasText: '店' })).not.toHaveCount(0)

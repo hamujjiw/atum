@@ -22,6 +22,7 @@ const { speechGlossary, kanaOf } = await server.ssrLoadModule(
   '/src/services/local/contentService.ts',
 )
 const { pawPlayedTexts } = await server.ssrLoadModule('/scripts/voice/pawPlayed.ts')
+const { pawExams } = await server.ssrLoadModule('/src/screens/lesson/pawExam.ts')
 await server.close()
 
 const files = (dir) =>
@@ -187,6 +188,21 @@ for (const file of readdirSync('content')
     }
   }
 }
+// Ujian tahap dan kota peta Paw: kalimat soal dengar (L02) dan baca (L03), sama dengan yang diperiksa
+// tests/e2e/exam-voice.spec.ts. Paketnya paket Paw asal soal.
+for (const exam of Object.values(pawExams))
+  for (const question of exam.questions) {
+    const text =
+      question.type === 'L02'
+        ? question.audioText
+        : question.type === 'L03'
+          ? (question.prompt?.audioText ?? question.prompt?.jp)
+          : undefined
+    if (!text) continue
+    const paw = Number(/paw-(\d+)/.exec(question.id ?? '')?.[1] ?? 0)
+    const { city, pack } = paw >= 3 ? pawCityAndPack(paw) : { city: undefined, pack: EXAM_PACK }
+    add(text, false, pack, true, city)
+  }
 // Tes tiket Okayama → Kobe: daftarkan seluruh teks Jepang ke pack ujian terakhir Okayama.
 {
   const ticketPack = EXAM_PACK + 16
