@@ -56,6 +56,11 @@ export function originIndex(paws) {
         map.get(value).push(key)
       }
     }
+    // Nama diri tanpa kartu kata (リナさん) tetap kata isi dan pokok kalimat.
+    for (const entry of paw.names ?? []) {
+      first(word, entry.key, n)
+      first(wordEntry, entry.key, entry)
+    }
     // Pola yang diajarkan lagi di Paw lain (mis. ni-iku di Paw 14 dan 26) dihitung dari Paw terbarunya.
     for (const key of Object.keys(paw.patterns ?? {})) pattern.set(key, n)
     for (const { char } of paw.carriers ?? []) first(kanji, char, n)

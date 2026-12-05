@@ -88,6 +88,13 @@ MY_FRIEND = line('self', 'friend', 'Rina adalah teman saya.', 'Rina is my friend
 RINAS_FRIEND = line('rina', 'friend', 'Dia adalah teman Rina.', 'They are Rina’s friend.', pattern='relation')
 MY_SIBLING = line('self', 'older-sister', 'Dia adalah kakak perempuan saya.', 'They are my older sister.', pattern='relation')
 MY_NAME = line('self', 'name', 'Ini nama saya.', 'This is my name.', pattern='relation')
+# Pengecoh soal dengar dengan pokok dan kata isi yang sama dengan jawabannya (G44 poin 3).
+MY_FRIEND_PLAIN = line('self', 'friend', 'Dia adalah teman saya.', 'They are my friend.', pattern='relation')
+RINAS_FAMILY = line('rina', 'family', 'Mereka adalah keluarga Rina.', 'They are Rina’s family.', pattern='relation')
+RINA_MY_SISTER = line('self', 'older-sister', 'Rina adalah kakak perempuan saya.', 'Rina is my older sister.',
+                      pattern='relation', topic='rina')
+RINA_FRIENDS_SISTER = line('friend', 'your-older-sister', 'Rina adalah kakak perempuan teman saya.',
+                           'Rina is my friend’s older sister.', pattern='relation', topic='rina')
 ME_TOO = line('self', 'student', 'Saya juga mahasiswa.', 'I am a college student too.', pattern='also')
 FRIEND_TOO = line('friend', 'student', 'Teman saya juga mahasiswa.', 'My friend is a college student too.', pattern='also')
 ME_TEACHER_TOO = line('self', 'teacher', 'Saya juga guru.', 'I am a teacher too.', pattern='also')
@@ -105,6 +112,8 @@ PAW02 = {
     'id': 'paw-02',
     'title': text('Kenalkan orang lain', 'Introduce someone else'),
     'words': WORDS,
+    # Nama diri tanpa kartu kata: tidak dikenalkan sebagai kata, tetapi tetap kata isi dan pokok kalimat (G44 poin 3).
+    'names': [KNOWN['rina']],
     'carriers': CARRIERS,
     'steps': [
         step('one', 'Tanya peran', 'Ask about a role', [
@@ -119,7 +128,7 @@ PAW02 = {
             {'words': [*GROUPS[1], *GROUPS[2]]},
             pattern('relation', 'の menghubungkan dua kata benda.', 'の links two nouns.', MY_FRIEND, RINAS_FRIEND),
         ], [
-            understand('relation-listen', 'listen', [RINAS_FRIEND], [MY_FRIEND], [MY_SIBLING]),
+            understand('relation-listen', 'listen', [RINAS_FRIEND], [MY_FRIEND_PLAIN], [RINAS_FAMILY]),
             understand('relation-read', 'read', [MY_SIBLING], [RINAS_FRIEND], [MY_NAME]),
             write('relation-guided', 'relation', 'self', 'friend',
                   'Kenalkan temanmu.', 'Introduce your friend.',
@@ -153,7 +162,7 @@ PAW02 = {
                   'Kenalkan kakak perempuanmu.', 'Introduce your older sister.'),
             write('palm-also', 'also', 'friend', 'student',
                   'Bilang temanmu juga mahasiswa.', 'Say your friend is a college student too.'),
-            first_utterance('palm-listen', [MY_FRIEND, FRIEND_TOO], RINAS_FRIEND, MY_SIBLING),
+            first_utterance('palm-listen', [MY_FRIEND, FRIEND_TOO], RINA_MY_SISTER, RINA_FRIENDS_SISTER),
         ]),
         step('review', 'Ingat lagi', 'Recall it', [], [
             write('review-ask', 'ask', None, 'teacher',

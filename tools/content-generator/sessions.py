@@ -14,7 +14,7 @@ import math
 import os
 import re
 
-from pawkit import KNOWN, KNOWN_SPELLINGS, TEMPLATES, text
+from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
 BASE = {'one': 3, 'two': 3, 'three': 3, 'four': 2, 'palm': 1, 'review': 1}
@@ -330,7 +330,7 @@ CONTENT_CLASSES = ('noun', 'time')
 
 
 def _forms(key):
-    entry = KNOWN.get(key)
+    entry = KNOWN.get(key) or NAMES.get(key)
     if not entry:
         return []
     return [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
@@ -357,7 +357,7 @@ def is_content(entry):
 
 
 def content_keys(line):
-    return [k for k in line.get('words', []) if k in KNOWN and is_content(KNOWN[k])]
+    return [k for k in line.get('words', []) if (entry := KNOWN.get(k) or NAMES.get(k)) and is_content(entry)]
 
 
 def fair_pair(answer, candidates):
