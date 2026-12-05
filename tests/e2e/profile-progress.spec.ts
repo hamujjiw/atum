@@ -373,3 +373,20 @@ test('journeyOf: kota peta Paw menghitung tahap dari Paw, dua Paw per tahap', ()
   expect(journey.stageCount).toBe(Math.ceil(paws.length / 2))
   expect(journey.stageNumber).toBe(2)
 })
+
+test('journeyOf: Paw lolos tidak berurutan tetap memakai tahap peta Paw', () => {
+  const state = accountState('new')
+  const fukuoka = course.stages.filter((stage) => stage.city === 'fukuoka')
+  for (const unit of fukuoka.flatMap((stage) => stage.units).slice(0, 8))
+    state.progress.units[unit.id] = { status: 'completed' }
+  const paws = pawsOfCity('fukuoka')
+  state.progress.lessons[pawStepId('palm', paws[2]!.id)] = {
+    completedAt: 1,
+    bestAccuracy: 1,
+    timesCompleted: 1,
+    sessionsDone: 1,
+  }
+  const journey = journeyOf(course, state.progress, 2, '2026-12-05', 'fukuoka')
+  expect(journey.stageCount).toBe(Math.ceil(paws.length / 2))
+  expect(journey.stageNumber).toBe(1)
+})

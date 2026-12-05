@@ -43,7 +43,9 @@ export function journeyOf(
   // Kota peta Paw memakai tahap peta (dua Paw per tahap), kecuali pengguna hanya punya progres unit lama di kota itu.
   const paws = pawsOfCity(city)
   const pawIndex = paws.findIndex((paw) => !pawEvidence(progress, 'palm', paw.id))
-  const usePaws = paws.length > 0 && (unitsDone === 0 || pawIndex !== 0)
+  const usePaws =
+    paws.length > 0 &&
+    (unitsDone === 0 || paws.some((paw) => pawEvidence(progress, 'palm', paw.id)))
   const pawStages = Math.ceil(paws.length / PAWS_PER_STAGE)
   return {
     city: citiesOf(course).find((entry) => entry.id === city)?.name ?? city,
