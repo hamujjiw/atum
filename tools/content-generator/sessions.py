@@ -106,11 +106,39 @@ def _lcs_ratio(a, b):
     return row[-1] / max(len(a), len(b))
 
 
+# Kata jawab dan kata ganti orang tidak membuat dua kalimat mirip: はい、たべます dan はい、がくせいです beda pola dan
+# predikat sama sekali (G44 poin 2).
+WEAK_WORDS = {'yes', 'no', 'yeah', 'cas-yes', 'cas-no', 'self', 'you'}
+
+
+YES_WORDS = {'yes', 'yeah', 'cas-yes'}
+NO_WORDS = {'no', 'cas-no'}
+
+
+def polarity(line):
+    words = set(line.get('words', []))
+    jp = line['jp']
+    if words & YES_WORDS and jp.startswith(('はい', 'ええ', 'うん')):
+        return 'yes'
+    if words & NO_WORDS and jp.startswith(('いいえ', 'ううん')):
+        return 'no'
+    return None
+
+
+def yes_no_flip(a, b):
+    """Jawaban pendek berlawanan tanpa kata isi (はい、いいですよ / いいえ、だめです) tetap pasangan yang adil."""
+    pa, pb = polarity(a), polarity(b)
+    return bool(pa and pb and pa != pb and not set(content_keys(a)) - WEAK_WORDS
+                and not set(content_keys(b)) - WEAK_WORDS)
+
+
 def similar_lines(a, b):
     """G44: pengecoh mirip jawabannya (pola sama, berbagi kata, atau teks hampir sama)."""
     if a.get('pattern') and a.get('pattern') == b.get('pattern'):
         return True
-    if set(a.get('words', [])) & set(b.get('words', [])):
+    if (set(a.get('words', [])) & set(b.get('words', []))) - WEAK_WORDS:
+        return True
+    if yes_no_flip(a, b):
         return True
     return _lcs_ratio(a['jp'], b['jp']) >= SIMILAR
 
@@ -125,6 +153,7 @@ TIME_EN = re.compile(r"\b(day|days|week|month|year|morning|noon|afternoon|evenin
 FORM_ENDINGS = sorted(['ませんでした', 'ましょうか', 'ましょう', 'ました', 'ません', 'ますか', 'ます', 'なかった', 'ないで',
                        'ない', 'たかった', 'たいです', 'たい', 'ています', 'ている', 'ていた', 'てください', 'でください',
                        'すぎます', 'すぎる', 'そうです', 'そう', 'やすい', 'にくい', 'ければ', 'れば', 'えば', 'たら', 'だら',
+                       'ても', 'でも',
                        'られます', 'られる', 'させます', 'させる', 'ろ', 'て', 'で', 'た', 'だ', 'う', 'る', 'く', 'い'],
                       key=len, reverse=True)
 
@@ -143,10 +172,11 @@ def same_verb_or_form(a, b):
 def word_class(word):
     """G44: kelas kata kasar untuk pengecoh soal kata (penanda pola, bentuk, kata tanya, waktu, kerja, sifat, benda)."""
     mid, en, key = word['meaning']['id'], word['meaning']['en'].lower(), word['key']
-    if '...' in mid or '…' in mid or '...' in en or '…' in en:
-        return 'marker'
+    # Bentuk kata kerja (はらわなくても, …いいです) tetap bentuk walau artinya memakai elipsis.
     if word.get('form'):
         return 'form'
+    if '...' in mid or '…' in mid or '...' in en or '…' in en:
+        return 'marker'
     if word['jp'] in QUESTION_JP or en.split(' ')[0] in ('what', 'when', 'where', 'who', 'how', 'which', 'why'):
         return 'question'
     if key.endswith('-t') or TIME_EN.search(en):
@@ -476,6 +506,8 @@ def _norm(text):
     return text
 
 
+FIXED_NEGATIVES = ('なければなりません', 'なければいけません', 'なくてはなりません', 'なくてはいけません', 'てはいけません',
+                   'ではいけません', 'かもしれません')
 I_ADJ_ENDINGS = ('くなかったです', 'かったです', 'くないです', 'いです')
 NOUN_ENDINGS = ('じゃなかったです', 'じゃないです', 'でした', 'です')
 
@@ -497,6 +529,9 @@ def answer_variants(item, paw):
         add(variant + ka + mark)
     # Kalimat tanya tidak diberi varian waktu/sangkal: ませんか ajakan, bukan sangkal.
     if body.endswith('いいです') or ka:
+        return out
+    # Ungkapan sangkal tetap tidak punya bentuk positif (かえさなければなります, ふるかもしれます).
+    if body.endswith(FIXED_NEGATIVES):
         return out
     # 〜いです bisa kata sifat い (たかいです) atau kata benda (がくせいです), jadi tidak diberi varian bentuk.
     if body.endswith('いです') and not body.endswith(('くないです', 'じゃないです')):
@@ -761,6 +796,10 @@ class Builder:
                 continue
             answer = exercise['choices'][0]
             used = {line['jp'] for choice in exercise['choices'] for line in choice}
+            # Kalimat pengecoh karangan ini sendiri (はい、いいですよ) juga boleh dipakai ulang.
+            known_jp = {line['jp'] for line in lines}
+            candidates_all = lines + [line for choice in exercise['choices'][1:] for line in choice
+                                      if line['jp'] not in known_jp and line.get('meaning')]
             meanings = {sense(line['meaning']['id']) for line in answer}
             kept = [answer]
             for choice in exercise['choices'][1:]:
@@ -775,7 +814,7 @@ class Builder:
                     if similar_lines(resolved(target), resolved(line)):
                         fixed.append(line)
                         continue
-                    pick = next((other for other in sorted(lines, key=lambda o: o.get('pattern') != target.get('pattern'))
+                    pick = next((other for other in sorted(candidates_all, key=lambda o: o.get('pattern') != target.get('pattern'))
                                  if other['jp'] not in used and sense(other['meaning']['id']) not in meanings
                                  and similar_lines(target, other)), None)
                     if not pick:
@@ -793,14 +832,14 @@ class Builder:
 
                 def swap_for(target, taken, shortest=False):
                     # Pola sama dulu lalu terjemahan yang lebih pendek, atau terpendek saja.
-                    order = sorted(lines, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
+                    order = sorted(candidates_all, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
                                                          len(o['meaning']['id'])))
                     return next((o for o in order
                                  if o['jp'] not in taken and sense(o['meaning']['id']) not in meanings
                                  and similar_lines(target, o) and not tense_only(target, o)), None)
 
                 if len(answer) == 1:
-                    candidates = [o for o in sorted(lines, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
+                    candidates = [o for o in sorted(candidates_all, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
                                   if o['jp'] != answer[0]['jp'] and sense(o['meaning']['id']) not in meanings
                                   and similar_lines(answer[0], o)]
                     pair = fair_pair(answer[0], candidates)

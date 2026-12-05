@@ -636,6 +636,22 @@ const blueprint = checkCities()
   for (const file of files('')) scan(read(file), file)
   for (const hit of found) problems.push(`Bentuk kata sifat い mustahil: ${hit}`)
   console.log(`Bentuk kata sifat い mustahil: ${found.size}.`)
+
+  // Ungkapan sangkal tetap (なければなりません, てはいけません, かもしれません) tidak punya bentuk positif: pengecoh
+  // boleh salah arti, tetapi bukan bahasa Jepang yang tidak ada (G44).
+  const fixed =
+    /(なければ|なくては)(なり|いけ)(ます|ました)|(て|(?<=ん)で)はいけ(ます|ました)|かもしれ(ます|ました)/
+  const fixedFound = new Set()
+  const scanFixed = (value, where) => {
+    if (typeof value === 'string') {
+      if (fixed.test(value)) fixedFound.add(`${where}: ${value}`)
+    } else if (Array.isArray(value)) value.forEach((v) => scanFixed(v, where))
+    else if (value && typeof value === 'object')
+      Object.values(value).forEach((v) => scanFixed(v, where))
+  }
+  for (const file of files('')) scanFixed(read(file), file)
+  for (const hit of fixedFound) problems.push(`Bentuk sangkal tetap mustahil: ${hit}`)
+  console.log(`Bentuk sangkal tetap mustahil: ${fixedFound.size}.`)
 }
 
 // G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.

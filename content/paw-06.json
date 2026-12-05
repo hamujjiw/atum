@@ -324,56 +324,6 @@
       ],
       "exercises": [
         {
-          "key": "masu-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "masu",
-              "words": ["self", "drink-masu"],
-              "jp": "わたしはのみます",
-              "meaning": {
-                "id": "Saya minum.",
-                "en": "I drink."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "masu",
-                "words": ["self", "drink-masu"],
-                "jp": "わたしはのみます",
-                "meaning": {
-                  "id": "Saya minum.",
-                  "en": "I drink."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "masu",
-                "words": ["self", "eat-masu"],
-                "jp": "わたしはたべます",
-                "meaning": {
-                  "id": "Saya makan.",
-                  "en": "I eat."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["self", "student"],
-                "jp": "わたしはがくせいです",
-                "meaning": {
-                  "id": "Saya adalah mahasiswa.",
-                  "en": "I am a college student."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "masu-guided",
           "kind": "write",
           "target": "masu",
@@ -421,24 +371,26 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yen"],
-          "jp": "えん",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "also"],
+          "jp": "がくせいですか",
           "choices": [
             {
-              "id": "yen",
-              "en": "yen"
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
             },
             {
-              "id": "belanja",
-              "en": "shopping"
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             },
             {
-              "id": "toko sayur",
-              "en": "greengrocer"
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             }
           ],
           "answer": 0,
-          "key": "one-06-l03"
+          "key": "one-01-l03"
         },
         {
           "kind": "drill",
@@ -462,7 +414,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-10-l02"
+          "key": "one-03-l02"
         },
         {
           "kind": "drill",
@@ -494,7 +446,7 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["yen"],
           "jp": "えん",
           "choices": [
@@ -512,29 +464,31 @@
             }
           ],
           "answer": 0,
-          "key": "one-07-l02"
+          "key": "one-06-l03"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["how-much"],
-          "jp": "いくら",
+          "type": "L02",
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "also"],
+          "jp": "がくせいですか",
           "choices": [
             {
-              "id": "berapa (harga)",
-              "en": "how much"
+              "id": "Apakah kamu mahasiswa?",
+              "en": "Are you a college student?"
             },
             {
-              "id": "apa",
-              "en": "what"
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
             },
             {
-              "id": "siapa (lebih sopan)",
-              "en": "who (more polite)"
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-10-l02"
         },
         {
           "kind": "drill",
@@ -594,14 +548,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["deny", "masu"],
+          "words": ["student"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "also"],
           "meaning": {
-            "id": "Saya makan.",
-            "en": "I eat."
+            "id": "Apakah kamu mahasiswa?",
+            "en": "Are you a college student?"
           },
-          "choices": ["わたしはたべます", "わたしはがくせいじゃないです", "わたしはのみます"],
+          "choices": ["がくせいですか", "はい、がくせいです", "ともだちもがくせいです"],
           "answer": 0,
           "key": "one-41-l04"
         },
@@ -623,17 +577,17 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["you", "indonesian"],
-          "trains": "identity",
-          "jp": "あなたはインドネシアじんです",
+          "words": ["self", "indonesian"],
+          "trains": "deny",
+          "jp": "わたしはインドネシアじんじゃないです",
           "meaning": {
-            "id": "Kamu adalah orang Indonesia.",
-            "en": "You are an Indonesian person."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
           "decoys": [
             {
-              "id": "minum",
-              "en": "to drink"
+              "id": "kamu",
+              "en": "you"
             }
           ],
           "key": "one-38-l06j"
@@ -681,14 +635,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "drink-masu"],
-          "trains": "masu",
-          "choiceTrains": ["deny", "masu"],
+          "words": ["self", "teacher"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "identity"],
           "meaning": {
-            "id": "Saya minum.",
-            "en": "I drink."
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
           },
-          "choices": ["わたしはのみます", "わたしはがくせいじゃないです", "わたしはたべます"],
+          "choices": [
+            "わたしはせんせいです",
+            "わたしはせんせいじゃないです",
+            "わたしはにほんじんです"
+          ],
           "answer": 0,
           "key": "one-45-l04"
         },
@@ -718,7 +676,7 @@
           },
           "tokens": ["さいふ", "は", "いくら", "ですか"],
           "distractors": ["たべます"],
-          "key": "one-85-l06"
+          "key": "one-82-l06"
         },
         {
           "kind": "write",
@@ -730,39 +688,49 @@
           "accept": ["^(?:わたし|ぼく|僕|私)は(?:たべます|食べます)$"],
           "example": "わたしはたべます",
           "words": ["self", "eat-masu"],
-          "key": "one-86-l07"
+          "key": "one-83-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "exchange"],
+          "words": ["self", "student"],
           "trains": "deny",
-          "jp": "わたしはりゅうがくせいじゃないです",
+          "jp": "わたしはがくせいじゃないです",
           "meaning": {
-            "id": "Saya bukan pelajar asing.",
-            "en": "I’m not a foreign student."
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
           "decoys": [
             {
-              "id": "kamu",
-              "en": "you"
+              "id": "guru",
+              "en": "teacher"
             }
           ],
-          "key": "one-87-l06j"
+          "key": "one-84-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["student"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "also"],
-          "meaning": {
-            "id": "Apakah kamu mahasiswa?",
-            "en": "Are you a college student?"
-          },
-          "choices": ["がくせいですか", "はい、がくせいです", "ともだちもがくせいです"],
+          "type": "L02",
+          "words": ["friend", "student"],
+          "trains": "also",
+          "choiceTrains": ["relation", "ask"],
+          "jp": "ともだちもがくせいです",
+          "choices": [
+            {
+              "id": "Teman saya juga mahasiswa.",
+              "en": "My friend is a college student too."
+            },
+            {
+              "id": "Dia adalah teman Rina.",
+              "en": "They are Rina’s friend."
+            },
+            {
+              "id": "Ya, saya adalah mahasiswa.",
+              "en": "Yes, I am a college student."
+            }
+          ],
           "answer": 0,
-          "key": "one-95-l04"
+          "key": "one-91-l02"
         },
         {
           "kind": "drill",
@@ -775,31 +743,103 @@
           },
           "tokens": ["カップ", "は", "ご", "ひゃく", "えん", "です"],
           "distractors": ["あなた"],
-          "key": "one-88-l06"
+          "key": "one-85-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["self", "japanese"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "deny"],
+          "meaning": {
+            "id": "Saya bukan orang Jepang.",
+            "en": "I’m not a Japanese person."
+          },
+          "choices": [
+            "わたしはにほんじんじゃないです",
+            "わたしはにほんじんです",
+            "わたしはインドネシアじんじゃないです"
+          ],
+          "answer": 0,
+          "key": "one-92-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this", "dictionary"],
+          "trains": "kosoa",
+          "meaning": {
+            "id": "Ini adalah kamus.",
+            "en": "This is a dictionary."
+          },
+          "before": "これ",
+          "after": "じしょです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-93-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["self", "teacher"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
+            },
+            {
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
+            }
+          ],
+          "answer": 0,
+          "key": "one-94-l03"
+        },
+        {
+          "key": "one-98-l05",
+          "kind": "match",
+          "words": ["drink-v", "eat-masu", "drink-masu", "yen"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["how-much"],
+          "meaning": {
+            "id": "berapa (harga)",
+            "en": "how much"
+          },
+          "choices": ["いくら", "なん", "どなた"],
+          "answer": 0,
+          "key": "one-96-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["deny", "masu"],
-          "jp": "わたしはたべます",
+          "words": ["yen"],
+          "jp": "えん",
           "choices": [
             {
-              "id": "Saya makan.",
-              "en": "I eat."
+              "id": "yen",
+              "en": "yen"
             },
             {
-              "id": "Saya bukan mahasiswa.",
-              "en": "I’m not a college student."
+              "id": "belanja",
+              "en": "shopping"
             },
             {
-              "id": "Saya minum.",
-              "en": "I drink."
+              "id": "toko sayur",
+              "en": "greengrocer"
             }
           ],
           "answer": 0,
-          "key": "one-94-l02"
+          "key": "one-97-l02"
         },
         {
           "kind": "drill",
@@ -814,85 +854,7 @@
           "after": "せんせいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-96-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["student"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "also"],
-          "jp": "がくせいですか",
-          "choices": [
-            {
-              "id": "Apakah kamu mahasiswa?",
-              "en": "Are you a college student?"
-            },
-            {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
-            },
-            {
-              "id": "Teman saya juga mahasiswa.",
-              "en": "My friend is a college student too."
-            }
-          ],
-          "answer": 0,
-          "key": "one-97-l03"
-        },
-        {
-          "key": "one-101-l05",
-          "kind": "match",
-          "words": ["drink-v", "eat-masu", "drink-masu", "yen"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["how-much"],
-          "meaning": {
-            "id": "berapa (harga)",
-            "en": "how much"
-          },
-          "choices": ["いくら", "なん", "どなた"],
-          "answer": 0,
-          "key": "one-99-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["money"],
-          "jp": "おかね",
-          "choices": [
-            {
-              "id": "uang",
-              "en": "money"
-            },
-            {
-              "id": "toserba",
-              "en": "department store"
-            },
-            {
-              "id": "jus",
-              "en": "juice"
-            }
-          ],
-          "answer": 0,
-          "key": "one-98-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that-n", "pen", "ballpoint"],
-          "trains": "kono",
-          "meaning": {
-            "id": "Pena itu adalah bolpoin.",
-            "en": "That pen is a ballpoint pen."
-          },
-          "before": "そのペン",
-          "after": "ボールペンです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "one-105-l09"
+          "key": "one-102-l09"
         }
       ],
       "sessions": [
@@ -931,17 +893,16 @@
             }
           ],
           "exercises": [
-            "masu-listen",
             "masu-guided",
             "verb-words",
             "one-09-l06",
             "one-25-l09",
-            "one-06-l03",
-            "one-10-l02",
+            "one-01-l03",
+            "one-03-l02",
             "one-30-l06",
             "one-32-l09",
-            "one-07-l02",
-            "one-13-l03"
+            "one-06-l03",
+            "one-10-l02"
           ]
         },
         {
@@ -964,18 +925,18 @@
         {
           "cards": [],
           "exercises": [
+            "one-82-l06",
+            "one-83-l07",
+            "one-84-l06j",
+            "one-91-l02",
             "one-85-l06",
-            "one-86-l07",
-            "one-87-l06j",
-            "one-95-l04",
-            "one-88-l06",
-            "one-94-l02",
-            "one-96-l09",
-            "one-97-l03",
-            "one-101-l05",
-            "one-99-l04",
-            "one-98-l03",
-            "one-105-l09"
+            "one-92-l04",
+            "one-93-l09",
+            "one-94-l03",
+            "one-98-l05",
+            "one-96-l04",
+            "one-97-l02",
+            "one-102-l09"
           ]
         }
       ]
@@ -1064,7 +1025,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-137-l03"
+          "key": "two-134-l03"
         },
         {
           "kind": "drill",
@@ -1077,7 +1038,7 @@
           },
           "tokens": ["さかな", "を", "たべます"],
           "distractors": ["やさい"],
-          "key": "two-138-l06"
+          "key": "two-135-l06"
         },
         {
           "kind": "drill",
@@ -1092,7 +1053,7 @@
           "after": "たべます",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-154-l09"
+          "key": "two-151-l09"
         },
         {
           "kind": "drill",
@@ -1114,7 +1075,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-142-l03"
+          "key": "two-139-l03"
         },
         {
           "kind": "drill",
@@ -1138,7 +1099,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-139-l02"
+          "key": "two-136-l02"
         },
         {
           "kind": "drill",
@@ -1151,22 +1112,22 @@
           },
           "tokens": ["コーヒー", "を", "ふたつ", "ください"],
           "distractors": ["たべる"],
-          "key": "two-159-l06"
+          "key": "two-156-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "teacher"],
+          "words": ["self", "student"],
           "trains": "identity",
           "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
+            "id": "Saya adalah mahasiswa.",
+            "en": "I am a college student."
           },
           "before": "わたし",
-          "after": "せんせいです",
+          "after": "がくせいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-161-l09"
+          "key": "two-158-l09"
         },
         {
           "kind": "drill",
@@ -1188,29 +1149,31 @@
             }
           ],
           "answer": 0,
-          "key": "two-143-l02"
+          "key": "two-140-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["meal"],
-          "jp": "ごはん",
+          "words": ["tea"],
+          "trains": "only",
+          "choiceTrains": ["only", "object"],
+          "jp": "おちゃだけください",
           "choices": [
             {
-              "id": "nasi",
-              "en": "cooked rice"
+              "id": "Teh saja.",
+              "en": "Just tea, please."
             },
             {
-              "id": "sayur",
-              "en": "vegetables"
+              "id": "Minta air saja.",
+              "en": "Just water, please."
             },
             {
-              "id": "daging",
-              "en": "meat"
+              "id": "Saya minum teh.",
+              "en": "I drink tea."
             }
           ],
           "answer": 0,
-          "key": "two-149-l03"
+          "key": "two-141-l03"
         },
         {
           "kind": "drill",
@@ -1223,7 +1186,7 @@
           },
           "tokens": ["おちゃ", "を", "のみます"],
           "distractors": ["こめ"],
-          "key": "two-172-l06"
+          "key": "two-169-l06"
         },
         {
           "kind": "write",
@@ -1235,7 +1198,7 @@
           "accept": ["^(?:おさかな|さかな|お魚|魚)を(?:たべます|食べます)$"],
           "example": "さかなをたべます",
           "words": ["fish", "eat-masu"],
-          "key": "two-173-l07"
+          "key": "two-170-l07"
         },
         {
           "kind": "drill",
@@ -1248,7 +1211,7 @@
           },
           "tokens": ["にく", "を", "たべます"],
           "distractors": ["ごはん"],
-          "key": "two-175-l06"
+          "key": "two-172-l06"
         },
         {
           "kind": "write",
@@ -1260,7 +1223,7 @@
           "accept": ["^(?:ばなな)を(?:たべます|食べます)$"],
           "example": "バナナをたべます",
           "words": ["banana", "eat-masu"],
-          "key": "two-183-l07"
+          "key": "two-180-l07"
         },
         {
           "kind": "drill",
@@ -1274,7 +1237,34 @@
           },
           "choices": ["おちゃをのみます", "バナナをたべます", "おちゃだけください"],
           "answer": 0,
-          "key": "two-180-l04"
+          "key": "two-177-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["self", "teacher"],
+          "trains": "identity",
+          "meaning": {
+            "id": "Saya adalah guru.",
+            "en": "I am a teacher."
+          },
+          "before": "わたし",
+          "after": "せんせいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-184-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rice"],
+          "meaning": {
+            "id": "beras",
+            "en": "uncooked rice"
+          },
+          "choices": ["こめ", "バナナ", "やさい"],
+          "answer": 0,
+          "key": "two-181-l04"
         },
         {
           "kind": "drill",
@@ -1289,34 +1279,7 @@
           "after": "がくせいです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-187-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rice"],
-          "meaning": {
-            "id": "beras",
-            "en": "uncooked rice"
-          },
-          "choices": ["こめ", "バナナ", "やさい"],
-          "answer": 0,
-          "key": "two-184-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["self", "pupil"],
-          "trains": "identity",
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "before": "わたし",
-          "after": "せいとです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-191-l09"
+          "key": "two-188-l09"
         },
         {
           "kind": "drill",
@@ -1329,7 +1292,7 @@
           },
           "tokens": ["ジュース", "を", "みっつ", "ください"],
           "distractors": ["こめ"],
-          "key": "two-181-l06"
+          "key": "two-178-l06"
         },
         {
           "kind": "drill",
@@ -1343,7 +1306,7 @@
           },
           "choices": ["おちゃだけください", "みずだけください", "おちゃをのみます"],
           "answer": 0,
-          "key": "two-185-l04"
+          "key": "two-182-l04"
         },
         {
           "kind": "drill",
@@ -1356,7 +1319,7 @@
           },
           "tokens": ["バナナ", "を", "たべます"],
           "distractors": ["ごはん"],
-          "key": "two-218-l06"
+          "key": "two-215-l06"
         },
         {
           "kind": "write",
@@ -1368,7 +1331,7 @@
           "accept": ["^(?:おちゃ|お茶|ちゃ|茶)を(?:のみます|飲みます)$"],
           "example": "おちゃをのみます",
           "words": ["tea", "drink-masu"],
-          "key": "two-219-l07"
+          "key": "two-216-l07"
         },
         {
           "kind": "drill",
@@ -1386,7 +1349,7 @@
               "en": "vegetables"
             }
           ],
-          "key": "two-220-l06j"
+          "key": "two-217-l06j"
         },
         {
           "kind": "write",
@@ -1398,7 +1361,7 @@
           "accept": ["^(?:おにく|お肉|にく|肉)を(?:たべます|食べます)$"],
           "example": "にくをたべます",
           "words": ["meat", "eat-masu"],
-          "key": "two-222-l07"
+          "key": "two-219-l07"
         },
         {
           "kind": "drill",
@@ -1422,25 +1385,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-227-l02"
+          "key": "two-224-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "friend", "rina"],
-          "trains": "relation",
-          "choiceTrains": ["relation", "also"],
+          "words": ["self", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "deny"],
           "meaning": {
-            "id": "Rina adalah teman saya.",
-            "en": "Rina is my friend."
+            "id": "Saya bukan orang Indonesia.",
+            "en": "I’m not an Indonesian person."
           },
           "choices": [
-            "リナさんはわたしのともだちです",
-            "わたしのあねです",
-            "ともだちもがくせいです"
+            "わたしはインドネシアじんじゃないです",
+            "わたしはインドネシアじんです",
+            "わたしはにほんじんじゃないです"
           ],
           "answer": 0,
-          "key": "two-228-l04"
+          "key": "two-225-l04"
         },
         {
           "kind": "drill",
@@ -1455,32 +1418,32 @@
           "after": "にほんじんじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-229-l09"
+          "key": "two-226-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["meat"],
-          "jp": "にく",
+          "words": ["meal"],
+          "jp": "ごはん",
           "choices": [
             {
-              "id": "daging",
-              "en": "meat"
+              "id": "nasi",
+              "en": "cooked rice"
             },
             {
               "id": "pisang",
               "en": "banana"
             },
             {
-              "id": "buah",
-              "en": "fruit"
+              "id": "telur",
+              "en": "egg"
             }
           ],
           "answer": 0,
-          "key": "two-231-l03"
+          "key": "two-228-l03"
         },
         {
-          "key": "two-234-l05",
+          "key": "two-231-l05",
           "kind": "match",
           "words": ["meat", "fish", "vegetable", "fruit"]
         },
@@ -1494,31 +1457,31 @@
           },
           "choices": ["おかね", "バナナ", "くだもの"],
           "answer": 0,
-          "key": "two-232-l04"
+          "key": "two-229-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tea"],
-          "trains": "only",
-          "choiceTrains": ["only", "object"],
-          "jp": "おちゃだけください",
+          "words": ["self", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "deny"],
+          "jp": "わたしはインドネシアじんじゃないです",
           "choices": [
             {
-              "id": "Teh saja.",
-              "en": "Just tea, please."
+              "id": "Saya bukan orang Indonesia.",
+              "en": "I’m not an Indonesian person."
             },
             {
-              "id": "Minta air saja.",
-              "en": "Just water, please."
+              "id": "Saya adalah orang Indonesia.",
+              "en": "I am an Indonesian person."
             },
             {
-              "id": "Saya minum teh.",
-              "en": "I drink tea."
+              "id": "Saya bukan orang Jepang.",
+              "en": "I’m not a Japanese person."
             }
           ],
           "answer": 0,
-          "key": "two-230-l03"
+          "key": "two-227-l03"
         },
         {
           "kind": "drill",
@@ -1540,7 +1503,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-233-l02"
+          "key": "two-230-l02"
         }
       ],
       "sessions": [
@@ -1581,15 +1544,15 @@
           "exercises": [
             "object-guided",
             "staple-words",
-            "two-137-l03",
-            "two-138-l06",
-            "two-154-l09",
-            "two-142-l03",
-            "two-139-l02",
-            "two-159-l06",
-            "two-161-l09",
-            "two-143-l02",
-            "two-149-l03"
+            "two-134-l03",
+            "two-135-l06",
+            "two-151-l09",
+            "two-139-l03",
+            "two-136-l02",
+            "two-156-l06",
+            "two-158-l09",
+            "two-140-l02",
+            "two-141-l03"
           ]
         },
         {
@@ -1599,34 +1562,34 @@
             }
           ],
           "exercises": [
+            "two-169-l06",
+            "two-170-l07",
             "two-172-l06",
-            "two-173-l07",
-            "two-175-l06",
-            "two-183-l07",
+            "two-180-l07",
             "fresh-words",
-            "two-180-l04",
-            "two-187-l09",
-            "two-184-l04",
-            "two-191-l09",
-            "two-181-l06",
-            "two-185-l04"
+            "two-177-l04",
+            "two-184-l09",
+            "two-181-l04",
+            "two-188-l09",
+            "two-178-l06",
+            "two-182-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-218-l06",
+            "two-215-l06",
+            "two-216-l07",
+            "two-217-l06j",
             "two-219-l07",
-            "two-220-l06j",
-            "two-222-l07",
-            "two-227-l02",
-            "two-228-l04",
-            "two-229-l09",
-            "two-231-l03",
-            "two-234-l05",
-            "two-232-l04",
-            "two-230-l03",
-            "two-233-l02"
+            "two-224-l02",
+            "two-225-l04",
+            "two-226-l09",
+            "two-228-l03",
+            "two-231-l05",
+            "two-229-l04",
+            "two-227-l03",
+            "two-230-l02"
           ]
         }
       ]
@@ -1832,26 +1795,26 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
+          "words": ["who-polite"],
+          "trains": "ask",
           "choiceTrains": ["ask", "ask"],
-          "jp": "はい、たべます",
+          "jp": "どなたですか",
           "choices": [
             {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
+              "id": "Siapa orangnya? (sopan)",
+              "en": "Who is it? (polite)"
             },
             {
               "id": "Apakah kamu makan ramen?",
               "en": "Do you eat ramen?"
             },
             {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
             }
           ],
           "answer": 0,
-          "key": "three-270-l03"
+          "key": "three-267-l03"
         },
         {
           "kind": "drill",
@@ -1864,7 +1827,81 @@
           },
           "tokens": ["カレー", "を", "たべます", "か"],
           "distractors": ["ラーメン"],
-          "key": "three-271-l06"
+          "key": "three-268-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["ramen", "eat-masu"],
+          "trains": "ask",
+          "meaning": {
+            "id": "Apakah kamu makan ramen?",
+            "en": "Do you eat ramen?"
+          },
+          "before": "ラーメン",
+          "after": "たべますか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "three-277-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["breakfast"],
+          "jp": "あさごはん",
+          "choices": [
+            {
+              "id": "sarapan",
+              "en": "breakfast"
+            },
+            {
+              "id": "ramen",
+              "en": "ramen"
+            },
+            {
+              "id": "pisang",
+              "en": "banana"
+            }
+          ],
+          "answer": 0,
+          "key": "three-272-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["who-polite"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "ask"],
+          "jp": "どなたですか",
+          "choices": [
+            {
+              "id": "Siapa orangnya? (sopan)",
+              "en": "Who is it? (polite)"
+            },
+            {
+              "id": "Apakah kamu makan ramen?",
+              "en": "Do you eat ramen?"
+            },
+            {
+              "id": "Apakah kamu makan kari?",
+              "en": "Do you eat curry?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-269-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["milk", "how-much"],
+          "trains": "price",
+          "meaning": {
+            "id": "Susunya berapa?",
+            "en": "How much is the milk?"
+          },
+          "tokens": ["ぎゅうにゅう", "は", "いくら", "ですか"],
+          "distractors": ["たべる"],
+          "key": "three-282-l06"
         },
         {
           "kind": "drill",
@@ -1879,11 +1916,11 @@
           "after": "せんせいじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-287-l09"
+          "key": "three-284-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["breakfast"],
           "jp": "あさごはん",
           "choices": [
@@ -1901,103 +1938,31 @@
             }
           ],
           "answer": 0,
-          "key": "three-275-l03"
+          "key": "three-273-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["student"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "ask"],
-          "jp": "がくせいですか",
-          "choices": [
-            {
-              "id": "Apakah kamu mahasiswa?",
-              "en": "Are you a college student?"
-            },
-            {
-              "id": "Apakah kamu makan ramen?",
-              "en": "Do you eat ramen?"
-            },
-            {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
-            }
-          ],
-          "answer": 0,
-          "key": "three-279-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["milk", "how-much"],
-          "trains": "price",
-          "meaning": {
-            "id": "Susunya berapa?",
-            "en": "How much is the milk?"
-          },
-          "tokens": ["ぎゅうにゅう", "は", "いくら", "ですか"],
-          "distractors": ["たべる"],
-          "key": "three-285-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["you", "pupil"],
+          "type": "L03",
+          "words": ["self", "student"],
           "trains": "deny",
-          "meaning": {
-            "id": "Kamu bukan murid.",
-            "en": "You aren’t a pupil."
-          },
-          "before": "あなた",
-          "after": "せいとじゃないです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-294-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["breakfast"],
-          "jp": "あさごはん",
+          "choiceTrains": ["identity", "identity"],
+          "jp": "わたしはがくせいじゃないです",
           "choices": [
             {
-              "id": "sarapan",
-              "en": "breakfast"
+              "id": "Saya bukan mahasiswa.",
+              "en": "I’m not a college student."
             },
             {
-              "id": "ramen",
-              "en": "ramen"
+              "id": "Saya adalah pelajar asing.",
+              "en": "I am a foreign student."
             },
             {
-              "id": "pisang",
-              "en": "banana"
+              "id": "Saya adalah mahasiswa.",
+              "en": "I am a college student."
             }
           ],
           "answer": 0,
-          "key": "three-276-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["lunch"],
-          "jp": "ひるごはん",
-          "choices": [
-            {
-              "id": "makan siang",
-              "en": "lunch"
-            },
-            {
-              "id": "ramen",
-              "en": "ramen"
-            },
-            {
-              "id": "kari",
-              "en": "curry"
-            }
-          ],
-          "answer": 0,
-          "key": "three-282-l03"
+          "key": "three-274-l03"
         },
         {
           "kind": "drill",
@@ -2010,7 +1975,7 @@
           },
           "tokens": ["ラーメン", "を", "たべます", "か"],
           "distractors": ["カレー"],
-          "key": "three-305-l06"
+          "key": "three-302-l06"
         },
         {
           "kind": "write",
@@ -2022,7 +1987,7 @@
           "accept": ["^(?:かれー)を(?:たべます|食べます)か$"],
           "example": "カレーをたべますか",
           "words": ["curry", "eat-masu"],
-          "key": "three-306-l07"
+          "key": "three-303-l07"
         },
         {
           "kind": "drill",
@@ -2035,7 +2000,7 @@
           },
           "tokens": ["おべんとう", "を", "たべます", "か"],
           "distractors": ["ラーメン"],
-          "key": "three-308-l06"
+          "key": "three-305-l06"
         },
         {
           "kind": "write",
@@ -2047,19 +2012,21 @@
           "accept": ["^(?:はい)(?:たべます|食べます)$"],
           "example": "はい、たべます",
           "words": ["yes", "eat-masu"],
-          "key": "three-309-l07"
+          "key": "three-306-l07"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["breakfast"],
+          "words": ["who-polite"],
+          "trains": "ask",
+          "choiceTrains": ["ask", "ask"],
           "meaning": {
-            "id": "sarapan",
-            "en": "breakfast"
+            "id": "Siapa orangnya? (sopan)",
+            "en": "Who is it? (polite)"
           },
-          "choices": ["あさごはん", "おべんとう", "ひるごはん"],
+          "choices": ["どなたですか", "おべんとうをたべますか", "カレーをたべますか"],
           "answer": 0,
-          "key": "three-316-l04"
+          "key": "three-310-l04"
         },
         {
           "kind": "drill",
@@ -2074,34 +2041,43 @@
           "after": "にほんじんじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-319-l09"
+          "key": "three-316-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["self", "teacher"],
+          "trains": "identity",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "わたしはせんせいです",
+          "choices": [
+            {
+              "id": "Saya adalah guru.",
+              "en": "I am a teacher."
+            },
+            {
+              "id": "Saya bukan guru.",
+              "en": "I’m not a teacher."
+            },
+            {
+              "id": "Saya adalah orang Jepang.",
+              "en": "I am a Japanese person."
+            }
+          ],
+          "answer": 0,
+          "key": "three-339-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["student", "yes"],
-          "trains": "ask",
-          "choiceTrains": ["also", "masu"],
+          "words": ["breakfast"],
           "meaning": {
-            "id": "Ya, saya adalah mahasiswa.",
-            "en": "Yes, I am a college student."
+            "id": "sarapan",
+            "en": "breakfast"
           },
-          "choices": ["はい、がくせいです", "わたしもがくせいです", "はい、たべます"],
+          "choices": ["あさごはん", "おべんとう", "ひるごはん"],
           "answer": 0,
-          "key": "three-317-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["nihyaku", "yen"],
-          "trains": "price",
-          "meaning": {
-            "id": "Dua ratus yen.",
-            "en": "Two hundred yen."
-          },
-          "tokens": ["にひゃく", "えん", "です"],
-          "distractors": ["ばんごはん"],
-          "key": "three-311-l06"
+          "key": "three-313-l04"
         },
         {
           "kind": "drill",
@@ -2116,32 +2092,44 @@
           "after": "インドネシアじんじゃないです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-323-l09"
+          "key": "three-320-l09"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["lunch"],
-          "meaning": {
-            "id": "makan siang",
-            "en": "lunch"
-          },
-          "choices": ["ひるごはん", "おべんとう", "ラーメン"],
+          "type": "L03",
+          "words": ["you", "teacher"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはせんせいじゃないです",
+          "choices": [
+            {
+              "id": "Kamu bukan guru.",
+              "en": "You aren’t a teacher."
+            },
+            {
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
+            },
+            {
+              "id": "Kamu adalah guru.",
+              "en": "You are a teacher."
+            }
+          ],
           "answer": 0,
-          "key": "three-320-l04"
+          "key": "three-338-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["thousand", "yen"],
+          "words": ["nihyaku", "yen"],
           "trains": "price",
           "meaning": {
-            "id": "Seribu yen.",
-            "en": "A thousand yen."
+            "id": "Dua ratus yen.",
+            "en": "Two hundred yen."
           },
-          "tokens": ["せん", "えん", "です"],
-          "distractors": ["ひるごはん"],
-          "key": "three-346-l06"
+          "tokens": ["にひゃく", "えん", "です"],
+          "distractors": ["ばんごはん"],
+          "key": "three-340-l06"
         },
         {
           "kind": "write",
@@ -2153,7 +2141,7 @@
           "accept": ["^(?:おべんとう|べんとう|お弁当|弁当)を(?:たべます|食べます)か$"],
           "example": "おべんとうをたべますか",
           "words": ["bento", "eat-masu"],
-          "key": "three-347-l07"
+          "key": "three-341-l07"
         },
         {
           "kind": "drill",
@@ -2171,121 +2159,125 @@
               "en": "ramen"
             }
           ],
-          "key": "three-348-l06j"
+          "key": "three-342-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["ask", "ask"],
-          "jp": "はい、たべます",
+          "words": ["you", "pupil"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはせいとじゃないです",
           "choices": [
             {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
+              "id": "Kamu bukan murid.",
+              "en": "You aren’t a pupil."
             },
             {
-              "id": "Apakah kamu makan bekal?",
-              "en": "Do you eat a boxed lunch?"
+              "id": "Kamu bukan mahasiswa.",
+              "en": "You aren’t a college student."
             },
             {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
+              "id": "Kamu adalah murid.",
+              "en": "You are a pupil."
             }
           ],
           "answer": 0,
-          "key": "three-355-l02"
+          "key": "three-349-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["box", "how-many"],
-          "trains": "tsu",
+          "words": ["thousand", "yen"],
+          "trains": "price",
           "meaning": {
-            "id": "Kotaknya berapa?",
-            "en": "How many boxes?"
+            "id": "Seribu yen.",
+            "en": "A thousand yen."
           },
-          "tokens": ["はこ", "は", "いくつ", "ですか"],
-          "distractors": ["カレー"],
-          "key": "three-349-l06"
+          "tokens": ["せん", "えん", "です"],
+          "distractors": ["ひるごはん"],
+          "key": "three-343-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["who-polite"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "ask"],
+          "words": ["self", "student"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "identity"],
           "meaning": {
-            "id": "Siapa orangnya? (sopan)",
-            "en": "Who is it? (polite)"
+            "id": "Saya bukan mahasiswa.",
+            "en": "I’m not a college student."
           },
-          "choices": ["どなたですか", "おべんとうをたべますか", "カレーをたべますか"],
+          "choices": [
+            "わたしはがくせいじゃないです",
+            "わたしはりゅうがくせいです",
+            "わたしはがくせいです"
+          ],
           "answer": 0,
-          "key": "three-356-l04"
+          "key": "three-350-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "deny"],
-          "jp": "わたしはたべます",
+          "words": ["how-much"],
+          "jp": "いくら",
           "choices": [
             {
-              "id": "Saya makan.",
-              "en": "I eat."
+              "id": "berapa (harga)",
+              "en": "how much"
             },
             {
-              "id": "Saya minum.",
-              "en": "I drink."
+              "id": "apa",
+              "en": "what"
             },
             {
-              "id": "Saya bukan pelajar asing.",
-              "en": "I’m not a foreign student."
+              "id": "siapa (lebih sopan)",
+              "en": "who (more polite)"
             }
           ],
           "answer": 0,
-          "key": "three-357-l03"
+          "key": "three-352-l03"
         },
         {
-          "key": "three-361-l05",
+          "key": "three-355-l05",
           "kind": "match",
           "words": ["dinner", "curry", "ramen", "bento"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dinner"],
+          "words": ["lunch"],
           "meaning": {
-            "id": "makan malam",
-            "en": "dinner"
+            "id": "makan siang",
+            "en": "lunch"
           },
-          "choices": ["ばんごはん", "おべんとう", "カレー"],
+          "choices": ["ひるごはん", "おべんとう", "ラーメン"],
           "answer": 0,
-          "key": "three-359-l04"
+          "key": "three-353-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wallet"],
-          "jp": "さいふ",
+          "words": ["you", "pupil"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはせいとじゃないです",
           "choices": [
             {
-              "id": "dompet",
-              "en": "wallet"
+              "id": "Kamu bukan murid.",
+              "en": "You aren’t a pupil."
             },
             {
-              "id": "bekal",
-              "en": "boxed lunch"
+              "id": "Kamu bukan guru.",
+              "en": "You aren’t a teacher."
             },
             {
-              "id": "sarapan",
-              "en": "breakfast"
+              "id": "Kamu adalah murid.",
+              "en": "You are a pupil."
             }
           ],
           "answer": 0,
-          "key": "three-358-l03"
+          "key": "three-351-l03"
         },
         {
           "kind": "drill",
@@ -2307,21 +2299,25 @@
             }
           ],
           "answer": 0,
-          "key": "three-360-l02"
+          "key": "three-354-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "teacher"],
-          "trains": "identity",
-          "choiceTrains": ["masu", "deny"],
+          "words": ["you", "teacher"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
           "meaning": {
-            "id": "Saya adalah guru.",
-            "en": "I am a teacher."
+            "id": "Kamu bukan guru.",
+            "en": "You aren’t a teacher."
           },
-          "choices": ["わたしはせんせいです", "わたしはたべます", "わたしはせんせいじゃないです"],
+          "choices": [
+            "あなたはせんせいじゃないです",
+            "あなたはがくせいじゃないです",
+            "あなたはせんせいです"
+          ],
           "answer": 0,
-          "key": "three-364-l04"
+          "key": "three-358-l04"
         }
       ],
       "sessions": [
@@ -2363,15 +2359,15 @@
             "ask-listen",
             "ask-guided",
             "meal-words",
-            "three-270-l03",
-            "three-271-l06",
-            "three-287-l09",
-            "three-275-l03",
-            "three-279-l02",
-            "three-285-l06",
-            "three-294-l09",
-            "three-276-l02",
-            "three-282-l03"
+            "three-267-l03",
+            "three-268-l06",
+            "three-277-l09",
+            "three-272-l03",
+            "three-269-l02",
+            "three-282-l06",
+            "three-284-l09",
+            "three-273-l02",
+            "three-274-l03"
           ]
         },
         {
@@ -2381,35 +2377,35 @@
             }
           ],
           "exercises": [
+            "three-302-l06",
+            "three-303-l07",
             "three-305-l06",
             "three-306-l07",
-            "three-308-l06",
-            "three-309-l07",
             "dish-words",
-            "three-316-l04",
+            "three-310-l04",
             "ask-read",
-            "three-319-l09",
-            "three-317-l04",
-            "three-311-l06",
-            "three-323-l09",
-            "three-320-l04"
+            "three-316-l09",
+            "three-339-l02",
+            "three-313-l04",
+            "three-320-l09",
+            "three-338-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-346-l06",
-            "three-347-l07",
-            "three-348-l06j",
-            "three-355-l02",
-            "three-349-l06",
-            "three-356-l04",
-            "three-357-l03",
-            "three-361-l05",
-            "three-359-l04",
-            "three-358-l03",
-            "three-360-l02",
-            "three-364-l04"
+            "three-340-l06",
+            "three-341-l07",
+            "three-342-l06j",
+            "three-349-l02",
+            "three-343-l06",
+            "three-350-l04",
+            "three-352-l03",
+            "three-355-l05",
+            "three-353-l04",
+            "three-351-l03",
+            "three-354-l02",
+            "three-358-l04"
           ]
         }
       ]
@@ -2507,26 +2503,85 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "drink-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "deny"],
-          "jp": "わたしはのみます",
+          "words": ["you", "exchange"],
+          "trains": "deny",
+          "choiceTrains": ["identity", "deny"],
+          "jp": "あなたはりゅうがくせいじゃないです",
           "choices": [
             {
-              "id": "Saya minum.",
-              "en": "I drink."
+              "id": "Kamu bukan pelajar asing.",
+              "en": "You aren’t a foreign student."
             },
             {
-              "id": "Saya makan.",
-              "en": "I eat."
+              "id": "Kamu adalah pelajar asing.",
+              "en": "You are a foreign student."
             },
             {
-              "id": "Saya bukan mahasiswa.",
-              "en": "I’m not a college student."
+              "id": "Kamu bukan orang Jepang.",
+              "en": "You aren’t a Japanese person."
             }
           ],
           "answer": 0,
-          "key": "four-398-l03"
+          "key": "four-392-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["box", "how-many"],
+          "trains": "tsu",
+          "meaning": {
+            "id": "Kotaknya berapa?",
+            "en": "How many boxes?"
+          },
+          "tokens": ["はこ", "は", "いくつ", "ですか"],
+          "distractors": ["ぎゅうにく"],
+          "key": "four-393-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["you", "japanese"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはにほんじんじゃないです",
+          "choices": [
+            {
+              "id": "Kamu bukan orang Jepang.",
+              "en": "You aren’t a Japanese person."
+            },
+            {
+              "id": "Kamu bukan pelajar asing.",
+              "en": "You aren’t a foreign student."
+            },
+            {
+              "id": "Kamu adalah orang Jepang.",
+              "en": "You are a Japanese person."
+            }
+          ],
+          "answer": 0,
+          "key": "four-394-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rice-bowl"],
+          "jp": "ちゃわん",
+          "choices": [
+            {
+              "id": "mangkuk nasi",
+              "en": "rice bowl"
+            },
+            {
+              "id": "daging babi",
+              "en": "pork"
+            },
+            {
+              "id": "daging sapi",
+              "en": "beef"
+            }
+          ],
+          "answer": 0,
+          "key": "four-396-l03"
         },
         {
           "kind": "drill",
@@ -2544,22 +2599,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["student", "yes"],
-          "trains": "ask",
-          "choiceTrains": ["also", "masu"],
-          "jp": "はい、がくせいです",
+          "words": ["you", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはインドネシアじんじゃないです",
           "choices": [
             {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
             },
             {
-              "id": "Saya juga mahasiswa.",
-              "en": "I am a college student too."
+              "id": "Kamu bukan pelajar asing.",
+              "en": "You aren’t a foreign student."
             },
             {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
+              "id": "Kamu adalah orang Indonesia.",
+              "en": "You are an Indonesian person."
             }
           ],
           "answer": 0,
@@ -2568,6 +2623,28 @@
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["chopsticks"],
+          "jp": "はし",
+          "choices": [
+            {
+              "id": "sumpit",
+              "en": "chopsticks"
+            },
+            {
+              "id": "daging babi",
+              "en": "pork"
+            },
+            {
+              "id": "ramen",
+              "en": "ramen"
+            }
+          ],
+          "answer": 0,
+          "key": "four-402-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["rice-bowl"],
           "jp": "ちゃわん",
           "choices": [
@@ -2585,7 +2662,25 @@
             }
           ],
           "answer": 0,
-          "key": "four-402-l03"
+          "key": "four-397-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["you", "japanese"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "meaning": {
+            "id": "Kamu bukan orang Jepang.",
+            "en": "You aren’t a Japanese person."
+          },
+          "choices": [
+            "あなたはにほんじんじゃないです",
+            "あなたはせいとじゃないです",
+            "あなたはにほんじんです"
+          ],
+          "answer": 0,
+          "key": "four-424-l04"
         },
         {
           "kind": "drill",
@@ -2598,91 +2693,30 @@
           },
           "tokens": ["コップ", "は", "いくつ", "ですか"],
           "distractors": ["りょうり"],
-          "key": "four-405-l06"
+          "key": "four-425-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["who-polite"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "ask"],
-          "jp": "どなたですか",
-          "choices": [
-            {
-              "id": "Siapa orangnya? (sopan)",
-              "en": "Who is it? (polite)"
-            },
-            {
-              "id": "Apakah kamu makan bekal?",
-              "en": "Do you eat a boxed lunch?"
-            },
-            {
-              "id": "Apakah kamu makan kari?",
-              "en": "Do you eat curry?"
-            }
-          ],
+          "words": ["tea", "drink-masu"],
+          "trains": "object",
+          "choiceTrains": ["object", "only"],
+          "jp": "おちゃをのみます",
+          "choices": ["おちゃをのみます", "バナナをたべます", "おちゃだけください"],
           "answer": 0,
-          "key": "four-406-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["student", "yes"],
-          "trains": "ask",
-          "choiceTrains": ["also", "masu"],
-          "jp": "はい、がくせいです",
-          "choices": [
-            {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
-            },
-            {
-              "id": "Saya juga mahasiswa.",
-              "en": "I am a college student too."
-            },
-            {
-              "id": "Ya, saya makan.",
-              "en": "Yes, I do."
-            }
-          ],
-          "answer": 0,
-          "key": "four-404-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["rice-bowl"],
-          "jp": "ちゃわん",
-          "choices": [
-            {
-              "id": "mangkuk nasi",
-              "en": "rice bowl"
-            },
-            {
-              "id": "daging babi",
-              "en": "pork"
-            },
-            {
-              "id": "daging sapi",
-              "en": "beef"
-            }
-          ],
-          "answer": 0,
-          "key": "four-403-l02"
+          "key": "four-445-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["ask", "ask"],
+          "words": ["rice-bowl"],
           "meaning": {
-            "id": "Ya, saya makan.",
-            "en": "Yes, I do."
+            "id": "mangkuk nasi",
+            "en": "rice bowl"
           },
-          "choices": ["はい、たべます", "おべんとうをたべますか", "はい、がくせいです"],
+          "choices": ["ちゃわん", "とりにく", "ぶたにく"],
           "answer": 0,
-          "key": "four-430-l04"
+          "key": "four-426-l04"
         },
         {
           "kind": "drill",
@@ -2695,43 +2729,47 @@
           },
           "tokens": ["コップ", "は", "ふたつ", "です"],
           "distractors": ["ぶたにく"],
-          "key": "four-431-l06"
+          "key": "four-428-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "friend", "rina"],
-          "trains": "relation",
-          "choiceTrains": ["relation", "also"],
-          "jp": "リナさんはわたしのともだちです",
+          "words": ["chopsticks"],
+          "jp": "はし",
           "choices": [
             {
-              "id": "Rina adalah teman saya.",
-              "en": "Rina is my friend."
+              "id": "sumpit",
+              "en": "chopsticks"
             },
             {
-              "id": "Dia adalah kakak perempuan saya.",
-              "en": "They are my older sister."
+              "id": "daging ayam",
+              "en": "chicken"
             },
             {
-              "id": "Teman saya juga mahasiswa.",
-              "en": "My friend is a college student too."
+              "id": "bekal",
+              "en": "boxed lunch"
             }
           ],
           "answer": 0,
-          "key": "four-456-l02"
+          "key": "four-448-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rice-bowl"],
+          "words": ["you", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
           "meaning": {
-            "id": "mangkuk nasi",
-            "en": "rice bowl"
+            "id": "Kamu bukan orang Indonesia.",
+            "en": "You aren’t an Indonesian person."
           },
-          "choices": ["ちゃわん", "とりにく", "ぶたにく"],
+          "choices": [
+            "あなたはインドネシアじんじゃないです",
+            "あなたはせいとじゃないです",
+            "あなたはインドネシアじんです"
+          ],
           "answer": 0,
-          "key": "four-432-l04"
+          "key": "four-427-l04"
         },
         {
           "kind": "drill",
@@ -2744,45 +2782,7 @@
           },
           "tokens": ["さら", "は", "いつつ", "です"],
           "distractors": ["はし"],
-          "key": "four-434-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self", "eat-masu"],
-          "trains": "masu",
-          "choiceTrains": ["masu", "deny"],
-          "jp": "わたしはたべます",
-          "choices": ["わたしはたべます", "わたしはのみます", "わたしはりゅうがくせいじゃないです"],
-          "answer": 0,
-          "key": "four-459-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "pupil"],
-          "trains": "identity",
-          "choiceTrains": ["masu", "deny"],
-          "meaning": {
-            "id": "Saya adalah murid.",
-            "en": "I am a pupil."
-          },
-          "choices": ["わたしはせいとです", "わたしはのみます", "わたしはせいとじゃないです"],
-          "answer": 0,
-          "key": "four-433-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["paper", "two", "mai"],
-          "trains": "counter",
-          "meaning": {
-            "id": "Kertasnya dua lembar.",
-            "en": "There are two sheets of paper."
-          },
-          "tokens": ["かみ", "は", "に", "まい", "です"],
-          "distractors": ["りょうり"],
-          "key": "four-437-l06"
+          "key": "four-430-l06"
         }
       ],
       "sessions": [
@@ -2795,16 +2795,16 @@
           "exercises": [
             "table-words",
             "masu-transfer",
-            "four-398-l03",
+            "four-392-l03",
+            "four-393-l06",
+            "four-394-l02",
+            "object-transfer",
+            "four-396-l03",
             "four-399-l06",
             "four-400-l02",
-            "object-transfer",
-            "four-402-l03",
-            "four-405-l06",
-            "four-406-l02",
             "ask-transfer",
-            "four-404-l03",
-            "four-403-l02"
+            "four-402-l03",
+            "four-397-l02"
           ]
         },
         {
@@ -2825,16 +2825,16 @@
           "exercises": [
             "carrier-eat",
             "meat-words",
-            "four-430-l04",
-            "four-431-l06",
-            "four-456-l02",
+            "four-424-l04",
+            "four-425-l06",
+            "four-445-l02j",
             "carrier-drink",
-            "four-432-l04",
-            "four-434-l06",
-            "four-459-l02j",
+            "four-426-l04",
+            "four-428-l06",
+            "four-448-l02",
             "carrier-water",
-            "four-433-l04",
-            "four-437-l06"
+            "four-427-l04",
+            "four-430-l06"
           ]
         }
       ]
@@ -2972,6 +2972,55 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["paper", "two", "mai"],
+          "trains": "counter",
+          "meaning": {
+            "id": "Kertasnya dua lembar.",
+            "en": "There are two sheets of paper."
+          },
+          "tokens": ["かみ", "は", "に", "まい", "です"],
+          "distractors": ["たべます"],
+          "key": "palm-456-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["you", "japanese"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはにほんじんじゃないです",
+          "choices": [
+            {
+              "id": "Kamu bukan orang Jepang.",
+              "en": "You aren’t a Japanese person."
+            },
+            {
+              "id": "Kamu bukan pelajar asing.",
+              "en": "You aren’t a foreign student."
+            },
+            {
+              "id": "Kamu adalah orang Jepang.",
+              "en": "You are a Japanese person."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-457-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meal"],
+          "meaning": {
+            "id": "nasi",
+            "en": "cooked rice"
+          },
+          "choices": ["ごはん", "とりにく", "ぎゅうにく"],
+          "answer": 0,
+          "key": "palm-469-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["pen", "ippon"],
           "trains": "counter",
           "meaning": {
@@ -2980,73 +3029,54 @@
           },
           "tokens": ["ペン", "は", "いっぽん", "です"],
           "distractors": ["のみます"],
-          "key": "palm-462-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "exchange"],
-          "trains": "identity",
-          "choiceTrains": ["deny", "deny"],
-          "meaning": {
-            "id": "Saya adalah pelajar asing.",
-            "en": "I am a foreign student."
-          },
-          "choices": [
-            "わたしはりゅうがくせいです",
-            "わたしはせんせいじゃないです",
-            "わたしはりゅうがくせいじゃないです"
-          ],
-          "answer": 0,
-          "key": "palm-464-l04"
+          "key": "palm-458-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["who-polite"],
-          "trains": "ask",
-          "choiceTrains": ["ask", "ask"],
-          "jp": "どなたですか",
+          "words": ["you", "indonesian"],
+          "trains": "deny",
+          "choiceTrains": ["deny", "identity"],
+          "jp": "あなたはインドネシアじんじゃないです",
           "choices": [
             {
-              "id": "Siapa orangnya? (sopan)",
-              "en": "Who is it? (polite)"
+              "id": "Kamu bukan orang Indonesia.",
+              "en": "You aren’t an Indonesian person."
             },
             {
-              "id": "Apakah kamu makan bekal?",
-              "en": "Do you eat a boxed lunch?"
+              "id": "Kamu bukan pelajar asing.",
+              "en": "You aren’t a foreign student."
             },
             {
-              "id": "Apakah kamu makan kari?",
-              "en": "Do you eat curry?"
+              "id": "Kamu adalah orang Indonesia.",
+              "en": "You are an Indonesian person."
             }
           ],
           "answer": 0,
-          "key": "palm-465-l03"
+          "key": "palm-459-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["friend", "student"],
-          "trains": "also",
-          "choiceTrains": ["relation", "ask"],
-          "jp": "ともだちもがくせいです",
-          "choices": [
-            {
-              "id": "Teman saya juga mahasiswa.",
-              "en": "My friend is a college student too."
-            },
-            {
-              "id": "Dia adalah teman Rina.",
-              "en": "They are Rina’s friend."
-            },
-            {
-              "id": "Ya, saya adalah mahasiswa.",
-              "en": "Yes, I am a college student."
-            }
-          ],
+          "words": ["tea"],
+          "trains": "only",
+          "choiceTrains": ["only", "object"],
+          "jp": "おちゃだけください",
+          "choices": ["おちゃだけください", "みずだけください", "おちゃをのみます"],
           "answer": 0,
-          "key": "palm-463-l02"
+          "key": "palm-467-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meat"],
+          "meaning": {
+            "id": "daging",
+            "en": "meat"
+          },
+          "choices": ["にく", "とりにく", "りょうり"],
+          "answer": 0,
+          "key": "palm-475-l04"
         },
         {
           "kind": "drill",
@@ -3059,38 +3089,7 @@
           },
           "tokens": ["えんぴつ", "は", "さんぼん", "です"],
           "distractors": ["ごはん"],
-          "key": "palm-466-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "japanese"],
-          "trains": "identity",
-          "choiceTrains": ["masu", "deny"],
-          "meaning": {
-            "id": "Saya adalah orang Jepang.",
-            "en": "I am a Japanese person."
-          },
-          "choices": [
-            "わたしはにほんじんです",
-            "わたしはのみます",
-            "わたしはにほんじんじゃないです"
-          ],
-          "answer": 0,
-          "key": "palm-468-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["student", "futari"],
-          "trains": "people",
-          "meaning": {
-            "id": "Mahasiswanya dua orang.",
-            "en": "There are two students."
-          },
-          "tokens": ["がくせい", "は", "ふたり", "です"],
-          "distractors": ["のむ"],
-          "key": "palm-470-l06"
+          "key": "palm-460-l06"
         }
       ],
       "sessions": [
@@ -3099,15 +3098,16 @@
           "exercises": [
             "palm-masu",
             "palm-listen",
-            "palm-462-l06",
-            "palm-464-l04",
-            "palm-465-l03",
+            "palm-456-l06",
+            "palm-457-l03",
+            "palm-469-l04",
             "palm-object",
-            "palm-463-l02",
-            "palm-466-l06",
-            "palm-468-l04",
+            "palm-458-l06",
+            "palm-459-l03",
+            "palm-467-l02j",
             "palm-ask",
-            "palm-470-l06"
+            "palm-475-l04",
+            "palm-460-l06"
           ]
         }
       ]
@@ -3289,29 +3289,29 @@
           },
           "choices": ["コーヒーをのみますか", "おべんとうをたべますか", "コーヒーをふたつください"],
           "answer": 0,
-          "key": "review-494-l04"
+          "key": "review-488-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["fish"],
-          "jp": "さかな",
+          "words": ["meat"],
+          "jp": "にく",
           "choices": [
             {
-              "id": "ikan",
-              "en": "fish"
+              "id": "daging",
+              "en": "meat"
             },
             {
               "id": "daging ayam",
               "en": "chicken"
             },
             {
-              "id": "daging babi",
-              "en": "pork"
+              "id": "masakan",
+              "en": "cooking"
             }
           ],
           "answer": 0,
-          "key": "review-501-l03"
+          "key": "review-495-l03"
         },
         {
           "kind": "drill",
@@ -3324,19 +3324,19 @@
           },
           "tokens": ["コーヒー", "を", "のみます", "か"],
           "distractors": ["たべる"],
-          "key": "review-496-l06"
+          "key": "review-490-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["meal"],
+          "words": ["fish"],
           "meaning": {
-            "id": "nasi",
-            "en": "cooked rice"
+            "id": "ikan",
+            "en": "fish"
           },
-          "choices": ["ごはん", "とりにく", "ぎゅうにく"],
+          "choices": ["さかな", "とりにく", "ぶたにく"],
           "answer": 0,
-          "key": "review-500-l04"
+          "key": "review-494-l04"
         },
         {
           "kind": "drill",
@@ -3358,7 +3358,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-502-l02"
+          "key": "review-496-l02"
         }
       ],
       "sessions": [
@@ -3369,18 +3369,18 @@
             "review-words-verbs",
             "review-listen",
             "review-words-staples",
-            "review-494-l04",
+            "review-488-l04",
             "review-words-fresh",
-            "review-501-l03",
+            "review-495-l03",
             "review-words-meals",
-            "review-496-l06",
+            "review-490-l06",
             "review-words-dishes",
             "review-object",
             "review-words-table",
-            "review-500-l04",
+            "review-494-l04",
             "review-ask",
             "review-words-meats",
-            "review-502-l02"
+            "review-496-l02"
           ]
         }
       ]

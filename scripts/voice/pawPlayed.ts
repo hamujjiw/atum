@@ -4,7 +4,8 @@
 import type { Question } from '@/domain/content'
 import { paw01 } from '@/domain/paw01'
 import { paw02 } from '@/domain/paw02'
-import { coursePawWords, pawCourse } from '@/domain/pawCourse'
+import { coursePawWords } from '@/domain/pawCourse'
+import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
 import { coursePawQuestions, paw01Questions, paw02Questions } from '@/screens/lesson/pawQuestions'
 
 export interface PlayedText {
