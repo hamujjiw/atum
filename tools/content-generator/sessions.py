@@ -14,7 +14,7 @@ import math
 import os
 import re
 
-from pawkit import KNOWN, KNOWN_SPELLINGS, TEMPLATES, text
+from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
 BASE = {'one': 3, 'two': 3, 'three': 3, 'four': 2, 'palm': 1, 'review': 1}
@@ -106,11 +106,39 @@ def _lcs_ratio(a, b):
     return row[-1] / max(len(a), len(b))
 
 
+# Kata jawab dan kata ganti orang tidak membuat dua kalimat mirip: はい、たべます dan はい、がくせいです beda pola dan
+# predikat sama sekali (G44 poin 2).
+WEAK_WORDS = {'yes', 'no', 'yeah', 'cas-yes', 'cas-no', 'self', 'you'}
+
+
+YES_WORDS = {'yes', 'yeah', 'cas-yes'}
+NO_WORDS = {'no', 'cas-no'}
+
+
+def polarity(line):
+    words = set(line.get('words', []))
+    jp = line['jp']
+    if words & YES_WORDS and jp.startswith(('はい', 'ええ', 'うん')):
+        return 'yes'
+    if words & NO_WORDS and jp.startswith(('いいえ', 'ううん')):
+        return 'no'
+    return None
+
+
+def yes_no_flip(a, b):
+    """Jawaban pendek berlawanan tanpa kata isi (はい、いいですよ / いいえ、だめです) tetap pasangan yang adil."""
+    pa, pb = polarity(a), polarity(b)
+    return bool(pa and pb and pa != pb and not set(content_keys(a)) - WEAK_WORDS
+                and not set(content_keys(b)) - WEAK_WORDS)
+
+
 def similar_lines(a, b):
     """G44: pengecoh mirip jawabannya (pola sama, berbagi kata, atau teks hampir sama)."""
     if a.get('pattern') and a.get('pattern') == b.get('pattern'):
         return True
-    if set(a.get('words', [])) & set(b.get('words', [])):
+    if (set(a.get('words', [])) & set(b.get('words', []))) - WEAK_WORDS:
+        return True
+    if yes_no_flip(a, b):
         return True
     return _lcs_ratio(a['jp'], b['jp']) >= SIMILAR
 
@@ -125,6 +153,7 @@ TIME_EN = re.compile(r"\b(day|days|week|month|year|morning|noon|afternoon|evenin
 FORM_ENDINGS = sorted(['ませんでした', 'ましょうか', 'ましょう', 'ました', 'ません', 'ますか', 'ます', 'なかった', 'ないで',
                        'ない', 'たかった', 'たいです', 'たい', 'ています', 'ている', 'ていた', 'てください', 'でください',
                        'すぎます', 'すぎる', 'そうです', 'そう', 'やすい', 'にくい', 'ければ', 'れば', 'えば', 'たら', 'だら',
+                       'ても', 'でも',
                        'られます', 'られる', 'させます', 'させる', 'ろ', 'て', 'で', 'た', 'だ', 'う', 'る', 'く', 'い'],
                       key=len, reverse=True)
 
@@ -140,20 +169,24 @@ def same_verb_or_form(a, b):
     return ja[:2] == jb[:2] or (form_of(ja) != '' and form_of(ja) == form_of(jb))
 
 
+ADJECTIVE_KEYS = frozenset(json.load(open(os.path.join(os.path.dirname(__file__), 'kelas_kata.json')))['adjective'])
+
+
 def word_class(word):
     """G44: kelas kata kasar untuk pengecoh soal kata (penanda pola, bentuk, kata tanya, waktu, kerja, sifat, benda)."""
     mid, en, key = word['meaning']['id'], word['meaning']['en'].lower(), word['key']
-    if '...' in mid or '…' in mid or '...' in en or '…' in en:
-        return 'marker'
+    # Bentuk kata kerja (はらわなくても, …いいです) tetap bentuk walau artinya memakai elipsis.
     if word.get('form'):
         return 'form'
+    if '...' in mid or '…' in mid or '...' in en or '…' in en:
+        return 'marker'
     if word['jp'] in QUESTION_JP or en.split(' ')[0] in ('what', 'when', 'where', 'who', 'how', 'which', 'why'):
         return 'question'
     if key.endswith('-t') or TIME_EN.search(en):
         return 'time'
     if en.startswith('to ') or key.endswith('-v'):
         return 'verb'
-    if key.endswith('-a') or key.endswith('-na'):
+    if key.endswith('-a') or key.endswith('-na') or key in ADJECTIVE_KEYS:
         return 'adjective'
     return 'noun'
 
@@ -300,7 +333,7 @@ CONTENT_CLASSES = ('noun', 'time')
 
 
 def _forms(key):
-    entry = KNOWN.get(key)
+    entry = KNOWN.get(key) or NAMES.get(key)
     if not entry:
         return []
     return [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
@@ -327,7 +360,7 @@ def is_content(entry):
 
 
 def content_keys(line):
-    return [k for k in line.get('words', []) if k in KNOWN and is_content(KNOWN[k])]
+    return [k for k in line.get('words', []) if (entry := KNOWN.get(k) or NAMES.get(k)) and is_content(entry)]
 
 
 def fair_pair(answer, candidates):
@@ -476,6 +509,8 @@ def _norm(text):
     return text
 
 
+FIXED_NEGATIVES = ('なければなりません', 'なければいけません', 'なくてはなりません', 'なくてはいけません', 'てはいけません',
+                   'ではいけません', 'かもしれません')
 I_ADJ_ENDINGS = ('くなかったです', 'かったです', 'くないです', 'いです')
 NOUN_ENDINGS = ('じゃなかったです', 'じゃないです', 'でした', 'です')
 
@@ -497,6 +532,9 @@ def answer_variants(item, paw):
         add(variant + ka + mark)
     # Kalimat tanya tidak diberi varian waktu/sangkal: ませんか ajakan, bukan sangkal.
     if body.endswith('いいです') or ka:
+        return out
+    # Ungkapan sangkal tetap tidak punya bentuk positif (かえさなければなります, ふるかもしれます).
+    if body.endswith(FIXED_NEGATIVES):
         return out
     # 〜いです bisa kata sifat い (たかいです) atau kata benda (がくせいです), jadi tidak diberi varian bentuk.
     if body.endswith('いです') and not body.endswith(('くないです', 'じゃないです')):
@@ -548,8 +586,14 @@ def tokens_of(line):
     return out
 
 
-def reorders(tokens):
-    """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat."""
+def reorders(tokens, line=None):
+    """Urutan lain yang sama benarnya: frasa berpartikel di antara topik dan predikat boleh bertukar tempat, hanya di
+    dalam klausa terakhir. Kepingan tidak pernah dipindah melewati klausa bawahan (〜たあとで、/〜て、/〜かわりに、), dan
+    frasa yang berintikan kata kerja atau kata sifat (〜てから tanpa koma) tidak dipindah."""
+    cut = max((i for i, token in enumerate(tokens) if '、' in token), default=-1)
+    prefix, tokens = list(tokens[:cut + 1]), list(tokens[cut + 1:])
+    verbal = {KNOWN[k]['jp'] for k in (line or {}).get('words', [])
+              if k in KNOWN and word_class(KNOWN[k]) in ('verb', 'form', 'adjective')}
     phrases, current = [], []
     for token in tokens:
         current.append(token)
@@ -559,7 +603,9 @@ def reorders(tokens):
     head = [phrases.pop(0)] if phrases and phrases[0][-1] in ('は', 'も') else []
     if len(phrases) < 2 or len(phrases) > 5:
         return []
-    fixed = [t for phrase in head for t in phrase]
+    if any(t in verbal for phrase in phrases for t in phrase[:-1]):
+        return []
+    fixed = prefix + [t for phrase in head for t in phrase]
     out = []
     for order in itertools.permutations(phrases):
         if list(order) != phrases:
@@ -761,6 +807,10 @@ class Builder:
                 continue
             answer = exercise['choices'][0]
             used = {line['jp'] for choice in exercise['choices'] for line in choice}
+            # Kalimat pengecoh karangan ini sendiri (はい、いいですよ) juga boleh dipakai ulang.
+            known_jp = {line['jp'] for line in lines}
+            candidates_all = lines + [line for choice in exercise['choices'][1:] for line in choice
+                                      if line['jp'] not in known_jp and line.get('meaning')]
             meanings = {sense(line['meaning']['id']) for line in answer}
             kept = [answer]
             for choice in exercise['choices'][1:]:
@@ -775,7 +825,7 @@ class Builder:
                     if similar_lines(resolved(target), resolved(line)):
                         fixed.append(line)
                         continue
-                    pick = next((other for other in sorted(lines, key=lambda o: o.get('pattern') != target.get('pattern'))
+                    pick = next((other for other in sorted(candidates_all, key=lambda o: o.get('pattern') != target.get('pattern'))
                                  if other['jp'] not in used and sense(other['meaning']['id']) not in meanings
                                  and similar_lines(target, other)), None)
                     if not pick:
@@ -793,14 +843,14 @@ class Builder:
 
                 def swap_for(target, taken, shortest=False):
                     # Pola sama dulu lalu terjemahan yang lebih pendek, atau terpendek saja.
-                    order = sorted(lines, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
+                    order = sorted(candidates_all, key=lambda o: (False if shortest else o.get('pattern') != target.get('pattern'),
                                                          len(o['meaning']['id'])))
                     return next((o for o in order
                                  if o['jp'] not in taken and sense(o['meaning']['id']) not in meanings
                                  and similar_lines(target, o) and not tense_only(target, o)), None)
 
                 if len(answer) == 1:
-                    candidates = [o for o in sorted(lines, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
+                    candidates = [o for o in sorted(candidates_all, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
                                   if o['jp'] != answer[0]['jp'] and sense(o['meaning']['id']) not in meanings
                                   and similar_lines(answer[0], o)]
                     pair = fair_pair(answer[0], candidates)
@@ -1127,7 +1177,7 @@ class Builder:
         if kind == 'L06':
             if len(tokens) < 3 or ''.join(tokens) != jp:
                 return None
-            orders = reorders(tokens)
+            orders = reorders(tokens, item)
             decoy = self.decoy(item, tokens, pool, shift)
             if not decoy:
                 return None
