@@ -385,8 +385,6 @@ for (const chat of read('chats.json').chats) {
 // Ritme kegiatan per tahap (PRD Tegami 5.3): unit pertama tahap hanya ngobrol dan unit kedua hanya cerita.
 const storyUnits = new Set(read('stories.json').stories.map((story) => story.unit))
 for (const stage of stagesJson.stages) {
-  // Obrolan dan cerita Kobe dipasang di langkah B14; sampai saat itu tahapnya belum ikut ritme.
-  if (stage.city === 'kobe') continue
   stage.units.forEach((unit, index) => {
     const wantChat = index === 0
     const wantStory = index === 1

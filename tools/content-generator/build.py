@@ -112,6 +112,8 @@ def run_specs():
     importlib.import_module('stories2')
     for name in KOTA4:
         importlib.import_module(name)
+    importlib.import_module('chats4')
+    importlib.import_module('stories4')
 
 
 def dump(path, data):
