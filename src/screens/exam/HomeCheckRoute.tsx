@@ -15,7 +15,7 @@ import {
   pawNumberOf,
   type HomeLevel,
 } from '@/domain/homeCheck'
-import { allMapPaws, pawMapDone, type PawMapCity } from '@/domain/pawMap'
+import { allMapPaws, nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -204,11 +204,11 @@ export function HomeCheckRoute() {
     )
   const groups = homeGroups(course, level)
   const cities = [...new Set(groups.map((group) => group.city))]
-  // Bawaannya kota yang sedang dijalani: kota pertama yang petanya belum selesai.
+  // Bawaannya kota yang sedang dijalani: kota pertama yang masih punya Paw belum lulus.
   const city =
     chosenCity && cities.includes(chosenCity)
       ? chosenCity
-      : (cities.find((entry) => !pawMapDone(progress, entry)) ?? cities.at(-1))
+      : (cities.find((entry) => nextIncompletePawId(progress, entry)) ?? cities.at(-1))
   return (
     <div className={styles.screen}>
       {header}

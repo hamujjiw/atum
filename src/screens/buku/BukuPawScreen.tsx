@@ -8,7 +8,7 @@ import {
   readDownloadedBukuPaws,
   watermarkText,
 } from '@/domain/bukuPaw'
-import { pawMapDone, type PawMapCity } from '@/domain/pawMap'
+import { nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -38,10 +38,10 @@ export function BukuPawScreen() {
       ),
     [allGroups],
   )
-  // Bawaannya kota yang sedang dijalani: kota pertama yang petanya belum selesai.
+  // Bawaannya kota yang sedang dijalani: kota pertama yang masih punya Paw belum lulus.
   const [city, setCity] = useState<PawMapCity>(
     () =>
-      cities.find(({ value }) => !pawMapDone(progress, value))?.value ??
+      cities.find(({ value }) => nextIncompletePawId(progress, value))?.value ??
       cities.at(-1)?.value ??
       'fukuoka',
   )

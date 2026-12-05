@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { Button, Icon, IconButton, Jp } from '@/components/ui'
 import { bukuPawManifestById, type BukuPawVocabItem } from '@/domain/bukuPaw'
-import { useDemoTools } from '@/hooks/useAdmin'
+import { useHomeLearningOpen } from '@/hooks/useAdmin'
 import { audioService } from '@/services'
 import { localeService, type Locale } from '@/services/local/localeService'
 import { t as enStrings } from '@/strings/en'
@@ -20,7 +20,7 @@ export function ListenBookScreen() {
   const { hash } = useLocation()
   const entry = bukuPawManifestById(pawId)
   // Buku Paw sedang dikunci (RequireHomeLearning), jadi tombol Semua buku hanya untuk admin dan mode demo.
-  const booksOpen = useDemoTools()
+  const booksOpen = useHomeLearningOpen()
   const locale: Locale = localeService.explicitLocale === 'en' ? 'en' : 'id'
   const copy = locale === 'en' ? enStrings.bukuPaw : idStrings.bukuPaw
 

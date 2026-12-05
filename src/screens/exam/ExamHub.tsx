@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
 import { Button, Icon } from '@/components/ui'
-import { useDemoTools } from '@/hooks/useAdmin'
+import { useHomeLearningOpen } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { t } from '@/strings'
 import styles from './ExamHub.module.css'
@@ -11,7 +11,7 @@ export function ExamHub() {
   const navigate = useNavigate()
   const { progress } = useAppState()
   // Belajar di rumah dikunci dulu, kecuali untuk admin dan mode demo (RequireHomeLearning).
-  const homeOpen = useDemoTools()
+  const homeOpen = useHomeLearningOpen()
   const practice = practiceList(progress)
   const practiceOpen = practice.filter((entry) => entry.open)
   const practiceCities = [
