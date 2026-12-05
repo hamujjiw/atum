@@ -1,4 +1,5 @@
 import { expect, type Page } from './base.ts'
+import { dialogName } from './dialogName.ts'
 import { paw01, pawWords } from '../../src/domain/paw01.ts'
 import { t } from '../../src/strings/id.ts'
 import { answerDrill, leaveSummary } from './pawDrill.ts'
@@ -31,10 +32,12 @@ const question01 = (step: string, key: string) =>
   step01(step).exercises.find((question) => question.key === key)!
 
 const meaning = (line: Line) => t.paw01[line.pattern](pawWords[line.predicate]!.meaning.id)
-export const readAnswer = (question: Exercise) => {
+export const readLines = (question: Exercise) => {
   if (question.kind !== 'read' && question.kind !== 'listen') throw new Error(question.key)
-  return question.choices[question.answer]!.map((line) => meaning(line as Line)).join(' / ')
+  return question.choices[question.answer]!.map((line) => meaning(line as Line))
 }
+/** Jawaban soal baca satu kalimat; soal dialog memakai `readLines` (tiap kalimat di barisnya sendiri, G46). */
+export const readAnswer = (question: Exercise) => readLines(question).join(' ')
 
 /** Kartu kata sesi; kartu pola dilewati pemanggil. */
 export async function teach01(
@@ -68,7 +71,7 @@ export async function checkAnswer01(page: Page, step: string, key: string) {
   } else {
     if (question.kind === 'drill') await answerDrill(page, question)
     else if (question.kind === 'write') await page.getByRole('textbox').fill(writes[key]!)
-    else await button(page, readAnswer(question)).click()
+    else await page.getByRole('button', { name: dialogName(readLines(question)) }).click()
     await button(page, 'Periksa').click()
     await expect(page.getByRole('status').filter({ hasText: praise })).toBeVisible()
   }

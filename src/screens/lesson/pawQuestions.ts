@@ -7,6 +7,7 @@ import {
   type CoursePaw,
   type CoursePawStep,
 } from '@/domain/pawCourse'
+import { DIALOG_BREAK, dialogText } from '@/domain/dialog'
 import { drillQuestion } from '@/domain/pawDrill'
 import { localeService } from '@/services/local/localeService'
 import { t } from '@/strings'
@@ -53,7 +54,7 @@ export function paw01Questions(step: PawStep): Question[] {
         pairs: question.words.map((key) => [pawWords[key]!.jp, local(pawWords[key]!.meaning)]),
       }
     }
-    const choices = question.choices.map((lines) => lines.map(pawMeaning).join(' / '))
+    const choices = question.choices.map((lines) => lines.map(pawMeaning).join(DIALOG_BREAK))
     const answer = choices[question.answer]!
     const lines = question.lines.map(pawLine)
     const items = [...new Set(question.lines.map((line) => pawWordId(line.predicate)))]
@@ -75,7 +76,7 @@ export function paw01Questions(step: PawStep): Question[] {
           instruction: t.paw01.read,
           choices,
           answer,
-          prompt: { jp: joinLines(lines) },
+          prompt: { jp: dialogText(lines) },
         }
   })
 }
@@ -122,7 +123,7 @@ export function paw02Questions(step: Paw02Step): Question[] {
       }
     }
     const choices = question.choices.map((lines) =>
-      lines.map(({ meaning }) => local(meaning)).join(' / '),
+      lines.map(({ meaning }) => local(meaning)).join(DIALOG_BREAK),
     )
     const words = [...new Set(question.lines.flatMap(({ words }) => words))]
     const common = {
@@ -144,7 +145,7 @@ export function paw02Questions(step: Paw02Step): Question[] {
           ...common,
           type: 'L03',
           instruction: t.paw01.read,
-          prompt: { jp: joinLines(lines) },
+          prompt: { jp: dialogText(lines) },
         }
   })
 }
@@ -191,7 +192,7 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
       }
     }
     const choices = question.choices.map((lines) =>
-      lines.map(({ meaning }) => local(meaning)).join(' / '),
+      lines.map(({ meaning }) => local(meaning)).join(DIALOG_BREAK),
     )
     const words = [...new Set(question.lines.flatMap(({ words }) => words))]
     const common = {
@@ -213,7 +214,7 @@ export function coursePawQuestions(paw: CoursePaw, step: CoursePawStep): Questio
           ...common,
           type: 'L03',
           instruction: t.paw01.read,
-          prompt: { jp: joinLines(lines) },
+          prompt: { jp: dialogText(lines) },
         }
   })
 }

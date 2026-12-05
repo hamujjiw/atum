@@ -161,7 +161,7 @@ async function expectPawQuestion(page: Page) {
   const choices = page.getByRole('group').getByRole('button')
   await expect(choices.first()).toBeVisible()
   for (const choice of await choices.allInnerTexts())
-    for (const part of choice.split(' / ')) expect(pawText, part).toContain(part.trim())
+    for (const part of choice.split(/ \/ |\n/u)) expect(pawText, part).toContain(part.trim())
 }
 
 test('akun yang hanya menuntaskan Paw: ujian Fukuoka di peta menguji isi Paw', async ({ page }) => {

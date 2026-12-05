@@ -1,4 +1,5 @@
 import { expect, test, type Page } from './base'
+import { dialogName } from './dialogName.ts'
 import { accountState } from './accounts'
 import { coursePawWords, gradeCoursePawWrite, type CoursePaw } from '../../src/domain/pawCourse'
 // Tes memutar soal lengkap tiap Paw, bukan ringkasan indeks yang dimuat aplikasi sejak awal.
@@ -180,7 +181,11 @@ for (const paw of only) {
           } else if (q.kind === 'carrier') {
             await button(page, coursePawWords[q.target]!.meaning.id).click()
           } else {
-            await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+            await page
+              .getByRole('button', {
+                name: dialogName(q.choices[0]!.map(({ meaning }) => meaning.id)),
+              })
+              .click()
           }
           await check()
           await expect(page.getByText('Belum tepat.', { exact: true })).toHaveCount(0)
