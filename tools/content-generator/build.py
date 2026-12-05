@@ -62,7 +62,7 @@ from paw33 import PAW33  # noqa: E402
 from paw34 import PAW34  # noqa: E402
 from paw35 import PAW35  # noqa: E402
 from paw36 import PAW36  # noqa: E402
-from sessions import add_sessions  # noqa: E402
+from sessions import add_sessions, trim_to_ranges, type_ranges  # noqa: E402
 from n5.kanji import KANJI as N5_KANJI, NEW_ITEMS as N5_NEW_ITEMS, apply as apply_n5_kanji  # noqa: E402
 from n4.batch3 import build_okayama_all, build_ticket_kobe  # noqa: E402
 from n4.kanji_okayama import KANJI as N4_OKAYAMA_KANJI, apply as apply_n4_okayama_kanji  # noqa: E402
@@ -307,6 +307,10 @@ def write(root):
     okayama_paws = build_okayama24(with_sessions=True, assume_clips=True)
     global OKAYAMA24_KANJI_PAW
     OKAYAMA24_KANJI_PAW = {c['char']: int(p['id'][4:]) for p in okayama_paws for c in p['carriers']}
+    # Soal yang dibuang G44 tidak boleh membuat proporsi jenis soal Okayama keluar rentang pengecualiannya.
+    okayama_ranges = type_ranges('okayama')
+    for paw in okayama_paws:
+        trim_to_ranges(paw, okayama_ranges)
     bad = [(paw['id'], *item) for paw in [*paws, *okayama_paws] for item in mislabeled(paw)]
     if bad:
         raise SystemExit('Label pola tidak dipakai kalimatnya:\n' + '\n'.join('  '.join(row) for row in bad))

@@ -584,70 +584,20 @@
             [
               {
                 "pattern": "temoii",
-                "words": ["this-n", "book", "borrow-te"],
-                "jp": "このほんをかりてもいいですか",
-                "meaning": {
-                  "id": "Bolehkah saya meminjam buku ini?",
-                  "en": "May I borrow this book?"
-                }
-              },
-              {
-                "pattern": null,
-                "words": ["yes"],
-                "jp": "はい、いいですよ",
-                "meaning": {
-                  "id": "Ya, boleh.",
-                  "en": "Yes, go ahead."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "perm-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "temoii",
-              "words": ["this-n", "pen", "use-te"],
-              "jp": "このペンをつかってもいいですか",
-              "meaning": {
-                "id": "Bolehkah saya memakai pena ini?",
-                "en": "May I use this pen?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "temoii",
-                "words": ["this-n", "pen", "use-te"],
-                "jp": "このペンをつかってもいいですか",
-                "meaning": {
-                  "id": "Bolehkah saya memakai pena ini?",
-                  "en": "May I use this pen?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "temoii",
-                "words": ["here", "enter-te"],
-                "jp": "ここにはいってもいいですか",
-                "meaning": {
-                  "id": "Bolehkah saya masuk ke sini?",
-                  "en": "May I enter here?"
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "temoii",
                 "words": ["here", "photo", "take-photo-te"],
                 "jp": "ここでしゃしんをとってもいいですか",
                 "meaning": {
                   "id": "Bolehkah saya memotret di sini?",
                   "en": "May I take photos here?"
+                }
+              },
+              {
+                "pattern": null,
+                "words": ["yes", "rain"],
+                "jp": "はい、あめでした",
+                "meaning": {
+                  "id": "Ya, hujan.",
+                  "en": "Yes, it rained."
                 }
               }
             ]
@@ -695,20 +645,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["window", "open-te"],
-          "jp": "まどをあけてください",
+          "words": ["chotto", "wait-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "te-kudasai"],
+          "jp": "ちょっとまってください",
           "choices": [
             {
-              "id": "Tolong buka jendelanya.",
-              "en": "Please open the window."
+              "id": "Tolong tunggu sebentar.",
+              "en": "Please wait a moment."
             },
             {
-              "id": "Tolong nyalakan TV-nya.",
-              "en": "Please turn on the TV."
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
             },
             {
-              "id": "Tolong matikan TV-nya.",
-              "en": "Please turn off the TV."
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
             }
           ],
           "answer": 0,
@@ -716,8 +668,22 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["window", "open-te"],
+          "trains": "te-kudasai",
+          "meaning": {
+            "id": "Tolong buka jendelanya.",
+            "en": "Please open the window."
+          },
+          "tokens": ["まど", "を", "あけて", "ください"],
+          "distractors": ["おす"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["door", "close-te"],
+          "trains": "te-kudasai",
           "meaning": {
             "id": "Tolong tutup pintunya.",
             "en": "Please close the door."
@@ -752,76 +718,33 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["ticket", "show-te"],
-          "meaning": {
-            "id": "Tolong perlihatkan tiketnya.",
-            "en": "Please show your ticket."
-          },
-          "tokens": ["きっぷ", "を", "みせて", "ください"],
-          "distractors": ["かりる"],
-          "key": "one-16-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["borrow-v"],
-          "jp": "かりる",
+          "words": ["here", "name", "write-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "de-lang"],
+          "jp": "ここになまえをかいてください",
           "choices": [
             {
-              "id": "meminjam",
-              "en": "to borrow"
+              "id": "Tolong tulis namamu di sini.",
+              "en": "Please write your name here."
             },
             {
-              "id": "duduk",
-              "en": "to sit"
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
             },
             {
-              "id": "menyalakan",
-              "en": "to turn on"
+              "id": "Saya menulis nama dengan katakana.",
+              "en": "I write my name in katakana."
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["window", "open-te"],
-          "jp": "まどをあけてください",
-          "choices": [
-            {
-              "id": "Tolong buka jendelanya.",
-              "en": "Please open the window."
-            },
-            {
-              "id": "Tolong nyalakan TV-nya.",
-              "en": "Please turn on the TV."
-            },
-            {
-              "id": "Tolong matikan TV-nya.",
-              "en": "Please turn off the TV."
-            }
-          ],
-          "answer": 0,
-          "key": "one-03-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["door", "close-te"],
-          "meaning": {
-            "id": "Tolong tutup pintunya.",
-            "en": "Please close the door."
-          },
-          "tokens": ["ドア", "を", "しめて", "ください"],
-          "distractors": ["かりる"],
-          "key": "one-09-l06"
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["ticket", "show-te"],
+          "trains": "te-kudasai",
           "meaning": {
             "id": "Tolong perlihatkan tiketnya.",
             "en": "Please show your ticket."
@@ -831,6 +754,43 @@
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-11-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["chotto", "wait-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "te-kudasai"],
+          "jp": "ちょっとまってください",
+          "choices": [
+            {
+              "id": "Tolong tunggu sebentar.",
+              "en": "Please wait a moment."
+            },
+            {
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
+            },
+            {
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "meaning": {
+            "id": "Tolong tutup pintunya.",
+            "en": "Please close the door."
+          },
+          "tokens": ["ドア", "を", "しめて", "ください"],
+          "distractors": ["かりる"],
+          "key": "one-09-l06"
         },
         {
           "kind": "drill",
@@ -857,6 +817,282 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["here", "name", "write-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "de-lang"],
+          "jp": "ここになまえをかいてください",
+          "choices": [
+            {
+              "id": "Tolong tulis namamu di sini.",
+              "en": "Please write your name here."
+            },
+            {
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
+            },
+            {
+              "id": "Saya menulis nama dengan katakana.",
+              "en": "I write my name in katakana."
+            }
+          ],
+          "answer": 0,
+          "key": "one-10-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ticket", "show-te"],
+          "trains": "te-kudasai",
+          "meaning": {
+            "id": "Tolong perlihatkan tiketnya.",
+            "en": "Please show your ticket."
+          },
+          "tokens": ["きっぷ", "を", "みせて", "ください"],
+          "distractors": ["かりる"],
+          "key": "one-16-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chotto", "break-n", "do-te"],
+          "trains": "te-kudasai",
+          "meaning": {
+            "id": "Silakan istirahat sejenak.",
+            "en": "Please take a short break."
+          },
+          "tokens": ["ちょっと", "きゅうけい", "を", "して", "ください"],
+          "distractors": ["かりる"],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["chotto", "wait-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "te-kudasai"],
+          "meaning": {
+            "id": "Tolong tunggu sebentar.",
+            "en": "Please wait a moment."
+          },
+          "choices": [
+            "ちょっとまってください",
+            "ここにすわってください",
+            "ちょっとてつだってください"
+          ],
+          "answer": 0,
+          "key": "one-50-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["info-desk", "teach-te"],
+          "trains": "te-kudasai",
+          "jp": "あんないじょでおしえてください",
+          "meaning": {
+            "id": "Tolong beri tahu di pusat informasi.",
+            "en": "Please tell me at the information desk."
+          },
+          "decoys": [
+            {
+              "id": "menggunakan",
+              "en": "to use"
+            }
+          ],
+          "key": "one-43-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["teacher", "song", "very", "skilled"],
+          "trains": "jouzu",
+          "meaning": {
+            "id": "Guru sangat pandai menyanyi.",
+            "en": "The teacher is very good at singing."
+          },
+          "before": "せんせい",
+          "after": "うたがとてもじょうずです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-52-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "sit-te"],
+          "trains": "te-form",
+          "jp": "ここにすわってください",
+          "meaning": {
+            "id": "Silakan duduk di sini.",
+            "en": "Please sit here."
+          },
+          "decoys": [
+            {
+              "id": "menggunakan",
+              "en": "to use"
+            }
+          ],
+          "key": "one-45-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["use-v"],
+          "meaning": {
+            "id": "menggunakan",
+            "en": "to use"
+          },
+          "choices": ["つかう", "てつだう", "つかれる"],
+          "answer": 0,
+          "key": "one-53-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["chotto", "wait-te"],
+          "trains": "te-form",
+          "meaning": {
+            "id": "Tolong tunggu sebentar.",
+            "en": "Please wait a moment."
+          },
+          "tokens": ["ちょっと", "まって", "ください"],
+          "distractors": ["かす"],
+          "key": "one-44-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "shop", "small", "customer", "many", "iru-masu"],
+          "trains": "desuga",
+          "meaning": {
+            "id": "Toko ini kecil, tetapi pelanggannya banyak.",
+            "en": "This shop is small, but there are many customers."
+          },
+          "before": "このみせ",
+          "after": "ちいさいですが、おきゃくさんがたくさんいます",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-56-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tv", "turn-off-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-kudasai", "te-kudasai"],
+          "meaning": {
+            "id": "Tolong matikan TV-nya.",
+            "en": "Please turn off the TV."
+          },
+          "choices": ["テレビをけしてください", "テレビをつけてください", "ドアをしめてください"],
+          "answer": 0,
+          "key": "one-54-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "name", "write-te"],
+          "trains": "te-form",
+          "meaning": {
+            "id": "Tolong tulis namamu di sini.",
+            "en": "Please write your name here."
+          },
+          "tokens": ["ここ", "に", "なまえ", "を", "かいて", "ください"],
+          "distractors": ["おす"],
+          "alternatives": [["なまえ", "を", "ここ", "に", "かいて", "ください"]],
+          "key": "one-46-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["station", "near-a", "quiet"],
+          "trains": "desuga",
+          "meaning": {
+            "id": "Dekat dengan stasiun, tetapi tenang.",
+            "en": "It is near the station, but quiet."
+          },
+          "before": "えき",
+          "after": "ちかいですが、しずかです",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "one-60-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["borrow-v"],
+          "meaning": {
+            "id": "meminjam",
+            "en": "to borrow"
+          },
+          "choices": ["かりる", "すわる", "つける"],
+          "answer": 0,
+          "key": "one-57-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya duduk di sini?",
+            "en": "May I sit here?"
+          },
+          "tokens": ["ここ", "に", "すわって", "もいいですか"],
+          "distractors": ["かりる"],
+          "key": "one-92-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "pen", "use-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya memakai pena ini?",
+            "en": "May I use this pen?"
+          },
+          "tokens": ["この", "ペン", "を", "つかって", "もいいですか"],
+          "distractors": ["つかいます"],
+          "key": "one-94-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tv", "turn-off-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "te-kudasai"],
+          "jp": "テレビをけしてください",
+          "choices": [
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            },
+            {
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
+            },
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "one-102-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["open-tr"],
+          "meaning": {
+            "id": "membuka (sesuatu)",
+            "en": "to open (something)"
+          },
+          "choices": ["あける", "かりる", "すわる"],
+          "answer": 0,
+          "key": "one-104-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["borrow-v"],
           "jp": "かりる",
           "choices": [
@@ -874,300 +1110,38 @@
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["chotto", "break-n", "do-te"],
-          "meaning": {
-            "id": "Silakan istirahat sejenak.",
-            "en": "Please take a short break."
-          },
-          "before": "ちょっときゅうけい",
-          "after": "してください",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-18-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["window", "open-te"],
-          "meaning": {
-            "id": "Tolong buka jendelanya.",
-            "en": "Please open the window."
-          },
-          "tokens": ["まど", "を", "あけて", "ください"],
-          "distractors": ["おす"],
-          "key": "one-42-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["station", "near-a", "quiet"],
-          "meaning": {
-            "id": "Dekat dengan stasiun, tetapi tenang.",
-            "en": "It is near the station, but quiet."
-          },
-          "before": "えき",
-          "after": "ちかいですが、しずかです",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-52-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ticket-office", "platform", "near", "aru-masu"],
-          "jp": "きっぷうりばはホームのちかくにあります",
-          "meaning": {
-            "id": "Loket tiket ada di dekat peron.",
-            "en": "The ticket office is near the platform."
-          },
-          "decoys": [
-            {
-              "id": "meminjamkan",
-              "en": "to lend"
-            }
-          ],
-          "key": "one-43-l06j"
+          "key": "one-105-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["use-v"],
-          "meaning": {
-            "id": "menggunakan",
-            "en": "to use"
-          },
-          "choices": ["つかう", "てつだう", "つかれる"],
-          "answer": 0,
-          "key": "one-53-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chotto", "break-n", "do-te"],
-          "meaning": {
-            "id": "Silakan istirahat sejenak.",
-            "en": "Please take a short break."
-          },
-          "tokens": ["ちょっと", "きゅうけい", "を", "して", "ください"],
-          "distractors": ["かりる"],
-          "key": "one-44-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["friend", "english-lang", "speak-masu"],
-          "meaning": {
-            "id": "Saya berbicara bahasa Inggris dengan teman.",
-            "en": "I speak in English with my friend."
-          },
-          "before": "ともだち",
-          "after": "えいごではなします",
-          "choices": ["と", "は", "も"],
-          "answer": 0,
-          "key": "one-56-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["info-desk", "teach-te"],
-          "jp": "あんないじょでおしえてください",
-          "meaning": {
-            "id": "Tolong beri tahu di pusat informasi.",
-            "en": "Please tell me at the information desk."
-          },
-          "decoys": [
-            {
-              "id": "menggunakan",
-              "en": "to use"
-            }
-          ],
-          "key": "one-45-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["window", "open-te"],
-          "meaning": {
-            "id": "Tolong buka jendelanya.",
-            "en": "Please open the window."
-          },
-          "choices": ["まどをあけてください", "テレビをつけてください", "テレビをけしてください"],
-          "answer": 0,
-          "key": "one-50-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["japanese-lang", "understand-masu"],
-          "meaning": {
-            "id": "Apakah kamu mengerti bahasa Jepang?",
-            "en": "Do you understand Japanese?"
-          },
-          "before": "にほんご",
-          "after": "わかりますか",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-60-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chotto", "wait-te"],
-          "meaning": {
-            "id": "Tolong tunggu sebentar.",
-            "en": "Please wait a moment."
-          },
-          "tokens": ["ちょっと", "まって", "ください"],
-          "distractors": ["かす"],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["door", "close-te"],
-          "meaning": {
-            "id": "Tolong tutup pintunya.",
-            "en": "Please close the door."
-          },
-          "choices": [
-            "ドアをしめてください",
-            "テレビをつけてください",
-            "あんないじょでおしえてください"
-          ],
-          "answer": 0,
-          "key": "one-54-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "word-n", "meaning-n", "understand-masu"],
-          "meaning": {
-            "id": "Saya mengerti arti kata ini.",
-            "en": "I understand the meaning of this word."
-          },
-          "before": "このことば",
-          "after": "いみがわかります",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "one-64-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "sit-te"],
-          "meaning": {
-            "id": "Bolehkah saya duduk di sini?",
-            "en": "May I sit here?"
-          },
-          "tokens": ["ここ", "に", "すわって", "もいいですか"],
-          "distractors": ["かりる"],
-          "key": "one-94-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "pen", "use-te"],
-          "meaning": {
-            "id": "Bolehkah saya memakai pena ini?",
-            "en": "May I use this pen?"
-          },
-          "tokens": ["この", "ペン", "を", "つかって", "もいいですか"],
-          "distractors": ["つかいます"],
-          "key": "one-96-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ticket", "show-te"],
-          "meaning": {
-            "id": "Tolong perlihatkan tiketnya.",
-            "en": "Please show your ticket."
-          },
-          "choices": [
-            "きっぷをみせてください",
-            "テレビをつけてください",
-            "ちょっときゅうけいをしてください"
-          ],
-          "answer": 0,
-          "key": "one-102-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["use-masu"],
-          "jp": "つかいます",
-          "choices": [
-            {
-              "id": "menggunakan (sopan)",
-              "en": "use (polite)"
-            },
-            {
-              "id": "meminjamkan (sopan)",
-              "en": "lend (polite)"
-            },
-            {
-              "id": "membantu (sopan)",
-              "en": "help (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-107-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["open-tr"],
           "meaning": {
-            "id": "membuka (sesuatu)",
-            "en": "to open (something)"
+            "id": "menggunakan (sopan)",
+            "en": "use (polite)"
           },
-          "choices": ["あける", "かりる", "すわる"],
+          "choices": ["つかいます", "かします", "てつだいます"],
           "answer": 0,
-          "key": "one-106-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["door", "close-te"],
-          "jp": "ドアをしめてください",
-          "choices": [
-            {
-              "id": "Tolong tutup pintunya.",
-              "en": "Please close the door."
-            },
-            {
-              "id": "Tolong nyalakan TV-nya.",
-              "en": "Please turn on the TV."
-            },
-            {
-              "id": "Tolong beri tahu di pusat informasi.",
-              "en": "Please tell me at the information desk."
-            }
-          ],
-          "answer": 0,
-          "key": "one-104-l03"
+          "key": "one-113-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["tv", "turn-off-te"],
+          "trains": "te-form",
           "meaning": {
             "id": "Tolong matikan TV-nya.",
             "en": "Please turn off the TV."
           },
           "tokens": ["テレビ", "を", "けして", "ください"],
           "distractors": ["かりる"],
-          "key": "one-100-l06"
+          "key": "one-96-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "photo", "take-photo-te"],
+          "trains": "temoii",
           "meaning": {
             "id": "Bolehkah saya memotret di sini?",
             "en": "May I take photos here?"
@@ -1175,41 +1149,50 @@
           "tokens": ["ここ", "で", "しゃしん", "を", "とって", "もいいですか"],
           "distractors": ["ひく"],
           "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "もいいですか"]],
-          "key": "one-129-l06"
+          "key": "one-127-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "name", "write-te"],
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
           "meaning": {
-            "id": "Tolong tulis namamu di sini.",
-            "en": "Please write your name here."
+            "id": "Tolong bantu sebentar.",
+            "en": "Please help me a moment."
           },
-          "tokens": ["ここ", "に", "なまえ", "を", "かいて", "ください"],
-          "distractors": ["おす"],
-          "alternatives": [["なまえ", "を", "ここ", "に", "かいて", "ください"]],
-          "key": "one-131-l06"
+          "tokens": ["ちょっと", "てつだって", "ください"],
+          "distractors": ["つかう"],
+          "key": "one-129-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["chotto", "break-n", "do-te"],
-          "meaning": {
-            "id": "Silakan istirahat sejenak.",
-            "en": "Please take a short break."
-          },
+          "type": "L02",
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにすわってもいいですか",
           "choices": [
-            "ちょっときゅうけいをしてください",
-            "テレビをつけてください",
-            "あんないじょでおしえてください"
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            },
+            {
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
+            },
+            {
+              "id": "Bolehkah saya memotret di sini?",
+              "en": "May I take photos here?"
+            }
           ],
           "answer": 0,
-          "key": "one-139-l04"
+          "key": "one-136-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "photo", "take-photo-te"],
+          "trains": "temoii",
           "jp": "ここでしゃしんをとってもいいですか",
           "meaning": {
             "id": "Bolehkah saya memotret di sini?",
@@ -1221,12 +1204,43 @@
               "en": "to pull"
             }
           ],
-          "key": "one-130-l06j"
+          "key": "one-128-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["here", "name", "write-te"],
+          "trains": "te-form",
+          "choiceTrains": ["temoii", "de-lang"],
+          "meaning": {
+            "id": "Tolong tulis namamu di sini.",
+            "en": "Please write your name here."
+          },
+          "choices": [
+            "ここになまえをかいてください",
+            "ここでしゃしんをとってもいいですか",
+            "カタカナでなまえをかきます"
+          ],
+          "answer": 0,
+          "key": "one-137-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ticket-office", "platform", "near", "aru-masu"],
+          "meaning": {
+            "id": "Loket tiket ada di dekat peron.",
+            "en": "The ticket office is near the platform."
+          },
+          "tokens": ["きっぷうりば", "は", "ホーム", "の", "ちかく", "に", "あります"],
+          "distractors": ["かす"],
+          "key": "one-131-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["this-n", "pen", "use-te"],
+          "trains": "temoii",
           "meaning": {
             "id": "Bolehkah saya memakai pena ini?",
             "en": "May I use this pen?"
@@ -1235,34 +1249,19 @@
           "after": "つかってもいいですか",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-140-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "sit-te"],
-          "jp": "ここにすわってもいいですか",
-          "meaning": {
-            "id": "Bolehkah saya duduk di sini?",
-            "en": "May I sit here?"
-          },
-          "decoys": [
-            {
-              "id": "meminjam",
-              "en": "to borrow"
-            }
-          ],
-          "key": "one-132-l06j"
+          "key": "one-138-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ticket", "show-te"],
-          "jp": "きっぷをみせてください",
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-kudasai"],
+          "jp": "ちょっとてつだってください",
           "choices": [
             {
-              "id": "Tolong perlihatkan tiketnya.",
-              "en": "Please show your ticket."
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
             },
             {
               "id": "Tolong nyalakan TV-nya.",
@@ -1274,29 +1273,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-141-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["borrow-masu"],
-          "jp": "かります",
-          "choices": [
-            {
-              "id": "meminjam (sopan)",
-              "en": "borrow (polite)"
-            },
-            {
-              "id": "meminjamkan (sopan)",
-              "en": "lend (polite)"
-            },
-            {
-              "id": "menggunakan (sopan)",
-              "en": "use (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-144-l02"
+          "key": "one-139-l03"
         },
         {
           "kind": "drill",
@@ -1308,11 +1285,11 @@
           },
           "choices": ["しめる", "かりる", "おしえる"],
           "answer": 0,
-          "key": "one-143-l04"
+          "key": "one-141-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["use-masu"],
           "jp": "つかいます",
           "choices": [
@@ -1330,29 +1307,29 @@
             }
           ],
           "answer": 0,
-          "key": "one-142-l03"
+          "key": "one-142-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["door", "close-te"],
-          "jp": "ドアをしめてください",
+          "type": "L03",
+          "words": ["borrow-v"],
+          "jp": "かりる",
           "choices": [
             {
-              "id": "Tolong tutup pintunya.",
-              "en": "Please close the door."
+              "id": "meminjam",
+              "en": "to borrow"
             },
             {
-              "id": "Tolong nyalakan TV-nya.",
-              "en": "Please turn on the TV."
+              "id": "duduk",
+              "en": "to sit"
             },
             {
-              "id": "Tolong beri tahu di pusat informasi.",
-              "en": "Please tell me at the information desk."
+              "id": "menyalakan",
+              "en": "to turn on"
             }
           ],
           "answer": 0,
-          "key": "one-147-l02"
+          "key": "one-140-l03"
         }
       ],
       "sessions": [
@@ -1365,16 +1342,16 @@
           "exercises": [
             "actions1-words",
             "one-01-l03",
+            "one-02-l06",
             "one-04-l09",
             "one-07-l02",
-            "one-16-l06",
-            "one-13-l03",
+            "one-08-l03",
+            "one-11-l09",
             "one-03-l02",
             "one-09-l06",
-            "one-11-l09",
             "one-06-l03",
-            "one-14-l02",
-            "one-18-l09"
+            "one-10-l02",
+            "one-16-l06"
           ]
         },
         {
@@ -1385,17 +1362,17 @@
           ],
           "exercises": [
             "one-42-l06",
-            "one-52-l09",
+            "one-50-l04",
             "one-43-l06j",
+            "one-52-l09",
+            "one-45-l06j",
             "one-53-l04",
             "one-44-l06",
             "one-56-l09",
-            "one-45-l06j",
-            "one-50-l04",
-            "one-60-l09",
-            "one-46-l06",
             "one-54-l04",
-            "one-64-l09"
+            "one-46-l06",
+            "one-60-l09",
+            "one-57-l04"
           ]
         },
         {
@@ -1434,34 +1411,33 @@
           ],
           "exercises": [
             "perm-photo-guided",
-            "one-94-l06",
+            "one-92-l06",
             "perm-listen",
-            "one-96-l06",
+            "one-94-l06",
             "perm-masu-words",
             "perm-sit-guided",
-            "one-102-l04",
-            "perm-read",
-            "one-107-l02",
-            "one-106-l04",
-            "one-104-l03",
-            "one-100-l06"
+            "one-102-l03",
+            "one-104-l04",
+            "one-105-l02",
+            "one-113-l04",
+            "one-96-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-129-l06",
+            "one-127-l06",
             "perm-te-words",
+            "one-129-l06",
+            "one-136-l02",
+            "one-128-l06j",
+            "one-137-l04",
             "one-131-l06",
-            "one-139-l04",
-            "one-130-l06j",
-            "one-140-l09",
-            "one-132-l06j",
-            "one-141-l03",
-            "one-144-l02",
-            "one-143-l04",
-            "one-142-l03",
-            "one-147-l02"
+            "one-138-l09",
+            "one-139-l03",
+            "one-141-l04",
+            "one-142-l02",
+            "one-140-l03"
           ]
         }
       ]
@@ -1564,81 +1540,40 @@
             [
               {
                 "pattern": "temoii",
-                "words": ["here", "photo", "take-photo-te"],
-                "jp": "ここでしゃしんをとってもいいですか",
-                "meaning": {
-                  "id": "Bolehkah saya memotret di sini?",
-                  "en": "May I take photos here?"
-                }
-              },
-              {
-                "pattern": null,
-                "words": ["yes"],
-                "jp": "はい、いいですよ",
-                "meaning": {
-                  "id": "Ya, boleh.",
-                  "en": "Yes, go ahead."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "temoii",
                 "words": ["here", "sit-te"],
                 "jp": "ここにすわってもいいですか",
                 "meaning": {
                   "id": "Bolehkah saya duduk di sini?",
                   "en": "May I sit here?"
                 }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "ban-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "tewa-ikemasen",
-              "words": ["here", "photo", "take-photo-te"],
-              "jp": "ここでしゃしんをとってはいけません",
-              "meaning": {
-                "id": "Dilarang memotret di sini.",
-                "en": "You must not take photos here."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "tewa-ikemasen",
-                "words": ["here", "photo", "take-photo-te"],
-                "jp": "ここでしゃしんをとってはいけません",
-                "meaning": {
-                  "id": "Dilarang memotret di sini.",
-                  "en": "You must not take photos here."
-                }
-              }
-            ],
-            [
+              },
               {
                 "pattern": null,
-                "words": ["photo", "prohibited"],
-                "jp": "しゃしんはきんしです",
+                "words": ["no", "dame-na"],
+                "jp": "いいえ、だめです",
                 "meaning": {
-                  "id": "Dilarang memotret (papan tanda).",
-                  "en": "Photography is prohibited."
+                  "id": "Tidak, tidak boleh.",
+                  "en": "No, that is not allowed."
                 }
               }
             ],
             [
               {
-                "pattern": "tewa-ikemasen",
-                "words": ["here", "car", "use-te"],
-                "jp": "ここでくるまをつかってはいけません",
+                "pattern": "temoii",
+                "words": ["here", "enter-te"],
+                "jp": "ここにはいってもいいですか",
                 "meaning": {
-                  "id": "Dilarang memakai mobil di sini.",
-                  "en": "You must not use a car here."
+                  "id": "Bolehkah saya masuk ke sini?",
+                  "en": "May I enter here?"
+                }
+              },
+              {
+                "pattern": null,
+                "words": ["no", "rain"],
+                "jp": "いいえ、あめじゃなかったです",
+                "meaning": {
+                  "id": "Tidak, tidak hujan.",
+                  "en": "No, it didn't rain."
                 }
               }
             ]
@@ -1673,22 +1608,22 @@
             [
               {
                 "pattern": null,
-                "words": ["that-n", "door", "pull-te"],
-                "jp": "そのドアをひいてください",
+                "words": ["door", "close-te"],
+                "jp": "ドアをしめてください",
                 "meaning": {
-                  "id": "Tolong tarik pintu itu.",
-                  "en": "Please pull that door."
+                  "id": "Tolong tutup pintunya.",
+                  "en": "Please close the door."
                 }
               }
             ],
             [
               {
-                "pattern": null,
-                "words": ["this-n", "word-n", "meaning-n", "what"],
-                "jp": "このことばのいみはなんですか",
+                "pattern": "temoii",
+                "words": ["this-n", "pen", "use-te"],
+                "jp": "このペンをつかってもいいですか",
                 "meaning": {
-                  "id": "Apa arti kata ini?",
-                  "en": "What does this word mean?"
+                  "id": "Bolehkah saya memakai pena ini?",
+                  "en": "May I use this pen?"
                 }
               }
             ]
@@ -1729,13 +1664,51 @@
           "words": ["push-masu", "pull-masu", "push-te", "pull-te"]
         },
         {
-          "key": "two-182-l05",
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにはいってもいいですか",
+          "choices": [
+            {
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
+            },
+            {
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
+            },
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            }
+          ],
+          "answer": 0,
+          "key": "two-178-l02"
+        },
+        {
+          "key": "two-180-l05",
           "kind": "match",
           "words": ["touch-v", "dame-na", "prohibited", "push-masu"]
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L06",
+          "words": ["here", "photo", "take-photo-te"],
+          "trains": "tewa-ikemasen",
+          "meaning": {
+            "id": "Dilarang memotret di sini.",
+            "en": "You must not take photos here."
+          },
+          "tokens": ["ここ", "で", "しゃしん", "を", "とって", "はいけません"],
+          "distractors": ["きんし"],
+          "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "はいけません"]],
+          "key": "two-177-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["take-photo-te"],
           "jp": "とって",
           "choices": [
@@ -1753,34 +1726,43 @@
             }
           ],
           "answer": 0,
-          "key": "two-184-l02"
+          "key": "two-181-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tv", "turn-off-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "te-kudasai"],
+          "jp": "テレビをけしてください",
+          "choices": [
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            },
+            {
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
+            },
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "two-185-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "photo", "take-photo-te"],
+          "words": ["no", "dame-na"],
           "meaning": {
-            "id": "Dilarang memotret di sini.",
-            "en": "You must not take photos here."
+            "id": "Tidak, tidak boleh.",
+            "en": "No, that is not allowed."
           },
-          "tokens": ["ここ", "で", "しゃしん", "を", "とって", "はいけません"],
+          "tokens": ["いいえ、", "だめ", "です"],
           "distractors": ["きんし"],
-          "alternatives": [["しゃしん", "を", "ここ", "で", "とって", "はいけません"]],
-          "key": "two-179-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["here", "enter-te"],
-          "meaning": {
-            "id": "Dilarang masuk ke sini.",
-            "en": "You must not enter here."
-          },
-          "before": "ここ",
-          "after": "はいってはいけません",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "two-188-l09"
+          "key": "two-198-l06"
         },
         {
           "kind": "drill",
@@ -1802,11 +1784,46 @@
             }
           ],
           "answer": 0,
-          "key": "two-190-l03"
+          "key": "two-188-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["take-photo-te"],
+          "jp": "とって",
+          "choices": [
+            {
+              "id": "memotret (bentuk て)",
+              "en": "take a photo (て-form)"
+            },
+            {
+              "id": "masuk (bentuk て)",
+              "en": "enter (て-form)"
+            },
+            {
+              "id": "bantu (bentuk て)",
+              "en": "help (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-182-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["info-desk", "teach-te"],
+          "trains": "te-kudasai",
+          "meaning": {
+            "id": "Tolong beri tahu di pusat informasi.",
+            "en": "Please tell me at the information desk."
+          },
+          "tokens": ["あんないじょ", "で", "おしえて", "ください"],
+          "distractors": ["だめ"],
+          "key": "two-204-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["prohibited"],
           "jp": "きんし",
           "choices": [
@@ -1824,92 +1841,26 @@
             }
           ],
           "answer": 0,
-          "key": "two-198-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["no", "dame-na"],
-          "meaning": {
-            "id": "Tidak, tidak boleh.",
-            "en": "No, that is not allowed."
-          },
-          "tokens": ["いいえ、", "だめ", "です"],
-          "distractors": ["きんし"],
-          "key": "two-200-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["take-photo-te"],
-          "jp": "とって",
-          "choices": [
-            {
-              "id": "memotret (bentuk て)",
-              "en": "take a photo (て-form)"
-            },
-            {
-              "id": "masuk (bentuk て)",
-              "en": "enter (て-form)"
-            },
-            {
-              "id": "bantu (bentuk て)",
-              "en": "help (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-183-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["touch-v"],
-          "jp": "さわる",
-          "choices": [
-            {
-              "id": "menyentuh",
-              "en": "to touch"
-            },
-            {
-              "id": "meminjam",
-              "en": "to borrow"
-            },
-            {
-              "id": "memperlihatkan",
-              "en": "to show"
-            }
-          ],
-          "answer": 0,
-          "key": "two-191-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["chotto", "help-te"],
-          "meaning": {
-            "id": "Tolong bantu sebentar.",
-            "en": "Please help me a moment."
-          },
-          "tokens": ["ちょっと", "てつだって", "ください"],
-          "distractors": ["だめ"],
-          "key": "two-206-l06"
+          "key": "two-195-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "enter-te"],
+          "trains": "tewa-ikemasen",
           "meaning": {
             "id": "Dilarang masuk ke sini.",
             "en": "You must not enter here."
           },
           "tokens": ["ここ", "に", "はいって", "はいけません"],
           "distractors": ["ひきます"],
-          "key": "two-216-l06"
+          "key": "two-214-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "photo", "take-photo-te"],
+          "trains": "tewa-ikemasen",
           "jp": "ここでしゃしんをとってはいけません",
           "meaning": {
             "id": "Dilarang memotret di sini.",
@@ -1921,45 +1872,7 @@
               "en": "to push, to press"
             }
           ],
-          "key": "two-217-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ticket-office", "platform", "near", "aru-masu"],
-          "meaning": {
-            "id": "Loket tiket ada di dekat peron.",
-            "en": "The ticket office is near the platform."
-          },
-          "tokens": ["きっぷうりば", "は", "ホーム", "の", "ちかく", "に", "あります"],
-          "distractors": ["おします"],
-          "key": "two-222-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["take-photo-te"],
-          "meaning": {
-            "id": "memotret (bentuk て)",
-            "en": "take a photo (て-form)"
-          },
-          "choices": ["とって", "さわって", "かりて"],
-          "answer": 0,
-          "key": "two-227-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "door", "push-te"],
-          "meaning": {
-            "id": "Tolong dorong pintu ini.",
-            "en": "Please push this door."
-          },
-          "before": "このドア",
-          "after": "おしてください",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-226-l09"
+          "key": "two-215-l06j"
         },
         {
           "kind": "drill",
@@ -1976,48 +1889,94 @@
               "en": "to pull"
             }
           ],
-          "key": "two-223-l06j"
+          "key": "two-221-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["touch-v"],
+          "words": ["take-photo-te"],
           "meaning": {
-            "id": "menyentuh",
-            "en": "to touch"
+            "id": "memotret (bentuk て)",
+            "en": "take a photo (て-form)"
           },
-          "choices": ["さわる", "かりる", "みせる"],
+          "choices": ["とって", "さわって", "かりて"],
           "answer": 0,
-          "key": "two-230-l04"
+          "key": "two-225-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "door", "push-te"],
+          "meaning": {
+            "id": "Tolong dorong pintu ini.",
+            "en": "Please push this door."
+          },
+          "before": "このドア",
+          "after": "おしてください",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-224-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["info-desk", "teach-te"],
+          "words": ["tv", "turn-on-te"],
+          "trains": "te-kudasai",
           "meaning": {
-            "id": "Tolong beri tahu di pusat informasi.",
-            "en": "Please tell me at the information desk."
+            "id": "Tolong nyalakan TV-nya.",
+            "en": "Please turn on the TV."
           },
-          "tokens": ["あんないじょ", "で", "おしえて", "ください"],
-          "distractors": ["だめ"],
-          "key": "two-225-l06"
+          "tokens": ["テレビ", "を", "つけて", "ください"],
+          "distractors": ["おします"],
+          "key": "two-223-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["no", "dame-na"],
+          "meaning": {
+            "id": "Tidak, tidak boleh.",
+            "en": "No, that is not allowed."
+          },
+          "choices": [
+            "いいえ、だめです",
+            "いいえ、あめじゃなかったです",
+            "いいえ、だめじゃないです"
+          ],
+          "answer": 0,
+          "choiceTrains": ["janakatta"],
+          "key": "two-226-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["father", "company", "work-masu"],
+          "meaning": {
+            "id": "Ayah saya bekerja di perusahaan.",
+            "en": "My father works at a company."
+          },
+          "tokens": ["ちち", "は", "かいしゃ", "で", "はたらきます"],
+          "distractors": ["とって"],
+          "key": "two-227-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "enter-te"],
+          "trains": "temoii",
           "meaning": {
             "id": "Bolehkah saya masuk ke sini?",
             "en": "May I enter here?"
           },
           "tokens": ["ここ", "に", "はいって", "もいいですか"],
           "distractors": ["おします"],
-          "key": "two-249-l06"
+          "key": "two-247-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "enter-te"],
+          "trains": "tewa-ikemasen",
           "jp": "ここにはいってはいけません",
           "meaning": {
             "id": "Dilarang masuk ke sini.",
@@ -2029,62 +1988,36 @@
               "en": "to borrow"
             }
           ],
-          "key": "two-250-l06j"
+          "key": "two-248-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["here", "photo", "take-photo-te"],
-          "jp": "ここでしゃしんをとってはいけません",
+          "words": ["this-n", "door", "push-te"],
+          "choiceTrains": ["temoii", "te-kudasai"],
+          "jp": "このドアをおしてください",
           "choices": [
             {
-              "id": "Dilarang memotret di sini.",
-              "en": "You must not take photos here."
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
             },
             {
-              "id": "Dilarang masuk ke sini.",
-              "en": "You must not enter here."
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
             },
             {
-              "id": "Bolehkah saya memotret di sini?",
-              "en": "May I take photos here?"
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
             }
           ],
           "answer": 0,
-          "key": "two-258-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "door", "push-te"],
-          "meaning": {
-            "id": "Tolong dorong pintu ini.",
-            "en": "Please push this door."
-          },
-          "tokens": ["この", "ドア", "を", "おして", "ください"],
-          "distractors": ["きんし"],
-          "key": "two-251-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["chotto", "wait-te"],
-          "meaning": {
-            "id": "Tolong tunggu sebentar.",
-            "en": "Please wait a moment."
-          },
-          "choices": [
-            "ちょっとまってください",
-            "ここにすわってください",
-            "ちょっとてつだってください"
-          ],
-          "answer": 0,
-          "key": "two-259-l04"
+          "key": "two-256-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["here", "enter-te"],
+          "trains": "temoii",
           "jp": "ここにはいってもいいですか",
           "meaning": {
             "id": "Bolehkah saya masuk ke sini?",
@@ -2096,7 +2029,34 @@
               "en": "to use"
             }
           ],
-          "key": "two-252-l06j"
+          "key": "two-250-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", null],
+          "meaning": {
+            "id": "Tolong tutup pintunya.",
+            "en": "Please close the door."
+          },
+          "choices": ["ドアをしめてください", "テレビをつけてください", "このドアをおしてください"],
+          "answer": 0,
+          "key": "two-257-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "sit-te"],
+          "trains": "te-form",
+          "meaning": {
+            "id": "Silakan duduk di sini.",
+            "en": "Please sit here."
+          },
+          "tokens": ["ここ", "に", "すわって", "ください"],
+          "distractors": ["だめ"],
+          "key": "two-251-l06"
         },
         {
           "kind": "drill",
@@ -2118,23 +2078,47 @@
             }
           ],
           "answer": 0,
-          "key": "two-261-l03"
+          "key": "two-259-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["prohibited"],
+          "words": ["touch-v"],
           "meaning": {
-            "id": "dilarang (papan tanda)",
-            "en": "prohibited"
+            "id": "menyentuh",
+            "en": "to touch"
           },
-          "choices": ["きんし", "おねがいします", "ちゅうしゃじょう"],
+          "choices": ["さわる", "かりる", "みせる"],
           "answer": 0,
-          "key": "two-262-l04"
+          "key": "two-260-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", null],
+          "jp": "ドアをしめてください",
+          "choices": [
+            {
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
+            },
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            },
+            {
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
+            }
+          ],
+          "answer": 0,
+          "key": "two-264-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["close-tr"],
           "jp": "しめる",
           "choices": [
@@ -2152,41 +2136,25 @@
             }
           ],
           "answer": 0,
-          "key": "two-271-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["turn-on"],
-          "jp": "つける",
-          "choices": [
-            {
-              "id": "menyalakan",
-              "en": "to turn on"
-            },
-            {
-              "id": "menyentuh",
-              "en": "to touch"
-            },
-            {
-              "id": "membuka (sesuatu)",
-              "en": "to open (something)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-277-l03"
+          "key": "two-267-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["push-masu"],
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-kudasai"],
           "meaning": {
-            "id": "menekan (sopan)",
-            "en": "push (polite)"
+            "id": "Tolong bantu sebentar.",
+            "en": "Please help me a moment."
           },
-          "choices": ["おします", "さわります", "つかいます"],
+          "choices": [
+            "ちょっとてつだってください",
+            "テレビをつけてください",
+            "ちょっときゅうけいをしてください"
+          ],
           "answer": 0,
-          "key": "two-270-l04"
+          "key": "two-265-l04"
         }
       ],
       "sessions": [
@@ -2225,18 +2193,17 @@
             }
           ],
           "exercises": [
-            "ban-read",
             "ban-enter-guided",
-            "two-182-l05",
-            "two-184-l02",
-            "two-179-l06",
-            "two-188-l09",
-            "two-190-l03",
-            "two-198-l02",
-            "two-200-l06",
-            "two-183-l03",
-            "two-191-l02",
-            "two-206-l06"
+            "two-178-l02",
+            "two-180-l05",
+            "two-177-l06",
+            "two-181-l03",
+            "two-185-l02",
+            "two-198-l06",
+            "two-188-l03",
+            "two-182-l02",
+            "two-204-l06",
+            "two-195-l03"
           ]
         },
         {
@@ -2247,34 +2214,34 @@
           ],
           "exercises": [
             "ban-touch-guided",
-            "two-216-l06",
+            "two-214-l06",
             "ban-listen",
-            "two-217-l06j",
+            "two-215-l06j",
             "door-read",
-            "two-222-l06",
+            "two-221-l06j",
             "actions2-words",
-            "two-227-l04",
-            "two-226-l09",
-            "two-223-l06j",
-            "two-230-l04",
-            "two-225-l06"
+            "two-225-l04",
+            "two-224-l09",
+            "two-223-l06",
+            "two-226-l04",
+            "two-227-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-249-l06",
+            "two-247-l06",
             "push-pull-words",
+            "two-248-l06j",
+            "two-256-l02",
             "two-250-l06j",
-            "two-258-l02",
+            "two-257-l04",
             "two-251-l06",
-            "two-259-l04",
-            "two-252-l06j",
-            "two-261-l03",
-            "two-262-l04",
-            "two-271-l02",
-            "two-277-l03",
-            "two-270-l04"
+            "two-259-l03",
+            "two-260-l04",
+            "two-264-l02",
+            "two-267-l03",
+            "two-265-l04"
           ]
         }
       ]
@@ -2351,106 +2318,6 @@
         }
       ],
       "exercises": [
-        {
-          "key": "dir-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-seq",
-              "words": ["east-exit", "leave-te", "right", "turn-te"],
-              "jp": "ひがしぐちをでて、みぎにまがってください",
-              "meaning": {
-                "id": "Keluar dari pintu timur, lalu belok kanan.",
-                "en": "Exit the east gate, then turn right."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-seq",
-                "words": ["east-exit", "leave-te", "right", "turn-te"],
-                "jp": "ひがしぐちをでて、みぎにまがってください",
-                "meaning": {
-                  "id": "Keluar dari pintu timur, lalu belok kanan.",
-                  "en": "Exit the east gate, then turn right."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-seq",
-                "words": ["traffic-light", "cross-te", "left", "turn-te"],
-                "jp": "しんごうをわたって、ひだりにまがってください",
-                "meaning": {
-                  "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-                  "en": "Cross at the traffic light, then turn left."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-seq",
-                "words": ["west-exit", "leave-te", "hondori", "go-masu"],
-                "jp": "にしぐちをでて、ほんどおりへいきます",
-                "meaning": {
-                  "id": "Keluar dari pintu barat, lalu pergi ke Jalan Hondōri.",
-                  "en": "Exit the west gate, then go to Hondōri Street."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "dir-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-seq",
-              "words": ["straight", "go-te", "intersection", "right", "turn-te"],
-              "jp": "まっすぐいって、こうさてんをみぎにまがってください",
-              "meaning": {
-                "id": "Jalan lurus, lalu di persimpangan belok kanan.",
-                "en": "Go straight, then turn right at the intersection."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-seq",
-                "words": ["straight", "go-te", "intersection", "right", "turn-te"],
-                "jp": "まっすぐいって、こうさてんをみぎにまがってください",
-                "meaning": {
-                  "id": "Jalan lurus, lalu di persimpangan belok kanan.",
-                  "en": "Go straight, then turn right at the intersection."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-seq",
-                "words": ["east-exit", "leave-te", "right", "turn-te"],
-                "jp": "ひがしぐちをでて、みぎにまがってください",
-                "meaning": {
-                  "id": "Keluar dari pintu timur, lalu belok kanan.",
-                  "en": "Exit the east gate, then turn right."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-seq",
-                "words": ["traffic-light", "cross-te", "left", "turn-te"],
-                "jp": "しんごうをわたって、ひだりにまがってください",
-                "meaning": {
-                  "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-                  "en": "Cross at the traffic light, then turn left."
-                }
-              }
-            ]
-          ]
-        },
         {
           "key": "carrier-east",
           "kind": "carrier",
@@ -2537,63 +2404,9 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["here", "photo", "take-photo-te"],
-          "jp": "ここでしゃしんをとってもいいですか",
-          "choices": [
-            {
-              "id": "Bolehkah saya memotret di sini?",
-              "en": "May I take photos here?"
-            },
-            {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
-            },
-            {
-              "id": "Bolehkah saya duduk di sini?",
-              "en": "May I sit here?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-298-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["here", "sit-te"],
-          "meaning": {
-            "id": "Silakan duduk di sini.",
-            "en": "Please sit here."
-          },
-          "tokens": ["ここ", "に", "すわって", "ください"],
-          "distractors": ["みなみ"],
-          "key": "three-299-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["east"],
-          "jp": "ひがし",
-          "choices": [
-            {
-              "id": "timur",
-              "en": "east"
-            },
-            {
-              "id": "pintu timur",
-              "en": "east exit"
-            },
-            {
-              "id": "mulut, pintu",
-              "en": "mouth, gate"
-            }
-          ],
-          "answer": 0,
-          "key": "three-303-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "te-form"],
           "jp": "ここにすわってもいいですか",
           "choices": [
             {
@@ -2605,46 +2418,48 @@
               "en": "May I enter here?"
             },
             {
-              "id": "Dilarang memotret di sini.",
-              "en": "You must not take photos here."
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-296-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tv", "turn-on-te"],
+          "words": ["this-n", "door", "push-te"],
           "meaning": {
-            "id": "Tolong nyalakan TV-nya.",
-            "en": "Please turn on the TV."
+            "id": "Tolong dorong pintu ini.",
+            "en": "Please push this door."
           },
-          "tokens": ["テレビ", "を", "つけて", "ください"],
-          "distractors": ["まんなか"],
-          "key": "three-305-l06"
+          "tokens": ["この", "ドア", "を", "おして", "ください"],
+          "distractors": ["くち"],
+          "key": "three-297-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["here", "photo", "take-photo-te"],
-          "jp": "ここでしゃしんをとってもいいですか",
+          "words": ["chotto", "help-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-kudasai"],
+          "jp": "ちょっとてつだってください",
           "choices": [
             {
-              "id": "Bolehkah saya memotret di sini?",
-              "en": "May I take photos here?"
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
             },
             {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
             },
             {
-              "id": "Bolehkah saya duduk di sini?",
-              "en": "May I sit here?"
+              "id": "Silakan istirahat sejenak.",
+              "en": "Please take a short break."
             }
           ],
           "answer": 0,
-          "key": "three-300-l02"
+          "key": "three-298-l02"
         },
         {
           "kind": "drill",
@@ -2666,63 +2481,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-302-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["father", "company", "work-masu"],
-          "meaning": {
-            "id": "Ayah saya bekerja di perusahaan.",
-            "en": "My father works at a company."
-          },
-          "tokens": ["ちち", "は", "かいしゃ", "で", "はたらきます"],
-          "distractors": ["ひがし"],
-          "key": "three-311-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["west"],
-          "jp": "にし",
-          "choices": [
-            {
-              "id": "barat",
-              "en": "west"
-            },
-            {
-              "id": "pintu timur",
-              "en": "east exit"
-            },
-            {
-              "id": "tepat di tengah",
-              "en": "right in the middle"
-            }
-          ],
-          "answer": 0,
-          "key": "three-309-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["south"],
-          "jp": "みなみ",
-          "choices": [
-            {
-              "id": "selatan",
-              "en": "south"
-            },
-            {
-              "id": "pintu timur",
-              "en": "east exit"
-            },
-            {
-              "id": "dilarang (papan tanda)",
-              "en": "prohibited"
-            }
-          ],
-          "answer": 0,
-          "key": "three-314-l03"
+          "key": "three-300-l03"
         },
         {
           "kind": "drill",
@@ -2735,7 +2494,55 @@
           "tokens": ["みせ", "に", "おきゃくさん", "が", "たくさん", "います"],
           "distractors": ["くち"],
           "alternatives": [["おきゃくさん", "が", "みせ", "に", "たくさん", "います"]],
-          "key": "three-317-l06"
+          "key": "three-303-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here", "sit-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "temoii"],
+          "jp": "ここにすわってください",
+          "choices": [
+            {
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
+            },
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            },
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-304-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにはいってもいいですか",
+          "choices": [
+            {
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
+            },
+            {
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
+            },
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-302-l03"
         },
         {
           "kind": "drill",
@@ -2754,12 +2561,150 @@
             ["あかちゃん", "が", "こうえん", "に", "おとな", "と", "います"],
             ["あかちゃん", "が", "おとな", "と", "こうえん", "に", "います"]
           ],
+          "key": "three-309-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["east"],
+          "jp": "ひがし",
+          "choices": [
+            {
+              "id": "timur",
+              "en": "east"
+            },
+            {
+              "id": "pintu timur",
+              "en": "east exit"
+            },
+            {
+              "id": "mulut, pintu",
+              "en": "mouth, gate"
+            }
+          ],
+          "answer": 0,
+          "key": "three-301-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["west"],
+          "jp": "にし",
+          "choices": [
+            {
+              "id": "barat",
+              "en": "west"
+            },
+            {
+              "id": "pintu timur",
+              "en": "east exit"
+            },
+            {
+              "id": "tepat di tengah",
+              "en": "right in the middle"
+            }
+          ],
+          "answer": 0,
+          "key": "three-306-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "cooking", "skilled"],
+          "trains": "jouzu",
+          "meaning": {
+            "id": "Teman saya pandai memasak.",
+            "en": "My friend is good at cooking."
+          },
+          "tokens": ["ともだち", "は", "りょうり", "が", "じょうず", "です"],
+          "distractors": ["みなみ"],
+          "key": "three-315-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "tennis", "unskilled"],
+          "trains": "jouzu",
+          "meaning": {
+            "id": "Saya kurang mahir bermain tenis.",
+            "en": "I am poor at tennis."
+          },
+          "tokens": ["わたし", "は", "テニス", "が", "へた", "です"],
+          "distractors": ["ひがしぐち"],
+          "key": "three-337-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "jp": "ここにすわってもいいですか",
+          "meaning": {
+            "id": "Bolehkah saya duduk di sini?",
+            "en": "May I sit here?"
+          },
+          "decoys": [
+            {
+              "id": "mulut, pintu",
+              "en": "mouth, gate"
+            }
+          ],
+          "key": "three-338-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["east"],
+          "meaning": {
+            "id": "timur",
+            "en": "east"
+          },
+          "choices": ["ひがし", "ほんどおり", "しんごう"],
+          "answer": 0,
+          "key": "three-347-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["teacher", "song", "very", "skilled"],
+          "trains": "jouzu",
+          "meaning": {
+            "id": "Guru sangat pandai menyanyi.",
+            "en": "The teacher is very good at singing."
+          },
+          "tokens": ["せんせい", "は", "うた", "が", "とても", "じょうず", "です"],
+          "distractors": ["まんなか"],
           "key": "three-339-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["door", "close-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", null],
+          "jp": "ドアをしめてください",
+          "choices": [
+            {
+              "id": "Tolong tutup pintunya.",
+              "en": "Please close the door."
+            },
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            },
+            {
+              "id": "Tolong dorong pintu ini.",
+              "en": "Please push this door."
+            }
+          ],
+          "answer": 0,
+          "key": "three-376-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "pen", "use-te"],
+          "trains": "temoii",
           "jp": "このペンをつかってもいいですか",
           "meaning": {
             "id": "Bolehkah saya memakai pena ini?",
@@ -2775,43 +2720,76 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["here", "photo", "take-photo-te"],
-          "meaning": {
-            "id": "Bolehkah saya memotret di sini?",
-            "en": "May I take photos here?"
-          },
+          "type": "L02",
+          "words": ["tv", "turn-on-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "jp": "テレビをつけてください",
           "choices": [
-            "ここでしゃしんをとってもいいですか",
-            "ここにはいってもいいですか",
-            "ここにすわってもいいですか"
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            },
+            {
+              "id": "Tolong bantu sebentar.",
+              "en": "Please help me a moment."
+            },
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            }
           ],
           "answer": 0,
-          "key": "three-347-l04"
+          "key": "three-377-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "te-form"],
+          "meaning": {
+            "id": "Bolehkah saya duduk di sini?",
+            "en": "May I sit here?"
+          },
+          "choices": [
+            "ここにすわってもいいですか",
+            "ここにはいってもいいですか",
+            "ここにすわってください"
+          ],
+          "answer": 0,
+          "key": "three-345-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "cooking", "skilled"],
+          "words": ["work-n", "tough-na", "fun-a"],
+          "trains": "desuga",
           "meaning": {
-            "id": "Teman saya pandai memasak.",
-            "en": "My friend is good at cooking."
+            "id": "Pekerjaannya berat, tetapi menyenangkan.",
+            "en": "The work is tough, but it is fun."
           },
-          "tokens": ["ともだち", "は", "りょうり", "が", "じょうず", "です"],
-          "distractors": ["みなみ"],
+          "tokens": ["しごと", "は", "たいへん", "ですが、", "たのしい", "です"],
+          "distractors": ["ひがしぐち"],
           "key": "three-341-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["east"],
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
           "meaning": {
-            "id": "timur",
-            "en": "east"
+            "id": "Bolehkah saya masuk ke sini?",
+            "en": "May I enter here?"
           },
-          "choices": ["ひがし", "ほんどおり", "しんごう"],
+          "choices": [
+            "ここにはいってもいいですか",
+            "このペンをつかってもいいですか",
+            "ここにすわってもいいですか"
+          ],
           "answer": 0,
-          "key": "three-349-l04"
+          "key": "three-348-l04"
         },
         {
           "kind": "drill",
@@ -2832,81 +2810,9 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["here", "sit-te"],
-          "meaning": {
-            "id": "Bolehkah saya duduk di sini?",
-            "en": "May I sit here?"
-          },
-          "choices": [
-            "ここにすわってもいいですか",
-            "ここにはいってもいいですか",
-            "ここでしゃしんをとってはいけません"
-          ],
-          "answer": 0,
-          "key": "three-350-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "tennis", "unskilled"],
-          "meaning": {
-            "id": "Saya kurang mahir bermain tenis.",
-            "en": "I am poor at tennis."
-          },
-          "tokens": ["わたし", "は", "テニス", "が", "へた", "です"],
-          "distractors": ["ひがしぐち"],
-          "key": "three-343-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["west"],
-          "meaning": {
-            "id": "barat",
-            "en": "west"
-          },
-          "choices": ["にし", "ほんどおり", "こうさてん"],
-          "answer": 0,
-          "key": "three-352-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["here", "sit-te"],
-          "jp": "ここにすわってください",
-          "meaning": {
-            "id": "Silakan duduk di sini.",
-            "en": "Please sit here."
-          },
-          "decoys": [
-            {
-              "id": "selatan",
-              "en": "south"
-            }
-          ],
-          "key": "three-344-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "pen", "use-te"],
-          "meaning": {
-            "id": "Bolehkah saya memakai pena ini?",
-            "en": "May I use this pen?"
-          },
-          "choices": [
-            "このペンをつかってもいいですか",
-            "ここにはいってもいいですか",
-            "このことばのいみがわかります"
-          ],
-          "answer": 0,
-          "key": "three-353-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["east-exit", "leave-te", "right", "turn-te"],
+          "trains": "te-seq",
           "meaning": {
             "id": "Keluar dari pintu timur, lalu belok kanan.",
             "en": "Exit the east gate, then turn right."
@@ -2914,12 +2820,13 @@
           "tokens": ["ひがしぐち", "を", "でて、", "みぎ", "に", "まがって", "ください"],
           "distractors": ["みなみ"],
           "alternatives": [["でて、", "みぎ", "に", "ひがしぐち", "を", "まがって", "ください"]],
-          "key": "three-380-l06"
+          "key": "three-378-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["traffic-light", "cross-te", "left", "turn-te"],
+          "trains": "te-seq",
           "meaning": {
             "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
             "en": "Cross at the traffic light, then turn left."
@@ -2929,45 +2836,49 @@
           "alternatives": [
             ["わたって、", "ひだり", "に", "しんごう", "を", "まがって", "ください"]
           ],
-          "key": "three-383-l06"
+          "key": "three-381-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["here", "name", "write-te"],
+          "words": ["here", "sit-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "temoii"],
           "meaning": {
-            "id": "Tolong tulis namamu di sini.",
-            "en": "Please write your name here."
+            "id": "Silakan duduk di sini.",
+            "en": "Please sit here."
           },
           "choices": [
-            "ここになまえをかいてください",
             "ここにすわってください",
+            "テレビをけしてください",
             "ここにすわってもいいですか"
           ],
           "answer": 0,
-          "key": "three-390-l04"
+          "key": "three-388-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["south"],
-          "jp": "みなみ",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
+          "jp": "きのうはあめでした",
           "choices": [
             {
-              "id": "selatan",
-              "en": "south"
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
             },
             {
-              "id": "jalan Hondōri",
-              "en": "Hondōri street"
+              "id": "Kemarin cerah.",
+              "en": "It was sunny yesterday."
             },
             {
-              "id": "pintu barat",
-              "en": "west exit"
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
             }
           ],
           "answer": 0,
-          "key": "three-395-l02"
+          "key": "three-387-l02"
         },
         {
           "kind": "drill",
@@ -2979,12 +2890,13 @@
           },
           "choices": ["つける", "さわる", "あける"],
           "answer": 0,
-          "key": "three-394-l04"
+          "key": "three-392-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["straight", "go-te", "intersection", "right", "turn-te"],
+          "trains": "te-seq",
           "meaning": {
             "id": "Jalan lurus, lalu di persimpangan belok kanan.",
             "en": "Go straight, then turn right at the intersection."
@@ -3003,7 +2915,7 @@
           "alternatives": [
             ["みぎ", "に", "まっすぐ", "いって、", "こうさてん", "を", "まがって", "ください"]
           ],
-          "key": "three-411-l06"
+          "key": "three-409-l06"
         },
         {
           "kind": "write",
@@ -3017,19 +2929,20 @@
           ],
           "example": "ひがしぐちをでて、みぎにまがってください",
           "words": ["east-exit", "leave-te", "right", "turn-te"],
-          "key": "three-412-l07"
+          "key": "three-410-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "song", "very", "skilled"],
+          "words": ["song", "like-na", "unskilled"],
+          "trains": "desuga",
           "meaning": {
-            "id": "Guru sangat pandai menyanyi.",
-            "en": "The teacher is very good at singing."
+            "id": "Saya suka menyanyi, tetapi kurang mahir.",
+            "en": "I like songs, but I am not good at singing."
           },
-          "tokens": ["せんせい", "は", "うた", "が", "とても", "じょうず", "です"],
-          "distractors": ["まんなか"],
-          "key": "three-414-l06"
+          "tokens": ["うた", "が", "すき", "ですが、", "へた", "です"],
+          "distractors": ["くち"],
+          "key": "three-412-l06"
         },
         {
           "kind": "write",
@@ -3043,41 +2956,71 @@
           ],
           "example": "しんごうをわたって、ひだりにまがってください",
           "words": ["traffic-light", "cross-te", "left", "turn-te"],
-          "key": "three-415-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tv", "turn-off-te"],
-          "meaning": {
-            "id": "Tolong matikan TV-nya.",
-            "en": "Please turn off the TV."
-          },
-          "choices": ["テレビをけしてください", "ここにすわってください", "テレビをつけてください"],
-          "answer": 0,
-          "key": "three-421-l04"
+          "key": "three-413-l07"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["mouth"],
-          "jp": "くち",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["janakatta", "deshita"],
+          "jp": "きのうはあめでしたか",
           "choices": [
             {
-              "id": "mulut, pintu",
-              "en": "mouth, gate"
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
+            },
+            {
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
+            },
+            {
+              "id": "Kemarin turun salju.",
+              "en": "It snowed yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "three-418-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tv", "turn-on-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "meaning": {
+            "id": "Tolong nyalakan TV-nya.",
+            "en": "Please turn on the TV."
+          },
+          "choices": [
+            "テレビをつけてください",
+            "ちょっとてつだってください",
+            "テレビをけしてください"
+          ],
+          "answer": 0,
+          "key": "three-419-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["west"],
+          "jp": "にし",
+          "choices": [
+            {
+              "id": "barat",
+              "en": "west"
             },
             {
               "id": "jalan Hondōri",
               "en": "Hondōri street"
             },
             {
-              "id": "pintu selatan",
-              "en": "south exit"
+              "id": "persimpangan",
+              "en": "intersection"
             }
           ],
           "answer": 0,
-          "key": "three-426-l02"
+          "key": "three-424-l02"
         },
         {
           "kind": "drill",
@@ -3089,29 +3032,7 @@
           },
           "choices": ["みせる", "さわる", "すわる"],
           "answer": 0,
-          "key": "three-425-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["ticket", "show-te"],
-          "jp": "きっぷをみせてください",
-          "choices": [
-            {
-              "id": "Tolong perlihatkan tiketnya.",
-              "en": "Please show your ticket."
-            },
-            {
-              "id": "Tolong nyalakan TV-nya.",
-              "en": "Please turn on the TV."
-            },
-            {
-              "id": "Silakan istirahat sejenak.",
-              "en": "Please take a short break."
-            }
-          ],
-          "answer": 0,
-          "key": "three-429-l02"
+          "key": "three-423-l04"
         }
       ],
       "sessions": [
@@ -3123,17 +3044,17 @@
           ],
           "exercises": [
             "compass-words",
-            "three-298-l03",
-            "three-299-l06",
-            "three-303-l02",
-            "three-304-l03",
-            "three-305-l06",
-            "three-300-l02",
+            "three-296-l03",
+            "three-297-l06",
+            "three-298-l02",
+            "three-300-l03",
+            "three-303-l06",
+            "three-304-l02",
             "three-302-l03",
-            "three-311-l06",
-            "three-309-l02",
-            "three-314-l03",
-            "three-317-l06"
+            "three-309-l06",
+            "three-301-l02",
+            "three-306-l03",
+            "three-315-l06"
           ]
         },
         {
@@ -3150,18 +3071,18 @@
             }
           ],
           "exercises": [
-            "three-339-l06",
+            "three-337-l06",
             "exits-words",
-            "three-340-l06j",
+            "three-338-l06j",
             "three-347-l04",
+            "three-339-l06",
+            "three-376-l03",
+            "three-340-l06j",
+            "three-377-l02",
+            "three-345-l04",
             "three-341-l06",
-            "three-349-l04",
-            "three-342-l06j",
-            "three-350-l04",
-            "three-343-l06",
-            "three-352-l04",
-            "three-344-l06j",
-            "three-353-l04"
+            "three-348-l04",
+            "three-342-l06j"
           ]
         },
         {
@@ -3206,17 +3127,15 @@
           ],
           "exercises": [
             "seq-exit-guided",
-            "three-380-l06",
+            "three-378-l06",
             "seq-cross-guided",
-            "three-383-l06",
-            "dir-read",
-            "dir-listen",
+            "three-381-l06",
             "street-words",
             "carrier-east",
-            "three-390-l04",
+            "three-388-l04",
             "carrier-west",
-            "three-395-l02",
-            "three-394-l04"
+            "three-387-l02",
+            "three-392-l04"
           ]
         },
         {
@@ -3232,18 +3151,18 @@
             }
           ],
           "exercises": [
-            "three-411-l06",
-            "three-412-l07",
-            "three-414-l06",
-            "three-415-l07",
+            "three-409-l06",
+            "three-410-l07",
+            "three-412-l06",
+            "three-413-l07",
             "carrier-north",
             "te-dir-words",
-            "three-421-l04",
+            "three-418-l02",
             "carrier-south",
-            "three-426-l02",
+            "three-419-l04",
             "carrier-mouth",
-            "three-425-l04",
-            "three-429-l02"
+            "three-424-l02",
+            "three-423-l04"
           ]
         }
       ]
@@ -3303,81 +3222,40 @@
             [
               {
                 "pattern": "temoii",
-                "words": ["this-n", "book", "borrow-te"],
-                "jp": "このほんをかりてもいいですか",
-                "meaning": {
-                  "id": "Bolehkah saya meminjam buku ini?",
-                  "en": "May I borrow this book?"
-                }
-              },
-              {
-                "pattern": null,
-                "words": ["yes"],
-                "jp": "はい、いいですよ",
-                "meaning": {
-                  "id": "Ya, boleh.",
-                  "en": "Yes, go ahead."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "temoii",
                 "words": ["here", "sit-te"],
                 "jp": "ここにすわってもいいですか",
                 "meaning": {
                   "id": "Bolehkah saya duduk di sini?",
                   "en": "May I sit here?"
                 }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "tewa-ikemasen",
-              "words": ["deer", "touch-te"],
-              "jp": "しかにさわってはいけません",
-              "meaning": {
-                "id": "Dilarang menyentuh rusa.",
-                "en": "You must not touch the deer."
-              }
-            }
-          ],
-          "choices": [
-            [
+              },
               {
-                "pattern": "tewa-ikemasen",
-                "words": ["deer", "touch-te"],
-                "jp": "しかにさわってはいけません",
+                "pattern": null,
+                "words": ["no", "dame-na"],
+                "jp": "いいえ、だめです",
                 "meaning": {
-                  "id": "Dilarang menyentuh rusa.",
-                  "en": "You must not touch the deer."
+                  "id": "Tidak, tidak boleh.",
+                  "en": "No, that is not allowed."
                 }
               }
             ],
             [
               {
-                "pattern": "tewa-ikemasen",
+                "pattern": "temoii",
                 "words": ["here", "photo", "take-photo-te"],
-                "jp": "ここでしゃしんをとってはいけません",
+                "jp": "ここでしゃしんをとってもいいですか",
                 "meaning": {
-                  "id": "Dilarang memotret di sini.",
-                  "en": "You must not take photos here."
+                  "id": "Bolehkah saya memotret di sini?",
+                  "en": "May I take photos here?"
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "tewa-ikemasen",
-                "words": ["here", "enter-te"],
-                "jp": "ここにはいってはいけません",
+                "pattern": null,
+                "words": ["no", "rain"],
+                "jp": "いいえ、あめじゃなかったです",
                 "meaning": {
-                  "id": "Dilarang masuk ke sini.",
-                  "en": "You must not enter here."
+                  "id": "Tidak, tidak hujan.",
+                  "en": "No, it didn't rain."
                 }
               }
             ]
@@ -3422,148 +3300,15 @@
           "words": ["west-exit", "leave-te", "hondori", "go-masu"]
         },
         {
-          "key": "four-455-l05",
+          "key": "four-453-l05",
           "kind": "match",
           "words": ["pull-te", "touch-te", "east", "west"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["work-n", "tough-na", "fun-a"],
-          "meaning": {
-            "id": "Pekerjaannya berat, tetapi menyenangkan.",
-            "en": "The work is tough, but it is fun."
-          },
-          "tokens": ["しごと", "は", "たいへん", "ですが、", "たのしい", "です"],
-          "distractors": ["つかいます"],
-          "key": "four-459-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["deer", "touch-te"],
-          "meaning": {
-            "id": "Dilarang menyentuh rusa.",
-            "en": "You must not touch the deer."
-          },
-          "before": "しか",
-          "after": "さわってはいけません",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "four-454-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["here", "enter-te"],
-          "jp": "ここにはいってはいけません",
-          "choices": [
-            {
-              "id": "Dilarang masuk ke sini.",
-              "en": "You must not enter here."
-            },
-            {
-              "id": "Dilarang menyentuh rusa.",
-              "en": "You must not touch the deer."
-            },
-            {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
-            }
-          ],
-          "answer": 0,
-          "key": "four-451-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["lend-masu"],
-          "jp": "かします",
-          "choices": [
-            {
-              "id": "meminjamkan (sopan)",
-              "en": "lend (polite)"
-            },
-            {
-              "id": "menyentuh (sopan)",
-              "en": "touch (polite)"
-            },
-            {
-              "id": "buru-buru (sopan)",
-              "en": "hurry (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-457-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["song", "like-na", "unskilled"],
-          "meaning": {
-            "id": "Saya suka menyanyi, tetapi kurang mahir.",
-            "en": "I like songs, but I am not good at singing."
-          },
-          "tokens": ["うた", "が", "すき", "ですが、", "へた", "です"],
-          "distractors": ["かりる"],
-          "key": "four-465-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["borrow-masu"],
-          "jp": "かります",
-          "choices": [
-            {
-              "id": "meminjam (sopan)",
-              "en": "borrow (polite)"
-            },
-            {
-              "id": "menyentuh (sopan)",
-              "en": "touch (polite)"
-            },
-            {
-              "id": "menarik (sopan)",
-              "en": "pull (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-456-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["deer", "touch-te"],
-          "meaning": {
-            "id": "Dilarang menyentuh rusa.",
-            "en": "You must not touch the deer."
-          },
-          "choices": [
-            "しかにさわってはいけません",
-            "ここにはいってはいけません",
-            "ここでしゃしんをとってはいけません"
-          ],
-          "answer": 0,
-          "key": "four-480-l04"
-        },
-        {
-          "kind": "write",
-          "target": "te-seq",
-          "prompt": {
-            "id": "Tulis: “Jalan lurus, lalu di persimpangan belok kanan.”",
-            "en": "Write: “Go straight, then turn right at the intersection.”"
-          },
-          "accept": [
-            "^(?:まっすぐ)(?:いって|行って)(?:こうさてん|交差点)を(?:みぎ|右)に(?:まがって|曲がって)ください$"
-          ],
-          "example": "まっすぐいって、こうさてんをみぎにまがってください",
-          "words": ["straight", "go-te", "intersection", "right", "turn-te"],
-          "key": "four-482-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["this-n", "shop", "small", "customer", "many", "iru-masu"],
+          "trains": "desuga",
           "meaning": {
             "id": "Toko ini kecil, tetapi pelanggannya banyak.",
             "en": "This shop is small, but there are many customers."
@@ -3580,21 +3325,38 @@
             "います"
           ],
           "distractors": ["ひく"],
-          "key": "four-485-l06"
+          "key": "four-457-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["deer", "touch-te"],
+          "trains": "tewa-ikemasen",
+          "meaning": {
+            "id": "Dilarang menyentuh rusa.",
+            "en": "You must not touch the deer."
+          },
+          "before": "しか",
+          "after": "さわってはいけません",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "four-452-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["here", "enter-te"],
-          "jp": "ここにはいってもいいですか",
+          "words": ["here", "sit-te"],
+          "trains": "te-form",
+          "choiceTrains": ["te-form", "temoii"],
+          "jp": "ここにすわってください",
           "choices": [
             {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
+              "id": "Silakan duduk di sini.",
+              "en": "Please sit here."
             },
             {
-              "id": "Bolehkah saya memakai pena ini?",
-              "en": "May I use this pen?"
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
             },
             {
               "id": "Bolehkah saya duduk di sini?",
@@ -3602,118 +3364,175 @@
             }
           ],
           "answer": 0,
-          "key": "four-514-l03"
+          "key": "four-449-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["deer", "touch-te"],
-          "jp": "しかにさわってはいけません",
+          "words": ["yesterday", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": ["deshita", "i-past"],
+          "jp": "きのうはあめじゃなかったです",
           "choices": [
             {
-              "id": "Dilarang menyentuh rusa.",
-              "en": "You must not touch the deer."
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
             },
             {
-              "id": "Dilarang masuk ke sini.",
-              "en": "You must not enter here."
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
             },
             {
-              "id": "Dilarang memotret di sini.",
-              "en": "You must not take photos here."
+              "id": "Kemarin panas.",
+              "en": "Yesterday was hot."
             }
           ],
           "answer": 0,
-          "key": "four-516-l02"
-        },
-        {
-          "key": "four-518-l05",
-          "kind": "match",
-          "words": ["turn-te", "cross-te", "go-te", "open-tr"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["borrow-v"],
-          "meaning": {
-            "id": "meminjam",
-            "en": "to borrow"
-          },
-          "choices": ["かりる", "さわる", "みせる"],
-          "answer": 0,
-          "key": "four-483-l04"
+          "key": "four-451-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["station", "near-a", "quiet"],
+          "trains": "desuga",
           "meaning": {
             "id": "Dekat dengan stasiun, tetapi tenang.",
             "en": "It is near the station, but quiet."
           },
           "tokens": ["えき", "に", "ちかい", "ですが、", "しずか", "です"],
           "distractors": ["かりる"],
-          "key": "four-488-l06"
+          "key": "four-463-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["lend-masu"],
-          "jp": "かします",
+          "words": ["use-masu"],
+          "jp": "つかいます",
           "choices": [
             {
-              "id": "meminjamkan (sopan)",
-              "en": "lend (polite)"
+              "id": "menggunakan (sopan)",
+              "en": "use (polite)"
             },
             {
               "id": "menyentuh (sopan)",
               "en": "touch (polite)"
             },
             {
-              "id": "buru-buru (sopan)",
-              "en": "hurry (polite)"
+              "id": "meminjam (sopan)",
+              "en": "borrow (polite)"
             }
           ],
           "answer": 0,
-          "key": "four-520-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["use-te"],
-          "jp": "つかって",
-          "choices": [
-            {
-              "id": "gunakan (bentuk て)",
-              "en": "use (て-form)"
-            },
-            {
-              "id": "pergi (bentuk て)",
-              "en": "go (て-form)"
-            },
-            {
-              "id": "sentuh (bentuk て)",
-              "en": "touch (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-522-l02"
+          "key": "four-454-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["here", "photo", "take-photo-te"],
+          "words": ["this-n", "door", "push-te"],
+          "choiceTrains": ["temoii", "te-kudasai"],
           "meaning": {
-            "id": "Dilarang memotret di sini.",
-            "en": "You must not take photos here."
+            "id": "Tolong dorong pintu ini.",
+            "en": "Please push this door."
           },
           "choices": [
-            "ここでしゃしんをとってはいけません",
-            "しかにさわってはいけません",
-            "ここにすわってもいいですか"
+            "このドアをおしてください",
+            "このペンをつかってもいいですか",
+            "ドアをしめてください"
           ],
           "answer": 0,
-          "key": "four-484-l04"
+          "key": "four-478-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["deer", "touch-te"],
+          "trains": "tewa-ikemasen",
+          "meaning": {
+            "id": "Dilarang menyentuh rusa.",
+            "en": "You must not touch the deer."
+          },
+          "tokens": ["しか", "に", "さわって", "はいけません"],
+          "distractors": ["つかう"],
+          "key": "four-479-l06"
+        },
+        {
+          "kind": "write",
+          "target": "te-seq",
+          "prompt": {
+            "id": "Tulis: “Jalan lurus, lalu di persimpangan belok kanan.”",
+            "en": "Write: “Go straight, then turn right at the intersection.”"
+          },
+          "accept": [
+            "^(?:まっすぐ)(?:いって|行って)(?:こうさてん|交差点)を(?:みぎ|右)に(?:まがって|曲がって)ください$"
+          ],
+          "example": "まっすぐいって、こうさてんをみぎにまがってください",
+          "words": ["straight", "go-te", "intersection", "right", "turn-te"],
+          "key": "four-480-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tv", "turn-on-te"],
+          "trains": "te-kudasai",
+          "choiceTrains": ["te-kudasai", "te-form"],
+          "jp": "テレビをつけてください",
+          "choices": [
+            {
+              "id": "Tolong nyalakan TV-nya.",
+              "en": "Please turn on the TV."
+            },
+            {
+              "id": "Tolong beri tahu di pusat informasi.",
+              "en": "Please tell me at the information desk."
+            },
+            {
+              "id": "Tolong matikan TV-nya.",
+              "en": "Please turn off the TV."
+            }
+          ],
+          "answer": 0,
+          "key": "four-506-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["no", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": [null, "deshita"],
+          "jp": "いいえ、あめじゃなかったです",
+          "choices": [
+            {
+              "id": "Tidak, tidak hujan.",
+              "en": "No, it didn't rain."
+            },
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            },
+            {
+              "id": "Ya, hujan.",
+              "en": "Yes, it rained."
+            }
+          ],
+          "answer": 0,
+          "key": "four-507-l02"
+        },
+        {
+          "key": "four-509-l05",
+          "kind": "match",
+          "words": ["cross-te", "go-te", "open-tr", "close-tr"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["borrow-masu"],
+          "meaning": {
+            "id": "meminjam (sopan)",
+            "en": "borrow (polite)"
+          },
+          "choices": ["かります", "さわります", "ひきます"],
+          "answer": 0,
+          "key": "four-481-l04"
         },
         {
           "kind": "drill",
@@ -3725,7 +3544,72 @@
           },
           "tokens": ["まいにち", "うた", "を", "うたいます"],
           "distractors": ["つかいます"],
-          "key": "four-491-l06"
+          "key": "four-483-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here", "sit-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "te-form"],
+          "jp": "ここにすわってもいいですか",
+          "choices": [
+            "ここにすわってもいいですか",
+            "ここにはいってもいいですか",
+            "ここにすわってください"
+          ],
+          "answer": 0,
+          "key": "four-510-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
+          "jp": "きのうはあめでした",
+          "choices": [
+            {
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
+            },
+            {
+              "id": "Kemarin cerah.",
+              "en": "It was sunny yesterday."
+            },
+            {
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "four-515-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["lend-masu"],
+          "meaning": {
+            "id": "meminjamkan (sopan)",
+            "en": "lend (polite)"
+          },
+          "choices": ["かします", "さわります", "いそぎます"],
+          "answer": 0,
+          "key": "four-484-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "english-lang", "speak-masu"],
+          "trains": "de-lang",
+          "meaning": {
+            "id": "Saya berbicara bahasa Inggris dengan teman.",
+            "en": "I speak in English with my friend."
+          },
+          "tokens": ["ともだち", "と", "えいご", "で", "はなします"],
+          "distractors": ["かりる"],
+          "alternatives": [["えいご", "で", "ともだち", "と", "はなします"]],
+          "key": "four-486-l06"
         }
       ],
       "sessions": [
@@ -3733,34 +3617,33 @@
           "cards": [],
           "exercises": [
             "mix-listen",
-            "mix-read",
             "perm-transfer",
-            "four-455-l05",
-            "four-459-l06",
-            "four-454-l09",
+            "four-453-l05",
+            "four-457-l06",
+            "four-452-l09",
             "ban-transfer",
-            "four-451-l03",
-            "four-457-l02",
+            "four-449-l03",
+            "four-451-l02",
             "seq-transfer",
-            "four-465-l06",
-            "four-456-l03"
+            "four-463-l06",
+            "four-454-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-480-l04",
-            "four-482-l07",
-            "four-485-l06",
-            "four-514-l03",
-            "four-516-l02",
-            "four-518-l05",
-            "four-483-l04",
-            "four-488-l06",
-            "four-520-l03",
-            "four-522-l02",
+            "four-478-l04",
+            "four-479-l06",
+            "four-480-l07",
+            "four-506-l03",
+            "four-507-l02",
+            "four-509-l05",
+            "four-481-l04",
+            "four-483-l06",
+            "four-510-l02j",
+            "four-515-l03",
             "four-484-l04",
-            "four-491-l06"
+            "four-486-l06"
           ]
         }
       ]
@@ -3867,22 +3750,31 @@
               },
               {
                 "pattern": null,
-                "words": ["yes"],
-                "jp": "はい、いいですよ",
+                "words": ["no", "dame-na"],
+                "jp": "いいえ、だめです",
                 "meaning": {
-                  "id": "Ya, boleh.",
-                  "en": "Yes, go ahead."
+                  "id": "Tidak, tidak boleh.",
+                  "en": "No, that is not allowed."
                 }
               }
             ],
             [
               {
                 "pattern": "temoii",
-                "words": ["this-n", "pen", "use-te"],
-                "jp": "このペンをつかってもいいですか",
+                "words": ["here", "photo", "take-photo-te"],
+                "jp": "ここでしゃしんをとってもいいですか",
                 "meaning": {
-                  "id": "Bolehkah saya memakai pena ini?",
-                  "en": "May I use this pen?"
+                  "id": "Bolehkah saya memotret di sini?",
+                  "en": "May I take photos here?"
+                }
+              },
+              {
+                "pattern": null,
+                "words": ["no", "rain"],
+                "jp": "いいえ、あめじゃなかったです",
+                "meaning": {
+                  "id": "Tidak, tidak hujan.",
+                  "en": "No, it didn't rain."
                 }
               }
             ]
@@ -3891,48 +3783,88 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["deer", "touch-te"],
+          "words": ["hiragana-n", "name", "write-masu"],
+          "trains": "de-lang",
           "meaning": {
-            "id": "Dilarang menyentuh rusa.",
-            "en": "You must not touch the deer."
+            "id": "Saya menulis nama dengan hiragana.",
+            "en": "I write my name in hiragana."
           },
-          "tokens": ["しか", "に", "さわって", "はいけません"],
-          "distractors": ["つかう"],
-          "key": "palm-524-l06"
+          "tokens": ["ひらがな", "で", "なまえ", "を", "かきます"],
+          "distractors": ["かりる"],
+          "alternatives": [["なまえ", "を", "ひらがな", "で", "かきます"]],
+          "key": "palm-522-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["here", "enter-te"],
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "janakatta"],
           "meaning": {
-            "id": "Dilarang masuk ke sini.",
-            "en": "You must not enter here."
+            "id": "Kemarin hujan.",
+            "en": "It rained yesterday."
           },
-          "choices": [
-            "ここにはいってはいけません",
-            "しかにさわってはいけません",
-            "ここにはいってもいいですか"
-          ],
+          "choices": ["きのうはあめでした", "きのうははれでした", "きのうはあめじゃなかったです"],
           "answer": 0,
-          "key": "palm-526-l04"
+          "key": "palm-523-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["east-exit", "leave-te", "right", "turn-te"],
-          "jp": "ひがしぐちをでて、みぎにまがってください",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["janakatta", "deshita"],
+          "jp": "きのうはあめでしたか",
           "choices": [
             {
-              "id": "Keluar dari pintu timur, lalu belok kanan.",
-              "en": "Exit the east gate, then turn right."
+              "id": "Apakah kemarin hujan?",
+              "en": "Did it rain yesterday?"
             },
             {
-              "id": "Jalan lurus, lalu di persimpangan belok kanan.",
-              "en": "Go straight, then turn right at the intersection."
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
             },
             {
-              "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-              "en": "Cross at the traffic light, then turn left."
+              "id": "Kemarin turun salju.",
+              "en": "It snowed yesterday."
+            }
+          ],
+          "answer": 0,
+          "key": "palm-524-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["katakana-n", "name", "write-masu"],
+          "trains": "de-lang",
+          "meaning": {
+            "id": "Saya menulis nama dengan katakana.",
+            "en": "I write my name in katakana."
+          },
+          "tokens": ["カタカナ", "で", "なまえ", "を", "かきます"],
+          "distractors": ["つかいます"],
+          "alternatives": [["なまえ", "を", "カタカナ", "で", "かきます"]],
+          "key": "palm-525-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yesterday", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": ["deshita", "i-past"],
+          "jp": "きのうはあめじゃなかったです",
+          "choices": [
+            {
+              "id": "Kemarin tidak hujan.",
+              "en": "It didn't rain yesterday."
+            },
+            {
+              "id": "Kemarin hujan.",
+              "en": "It rained yesterday."
+            },
+            {
+              "id": "Kemarin panas.",
+              "en": "Yesterday was hot."
             }
           ],
           "answer": 0,
@@ -3940,98 +3872,45 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["here", "sit-te"],
-          "jp": "ここにすわってもいいですか",
-          "choices": [
-            {
-              "id": "Bolehkah saya duduk di sini?",
-              "en": "May I sit here?"
-            },
-            {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
-            },
-            {
-              "id": "Dilarang memotret di sini.",
-              "en": "You must not take photos here."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-525-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "english-lang", "speak-masu"],
-          "meaning": {
-            "id": "Saya berbicara bahasa Inggris dengan teman.",
-            "en": "I speak in English with my friend."
-          },
-          "tokens": ["ともだち", "と", "えいご", "で", "はなします"],
-          "distractors": ["かりる"],
-          "alternatives": [["えいご", "で", "ともだち", "と", "はなします"]],
-          "key": "palm-528-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["here", "enter-te"],
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["janakatta", "deshita"],
           "meaning": {
-            "id": "Bolehkah saya masuk ke sini?",
-            "en": "May I enter here?"
+            "id": "Apakah kemarin hujan?",
+            "en": "Did it rain yesterday?"
           },
+          "choices": ["きのうはあめでしたか", "きのうはあめじゃなかったです", "きのうはゆきでした"],
+          "answer": 0,
+          "key": "palm-526-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "temoii"],
+          "jp": "ここにはいってもいいですか",
           "choices": [
             "ここにはいってもいいですか",
             "このペンをつかってもいいですか",
             "ここにすわってもいいですか"
           ],
           "answer": 0,
-          "key": "palm-530-l04"
+          "key": "palm-538-l02j"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["traffic-light", "cross-te", "left", "turn-te"],
-          "jp": "しんごうをわたって、ひだりにまがってください",
-          "choices": [
-            {
-              "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-              "en": "Cross at the traffic light, then turn left."
-            },
-            {
-              "id": "Jalan lurus, lalu di persimpangan belok kanan.",
-              "en": "Go straight, then turn right at the intersection."
-            },
-            {
-              "id": "Keluar dari pintu timur, lalu belok kanan.",
-              "en": "Exit the east gate, then turn right."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-531-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["this-n", "pen", "use-te"],
-          "jp": "このペンをつかってもいいですか",
-          "choices": [
-            {
-              "id": "Bolehkah saya memakai pena ini?",
-              "en": "May I use this pen?"
-            },
-            {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
-            },
-            {
-              "id": "Saya mengerti arti kata ini.",
-              "en": "I understand the meaning of this word."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-529-l02"
+          "type": "L06",
+          "words": ["self", "japanese-lang", "little", "understand-masu"],
+          "trains": "wakaru",
+          "meaning": {
+            "id": "Saya sedikit mengerti bahasa Jepang.",
+            "en": "I understand a little Japanese."
+          },
+          "tokens": ["わたし", "は", "にほんご", "が", "すこし", "わかります"],
+          "distractors": ["かりる"],
+          "key": "palm-528-l06"
         }
       ],
       "sessions": [
@@ -4040,16 +3919,16 @@
           "exercises": [
             "palm-perm",
             "palm-listen",
-            "palm-524-l06",
-            "palm-526-l04",
-            "palm-527-l03",
-            "palm-seq",
-            "palm-525-l02",
-            "palm-528-l06",
-            "palm-530-l04",
+            "palm-522-l06",
+            "palm-523-l04",
+            "palm-524-l03",
             "palm-ban",
-            "palm-531-l03",
-            "palm-529-l02"
+            "palm-525-l06",
+            "palm-527-l03",
+            "palm-526-l04",
+            "palm-seq",
+            "palm-538-l02j",
+            "palm-528-l06"
           ]
         }
       ]
@@ -4147,31 +4026,31 @@
             [
               {
                 "pattern": "temoii",
-                "words": ["here", "enter-te"],
-                "jp": "ここにはいってもいいですか",
+                "words": ["here", "sit-te"],
+                "jp": "ここにすわってもいいですか",
                 "meaning": {
-                  "id": "Bolehkah saya masuk ke sini?",
-                  "en": "May I enter here?"
+                  "id": "Bolehkah saya duduk di sini?",
+                  "en": "May I sit here?"
                 }
               },
               {
                 "pattern": null,
-                "words": ["no", "dame-na"],
-                "jp": "いいえ、だめです",
+                "words": ["yes"],
+                "jp": "はい、いいですよ",
                 "meaning": {
-                  "id": "Tidak, tidak boleh.",
-                  "en": "No, that is not allowed."
+                  "id": "Ya, boleh.",
+                  "en": "Yes, go ahead."
                 }
               }
             ],
             [
               {
                 "pattern": "temoii",
-                "words": ["here", "photo", "take-photo-te"],
-                "jp": "ここでしゃしんをとってもいいですか",
+                "words": ["this-n", "book", "borrow-te"],
+                "jp": "このほんをかりてもいいですか",
                 "meaning": {
-                  "id": "Bolehkah saya memotret di sini?",
-                  "en": "May I take photos here?"
+                  "id": "Bolehkah saya meminjam buku ini?",
+                  "en": "May I borrow this book?"
                 }
               },
               {
@@ -4239,18 +4118,271 @@
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["yesterday", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": ["deshita", "i-past"],
+          "meaning": {
+            "id": "Kemarin tidak hujan.",
+            "en": "It didn't rain yesterday."
+          },
+          "choices": [
+            "きのうはあめじゃなかったです",
+            "きのうはあめでした",
+            "きのうはあつかったです"
+          ],
+          "answer": 0,
+          "key": "review-554-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["this-n", "book", "borrow-te"],
+          "trains": "temoii",
           "meaning": {
             "id": "Bolehkah saya meminjam buku ini?",
             "en": "May I borrow this book?"
           },
+          "tokens": ["この", "ほん", "を", "かりて", "もいいですか"],
+          "distractors": ["つかいます"],
+          "key": "review-555-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["no", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": [null, "deshita"],
+          "jp": "いいえ、あめじゃなかったです",
           "choices": [
-            "このほんをかりてもいいですか",
-            "ここにはいってもいいですか",
-            "このみせはちいさいですが、おきゃくさんがたくさんいます"
+            {
+              "id": "Tidak, tidak hujan.",
+              "en": "No, it didn't rain."
+            },
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            },
+            {
+              "id": "Ya, hujan.",
+              "en": "Yes, it rained."
+            }
           ],
           "answer": 0,
-          "key": "review-556-l04"
+          "key": "review-556-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["use-te"],
+          "meaning": {
+            "id": "gunakan (bentuk て)",
+            "en": "use (て-form)"
+          },
+          "choices": ["つかって", "いって", "さわって"],
+          "answer": 0,
+          "key": "review-558-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "book", "borrow-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya meminjam buku ini?",
+            "en": "May I borrow this book?"
+          },
+          "before": "このほん",
+          "after": "かりてもいいですか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "review-557-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["borrow-masu"],
+          "jp": "かります",
+          "choices": [
+            {
+              "id": "meminjam (sopan)",
+              "en": "borrow (polite)"
+            },
+            {
+              "id": "menyentuh (sopan)",
+              "en": "touch (polite)"
+            },
+            {
+              "id": "menarik (sopan)",
+              "en": "pull (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-559-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kanji-n", "not-much", "understand-masen"],
+          "trains": "wakaru",
+          "meaning": {
+            "id": "Saya kurang mengerti kanji.",
+            "en": "I do not understand kanji very well."
+          },
+          "tokens": ["かんじ", "が", "あまり", "わかりません"],
+          "distractors": ["つかう"],
+          "key": "review-562-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["borrow-masu"],
+          "jp": "かります",
+          "choices": [
+            {
+              "id": "meminjam (sopan)",
+              "en": "borrow (polite)"
+            },
+            {
+              "id": "menyentuh (sopan)",
+              "en": "touch (polite)"
+            },
+            {
+              "id": "menarik (sopan)",
+              "en": "pull (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-560-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["no", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": [null, "deshita"],
+          "meaning": {
+            "id": "Tidak, tidak hujan.",
+            "en": "No, it didn't rain."
+          },
+          "choices": ["いいえ、あめじゃなかったです", "いいえ、だめです", "はい、あめでした"],
+          "answer": 0,
+          "key": "review-561-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["japanese-lang", "understand-masu"],
+          "trains": "wakaru",
+          "meaning": {
+            "id": "Apakah kamu mengerti bahasa Jepang?",
+            "en": "Do you understand Japanese?"
+          },
+          "tokens": ["にほんご", "が", "わかります", "か"],
+          "distractors": ["ひく"],
+          "key": "review-589-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["borrow-te"],
+          "meaning": {
+            "id": "pinjam (bentuk て)",
+            "en": "borrow (て-form)"
+          },
+          "choices": ["かりて", "いって", "ひいて"],
+          "answer": 0,
+          "key": "review-590-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["lend-masu"],
+          "jp": "かします",
+          "choices": [
+            {
+              "id": "meminjamkan (sopan)",
+              "en": "lend (polite)"
+            },
+            {
+              "id": "menyentuh (sopan)",
+              "en": "touch (polite)"
+            },
+            {
+              "id": "buru-buru (sopan)",
+              "en": "hurry (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-591-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["use-te"],
+          "jp": "つかって",
+          "choices": [
+            {
+              "id": "gunakan (bentuk て)",
+              "en": "use (て-form)"
+            },
+            {
+              "id": "pergi (bentuk て)",
+              "en": "go (て-form)"
+            },
+            {
+              "id": "sentuh (bentuk て)",
+              "en": "touch (て-form)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-596-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["lend-masu"],
+          "jp": "かします",
+          "choices": [
+            {
+              "id": "meminjamkan (sopan)",
+              "en": "lend (polite)"
+            },
+            {
+              "id": "menyentuh (sopan)",
+              "en": "touch (polite)"
+            },
+            {
+              "id": "buru-buru (sopan)",
+              "en": "hurry (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-592-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yes", "little", "understand-masu"],
+          "trains": "wakaru",
+          "meaning": {
+            "id": "Ya, saya mengerti sedikit.",
+            "en": "Yes, I understand a little."
+          },
+          "tokens": ["はい、", "すこし", "わかります"],
+          "distractors": ["つかう"],
+          "key": "review-593-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["lend-te"],
+          "meaning": {
+            "id": "pinjamkan (bentuk て)",
+            "en": "lend (て-form)"
+          },
+          "choices": ["かして", "いって", "さわって"],
+          "answer": 0,
+          "key": "review-594-l04"
         },
         {
           "kind": "drill",
@@ -4272,275 +4404,21 @@
             }
           ],
           "answer": 0,
-          "key": "review-562-l03"
+          "key": "review-595-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hiragana-n", "name", "write-masu"],
+          "words": ["teacher", "japanese-lang", "learn-masu"],
+          "trains": "ni-learn",
           "meaning": {
-            "id": "Saya menulis nama dengan hiragana.",
-            "en": "I write my name in hiragana."
+            "id": "Saya belajar bahasa Jepang dari guru.",
+            "en": "I learn Japanese from my teacher."
           },
-          "tokens": ["ひらがな", "で", "なまえ", "を", "かきます"],
-          "distractors": ["かりる"],
-          "alternatives": [["なまえ", "を", "ひらがな", "で", "かきます"]],
-          "key": "review-566-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["this-n", "book", "borrow-te"],
-          "meaning": {
-            "id": "Bolehkah saya meminjam buku ini?",
-            "en": "May I borrow this book?"
-          },
-          "before": "このほん",
-          "after": "かりてもいいですか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "review-560-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["use-masu"],
-          "meaning": {
-            "id": "menggunakan (sopan)",
-            "en": "use (polite)"
-          },
-          "choices": ["つかいます", "さわります", "かります"],
-          "answer": 0,
-          "key": "review-561-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["borrow-te"],
-          "jp": "かりて",
-          "choices": [
-            {
-              "id": "pinjam (bentuk て)",
-              "en": "borrow (て-form)"
-            },
-            {
-              "id": "pergi (bentuk て)",
-              "en": "go (て-form)"
-            },
-            {
-              "id": "tarik (bentuk て)",
-              "en": "pull (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "review-563-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chotto", "break-n", "do-te"],
-          "jp": "ちょっときゅうけいをしてください",
-          "choices": [
-            {
-              "id": "Silakan istirahat sejenak.",
-              "en": "Please take a short break."
-            },
-            {
-              "id": "Tolong nyalakan TV-nya.",
-              "en": "Please turn on the TV."
-            },
-            {
-              "id": "Tolong beri tahu di pusat informasi.",
-              "en": "Please tell me at the information desk."
-            }
-          ],
-          "answer": 0,
-          "key": "review-567-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["katakana-n", "name", "write-masu"],
-          "meaning": {
-            "id": "Saya menulis nama dengan katakana.",
-            "en": "I write my name in katakana."
-          },
-          "tokens": ["カタカナ", "で", "なまえ", "を", "かきます"],
+          "tokens": ["せんせい", "に", "にほんご", "を", "ならいます"],
           "distractors": ["つかいます"],
-          "alternatives": [["なまえ", "を", "カタカナ", "で", "かきます"]],
-          "key": "review-573-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "door", "push-te"],
-          "meaning": {
-            "id": "Tolong dorong pintu ini.",
-            "en": "Please push this door."
-          },
-          "choices": [
-            "このドアをおしてください",
-            "このことばのいみはなんですか",
-            "このことばのいみがわかります"
-          ],
-          "answer": 0,
-          "key": "review-564-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["east-exit", "leave-te", "right", "turn-te"],
-          "meaning": {
-            "id": "Keluar dari pintu timur, lalu belok kanan.",
-            "en": "Exit the east gate, then turn right."
-          },
-          "choices": [
-            "ひがしぐちをでて、みぎにまがってください",
-            "まっすぐいって、こうさてんをみぎにまがってください",
-            "しんごうをわたって、ひだりにまがってください"
-          ],
-          "answer": 0,
-          "key": "review-591-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["this-n", "book", "borrow-te"],
-          "jp": "このほんをかりてもいいですか",
-          "choices": [
-            {
-              "id": "Bolehkah saya meminjam buku ini?",
-              "en": "May I borrow this book?"
-            },
-            {
-              "id": "Bolehkah saya masuk ke sini?",
-              "en": "May I enter here?"
-            },
-            {
-              "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-              "en": "This shop is small, but there are many customers."
-            }
-          ],
-          "answer": 0,
-          "key": "review-592-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["borrow-te"],
-          "jp": "かりて",
-          "choices": [
-            {
-              "id": "pinjam (bentuk て)",
-              "en": "borrow (て-form)"
-            },
-            {
-              "id": "pergi (bentuk て)",
-              "en": "go (て-form)"
-            },
-            {
-              "id": "tarik (bentuk て)",
-              "en": "pull (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "review-596-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese-lang", "little", "understand-masu"],
-          "meaning": {
-            "id": "Saya sedikit mengerti bahasa Jepang.",
-            "en": "I understand a little Japanese."
-          },
-          "tokens": ["わたし", "は", "にほんご", "が", "すこし", "わかります"],
-          "distractors": ["かりる"],
-          "key": "review-600-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "book", "borrow-te"],
-          "meaning": {
-            "id": "Bolehkah saya meminjam buku ini?",
-            "en": "May I borrow this book?"
-          },
-          "tokens": ["この", "ほん", "を", "かりて", "もいいですか"],
-          "distractors": ["つかいます"],
-          "key": "review-593-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["borrow-masu"],
-          "meaning": {
-            "id": "meminjam (sopan)",
-            "en": "borrow (polite)"
-          },
-          "choices": ["かります", "さわります", "ひきます"],
-          "answer": 0,
-          "key": "review-595-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["lend-te"],
-          "jp": "かして",
-          "choices": [
-            {
-              "id": "pinjamkan (bentuk て)",
-              "en": "lend (て-form)"
-            },
-            {
-              "id": "pergi (bentuk て)",
-              "en": "go (て-form)"
-            },
-            {
-              "id": "sentuh (bentuk て)",
-              "en": "touch (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "review-597-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["chotto", "wait-te"],
-          "jp": "ちょっとまってください",
-          "choices": [
-            {
-              "id": "Tolong tunggu sebentar.",
-              "en": "Please wait a moment."
-            },
-            {
-              "id": "Silakan duduk di sini.",
-              "en": "Please sit here."
-            },
-            {
-              "id": "Tolong bantu sebentar.",
-              "en": "Please help me a moment."
-            }
-          ],
-          "answer": 0,
-          "key": "review-601-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["traffic-light", "cross-te", "left", "turn-te"],
-          "meaning": {
-            "id": "Seberangi lampu lalu lintas, lalu belok kiri.",
-            "en": "Cross at the traffic light, then turn left."
-          },
-          "choices": [
-            "しんごうをわたって、ひだりにまがってください",
-            "まっすぐいって、こうさてんをみぎにまがってください",
-            "ひがしぐちをでて、みぎにまがってください"
-          ],
-          "answer": 0,
-          "key": "review-598-l04"
+          "alternatives": [["にほんご", "を", "せんせい", "に", "ならいます"]],
+          "key": "review-597-l06"
         }
       ],
       "sessions": [
@@ -4550,19 +4428,19 @@
             "review-listen",
             "review-words-exits",
             "review-ban",
-            "review-556-l04",
-            "review-562-l03",
-            "review-566-l06",
+            "review-554-l04",
+            "review-555-l06",
+            "review-556-l03",
             "review-words-actions1",
-            "review-560-l09",
-            "review-561-l04",
+            "review-558-l04",
+            "review-557-l09",
             "review-words-polite1",
-            "review-563-l02",
+            "review-559-l03",
             "review-words-te-act1",
-            "review-567-l03",
+            "review-562-l06",
             "review-words-te-dir",
-            "review-573-l06",
-            "review-564-l04"
+            "review-560-l02",
+            "review-561-l04"
           ]
         },
         {
@@ -4570,20 +4448,20 @@
           "exercises": [
             "review-words-compass",
             "review-perm",
-            "review-591-l04",
-            "review-592-l02",
-            "review-596-l03",
-            "review-600-l06",
+            "review-589-l06",
+            "review-590-l04",
+            "review-591-l03",
+            "review-596-l02",
             "review-words-street",
             "review-seq",
-            "review-593-l06",
+            "review-592-l02",
             "review-words-actions2",
-            "review-595-l04",
+            "review-593-l06",
             "review-words-polite2",
-            "review-597-l02",
+            "review-594-l04",
             "review-words-te-act2",
-            "review-601-l03",
-            "review-598-l04"
+            "review-595-l03",
+            "review-597-l06"
           ]
         }
       ]

@@ -111,6 +111,7 @@ export function freshest(exercise, index) {
     words.add(exercise.target)
     for (const c of exercise.chars ?? []) times.push(index.kanji.get(c) ?? 0)
   }
+  if (exercise.kind === 'drill' && exercise.trains) patterns.add(exercise.trains)
   const jp = sentenceOf(exercise)
   if (jp) {
     const found = index.line.get(jp)
@@ -297,18 +298,185 @@ export function strayChoices(exercise, index, paw) {
     }
     return stray
   }
-  const answerLine = index.line.get(sentenceOf(exercise))?.line
-  if (!answerLine) return stray
-  for (const other of others) {
+  const known = index.line.get(sentenceOf(exercise))?.line
+  if (!known) return stray
+  const answerLine = exercise.trains ? { ...known, pattern: exercise.trains } : known
+  for (const [i, other] of others.entries()) {
     // Pilihan arti bisa milik beberapa kalimat; cukup salah satunya yang mirip jawaban.
-    const candidates =
+    const trained = exercise.choiceTrains?.[i]
+    const candidates = (
       typeof other === 'string'
         ? [index.line.get(other)?.line].filter(Boolean)
         : (index.meaningLines.get(other.id) ?? [])
+    ).map((line) => (trained ? { ...line, pattern: trained } : line))
     if (candidates.length && !candidates.some((line) => similarLines(answerLine, line)))
       stray.push([answerLine.jp, candidates[0].jp])
   }
   return stray
+}
+
+/** Kata isi kalimat yang harus muncul juga di pengecoh: kata benda (nama, tempat, angka) dan kata waktu. */
+const CONTENT = new Set(['noun', 'time'])
+
+/** Bentuk tulis kata (kana dan ejaannya) untuk mencari pokok kalimat. */
+const formsOf = (entry) => [entry.jp, ...(entry.spellings ?? [])]
+
+/** Pokok kalimat: teks sebelum partikel は atau が pertama yang tepat sesudah sebuah kata kalimat itu. */
+export function subjectOf(line, index) {
+  const ends = (line.words ?? []).flatMap((key) => {
+    const entry = index.wordEntry.get(key)
+    return entry ? formsOf(entry) : []
+  })
+  for (let i = 1; i < line.jp.length; i += 1) {
+    if (line.jp[i] !== 'は' && line.jp[i] !== 'が') continue
+    const before = line.jp.slice(0, i)
+    if (ends.some((form) => form && before.endsWith(form))) return before
+  }
+  return ''
+}
+
+/** Kata isi; kata bertanda bentuk ikut dihitung kalau bukan bentuk kerja/sifat (nama tempat おおはらびじゅつかん). */
+const isContent = (entry) => {
+  const kind = wordClass(entry)
+  return CONTENT.has(kind) || (kind === 'form' && formOf(hira(entry.jp)) === '')
+}
+
+const contentWords = (line, index) =>
+  (line.words ?? []).filter((key) => {
+    const entry = index.wordEntry.get(key)
+    return entry && isContent(entry)
+  })
+
+/** Baris kalimat tiap pilihan soal pilih kalimat (pilihan arti bisa milik beberapa kalimat). */
+function optionLines(exercise, index) {
+  if (exercise.kind === 'read' || exercise.kind === 'listen')
+    return (exercise.choices ?? []).map((choice) => choice.map((line) => resolve(line, index)))
+  if (exercise.kind !== 'drill' || !Array.isArray(exercise.choices)) return null
+  if (!['L02', 'L03', 'L04'].includes(exercise.type)) return null
+  const answer = index.line.get(sentenceOf(exercise) ?? '')?.line
+  if (!answer) return null
+  return exercise.choices.map((choice, i) => {
+    if (i === 0) return [answer]
+    // Varian bentuk akhir jawaban (bukan kalimat kurikulum) membawa kata jawabannya sendiri.
+    if (typeof choice === 'string')
+      return [index.line.get(choice)?.line ?? { jp: choice, words: answer.words }]
+    return index.meaningLines.get(choice.id) ?? []
+  })
+}
+
+/**
+ * G44 poin 3: jawaban yang ketahuan dari satu kata. Pokok kalimat harus sama di semua pilihan, dan setiap kata isi
+ * jawaban juga muncul di minimal satu pengecoh. Hasilnya alasan cacat, atau null.
+ */
+export function giveaway(exercise, index) {
+  const options = optionLines(exercise, index)
+  // Paw 1 menyusun kalimat dari topik dan predikat (tanpa jp), jadi dilewati.
+  if (
+    !options ||
+    options.length < 2 ||
+    options.some((lines) => !lines.length || lines.some((line) => typeof line?.jp !== 'string'))
+  )
+    return null
+  if (exercise.kind !== 'drill' && options[0].length > 1) {
+    // Pilihan dialog: kata isi dialog jawaban muncul juga di dialog pengecoh mana pun; pokok tiap kalimat boleh
+    // beda karena bedanya sering yang diuji (これ/それ).
+    const rest = options.slice(1).flat()
+    const missing = options[0]
+      .flatMap((line) => contentWords(line, index))
+      .filter((key) => !rest.some((line) => (line.words ?? []).includes(key)))
+    return missing.length ? `kata isi dialog hanya di jawaban: ${missing.join(', ')}` : null
+  }
+  const [[answer], ...others] = options.map((lines, i) =>
+    i > 0 || lines.length <= 1 ? lines : lines.slice(0, 1),
+  )
+  const subject = subjectOf(answer, index)
+  const sameSubject = others.every((lines) =>
+    lines.some((line) => subjectOf(line, index) === subject),
+  )
+  if (!sameSubject) return `pokok kalimat beda dari ${subject || '(tanpa pokok)'}`
+  const missing = contentWords(answer, index).filter(
+    (key) => !others.some((lines) => lines.some((line) => (line.words ?? []).includes(key))),
+  )
+  return missing.length ? `kata isi hanya di jawaban: ${missing.join(', ')}` : null
+}
+
+// Akhiran sopan dengan sangkal (neg) dan kala (lampau); bahasa Indonesia tidak menandai kala, jadi pengecoh yang hanya
+// beda kala dari jawabannya ikut benar, kecuali arti jawabannya punya penanda waktu yang tegas.
+const TENSE_ENDINGS = [
+  ['ませんでした', true, true],
+  ['ました', false, true],
+  ['ません', true, false],
+  ['ます', false, false],
+  ['くなかったです', true, true],
+  ['かったです', false, true],
+  ['くないです', true, false],
+  ['いです', false, false],
+  ['じゃなかったです', true, true],
+  ['でした', false, true],
+  ['じゃないです', true, false],
+  ['です', false, false],
+]
+// "lalu" hanya sebagai frasa waktu (minggu lalu), bukan "kemudian".
+const PAST_MARK =
+  /\b(kemarin|tadi|sudah|dulu|pernah|telah|waktu itu|baru saja|(?:minggu|bulan|tahun|hari|pekan) lalu|yang lalu)\b/i
+const NOW_MARK = /\b(besok|nanti|sekarang|akan)\b/i
+
+/** Semua cara membaca akhiran kalimat: [pangkal, sangkal, lampau]. */
+function tenseParses(jp) {
+  const body = jp.replace(/[。？?！!]+$/u, '').replace(/か$/u, '')
+  return TENSE_ENDINGS.filter(
+    ([ending]) => body.endsWith(ending) && body.length > ending.length,
+  ).map(([ending, negative, past]) => [body.slice(0, -ending.length), negative, past])
+}
+
+/** Dua kalimat yang sama kecuali kalanya (sangkal sama), atau null; hasilnya kala jawaban (true = lampau). */
+export function tenseTwin(answer, other) {
+  for (const [stem, negative, past] of tenseParses(answer))
+    for (const [stem2, negative2, past2] of tenseParses(other))
+      if (stem === stem2 && negative === negative2 && past !== past2) return { past }
+  return null
+}
+
+/** Arti jawaban punya penanda waktu tegas yang cocok dengan kalanya. */
+// Penanda di anak kalimat "yang ..." menerangkan kata benda, bukan kata kerja utama, jadi tidak dihitung.
+export const tenseMarked = (meaning, past) =>
+  !/\byang\b/i.test(meaning ?? '') && (past ? PAST_MARK : NOW_MARK).test(meaning ?? '')
+
+/** G44 poin 3: pengecoh yang hanya beda kala dari jawaban, tanpa penanda waktu di arti jawaban. */
+/** Pilihan soal kata (satu kata, misalnya なります) sebagai baris {jp, meaning}. */
+function wordOptions(exercise, index) {
+  if (exercise.kind !== 'drill' || !Array.isArray(exercise.choices)) return null
+  if ((exercise.words?.length ?? 0) !== 1 || !['L02', 'L03', 'L04'].includes(exercise.type))
+    return null
+  const entry = (key) => index.wordEntry.get(key)
+  const own = entry(exercise.words[0])
+  if (!own) return null
+  return exercise.choices.map((choice, i) => {
+    if (i === 0) return [{ jp: own.jp, meaning: own.meaning }]
+    const keys =
+      typeof choice === 'string'
+        ? (index.wordJp.get(choice) ?? [])
+        : (index.wordMeaning.get(choice.id) ?? [])
+    return keys
+      .map(entry)
+      .filter(Boolean)
+      .map((e) => ({ jp: e.jp, meaning: e.meaning }))
+  })
+}
+
+export function tenseOnly(exercise, index) {
+  const options = optionLines(exercise, index) ?? wordOptions(exercise, index)
+  if (!options || options.length < 2) return null
+  const answer = options[0]
+  for (const lines of options.slice(1))
+    for (const [i, line] of lines.entries()) {
+      // Dialog dibandingkan per kalimat; pilihan arti cukup salah satu kalimatnya.
+      const target = answer.length > 1 ? answer[i] : answer[0]
+      if (!target?.jp || !line?.jp) continue
+      const twin = tenseTwin(target.jp, line.jp)
+      if (twin && !tenseMarked(target.meaning?.id, twin.past)) return `${target.jp} / ${line.jp}`
+    }
+  return null
 }
 
 /** Semua soal sesi Paw beserta Paw-nya. */
@@ -330,10 +498,14 @@ export function checkG44(paws = loadPaws()) {
   const index = originIndex(paws)
   const stale = []
   const stray = []
+  const given = []
   for (const q of sessionQuestions(paws)) {
+    // Poin 3 berlaku di semua Paw, termasuk Paw 1 sampai 6.
+    const reason = giveaway(q.exercise, index) ?? tenseOnly(q.exercise, index)
+    if (reason) given.push({ ...q, reason })
     if (q.paw <= WINDOW) continue
     if (freshest(q.exercise, index) < q.paw - WINDOW) stale.push(q)
     for (const pair of strayChoices(q.exercise, index, q.paw)) stray.push({ ...q, pair })
   }
-  return { stale, stray }
+  return { stale, stray, given }
 }

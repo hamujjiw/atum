@@ -333,98 +333,27 @@
                   "id": "Menurut saya besok turun hujan.",
                   "en": "I think it will rain tomorrow."
                 }
-              }
-            ],
-            [
+              },
               {
                 "pattern": "to-omou",
-                "words": ["hiroshima", "okonomiyaki", "most", "delicious", "think-masu"],
-                "jp": "ひろしまのおこのみやきはいちばんおいしいとおもいます",
+                "words": ["true-na", "awesome", "think-masu"],
+                "jp": "ほんとうにすごいとおもいます",
                 "meaning": {
-                  "id": "Menurut saya okonomiyaki Hiroshima paling enak.",
-                  "en": "I think Hiroshima okonomiyaki is the most delicious."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "om-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to-omou",
-              "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
-              "jp": "あしたはあめがふらないとおもいます",
-              "meaning": {
-                "id": "Menurut saya besok tidak turun hujan.",
-                "en": "I do not think it will rain tomorrow."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-omou",
-                "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
-                "jp": "あしたはあめがふらないとおもいます",
-                "meaning": {
-                  "id": "Menurut saya besok tidak turun hujan.",
-                  "en": "I do not think it will rain tomorrow."
+                  "id": "Menurut saya benar-benar keren.",
+                  "en": "I think it is really awesome."
                 }
               }
             ],
             [
               {
                 "pattern": "to-omou",
-                "words": ["probably", "friend", "come-nai", "think-masu"],
-                "jp": "たぶんともだちはこないとおもいます",
+                "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
+                "jp": "このデザインについて、どうおもいますか",
                 "meaning": {
-                  "id": "Mungkin teman tidak datang.",
-                  "en": "I think my friend probably will not come."
+                  "id": "Bagaimana pendapatmu tentang desain ini?",
+                  "en": "What do you think about this design?"
                 }
-              }
-            ],
-            [
-              {
-                "pattern": "to-omou",
-                "words": ["tomorrow", "will-become-cold", "think-masu"],
-                "jp": "あしたはさむくなるとおもいます",
-                "meaning": {
-                  "id": "Menurut saya besok akan menjadi dingin.",
-                  "en": "I think it will get cold tomorrow."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "om-more",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to-omou",
-              "words": ["japanese-lang", "useful-na", "think-masu"],
-              "jp": "にほんごはやくにたつとおもいます",
-              "meaning": {
-                "id": "Menurut saya bahasa Jepang bermanfaat.",
-                "en": "I think Japanese is useful."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-omou",
-                "words": ["japanese-lang", "useful-na", "think-masu"],
-                "jp": "にほんごはやくにたつとおもいます",
-                "meaning": {
-                  "id": "Menurut saya bahasa Jepang bermanfaat.",
-                  "en": "I think Japanese is useful."
-                }
-              }
-            ],
-            [
+              },
               {
                 "pattern": "to-omou",
                 "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
@@ -432,17 +361,6 @@
                 "meaning": {
                   "id": "Menurut saya Miyajima sangat indah.",
                   "en": "I think Miyajima is very beautiful."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-omou",
-                "words": ["opinion-n", "think-v", "say-v", "not-tasty-plain", "think-masu"],
-                "jp": "いけんをおもう、いう。おいしくないとおもいます",
-                "meaning": {
-                  "id": "Memikirkan dan mengatakan pendapat; merasa tidak enak.",
-                  "en": "Think and state an opinion; think it is not tasty."
                 }
               }
             ]
@@ -494,24 +412,54 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "jp": "わたしはははにはなたばをあげました",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "koto-dekiru"],
+          "jp": "はい、いちどあります",
           "choices": [
             {
-              "id": "Saya memberi buket bunga kepada ibu.",
-              "en": "I gave a bouquet of flowers to my mother."
+              "id": "Ya, pernah sekali.",
+              "en": "Yes, once."
             },
             {
-              "id": "Saya memandu teman berkeliling Hiroshima.",
-              "en": "I show my friend around Hiroshima."
+              "id": "Tidak, belum pernah sekali pun.",
+              "en": "No, not even once."
             },
             {
-              "id": "Saya diajari kanji oleh guru.",
-              "en": "I had the teacher teach me kanji."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             }
           ],
           "answer": 0,
           "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Saya memberi buket bunga kepada ibu.",
+            "en": "I gave a bouquet of flowers to my mother."
+          },
+          "tokens": ["わたし", "はは", "はに", "はなたば", "を", "あげました"],
+          "distractors": ["いけん"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["grandma", "sweets", "give-me-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Nenek memberi saya camilan.",
+            "en": "Grandma gave me sweets."
+          },
+          "before": "おばあさん",
+          "after": "おかしをくれました",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-04-l09"
         },
         {
           "kind": "drill",
@@ -537,21 +485,31 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["grandma", "sweets", "give-me-mashita"],
-          "meaning": {
-            "id": "Nenek memberi saya camilan.",
-            "en": "Grandma gave me sweets."
-          },
-          "tokens": ["おばあさん", "が", "おかし", "を", "くれました"],
-          "distractors": ["できる"],
-          "alternatives": [["おかし", "を", "おばあさん", "が", "くれました"]],
-          "key": "one-09-l06"
+          "type": "L03",
+          "words": ["think-v"],
+          "jp": "おもう",
+          "choices": [
+            {
+              "id": "berpikir, merasa",
+              "en": "to think"
+            },
+            {
+              "id": "berkata, menyebut",
+              "en": "to say, to tell"
+            },
+            {
+              "id": "menerima",
+              "en": "to receive"
+            }
+          ],
+          "answer": 0,
+          "key": "one-11-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "trains": "give-receive",
           "meaning": {
             "id": "Dari siapa kamu menerima syal ini?",
             "en": "Who did you receive this scarf from?"
@@ -560,29 +518,45 @@
           "after": "このマフラーをもらいましたか",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-09-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "jp": "わたしはははにはなたばをあげました",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "koto-dekiru"],
+          "jp": "はい、いちどあります",
           "choices": [
             {
-              "id": "Saya memberi buket bunga kepada ibu.",
-              "en": "I gave a bouquet of flowers to my mother."
+              "id": "Ya, pernah sekali.",
+              "en": "Yes, once."
             },
             {
-              "id": "Saya memberi cokelat kepada teman.",
-              "en": "I give chocolate to my friend."
+              "id": "Tidak, belum pernah sekali pun.",
+              "en": "No, not even once."
             },
             {
-              "id": "Saya memandu teman berkeliling Hiroshima.",
-              "en": "I show my friend around Hiroshima."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["grandma", "sweets", "give-me-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Nenek memberi saya camilan.",
+            "en": "Grandma gave me sweets."
+          },
+          "tokens": ["おばあさん", "が", "おかし", "を", "くれました"],
+          "distractors": ["できる"],
+          "alternatives": [["おかし", "を", "おばあさん", "が", "くれました"]],
+          "key": "one-08-l06"
         },
         {
           "kind": "drill",
@@ -608,34 +582,7 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["grandma", "sweets", "give-me-mashita"],
-          "meaning": {
-            "id": "Nenek memberi saya camilan.",
-            "en": "Grandma gave me sweets."
-          },
-          "before": "おばあさん",
-          "after": "おかしをくれました",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-11-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
-          "meaning": {
-            "id": "Dari siapa kamu menerima syal ini?",
-            "en": "Who did you receive this scarf from?"
-          },
-          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
-          "distractors": ["ほんとう"],
-          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
-          "key": "one-16-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["think-v"],
           "jp": "おもう",
           "choices": [
@@ -653,65 +600,79 @@
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-12-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["news-n"],
-          "jp": "ニュース",
-          "choices": [
-            {
-              "id": "berita",
-              "en": "news"
-            },
-            {
-              "id": "pendapat",
-              "en": "opinion"
-            },
-            {
-              "id": "mengirim (bentuk て)",
-              "en": "send (て-form)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
+          "type": "L06",
+          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Dari siapa kamu menerima syal ini?",
+            "en": "Who did you receive this scarf from?"
+          },
+          "tokens": ["だれ", "に", "この", "マフラー", "を", "もらいました", "か"],
+          "distractors": ["ほんとう"],
+          "alternatives": [["この", "マフラー", "を", "だれ", "に", "もらいました", "か"]],
+          "key": "one-13-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["mother", "receive-mashita"],
+          "trains": "give-receive",
           "meaning": {
             "id": "Saya menerimanya dari ibu.",
             "en": "I received it from my mother."
           },
           "tokens": ["はは", "に", "もらいました"],
           "distractors": ["いう"],
-          "key": "one-23-l06"
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "koto-dekiru"],
+          "meaning": {
+            "id": "Ya, pernah sekali.",
+            "en": "Yes, once."
+          },
+          "choices": ["はい、いちどあります", "いいえ、いちどもありません", "はい、できます"],
+          "answer": 0,
+          "key": "one-50-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "mother", "flower-bouquet", "give-mashita"],
+          "trains": "give-receive",
+          "jp": "わたしはははにはなたばをあげました",
           "meaning": {
             "id": "Saya memberi buket bunga kepada ibu.",
             "en": "I gave a bouquet of flowers to my mother."
           },
-          "tokens": ["わたし", "はは", "はに", "はなたば", "を", "あげました"],
-          "distractors": ["いけん"],
-          "key": "one-42-l06"
+          "decoys": [
+            {
+              "id": "pendapat",
+              "en": "opinion"
+            }
+          ],
+          "key": "one-43-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
+          "trains": "te-kureru",
           "meaning": {
-            "id": "Saya meminjamkan payung kepada teman.",
-            "en": "I lent an umbrella to my friend."
+            "id": "Guru mengajari saya bahasa Jepang.",
+            "en": "The teacher taught me Japanese."
           },
-          "before": "わたし",
-          "after": "ともだちにかさをかしてあげました",
-          "choices": ["は", "の", "に"],
+          "before": "せんせい",
+          "after": "にほんごをおしえてくれました",
+          "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-52-l09"
         },
@@ -719,6 +680,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["self", "father", "camera", "receive-mashita"],
+          "trains": "give-receive",
           "meaning": {
             "id": "Saya menerima kamera dari ayah.",
             "en": "I received a camera from my father."
@@ -743,38 +705,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "jp": "わたしはははにはなたばをあげました",
-          "meaning": {
-            "id": "Saya memberi buket bunga kepada ibu.",
-            "en": "I gave a bouquet of flowers to my mother."
-          },
-          "decoys": [
-            {
-              "id": "pendapat",
-              "en": "opinion"
-            }
-          ],
-          "key": "one-43-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
-          "meaning": {
-            "id": "Guru mengajari saya bahasa Jepang.",
-            "en": "The teacher taught me Japanese."
-          },
-          "before": "せんせい",
-          "after": "にほんごをおしえてくれました",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-64-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["grandma", "sweets", "give-me-mashita"],
+          "trains": "give-receive",
           "jp": "おばあさんがおかしをくれました",
           "meaning": {
             "id": "Nenek memberi saya camilan.",
@@ -790,6 +722,64 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
+          "trains": "te-kureru",
+          "meaning": {
+            "id": "Teman membawakan barang bawaan saya.",
+            "en": "My friend carried my luggage for me."
+          },
+          "before": "ともだち",
+          "after": "にもつをもってくれました",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-56-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "can-masu"],
+          "trains": "koto-dekiru",
+          "meaning": {
+            "id": "Ya, bisa.",
+            "en": "Yes, you can."
+          },
+          "choices": ["はい、できます", "はい、いちどあります", "はい、できません"],
+          "answer": 0,
+          "choiceTrains": ["ta-koto"],
+          "key": "one-54-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "chocolate", "give-masu"],
+          "trains": "give-receive",
+          "meaning": {
+            "id": "Saya memberi cokelat kepada teman.",
+            "en": "I give chocolate to my friend."
+          },
+          "tokens": ["ともだち", "に", "チョコレート", "を", "あげます"],
+          "distractors": ["いう"],
+          "alternatives": [["チョコレート", "を", "ともだち", "に", "あげます"]],
+          "key": "one-46-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
+          "trains": "te-kureru",
+          "meaning": {
+            "id": "Siapa yang mengajarimu bahasa Jepang?",
+            "en": "Who taught you Japanese?"
+          },
+          "before": "だれ",
+          "after": "にほんごをおしえてくれましたか",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-59-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["think-v"],
           "meaning": {
@@ -802,114 +792,44 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
-          "meaning": {
-            "id": "Teman membawakan barang bawaan saya.",
-            "en": "My friend carried my luggage for me."
-          },
-          "before": "ともだち",
-          "after": "にもつをもってくれました",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-68-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "chocolate", "give-masu"],
-          "meaning": {
-            "id": "Saya memberi cokelat kepada teman.",
-            "en": "I give chocolate to my friend."
-          },
-          "tokens": ["ともだち", "に", "チョコレート", "を", "あげます"],
-          "distractors": ["いう"],
-          "alternatives": [["チョコレート", "を", "ともだち", "に", "あげます"]],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["grandma", "sweets", "give-me-mashita"],
-          "meaning": {
-            "id": "Nenek memberi saya camilan.",
-            "en": "Grandma gave me sweets."
-          },
-          "choices": [
-            "おばあさんがおかしをくれました",
-            "せんせいがにほんごをおしえてくれました",
-            "わたしはちちにカメラをもらいました"
-          ],
-          "answer": 0,
-          "key": "one-54-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["lonely-a", "toki", "family", "phone-n"],
-          "meaning": {
-            "id": "Saat kesepian, saya menelepon keluarga.",
-            "en": "When I am lonely, I call my family."
-          },
-          "before": "さびしいとき、かぞく",
-          "after": "でんわをします",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-80-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
             "id": "Menurut saya Miyajima sangat indah.",
             "en": "I think Miyajima is very beautiful."
           },
           "tokens": ["みやじま", "は", "とても", "きれい", "だ", "と", "おもいます"],
           "distractors": ["ニュース"],
-          "key": "one-97-l06"
+          "key": "one-89-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
             "id": "Bagaimana pendapatmu tentang desain ini?",
             "en": "What do you think about this design?"
           },
           "tokens": ["この", "デザイン", "について、", "どう", "おもいます", "か"],
           "distractors": ["ニュース"],
-          "key": "one-100-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "mother", "flower-bouquet", "give-mashita"],
-          "meaning": {
-            "id": "Saya memberi buket bunga kepada ibu.",
-            "en": "I gave a bouquet of flowers to my mother."
-          },
-          "choices": [
-            "わたしはははにはなたばをあげました",
-            "ともだちにチョコレートをあげます",
-            "わたしはともだちをひろしまへあんないしてあげます"
-          ],
-          "answer": 0,
-          "key": "one-104-l04"
+          "key": "one-92-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["station", "how-to-do", "go-masu"],
+          "words": ["hat", "wearing-hat", "person", "who"],
+          "trains": "mod-state",
           "meaning": {
-            "id": "Ke stasiun pergi dengan cara bagaimana?",
-            "en": "How do you get to the station?"
+            "id": "Siapa orang yang memakai topi?",
+            "en": "Who is the person wearing a hat?"
           },
-          "before": "えき",
-          "after": "どうやっていきますか",
-          "choices": ["まで", "は", "も"],
+          "before": "ぼうし",
+          "after": "かぶっているひとはだれですか",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-124-l09"
+          "key": "one-96-l09"
         },
         {
           "kind": "drill",
@@ -921,7 +841,29 @@
           },
           "choices": ["ニュース", "たぶん", "デザイン"],
           "answer": 0,
-          "key": "one-109-l04"
+          "key": "one-99-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["various"],
+          "jp": "いろいろ",
+          "choices": [
+            {
+              "id": "bermacam-macam, banyak hal",
+              "en": "various, many things"
+            },
+            {
+              "id": "mungkin, barangkali",
+              "en": "probably, maybe"
+            },
+            {
+              "id": "tentang, mengenai",
+              "en": "about, concerning"
+            }
+          ],
+          "answer": 0,
+          "key": "one-100-l02"
         }
       ],
       "sessions": [
@@ -934,16 +876,16 @@
           "exercises": [
             "op-base-words",
             "one-01-l03",
+            "one-02-l06",
+            "one-04-l09",
             "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
+            "one-11-l03",
+            "one-09-l09",
             "one-03-l02",
+            "one-08-l06",
             "one-06-l03",
-            "one-11-l09",
-            "one-16-l06",
-            "one-13-l03",
-            "one-21-l02",
-            "one-23-l06"
+            "one-12-l02",
+            "one-13-l06"
           ]
         },
         {
@@ -954,17 +896,17 @@
           ],
           "exercises": [
             "one-42-l06",
+            "one-50-l04",
+            "one-43-l06j",
             "one-52-l09",
             "one-44-l06",
             "one-53-l04",
-            "one-43-l06j",
-            "one-64-l09",
             "one-45-l06j",
-            "one-57-l04",
-            "one-68-l09",
-            "one-46-l06",
+            "one-56-l09",
             "one-54-l04",
-            "one-80-l09"
+            "one-46-l06",
+            "one-59-l09",
+            "one-57-l04"
           ]
         },
         {
@@ -1006,17 +948,15 @@
           ],
           "exercises": [
             "om-rain-guided",
-            "one-97-l06",
+            "one-89-l06",
             "om-listen",
-            "one-100-l06",
-            "om-read",
+            "one-92-l06",
             "om-miyajima-guided",
             "op-plain-words",
-            "om-more",
-            "one-104-l04",
+            "one-96-l09",
             "carrier-iu",
-            "one-124-l09",
-            "one-109-l04"
+            "one-99-l04",
+            "one-100-l02"
           ]
         }
       ]
@@ -1062,106 +1002,6 @@
       ],
       "exercises": [
         {
-          "key": "iu-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "to-iu",
-              "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
-              "jp": "ニュースはあしたはあめだといいました",
-              "meaning": {
-                "id": "Berita bilang besok hujan.",
-                "en": "The news said it will rain tomorrow."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
-                "jp": "ニュースはあしたはあめだといいました",
-                "meaning": {
-                  "id": "Berita bilang besok hujan.",
-                  "en": "The news said it will rain tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
-                "jp": "せんせいはあしたはやすみだといいました",
-                "meaning": {
-                  "id": "Guru bilang besok libur.",
-                  "en": "The teacher said tomorrow is a day off."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["friend", "kyoto", "go-v", "say-mashita"],
-                "jp": "ともだちはきょうとへいくといいました",
-                "meaning": {
-                  "id": "Teman bilang dia akan pergi ke Kyoto.",
-                  "en": "My friend said they are going to Kyoto."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "iu-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to-iu",
-              "words": ["weather-forecast", "warm", "say-te-imasu"],
-              "jp": "てんきよほうはあたたかいといっています",
-              "meaning": {
-                "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-                "en": "The weather forecast says it is warm."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["weather-forecast", "warm", "say-te-imasu"],
-                "jp": "てんきよほうはあたたかいといっています",
-                "meaning": {
-                  "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-                  "en": "The weather forecast says it is warm."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
-                "jp": "いもうとはにほんへりゅうがくするといいました",
-                "meaning": {
-                  "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-                  "en": "My younger sister said she will study abroad in Japan."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["this", "japanese-lang", "say-masu"],
-                "jp": "これはにほんごでなに といいますか",
-                "meaning": {
-                  "id": "Ini disebut apa dalam bahasa Jepang?",
-                  "en": "What do you call this in Japanese?"
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "iu-news-guided",
           "kind": "write",
           "target": "to-iu",
@@ -1203,6 +1043,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
             "id": "Menurut saya besok turun hujan.",
             "en": "I think it will rain tomorrow."
@@ -1210,12 +1051,13 @@
           "tokens": ["あした", "は", "あめ", "が", "ふる", "と", "おもいます"],
           "distractors": ["てんきよほう"],
           "alternatives": [["あした", "は", "ふる", "と", "あめ", "が", "おもいます"]],
-          "key": "two-147-l06"
+          "key": "two-132-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["weather-forecast", "warm", "say-te-imasu"],
+          "trains": "to-iu",
           "meaning": {
             "id": "Prakiraan cuaca mengatakan cuaca hangat.",
             "en": "The weather forecast says it is warm."
@@ -1224,7 +1066,7 @@
           "after": "あたたかいといっています",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-142-l09"
+          "key": "two-128-l09"
         },
         {
           "kind": "drill",
@@ -1246,7 +1088,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
+          "key": "two-120-l03"
         },
         {
           "kind": "drill",
@@ -1268,43 +1110,36 @@
             }
           ],
           "answer": 0,
-          "key": "two-138-l02"
+          "key": "two-126-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
+          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Menurut saya Miyajima sangat indah.",
-            "en": "I think Miyajima is very beautiful."
+            "id": "Menurut saya besok turun hujan.",
+            "en": "I think it will rain tomorrow."
           },
-          "before": "みやじま",
-          "after": "とてもきれいだとおもいます",
+          "before": "あした",
+          "after": "あめがふるとおもいます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-149-l09"
+          "key": "two-133-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
-          "jp": "あしたはあめがふるとおもいます",
-          "choices": [
-            {
-              "id": "Menurut saya besok turun hujan.",
-              "en": "I think it will rain tomorrow."
-            },
-            {
-              "id": "Menurut saya bahasa Jepang bermanfaat.",
-              "en": "I think Japanese is useful."
-            },
-            {
-              "id": "Bagaimana pendapatmu tentang desain ini?",
-              "en": "What do you think about this design?"
-            }
-          ],
-          "answer": 0,
-          "key": "two-139-l03"
+          "type": "L06",
+          "words": ["true-na", "awesome", "think-masu"],
+          "trains": "to-omou",
+          "meaning": {
+            "id": "Menurut saya benar-benar keren.",
+            "en": "I think it is really awesome."
+          },
+          "tokens": ["ほんとう", "に", "すごい", "と", "おもいます"],
+          "distractors": ["いいました"],
+          "alternatives": [["すごい", "と", "ほんとう", "に", "おもいます"]],
+          "key": "two-137-l06"
         },
         {
           "kind": "drill",
@@ -1326,12 +1161,13 @@
             }
           ],
           "answer": 0,
-          "key": "two-131-l02"
+          "key": "two-121-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
+          "trains": "to-iu",
           "meaning": {
             "id": "Berita bilang besok hujan.",
             "en": "The news said it will rain tomorrow."
@@ -1339,7 +1175,7 @@
           "tokens": ["ニュース", "は", "あした", "は", "あめ", "だ", "と", "いいました"],
           "distractors": ["りゅうがく"],
           "alternatives": [["ニュース", "は", "あめ", "だ", "と", "あした", "は", "いいました"]],
-          "key": "two-154-l06"
+          "key": "two-146-l06"
         },
         {
           "kind": "write",
@@ -1351,12 +1187,13 @@
           "accept": ["^(?:この)(?:でざいん)(?:について)(?:どう)(?:おもいます|思います)か$"],
           "example": "このデザインについて、どうおもいますか",
           "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
-          "key": "two-155-l07"
+          "key": "two-147-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
+          "trains": "to-iu",
           "meaning": {
             "id": "Guru bilang besok libur.",
             "en": "The teacher said tomorrow is a day off."
@@ -1364,7 +1201,7 @@
           "tokens": ["せんせい", "は", "あした", "は", "やすみ", "だ", "と", "いいました"],
           "distractors": ["おもう"],
           "alternatives": [["せんせい", "は", "やすみ", "だ", "と", "あした", "は", "いいました"]],
-          "key": "two-157-l06"
+          "key": "two-149-l06"
         },
         {
           "kind": "write",
@@ -1376,28 +1213,31 @@
           "accept": ["^(?:ほんとう|本当)に(?:すごい|凄い)と(?:おもいます|思います)$"],
           "example": "ほんとうにすごいとおもいます",
           "words": ["true-na", "awesome", "think-masu"],
-          "key": "two-158-l07"
+          "key": "two-150-l07"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
+          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Berita bilang besok hujan.",
-            "en": "The news said it will rain tomorrow."
+            "id": "Menurut saya besok turun hujan.",
+            "en": "I think it will rain tomorrow."
           },
           "choices": [
-            "ニュースはあしたはあめだといいました",
-            "てんきよほうはあたたかいといっています",
-            "みやじまはとてもきれいだとおもいます"
+            "あしたはあめがふるとおもいます",
+            "あしたはあめがふらないとおもいます",
+            "あしたはあめがふるとおもいません"
           ],
           "answer": 0,
-          "key": "two-162-l04"
+          "choiceTrains": ["to-omou"],
+          "key": "two-154-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
             "id": "Menurut saya besok tidak turun hujan.",
             "en": "I do not think it will rain tomorrow."
@@ -1406,19 +1246,20 @@
           "after": "あめがふらないとおもいます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-169-l09"
+          "key": "two-161-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["weather-forecast", "warm", "say-te-imasu"],
+          "trains": "to-iu",
           "meaning": {
             "id": "Prakiraan cuaca mengatakan cuaca hangat.",
             "en": "The weather forecast says it is warm."
           },
           "tokens": ["てんきよほう", "は", "あたたかい", "と", "いっています"],
           "distractors": ["いう"],
-          "key": "two-160-l06"
+          "key": "two-152-l06"
         },
         {
           "kind": "drill",
@@ -1430,26 +1271,28 @@
           },
           "choices": ["りゅうがく", "てんきよほう", "について"],
           "answer": 0,
-          "key": "two-166-l04"
+          "key": "two-158-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["true-na", "awesome", "think-masu"],
+          "words": ["breakfast", "eat", "hours-time"],
+          "trains": "mod-plain",
           "meaning": {
-            "id": "Menurut saya benar-benar keren.",
-            "en": "I think it is really awesome."
+            "id": "Saya tidak punya waktu untuk sarapan.",
+            "en": "I have no time to eat breakfast."
           },
-          "before": "ほんとう",
-          "after": "すごいとおもいます",
-          "choices": ["に", "は", "も"],
+          "before": "あさごはん",
+          "after": "たべるじかんがありません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-164-l09"
+          "key": "two-168-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "friend", "umbrella", "lend-te", "give-mashita"],
+          "trains": "te-ageru-morau",
           "meaning": {
             "id": "Saya meminjamkan payung kepada teman.",
             "en": "I lent an umbrella to my friend."
@@ -1459,7 +1302,7 @@
           "alternatives": [
             ["わたし", "は", "かさ", "を", "ともだち", "に", "かして", "あげました"]
           ],
-          "key": "two-176-l06"
+          "key": "two-164-l06"
         },
         {
           "kind": "drill",
@@ -1471,51 +1314,21 @@
           },
           "choices": ["てんきよほう", "りゅうがく", "いけん"],
           "answer": 0,
-          "key": "two-170-l04"
+          "key": "two-162-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["true-na", "awesome", "think-masu"],
-          "meaning": {
-            "id": "Menurut saya benar-benar keren.",
-            "en": "I think it is really awesome."
-          },
-          "tokens": ["ほんとう", "に", "すごい", "と", "おもいます"],
-          "distractors": ["いいました"],
-          "alternatives": [["すごい", "と", "ほんとう", "に", "おもいます"]],
-          "key": "two-203-l06"
-        },
-        {
-          "kind": "write",
-          "target": "to-omou",
-          "prompt": {
-            "id": "Tulis: “Menurut saya besok tidak turun hujan.”",
-            "en": "Write: “I do not think it will rain tomorrow.”"
-          },
-          "accept": [
-            "^(?:あした|明日)は(?:あめ|雨)が(?:ふらない|降らない)と(?:おもいます|思います)$"
-          ],
-          "example": "あしたはあめがふらないとおもいます",
           "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
-          "key": "two-204-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
-          "jp": "ニュースはあしたはあめだといいました",
+          "trains": "to-omou",
           "meaning": {
-            "id": "Berita bilang besok hujan.",
-            "en": "The news said it will rain tomorrow."
+            "id": "Menurut saya besok tidak turun hujan.",
+            "en": "I do not think it will rain tomorrow."
           },
-          "decoys": [
-            {
-              "id": "kuliah di luar negeri",
-              "en": "studying abroad"
-            }
-          ],
-          "key": "two-205-l06j"
+          "tokens": ["あした", "は", "あめ", "が", "ふらない", "と", "おもいます"],
+          "distractors": ["いう"],
+          "alternatives": [["あした", "は", "ふらない", "と", "あめ", "が", "おもいます"]],
+          "key": "two-187-l06"
         },
         {
           "kind": "write",
@@ -1527,84 +1340,25 @@
           "accept": ["^(?:にほんご|日本語)は(?:やくにたつ|役に立つ)と(?:おもいます|思います)$"],
           "example": "にほんごはやくにたつとおもいます",
           "words": ["japanese-lang", "useful-na", "think-masu"],
-          "key": "two-207-l07"
+          "key": "two-191-l07"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
-          "jp": "せんせいはあしたはやすみだといいました",
-          "choices": [
-            {
-              "id": "Guru bilang besok libur.",
-              "en": "The teacher said tomorrow is a day off."
-            },
-            {
-              "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-              "en": "The weather forecast says it is warm."
-            },
-            {
-              "id": "Menurut saya besok tidak turun hujan.",
-              "en": "I do not think it will rain tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "two-212-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["who", "this-n", "scarf-n", "receive-mashita"],
-          "meaning": {
-            "id": "Dari siapa kamu menerima syal ini?",
-            "en": "Who did you receive this scarf from?"
-          },
-          "choices": [
-            "だれにこのマフラーをもらいましたか",
-            "ははにもらいました",
-            "このデザインについて、どうおもいますか"
-          ],
-          "answer": 0,
-          "key": "two-213-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L06",
           "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
+          "trains": "to-iu",
           "jp": "ニュースはあしたはあめだといいました",
-          "choices": [
+          "meaning": {
+            "id": "Berita bilang besok hujan.",
+            "en": "The news said it will rain tomorrow."
+          },
+          "decoys": [
             {
-              "id": "Berita bilang besok hujan.",
-              "en": "The news said it will rain tomorrow."
-            },
-            {
-              "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-              "en": "The weather forecast says it is warm."
-            },
-            {
-              "id": "Menurut saya Miyajima sangat indah.",
-              "en": "I think Miyajima is very beautiful."
+              "id": "kuliah di luar negeri",
+              "en": "studying abroad"
             }
           ],
-          "answer": 0,
-          "key": "two-214-l03"
-        },
-        {
-          "key": "two-218-l05",
-          "kind": "match",
-          "words": ["design-n", "useful-na", "about-n", "probably"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["say-masu"],
-          "meaning": {
-            "id": "berkata (sopan)",
-            "en": "say (polite)"
-          },
-          "choices": ["いいます", "いいました", "あげます"],
-          "answer": 0,
-          "key": "two-216-l04"
+          "key": "two-189-l06j"
         },
         {
           "kind": "drill",
@@ -1626,41 +1380,134 @@
             }
           ],
           "answer": 0,
-          "key": "two-215-l03"
+          "key": "two-197-l03"
+        },
+        {
+          "kind": "write",
+          "target": "to-omou",
+          "prompt": {
+            "id": "Tulis: “Menurut saya besok tidak turun hujan.”",
+            "en": "Write: “I do not think it will rain tomorrow.”"
+          },
+          "accept": [
+            "^(?:あした|明日)は(?:あめ|雨)が(?:ふらない|降らない)と(?:おもいます|思います)$"
+          ],
+          "example": "あしたはあめがふらないとおもいます",
+          "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
+          "key": "two-188-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["say-masu"],
+          "meaning": {
+            "id": "berkata (sopan)",
+            "en": "say (polite)"
+          },
+          "choices": ["いいます", "おもいます", "いれます"],
+          "answer": 0,
+          "key": "two-198-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["weather-forecast", "warm", "say-te-imasu"],
-          "jp": "てんきよほうはあたたかいといっています",
+          "words": ["chocolate"],
+          "jp": "チョコレート",
           "choices": [
             {
-              "id": "Prakiraan cuaca mengatakan cuaca hangat.",
-              "en": "The weather forecast says it is warm."
+              "id": "cokelat",
+              "en": "chocolate"
             },
             {
-              "id": "Guru bilang besok libur.",
-              "en": "The teacher said tomorrow is a day off."
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
             },
             {
-              "id": "Berita bilang besok hujan.",
-              "en": "The news said it will rain tomorrow."
+              "id": "pendapat",
+              "en": "opinion"
             }
           ],
           "answer": 0,
-          "key": "two-220-l02"
+          "key": "two-199-l02"
+        },
+        {
+          "key": "two-200-l05",
+          "kind": "match",
+          "words": ["probably", "think-masu", "rain-fall-plain", "rain-not-fall"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["say-mashita"],
+          "meaning": {
+            "id": "telah berkata (sopan)",
+            "en": "said (polite)"
+          },
+          "choices": ["いいました", "いいます", "あげました"],
+          "answer": 0,
+          "key": "two-204-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["scarf-n"],
+          "jp": "マフラー",
+          "choices": [
+            {
+              "id": "syal",
+              "en": "scarf"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "tentang, mengenai",
+              "en": "about, concerning"
+            }
+          ],
+          "answer": 0,
+          "key": "two-205-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["chocolate"],
+          "jp": "チョコレート",
+          "choices": [
+            {
+              "id": "cokelat",
+              "en": "chocolate"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "pendapat",
+              "en": "opinion"
+            }
+          ],
+          "answer": 0,
+          "key": "two-203-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japanese-lang", "useful-na", "think-masu"],
+          "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
+          "trains": "to-iu",
+          "jp": "せんせいはあしたはやすみだといいました",
           "meaning": {
-            "id": "Menurut saya bahasa Jepang bermanfaat.",
-            "en": "I think Japanese is useful."
+            "id": "Guru bilang besok libur.",
+            "en": "The teacher said tomorrow is a day off."
           },
-          "tokens": ["にほんご", "は", "やくにたつ", "と", "おもいます"],
-          "distractors": ["いいます"],
-          "key": "two-209-l06"
+          "decoys": [
+            {
+              "id": "pendapat",
+              "en": "opinion"
+            }
+          ],
+          "key": "two-192-l06j"
         }
       ],
       "sessions": [
@@ -1705,52 +1552,50 @@
             }
           ],
           "exercises": [
-            "iu-listen",
-            "iu-read",
             "iu-friend-guided",
             "op-masu-words",
-            "two-147-l06",
-            "two-142-l09",
+            "two-132-l06",
+            "two-128-l09",
             "iu-news-guided",
-            "two-130-l03",
-            "two-138-l02",
-            "two-149-l09",
-            "two-139-l03",
-            "two-131-l02"
+            "two-120-l03",
+            "two-126-l02",
+            "two-133-l09",
+            "two-137-l06",
+            "two-121-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-154-l06",
-            "two-155-l07",
-            "two-157-l06",
-            "two-158-l07",
+            "two-146-l06",
+            "two-147-l07",
+            "two-149-l06",
+            "two-150-l07",
             "op-extra-words",
-            "two-162-l04",
-            "two-169-l09",
-            "two-160-l06",
-            "two-166-l04",
-            "two-164-l09",
-            "two-176-l06",
-            "two-170-l04"
+            "two-154-l04",
+            "two-161-l09",
+            "two-152-l06",
+            "two-158-l04",
+            "two-168-l09",
+            "two-164-l06",
+            "two-162-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-203-l06",
-            "two-204-l07",
-            "two-205-l06j",
-            "two-207-l07",
-            "two-212-l02",
-            "two-213-l04",
-            "two-214-l03",
-            "two-218-l05",
-            "two-216-l04",
-            "two-215-l03",
-            "two-220-l02",
-            "two-209-l06"
+            "two-187-l06",
+            "two-191-l07",
+            "two-189-l06j",
+            "two-197-l03",
+            "two-188-l07",
+            "two-198-l04",
+            "two-199-l02",
+            "two-200-l05",
+            "two-204-l04",
+            "two-205-l02",
+            "two-203-l03",
+            "two-192-l06j"
           ]
         }
       ]
@@ -1848,66 +1693,34 @@
                   "id": "Besok juga dingin, kan?",
                   "en": "It will be cold tomorrow too, right?"
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "deshou-q",
-                "words": ["work-n", "tough-na", "deshou"],
-                "jp": "しごとはたいへんでしょう？",
+                "pattern": null,
+                "words": ["yes", "very", "hot-weather"],
+                "jp": "はい、とてもあついです",
                 "meaning": {
-                  "id": "Pekerjaannya berat, kan?",
-                  "en": "Work must be tough, right?"
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "ds-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "deshou-q",
-              "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
-              "jp": "かぞくとあうことができなくて、さびしいでしょう？",
-              "meaning": {
-                "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-                "en": "You must be lonely not being able to see your family, right?"
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "deshou-q",
-                "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
-                "jp": "かぞくとあうことができなくて、さびしいでしょう？",
-                "meaning": {
-                  "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-                  "en": "You must be lonely not being able to see your family, right?"
+                  "id": "Ya, sangat panas.",
+                  "en": "Yes, it is very hot."
                 }
               }
             ],
             [
               {
                 "pattern": "deshou-q",
-                "words": ["tomorrow", "cold-weather", "deshou"],
-                "jp": "あしたもさむいでしょう？",
+                "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+                "jp": "なつのひろしまはあついでしょう？",
                 "meaning": {
-                  "id": "Besok juga dingin, kan?",
-                  "en": "It will be cold tomorrow too, right?"
+                  "id": "Musim panas Hiroshima panas, kan?",
+                  "en": "Hiroshima summers are hot, right?"
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "deshou-q",
-                "words": ["work-n", "tough-na", "deshou"],
-                "jp": "しごとはたいへんでしょう？",
+                "pattern": null,
+                "words": ["yes", "can-masu"],
+                "jp": "はい、できます",
                 "meaning": {
-                  "id": "Pekerjaannya berat, kan?",
-                  "en": "Work must be tough, right?"
+                  "id": "Ya, bisa.",
+                  "en": "Yes, you can."
                 }
               }
             ]
@@ -1944,7 +1757,44 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["japanese-lang", "useful-na", "think-masu"],
+          "trains": "to-omou",
+          "meaning": {
+            "id": "Menurut saya bahasa Jepang bermanfaat.",
+            "en": "I think Japanese is useful."
+          },
+          "tokens": ["にほんご", "は", "やくにたつ", "と", "おもいます"],
+          "distractors": ["おもう"],
+          "key": "three-261-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
+          "words": ["tomorrow", "yatai", "go-v"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["deshou-q", "futsuu-adj"],
+          "jp": "あした、やたいへいく？",
+          "choices": [
+            {
+              "id": "Besok mau pergi ke warung tenda?",
+              "en": "Going to the food stall tomorrow?"
+            },
+            {
+              "id": "Besok juga dingin, kan?",
+              "en": "It will be cold tomorrow too, right?"
+            },
+            {
+              "id": "Warung tenda ini enak, ya.",
+              "en": "This food stall is tasty, huh."
+            }
+          ],
+          "answer": 0,
+          "key": "three-239-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["news-n"],
           "jp": "ニュース",
           "choices": [
@@ -1962,29 +1812,23 @@
             }
           ],
           "answer": 0,
-          "key": "three-260-l03"
+          "key": "three-245-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["think-v"],
-          "jp": "おもう",
-          "choices": [
-            {
-              "id": "berpikir, merasa",
-              "en": "to think"
-            },
-            {
-              "id": "berkata, menyebut",
-              "en": "to say, to tell"
-            },
-            {
-              "id": "menerima",
-              "en": "to receive"
-            }
+          "type": "L06",
+          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
+          "trains": "te-ageru-morau",
+          "meaning": {
+            "id": "Saya diajari kanji oleh guru.",
+            "en": "I had the teacher teach me kanji."
+          },
+          "tokens": ["わたし", "は", "せんせい", "に", "かんじ", "を", "おしえて", "もらいました"],
+          "distractors": ["いけん"],
+          "alternatives": [
+            ["わたし", "は", "かんじ", "を", "せんせい", "に", "おしえて", "もらいました"]
           ],
-          "answer": 0,
-          "key": "three-261-l02"
+          "key": "three-264-l06"
         },
         {
           "kind": "drill",
@@ -2006,7 +1850,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-267-l03"
+          "key": "three-249-l03"
         },
         {
           "kind": "drill",
@@ -2028,209 +1872,13 @@
             }
           ],
           "answer": 0,
-          "key": "three-275-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
-          "jp": "みやじまはとてもきれいだとおもいます",
-          "choices": [
-            {
-              "id": "Menurut saya Miyajima sangat indah.",
-              "en": "I think Miyajima is very beautiful."
-            },
-            {
-              "id": "Menurut saya bahasa Jepang bermanfaat.",
-              "en": "I think Japanese is useful."
-            },
-            {
-              "id": "Menurut saya benar-benar keren.",
-              "en": "I think it is really awesome."
-            }
-          ],
-          "answer": 0,
-          "key": "three-276-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["about-n"],
-          "jp": "について",
-          "choices": [
-            {
-              "id": "tentang, mengenai",
-              "en": "about, concerning"
-            },
-            {
-              "id": "prakiraan cuaca",
-              "en": "weather forecast"
-            },
-            {
-              "id": "berita",
-              "en": "news"
-            }
-          ],
-          "answer": 0,
-          "key": "three-282-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
-          "jp": "このデザインについて、どうおもいますか",
-          "choices": [
-            {
-              "id": "Bagaimana pendapatmu tentang desain ini?",
-              "en": "What do you think about this design?"
-            },
-            {
-              "id": "Menurut saya bahasa Jepang bermanfaat.",
-              "en": "I think Japanese is useful."
-            },
-            {
-              "id": "Menurut saya besok turun hujan.",
-              "en": "I think it will rain tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "three-283-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "cold-weather", "deshou"],
-          "meaning": {
-            "id": "Besok juga dingin, kan?",
-            "en": "It will be cold tomorrow too, right?"
-          },
-          "tokens": ["あした", "も", "さむい", "でしょう？"],
-          "distractors": ["デザイン"],
-          "key": "three-284-l06"
-        },
-        {
-          "kind": "write",
-          "target": "deshou-q",
-          "prompt": {
-            "id": "Tulis: “Kamu kesepian karena tidak bisa bertemu keluarga, kan?”",
-            "en": "Write: “You must be lonely not being able to see your family, right?”"
-          },
-          "accept": [
-            "^(?:かぞく)と(?:あう|会う)(?:こと|事)ができなくて(?:さびしい|寂しい)(?:でしょう)$"
-          ],
-          "example": "かぞくとあうことができなくて、さびしいでしょう？",
-          "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
-          "key": "three-285-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["work-n", "tough-na", "deshou"],
-          "meaning": {
-            "id": "Pekerjaannya berat, kan?",
-            "en": "Work must be tough, right?"
-          },
-          "tokens": ["しごと", "は", "たいへん", "でしょう？"],
-          "distractors": ["いう"],
-          "key": "three-287-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["opinion-n"],
-          "meaning": {
-            "id": "pendapat",
-            "en": "opinion"
-          },
-          "choices": ["いけん", "てんきよほう", "りゅうがく"],
-          "answer": 0,
-          "key": "three-295-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "cold-weather", "deshou"],
-          "jp": "あしたもさむいでしょう？",
-          "meaning": {
-            "id": "Besok juga dingin, kan?",
-            "en": "It will be cold tomorrow too, right?"
-          },
-          "decoys": [
-            {
-              "id": "desain",
-              "en": "design"
-            }
-          ],
-          "key": "three-286-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["design-n"],
-          "meaning": {
-            "id": "desain",
-            "en": "design"
-          },
-          "choices": ["デザイン", "てんきよほう", "りゅうがく"],
-          "answer": 0,
-          "key": "three-298-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
-          "meaning": {
-            "id": "Menurut saya besok tidak turun hujan.",
-            "en": "I do not think it will rain tomorrow."
-          },
-          "tokens": ["あした", "は", "あめ", "が", "ふらない", "と", "おもいます"],
-          "distractors": ["ほんとう"],
-          "alternatives": [["あした", "は", "ふらない", "と", "あめ", "が", "おもいます"]],
-          "key": "three-293-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["about-n"],
-          "meaning": {
-            "id": "tentang, mengenai",
-            "en": "about, concerning"
-          },
-          "choices": ["について", "てんきよほう", "ニュース"],
-          "answer": 0,
-          "key": "three-301-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "teacher", "kanji-n", "teach-te", "receive-mashita"],
-          "meaning": {
-            "id": "Saya diajari kanji oleh guru.",
-            "en": "I had the teacher teach me kanji."
-          },
-          "tokens": ["わたし", "は", "せんせい", "に", "かんじ", "を", "おしえて", "もらいました"],
-          "distractors": ["いけん"],
-          "alternatives": [
-            ["わたし", "は", "かんじ", "を", "せんせい", "に", "おしえて", "もらいました"]
-          ],
-          "key": "three-297-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["probably"],
-          "meaning": {
-            "id": "mungkin, barangkali",
-            "en": "probably, maybe"
-          },
-          "choices": ["たぶん", "てんきよほう", "ニュース"],
-          "answer": 0,
-          "key": "three-304-l04"
+          "key": "three-255-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "friend", "hiroshima", "guide-te", "give-masu"],
+          "trains": "te-ageru-morau",
           "meaning": {
             "id": "Saya memandu teman berkeliling Hiroshima.",
             "en": "I show my friend around Hiroshima."
@@ -2249,164 +1897,160 @@
           "alternatives": [
             ["わたし", "は", "ひろしま", "へ", "ともだち", "を", "あんないして", "あげます"]
           ],
-          "key": "three-300-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
-          "meaning": {
-            "id": "Menurut saya besok turun hujan.",
-            "en": "I think it will rain tomorrow."
-          },
-          "choices": [
-            "あしたはあめがふるとおもいます",
-            "にほんごはやくにたつとおもいます",
-            "あしたもさむいでしょう？"
-          ],
-          "answer": 0,
-          "key": "three-305-l04"
+          "key": "three-267-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+          "words": ["tomorrow", "cold-weather", "deshou"],
+          "trains": "deshou-q",
           "meaning": {
-            "id": "Musim panas Hiroshima panas, kan?",
-            "en": "Hiroshima summers are hot, right?"
+            "id": "Besok juga dingin, kan?",
+            "en": "It will be cold tomorrow too, right?"
           },
-          "tokens": ["なつ", "の", "ひろしま", "は", "あつい", "でしょう？"],
-          "distractors": ["おもう"],
-          "key": "three-328-l06"
+          "tokens": ["あした", "も", "さむい", "でしょう？"],
+          "distractors": ["デザイン"],
+          "key": "three-268-l06"
         },
         {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tomorrow", "cold-weather", "deshou"],
-          "jp": "あしたもさむいでしょう？",
-          "choices": [
-            {
-              "id": "Besok juga dingin, kan?",
-              "en": "It will be cold tomorrow too, right?"
-            },
-            {
-              "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-              "en": "You must be lonely not being able to see your family, right?"
-            },
-            {
-              "id": "Berita bilang besok hujan.",
-              "en": "The news said it will rain tomorrow."
-            }
+          "kind": "write",
+          "target": "deshou-q",
+          "prompt": {
+            "id": "Tulis: “Kamu kesepian karena tidak bisa bertemu keluarga, kan?”",
+            "en": "Write: “You must be lonely not being able to see your family, right?”"
+          },
+          "accept": [
+            "^(?:かぞく)と(?:あう|会う)(?:こと|事)ができなくて(?:さびしい|寂しい)(?:でしょう)$"
           ],
-          "answer": 0,
-          "key": "three-337-l02"
+          "example": "かぞくとあうことができなくて、さびしいでしょう？",
+          "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
+          "key": "three-269-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["work-n", "tough-na", "deshou"],
-          "jp": "しごとはたいへんでしょう？",
+          "trains": "deshou-q",
           "meaning": {
             "id": "Pekerjaannya berat, kan?",
             "en": "Work must be tough, right?"
           },
-          "decoys": [
-            {
-              "id": "berkata, menyebut",
-              "en": "to say, to tell"
-            }
-          ],
-          "key": "three-329-l06j"
+          "tokens": ["しごと", "は", "たいへん", "でしょう？"],
+          "distractors": ["いう"],
+          "key": "three-271-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["mother", "receive-mashita"],
+          "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
+          "trains": "to-omou",
           "meaning": {
-            "id": "Saya menerimanya dari ibu.",
-            "en": "I received it from my mother."
+            "id": "Menurut saya besok tidak turun hujan.",
+            "en": "I do not think it will rain tomorrow."
           },
           "choices": [
-            "ははにもらいました",
-            "わたしはせんせいにかんじをおしえてもらいました",
-            "わたしはちちにカメラをもらいました"
+            "あしたはあめがふらないとおもいます",
+            "あしたはあめがふるとおもいます",
+            "あしたはあめがふらないとおもいません"
           ],
           "answer": 0,
-          "key": "three-338-l04"
+          "choiceTrains": ["to-omou"],
+          "key": "three-276-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
+          "words": ["tomorrow", "cold-weather", "deshou"],
+          "trains": "deshou-q",
+          "jp": "あしたもさむいでしょう？",
           "meaning": {
-            "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-            "en": "You must be lonely not being able to see your family, right?"
+            "id": "Besok juga dingin, kan?",
+            "en": "It will be cold tomorrow too, right?"
           },
-          "tokens": ["かぞく", "と", "あう", "こと", "ができなくて、", "さびしい", "でしょう？"],
-          "distractors": ["ニュース"],
-          "key": "three-330-l06"
+          "decoys": [
+            {
+              "id": "desain",
+              "en": "design"
+            }
+          ],
+          "key": "three-270-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tomorrow", "yatai", "go-v"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["deshou-q", "futsuu-adj"],
+          "jp": "あした、やたいへいく？",
+          "choices": [
+            {
+              "id": "Besok mau pergi ke warung tenda?",
+              "en": "Going to the food stall tomorrow?"
+            },
+            {
+              "id": "Besok juga dingin, kan?",
+              "en": "It will be cold tomorrow too, right?"
+            },
+            {
+              "id": "Warung tenda ini enak, ya.",
+              "en": "This food stall is tasty, huh."
+            }
+          ],
+          "answer": 0,
+          "key": "three-301-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["chocolate"],
-          "jp": "チョコレート",
+          "words": ["news-n"],
+          "jp": "ニュース",
           "choices": [
             {
-              "id": "cokelat",
-              "en": "chocolate"
+              "id": "berita",
+              "en": "news"
             },
             {
               "id": "prakiraan cuaca",
               "en": "weather forecast"
             },
             {
-              "id": "pendapat",
-              "en": "opinion"
+              "id": "mungkin, barangkali",
+              "en": "probably, maybe"
             }
           ],
           "answer": 0,
-          "key": "three-340-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
-          "meaning": {
-            "id": "Guru mengajari saya bahasa Jepang.",
-            "en": "The teacher taught me Japanese."
-          },
-          "tokens": ["せんせい", "が", "にほんご", "を", "おしえて", "くれました"],
-          "distractors": ["いけん"],
-          "alternatives": [["にほんご", "を", "せんせい", "が", "おしえて", "くれました"]],
-          "key": "three-332-l06"
-        },
-        {
-          "key": "three-343-l05",
-          "kind": "match",
-          "words": ["say-mashita", "say-te-imasu", "deshou", "various"]
+          "key": "three-304-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["think-masu"],
+          "words": ["opinion-n"],
           "meaning": {
-            "id": "menurut saya, berpikir (sopan)",
-            "en": "think (polite)"
+            "id": "pendapat",
+            "en": "opinion"
           },
-          "choices": ["おもいます", "いいます", "あげます"],
+          "choices": ["いけん", "てんきよほう", "りゅうがく"],
           "answer": 0,
-          "key": "three-341-l04"
+          "key": "three-278-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["various"],
-          "jp": "いろいろ",
+          "words": ["say-v"],
+          "jp": "いう",
+          "choices": ["いう", "おもう", "もらう"],
+          "answer": 0,
+          "key": "three-307-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["design-n"],
+          "jp": "デザイン",
           "choices": [
             {
-              "id": "bermacam-macam, banyak hal",
-              "en": "various, many things"
+              "id": "desain",
+              "en": "design"
             },
             {
               "id": "prakiraan cuaca",
@@ -2418,7 +2062,96 @@
             }
           ],
           "answer": 0,
-          "key": "three-342-l02"
+          "key": "three-310-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["japanese-lang", "useful-na", "think-masu"],
+          "trains": "to-omou",
+          "meaning": {
+            "id": "Menurut saya bahasa Jepang bermanfaat.",
+            "en": "I think Japanese is useful."
+          },
+          "choices": [
+            "にほんごはやくにたつとおもいます",
+            "にほんごがじょうずになりました",
+            "にほんごはやくにたつとおもいません"
+          ],
+          "answer": 0,
+          "choiceTrains": ["ni-naru"],
+          "key": "three-279-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["opinion-n"],
+          "jp": "いけん",
+          "choices": [
+            {
+              "id": "pendapat",
+              "en": "opinion"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "kuliah di luar negeri",
+              "en": "studying abroad"
+            }
+          ],
+          "answer": 0,
+          "key": "three-306-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+          "trains": "deshou-q",
+          "meaning": {
+            "id": "Musim panas Hiroshima panas, kan?",
+            "en": "Hiroshima summers are hot, right?"
+          },
+          "tokens": ["なつ", "の", "ひろしま", "は", "あつい", "でしょう？"],
+          "distractors": ["おもう"],
+          "key": "three-312-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tomorrow", "yatai", "go-v"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["deshou-q", "futsuu-adj"],
+          "meaning": {
+            "id": "Besok mau pergi ke warung tenda?",
+            "en": "Going to the food stall tomorrow?"
+          },
+          "choices": [
+            "あした、やたいへいく？",
+            "あしたもさむいでしょう？",
+            "このやたい、おいしいね"
+          ],
+          "answer": 0,
+          "key": "three-321-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["work-n", "tough-na", "deshou"],
+          "trains": "deshou-q",
+          "jp": "しごとはたいへんでしょう？",
+          "meaning": {
+            "id": "Pekerjaannya berat, kan?",
+            "en": "Work must be tough, right?"
+          },
+          "decoys": [
+            {
+              "id": "berkata, menyebut",
+              "en": "to say, to tell"
+            }
+          ],
+          "key": "three-313-l06j"
         },
         {
           "kind": "drill",
@@ -2440,23 +2173,150 @@
             }
           ],
           "answer": 0,
-          "key": "three-348-l03"
+          "key": "three-322-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["family", "meet-v", "koto", "lonely-a", "deshou"],
+          "trains": "deshou-q",
+          "meaning": {
+            "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
+            "en": "You must be lonely not being able to see your family, right?"
+          },
+          "tokens": ["かぞく", "と", "あう", "こと", "ができなくて、", "さびしい", "でしょう？"],
+          "distractors": ["ニュース"],
+          "key": "three-314-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["flower-bouquet"],
+          "jp": "はなたば",
+          "choices": [
+            {
+              "id": "buket bunga",
+              "en": "bouquet of flowers"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "mungkin, barangkali",
+              "en": "probably, maybe"
+            }
+          ],
+          "answer": 0,
+          "key": "three-324-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+          "trains": "deshou-q",
+          "jp": "なつのひろしまはあついでしょう？",
+          "meaning": {
+            "id": "Musim panas Hiroshima panas, kan?",
+            "en": "Hiroshima summers are hot, right?"
+          },
+          "decoys": [
+            {
+              "id": "berpikir, merasa",
+              "en": "to think"
+            }
+          ],
+          "key": "three-315-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["self", "father", "camera", "receive-mashita"],
+          "words": ["design-n"],
           "meaning": {
-            "id": "Saya menerima kamera dari ayah.",
-            "en": "I received a camera from my father."
+            "id": "desain",
+            "en": "design"
           },
+          "choices": ["デザイン", "てんきよほう", "りゅうがく"],
+          "answer": 0,
+          "key": "three-323-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["give-masu"],
+          "jp": "あげます",
           "choices": [
-            "わたしはちちにカメラをもらいました",
-            "ともだちにチョコレートをあげます",
-            "だれにこのマフラーをもらいましたか"
+            {
+              "id": "memberi (sopan)",
+              "en": "give (polite)"
+            },
+            {
+              "id": "berkata (sopan)",
+              "en": "say (polite)"
+            },
+            {
+              "id": "menurut saya, berpikir (sopan)",
+              "en": "think (polite)"
+            }
           ],
           "answer": 0,
-          "key": "three-346-l04"
+          "key": "three-328-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["flower-bouquet"],
+          "jp": "はなたば",
+          "choices": [
+            {
+              "id": "buket bunga",
+              "en": "bouquet of flowers"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "mungkin, barangkali",
+              "en": "probably, maybe"
+            }
+          ],
+          "answer": 0,
+          "key": "three-326-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["about-n"],
+          "meaning": {
+            "id": "tentang, mengenai",
+            "en": "about, concerning"
+          },
+          "choices": ["について", "てんきよほう", "ニュース"],
+          "answer": 0,
+          "key": "three-327-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["give-mashita"],
+          "jp": "あげました",
+          "choices": [
+            {
+              "id": "telah memberi (sopan)",
+              "en": "gave (polite)"
+            },
+            {
+              "id": "telah berkata (sopan)",
+              "en": "said (polite)"
+            },
+            {
+              "id": "sangat senang (lampau sopan)",
+              "en": "was glad (polite past)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-332-l02"
         }
       ],
       "sessions": [
@@ -2496,51 +2356,50 @@
           ],
           "exercises": [
             "ds-listen",
-            "ds-read",
             "ds-cold-guided",
             "op-info-words",
-            "three-260-l03",
+            "three-261-l06",
             "ds-tough-guided",
-            "three-261-l02",
-            "three-267-l03",
-            "three-275-l02",
-            "three-276-l03",
-            "three-282-l02",
-            "three-283-l03"
+            "three-239-l03",
+            "three-245-l02",
+            "three-264-l06",
+            "three-249-l03",
+            "three-255-l02",
+            "three-267-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-284-l06",
-            "three-285-l07",
-            "three-287-l06",
-            "three-295-l04",
-            "three-286-l06j",
-            "three-298-l04",
-            "three-293-l06",
-            "three-301-l04",
-            "three-297-l06",
-            "three-304-l04",
-            "three-300-l06",
-            "three-305-l04"
+            "three-268-l06",
+            "three-269-l07",
+            "three-271-l06",
+            "three-276-l04",
+            "three-270-l06j",
+            "three-301-l02",
+            "three-304-l03",
+            "three-278-l04",
+            "three-307-l02j",
+            "three-310-l03",
+            "three-279-l04",
+            "three-306-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-328-l06",
-            "three-337-l02",
-            "three-329-l06j",
-            "three-338-l04",
-            "three-330-l06",
-            "three-340-l03",
-            "three-332-l06",
-            "three-343-l05",
-            "three-341-l04",
-            "three-342-l02",
-            "three-348-l03",
-            "three-346-l04"
+            "three-312-l06",
+            "three-321-l04",
+            "three-313-l06j",
+            "three-322-l03",
+            "three-314-l06",
+            "three-324-l02",
+            "three-315-l06j",
+            "three-323-l04",
+            "three-328-l02",
+            "three-326-l03",
+            "three-327-l04",
+            "three-332-l02"
           ]
         }
       ]
@@ -2609,72 +2468,31 @@
               },
               {
                 "pattern": null,
-                "words": ["yes", "can-masu"],
-                "jp": "はい、できます",
+                "words": ["yes", "very", "hot-weather"],
+                "jp": "はい、とてもあついです",
                 "meaning": {
-                  "id": "Ya, bisa.",
-                  "en": "Yes, you can."
+                  "id": "Ya, sangat panas.",
+                  "en": "Yes, it is very hot."
                 }
               }
             ],
             [
               {
                 "pattern": "deshou-q",
-                "words": ["work-n", "tough-na", "deshou"],
-                "jp": "しごとはたいへんでしょう？",
+                "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+                "jp": "なつのひろしまはあついでしょう？",
                 "meaning": {
-                  "id": "Pekerjaannya berat, kan?",
-                  "en": "Work must be tough, right?"
+                  "id": "Musim panas Hiroshima panas, kan?",
+                  "en": "Hiroshima summers are hot, right?"
                 }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "to-iu",
-              "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
-              "jp": "いもうとはにほんへりゅうがくするといいました",
-              "meaning": {
-                "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-                "en": "My younger sister said she will study abroad in Japan."
-              }
-            }
-          ],
-          "choices": [
-            [
+              },
               {
-                "pattern": "to-iu",
-                "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
-                "jp": "いもうとはにほんへりゅうがくするといいました",
+                "pattern": null,
+                "words": ["yes", "can-masu"],
+                "jp": "はい、できます",
                 "meaning": {
-                  "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-                  "en": "My younger sister said she will study abroad in Japan."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["news-n", "tomorrow", "rain", "copula-da", "say-mashita"],
-                "jp": "ニュースはあしたはあめだといいました",
-                "meaning": {
-                  "id": "Berita bilang besok hujan.",
-                  "en": "The news said it will rain tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "to-iu",
-                "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
-                "jp": "せんせいはあしたはやすみだといいました",
-                "meaning": {
-                  "id": "Guru bilang besok libur.",
-                  "en": "The teacher said tomorrow is a day off."
+                  "id": "Ya, bisa.",
+                  "en": "Yes, you can."
                 }
               }
             ]
@@ -2721,27 +2539,29 @@
           "words": ["summer", "hiroshima", "hot-weather", "deshou"]
         },
         {
-          "key": "four-384-l05",
+          "key": "four-366-l05",
           "kind": "match",
           "words": ["say-mashita", "say-te-imasu", "deshou"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
+          "words": ["teacher", "japanese-lang", "teach-te", "give-me-mashita"],
+          "trains": "te-kureru",
           "meaning": {
-            "id": "Teman membawakan barang bawaan saya.",
-            "en": "My friend carried my luggage for me."
+            "id": "Guru mengajari saya bahasa Jepang.",
+            "en": "The teacher taught me Japanese."
           },
-          "tokens": ["ともだち", "が", "にもつ", "を", "もって", "くれました"],
-          "distractors": ["ニュース"],
-          "alternatives": [["にもつ", "を", "ともだち", "が", "もって", "くれました"]],
-          "key": "four-388-l06"
+          "tokens": ["せんせい", "が", "にほんご", "を", "おしえて", "くれました"],
+          "distractors": ["ほんとう"],
+          "alternatives": [["にほんご", "を", "せんせい", "が", "おしえて", "くれました"]],
+          "key": "four-369-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
+          "trains": "to-iu",
           "meaning": {
             "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
             "en": "My younger sister said she will study abroad in Japan."
@@ -2750,208 +2570,7 @@
           "after": "にほんへりゅうがくするといいました",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-383-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["true-na", "awesome", "think-masu"],
-          "jp": "ほんとうにすごいとおもいます",
-          "choices": [
-            {
-              "id": "Menurut saya benar-benar keren.",
-              "en": "I think it is really awesome."
-            },
-            {
-              "id": "Menurut saya bahasa Jepang bermanfaat.",
-              "en": "I think Japanese is useful."
-            },
-            {
-              "id": "Menurut saya besok turun hujan.",
-              "en": "I think it will rain tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "four-380-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["opinion-n"],
-          "jp": "いけん",
-          "choices": [
-            {
-              "id": "pendapat",
-              "en": "opinion"
-            },
-            {
-              "id": "prakiraan cuaca",
-              "en": "weather forecast"
-            },
-            {
-              "id": "kuliah di luar negeri",
-              "en": "studying abroad"
-            }
-          ],
-          "answer": 0,
-          "key": "four-386-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
-          "meaning": {
-            "id": "Siapa yang mengajarimu bahasa Jepang?",
-            "en": "Who taught you Japanese?"
-          },
-          "tokens": ["だれ", "が", "にほんご", "を", "おしえて", "くれました", "か"],
-          "distractors": ["ニュース"],
-          "alternatives": [["にほんご", "を", "だれ", "が", "おしえて", "くれました", "か"]],
-          "key": "four-393-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["design-n"],
-          "jp": "デザイン",
-          "choices": [
-            {
-              "id": "desain",
-              "en": "design"
-            },
-            {
-              "id": "prakiraan cuaca",
-              "en": "weather forecast"
-            },
-            {
-              "id": "kuliah di luar negeri",
-              "en": "studying abroad"
-            }
-          ],
-          "answer": 0,
-          "key": "four-385-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
-          "meaning": {
-            "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-            "en": "My younger sister said she will study abroad in Japan."
-          },
-          "choices": [
-            "いもうとはにほんへりゅうがくするといいました",
-            "てんきよほうはあたたかいといっています",
-            "せんせいはあしたはやすみだといいました"
-          ],
-          "answer": 0,
-          "key": "four-409-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["hiroshima", "friend", "miyajima", "guide-te", "give-me-mashita"],
-          "meaning": {
-            "id": "Teman di Hiroshima memandu saya berkeliling Miyajima.",
-            "en": "My friend in Hiroshima guided me around Miyajima."
-          },
-          "tokens": [
-            "ひろしま",
-            "の",
-            "ともだち",
-            "が",
-            "みやじま",
-            "を",
-            "あんないして",
-            "くれました"
-          ],
-          "distractors": ["おもう"],
-          "alternatives": [
-            ["みやじま", "を", "ひろしま", "の", "ともだち", "が", "あんないして", "くれました"]
-          ],
-          "key": "four-414-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
-          "jp": "せんせいはあしたはやすみだといいました",
-          "choices": [
-            {
-              "id": "Guru bilang besok libur.",
-              "en": "The teacher said tomorrow is a day off."
-            },
-            {
-              "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-              "en": "My younger sister said she will study abroad in Japan."
-            },
-            {
-              "id": "Berita bilang besok hujan.",
-              "en": "The news said it will rain tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "four-443-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["probably"],
-          "jp": "たぶん",
-          "choices": [
-            {
-              "id": "mungkin, barangkali",
-              "en": "probably, maybe"
-            },
-            {
-              "id": "prakiraan cuaca",
-              "en": "weather forecast"
-            },
-            {
-              "id": "berita",
-              "en": "news"
-            }
-          ],
-          "answer": 0,
-          "key": "four-450-l02"
-        },
-        {
-          "kind": "write",
-          "target": "to-iu",
-          "prompt": {
-            "id": "Tulis: “Adik perempuan saya bilang dia akan kuliah di Jepang.”",
-            "en": "Write: “My younger sister said she will study abroad in Japan.”"
-          },
-          "accept": [
-            "^(?:いもうと)は(?:にほん)へ(?:りゅうがく|留学)すると(?:いいました|言いました)$"
-          ],
-          "example": "いもうとはにほんへりゅうがくするといいました",
-          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
-          "key": "four-411-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rain-fall-plain"],
-          "meaning": {
-            "id": "turun (hujan/salju, biasa)",
-            "en": "fall (rain/snow, plain)"
-          },
-          "choices": ["ふる", "さむくなる", "まがる"],
-          "answer": 0,
-          "key": "four-412-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["various", "teach-te", "thanks-past"],
-          "meaning": {
-            "id": "Terima kasih banyak sudah mengajari berbagai hal.",
-            "en": "Thank you very much for teaching me so many things."
-          },
-          "tokens": ["いろいろ", "おしえて", "くれて、", "ありがとうございました"],
-          "distractors": ["デザイン"],
-          "key": "four-417-l06"
+          "key": "four-365-l09"
         },
         {
           "kind": "drill",
@@ -2973,66 +2592,257 @@
             }
           ],
           "answer": 0,
-          "key": "four-448-l03"
+          "key": "four-367-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["say-v"],
-          "jp": "いう",
-          "choices": ["いう", "おもう", "もらう"],
-          "answer": 0,
-          "key": "four-451-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
-          "meaning": {
-            "id": "Menurut saya Miyajima sangat indah.",
-            "en": "I think Miyajima is very beautiful."
-          },
+          "words": ["probably"],
+          "jp": "たぶん",
           "choices": [
-            "みやじまはとてもきれいだとおもいます",
-            "にほんごはやくにたつとおもいます",
-            "ほんとうにすごいとおもいます"
+            {
+              "id": "mungkin, barangkali",
+              "en": "probably, maybe"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "berita",
+              "en": "news"
+            }
           ],
           "answer": 0,
-          "key": "four-413-l04"
+          "key": "four-371-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["lonely-a", "toki", "family", "phone-n"],
+          "words": ["friend", "luggage", "carry-te", "give-me-mashita"],
+          "trains": "te-kureru",
           "meaning": {
-            "id": "Saat kesepian, saya menelepon keluarga.",
-            "en": "When I am lonely, I call my family."
+            "id": "Teman membawakan barang bawaan saya.",
+            "en": "My friend carried my luggage for me."
           },
-          "tokens": ["さびしい", "とき、", "かぞく", "に", "でんわ", "をします"],
-          "distractors": ["デザイン"],
-          "key": "four-420-l06"
+          "tokens": ["ともだち", "が", "にもつ", "を", "もって", "くれました"],
+          "distractors": ["ニュース"],
+          "alternatives": [["にもつ", "を", "ともだち", "が", "もって", "くれました"]],
+          "key": "four-372-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["about-n"],
+          "jp": "について",
+          "choices": [
+            {
+              "id": "tentang, mengenai",
+              "en": "about, concerning"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "berita",
+              "en": "news"
+            }
+          ],
+          "answer": 0,
+          "key": "four-368-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
+          "trains": "to-iu",
+          "meaning": {
+            "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
+            "en": "My younger sister said she will study abroad in Japan."
+          },
+          "tokens": ["いもうと", "は", "にほん", "へ", "りゅうがく", "すると", "いいました"],
+          "distractors": ["ニュース"],
+          "key": "four-393-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["probably"],
+          "meaning": {
+            "id": "mungkin, barangkali",
+            "en": "probably, maybe"
+          },
+          "choices": ["たぶん", "てんきよほう", "ニュース"],
+          "answer": 0,
+          "key": "four-395-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tomorrow", "yatai", "go-v"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["deshou-q", "futsuu-adj"],
+          "jp": "あした、やたいへいく？",
+          "choices": [
+            "あした、やたいへいく？",
+            "あしたもさむいでしょう？",
+            "このやたい、おいしいね"
+          ],
+          "answer": 0,
+          "key": "four-417-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tomorrow", "cold-weather", "deshou"],
-          "jp": "あしたもさむいでしょう？",
+          "words": ["think-masu"],
+          "jp": "おもいます",
           "choices": [
             {
-              "id": "Besok juga dingin, kan?",
-              "en": "It will be cold tomorrow too, right?"
+              "id": "menurut saya, berpikir (sopan)",
+              "en": "think (polite)"
             },
             {
-              "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-              "en": "You must be lonely not being able to see your family, right?"
+              "id": "berkata (sopan)",
+              "en": "say (polite)"
             },
             {
-              "id": "Berita bilang besok hujan.",
-              "en": "The news said it will rain tomorrow."
+              "id": "memberi (sopan)",
+              "en": "give (polite)"
             }
           ],
           "answer": 0,
-          "key": "four-452-l03"
+          "key": "four-424-l03"
+        },
+        {
+          "kind": "write",
+          "target": "to-iu",
+          "prompt": {
+            "id": "Tulis: “Adik perempuan saya bilang dia akan kuliah di Jepang.”",
+            "en": "Write: “My younger sister said she will study abroad in Japan.”"
+          },
+          "accept": [
+            "^(?:いもうと)は(?:にほん)へ(?:りゅうがく|留学)すると(?:いいました|言いました)$"
+          ],
+          "example": "いもうとはにほんへりゅうがくするといいました",
+          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
+          "key": "four-394-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["who", "japanese-lang", "teach-te", "give-me-mashita"],
+          "trains": "te-kureru",
+          "meaning": {
+            "id": "Siapa yang mengajarimu bahasa Jepang?",
+            "en": "Who taught you Japanese?"
+          },
+          "tokens": ["だれ", "が", "にほんご", "を", "おしえて", "くれました", "か"],
+          "distractors": ["ニュース"],
+          "alternatives": [["にほんご", "を", "だれ", "が", "おしえて", "くれました", "か"]],
+          "key": "four-396-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rain-fall-plain"],
+          "meaning": {
+            "id": "turun (hujan/salju, biasa)",
+            "en": "fall (rain/snow, plain)"
+          },
+          "choices": ["ふる", "さむくなる", "まがる"],
+          "answer": 0,
+          "key": "four-399-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["probably"],
+          "jp": "たぶん",
+          "choices": [
+            {
+              "id": "mungkin, barangkali",
+              "en": "probably, maybe"
+            },
+            {
+              "id": "prakiraan cuaca",
+              "en": "weather forecast"
+            },
+            {
+              "id": "berita",
+              "en": "news"
+            }
+          ],
+          "answer": 0,
+          "key": "four-418-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["think-masu"],
+          "jp": "おもいます",
+          "choices": [
+            {
+              "id": "menurut saya, berpikir (sopan)",
+              "en": "think (polite)"
+            },
+            {
+              "id": "berkata (sopan)",
+              "en": "say (polite)"
+            },
+            {
+              "id": "memberi (sopan)",
+              "en": "give (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "four-420-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hiroshima", "friend", "miyajima", "guide-te", "give-me-mashita"],
+          "trains": "te-kureru",
+          "meaning": {
+            "id": "Teman di Hiroshima memandu saya berkeliling Miyajima.",
+            "en": "My friend in Hiroshima guided me around Miyajima."
+          },
+          "tokens": [
+            "ひろしま",
+            "の",
+            "ともだち",
+            "が",
+            "みやじま",
+            "を",
+            "あんないして",
+            "くれました"
+          ],
+          "distractors": ["おもう"],
+          "alternatives": [
+            ["みやじま", "を", "ひろしま", "の", "ともだち", "が", "あんないして", "くれました"]
+          ],
+          "key": "four-398-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rain-not-fall"],
+          "meaning": {
+            "id": "tidak turun (hujan, biasa)",
+            "en": "not fall (rain, plain)"
+          },
+          "choices": ["ふらない", "おいしくない", "こない"],
+          "answer": 0,
+          "key": "four-401-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["think-v"],
+          "jp": "おもう",
+          "choices": ["おもう", "いう", "もらう"],
+          "answer": 0,
+          "key": "four-421-l02j"
         }
       ],
       "sessions": [
@@ -3040,34 +2850,33 @@
           "cards": [],
           "exercises": [
             "mix-listen",
-            "mix-read",
             "om-transfer",
-            "four-384-l05",
-            "four-388-l06",
-            "four-383-l09",
+            "four-366-l05",
+            "four-369-l06",
+            "four-365-l09",
             "iu-transfer",
-            "four-380-l03",
-            "four-386-l02",
+            "four-367-l03",
+            "four-371-l02",
             "ds-transfer",
-            "four-393-l06",
-            "four-385-l03"
+            "four-372-l06",
+            "four-368-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-409-l04",
-            "four-414-l06",
-            "four-443-l03",
-            "four-450-l02",
-            "four-411-l07",
-            "four-412-l04",
-            "four-417-l06",
-            "four-448-l03",
-            "four-451-l02j",
-            "four-413-l04",
-            "four-420-l06",
-            "four-452-l03"
+            "four-393-l06",
+            "four-395-l04",
+            "four-417-l02j",
+            "four-424-l03",
+            "four-394-l07",
+            "four-396-l06",
+            "four-399-l04",
+            "four-418-l03",
+            "four-420-l02",
+            "four-398-l06",
+            "four-401-l04",
+            "four-421-l02j"
           ]
         }
       ]
@@ -3174,22 +2983,31 @@
               },
               {
                 "pattern": "to-omou",
-                "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
-                "jp": "みやじまはとてもきれいだとおもいます",
+                "words": ["true-na", "awesome", "think-masu"],
+                "jp": "ほんとうにすごいとおもいます",
                 "meaning": {
-                  "id": "Menurut saya Miyajima sangat indah.",
-                  "en": "I think Miyajima is very beautiful."
+                  "id": "Menurut saya benar-benar keren.",
+                  "en": "I think it is really awesome."
                 }
               }
             ],
             [
               {
                 "pattern": "to-omou",
-                "words": ["tomorrow", "rain", "rain-not-fall", "think-masu"],
-                "jp": "あしたはあめがふらないとおもいます",
+                "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
+                "jp": "このデザインについて、どうおもいますか",
                 "meaning": {
-                  "id": "Menurut saya besok tidak turun hujan.",
-                  "en": "I do not think it will rain tomorrow."
+                  "id": "Bagaimana pendapatmu tentang desain ini?",
+                  "en": "What do you think about this design?"
+                }
+              },
+              {
+                "pattern": "to-omou",
+                "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
+                "jp": "みやじまはとてもきれいだとおもいます",
+                "meaning": {
+                  "id": "Menurut saya Miyajima sangat indah.",
+                  "en": "I think Miyajima is very beautiful."
                 }
               }
             ]
@@ -3198,136 +3016,120 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["younger-sister", "japan", "study-abroad", "say-mashita"],
+          "words": ["various", "teach-te", "thanks-past"],
+          "trains": "te-kureru",
           "meaning": {
-            "id": "Adik perempuan saya bilang dia akan kuliah di Jepang.",
-            "en": "My younger sister said she will study abroad in Japan."
+            "id": "Terima kasih banyak sudah mengajari berbagai hal.",
+            "en": "Thank you very much for teaching me so many things."
           },
-          "tokens": ["いもうと", "は", "にほん", "へ", "りゅうがく", "すると", "いいました"],
-          "distractors": ["ニュース"],
-          "key": "palm-453-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "design-n", "about-n", "dou", "think-masu"],
-          "meaning": {
-            "id": "Bagaimana pendapatmu tentang desain ini?",
-            "en": "What do you think about this design?"
-          },
-          "choices": [
-            "このデザインについて、どうおもいますか",
-            "にほんごはやくにたつとおもいます",
-            "あしたはあめがふるとおもいます"
-          ],
-          "answer": 0,
-          "key": "palm-455-l04"
+          "tokens": ["いろいろ", "おしえて", "くれて、", "ありがとうございました"],
+          "distractors": ["デザイン"],
+          "key": "palm-437-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["work-n", "tough-na", "deshou"],
-          "jp": "しごとはたいへんでしょう？",
+          "words": ["rain-fall-plain"],
+          "jp": "ふる",
           "choices": [
             {
-              "id": "Pekerjaannya berat, kan?",
-              "en": "Work must be tough, right?"
+              "id": "turun (hujan/salju, biasa)",
+              "en": "fall (rain/snow, plain)"
             },
             {
-              "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-              "en": "You must be lonely not being able to see your family, right?"
+              "id": "akan menjadi dingin (biasa)",
+              "en": "will get cold (plain)"
             },
             {
-              "id": "Musim panas Hiroshima panas, kan?",
-              "en": "Hiroshima summers are hot, right?"
+              "id": "belok (bentuk kamus)",
+              "en": "to turn (dictionary form)"
             }
           ],
           "answer": 0,
-          "key": "palm-456-l03"
+          "key": "palm-447-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["think-masu"],
+          "meaning": {
+            "id": "menurut saya, berpikir (sopan)",
+            "en": "think (polite)"
+          },
+          "choices": ["おもいます", "いいます", "あげます"],
+          "answer": 0,
+          "key": "palm-448-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["lonely-a", "toki", "family", "phone-n"],
+          "trains": "toki-clause",
+          "meaning": {
+            "id": "Saat kesepian, saya menelepon keluarga.",
+            "en": "When I am lonely, I call my family."
+          },
+          "tokens": ["さびしい", "とき、", "かぞく", "に", "でんわ", "をします"],
+          "distractors": ["デザイン"],
+          "key": "palm-438-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tomorrow", "rain", "rain-fall-plain", "think-masu"],
-          "jp": "あしたはあめがふるとおもいます",
+          "words": ["cas-yes", "go-v"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "jp": "うん、いく",
+          "choices": ["うん、いく", "あとできたよ", "うん、ひまだ"],
+          "answer": 0,
+          "key": "palm-446-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rain-not-fall"],
+          "jp": "ふらない",
           "choices": [
             {
-              "id": "Menurut saya besok turun hujan.",
-              "en": "I think it will rain tomorrow."
+              "id": "tidak turun (hujan, biasa)",
+              "en": "not fall (rain, plain)"
             },
             {
-              "id": "Menurut saya bahasa Jepang bermanfaat.",
-              "en": "I think Japanese is useful."
+              "id": "tidak enak (biasa)",
+              "en": "not tasty (plain)"
             },
             {
-              "id": "Besok juga dingin, kan?",
-              "en": "It will be cold tomorrow too, right?"
+              "id": "tidak datang (bentuk ない)",
+              "en": "not come (ない-form)"
             }
           ],
           "answer": 0,
-          "key": "palm-454-l02"
+          "key": "palm-453-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["not-tasty-plain"],
+          "meaning": {
+            "id": "tidak enak (biasa)",
+            "en": "not tasty (plain)"
+          },
+          "choices": ["おいしくない", "ふらない", "おいしかった"],
+          "answer": 0,
+          "key": "palm-454-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["rain", "toki", "outside", "go-nai"],
+          "trains": "toki-clause",
           "meaning": {
             "id": "Saat hujan, tidak pergi ke luar.",
             "en": "When it rains, do not go outside."
           },
           "tokens": ["あめ", "の", "とき、", "そと", "へ", "いかない", "です"],
           "distractors": ["デザイン"],
-          "key": "palm-457-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["summer", "hiroshima", "hot-weather", "deshou"],
-          "jp": "なつのひろしまはあついでしょう？",
-          "choices": [
-            {
-              "id": "Musim panas Hiroshima panas, kan?",
-              "en": "Hiroshima summers are hot, right?"
-            },
-            {
-              "id": "Kamu kesepian karena tidak bisa bertemu keluarga, kan?",
-              "en": "You must be lonely not being able to see your family, right?"
-            },
-            {
-              "id": "Pekerjaannya berat, kan?",
-              "en": "Work must be tough, right?"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-460-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teacher", "tomorrow", "day-off", "copula-da", "say-mashita"],
-          "meaning": {
-            "id": "Guru bilang besok libur.",
-            "en": "The teacher said tomorrow is a day off."
-          },
-          "choices": [
-            "せんせいはあしたはやすみだといいました",
-            "いもうとはにほんへりゅうがくするといいました",
-            "ニュースはあしたはあめだといいました"
-          ],
-          "answer": 0,
-          "key": "palm-471-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["child", "toki", "outside", "play-v"],
-          "meaning": {
-            "id": "Waktu kecil, sering bermain di luar.",
-            "en": "When I was a child, I often played outside."
-          },
-          "tokens": ["こども", "の", "とき、", "そと", "でよく", "あそぶ"],
-          "distractors": ["ほんとう"],
-          "key": "palm-461-l06"
+          "key": "palm-439-l06"
         }
       ],
       "sessions": [
@@ -3336,16 +3138,16 @@
           "exercises": [
             "palm-om",
             "palm-listen",
-            "palm-453-l06",
-            "palm-455-l04",
-            "palm-456-l03",
+            "palm-437-l06",
+            "palm-447-l03",
+            "palm-448-l04",
             "palm-iu",
-            "palm-454-l02",
-            "palm-457-l06",
-            "palm-460-l03",
+            "palm-438-l06",
+            "palm-446-l02j",
+            "palm-453-l03",
             "palm-ds",
-            "palm-471-l04",
-            "palm-461-l06"
+            "palm-454-l04",
+            "palm-439-l06"
           ]
         }
       ]
@@ -3452,22 +3254,31 @@
               },
               {
                 "pattern": null,
-                "words": ["yes", "can-masu"],
-                "jp": "はい、できます",
+                "words": ["yes", "very", "hot-weather"],
+                "jp": "はい、とてもあついです",
                 "meaning": {
-                  "id": "Ya, bisa.",
-                  "en": "Yes, you can."
+                  "id": "Ya, sangat panas.",
+                  "en": "Yes, it is very hot."
                 }
               }
             ],
             [
               {
                 "pattern": "deshou-q",
-                "words": ["work-n", "tough-na", "deshou"],
-                "jp": "しごとはたいへんでしょう？",
+                "words": ["summer", "hiroshima", "hot-weather", "deshou"],
+                "jp": "なつのひろしまはあついでしょう？",
                 "meaning": {
-                  "id": "Pekerjaannya berat, kan?",
-                  "en": "Work must be tough, right?"
+                  "id": "Musim panas Hiroshima panas, kan?",
+                  "en": "Hiroshima summers are hot, right?"
+                }
+              },
+              {
+                "pattern": null,
+                "words": ["yes", "can-masu"],
+                "jp": "はい、できます",
+                "meaning": {
+                  "id": "Ya, bisa.",
+                  "en": "Yes, you can."
                 }
               }
             ]
@@ -3500,24 +3311,78 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["true-na", "awesome", "think-masu"],
+          "type": "L06",
+          "words": ["child", "toki", "outside", "play-v"],
+          "trains": "toki-clause",
           "meaning": {
-            "id": "Menurut saya benar-benar keren.",
-            "en": "I think it is really awesome."
+            "id": "Waktu kecil, sering bermain di luar.",
+            "en": "When I was a child, I often played outside."
           },
+          "tokens": ["こども", "の", "とき、", "そと", "でよく", "あそぶ"],
+          "distractors": ["ほんとう"],
+          "key": "review-469-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["will-become-cold"],
+          "meaning": {
+            "id": "akan menjadi dingin (biasa)",
+            "en": "will get cold (plain)"
+          },
+          "choices": ["さむくなる", "ふる", "まがる"],
+          "answer": 0,
+          "key": "review-470-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["not-tasty-plain"],
+          "jp": "おいしくない",
           "choices": [
-            "ほんとうにすごいとおもいます",
-            "にほんごはやくにたつとおもいます",
-            "あしたはあめがふるとおもいます"
+            {
+              "id": "tidak enak (biasa)",
+              "en": "not tasty (plain)"
+            },
+            {
+              "id": "tidak turun (hujan, biasa)",
+              "en": "not fall (rain, plain)"
+            },
+            {
+              "id": "dulu enak (biasa)",
+              "en": "was delicious (plain)"
+            }
           ],
           "answer": 0,
-          "key": "review-485-l04"
+          "key": "review-471-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["rain-fall-plain"],
+          "jp": "ふる",
+          "choices": [
+            {
+              "id": "turun (hujan/salju, biasa)",
+              "en": "fall (rain/snow, plain)"
+            },
+            {
+              "id": "akan menjadi dingin (biasa)",
+              "en": "will get cold (plain)"
+            },
+            {
+              "id": "belok (bentuk kamus)",
+              "en": "to turn (dictionary form)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-472-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["crosswalk", "cross-v", "toki", "right", "left", "watch-masu"],
+          "trains": "toki-clause",
           "meaning": {
             "id": "Saat menyeberang di penyeberangan jalan, saya melihat kanan dan kiri.",
             "en": "When crossing at a crosswalk, I look right and left."
@@ -3541,98 +3406,41 @@
             ["ひだり", "を", "おうだんほどう", "を", "わたる", "とき、", "みぎ", "と", "みます"],
             ["ひだり", "を", "わたる", "とき、", "みぎ", "と", "おうだんほどう", "を", "みます"]
           ],
-          "key": "review-487-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["grandma", "sweets", "give-me-mashita"],
-          "jp": "おばあさんがおかしをくれました",
-          "choices": [
-            {
-              "id": "Nenek memberi saya camilan.",
-              "en": "Grandma gave me sweets."
-            },
-            {
-              "id": "Guru mengajari saya bahasa Jepang.",
-              "en": "The teacher taught me Japanese."
-            },
-            {
-              "id": "Saya menerima kamera dari ayah.",
-              "en": "I received a camera from my father."
-            }
-          ],
-          "answer": 0,
-          "key": "review-488-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["miyajima", "very", "pretty", "copula-da", "think-masu"],
-          "jp": "みやじまはとてもきれいだとおもいます",
-          "choices": [
-            {
-              "id": "Menurut saya Miyajima sangat indah.",
-              "en": "I think Miyajima is very beautiful."
-            },
-            {
-              "id": "Menurut saya bahasa Jepang bermanfaat.",
-              "en": "I think Japanese is useful."
-            },
-            {
-              "id": "Menurut saya benar-benar keren.",
-              "en": "I think it is really awesome."
-            }
-          ],
-          "answer": 0,
-          "key": "review-486-l02"
+          "key": "review-473-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rain-not-fall"],
+          "words": ["say-te-imasu"],
           "meaning": {
-            "id": "tidak turun (hujan, biasa)",
-            "en": "not fall (rain, plain)"
+            "id": "sedang berkata (sopan)",
+            "en": "is saying (polite)"
           },
-          "choices": ["ふらない", "おいしくない", "こない"],
+          "choices": ["いっています", "いってから", "いった"],
           "answer": 0,
-          "key": "review-489-l04"
+          "key": "review-474-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["probably"],
-          "jp": "たぶん",
+          "words": ["will-become-cold"],
+          "jp": "さむくなる",
           "choices": [
             {
-              "id": "mungkin, barangkali",
-              "en": "probably, maybe"
+              "id": "akan menjadi dingin (biasa)",
+              "en": "will get cold (plain)"
             },
             {
-              "id": "prakiraan cuaca",
-              "en": "weather forecast"
+              "id": "turun (hujan/salju, biasa)",
+              "en": "fall (rain/snow, plain)"
             },
             {
-              "id": "berita",
-              "en": "news"
+              "id": "belok (bentuk kamus)",
+              "en": "to turn (dictionary form)"
             }
           ],
           "answer": 0,
-          "key": "review-490-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "button-n", "push-v", "ticket", "come-out-masu"],
-          "meaning": {
-            "id": "Kalau menekan tombol ini, tiketnya keluar.",
-            "en": "When you press this button, the ticket comes out."
-          },
-          "tokens": ["この", "ボタン", "を", "おす", "と、", "きっぷ", "が", "でます"],
-          "distractors": ["いう"],
-          "alternatives": [["おす", "と、", "きっぷ", "が", "この", "ボタン", "を", "でます"]],
-          "key": "review-494-l06"
+          "key": "review-475-l03"
         }
       ],
       "sessions": [
@@ -3642,19 +3450,19 @@
             "review-om",
             "review-listen",
             "review-words-op-base",
-            "review-485-l04",
-            "review-487-l06",
-            "review-488-l03",
+            "review-469-l06",
+            "review-470-l04",
+            "review-471-l03",
             "review-iu",
             "review-words-op-info",
-            "review-486-l02",
+            "review-472-l02",
             "review-words-op-extra",
-            "review-489-l04",
+            "review-473-l06",
             "review-words-op-masu",
-            "review-490-l03",
+            "review-474-l04",
             "review-ds",
             "review-words-op-plain",
-            "review-494-l06"
+            "review-475-l03"
           ]
         }
       ]

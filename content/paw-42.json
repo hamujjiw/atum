@@ -225,106 +225,6 @@
       ],
       "exercises": [
         {
-          "key": "s2-listen-kippu",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-okimasu",
-              "words": ["arakajime", "ticket", "buy-te"],
-              "jp": "あらかじめきっぷをかっておきます",
-              "meaning": {
-                "id": "Saya beli tiket terlebih dahulu.",
-                "en": "I'll buy the ticket in advance."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["arakajime", "ticket", "buy-te"],
-                "jp": "あらかじめきっぷをかっておきます",
-                "meaning": {
-                  "id": "Saya beli tiket terlebih dahulu.",
-                  "en": "I'll buy the ticket in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["ryokan", "yoyakushite"],
-                "jp": "りょかんをよやくしておきます",
-                "meaning": {
-                  "id": "Saya pesan ryokan dulu sebagai persiapan.",
-                  "en": "I'll reserve the ryokan in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["taoru", "oite"],
-                "jp": "タオルをここにおいておきます",
-                "meaning": {
-                  "id": "Saya taruh handuknya di sini dulu.",
-                  "en": "I'll put the towels here in advance."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s2-read-denki",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-okimasu",
-              "words": ["denki", "eakon", "sonomama"],
-              "jp": "でんきとエアコンはそのままにしておきます",
-              "meaning": {
-                "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-                "en": "I'll leave the lights and AC as they are."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["denki", "eakon", "sonomama"],
-                "jp": "でんきとエアコンはそのままにしておきます",
-                "meaning": {
-                  "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-                  "en": "I'll leave the lights and AC as they are."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["suutsukeesu", "luggage", "shimatte"],
-                "jp": "スーツケースににもつをしまっておきます",
-                "meaning": {
-                  "id": "Saya simpan barang bawaan di koper dulu.",
-                  "en": "I'll pack the luggage into the suitcase ahead of time."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["prep-n", "room", "katazukete"],
-                "jp": "じゅんびのへやをかたづけておきます",
-                "meaning": {
-                  "id": "Saya bereskan kamar untuk persiapan.",
-                  "en": "I'll tidy up the room to get ready."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s2-write-kippu",
           "kind": "write",
           "target": "te-okimasu",
@@ -366,6 +266,82 @@
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+          "trains": "ndesuga",
+          "choiceTrains": ["te-okimasu", "ndesuga"],
+          "jp": "きっぷをかいたいんですが、おしえてください",
+          "choices": [
+            {
+              "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
+              "en": "Excuse me, I'd like to buy a ticket; please show me how."
+            },
+            {
+              "id": "Saya beli tiket terlebih dahulu.",
+              "en": "I'll buy the ticket in advance."
+            },
+            {
+              "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
+              "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
+            }
+          ],
+          "answer": 0,
+          "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "near-a", "soreni", "quiet"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Dekat dari stasiun, lagipula tenang.",
+            "en": "It's near the station, and besides it's quiet."
+          },
+          "tokens": ["えき", "から", "ちかい", "です、", "それに", "しずか", "です"],
+          "distractors": ["あらかじめ"],
+          "key": "one-14-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
+          "meaning": {
+            "id": "Saya pesan ryokan dulu sebagai persiapan.",
+            "en": "I'll reserve the ryokan in advance."
+          },
+          "before": "りょかん",
+          "after": "よやくしておきます",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-10-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+          "trains": "ndesuga",
+          "choiceTrains": ["te-okimasu", "ndesuga"],
+          "jp": "きっぷをかいたいんですが、おしえてください",
+          "choices": [
+            {
+              "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
+              "en": "Excuse me, I'd like to buy a ticket; please show me how."
+            },
+            {
+              "id": "Saya beli tiket terlebih dahulu.",
+              "en": "I'll buy the ticket in advance."
+            },
+            {
+              "id": "Permisi, saya mau ke pusat informasi, apakah dekat?",
+              "en": "Excuse me, I'd like to go to the info desk; is it nearby?"
+            }
+          ],
+          "answer": 0,
+          "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["arakajime"],
           "jp": "あらかじめ",
           "choices": [
@@ -387,111 +363,35 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L09",
           "words": ["station", "near-a", "soreni", "quiet"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Dekat dari stasiun, lagipula tenang.",
             "en": "It's near the station, and besides it's quiet."
           },
-          "tokens": ["えき", "から", "ちかい", "です、", "それに", "しずか", "です"],
-          "distractors": ["あらかじめ"],
-          "key": "one-18-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["ryokan", "yoyakushite"],
-          "meaning": {
-            "id": "Saya pesan ryokan dulu sebagai persiapan.",
-            "en": "I'll reserve the ryokan in advance."
-          },
-          "before": "りょかん",
-          "after": "よやくしておきます",
-          "choices": ["を", "も", "の"],
+          "before": "えき",
+          "after": "ちかいです、それにしずかです",
+          "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "one-12-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["suutsukeesu"],
-          "jp": "スーツケース",
-          "choices": [
-            {
-              "id": "koper",
-              "en": "suitcase"
-            },
-            {
-              "id": "sebelumnya, terlebih dahulu",
-              "en": "in advance"
-            },
-            {
-              "id": "futon (kasur lipat Jepang)",
-              "en": "futon"
-            }
-          ],
-          "answer": 0,
-          "key": "one-13-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["station", "near-a", "soreni", "quiet"],
-          "jp": "えきからちかいです、それにしずかです",
-          "choices": [
-            {
-              "id": "Dekat dari stasiun, lagipula tenang.",
-              "en": "It's near the station, and besides it's quiet."
-            },
-            {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
-            },
-            {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
-            }
-          ],
-          "answer": 0,
-          "key": "one-10-l02"
+          "key": "one-15-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["quiet", "this-n", "kafe", "study-masu"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Karena tenang, saya belajar di kafe ini.",
             "en": "Because it's quiet, I study at this café."
           },
           "tokens": ["しずか", "だから、", "この", "カフェ", "で", "べんきょうします"],
           "distractors": ["おかやま"],
-          "key": "one-25-l06"
+          "key": "one-19-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["soreni"],
-          "jp": "それに",
-          "choices": [
-            {
-              "id": "lagipula, selain itu",
-              "en": "besides, moreover"
-            },
-            {
-              "id": "koper",
-              "en": "suitcase"
-            },
-            {
-              "id": "kunci",
-              "en": "key"
-            }
-          ],
-          "answer": 0,
-          "key": "one-20-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["suutsukeesu"],
           "jp": "スーツケース",
           "choices": [
@@ -509,12 +409,13 @@
             }
           ],
           "answer": 0,
-          "key": "one-14-l02"
+          "key": "one-11-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["arakajime", "ticket", "buy-te"],
+          "trains": "te-okimasu",
           "meaning": {
             "id": "Saya beli tiket terlebih dahulu.",
             "en": "I'll buy the ticket in advance."
@@ -525,22 +426,27 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
+          "type": "L04",
+          "words": ["room", "katazukete"],
+          "trains": "te-arimasu",
           "meaning": {
-            "id": "Karena tenang, saya belajar di kafe ini.",
-            "en": "Because it's quiet, I study at this café."
+            "id": "Kamarnya sudah dibereskan.",
+            "en": "The room has been tidied up."
           },
-          "before": "しずかだから、このカフェ",
-          "after": "べんきょうします",
-          "choices": ["で", "は", "も"],
+          "choices": [
+            "へやがかたづけてあります",
+            "へやはひろいし、あかるいし、おちつく",
+            "へやがかたづけてありません"
+          ],
           "answer": 0,
-          "key": "one-43-l09"
+          "choiceTrains": ["shi-shi"],
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
           "meaning": {
             "id": "Saya pesan ryokan dulu sebagai persiapan.",
             "en": "I'll reserve the ryokan in advance."
@@ -548,6 +454,39 @@
           "tokens": ["りょかん", "を", "よやくして", "おきます"],
           "distractors": ["スーツケース"],
           "key": "one-35-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["door", "close-te"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Pintunya sudah ditutup.",
+            "en": "The door has been closed."
+          },
+          "before": "ドア",
+          "after": "しめてあります",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-43-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["arakajime", "ticket", "buy-te"],
+          "trains": "te-okimasu",
+          "jp": "あらかじめきっぷをかっておきます",
+          "meaning": {
+            "id": "Saya beli tiket terlebih dahulu.",
+            "en": "I'll buy the ticket in advance."
+          },
+          "decoys": [
+            {
+              "id": "koper",
+              "en": "suitcase"
+            }
+          ],
+          "key": "one-34-l06j"
         },
         {
           "kind": "drill",
@@ -564,38 +503,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["arakajime", "ticket", "buy-te"],
-          "jp": "あらかじめきっぷをかっておきます",
-          "meaning": {
-            "id": "Saya beli tiket terlebih dahulu.",
-            "en": "I'll buy the ticket in advance."
-          },
-          "decoys": [
-            {
-              "id": "koper",
-              "en": "suitcase"
-            }
-          ],
-          "key": "one-34-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["window", "open-te"],
-          "meaning": {
-            "id": "Jendelanya sudah dibuka (sengaja).",
-            "en": "The window has been left open."
-          },
-          "before": "まど",
-          "after": "あけてあります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-47-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["ryokan", "yoyakushite"],
+          "trains": "te-okimasu",
           "jp": "りょかんをよやくしておきます",
           "meaning": {
             "id": "Saya pesan ryokan dulu sebagai persiapan.",
@@ -611,6 +520,67 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Kafe ini luas, lagipula parfait-nya enak.",
+            "en": "This café is spacious, and besides the parfait is delicious."
+          },
+          "before": "このカフェ",
+          "after": "ひろいです、それにパフェがおいしいです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-47-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+          "trains": "ndesuga",
+          "choiceTrains": ["te-okimasu", "ndesuga"],
+          "meaning": {
+            "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
+            "en": "Excuse me, I'd like to buy a ticket; please show me how."
+          },
+          "choices": [
+            "きっぷをかいたいんですが、おしえてください",
+            "あらかじめきっぷをかっておきます",
+            "あんないじょへいきたいんですが、ちかいですか"
+          ],
+          "answer": 0,
+          "key": "one-45-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["lively", "friend", "go-masu"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Karena ramai, saya pergi bersama teman.",
+            "en": "Because it's lively, I go with my friend."
+          },
+          "tokens": ["にぎやか", "だから、", "ともだち", "と", "いきます"],
+          "distractors": ["かたづける"],
+          "key": "one-37-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["room", "katazukete"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Kamarnya sudah dibereskan.",
+            "en": "The room has been tidied up."
+          },
+          "before": "へや",
+          "after": "かたづけてあります",
+          "choices": ["が", "も", "の"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["suutsukeesu"],
           "meaning": {
@@ -623,64 +593,9 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["ryokan", "futon", "narabete"],
-          "meaning": {
-            "id": "Di ryokan futon-nya sudah ditata.",
-            "en": "Futons have been laid out at the ryokan."
-          },
-          "before": "りょかん",
-          "after": "ふとんがならべてあります",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "one-51-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["lively", "friend", "go-masu"],
-          "meaning": {
-            "id": "Karena ramai, saya pergi bersama teman.",
-            "en": "Because it's lively, I go with my friend."
-          },
-          "tokens": ["にぎやか", "だから、", "ともだち", "と", "いきます"],
-          "distractors": ["かたづける"],
-          "key": "one-37-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["station", "near-a", "soreni", "quiet"],
-          "meaning": {
-            "id": "Dekat dari stasiun, lagipula tenang.",
-            "en": "It's near the station, and besides it's quiet."
-          },
-          "choices": [
-            "えきからちかいです、それにしずかです",
-            "そうなんだ、カフェではたらくんですか",
-            "しずかだから、このカフェでべんきょうします"
-          ],
-          "answer": 0,
-          "key": "one-49-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["door", "close-te"],
-          "meaning": {
-            "id": "Pintunya sudah ditutup.",
-            "en": "The door has been closed."
-          },
-          "before": "ドア",
-          "after": "しめてあります",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-55-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["denki", "eakon", "sonomama"],
+          "trains": "te-okimasu",
           "meaning": {
             "id": "Lampu dan AC-nya saya biarkan begitu saja.",
             "en": "I'll leave the lights and AC as they are."
@@ -688,46 +603,59 @@
           "tokens": ["でんき", "と", "エアコン", "は", "そのまま", "にしておきます"],
           "distractors": ["しまって"],
           "alternatives": [["エアコン", "は", "でんき", "と", "そのまま", "にしておきます"]],
-          "key": "one-85-l06"
+          "key": "one-77-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["station", "arrive-tara", "contact-masu"],
+          "trains": "tara-cond",
+          "meaning": {
+            "id": "Kalau sudah sampai di stasiun, saya hubungi.",
+            "en": "When I get to the station, I will get in touch."
+          },
+          "choices": [
+            "えきについたら、れんらくします",
+            "えきからちかいし、べんりだし",
+            "えきについたら、れんらくしません"
+          ],
+          "answer": 0,
+          "choiceTrains": ["shi-shi"],
+          "key": "one-86-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["window", "open-te"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Jendelanya sudah dibuka (sengaja).",
             "en": "The window has been left open."
           },
           "tokens": ["まど", "が", "あけて", "あります"],
           "distractors": ["ならべる"],
-          "key": "one-87-l06"
+          "key": "one-79-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["ryokan", "yoyakushite"],
-          "jp": "りょかんをよやくしておきます",
-          "choices": [
-            {
-              "id": "Saya pesan ryokan dulu sebagai persiapan.",
-              "en": "I'll reserve the ryokan in advance."
-            },
-            {
-              "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-              "en": "I'll leave the lights and AC as they are."
-            },
-            {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
-            }
-          ],
+          "type": "L09",
+          "words": ["throat", "kawaita"],
+          "trains": "ndesu",
+          "meaning": {
+            "id": "Saya haus.",
+            "en": "I'm thirsty."
+          },
+          "before": "のど",
+          "after": "かわいたんです",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "one-94-l02"
+          "key": "one-94-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["door", "close-te"],
+          "trains": "te-arimasu",
           "jp": "ドアがしめてあります",
           "meaning": {
             "id": "Pintunya sudah ditutup.",
@@ -739,12 +667,13 @@
               "en": "in advance"
             }
           ],
-          "key": "one-88-l06j"
+          "key": "one-80-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["room", "taoru", "oite"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Di kamar sudah ditaruh handuk.",
             "en": "Towels have been placed in the room."
@@ -752,71 +681,7 @@
           "tokens": ["へや", "に", "タオル", "が", "おいて", "あります"],
           "distractors": ["かたづける"],
           "alternatives": [["タオル", "が", "へや", "に", "おいて", "あります"]],
-          "key": "one-89-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
-          "meaning": {
-            "id": "Karena tenang, saya belajar di kafe ini.",
-            "en": "Because it's quiet, I study at this café."
-          },
-          "choices": [
-            "しずかだから、このカフェでべんきょうします",
-            "そうなんだ、カフェではたらくんですか",
-            "ラジオをききながら、べんきょうします"
-          ],
-          "answer": 0,
-          "key": "one-95-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["head", "painful"],
-          "meaning": {
-            "id": "Kepala saya sakit.",
-            "en": "I have a headache."
-          },
-          "before": "あたま",
-          "after": "いたいんです",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-107-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ryokan", "yoyakushite"],
-          "jp": "りょかんをよやくしておきます",
-          "choices": [
-            {
-              "id": "Saya pesan ryokan dulu sebagai persiapan.",
-              "en": "I'll reserve the ryokan in advance."
-            },
-            {
-              "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-              "en": "I'll leave the lights and AC as they are."
-            },
-            {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
-            }
-          ],
-          "answer": 0,
-          "key": "one-96-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["katazukeru-v"],
-          "meaning": {
-            "id": "membereskan",
-            "en": "to tidy up"
-          },
-          "choices": ["かたづける", "ならべる", "がんばる"],
-          "answer": 0,
-          "key": "one-100-l04"
+          "key": "one-81-l06"
         },
         {
           "kind": "drill",
@@ -838,12 +703,62 @@
             }
           ],
           "answer": 0,
-          "key": "one-101-l02"
+          "key": "one-91-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["katazukeru-v"],
+          "meaning": {
+            "id": "membereskan",
+            "en": "to tidy up"
+          },
+          "choices": ["かたづける", "ならべる", "がんばる"],
+          "answer": 0,
+          "key": "one-90-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sounanda"],
+          "jp": "そうなんだ",
+          "choices": [
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            }
+          ],
+          "answer": 0,
+          "key": "one-95-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["farewell-n", "lonely-a", "again-adv", "meet-mashou"],
+          "trains": "hiroshima-bye",
+          "meaning": {
+            "id": "Perpisahan memang sedih, tetapi ayo bertemu lagi.",
+            "en": "Parting is lonely, but let us meet again."
+          },
+          "before": "おわかれ",
+          "after": "さびしいですが、またあいましょう",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-100-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["ryokan", "futon", "narabete"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Di ryokan futon-nya sudah ditata.",
             "en": "Futons have been laid out at the ryokan."
@@ -851,12 +766,13 @@
           "tokens": ["りょかん", "に", "ふとん", "が", "ならべて", "あります"],
           "distractors": ["そのまま"],
           "alternatives": [["ふとん", "が", "りょかん", "に", "ならべて", "あります"]],
-          "key": "one-131-l06"
+          "key": "one-123-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["denki", "eakon", "sonomama"],
+          "trains": "te-okimasu",
           "jp": "でんきとエアコンはそのままにしておきます",
           "meaning": {
             "id": "Lampu dan AC-nya saya biarkan begitu saja.",
@@ -868,96 +784,7 @@
               "en": "fire"
             }
           ],
-          "key": "one-132-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["lively", "friend", "go-masu"],
-          "meaning": {
-            "id": "Karena ramai, saya pergi bersama teman.",
-            "en": "Because it's lively, I go with my friend."
-          },
-          "choices": [
-            "にぎやかだから、ともだちといきます",
-            "そうなんだ、カフェではたらくんですか",
-            "パフェをたべながら、ともだちとはなします"
-          ],
-          "answer": 0,
-          "key": "one-141-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["door", "close-te"],
-          "meaning": {
-            "id": "Pintunya sudah ditutup.",
-            "en": "The door has been closed."
-          },
-          "tokens": ["ドア", "が", "しめて", "あります"],
-          "distractors": ["あらかじめ"],
-          "key": "one-133-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["station", "near-a", "soreni", "quiet"],
-          "jp": "えきからちかいです、それにしずかです",
-          "choices": [
-            {
-              "id": "Dekat dari stasiun, lagipula tenang.",
-              "en": "It's near the station, and besides it's quiet."
-            },
-            {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
-            },
-            {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
-            }
-          ],
-          "answer": 0,
-          "key": "one-142-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-          "jp": "このカフェはひろいです、それにパフェがおいしいです",
-          "meaning": {
-            "id": "Kafe ini luas, lagipula parfait-nya enak.",
-            "en": "This café is spacious, and besides the parfait is delicious."
-          },
-          "decoys": [
-            {
-              "id": "menata, menyusun berjajar",
-              "en": "to arrange, to line up"
-            }
-          ],
-          "key": "one-134-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["denki", "eakon", "sonomama"],
-          "jp": "でんきとエアコンはそのままにしておきます",
-          "choices": [
-            {
-              "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-              "en": "I'll leave the lights and AC as they are."
-            },
-            {
-              "id": "Saya pesan ryokan dulu sebagai persiapan.",
-              "en": "I'll reserve the ryokan in advance."
-            },
-            {
-              "id": "Saya beli tiket terlebih dahulu.",
-              "en": "I'll buy the ticket in advance."
-            }
-          ],
-          "answer": 0,
-          "key": "one-140-l02"
+          "key": "one-124-l06j"
         },
         {
           "kind": "drill",
@@ -979,7 +806,20 @@
             }
           ],
           "answer": 0,
-          "key": "one-144-l03"
+          "key": "one-132-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["door", "close-te"],
+          "trains": "te-arimasu",
+          "meaning": {
+            "id": "Pintunya sudah ditutup.",
+            "en": "The door has been closed."
+          },
+          "tokens": ["ドア", "が", "しめて", "あります"],
+          "distractors": ["あらかじめ"],
+          "key": "one-125-l06"
         },
         {
           "kind": "drill",
@@ -991,7 +831,25 @@
           },
           "choices": ["それに", "そのまま", "でんき"],
           "answer": 0,
-          "key": "one-145-l04"
+          "key": "one-133-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
+          "trains": "soreni-kara",
+          "jp": "このカフェはひろいです、それにパフェがおいしいです",
+          "meaning": {
+            "id": "Kafe ini luas, lagipula parfait-nya enak.",
+            "en": "This café is spacious, and besides the parfait is delicious."
+          },
+          "decoys": [
+            {
+              "id": "menata, menyusun berjajar",
+              "en": "to arrange, to line up"
+            }
+          ],
+          "key": "one-126-l06j"
         },
         {
           "kind": "drill",
@@ -1013,29 +871,85 @@
             }
           ],
           "answer": 0,
-          "key": "one-146-l02"
+          "key": "one-134-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
-          "jp": "しずかだから、このカフェでべんきょうします",
+          "words": ["naraberu-v"],
+          "jp": "ならべる",
           "choices": [
             {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
+              "id": "menata, menyusun berjajar",
+              "en": "to arrange, to line up"
             },
             {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
+              "id": "membereskan",
+              "en": "to tidy up"
             },
             {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
+              "id": "berusaha keras, semangat",
+              "en": "to do one’s best"
             }
           ],
           "answer": 0,
-          "key": "one-150-l03"
+          "key": "one-136-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sounanda"],
+          "meaning": {
+            "id": "oh begitu ya (santai)",
+            "en": "oh, I see (casual)"
+          },
+          "choices": ["そうなんだ", "そのまま", "ふとん"],
+          "answer": 0,
+          "key": "one-137-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["suutsukeesu"],
+          "jp": "スーツケース",
+          "choices": [
+            {
+              "id": "koper",
+              "en": "suitcase"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "sebelumnya, terlebih dahulu",
+              "en": "in advance"
+            }
+          ],
+          "answer": 0,
+          "key": "one-138-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["sonomama"],
+          "jp": "そのまま",
+          "choices": [
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "koper",
+              "en": "suitcase"
+            },
+            {
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
+            }
+          ],
+          "answer": 0,
+          "key": "one-140-l03"
         }
       ],
       "sessions": [
@@ -1074,18 +988,17 @@
             }
           ],
           "exercises": [
-            "s2-listen-kippu",
             "s2-write-yoyaku",
             "s2-match-prep",
-            "one-06-l03",
-            "one-18-l06",
-            "one-12-l09",
+            "one-01-l03",
+            "one-14-l06",
+            "one-10-l09",
             "s2-write-kippu",
-            "one-13-l03",
-            "one-10-l02",
-            "one-25-l06",
-            "one-20-l03",
-            "one-14-l02"
+            "one-03-l02",
+            "one-06-l03",
+            "one-15-l09",
+            "one-19-l06",
+            "one-11-l03"
           ]
         },
         {
@@ -1096,17 +1009,17 @@
           ],
           "exercises": [
             "one-33-l06",
-            "one-43-l09",
+            "one-41-l04",
             "one-35-l06",
-            "one-44-l04",
+            "one-43-l09",
             "one-34-l06j",
-            "one-47-l09",
+            "one-44-l04",
             "one-36-l06j",
-            "one-48-l04",
-            "one-51-l09",
+            "one-47-l09",
+            "one-45-l04",
             "one-37-l06",
-            "one-49-l04",
-            "one-55-l09"
+            "one-51-l09",
+            "one-48-l04"
           ]
         },
         {
@@ -1116,35 +1029,34 @@
             }
           ],
           "exercises": [
-            "one-85-l06",
+            "one-77-l06",
+            "one-86-l04",
+            "one-79-l06",
+            "one-94-l09",
+            "one-80-l06j",
             "s2-match-arrange",
-            "one-87-l06",
-            "one-94-l02",
-            "one-88-l06j",
-            "s2-read-denki",
-            "one-89-l06",
-            "one-95-l04",
-            "one-107-l09",
-            "one-96-l03",
-            "one-100-l04",
-            "one-101-l02"
+            "one-81-l06",
+            "one-91-l02",
+            "one-90-l04",
+            "one-95-l03",
+            "one-100-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "one-131-l06",
+            "one-123-l06",
             "s2-match-te2",
-            "one-132-l06j",
-            "one-141-l04",
-            "one-133-l06",
-            "one-142-l03",
-            "one-134-l06j",
-            "one-140-l02",
-            "one-144-l03",
-            "one-145-l04",
-            "one-146-l02",
-            "one-150-l03"
+            "one-124-l06j",
+            "one-132-l03",
+            "one-125-l06",
+            "one-133-l04",
+            "one-126-l06j",
+            "one-134-l02",
+            "one-136-l03",
+            "one-137-l04",
+            "one-138-l02",
+            "one-140-l03"
           ]
         }
       ]
@@ -1196,56 +1108,6 @@
       ],
       "exercises": [
         {
-          "key": "s3-listen-kagi",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "te-shimaimashita",
-              "words": ["kagi", "wasurete"],
-              "jp": "かぎをわすれてしまいました",
-              "meaning": {
-                "id": "Aduh, kunci saya ketinggalan.",
-                "en": "Oh no, I left my key behind."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["kagi", "wasurete"],
-                "jp": "かぎをわすれてしまいました",
-                "meaning": {
-                  "id": "Aduh, kunci saya ketinggalan.",
-                  "en": "Oh no, I left my key behind."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["eakon", "kowarete"],
-                "jp": "エアコンがこわれてしまいました",
-                "meaning": {
-                  "id": "Yah, AC-nya rusak.",
-                  "en": "Oh no, the air conditioner broke."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["ticket", "nakushite"],
-                "jp": "きっぷをなくしてしまいました",
-                "meaning": {
-                  "id": "Yah, tiket saya hilang.",
-                  "en": "Oh no, I lost my ticket."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-read-michi",
           "kind": "read",
           "lines": [
@@ -1274,22 +1136,22 @@
             [
               {
                 "pattern": "te-shimaimashita",
-                "words": ["wallet", "otoshite"],
-                "jp": "さいふをおとしてしまいました",
+                "words": ["kagi", "wasurete"],
+                "jp": "かぎをわすれてしまいました",
                 "meaning": {
-                  "id": "Aduh, dompet saya terjatuh.",
-                  "en": "Oh no, I dropped my wallet."
+                  "id": "Aduh, kunci saya ketinggalan.",
+                  "en": "Oh no, I left my key behind."
                 }
               }
             ],
             [
               {
-                "pattern": "te-shimaimashita",
-                "words": ["kibidango", "all-n", "tabete"],
-                "jp": "きびだんごをぜんぶたべてしまいました",
+                "pattern": null,
+                "words": ["road", "mayotta"],
+                "jp": "みちにまよったんです",
                 "meaning": {
-                  "id": "Saya sudah menghabiskan semua kibidango.",
-                  "en": "I finished eating all the kibidango."
+                  "id": "Saya tersesat di jalan.",
+                  "en": "I got lost on the way."
                 }
               }
             ]
@@ -1325,35 +1187,13 @@
           "words": ["otosu-v", "wasurete", "kowarete", "otoshite", "machigaete", "nakushite"]
         },
         {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kibidango", "all-n", "tabete"],
-          "jp": "きびだんごをぜんぶたべてしまいました",
-          "choices": [
-            {
-              "id": "Saya sudah menghabiskan semua kibidango.",
-              "en": "I finished eating all the kibidango."
-            },
-            {
-              "id": "Aduh, kunci saya ketinggalan.",
-              "en": "Oh no, I left my key behind."
-            },
-            {
-              "id": "Kalau mau, kamu bisa makan kibidango lho.",
-              "en": "If you like, you can have some kibidango."
-            }
-          ],
-          "answer": 0,
-          "key": "two-180-l03"
-        },
-        {
-          "key": "two-181-l05",
+          "key": "two-172-l05",
           "kind": "match",
           "words": ["sonomama", "shimatte", "tabete", "wasurete"]
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["wasurete"],
           "jp": "わすれて",
           "choices": [
@@ -1371,108 +1211,35 @@
             }
           ],
           "answer": 0,
-          "key": "two-186-l02"
+          "key": "two-175-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["kibidango", "all-n", "tabete"],
+          "trains": "te-shimaimashita",
+          "meaning": {
+            "id": "Saya sudah menghabiskan semua kibidango.",
+            "en": "I finished eating all the kibidango."
+          },
+          "tokens": ["きびだんご", "を", "ぜんぶ", "たべて", "しまいました"],
+          "distractors": ["スーツケース"],
+          "key": "two-178-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
           "words": ["kagi", "wasurete"],
+          "trains": "te-shimaimashita",
           "meaning": {
             "id": "Aduh, kunci saya ketinggalan.",
             "en": "Oh no, I left my key behind."
           },
-          "tokens": ["かぎ", "を", "わすれて", "しまいました"],
-          "distractors": ["おとす"],
-          "key": "two-183-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["lively", "friend", "go-masu"],
-          "jp": "にぎやかだから、ともだちといきます",
-          "choices": [
-            {
-              "id": "Karena ramai, saya pergi bersama teman.",
-              "en": "Because it's lively, I go with my friend."
-            },
-            {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
-            },
-            {
-              "id": "Saya mengobrol dengan teman sambil makan parfait.",
-              "en": "I chat with my friend while eating a parfait."
-            }
-          ],
+          "before": "かぎ",
+          "after": "わすれてしまいました",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-187-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["quiet", "this-n", "kafe", "study-masu"],
-          "jp": "しずかだから、このカフェでべんきょうします",
-          "choices": [
-            {
-              "id": "Karena tenang, saya belajar di kafe ini.",
-              "en": "Because it's quiet, I study at this café."
-            },
-            {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
-            },
-            {
-              "id": "Saya belajar sambil mendengarkan radio.",
-              "en": "I study while listening to the radio."
-            }
-          ],
-          "answer": 0,
-          "key": "two-189-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-          "meaning": {
-            "id": "Kafe ini luas, lagipula parfait-nya enak.",
-            "en": "This café is spacious, and besides the parfait is delicious."
-          },
-          "tokens": [
-            "この",
-            "カフェ",
-            "は",
-            "ひろい",
-            "です、",
-            "それに",
-            "パフェ",
-            "が",
-            "おいしい",
-            "です"
-          ],
-          "distractors": ["スーツケース"],
-          "key": "two-197-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["naraberu-v"],
-          "jp": "ならべる",
-          "choices": [
-            {
-              "id": "menata, menyusun berjajar",
-              "en": "to arrange, to line up"
-            },
-            {
-              "id": "membereskan",
-              "en": "to tidy up"
-            },
-            {
-              "id": "berusaha keras, semangat",
-              "en": "to do one’s best"
-            }
-          ],
-          "answer": 0,
-          "key": "two-192-l03"
+          "key": "two-174-l09"
         },
         {
           "kind": "drill",
@@ -1494,65 +1261,129 @@
             }
           ],
           "answer": 0,
-          "key": "two-193-l02"
+          "key": "two-181-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shimatte"],
+          "jp": "しまって",
+          "choices": [
+            {
+              "id": "menyimpan (bentuk -te)",
+              "en": "put away (-te)"
+            },
+            {
+              "id": "lupa (bentuk -te)",
+              "en": "forget (-te)"
+            },
+            {
+              "id": "memesan reservasi (bentuk -te)",
+              "en": "reserve (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-180-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
+          "trains": "soreni-kara",
+          "meaning": {
+            "id": "Kafe ini luas, lagipula parfait-nya enak.",
+            "en": "This café is spacious, and besides the parfait is delicious."
+          },
+          "tokens": [
+            "この",
+            "カフェ",
+            "は",
+            "ひろい",
+            "です、",
+            "それに",
+            "パフェ",
+            "が",
+            "おいしい",
+            "です"
+          ],
+          "distractors": ["スーツケース"],
+          "key": "two-183-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["naraberu-v"],
+          "jp": "ならべる",
+          "choices": [
+            {
+              "id": "menata, menyusun berjajar",
+              "en": "to arrange, to line up"
+            },
+            {
+              "id": "membereskan",
+              "en": "to tidy up"
+            },
+            {
+              "id": "berusaha keras, semangat",
+              "en": "to do one’s best"
+            }
+          ],
+          "answer": 0,
+          "key": "two-185-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tabete"],
+          "jp": "たべて",
+          "choices": [
+            {
+              "id": "makan (bentuk -te)",
+              "en": "eat (-te)"
+            },
+            {
+              "id": "lupa (bentuk -te)",
+              "en": "forget (-te)"
+            },
+            {
+              "id": "membereskan (bentuk -te)",
+              "en": "tidy up (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-184-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["room", "katazukete"],
+          "trains": "te-arimasu",
           "meaning": {
             "id": "Kamarnya sudah dibereskan.",
             "en": "The room has been tidied up."
           },
           "tokens": ["へや", "が", "かたづけて", "あります"],
           "distractors": ["おとす"],
-          "key": "two-203-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kibidango", "all-n", "tabete"],
-          "meaning": {
-            "id": "Saya sudah menghabiskan semua kibidango.",
-            "en": "I finished eating all the kibidango."
-          },
-          "tokens": ["きびだんご", "を", "ぜんぶ", "たべて", "しまいました"],
-          "distractors": ["おとして"],
-          "key": "two-218-l06"
+          "key": "two-187-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kagi", "wasurete"],
-          "jp": "かぎをわすれてしまいました",
+          "trains": "te-shimaimashita",
           "meaning": {
             "id": "Aduh, kunci saya ketinggalan.",
             "en": "Oh no, I left my key behind."
           },
-          "decoys": [
-            {
-              "id": "menjatuhkan",
-              "en": "to drop"
-            }
-          ],
-          "key": "two-219-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["wasurete"],
-          "meaning": {
-            "id": "lupa (bentuk -te)",
-            "en": "forget (-te)"
-          },
-          "choices": ["わすれて", "まちがえて", "こわれて"],
-          "answer": 0,
-          "key": "two-229-l04"
+          "tokens": ["かぎ", "を", "わすれて", "しまいました"],
+          "distractors": ["おとす"],
+          "key": "two-210-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kibidango", "all-n", "tabete"],
+          "trains": "te-shimaimashita",
           "jp": "きびだんごをぜんぶたべてしまいました",
           "meaning": {
             "id": "Saya sudah menghabiskan semua kibidango.",
@@ -1564,12 +1395,43 @@
               "en": "to tidy up"
             }
           ],
-          "key": "two-221-l06j"
+          "key": "two-213-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["wasurete"],
+          "meaning": {
+            "id": "lupa (bentuk -te)",
+            "en": "forget (-te)"
+          },
+          "choices": ["わすれて", "まちがえて", "こわれて"],
+          "answer": 0,
+          "key": "two-221-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kagi", "wasurete"],
+          "trains": "te-shimaimashita",
+          "jp": "かぎをわすれてしまいました",
+          "meaning": {
+            "id": "Aduh, kunci saya ketinggalan.",
+            "en": "Oh no, I left my key behind."
+          },
+          "decoys": [
+            {
+              "id": "menjatuhkan",
+              "en": "to drop"
+            }
+          ],
+          "key": "two-211-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["road", "machigaete"],
+          "trains": "te-shimaimashita",
           "meaning": {
             "id": "Yah, saya salah jalan.",
             "en": "Oh no, I took the wrong road."
@@ -1578,47 +1440,79 @@
           "after": "まちがえてしまいました",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "two-228-l09"
+          "key": "two-220-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["sounanda", "kafe", "work-v"],
+          "trains": "soreni-kara",
           "meaning": {
             "id": "Oh gitu, kamu bekerja di kafe ya?",
             "en": "Oh I see, you work at a café?"
           },
           "tokens": ["そうなんだ、", "カフェ", "で", "はたらく", "んですか"],
           "distractors": ["あらかじめ"],
-          "key": "two-222-l06"
+          "key": "two-214-l06"
+        },
+        {
+          "key": "two-247-l05",
+          "kind": "match",
+          "words": ["wasurete", "otosu-v", "kowarete", "otoshite"]
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kagi", "wasurete"],
+          "words": ["kibidango", "all-n", "tabete"],
+          "trains": "te-shimaimashita",
           "meaning": {
-            "id": "Aduh, kunci saya ketinggalan.",
-            "en": "Oh no, I left my key behind."
+            "id": "Saya sudah menghabiskan semua kibidango.",
+            "en": "I finished eating all the kibidango."
           },
           "choices": [
-            "かぎをわすれてしまいました",
-            "みちをまちがえてしまいました",
-            "きびだんごをぜんぶたべてしまいました"
+            "きびだんごをぜんぶたべてしまいました",
+            "きびだんごをぜんぶたべておきました",
+            "きびだんごをぜんぶたべてしまいませんでした"
           ],
           "answer": 0,
-          "key": "two-226-l04"
+          "key": "two-222-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["road", "mayotta"],
+          "trains": "ndesu",
+          "choiceTrains": ["ndesu", "te-shimaimashita"],
+          "jp": "みちにまよったんです",
+          "choices": [
+            {
+              "id": "Saya tersesat di jalan.",
+              "en": "I got lost on the way."
+            },
+            {
+              "id": "Tidak, dekat kok.",
+              "en": "No, it's close."
+            },
+            {
+              "id": "Yah, saya salah jalan.",
+              "en": "Oh no, I took the wrong road."
+            }
+          ],
+          "answer": 0,
+          "key": "two-245-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["music", "kikinagara", "study-masu"],
+          "trains": "nagara",
           "meaning": {
             "id": "Saya belajar sambil mendengarkan musik.",
             "en": "I study while listening to music."
           },
           "tokens": ["おんがく", "を", "ききながら、", "べんきょうします"],
           "distractors": ["わすれて"],
-          "key": "two-224-l06"
+          "key": "two-216-l06"
         },
         {
           "kind": "drill",
@@ -1630,53 +1524,44 @@
           },
           "choices": ["こわれて", "まちがえて", "おとして"],
           "answer": 0,
-          "key": "two-232-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["room", "katazukete"],
-          "jp": "へやがかたづけてあります",
-          "meaning": {
-            "id": "Kamarnya sudah dibereskan.",
-            "en": "The room has been tidied up."
-          },
-          "decoys": [
-            {
-              "id": "sebelumnya, terlebih dahulu",
-              "en": "in advance"
-            }
-          ],
-          "key": "two-225-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["otoshite"],
-          "meaning": {
-            "id": "menjatuhkan (bentuk -te)",
-            "en": "drop (-te)"
-          },
-          "choices": ["おとして", "まちがえて", "よやくして"],
-          "answer": 0,
-          "key": "two-235-l04"
+          "key": "two-224-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["road", "machigaete"],
+          "trains": "te-shimaimashita",
           "meaning": {
             "id": "Yah, saya salah jalan.",
             "en": "Oh no, I took the wrong road."
           },
           "tokens": ["みち", "を", "まちがえて", "しまいました"],
           "distractors": ["なくして"],
-          "key": "two-260-l06"
+          "key": "two-251-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["road", "mayotta"],
+          "trains": "ndesu",
+          "choiceTrains": ["ndesu", "te-shimaimashita"],
+          "meaning": {
+            "id": "Saya tersesat di jalan.",
+            "en": "I got lost on the way."
+          },
+          "choices": [
+            "みちにまよったんです",
+            "いいえ、ちかいんです",
+            "みちをまちがえてしまいました"
+          ],
+          "answer": 0,
+          "key": "two-261-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kafe", "coffee", "nominagara", "book", "read-masu"],
+          "trains": "nagara",
           "meaning": {
             "id": "Di kafe saya membaca buku sambil minum kopi.",
             "en": "At the café I read a book while drinking coffee."
@@ -1690,12 +1575,35 @@
             ["のみながら、", "ほん", "を", "カフェ", "で", "コーヒー", "を", "よみます"],
             ["のみながら、", "ほん", "を", "コーヒー", "を", "カフェ", "で", "よみます"]
           ],
-          "key": "two-262-l06"
+          "key": "two-253-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["soreni"],
+          "jp": "それに",
+          "choices": [
+            {
+              "id": "lagipula, selain itu",
+              "en": "besides, moreover"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            }
+          ],
+          "answer": 0,
+          "key": "two-263-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["road", "machigaete"],
+          "trains": "te-shimaimashita",
           "jp": "みちをまちがえてしまいました",
           "meaning": {
             "id": "Yah, saya salah jalan.",
@@ -1707,118 +1615,63 @@
               "en": "to arrange, to line up"
             }
           ],
-          "key": "two-261-l06j"
+          "key": "two-252-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["window", "open-te"],
+          "words": ["otoshite"],
           "meaning": {
-            "id": "Jendelanya sudah dibuka (sengaja).",
-            "en": "The window has been left open."
+            "id": "menjatuhkan (bentuk -te)",
+            "en": "drop (-te)"
           },
-          "choices": ["まどがあけてあります", "へやがかたづけてあります", "ドアがしめてあります"],
+          "choices": ["おとして", "なくして", "しまって"],
           "answer": 0,
-          "key": "two-270-l04"
+          "key": "two-264-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sounanda", "kafe", "work-v"],
-          "jp": "そうなんだ、カフェではたらくんですか",
+          "words": ["room", "katazukete"],
+          "trains": "te-arimasu",
+          "jp": "へやがかたづけてあります",
           "meaning": {
-            "id": "Oh gitu, kamu bekerja di kafe ya?",
-            "en": "Oh I see, you work at a café?"
+            "id": "Kamarnya sudah dibereskan.",
+            "en": "The room has been tidied up."
           },
           "decoys": [
             {
-              "id": "menyimpan, membereskan",
-              "en": "to put away"
+              "id": "sebelumnya, terlebih dahulu",
+              "en": "in advance"
             }
           ],
-          "key": "two-263-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kagi", "wasurete"],
-          "jp": "かぎをわすれてしまいました",
-          "choices": [
-            {
-              "id": "Aduh, kunci saya ketinggalan.",
-              "en": "Oh no, I left my key behind."
-            },
-            {
-              "id": "Yah, saya salah jalan.",
-              "en": "Oh no, I took the wrong road."
-            },
-            {
-              "id": "Saya sudah menghabiskan semua kibidango.",
-              "en": "I finished eating all the kibidango."
-            }
-          ],
-          "answer": 0,
-          "key": "two-271-l03"
+          "key": "two-254-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kibidango", "all-n", "tabete"],
-          "jp": "きびだんごをぜんぶたべてしまいました",
-          "choices": [
-            {
-              "id": "Saya sudah menghabiskan semua kibidango.",
-              "en": "I finished eating all the kibidango."
-            },
-            {
-              "id": "Yah, saya salah jalan.",
-              "en": "Oh no, I took the wrong road."
-            },
-            {
-              "id": "Aduh, kunci saya ketinggalan.",
-              "en": "Oh no, I left my key behind."
-            }
-          ],
-          "answer": 0,
-          "key": "two-269-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["sounanda"],
-          "meaning": {
-            "id": "oh begitu ya (santai)",
-            "en": "oh, I see (casual)"
-          },
-          "choices": ["そうなんだ", "そのまま", "ふとん"],
+          "jp": "そうなんだ",
+          "choices": [
+            {
+              "id": "oh begitu ya (santai)",
+              "en": "oh, I see (casual)"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            }
+          ],
           "answer": 0,
-          "key": "two-274-l04"
+          "key": "two-265-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wasurete"],
-          "jp": "わすれて",
-          "choices": [
-            {
-              "id": "lupa (bentuk -te)",
-              "en": "forget (-te)"
-            },
-            {
-              "id": "kehilangan (bentuk -te)",
-              "en": "lose (-te)"
-            },
-            {
-              "id": "menjatuhkan (bentuk -te)",
-              "en": "drop (-te)"
-            }
-          ],
-          "answer": 0,
-          "key": "two-273-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kowarete"],
           "jp": "こわれて",
           "choices": [
@@ -1836,7 +1689,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-275-l02"
+          "key": "two-270-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kagi", "wasurete"],
+          "trains": "te-shimaimashita",
+          "meaning": {
+            "id": "Aduh, kunci saya ketinggalan.",
+            "en": "Oh no, I left my key behind."
+          },
+          "choices": [
+            "かぎをわすれてしまいました",
+            "かぎをわすれておきました",
+            "かぎをわすれてしまいませんでした"
+          ],
+          "answer": 0,
+          "key": "two-268-l04"
         }
       ],
       "sessions": [
@@ -1876,17 +1746,17 @@
           ],
           "exercises": [
             "s3-write-kagi",
+            "two-172-l05",
+            "two-175-l03",
+            "two-178-l06",
+            "two-174-l09",
+            "two-181-l02",
             "two-180-l03",
-            "two-181-l05",
-            "two-186-l02",
-            "two-183-l06",
             "s3-write-zenbu",
-            "two-187-l03",
-            "two-189-l02",
-            "two-197-l06",
-            "two-192-l03",
-            "two-193-l02",
-            "two-203-l06"
+            "two-183-l06",
+            "two-185-l02",
+            "two-184-l03",
+            "two-187-l06"
           ]
         },
         {
@@ -1896,18 +1766,18 @@
             }
           ],
           "exercises": [
-            "two-218-l06",
+            "two-210-l06",
             "s3-read-michi",
-            "two-219-l06j",
-            "two-229-l04",
-            "two-221-l06j",
-            "two-228-l09",
-            "two-222-l06",
-            "two-226-l04",
-            "two-224-l06",
-            "two-232-l04",
-            "two-225-l06j",
-            "two-235-l04"
+            "two-213-l06j",
+            "two-221-l04",
+            "two-211-l06j",
+            "two-220-l09",
+            "two-214-l06",
+            "two-247-l05",
+            "two-222-l04",
+            "two-245-l03",
+            "two-216-l06",
+            "two-224-l04"
           ]
         },
         {
@@ -1917,18 +1787,17 @@
             }
           ],
           "exercises": [
-            "two-260-l06",
-            "s3-listen-kagi",
-            "two-262-l06",
+            "two-251-l06",
+            "two-261-l04",
+            "two-253-l06",
+            "two-263-l03",
+            "two-252-l06j",
+            "two-264-l04",
             "s3-match-te3",
-            "two-261-l06j",
-            "two-270-l04",
-            "two-263-l06j",
-            "two-271-l03",
-            "two-269-l02",
-            "two-274-l04",
-            "two-273-l03",
-            "two-275-l02"
+            "two-254-l06j",
+            "two-265-l02",
+            "two-270-l03",
+            "two-268-l04"
           ]
         }
       ]
@@ -1976,106 +1845,6 @@
           "choices": ["forget-v", "okayama", "road"]
         },
         {
-          "key": "s3-listen-ulang",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-              "jp": "このカフェはしずかだし、ワイファイもありますし",
-              "meaning": {
-                "id": "Kafe ini tenang, ada Wi-Fi juga.",
-                "en": "This café is quiet, and it has Wi-Fi too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-                "jp": "このカフェはしずかだし、ワイファイもありますし",
-                "meaning": {
-                  "id": "Kafe ini tenang, ada Wi-Fi juga.",
-                  "en": "This café is quiet, and it has Wi-Fi too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["station", "near-a", "convenient"],
-                "jp": "えきからちかいし、べんりだし",
-                "meaning": {
-                  "id": "Dekat dari stasiun, praktis pula.",
-                  "en": "It's close to the station, and convenient too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["saabisu", "good", "kind-na"],
-                "jp": "サービスもよいし、しんせつだし",
-                "meaning": {
-                  "id": "Pelayanannya bagus, ramah pula.",
-                  "en": "The service is good, and the staff are kind too."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-ulang",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["station", "near-a", "convenient"],
-              "jp": "えきからちかいし、べんりだし",
-              "meaning": {
-                "id": "Dekat dari stasiun, praktis pula.",
-                "en": "It's close to the station, and convenient too."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["station", "near-a", "convenient"],
-                "jp": "えきからちかいし、べんりだし",
-                "meaning": {
-                  "id": "Dekat dari stasiun, praktis pula.",
-                  "en": "It's close to the station, and convenient too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["saabisu", "good", "kind-na"],
-                "jp": "サービスもよいし、しんせつだし",
-                "meaning": {
-                  "id": "Pelayanannya bagus, ramah pula.",
-                  "en": "The service is good, and the staff are kind too."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-                "jp": "このカフェはしずかだし、ワイファイもありますし",
-                "meaning": {
-                  "id": "Kafe ini tenang, ada Wi-Fi juga.",
-                  "en": "This café is quiet, and it has Wi-Fi too."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-a",
           "kind": "write",
           "target": "te-okimasu",
@@ -2120,6 +1889,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["pafe", "tabenagara", "friend", "speak-masu"],
+          "trains": "nagara",
           "meaning": {
             "id": "Saya mengobrol dengan teman sambil makan parfait.",
             "en": "I chat with my friend while eating a parfait."
@@ -2127,401 +1897,29 @@
           "tokens": ["パフェ", "を", "たべながら、", "ともだち", "と", "はなします"],
           "distractors": ["そのまま"],
           "alternatives": [["たべながら、", "ともだち", "と", "パフェ", "を", "はなします"]],
-          "key": "three-309-l06"
+          "key": "three-298-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
           "words": ["road", "machigaete"],
-          "jp": "みちをまちがえてしまいました",
-          "choices": [
-            {
-              "id": "Yah, saya salah jalan.",
-              "en": "Oh no, I took the wrong road."
-            },
-            {
-              "id": "Saya sudah menghabiskan semua kibidango.",
-              "en": "I finished eating all the kibidango."
-            },
-            {
-              "id": "Aduh, kunci saya ketinggalan.",
-              "en": "Oh no, I left my key behind."
-            }
-          ],
-          "answer": 0,
-          "key": "three-308-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["classroom", "memoshinagara", "listen-v"],
+          "trains": "te-shimaimashita",
+          "choiceTrains": ["te-shimaimashita", "ndesu"],
           "meaning": {
-            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
-            "en": "In the classroom I listen while taking notes."
-          },
-          "tokens": ["きょうしつ", "で", "メモしながら", "きく"],
-          "distractors": ["スーツケース"],
-          "key": "three-315-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["naraberu-v"],
-          "jp": "ならべる",
-          "choices": [
-            {
-              "id": "menata, menyusun berjajar",
-              "en": "to arrange, to line up"
-            },
-            {
-              "id": "membereskan",
-              "en": "to tidy up"
-            },
-            {
-              "id": "berusaha keras, semangat",
-              "en": "to do one’s best"
-            }
-          ],
-          "answer": 0,
-          "key": "three-311-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
-          "meaning": {
-            "id": "Kafe ini tenang, ada Wi-Fi juga.",
-            "en": "This café is quiet, and it has Wi-Fi too."
-          },
-          "tokens": [
-            "この",
-            "カフェ",
-            "は",
-            "しずか",
-            "だし、",
-            "ワイファイ",
-            "も",
-            "あります",
-            "し"
-          ],
-          "distractors": ["あらかじめ"],
-          "key": "three-326-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["arakajime", "ticket", "buy-te"],
-          "meaning": {
-            "id": "Saya beli tiket terlebih dahulu.",
-            "en": "I'll buy the ticket in advance."
+            "id": "Yah, saya salah jalan.",
+            "en": "Oh no, I took the wrong road."
           },
           "choices": [
-            "あらかじめきっぷをかっておきます",
-            "でんきとエアコンはそのままにしておきます",
-            "りょかんをよやくしておきます"
-          ],
-          "answer": 0,
-          "key": "three-334-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
-          "meaning": {
-            "id": "Kamarnya luas, terang, dan menenangkan.",
-            "en": "The room is spacious, bright, and relaxing."
-          },
-          "tokens": ["へや", "は", "ひろい", "し、", "あかるい", "し、", "おちつく"],
-          "distractors": ["あらかじめ"],
-          "key": "three-327-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["naraberu-v"],
-          "meaning": {
-            "id": "menata, menyusun berjajar",
-            "en": "to arrange, to line up"
-          },
-          "choices": ["ならべる", "かたづける", "がんばる"],
-          "answer": 0,
-          "key": "three-336-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "near-a", "convenient"],
-          "meaning": {
-            "id": "Dekat dari stasiun, praktis pula.",
-            "en": "It's close to the station, and convenient too."
-          },
-          "tokens": ["えき", "から", "ちかい", "し、", "べんり", "だし"],
-          "distractors": ["あらかじめ"],
-          "key": "three-328-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["ryokan", "yoyakushite"],
-          "meaning": {
-            "id": "Saya pesan ryokan dulu sebagai persiapan.",
-            "en": "I'll reserve the ryokan in advance."
-          },
-          "choices": [
-            "りょかんをよやくしておきます",
-            "でんきとエアコンはそのままにしておきます",
-            "りょかんにふとんがならべてあります"
-          ],
-          "answer": 0,
-          "key": "three-337-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rajio", "kikinagara", "study-masu"],
-          "meaning": {
-            "id": "Saya belajar sambil mendengarkan radio.",
-            "en": "I study while listening to the radio."
-          },
-          "tokens": ["ラジオ", "を", "ききながら、", "べんきょうします"],
-          "distractors": ["スーツケース"],
-          "key": "three-329-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sonomama"],
-          "meaning": {
-            "id": "biarkan begitu saja",
-            "en": "as it is"
-          },
-          "choices": ["そのまま", "スーツケース", "エアコン"],
-          "answer": 0,
-          "key": "three-339-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saabisu", "good", "kind-na"],
-          "meaning": {
-            "id": "Pelayanannya bagus, ramah pula.",
-            "en": "The service is good, and the staff are kind too."
-          },
-          "tokens": ["サービス", "も", "よい", "し、", "しんせつ", "だし"],
-          "distractors": ["そのまま"],
-          "key": "three-330-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["denki", "eakon", "sonomama"],
-          "meaning": {
-            "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-            "en": "I'll leave the lights and AC as they are."
-          },
-          "choices": [
-            "でんきとエアコンはそのままにしておきます",
-            "りょかんをよやくしておきます",
-            "あらかじめきっぷをかっておきます"
-          ],
-          "answer": 0,
-          "key": "three-340-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["pork", "taberaremasen"],
-          "meaning": {
-            "id": "Saya tidak bisa makan daging babi.",
-            "en": "I can't eat pork."
-          },
-          "tokens": ["ぶたにく", "が", "たべられません"],
-          "distractors": ["あらかじめ"],
-          "key": "three-331-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
-          "meaning": {
-            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
-            "en": "I can't eat spicy food at all."
-          },
-          "tokens": ["からい", "りょうり", "が", "ぜんぜん", "たべられません"],
-          "distractors": ["あらかじめ"],
-          "key": "three-367-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["lively", "friend", "go-masu"],
-          "jp": "にぎやかだから、ともだちといきます",
-          "choices": [
-            {
-              "id": "Karena ramai, saya pergi bersama teman.",
-              "en": "Because it's lively, I go with my friend."
-            },
-            {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
-            },
-            {
-              "id": "Saya mengobrol dengan teman sambil makan parfait.",
-              "en": "I chat with my friend while eating a parfait."
-            }
-          ],
-          "answer": 0,
-          "key": "three-375-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["car", "untendekimasen"],
-          "meaning": {
-            "id": "Saya tidak bisa menyetir mobil.",
-            "en": "I can't drive a car."
-          },
-          "tokens": ["くるま", "は", "うんてんできません"],
-          "distractors": ["スーツケース"],
-          "key": "three-368-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kibidango", "all-n", "tabete"],
-          "meaning": {
-            "id": "Saya sudah menghabiskan semua kibidango.",
-            "en": "I finished eating all the kibidango."
-          },
-          "choices": [
-            "きびだんごをぜんぶたべてしまいました",
             "みちをまちがえてしまいました",
-            "かぎをわすれてしまいました"
+            "きびだんごをぜんぶたべてしまいました",
+            "みちにまよったんです"
           ],
           "answer": 0,
-          "key": "three-376-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["onaka-ippai", "already", "taberaremasen"],
-          "meaning": {
-            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
-            "en": "I'm completely full, I can't eat anymore."
-          },
-          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
-          "distractors": ["そのまま"],
-          "key": "three-369-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["window", "open-te"],
-          "jp": "まどがあけてあります",
-          "choices": [
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            },
-            {
-              "id": "Kamarnya sudah dibereskan.",
-              "en": "The room has been tidied up."
-            },
-            {
-              "id": "Pintunya sudah ditutup.",
-              "en": "The door has been closed."
-            }
-          ],
-          "answer": 0,
-          "key": "three-377-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yokattara", "kibidango", "taberaremasu"],
-          "meaning": {
-            "id": "Kalau mau, kamu bisa makan kibidango lho.",
-            "en": "If you like, you can have some kibidango."
-          },
-          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
-          "distractors": ["スーツケース"],
-          "key": "three-370-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shimatte"],
-          "meaning": {
-            "id": "menyimpan (bentuk -te)",
-            "en": "put away (-te)"
-          },
-          "choices": ["しまって", "なくして", "おとして"],
-          "answer": 0,
-          "key": "three-380-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sounanda"],
-          "jp": "そうなんだ",
-          "choices": [
-            {
-              "id": "oh begitu ya (santai)",
-              "en": "oh, I see (casual)"
-            },
-            {
-              "id": "biarkan begitu saja",
-              "en": "as it is"
-            },
-            {
-              "id": "futon (kasur lipat Jepang)",
-              "en": "futon"
-            }
-          ],
-          "answer": 0,
-          "key": "three-379-l03"
+          "key": "three-314-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["window", "open-te"],
-          "jp": "まどがあけてあります",
-          "choices": [
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            },
-            {
-              "id": "Kamarnya sudah dibereskan.",
-              "en": "The room has been tidied up."
-            },
-            {
-              "id": "Pintunya sudah ditutup.",
-              "en": "The door has been closed."
-            }
-          ],
-          "answer": 0,
-          "key": "three-382-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["room", "taoru", "oite"],
-          "meaning": {
-            "id": "Di kamar sudah ditaruh handuk.",
-            "en": "Towels have been placed in the room."
-          },
-          "choices": [
-            "へやにタオルがおいてあります",
-            "へやがかたづけてあります",
-            "まどがあけてあります"
-          ],
-          "answer": 0,
-          "key": "three-383-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["sonomama"],
           "jp": "そのまま",
           "choices": [
@@ -2539,7 +1937,412 @@
             }
           ],
           "answer": 0,
-          "key": "three-386-l03"
+          "key": "three-300-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["classroom", "memoshinagara", "listen-v"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Di ruang kelas saya mendengarkan sambil mencatat.",
+            "en": "In the classroom I listen while taking notes."
+          },
+          "tokens": ["きょうしつ", "で", "メモしながら", "きく"],
+          "distractors": ["スーツケース"],
+          "key": "three-302-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "kafe", "quiet", "waifai", "aru-masu"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Kafe ini tenang, ada Wi-Fi juga.",
+            "en": "This café is quiet, and it has Wi-Fi too."
+          },
+          "tokens": [
+            "この",
+            "カフェ",
+            "は",
+            "しずか",
+            "だし、",
+            "ワイファイ",
+            "も",
+            "あります",
+            "し"
+          ],
+          "distractors": ["あらかじめ"],
+          "key": "three-317-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["naraberu-v"],
+          "meaning": {
+            "id": "menata, menyusun berjajar",
+            "en": "to arrange, to line up"
+          },
+          "choices": ["ならべる", "かたづける", "がんばる"],
+          "answer": 0,
+          "key": "three-326-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sounanda", "kafe", "work-v"],
+          "trains": "soreni-kara",
+          "jp": "そうなんだ、カフェではたらくんですか",
+          "meaning": {
+            "id": "Oh gitu, kamu bekerja di kafe ya?",
+            "en": "Oh I see, you work at a café?"
+          },
+          "decoys": [
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            }
+          ],
+          "key": "three-318-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["road", "machigaete"],
+          "trains": "te-shimaimashita",
+          "choiceTrains": ["te-shimaimashita", "ndesu"],
+          "jp": "みちをまちがえてしまいました",
+          "choices": [
+            {
+              "id": "Yah, saya salah jalan.",
+              "en": "Oh no, I took the wrong road."
+            },
+            {
+              "id": "Saya sudah menghabiskan semua kibidango.",
+              "en": "I finished eating all the kibidango."
+            },
+            {
+              "id": "Saya tersesat di jalan.",
+              "en": "I got lost on the way."
+            }
+          ],
+          "answer": 0,
+          "key": "three-347-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["room", "wide-a", "bright-a", "ochitsuku-v"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Kamarnya luas, terang, dan menenangkan.",
+            "en": "The room is spacious, bright, and relaxing."
+          },
+          "tokens": ["へや", "は", "ひろい", "し、", "あかるい", "し、", "おちつく"],
+          "distractors": ["あらかじめ"],
+          "key": "three-319-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["otoshite"],
+          "jp": "おとして",
+          "choices": [
+            {
+              "id": "menjatuhkan (bentuk -te)",
+              "en": "drop (-te)"
+            },
+            {
+              "id": "kehilangan (bentuk -te)",
+              "en": "lose (-te)"
+            },
+            {
+              "id": "menyimpan (bentuk -te)",
+              "en": "put away (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-350-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["sonomama"],
+          "meaning": {
+            "id": "biarkan begitu saja",
+            "en": "as it is"
+          },
+          "choices": ["そのまま", "スーツケース", "エアコン"],
+          "answer": 0,
+          "key": "three-328-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["road", "machigaete"],
+          "trains": "te-shimaimashita",
+          "choiceTrains": ["te-shimaimashita", "ndesu"],
+          "jp": "みちをまちがえてしまいました",
+          "choices": [
+            "みちをまちがえてしまいました",
+            "きびだんごをぜんぶたべてしまいました",
+            "みちにまよったんです"
+          ],
+          "answer": 0,
+          "key": "three-349-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["machigaete"],
+          "jp": "まちがえて",
+          "choices": [
+            {
+              "id": "keliru (bentuk -te)",
+              "en": "mistake (-te)"
+            },
+            {
+              "id": "kehilangan (bentuk -te)",
+              "en": "lose (-te)"
+            },
+            {
+              "id": "makan (bentuk -te)",
+              "en": "eat (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-357-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shimatte"],
+          "meaning": {
+            "id": "menyimpan (bentuk -te)",
+            "en": "put away (-te)"
+          },
+          "choices": ["しまって", "なくして", "おとして"],
+          "answer": 0,
+          "key": "three-330-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["arakajime"],
+          "jp": "あらかじめ",
+          "choices": ["あらかじめ", "そのまま", "スーツケース"],
+          "answer": 0,
+          "key": "three-353-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "near-a", "convenient"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Dekat dari stasiun, praktis pula.",
+            "en": "It's close to the station, and convenient too."
+          },
+          "tokens": ["えき", "から", "ちかい", "し、", "べんり", "だし"],
+          "distractors": ["あらかじめ"],
+          "key": "three-358-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["road", "mayotta"],
+          "trains": "ndesu",
+          "choiceTrains": ["ndesu", "te-shimaimashita"],
+          "jp": "みちにまよったんです",
+          "choices": [
+            {
+              "id": "Saya tersesat di jalan.",
+              "en": "I got lost on the way."
+            },
+            {
+              "id": "Tidak, dekat kok.",
+              "en": "No, it's close."
+            },
+            {
+              "id": "Yah, saya salah jalan.",
+              "en": "Oh no, I took the wrong road."
+            }
+          ],
+          "answer": 0,
+          "key": "three-366-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rajio", "kikinagara", "study-masu"],
+          "trains": "nagara",
+          "meaning": {
+            "id": "Saya belajar sambil mendengarkan radio.",
+            "en": "I study while listening to the radio."
+          },
+          "tokens": ["ラジオ", "を", "ききながら、", "べんきょうします"],
+          "distractors": ["スーツケース"],
+          "key": "three-359-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["oite"],
+          "jp": "おいて",
+          "choices": [
+            {
+              "id": "meletakkan (bentuk -te)",
+              "en": "put (-te)"
+            },
+            {
+              "id": "kehilangan (bentuk -te)",
+              "en": "lose (-te)"
+            },
+            {
+              "id": "lupa (bentuk -te)",
+              "en": "forget (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-368-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saabisu", "good", "kind-na"],
+          "trains": "shi-shi",
+          "meaning": {
+            "id": "Pelayanannya bagus, ramah pula.",
+            "en": "The service is good, and the staff are kind too."
+          },
+          "tokens": ["サービス", "も", "よい", "し、", "しんせつ", "だし"],
+          "distractors": ["そのまま"],
+          "key": "three-360-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tabete"],
+          "meaning": {
+            "id": "makan (bentuk -te)",
+            "en": "eat (-te)"
+          },
+          "choices": ["たべて", "なくして", "こわれて"],
+          "answer": 0,
+          "key": "three-369-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["pork", "taberaremasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya tidak bisa makan daging babi.",
+            "en": "I can't eat pork."
+          },
+          "tokens": ["ぶたにく", "が", "たべられません"],
+          "distractors": ["あらかじめ"],
+          "key": "three-361-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["oite"],
+          "jp": "おいて",
+          "choices": [
+            {
+              "id": "meletakkan (bentuk -te)",
+              "en": "put (-te)"
+            },
+            {
+              "id": "kehilangan (bentuk -te)",
+              "en": "lose (-te)"
+            },
+            {
+              "id": "lupa (bentuk -te)",
+              "en": "forget (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-370-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["taoru"],
+          "jp": "タオル",
+          "choices": [
+            {
+              "id": "handuk",
+              "en": "towel"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "koper",
+              "en": "suitcase"
+            }
+          ],
+          "answer": 0,
+          "key": "three-372-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["machigaete"],
+          "meaning": {
+            "id": "keliru (bentuk -te)",
+            "en": "mistake (-te)"
+          },
+          "choices": ["まちがえて", "なくして", "たべて"],
+          "answer": 0,
+          "key": "three-373-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["ryokan"],
+          "jp": "りょかん",
+          "choices": [
+            {
+              "id": "penginapan tradisional Jepang",
+              "en": "traditional Japanese inn"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
+            }
+          ],
+          "answer": 0,
+          "key": "three-378-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kagi"],
+          "jp": "かぎ",
+          "choices": [
+            {
+              "id": "kunci",
+              "en": "key"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            }
+          ],
+          "answer": 0,
+          "key": "three-380-l03"
         }
       ],
       "sessions": [
@@ -2560,51 +2363,49 @@
           ],
           "exercises": [
             "s3-carrier-旅",
-            "s3-listen-ulang",
             "s3-write-a",
             "s3-match-1",
-            "three-309-l06",
+            "three-298-l06",
             "s3-carrier-置",
-            "s3-write-b",
+            "three-314-l04",
             "s3-carrier-忘",
-            "three-308-l02",
-            "s3-read-ulang",
-            "three-315-l06",
-            "three-311-l02"
+            "s3-write-b",
+            "three-300-l02",
+            "three-302-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-326-l06",
-            "three-334-l04",
-            "three-327-l06",
-            "three-336-l04",
-            "three-328-l06",
-            "three-337-l04",
-            "three-329-l06",
-            "three-339-l04",
-            "three-330-l06",
-            "three-340-l04",
-            "three-331-l06"
+            "three-317-l06",
+            "three-326-l04",
+            "three-318-l06j",
+            "three-347-l02",
+            "three-319-l06",
+            "three-350-l03",
+            "three-328-l04",
+            "three-349-l02j",
+            "three-357-l03",
+            "three-330-l04",
+            "three-353-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-367-l06",
-            "three-375-l02",
-            "three-368-l06",
-            "three-376-l04",
-            "three-369-l06",
-            "three-377-l03",
-            "three-370-l06",
-            "three-380-l04",
-            "three-379-l03",
-            "three-382-l02",
-            "three-383-l04",
-            "three-386-l03"
+            "three-358-l06",
+            "three-366-l02",
+            "three-359-l06",
+            "three-368-l03",
+            "three-360-l06",
+            "three-369-l04",
+            "three-361-l06",
+            "three-370-l02",
+            "three-372-l03",
+            "three-373-l04",
+            "three-378-l02",
+            "three-380-l03"
           ]
         }
       ]
@@ -2673,51 +2474,14 @@
               },
               {
                 "pattern": "te-shimaimashita",
-                "words": ["eakon", "kowarete"],
-                "jp": "エアコンがこわれてしまいました",
+                "words": ["kagi", "wasurete"],
+                "jp": "かぎをわすれてしまいました",
                 "meaning": {
-                  "id": "Yah, AC-nya rusak.",
-                  "en": "Oh no, the air conditioner broke."
+                  "id": "Aduh, kunci saya ketinggalan.",
+                  "en": "Oh no, I left my key behind."
                 }
               }
             ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["taoru", "oite"],
-                "jp": "タオルをここにおいておきます",
-                "meaning": {
-                  "id": "Saya taruh handuknya di sini dulu.",
-                  "en": "I'll put the towels here in advance."
-                }
-              },
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["ticket", "nakushite"],
-                "jp": "きっぷをなくしてしまいました",
-                "meaning": {
-                  "id": "Yah, tiket saya hilang.",
-                  "en": "Oh no, I lost my ticket."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s4-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-okimasu",
-              "words": ["arakajime", "ticket", "buy-te"],
-              "jp": "あらかじめきっぷをかっておきます",
-              "meaning": {
-                "id": "Saya beli tiket terlebih dahulu.",
-                "en": "I'll buy the ticket in advance."
-              }
-            }
-          ],
-          "choices": [
             [
               {
                 "pattern": "te-okimasu",
@@ -2727,27 +2491,14 @@
                   "id": "Saya beli tiket terlebih dahulu.",
                   "en": "I'll buy the ticket in advance."
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "te-okimasu",
-                "words": ["ryokan", "yoyakushite"],
-                "jp": "りょかんをよやくしておきます",
+                "pattern": "te-shimaimashita",
+                "words": ["eakon", "kowarete"],
+                "jp": "エアコンがこわれてしまいました",
                 "meaning": {
-                  "id": "Saya pesan ryokan dulu sebagai persiapan.",
-                  "en": "I'll reserve the ryokan in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["denki", "eakon", "sonomama"],
-                "jp": "でんきとエアコンはそのままにしておきます",
-                "meaning": {
-                  "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-                  "en": "I'll leave the lights and AC as they are."
+                  "id": "Yah, AC-nya rusak.",
+                  "en": "Oh no, the air conditioner broke."
                 }
               }
             ]
@@ -2766,56 +2517,6 @@
           "words": ["arakajime", "ticket", "buy-te"]
         },
         {
-          "key": "s4-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-shimaimashita",
-              "words": ["eakon", "kowarete"],
-              "jp": "エアコンがこわれてしまいました",
-              "meaning": {
-                "id": "Yah, AC-nya rusak.",
-                "en": "Oh no, the air conditioner broke."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["eakon", "kowarete"],
-                "jp": "エアコンがこわれてしまいました",
-                "meaning": {
-                  "id": "Yah, AC-nya rusak.",
-                  "en": "Oh no, the air conditioner broke."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["kagi", "wasurete"],
-                "jp": "かぎをわすれてしまいました",
-                "meaning": {
-                  "id": "Aduh, kunci saya ketinggalan.",
-                  "en": "Oh no, I left my key behind."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["kibidango", "all-n", "tabete"],
-                "jp": "きびだんごをぜんぶたべてしまいました",
-                "meaning": {
-                  "id": "Saya sudah menghabiskan semua kibidango.",
-                  "en": "I finished eating all the kibidango."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s4-write-b",
           "kind": "write",
           "target": "te-shimaimashita",
@@ -2826,92 +2527,6 @@
           "accept": ["^(?:かぎ|鍵)を(?:わすれて|忘れて)しまいました$"],
           "example": "かぎをわすれてしまいました",
           "words": ["kagi", "wasurete"]
-        },
-        {
-          "key": "s4-read-mix",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-shimaimashita",
-              "words": ["eakon", "kowarete"],
-              "jp": "エアコンがこわれてしまいました",
-              "meaning": {
-                "id": "Yah, AC-nya rusak.",
-                "en": "Oh no, the air conditioner broke."
-              }
-            },
-            {
-              "pattern": "te-okimasu",
-              "words": ["ryokan", "yoyakushite"],
-              "jp": "りょかんをよやくしておきます",
-              "meaning": {
-                "id": "Saya pesan ryokan dulu sebagai persiapan.",
-                "en": "I'll reserve the ryokan in advance."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["eakon", "kowarete"],
-                "jp": "エアコンがこわれてしまいました",
-                "meaning": {
-                  "id": "Yah, AC-nya rusak.",
-                  "en": "Oh no, the air conditioner broke."
-                }
-              },
-              {
-                "pattern": "te-okimasu",
-                "words": ["ryokan", "yoyakushite"],
-                "jp": "りょかんをよやくしておきます",
-                "meaning": {
-                  "id": "Saya pesan ryokan dulu sebagai persiapan.",
-                  "en": "I'll reserve the ryokan in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["kagi", "wasurete"],
-                "jp": "かぎをわすれてしまいました",
-                "meaning": {
-                  "id": "Aduh, kunci saya ketinggalan.",
-                  "en": "Oh no, I left my key behind."
-                }
-              },
-              {
-                "pattern": "te-okimasu",
-                "words": ["arakajime", "ticket", "buy-te"],
-                "jp": "あらかじめきっぷをかっておきます",
-                "meaning": {
-                  "id": "Saya beli tiket terlebih dahulu.",
-                  "en": "I'll buy the ticket in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["ticket", "nakushite"],
-                "jp": "きっぷをなくしてしまいました",
-                "meaning": {
-                  "id": "Yah, tiket saya hilang.",
-                  "en": "Oh no, I lost my ticket."
-                }
-              },
-              {
-                "pattern": "te-okimasu",
-                "words": ["taoru", "oite"],
-                "jp": "タオルをここにおいておきます",
-                "meaning": {
-                  "id": "Saya taruh handuknya di sini dulu.",
-                  "en": "I'll put the towels here in advance."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-a2",
@@ -2946,300 +2561,273 @@
           "kind": "drill",
           "type": "L06",
           "words": ["eakon", "kowarete"],
+          "trains": "te-shimaimashita",
           "meaning": {
             "id": "Yah, AC-nya rusak.",
             "en": "Oh no, the air conditioner broke."
           },
           "tokens": ["エアコン", "が", "こわれて", "しまいました"],
           "distractors": ["スーツケース"],
-          "key": "four-421-l06"
+          "key": "four-410-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sonomama"],
-          "jp": "そのまま",
+          "words": ["shimatte"],
+          "jp": "しまって",
           "choices": [
             {
-              "id": "biarkan begitu saja",
-              "en": "as it is"
+              "id": "menyimpan (bentuk -te)",
+              "en": "put away (-te)"
             },
             {
-              "id": "koper",
-              "en": "suitcase"
+              "id": "kehilangan (bentuk -te)",
+              "en": "lose (-te)"
             },
             {
-              "id": "AC (pendingin ruangan)",
-              "en": "air conditioner"
+              "id": "menjatuhkan (bentuk -te)",
+              "en": "drop (-te)"
             }
           ],
           "answer": 0,
-          "key": "four-424-l02"
+          "key": "four-413-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["station", "kibidango", "momo", "kaemasu"],
+          "words": ["spicy", "cooking", "not-at-all", "taberaremasen"],
+          "trains": "kanou-neg",
           "meaning": {
-            "id": "Di stasiun bisa beli kibidango dan buah persik.",
-            "en": "You can buy kibidango and peaches at the station."
+            "id": "Saya sama sekali tidak bisa makan masakan pedas.",
+            "en": "I can't eat spicy food at all."
           },
-          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
-          "distractors": ["スーツケース"],
-          "alternatives": [
-            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
-            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
-            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
-            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
-            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
-          ],
-          "key": "four-427-l06"
+          "tokens": ["からい", "りょうり", "が", "ぜんぜん", "たべられません"],
+          "distractors": ["あらかじめ"],
+          "key": "four-414-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["eakon", "kowarete"],
+          "trains": "te-shimaimashita",
           "meaning": {
             "id": "Yah, AC-nya rusak.",
             "en": "Oh no, the air conditioner broke."
           },
           "choices": [
             "エアコンがこわれてしまいました",
-            "みちをまちがえてしまいました",
-            "かぎをわすれてしまいました"
+            "エアコンがこわれておきました",
+            "エアコンがこわれてしまいませんでした"
           ],
           "answer": 0,
-          "key": "four-436-l04"
+          "key": "four-427-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["nattou", "not-yet", "taberaremasen"],
+          "words": ["car", "untendekimasen"],
+          "trains": "kanou-neg",
           "meaning": {
-            "id": "Saya belum bisa makan natto.",
-            "en": "I still can't eat natto."
+            "id": "Saya tidak bisa menyetir mobil.",
+            "en": "I can't drive a car."
           },
-          "tokens": ["なっとう", "が", "まだ", "たべられません"],
-          "distractors": ["しまう"],
-          "key": "four-437-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["room", "taoru", "oite"],
-          "jp": "へやにタオルがおいてあります",
-          "choices": [
-            {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
-            },
-            {
-              "id": "Kamarnya sudah dibereskan.",
-              "en": "The room has been tidied up."
-            },
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            }
-          ],
-          "answer": 0,
-          "key": "four-469-l03"
+          "tokens": ["くるま", "は", "うんてんできません"],
+          "distractors": ["スーツケース"],
+          "key": "four-428-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shimatte"],
-          "jp": "しまって",
+          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+          "trains": "ndesuga",
+          "choiceTrains": ["te-okimasu", "ndesuga"],
+          "jp": "きっぷをかいたいんですが、おしえてください",
           "choices": [
-            {
-              "id": "menyimpan (bentuk -te)",
-              "en": "put away (-te)"
-            },
+            "きっぷをかいたいんですが、おしえてください",
+            "あらかじめきっぷをかっておきます",
+            "あんないじょへいきたいんですが、ちかいですか"
+          ],
+          "answer": 0,
+          "key": "four-451-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nakushite"],
+          "jp": "なくして",
+          "choices": [
             {
               "id": "kehilangan (bentuk -te)",
               "en": "lose (-te)"
             },
             {
-              "id": "menjatuhkan (bentuk -te)",
-              "en": "drop (-te)"
+              "id": "keliru (bentuk -te)",
+              "en": "mistake (-te)"
+            },
+            {
+              "id": "rusak (bentuk -te)",
+              "en": "break (-te)"
             }
           ],
           "answer": 0,
-          "key": "four-476-l02"
+          "key": "four-452-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["onaka-ippai", "already", "taberaremasen"],
+          "trains": "mou-kanou-neg",
+          "meaning": {
+            "id": "Saya sudah kenyang sekali, sudah tidak bisa makan lagi.",
+            "en": "I'm completely full, I can't eat anymore."
+          },
+          "tokens": ["おなかいっぱい", "です、", "もう", "たべられません"],
+          "distractors": ["そのまま"],
+          "key": "four-430-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
+          "words": ["oite"],
+          "meaning": {
+            "id": "meletakkan (bentuk -te)",
+            "en": "put (-te)"
+          },
+          "choices": ["おいて", "なくして", "わすれて"],
+          "answer": 0,
+          "key": "four-431-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["tabete"],
-          "meaning": {
-            "id": "makan (bentuk -te)",
-            "en": "eat (-te)"
-          },
-          "choices": ["たべて", "なくして", "こわれて"],
-          "answer": 0,
-          "key": "four-438-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["wasabi", "taberaremasen"],
-          "meaning": {
-            "id": "Saya tidak bisa makan wasabi.",
-            "en": "I can't eat wasabi."
-          },
-          "tokens": ["わさび", "が", "たべられません"],
-          "distractors": ["しまう"],
-          "key": "four-440-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["eakon", "kowarete"],
-          "jp": "エアコンがこわれてしまいました",
+          "jp": "たべて",
           "choices": [
             {
-              "id": "Yah, AC-nya rusak.",
-              "en": "Oh no, the air conditioner broke."
-            },
-            {
-              "id": "Yah, saya salah jalan.",
-              "en": "Oh no, I took the wrong road."
-            },
-            {
-              "id": "Aduh, kunci saya ketinggalan.",
-              "en": "Oh no, I left my key behind."
-            }
-          ],
-          "answer": 0,
-          "key": "four-471-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shimatte"],
-          "jp": "しまって",
-          "choices": [
-            {
-              "id": "menyimpan (bentuk -te)",
-              "en": "put away (-te)"
+              "id": "makan (bentuk -te)",
+              "en": "eat (-te)"
             },
             {
               "id": "kehilangan (bentuk -te)",
               "en": "lose (-te)"
             },
             {
-              "id": "menjatuhkan (bentuk -te)",
-              "en": "drop (-te)"
+              "id": "rusak (bentuk -te)",
+              "en": "break (-te)"
             }
           ],
           "answer": 0,
-          "key": "four-474-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["road", "machigaete"],
-          "meaning": {
-            "id": "Yah, saya salah jalan.",
-            "en": "Oh no, I took the wrong road."
-          },
-          "choices": [
-            "みちをまちがえてしまいました",
-            "エアコンがこわれてしまいました",
-            "かぎをわすれてしまいました"
-          ],
-          "answer": 0,
-          "key": "four-439-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["korakuen", "go-tai", "noriba", "where"],
-          "meaning": {
-            "id": "Permisi, saya mau ke Korakuen, tempat naik busnya di mana ya?",
-            "en": "Excuse me, I'd like to go to Korakuen; where is the boarding stop?"
-          },
-          "tokens": [
-            "こうらくえん",
-            "へ",
-            "いきたい",
-            "んですが、",
-            "のりば",
-            "は",
-            "どこ",
-            "ですか"
-          ],
-          "distractors": ["あらかじめ"],
-          "alternatives": [
-            ["いきたい", "んですが、", "のりば", "は", "こうらくえん", "へ", "どこ", "ですか"]
-          ],
-          "key": "four-443-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["arakajime"],
-          "jp": "あらかじめ",
-          "choices": ["あらかじめ", "そのまま", "スーツケース"],
-          "answer": 0,
-          "key": "four-477-l02j"
+          "key": "four-454-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ryokan", "futon", "narabete"],
-          "jp": "りょかんにふとんがならべてあります",
+          "words": ["ryokan"],
+          "jp": "りょかん",
           "choices": [
             {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
+              "id": "penginapan tradisional Jepang",
+              "en": "traditional Japanese inn"
             },
             {
-              "id": "Kamarnya sudah dibereskan.",
-              "en": "The room has been tidied up."
+              "id": "biarkan begitu saja",
+              "en": "as it is"
             },
             {
-              "id": "Saya pesan ryokan dulu sebagai persiapan.",
-              "en": "I'll reserve the ryokan in advance."
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
             }
           ],
           "answer": 0,
-          "key": "four-478-l03"
+          "key": "four-458-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nakushite"],
+          "meaning": {
+            "id": "kehilangan (bentuk -te)",
+            "en": "lose (-te)"
+          },
+          "choices": ["なくして", "まちがえて", "こわれて"],
+          "answer": 0,
+          "key": "four-429-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yokattara", "kibidango", "taberaremasu"],
+          "trains": "mou-kanou-neg",
+          "meaning": {
+            "id": "Kalau mau, kamu bisa makan kibidango lho.",
+            "en": "If you like, you can have some kibidango."
+          },
+          "tokens": ["よかったら", "きびだんご", "が", "たべられます", "よ"],
+          "distractors": ["スーツケース"],
+          "key": "four-432-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["suutsukeesu"],
+          "jp": "スーツケース",
+          "choices": ["スーツケース", "そのまま", "あらかじめ"],
+          "answer": 0,
+          "key": "four-455-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["denki"],
+          "jp": "でんき",
+          "choices": [
+            {
+              "id": "lampu, listrik",
+              "en": "light, electricity"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "sebelumnya, terlebih dahulu",
+              "en": "in advance"
+            }
+          ],
+          "answer": 0,
+          "key": "four-463-l03"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "s4-read-a",
             "s4-write-b",
-            "s4-match-1",
-            "four-421-l06",
+            "s4-listen-mix",
             "s4-write-a",
-            "s4-read-mix",
+            "four-410-l06",
             "s4-write-a2",
-            "four-424-l02",
-            "s4-read-b",
+            "s4-match-1",
+            "four-413-l02",
             "s4-write-b2",
-            "four-427-l06"
+            "four-414-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-436-l04",
-            "four-437-l06",
-            "four-469-l03",
-            "four-476-l02",
-            "four-438-l04",
-            "four-440-l06",
-            "four-471-l02",
-            "four-474-l03",
-            "four-439-l04",
-            "four-443-l06",
-            "four-477-l02j",
-            "four-478-l03"
+            "four-427-l04",
+            "four-428-l06",
+            "four-451-l02j",
+            "four-452-l03",
+            "four-430-l06",
+            "four-431-l04",
+            "four-454-l02",
+            "four-458-l03",
+            "four-429-l04",
+            "four-432-l06",
+            "four-455-l02j",
+            "four-463-l03"
           ]
         }
       ]
@@ -3347,26 +2935,6 @@
             [
               {
                 "pattern": "te-okimasu",
-                "words": ["denki", "eakon", "sonomama"],
-                "jp": "でんきとエアコンはそのままにしておきます",
-                "meaning": {
-                  "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-                  "en": "I'll leave the lights and AC as they are."
-                }
-              },
-              {
-                "pattern": "te-shimaimashita",
-                "words": ["kibidango", "all-n", "tabete"],
-                "jp": "きびだんごをぜんぶたべてしまいました",
-                "meaning": {
-                  "id": "Saya sudah menghabiskan semua kibidango.",
-                  "en": "I finished eating all the kibidango."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
                 "words": ["ryokan", "yoyakushite"],
                 "jp": "りょかんをよやくしておきます",
                 "meaning": {
@@ -3376,11 +2944,31 @@
               },
               {
                 "pattern": "te-shimaimashita",
-                "words": ["kagi", "wasurete"],
-                "jp": "かぎをわすれてしまいました",
+                "words": ["eakon", "kowarete"],
+                "jp": "エアコンがこわれてしまいました",
                 "meaning": {
-                  "id": "Aduh, kunci saya ketinggalan.",
-                  "en": "Oh no, I left my key behind."
+                  "id": "Yah, AC-nya rusak.",
+                  "en": "Oh no, the air conditioner broke."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-okimasu",
+                "words": ["arakajime", "ticket", "buy-te"],
+                "jp": "あらかじめきっぷをかっておきます",
+                "meaning": {
+                  "id": "Saya beli tiket terlebih dahulu.",
+                  "en": "I'll buy the ticket in advance."
+                }
+              },
+              {
+                "pattern": "te-shimaimashita",
+                "words": ["road", "machigaete"],
+                "jp": "みちをまちがえてしまいました",
+                "meaning": {
+                  "id": "Yah, saya salah jalan.",
+                  "en": "Oh no, I took the wrong road."
                 }
               }
             ]
@@ -3389,124 +2977,117 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+          "words": ["station", "kibidango", "momo", "kaemasu"],
           "meaning": {
-            "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
-            "en": "Excuse me, I'd like to buy a ticket; please show me how."
+            "id": "Di stasiun bisa beli kibidango dan buah persik.",
+            "en": "You can buy kibidango and peaches at the station."
           },
-          "tokens": ["きっぷ", "を", "かいたい", "んですが、", "おしえてください"],
-          "distractors": ["かたづける"],
-          "key": "palm-480-l06"
+          "tokens": ["えき", "で", "きびだんご", "と", "もも", "が", "かえます"],
+          "distractors": ["スーツケース"],
+          "alternatives": [
+            ["えき", "で", "もも", "が", "きびだんご", "と", "かえます"],
+            ["きびだんご", "と", "えき", "で", "もも", "が", "かえます"],
+            ["きびだんご", "と", "もも", "が", "えき", "で", "かえます"],
+            ["もも", "が", "えき", "で", "きびだんご", "と", "かえます"],
+            ["もも", "が", "きびだんご", "と", "えき", "で", "かえます"]
+          ],
+          "key": "palm-471-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["eakon"],
+          "jp": "エアコン",
+          "choices": [
+            {
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
+            },
+            {
+              "id": "biarkan begitu saja",
+              "en": "as it is"
+            },
+            {
+              "id": "kunci",
+              "en": "key"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-481-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ryokan", "futon", "narabete"],
+          "words": ["taoru"],
           "meaning": {
-            "id": "Di ryokan futon-nya sudah ditata.",
-            "en": "Futons have been laid out at the ryokan."
+            "id": "handuk",
+            "en": "towel"
           },
-          "choices": [
-            "りょかんにふとんがならべてあります",
-            "へやがかたづけてあります",
-            "りょかんをよやくしておきます"
-          ],
+          "choices": ["タオル", "そのまま", "スーツケース"],
           "answer": 0,
           "key": "palm-482-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["door", "close-te"],
-          "jp": "ドアがしめてあります",
-          "choices": [
-            {
-              "id": "Pintunya sudah ditutup.",
-              "en": "The door has been closed."
-            },
-            {
-              "id": "Kamarnya sudah dibereskan.",
-              "en": "The room has been tidied up."
-            },
-            {
-              "id": "Di ryokan futon-nya sudah ditata.",
-              "en": "Futons have been laid out at the ryokan."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-483-l03"
+          "type": "L06",
+          "words": ["nattou", "not-yet", "taberaremasen"],
+          "trains": "kanou-neg",
+          "meaning": {
+            "id": "Saya belum bisa makan natto.",
+            "en": "I still can't eat natto."
+          },
+          "tokens": ["なっとう", "が", "まだ", "たべられません"],
+          "distractors": ["しまう"],
+          "key": "palm-472-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["room", "taoru", "oite"],
-          "jp": "へやにタオルがおいてあります",
+          "words": ["road", "mayotta"],
+          "trains": "ndesu",
+          "choiceTrains": ["ndesu", "te-shimaimashita"],
+          "jp": "みちにまよったんです",
           "choices": [
-            {
-              "id": "Di kamar sudah ditaruh handuk.",
-              "en": "Towels have been placed in the room."
-            },
-            {
-              "id": "Kamarnya sudah dibereskan.",
-              "en": "The room has been tidied up."
-            },
-            {
-              "id": "Jendelanya sudah dibuka (sengaja).",
-              "en": "The window has been left open."
-            }
+            "みちにまよったんです",
+            "いいえ、ちかいんです",
+            "みちをまちがえてしまいました"
           ],
           "answer": 0,
-          "key": "palm-481-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["kanji-n", "little", "yomemasu"],
-          "meaning": {
-            "id": "Saya bisa membaca sedikit kanji.",
-            "en": "I can read a little kanji."
-          },
-          "tokens": ["かんじ", "が", "すこし", "よめます"],
-          "distractors": ["ならべる"],
-          "key": "palm-484-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["door", "close-te"],
-          "meaning": {
-            "id": "Pintunya sudah ditutup.",
-            "en": "The door has been closed."
-          },
-          "choices": [
-            "ドアがしめてあります",
-            "へやがかたづけてあります",
-            "りょかんにふとんがならべてあります"
-          ],
-          "answer": 0,
-          "key": "palm-486-l04"
+          "key": "palm-480-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["this-n", "kafe", "wide-a", "soreni", "pafe", "delicious"],
-          "jp": "このカフェはひろいです、それにパフェがおいしいです",
+          "words": ["futon"],
+          "jp": "ふとん",
           "choices": [
             {
-              "id": "Kafe ini luas, lagipula parfait-nya enak.",
-              "en": "This café is spacious, and besides the parfait is delicious."
+              "id": "futon (kasur lipat Jepang)",
+              "en": "futon"
             },
             {
-              "id": "Oh gitu, kamu bekerja di kafe ya?",
-              "en": "Oh I see, you work at a café?"
+              "id": "biarkan begitu saja",
+              "en": "as it is"
             },
             {
-              "id": "Karena ramai, saya pergi bersama teman.",
-              "en": "Because it's lively, I go with my friend."
+              "id": "AC (pendingin ruangan)",
+              "en": "air conditioner"
             }
           ],
           "answer": 0,
-          "key": "palm-487-l03"
+          "key": "palm-486-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["ryokan"],
+          "meaning": {
+            "id": "penginapan tradisional Jepang",
+            "en": "traditional Japanese inn"
+          },
+          "choices": ["りょかん", "そのまま", "ふとん"],
+          "answer": 0,
+          "key": "palm-487-l04"
         }
       ],
       "sessions": [
@@ -3515,16 +3096,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-480-l06",
+            "palm-471-l06",
+            "palm-481-l03",
             "palm-482-l04",
-            "palm-483-l03",
             "palm-write-b",
-            "palm-481-l02",
+            "palm-472-l06",
             "palm-write-a2",
-            "palm-484-l06",
+            "palm-480-l02j",
             "palm-write-b2",
-            "palm-486-l04",
-            "palm-487-l03"
+            "palm-486-l03",
+            "palm-487-l04"
           ]
         }
       ]
@@ -3548,56 +3129,6 @@
           "accept": ["^(?:でんき|電気)と(?:えあこん)は(?:そのまま)にしておきます$"],
           "example": "でんきとエアコンはそのままにしておきます",
           "words": ["denki", "eakon", "sonomama"]
-        },
-        {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "te-okimasu",
-              "words": ["taoru", "oite"],
-              "jp": "タオルをここにおいておきます",
-              "meaning": {
-                "id": "Saya taruh handuknya di sini dulu.",
-                "en": "I'll put the towels here in advance."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["taoru", "oite"],
-                "jp": "タオルをここにおいておきます",
-                "meaning": {
-                  "id": "Saya taruh handuknya di sini dulu.",
-                  "en": "I'll put the towels here in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["arakajime", "ticket", "buy-te"],
-                "jp": "あらかじめきっぷをかっておきます",
-                "meaning": {
-                  "id": "Saya beli tiket terlebih dahulu.",
-                  "en": "I'll buy the ticket in advance."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-okimasu",
-                "words": ["ryokan", "yoyakushite"],
-                "jp": "りょかんをよやくしておきます",
-                "meaning": {
-                  "id": "Saya pesan ryokan dulu sebagai persiapan.",
-                  "en": "I'll reserve the ryokan in advance."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-b",
@@ -3640,22 +3171,22 @@
             [
               {
                 "pattern": "te-shimaimashita",
-                "words": ["eakon", "kowarete"],
-                "jp": "エアコンがこわれてしまいました",
+                "words": ["kagi", "wasurete"],
+                "jp": "かぎをわすれてしまいました",
                 "meaning": {
-                  "id": "Yah, AC-nya rusak.",
-                  "en": "Oh no, the air conditioner broke."
+                  "id": "Aduh, kunci saya ketinggalan.",
+                  "en": "Oh no, I left my key behind."
                 }
               }
             ],
             [
               {
-                "pattern": "te-okimasu",
-                "words": ["arakajime", "ticket", "buy-te"],
-                "jp": "あらかじめきっぷをかっておきます",
+                "pattern": null,
+                "words": ["ticket", "buy-tai", "oshiete-kudasai"],
+                "jp": "きっぷをかいたいんですが、おしえてください",
                 "meaning": {
-                  "id": "Saya beli tiket terlebih dahulu.",
-                  "en": "I'll buy the ticket in advance."
+                  "id": "Permisi, saya mau beli tiket, tolong beri tahu caranya.",
+                  "en": "Excuse me, I'd like to buy a ticket; please show me how."
                 }
               }
             ]
@@ -3732,26 +3263,6 @@
             [
               {
                 "pattern": "te-shimaimashita",
-                "words": ["road", "machigaete"],
-                "jp": "みちをまちがえてしまいました",
-                "meaning": {
-                  "id": "Yah, saya salah jalan.",
-                  "en": "Oh no, I took the wrong road."
-                }
-              },
-              {
-                "pattern": "te-okimasu",
-                "words": ["denki", "eakon", "sonomama"],
-                "jp": "でんきとエアコンはそのままにしておきます",
-                "meaning": {
-                  "id": "Lampu dan AC-nya saya biarkan begitu saja.",
-                  "en": "I'll leave the lights and AC as they are."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "te-shimaimashita",
                 "words": ["eakon", "kowarete"],
                 "jp": "エアコンがこわれてしまいました",
                 "meaning": {
@@ -3761,11 +3272,31 @@
               },
               {
                 "pattern": "te-okimasu",
-                "words": ["ryokan", "yoyakushite"],
-                "jp": "りょかんをよやくしておきます",
+                "words": ["prep-n", "room", "katazukete"],
+                "jp": "じゅんびのへやをかたづけておきます",
                 "meaning": {
-                  "id": "Saya pesan ryokan dulu sebagai persiapan.",
-                  "en": "I'll reserve the ryokan in advance."
+                  "id": "Saya bereskan kamar untuk persiapan.",
+                  "en": "I'll tidy up the room to get ready."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "te-shimaimashita",
+                "words": ["kagi", "wasurete"],
+                "jp": "かぎをわすれてしまいました",
+                "meaning": {
+                  "id": "Aduh, kunci saya ketinggalan.",
+                  "en": "Oh no, I left my key behind."
+                }
+              },
+              {
+                "pattern": "te-okimasu",
+                "words": ["arakajime", "ticket", "buy-te"],
+                "jp": "あらかじめきっぷをかっておきます",
+                "meaning": {
+                  "id": "Saya beli tiket terlebih dahulu.",
+                  "en": "I'll buy the ticket in advance."
                 }
               }
             ]
@@ -3788,84 +3319,40 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
+          "type": "L04",
           "words": ["ticket", "nakushite"],
+          "trains": "te-shimaimashita",
+          "choiceTrains": ["te-shimaimashita", "te-okimasu"],
           "meaning": {
             "id": "Yah, tiket saya hilang.",
             "en": "Oh no, I lost my ticket."
           },
-          "before": "きっぷ",
-          "after": "なくしてしまいました",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "review-513-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["taoru", "oite"],
-          "meaning": {
-            "id": "Saya taruh handuknya di sini dulu.",
-            "en": "I'll put the towels here in advance."
-          },
           "choices": [
-            "タオルをここにおいておきます",
-            "じゅんびのへやをかたづけておきます",
-            "りょかんをよやくしておきます"
+            "きっぷをなくしてしまいました",
+            "きびだんごをぜんぶたべてしまいました",
+            "あらかじめきっぷをかっておきます"
           ],
           "answer": 0,
-          "key": "review-509-l04"
+          "key": "review-500-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["prep-n", "room", "katazukete"],
+          "words": ["taoru", "oite"],
+          "trains": "te-okimasu",
           "meaning": {
-            "id": "Saya bereskan kamar untuk persiapan.",
-            "en": "I'll tidy up the room to get ready."
+            "id": "Saya taruh handuknya di sini dulu.",
+            "en": "I'll put the towels here in advance."
           },
-          "tokens": ["じゅんび", "の", "へや", "を", "かたづけて", "おきます"],
+          "tokens": ["タオル", "をここに", "おいて", "おきます"],
           "distractors": ["そのまま"],
-          "key": "review-528-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["machigaete"],
-          "meaning": {
-            "id": "keliru (bentuk -te)",
-            "en": "mistake (-te)"
-          },
-          "choices": ["まちがえて", "なくして", "たべて"],
-          "answer": 0,
-          "key": "review-514-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tabete"],
-          "jp": "たべて",
-          "choices": [
-            {
-              "id": "makan (bentuk -te)",
-              "en": "eat (-te)"
-            },
-            {
-              "id": "kehilangan (bentuk -te)",
-              "en": "lose (-te)"
-            },
-            {
-              "id": "rusak (bentuk -te)",
-              "en": "break (-te)"
-            }
-          ],
-          "answer": 0,
-          "key": "review-516-l02"
+          "key": "review-502-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["prep-n", "room", "katazukete"],
+          "trains": "te-okimasu",
           "meaning": {
             "id": "Saya bereskan kamar untuk persiapan.",
             "en": "I'll tidy up the room to get ready."
@@ -3874,7 +3361,54 @@
           "after": "へやをかたづけておきます",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "review-521-l09"
+          "key": "review-508-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kagi"],
+          "meaning": {
+            "id": "kunci",
+            "en": "key"
+          },
+          "choices": ["かぎ", "そのまま", "でんき"],
+          "answer": 0,
+          "key": "review-504-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["wasurete"],
+          "jp": "わすれて",
+          "choices": [
+            {
+              "id": "lupa (bentuk -te)",
+              "en": "forget (-te)"
+            },
+            {
+              "id": "kehilangan (bentuk -te)",
+              "en": "lose (-te)"
+            },
+            {
+              "id": "menjatuhkan (bentuk -te)",
+              "en": "drop (-te)"
+            }
+          ],
+          "answer": 0,
+          "key": "review-506-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["prep-n", "room", "katazukete"],
+          "trains": "te-okimasu",
+          "meaning": {
+            "id": "Saya bereskan kamar untuk persiapan.",
+            "en": "I'll tidy up the room to get ready."
+          },
+          "tokens": ["じゅんび", "の", "へや", "を", "かたづけて", "おきます"],
+          "distractors": ["そのまま"],
+          "key": "review-512-l06"
         }
       ],
       "sessions": [
@@ -3882,21 +3416,20 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-a",
             "rev-listen",
             "rev-match-1",
-            "review-513-l09",
-            "review-509-l04",
-            "review-528-l06",
+            "review-500-l04",
+            "review-502-l06",
+            "review-508-l09",
             "rev-write-b",
             "rev-read-b",
             "rev-match-2",
-            "review-514-l04",
+            "review-504-l04",
             "rev-write-a2",
-            "review-516-l02",
+            "review-506-l02",
             "rev-match-3",
             "rev-write-b2",
-            "review-521-l09"
+            "review-512-l06"
           ]
         }
       ]

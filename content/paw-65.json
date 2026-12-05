@@ -284,45 +284,6 @@
             [
               {
                 "pattern": "youni-iwareta",
-                "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-                "jp": "となりのひとにほんをかえすようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta orang sebelah mengembalikan buku.",
-                  "en": "The person next door told me to return the book."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-dengon",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "youni-iwareta",
-              "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-              "jp": "でんごんをおおやさんにつたえるようにいわれました",
-              "meaning": {
-                "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                "en": "I was told to pass the message on to the landlord."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-iwareta",
                 "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
                 "jp": "でんごんをおおやさんにつたえるようにいわれました",
                 "meaning": {
@@ -333,23 +294,12 @@
             ],
             [
               {
-                "pattern": "youni-iwareta",
-                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
-                "jp": "おおやさんにきまりをまもるようにいわれました",
+                "pattern": null,
+                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+                "jp": "まちのきまりをまもるようにしています",
                 "meaning": {
-                  "id": "Saya diminta pemilik rumah menaati peraturan.",
-                  "en": "The landlord told me to follow the rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-                "jp": "るすのあいだにこづつみをあずかるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-                  "en": "I was asked to look after a package while they were away."
+                  "id": "Saya berusaha menaati peraturan kota.",
+                  "en": "I try to follow the town rules."
                 }
               }
             ]
@@ -394,74 +344,45 @@
           "words": ["rusu", "takuhaibin", "kozutsumi", "azukaru-v"]
         },
         {
-          "key": "s3-listen-kozutsumi",
-          "kind": "listen",
-          "lines": [
+          "kind": "drill",
+          "type": "L03",
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["youni-shitekudasai", "te-hoshii"],
+          "jp": "よるははやくねるようにしています",
+          "choices": [
             {
-              "pattern": "youni-iwareta",
-              "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-              "jp": "るすのあいだにこづつみをあずかるようにいわれました",
-              "meaning": {
-                "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-                "en": "I was asked to look after a package while they were away."
-              }
+              "id": "Malam hari saya berusaha tidur lebih awal.",
+              "en": "I try to go to bed early at night."
+            },
+            {
+              "id": "Malam hari tolong usahakan menutup jendela.",
+              "en": "Please make sure to close the window at night."
+            },
+            {
+              "id": "Malam hari saya ingin kamu tidak menelepon.",
+              "en": "At night I want you not to call."
             }
           ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-                "jp": "るすのあいだにこづつみをあずかるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-                  "en": "I was asked to look after a package while they were away."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
-                "jp": "おおやさんにきまりをまもるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta pemilik rumah menaati peraturan.",
-                  "en": "The landlord told me to follow the rules."
-                }
-              }
-            ]
-          ]
+          "answer": 0,
+          "key": "one-02-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["umbrella", "lend-te", "hoshii-te"],
+          "trains": "te-hoshii",
           "meaning": {
             "id": "Saya ingin kamu meminjamkan payung.",
             "en": "I want you to lend me an umbrella."
           },
-          "choices": [
-            "かさをかしてほしいです",
-            "どうぐをかしてほしいです",
-            "あしたほんをかえしてほしいです"
-          ],
-          "answer": 0,
-          "key": "one-01-l04"
+          "tokens": ["かさ", "を", "かして", "ほしい", "です"],
+          "distractors": ["ようにいわれました"],
+          "key": "one-03-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["tsutaeru-v"],
           "jp": "つたえる",
           "choices": [
@@ -479,46 +400,65 @@
             }
           ],
           "answer": 0,
-          "key": "one-07-l03"
+          "key": "one-06-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
-          "jp": "よるはでんわしないでほしいです",
+          "type": "L09",
+          "words": ["kagi", "kaeshite", "kurenai"],
+          "trains": "te-kurenai",
+          "meaning": {
+            "id": "Bisa kembalikan kuncinya?",
+            "en": "Can you give the key back?"
+          },
+          "before": "かぎ",
+          "after": "かえしてくれない",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-10-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-suru", "yotei-da"],
+          "jp": "こうべのかいしゃではたらくことになりました",
           "choices": [
             {
-              "id": "Malam hari saya ingin kamu tidak menelepon.",
-              "en": "At night I want you not to call."
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "Saya ingin dipinjami alatnya.",
-              "en": "I would like you to lend me the tool."
+              "id": "Saya memutuskan untuk tinggal di Kobe.",
+              "en": "I decided to live in Kobe."
             },
             {
-              "id": "Malam hari tolong usahakan menutup jendela.",
-              "en": "Please make sure to close the window at night."
+              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
+              "en": "From next month I am scheduled to work at a company in Kobe."
             }
           ],
           "answer": 0,
-          "key": "one-12-l02"
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["chotto", "help-te", "kurenai"],
+          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
+          "trains": "te-hoshii",
           "meaning": {
-            "id": "Bisa bantu aku sebentar?",
-            "en": "Can you help me for a bit?"
+            "id": "Malam hari saya ingin kamu tidak menelepon.",
+            "en": "At night I want you not to call."
           },
-          "tokens": ["ちょっと", "てつだって", "くれない"],
-          "distractors": ["でんごん"],
-          "key": "one-21-l06"
+          "tokens": ["よる", "は", "でんわ", "しないで", "ほしい", "です"],
+          "distractors": ["にもつをもつ"],
+          "key": "one-09-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["umbrella", "lend-te", "hoshii-te"],
+          "trains": "te-hoshii",
           "meaning": {
             "id": "Saya ingin kamu meminjamkan payung.",
             "en": "I want you to lend me an umbrella."
@@ -527,49 +467,11 @@
           "after": "かしてほしいです",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-06-l09"
+          "key": "one-04-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tsutaeru-v"],
-          "jp": "つたえる",
-          "choices": [
-            {
-              "id": "menyampaikan (pesan)",
-              "en": "to pass on (a message)"
-            },
-            {
-              "id": "menegur, memperingatkan",
-              "en": "to warn, to caution"
-            },
-            {
-              "id": "memulai (transitif)",
-              "en": "to begin, to start (transitive)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-08-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
-          "meaning": {
-            "id": "Malam hari saya ingin kamu tidak menelepon.",
-            "en": "At night I want you not to call."
-          },
-          "choices": [
-            "よるはでんわしないでほしいです",
-            "どうぐをかしてほしいです",
-            "よるはまどをしめるようにしてください"
-          ],
-          "answer": 0,
-          "key": "one-09-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
           "words": ["dengon"],
           "jp": "でんごん",
           "choices": [
@@ -587,54 +489,63 @@
             }
           ],
           "answer": 0,
-          "key": "one-15-l03"
+          "key": "one-12-l02"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["bicycle", "lend-te", "moraenai"],
-          "meaning": {
-            "id": "Bisa pinjamin sepedanya?",
-            "en": "Could you lend me the bicycle?"
-          },
-          "before": "じてんしゃ",
-          "after": "かしてもらえない",
-          "choices": ["を", "も", "の"],
+          "type": "L03",
+          "words": ["tsutaeru-v"],
+          "jp": "つたえる",
+          "choices": [
+            {
+              "id": "menyampaikan (pesan)",
+              "en": "to pass on (a message)"
+            },
+            {
+              "id": "menegur, memperingatkan",
+              "en": "to warn, to caution"
+            },
+            {
+              "id": "memulai (transitif)",
+              "en": "to begin, to start (transitive)"
+            }
+          ],
           "answer": 0,
-          "key": "one-22-l09"
+          "key": "one-05-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kagi", "kaeshite", "kurenai"],
-          "meaning": {
-            "id": "Bisa kembalikan kuncinya?",
-            "en": "Can you give the key back?"
-          },
-          "tokens": ["かぎ", "を", "かえして", "くれない"],
-          "distractors": ["ようにいわれました"],
-          "key": "one-37-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
           "words": ["chotto", "help-te", "kurenai"],
+          "trains": "te-kurenai",
           "meaning": {
             "id": "Bisa bantu aku sebentar?",
             "en": "Can you help me for a bit?"
           },
-          "choices": [
-            "ちょっとてつだってくれない",
-            "はしごをかしてくれない",
-            "じてんしゃをかしてもらえない"
-          ],
+          "tokens": ["ちょっと", "てつだって", "くれない"],
+          "distractors": ["でんごん"],
+          "key": "one-14-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
+          "meaning": {
+            "id": "Saya ingin kamu mengembalikan buku besok.",
+            "en": "I want you to return the book tomorrow."
+          },
+          "before": "あしたほん",
+          "after": "かえしてほしいです",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-17-l04"
+          "key": "one-15-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
             "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
             "en": "I was told to pass the message on to the landlord."
@@ -649,12 +560,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["umbrella", "lend-te", "hoshii-te"],
+          "words": ["bicycle", "lend-te", "moraenai"],
+          "trains": "te-kurenai",
           "meaning": {
-            "id": "Saya ingin kamu meminjamkan payung.",
-            "en": "I want you to lend me an umbrella."
+            "id": "Bisa pinjamin sepedanya?",
+            "en": "Could you lend me the bicycle?"
           },
-          "tokens": ["かさ", "を", "かして", "ほしい", "です"],
+          "tokens": ["じてんしゃ", "を", "かして", "もらえない"],
           "distractors": ["ようにいわれました"],
           "key": "one-46-l06"
         },
@@ -673,14 +585,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["hashigo", "lend-te", "kurenai"],
+          "words": ["gomi", "this-n", "basho", "suteru-v", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
           "meaning": {
-            "id": "Bisa pinjamin tangga lipatnya?",
-            "en": "Can you lend me the ladder?"
+            "id": "Tolong usahakan membuang sampah di tempat ini.",
+            "en": "Please make sure to throw garbage away at this place."
           },
-          "before": "はしご",
-          "after": "かしてくれない",
-          "choices": ["を", "も", "の"],
+          "before": "ごみ",
+          "after": "このばしょにすてるようにしてください",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "one-60-l09"
         },
@@ -688,6 +601,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
           "jp": "あしたほんをかえしてほしいです",
           "meaning": {
             "id": "Saya ingin kamu mengembalikan buku besok.",
@@ -716,33 +630,43 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["dougu", "lend-te", "hoshii-te"],
+          "words": [
+            "sodai-gomi",
+            "shuushuubi",
+            "morning-t",
+            "by-time",
+            "put-out-v",
+            "youni-shitekudasai"
+          ],
+          "trains": "made-ni",
           "meaning": {
-            "id": "Saya ingin dipinjami alatnya.",
-            "en": "I would like you to lend me the tool."
+            "id": "Tolong keluarkan sampah barang besar paling lambat pagi hari pengambilan.",
+            "en": "Please put out bulky garbage by the morning of collection day."
           },
-          "before": "どうぐ",
-          "after": "かしてほしいです",
-          "choices": ["を", "も", "の"],
+          "before": "そだいごみ",
+          "after": "しゅうしゅうびのあさまでにだすようにしてください",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-68-l09"
+          "key": "one-64-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
+          "words": ["kagi", "kaeshite", "kurenai"],
+          "trains": "te-kurenai",
           "meaning": {
-            "id": "Malam hari saya ingin kamu tidak menelepon.",
-            "en": "At night I want you not to call."
+            "id": "Bisa kembalikan kuncinya?",
+            "en": "Can you give the key back?"
           },
-          "tokens": ["よる", "は", "でんわ", "しないで", "ほしい", "です"],
-          "distractors": ["めいし"],
+          "tokens": ["かぎ", "を", "かえして", "くれない"],
+          "distractors": ["ようにいわれました"],
           "key": "one-48-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
             "id": "Saya diminta pemilik rumah menaati peraturan.",
             "en": "The landlord told me to follow the rules."
@@ -750,12 +674,13 @@
           "tokens": ["おおやさん", "に", "きまり", "を", "まもる", "ようにいわれました"],
           "distractors": ["でんごん"],
           "alternatives": [["きまり", "を", "おおやさん", "に", "まもる", "ようにいわれました"]],
-          "key": "one-82-l06"
+          "key": "one-78-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
             "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
             "en": "I was asked to look after a package while they were away."
@@ -774,28 +699,31 @@
           "alternatives": [
             ["こづつみ", "を", "るす", "の", "あいだ", "に", "あずかる", "ようにいわれました"]
           ],
-          "key": "one-84-l06"
+          "key": "one-80-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bicycle", "lend-te", "moraenai"],
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
           "meaning": {
-            "id": "Bisa pinjamin sepedanya?",
-            "en": "Could you lend me the bicycle?"
+            "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+            "en": "On Saturday I am scheduled to sign a contract with the landlord."
           },
           "choices": [
-            "じてんしゃをかしてもらえない",
-            "はしごをかしてくれない",
-            "かぎをかえしてくれない"
+            "どようびにおおやさんとけいやくするよていです",
+            "どようびにかぐをかうよていです",
+            "でんごんをおおやさんにつたえるようにいわれました"
           ],
           "answer": 0,
-          "key": "one-90-l04"
+          "key": "one-86-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "jp": "おおやさんにきまりをまもるようにいわれました",
           "meaning": {
             "id": "Saya diminta pemilik rumah menaati peraturan.",
@@ -807,46 +735,7 @@
               "en": "being away from home"
             }
           ],
-          "key": "one-83-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["umbrella", "lend-te", "hoshii-te"],
-          "jp": "かさをかしてほしいです",
-          "choices": [
-            {
-              "id": "Saya ingin kamu meminjamkan payung.",
-              "en": "I want you to lend me an umbrella."
-            },
-            {
-              "id": "Saya ingin dipinjami alatnya.",
-              "en": "I would like you to lend me the tool."
-            },
-            {
-              "id": "Saya ingin kamu mengembalikan buku besok.",
-              "en": "I want you to return the book tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "one-92-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-          "jp": "でんごんをおおやさんにつたえるようにいわれました",
-          "meaning": {
-            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-            "en": "I was told to pass the message on to the landlord."
-          },
-          "decoys": [
-            {
-              "id": "paket kecil",
-              "en": "small package"
-            }
-          ],
-          "key": "one-85-l06j"
+          "key": "one-79-l06j"
         },
         {
           "kind": "drill",
@@ -868,63 +757,98 @@
             }
           ],
           "answer": 0,
-          "key": "one-96-l03"
+          "key": "one-92-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "jp": "でんごんをおおやさんにつたえるようにいわれました",
+          "meaning": {
+            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+            "en": "I was told to pass the message on to the landlord."
+          },
+          "decoys": [
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            }
+          ],
+          "key": "one-81-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": [
-            "bicycle",
-            "night",
-            "by-time",
-            "this-n",
-            "basho",
-            "oku-v",
-            "youni-shitekudasai"
-          ],
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
           "meaning": {
-            "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
-            "en": "Please leave your bicycle at this place by night."
+            "id": "Malam hari saya berusaha tidur lebih awal.",
+            "en": "I try to go to bed early at night."
           },
-          "before": "じてんしゃ",
-          "after": "よるまでにこのばしょにおくようにしてください",
+          "before": "よる",
+          "after": "はやくねるようにしています",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-104-l09"
+          "key": "one-100-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["umbrella", "lend-te", "hoshii-te"],
-          "jp": "かさをかしてほしいです",
+          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["koto-ni-suru", "youni-iwareta"],
+          "jp": "まちのきまりをまもるようにしています",
           "choices": [
             {
-              "id": "Saya ingin kamu meminjamkan payung.",
-              "en": "I want you to lend me an umbrella."
+              "id": "Saya berusaha menaati peraturan kota.",
+              "en": "I try to follow the town rules."
             },
             {
-              "id": "Saya ingin dipinjami alatnya.",
-              "en": "I would like you to lend me the tool."
+              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+              "en": "I decided to walk around Kobe with a friend."
             },
             {
-              "id": "Saya ingin kamu mengembalikan buku besok.",
-              "en": "I want you to return the book tomorrow."
+              "id": "Saya diminta pemilik rumah menaati peraturan.",
+              "en": "The landlord told me to follow the rules."
             }
           ],
           "answer": 0,
-          "key": "one-102-l03"
+          "key": "one-98-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["osusowake"],
+          "jp": "おすそわけ",
+          "choices": [
+            {
+              "id": "berbagi kelebihan (makanan dll.)",
+              "en": "sharing extras with others"
+            },
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            },
+            {
+              "id": "paket kiriman kurir",
+              "en": "home delivery parcel"
+            }
+          ],
+          "answer": 0,
+          "key": "one-94-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["osusowake"],
+          "words": ["rusu"],
           "meaning": {
-            "id": "berbagi kelebihan (makanan dll.)",
-            "en": "sharing extras with others"
+            "id": "tidak ada di rumah",
+            "en": "being away from home"
           },
-          "choices": ["おすそわけ", "こづつみ", "たくはいびん"],
+          "choices": ["るす", "こづつみ", "どうぐ"],
           "answer": 0,
-          "key": "one-106-l04"
+          "key": "one-111-l04"
         }
       ],
       "sessions": [
@@ -936,17 +860,17 @@
           ],
           "exercises": [
             "s3-match-iwareta",
-            "one-01-l04",
-            "one-07-l03",
+            "one-02-l03",
+            "one-03-l06",
+            "one-06-l02",
+            "one-10-l09",
+            "one-08-l03",
+            "one-09-l06",
+            "one-04-l09",
             "one-12-l02",
-            "one-21-l06",
-            "one-06-l09",
-            "one-08-l02",
-            "one-09-l04",
-            "one-15-l03",
-            "one-22-l09",
-            "one-37-l06",
-            "one-17-l04"
+            "one-05-l03",
+            "one-14-l06",
+            "one-15-l09"
           ]
         },
         {
@@ -989,12 +913,11 @@
             "s3-write-hon",
             "one-46-l06",
             "s3-listen-rule",
-            "s3-read-dengon",
             "one-53-l04",
             "one-60-l09",
             "one-47-l06j",
             "one-57-l04",
-            "one-68-l09",
+            "one-64-l09",
             "one-48-l06"
           ]
         },
@@ -1005,18 +928,17 @@
             }
           ],
           "exercises": [
-            "one-82-l06",
+            "one-78-l06",
             "s3-match-parcel",
-            "one-84-l06",
-            "one-90-l04",
-            "one-83-l06j",
-            "one-92-l02",
-            "one-85-l06j",
-            "one-96-l03",
-            "one-104-l09",
-            "s3-listen-kozutsumi",
-            "one-102-l03",
-            "one-106-l04"
+            "one-80-l06",
+            "one-86-l04",
+            "one-79-l06j",
+            "one-92-l03",
+            "one-81-l06j",
+            "one-100-l09",
+            "one-98-l03",
+            "one-94-l02",
+            "one-111-l04"
           ]
         }
       ]
@@ -1068,106 +990,6 @@
       ],
       "exercises": [
         {
-          "key": "s1-listen-todoku",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "hazu-da",
-              "words": ["today", "luggage", "todoku-v", "hazudesu"],
-              "jp": "きょうにもつがとどくはずです",
-              "meaning": {
-                "id": "Barangnya seharusnya sampai hari ini.",
-                "en": "The package should arrive today."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
-                "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["atesaki", "chigau-v", "hazudesu"],
-                "jp": "あてさきがちがうはずです",
-                "meaning": {
-                  "id": "Alamat tujuannya pasti salah.",
-                  "en": "The address must be wrong."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-atesaki",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "hazu-da",
-              "words": ["atesaki", "chigau-v", "hazudesu"],
-              "jp": "あてさきがちがうはずです",
-              "meaning": {
-                "id": "Alamat tujuannya pasti salah.",
-                "en": "The address must be wrong."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["atesaki", "chigau-v", "hazudesu"],
-                "jp": "あてさきがちがうはずです",
-                "meaning": {
-                  "id": "Alamat tujuannya pasti salah.",
-                  "en": "The address must be wrong."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-                "jp": "にもつはドアのまえにあるはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya ada di depan pintu.",
-                  "en": "The package should be in front of the door."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["kanrinin", "today", "be-alive", "hazudesu"],
-                "jp": "かんりにんはきょういるはずです",
-                "meaning": {
-                  "id": "Pengelola gedung seharusnya ada hari ini.",
-                  "en": "The building manager should be in today."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s1-write-todoku",
           "kind": "write",
           "target": "hazu-da",
@@ -1202,115 +1024,82 @@
           "words": ["haitatsu", "saihaitatsu", "kanrinin", "uketoru-v"]
         },
         {
-          "key": "s1-listen-saihaitatsu",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "hazu-da",
-              "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-              "jp": "さいはいたつはあしたくるはずです",
-              "meaning": {
-                "id": "Pengantaran ulangnya seharusnya datang besok.",
-                "en": "The redelivery should come tomorrow."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
-                "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["kanrinin", "today", "be-alive", "hazudesu"],
-                "jp": "かんりにんはきょういるはずです",
-                "meaning": {
-                  "id": "Pengelola gedung seharusnya ada hari ini.",
-                  "en": "The building manager should be in today."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["tashika", "atesaki", "chigau-v", "think-masu"],
-                "jp": "たしかあてさきがちがうとおもいます",
-                "meaning": {
-                  "id": "Kalau tidak salah, menurut saya alamat tujuannya salah.",
-                  "en": "If I remember right, I think the address is wrong."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
           "type": "L04",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "choiceTrains": ["youni-shiteiru", "yotei-da"],
           "meaning": {
             "id": "Saya diminta pemilik rumah menaati peraturan.",
             "en": "The landlord told me to follow the rules."
           },
           "choices": [
             "おおやさんにきまりをまもるようにいわれました",
-            "るすのあいだにこづつみをあずかるようにいわれました",
-            "まちのきまりをまもるようにしています"
+            "まちのきまりをまもるようにしています",
+            "どようびにおおやさんとけいやくするよていです"
           ],
           "answer": 0,
-          "key": "two-128-l04"
+          "key": "two-124-l04"
         },
         {
-          "key": "two-129-l05",
+          "key": "two-125-l05",
           "kind": "match",
-          "words": ["hikkoshi", "kobe", "nizukurishiteiru", "shuppatsushimasu"]
+          "words": ["kozutsumi", "azukaru-v", "hazudesu", "tashika"]
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-          "jp": "るすのあいだにこづつみをあずかるようにいわれました",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
+          "jp": "どようびにおおやさんとけいやくするよていです",
           "choices": [
             {
-              "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-              "en": "I was asked to look after a package while they were away."
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            },
+            {
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
             },
             {
               "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
               "en": "I was told to pass the message on to the landlord."
-            },
-            {
-              "id": "Selama berkemas, foto-foto kenangan terlihat lagi.",
-              "en": "While packing, photos full of memories come into view."
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
+          "key": "two-126-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["today", "luggage", "todoku-v", "hazudesu"],
+          "trains": "hazu-da",
+          "meaning": {
+            "id": "Barangnya seharusnya sampai hari ini.",
+            "en": "The package should arrive today."
+          },
+          "tokens": ["きょう", "にもつ", "が", "とどく", "はずです"],
+          "distractors": ["でんごん"],
+          "key": "two-128-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-          "jp": "でんごんをおおやさんにつたえるようにいわれました",
+          "words": ["tashika"],
+          "jp": "たしか",
           "choices": [
             {
-              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-              "en": "I was told to pass the message on to the landlord."
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
             },
             {
-              "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-              "en": "I was asked to look after a package while they were away."
+              "id": "paket kecil",
+              "en": "small package"
             },
             {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
+              "id": "tidak ada di rumah",
+              "en": "being away from home"
             }
           ],
           "answer": 0,
@@ -1318,20 +1107,9 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["today", "luggage", "todoku-v", "hazudesu"],
-          "meaning": {
-            "id": "Barangnya seharusnya sampai hari ini.",
-            "en": "The package should arrive today."
-          },
-          "tokens": ["きょう", "にもつ", "が", "とどく", "はずです"],
-          "distractors": ["でんごん"],
-          "key": "two-132-l06"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
             "id": "Barangnya seharusnya ada di depan pintu.",
             "en": "The package should be in front of the door."
@@ -1340,7 +1118,49 @@
           "after": "ドアのまえにあるはずです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-141-l09"
+          "key": "two-137-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["koto-ni-suru", "youni-iwareta"],
+          "meaning": {
+            "id": "Saya berusaha menaati peraturan kota.",
+            "en": "I try to follow the town rules."
+          },
+          "choices": [
+            "まちのきまりをまもるようにしています",
+            "ともだちとこうべのまちをあるくことにしました",
+            "おおやさんにきまりをまもるようにいわれました"
+          ],
+          "answer": 0,
+          "key": "two-132-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
+          "jp": "どようびにおおやさんとけいやくするよていです",
+          "choices": [
+            {
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            },
+            {
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
+            },
+            {
+              "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
+              "en": "I was told to pass the message on to the landlord."
+            }
+          ],
+          "answer": 0,
+          "key": "two-127-l02"
         },
         {
           "kind": "drill",
@@ -1362,83 +1182,54 @@
             }
           ],
           "answer": 0,
-          "key": "two-134-l03"
+          "key": "two-130-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
+          "type": "L06",
+          "words": ["hashigo", "lend-te", "kurenai"],
+          "trains": "te-kurenai",
           "meaning": {
-            "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-            "en": "I was told to pass the message on to the landlord."
+            "id": "Bisa pinjamin tangga lipatnya?",
+            "en": "Can you lend me the ladder?"
           },
-          "choices": [
-            "でんごんをおおやさんにつたえるようにいわれました",
-            "るすのあいだにこづつみをあずかるようにいわれました",
-            "おおやさんとけいやくすることになりました"
-          ],
-          "answer": 0,
-          "key": "two-136-l04"
+          "tokens": ["はしご", "を", "かして", "くれない"],
+          "distractors": ["るす"],
+          "key": "two-143-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["chotto", "help-te", "kurenai"],
-          "jp": "ちょっとてつだってくれない",
-          "choices": [
-            {
-              "id": "Bisa bantu aku sebentar?",
-              "en": "Can you help me for a bit?"
-            },
-            {
-              "id": "Bisa pinjamin tangga lipatnya?",
-              "en": "Can you lend me the ladder?"
-            },
-            {
-              "id": "Bisa pinjamin sepedanya?",
-              "en": "Could you lend me the bicycle?"
-            }
-          ],
+          "type": "L09",
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
+          },
+          "before": "ふどうさんや",
+          "after": "アパートをかりることにしました",
+          "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "two-139-l02"
+          "key": "two-144-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
             "id": "Barangnya seharusnya ada di depan pintu.",
             "en": "The package should be in front of the door."
           },
           "tokens": ["にもつ", "は", "ドア", "の", "まえ", "に", "ある", "はずです"],
           "distractors": ["たしか"],
-          "key": "two-140-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": [
-            "sodai-gomi",
-            "shuushuubi",
-            "morning-t",
-            "by-time",
-            "put-out-v",
-            "youni-shitekudasai"
-          ],
-          "meaning": {
-            "id": "Tolong keluarkan sampah barang besar paling lambat pagi hari pengambilan.",
-            "en": "Please put out bulky garbage by the morning of collection day."
-          },
-          "before": "そだいごみ",
-          "after": "しゅうしゅうびのあさまでにだすようにしてください",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-149-l09"
+          "key": "two-165-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["today", "luggage", "todoku-v", "hazudesu"],
+          "trains": "hazu-da",
           "jp": "きょうにもつがとどくはずです",
           "meaning": {
             "id": "Barangnya seharusnya sampai hari ini.",
@@ -1450,45 +1241,84 @@
               "en": "delivery address"
             }
           ],
-          "key": "two-170-l06j"
+          "key": "two-166-l06j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["bicycle", "lend-te", "moraenai"],
+          "type": "L04",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "youni-iwareta"],
           "meaning": {
-            "id": "Bisa pinjamin sepedanya?",
-            "en": "Could you lend me the bicycle?"
+            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+            "en": "It has been decided that I sign a contract with the landlord."
           },
-          "tokens": ["じてんしゃ", "を", "かして", "もらえない"],
-          "distractors": ["ちがう"],
-          "key": "two-171-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["atesaki", "chigau-v", "hazudesu"],
-          "meaning": {
-            "id": "Alamat tujuannya pasti salah.",
-            "en": "The address must be wrong."
-          },
-          "before": "あてさき",
-          "after": "ちがうはずです",
-          "choices": ["が", "も", "の"],
+          "choices": [
+            "おおやさんとけいやくすることになりました",
+            "こうべのかいしゃではたらくことになりました",
+            "おおやさんにきまりをまもるようにいわれました"
+          ],
           "answer": 0,
-          "key": "two-179-l09"
+          "key": "two-173-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hashigo", "lend-te", "kurenai"],
+          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
           "meaning": {
-            "id": "Bisa pinjamin tangga lipatnya?",
-            "en": "Can you lend me the ladder?"
+            "id": "Saya ingin kamu mengembalikan buku besok.",
+            "en": "I want you to return the book tomorrow."
           },
-          "tokens": ["はしご", "を", "かして", "くれない"],
-          "distractors": ["つたえる"],
-          "key": "two-173-l06"
+          "tokens": ["あした", "ほん", "を", "かえして", "ほしい", "です"],
+          "distractors": ["はずです"],
+          "key": "two-169-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "choiceTrains": ["koto-ni-suru", "youni-iwareta"],
+          "jp": "まちのきまりをまもるようにしています",
+          "choices": [
+            {
+              "id": "Saya berusaha menaati peraturan kota.",
+              "en": "I try to follow the town rules."
+            },
+            {
+              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+              "en": "I decided to walk around Kobe with a friend."
+            },
+            {
+              "id": "Saya diminta pemilik rumah menaati peraturan.",
+              "en": "The landlord told me to follow the rules."
+            }
+          ],
+          "answer": 0,
+          "key": "two-197-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["atesaki"],
+          "jp": "あてさき",
+          "choices": [
+            {
+              "id": "alamat tujuan",
+              "en": "delivery address"
+            },
+            {
+              "id": "pengantaran",
+              "en": "delivery"
+            },
+            {
+              "id": "paket kiriman kurir",
+              "en": "home delivery parcel"
+            }
+          ],
+          "answer": 0,
+          "key": "two-200-l03"
         },
         {
           "kind": "drill",
@@ -1500,33 +1330,46 @@
           },
           "choices": ["たしか", "はいたつ", "こづつみ"],
           "answer": 0,
-          "key": "two-180-l04"
+          "key": "two-176-l04"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "meaning": {
-            "id": "Malam hari saya berusaha tidur lebih awal.",
-            "en": "I try to go to bed early at night."
-          },
-          "before": "よる",
-          "after": "はやくねるようにしています",
-          "choices": ["は", "の", "に"],
+          "type": "L02",
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "choiceTrains": ["youni-shiteiru", "yotei-da"],
+          "jp": "おおやさんにきまりをまもるようにいわれました",
+          "choices": [
+            "おおやさんにきまりをまもるようにいわれました",
+            "まちのきまりをまもるようにしています",
+            "どようびにおおやさんとけいやくするよていです"
+          ],
           "answer": 0,
-          "key": "two-183-l09"
+          "key": "two-199-l02j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
-          "meaning": {
-            "id": "Saya ingin kamu mengembalikan buku besok.",
-            "en": "I want you to return the book tomorrow."
-          },
-          "tokens": ["あした", "ほん", "を", "かえして", "ほしい", "です"],
-          "distractors": ["はずです"],
-          "key": "two-175-l06"
+          "type": "L03",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "youni-iwareta"],
+          "jp": "おおやさんとけいやくすることになりました",
+          "choices": [
+            {
+              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+              "en": "It has been decided that I sign a contract with the landlord."
+            },
+            {
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
+            },
+            {
+              "id": "Saya diminta pemilik rumah menaati peraturan.",
+              "en": "The landlord told me to follow the rules."
+            }
+          ],
+          "answer": 0,
+          "key": "two-195-l03"
         },
         {
           "kind": "drill",
@@ -1538,55 +1381,38 @@
           },
           "choices": ["あてさき", "はいたつ", "たくはいびん"],
           "answer": 0,
-          "key": "two-184-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
-          "meaning": {
-            "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
-            "en": "Tomorrow I am scheduled to do the paperwork at the city office."
-          },
-          "before": "あしたやくしょ",
-          "after": "てつづきをするよていです",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "two-187-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-          "jp": "るすのあいだにこづつみをあずかるようにいわれました",
-          "meaning": {
-            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-            "en": "I was asked to look after a package while they were away."
-          },
-          "decoys": [
-            {
-              "id": "kalau tidak salah",
-              "en": "if I remember right"
-            }
-          ],
-          "key": "two-176-l06j"
+          "key": "two-178-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["atesaki", "chigau-v", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
             "id": "Alamat tujuannya pasti salah.",
             "en": "The address must be wrong."
           },
           "tokens": ["あてさき", "が", "ちがう", "はずです"],
           "distractors": ["うけとる"],
-          "key": "two-213-l06"
+          "key": "two-203-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["osusowake"],
+          "meaning": {
+            "id": "berbagi kelebihan (makanan dll.)",
+            "en": "sharing extras with others"
+          },
+          "choices": ["おすそわけ", "かんりにん", "さいはいたつ"],
+          "answer": 0,
+          "key": "two-217-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
+          "trains": "hazu-da",
           "jp": "にもつはドアのまえにあるはずです",
           "meaning": {
             "id": "Barangnya seharusnya ada di depan pintu.",
@@ -1598,103 +1424,91 @@
               "en": "if I remember right"
             }
           ],
-          "key": "two-214-l06j"
+          "key": "two-204-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
             "id": "Pengantaran ulangnya seharusnya datang besok.",
             "en": "The redelivery should come tomorrow."
           },
           "tokens": ["さいはいたつ", "は", "あした", "くる", "はずです"],
           "distractors": ["かんりにん"],
-          "key": "two-215-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dougu", "lend-te", "hoshii-te"],
-          "meaning": {
-            "id": "Saya ingin dipinjami alatnya.",
-            "en": "I would like you to lend me the tool."
-          },
-          "tokens": ["どうぐ", "を", "かして", "ほしい", "です"],
-          "distractors": ["たしか"],
-          "key": "two-217-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kagi", "kaeshite", "kurenai"],
-          "meaning": {
-            "id": "Bisa kembalikan kuncinya?",
-            "en": "Can you give the key back?"
-          },
-          "choices": [
-            "かぎをかえしてくれない",
-            "はしごをかしてくれない",
-            "あしたほんをかえしてほしいです"
-          ],
-          "answer": 0,
-          "key": "two-221-l04"
+          "key": "two-205-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["okaeshi"],
-          "jp": "おかえし",
+          "words": ["haitatsu"],
+          "jp": "はいたつ",
           "choices": [
             {
-              "id": "balasan hadiah",
-              "en": "return gift"
+              "id": "pengantaran",
+              "en": "delivery"
             },
             {
               "id": "pengelola gedung",
               "en": "building manager"
             },
             {
-              "id": "pengantaran ulang",
-              "en": "redelivery"
+              "id": "alamat tujuan",
+              "en": "delivery address"
             }
           ],
           "answer": 0,
-          "key": "two-227-l03"
+          "key": "two-216-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["dougu", "lend-te", "hoshii-te"],
+          "trains": "te-hoshii",
+          "meaning": {
+            "id": "Saya ingin dipinjami alatnya.",
+            "en": "I would like you to lend me the tool."
+          },
+          "tokens": ["どうぐ", "を", "かして", "ほしい", "です"],
+          "distractors": ["たしか"],
+          "key": "two-207-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["haitatsu"],
+          "words": ["okaeshi"],
           "meaning": {
-            "id": "pengantaran",
-            "en": "delivery"
+            "id": "balasan hadiah",
+            "en": "return gift"
           },
-          "choices": ["はいたつ", "かんりにん", "あてさき"],
+          "choices": ["おかえし", "かんりにん", "さいはいたつ"],
           "answer": 0,
-          "key": "two-228-l04"
+          "key": "two-227-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bicycle", "lend-te", "moraenai"],
-          "jp": "じてんしゃをかしてもらえない",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "youni-iwareta"],
+          "jp": "おおやさんとけいやくすることになりました",
           "choices": [
             {
-              "id": "Bisa pinjamin sepedanya?",
-              "en": "Could you lend me the bicycle?"
+              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+              "en": "It has been decided that I sign a contract with the landlord."
             },
             {
-              "id": "Bisa pinjamin tangga lipatnya?",
-              "en": "Can you lend me the ladder?"
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "Bisa kembalikan kuncinya?",
-              "en": "Can you give the key back?"
+              "id": "Saya diminta pemilik rumah menaati peraturan.",
+              "en": "The landlord told me to follow the rules."
             }
           ],
           "answer": 0,
-          "key": "two-223-l02"
+          "key": "two-213-l02"
         }
       ],
       "sessions": [
@@ -1734,17 +1548,17 @@
           ],
           "exercises": [
             "s1-write-todoku",
-            "two-128-l04",
-            "two-129-l05",
-            "two-130-l03",
+            "two-124-l04",
+            "two-125-l05",
+            "two-126-l03",
+            "two-128-l06",
             "two-131-l02",
-            "two-132-l06",
-            "two-141-l09",
-            "two-134-l03",
-            "two-136-l04",
-            "two-139-l02",
-            "two-140-l06",
-            "two-149-l09"
+            "two-137-l09",
+            "two-132-l04",
+            "two-127-l02",
+            "two-130-l03",
+            "two-143-l06",
+            "two-144-l09"
           ]
         },
         {
@@ -1755,17 +1569,17 @@
           ],
           "exercises": [
             "s1-write-atesaki",
-            "two-170-l06j",
+            "two-165-l06",
             "s1-match-hazu",
-            "two-171-l06",
-            "two-179-l09",
-            "two-173-l06",
-            "two-180-l04",
-            "two-183-l09",
-            "two-175-l06",
-            "two-184-l04",
-            "two-187-l09",
-            "two-176-l06j"
+            "two-166-l06j",
+            "two-173-l04",
+            "two-169-l06",
+            "two-197-l02",
+            "two-200-l03",
+            "two-176-l04",
+            "two-199-l02j",
+            "two-195-l03",
+            "two-178-l04"
           ]
         },
         {
@@ -1775,18 +1589,15 @@
             }
           ],
           "exercises": [
-            "two-213-l06",
-            "s1-listen-todoku",
-            "two-214-l06j",
+            "two-203-l06",
+            "two-217-l04",
+            "two-204-l06j",
             "s1-match-deliver",
-            "two-215-l06",
-            "s1-read-atesaki",
-            "two-217-l06",
-            "two-221-l04",
-            "s1-listen-saihaitatsu",
-            "two-227-l03",
-            "two-228-l04",
-            "two-223-l02"
+            "two-205-l06",
+            "two-216-l03",
+            "two-207-l06",
+            "two-227-l04",
+            "two-213-l02"
           ]
         }
       ]
@@ -1841,144 +1652,6 @@
           "choices": ["surely", "live-v", "house"]
         },
         {
-          "key": "s3-listen-ulang",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": null,
-              "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
-              "jp": "ごみはげつようびのあさまでにだすようにしてください",
-              "meaning": {
-                "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
-                "en": "Please put the garbage out by Monday morning."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
-                "jp": "ごみはげつようびのあさまでにだすようにしてください",
-                "meaning": {
-                  "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
-                  "en": "Please put the garbage out by Monday morning."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": [
-                  "bicycle",
-                  "night",
-                  "by-time",
-                  "this-n",
-                  "basho",
-                  "oku-v",
-                  "youni-shitekudasai"
-                ],
-                "jp": "じてんしゃはよるまでにこのばしょにおくようにしてください",
-                "meaning": {
-                  "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
-                  "en": "Please leave your bicycle at this place by night."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": [
-                  "tomorrow",
-                  "morning-t",
-                  "by-time",
-                  "gomi",
-                  "bunbetsu-suru",
-                  "youni-shiteimasu"
-                ],
-                "jp": "あしたのあさまでにごみをぶんべつするようにしています",
-                "meaning": {
-                  "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
-                  "en": "I try to sort the garbage by tomorrow morning."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s3-read-ulang",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": null,
-              "words": [
-                "bicycle",
-                "night",
-                "by-time",
-                "this-n",
-                "basho",
-                "oku-v",
-                "youni-shitekudasai"
-              ],
-              "jp": "じてんしゃはよるまでにこのばしょにおくようにしてください",
-              "meaning": {
-                "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
-                "en": "Please leave your bicycle at this place by night."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": null,
-                "words": [
-                  "bicycle",
-                  "night",
-                  "by-time",
-                  "this-n",
-                  "basho",
-                  "oku-v",
-                  "youni-shitekudasai"
-                ],
-                "jp": "じてんしゃはよるまでにこのばしょにおくようにしてください",
-                "meaning": {
-                  "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
-                  "en": "Please leave your bicycle at this place by night."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": [
-                  "tomorrow",
-                  "morning-t",
-                  "by-time",
-                  "gomi",
-                  "bunbetsu-suru",
-                  "youni-shiteimasu"
-                ],
-                "jp": "あしたのあさまでにごみをぶんべつするようにしています",
-                "meaning": {
-                  "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
-                  "en": "I try to sort the garbage by tomorrow morning."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": null,
-                "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
-                "jp": "ごみはげつようびのあさまでにだすようにしてください",
-                "meaning": {
-                  "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
-                  "en": "Please put the garbage out by Monday morning."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-write-a",
           "kind": "write",
           "target": "youni-iwareta",
@@ -2026,97 +1699,67 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
+          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
+          "trains": "hazu-da",
           "meaning": {
-            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-            "en": "I was asked to look after a package while they were away."
+            "id": "Pengantaran ulangnya seharusnya datang besok.",
+            "en": "The redelivery should come tomorrow."
           },
           "choices": [
-            "るすのあいだにこづつみをあずかるようにいわれました",
-            "でんごんをおおやさんにつたえるようにいわれました",
-            "にづくりしているあいだに、おもいでのしゃしんがみえます"
+            "さいはいたつはあしたくるはずです",
+            "さいはいたつはあしたくるはずじゃないです",
+            "さいはいたつはあしたくるはずでした"
           ],
           "answer": 0,
-          "key": "three-253-l04"
+          "key": "three-243-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["gomi", "bunbetsu-suru", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
           "meaning": {
             "id": "Tolong usahakan memilah sampah.",
             "en": "Please make sure to sort the garbage."
           },
           "tokens": ["ごみ", "は", "ぶんべつする", "ようにしてください"],
           "distractors": ["つたえる"],
-          "key": "three-257-l06"
+          "key": "three-244-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-          "jp": "にもつはドアのまえにあるはずです",
+          "words": ["youni-iwaremashita"],
+          "jp": "ようにいわれました",
           "choices": [
             {
-              "id": "Barangnya seharusnya ada di depan pintu.",
-              "en": "The package should be in front of the door."
+              "id": "diminta untuk",
+              "en": "was told to"
             },
             {
-              "id": "Pengantaran ulangnya seharusnya datang besok.",
-              "en": "The redelivery should come tomorrow."
+              "id": "tolong usahakan untuk",
+              "en": "please make sure to"
             },
             {
-              "id": "Alamat tujuannya pasti salah.",
-              "en": "The address must be wrong."
+              "id": "mengantar keberangkatan (lampau sopan)",
+              "en": "saw someone off (polite)"
             }
           ],
           "answer": 0,
-          "key": "three-256-l02"
+          "key": "three-246-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["night", "window", "close-tr", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
           "meaning": {
             "id": "Malam hari tolong usahakan menutup jendela.",
             "en": "Please make sure to close the window at night."
           },
           "tokens": ["よる", "は", "まど", "を", "しめる", "ようにしてください"],
           "distractors": ["たくはいびん"],
-          "key": "three-270-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["today", "luggage", "todoku-v", "hazudesu"],
-          "meaning": {
-            "id": "Barangnya seharusnya sampai hari ini.",
-            "en": "The package should arrive today."
-          },
-          "choices": [
-            "きょうにもつがとどくはずです",
-            "さいはいたつはあしたくるはずです",
-            "あてさきがちがうはずです"
-          ],
-          "answer": 0,
-          "key": "three-278-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["atesaki", "chigau-v", "hazudesu"],
-          "jp": "あてさきがちがうはずです",
-          "meaning": {
-            "id": "Alamat tujuannya pasti salah.",
-            "en": "The address must be wrong."
-          },
-          "decoys": [
-            {
-              "id": "paket kecil",
-              "en": "small package"
-            }
-          ],
-          "key": "three-271-l06j"
+          "key": "three-260-l06"
         },
         {
           "kind": "drill",
@@ -2128,7 +1771,40 @@
           },
           "choices": ["ようにいわれました", "ようにしてください", "みおくりました"],
           "answer": 0,
-          "key": "three-280-l04"
+          "key": "three-269-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
+          "jp": "るすのあいだにこづつみをあずかるようにいわれました",
+          "meaning": {
+            "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
+            "en": "I was asked to look after a package while they were away."
+          },
+          "decoys": [
+            {
+              "id": "pesan titipan",
+              "en": "message (left for someone)"
+            }
+          ],
+          "key": "three-261-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "youni-iwareta"],
+          "jp": "どようびにおおやさんとけいやくするよていです",
+          "choices": [
+            "どようびにおおやさんとけいやくするよていです",
+            "どようびにかぐをかうよていです",
+            "でんごんをおおやさんにつたえるようにいわれました"
+          ],
+          "answer": 0,
+          "key": "three-291-l02j"
         },
         {
           "kind": "drill",
@@ -2141,275 +1817,11 @@
           "tokens": ["かん", "と", "びん", "は", "ぶんべつする", "ようにしています"],
           "distractors": ["ようにいわれました"],
           "alternatives": [["びん", "は", "かん", "と", "ぶんべつする", "ようにしています"]],
-          "key": "three-272-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-          "meaning": {
-            "id": "Barangnya seharusnya ada di depan pintu.",
-            "en": "The package should be in front of the door."
-          },
-          "choices": [
-            "にもつはドアのまえにあるはずです",
-            "さいはいたつはあしたくるはずです",
-            "あてさきがちがうはずです"
-          ],
-          "answer": 0,
-          "key": "three-281-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-          "jp": "さいはいたつはあしたくるはずです",
-          "meaning": {
-            "id": "Pengantaran ulangnya seharusnya datang besok.",
-            "en": "The redelivery should come tomorrow."
-          },
-          "decoys": [
-            {
-              "id": "paket kiriman kurir",
-              "en": "home delivery parcel"
-            }
-          ],
-          "key": "three-273-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rusu"],
-          "meaning": {
-            "id": "tidak ada di rumah",
-            "en": "being away from home"
-          },
-          "choices": ["るす", "かんりにん", "こづつみ"],
-          "answer": 0,
-          "key": "three-283-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
-          "meaning": {
-            "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
-            "en": "Please put the garbage out by Monday morning."
-          },
-          "tokens": [
-            "ごみ",
-            "は",
-            "げつようび",
-            "の",
-            "あさ",
-            "までに",
-            "だす",
-            "ようにしてください"
-          ],
-          "distractors": ["でんごん"],
-          "key": "three-274-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["takuhaibin"],
-          "meaning": {
-            "id": "paket kiriman kurir",
-            "en": "home delivery parcel"
-          },
-          "choices": ["たくはいびん", "かんりにん", "たしか"],
-          "answer": 0,
-          "key": "three-286-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["dougu", "lend-te", "hoshii-te"],
-          "jp": "どうぐをかしてほしいです",
-          "meaning": {
-            "id": "Saya ingin dipinjami alatnya.",
-            "en": "I would like you to lend me the tool."
-          },
-          "decoys": [
-            {
-              "id": "diminta untuk",
-              "en": "was told to"
-            }
-          ],
-          "key": "three-275-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "bicycle",
-            "night",
-            "by-time",
-            "this-n",
-            "basho",
-            "oku-v",
-            "youni-shitekudasai"
-          ],
-          "meaning": {
-            "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
-            "en": "Please leave your bicycle at this place by night."
-          },
-          "tokens": [
-            "じてんしゃ",
-            "は",
-            "よる",
-            "までに",
-            "この",
-            "ばしょ",
-            "に",
-            "おく",
-            "ようにしてください"
-          ],
-          "distractors": ["ようにいわれました"],
-          "key": "three-311-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hashigo", "lend-te", "kurenai"],
-          "meaning": {
-            "id": "Bisa pinjamin tangga lipatnya?",
-            "en": "Can you lend me the ladder?"
-          },
-          "choices": [
-            "はしごをかしてくれない",
-            "かぎをかえしてくれない",
-            "ちょっとてつだってくれない"
-          ],
-          "answer": 0,
-          "key": "three-319-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkansen", "notteiru", "aida", "madogawa", "shiteiseki", "slowly"],
-          "jp": "しんかんせんにのっているあいだに、まどがわのしていせきでゆっくりします",
-          "meaning": {
-            "id": "Selama naik Shinkansen, saya bersantai di kursi reservasi dekat jendela.",
-            "en": "While riding the Shinkansen, I relax in the reserved window seat."
-          },
-          "decoys": [
-            {
-              "id": "kalau tidak salah",
-              "en": "if I remember right"
-            }
-          ],
-          "key": "three-312-l06j"
-        },
-        {
-          "key": "three-320-l05",
-          "kind": "match",
-          "words": ["owatta", "shuppatsu", "shiteiseki", "jiyuuseki"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": [
-            "tomorrow",
-            "morning-t",
-            "by-time",
-            "gomi",
-            "bunbetsu-suru",
-            "youni-shiteimasu"
-          ],
-          "meaning": {
-            "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
-            "en": "I try to sort the garbage by tomorrow morning."
-          },
-          "tokens": [
-            "あした",
-            "の",
-            "あさ",
-            "までに",
-            "ごみ",
-            "を",
-            "ぶんべつする",
-            "ようにしています"
-          ],
-          "distractors": ["でんごん"],
-          "key": "three-313-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kagi", "kaeshite", "kurenai"],
-          "jp": "かぎをかえしてくれない",
-          "choices": [
-            {
-              "id": "Bisa kembalikan kuncinya?",
-              "en": "Can you give the key back?"
-            },
-            {
-              "id": "Bisa pinjamin tangga lipatnya?",
-              "en": "Can you lend me the ladder?"
-            },
-            {
-              "id": "Saya ingin kamu mengembalikan buku besok.",
-              "en": "I want you to return the book tomorrow."
-            }
-          ],
-          "answer": 0,
-          "key": "three-321-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["denwabangou", "oshiete-itadakemasenka"],
-          "jp": "でんわばんごうをおしえていただけませんか",
-          "meaning": {
-            "id": "Sudikah Anda memberitahu nomor teleponnya?",
-            "en": "Could you kindly tell me the phone number?"
-          },
-          "decoys": [
-            {
-              "id": "tidak ada di rumah",
-              "en": "being away from home"
-            }
-          ],
-          "key": "three-314-l06j"
+          "key": "three-262-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["today", "luggage", "todoku-v", "hazudesu"],
-          "jp": "きょうにもつがとどくはずです",
-          "choices": [
-            {
-              "id": "Barangnya seharusnya sampai hari ini.",
-              "en": "The package should arrive today."
-            },
-            {
-              "id": "Pengantaran ulangnya seharusnya datang besok.",
-              "en": "The redelivery should come tomorrow."
-            },
-            {
-              "id": "Alamat tujuannya pasti salah.",
-              "en": "The address must be wrong."
-            }
-          ],
-          "answer": 0,
-          "key": "three-322-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["okaeshi"],
-          "meaning": {
-            "id": "balasan hadiah",
-            "en": "return gift"
-          },
-          "choices": ["おかえし", "かんりにん", "さいはいたつ"],
-          "answer": 0,
-          "key": "three-325-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["dengon"],
           "jp": "でんごん",
           "choices": [
@@ -2427,7 +1839,41 @@
             }
           ],
           "answer": 0,
-          "key": "three-326-l02"
+          "key": "three-292-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["takuhaibin"],
+          "meaning": {
+            "id": "paket kiriman kurir",
+            "en": "home delivery parcel"
+          },
+          "choices": ["たくはいびん", "かんりにん", "たしか"],
+          "answer": 0,
+          "key": "three-271-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["rusu"],
+          "jp": "るす",
+          "choices": [
+            {
+              "id": "tidak ada di rumah",
+              "en": "being away from home"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            }
+          ],
+          "answer": 0,
+          "key": "three-294-l02"
         },
         {
           "kind": "drill",
@@ -2449,23 +1895,263 @@
             }
           ],
           "answer": 0,
-          "key": "three-324-l03"
+          "key": "three-298-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "words": ["kozutsumi"],
           "meaning": {
-            "id": "Saya ingin kamu mengembalikan buku besok.",
-            "en": "I want you to return the book tomorrow."
+            "id": "paket kecil",
+            "en": "small package"
           },
+          "choices": ["こづつみ", "かんりにん", "たしか"],
+          "answer": 0,
+          "key": "three-273-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tsutaeru-v"],
+          "jp": "つたえる",
+          "choices": ["つたえる", "うけとる", "みおくる"],
+          "answer": 0,
+          "key": "three-295-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gomi", "mon", "morning-t", "by-time", "put-out-v", "youni-shitekudasai"],
+          "trains": "made-ni",
+          "meaning": {
+            "id": "Tolong keluarkan sampah paling lambat Senin pagi.",
+            "en": "Please put the garbage out by Monday morning."
+          },
+          "tokens": [
+            "ごみ",
+            "は",
+            "げつようび",
+            "の",
+            "あさ",
+            "までに",
+            "だす",
+            "ようにしてください"
+          ],
+          "distractors": ["でんごん"],
+          "key": "three-301-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["rusu"],
+          "jp": "るす",
           "choices": [
-            "あしたほんをかえしてほしいです",
-            "どうぐをかしてほしいです",
-            "よるはでんわしないでほしいです"
+            {
+              "id": "tidak ada di rumah",
+              "en": "being away from home"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            }
           ],
           "answer": 0,
-          "key": "three-327-l04"
+          "key": "three-310-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["atesaki", "chigau-v", "hazudesu"],
+          "trains": "hazu-da",
+          "jp": "あてさきがちがうはずです",
+          "meaning": {
+            "id": "Alamat tujuannya pasti salah.",
+            "en": "The address must be wrong."
+          },
+          "decoys": [
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            }
+          ],
+          "key": "three-302-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["moushiwakenai"],
+          "meaning": {
+            "id": "merasa sungkan, mohon maaf",
+            "en": "sorry, inexcusable"
+          },
+          "choices": ["もうしわけない", "かんりにん", "はいたつ"],
+          "answer": 0,
+          "key": "three-311-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": [
+            "bicycle",
+            "night",
+            "by-time",
+            "this-n",
+            "basho",
+            "oku-v",
+            "youni-shitekudasai"
+          ],
+          "trains": "made-ni",
+          "meaning": {
+            "id": "Tolong taruh sepeda di tempat ini sebelum malam.",
+            "en": "Please leave your bicycle at this place by night."
+          },
+          "tokens": [
+            "じてんしゃ",
+            "は",
+            "よる",
+            "までに",
+            "この",
+            "ばしょ",
+            "に",
+            "おく",
+            "ようにしてください"
+          ],
+          "distractors": ["ようにいわれました"],
+          "key": "three-303-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["takuhaibin"],
+          "jp": "たくはいびん",
+          "choices": [
+            {
+              "id": "paket kiriman kurir",
+              "en": "home delivery parcel"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
+            }
+          ],
+          "answer": 0,
+          "key": "three-312-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
+          "trains": "hazu-da",
+          "jp": "さいはいたつはあしたくるはずです",
+          "meaning": {
+            "id": "Pengantaran ulangnya seharusnya datang besok.",
+            "en": "The redelivery should come tomorrow."
+          },
+          "decoys": [
+            {
+              "id": "paket kiriman kurir",
+              "en": "home delivery parcel"
+            }
+          ],
+          "key": "three-304-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["otagaisama"],
+          "meaning": {
+            "id": "sama-sama saling membantu",
+            "en": "we are in the same boat"
+          },
+          "choices": ["おたがいさま", "かんりにん", "あてさき"],
+          "answer": 0,
+          "key": "three-315-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kozutsumi"],
+          "jp": "こづつみ",
+          "choices": [
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
+            }
+          ],
+          "answer": 0,
+          "key": "three-316-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["takuhaibin"],
+          "jp": "たくはいびん",
+          "choices": [
+            {
+              "id": "paket kiriman kurir",
+              "en": "home delivery parcel"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
+            }
+          ],
+          "answer": 0,
+          "key": "three-314-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["dougu"],
+          "meaning": {
+            "id": "alat, perkakas",
+            "en": "tool"
+          },
+          "choices": ["どうぐ", "かんりにん", "こづつみ"],
+          "answer": 0,
+          "key": "three-319-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["azukaru-v"],
+          "jp": "あずかる",
+          "choices": [
+            {
+              "id": "menyimpankan (barang orang)",
+              "en": "to look after (something)"
+            },
+            {
+              "id": "hari pengambilan sampah",
+              "en": "collection day"
+            },
+            {
+              "id": "sebentar lagi, tidak lama lagi",
+              "en": "soon, shortly"
+            }
+          ],
+          "answer": 0,
+          "key": "three-320-l02"
         }
       ],
       "sessions": [
@@ -2486,51 +2172,49 @@
           ],
           "exercises": [
             "s3-carrier-伝",
-            "s3-listen-ulang",
             "s3-write-a",
             "s3-carrier-遅",
             "s3-match-1",
             "s3-carrier-違",
-            "three-253-l04",
+            "three-243-l04",
             "s3-carrier-必",
-            "three-257-l06",
+            "three-244-l06",
             "s3-write-b",
-            "s3-read-ulang",
-            "three-256-l02"
+            "three-246-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-270-l06",
-            "three-278-l04",
-            "three-271-l06j",
-            "three-280-l04",
-            "three-272-l06",
-            "three-281-l04",
-            "three-273-l06j",
-            "three-283-l04",
-            "three-274-l06",
-            "three-286-l04",
-            "three-275-l06j"
+            "three-260-l06",
+            "three-269-l04",
+            "three-261-l06j",
+            "three-291-l02j",
+            "three-262-l06",
+            "three-292-l03",
+            "three-271-l04",
+            "three-294-l02",
+            "three-298-l03",
+            "three-273-l04",
+            "three-295-l02j"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-311-l06",
+            "three-301-l06",
+            "three-310-l03",
+            "three-302-l06j",
+            "three-311-l04",
+            "three-303-l06",
+            "three-312-l02",
+            "three-304-l06j",
+            "three-315-l04",
+            "three-316-l02",
+            "three-314-l03",
             "three-319-l04",
-            "three-312-l06j",
-            "three-320-l05",
-            "three-313-l06",
-            "three-321-l02",
-            "three-314-l06j",
-            "three-322-l03",
-            "three-325-l04",
-            "three-326-l02",
-            "three-324-l03",
-            "three-327-l04"
+            "three-320-l02"
           ]
         }
       ]
@@ -2599,22 +2283,22 @@
               },
               {
                 "pattern": "hazu-da",
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
+                "words": ["today", "luggage", "todoku-v", "hazudesu"],
+                "jp": "きょうにもつがとどくはずです",
                 "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
+                  "id": "Barangnya seharusnya sampai hari ini.",
+                  "en": "The package should arrive today."
                 }
               }
             ],
             [
               {
                 "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
+                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+                "jp": "おおやさんにきまりをまもるようにいわれました",
                 "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
+                  "id": "Saya diminta pemilik rumah menaati peraturan.",
+                  "en": "The landlord told me to follow the rules."
                 }
               },
               {
@@ -2658,22 +2342,22 @@
             [
               {
                 "pattern": "youni-iwareta",
-                "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-                "jp": "となりのひとにほんをかえすようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta orang sebelah mengembalikan buku.",
-                  "en": "The person next door told me to return the book."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
                 "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
                 "jp": "でんごんをおおやさんにつたえるようにいわれました",
                 "meaning": {
                   "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
                   "en": "I was told to pass the message on to the landlord."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": null,
+                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+                "jp": "まちのきまりをまもるようにしています",
+                "meaning": {
+                  "id": "Saya berusaha menaati peraturan kota.",
+                  "en": "I try to follow the town rules."
                 }
               }
             ]
@@ -2692,56 +2376,6 @@
           ],
           "example": "おおやさんにきまりをまもるようにいわれました",
           "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"]
-        },
-        {
-          "key": "s4-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "hazu-da",
-              "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-              "jp": "さいはいたつはあしたくるはずです",
-              "meaning": {
-                "id": "Pengantaran ulangnya seharusnya datang besok.",
-                "en": "The redelivery should come tomorrow."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
-                "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-                "jp": "にもつはドアのまえにあるはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya ada di depan pintu.",
-                  "en": "The package should be in front of the door."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-b",
@@ -2802,26 +2436,6 @@
             [
               {
                 "pattern": "hazu-da",
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
-                }
-              },
-              {
-                "pattern": "youni-iwareta",
-                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
-                "jp": "おおやさんにきまりをまもるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta pemilik rumah menaati peraturan.",
-                  "en": "The landlord told me to follow the rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
                 "words": ["atesaki", "chigau-v", "hazudesu"],
                 "jp": "あてさきがちがうはずです",
                 "meaning": {
@@ -2831,11 +2445,31 @@
               },
               {
                 "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
+                "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
+                "jp": "となりのひとにほんをかえすようにいわれました",
                 "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
+                  "id": "Saya diminta orang sebelah mengembalikan buku.",
+                  "en": "The person next door told me to return the book."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "hazu-da",
+                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
+                "jp": "さいはいたつはあしたくるはずです",
+                "meaning": {
+                  "id": "Pengantaran ulangnya seharusnya datang besok.",
+                  "en": "The redelivery should come tomorrow."
+                }
+              },
+              {
+                "pattern": null,
+                "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+                "jp": "あしたほんをかえしてほしいです",
+                "meaning": {
+                  "id": "Saya ingin kamu mengembalikan buku besok.",
+                  "en": "I want you to return the book tomorrow."
                 }
               }
             ]
@@ -2875,73 +2509,26 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
+          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
+          "choiceTrains": ["youni-iwareta", "made-ni"],
           "meaning": {
-            "id": "Saya diminta orang sebelah mengembalikan buku.",
-            "en": "The person next door told me to return the book."
+            "id": "Saya ingin kamu mengembalikan buku besok.",
+            "en": "I want you to return the book tomorrow."
           },
           "choices": [
+            "あしたほんをかえしてほしいです",
             "となりのひとにほんをかえすようにいわれました",
-            "るすのあいだにこづつみをあずかるようにいわれました",
-            "おおやさんにきまりをまもるようにいわれました"
+            "あしたのあさまでにごみをぶんべつするようにしています"
           ],
           "answer": 0,
-          "key": "four-363-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gomi", "this-n", "basho", "suteru-v", "youni-shitekudasai"],
-          "meaning": {
-            "id": "Tolong usahakan membuang sampah di tempat ini.",
-            "en": "Please make sure to throw garbage away at this place."
-          },
-          "tokens": ["ごみ", "は", "この", "ばしょ", "に", "すてる", "ようにしてください"],
-          "distractors": ["たくはいびん"],
-          "key": "four-375-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["rusu"],
-          "jp": "るす",
-          "choices": [
-            {
-              "id": "tidak ada di rumah",
-              "en": "being away from home"
-            },
-            {
-              "id": "pengelola gedung",
-              "en": "building manager"
-            },
-            {
-              "id": "paket kecil",
-              "en": "small package"
-            }
-          ],
-          "answer": 0,
-          "key": "four-377-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["atesaki", "chigau-v", "hazudesu"],
-          "meaning": {
-            "id": "Alamat tujuannya pasti salah.",
-            "en": "The address must be wrong."
-          },
-          "choices": [
-            "あてさきがちがうはずです",
-            "さいはいたつはあしたくるはずです",
-            "にもつはドアのまえにあるはずです"
-          ],
-          "answer": 0,
-          "key": "four-380-l04"
+          "key": "four-353-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
             "id": "Saya diminta orang sebelah mengembalikan buku.",
             "en": "The person next door told me to return the book."
@@ -2951,68 +2538,199 @@
           "alternatives": [
             ["ほん", "を", "となり", "の", "ひと", "に", "かえす", "ようにいわれました"]
           ],
-          "key": "four-381-l06"
-        },
-        {
-          "key": "four-415-l05",
-          "kind": "match",
-          "words": ["miokurimashita", "wakareru-v", "osewaninarimashita", "ogenkide"]
+          "key": "four-356-l06"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["rusu"],
-          "jp": "るす",
+          "type": "L02",
+          "words": ["atesaki"],
+          "jp": "あてさき",
           "choices": [
             {
-              "id": "tidak ada di rumah",
-              "en": "being away from home"
+              "id": "alamat tujuan",
+              "en": "delivery address"
             },
             {
               "id": "pengelola gedung",
               "en": "building manager"
             },
             {
-              "id": "paket kecil",
-              "en": "small package"
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
             }
           ],
           "answer": 0,
-          "key": "four-419-l03"
+          "key": "four-359-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["youni-iwaremashita"],
-          "jp": "ようにいわれました",
-          "choices": [
-            {
-              "id": "diminta untuk",
-              "en": "was told to"
-            },
-            {
-              "id": "tolong usahakan untuk",
-              "en": "please make sure to"
-            },
-            {
-              "id": "mengantar keberangkatan (lampau sopan)",
-              "en": "saw someone off (polite)"
-            }
+          "type": "L06",
+          "words": [
+            "tomorrow",
+            "morning-t",
+            "by-time",
+            "gomi",
+            "bunbetsu-suru",
+            "youni-shiteimasu"
           ],
-          "answer": 0,
-          "key": "four-421-l02"
+          "trains": "made-ni",
+          "meaning": {
+            "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
+            "en": "I try to sort the garbage by tomorrow morning."
+          },
+          "tokens": [
+            "あした",
+            "の",
+            "あさ",
+            "までに",
+            "ごみ",
+            "を",
+            "ぶんべつする",
+            "ようにしています"
+          ],
+          "distractors": ["でんごん"],
+          "key": "four-370-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kozutsumi"],
+          "words": ["azukaru-v"],
           "meaning": {
-            "id": "paket kecil",
-            "en": "small package"
+            "id": "menyimpankan (barang orang)",
+            "en": "to look after (something)"
           },
-          "choices": ["こづつみ", "かんりにん", "たしか"],
+          "choices": ["あずかる", "しゅうしゅうび", "まもなく"],
           "answer": 0,
-          "key": "four-382-l04"
+          "key": "four-371-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
+          "choiceTrains": ["youni-iwareta", "made-ni"],
+          "jp": "あしたほんをかえしてほしいです",
+          "choices": [
+            {
+              "id": "Saya ingin kamu mengembalikan buku besok.",
+              "en": "I want you to return the book tomorrow."
+            },
+            {
+              "id": "Saya diminta orang sebelah mengembalikan buku.",
+              "en": "The person next door told me to return the book."
+            },
+            {
+              "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
+              "en": "I try to sort the garbage by tomorrow morning."
+            }
+          ],
+          "answer": 0,
+          "key": "four-392-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["haitatsu"],
+          "jp": "はいたつ",
+          "choices": [
+            {
+              "id": "pengantaran",
+              "en": "delivery"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "alamat tujuan",
+              "en": "delivery address"
+            }
+          ],
+          "answer": 0,
+          "key": "four-398-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gomi", "this-n", "basho", "suteru-v", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
+          "meaning": {
+            "id": "Tolong usahakan membuang sampah di tempat ini.",
+            "en": "Please make sure to throw garbage away at this place."
+          },
+          "tokens": ["ごみ", "は", "この", "ばしょ", "に", "すてる", "ようにしてください"],
+          "distractors": ["たくはいびん"],
+          "key": "four-372-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["saihaitatsu"],
+          "meaning": {
+            "id": "pengantaran ulang",
+            "en": "redelivery"
+          },
+          "choices": ["さいはいたつ", "かんりにん", "はいたつ"],
+          "answer": 0,
+          "key": "four-375-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
+          "choiceTrains": ["youni-iwareta", "made-ni"],
+          "jp": "あしたほんをかえしてほしいです",
+          "choices": [
+            {
+              "id": "Saya ingin kamu mengembalikan buku besok.",
+              "en": "I want you to return the book tomorrow."
+            },
+            {
+              "id": "Saya diminta orang sebelah mengembalikan buku.",
+              "en": "The person next door told me to return the book."
+            },
+            {
+              "id": "Saya berusaha memilah sampah paling lambat besok pagi.",
+              "en": "I try to sort the garbage by tomorrow morning."
+            }
+          ],
+          "answer": 0,
+          "key": "four-393-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kozutsumi"],
+          "jp": "こづつみ",
+          "choices": [
+            {
+              "id": "paket kecil",
+              "en": "small package"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "kalau tidak salah",
+              "en": "if I remember right"
+            }
+          ],
+          "answer": 0,
+          "key": "four-396-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["haitatsu"],
+          "meaning": {
+            "id": "pengantaran",
+            "en": "delivery"
+          },
+          "choices": ["はいたつ", "かんりにん", "あてさき"],
+          "answer": 0,
+          "key": "four-373-l04"
         },
         {
           "kind": "drill",
@@ -3025,6 +2743,7 @@
             "put-out-v",
             "youni-shitekudasai"
           ],
+          "trains": "made-ni",
           "meaning": {
             "id": "Tolong keluarkan sampah barang besar paling lambat pagi hari pengambilan.",
             "en": "Please put out bulky garbage by the morning of collection day."
@@ -3040,78 +2759,38 @@
             "ようにしてください"
           ],
           "distractors": ["つたえる"],
-          "key": "four-384-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-          "jp": "となりのひとにほんをかえすようにいわれました",
-          "choices": [
-            {
-              "id": "Saya diminta orang sebelah mengembalikan buku.",
-              "en": "The person next door told me to return the book."
-            },
-            {
-              "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-              "en": "I was asked to look after a package while they were away."
-            },
-            {
-              "id": "Saya diminta pemilik rumah menaati peraturan.",
-              "en": "The landlord told me to follow the rules."
-            }
-          ],
-          "answer": 0,
-          "key": "four-414-l03"
+          "key": "four-374-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tsutaeru-v"],
-          "jp": "つたえる",
-          "choices": ["つたえる", "うけとる", "みおくる"],
+          "words": ["dengon"],
+          "jp": "でんごん",
+          "choices": ["でんごん", "かんりにん", "たしか"],
           "answer": 0,
-          "key": "four-422-l02j"
+          "key": "four-399-l02j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-          "meaning": {
-            "id": "Pengantaran ulangnya seharusnya datang besok.",
-            "en": "The redelivery should come tomorrow."
-          },
+          "type": "L03",
+          "words": ["azukaru-v"],
+          "jp": "あずかる",
           "choices": [
-            "さいはいたつはあしたくるはずです",
-            "あてさきがちがうはずです",
-            "にもつはドアのまえにあるはずです"
+            {
+              "id": "menyimpankan (barang orang)",
+              "en": "to look after (something)"
+            },
+            {
+              "id": "hari pengambilan sampah",
+              "en": "collection day"
+            },
+            {
+              "id": "sebentar lagi, tidak lama lagi",
+              "en": "soon, shortly"
+            }
           ],
           "answer": 0,
-          "key": "four-383-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["moeru-gomi", "mon", "put-out-v", "youni-shitekudasai"],
-          "meaning": {
-            "id": "Tolong keluarkan sampah yang bisa dibakar hari Senin.",
-            "en": "Please put out burnable garbage on Monday."
-          },
-          "tokens": ["もえるごみ", "は", "げつようび", "に", "だす", "ようにしてください"],
-          "distractors": ["ようにいわれました"],
-          "key": "four-387-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["azukaru-v"],
-          "meaning": {
-            "id": "menyimpankan (barang orang)",
-            "en": "to look after (something)"
-          },
-          "choices": ["あずかる", "しゅうしゅうび", "まもなく"],
-          "answer": 0,
-          "key": "four-385-l04"
+          "key": "four-402-l03"
         }
       ],
       "sessions": [
@@ -3122,31 +2801,30 @@
             "s4-read-a",
             "s4-write-b",
             "s4-match-1",
-            "four-363-l04",
+            "four-353-l04",
             "s4-write-a",
-            "four-375-l06",
-            "s4-read-b",
-            "s4-write-a2",
-            "s4-read-mix",
+            "four-356-l06",
             "s4-write-b2",
-            "four-377-l02"
+            "s4-read-mix",
+            "s4-write-a2",
+            "four-359-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-380-l04",
-            "four-381-l06",
-            "four-415-l05",
-            "four-419-l03",
-            "four-421-l02",
-            "four-382-l04",
-            "four-384-l06",
-            "four-414-l03",
-            "four-422-l02j",
-            "four-383-l04",
-            "four-387-l06",
-            "four-385-l04"
+            "four-370-l06",
+            "four-371-l04",
+            "four-392-l03",
+            "four-398-l02",
+            "four-372-l06",
+            "four-375-l04",
+            "four-393-l02",
+            "four-396-l03",
+            "four-373-l04",
+            "four-374-l06",
+            "four-399-l02j",
+            "four-402-l03"
           ]
         }
       ]
@@ -3258,26 +2936,6 @@
             [
               {
                 "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
-                }
-              },
-              {
-                "pattern": "hazu-da",
-                "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-                "jp": "にもつはドアのまえにあるはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya ada di depan pintu.",
-                  "en": "The package should be in front of the door."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
                 "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
                 "jp": "となりのひとにほんをかえすようにいわれました",
                 "meaning": {
@@ -3287,11 +2945,31 @@
               },
               {
                 "pattern": "hazu-da",
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
+                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
+                "jp": "さいはいたつはあしたくるはずです",
                 "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
+                  "id": "Pengantaran ulangnya seharusnya datang besok.",
+                  "en": "The redelivery should come tomorrow."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "youni-iwareta",
+                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+                "jp": "おおやさんにきまりをまもるようにいわれました",
+                "meaning": {
+                  "id": "Saya diminta pemilik rumah menaati peraturan.",
+                  "en": "The landlord told me to follow the rules."
+                }
+              },
+              {
+                "pattern": "hazu-da",
+                "words": ["atesaki", "chigau-v", "hazudesu"],
+                "jp": "あてさきがちがうはずです",
+                "meaning": {
+                  "id": "Alamat tujuannya pasti salah.",
+                  "en": "The address must be wrong."
                 }
               }
             ]
@@ -3300,124 +2978,111 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["moeru-gomi", "mon", "put-out-v", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
+          "meaning": {
+            "id": "Tolong keluarkan sampah yang bisa dibakar hari Senin.",
+            "en": "Please put out burnable garbage on Monday."
+          },
+          "tokens": ["もえるごみ", "は", "げつようび", "に", "だす", "ようにしてください"],
+          "distractors": ["ようにいわれました"],
+          "key": "palm-414-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["saihaitatsu"],
+          "jp": "さいはいたつ",
+          "choices": [
+            {
+              "id": "pengantaran ulang",
+              "en": "redelivery"
+            },
+            {
+              "id": "pengelola gedung",
+              "en": "building manager"
+            },
+            {
+              "id": "pengantaran",
+              "en": "delivery"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-424-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kanrinin"],
+          "meaning": {
+            "id": "pengelola gedung",
+            "en": "building manager"
+          },
+          "choices": ["かんりにん", "さいはいたつ", "たくはいびん"],
+          "answer": 0,
+          "key": "palm-425-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
           "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
             "en": "At the new home I plan to cook for myself every day."
           },
           "tokens": ["しんきょ", "では", "まいにち", "じすいする", "よてい", "です"],
           "distractors": ["でんごん"],
-          "key": "palm-424-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["dougu", "lend-te", "hoshii-te"],
-          "meaning": {
-            "id": "Saya ingin dipinjami alatnya.",
-            "en": "I would like you to lend me the tool."
-          },
-          "choices": [
-            "どうぐをかしてほしいです",
-            "あしたほんをかえしてほしいです",
-            "かさをかしてほしいです"
-          ],
-          "answer": 0,
-          "key": "palm-426-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-          "jp": "にもつはドアのまえにあるはずです",
-          "choices": [
-            {
-              "id": "Barangnya seharusnya ada di depan pintu.",
-              "en": "The package should be in front of the door."
-            },
-            {
-              "id": "Pengantaran ulangnya seharusnya datang besok.",
-              "en": "The redelivery should come tomorrow."
-            },
-            {
-              "id": "Alamat tujuannya pasti salah.",
-              "en": "The address must be wrong."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-427-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["next-week", "hikkosu-v", "yotei"],
-          "meaning": {
-            "id": "Saya dijadwalkan pindah minggu depan.",
-            "en": "I am scheduled to move next week."
-          },
-          "tokens": ["らいしゅう", "ひっこす", "よてい", "です"],
-          "distractors": ["たくはいびん"],
-          "key": "palm-428-l06"
+          "key": "palm-415-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-          "jp": "となりのひとにほんをかえすようにいわれました",
+          "words": ["tomorrow", "book", "kaeshite", "hoshii-te"],
+          "trains": "te-hoshii",
+          "choiceTrains": ["youni-iwareta", "made-ni"],
+          "jp": "あしたほんをかえしてほしいです",
           "choices": [
-            {
-              "id": "Saya diminta orang sebelah mengembalikan buku.",
-              "en": "The person next door told me to return the book."
-            },
-            {
-              "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-              "en": "I was asked to look after a package while they were away."
-            },
-            {
-              "id": "Saya diminta pemilik rumah menaati peraturan.",
-              "en": "The landlord told me to follow the rules."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-429-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gomi", "bunbetsu-suru", "youni-shitekudasai"],
-          "meaning": {
-            "id": "Tolong usahakan memilah sampah.",
-            "en": "Please make sure to sort the garbage."
-          },
-          "choices": [
-            "ごみはぶんべつするようにしてください",
-            "そだいごみはしゅうしゅうびのあさまでにだすようにしてください",
+            "あしたほんをかえしてほしいです",
+            "となりのひとにほんをかえすようにいわれました",
             "あしたのあさまでにごみをぶんべつするようにしています"
           ],
           "answer": 0,
-          "key": "palm-430-l04"
+          "key": "palm-423-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["night", "phone-n", "shinaide", "hoshii-te"],
-          "jp": "よるはでんわしないでほしいです",
+          "words": ["kanrinin"],
+          "jp": "かんりにん",
           "choices": [
             {
-              "id": "Malam hari saya ingin kamu tidak menelepon.",
-              "en": "At night I want you not to call."
+              "id": "pengelola gedung",
+              "en": "building manager"
             },
             {
-              "id": "Saya ingin dipinjami alatnya.",
-              "en": "I would like you to lend me the tool."
+              "id": "pengantaran ulang",
+              "en": "redelivery"
             },
             {
-              "id": "Malam hari tolong usahakan menutup jendela.",
-              "en": "Please make sure to close the window at night."
+              "id": "paket kiriman kurir",
+              "en": "home delivery parcel"
             }
           ],
           "answer": 0,
-          "key": "palm-431-l03"
+          "key": "palm-430-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["uketoru-v"],
+          "meaning": {
+            "id": "menerima",
+            "en": "to receive"
+          },
+          "choices": ["うけとる", "つたえる", "すてる"],
+          "answer": 0,
+          "key": "palm-431-l04"
         }
       ],
       "sessions": [
@@ -3426,16 +3091,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-424-l06",
-            "palm-426-l04",
-            "palm-427-l03",
+            "palm-414-l06",
+            "palm-424-l03",
+            "palm-425-l04",
             "palm-write-b",
-            "palm-428-l06",
+            "palm-415-l06",
             "palm-write-a2",
-            "palm-429-l02",
+            "palm-423-l02j",
             "palm-write-b2",
-            "palm-430-l04",
-            "palm-431-l03"
+            "palm-430-l03",
+            "palm-431-l04"
           ]
         }
       ]
@@ -3463,56 +3128,6 @@
           "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"]
         },
         {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "youni-iwareta",
-              "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-              "jp": "でんごんをおおやさんにつたえるようにいわれました",
-              "meaning": {
-                "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                "en": "I was told to pass the message on to the landlord."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
-                "jp": "おおやさんにきまりをまもるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta pemilik rumah menaati peraturan.",
-                  "en": "The landlord told me to follow the rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-iwareta",
-                "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
-                "jp": "るすのあいだにこづつみをあずかるようにいわれました",
-                "meaning": {
-                  "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
-                  "en": "I was asked to look after a package while they were away."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-write-b",
           "kind": "write",
           "target": "hazu-da",
@@ -3523,56 +3138,6 @@
           "accept": ["^(?:かんりにん|管理人)は(?:きょう|今日)(?:いる|居る)(?:はずです)$"],
           "example": "かんりにんはきょういるはずです",
           "words": ["kanrinin", "today", "be-alive", "hazudesu"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "hazu-da",
-              "words": ["atesaki", "chigau-v", "hazudesu"],
-              "jp": "あてさきがちがうはずです",
-              "meaning": {
-                "id": "Alamat tujuannya pasti salah.",
-                "en": "The address must be wrong."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["atesaki", "chigau-v", "hazudesu"],
-                "jp": "あてさきがちがうはずです",
-                "meaning": {
-                  "id": "Alamat tujuannya pasti salah.",
-                  "en": "The address must be wrong."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
-                "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "hazu-da",
-                "words": ["today", "luggage", "todoku-v", "hazudesu"],
-                "jp": "きょうにもつがとどくはずです",
-                "meaning": {
-                  "id": "Barangnya seharusnya sampai hari ini.",
-                  "en": "The package should arrive today."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3647,40 +3212,40 @@
             [
               {
                 "pattern": "hazu-da",
-                "words": ["luggage", "door", "front", "be-thing", "hazudesu"],
-                "jp": "にもつはドアのまえにあるはずです",
+                "words": ["atesaki", "chigau-v", "hazudesu"],
+                "jp": "あてさきがちがうはずです",
                 "meaning": {
-                  "id": "Barangnya seharusnya ada di depan pintu.",
-                  "en": "The package should be in front of the door."
+                  "id": "Alamat tujuannya pasti salah.",
+                  "en": "The address must be wrong."
                 }
               },
               {
                 "pattern": "youni-iwareta",
-                "words": ["dengon", "ooya", "tsutaeru-v", "youni-iwaremashita"],
-                "jp": "でんごんをおおやさんにつたえるようにいわれました",
+                "words": ["rusu", "aida", "kozutsumi", "azukaru-v", "youni-iwaremashita"],
+                "jp": "るすのあいだにこづつみをあずかるようにいわれました",
                 "meaning": {
-                  "id": "Saya diminta menyampaikan pesan titipan ke pemilik rumah.",
-                  "en": "I was told to pass the message on to the landlord."
+                  "id": "Saya diminta menyimpankan paket kecil selama dia tidak di rumah.",
+                  "en": "I was asked to look after a package while they were away."
                 }
               }
             ],
             [
               {
                 "pattern": "hazu-da",
-                "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-                "jp": "さいはいたつはあしたくるはずです",
+                "words": ["today", "luggage", "todoku-v", "hazudesu"],
+                "jp": "きょうにもつがとどくはずです",
                 "meaning": {
-                  "id": "Pengantaran ulangnya seharusnya datang besok.",
-                  "en": "The redelivery should come tomorrow."
+                  "id": "Barangnya seharusnya sampai hari ini.",
+                  "en": "The package should arrive today."
                 }
               },
               {
                 "pattern": "youni-iwareta",
-                "words": ["next-door", "person", "book", "return-obj", "youni-iwaremashita"],
-                "jp": "となりのひとにほんをかえすようにいわれました",
+                "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+                "jp": "おおやさんにきまりをまもるようにいわれました",
                 "meaning": {
-                  "id": "Saya diminta orang sebelah mengembalikan buku.",
-                  "en": "The person next door told me to return the book."
+                  "id": "Saya diminta pemilik rumah menaati peraturan.",
+                  "en": "The landlord told me to follow the rules."
                 }
               }
             ]
@@ -3708,73 +3273,68 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["night", "window", "close-tr", "youni-shitekudasai"],
-          "meaning": {
-            "id": "Malam hari tolong usahakan menutup jendela.",
-            "en": "Please make sure to close the window at night."
-          },
-          "choices": [
-            "よるはまどをしめるようにしてください",
-            "そだいごみはしゅうしゅうびのあさまでにだすようにしてください",
-            "じてんしゃはよるまでにこのばしょにおくようにしてください"
-          ],
-          "answer": 0,
-          "key": "review-453-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "words": ["next-week", "hikkosu-v", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
-            "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-            "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            "id": "Saya dijadwalkan pindah minggu depan.",
+            "en": "I am scheduled to move next week."
           },
-          "tokens": ["どようび", "に", "おおやさん", "と", "けいやくする", "よてい", "です"],
-          "distractors": ["るす"],
-          "alternatives": [
-            ["おおやさん", "と", "どようび", "に", "けいやくする", "よてい", "です"]
-          ],
-          "key": "review-456-l06"
+          "tokens": ["らいしゅう", "ひっこす", "よてい", "です"],
+          "distractors": ["たくはいびん"],
+          "key": "review-443-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["saihaitatsu"],
+          "words": ["hashigo"],
           "meaning": {
-            "id": "pengantaran ulang",
-            "en": "redelivery"
+            "id": "tangga lipat",
+            "en": "ladder"
           },
-          "choices": ["さいはいたつ", "かんりにん", "はいたつ"],
+          "choices": ["はしご", "かんりにん", "はいたつ"],
           "answer": 0,
-          "key": "review-457-l04"
+          "key": "review-444-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["takuhaibin"],
-          "jp": "たくはいびん",
+          "words": ["saihaitatsu"],
+          "jp": "さいはいたつ",
           "choices": [
             {
-              "id": "paket kiriman kurir",
-              "en": "home delivery parcel"
+              "id": "pengantaran ulang",
+              "en": "redelivery"
             },
             {
               "id": "pengelola gedung",
               "en": "building manager"
             },
             {
-              "id": "kalau tidak salah",
-              "en": "if I remember right"
+              "id": "pengantaran",
+              "en": "delivery"
             }
           ],
           "answer": 0,
-          "key": "review-459-l02"
+          "key": "review-446-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["urusai"],
+          "meaning": {
+            "id": "berisik",
+            "en": "noisy"
+          },
+          "choices": ["うるさい", "かんりにん", "こづつみ"],
+          "answer": 0,
+          "key": "review-448-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["sat", "kagu", "buy-v", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Hari Sabtu saya berencana membeli perabot.",
             "en": "On Saturday I plan to buy furniture."
@@ -3782,7 +3342,7 @@
           "tokens": ["どようび", "に", "かぐ", "を", "かう", "よてい", "です"],
           "distractors": ["でんごん"],
           "alternatives": [["かぐ", "を", "どようび", "に", "かう", "よてい", "です"]],
-          "key": "review-463-l06"
+          "key": "review-451-l06"
         }
       ],
       "sessions": [
@@ -3790,21 +3350,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-b",
             "rev-listen",
             "rev-match-1",
-            "review-453-l04",
-            "review-456-l06",
-            "rev-read-a",
+            "review-443-l06",
+            "review-444-l04",
             "rev-write-b",
             "rev-match-2",
-            "review-457-l04",
-            "review-459-l02",
+            "review-446-l02",
+            "review-448-l04",
             "rev-write-a2",
             "rev-match-3",
             "rev-write-b2",
             "rev-match-4",
-            "review-463-l06"
+            "review-451-l06"
           ]
         }
       ]

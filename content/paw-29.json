@@ -371,6 +371,26 @@
             [
               {
                 "pattern": "koto-dekiru",
+                "words": ["self", "sea", "swim-v", "koto", "can-masu"],
+                "jp": "わたしはうみでおよぐことができます",
+                "meaning": {
+                  "id": "Saya bisa berenang di laut.",
+                  "en": "I can swim in the sea."
+                }
+              },
+              {
+                "pattern": "koto-dekiru",
+                "words": ["yes", "can-masu"],
+                "jp": "はい、できます",
+                "meaning": {
+                  "id": "Ya, bisa.",
+                  "en": "Yes, you can."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-dekiru",
                 "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
                 "jp": "いちまんえんをつかうことができますか",
                 "meaning": {
@@ -380,122 +400,11 @@
               },
               {
                 "pattern": "koto-dekiru",
-                "words": ["no", "cannot-masen"],
-                "jp": "いいえ、できません",
-                "meaning": {
-                  "id": "Tidak, tidak bisa.",
-                  "en": "No, you cannot."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["younger-sister", "piano", "play-inst", "koto", "can-masu"],
-                "jp": "いもうとはピアノをひくことができます",
-                "meaning": {
-                  "id": "Adik perempuan saya bisa bermain piano.",
-                  "en": "My younger sister can play the piano."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "can-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "koto-dekiru",
-              "words": ["friend", "guitar", "play-inst", "koto", "can-masu"],
-              "jp": "ともだちはギターをひくことができます",
-              "meaning": {
-                "id": "Teman saya bisa bermain gitar.",
-                "en": "My friend can play the guitar."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "koto-dekiru",
                 "words": ["friend", "guitar", "play-inst", "koto", "can-masu"],
                 "jp": "ともだちはギターをひくことができます",
                 "meaning": {
                   "id": "Teman saya bisa bermain gitar.",
                   "en": "My friend can play the guitar."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["father", "car", "drive-n", "can-masu"],
-                "jp": "ちちはくるまのうんてんができます",
-                "meaning": {
-                  "id": "Ayah saya bisa menyetir mobil.",
-                  "en": "My father can drive a car."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["new", "kanji-n", "read-v", "koto", "can-masu"],
-                "jp": "あたらしいかんじをよむことができます",
-                "meaning": {
-                  "id": "Saya bisa membaca kanji baru.",
-                  "en": "I can read new kanji."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "cash-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "koto-dekiru",
-              "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
-              "jp": "このみせでカードをつかうことができます",
-              "meaning": {
-                "id": "Di toko ini bisa memakai kartu.",
-                "en": "You can use a card at this shop."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
-                "jp": "このみせでカードをつかうことができます",
-                "meaning": {
-                  "id": "Di toko ini bisa memakai kartu.",
-                  "en": "You can use a card at this shop."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["japanese-lang", "speak-v", "koto", "can-v"],
-                "jp": "にほんごをはなすことができる",
-                "meaning": {
-                  "id": "Bisa berbicara bahasa Jepang.",
-                  "en": "Able to speak Japanese."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-                "jp": "わたしはうみでおよぐことができます",
-                "meaning": {
-                  "id": "Saya bisa berenang di laut.",
-                  "en": "I can swim in the sea."
                 }
               }
             ]
@@ -568,9 +477,15 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["passport", "forget-nai"],
-          "jp": "パスポートをわすれないでください",
+          "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
+          "jp": "しんぱいしないでください",
           "choices": [
+            {
+              "id": "Tolong jangan khawatir.",
+              "en": "Please do not worry."
+            },
             {
               "id": "Tolong jangan lupa paspornya.",
               "en": "Please do not forget your passport."
@@ -578,10 +493,6 @@
             {
               "id": "Tolong jangan menyentuh bunga sakura.",
               "en": "Please do not touch the cherry blossoms."
-            },
-            {
-              "id": "Tolong jangan khawatir.",
-              "en": "Please do not worry."
             }
           ],
           "answer": 0,
@@ -589,8 +500,22 @@
         },
         {
           "kind": "drill",
+          "type": "L06",
+          "words": ["passport", "forget-nai"],
+          "trains": "naide",
+          "meaning": {
+            "id": "Tolong jangan lupa paspornya.",
+            "en": "Please do not forget your passport."
+          },
+          "tokens": ["パスポート", "を", "わすれない", "でください"],
+          "distractors": ["できる"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L09",
           "words": ["sakura", "flower", "touch-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan menyentuh bunga sakura.",
             "en": "Please do not touch the cherry blossoms."
@@ -625,20 +550,49 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L03",
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["temoii", "nakutemo"],
+          "jp": "ここでくつをぬがなくてもいいです",
+          "choices": [
+            {
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
+            },
+            {
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
+            },
+            {
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
           "words": ["cold", "drink", "drink-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan minum minuman dingin.",
             "en": "Please do not drink cold drinks."
           },
-          "tokens": ["つめたい", "のみもの", "を", "のまない", "でください"],
-          "distractors": ["できません"],
-          "key": "one-16-l06"
+          "before": "つめたいのみもの",
+          "after": "のまないでください",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
           "jp": "しんぱいしないでください",
           "choices": [
             {
@@ -655,34 +609,13 @@
             }
           ],
           "answer": 0,
-          "key": "one-08-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["passport", "forget-nai"],
-          "jp": "パスポートをわすれないでください",
-          "choices": [
-            {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
-            },
-            {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
-            },
-            {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
-            }
-          ],
-          "answer": 0,
           "key": "one-03-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["sakura", "flower", "touch-nai"],
+          "trains": "naide",
           "meaning": {
             "id": "Tolong jangan menyentuh bunga sakura.",
             "en": "Please do not touch the cherry blossoms."
@@ -690,20 +623,6 @@
           "tokens": ["さくら", "の", "はな", "に", "さわらない", "でください"],
           "distractors": ["できます"],
           "key": "one-09-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["every-day", "medicine", "drink-nakereba"],
-          "meaning": {
-            "id": "Setiap hari harus minum obat.",
-            "en": "You must take medicine every day."
-          },
-          "before": "まいにちくすり",
-          "after": "のまなければなりません",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-11-l09"
         },
         {
           "kind": "drill",
@@ -730,20 +649,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["worry-nai"],
-          "jp": "しんぱいしないでください",
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["temoii", "nakutemo"],
+          "jp": "ここでくつをぬがなくてもいいです",
           "choices": [
             {
-              "id": "Tolong jangan khawatir.",
-              "en": "Please do not worry."
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             },
             {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
+              "id": "Bolehkah saya duduk di sini?",
+              "en": "May I sit here?"
             },
             {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
             }
           ],
           "answer": 0,
@@ -751,22 +672,22 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "type": "L06",
+          "words": ["cold", "drink", "drink-nai"],
+          "trains": "naide",
           "meaning": {
-            "id": "Paling lambat besok harus mengembalikan bukunya.",
-            "en": "You must return the book by tomorrow."
+            "id": "Tolong jangan minum minuman dingin.",
+            "en": "Please do not drink cold drinks."
           },
-          "before": "あしたまでにほん",
-          "after": "かえさなければなりません",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-18-l09"
+          "tokens": ["つめたい", "のみもの", "を", "のまない", "でください"],
+          "distractors": ["できません"],
+          "key": "one-16-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["self", "sea", "swim-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
             "id": "Saya bisa berenang di laut.",
             "en": "I can swim in the sea."
@@ -780,6 +701,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["friend", "guitar", "play-inst", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
             "id": "Teman saya bisa bermain gitar.",
             "en": "My friend can play the guitar."
@@ -804,59 +726,68 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["shinkansen", "bus", "fast-a"],
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Shinkansen lebih cepat daripada bus.",
-            "en": "The shinkansen is faster than the bus."
+            "id": "Apakah tidak perlu melepas sepatu?",
+            "en": "Do I not need to take off my shoes?"
           },
-          "before": "しんかんせん",
-          "after": "バスよりはやいです",
-          "choices": ["は", "の", "に"],
+          "before": "くつ",
+          "after": "ぬがなくてもいいですか",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-64-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cannot-masen"],
+          "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
           "meaning": {
-            "id": "tidak bisa (sopan)",
-            "en": "cannot (polite)"
+            "id": "Tolong jangan khawatir.",
+            "en": "Please do not worry."
           },
-          "choices": ["できません", "できます", "しりません"],
+          "choices": [
+            "しんぱいしないでください",
+            "パスポートをわすれないでください",
+            "さくらのはなにさわらないでください"
+          ],
           "answer": 0,
-          "key": "one-61-l04"
+          "key": "one-54-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["summer", "winter", "dochira", "like-na"],
+          "words": ["shoes", "take-off-nai"],
           "meaning": {
-            "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
-            "en": "Between summer and winter, which do you like better?"
+            "id": "Tidak melepas sepatu.",
+            "en": "Not taking off shoes."
           },
-          "before": "なつ",
-          "after": "ふゆとどちらがすきですか",
-          "choices": ["と", "は", "も"],
+          "before": "くつ",
+          "after": "ぬがない",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-68-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["passport", "forget-nai"],
+          "words": ["every-day", "medicine", "drink-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Tolong jangan lupa paspornya.",
-            "en": "Please do not forget your passport."
+            "id": "Setiap hari harus minum obat.",
+            "en": "You must take medicine every day."
           },
-          "tokens": ["パスポート", "を", "わすれない", "でください"],
-          "distractors": ["できる"],
+          "tokens": ["まいにち", "くすり", "を", "のまなければ", "なりません"],
+          "distractors": ["こと"],
           "key": "one-51-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
             "id": "Di toko ini bisa memakai kartu.",
             "en": "You can use a card at this shop."
@@ -890,6 +821,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
             "id": "Apakah bisa memakai uang sepuluh ribu yen?",
             "en": "Can I use a ten-thousand-yen bill?"
@@ -914,15 +846,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["passport", "forget-nai"],
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["temoii", "nakutemo"],
           "meaning": {
-            "id": "Tolong jangan lupa paspornya.",
-            "en": "Please do not forget your passport."
+            "id": "Di sini tidak perlu melepas sepatu.",
+            "en": "You do not have to take off your shoes here."
           },
           "choices": [
-            "パスポートをわすれないでください",
-            "さくらのはなにさわらないでください",
-            "しんぱいしないでください"
+            "ここでくつをぬがなくてもいいです",
+            "ここでしゃしんをとってもいいですか",
+            "くつをぬがなくてもいいですか"
           ],
           "answer": 0,
           "key": "one-89-l04"
@@ -930,14 +864,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["japan", "cooking", "inside", "okonomiyaki", "most", "delicious"],
+          "words": ["summer", "winter", "dochira", "like-na"],
+          "trains": "dochira",
           "meaning": {
-            "id": "Di antara masakan Jepang, okonomiyaki paling enak.",
-            "en": "Among Japanese dishes, okonomiyaki is the tastiest."
+            "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
+            "en": "Between summer and winter, which do you like better?"
           },
-          "before": "にほん",
-          "after": "りょうりのなかでおこのみやきがいちばんおいしいです",
-          "choices": ["の", "は", "も"],
+          "before": "なつ",
+          "after": "ふゆとどちらがすきですか",
+          "choices": ["と", "は", "も"],
           "answer": 0,
           "key": "one-99-l09"
         },
@@ -964,16 +899,16 @@
           "exercises": [
             "ability-words",
             "one-01-l03",
+            "one-02-l06",
             "one-04-l09",
             "one-07-l02",
-            "one-16-l06",
             "one-08-l03",
+            "one-11-l09",
             "one-03-l02",
             "one-09-l06",
-            "one-11-l09",
             "one-06-l03",
             "one-10-l02",
-            "one-18-l09"
+            "one-16-l06"
           ]
         },
         {
@@ -1017,10 +952,8 @@
             "one-48-l06",
             "music-n-words",
             "one-53-l04",
-            "cash-read",
             "one-64-l09",
-            "one-61-l04",
-            "can-read",
+            "one-54-l04",
             "one-68-l09",
             "one-51-l06"
           ]
@@ -1144,6 +1077,26 @@
             [
               {
                 "pattern": "shumi-koto",
+                "words": ["hobby", "picture-n", "write-v", "koto"],
+                "jp": "しゅみはえをかくことです",
+                "meaning": {
+                  "id": "Hobi saya menggambar.",
+                  "en": "My hobby is drawing pictures."
+                }
+              },
+              {
+                "pattern": "shumi-koto",
+                "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+                "jp": "わたしのしゅみはきってをあつめることです",
+                "meaning": {
+                  "id": "Hobi saya mengumpulkan prangko.",
+                  "en": "My hobby is collecting stamps."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "shumi-koto",
                 "words": ["hobby", "what"],
                 "jp": "しゅみはなんですか",
                 "meaning": {
@@ -1158,117 +1111,6 @@
                 "meaning": {
                   "id": "Hobi saya menonton sepak bola.",
                   "en": "My hobby is watching soccer."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["older-brother", "hobby", "baseball", "do-v", "koto"],
-                "jp": "あにのしゅみはやきゅうをすることです",
-                "meaning": {
-                  "id": "Hobi kakak laki-laki saya bermain bisbol.",
-                  "en": "My older brother’s hobby is playing baseball."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "hobby-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "shumi-koto",
-              "words": ["hobby", "picture-n", "write-v", "koto"],
-              "jp": "しゅみはえをかくことです",
-              "meaning": {
-                "id": "Hobi saya menggambar.",
-                "en": "My hobby is drawing pictures."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["hobby", "picture-n", "write-v", "koto"],
-                "jp": "しゅみはえをかくことです",
-                "meaning": {
-                  "id": "Hobi saya menggambar.",
-                  "en": "My hobby is drawing pictures."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["hobby", "photo", "take-photo", "koto"],
-                "jp": "しゅみはしゃしんをとることです",
-                "meaning": {
-                  "id": "Hobi saya memotret.",
-                  "en": "My hobby is taking photos."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
-                "jp": "わたしのしゅみはきってをあつめることです",
-                "meaning": {
-                  "id": "Hobi saya mengumpulkan prangko.",
-                  "en": "My hobby is collecting stamps."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "self-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "koto-dekiru",
-              "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
-              "jp": "じぶんでりょうりをつくることができます",
-              "meaning": {
-                "id": "Saya bisa memasak sendiri.",
-                "en": "I can cook by myself."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
-                "jp": "じぶんでりょうりをつくることができます",
-                "meaning": {
-                  "id": "Saya bisa memasak sendiri.",
-                  "en": "I can cook by myself."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["older-brother", "hobby", "baseball", "do-v", "koto"],
-                "jp": "あにのしゅみはやきゅうをすることです",
-                "meaning": {
-                  "id": "Hobi kakak laki-laki saya bermain bisbol.",
-                  "en": "My older brother’s hobby is playing baseball."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-                "jp": "わたしはうみでおよぐことができます",
-                "meaning": {
-                  "id": "Saya bisa berenang di laut.",
-                  "en": "I can swim in the sea."
                 }
               }
             ]
@@ -1313,24 +1155,39 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
-          "jp": "わたしのしゅみはきってをあつめることです",
+          "words": ["hobby", "what"],
+          "trains": "shumi-koto",
+          "choiceTrains": ["shumi-koto", "shumi-koto"],
+          "jp": "しゅみはなんですか",
           "choices": [
             {
-              "id": "Hobi saya mengumpulkan prangko.",
-              "en": "My hobby is collecting stamps."
+              "id": "Apa hobimu?",
+              "en": "What is your hobby?"
             },
             {
               "id": "Hobi saya menggambar.",
               "en": "My hobby is drawing pictures."
             },
             {
-              "id": "Apa hobimu?",
-              "en": "What is your hobby?"
+              "id": "Hobi saya menonton sepak bola.",
+              "en": "My hobby is watching soccer."
             }
           ],
           "answer": 0,
           "key": "two-116-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+          "trains": "shumi-koto",
+          "meaning": {
+            "id": "Hobi saya mengumpulkan prangko.",
+            "en": "My hobby is collecting stamps."
+          },
+          "tokens": ["わたし", "の", "しゅみ", "は", "きって", "を", "あつめる", "こと", "です"],
+          "distractors": ["え"],
+          "key": "two-117-l06"
         },
         {
           "kind": "drill",
@@ -1356,33 +1213,46 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L09",
           "words": ["hobby", "soccer", "watch-v", "koto"],
+          "trains": "shumi-koto",
           "meaning": {
             "id": "Hobi saya menonton sepak bola.",
             "en": "My hobby is watching soccer."
           },
-          "tokens": ["しゅみ", "は", "サッカー", "を", "みる", "こと", "です"],
-          "distractors": ["え"],
-          "key": "two-124-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["hobby", "what"],
-          "meaning": {
-            "id": "Apa hobimu?",
-            "en": "What is your hobby?"
-          },
           "before": "しゅみ",
-          "after": "なんですか",
+          "after": "サッカーをみることです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-133-l09"
+          "key": "two-126-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["yes", "can-masu"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["nakutemo", "shitte"],
+          "jp": "はい、できます",
+          "choices": [
+            {
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
+            },
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            }
+          ],
+          "answer": 0,
+          "key": "two-123-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["stamp-n"],
           "jp": "きって",
           "choices": [
@@ -1400,105 +1270,86 @@
             }
           ],
           "answer": 0,
-          "key": "two-128-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["self-by"],
-          "jp": "じぶん",
-          "choices": [
-            {
-              "id": "diri sendiri",
-              "en": "oneself"
-            },
-            {
-              "id": "sepak bola",
-              "en": "soccer"
-            },
-            {
-              "id": "makan bersama, santapan",
-              "en": "meal, dining"
-            }
-          ],
-          "answer": 0,
-          "key": "two-136-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["picture-n"],
-          "jp": "え",
-          "choices": [
-            {
-              "id": "gambar, lukisan",
-              "en": "picture, drawing"
-            },
-            {
-              "id": "sepak bola",
-              "en": "soccer"
-            },
-            {
-              "id": "diri sendiri",
-              "en": "oneself"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["soccer"],
-          "jp": "サッカー",
-          "choices": [
-            {
-              "id": "sepak bola",
-              "en": "soccer"
-            },
-            {
-              "id": "diri sendiri",
-              "en": "oneself"
-            },
-            {
-              "id": "prangko",
-              "en": "postage stamp"
-            }
-          ],
-          "answer": 0,
-          "key": "two-143-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self-by"],
-          "jp": "じぶん",
-          "choices": [
-            {
-              "id": "diri sendiri",
-              "en": "oneself"
-            },
-            {
-              "id": "sepak bola",
-              "en": "soccer"
-            },
-            {
-              "id": "makan bersama, santapan",
-              "en": "meal, dining"
-            }
-          ],
-          "answer": 0,
-          "key": "two-142-l03"
+          "key": "two-129-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+          "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
-            "id": "Hobi saya mengumpulkan prangko.",
-            "en": "My hobby is collecting stamps."
+            "id": "Saya bisa memasak sendiri.",
+            "en": "I can cook by myself."
           },
-          "tokens": ["わたし", "の", "しゅみ", "は", "きって", "を", "あつめる", "こと", "です"],
+          "tokens": ["じぶん", "で", "りょうり", "を", "つくる", "こと", "が", "できます"],
+          "distractors": ["きって"],
+          "alternatives": [
+            ["じぶん", "で", "つくる", "こと", "が", "りょうり", "を", "できます"],
+            ["りょうり", "を", "じぶん", "で", "つくる", "こと", "が", "できます"],
+            ["りょうり", "を", "つくる", "こと", "が", "じぶん", "で", "できます"],
+            ["つくる", "こと", "が", "じぶん", "で", "りょうり", "を", "できます"],
+            ["つくる", "こと", "が", "りょうり", "を", "じぶん", "で", "できます"]
+          ],
+          "key": "two-145-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yes", "can-masu"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["nakutemo", "shitte"],
+          "jp": "はい、できます",
+          "choices": [
+            {
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
+            },
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
+            }
+          ],
+          "answer": 0,
+          "key": "two-125-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "nakutemo"],
+          "jp": "くつをぬがなくてもいいですか",
+          "choices": [
+            {
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
+            },
+            {
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
+            },
+            {
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
+            }
+          ],
+          "answer": 0,
+          "key": "two-130-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["hobby", "soccer", "watch-v", "koto"],
+          "trains": "shumi-koto",
+          "meaning": {
+            "id": "Hobi saya menonton sepak bola.",
+            "en": "My hobby is watching soccer."
+          },
+          "tokens": ["しゅみ", "は", "サッカー", "を", "みる", "こと", "です"],
           "distractors": ["え"],
           "key": "two-151-l06"
         },
@@ -1506,30 +1357,28 @@
           "kind": "write",
           "target": "shumi-koto",
           "prompt": {
-            "id": "Tulis: “Apa hobimu?”",
-            "en": "Write: “What is your hobby?”"
+            "id": "Tulis: “Hobi saya mengumpulkan prangko.”",
+            "en": "Write: “My hobby is collecting stamps.”"
           },
-          "accept": ["^(?:しゅみ|趣味)は(?:なに|なん|何)ですか$"],
-          "example": "しゅみはなんですか",
-          "words": ["hobby", "what"],
-          "key": "two-155-l07"
+          "accept": [
+            "^(?:わたし|ぼく|僕|私)の(?:しゅみ|趣味)は(?:きって|切手)を(?:あつめる|集める)(?:こと|事)です$"
+          ],
+          "example": "わたしのしゅみはきってをあつめることです",
+          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+          "key": "two-152-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
-          "jp": "しゅみはサッカーをみることです",
+          "words": ["hobby", "what"],
+          "trains": "shumi-koto",
           "meaning": {
-            "id": "Hobi saya menonton sepak bola.",
-            "en": "My hobby is watching soccer."
+            "id": "Apa hobimu?",
+            "en": "What is your hobby?"
           },
-          "decoys": [
-            {
-              "id": "gambar, lukisan",
-              "en": "picture, drawing"
-            }
-          ],
-          "key": "two-156-l06j"
+          "tokens": ["しゅみ", "は", "なん", "ですか"],
+          "distractors": ["あつめる"],
+          "key": "two-154-l06"
         },
         {
           "kind": "write",
@@ -1560,80 +1409,88 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["season", "inside", "most", "like-na"],
+          "words": ["this-n", "room", "narrow-a", "bright-a"],
           "meaning": {
-            "id": "Di antara semua musim, kapan yang paling kamu suka?",
-            "en": "Among the seasons, which time do you like most?"
+            "id": "Kamar ini sempit, tetapi terang.",
+            "en": "This room is small, but bright."
           },
-          "before": "きせつ",
-          "after": "なかでいつがいちばんすきですか",
-          "choices": ["の", "は", "も"],
+          "before": "このへや",
+          "after": "せまいですが、あかるいです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-166-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["stamp-n"],
+          "words": ["yes", "can-masu"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["nakutemo", "shitte"],
           "meaning": {
-            "id": "prangko",
-            "en": "postage stamp"
+            "id": "Ya, bisa.",
+            "en": "Yes, you can."
           },
-          "choices": ["きって", "スキー", "じぶん"],
+          "choices": ["はい、できます", "はい、はらわなくてもいいです", "はい、しっています"],
           "answer": 0,
-          "key": "two-167-l04"
+          "key": "two-164-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["train", "bus", "dochira", "fast-a"],
+          "words": ["season", "inside", "spring", "most", "like-na"],
+          "trains": "ichiban",
           "meaning": {
-            "id": "Antara kereta dan bus, mana yang lebih cepat?",
-            "en": "Between the train and the bus, which is faster?"
+            "id": "Di antara semua musim, saya paling suka musim semi.",
+            "en": "Among the seasons, I like spring the most."
           },
-          "before": "でんしゃ",
-          "after": "バスとどちらがはやいですか",
-          "choices": ["と", "は", "も"],
+          "before": "きせつ",
+          "after": "なかではるがいちばんすきです",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "two-170-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hobby", "what"],
-          "meaning": {
-            "id": "Apa hobimu?",
-            "en": "What is your hobby?"
-          },
-          "tokens": ["しゅみ", "は", "なん", "ですか"],
-          "distractors": ["あつめる"],
-          "key": "two-191-l06"
-        },
-        {
-          "kind": "write",
-          "target": "shumi-koto",
-          "prompt": {
-            "id": "Tulis: “Hobi saya mengumpulkan prangko.”",
-            "en": "Write: “My hobby is collecting stamps.”"
-          },
-          "accept": [
-            "^(?:わたし|ぼく|僕|私)の(?:しゅみ|趣味)は(?:きって|切手)を(?:あつめる|集める)(?:こと|事)です$"
-          ],
-          "example": "わたしのしゅみはきってをあつめることです",
-          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
-          "key": "two-192-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["hobby", "picture-n", "write-v", "koto"],
+          "trains": "shumi-koto",
           "meaning": {
             "id": "Hobi saya menggambar.",
             "en": "My hobby is drawing pictures."
           },
           "tokens": ["しゅみ", "は", "え", "を", "かく", "こと", "です"],
           "distractors": ["サッカー"],
-          "key": "two-194-l06"
+          "key": "two-191-l06"
+        },
+        {
+          "kind": "write",
+          "target": "shumi-koto",
+          "prompt": {
+            "id": "Tulis: “Apa hobimu?”",
+            "en": "Write: “What is your hobby?”"
+          },
+          "accept": ["^(?:しゅみ|趣味)は(?:なに|なん|何)ですか$"],
+          "example": "しゅみはなんですか",
+          "words": ["hobby", "what"],
+          "key": "two-192-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
+          "trains": "shumi-koto",
+          "jp": "わたしのしゅみはきってをあつめることです",
+          "meaning": {
+            "id": "Hobi saya mengumpulkan prangko.",
+            "en": "My hobby is collecting stamps."
+          },
+          "decoys": [
+            {
+              "id": "gambar, lukisan",
+              "en": "picture, drawing"
+            }
+          ],
+          "key": "two-193-l06j"
         },
         {
           "kind": "write",
@@ -1652,15 +1509,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["worry-nai"],
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "nakutemo"],
           "meaning": {
-            "id": "Tolong jangan khawatir.",
-            "en": "Please do not worry."
+            "id": "Apakah tidak perlu melepas sepatu?",
+            "en": "Do I not need to take off my shoes?"
           },
           "choices": [
-            "しんぱいしないでください",
-            "パスポートをわすれないでください",
-            "さくらのはなにさわらないでください"
+            "くつをぬがなくてもいいですか",
+            "はい、はらわなくてもいいです",
+            "ここでくつをぬがなくてもいいです"
           ],
           "answer": 0,
           "key": "two-201-l04"
@@ -1668,20 +1527,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "hobby", "stamp-n", "collect-v", "koto"],
-          "jp": "わたしのしゅみはきってをあつめることです",
+          "words": ["hobby", "what"],
+          "trains": "shumi-koto",
+          "choiceTrains": ["shumi-koto", "shumi-koto"],
+          "jp": "しゅみはなんですか",
           "choices": [
             {
-              "id": "Hobi saya mengumpulkan prangko.",
-              "en": "My hobby is collecting stamps."
+              "id": "Apa hobimu?",
+              "en": "What is your hobby?"
             },
             {
               "id": "Hobi saya menggambar.",
               "en": "My hobby is drawing pictures."
             },
             {
-              "id": "Apa hobimu?",
-              "en": "What is your hobby?"
+              "id": "Hobi saya menonton sepak bola.",
+              "en": "My hobby is watching soccer."
             }
           ],
           "answer": 0,
@@ -1690,34 +1551,37 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "this-n", "town", "live-te-imasu"],
+          "words": ["rain", "outside", "not-want-go"],
+          "trains": "tai",
           "meaning": {
-            "id": "Saya tinggal di kota ini.",
-            "en": "I live in this town."
+            "id": "Karena hujan, saya tidak ingin pergi ke luar.",
+            "en": "Because it is raining, I do not want to go outside."
           },
-          "before": "わたし",
-          "after": "このまちにすんでいます",
-          "choices": ["は", "の", "に"],
+          "before": "あめですから、そと",
+          "after": "いきたくないです",
+          "choices": ["へ", "は", "も"],
           "answer": 0,
           "key": "two-202-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sakura", "flower", "touch-nai"],
-          "jp": "さくらのはなにさわらないでください",
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "koto-dekiru"],
+          "jp": "はい、ぬがなくてもいいです",
           "choices": [
             {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             },
             {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
             },
             {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             }
           ],
           "answer": 0,
@@ -1765,20 +1629,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["stamp-n"],
-          "jp": "きって",
+          "words": ["self-by"],
+          "jp": "じぶん",
           "choices": [
             {
-              "id": "prangko",
-              "en": "postage stamp"
+              "id": "diri sendiri",
+              "en": "oneself"
             },
             {
               "id": "ski",
               "en": "skiing"
             },
             {
-              "id": "diri sendiri",
-              "en": "oneself"
+              "id": "gambar, lukisan",
+              "en": "picture, drawing"
             }
           ],
           "answer": 0,
@@ -1824,15 +1688,15 @@
             "hobby-collect-guided",
             "hobby-n-words",
             "two-116-l03",
+            "two-117-l06",
             "two-122-l02",
-            "two-124-l06",
-            "two-133-l09",
-            "two-128-l03",
-            "two-136-l02",
+            "two-126-l09",
+            "two-123-l03",
+            "two-129-l02",
+            "two-145-l06",
             "hobby-soccer-guided",
-            "two-135-l03",
-            "two-143-l02",
-            "two-142-l03"
+            "two-125-l02",
+            "two-130-l03"
           ]
         },
         {
@@ -1843,16 +1707,14 @@
           ],
           "exercises": [
             "two-151-l06",
-            "two-155-l07",
-            "two-156-l06j",
+            "two-152-l07",
+            "two-154-l06",
             "two-158-l07",
             "hobby-listen",
-            "hobby-read",
             "sports-n-words",
             "two-163-l04",
             "two-166-l09",
-            "self-read",
-            "two-167-l04",
+            "two-164-l04",
             "two-170-l09"
           ]
         },
@@ -1861,7 +1723,7 @@
           "exercises": [
             "two-191-l06",
             "two-192-l07",
-            "two-194-l06",
+            "two-193-l06j",
             "two-195-l07",
             "two-201-l04",
             "two-200-l02",
@@ -1944,17 +1806,6 @@
             [
               {
                 "pattern": "mae-ni",
-                "words": ["come-v", "before-n", "phone-n"],
-                "jp": "くるまえにでんわをしてください",
-                "meaning": {
-                  "id": "Sebelum datang, tolong telepon dulu.",
-                  "en": "Please call before you come."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "mae-ni",
                 "words": ["meal-n", "before-n", "medicine", "drink-masu"],
                 "jp": "しょくじのまえにくすりをのみます",
                 "meaning": {
@@ -1962,54 +1813,15 @@
                   "en": "Before a meal, I take medicine."
                 }
               }
-            ]
-          ]
-        },
-        {
-          "key": "mae-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "mae-ni",
-              "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-              "jp": "きっぷをかうまえにこのボタンをおします",
-              "meaning": {
-                "id": "Sebelum membeli tiket, tekan tombol ini.",
-                "en": "Before buying a ticket, press this button."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "mae-ni",
-                "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-                "jp": "きっぷをかうまえにこのボタンをおします",
-                "meaning": {
-                  "id": "Sebelum membeli tiket, tekan tombol ini.",
-                  "en": "Before buying a ticket, press this button."
-                }
-              }
             ],
             [
               {
-                "pattern": "mae-ni",
-                "words": ["travel", "before-n", "prep-n"],
-                "jp": "りょこうのまえにじゅんびをします",
+                "pattern": null,
+                "words": ["this-n", "book", "borrow-te"],
+                "jp": "このほんをかりてもいいですか",
                 "meaning": {
-                  "id": "Sebelum berwisata saya melakukan persiapan.",
-                  "en": "Before traveling, I make preparations."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["this-n", "machine-n", "cash-n", "pay-v", "koto", "cannot-masen"],
-                "jp": "このきかいはげんきんではらうことができません",
-                "meaning": {
-                  "id": "Mesin ini tidak bisa dibayar dengan uang tunai.",
-                  "en": "You cannot pay with cash at this machine."
+                  "id": "Bolehkah saya meminjam buku ini?",
+                  "en": "May I borrow this book?"
                 }
               }
             ]
@@ -2047,21 +1859,54 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
+          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Saya bisa memasak sendiri.",
-            "en": "I can cook by myself."
+            "id": "Paling lambat besok harus mengembalikan bukunya.",
+            "en": "You must return the book by tomorrow."
           },
-          "tokens": ["じぶん", "で", "りょうり", "を", "つくる", "こと", "が", "できます"],
-          "distractors": ["きかい"],
-          "alternatives": [
-            ["じぶん", "で", "つくる", "こと", "が", "りょうり", "を", "できます"],
-            ["りょうり", "を", "じぶん", "で", "つくる", "こと", "が", "できます"],
-            ["りょうり", "を", "つくる", "こと", "が", "じぶん", "で", "できます"],
-            ["つくる", "こと", "が", "じぶん", "で", "りょうり", "を", "できます"],
-            ["つくる", "こと", "が", "りょうり", "を", "じぶん", "で", "できます"]
-          ],
+          "tokens": ["あした", "までに", "ほん", "を", "かえさなければ", "なりません"],
+          "distractors": ["できます"],
           "key": "three-265-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["here", "photo", "take-photo-te"],
+          "trains": "temoii",
+          "meaning": {
+            "id": "Bolehkah saya memotret di sini?",
+            "en": "May I take photos here?"
+          },
+          "before": "ここ",
+          "after": "しゃしんをとってもいいですか",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "three-267-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "nakutemo"],
+          "jp": "くつをぬがなくてもいいですか",
+          "choices": [
+            {
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
+            },
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
+            }
+          ],
+          "answer": 0,
+          "key": "three-245-l02"
         },
         {
           "kind": "drill",
@@ -2088,6 +1933,53 @@
         {
           "kind": "drill",
           "type": "L02",
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "koto-dekiru"],
+          "jp": "はい、ぬがなくてもいいです",
+          "choices": [
+            {
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
+            },
+            {
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
+            },
+            {
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
+            }
+          ],
+          "answer": 0,
+          "key": "three-252-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["shoes", "take-off-nai"],
+          "choiceTrains": ["nakutemo", "nakutemo"],
+          "jp": "くつをぬがない",
+          "choices": [
+            {
+              "id": "Tidak melepas sepatu.",
+              "en": "Not taking off shoes."
+            },
+            {
+              "id": "Apakah tidak perlu melepas sepatu?",
+              "en": "Do I not need to take off my shoes?"
+            },
+            {
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
+            }
+          ],
+          "answer": 0,
+          "key": "three-250-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["machine-n"],
           "jp": "きかい",
           "choices": [
@@ -2110,85 +2002,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-day", "medicine", "drink-nakereba"],
-          "meaning": {
-            "id": "Setiap hari harus minum obat.",
-            "en": "You must take medicine every day."
-          },
-          "tokens": ["まいにち", "くすり", "を", "のまなければ", "なりません"],
-          "distractors": ["でんわ"],
-          "key": "three-271-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-          "jp": "わたしはうみでおよぐことができます",
-          "choices": [
-            {
-              "id": "Saya bisa berenang di laut.",
-              "en": "I can swim in the sea."
-            },
-            {
-              "id": "Saya bisa memasak sendiri.",
-              "en": "I can cook by myself."
-            },
-            {
-              "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-              "en": "Can I use a ten-thousand-yen bill?"
-            }
-          ],
-          "answer": 0,
-          "key": "three-257-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["button-n"],
-          "jp": "ボタン",
-          "choices": [
-            {
-              "id": "tombol",
-              "en": "button"
-            },
-            {
-              "id": "telepon",
-              "en": "telephone"
-            },
-            {
-              "id": "sepak bola",
-              "en": "soccer"
-            }
-          ],
-          "answer": 0,
-          "key": "three-249-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["machine-n"],
-          "jp": "きかい",
-          "choices": [
-            {
-              "id": "mesin",
-              "en": "machine"
-            },
-            {
-              "id": "telepon",
-              "en": "telephone"
-            },
-            {
-              "id": "diri sendiri",
-              "en": "oneself"
-            }
-          ],
-          "answer": 0,
-          "key": "three-255-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["sleep-v", "before-n", "book", "read-masu"],
+          "trains": "mae-ni",
           "meaning": {
             "id": "Sebelum tidur saya membaca buku.",
             "en": "Before going to bed, I read a book."
@@ -2199,20 +2014,23 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["button-n"],
+          "type": "L09",
+          "words": ["ticket-office", "platform", "near", "aru-masu"],
           "meaning": {
-            "id": "tombol",
-            "en": "button"
+            "id": "Loket tiket ada di dekat peron.",
+            "en": "The ticket office is near the platform."
           },
-          "choices": ["ボタン", "でんわ", "サッカー"],
+          "before": "きっぷうりば",
+          "after": "ホームのちかくにあります",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-282-l04"
+          "key": "three-282-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["meal-n", "before-n", "medicine", "drink-masu"],
+          "trains": "mae-ni",
           "meaning": {
             "id": "Sebelum makan saya minum obat.",
             "en": "Before a meal, I take medicine."
@@ -2224,19 +2042,20 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["machine-n"],
+          "words": ["button-n"],
           "meaning": {
-            "id": "mesin",
-            "en": "machine"
+            "id": "tombol",
+            "en": "button"
           },
-          "choices": ["きかい", "でんわ", "じぶん"],
+          "choices": ["ボタン", "でんわ", "サッカー"],
           "answer": 0,
-          "key": "three-285-l04"
+          "key": "three-283-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["sleep-v", "before-n", "book", "read-masu"],
+          "trains": "mae-ni",
           "jp": "ねるまえにほんをよみます",
           "meaning": {
             "id": "Sebelum tidur saya membaca buku.",
@@ -2253,103 +2072,122 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "words": ["hobby", "what"],
+          "trains": "shumi-koto",
+          "choiceTrains": ["shumi-koto", "shumi-koto"],
           "meaning": {
-            "id": "Sebelum membeli tiket, tekan tombol ini.",
-            "en": "Before buying a ticket, press this button."
+            "id": "Apa hobimu?",
+            "en": "What is your hobby?"
           },
           "choices": [
-            "きっぷをかうまえにこのボタンをおします",
-            "しょくじのまえにくすりをのみます",
-            "このへやはせまいですが、あかるいです"
+            "しゅみはなんですか",
+            "しゅみはえをかくことです",
+            "しゅみはサッカーをみることです"
           ],
+          "answer": 0,
+          "key": "three-284-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["meal-n", "before-n", "medicine", "drink-masu"],
+          "trains": "mae-ni",
+          "jp": "しょくじのまえにくすりをのみます",
+          "meaning": {
+            "id": "Sebelum makan saya minum obat.",
+            "en": "Before a meal, I take medicine."
+          },
+          "decoys": [
+            {
+              "id": "piano",
+              "en": "piano"
+            }
+          ],
+          "key": "three-275-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["machine-n"],
+          "meaning": {
+            "id": "mesin",
+            "en": "machine"
+          },
+          "choices": ["きかい", "でんわ", "じぶん"],
           "answer": 0,
           "key": "three-286-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
-          "meaning": {
-            "id": "Paling lambat besok harus mengembalikan bukunya.",
-            "en": "You must return the book by tomorrow."
-          },
-          "tokens": ["あした", "までに", "ほん", "を", "かえさなければ", "なりません"],
-          "distractors": ["できます"],
-          "key": "three-278-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-          "meaning": {
-            "id": "Saya bisa berenang di laut.",
-            "en": "I can swim in the sea."
-          },
-          "choices": [
-            "わたしはうみでおよぐことができます",
-            "じぶんでりょうりをつくることができます",
-            "いちまんえんをつかうことができますか"
-          ],
-          "answer": 0,
-          "key": "three-289-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["all-n", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
             "id": "Semuanya harus dikembalikan.",
             "en": "You must return everything."
           },
           "tokens": ["ぜんぶ", "かえさなければ", "なりません"],
           "distractors": ["できる"],
-          "key": "three-281-l06"
+          "key": "three-278-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["phone-n"],
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "koto-dekiru"],
           "meaning": {
-            "id": "telepon",
-            "en": "telephone"
+            "id": "Ya, tidak perlu dilepas.",
+            "en": "Yes, you do not have to take them off."
           },
-          "choices": ["でんわ", "きかい", "やきゅう"],
+          "choices": [
+            "はい、ぬがなくてもいいです",
+            "はい、はらわなくてもいいです",
+            "はい、できます"
+          ],
           "answer": 0,
-          "key": "three-291-l04"
+          "key": "three-287-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["child", "money", "pay-nakutemo"],
+          "words": ["self", "sea", "swim-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
+          "jp": "わたしはうみでおよぐことができます",
           "meaning": {
-            "id": "Anak-anak tidak perlu membayar uang.",
-            "en": "Children do not have to pay money."
+            "id": "Saya bisa berenang di laut.",
+            "en": "I can swim in the sea."
           },
-          "tokens": ["こども", "は", "おかね", "を", "はらわなくても", "いいです"],
-          "distractors": ["きかい"],
-          "key": "three-284-l06"
+          "decoys": [
+            {
+              "id": "bisa, mampu",
+              "en": "can, to be able to"
+            }
+          ],
+          "key": "three-279-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
+          "words": ["shoes", "take-off-nai"],
+          "choiceTrains": ["nakutemo", "nakutemo"],
           "meaning": {
-            "id": "Di toko ini bisa memakai kartu.",
-            "en": "You can use a card at this shop."
+            "id": "Tidak melepas sepatu.",
+            "en": "Not taking off shoes."
           },
           "choices": [
-            "このみせでカードをつかうことができます",
-            "じぶんでりょうりをつくることができます",
-            "わたしのしゅみはきってをあつめることです"
+            "くつをぬがない",
+            "くつをぬがなくてもいいですか",
+            "ここでくつをぬがなくてもいいです"
           ],
           "answer": 0,
-          "key": "three-292-l04"
+          "key": "three-290-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "trains": "mae-ni",
           "meaning": {
             "id": "Sebelum membeli tiket, tekan tombol ini.",
             "en": "Before buying a ticket, press this button."
@@ -2362,20 +2200,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["meal-n", "before-n", "medicine", "drink-masu"],
-          "jp": "しょくじのまえにくすりをのみます",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "koto-dekiru"],
+          "jp": "はい、はらわなくてもいいです",
           "choices": [
             {
-              "id": "Sebelum makan saya minum obat.",
-              "en": "Before a meal, I take medicine."
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
             },
             {
-              "id": "Sebelum membeli tiket, tekan tombol ini.",
-              "en": "Before buying a ticket, press this button."
+              "id": "Apakah tidak perlu membayar?",
+              "en": "Do I not need to pay?"
             },
             {
-              "id": "Sebelum tidur saya membaca buku.",
-              "en": "Before going to bed, I read a book."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             }
           ],
           "answer": 0,
@@ -2384,53 +2224,22 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "shoes", "take-off-nakutemo"],
+          "words": ["child", "money", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Di sini tidak perlu melepas sepatu.",
-            "en": "You do not have to take off your shoes here."
+            "id": "Anak-anak tidak perlu membayar uang.",
+            "en": "Children do not have to pay money."
           },
-          "tokens": ["ここ", "で", "くつ", "を", "ぬがなくても", "いいです"],
-          "distractors": ["できます"],
-          "alternatives": [["くつ", "を", "ここ", "で", "ぬがなくても", "いいです"]],
+          "tokens": ["こども", "は", "おかね", "を", "はらわなくても", "いいです"],
+          "distractors": ["きかい"],
           "key": "three-318-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["sakura", "flower", "touch-nai"],
-          "meaning": {
-            "id": "Tolong jangan menyentuh bunga sakura.",
-            "en": "Please do not touch the cherry blossoms."
-          },
-          "choices": [
-            "さくらのはなにさわらないでください",
-            "パスポートをわすれないでください",
-            "しんぱいしないでください"
-          ],
-          "answer": 0,
-          "key": "three-326-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
-          "jp": "きっぷをかうまえにこのボタンをおします",
-          "meaning": {
-            "id": "Sebelum membeli tiket, tekan tombol ini.",
-            "en": "Before buying a ticket, press this button."
-          },
-          "decoys": [
-            {
-              "id": "gitar",
-              "en": "guitar"
-            }
-          ],
-          "key": "three-319-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["sleep-v", "before-n", "book", "read-masu"],
+          "trains": "mae-ni",
+          "choiceTrains": ["mae-ni", "nakereba"],
           "jp": "ねるまえにほんをよみます",
           "choices": [
             {
@@ -2452,19 +2261,61 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoes", "take-off-nakutemo"],
+          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "trains": "mae-ni",
+          "jp": "きっぷをかうまえにこのボタンをおします",
           "meaning": {
-            "id": "Apakah tidak perlu melepas sepatu?",
-            "en": "Do I not need to take off my shoes?"
+            "id": "Sebelum membeli tiket, tekan tombol ini.",
+            "en": "Before buying a ticket, press this button."
           },
-          "tokens": ["くつ", "を", "ぬがなくても", "いいですか"],
-          "distractors": ["でんわ"],
-          "key": "three-320-l06"
+          "decoys": [
+            {
+              "id": "gitar",
+              "en": "guitar"
+            }
+          ],
+          "key": "three-317-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "koto-dekiru"],
+          "meaning": {
+            "id": "Ya, tidak perlu membayar.",
+            "en": "Yes, you do not need to pay."
+          },
+          "choices": [
+            "はい、はらわなくてもいいです",
+            "おかねをはらわなくてもいいですか",
+            "はい、できます"
+          ],
+          "answer": 0,
+          "key": "three-326-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
+          "jp": "このみせでカードをつかうことができます",
+          "meaning": {
+            "id": "Di toko ini bisa memakai kartu.",
+            "en": "You can use a card at this shop."
+          },
+          "decoys": [
+            {
+              "id": "telepon",
+              "en": "telephone"
+            }
+          ],
+          "key": "three-319-l06j"
         },
         {
           "key": "three-331-l05",
           "kind": "match",
-          "words": ["machine-n", "before-n", "phone-n", "flower"]
+          "words": ["ski-n", "button-n", "machine-n", "before-n"]
         },
         {
           "kind": "drill",
@@ -2490,23 +2341,43 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["cold", "drink", "drink-nai"],
-          "meaning": {
-            "id": "Tolong jangan minum minuman dingin.",
-            "en": "Please do not drink cold drinks."
-          },
+          "type": "L02",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["koto-dekiru", "ni-iku"],
+          "jp": "はい、みやじまへいきたいです",
           "choices": [
-            "つめたいのみものをのまないでください",
-            "つめたいなにかをのみたいです",
-            "しんぱいしないでください"
+            {
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
+            },
+            {
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
+            },
+            {
+              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+              "en": "I go to Miyajima to see the shrine."
+            }
           ],
           "answer": 0,
-          "key": "three-334-l04"
+          "key": "three-333-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
+          "words": ["phone-n"],
+          "meaning": {
+            "id": "telepon",
+            "en": "telephone"
+          },
+          "choices": ["でんわ", "きかい", "やきゅう"],
+          "answer": 0,
+          "key": "three-337-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["sakura"],
           "jp": "さくら",
           "choices": [
@@ -2524,29 +2395,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-338-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yes", "can-masu"],
-          "jp": "はい、できます",
-          "choices": [
-            {
-              "id": "Ya, bisa.",
-              "en": "Yes, you can."
-            },
-            {
-              "id": "Saya bisa memasak sendiri.",
-              "en": "I can cook by myself."
-            },
-            {
-              "id": "Teman saya bisa bermain gitar.",
-              "en": "My friend can play the guitar."
-            }
-          ],
-          "answer": 0,
-          "key": "three-343-l03"
+          "key": "three-336-l03"
         }
       ],
       "sessions": [
@@ -2586,34 +2435,33 @@
           ],
           "exercises": [
             "mae-listen",
-            "mae-read",
             "mae-meal-guided",
             "order-n-words",
             "three-265-l06",
+            "three-267-l09",
             "mae-sleep-guided",
+            "three-245-l02",
             "three-248-l03",
-            "three-256-l02",
-            "three-271-l06",
-            "three-257-l03",
-            "three-249-l02",
-            "three-255-l03"
+            "three-252-l02",
+            "three-250-l03",
+            "three-256-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "three-272-l06",
-            "three-282-l04",
+            "three-282-l09",
             "three-274-l06",
-            "three-285-l04",
+            "three-283-l04",
             "three-273-l06j",
+            "three-284-l04",
+            "three-275-l06j",
             "three-286-l04",
             "three-278-l06",
-            "three-289-l04",
-            "three-281-l06",
-            "three-291-l04",
-            "three-284-l06",
-            "three-292-l04"
+            "three-287-l04",
+            "three-279-l06j",
+            "three-290-l04"
           ]
         },
         {
@@ -2622,15 +2470,15 @@
             "three-316-l06",
             "three-325-l02",
             "three-318-l06",
+            "three-327-l03",
+            "three-317-l06j",
             "three-326-l04",
             "three-319-l06j",
-            "three-327-l03",
-            "three-320-l06",
             "three-331-l05",
             "three-328-l03",
-            "three-334-l04",
-            "three-338-l02",
-            "three-343-l03"
+            "three-333-l02",
+            "three-337-l04",
+            "three-336-l03"
           ]
         }
       ]
@@ -2690,6 +2538,26 @@
             [
               {
                 "pattern": "koto-dekiru",
+                "words": ["yes", "can-masu"],
+                "jp": "はい、できます",
+                "meaning": {
+                  "id": "Ya, bisa.",
+                  "en": "Yes, you can."
+                }
+              },
+              {
+                "pattern": "koto-dekiru",
+                "words": ["no", "cannot-masen"],
+                "jp": "いいえ、できません",
+                "meaning": {
+                  "id": "Tidak, tidak bisa.",
+                  "en": "No, you cannot."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-dekiru",
                 "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
                 "jp": "いちまんえんをつかうことができますか",
                 "meaning": {
@@ -2699,72 +2567,11 @@
               },
               {
                 "pattern": "koto-dekiru",
-                "words": ["yes", "can-masu"],
-                "jp": "はい、できます",
-                "meaning": {
-                  "id": "Ya, bisa.",
-                  "en": "Yes, you can."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-                "jp": "わたしはうみでおよぐことができます",
-                "meaning": {
-                  "id": "Saya bisa berenang di laut.",
-                  "en": "I can swim in the sea."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "koto-dekiru",
-              "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
-              "jp": "じぶんでりょうりをつくることができます",
-              "meaning": {
-                "id": "Saya bisa memasak sendiri.",
-                "en": "I can cook by myself."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "koto-dekiru",
                 "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
                 "jp": "じぶんでりょうりをつくることができます",
                 "meaning": {
                   "id": "Saya bisa memasak sendiri.",
                   "en": "I can cook by myself."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["hobby", "photo", "take-photo", "koto"],
-                "jp": "しゅみはしゃしんをとることです",
-                "meaning": {
-                  "id": "Hobi saya memotret.",
-                  "en": "My hobby is taking photos."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-                "jp": "わたしはうみでおよぐことができます",
-                "meaning": {
-                  "id": "Saya bisa berenang di laut.",
-                  "en": "I can swim in the sea."
                 }
               }
             ]
@@ -2809,24 +2616,28 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "take-off-nakutemo"],
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Ya, tidak perlu dilepas.",
-            "en": "Yes, you do not have to take them off."
+            "id": "Di sini tidak perlu melepas sepatu.",
+            "en": "You do not have to take off your shoes here."
           },
-          "tokens": ["はい、", "ぬがなくても", "いいです"],
+          "tokens": ["ここ", "で", "くつ", "を", "ぬがなくても", "いいです"],
           "distractors": ["ギター"],
+          "alternatives": [["くつ", "を", "ここ", "で", "ぬがなくても", "いいです"]],
           "key": "four-369-l06"
         },
         {
           "key": "four-371-l05",
           "kind": "match",
-          "words": ["push-v", "use-v", "borrow-v", "lend-v"]
+          "words": ["not-know", "push-v", "use-v", "borrow-v"]
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["no", "cannot-masen"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["koto-dekiru", null],
           "jp": "いいえ、できません",
           "choices": [
             {
@@ -2834,12 +2645,12 @@
               "en": "No, you cannot."
             },
             {
-              "id": "Saya bisa memasak sendiri.",
-              "en": "I can cook by myself."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             },
             {
-              "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-              "en": "Can I use a ten-thousand-yen bill?"
+              "id": "Belum.",
+              "en": "No, not yet."
             }
           ],
           "answer": 0,
@@ -2870,19 +2681,22 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shoes", "take-off-nai"],
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Tidak melepas sepatu.",
-            "en": "Not taking off shoes."
+            "id": "Apakah tidak perlu melepas sepatu?",
+            "en": "Do I not need to take off my shoes?"
           },
-          "tokens": ["くつ", "を", "ぬがない"],
-          "distractors": ["ギター"],
+          "tokens": ["くつ", "を", "ぬがなくても", "いいですか"],
+          "distractors": ["こと"],
           "key": "four-375-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["no", "cannot-masen"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["koto-dekiru", null],
           "jp": "いいえ、できません",
           "choices": [
             {
@@ -2890,12 +2704,12 @@
               "en": "No, you cannot."
             },
             {
-              "id": "Saya bisa memasak sendiri.",
-              "en": "I can cook by myself."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             },
             {
-              "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-              "en": "Can I use a ten-thousand-yen bill?"
+              "id": "Belum.",
+              "en": "No, not yet."
             }
           ],
           "answer": 0,
@@ -2904,70 +2718,73 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["cannot-masen"],
-          "jp": "できません",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "koto-dekiru"],
+          "jp": "はい、はらわなくてもいいです",
           "choices": [
             {
-              "id": "tidak bisa (sopan)",
-              "en": "cannot (polite)"
+              "id": "Ya, tidak perlu membayar.",
+              "en": "Yes, you do not need to pay."
             },
             {
-              "id": "bisa (sopan)",
-              "en": "can (polite)"
+              "id": "Apakah tidak perlu membayar?",
+              "en": "Do I not need to pay?"
             },
             {
-              "id": "tidak tahu",
-              "en": "do not know"
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             }
           ],
           "answer": 0,
-          "key": "four-377-l03"
+          "key": "four-374-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["no", "cannot-masen"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["koto-dekiru", null],
           "meaning": {
             "id": "Tidak, tidak bisa.",
             "en": "No, you cannot."
           },
-          "choices": [
-            "いいえ、できません",
-            "じぶんでりょうりをつくることができます",
-            "いちまんえんをつかうことができますか"
-          ],
+          "choices": ["いいえ、できません", "はい、できます", "いいえ、まだです"],
           "answer": 0,
           "key": "four-397-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["money", "pay-nakutemo"],
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Apakah tidak perlu membayar?",
-            "en": "Do I not need to pay?"
+            "id": "Ya, tidak perlu dilepas.",
+            "en": "Yes, you do not have to take them off."
           },
-          "tokens": ["おかね", "を", "はらわなくても", "いいですか"],
-          "distractors": ["できます"],
+          "tokens": ["はい、", "ぬがなくても", "いいです"],
+          "distractors": ["ギター"],
           "key": "four-398-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
-          "jp": "いちまんえんをつかうことができますか",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["koto-dekiru", "ni-iku"],
+          "jp": "はい、みやじまへいきたいです",
           "choices": [
             {
-              "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-              "en": "Can I use a ten-thousand-yen bill?"
+              "id": "Ya, saya ingin pergi ke Miyajima.",
+              "en": "Yes, I want to go to Miyajima."
             },
             {
-              "id": "Tidak, tidak bisa.",
-              "en": "No, you cannot."
+              "id": "Ya, bisa.",
+              "en": "Yes, you can."
             },
             {
-              "id": "Saya bisa memasak sendiri.",
-              "en": "I can cook by myself."
+              "id": "Saya pergi ke Miyajima untuk melihat kuil.",
+              "en": "I go to Miyajima to see the shrine."
             }
           ],
           "answer": 0,
@@ -2976,20 +2793,22 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-          "jp": "わたしはうみでおよぐことができます",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "koto-dekiru"],
+          "jp": "いいえ、しりません",
           "choices": [
             {
-              "id": "Saya bisa berenang di laut.",
-              "en": "I can swim in the sea."
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
+            },
+            {
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
             },
             {
               "id": "Tidak, tidak bisa.",
               "en": "No, you cannot."
-            },
-            {
-              "id": "Saya bisa memasak sendiri.",
-              "en": "I can cook by myself."
             }
           ],
           "answer": 0,
@@ -3022,13 +2841,13 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "pay-nakutemo"],
+          "words": ["shoes", "take-off-nai"],
           "meaning": {
-            "id": "Ya, tidak perlu membayar.",
-            "en": "Yes, you do not need to pay."
+            "id": "Tidak melepas sepatu.",
+            "en": "Not taking off shoes."
           },
-          "tokens": ["はい、", "はらわなくても", "いいです"],
-          "distractors": ["できません"],
+          "tokens": ["くつ", "を", "ぬがない"],
+          "distractors": ["ギター"],
           "key": "four-402-l06"
         },
         {
@@ -3056,20 +2875,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
-          "jp": "しゅみはサッカーをみることです",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "koto-dekiru"],
+          "jp": "いいえ、しりません",
           "choices": [
             {
-              "id": "Hobi saya menonton sepak bola.",
-              "en": "My hobby is watching soccer."
+              "id": "Tidak, saya tidak tahu.",
+              "en": "No, I do not know."
             },
             {
-              "id": "Hobi saya menggambar.",
-              "en": "My hobby is drawing pictures."
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
             },
             {
-              "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-              "en": "Can I use a ten-thousand-yen bill?"
+              "id": "Tidak, tidak bisa.",
+              "en": "No, you cannot."
             }
           ],
           "answer": 0,
@@ -3078,15 +2899,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "can-masu"],
+          "words": ["sleep-v", "before-n", "book", "read-masu"],
+          "trains": "mae-ni",
+          "choiceTrains": ["mae-ni", "nakereba"],
           "meaning": {
-            "id": "Ya, bisa.",
-            "en": "Yes, you can."
+            "id": "Sebelum tidur saya membaca buku.",
+            "en": "Before going to bed, I read a book."
           },
           "choices": [
-            "はい、できます",
-            "いいえ、できません",
-            "いちまんえんをつかうことができますか"
+            "ねるまえにほんをよみます",
+            "きっぷをかうまえにこのボタンをおします",
+            "あしたまでにほんをかえさなければなりません"
           ],
           "answer": 0,
           "key": "four-401-l04"
@@ -3094,23 +2917,37 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shinkansen", "bus", "fast-a"],
+          "words": ["money", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Shinkansen lebih cepat daripada bus.",
-            "en": "The shinkansen is faster than the bus."
+            "id": "Apakah tidak perlu membayar?",
+            "en": "Do I not need to pay?"
           },
-          "tokens": ["しんかんせん", "は", "バス", "より", "はやい", "です"],
+          "tokens": ["おかね", "を", "はらわなくても", "いいですか"],
           "distractors": ["できます"],
           "key": "four-405-l06"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["can-v"],
-          "jp": "できる",
-          "choices": ["できる", "あつめる", "わすれる"],
+          "type": "L03",
+          "words": ["can-masu"],
+          "jp": "できます",
+          "choices": [
+            {
+              "id": "bisa (sopan)",
+              "en": "can (polite)"
+            },
+            {
+              "id": "tidak bisa (sopan)",
+              "en": "cannot (polite)"
+            },
+            {
+              "id": "sedang membaca",
+              "en": "is reading"
+            }
+          ],
           "answer": 0,
-          "key": "four-439-l02j"
+          "key": "four-436-l03"
         }
       ],
       "sessions": [
@@ -3118,7 +2955,6 @@
           "cards": [],
           "exercises": [
             "mix-listen",
-            "mix-read",
             "can-transfer",
             "four-369-l06",
             "four-371-l05",
@@ -3128,7 +2964,7 @@
             "four-375-l06",
             "mae-transfer",
             "four-370-l02",
-            "four-377-l03"
+            "four-374-l03"
           ]
         },
         {
@@ -3145,7 +2981,7 @@
             "four-440-l03",
             "four-401-l04",
             "four-405-l06",
-            "four-439-l02j"
+            "four-436-l03"
           ]
         }
       ]
@@ -3243,6 +3079,26 @@
             [
               {
                 "pattern": "koto-dekiru",
+                "words": ["no", "cannot-masen"],
+                "jp": "いいえ、できません",
+                "meaning": {
+                  "id": "Tidak, tidak bisa.",
+                  "en": "No, you cannot."
+                }
+              },
+              {
+                "pattern": "koto-dekiru",
+                "words": ["yes", "can-masu"],
+                "jp": "はい、できます",
+                "meaning": {
+                  "id": "Ya, bisa.",
+                  "en": "Yes, you can."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "koto-dekiru",
                 "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
                 "jp": "いちまんえんをつかうことができますか",
                 "meaning": {
@@ -3252,22 +3108,11 @@
               },
               {
                 "pattern": "koto-dekiru",
-                "words": ["no", "cannot-masen"],
-                "jp": "いいえ、できません",
+                "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
+                "jp": "じぶんでりょうりをつくることができます",
                 "meaning": {
-                  "id": "Tidak, tidak bisa.",
-                  "en": "No, you cannot."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "koto-dekiru",
-                "words": ["self", "sea", "swim-v", "koto", "can-masu"],
-                "jp": "わたしはうみでおよぐことができます",
-                "meaning": {
-                  "id": "Saya bisa berenang di laut.",
-                  "en": "I can swim in the sea."
+                  "id": "Saya bisa memasak sendiri.",
+                  "en": "I can cook by myself."
                 }
               }
             ]
@@ -3276,32 +3121,53 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kanji-n", "hiragana-n", "difficult-a"],
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
           "meaning": {
-            "id": "Kanji lebih sulit daripada hiragana.",
-            "en": "Kanji is more difficult than hiragana."
+            "id": "Ya, tidak perlu membayar.",
+            "en": "Yes, you do not need to pay."
           },
-          "tokens": ["かんじ", "は", "ひらがな", "より", "むずかしい", "です"],
-          "distractors": ["ピアノ"],
+          "tokens": ["はい、", "はらわなくても", "いいです"],
+          "distractors": ["できません"],
           "key": "palm-441-l06"
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["koto-dekiru", "ni-iku"],
+          "meaning": {
+            "id": "Ya, saya ingin pergi ke Miyajima.",
+            "en": "Yes, I want to go to Miyajima."
+          },
+          "choices": [
+            "はい、みやじまへいきたいです",
+            "はい、できます",
+            "みやじまへじんじゃをみにいきます"
+          ],
+          "answer": 0,
+          "key": "palm-443-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["hobby", "what"],
-          "jp": "しゅみはなんですか",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "nakutemo"],
+          "jp": "はい、しっています",
           "choices": [
             {
-              "id": "Apa hobimu?",
-              "en": "What is your hobby?"
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
             },
             {
-              "id": "Hobi saya menggambar.",
-              "en": "My hobby is drawing pictures."
+              "id": "Saya tahu daerah dekat stasiun ini.",
+              "en": "I know the area near this station."
             },
             {
-              "id": "Hobi saya menonton sepak bola.",
-              "en": "My hobby is watching soccer."
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             }
           ],
           "answer": 0,
@@ -3309,49 +3175,36 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["friend", "guitar", "play-inst", "koto", "can-masu"],
-          "meaning": {
-            "id": "Teman saya bisa bermain gitar.",
-            "en": "My friend can play the guitar."
-          },
-          "choices": [
-            "ともだちはギターをひくことができます",
-            "いいえ、できません",
-            "いちまんえんをつかうことができますか"
-          ],
-          "answer": 0,
-          "key": "palm-443-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "bag", "that-n", "heavy-a"],
+          "words": ["shinkansen", "bus", "fast-a"],
+          "trains": "yori",
           "meaning": {
-            "id": "Tas ini lebih berat daripada tas itu.",
-            "en": "This bag is heavier than that bag."
+            "id": "Shinkansen lebih cepat daripada bus.",
+            "en": "The shinkansen is faster than the bus."
           },
-          "tokens": ["この", "かばん", "は", "その", "かばん", "より", "おもい", "です"],
-          "distractors": ["ギター"],
+          "tokens": ["しんかんせん", "は", "バス", "より", "はやい", "です"],
+          "distractors": ["できます"],
           "key": "palm-445-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yes", "can-masu"],
-          "jp": "はい、できます",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "nakutemo"],
+          "jp": "ここにはいってもいいですか",
           "choices": [
             {
-              "id": "Ya, bisa.",
-              "en": "Yes, you can."
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
             },
             {
-              "id": "Tidak, tidak bisa.",
-              "en": "No, you cannot."
+              "id": "Bolehkah saya meminjam buku ini?",
+              "en": "May I borrow this book?"
             },
             {
-              "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-              "en": "Can I use a ten-thousand-yen bill?"
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             }
           ],
           "answer": 0,
@@ -3359,59 +3212,52 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["meal-n", "before-n", "medicine", "drink-masu"],
-          "jp": "しょくじのまえにくすりをのみます",
-          "choices": [
-            {
-              "id": "Sebelum makan saya minum obat.",
-              "en": "Before a meal, I take medicine."
-            },
-            {
-              "id": "Sebelum membeli tiket, tekan tombol ini.",
-              "en": "Before buying a ticket, press this button."
-            },
-            {
-              "id": "Sebelum tidur saya membaca buku.",
-              "en": "Before going to bed, I read a book."
-            }
-          ],
+          "type": "L04",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "koto-dekiru"],
+          "meaning": {
+            "id": "Tidak, saya tidak tahu.",
+            "en": "No, I do not know."
+          },
+          "choices": ["いいえ、しりません", "はい、しっています", "いいえ、できません"],
           "answer": 0,
-          "key": "palm-448-l03"
+          "key": "palm-447-l04"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hobby", "what"],
-          "meaning": {
-            "id": "Apa hobimu?",
-            "en": "What is your hobby?"
-          },
+          "type": "L03",
+          "words": ["no", "dame-na"],
+          "choiceTrains": [null, "koto-dekiru"],
+          "jp": "いいえ、だめです",
           "choices": [
-            "しゅみはなんですか",
-            "しゅみはえをかくことです",
-            "しゅみはサッカーをみることです"
+            {
+              "id": "Tidak, tidak boleh.",
+              "en": "No, that is not allowed."
+            },
+            {
+              "id": "Belum.",
+              "en": "No, not yet."
+            },
+            {
+              "id": "Tidak, tidak bisa.",
+              "en": "No, you cannot."
+            }
           ],
           "answer": 0,
-          "key": "palm-459-l04"
+          "key": "palm-452-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["summer", "winter", "dochira", "like-na"],
+          "words": ["kanji-n", "hiragana-n", "difficult-a"],
+          "trains": "yori",
           "meaning": {
-            "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
-            "en": "Between summer and winter, which do you like better?"
+            "id": "Kanji lebih sulit daripada hiragana.",
+            "en": "Kanji is more difficult than hiragana."
           },
-          "tokens": ["なつ", "と", "ふゆ", "と", "どちら", "が", "すき", "ですか"],
-          "distractors": ["できます"],
-          "alternatives": [
-            ["なつ", "と", "どちら", "が", "ふゆ", "と", "すき", "ですか"],
-            ["ふゆ", "と", "なつ", "と", "どちら", "が", "すき", "ですか"],
-            ["ふゆ", "と", "どちら", "が", "なつ", "と", "すき", "ですか"],
-            ["どちら", "が", "なつ", "と", "ふゆ", "と", "すき", "ですか"],
-            ["どちら", "が", "ふゆ", "と", "なつ", "と", "すき", "ですか"]
-          ],
+          "tokens": ["かんじ", "は", "ひらがな", "より", "むずかしい", "です"],
+          "distractors": ["ピアノ"],
           "key": "palm-449-l06"
         }
       ],
@@ -3422,14 +3268,14 @@
             "palm-can",
             "palm-listen",
             "palm-441-l06",
-            "palm-444-l03",
             "palm-443-l04",
+            "palm-444-l03",
             "palm-hobby",
             "palm-445-l06",
             "palm-446-l02",
-            "palm-448-l03",
+            "palm-447-l04",
             "palm-mae",
-            "palm-459-l04",
+            "palm-452-l03",
             "palm-449-l06"
           ]
         }
@@ -3530,6 +3376,26 @@
             [
               {
                 "pattern": "shumi-koto",
+                "words": ["hobby", "picture-n", "write-v", "koto"],
+                "jp": "しゅみはえをかくことです",
+                "meaning": {
+                  "id": "Hobi saya menggambar.",
+                  "en": "My hobby is drawing pictures."
+                }
+              },
+              {
+                "pattern": "shumi-koto",
+                "words": ["hobby", "soccer", "watch-v", "koto"],
+                "jp": "しゅみはサッカーをみることです",
+                "meaning": {
+                  "id": "Hobi saya menonton sepak bola.",
+                  "en": "My hobby is watching soccer."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "shumi-koto",
                 "words": ["hobby", "what"],
                 "jp": "しゅみはなんですか",
                 "meaning": {
@@ -3544,17 +3410,6 @@
                 "meaning": {
                   "id": "Hobi saya mengumpulkan prangko.",
                   "en": "My hobby is collecting stamps."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "shumi-koto",
-                "words": ["hobby", "picture-n", "write-v", "koto"],
-                "jp": "しゅみはえをかくことです",
-                "meaning": {
-                  "id": "Hobi saya menggambar.",
-                  "en": "My hobby is drawing pictures."
                 }
               }
             ]
@@ -3593,15 +3448,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "nakutemo"],
           "meaning": {
-            "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-            "en": "Can I use a ten-thousand-yen bill?"
+            "id": "Ya, saya tahu.",
+            "en": "Yes, I know."
           },
           "choices": [
-            "いちまんえんをつかうことができますか",
-            "いいえ、できません",
-            "じぶんでりょうりをつくることができます"
+            "はい、しっています",
+            "このえきのちかくをしっています",
+            "はい、ぬがなくてもいいです"
           ],
           "answer": 0,
           "key": "review-473-l04"
@@ -3609,32 +3466,35 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["winter", "hou", "like-na"],
+          "words": ["this-n", "bag", "that-n", "heavy-a"],
+          "trains": "yori",
           "meaning": {
-            "id": "Saya lebih suka musim dingin.",
-            "en": "I like winter better."
+            "id": "Tas ini lebih berat daripada tas itu.",
+            "en": "This bag is heavier than that bag."
           },
-          "tokens": ["ふゆ", "の", "ほう", "が", "すき", "です"],
-          "distractors": ["ピアノ"],
+          "tokens": ["この", "かばん", "は", "その", "かばん", "より", "おもい", "です"],
+          "distractors": ["ギター"],
           "key": "review-475-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["cold", "drink", "drink-nai"],
-          "jp": "つめたいのみものをのまないでください",
+          "words": ["here", "enter-te"],
+          "trains": "temoii",
+          "choiceTrains": ["temoii", "nakutemo"],
+          "jp": "ここにはいってもいいですか",
           "choices": [
             {
-              "id": "Tolong jangan minum minuman dingin.",
-              "en": "Please do not drink cold drinks."
+              "id": "Bolehkah saya masuk ke sini?",
+              "en": "May I enter here?"
             },
             {
-              "id": "Tolong jangan menyentuh bunga sakura.",
-              "en": "Please do not touch the cherry blossoms."
+              "id": "Bolehkah saya memakai pena ini?",
+              "en": "May I use this pen?"
             },
             {
-              "id": "Saya ingin minum sesuatu yang dingin.",
-              "en": "I want to drink something cold."
+              "id": "Di sini tidak perlu melepas sepatu.",
+              "en": "You do not have to take off your shoes here."
             }
           ],
           "answer": 0,
@@ -3642,49 +3502,59 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["can-masu"],
-          "jp": "できます",
+          "type": "L02",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "nakutemo"],
+          "jp": "はい、しっています",
           "choices": [
             {
-              "id": "bisa (sopan)",
-              "en": "can (polite)"
+              "id": "Ya, saya tahu.",
+              "en": "Yes, I know."
             },
             {
-              "id": "tidak bisa (sopan)",
-              "en": "cannot (polite)"
+              "id": "Saya tahu daerah dekat stasiun ini.",
+              "en": "I know the area near this station."
             },
             {
-              "id": "sedang membaca",
-              "en": "is reading"
+              "id": "Ya, tidak perlu dilepas.",
+              "en": "Yes, you do not have to take them off."
             }
           ],
           "answer": 0,
-          "key": "review-478-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this-n", "room", "narrow-a", "bright-a"],
-          "meaning": {
-            "id": "Kamar ini sempit, tetapi terang.",
-            "en": "This room is small, but bright."
-          },
-          "tokens": ["この", "へや", "は", "せまい", "ですが、", "あかるい", "です"],
-          "distractors": ["できる"],
-          "key": "review-482-l06"
+          "key": "review-474-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["piano"],
+          "words": ["cannot-masen"],
           "meaning": {
-            "id": "piano",
-            "en": "piano"
+            "id": "tidak bisa (sopan)",
+            "en": "cannot (polite)"
           },
-          "choices": ["ピアノ", "でんわ", "サッカー"],
+          "choices": ["できません", "できます", "しりません"],
           "answer": 0,
-          "key": "review-484-l04"
+          "key": "review-477-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["summer", "winter", "dochira", "like-na"],
+          "trains": "dochira",
+          "meaning": {
+            "id": "Antara musim panas dan musim dingin, mana yang lebih kamu suka?",
+            "en": "Between summer and winter, which do you like better?"
+          },
+          "tokens": ["なつ", "と", "ふゆ", "と", "どちら", "が", "すき", "ですか"],
+          "distractors": ["できます"],
+          "alternatives": [
+            ["なつ", "と", "どちら", "が", "ふゆ", "と", "すき", "ですか"],
+            ["ふゆ", "と", "なつ", "と", "どちら", "が", "すき", "ですか"],
+            ["ふゆ", "と", "どちら", "が", "なつ", "と", "すき", "ですか"],
+            ["どちら", "が", "なつ", "と", "ふゆ", "と", "すき", "ですか"],
+            ["どちら", "が", "ふゆ", "と", "なつ", "と", "すき", "ですか"]
+          ],
+          "key": "review-482-l06"
         }
       ],
       "sessions": [
@@ -3701,12 +3571,12 @@
             "review-words-pay-n",
             "review-hobby",
             "review-words-hobby-n",
-            "review-478-l03",
+            "review-474-l02",
             "review-words-sports-n",
-            "review-482-l06",
+            "review-477-l04",
             "review-mae",
             "review-words-order-n",
-            "review-484-l04"
+            "review-482-l06"
           ]
         }
       ]
