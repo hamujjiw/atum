@@ -400,6 +400,60 @@ export function giveaway(exercise, index) {
   return missing.length ? `kata isi hanya di jawaban: ${missing.join(', ')}` : null
 }
 
+// Akhiran sopan dengan sangkal (neg) dan kala (lampau); bahasa Indonesia tidak menandai kala, jadi pengecoh yang hanya
+// beda kala dari jawabannya ikut benar, kecuali arti jawabannya punya penanda waktu yang tegas.
+const TENSE_ENDINGS = [
+  ['ませんでした', true, true],
+  ['ました', false, true],
+  ['ません', true, false],
+  ['ます', false, false],
+  ['くなかったです', true, true],
+  ['かったです', false, true],
+  ['くないです', true, false],
+  ['いです', false, false],
+  ['じゃなかったです', true, true],
+  ['でした', false, true],
+  ['じゃないです', true, false],
+  ['です', false, false],
+]
+const PAST_MARK = /\b(kemarin|tadi|sudah|dulu|pernah|lalu|telah|waktu itu|baru saja)\b/i
+const NOW_MARK = /\b(besok|nanti|sekarang|akan)\b/i
+
+/** Semua cara membaca akhiran kalimat: [pangkal, sangkal, lampau]. */
+function tenseParses(jp) {
+  const body = jp.replace(/[。？?！!]+$/u, '').replace(/か$/u, '')
+  return TENSE_ENDINGS.filter(
+    ([ending]) => body.endsWith(ending) && body.length > ending.length,
+  ).map(([ending, negative, past]) => [body.slice(0, -ending.length), negative, past])
+}
+
+/** Dua kalimat yang sama kecuali kalanya (sangkal sama), atau null; hasilnya kala jawaban (true = lampau). */
+export function tenseTwin(answer, other) {
+  for (const [stem, negative, past] of tenseParses(answer))
+    for (const [stem2, negative2, past2] of tenseParses(other))
+      if (stem === stem2 && negative === negative2 && past !== past2) return { past }
+  return null
+}
+
+/** Arti jawaban punya penanda waktu tegas yang cocok dengan kalanya. */
+export const tenseMarked = (meaning, past) => (past ? PAST_MARK : NOW_MARK).test(meaning ?? '')
+
+/** G44 poin 3: pengecoh yang hanya beda kala dari jawaban, tanpa penanda waktu di arti jawaban. */
+export function tenseOnly(exercise, index) {
+  const options = optionLines(exercise, index)
+  if (!options || options.length < 2) return null
+  const answer = options[0]
+  for (const lines of options.slice(1))
+    for (const [i, line] of lines.entries()) {
+      // Dialog dibandingkan per kalimat; pilihan arti cukup salah satu kalimatnya.
+      const target = answer.length > 1 ? answer[i] : answer[0]
+      if (!target?.jp || !line?.jp) continue
+      const twin = tenseTwin(target.jp, line.jp)
+      if (twin && !tenseMarked(target.meaning?.id, twin.past)) return `${target.jp} / ${line.jp}`
+    }
+  return null
+}
+
 /** Semua soal sesi Paw beserta Paw-nya. */
 export function* sessionQuestions(paws) {
   for (const paw of paws) {
@@ -422,7 +476,7 @@ export function checkG44(paws = loadPaws()) {
   const given = []
   for (const q of sessionQuestions(paws)) {
     // Poin 3 berlaku di semua Paw, termasuk Paw 1 sampai 6.
-    const reason = giveaway(q.exercise, index)
+    const reason = giveaway(q.exercise, index) ?? tenseOnly(q.exercise, index)
     if (reason) given.push({ ...q, reason })
     if (q.paw <= WINDOW) continue
     if (freshest(q.exercise, index) < q.paw - WINDOW) stale.push(q)

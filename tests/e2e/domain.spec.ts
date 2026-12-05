@@ -2340,3 +2340,22 @@ test('G44 poin 3: jawaban yang ketahuan dari satu kata ditolak, varian bentuk ak
   expect(reasons.subject).toMatch(/pokok kalimat/)
   expect(reasons.content).toMatch(/port/)
 })
+
+test('G44 poin 3: pengecoh yang hanya beda kala ditolak kecuali arti jawaban menandai waktunya', async () => {
+  const checker = '../../scripts/check-g44.mjs'
+  const { tenseTwin, tenseMarked } = await import(/* @vite-ignore */ checker)
+  // じゃないです ↔ じゃなかったです: sangkal sama, kala beda.
+  expect(tenseTwin('てんきははれじゃなかったです', 'てんきははれじゃないです')).toEqual({
+    past: true,
+  })
+  expect(tenseTwin('ことばのいみがわかります', 'ことばのいみがわかりました')).toEqual({
+    past: false,
+  })
+  // Beda sangkal bukan kembaran kala.
+  expect(tenseTwin('りんごをたべます', 'りんごをたべません')).toBeNull()
+  // "Cuacanya tidak cerah." tidak menandai kala; "Kemarin cuacanya tidak cerah." menandai lampau.
+  expect(tenseMarked('Cuacanya tidak cerah.', true)).toBe(false)
+  expect(tenseMarked('Kemarin cuacanya tidak cerah.', true)).toBe(true)
+  expect(tenseMarked('Walaupun lelah, saya belajar setiap hari.', false)).toBe(false)
+  expect(tenseMarked('Besok saya pergi ke Miyajima.', false)).toBe(true)
+})

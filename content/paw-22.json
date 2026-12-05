@@ -462,17 +462,17 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["katakana-n", "name", "write-masu"],
+          "words": ["hiragana-n", "name", "write-masu"],
           "trains": "de-lang",
           "meaning": {
-            "id": "Saya menulis nama dengan katakana.",
-            "en": "I write my name in katakana."
+            "id": "Saya menulis nama dengan hiragana.",
+            "en": "I write my name in hiragana."
           },
-          "before": "カタカナ",
+          "before": "ひらがな",
           "after": "なまえをかきます",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
@@ -598,17 +598,18 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L09",
           "words": ["katakana-n", "name", "write-masu"],
           "trains": "de-lang",
           "meaning": {
             "id": "Saya menulis nama dengan katakana.",
             "en": "I write my name in katakana."
           },
-          "tokens": ["カタカナ", "で", "なまえ", "を", "かきます"],
-          "distractors": ["はたらきます"],
-          "alternatives": [["なまえ", "を", "カタカナ", "で", "かきます"]],
-          "key": "one-23-l06"
+          "before": "カタカナ",
+          "after": "なまえをかきます",
+          "choices": ["で", "は", "も"],
+          "answer": 0,
+          "key": "one-18-l09"
         },
         {
           "kind": "drill",
@@ -643,71 +644,37 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["company"],
-          "meaning": {
-            "id": "perusahaan",
-            "en": "company"
-          },
-          "choices": ["かいしゃ", "おばあさん", "しゃちょう"],
-          "answer": 0,
-          "key": "one-53-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["friend", "english-lang", "speak-masu"],
           "trains": "de-lang",
+          "choiceTrains": ["ni-learn", "de-lang"],
           "meaning": {
             "id": "Saya berbicara bahasa Inggris dengan teman.",
             "en": "I speak in English with my friend."
           },
-          "tokens": ["ともだち", "と", "えいご", "で", "はなします"],
-          "distractors": ["アルバイト"],
-          "alternatives": [["えいご", "で", "ともだち", "と", "はなします"]],
-          "key": "one-44-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["shop", "customer", "many", "iru-masu"],
-          "meaning": {
-            "id": "Di toko ada banyak pelanggan.",
-            "en": "There are many customers at the shop."
-          },
-          "before": "みせ",
-          "after": "おきゃくさんがたくさんいます",
-          "choices": ["に", "は", "も"],
+          "choices": [
+            "ともだちとえいごではなします",
+            "ともだちにえいごをおしえます",
+            "ひらがなでなまえをかきます"
+          ],
           "answer": 0,
-          "key": "one-52-l09"
+          "key": "one-50-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self", "japanese-lang", "little", "understand-masu"],
-          "trains": "wakaru",
+          "words": ["shop", "customer", "many", "iru-masu"],
+          "jp": "みせにおきゃくさんがたくさんいます",
           "meaning": {
-            "id": "Saya sedikit mengerti bahasa Jepang.",
-            "en": "I understand a little Japanese."
+            "id": "Di toko ada banyak pelanggan.",
+            "en": "There are many customers at the shop."
           },
-          "tokens": ["わたし", "は", "にほんご", "が", "すこし", "わかります"],
-          "distractors": ["アルバイト"],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["father", "company", "work-masu"],
-          "meaning": {
-            "id": "Ayah saya bekerja di perusahaan.",
-            "en": "My father works at a company."
-          },
-          "choices": [
-            "ちちはかいしゃではたらきます",
-            "ちちはかいしゃではたらきません",
-            "ちちはかいしゃではたらきました"
+          "decoys": [
+            {
+              "id": "kerja paruh waktu",
+              "en": "part-time job"
+            }
           ],
-          "answer": 0,
-          "key": "one-50-l04"
+          "key": "one-45-l06j"
         },
         {
           "kind": "drill",
@@ -728,30 +695,26 @@
           "type": "L06",
           "words": ["katakana-n", "name", "write-masu"],
           "trains": "de-lang",
-          "jp": "カタカナでなまえをかきます",
           "meaning": {
             "id": "Saya menulis nama dengan katakana.",
             "en": "I write my name in katakana."
           },
-          "decoys": [
-            {
-              "id": "kepala toko, manajer",
-              "en": "shop manager"
-            }
-          ],
-          "key": "one-47-l06j"
+          "tokens": ["カタカナ", "で", "なまえ", "を", "かきます"],
+          "distractors": ["はたらきます"],
+          "alternatives": [["なまえ", "を", "カタカナ", "で", "かきます"]],
+          "key": "one-46-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["office-worker"],
+          "words": ["company"],
           "meaning": {
-            "id": "karyawan perusahaan",
-            "en": "office worker"
+            "id": "perusahaan",
+            "en": "company"
           },
-          "choices": ["かいしゃいん", "おばあさん", "てんちょう"],
+          "choices": ["かいしゃ", "おばあさん", "しゃちょう"],
           "answer": 0,
-          "key": "one-57-l04"
+          "key": "one-53-l04"
         },
         {
           "kind": "drill",
@@ -767,6 +730,49 @@
           "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "one-60-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "english-lang", "speak-masu"],
+          "trains": "de-lang",
+          "meaning": {
+            "id": "Saya berbicara bahasa Inggris dengan teman.",
+            "en": "I speak in English with my friend."
+          },
+          "tokens": ["ともだち", "と", "えいご", "で", "はなします"],
+          "distractors": ["アルバイト"],
+          "alternatives": [["えいご", "で", "ともだち", "と", "はなします"]],
+          "key": "one-44-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "i-past"],
+          "meaning": {
+            "id": "Apakah kemarin hujan?",
+            "en": "Did it rain yesterday?"
+          },
+          "choices": ["きのうはあめでしたか", "きのうはあめでした", "きのうはさむくなかったです"],
+          "answer": 0,
+          "key": "one-54-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["yesterday", "hot-past"],
+          "trains": "i-past",
+          "meaning": {
+            "id": "Kemarin panas.",
+            "en": "Yesterday was hot."
+          },
+          "before": "きのう",
+          "after": "あつかったです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-64-l09"
         },
         {
           "kind": "drill",
@@ -790,17 +796,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["friend", "english-lang", "speak-masu"],
-          "trains": "de-lang",
-          "choiceTrains": ["de-lang", "ni-learn"],
+          "words": ["yesterday", "rain"],
+          "trains": "janakatta",
+          "choiceTrains": ["masendeshita", "deshita"],
           "meaning": {
-            "id": "Saya berbicara bahasa Inggris dengan teman.",
-            "en": "I speak in English with my friend."
+            "id": "Kemarin tidak hujan.",
+            "en": "It didn't rain yesterday."
           },
           "choices": [
-            "ともだちとえいごではなします",
-            "カタカナでなまえをかきます",
-            "ともだちにえいごをおしえます"
+            "きのうはあめじゃなかったです",
+            "きのうがっこうにいきませんでした",
+            "きのうはあめでしたか"
           ],
           "answer": 0,
           "key": "one-101-l04"
@@ -808,19 +814,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["shop", "customer", "many", "iru-masu"],
-          "jp": "みせにおきゃくさんがたくさんいます",
+          "words": ["self", "japanese-lang", "little", "understand-masu"],
+          "trains": "wakaru",
           "meaning": {
-            "id": "Di toko ada banyak pelanggan.",
-            "en": "There are many customers at the shop."
+            "id": "Saya sedikit mengerti bahasa Jepang.",
+            "en": "I understand a little Japanese."
           },
-          "decoys": [
-            {
-              "id": "kerja paruh waktu",
-              "en": "part-time job"
-            }
-          ],
-          "key": "one-92-l06j"
+          "tokens": ["わたし", "は", "にほんご", "が", "すこし", "わかります"],
+          "distractors": ["アルバイト"],
+          "key": "one-93-l06"
         },
         {
           "kind": "drill",
@@ -833,35 +835,52 @@
           },
           "tokens": ["かんじ", "が", "あまり", "わかりません"],
           "distractors": ["しごと"],
-          "key": "one-93-l06"
+          "key": "one-95-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["this-n", "town", "not-quiet"],
-          "trains": "adj-neg",
+          "words": ["why", "okonomiyaki", "like-na"],
+          "trains": "kara-why",
           "meaning": {
-            "id": "Kota ini tidak sepi.",
-            "en": "This town is not quiet."
+            "id": "Mengapa kamu suka okonomiyaki?",
+            "en": "Why do you like okonomiyaki?"
           },
-          "before": "このまち",
-          "after": "しずかじゃないです",
-          "choices": ["は", "の", "に"],
+          "before": "どうしておこのみやき",
+          "after": "すきですか",
+          "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-111-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["japanese-lang", "understand-masu"],
+          "words": ["self", "japanese-lang", "little", "understand-masu"],
           "trains": "wakaru",
+          "jp": "わたしはにほんごがすこしわかります",
           "meaning": {
-            "id": "Apakah kamu mengerti bahasa Jepang?",
-            "en": "Do you understand Japanese?"
+            "id": "Saya sedikit mengerti bahasa Jepang.",
+            "en": "I understand a little Japanese."
           },
-          "tokens": ["にほんご", "が", "わかります", "か"],
-          "distractors": ["かいしゃいん"],
-          "key": "one-95-l06"
+          "decoys": [
+            {
+              "id": "kerja paruh waktu",
+              "en": "part-time job"
+            }
+          ],
+          "key": "one-94-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["speak-masu"],
+          "meaning": {
+            "id": "berbicara (sopan)",
+            "en": "speak (polite)"
+          },
+          "choices": ["はなします", "はたらきます", "かいます"],
+          "answer": 0,
+          "key": "one-105-l04"
         },
         {
           "kind": "drill",
@@ -886,18 +905,6 @@
           ],
           "answer": 0,
           "key": "one-100-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["speak-masu"],
-          "meaning": {
-            "id": "berbicara (sopan)",
-            "en": "speak (polite)"
-          },
-          "choices": ["はなします", "はたらきます", "かいます"],
-          "answer": 0,
-          "key": "one-105-l04"
         },
         {
           "kind": "drill",
@@ -955,23 +962,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["friend", "english-lang", "teach-masu"],
-          "trains": "ni-learn",
-          "meaning": {
-            "id": "Saya mengajar bahasa Inggris kepada teman.",
-            "en": "I teach English to my friend."
-          },
-          "choices": [
-            "ともだちにえいごをおしえます",
-            "ともだちにえいごをおしえません",
-            "ともだちにえいごをおしえました"
-          ],
-          "answer": 0,
-          "key": "one-141-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
           "words": ["friend", "cooking", "skilled"],
           "trains": "jouzu",
@@ -986,11 +976,6 @@
           "key": "one-142-l09"
         },
         {
-          "key": "one-147-l05",
-          "kind": "match",
-          "words": ["boss", "customer", "adult", "grandpa"]
-        },
-        {
           "kind": "drill",
           "type": "L04",
           "words": ["japanese-lang"],
@@ -1001,6 +986,25 @@
           "choices": ["にほんご", "へた", "きんじょ"],
           "answer": 0,
           "key": "one-145-l04"
+        },
+        {
+          "key": "one-147-l05",
+          "kind": "match",
+          "words": ["boss", "customer", "adult", "grandpa"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["station", "wait-mashita"],
+          "trains": "mashita",
+          "choiceTrains": ["mashita", "mashou"],
+          "meaning": {
+            "id": "Saya menunggu di stasiun.",
+            "en": "I waited at the station."
+          },
+          "choices": ["えきでまちました", "しゅくだいをしましたか", "それではえきであいましょう"],
+          "answer": 0,
+          "key": "one-141-l04"
         },
         {
           "kind": "drill",
@@ -1037,14 +1041,14 @@
             "one-01-l03",
             "one-02-l06",
             "one-07-l02",
-            "one-18-l09",
+            "one-11-l09",
             "one-08-l03",
             "one-03-l02",
             "one-04-l09",
             "one-16-l06",
             "one-10-l02",
             "one-13-l03",
-            "one-23-l06"
+            "one-18-l09"
           ]
         },
         {
@@ -1057,15 +1061,15 @@
             "one-42-l06",
             "staff-words",
             "one-43-l06j",
-            "one-53-l04",
-            "one-44-l06",
-            "one-52-l09",
-            "one-46-l06",
             "one-50-l04",
+            "one-45-l06j",
             "one-56-l09",
-            "one-47-l06j",
-            "one-57-l04",
-            "one-60-l09"
+            "one-46-l06",
+            "one-53-l04",
+            "one-60-l09",
+            "one-44-l06",
+            "one-54-l04",
+            "one-64-l09"
           ]
         },
         {
@@ -1077,13 +1081,13 @@
           "exercises": [
             "one-91-l06",
             "one-101-l04",
-            "one-92-l06j",
-            "people-words",
             "one-93-l06",
-            "one-111-l09",
+            "people-words",
             "one-95-l06",
-            "one-100-l02",
-            "one-105-l04"
+            "one-111-l09",
+            "one-94-l06j",
+            "one-105-l04",
+            "one-100-l02"
           ]
         },
         {
@@ -1133,11 +1137,11 @@
             "one-133-l06j",
             "carrier-kou",
             "one-140-l02",
-            "one-141-l04",
             "one-142-l09",
+            "one-145-l04",
             "one-147-l05",
             "carrier-mise",
-            "one-145-l04",
+            "one-141-l04",
             "one-146-l02"
           ]
         }
@@ -1230,13 +1234,13 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["foreign", "come-mashita"],
+          "words": ["indonesia", "come-mashita"],
           "trains": "kara-kimashita",
           "meaning": {
-            "id": "Saya datang dari luar negeri.",
-            "en": "I came from abroad."
+            "id": "Saya datang dari Indonesia.",
+            "en": "I came from Indonesia."
           },
-          "before": "がいこく",
+          "before": "インドネシア",
           "after": "きました",
           "choices": ["から", "は", "も"],
           "answer": 0,
@@ -1280,15 +1284,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["dochira", "buy-mashouka"],
-          "trains": "mashouka",
+          "words": ["restaurant", "kissaten", "meet-mashou"],
+          "trains": "ka",
           "meaning": {
-            "id": "Kita beli yang mana?",
-            "en": "Which one shall we buy?"
+            "id": "Ayo bertemu di restoran atau kafe.",
+            "en": "Let's meet at a restaurant or a café."
           },
-          "before": "どちら",
-          "after": "かいましょうか",
-          "choices": ["を", "も", "の"],
+          "before": "レストランかきっさてん",
+          "after": "あいましょう",
+          "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "two-184-l09"
         },
@@ -1319,14 +1323,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yes", "little", "understand-masu"],
+          "words": ["japanese-lang", "understand-masu"],
           "trains": "wakaru",
           "meaning": {
-            "id": "Ya, saya mengerti sedikit.",
-            "en": "Yes, I understand a little."
+            "id": "Apakah kamu mengerti bahasa Jepang?",
+            "en": "Do you understand Japanese?"
           },
-          "tokens": ["はい、", "すこし", "わかります"],
-          "distractors": ["うたう"],
+          "tokens": ["にほんご", "が", "わかります", "か"],
+          "distractors": ["うた"],
           "key": "two-197-l06"
         },
         {
@@ -1362,33 +1366,80 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["teacher", "japanese-lang", "learn-masu"],
-          "trains": "ni-learn",
+          "words": ["yes", "little", "understand-masu"],
+          "trains": "wakaru",
           "meaning": {
-            "id": "Saya belajar bahasa Jepang dari guru.",
-            "en": "I learn Japanese from my teacher."
+            "id": "Ya, saya mengerti sedikit.",
+            "en": "Yes, I understand a little."
           },
-          "tokens": ["せんせい", "に", "にほんご", "を", "ならいます"],
-          "distractors": ["かいしゃいん"],
-          "alternatives": [["にほんご", "を", "せんせい", "に", "ならいます"]],
+          "tokens": ["はい、", "すこし", "わかります"],
+          "distractors": ["うたう"],
           "key": "two-200-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["teacher", "song", "very", "skilled"],
-          "trains": "jouzu",
+          "words": ["station", "meet-mashouka"],
+          "trains": "mashouka",
+          "choiceTrains": ["mashouka", "mashita"],
           "meaning": {
-            "id": "Guru sangat pandai menyanyi.",
-            "en": "The teacher is very good at singing."
+            "id": "Bagaimana kalau bertemu di stasiun?",
+            "en": "Shall we meet at the station?"
           },
-          "choices": [
-            "せんせいはうたがとてもじょうずです",
-            "せんせいはうたがとてもじょうずじゃないです",
-            "せんせいはうたがとてもじょうずでした"
-          ],
+          "choices": ["えきであいましょうか", "なんじにあいましょうか", "えきでまちました"],
           "answer": 0,
           "key": "two-205-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["friend", "english-lang", "speak-masu"],
+          "trains": "de-lang",
+          "choiceTrains": ["de-lang", "ni-learn"],
+          "jp": "ともだちとえいごではなします",
+          "choices": [
+            "ともだちとえいごではなします",
+            "ひらがなでなまえをかきます",
+            "ともだちにえいごをおしえます"
+          ],
+          "answer": 0,
+          "key": "two-234-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["station", "wait-mashita"],
+          "trains": "mashita",
+          "choiceTrains": ["mashita", "mashou"],
+          "jp": "えきでまちました",
+          "choices": [
+            {
+              "id": "Saya menunggu di stasiun.",
+              "en": "I waited at the station."
+            },
+            {
+              "id": "Apakah kamu sudah mengerjakan PR?",
+              "en": "Did you do your homework?"
+            },
+            {
+              "id": "Kalau begitu, ayo bertemu di stasiun.",
+              "en": "Well then, let's meet at the station."
+            }
+          ],
+          "answer": 0,
+          "key": "two-231-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hobby"],
+          "meaning": {
+            "id": "hobi",
+            "en": "hobby"
+          },
+          "choices": ["しゅみ", "うた", "じょうず"],
+          "answer": 0,
+          "key": "two-207-l04"
         },
         {
           "kind": "drill",
@@ -1411,44 +1462,30 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hobby"],
+          "words": ["bread", "egg", "eat-masu"],
+          "trains": "to-ya",
+          "choiceTrains": ["to-ya", "to-ya"],
           "meaning": {
-            "id": "hobi",
-            "en": "hobby"
+            "id": "Saya makan roti dan telur.",
+            "en": "I eat bread and eggs."
           },
-          "choices": ["しゅみ", "うた", "じょうず"],
+          "choices": ["パンとたまごをたべます", "パンやたまごです", "おかしとジュースです"],
           "answer": 0,
-          "key": "two-207-l04"
+          "key": "two-208-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "english-lang", "teach-masu"],
+          "words": ["teacher", "japanese-lang", "learn-masu"],
           "trains": "ni-learn",
           "meaning": {
-            "id": "Saya mengajar bahasa Inggris kepada teman.",
-            "en": "I teach English to my friend."
+            "id": "Saya belajar bahasa Jepang dari guru.",
+            "en": "I learn Japanese from my teacher."
           },
-          "tokens": ["ともだち", "に", "えいご", "を", "おしえます"],
-          "distractors": ["うたう"],
-          "alternatives": [["えいご", "を", "ともだち", "に", "おしえます"]],
-          "key": "two-202-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shop", "customer", "many", "iru-masu"],
-          "meaning": {
-            "id": "Di toko ada banyak pelanggan.",
-            "en": "There are many customers at the shop."
-          },
-          "choices": [
-            "みせにおきゃくさんがたくさんいます",
-            "みせにおきゃくさんがたくさんいません",
-            "みせにおきゃくさんがたくさんいました"
-          ],
-          "answer": 0,
-          "key": "two-208-l04"
+          "tokens": ["せんせい", "に", "にほんご", "を", "ならいます"],
+          "distractors": ["かいしゃいん"],
+          "alternatives": [["にほんご", "を", "せんせい", "に", "ならいます"]],
+          "key": "two-235-l06"
         },
         {
           "kind": "drill",
@@ -1466,50 +1503,22 @@
               "en": "work, job"
             }
           ],
-          "key": "two-203-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tomorrow", "exam-n", "aru-masu"],
-          "meaning": {
-            "id": "Besok ada ujian.",
-            "en": "There is an exam tomorrow."
-          },
-          "tokens": ["あした", "しけん", "が", "あります"],
-          "distractors": ["うたう"],
-          "key": "two-235-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["self", "japanese-lang", "little", "understand-masu"],
-          "trains": "wakaru",
-          "jp": "わたしはにほんごがすこしわかります",
-          "meaning": {
-            "id": "Saya sedikit mengerti bahasa Jepang.",
-            "en": "I understand a little Japanese."
-          },
-          "decoys": [
-            {
-              "id": "perusahaan",
-              "en": "company"
-            }
-          ],
           "key": "two-236-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["park", "adult", "baby", "iru-masu"],
+          "words": ["sweets", "juice"],
+          "trains": "to-ya",
+          "choiceTrains": ["ka", "to-ya"],
           "meaning": {
-            "id": "Di taman ada orang dewasa dan bayi.",
-            "en": "There are adults and babies in the park."
+            "id": "Kue dan jus.",
+            "en": "Sweets and juice."
           },
           "choices": [
-            "こうえんにおとなとあかちゃんがいます",
-            "こうえんにおとなとあかちゃんがいません",
-            "こうえんにおとなとあかちゃんがいました"
+            "おかしとジュースです",
+            "コーヒーかジュースをのみます",
+            "おかしやジュースをかいます"
           ],
           "answer": 0,
           "key": "two-244-l04"
@@ -1517,34 +1526,34 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "word-n", "meaning-n", "what"],
+          "words": ["friend", "english-lang", "teach-masu"],
+          "trains": "ni-learn",
           "meaning": {
-            "id": "Apa arti kata ini?",
-            "en": "What does this word mean?"
+            "id": "Saya mengajar bahasa Inggris kepada teman.",
+            "en": "I teach English to my friend."
           },
-          "tokens": ["この", "ことば", "の", "いみ", "は", "なん", "ですか"],
-          "distractors": ["しゅみ"],
+          "tokens": ["ともだち", "に", "えいご", "を", "おしえます"],
+          "distractors": ["うたう"],
+          "alternatives": [["えいご", "を", "ともだち", "に", "おしえます"]],
           "key": "two-237-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["station", "wait-mashita"],
-          "trains": "mashita",
-          "choiceTrains": ["mashita", "mashou"],
-          "jp": "えきでまちました",
+          "words": ["speak-masu"],
+          "jp": "はなします",
           "choices": [
             {
-              "id": "Saya menunggu di stasiun.",
-              "en": "I waited at the station."
+              "id": "berbicara (sopan)",
+              "en": "speak (polite)"
             },
             {
-              "id": "Apakah kamu sudah mengerjakan PR?",
-              "en": "Did you do your homework?"
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
             },
             {
-              "id": "Kalau begitu, ayo bertemu di stasiun.",
-              "en": "Well then, let's meet at the station."
+              "id": "membeli (sopan)",
+              "en": "buy (polite)"
             }
           ],
           "answer": 0,
@@ -1571,102 +1580,98 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["song"],
-          "jp": "うた",
+          "words": ["japanese-lang"],
+          "jp": "にほんご",
           "choices": [
             {
-              "id": "lagu",
-              "en": "song"
-            },
-            {
-              "id": "hobi",
-              "en": "hobby"
-            },
-            {
-              "id": "pandai, mahir",
-              "en": "good at, skilled"
-            }
-          ],
-          "answer": 0,
-          "key": "two-248-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["hobby"],
-          "jp": "しゅみ",
-          "choices": [
-            {
-              "id": "hobi",
-              "en": "hobby"
+              "id": "bahasa Jepang",
+              "en": "Japanese language"
             },
             {
               "id": "lagu",
               "en": "song"
             },
             {
-              "id": "pandai, mahir",
-              "en": "good at, skilled"
+              "id": "sibuk",
+              "en": "busy"
             }
           ],
           "answer": 0,
-          "key": "two-246-l03"
+          "key": "two-253-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["english-lang"],
+          "words": ["song"],
           "meaning": {
-            "id": "bahasa Inggris",
-            "en": "English language"
+            "id": "lagu",
+            "en": "song"
           },
-          "choices": ["えいご", "うた", "いそがしい"],
+          "choices": ["うた", "しゅみ", "じょうず"],
           "answer": 0,
-          "key": "two-247-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sing-v"],
-          "jp": "うたう",
-          "choices": [
-            {
-              "id": "bernyanyi",
-              "en": "to sing"
-            },
-            {
-              "id": "belajar (dari seseorang)",
-              "en": "to learn (from someone)"
-            },
-            {
-              "id": "bertemu",
-              "en": "to meet"
-            }
-          ],
-          "answer": 0,
-          "key": "two-254-l02"
+          "key": "two-246-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["song"],
-          "jp": "うた",
+          "words": ["english-lang"],
+          "jp": "えいご",
           "choices": [
+            {
+              "id": "bahasa Inggris",
+              "en": "English language"
+            },
             {
               "id": "lagu",
               "en": "song"
             },
             {
-              "id": "hobi",
-              "en": "hobby"
-            },
-            {
-              "id": "pandai, mahir",
-              "en": "good at, skilled"
+              "id": "sibuk",
+              "en": "busy"
             }
           ],
           "answer": 0,
-          "key": "two-252-l03"
+          "key": "two-257-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["speak-masu"],
+          "jp": "はなします",
+          "choices": [
+            {
+              "id": "berbicara (sopan)",
+              "en": "speak (polite)"
+            },
+            {
+              "id": "bernyanyi (sopan)",
+              "en": "sing (polite)"
+            },
+            {
+              "id": "membeli (sopan)",
+              "en": "buy (polite)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-247-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cinema", "restaurant", "go-masu"],
+          "trains": "to-ya",
+          "choiceTrains": ["ka", "mashou"],
+          "meaning": {
+            "id": "Saya pergi ke bioskop, restoran, dan lain-lain.",
+            "en": "I go to cinemas, restaurants and so on."
+          },
+          "choices": [
+            "えいがかんやレストランにいきます",
+            "レストランかきっさてんであいましょう",
+            "えいがかんにいきましょう"
+          ],
+          "answer": 0,
+          "key": "two-250-l04"
         }
       ],
       "sessions": [
@@ -1706,11 +1711,11 @@
             "two-200-l06",
             "skill-words",
             "two-205-l04",
-            "two-201-l06j",
+            "two-234-l02j",
+            "two-231-l03",
             "two-207-l04",
-            "two-202-l06",
-            "two-208-l04",
-            "two-203-l06j"
+            "two-201-l06j",
+            "two-208-l04"
           ]
         },
         {
@@ -1723,11 +1728,11 @@
             "two-237-l06",
             "two-245-l03",
             "two-238-l06j",
-            "two-248-l02",
-            "two-246-l03",
-            "two-247-l04",
-            "two-254-l02",
-            "two-252-l03"
+            "two-253-l02",
+            "two-246-l04",
+            "two-257-l03",
+            "two-247-l02",
+            "two-250-l04"
           ]
         }
       ]
@@ -1809,11 +1814,6 @@
           "key": "three-285-l06"
         },
         {
-          "key": "three-288-l05",
-          "kind": "match",
-          "words": ["sing-v", "sing-masu", "speak-v", "speak-masu"]
-        },
-        {
           "kind": "drill",
           "type": "L09",
           "words": ["song", "like-na", "unskilled"],
@@ -1826,7 +1826,25 @@
           "after": "すきですが、へたです",
           "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "three-292-l09"
+          "key": "three-291-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bread", "egg"],
+          "trains": "to-ya",
+          "choiceTrains": ["to-ya", "to-ya"],
+          "meaning": {
+            "id": "Roti, telur, dan lain-lain.",
+            "en": "Bread, eggs and so on."
+          },
+          "choices": [
+            "パンやたまごです",
+            "えいがかんやレストランにいきます",
+            "パンとたまごをたべます"
+          ],
+          "answer": 0,
+          "key": "three-314-l04"
         },
         {
           "kind": "drill",
@@ -1878,7 +1896,7 @@
           },
           "tokens": ["うた", "が", "すき", "ですが、", "へた", "です"],
           "distractors": ["アルバイト"],
-          "key": "three-291-l06"
+          "key": "three-290-l06"
         },
         {
           "kind": "drill",
@@ -1900,7 +1918,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-295-l02"
+          "key": "three-293-l02"
         },
         {
           "kind": "drill",
@@ -1922,7 +1940,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-289-l03"
+          "key": "three-288-l03"
         },
         {
           "kind": "drill",
@@ -1987,14 +2005,16 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["work-n"],
+          "words": ["go-mashou"],
+          "trains": "mashou",
+          "choiceTrains": ["mashou", "mashou"],
           "meaning": {
-            "id": "pekerjaan",
-            "en": "work, job"
+            "id": "Ayo pergi.",
+            "en": "Let's go."
           },
-          "choices": ["しごと", "うた", "ひま"],
+          "choices": ["いきましょう", "えいがをみましょう", "えいがかんにいきましょう"],
           "answer": 0,
-          "key": "three-327-l04"
+          "key": "three-324-l04"
         },
         {
           "kind": "drill",
@@ -2018,7 +2038,78 @@
             }
           ],
           "answer": 0,
-          "key": "three-359-l02"
+          "key": "three-348-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["work-n"],
+          "jp": "しごと",
+          "choices": [
+            {
+              "id": "pekerjaan",
+              "en": "work, job"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "senggang, luang",
+              "en": "free, not busy"
+            }
+          ],
+          "answer": 0,
+          "key": "three-351-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["office-worker"],
+          "meaning": {
+            "id": "karyawan perusahaan",
+            "en": "office worker"
+          },
+          "choices": ["かいしゃいん", "うた", "ひま"],
+          "answer": 0,
+          "key": "three-327-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["friend", "english-lang", "teach-masu"],
+          "trains": "ni-learn",
+          "choiceTrains": ["de-lang", "ni-learn"],
+          "jp": "ともだちにえいごをおしえます",
+          "choices": [
+            "ともだちにえいごをおしえます",
+            "ともだちとえいごではなします",
+            "せんせいににほんごをならいます"
+          ],
+          "answer": 0,
+          "key": "three-350-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["part-time"],
+          "jp": "アルバイト",
+          "choices": [
+            {
+              "id": "kerja paruh waktu",
+              "en": "part-time job"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "senggang, luang",
+              "en": "free, not busy"
+            }
+          ],
+          "answer": 0,
+          "key": "three-357-l03"
         },
         {
           "kind": "drill",
@@ -2041,86 +2132,25 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["song", "like-na", "unskilled"],
-          "trains": "desuga",
+          "words": ["work-n"],
           "meaning": {
-            "id": "Saya suka menyanyi, tetapi kurang mahir.",
-            "en": "I like songs, but I am not good at singing."
+            "id": "pekerjaan",
+            "en": "work, job"
           },
-          "choices": [
-            "うたがすきですが、へたです",
-            "うたがすきですが、へたじゃないです",
-            "うたがすきですが、へたでした"
-          ],
+          "choices": ["しごと", "うた", "ひま"],
           "answer": 0,
-          "key": "three-324-l04"
+          "key": "three-329-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "word-n", "meaning-n", "understand-masu"],
-          "trains": "wakaru",
+          "words": ["tomorrow", "exam-n", "aru-masu"],
           "meaning": {
-            "id": "Saya mengerti arti kata ini.",
-            "en": "I understand the meaning of this word."
+            "id": "Besok ada ujian.",
+            "en": "There is an exam tomorrow."
           },
-          "tokens": ["この", "ことば", "の", "いみ", "が", "わかります"],
-          "distractors": ["はたらく"],
-          "key": "three-322-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "shop", "small", "customer", "many", "iru-masu"],
-          "trains": "desuga",
-          "meaning": {
-            "id": "Toko ini kecil, tetapi pelanggannya banyak.",
-            "en": "This shop is small, but there are many customers."
-          },
-          "choices": [
-            "このみせはちいさいですが、おきゃくさんがたくさんいます",
-            "このみせはちいさいですが、おきゃくさんがたくさんいません",
-            "このみせはちいさいですが、おきゃくさんがたくさんいました"
-          ],
-          "answer": 0,
-          "key": "three-328-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["teacher", "word-n", "meaning-n", "teach-masu"],
-          "trains": "ni-learn",
-          "meaning": {
-            "id": "Guru menjelaskan arti kata.",
-            "en": "The teacher explains the meaning of the word."
-          },
-          "tokens": ["せんせい", "は", "ことば", "の", "いみ", "を", "おしえます"],
+          "tokens": ["あした", "しけん", "が", "あります"],
           "distractors": ["しごと"],
-          "key": "three-325-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["part-time"],
-          "meaning": {
-            "id": "kerja paruh waktu",
-            "en": "part-time job"
-          },
-          "choices": ["アルバイト", "うた", "ひま"],
-          "answer": 0,
-          "key": "three-330-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["head", "painful"],
-          "trains": "itai",
-          "meaning": {
-            "id": "Kepala saya sakit.",
-            "en": "My head hurts."
-          },
-          "tokens": ["あたま", "が", "いたい", "です"],
-          "distractors": ["かいしゃ"],
           "key": "three-360-l06"
         },
         {
@@ -2170,36 +2200,36 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["speak-masu"],
-          "jp": "はなします",
+          "words": ["work-masu"],
+          "jp": "はたらきます",
           "choices": [
             {
-              "id": "berbicara (sopan)",
-              "en": "speak (polite)"
+              "id": "bekerja (sopan)",
+              "en": "work (polite)"
             },
             {
               "id": "bernyanyi (sopan)",
               "en": "sing (polite)"
             },
             {
-              "id": "membeli (sopan)",
-              "en": "buy (polite)"
+              "id": "berbicara (sopan)",
+              "en": "speak (polite)"
             }
           ],
           "answer": 0,
-          "key": "three-370-l03"
+          "key": "three-369-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["work-masu"],
+          "words": ["english-lang"],
           "meaning": {
-            "id": "bekerja (sopan)",
-            "en": "work (polite)"
+            "id": "bahasa Inggris",
+            "en": "English language"
           },
-          "choices": ["はたらきます", "うたいます", "はなします"],
+          "choices": ["えいご", "うた", "いそがしい"],
           "answer": 0,
-          "key": "three-371-l04"
+          "key": "three-370-l04"
         },
         {
           "kind": "drill",
@@ -2221,97 +2251,97 @@
             }
           ],
           "answer": 0,
-          "key": "three-377-l02"
+          "key": "three-371-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["japanese-lang"],
-          "jp": "にほんご",
+          "words": ["manager"],
+          "jp": "てんちょう",
           "choices": [
             {
-              "id": "bahasa Jepang",
-              "en": "Japanese language"
+              "id": "kepala toko, manajer",
+              "en": "shop manager"
             },
             {
               "id": "lagu",
               "en": "song"
             },
             {
-              "id": "sibuk",
-              "en": "busy"
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
             }
           ],
           "answer": 0,
-          "key": "three-380-l03"
+          "key": "three-373-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["station", "near-a", "quiet"],
-          "trains": "desuga",
+          "words": ["kanji-n"],
           "meaning": {
-            "id": "Dekat dengan stasiun, tetapi tenang.",
-            "en": "It is near the station, but quiet."
+            "id": "kanji",
+            "en": "kanji"
           },
-          "choices": [
-            "えきにちかいですが、しずかです",
-            "えきにちかいですが、しずかじゃないです",
-            "えきにちかいですが、しずかでした"
-          ],
+          "choices": ["かんじ", "うた", "ひま"],
           "answer": 0,
-          "key": "three-369-l04"
+          "key": "three-374-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["speak-masu"],
-          "jp": "はなします",
+          "words": ["work-masu"],
+          "jp": "はたらきます",
           "choices": [
             {
-              "id": "berbicara (sopan)",
-              "en": "speak (polite)"
+              "id": "bekerja (sopan)",
+              "en": "work (polite)"
             },
             {
               "id": "bernyanyi (sopan)",
               "en": "sing (polite)"
             },
             {
-              "id": "membeli (sopan)",
-              "en": "buy (polite)"
+              "id": "berbicara (sopan)",
+              "en": "speak (polite)"
             }
           ],
           "answer": 0,
-          "key": "three-372-l02"
+          "key": "three-375-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["throat", "painful"],
-          "trains": "itai",
+          "words": ["this-n", "word-n", "meaning-n", "what"],
           "meaning": {
-            "id": "Tenggorokan saya sakit.",
-            "en": "My throat hurts."
+            "id": "Apa arti kata ini?",
+            "en": "What does this word mean?"
           },
-          "tokens": ["のど", "が", "いたい", "です"],
+          "tokens": ["この", "ことば", "の", "いみ", "は", "なん", "ですか"],
           "distractors": ["かいしゃ"],
           "key": "three-363-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "exam-n", "aru-masu"],
-          "meaning": {
-            "id": "Besok ada ujian.",
-            "en": "There is an exam tomorrow."
-          },
+          "type": "L03",
+          "words": ["boss"],
+          "jp": "しゃちょう",
           "choices": [
-            "あしたしけんがあります",
-            "あしたしけんがありません",
-            "あしたしけんがありました"
+            {
+              "id": "direktur, bos perusahaan",
+              "en": "company president"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "hobi",
+              "en": "hobby"
+            }
           ],
           "answer": 0,
-          "key": "three-374-l04"
+          "key": "three-377-l03"
         }
       ],
       "sessions": [
@@ -2349,14 +2379,14 @@
           "exercises": [
             "but-guided",
             "three-285-l06",
-            "three-288-l05",
-            "three-292-l09",
+            "three-291-l09",
+            "three-314-l04",
             "but-time",
             "three-284-l03",
             "three-287-l09",
-            "three-291-l06",
-            "three-295-l02",
-            "three-289-l03"
+            "three-290-l06",
+            "three-293-l02",
+            "three-288-l03"
           ]
         },
         {
@@ -2366,14 +2396,14 @@
             "three-317-l07",
             "three-319-l06",
             "three-320-l07",
-            "three-327-l04",
-            "three-359-l02",
-            "three-318-l06j",
             "three-324-l04",
-            "three-322-l06",
-            "three-328-l04",
-            "three-325-l06",
-            "three-330-l04"
+            "three-348-l02",
+            "three-351-l03",
+            "three-327-l04",
+            "three-350-l02j",
+            "three-357-l03",
+            "three-318-l06j",
+            "three-329-l04"
           ]
         },
         {
@@ -2383,14 +2413,14 @@
             "three-361-l07",
             "three-362-l06j",
             "three-364-l07",
-            "three-370-l03",
-            "three-371-l04",
-            "three-377-l02",
-            "three-380-l03",
-            "three-369-l04",
-            "three-372-l02",
+            "three-369-l03",
+            "three-370-l04",
+            "three-371-l02",
+            "three-373-l03",
+            "three-374-l04",
+            "three-375-l02",
             "three-363-l06",
-            "three-374-l04"
+            "three-377-l03"
           ]
         }
       ]
@@ -2444,50 +2474,45 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["stomach", "painful"],
-          "trains": "itai",
+          "words": ["this-n", "word-n", "meaning-n", "understand-masu"],
+          "trains": "wakaru",
           "meaning": {
-            "id": "Perut saya sakit.",
-            "en": "My stomach hurts."
+            "id": "Saya mengerti arti kata ini.",
+            "en": "I understand the meaning of this word."
           },
-          "tokens": ["おなか", "が", "いたい", "です"],
+          "tokens": ["この", "ことば", "の", "いみ", "が", "わかります"],
           "distractors": ["はたらく"],
           "key": "four-412-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["friend", "cooking", "skilled"],
-          "trains": "jouzu",
+          "words": ["part-time"],
           "meaning": {
-            "id": "Teman saya pandai memasak.",
-            "en": "My friend is good at cooking."
+            "id": "kerja paruh waktu",
+            "en": "part-time job"
           },
-          "choices": [
-            "ともだちはりょうりがじょうずです",
-            "ともだちはりょうりがじょうずじゃないです",
-            "ともだちはりょうりがじょうずでした"
-          ],
+          "choices": ["アルバイト", "うた", "ひま"],
           "answer": 0,
-          "key": "four-436-l04"
+          "key": "four-439-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["work-n"],
-          "jp": "しごと",
+          "words": ["customer"],
+          "jp": "おきゃくさん",
           "choices": [
             {
-              "id": "pekerjaan",
-              "en": "work, job"
+              "id": "tamu, pelanggan",
+              "en": "customer, guest"
             },
             {
               "id": "lagu",
               "en": "song"
             },
             {
-              "id": "senggang, luang",
-              "en": "free, not busy"
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
             }
           ],
           "answer": 0,
@@ -2496,20 +2521,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["work-masu"],
-          "jp": "はたらきます",
+          "words": ["manager"],
+          "jp": "てんちょう",
           "choices": [
             {
-              "id": "bekerja (sopan)",
-              "en": "work (polite)"
+              "id": "kepala toko, manajer",
+              "en": "shop manager"
             },
             {
-              "id": "bernyanyi (sopan)",
-              "en": "sing (polite)"
+              "id": "lagu",
+              "en": "song"
             },
             {
-              "id": "berbicara (sopan)",
-              "en": "speak (polite)"
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
             }
           ],
           "answer": 0,
@@ -2518,15 +2543,130 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["eye", "painful"],
+          "words": ["teacher", "word-n", "meaning-n", "teach-masu"],
+          "trains": "ni-learn",
+          "meaning": {
+            "id": "Guru menjelaskan arti kata.",
+            "en": "The teacher explains the meaning of the word."
+          },
+          "tokens": ["せんせい", "は", "ことば", "の", "いみ", "を", "おしえます"],
+          "distractors": ["しごと"],
+          "key": "four-415-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["adult"],
+          "jp": "おとな",
+          "choices": [
+            {
+              "id": "orang dewasa",
+              "en": "adult"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "sibuk",
+              "en": "busy"
+            }
+          ],
+          "answer": 0,
+          "key": "four-416-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["boss"],
+          "jp": "しゃちょう",
+          "choices": [
+            {
+              "id": "direktur, bos perusahaan",
+              "en": "company president"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "hobi",
+              "en": "hobby"
+            }
+          ],
+          "answer": 0,
+          "key": "four-417-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["head", "painful"],
           "trains": "itai",
           "meaning": {
-            "id": "Mata saya sakit.",
-            "en": "My eye hurts."
+            "id": "Kepala saya sakit.",
+            "en": "My head hurts."
           },
-          "tokens": ["め", "が", "いたい", "です"],
-          "distractors": ["はたらく"],
-          "key": "four-415-l06"
+          "tokens": ["あたま", "が", "いたい", "です"],
+          "distractors": ["かいしゃ"],
+          "key": "four-441-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["work-masu"],
+          "meaning": {
+            "id": "bekerja (sopan)",
+            "en": "work (polite)"
+          },
+          "choices": ["はたらきます", "うたいます", "はなします"],
+          "answer": 0,
+          "key": "four-442-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["yesterday", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["deshita", "deshita"],
+          "jp": "きのうはあめでしたか",
+          "choices": ["きのうはあめでしたか", "きのうははれでした", "きのうはあめでした"],
+          "answer": 0,
+          "key": "four-464-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["grandpa"],
+          "jp": "おじいさん",
+          "choices": [
+            {
+              "id": "kakek",
+              "en": "grandfather"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "pandai, mahir",
+              "en": "good at, skilled"
+            }
+          ],
+          "answer": 0,
+          "key": "four-465-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["throat", "painful"],
+          "trains": "itai",
+          "meaning": {
+            "id": "Tenggorokan saya sakit.",
+            "en": "My throat hurts."
+          },
+          "tokens": ["のど", "が", "いたい", "です"],
+          "distractors": ["かいしゃ"],
+          "key": "four-443-l06"
         },
         {
           "kind": "drill",
@@ -2538,17 +2678,39 @@
           },
           "choices": ["てんちょう", "うた", "へた"],
           "answer": 0,
-          "key": "four-440-l04"
+          "key": "four-444-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["customer"],
+          "jp": "おきゃくさん",
+          "choices": [
+            {
+              "id": "tamu, pelanggan",
+              "en": "customer, guest"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "kurang mahir, payah",
+              "en": "poor at, unskilled"
+            }
+          ],
+          "answer": 0,
+          "key": "four-467-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["part-time"],
-          "jp": "アルバイト",
+          "words": ["grandma"],
+          "jp": "おばあさん",
           "choices": [
             {
-              "id": "kerja paruh waktu",
-              "en": "part-time job"
+              "id": "nenek",
+              "en": "grandmother"
             },
             {
               "id": "lagu",
@@ -2560,74 +2722,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-416-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["self", "tennis", "unskilled"],
-          "trains": "jouzu",
-          "meaning": {
-            "id": "Saya kurang mahir bermain tenis.",
-            "en": "I am poor at tennis."
-          },
-          "choices": [
-            "わたしはテニスがへたです",
-            "わたしはテニスがへたじゃないです",
-            "わたしはテニスがへたでした"
-          ],
-          "answer": 0,
-          "key": "four-441-l04"
+          "key": "four-471-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["pharmacy", "medicine", "buy-mashita"],
+          "words": ["stomach", "painful"],
+          "trains": "itai",
           "meaning": {
-            "id": "Saya membeli obat di apotek.",
-            "en": "I bought medicine at the pharmacy."
+            "id": "Perut saya sakit.",
+            "en": "My stomach hurts."
           },
-          "tokens": ["くすりや", "で", "くすり", "を", "かいました"],
+          "tokens": ["おなか", "が", "いたい", "です"],
           "distractors": ["はたらく"],
-          "alternatives": [["くすり", "を", "くすりや", "で", "かいました"]],
-          "key": "four-442-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["friend", "english-lang", "speak-masu"],
-          "trains": "de-lang",
-          "choiceTrains": ["de-lang", "ni-learn"],
-          "jp": "ともだちとえいごではなします",
-          "choices": [
-            "ともだちとえいごではなします",
-            "ひらがなでなまえをかきます",
-            "ともだちにえいごをおしえます"
-          ],
-          "answer": 0,
-          "key": "four-476-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["work-masu"],
-          "jp": "はたらきます",
-          "choices": [
-            {
-              "id": "bekerja (sopan)",
-              "en": "work (polite)"
-            },
-            {
-              "id": "bernyanyi (sopan)",
-              "en": "sing (polite)"
-            },
-            {
-              "id": "berbicara (sopan)",
-              "en": "speak (polite)"
-            }
-          ],
-          "answer": 0,
-          "key": "four-477-l03"
+          "key": "four-445-l06"
         },
         {
           "kind": "drill",
@@ -2639,71 +2747,7 @@
           },
           "choices": ["しゃちょう", "うた", "しゅみ"],
           "answer": 0,
-          "key": "four-443-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["today", "very", "tired-mashita"],
-          "meaning": {
-            "id": "Hari ini saya sangat lelah.",
-            "en": "Today I got very tired."
-          },
-          "tokens": ["きょう", "は", "とても", "つかれました"],
-          "distractors": ["しごと"],
-          "key": "four-445-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["manager"],
-          "jp": "てんちょう",
-          "choices": [
-            {
-              "id": "kepala toko, manajer",
-              "en": "shop manager"
-            },
-            {
-              "id": "lagu",
-              "en": "song"
-            },
-            {
-              "id": "kurang mahir, payah",
-              "en": "poor at, unskilled"
-            }
-          ],
-          "answer": 0,
-          "key": "four-479-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["this-n", "word-n", "meaning-n", "understand-masu"],
-          "trains": "wakaru",
-          "meaning": {
-            "id": "Saya mengerti arti kata ini.",
-            "en": "I understand the meaning of this word."
-          },
-          "choices": [
-            "このことばのいみがわかります",
-            "このことばのいみはなんですか",
-            "このことばのいみがわかりません"
-          ],
-          "answer": 0,
-          "key": "four-444-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["yesterday", "hot-past"],
-          "trains": "i-past",
-          "meaning": {
-            "id": "Kemarin panas.",
-            "en": "Yesterday was hot."
-          },
-          "tokens": ["きのう", "は", "あつかったです"],
-          "distractors": ["はたらきます"],
-          "key": "four-448-l06"
+          "key": "four-446-l04"
         },
         {
           "kind": "drill",
@@ -2712,17 +2756,17 @@
           "jp": "かいしゃ",
           "choices": ["かいしゃ", "うた", "いそがしい"],
           "answer": 0,
-          "key": "four-480-l02j"
+          "key": "four-468-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["manager"],
-          "jp": "てんちょう",
+          "words": ["baby"],
+          "jp": "あかちゃん",
           "choices": [
             {
-              "id": "kepala toko, manajer",
-              "en": "shop manager"
+              "id": "bayi",
+              "en": "baby"
             },
             {
               "id": "lagu",
@@ -2734,19 +2778,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-484-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["customer"],
-          "meaning": {
-            "id": "tamu, pelanggan",
-            "en": "customer, guest"
-          },
-          "choices": ["おきゃくさん", "うた", "へた"],
-          "answer": 0,
-          "key": "four-446-l04"
+          "key": "four-477-l03"
         }
       ],
       "sessions": [
@@ -2755,31 +2787,31 @@
           "exercises": [
             "jouzu-transfer",
             "four-412-l06",
-            "four-436-l04",
+            "four-439-l04",
             "desuga-transfer",
             "four-413-l03",
             "four-414-l02",
             "four-415-l06",
             "modest-transfer",
-            "four-440-l04",
-            "four-416-l03"
+            "four-416-l03",
+            "four-417-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-441-l04",
-            "four-442-l06",
-            "four-476-l02j",
-            "four-477-l03",
-            "four-443-l04",
-            "four-445-l06",
-            "four-479-l02",
+            "four-441-l06",
+            "four-442-l04",
+            "four-464-l02j",
+            "four-465-l03",
+            "four-443-l06",
             "four-444-l04",
-            "four-448-l06",
-            "four-480-l02j",
-            "four-484-l03",
-            "four-446-l04"
+            "four-467-l02",
+            "four-471-l03",
+            "four-445-l06",
+            "four-446-l04",
+            "four-468-l02j",
+            "four-477-l03"
           ]
         }
       ]
@@ -2919,107 +2951,83 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "not-cold-past"],
-          "trains": "i-past",
+          "words": ["eye", "painful"],
+          "trains": "itai",
           "meaning": {
-            "id": "Kemarin tidak dingin.",
-            "en": "Yesterday was not cold."
+            "id": "Mata saya sakit.",
+            "en": "My eye hurts."
           },
-          "tokens": ["きのう", "は", "さむくなかったです"],
-          "distractors": ["アルバイト"],
+          "tokens": ["め", "が", "いたい", "です"],
+          "distractors": ["はたらく"],
           "key": "palm-485-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yesterday", "rain"],
-          "trains": "deshita",
-          "choiceTrains": ["deshita", "deshita"],
-          "meaning": {
-            "id": "Apakah kemarin hujan?",
-            "en": "Did it rain yesterday?"
-          },
-          "choices": ["きのうはあめでしたか", "きのうはやすみでした", "きのうはあめでした"],
-          "answer": 0,
-          "key": "palm-486-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["boss"],
-          "jp": "しゃちょう",
+          "words": ["neighborhood"],
+          "jp": "きんじょ",
           "choices": [
             {
-              "id": "direktur, bos perusahaan",
-              "en": "company president"
+              "id": "lingkungan sekitar, tetangga",
+              "en": "neighborhood"
             },
             {
               "id": "lagu",
               "en": "song"
             },
             {
-              "id": "hobi",
-              "en": "hobby"
+              "id": "senggang, luang",
+              "en": "free, not busy"
             }
           ],
           "answer": 0,
-          "key": "palm-504-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["travel", "very", "fun-past"],
-          "trains": "i-past",
-          "meaning": {
-            "id": "Perjalanannya sangat menyenangkan.",
-            "en": "The trip was very fun."
-          },
-          "tokens": ["りょこう", "は", "とても", "たのしかったです"],
-          "distractors": ["かいしゃ"],
-          "key": "palm-487-l06"
+          "key": "palm-495-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yesterday", "rain"],
-          "trains": "janakatta",
-          "choiceTrains": ["i-past", "deshita"],
+          "words": ["customer"],
           "meaning": {
-            "id": "Kemarin tidak hujan.",
-            "en": "It didn't rain yesterday."
+            "id": "tamu, pelanggan",
+            "en": "customer, guest"
           },
-          "choices": [
-            "きのうはあめじゃなかったです",
-            "きのうはさむくなかったです",
-            "きのうはあめでした"
-          ],
+          "choices": ["おきゃくさん", "うた", "へた"],
           "answer": 0,
-          "key": "palm-488-l04"
+          "key": "palm-496-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["pharmacy", "medicine", "buy-mashita"],
+          "meaning": {
+            "id": "Saya membeli obat di apotek.",
+            "en": "I bought medicine at the pharmacy."
+          },
+          "tokens": ["くすりや", "で", "くすり", "を", "かいました"],
+          "distractors": ["はたらく"],
+          "alternatives": [["くすり", "を", "くすりや", "で", "かいました"]],
+          "key": "palm-486-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["friend", "english-lang", "teach-masu"],
-          "trains": "ni-learn",
-          "choiceTrains": ["de-lang", "ni-learn"],
-          "jp": "ともだちにえいごをおしえます",
-          "choices": [
-            "ともだちにえいごをおしえます",
-            "ともだちとえいごではなします",
-            "せんせいににほんごをならいます"
-          ],
+          "words": ["yes", "rain"],
+          "trains": "deshita",
+          "choiceTrains": ["wakaru", "janakatta"],
+          "jp": "はい、あめでした",
+          "choices": ["はい、あめでした", "はい、すこしわかります", "いいえ、あめじゃなかったです"],
           "answer": 0,
-          "key": "palm-503-l02j"
+          "key": "palm-494-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["customer"],
-          "jp": "おきゃくさん",
+          "words": ["free-time"],
+          "jp": "ひま",
           "choices": [
             {
-              "id": "tamu, pelanggan",
-              "en": "customer, guest"
+              "id": "senggang, luang",
+              "en": "free, not busy"
             },
             {
               "id": "lagu",
@@ -3031,20 +3039,31 @@
             }
           ],
           "answer": 0,
-          "key": "palm-511-l03"
+          "key": "palm-501-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["adult"],
+          "meaning": {
+            "id": "orang dewasa",
+            "en": "adult"
+          },
+          "choices": ["おとな", "うた", "いそがしい"],
+          "answer": 0,
+          "key": "palm-502-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "okonomiyaki", "cheap-kute", "delicious"],
-          "trains": "adj-link",
+          "words": ["today", "very", "tired-mashita"],
           "meaning": {
-            "id": "Okonomiyaki ini murah dan enak.",
-            "en": "This okonomiyaki is cheap and tasty."
+            "id": "Hari ini saya sangat lelah.",
+            "en": "Today I got very tired."
           },
-          "tokens": ["この", "おこのみやき", "は", "やすくて", "おいしい", "です"],
-          "distractors": ["はたらく"],
-          "key": "palm-489-l06"
+          "tokens": ["きょう", "は", "とても", "つかれました"],
+          "distractors": ["しごと"],
+          "key": "palm-487-l06"
         }
       ],
       "sessions": [
@@ -3054,15 +3073,15 @@
             "palm-jouzu",
             "palm-listen",
             "palm-485-l06",
-            "palm-486-l04",
-            "palm-504-l03",
+            "palm-495-l03",
+            "palm-496-l04",
             "palm-desuga",
-            "palm-487-l06",
-            "palm-488-l04",
-            "palm-503-l02j",
+            "palm-486-l06",
+            "palm-494-l02j",
+            "palm-501-l03",
             "palm-quiet",
-            "palm-511-l03",
-            "palm-489-l06"
+            "palm-502-l04",
+            "palm-487-l06"
           ]
         }
       ]
@@ -3214,23 +3233,67 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["every-day", "song", "sing-masu"],
           "meaning": {
             "id": "Saya bernyanyi setiap hari.",
             "en": "I sing songs every day."
           },
-          "choices": [
-            "まいにちうたをうたいます",
-            "まいにちうたをうたいません",
-            "まいにちうたをうたいました"
-          ],
+          "tokens": ["まいにち", "うた", "を", "うたいます"],
+          "distractors": ["はたらきます"],
+          "key": "review-517-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["grandpa"],
+          "meaning": {
+            "id": "kakek",
+            "en": "grandfather"
+          },
+          "choices": ["おじいさん", "うた", "じょうず"],
           "answer": 0,
-          "key": "review-517-l04"
+          "key": "review-519-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["busy"],
+          "jp": "いそがしい",
+          "choices": [
+            {
+              "id": "sibuk",
+              "en": "busy"
+            },
+            {
+              "id": "lagu",
+              "en": "song"
+            },
+            {
+              "id": "pandai, mahir",
+              "en": "good at, skilled"
+            }
+          ],
+          "answer": 0,
+          "key": "review-520-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["every-day", "song", "sing-masu"],
+          "meaning": {
+            "id": "Saya bernyanyi setiap hari.",
+            "en": "I sing songs every day."
+          },
+          "before": "まいにちうた",
+          "after": "うたいます",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "review-518-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["adult"],
           "jp": "おとな",
           "choices": [
@@ -3248,56 +3311,42 @@
             }
           ],
           "answer": 0,
-          "key": "review-521-l03"
+          "key": "review-521-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "room", "quiet", "pretty"],
-          "trains": "adj-link",
+          "words": ["yesterday", "hot-past"],
+          "trains": "i-past",
           "meaning": {
-            "id": "Kamar ini tenang dan bersih.",
-            "en": "This room is quiet and clean."
+            "id": "Kemarin panas.",
+            "en": "Yesterday was hot."
           },
-          "tokens": ["この", "へや", "は", "しずか", "で", "きれい", "です"],
-          "distractors": ["しごと"],
-          "key": "review-524-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["every-day", "song", "sing-masu"],
-          "meaning": {
-            "id": "Saya bernyanyi setiap hari.",
-            "en": "I sing songs every day."
-          },
-          "before": "まいにちうた",
-          "after": "うたいます",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "review-519-l09"
+          "tokens": ["きのう", "は", "あつかったです"],
+          "distractors": ["はたらきます"],
+          "key": "review-522-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["adult"],
+          "words": ["grandma"],
           "meaning": {
-            "id": "orang dewasa",
-            "en": "adult"
+            "id": "nenek",
+            "en": "grandmother"
           },
-          "choices": ["おとな", "うた", "いそがしい"],
+          "choices": ["おばあさん", "うた", "ひま"],
           "answer": 0,
-          "key": "review-520-l04"
+          "key": "review-523-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["boss"],
-          "jp": "しゃちょう",
+          "type": "L03",
+          "words": ["skilled"],
+          "jp": "じょうず",
           "choices": [
             {
-              "id": "direktur, bos perusahaan",
-              "en": "company president"
+              "id": "pandai, mahir",
+              "en": "good at, skilled"
             },
             {
               "id": "lagu",
@@ -3309,42 +3358,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-522-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["grandpa"],
-          "jp": "おじいさん",
-          "choices": [
-            {
-              "id": "kakek",
-              "en": "grandfather"
-            },
-            {
-              "id": "lagu",
-              "en": "song"
-            },
-            {
-              "id": "pandai, mahir",
-              "en": "good at, skilled"
-            }
-          ],
-          "answer": 0,
-          "key": "review-526-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that-n", "park", "big-kute", "pretty"],
-          "trains": "adj-link",
-          "meaning": {
-            "id": "Taman itu besar dan cantik.",
-            "en": "That park is big and pretty."
-          },
-          "tokens": ["その", "こうえん", "は", "おおきくて", "きれい", "です"],
-          "distractors": ["アルバイト"],
-          "key": "review-529-l06"
+          "key": "review-524-l03"
         }
       ],
       "sessions": [
@@ -3354,19 +3368,19 @@
             "review-jouzu",
             "review-listen",
             "review-words-work",
-            "review-517-l04",
-            "review-521-l03",
-            "review-524-l06",
+            "review-517-l06",
+            "review-519-l04",
+            "review-520-l03",
             "review-desuga",
             "review-words-staff",
-            "review-519-l09",
+            "review-518-l09",
             "review-words-people",
-            "review-520-l04",
+            "review-521-l02",
             "review-words-state",
-            "review-522-l02",
+            "review-522-l06",
             "review-words-skill",
-            "review-526-l03",
-            "review-529-l06"
+            "review-523-l04",
+            "review-524-l03"
           ]
         }
       ]

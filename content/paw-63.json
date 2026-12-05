@@ -276,7 +276,7 @@
         {
           "key": "one-02-l05",
           "kind": "match",
-          "words": ["jikoshoukai", "makotoni", "douzoyoroshiku", "orei"]
+          "words": ["orei", "moushimasu", "mairimasu", "mairimashita"]
         },
         {
           "kind": "drill",
@@ -399,14 +399,20 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["bunbetsu-suru"],
+          "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "yotei-da"],
           "meaning": {
-            "id": "memilah sampah",
-            "en": "to sort garbage"
+            "id": "Saya memutuskan untuk tinggal di Kobe.",
+            "en": "I decided to live in Kobe."
           },
-          "choices": ["ぶんべつする", "じすいする", "けいやくする"],
+          "choices": [
+            "こうべにすむことにしました",
+            "こうべでひとりぐらしをすることにしました",
+            "らいげつからこうべのかいしゃではたらくよていです"
+          ],
           "answer": 0,
-          "key": "one-44-l04"
+          "key": "one-41-l04"
         },
         {
           "kind": "drill",
@@ -424,17 +430,16 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["sat", "kagu", "buy-v", "yotei"],
-          "trains": "yotei-da",
+          "words": ["kan-can", "bin-bottle", "bunbetsu-suru", "youni-shiteimasu"],
           "meaning": {
-            "id": "Hari Sabtu saya berencana membeli perabot.",
-            "en": "On Saturday I plan to buy furniture."
+            "id": "Saya berusaha memilah kaleng dan botol kaca.",
+            "en": "I try to sort cans and glass bottles."
           },
-          "before": "どようび",
-          "after": "かぐをかうよていです",
-          "choices": ["に", "は", "も"],
+          "before": "かん",
+          "after": "びんはぶんべつするようにしています",
+          "choices": ["と", "は", "も"],
           "answer": 0,
-          "key": "one-47-l09"
+          "key": "one-43-l09"
         },
         {
           "kind": "drill",
@@ -455,16 +460,16 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kobe", "live-v", "kotonishimashita"],
-          "trains": "koto-ni-suru",
+          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
           "choiceTrains": ["koto-ni-suru", "yotei-da"],
           "meaning": {
-            "id": "Saya memutuskan untuk tinggal di Kobe.",
-            "en": "I decided to live in Kobe."
+            "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+            "en": "It has been decided that I work at a company in Kobe."
           },
           "choices": [
+            "こうべのかいしゃではたらくことになりました",
             "こうべにすむことにしました",
-            "こうべでひとりぐらしをすることにしました",
             "らいげつからこうべのかいしゃではたらくよていです"
           ],
           "answer": 0,
@@ -491,30 +496,31 @@
         {
           "kind": "drill",
           "type": "L06",
+          "words": ["sat", "kagu", "buy-v", "yotei"],
+          "trains": "yotei-da",
+          "meaning": {
+            "id": "Hari Sabtu saya berencana membeli perabot.",
+            "en": "On Saturday I plan to buy furniture."
+          },
+          "tokens": ["どようび", "に", "かぐ", "を", "かう", "よてい", "です"],
+          "distractors": ["ようにしてください"],
+          "alternatives": [["かぐ", "を", "どようび", "に", "かう", "よてい", "です"]],
+          "key": "one-42-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
           "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
           "trains": "youni-shiteiru",
           "meaning": {
             "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
             "en": "I make a point of taking out the garbage every morning."
           },
-          "tokens": ["まいあさ", "ごみ", "を", "だす", "ようにしています"],
-          "distractors": ["びん"],
-          "key": "one-46-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "meaning": {
-            "id": "Saya berusaha menaati peraturan kota.",
-            "en": "I try to follow the town rules."
-          },
-          "before": "まち",
-          "after": "きまりをまもるようにしています",
-          "choices": ["の", "は", "も"],
+          "before": "まいあさごみ",
+          "after": "だすようにしています",
+          "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-55-l09"
+          "key": "one-50-l09"
         },
         {
           "kind": "drill",
@@ -539,7 +545,7 @@
           "tokens": ["かん", "と", "びん", "は", "ぶんべつする", "ようにしています"],
           "distractors": ["ごみぶくろ"],
           "alternatives": [["びん", "は", "かん", "と", "ぶんべつする", "ようにしています"]],
-          "key": "one-79-l06"
+          "key": "one-73-l06"
         },
         {
           "kind": "drill",
@@ -557,39 +563,7 @@
               "en": "sorting (garbage)"
             }
           ],
-          "key": "one-80-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "choiceTrains": ["koto-ni-suru", "yotei-da"],
-          "meaning": {
-            "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-            "en": "It has been decided that I work at a company in Kobe."
-          },
-          "choices": [
-            "こうべのかいしゃではたらくことになりました",
-            "こうべにすむことにしました",
-            "らいげつからこうべのかいしゃではたらくよていです"
-          ],
-          "answer": 0,
-          "key": "one-87-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["sat", "kagu", "buy-v", "yotei"],
-          "trains": "yotei-da",
-          "meaning": {
-            "id": "Hari Sabtu saya berencana membeli perabot.",
-            "en": "On Saturday I plan to buy furniture."
-          },
-          "tokens": ["どようび", "に", "かぐ", "を", "かう", "よてい", "です"],
-          "distractors": ["ようにしてください"],
-          "alternatives": [["かぐ", "を", "どようび", "に", "かう", "よてい", "です"]],
-          "key": "one-81-l06"
+          "key": "one-74-l06j"
         },
         {
           "kind": "drill",
@@ -613,25 +587,20 @@
             }
           ],
           "answer": 0,
-          "key": "one-89-l02"
+          "key": "one-82-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "window", "close-tr", "youni-shitekudasai"],
-          "trains": "youni-shitekudasai",
-          "jp": "よるはまどをしめるようにしてください",
+          "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
           "meaning": {
-            "id": "Malam hari tolong usahakan menutup jendela.",
-            "en": "Please make sure to close the window at night."
+            "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
+            "en": "I make a point of taking out the garbage every morning."
           },
-          "decoys": [
-            {
-              "id": "botol plastik",
-              "en": "plastic bottle"
-            }
-          ],
-          "key": "one-82-l06j"
+          "tokens": ["まいあさ", "ごみ", "を", "だす", "ようにしています"],
+          "distractors": ["びん"],
+          "key": "one-75-l06"
         },
         {
           "kind": "drill",
@@ -655,56 +624,25 @@
             }
           ],
           "answer": 0,
-          "key": "one-90-l03"
+          "key": "one-83-l03"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
+          "type": "L06",
+          "words": ["night", "window", "close-tr", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
+          "jp": "よるはまどをしめるようにしてください",
           "meaning": {
-            "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-            "en": "It has been decided that I work at a company in Kobe."
+            "id": "Malam hari tolong usahakan menutup jendela.",
+            "en": "Please make sure to close the window at night."
           },
-          "before": "こうべ",
-          "after": "かいしゃではたらくことになりました",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "one-92-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kan-can"],
-          "meaning": {
-            "id": "kaleng",
-            "en": "can"
-          },
-          "choices": ["かん", "ごみぶくろ", "そだいごみ"],
-          "answer": 0,
-          "key": "one-94-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["jisui-suru"],
-          "jp": "じすいする",
-          "choices": [
+          "decoys": [
             {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
-            },
-            {
-              "id": "memilah sampah",
-              "en": "to sort garbage"
-            },
-            {
-              "id": "membuat kontrak",
-              "en": "to sign a contract"
+              "id": "botol plastik",
+              "en": "plastic bottle"
             }
           ],
-          "answer": 0,
-          "key": "one-93-l03"
+          "key": "one-76-l06j"
         },
         {
           "kind": "drill",
@@ -719,7 +657,78 @@
           "after": "ひとりぐらしをすることにしました",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "one-101-l09"
+          "key": "one-85-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jisui-suru"],
+          "meaning": {
+            "id": "memasak sendiri",
+            "en": "to cook for oneself"
+          },
+          "choices": ["じすいする", "ぶんべつする", "けいやくする"],
+          "answer": 0,
+          "key": "one-87-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bunbetsu"],
+          "jp": "ぶんべつ",
+          "choices": [
+            {
+              "id": "pemilahan sampah",
+              "en": "sorting (garbage)"
+            },
+            {
+              "id": "kantong sampah",
+              "en": "garbage bag"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            }
+          ],
+          "answer": 0,
+          "key": "one-86-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bunbetsu-suru"],
+          "jp": "ぶんべつする",
+          "choices": [
+            {
+              "id": "memilah sampah",
+              "en": "to sort garbage"
+            },
+            {
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
+            },
+            {
+              "id": "membuat kontrak",
+              "en": "to sign a contract"
+            }
+          ],
+          "answer": 0,
+          "key": "one-88-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+            "en": "I decided to walk around Kobe with a friend."
+          },
+          "before": "ともだち",
+          "after": "こうべのまちをあるくことにしました",
+          "choices": ["と", "は", "も"],
+          "answer": 0,
+          "key": "one-93-l09"
         }
       ],
       "sessions": [
@@ -778,15 +787,15 @@
           ],
           "exercises": [
             "one-33-l06",
-            "one-44-l04",
+            "one-41-l04",
             "one-35-l06",
-            "one-47-l09",
+            "one-43-l09",
             "one-39-l06",
             "one-45-l04",
             "one-40-l06j",
             "s2-match-sort",
-            "one-46-l06",
-            "one-55-l09",
+            "one-42-l06",
+            "one-50-l09",
             "one-48-l04"
           ]
         },
@@ -797,18 +806,18 @@
             }
           ],
           "exercises": [
-            "one-79-l06",
+            "one-73-l06",
             "s2-match-items",
-            "one-80-l06j",
+            "one-74-l06j",
+            "one-82-l02",
+            "one-75-l06",
+            "one-83-l03",
+            "one-76-l06j",
+            "one-85-l09",
             "one-87-l04",
-            "one-81-l06",
-            "one-89-l02",
-            "one-82-l06j",
-            "one-90-l03",
-            "one-92-l09",
-            "one-94-l04",
-            "one-93-l03",
-            "one-101-l09"
+            "one-86-l03",
+            "one-88-l02",
+            "one-93-l09"
           ]
         }
       ]
@@ -921,7 +930,7 @@
             "ごみはげつようびのあさまでにだすようにしてください"
           ],
           "answer": 0,
-          "key": "two-136-l04"
+          "key": "two-130-l04"
         },
         {
           "kind": "drill",
@@ -945,23 +954,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-130-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kan-can", "bin-bottle", "bunbetsu-suru", "youni-shiteimasu"],
-          "meaning": {
-            "id": "Saya berusaha memilah kaleng dan botol kaca.",
-            "en": "I try to sort cans and glass bottles."
-          },
-          "choices": [
-            "かんとびんはぶんべつするようにしています",
-            "かんとびんはぶんべつするようにしていません",
-            "かんとびんはぶんべつするようにしていました"
-          ],
-          "answer": 0,
-          "key": "two-143-l04"
+          "key": "two-124-l03"
         },
         {
           "kind": "drill",
@@ -985,7 +978,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-131-l02"
+          "key": "two-125-l02"
         },
         {
           "kind": "drill",
@@ -1009,24 +1002,51 @@
             }
           ],
           "answer": 0,
-          "key": "two-138-l03"
+          "key": "two-132-l03"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["self", "okayama", "mairimashita", "jikoshoukai", "itashimasu"],
-          "trains": "kenjougo-tokushu",
-          "meaning": {
-            "id": "Saya datang dari Okayama; perkenankan saya memperkenalkan diri.",
-            "en": "I came from Okayama; allow me to introduce myself."
-          },
+          "type": "L02",
+          "words": ["suteru-v"],
+          "jp": "すてる",
           "choices": [
-            "わたしはおかやまからまいりました、じこしょうかいをいたします",
-            "わたしはおかやまからまいりました、じこしょうかいをいたしません",
-            "わたしはおかやまからまいりました、じこしょうかいをいたしました"
+            {
+              "id": "membuang",
+              "en": "to throw away"
+            },
+            {
+              "id": "berpisah",
+              "en": "to part, to say farewell"
+            },
+            {
+              "id": "mengantarkan, menyampaikan",
+              "en": "to deliver, to hand over"
+            }
           ],
           "answer": 0,
-          "key": "two-149-l04"
+          "key": "two-136-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kan-can"],
+          "jp": "かん",
+          "choices": [
+            {
+              "id": "kaleng",
+              "en": "can"
+            },
+            {
+              "id": "tempat, lokasi",
+              "en": "place, location"
+            },
+            {
+              "id": "pemilahan sampah",
+              "en": "sorting (garbage)"
+            }
+          ],
+          "answer": 0,
+          "key": "two-140-l03"
         },
         {
           "kind": "drill",
@@ -1048,7 +1068,7 @@
             "ようにしてください"
           ],
           "distractors": ["すてる"],
-          "key": "two-154-l06"
+          "key": "two-148-l06"
         },
         {
           "kind": "drill",
@@ -1072,7 +1092,7 @@
             "あしたのあさまでにごみをぶんべつするようにしていました"
           ],
           "answer": 0,
-          "key": "two-162-l04"
+          "key": "two-156-l04"
         },
         {
           "kind": "drill",
@@ -1103,105 +1123,7 @@
             "ようにしてください"
           ],
           "distractors": ["かいらんばん"],
-          "key": "two-156-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["okayama", "memory-n", "sakki", "hajimatta", "bakari"],
-          "trains": "ta-bakari",
-          "meaning": {
-            "id": "Kenangan di Okayama rasanya seperti baru saja dimulai tadi.",
-            "en": "My memories of Okayama feel as if they just began a moment ago."
-          },
-          "before": "おかやま",
-          "after": "おもいではさっきはじまったばかりのようです",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "two-172-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["gomi", "this-n", "basho", "suteru-v", "youni-shitekudasai"],
-          "trains": "youni-shitekudasai",
-          "meaning": {
-            "id": "Tolong usahakan membuang sampah di tempat ini.",
-            "en": "Please make sure to throw garbage away at this place."
-          },
-          "tokens": ["ごみ", "は", "この", "ばしょ", "に", "すてる", "ようにしてください"],
-          "distractors": ["ぶんべつ"],
-          "key": "two-160-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["basho"],
-          "meaning": {
-            "id": "tempat, lokasi",
-            "en": "place, location"
-          },
-          "choices": ["ばしょ", "じちかい", "びん"],
-          "answer": 0,
-          "key": "two-165-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "meaning": {
-            "id": "Saya berusaha menaati peraturan kota.",
-            "en": "I try to follow the town rules."
-          },
-          "tokens": ["まち", "の", "きまり", "を", "まもる", "ようにしています"],
-          "distractors": ["しゅうしゅうび"],
-          "key": "two-167-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["ticket-gate", "tsuita", "bakari", "friend", "miokurimashita"],
-          "trains": "ta-bakari",
-          "meaning": {
-            "id": "Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.",
-            "en": "My friend who just arrived at the ticket gate saw me off."
-          },
-          "before": "かいさつ",
-          "after": "ついたばかりのともだちがみおくりました",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-176-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "trains": "youni-shiteiru",
-          "meaning": {
-            "id": "Malam hari saya berusaha tidur lebih awal.",
-            "en": "I try to go to bed early at night."
-          },
-          "tokens": ["よる", "は", "はやく", "ねる", "ようにしています"],
-          "distractors": ["すてる"],
-          "key": "two-171-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "teacher", "house", "ukagaimasu"],
-          "trains": "kenjougo-tokushu",
-          "meaning": {
-            "id": "Besok saya akan berkunjung ke rumah guru (rendah hati).",
-            "en": "Tomorrow I will humbly visit the teacher's home."
-          },
-          "choices": [
-            "あした、せんせいのいえへうかがいます",
-            "あした、せんせいのいえへうかがいません",
-            "あした、せんせいのいえへうかがいました"
-          ],
-          "answer": 0,
-          "key": "two-166-l04"
+          "key": "two-150-l06"
         },
         {
           "kind": "drill",
@@ -1216,7 +1138,100 @@
           "after": "のっているあいだに、まどがわのしていせきでゆっくりします",
           "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "two-180-l09"
+          "key": "two-164-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["gomi", "this-n", "basho", "suteru-v", "youni-shitekudasai"],
+          "trains": "youni-shitekudasai",
+          "meaning": {
+            "id": "Tolong usahakan membuang sampah di tempat ini.",
+            "en": "Please make sure to throw garbage away at this place."
+          },
+          "tokens": ["ごみ", "は", "この", "ばしょ", "に", "すてる", "ようにしてください"],
+          "distractors": ["ぶんべつ"],
+          "key": "two-154-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["basho"],
+          "meaning": {
+            "id": "tempat, lokasi",
+            "en": "place, location"
+          },
+          "choices": ["ばしょ", "じちかい", "びん"],
+          "answer": 0,
+          "key": "two-159-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "meaning": {
+            "id": "Saya berusaha menaati peraturan kota.",
+            "en": "I try to follow the town rules."
+          },
+          "tokens": ["まち", "の", "きまり", "を", "まもる", "ようにしています"],
+          "distractors": ["しゅうしゅうび"],
+          "key": "two-160-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["now-t", "shinkansen", "noru-tokoro"],
+          "trains": "tokoro",
+          "meaning": {
+            "id": "Sekarang saya baru akan naik Shinkansen.",
+            "en": "I am just about to board the Shinkansen right now."
+          },
+          "before": "いま、しんかんせん",
+          "after": "のるところです",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-167-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "meaning": {
+            "id": "Malam hari saya berusaha tidur lebih awal.",
+            "en": "I try to go to bed early at night."
+          },
+          "tokens": ["よる", "は", "はやく", "ねる", "ようにしています"],
+          "distractors": ["すてる"],
+          "key": "two-163-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["suteru-v"],
+          "meaning": {
+            "id": "membuang",
+            "en": "to throw away"
+          },
+          "choices": ["すてる", "わかれる", "とどける"],
+          "answer": 0,
+          "key": "two-162-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["choudo", "platform", "tsuita", "tokoro"],
+          "trains": "tokoro",
+          "meaning": {
+            "id": "Saya pas baru saja tiba di peron.",
+            "en": "I have just arrived at the platform."
+          },
+          "before": "ちょうどホーム",
+          "after": "ついたところです",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "two-170-l09"
         },
         {
           "kind": "drill",
@@ -1245,7 +1260,7 @@
             "ようにしています"
           ],
           "distractors": ["すてる"],
-          "key": "two-203-l06"
+          "key": "two-190-l06"
         },
         {
           "kind": "drill",
@@ -1263,24 +1278,22 @@
               "en": "to throw away"
             }
           ],
-          "key": "two-204-l06j"
+          "key": "two-191-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["okyakusama", "luggage", "omochishimasu"],
-          "trains": "o-shimasu",
+          "type": "L09",
+          "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
+          "trains": "o-ni-narimasu",
           "meaning": {
-            "id": "Biar saya bawakan barang bawaan tamu.",
-            "en": "Let me carry your luggage for you."
+            "id": "Guru membaca panduan penginapan (hormat).",
+            "en": "The teacher reads the ryokan guide (honorific)."
           },
-          "choices": [
-            "おきゃくさまのにもつをおもちします",
-            "おきゃくさまのにもつをおもちしません",
-            "おきゃくさまのにもつをおもちしました"
-          ],
+          "before": "せんせい",
+          "after": "りょかんのあんないをおよみになります",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-211-l04"
+          "key": "two-200-l09"
         },
         {
           "kind": "drill",
@@ -1309,22 +1322,29 @@
             "ようにしてください"
           ],
           "distractors": ["ばしょ"],
-          "key": "two-205-l06"
+          "key": "two-192-l06"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["orei", "kibidango", "itadakimasu-n4", "makotoni", "thanks"],
-          "trains": "kenjougo-tokushu",
-          "meaning": {
-            "id": "Saya terima kibidango ini sebagai tanda terima kasih; sungguh terima kasih banyak.",
-            "en": "I humbly accept the kibidango with gratitude; thank you very much indeed."
-          },
-          "before": "おれい",
-          "after": "きびだんごをいただきます、まことにありがとうございます",
-          "choices": ["に", "は", "も"],
+          "type": "L03",
+          "words": ["basho"],
+          "jp": "ばしょ",
+          "choices": [
+            {
+              "id": "tempat, lokasi",
+              "en": "place, location"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            },
+            {
+              "id": "botol plastik",
+              "en": "plastic bottle"
+            }
+          ],
           "answer": 0,
-          "key": "two-214-l09"
+          "key": "two-201-l03"
         },
         {
           "kind": "drill",
@@ -1350,82 +1370,82 @@
               "en": "neighborhood circular"
             }
           ],
-          "key": "two-206-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tetsuzuki"],
-          "jp": "てつづき",
-          "choices": [
-            {
-              "id": "prosedur, urusan administrasi",
-              "en": "procedure, paperwork"
-            },
-            {
-              "id": "kebisingan",
-              "en": "noise"
-            },
-            {
-              "id": "tempat, lokasi",
-              "en": "place, location"
-            }
-          ],
-          "answer": 0,
-          "key": "two-215-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["jisui-suru"],
-          "jp": "じすいする",
-          "choices": [
-            {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
-            },
-            {
-              "id": "memilah sampah",
-              "en": "to sort garbage"
-            },
-            {
-              "id": "membuat kontrak",
-              "en": "to sign a contract"
-            }
-          ],
-          "answer": 0,
-          "key": "two-217-l02"
+          "key": "two-193-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["suteru-v"],
+          "words": ["tetsuzuki"],
           "meaning": {
-            "id": "membuang",
-            "en": "to throw away"
+            "id": "prosedur, urusan administrasi",
+            "en": "procedure, paperwork"
           },
-          "choices": ["すてる", "わかれる", "とどける"],
+          "choices": ["てつづき", "そうおん", "ばしょ"],
           "answer": 0,
-          "key": "two-216-l04"
+          "key": "two-202-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["shuushuubi"],
+          "jp": "しゅうしゅうび",
+          "choices": [
+            {
+              "id": "hari pengambilan sampah",
+              "en": "collection day"
+            },
+            {
+              "id": "sebentar lagi, tidak lama lagi",
+              "en": "soon, shortly"
+            },
+            {
+              "id": "tadi, barusan",
+              "en": "a moment ago, just now"
+            }
+          ],
+          "answer": 0,
+          "key": "two-209-l02"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["station", "ookurishimasu", "goenryonaku", "please"],
-          "trains": "o-shimasu",
+          "words": ["yuushoku", "room", "oyasumininarimasu"],
+          "trains": "o-ni-narimasu",
           "meaning": {
-            "id": "Biar saya antarkan sampai stasiun; jangan sungkan, silakan.",
-            "en": "Let me see you off to the station; please do not hesitate."
+            "id": "Setelah makan malam, beliau beristirahat di kamar (hormat).",
+            "en": "After dinner, they rest in the room (honorific)."
           },
-          "before": "えき",
-          "after": "おおくりします、ごえんりょなくどうぞ",
-          "choices": ["まで", "は", "も"],
+          "before": "ゆうしょくのあと、へや",
+          "after": "おやすみになります",
+          "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "two-221-l09"
+          "key": "two-206-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["suteru-v"],
+          "jp": "すてる",
+          "choices": [
+            {
+              "id": "membuang",
+              "en": "to throw away"
+            },
+            {
+              "id": "berpisah",
+              "en": "to part, to say farewell"
+            },
+            {
+              "id": "mengantarkan, menyampaikan",
+              "en": "to deliver, to hand over"
+            }
+          ],
+          "answer": 0,
+          "key": "two-207-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["basho"],
           "jp": "ばしょ",
           "choices": [
@@ -1443,7 +1463,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-222-l03"
+          "key": "two-203-l02"
         }
       ],
       "sessions": [
@@ -1499,13 +1519,13 @@
           "exercises": [
             "s3-write-jitensha",
             "s3-match-throw",
-            "two-136-l04",
+            "two-130-l04",
             "s3-write-getsu",
-            "two-130-l03",
-            "two-143-l04",
-            "two-131-l02",
-            "two-138-l03",
-            "two-149-l04"
+            "two-124-l03",
+            "two-125-l02",
+            "two-132-l03",
+            "two-136-l02",
+            "two-140-l03"
           ]
         },
         {
@@ -1515,17 +1535,17 @@
             }
           ],
           "exercises": [
+            "two-148-l06",
+            "two-156-l04",
+            "two-150-l06",
+            "two-164-l09",
             "two-154-l06",
-            "two-162-l04",
-            "two-156-l06",
-            "two-172-l09",
+            "two-159-l04",
             "two-160-l06",
-            "two-165-l04",
-            "two-167-l06",
-            "two-176-l09",
-            "two-171-l06",
-            "two-166-l04",
-            "two-180-l09"
+            "two-167-l09",
+            "two-163-l06",
+            "two-162-l04",
+            "two-170-l09"
           ]
         },
         {
@@ -1535,18 +1555,18 @@
             }
           ],
           "exercises": [
-            "two-203-l06",
+            "two-190-l06",
             "s3-match-local",
-            "two-204-l06j",
-            "two-211-l04",
-            "two-205-l06",
-            "two-214-l09",
-            "two-206-l06j",
-            "two-215-l03",
-            "two-217-l02",
-            "two-216-l04",
-            "two-221-l09",
-            "two-222-l03"
+            "two-191-l06j",
+            "two-200-l09",
+            "two-192-l06",
+            "two-201-l03",
+            "two-193-l06j",
+            "two-202-l04",
+            "two-209-l02",
+            "two-206-l09",
+            "two-207-l03",
+            "two-203-l02"
           ]
         }
       ]
@@ -1697,24 +1717,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["kochira", "room", "goannaishimasu"],
-          "trains": "o-shimasu",
-          "choiceTrains": ["o-ni-narimasu", "o-kudasai"],
-          "meaning": {
-            "id": "Biar saya pandu Anda ke kamar sebelah sini.",
-            "en": "Let me show you to the room this way."
-          },
-          "choices": [
-            "こちらのへやへごあんないします",
-            "ゆうしょくのあと、へやでおやすみになります",
-            "どうぞ、こちらのせきにおすわりください"
-          ],
-          "answer": 0,
-          "key": "three-252-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["next-month", "kobe", "company", "work-v", "yotei"],
           "trains": "yotei-da",
@@ -1737,29 +1739,29 @@
           "alternatives": [
             ["こうべ", "の", "かいしゃ", "で", "らいげつ", "から", "はたらく", "よてい", "です"]
           ],
-          "key": "three-254-l06"
+          "key": "three-240-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bunbetsu-suru"],
-          "jp": "ぶんべつする",
+          "words": ["bunbetsu"],
+          "jp": "ぶんべつ",
           "choices": [
             {
-              "id": "memilah sampah",
-              "en": "to sort garbage"
+              "id": "pemilahan sampah",
+              "en": "sorting (garbage)"
             },
             {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
+              "id": "kebisingan",
+              "en": "noise"
             },
             {
-              "id": "membuat kontrak",
-              "en": "to sign a contract"
+              "id": "kantong sampah",
+              "en": "garbage bag"
             }
           ],
           "answer": 0,
-          "key": "three-256-l02"
+          "key": "three-242-l02"
         },
         {
           "kind": "drill",
@@ -1775,24 +1777,32 @@
           "alternatives": [
             ["てつづき", "を", "あした", "やくしょ", "で", "する", "よてい", "です"]
           ],
-          "key": "three-269-l06"
+          "key": "three-244-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan untuk tinggal di Kobe.",
+            "en": "I decided to live in Kobe."
+          },
+          "tokens": ["こうべ", "に", "すむ", "ことにしました"],
+          "distractors": ["かん"],
+          "key": "three-256-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["email", "renrakusaki", "otodokeshimasu"],
-          "trains": "o-shimasu",
+          "words": ["bunbetsu-suru"],
           "meaning": {
-            "id": "Saya akan menyampaikan info kontak melalui surel.",
-            "en": "I will deliver the contact details by email."
+            "id": "memilah sampah",
+            "en": "to sort garbage"
           },
-          "choices": [
-            "メールでれんらくさきをおとどけします",
-            "メールでれんらくさきをおとどけしません",
-            "メールでれんらくさきをおとどけしました"
-          ],
+          "choices": ["ぶんべつする", "じすいする", "けいやくする"],
           "answer": 0,
-          "key": "three-277-l04"
+          "key": "three-265-l04"
         },
         {
           "kind": "drill",
@@ -1809,25 +1819,25 @@
               "en": "plastic bottle"
             }
           ],
-          "key": "three-270-l06j"
+          "key": "three-257-l06j"
         },
         {
-          "key": "three-307-l05",
+          "key": "three-286-l05",
           "kind": "match",
-          "words": ["tasukeru-v", "renrakusaki", "omochishimasu", "goannaishimasu"]
+          "words": ["nimotsu-motsu", "shoukai", "osewaninaru", "okagesamade"]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kobe", "live-v", "kotonishimashita"],
+          "words": ["apartment", "borrow-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
           "meaning": {
-            "id": "Saya memutuskan untuk tinggal di Kobe.",
-            "en": "I decided to live in Kobe."
+            "id": "Saya memutuskan menyewa apartemen.",
+            "en": "I decided to rent an apartment."
           },
-          "tokens": ["こうべ", "に", "すむ", "ことにしました"],
-          "distractors": ["かん"],
-          "key": "three-271-l06"
+          "tokens": ["アパート", "を", "かりる", "ことにしました"],
+          "distractors": ["ぶんべつする"],
+          "key": "three-258-l06"
         },
         {
           "kind": "drill",
@@ -1842,7 +1852,72 @@
             "ごみはげつようびのあさまでにだすようにしてください"
           ],
           "answer": 0,
-          "key": "three-309-l02j"
+          "key": "three-288-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["bin-bottle"],
+          "jp": "びん",
+          "choices": [
+            {
+              "id": "botol kaca",
+              "en": "glass bottle"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            },
+            {
+              "id": "kantong sampah",
+              "en": "garbage bag"
+            }
+          ],
+          "answer": 0,
+          "key": "three-289-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kan-can"],
+          "meaning": {
+            "id": "kaleng",
+            "en": "can"
+          },
+          "choices": ["かん", "そうおん", "ごみぶくろ"],
+          "answer": 0,
+          "key": "three-267-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["bunbetsu-suru"],
+          "jp": "ぶんべつする",
+          "choices": ["ぶんべつする", "じすいする", "けいやくする"],
+          "answer": 0,
+          "key": "three-292-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["petto-botoru"],
+          "jp": "ペットボトル",
+          "choices": [
+            {
+              "id": "botol plastik",
+              "en": "plastic bottle"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            },
+            {
+              "id": "papan edaran warga",
+              "en": "neighborhood circular"
+            }
+          ],
+          "answer": 0,
+          "key": "three-296-l03"
         },
         {
           "kind": "drill",
@@ -1854,7 +1929,26 @@
           },
           "choices": ["びん", "そうおん", "ごみぶくろ"],
           "answer": 0,
-          "key": "three-279-l04"
+          "key": "three-269-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
+            "en": "I decided to live in a new home near the station."
+          },
+          "tokens": ["えき", "から", "ちかい", "しんきょ", "に", "すむ", "ことにしました"],
+          "distractors": ["ぶんべつ"],
+          "alternatives": [["ちかい", "しんきょ", "に", "えき", "から", "すむ", "ことにしました"]],
+          "key": "three-297-l06"
+        },
+        {
+          "key": "three-305-l05",
+          "kind": "match",
+          "words": ["osewaninaru", "okagesamade", "haikenshimashita", "oshiete-itadakemasenka"]
         },
         {
           "kind": "drill",
@@ -1879,37 +1973,43 @@
               "en": "sorting (garbage)"
             }
           ],
-          "key": "three-272-l06j"
+          "key": "three-298-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["orei", "kibidango", "itadakimasu-n4", "makotoni", "thanks"],
-          "trains": "kenjougo-tokushu",
-          "meaning": {
-            "id": "Saya terima kibidango ini sebagai tanda terima kasih; sungguh terima kasih banyak.",
-            "en": "I humbly accept the kibidango with gratitude; thank you very much indeed."
-          },
+          "type": "L03",
+          "words": ["jisui-suru"],
+          "jp": "じすいする",
           "choices": [
-            "おれいにきびだんごをいただきます、まことにありがとうございます",
-            "おれいにきびだんごをいただきます、まことにありがとうございません",
-            "おれいにきびだんごをいただきます、まことにありがとうございました"
+            {
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
+            },
+            {
+              "id": "memilah sampah",
+              "en": "to sort garbage"
+            },
+            {
+              "id": "membuat kontrak",
+              "en": "to sign a contract"
+            }
           ],
           "answer": 0,
-          "key": "three-280-l04"
+          "key": "three-307-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["apartment", "borrow-v", "kotonishimashita"],
-          "trains": "koto-ni-suru",
+          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
           "meaning": {
-            "id": "Saya memutuskan menyewa apartemen.",
-            "en": "I decided to rent an apartment."
+            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+            "en": "Because of a job transfer, I am moving to Kobe."
           },
-          "tokens": ["アパート", "を", "かりる", "ことにしました"],
-          "distractors": ["ぶんべつする"],
-          "key": "three-273-l06"
+          "tokens": ["てんきん", "で", "こうべ", "へ", "ひっこす", "ことになりました"],
+          "distractors": ["ペットボトル"],
+          "alternatives": [["こうべ", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
+          "key": "three-299-l06"
         },
         {
           "kind": "drill",
@@ -1921,38 +2021,7 @@
           },
           "choices": ["ペットボトル", "そうおん", "かいらんばん"],
           "answer": 0,
-          "key": "three-282-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
-          "trains": "koto-ni-suru",
-          "meaning": {
-            "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-            "en": "I decided to live in a new home near the station."
-          },
-          "tokens": ["えき", "から", "ちかい", "しんきょ", "に", "すむ", "ことにしました"],
-          "distractors": ["ぶんべつ"],
-          "alternatives": [["ちかい", "しんきょ", "に", "えき", "から", "すむ", "ことにしました"]],
-          "key": "three-310-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["teacher", "ryokan", "irasshaimasu", "self", "station", "mairimasu"],
-          "trains": "kenjougo-tokushu",
-          "meaning": {
-            "id": "Guru pergi ke penginapan (hormat), sedangkan saya pergi ke stasiun (rendah hati).",
-            "en": "The teacher goes to the ryokan (honorific), while I go to the station (humble)."
-          },
-          "choices": [
-            "せんせいはりょかんへいらっしゃいますが、わたしはえきへまいります",
-            "せんせいはりょかんへいらっしゃいますが、わたしはえきへまいりません",
-            "せんせいはりょかんへいらっしゃいますが、わたしはえきへまいりました"
-          ],
-          "answer": 0,
-          "key": "three-318-l04"
+          "key": "three-308-l04"
         },
         {
           "kind": "drill",
@@ -1970,73 +2039,63 @@
               "en": "plastic bottle"
             }
           ],
-          "key": "three-311-l06j"
-        },
-        {
-          "key": "three-319-l05",
-          "kind": "match",
-          "words": ["renrakusaki", "omochishimasu", "goannaishimasu", "ookurishimasu"]
+          "key": "three-300-l06j"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
-          "trains": "koto-ni-naru",
-          "meaning": {
-            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-            "en": "Because of a job transfer, I am moving to Kobe."
-          },
-          "tokens": ["てんきん", "で", "こうべ", "へ", "ひっこす", "ことになりました"],
-          "distractors": ["ペットボトル"],
-          "alternatives": [["こうべ", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
-          "key": "three-312-l06"
+          "type": "L02",
+          "words": ["jisui-suru"],
+          "jp": "じすいする",
+          "choices": [
+            {
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
+            },
+            {
+              "id": "memilah sampah",
+              "en": "to sort garbage"
+            },
+            {
+              "id": "membuat kontrak",
+              "en": "to sign a contract"
+            }
+          ],
+          "answer": 0,
+          "key": "three-309-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bunbetsu"],
-          "jp": "ぶんべつ",
+          "words": ["gomibukuro"],
+          "jp": "ごみぶくろ",
           "choices": [
             {
-              "id": "pemilahan sampah",
-              "en": "sorting (garbage)"
+              "id": "kantong sampah",
+              "en": "garbage bag"
             },
             {
               "id": "kebisingan",
               "en": "noise"
             },
             {
-              "id": "kantong sampah",
-              "en": "garbage bag"
+              "id": "botol kaca",
+              "en": "glass bottle"
             }
           ],
           "answer": 0,
-          "key": "three-321-l03"
+          "key": "three-312-l03"
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": [
-            "sodai-gomi",
-            "shuushuubi",
-            "morning-t",
-            "by-time",
-            "put-out-v",
-            "youni-shitekudasai"
-          ],
-          "trains": "made-ni",
-          "jp": "そだいごみはしゅうしゅうびのあさまでにだすようにしてください",
+          "type": "L04",
+          "words": ["yakusho"],
           "meaning": {
-            "id": "Tolong keluarkan sampah barang besar paling lambat pagi hari pengambilan.",
-            "en": "Please put out bulky garbage by the morning of collection day."
+            "id": "kantor pemerintah kota",
+            "en": "city office"
           },
-          "decoys": [
-            {
-              "id": "memilah sampah",
-              "en": "to sort garbage"
-            }
-          ],
-          "key": "three-313-l06j"
+          "choices": ["やくしょ", "そうおん", "じちかい"],
+          "answer": 0,
+          "key": "three-313-l04"
         },
         {
           "kind": "drill",
@@ -2058,80 +2117,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-329-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jisui-suru"],
-          "meaning": {
-            "id": "memasak sendiri",
-            "en": "to cook for oneself"
-          },
-          "choices": ["じすいする", "ぶんべつする", "けいやくする"],
-          "answer": 0,
-          "key": "three-322-l04"
+          "key": "three-314-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["bin-bottle"],
-          "jp": "びん",
+          "words": ["tetsuzuki"],
+          "jp": "てつづき",
           "choices": [
             {
-              "id": "botol kaca",
-              "en": "glass bottle"
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
             },
             {
               "id": "kebisingan",
               "en": "noise"
             },
             {
-              "id": "kantong sampah",
-              "en": "garbage bag"
+              "id": "tempat, lokasi",
+              "en": "place, location"
             }
           ],
           "answer": 0,
-          "key": "three-333-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["bunbetsu"],
-          "jp": "ぶんべつ",
-          "choices": [
-            {
-              "id": "pemilahan sampah",
-              "en": "sorting (garbage)"
-            },
-            {
-              "id": "kebisingan",
-              "en": "noise"
-            },
-            {
-              "id": "kantong sampah",
-              "en": "garbage bag"
-            }
-          ],
-          "answer": 0,
-          "key": "three-323-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["boss", "tomorrow", "okaerininarimasu"],
-          "trains": "o-ni-narimasu",
-          "meaning": {
-            "id": "Pak Direktur akan pulang besok (hormat).",
-            "en": "The company president will return home tomorrow (honorific)."
-          },
-          "choices": [
-            "しゃちょうはあしたおかえりになります",
-            "しゃちょうはあしたおかえりになりません",
-            "しゃちょうはあしたおかえりになりました"
-          ],
-          "answer": 0,
-          "key": "three-324-l04"
+          "key": "three-317-l03"
         }
       ],
       "sessions": [
@@ -2156,46 +2164,46 @@
             "s3-carrier-捨",
             "s3-match-1",
             "s3-carrier-返",
-            "three-252-l04",
+            "three-240-l06",
             "s3-carrier-借",
-            "three-254-l06",
             "s3-write-b",
             "s3-read-ulang",
-            "three-256-l02"
+            "three-242-l02",
+            "three-244-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-269-l06",
-            "three-277-l04",
-            "three-270-l06j",
-            "three-307-l05",
-            "three-271-l06",
-            "three-309-l02j",
-            "three-279-l04",
-            "three-272-l06j",
-            "three-280-l04",
-            "three-273-l06",
-            "three-282-l04"
+            "three-256-l06",
+            "three-265-l04",
+            "three-257-l06j",
+            "three-286-l05",
+            "three-258-l06",
+            "three-288-l02j",
+            "three-289-l03",
+            "three-267-l04",
+            "three-292-l02j",
+            "three-296-l03",
+            "three-269-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-310-l06",
-            "three-318-l04",
-            "three-311-l06j",
-            "three-319-l05",
-            "three-312-l06",
-            "three-321-l03",
-            "three-313-l06j",
-            "three-329-l02",
-            "three-322-l04",
-            "three-333-l03",
-            "three-323-l02",
-            "three-324-l04"
+            "three-297-l06",
+            "three-305-l05",
+            "three-298-l06j",
+            "three-307-l03",
+            "three-299-l06",
+            "three-308-l04",
+            "three-300-l06j",
+            "three-309-l02",
+            "three-312-l03",
+            "three-313-l04",
+            "three-314-l02",
+            "three-317-l03"
           ]
         }
       ]
@@ -2528,23 +2536,6 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["teacher", "ryokan", "annai", "oyomininarimasu"],
-          "trains": "o-ni-narimasu",
-          "meaning": {
-            "id": "Guru membaca panduan penginapan (hormat).",
-            "en": "The teacher reads the ryokan guide (honorific)."
-          },
-          "choices": [
-            "せんせいはりょかんのあんないをおよみになります",
-            "せんせいはりょかんのあんないをおよみになりません",
-            "せんせいはりょかんのあんないをおよみになりました"
-          ],
-          "answer": 0,
-          "key": "four-362-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
           "trains": "koto-ni-naru",
@@ -2554,7 +2545,7 @@
           },
           "tokens": ["おおやさん", "と", "けいやくする", "ことになりました"],
           "distractors": ["びん"],
-          "key": "four-364-l06"
+          "key": "four-350-l06"
         },
         {
           "kind": "drill",
@@ -2576,24 +2567,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-366-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["choushoku", "okyakusama", "chekkuauto", "okaerininarimasu"],
-          "trains": "o-ni-narimasu",
-          "meaning": {
-            "id": "Setelah sarapan, tamu melakukan check-out lalu pulang (hormat).",
-            "en": "After breakfast, the guest checks out and heads home (honorific)."
-          },
-          "choices": [
-            "ちょうしょくのあと、おきゃくさまはチェックアウトしておかえりになります",
-            "ちょうしょくのあと、おきゃくさまはチェックアウトしておかえりになりません",
-            "ちょうしょくのあと、おきゃくさまはチェックアウトしておかえりになりました"
-          ],
-          "answer": 0,
-          "key": "four-379-l04"
+          "key": "four-352-l02"
         },
         {
           "kind": "drill",
@@ -2606,17 +2580,38 @@
           },
           "tokens": ["こうべ", "の", "かいしゃ", "で", "はたらく", "ことになりました"],
           "distractors": ["びん"],
-          "key": "four-380-l06"
+          "key": "four-354-l06"
         },
         {
-          "key": "four-404-l05",
+          "kind": "drill",
+          "type": "L06",
+          "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan hidup sendiri di Kobe.",
+            "en": "I decided to live alone in Kobe."
+          },
+          "tokens": ["こうべ", "で", "ひとりぐらし", "を", "する", "ことにしました"],
+          "distractors": ["ぶんべつする"],
+          "alternatives": [["ひとりぐらし", "を", "こうべ", "で", "する", "ことにしました"]],
+          "key": "four-366-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["gomibukuro"],
+          "meaning": {
+            "id": "kantong sampah",
+            "en": "garbage bag"
+          },
+          "choices": ["ごみぶくろ", "そうおん", "びん"],
+          "answer": 0,
+          "key": "four-367-l04"
+        },
+        {
+          "key": "four-388-l05",
           "kind": "match",
-          "words": [
-            "oshiete-itadakemasenka",
-            "tetsudatte-itadakemasenka",
-            "okutte-itadakemasenka",
-            "todokimashita"
-          ]
+          "words": ["kobe", "nizukurishiteiru", "shuppatsushimasu", "hajimemasu"]
         },
         {
           "kind": "drill",
@@ -2631,55 +2626,57 @@
             "らいげつからこうべのかいしゃではたらくよていです"
           ],
           "answer": 0,
-          "key": "four-406-l02j"
+          "key": "four-390-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["kan-can"],
-          "jp": "かん",
+          "words": ["shuushuubi"],
+          "jp": "しゅうしゅうび",
           "choices": [
             {
-              "id": "kaleng",
-              "en": "can"
+              "id": "hari pengambilan sampah",
+              "en": "collection day"
             },
             {
-              "id": "kebisingan",
-              "en": "noise"
+              "id": "sebentar lagi, tidak lama lagi",
+              "en": "soon, shortly"
             },
             {
-              "id": "kantong sampah",
-              "en": "garbage bag"
+              "id": "tadi, barusan",
+              "en": "a moment ago, just now"
             }
           ],
           "answer": 0,
-          "key": "four-407-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["gomibukuro"],
-          "meaning": {
-            "id": "kantong sampah",
-            "en": "garbage bag"
-          },
-          "choices": ["ごみぶくろ", "そうおん", "びん"],
-          "answer": 0,
-          "key": "four-381-l04"
+          "key": "four-391-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+          "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
           "meaning": {
-            "id": "Saya memutuskan hidup sendiri di Kobe.",
-            "en": "I decided to live alone in Kobe."
+            "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+            "en": "I decided to walk around Kobe with a friend."
           },
-          "tokens": ["こうべ", "で", "ひとりぐらし", "を", "する", "ことにしました"],
-          "distractors": ["ぶんべつする"],
-          "alternatives": [["ひとりぐらし", "を", "こうべ", "で", "する", "ことにしました"]],
-          "key": "four-383-l06"
+          "tokens": ["ともだち", "と", "こうべ", "の", "まち", "を", "あるく", "ことにしました"],
+          "distractors": ["ようにしてください"],
+          "alternatives": [
+            ["こうべ", "の", "まち", "を", "ともだち", "と", "あるく", "ことにしました"]
+          ],
+          "key": "four-368-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kairanban"],
+          "meaning": {
+            "id": "papan edaran warga",
+            "en": "neighborhood circular"
+          },
+          "choices": ["かいらんばん", "そうおん", "びん"],
+          "answer": 0,
+          "key": "four-371-l04"
         },
         {
           "kind": "drill",
@@ -2701,105 +2698,98 @@
             }
           ],
           "answer": 0,
-          "key": "four-409-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["please", "oagarikudasai", "oshibori", "tea"],
-          "trains": "o-kudasai",
-          "meaning": {
-            "id": "Silakan masuk ke dalam; ini handuk hangat dan tehnya.",
-            "en": "Please come inside; here is a warm towel and tea."
-          },
-          "choices": [
-            "どうぞおあがりください、おしぼりとおちゃです",
-            "どうぞおあがりください、おしぼりとおちゃじゃないです",
-            "どうぞおあがりください、おしぼりとおちゃでした"
-          ],
-          "answer": 0,
-          "key": "four-382-l04"
+          "key": "four-393-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["gomibukuro"],
-          "jp": "ごみぶくろ",
+          "words": ["jichikai"],
+          "jp": "じちかい",
           "choices": [
             {
-              "id": "kantong sampah",
-              "en": "garbage bag"
+              "id": "perkumpulan warga",
+              "en": "residents association"
             },
             {
               "id": "kebisingan",
               "en": "noise"
             },
             {
-              "id": "botol kaca",
-              "en": "glass bottle"
+              "id": "papan edaran warga",
+              "en": "neighborhood circular"
             }
           ],
           "answer": 0,
-          "key": "four-421-l03"
+          "key": "four-405-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shuushuubi"],
+          "meaning": {
+            "id": "hari pengambilan sampah",
+            "en": "collection day"
+          },
+          "choices": ["しゅうしゅうび", "まもなく", "さっき"],
+          "answer": 0,
+          "key": "four-369-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
           "trains": "koto-ni-suru",
           "meaning": {
-            "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
-            "en": "I decided to walk around Kobe with a friend."
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
           },
-          "tokens": ["ともだち", "と", "こうべ", "の", "まち", "を", "あるく", "ことにしました"],
-          "distractors": ["ようにしてください"],
-          "alternatives": [
-            ["こうべ", "の", "まち", "を", "ともだち", "と", "あるく", "ことにしました"]
-          ],
-          "key": "four-386-l06"
+          "tokens": ["ふどうさんや", "で", "アパート", "を", "かりる", "ことにしました"],
+          "distractors": ["かん"],
+          "alternatives": [["アパート", "を", "ふどうさんや", "で", "かりる", "ことにしました"]],
+          "key": "four-370-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["bunbetsu-suru"],
-          "jp": "ぶんべつする",
-          "choices": ["ぶんべつする", "じすいする", "けいやくする"],
+          "words": ["bunbetsu"],
+          "jp": "ぶんべつ",
+          "choices": ["ぶんべつ", "そうおん", "ごみぶくろ"],
           "answer": 0,
-          "key": "four-410-l02j"
+          "key": "four-394-l02j"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "s4-read-a",
             "s4-write-b",
-            "s4-match-1",
-            "four-362-l04",
+            "s4-listen-mix",
             "s4-write-a",
-            "four-364-l06",
+            "s4-read-a",
+            "four-350-l06",
             "s4-write-a2",
+            "s4-match-1",
+            "four-352-l02",
             "s4-read-mix",
-            "four-366-l02",
-            "s4-write-b2"
+            "s4-write-b2",
+            "four-354-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-379-l04",
-            "four-380-l06",
-            "four-404-l05",
-            "four-406-l02j",
-            "four-407-l03",
-            "four-381-l04",
-            "four-383-l06",
-            "four-409-l02",
-            "four-382-l04",
-            "four-421-l03",
-            "four-386-l06",
-            "four-410-l02j"
+            "four-366-l06",
+            "four-367-l04",
+            "four-388-l05",
+            "four-390-l02j",
+            "four-391-l03",
+            "four-368-l06",
+            "four-371-l04",
+            "four-393-l02",
+            "four-405-l03",
+            "four-369-l04",
+            "four-370-l06",
+            "four-394-l02j"
           ]
         }
       ]
@@ -2979,59 +2969,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
-          "trains": "koto-ni-suru",
-          "meaning": {
-            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-            "en": "I decided to rent an apartment through a real estate agent."
-          },
-          "tokens": ["ふどうさんや", "で", "アパート", "を", "かりる", "ことにしました"],
-          "distractors": ["かん"],
-          "alternatives": [["アパート", "を", "ふどうさんや", "で", "かりる", "ことにしました"]],
-          "key": "palm-423-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yuushoku", "room", "oyasumininarimasu"],
-          "trains": "o-ni-narimasu",
-          "meaning": {
-            "id": "Setelah makan malam, beliau beristirahat di kamar (hormat).",
-            "en": "After dinner, they rest in the room (honorific)."
-          },
-          "choices": [
-            "ゆうしょくのあと、へやでおやすみになります",
-            "ゆうしょくのあと、へやでおやすみになりません",
-            "ゆうしょくのあと、へやでおやすみになりました"
-          ],
-          "answer": 0,
-          "key": "palm-424-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["petto-botoru"],
-          "jp": "ペットボトル",
-          "choices": [
-            {
-              "id": "botol plastik",
-              "en": "plastic bottle"
-            },
-            {
-              "id": "kebisingan",
-              "en": "noise"
-            },
-            {
-              "id": "papan edaran warga",
-              "en": "neighborhood circular"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-434-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["okayama", "last-month", "kita-plain", "bakari"],
           "trains": "ta-bakari",
           "meaning": {
@@ -3040,7 +2977,54 @@
           },
           "tokens": ["おかやま", "へ", "せんげつ", "きた", "ばかり", "です"],
           "distractors": ["びん"],
-          "key": "palm-425-l06"
+          "key": "palm-410-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kairanban"],
+          "jp": "かいらんばん",
+          "choices": [
+            {
+              "id": "papan edaran warga",
+              "en": "neighborhood circular"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            },
+            {
+              "id": "botol kaca",
+              "en": "glass bottle"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-420-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["jichikai"],
+          "meaning": {
+            "id": "perkumpulan warga",
+            "en": "residents association"
+          },
+          "choices": ["じちかい", "そうおん", "かいらんばん"],
+          "answer": 0,
+          "key": "palm-421-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okyakusama", "kaiwa", "hajimatta", "bakari"],
+          "trains": "ta-bakari",
+          "meaning": {
+            "id": "Obrolan dengan tamu baru saja dimulai.",
+            "en": "The conversation with the guest just started."
+          },
+          "tokens": ["おきゃくさま", "との", "かいわ", "は", "はじまった", "ばかり", "です"],
+          "distractors": ["ペットボトル"],
+          "key": "palm-411-l06"
         },
         {
           "kind": "drill",
@@ -3055,41 +3039,41 @@
             "えきからちかいしんきょにすむことにしました"
           ],
           "answer": 0,
-          "key": "palm-433-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shuushuubi"],
-          "meaning": {
-            "id": "hari pengambilan sampah",
-            "en": "collection day"
-          },
-          "choices": ["しゅうしゅうび", "まもなく", "さっき"],
-          "answer": 0,
-          "key": "palm-435-l04"
+          "key": "palm-419-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["suteru-v"],
-          "jp": "すてる",
+          "words": ["souon"],
+          "jp": "そうおん",
           "choices": [
             {
-              "id": "membuang",
-              "en": "to throw away"
+              "id": "kebisingan",
+              "en": "noise"
             },
             {
-              "id": "berpisah",
-              "en": "to part, to say farewell"
+              "id": "perkumpulan warga",
+              "en": "residents association"
             },
             {
-              "id": "mengantarkan, menyampaikan",
-              "en": "to deliver, to hand over"
+              "id": "tempat, lokasi",
+              "en": "place, location"
             }
           ],
           "answer": 0,
-          "key": "palm-440-l03"
+          "key": "palm-426-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["juusho"],
+          "meaning": {
+            "id": "alamat",
+            "en": "address"
+          },
+          "choices": ["じゅうしょ", "そうおん", "ごみぶくろ"],
+          "answer": 0,
+          "key": "palm-433-l04"
         }
       ],
       "sessions": [
@@ -3098,16 +3082,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-423-l06",
-            "palm-424-l04",
-            "palm-434-l03",
+            "palm-410-l06",
+            "palm-420-l03",
+            "palm-421-l04",
             "palm-write-b",
-            "palm-425-l06",
+            "palm-411-l06",
             "palm-write-a2",
-            "palm-433-l02j",
+            "palm-419-l02j",
             "palm-write-b2",
-            "palm-435-l04",
-            "palm-440-l03"
+            "palm-426-l03",
+            "palm-433-l04"
           ]
         }
       ]
@@ -3286,83 +3270,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kairanban"],
+          "words": ["souon"],
           "meaning": {
-            "id": "papan edaran warga",
-            "en": "neighborhood circular"
+            "id": "kebisingan",
+            "en": "noise"
           },
-          "choices": ["かいらんばん", "そうおん", "びん"],
+          "choices": ["そうおん", "じちかい", "ばしょ"],
           "answer": 0,
-          "key": "review-454-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okyakusama", "kaiwa", "hajimatta", "bakari"],
-          "trains": "ta-bakari",
-          "meaning": {
-            "id": "Obrolan dengan tamu baru saja dimulai.",
-            "en": "The conversation with the guest just started."
-          },
-          "tokens": ["おきゃくさま", "との", "かいわ", "は", "はじまった", "ばかり", "です"],
-          "distractors": ["ペットボトル"],
-          "key": "review-457-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["shuushuubi"],
-          "jp": "しゅうしゅうび",
-          "choices": [
-            {
-              "id": "hari pengambilan sampah",
-              "en": "collection day"
-            },
-            {
-              "id": "sebentar lagi, tidak lama lagi",
-              "en": "soon, shortly"
-            },
-            {
-              "id": "tadi, barusan",
-              "en": "a moment ago, just now"
-            }
-          ],
-          "answer": 0,
-          "key": "review-455-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["gomibukuro"],
-          "jp": "ごみぶくろ",
-          "choices": [
-            {
-              "id": "kantong sampah",
-              "en": "garbage bag"
-            },
-            {
-              "id": "kebisingan",
-              "en": "noise"
-            },
-            {
-              "id": "botol kaca",
-              "en": "glass bottle"
-            }
-          ],
-          "answer": 0,
-          "key": "review-456-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["jichikai"],
-          "meaning": {
-            "id": "perkumpulan warga",
-            "en": "residents association"
-          },
-          "choices": ["じちかい", "そうおん", "かいらんばん"],
-          "answer": 0,
-          "key": "review-458-l04"
+          "key": "review-441-l04"
         },
         {
           "kind": "drill",
@@ -3384,7 +3299,99 @@
             "のようです"
           ],
           "distractors": ["ぶんべつする"],
-          "key": "review-461-l06"
+          "key": "review-444-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yakusho"],
+          "jp": "やくしょ",
+          "choices": [
+            {
+              "id": "kantor pemerintah kota",
+              "en": "city office"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            },
+            {
+              "id": "perkumpulan warga",
+              "en": "residents association"
+            }
+          ],
+          "answer": 0,
+          "key": "review-442-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gomibukuro"],
+          "jp": "ごみぶくろ",
+          "choices": [
+            {
+              "id": "kantong sampah",
+              "en": "garbage bag"
+            },
+            {
+              "id": "kebisingan",
+              "en": "noise"
+            },
+            {
+              "id": "botol kaca",
+              "en": "glass bottle"
+            }
+          ],
+          "answer": 0,
+          "key": "review-443-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikkoshiya"],
+          "meaning": {
+            "id": "jasa pindahan",
+            "en": "moving company"
+          },
+          "choices": ["ひっこしや", "そうおん", "じちかい"],
+          "answer": 0,
+          "key": "review-445-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["platform", "matteiru", "aida", "kibidango", "buy-te"],
+          "trains": "aida-ni",
+          "meaning": {
+            "id": "Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.",
+            "en": "While waiting on the platform, I bought kibidango in advance."
+          },
+          "tokens": [
+            "ホーム",
+            "で",
+            "まっている",
+            "あいだ",
+            "に、",
+            "きびだんご",
+            "を",
+            "かって",
+            "おきました"
+          ],
+          "distractors": ["びん"],
+          "alternatives": [
+            [
+              "まっている",
+              "あいだ",
+              "に、",
+              "きびだんご",
+              "を",
+              "ホーム",
+              "で",
+              "かって",
+              "おきました"
+            ]
+          ],
+          "key": "review-448-l06"
         }
       ],
       "sessions": [
@@ -3394,15 +3401,15 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-454-l04",
-            "review-457-l06",
+            "review-441-l04",
+            "review-444-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-455-l03",
-            "review-456-l02",
-            "review-458-l04",
+            "review-442-l03",
+            "review-443-l02",
+            "review-445-l04",
             "rev-write-a2",
-            "review-461-l06",
+            "review-448-l06",
             "rev-match-3",
             "rev-write-b2"
           ]

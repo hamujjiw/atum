@@ -273,39 +273,56 @@
           "words": ["kaigan", "suiheisen", "tooku", "mienai"]
         },
         {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "koto-ga-aru"],
+          "meaning": {
+            "id": "Saya datang tanpa sarapan.",
+            "en": "I came without eating breakfast."
+          },
+          "choices": [
+            "あさごはんをたべないできました",
+            "くすりをのまないでねました",
+            "あさごはんをたべないことがあります"
+          ],
+          "answer": 0,
+          "key": "one-01-l04"
+        },
+        {
           "key": "one-02-l05",
           "kind": "match",
           "words": ["machiaishitsu", "kangoshi", "chuusha", "samuke"]
         },
         {
           "kind": "drill",
-          "type": "L04",
+          "type": "L06",
           "words": ["mountain", "sea", "miemasu"],
           "trains": "mieru",
           "meaning": {
             "id": "Dari gunung terlihat laut.",
             "en": "You can see the sea from the mountain."
           },
-          "choices": [
-            "やまからうみがみえます",
-            "やまからうみがみえません",
-            "やまからうみがみえました"
-          ],
-          "answer": 0,
-          "key": "one-01-l04"
+          "tokens": ["やま", "から", "うみ", "が", "みえます"],
+          "distractors": ["おすそわけ"],
+          "alternatives": [["うみ", "が", "やま", "から", "みえます"]],
+          "key": "one-05-l06"
         },
         {
           "kind": "drill",
-          "type": "L06",
+          "type": "L09",
           "words": ["medicine", "nioi"],
           "trains": "ga-suru",
           "meaning": {
             "id": "Tercium bau obat.",
             "en": "It smells like medicine."
           },
-          "tokens": ["くすり", "の", "におい", "がします"],
-          "distractors": ["おすそわけ"],
-          "key": "one-25-l06"
+          "before": "くすり",
+          "after": "においがします",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "one-24-l09"
         },
         {
           "kind": "drill",
@@ -355,50 +372,21 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["medicine", "nioi"],
-          "trains": "ga-suru",
-          "meaning": {
-            "id": "Tercium bau obat.",
-            "en": "It smells like medicine."
-          },
-          "before": "くすり",
-          "after": "においがします",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "one-26-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "words": ["worry-nai"],
           "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
+          "choiceTrains": ["naide", "naide"],
           "meaning": {
-            "id": "Saya datang tanpa sarapan.",
-            "en": "I came without eating breakfast."
+            "id": "Tolong jangan khawatir.",
+            "en": "Please do not worry."
           },
           "choices": [
-            "あさごはんをたべないできました",
+            "しんぱいしないでください",
             "くすりをのまないでねました",
-            "あさごはんをたべないことがあります"
+            "パスポートをわすれないでください"
           ],
           "answer": 0,
-          "key": "one-23-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mountain", "sea", "miemasu"],
-          "trains": "mieru",
-          "meaning": {
-            "id": "Dari gunung terlihat laut.",
-            "en": "You can see the sea from the mountain."
-          },
-          "tokens": ["やま", "から", "うみ", "が", "みえます"],
-          "distractors": ["ほしい"],
-          "alternatives": [["うみ", "が", "やま", "から", "みえます"]],
-          "key": "one-30-l06"
+          "key": "one-09-l04"
         },
         {
           "kind": "drill",
@@ -412,22 +400,7 @@
           "tokens": ["ちょうじょう", "から", "まち", "が", "みえます"],
           "distractors": ["ろっこうさん"],
           "alternatives": [["まち", "が", "ちょうじょう", "から", "みえます"]],
-          "key": "one-32-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
-          "trains": "naide",
-          "meaning": {
-            "id": "Saya datang tanpa sarapan.",
-            "en": "I came without eating breakfast."
-          },
-          "before": "あさごはん",
-          "after": "たべないできました",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "one-40-l09"
+          "key": "one-30-l06"
         },
         {
           "kind": "drill",
@@ -449,6 +422,35 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "trains": "naide",
+          "meaning": {
+            "id": "Saya datang tanpa sarapan.",
+            "en": "I came without eating breakfast."
+          },
+          "before": "あさごはん",
+          "after": "たべないできました",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-39-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["here", "boat", "miemasu"],
+          "trains": "mieru",
+          "meaning": {
+            "id": "Dari sini terlihat kapal.",
+            "en": "You can see a ship from here."
+          },
+          "tokens": ["ここ", "から", "ふね", "が", "みえます"],
+          "distractors": ["てんぼうだい"],
+          "alternatives": [["ふね", "が", "ここ", "から", "みえます"]],
+          "key": "one-32-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["choujou"],
           "meaning": {
@@ -457,7 +459,7 @@
           },
           "choices": ["ちょうじょう", "かいがん", "しんさつけん"],
           "answer": 0,
-          "key": "one-41-l04"
+          "key": "one-40-l04"
         },
         {
           "kind": "drill",
@@ -490,7 +492,7 @@
           "after": "もたないできました",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-44-l09"
+          "key": "one-42-l09"
         },
         {
           "kind": "drill",
@@ -502,20 +504,20 @@
           },
           "choices": ["きり", "かいがん", "てんぼうだい"],
           "answer": 0,
-          "key": "one-45-l04"
+          "key": "one-43-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
-          "trains": "naide",
+          "words": ["medicine", "nioi"],
+          "trains": "ga-suru",
           "meaning": {
-            "id": "Saya datang tanpa sarapan.",
-            "en": "I came without eating breakfast."
+            "id": "Tercium bau obat.",
+            "en": "It smells like medicine."
           },
-          "tokens": ["あさごはん", "を", "たべないで", "きました"],
+          "tokens": ["くすり", "の", "におい", "がします"],
           "distractors": ["ほしい"],
-          "key": "one-36-l06"
+          "key": "one-34-l06"
         },
         {
           "kind": "drill",
@@ -530,69 +532,32 @@
           "after": "もたないできました",
           "choices": ["を", "も", "の"],
           "answer": 0,
-          "key": "one-48-l09"
+          "key": "one-45-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["worry-nai"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "naide"],
+          "words": ["tenboudai"],
           "meaning": {
-            "id": "Tolong jangan khawatir.",
-            "en": "Please do not worry."
+            "id": "menara pandang",
+            "en": "observation deck"
           },
-          "choices": [
-            "しんぱいしないでください",
-            "パスポートをわすれないでください",
-            "ほけんしょうをもたないできました"
-          ],
+          "choices": ["てんぼうだい", "かいがん", "ろっこうさん"],
           "answer": 0,
           "key": "one-46-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "boat", "miemasu"],
-          "trains": "mieru",
-          "meaning": {
-            "id": "Dari sini terlihat kapal.",
-            "en": "You can see a ship from here."
-          },
-          "tokens": ["ここ", "から", "ふね", "が", "みえます"],
-          "distractors": ["てんぼうだい"],
-          "alternatives": [["ふね", "が", "ここ", "から", "みえます"]],
-          "key": "one-74-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinsatsuken", "motanaide", "come-mashita"],
+          "words": ["breakfast", "tabenaide", "come-mashita"],
           "trains": "naide",
           "meaning": {
-            "id": "Saya datang tanpa membawa kartu periksa.",
-            "en": "I came without my patient card."
+            "id": "Saya datang tanpa sarapan.",
+            "en": "I came without eating breakfast."
           },
-          "tokens": ["しんさつけん", "を", "もたないで", "きました"],
-          "distractors": ["ちょうじょう"],
-          "key": "one-76-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["choujou", "town", "miemasu"],
-          "trains": "mieru",
-          "meaning": {
-            "id": "Dari puncak terlihat kota.",
-            "en": "You can see the town from the summit."
-          },
-          "choices": [
-            "ちょうじょうからまちがみえます",
-            "ちょうじょうからまちがみえません",
-            "ちょうじょうからまちがみえました"
-          ],
-          "answer": 0,
-          "key": "one-82-l04"
+          "tokens": ["あさごはん", "を", "たべないで", "きました"],
+          "distractors": ["すいへいせん"],
+          "key": "one-71-l06"
         },
         {
           "kind": "drill",
@@ -610,7 +575,44 @@
               "en": "observation deck"
             }
           ],
-          "key": "one-75-l06j"
+          "key": "one-72-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
+          "jp": "しんぱいしないでください",
+          "choices": [
+            {
+              "id": "Tolong jangan khawatir.",
+              "en": "Please do not worry."
+            },
+            {
+              "id": "Saya tidur tanpa minum obat.",
+              "en": "I slept without taking my medicine."
+            },
+            {
+              "id": "Tolong jangan lupa paspornya.",
+              "en": "Please do not forget your passport."
+            }
+          ],
+          "answer": 0,
+          "key": "one-81-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shinsatsuken", "motanaide", "come-mashita"],
+          "trains": "naide",
+          "meaning": {
+            "id": "Saya datang tanpa membawa kartu periksa.",
+            "en": "I came without my patient card."
+          },
+          "tokens": ["しんさつけん", "を", "もたないで", "きました"],
+          "distractors": ["ちょうじょう"],
+          "key": "one-73-l06"
         },
         {
           "kind": "drill",
@@ -634,7 +636,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-84-l02"
+          "key": "one-80-l02"
         },
         {
           "kind": "drill",
@@ -652,68 +654,44 @@
               "en": "observation deck"
             }
           ],
-          "key": "one-77-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["worry-nai"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "naide"],
-          "jp": "しんぱいしないでください",
-          "choices": [
-            {
-              "id": "Tolong jangan khawatir.",
-              "en": "Please do not worry."
-            },
-            {
-              "id": "Saya tidur tanpa minum obat.",
-              "en": "I slept without taking my medicine."
-            },
-            {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
-            }
-          ],
-          "answer": 0,
-          "key": "one-85-l03"
+          "key": "one-74-l06j"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["saihaitatsu", "tomorrow", "come-v", "hazudesu"],
-          "trains": "hazu-da",
+          "words": ["ooya", "kimari", "keep-rule", "youni-iwaremashita"],
+          "trains": "youni-iwareta",
           "meaning": {
-            "id": "Pengantaran ulangnya seharusnya datang besok.",
-            "en": "The redelivery should come tomorrow."
+            "id": "Saya diminta pemilik rumah menaati peraturan.",
+            "en": "The landlord told me to follow the rules."
           },
-          "before": "さいはいたつ",
-          "after": "あしたくるはずです",
-          "choices": ["は", "の", "に"],
+          "before": "おおやさん",
+          "after": "きまりをまもるようにいわれました",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-87-l09"
+          "key": "one-83-l09"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tenboudai"],
+          "words": ["samuke"],
           "meaning": {
-            "id": "menara pandang",
-            "en": "observation deck"
+            "id": "rasa menggigil",
+            "en": "chills"
           },
-          "choices": ["てんぼうだい", "とおく", "すいへいせん"],
+          "choices": ["さむけ", "とおく", "てんぼうだい"],
           "answer": 0,
-          "key": "one-89-l04"
+          "key": "one-85-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["samuke"],
-          "jp": "さむけ",
+          "words": ["choujou"],
+          "jp": "ちょうじょう",
           "choices": [
             {
-              "id": "rasa menggigil",
-              "en": "chills"
+              "id": "puncak",
+              "en": "summit"
             },
             {
               "id": "jauh di sana",
@@ -725,31 +703,41 @@
             }
           ],
           "answer": 0,
-          "key": "one-88-l03"
+          "key": "one-84-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["worry-nai"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "naide"],
-          "jp": "しんぱいしないでください",
+          "words": ["kiri"],
+          "jp": "きり",
           "choices": [
             {
-              "id": "Tolong jangan khawatir.",
-              "en": "Please do not worry."
+              "id": "kabut",
+              "en": "fog"
             },
             {
-              "id": "Saya tidur tanpa minum obat.",
-              "en": "I slept without taking my medicine."
+              "id": "jauh di sana",
+              "en": "far away"
             },
             {
-              "id": "Tolong jangan lupa paspornya.",
-              "en": "Please do not forget your passport."
+              "id": "pantai",
+              "en": "coast"
             }
           ],
           "answer": 0,
-          "key": "one-93-l02"
+          "key": "one-86-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nioi"],
+          "meaning": {
+            "id": "bau",
+            "en": "smell"
+          },
+          "choices": ["におい", "とおく", "てんぼうだい"],
+          "answer": 0,
+          "key": "one-91-l04"
         }
       ],
       "sessions": [
@@ -789,14 +777,14 @@
           ],
           "exercises": [
             "s1-write-minato",
-            "one-02-l05",
             "one-01-l04",
-            "one-25-l06",
+            "one-02-l05",
+            "one-05-l06",
+            "one-24-l09",
             "s1-write-fune",
             "one-03-l03",
             "one-08-l02",
-            "one-26-l09",
-            "one-23-l04"
+            "one-09-l04"
           ]
         },
         {
@@ -808,15 +796,15 @@
           "exercises": [
             "one-30-l06",
             "s1-match-view",
-            "one-32-l06",
-            "one-40-l09",
             "one-31-l06j",
-            "one-41-l04",
+            "one-39-l09",
+            "one-32-l06",
+            "one-40-l04",
             "one-33-l06j",
-            "one-44-l09",
-            "one-45-l04",
-            "one-36-l06",
-            "one-48-l09",
+            "one-42-l09",
+            "one-43-l04",
+            "one-34-l06",
+            "one-45-l09",
             "one-46-l04"
           ]
         },
@@ -827,18 +815,18 @@
             }
           ],
           "exercises": [
-            "one-74-l06",
+            "one-71-l06",
             "s1-match-far",
-            "one-76-l06",
-            "one-82-l04",
-            "one-75-l06j",
-            "one-84-l02",
-            "one-77-l06j",
-            "one-85-l03",
-            "one-87-l09",
-            "one-89-l04",
-            "one-88-l03",
-            "one-93-l02"
+            "one-72-l06j",
+            "one-81-l03",
+            "one-73-l06",
+            "one-80-l02",
+            "one-74-l06j",
+            "one-83-l09",
+            "one-85-l04",
+            "one-84-l03",
+            "one-86-l02",
+            "one-91-l04"
           ]
         }
       ]
@@ -974,26 +962,9 @@
           "words": ["roopuuei", "keeburukaa", "bikkuri-shimashita", "ookisa"]
         },
         {
-          "key": "two-124-l05",
+          "key": "two-121-l05",
           "kind": "match",
           "words": ["suiheisen", "tooku", "mienai", "dake-de"]
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["here", "boat", "miemasu"],
-          "trains": "mieru",
-          "meaning": {
-            "id": "Dari sini terlihat kapal.",
-            "en": "You can see a ship from here."
-          },
-          "choices": [
-            "ここからふねがみえます",
-            "ここからふねがみえません",
-            "ここからふねがみえました"
-          ],
-          "answer": 0,
-          "key": "two-136-l04"
         },
         {
           "kind": "drill",
@@ -1006,46 +977,11 @@
           },
           "tokens": ["ほけんしょう", "を", "もたないで", "きました"],
           "distractors": ["ちょうじょう"],
-          "key": "two-142-l06"
+          "key": "two-138-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["choujou"],
-          "jp": "ちょうじょう",
-          "choices": [
-            {
-              "id": "puncak",
-              "en": "summit"
-            },
-            {
-              "id": "jauh di sana",
-              "en": "far away"
-            },
-            {
-              "id": "menara pandang",
-              "en": "observation deck"
-            }
-          ],
-          "answer": 0,
-          "key": "two-128-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["medicine", "nomanaide", "sleep-mashita"],
-          "trains": "naide",
-          "meaning": {
-            "id": "Saya tidur tanpa minum obat.",
-            "en": "I slept without taking my medicine."
-          },
-          "tokens": ["くすり", "を", "のまないで", "ねました"],
-          "distractors": ["ちょうじょう"],
-          "key": "two-146-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
           "words": ["kiri"],
           "jp": "きり",
           "choices": [
@@ -1063,7 +999,55 @@
             }
           ],
           "answer": 0,
-          "key": "two-129-l02"
+          "key": "two-125-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["medicine", "nomanaide", "sleep-mashita"],
+          "trains": "naide",
+          "meaning": {
+            "id": "Saya tidur tanpa minum obat.",
+            "en": "I slept without taking my medicine."
+          },
+          "tokens": ["くすり", "を", "のまないで", "ねました"],
+          "distractors": ["ちょうじょう"],
+          "key": "two-142-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tenboudai"],
+          "jp": "てんぼうだい",
+          "choices": [
+            {
+              "id": "menara pandang",
+              "en": "observation deck"
+            },
+            {
+              "id": "jauh di sana",
+              "en": "far away"
+            },
+            {
+              "id": "garis cakrawala laut",
+              "en": "horizon"
+            }
+          ],
+          "answer": 0,
+          "key": "two-126-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
+          "trains": "aida",
+          "meaning": {
+            "id": "Sepanjang malam saya terus menyalakan pemanas.",
+            "en": "I keep the heater on all night."
+          },
+          "tokens": ["よる", "の", "あいだ", "ずっと", "だんぼう", "を", "つけています"],
+          "distractors": ["ろっこうさん"],
+          "key": "two-145-l06"
         },
         {
           "kind": "drill",
@@ -1076,7 +1060,7 @@
           },
           "tokens": ["けしき", "を", "みる", "だけで", "たのしい", "です"],
           "distractors": ["とざん"],
-          "key": "two-149-l06"
+          "key": "two-146-l06"
         },
         {
           "kind": "drill",
@@ -1089,7 +1073,7 @@
           },
           "tokens": ["のぼる", "だけで", "つかれました"],
           "distractors": ["ちょうじょう"],
-          "key": "two-151-l06"
+          "key": "two-148-l06"
         },
         {
           "kind": "drill",
@@ -1101,7 +1085,7 @@
           },
           "choices": ["とざん", "ロープウェイ", "とおく"],
           "answer": 0,
-          "key": "two-159-l04"
+          "key": "two-156-l04"
         },
         {
           "kind": "drill",
@@ -1119,32 +1103,44 @@
               "en": "mountain climbing"
             }
           ],
-          "key": "two-150-l06j"
+          "key": "two-147-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yamamichi"],
-          "meaning": {
-            "id": "jalan gunung",
-            "en": "mountain path"
-          },
-          "choices": ["やまみち", "ロープウェイ", "ろっこうさん"],
+          "type": "L02",
+          "words": ["worry-nai"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "naide"],
+          "jp": "しんぱいしないでください",
+          "choices": [
+            {
+              "id": "Tolong jangan khawatir.",
+              "en": "Please do not worry."
+            },
+            {
+              "id": "Saya tidur tanpa minum obat.",
+              "en": "I slept without taking my medicine."
+            },
+            {
+              "id": "Tolong jangan lupa paspornya.",
+              "en": "Please do not forget your passport."
+            }
+          ],
           "answer": 0,
-          "key": "two-162-l04"
+          "key": "two-186-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "aida", "zutto", "danbou", "tsuketeimasu"],
+          "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
           "trains": "aida",
           "meaning": {
-            "id": "Sepanjang malam saya terus menyalakan pemanas.",
-            "en": "I keep the heater on all night."
+            "id": "Sepanjang musim dingin saya terus menyalakan AC.",
+            "en": "I keep the air conditioner on all winter."
           },
-          "tokens": ["よる", "の", "あいだ", "ずっと", "だんぼう", "を", "つけています"],
-          "distractors": ["ちょうじょう"],
-          "key": "two-155-l06"
+          "tokens": ["ふゆ", "の", "あいだ", "ずっと", "エアコン", "を", "つけています"],
+          "distractors": ["とざん"],
+          "key": "two-152-l06"
         },
         {
           "kind": "drill",
@@ -1166,44 +1162,19 @@
             }
           ],
           "answer": 0,
-          "key": "two-185-l03"
+          "key": "two-181-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["roopuuei"],
+          "words": ["yamamichi"],
           "meaning": {
-            "id": "kereta gantung",
-            "en": "ropeway"
+            "id": "jalan gunung",
+            "en": "mountain path"
           },
-          "choices": ["ロープウェイ", "やまみち", "ろっこうさん"],
+          "choices": ["やまみち", "ロープウェイ", "ろっこうさん"],
           "answer": 0,
-          "key": "two-164-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["winter", "aida", "zutto", "eakon", "tsuketeimasu"],
-          "trains": "aida",
-          "meaning": {
-            "id": "Sepanjang musim dingin saya terus menyalakan AC.",
-            "en": "I keep the air conditioner on all winter."
-          },
-          "tokens": ["ふゆ", "の", "あいだ", "ずっと", "エアコン", "を", "つけています"],
-          "distractors": ["とざん"],
-          "key": "two-156-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["rokkousan"],
-          "meaning": {
-            "id": "Gunung Rokko",
-            "en": "Mount Rokko"
-          },
-          "choices": ["ろっこうさん", "ロープウェイ", "すいへいせん"],
-          "answer": 0,
-          "key": "two-166-l04"
+          "key": "two-158-l04"
         },
         {
           "kind": "drill",
@@ -1216,7 +1187,33 @@
           },
           "tokens": ["ねている", "あいだ", "ずっと", "かしつき", "を", "つけています"],
           "distractors": ["だけで"],
-          "key": "two-158-l06"
+          "key": "two-153-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["roopuuei"],
+          "meaning": {
+            "id": "kereta gantung",
+            "en": "ropeway"
+          },
+          "choices": ["ロープウェイ", "やまみち", "ろっこうさん"],
+          "answer": 0,
+          "key": "two-160-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["night", "fever", "come-out-v"],
+          "trains": "koto-ga-aru",
+          "meaning": {
+            "id": "Kadang saya demam di malam hari.",
+            "en": "Sometimes I get a fever at night."
+          },
+          "tokens": ["よる", "に", "ねつ", "が", "でる", "ことがあります"],
+          "distractors": ["やけい"],
+          "alternatives": [["ねつ", "が", "よる", "に", "でる", "ことがあります"]],
+          "key": "two-155-l06"
         },
         {
           "kind": "drill",
@@ -1230,7 +1227,7 @@
           "tokens": ["やけい", "を", "みる", "だけで", "げんき", "に", "なります"],
           "distractors": ["ケーブルカー"],
           "alternatives": [["みる", "だけで", "げんき", "に", "やけい", "を", "なります"]],
-          "key": "two-190-l06"
+          "key": "two-187-l06"
         },
         {
           "kind": "drill",
@@ -1248,17 +1245,17 @@
               "en": "cable car"
             }
           ],
-          "key": "two-191-l06j"
+          "key": "two-188-l06j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["nioi"],
-          "jp": "におい",
+          "words": ["samuke"],
+          "jp": "さむけ",
           "choices": [
             {
-              "id": "bau",
-              "en": "smell"
+              "id": "rasa menggigil",
+              "en": "chills"
             },
             {
               "id": "kereta kabel",
@@ -1270,21 +1267,20 @@
             }
           ],
           "answer": 0,
-          "key": "two-202-l03"
+          "key": "two-199-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "fever", "come-out-v"],
+          "words": ["breakfast", "eat-nai"],
           "trains": "koto-ga-aru",
           "meaning": {
-            "id": "Kadang saya demam di malam hari.",
-            "en": "Sometimes I get a fever at night."
+            "id": "Kadang saya tidak sarapan.",
+            "en": "Sometimes I skip breakfast."
           },
-          "tokens": ["よる", "に", "ねつ", "が", "でる", "ことがあります"],
+          "tokens": ["あさごはん", "を", "たべない", "ことがあります"],
           "distractors": ["やけい"],
-          "alternatives": [["ねつ", "が", "よる", "に", "でる", "ことがあります"]],
-          "key": "two-192-l06"
+          "key": "two-189-l06"
         },
         {
           "kind": "drill",
@@ -1296,7 +1292,7 @@
           },
           "choices": ["ケーブルカー", "ロープウェイ", "かいがん"],
           "answer": 0,
-          "key": "two-203-l04"
+          "key": "two-200-l04"
         },
         {
           "kind": "drill",
@@ -1314,7 +1310,7 @@
               "en": "cable car"
             }
           ],
-          "key": "two-193-l06j"
+          "key": "two-190-l06j"
         },
         {
           "kind": "drill",
@@ -1338,63 +1334,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-200-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["memai"],
-          "jp": "めまい",
-          "choices": [
-            {
-              "id": "pusing berputar",
-              "en": "dizziness"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "pendakian gunung",
-              "en": "mountain climbing"
-            }
-          ],
-          "answer": 0,
-          "key": "two-208-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["bikkuri-shimashita"],
-          "meaning": {
-            "id": "kaget",
-            "en": "was surprised"
-          },
-          "choices": ["びっくりしました", "ねました", "ようにいわれました"],
-          "answer": 0,
-          "key": "two-209-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["samuke"],
-          "jp": "さむけ",
-          "choices": [
-            {
-              "id": "rasa menggigil",
-              "en": "chills"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jauh di sana",
-              "en": "far away"
-            }
-          ],
-          "answer": 0,
-          "key": "two-204-l02"
+          "key": "two-197-l02"
         },
         {
           "kind": "drill",
@@ -1416,7 +1356,63 @@
             }
           ],
           "answer": 0,
-          "key": "two-213-l03"
+          "key": "two-204-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["memai"],
+          "meaning": {
+            "id": "pusing berputar",
+            "en": "dizziness"
+          },
+          "choices": ["めまい", "ケーブルカー", "とざん"],
+          "answer": 0,
+          "key": "two-205-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["samuke"],
+          "jp": "さむけ",
+          "choices": [
+            {
+              "id": "rasa menggigil",
+              "en": "chills"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jauh di sana",
+              "en": "far away"
+            }
+          ],
+          "answer": 0,
+          "key": "two-201-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nioi"],
+          "jp": "におい",
+          "choices": [
+            {
+              "id": "bau",
+              "en": "smell"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jauh di sana",
+              "en": "far away"
+            }
+          ],
+          "answer": 0,
+          "key": "two-209-l03"
         }
       ],
       "sessions": [
@@ -1456,14 +1452,14 @@
           ],
           "exercises": [
             "s2-read-noboru",
-            "two-124-l05",
-            "two-136-l04",
+            "two-121-l05",
+            "two-138-l06",
             "s2-write-keshiki",
-            "two-142-l06",
+            "two-125-l03",
             "s2-write-noboru",
-            "two-128-l03",
-            "two-146-l06",
-            "two-129-l02"
+            "two-142-l06",
+            "two-126-l02",
+            "two-145-l06"
           ]
         },
         {
@@ -1473,18 +1469,18 @@
             }
           ],
           "exercises": [
-            "two-149-l06",
+            "two-146-l06",
             "s2-match-go",
-            "two-151-l06",
-            "two-159-l04",
-            "two-150-l06j",
-            "two-162-l04",
-            "two-155-l06",
-            "two-185-l03",
-            "two-164-l04",
-            "two-156-l06",
-            "two-166-l04",
-            "two-158-l06"
+            "two-148-l06",
+            "two-156-l04",
+            "two-147-l06j",
+            "two-186-l02",
+            "two-152-l06",
+            "two-181-l03",
+            "two-158-l04",
+            "two-153-l06",
+            "two-160-l04",
+            "two-155-l06"
           ]
         },
         {
@@ -1494,18 +1490,18 @@
             }
           ],
           "exercises": [
-            "two-190-l06",
+            "two-187-l06",
             "s2-match-ride",
-            "two-191-l06j",
-            "two-202-l03",
-            "two-192-l06",
-            "two-203-l04",
-            "two-193-l06j",
-            "two-200-l02",
-            "two-208-l03",
-            "two-209-l04",
-            "two-204-l02",
-            "two-213-l03"
+            "two-188-l06j",
+            "two-199-l03",
+            "two-189-l06",
+            "two-200-l04",
+            "two-190-l06j",
+            "two-197-l02",
+            "two-204-l03",
+            "two-205-l04",
+            "two-201-l02",
+            "two-209-l03"
           ]
         }
       ]
@@ -1616,42 +1612,7 @@
             "けしきをみるだけでたのしいです"
           ],
           "answer": 0,
-          "key": "three-239-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["breakfast", "eat-nai"],
-          "trains": "koto-ga-aru",
-          "meaning": {
-            "id": "Kadang saya tidak sarapan.",
-            "en": "Sometimes I skip breakfast."
-          },
-          "tokens": ["あさごはん", "を", "たべない", "ことがあります"],
-          "distractors": ["きり"],
-          "key": "three-240-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tenboudai"],
-          "jp": "てんぼうだい",
-          "choices": [
-            {
-              "id": "menara pandang",
-              "en": "observation deck"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "kereta gantung",
-              "en": "ropeway"
-            }
-          ],
-          "answer": 0,
-          "key": "three-242-l02"
+          "key": "three-236-l04"
         },
         {
           "kind": "drill",
@@ -1664,24 +1625,29 @@
           },
           "tokens": ["よる", "に", "ねむれない", "ことがあります"],
           "distractors": ["きり"],
-          "key": "three-256-l06"
+          "key": "three-237-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["yakei", "watch-v", "dake-de", "healthy", "naru-masu"],
-          "trains": "dake-de",
-          "meaning": {
-            "id": "Hanya melihat pemandangan malam saja jadi semangat.",
-            "en": "Just seeing the night view cheers me up."
-          },
+          "type": "L02",
+          "words": ["rokkousan"],
+          "jp": "ろっこうさん",
           "choices": [
-            "やけいをみるだけでげんきになります",
-            "やけいをみるだけでげんきになりません",
-            "やけいをみるだけでげんきになりました"
+            {
+              "id": "Gunung Rokko",
+              "en": "Mount Rokko"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jauh di sana",
+              "en": "far away"
+            }
           ],
           "answer": 0,
-          "key": "three-264-l04"
+          "key": "three-239-l02"
         },
         {
           "kind": "drill",
@@ -1695,7 +1661,32 @@
           "tokens": ["よる", "に", "せき", "が", "でる", "ことがあります"],
           "distractors": ["てんぼうだい"],
           "alternatives": [["せき", "が", "よる", "に", "でる", "ことがあります"]],
-          "key": "three-257-l06"
+          "key": "three-253-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["rokkousan"],
+          "meaning": {
+            "id": "Gunung Rokko",
+            "en": "Mount Rokko"
+          },
+          "choices": ["ろっこうさん", "ケーブルカー", "とおく"],
+          "answer": 0,
+          "key": "three-262-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
+          "meaning": {
+            "id": "Saya menghangatkan kamar.",
+            "en": "I make the room warm."
+          },
+          "tokens": ["へや", "を", "あたたかく", "します"],
+          "distractors": ["ちょうじょう"],
+          "key": "three-254-l06"
         },
         {
           "kind": "drill",
@@ -1710,76 +1701,20 @@
             "けしきをみるだけでたのしいです"
           ],
           "answer": 0,
-          "key": "three-288-l02j"
+          "key": "three-284-l02j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["room", "warm-ku", "shimasu-make"],
+          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
           "trains": "ku-suru",
           "meaning": {
-            "id": "Saya menghangatkan kamar.",
-            "en": "I make the room warm."
+            "id": "Malam hari saya membuat kamar tenang.",
+            "en": "At night I keep the room quiet."
           },
-          "tokens": ["へや", "を", "あたたかく", "します"],
-          "distractors": ["ちょうじょう"],
-          "key": "three-258-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kiri"],
-          "jp": "きり",
-          "choices": [
-            {
-              "id": "kabut",
-              "en": "fog"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jalan gunung",
-              "en": "mountain path"
-            }
-          ],
-          "answer": 0,
-          "key": "three-289-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kaigan"],
-          "meaning": {
-            "id": "pantai",
-            "en": "coast"
-          },
-          "choices": ["かいがん", "ケーブルカー", "とおく"],
-          "answer": 0,
-          "key": "three-266-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["rokkousan"],
-          "jp": "ろっこうさん",
-          "choices": [
-            {
-              "id": "Gunung Rokko",
-              "en": "Mount Rokko"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jauh di sana",
-              "en": "far away"
-            }
-          ],
-          "answer": 0,
-          "key": "three-291-l02"
+          "tokens": ["よる", "は", "へや", "を", "しずかに", "します"],
+          "distractors": ["すいへいせん"],
+          "key": "three-255-l06"
         },
         {
           "kind": "drill",
@@ -1801,19 +1736,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-295-l03"
+          "key": "three-285-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["suiheisen"],
+          "words": ["kaigan"],
           "meaning": {
-            "id": "garis cakrawala laut",
-            "en": "horizon"
+            "id": "pantai",
+            "en": "coast"
           },
-          "choices": ["すいへいせん", "ケーブルカー", "やまみち"],
+          "choices": ["かいがん", "ケーブルカー", "とおく"],
           "answer": 0,
-          "key": "three-268-l04"
+          "key": "three-264-l04"
         },
         {
           "kind": "drill",
@@ -1822,20 +1757,7 @@
           "jp": "ちょうじょう",
           "choices": ["ちょうじょう", "ケーブルカー", "とおく"],
           "answer": 0,
-          "key": "three-292-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["night", "room", "shizuka-ni", "shimasu-make"],
-          "trains": "ku-suru",
-          "meaning": {
-            "id": "Malam hari saya membuat kamar tenang.",
-            "en": "At night I keep the room quiet."
-          },
-          "tokens": ["よる", "は", "へや", "を", "しずかに", "します"],
-          "distractors": ["すいへいせん"],
-          "key": "three-297-l06"
+          "key": "three-288-l02j"
         },
         {
           "kind": "drill",
@@ -1857,47 +1779,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-306-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
-          "trains": "ku-suru",
-          "meaning": {
-            "id": "Saya menghangatkan kamar dengan AC.",
-            "en": "I warm the room with the air conditioner."
-          },
-          "tokens": ["エアコン", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["ろっこうさん"],
-          "alternatives": [["へや", "を", "エアコン", "で", "あたたかく", "します"]],
-          "key": "three-298-l06"
+          "key": "three-291-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["samuke"],
+          "words": ["suiheisen"],
           "meaning": {
-            "id": "rasa menggigil",
-            "en": "chills"
+            "id": "garis cakrawala laut",
+            "en": "horizon"
           },
-          "choices": ["さむけ", "ケーブルカー", "とおく"],
+          "choices": ["すいへいせん", "ケーブルカー", "やまみち"],
           "answer": 0,
-          "key": "three-307-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-          "trains": "ku-suru",
-          "meaning": {
-            "id": "Saya menghangatkan kamar dengan pemanas.",
-            "en": "I warm the room with the heater."
-          },
-          "tokens": ["だんぼう", "で", "へや", "を", "あたたかく", "します"],
-          "distractors": ["ちょうじょう"],
-          "alternatives": [["へや", "を", "だんぼう", "で", "あたたかく", "します"]],
-          "key": "three-299-l06"
+          "key": "three-266-l04"
         },
         {
           "kind": "drill",
@@ -1919,7 +1813,69 @@
             }
           ],
           "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-287-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["eakon", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
+          "meaning": {
+            "id": "Saya menghangatkan kamar dengan AC.",
+            "en": "I warm the room with the air conditioner."
+          },
+          "tokens": ["エアコン", "で", "へや", "を", "あたたかく", "します"],
+          "distractors": ["ろっこうさん"],
+          "alternatives": [["へや", "を", "エアコン", "で", "あたたかく", "します"]],
+          "key": "three-294-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kaigan"],
+          "jp": "かいがん",
+          "choices": [
+            {
+              "id": "pantai",
+              "en": "coast"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jauh di sana",
+              "en": "far away"
+            }
+          ],
+          "answer": 0,
+          "key": "three-303-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
+          "meaning": {
+            "id": "Saya menghangatkan kamar dengan pemanas.",
+            "en": "I warm the room with the heater."
+          },
+          "tokens": ["だんぼう", "で", "へや", "を", "あたたかく", "します"],
+          "distractors": ["ちょうじょう"],
+          "alternatives": [["へや", "を", "だんぼう", "で", "あたたかく", "します"]],
+          "key": "three-295-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hakike"],
+          "meaning": {
+            "id": "rasa mual",
+            "en": "nausea"
+          },
+          "choices": ["はきけ", "ケーブルカー", "とおく"],
+          "answer": 0,
+          "key": "three-304-l04"
         },
         {
           "kind": "drill",
@@ -1932,19 +1888,7 @@
           },
           "tokens": ["まど", "を", "あけた", "まま", "です"],
           "distractors": ["きり"],
-          "key": "three-300-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["nioi"],
-          "meaning": {
-            "id": "bau",
-            "en": "smell"
-          },
-          "choices": ["におい", "ケーブルカー", "とおく"],
-          "answer": 0,
-          "key": "three-311-l04"
+          "key": "three-296-l06"
         },
         {
           "kind": "drill",
@@ -1966,41 +1910,32 @@
             }
           ],
           "answer": 0,
-          "key": "three-312-l02"
+          "key": "three-305-l02"
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["kaigan"],
-          "jp": "かいがん",
-          "choices": [
-            {
-              "id": "pantai",
-              "en": "coast"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jauh di sana",
-              "en": "far away"
-            }
-          ],
-          "answer": 0,
-          "key": "three-310-l03"
+          "type": "L06",
+          "words": ["denki", "tsuketa", "mama", "sleep-masu"],
+          "trains": "mama",
+          "meaning": {
+            "id": "Saya tidur dengan lampu tetap menyala.",
+            "en": "I sleep with the light left on."
+          },
+          "tokens": ["でんき", "を", "つけた", "まま", "ねます"],
+          "distractors": ["すいへいせん"],
+          "key": "three-297-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["memai"],
+          "words": ["zukizuki"],
           "meaning": {
-            "id": "pusing berputar",
-            "en": "dizziness"
+            "id": "berdenyut (nyeri)",
+            "en": "throbbing (pain)"
           },
-          "choices": ["めまい", "ケーブルカー", "とざん"],
+          "choices": ["ずきずき", "ケーブルカー", "やまみち"],
           "answer": 0,
-          "key": "three-315-l04"
+          "key": "three-308-l04"
         },
         {
           "kind": "drill",
@@ -2022,7 +1957,63 @@
             }
           ],
           "answer": 0,
-          "key": "three-316-l02"
+          "key": "three-309-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["suiheisen"],
+          "jp": "すいへいせん",
+          "choices": [
+            {
+              "id": "garis cakrawala laut",
+              "en": "horizon"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jalan gunung",
+              "en": "mountain path"
+            }
+          ],
+          "answer": 0,
+          "key": "three-307-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kayui"],
+          "meaning": {
+            "id": "gatal",
+            "en": "itchy"
+          },
+          "choices": ["かゆい", "ケーブルカー", "やまみち"],
+          "answer": 0,
+          "key": "three-312-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tozan"],
+          "jp": "とざん",
+          "choices": [
+            {
+              "id": "pendakian gunung",
+              "en": "mountain climbing"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jalan gunung",
+              "en": "mountain path"
+            }
+          ],
+          "answer": 0,
+          "key": "three-313-l02"
         }
       ],
       "sessions": [
@@ -2047,45 +2038,45 @@
             "s3-carrier-寒",
             "s3-match-1",
             "s3-carrier-暑",
-            "three-239-l04",
+            "three-236-l04",
             "s3-carrier-続",
-            "three-240-l06",
+            "three-237-l06",
             "s3-write-b",
-            "three-242-l02"
+            "three-239-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
             "s3-write-a2",
-            "three-256-l06",
+            "three-253-l06",
+            "three-262-l04",
+            "three-254-l06",
+            "three-284-l02j",
+            "three-255-l06",
+            "three-285-l03",
             "three-264-l04",
-            "three-257-l06",
             "three-288-l02j",
-            "three-258-l06",
-            "three-289-l03",
+            "three-291-l03",
             "three-266-l04",
-            "three-291-l02",
-            "three-295-l03",
-            "three-268-l04",
-            "three-292-l02j"
+            "three-287-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "three-294-l06",
+            "three-303-l03",
+            "three-295-l06",
+            "three-304-l04",
+            "three-296-l06",
+            "three-305-l02",
             "three-297-l06",
-            "three-306-l03",
-            "three-298-l06",
-            "three-307-l04",
-            "three-299-l06",
-            "three-308-l02",
-            "three-300-l06",
-            "three-311-l04",
-            "three-312-l02",
-            "three-310-l03",
-            "three-315-l04",
-            "three-316-l02"
+            "three-308-l04",
+            "three-309-l02",
+            "three-307-l03",
+            "three-312-l04",
+            "three-313-l02"
           ]
         }
       ]
@@ -2240,121 +2231,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["denki", "tsuketa", "mama", "sleep-masu"],
-          "trains": "mama",
-          "meaning": {
-            "id": "Saya tidur dengan lampu tetap menyala.",
-            "en": "I sleep with the light left on."
-          },
-          "tokens": ["でんき", "を", "つけた", "まま", "ねます"],
-          "distractors": ["すいへいせん"],
-          "key": "four-354-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["mountain", "minato", "miemasu"],
-          "trains": "mieru",
-          "meaning": {
-            "id": "Dari gunung terlihat pelabuhan.",
-            "en": "You can see the harbor from the mountain."
-          },
-          "choices": [
-            "やまからみなとがみえます",
-            "やまからみなとがみえません",
-            "やまからみなとがみえました"
-          ],
-          "answer": 0,
-          "key": "four-349-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tozan"],
-          "jp": "とざん",
-          "choices": [
-            {
-              "id": "pendakian gunung",
-              "en": "mountain climbing"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jalan gunung",
-              "en": "mountain path"
-            }
-          ],
-          "answer": 0,
-          "key": "four-353-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["mountain", "minato", "miemasu"],
-          "trains": "mieru",
-          "meaning": {
-            "id": "Dari gunung terlihat pelabuhan.",
-            "en": "You can see the harbor from the mountain."
-          },
-          "tokens": ["やま", "から", "みなと", "が", "みえます"],
-          "distractors": ["きり"],
-          "alternatives": [["みなと", "が", "やま", "から", "みえます"]],
-          "key": "four-366-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tooku"],
-          "meaning": {
-            "id": "jauh di sana",
-            "en": "far away"
-          },
-          "choices": ["とおく", "ケーブルカー", "やまみち"],
-          "answer": 0,
-          "key": "four-367-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["breakfast", "tabenaide", "come-mashita"],
-          "trains": "naide",
-          "choiceTrains": ["naide", "koto-ga-aru"],
-          "jp": "あさごはんをたべないできました",
-          "choices": [
-            "あさごはんをたべないできました",
-            "くすりをのまないでねました",
-            "あさごはんをたべないことがあります"
-          ],
-          "answer": 0,
-          "key": "four-389-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["suiheisen"],
-          "jp": "すいへいせん",
-          "choices": [
-            {
-              "id": "garis cakrawala laut",
-              "en": "horizon"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jalan gunung",
-              "en": "mountain path"
-            }
-          ],
-          "answer": 0,
-          "key": "four-390-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["window", "shimeta", "mama"],
           "trains": "mama",
           "meaning": {
@@ -2363,19 +2239,22 @@
           },
           "tokens": ["まど", "を", "しめた", "まま", "です"],
           "distractors": ["かいがん"],
-          "key": "four-368-l06"
+          "key": "four-350-l06"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["hakike"],
+          "type": "L09",
+          "words": ["mountain", "minato", "miemasu"],
+          "trains": "mieru",
           "meaning": {
-            "id": "rasa mual",
-            "en": "nausea"
+            "id": "Dari gunung terlihat pelabuhan.",
+            "en": "You can see the harbor from the mountain."
           },
-          "choices": ["はきけ", "ケーブルカー", "とおく"],
+          "before": "やま",
+          "after": "みなとがみえます",
+          "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "four-369-l04"
+          "key": "four-347-l09"
         },
         {
           "kind": "drill",
@@ -2397,63 +2276,48 @@
             }
           ],
           "answer": 0,
-          "key": "four-392-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tooku"],
-          "jp": "とおく",
-          "choices": [
-            {
-              "id": "jauh di sana",
-              "en": "far away"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "jalan gunung",
-              "en": "mountain path"
-            }
-          ],
-          "answer": 0,
-          "key": "four-396-l03"
+          "key": "four-349-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["haitatsu", "okureru-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
+          "words": ["mountain", "minato", "miemasu"],
+          "trains": "mieru",
           "meaning": {
-            "id": "Tidak mungkin pengantarannya terlambat.",
-            "en": "There is no way the delivery is late."
+            "id": "Dari gunung terlihat pelabuhan.",
+            "en": "You can see the harbor from the mountain."
           },
-          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
-          "distractors": ["すいへいせん"],
-          "key": "four-370-l06"
+          "tokens": ["やま", "から", "みなと", "が", "みえます"],
+          "distractors": ["きり"],
+          "alternatives": [["みなと", "が", "やま", "から", "みえます"]],
+          "key": "four-363-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["zukizuki"],
+          "words": ["tooku"],
           "meaning": {
-            "id": "berdenyut (nyeri)",
-            "en": "throbbing (pain)"
+            "id": "jauh di sana",
+            "en": "far away"
           },
-          "choices": ["ずきずき", "ケーブルカー", "やまみち"],
+          "choices": ["とおく", "ケーブルカー", "やまみち"],
           "answer": 0,
-          "key": "four-371-l04"
+          "key": "four-364-l04"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["kiri"],
-          "jp": "きり",
-          "choices": ["きり", "ケーブルカー", "やまみち"],
+          "words": ["breakfast", "tabenaide", "come-mashita"],
+          "trains": "naide",
+          "choiceTrains": ["naide", "koto-ga-aru"],
+          "jp": "あさごはんをたべないできました",
+          "choices": [
+            "あさごはんをたべないできました",
+            "くすりをのまないでねました",
+            "あさごはんをたべないことがあります"
+          ],
           "answer": 0,
-          "key": "four-393-l02j"
+          "key": "four-386-l02j"
         },
         {
           "kind": "drill",
@@ -2475,7 +2339,132 @@
             }
           ],
           "answer": 0,
-          "key": "four-402-l03"
+          "key": "four-393-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["haitatsu", "okureru-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin pengantarannya terlambat.",
+            "en": "There is no way the delivery is late."
+          },
+          "tokens": ["はいたつ", "が", "おくれる", "はずがありません"],
+          "distractors": ["すいへいせん"],
+          "key": "four-365-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["bikkuri-shimashita"],
+          "meaning": {
+            "id": "kaget",
+            "en": "was surprised"
+          },
+          "choices": ["びっくりしました", "ねました", "ようにいわれました"],
+          "answer": 0,
+          "key": "four-366-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["tooku"],
+          "jp": "とおく",
+          "choices": [
+            {
+              "id": "jauh di sana",
+              "en": "far away"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "jalan gunung",
+              "en": "mountain path"
+            }
+          ],
+          "answer": 0,
+          "key": "four-387-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["roopuuei"],
+          "jp": "ロープウェイ",
+          "choices": [
+            {
+              "id": "kereta gantung",
+              "en": "ropeway"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "pantai",
+              "en": "coast"
+            }
+          ],
+          "answer": 0,
+          "key": "four-389-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["luggage", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin barangnya salah.",
+            "en": "There is no way it is the wrong package."
+          },
+          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
+          "distractors": ["きり"],
+          "key": "four-367-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yakkyoku"],
+          "meaning": {
+            "id": "apotek",
+            "en": "pharmacy"
+          },
+          "choices": ["やっきょく", "ケーブルカー", "とざん"],
+          "answer": 0,
+          "key": "four-368-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kiri"],
+          "jp": "きり",
+          "choices": ["きり", "ケーブルカー", "やまみち"],
+          "answer": 0,
+          "key": "four-390-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["keeburukaa"],
+          "jp": "ケーブルカー",
+          "choices": [
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "kereta gantung",
+              "en": "ropeway"
+            },
+            {
+              "id": "pantai",
+              "en": "coast"
+            }
+          ],
+          "answer": 0,
+          "key": "four-399-l03"
         }
       ],
       "sessions": [
@@ -2487,27 +2476,27 @@
             "s4-write-b",
             "s4-match-1",
             "s4-write-a2",
-            "four-354-l06",
-            "four-349-l04",
+            "four-350-l06",
+            "four-347-l09",
             "s4-write-b2",
-            "four-353-l02"
+            "four-349-l02"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-366-l06",
-            "four-367-l04",
-            "four-389-l02j",
-            "four-390-l03",
-            "four-368-l06",
-            "four-369-l04",
-            "four-392-l02",
-            "four-396-l03",
-            "four-370-l06",
-            "four-371-l04",
-            "four-393-l02j",
-            "four-402-l03"
+            "four-363-l06",
+            "four-364-l04",
+            "four-386-l02j",
+            "four-393-l03",
+            "four-365-l06",
+            "four-366-l04",
+            "four-387-l03",
+            "four-389-l02",
+            "four-367-l06",
+            "four-368-l04",
+            "four-390-l02j",
+            "four-399-l03"
           ]
         }
       ]
@@ -2657,53 +2646,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["luggage", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "meaning": {
-            "id": "Tidak mungkin barangnya salah.",
-            "en": "There is no way it is the wrong package."
-          },
-          "tokens": ["にもつ", "が", "ちがう", "はずがありません"],
-          "distractors": ["きり"],
-          "key": "palm-410-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["keeburukaa"],
-          "jp": "ケーブルカー",
-          "choices": [
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "kereta gantung",
-              "en": "ropeway"
-            },
-            {
-              "id": "pantai",
-              "en": "coast"
-            }
-          ],
-          "answer": 0,
-          "key": "palm-420-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kayui"],
-          "meaning": {
-            "id": "gatal",
-            "en": "itchy"
-          },
-          "choices": ["かゆい", "ケーブルカー", "やまみち"],
-          "answer": 0,
-          "key": "palm-421-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["machigai", "be-thing", "hazuganai"],
           "trains": "hazu-ga-nai",
           "meaning": {
@@ -2712,22 +2654,7 @@
           },
           "tokens": ["まちがい", "が", "ある", "はずがありません"],
           "distractors": ["すいへいせん"],
-          "key": "palm-411-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
-          "trains": "ku-suru",
-          "choiceTrains": ["ku-suru", "aida"],
-          "jp": "だんぼうでへやをあたたかくします",
-          "choices": [
-            "だんぼうでへやをあたたかくします",
-            "へやをあたたかくします",
-            "よるのあいだずっとだんぼうをつけています"
-          ],
-          "answer": 0,
-          "key": "palm-419-l02j"
+          "key": "palm-407-l06"
         },
         {
           "kind": "drill",
@@ -2749,19 +2676,81 @@
             }
           ],
           "answer": 0,
-          "key": "palm-426-l03"
+          "key": "palm-417-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yakkyoku"],
+          "words": ["shohousen"],
           "meaning": {
-            "id": "apotek",
-            "en": "pharmacy"
+            "id": "resep obat",
+            "en": "prescription"
           },
-          "choices": ["やっきょく", "ケーブルカー", "とざん"],
+          "choices": ["しょほうせん", "ケーブルカー", "やまみち"],
           "answer": 0,
-          "key": "palm-427-l04"
+          "key": "palm-418-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
+          "trains": "hazu-ga-nai",
+          "meaning": {
+            "id": "Tidak mungkin alamat di label pengirimannya salah.",
+            "en": "There is no way the address on the label is wrong."
+          },
+          "tokens": ["おくりじょう", "の", "じゅうしょ", "が", "ちがう", "はずがありません"],
+          "distractors": ["きり"],
+          "key": "palm-408-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["danbou", "room", "warm-ku", "shimasu-make"],
+          "trains": "ku-suru",
+          "choiceTrains": ["ku-suru", "aida"],
+          "jp": "だんぼうでへやをあたたかくします",
+          "choices": [
+            "だんぼうでへやをあたたかくします",
+            "へやをあたたかくします",
+            "よるのあいだずっとだんぼうをつけています"
+          ],
+          "answer": 0,
+          "key": "palm-416-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["memai"],
+          "jp": "めまい",
+          "choices": [
+            {
+              "id": "pusing berputar",
+              "en": "dizziness"
+            },
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "pendakian gunung",
+              "en": "mountain climbing"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-423-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tabenaide"],
+          "meaning": {
+            "id": "tanpa makan",
+            "en": "without eating"
+          },
+          "choices": ["たべないで", "しないで", "もたないで"],
+          "answer": 0,
+          "key": "palm-424-l04"
         }
       ],
       "sessions": [
@@ -2770,16 +2759,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-410-l06",
-            "palm-420-l03",
-            "palm-421-l04",
+            "palm-407-l06",
+            "palm-417-l03",
+            "palm-418-l04",
             "palm-write-b",
-            "palm-411-l06",
+            "palm-408-l06",
             "palm-write-a2",
-            "palm-419-l02j",
+            "palm-416-l02j",
             "palm-write-b2",
-            "palm-426-l03",
-            "palm-427-l04"
+            "palm-423-l03",
+            "palm-424-l04"
           ]
         }
       ]
@@ -2999,53 +2988,6 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["okurijou", "juusho", "chigau-v", "hazuganai"],
-          "trains": "hazu-ga-nai",
-          "meaning": {
-            "id": "Tidak mungkin alamat di label pengirimannya salah.",
-            "en": "There is no way the address on the label is wrong."
-          },
-          "tokens": ["おくりじょう", "の", "じゅうしょ", "が", "ちがう", "はずがありません"],
-          "distractors": ["きり"],
-          "key": "review-439-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["shohousen"],
-          "meaning": {
-            "id": "resep obat",
-            "en": "prescription"
-          },
-          "choices": ["しょほうせん", "ケーブルカー", "やまみち"],
-          "answer": 0,
-          "key": "review-440-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["roopuuei"],
-          "jp": "ロープウェイ",
-          "choices": [
-            {
-              "id": "kereta gantung",
-              "en": "ropeway"
-            },
-            {
-              "id": "kereta kabel",
-              "en": "cable car"
-            },
-            {
-              "id": "pantai",
-              "en": "coast"
-            }
-          ],
-          "answer": 0,
-          "key": "review-442-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["box", "hitotsu", "shika-only", "arimasen"],
           "trains": "shika-nai",
           "meaning": {
@@ -3054,19 +2996,66 @@
           },
           "tokens": ["はこ", "が", "ひとつ", "しか", "ありません"],
           "distractors": ["かいがん"],
-          "key": "review-443-l06"
+          "key": "review-436-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tabenaide"],
+          "words": ["motanaide"],
           "meaning": {
-            "id": "tanpa makan",
-            "en": "without eating"
+            "id": "tanpa membawa",
+            "en": "without bringing"
           },
-          "choices": ["たべないで", "しないで", "もたないで"],
+          "choices": ["もたないで", "たべないで", "しないで"],
           "answer": 0,
-          "key": "review-444-l04"
+          "key": "review-437-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["keeburukaa"],
+          "jp": "ケーブルカー",
+          "choices": [
+            {
+              "id": "kereta kabel",
+              "en": "cable car"
+            },
+            {
+              "id": "kereta gantung",
+              "en": "ropeway"
+            },
+            {
+              "id": "pantai",
+              "en": "coast"
+            }
+          ],
+          "answer": 0,
+          "key": "review-439-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["luggage", "hitotsu", "shika-only", "arimasen"],
+          "trains": "shika-nai",
+          "meaning": {
+            "id": "Barangnya hanya ada satu.",
+            "en": "There is only one package."
+          },
+          "tokens": ["にもつ", "は", "ひとつ", "しか", "ありません"],
+          "distractors": ["てんぼうだい"],
+          "key": "review-440-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["shinsatsuken"],
+          "meaning": {
+            "id": "kartu periksa klinik",
+            "en": "patient card"
+          },
+          "choices": ["しんさつけん", "ケーブルカー", "ロープウェイ"],
+          "answer": 0,
+          "key": "review-441-l04"
         }
       ],
       "sessions": [
@@ -3076,18 +3065,18 @@
             "rev-write-a",
             "rev-listen",
             "rev-match-1",
-            "review-439-l06",
-            "review-440-l04",
+            "review-436-l06",
+            "review-437-l04",
             "rev-write-b",
             "rev-read-b",
             "rev-match-2",
-            "review-442-l02",
-            "review-443-l06",
+            "review-439-l02",
+            "review-440-l06",
             "rev-write-a2",
             "rev-match-3",
             "rev-write-b2",
             "rev-match-4",
-            "review-444-l04"
+            "review-441-l04"
           ]
         }
       ]

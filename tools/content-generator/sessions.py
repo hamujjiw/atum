@@ -333,7 +333,7 @@ def content_keys(line):
 def fair_pair(answer, candidates):
     """Dua pengecoh berpokok sama yang bersama-sama memuat semua kata isi jawaban, atau None."""
     subject = subject_of(answer)
-    same = [c for c in candidates if subject_of(c) == subject]
+    same = [c for c in candidates if subject_of(c) == subject and not tense_only(answer, c)]
     need = content_keys(answer)
     for i, first in enumerate(same):
         for second in same[i + 1:]:
@@ -358,6 +358,41 @@ VARIANT_ENDINGS = [
     ('いです', 'くないです', 19), ('いです', 'かったです', 20),
     ('です', 'じゃないです', 3), ('です', 'でした', 18),
 ]
+# Akhiran sopan: (akhiran, sangkal, lampau). Bahasa Indonesia tidak menandai kala, jadi pengecoh yang hanya beda
+# kala dari jawabannya ikut benar, kecuali arti jawabannya punya penanda waktu yang tegas (G44 poin 3).
+TENSE_ENDINGS = [
+    ('ませんでした', True, True), ('ました', False, True), ('ません', True, False), ('ます', False, False),
+    ('くなかったです', True, True), ('かったです', False, True), ('くないです', True, False), ('いです', False, False),
+    ('じゃなかったです', True, True), ('でした', False, True), ('じゃないです', True, False), ('です', False, False),
+]
+PAST_MARK = re.compile(r'\b(kemarin|tadi|sudah|dulu|pernah|lalu|telah|waktu itu|baru saja)\b', re.I)
+NOW_MARK = re.compile(r'\b(besok|nanti|sekarang|akan)\b', re.I)
+
+
+def tense_parses(jp):
+    body = re.sub(r'か$', '', re.sub(r'[。？?！!]+$', '', jp))
+    return [(body[:-len(e)], neg, past) for e, neg, past in TENSE_ENDINGS if body.endswith(e) and len(body) > len(e)]
+
+
+def tense_twin(answer, other):
+    """Kala jawaban (True = lampau) kalau kedua kalimat sama kecuali kalanya, atau None."""
+    for stem, neg, past in tense_parses(answer):
+        for stem2, neg2, past2 in tense_parses(other):
+            if stem == stem2 and neg == neg2 and past != past2:
+                return past
+    return None
+
+
+def tense_marked(meaning, past):
+    return bool((PAST_MARK if past else NOW_MARK).search(meaning or ''))
+
+
+def tense_only(answer, other):
+    """Pengecoh yang hanya beda kala dari jawaban, tanpa penanda waktu di arti jawaban: ikut benar."""
+    past = tense_twin(answer['jp'], other['jp'])
+    return past is not None and not tense_marked(answer['meaning']['id'], past)
+
+
 # Ganti pola mirip yang sudah diajarkan sampai Paw itu, didahulukan dari bentuk waktu/sangkal: pelajar membedakan
 # pola Paw ini, bukan hanya positif dan negatif. Tiap kelompok: (akhiran, Paw pola). Bentuk sebelum akhiran tetap sama,
 # dan artinya memang beda (bukan sinonim yang juga benar).
@@ -409,6 +444,10 @@ def choice_trains(lines):
 
 def fair_choices(choices):
     """Pilihan soal baca/dengar karangan (daftar dialog) adil menurut kalimat pertamanya."""
+    # Kalimat pengecoh yang hanya beda kala dari kalimat jawaban di posisi yang sama ikut benar.
+    if any(tense_only(choices[0][i] if len(choices[0]) > 1 else choices[0][0], line)
+           for choice in choices[1:] for i, line in enumerate(choice) if i < len(choices[0])):
+        return False
     if len(choices[0]) > 1:
         # Pilihan dialog: kata isi dialog jawaban muncul juga di dialog pengecoh mana pun. Pokok tiap kalimat boleh
         # beda, karena bedanya sering justru yang diuji (これ/それ di dialog kosoa).
@@ -449,7 +488,8 @@ def answer_variants(item, paw):
 
     for variant in pattern_variants(body, paw):
         add(variant + ka + mark)
-    if body.endswith('いいです') or (ka and body.endswith(('です', 'ます'))):
+    # Kalimat tanya tidak diberi varian waktu/sangkal: ませんか ajakan, bukan sangkal.
+    if body.endswith('いいです') or ka:
         return out
     # 〜いです bisa kata sifat い (たかいです) atau kata benda (がくせいです), jadi tidak diberi varian bentuk.
     if body.endswith('いです') and not body.endswith(('くないです', 'じゃないです')):
@@ -461,7 +501,10 @@ def answer_variants(item, paw):
         # くないです/かったです pasti kata sifat い; です/じゃないです/でした pasti kata benda atau sifat な.
         if ending.endswith('です') and (ending in I_ADJ_ENDINGS) != (other in I_ADJ_ENDINGS):
             continue
-        add(body[:-len(ending)] + other + ka + mark)
+        variant = body[:-len(ending)] + other + ka + mark
+        # Varian yang hanya beda kala hanya boleh kalau arti jawaban menandai kalanya.
+        if not tense_only(item, {'jp': variant}):
+            add(variant)
     return out
 
 
@@ -747,7 +790,7 @@ class Builder:
                                                          len(o['meaning']['id'])))
                     return next((o for o in order
                                  if o['jp'] not in taken and sense(o['meaning']['id']) not in meanings
-                                 and similar_lines(target, o)), None)
+                                 and similar_lines(target, o) and not tense_only(target, o)), None)
 
                 if len(answer) == 1:
                     candidates = [o for o in sorted(lines, key=lambda o: o.get('pattern') != answer[0].get('pattern'))
@@ -1044,7 +1087,7 @@ class Builder:
                 elif kind == 'L04':
                     # Tanpa pasangan kalimat yang adil, pengecohnya varian bentuk akhir jawaban itu sendiri.
                     subject = subject_of(item)
-                    real = [o for o in others if subject_of(o) == subject
+                    real = [o for o in others if subject_of(o) == subject and not tense_only(item, o)
                             and all(k in o.get('words', []) for k in content_keys(item))][:1]
                     variants = answer_variants(item, pool.current or 0)
                     choices = [*[o['jp'] for o in real], *variants][:2]

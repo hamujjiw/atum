@@ -779,46 +779,50 @@
           "type": "L06",
           "words": ["friend", "guitar", "play-inst", "koto", "can-masu"],
           "trains": "koto-dekiru",
+          "jp": "ともだちはギターをひくことができます",
           "meaning": {
             "id": "Teman saya bisa bermain gitar.",
             "en": "My friend can play the guitar."
           },
-          "tokens": ["ともだち", "は", "ギター", "を", "ひく", "こと", "が", "できます"],
-          "distractors": ["おまつり"],
-          "alternatives": [["ともだち", "は", "ひく", "こと", "が", "ギター", "を", "できます"]],
-          "key": "one-44-l06"
+          "decoys": [
+            {
+              "id": "festival",
+              "en": "festival"
+            }
+          ],
+          "key": "one-43-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["yes", "can-masu"],
           "trains": "koto-dekiru",
-          "choiceTrains": ["shitte", "nakutemo"],
+          "choiceTrains": ["koto-dekiru", "shitte"],
           "meaning": {
             "id": "Ya, bisa.",
             "en": "Yes, you can."
           },
-          "choices": ["はい、できます", "はい、しっています", "はい、はらわなくてもいいです"],
+          "choices": ["はい、できます", "いいえ、できません", "はい、しっています"],
           "answer": 0,
           "key": "one-50-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this-n", "shop", "card-n", "use-v", "koto", "can-masu"],
+          "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
           "trains": "koto-dekiru",
-          "jp": "このみせでカードをつかうことができます",
+          "jp": "いちまんえんをつかうことができますか",
           "meaning": {
-            "id": "Di toko ini bisa memakai kartu.",
-            "en": "You can use a card at this shop."
+            "id": "Apakah bisa memakai uang sepuluh ribu yen?",
+            "en": "Can I use a ten-thousand-yen bill?"
           },
           "decoys": [
             {
-              "id": "pemandian air panas, onsen",
-              "en": "hot spring"
+              "id": "kembang api",
+              "en": "fireworks"
             }
           ],
-          "key": "one-43-l06j"
+          "key": "one-45-l06j"
         },
         {
           "kind": "drill",
@@ -969,6 +973,24 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["sleep-v", "before-n", "book", "read-masu"],
+          "trains": "mae-ni",
+          "choiceTrains": ["nakereba", "mae-ni"],
+          "meaning": {
+            "id": "Sebelum tidur saya membaca buku.",
+            "en": "Before going to bed, I read a book."
+          },
+          "choices": [
+            "ねるまえにほんをよみます",
+            "あしたまでにほんをかえさなければなりません",
+            "しょくじのまえにくすりをのみます"
+          ],
+          "answer": 0,
+          "key": "one-101-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
           "words": ["mt-fuji"],
           "jp": "ふじさん",
@@ -991,6 +1013,21 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["season", "inside", "most", "like-na"],
+          "trains": "ichiban",
+          "meaning": {
+            "id": "Di antara semua musim, kapan yang paling kamu suka?",
+            "en": "Among the seasons, which time do you like most?"
+          },
+          "before": "きせつ",
+          "after": "なかでいつがいちばんすきですか",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "one-111-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L04",
           "words": ["can-v"],
           "meaning": {
@@ -1000,21 +1037,6 @@
           "choices": ["できる", "あつめる", "わすれる"],
           "answer": 0,
           "key": "one-105-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["autumn", "most", "like-na"],
-          "trains": "ichiban",
-          "meaning": {
-            "id": "Saya paling suka musim gugur.",
-            "en": "I like autumn the most."
-          },
-          "before": "あき",
-          "after": "いちばんすきです",
-          "choices": ["が", "も", "の"],
-          "answer": 0,
-          "key": "one-111-l09"
         },
         {
           "kind": "drill",
@@ -1061,18 +1083,6 @@
           ],
           "answer": 0,
           "key": "one-106-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kimono"],
-          "meaning": {
-            "id": "kimono",
-            "en": "kimono"
-          },
-          "choices": ["きもの", "へいわこうえん", "おてら"],
-          "answer": 0,
-          "key": "one-114-l04"
         },
         {
           "kind": "drill",
@@ -1131,27 +1141,29 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["can-masu"],
+          "words": ["no", "cannot-masen"],
+          "trains": "koto-dekiru",
+          "choiceTrains": [null, "shitte"],
           "meaning": {
-            "id": "bisa (sopan)",
-            "en": "can (polite)"
+            "id": "Tidak, tidak bisa.",
+            "en": "No, you cannot."
           },
-          "choices": ["できます", "よんでいます", "さわります"],
+          "choices": ["いいえ、できません", "いいえ、まだです", "いいえ、しりません"],
           "answer": 0,
-          "key": "one-148-l04"
+          "key": "one-144-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["bus", "taxi", "zutto", "cheap"],
-          "trains": "yori",
+          "words": ["autumn", "most", "like-na"],
+          "trains": "ichiban",
           "meaning": {
-            "id": "Bus jauh lebih murah daripada taksi.",
-            "en": "The bus is much cheaper than a taxi."
+            "id": "Saya paling suka musim gugur.",
+            "en": "I like autumn the most."
           },
-          "before": "バス",
-          "after": "タクシーよりずっとやすいです",
-          "choices": ["は", "の", "に"],
+          "before": "あき",
+          "after": "いちばんすきです",
+          "choices": ["が", "も", "の"],
           "answer": 0,
           "key": "one-154-l09"
         },
@@ -1211,9 +1223,9 @@
           "exercises": [
             "one-42-l06",
             "places-words",
-            "one-44-l06",
-            "one-50-l04",
             "one-43-l06j",
+            "one-50-l04",
+            "one-45-l06j",
             "one-52-l09",
             "one-51-l06",
             "one-53-l04",
@@ -1264,12 +1276,12 @@
             "one-96-l06",
             "one-100-l02",
             "exp-kimono-guided",
+            "one-101-l04",
             "one-104-l03",
-            "one-105-l04",
             "one-111-l09",
+            "one-105-l04",
             "one-103-l03",
-            "one-106-l02",
-            "one-114-l04"
+            "one-106-l02"
           ]
         },
         {
@@ -1288,7 +1300,7 @@
             "one-138-l07",
             "exp-listen",
             "ta2-words",
-            "one-148-l04",
+            "one-144-l04",
             "carrier-sora",
             "one-154-l09",
             "one-143-l02"
@@ -1588,16 +1600,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["dinner", "eat-te-kara", "medicine", "drink-masu"],
-          "trains": "te-kara",
+          "words": ["here", "shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": [null, "temoii"],
           "meaning": {
-            "id": "Setelah makan malam, saya minum obat.",
-            "en": "After eating dinner, I take medicine."
+            "id": "Di sini tidak perlu melepas sepatu.",
+            "en": "You do not have to take off your shoes here."
           },
           "choices": [
-            "ばんごはんをたべてから、くすりをのみます",
-            "ばんごはんをたべてから、くすりをのみません",
-            "ばんごはんをたべてから、くすりをのみました"
+            "ここでくつをぬがなくてもいいです",
+            "くつをぬがない",
+            "ここにはいってもいいですか"
           ],
           "answer": 0,
           "key": "two-211-l04"
@@ -1647,12 +1660,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["house", "return-te-kara", "homework"],
+          "words": ["dinner", "eat-te-kara", "medicine", "drink-masu"],
           "trains": "te-kara",
-          "jp": "いえへかえってから、しゅくだいをします",
+          "jp": "ばんごはんをたべてから、くすりをのみます",
           "meaning": {
-            "id": "Setelah pulang ke rumah, saya mengerjakan PR.",
-            "en": "After returning home, I do homework."
+            "id": "Setelah makan malam, saya minum obat.",
+            "en": "After eating dinner, I take medicine."
           },
           "decoys": [
             {
@@ -1660,19 +1673,25 @@
               "en": "to line up"
             }
           ],
-          "key": "two-208-l06j"
+          "key": "two-205-l06j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["toki"],
+          "words": ["shoes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "nakutemo"],
           "meaning": {
-            "id": "saat, ketika",
-            "en": "when, at the time"
+            "id": "Apakah tidak perlu melepas sepatu?",
+            "en": "Do I not need to take off my shoes?"
           },
-          "choices": ["とき", "なんかいも", "おてら"],
+          "choices": [
+            "くつをぬがなくてもいいですか",
+            "はい、ぬがなくてもいいです",
+            "ここでくつをぬがなくてもいいです"
+          ],
           "answer": 0,
-          "key": "two-219-l04"
+          "key": "two-216-l04"
         },
         {
           "kind": "drill",
@@ -1688,7 +1707,7 @@
           "alternatives": [
             ["たべた", "こと", "が", "なんかいも", "おこのみやき", "を", "あります"]
           ],
-          "key": "two-248-l06"
+          "key": "two-249-l06"
         },
         {
           "kind": "write",
@@ -1700,25 +1719,21 @@
           "accept": ["^(?:いえ|家)へ(?:かえってから|帰ってから)(?:しゅくだい|宿題)をします$"],
           "example": "いえへかえってから、しゅくだいをします",
           "words": ["house", "return-te-kara", "homework"],
-          "key": "two-249-l07"
+          "key": "two-250-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["dinner", "eat-te-kara", "medicine", "drink-masu"],
-          "trains": "te-kara",
-          "jp": "ばんごはんをたべてから、くすりをのみます",
+          "words": ["friend", "guitar", "play-inst", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
-            "id": "Setelah makan malam, saya minum obat.",
-            "en": "After eating dinner, I take medicine."
+            "id": "Teman saya bisa bermain gitar.",
+            "en": "My friend can play the guitar."
           },
-          "decoys": [
-            {
-              "id": "mengantre, berbaris",
-              "en": "to line up"
-            }
-          ],
-          "key": "two-250-l06j"
+          "tokens": ["ともだち", "は", "ギター", "を", "ひく", "こと", "が", "できます"],
+          "distractors": ["とき"],
+          "alternatives": [["ともだち", "は", "ひく", "こと", "が", "ギター", "を", "できます"]],
+          "key": "two-252-l06"
         },
         {
           "kind": "drill",
@@ -1742,7 +1757,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-257-l02"
+          "key": "two-258-l02"
         },
         {
           "kind": "write",
@@ -1756,24 +1771,7 @@
           ],
           "example": "なんかいもおこのみやきをたべたことがあります",
           "words": ["many-times", "okonomiyaki", "eat-ta", "koto", "aru-masu"],
-          "key": "two-252-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
-          "trains": "shumi-koto",
-          "meaning": {
-            "id": "Hobi saya menonton sepak bola.",
-            "en": "My hobby is watching soccer."
-          },
-          "choices": [
-            "しゅみはサッカーをみることです",
-            "しゅみはサッカーをみることじゃないです",
-            "しゅみはサッカーをみることでした"
-          ],
-          "answer": 0,
-          "key": "two-258-l04"
+          "key": "two-253-l07"
         },
         {
           "kind": "drill",
@@ -1795,24 +1793,24 @@
             }
           ],
           "answer": 0,
-          "key": "two-260-l03"
-        },
-        {
-          "key": "two-263-l05",
-          "kind": "match",
-          "words": ["return-te-kara", "wash-te-kara", "toki", "line-up"]
+          "key": "two-261-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["onsen"],
+          "words": ["toki"],
           "meaning": {
-            "id": "pemandian air panas, onsen",
-            "en": "hot spring"
+            "id": "saat, ketika",
+            "en": "when, at the time"
           },
-          "choices": ["おんせん", "いちど", "まえに"],
+          "choices": ["とき", "なんかいも", "おてら"],
           "answer": 0,
-          "key": "two-261-l04"
+          "key": "two-262-l04"
+        },
+        {
+          "key": "two-264-l05",
+          "kind": "match",
+          "words": ["return-te-kara", "wash-te-kara", "toki", "line-up"]
         },
         {
           "kind": "drill",
@@ -1836,7 +1834,7 @@
             }
           ],
           "answer": 0,
-          "key": "two-259-l03"
+          "key": "two-260-l03"
         },
         {
           "kind": "drill",
@@ -1858,21 +1856,43 @@
             }
           ],
           "answer": 0,
-          "key": "two-262-l02"
+          "key": "two-263-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "pay-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "ta-koto"],
+          "meaning": {
+            "id": "Ya, tidak perlu membayar.",
+            "en": "Yes, you do not need to pay."
+          },
+          "choices": [
+            "はい、はらわなくてもいいです",
+            "おかねをはらわなくてもいいですか",
+            "はい、いちどあります"
+          ],
+          "answer": 0,
+          "key": "two-267-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
-          "trains": "koto-dekiru",
+          "words": ["house", "return-te-kara", "homework"],
+          "trains": "te-kara",
+          "jp": "いえへかえってから、しゅくだいをします",
           "meaning": {
-            "id": "Apakah bisa memakai uang sepuluh ribu yen?",
-            "en": "Can I use a ten-thousand-yen bill?"
+            "id": "Setelah pulang ke rumah, saya mengerjakan PR.",
+            "en": "After returning home, I do homework."
           },
-          "tokens": ["いちまんえん", "を", "つかう", "こと", "が", "できます", "か"],
-          "distractors": ["ならぶ"],
-          "alternatives": [["つかう", "こと", "が", "いちまんえん", "を", "できます", "か"]],
-          "key": "two-251-l06"
+          "decoys": [
+            {
+              "id": "mengantre, berbaris",
+              "en": "to line up"
+            }
+          ],
+          "key": "two-251-l06j"
         }
       ],
       "sessions": [
@@ -1940,25 +1960,25 @@
             "two-213-l09",
             "two-215-l04",
             "two-218-l09",
-            "two-208-l06j",
-            "two-219-l04"
+            "two-205-l06j",
+            "two-216-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "two-248-l06",
-            "two-249-l07",
-            "two-250-l06j",
-            "two-257-l02",
-            "two-252-l07",
-            "two-258-l04",
+            "two-249-l06",
+            "two-250-l07",
+            "two-252-l06",
+            "two-258-l02",
+            "two-253-l07",
+            "two-261-l03",
+            "two-262-l04",
+            "two-264-l05",
             "two-260-l03",
-            "two-263-l05",
-            "two-261-l04",
-            "two-259-l03",
-            "two-262-l02",
-            "two-251-l06"
+            "two-263-l02",
+            "two-267-l04",
+            "two-251-l06j"
           ]
         }
       ]
@@ -2059,20 +2079,21 @@
             }
           ],
           "answer": 0,
-          "key": "three-300-l03"
+          "key": "three-301-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hobby", "soccer", "watch-v", "koto"],
-          "trains": "shumi-koto",
+          "words": ["ten-k-yen", "use-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
-            "id": "Hobi saya menonton sepak bola.",
-            "en": "My hobby is watching soccer."
+            "id": "Apakah bisa memakai uang sepuluh ribu yen?",
+            "en": "Can I use a ten-thousand-yen bill?"
           },
-          "tokens": ["しゅみ", "は", "サッカー", "を", "みる", "こと", "です"],
-          "distractors": ["なりました"],
-          "key": "three-301-l06"
+          "tokens": ["いちまんえん", "を", "つかう", "こと", "が", "できます", "か"],
+          "distractors": ["けいけん"],
+          "alternatives": [["つかう", "こと", "が", "いちまんえん", "を", "できます", "か"]],
+          "key": "three-302-l06"
         },
         {
           "kind": "drill",
@@ -2094,7 +2115,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-305-l02"
+          "key": "three-306-l02"
         },
         {
           "kind": "drill",
@@ -2118,20 +2139,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-306-l03"
+          "key": "three-307-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hobby", "picture-n", "write-v", "koto"],
+          "words": ["hobby", "soccer", "watch-v", "koto"],
           "trains": "shumi-koto",
           "meaning": {
-            "id": "Hobi saya menggambar.",
-            "en": "My hobby is drawing pictures."
+            "id": "Hobi saya menonton sepak bola.",
+            "en": "My hobby is watching soccer."
           },
-          "tokens": ["しゅみ", "は", "え", "を", "かく", "こと", "です"],
-          "distractors": ["あたたかく"],
-          "key": "three-307-l06"
+          "tokens": ["しゅみ", "は", "サッカー", "を", "みる", "こと", "です"],
+          "distractors": ["なりました"],
+          "key": "three-308-l06"
         },
         {
           "kind": "drill",
@@ -2155,7 +2176,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-302-l02"
+          "key": "three-303-l02"
         },
         {
           "kind": "drill",
@@ -2177,27 +2198,20 @@
             }
           ],
           "answer": 0,
-          "key": "three-304-l03"
+          "key": "three-305-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
-          "trains": "koto-dekiru",
+          "words": ["hobby", "picture-n", "write-v", "koto"],
+          "trains": "shumi-koto",
           "meaning": {
-            "id": "Saya bisa memasak sendiri.",
-            "en": "I can cook by myself."
+            "id": "Hobi saya menggambar.",
+            "en": "My hobby is drawing pictures."
           },
-          "tokens": ["じぶん", "で", "りょうり", "を", "つくる", "こと", "が", "できます"],
-          "distractors": ["なります"],
-          "alternatives": [
-            ["じぶん", "で", "つくる", "こと", "が", "りょうり", "を", "できます"],
-            ["りょうり", "を", "じぶん", "で", "つくる", "こと", "が", "できます"],
-            ["りょうり", "を", "つくる", "こと", "が", "じぶん", "で", "できます"],
-            ["つくる", "こと", "が", "じぶん", "で", "りょうり", "を", "できます"],
-            ["つくる", "こと", "が", "りょうり", "を", "じぶん", "で", "できます"]
-          ],
-          "key": "three-313-l06"
+          "tokens": ["しゅみ", "は", "え", "を", "かく", "こと", "です"],
+          "distractors": ["あたたかく"],
+          "key": "three-314-l06"
         },
         {
           "kind": "drill",
@@ -2221,7 +2235,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-308-l02"
+          "key": "three-309-l02"
         },
         {
           "kind": "drill",
@@ -2243,20 +2257,27 @@
             }
           ],
           "answer": 0,
-          "key": "three-310-l03"
+          "key": "three-311-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sleep-v", "before-n", "book", "read-masu"],
-          "trains": "mae-ni",
+          "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
-            "id": "Sebelum tidur saya membaca buku.",
-            "en": "Before going to bed, I read a book."
+            "id": "Saya bisa memasak sendiri.",
+            "en": "I can cook by myself."
           },
-          "tokens": ["ねる", "まえに", "ほん", "を", "よみます"],
+          "tokens": ["じぶん", "で", "りょうり", "を", "つくる", "こと", "が", "できます"],
           "distractors": ["なります"],
-          "key": "three-319-l06"
+          "alternatives": [
+            ["じぶん", "で", "つくる", "こと", "が", "りょうり", "を", "できます"],
+            ["りょうり", "を", "じぶん", "で", "つくる", "こと", "が", "できます"],
+            ["りょうり", "を", "つくる", "こと", "が", "じぶん", "で", "できます"],
+            ["つくる", "こと", "が", "じぶん", "で", "りょうり", "を", "できます"],
+            ["つくる", "こと", "が", "りょうり", "を", "じぶん", "で", "できます"]
+          ],
+          "key": "three-320-l06"
         },
         {
           "kind": "drill",
@@ -2269,7 +2290,7 @@
           },
           "tokens": ["にほんご", "が", "じょうずに", "なりました"],
           "distractors": ["なります"],
-          "key": "three-343-l06"
+          "key": "three-344-l06"
         },
         {
           "kind": "drill",
@@ -2281,21 +2302,20 @@
           },
           "choices": ["なる", "あつめる", "おぼえる"],
           "answer": 0,
-          "key": "three-352-l04"
+          "key": "three-353-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "words": ["sleep-v", "before-n", "book", "read-masu"],
           "trains": "mae-ni",
           "meaning": {
-            "id": "Sebelum membeli tiket, tekan tombol ini.",
-            "en": "Before buying a ticket, press this button."
+            "id": "Sebelum tidur saya membaca buku.",
+            "en": "Before going to bed, I read a book."
           },
-          "tokens": ["きっぷ", "を", "かう", "まえに", "この", "ボタン", "を", "おします"],
-          "distractors": ["さむく"],
-          "alternatives": [["かう", "まえに", "この", "ボタン", "を", "きっぷ", "を", "おします"]],
-          "key": "three-345-l06"
+          "tokens": ["ねる", "まえに", "ほん", "を", "よみます"],
+          "distractors": ["なります"],
+          "key": "three-346-l06"
         },
         {
           "kind": "drill",
@@ -2313,7 +2333,39 @@
               "en": "experience"
             }
           ],
-          "key": "three-346-l06j"
+          "key": "three-347-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["nakutemo", "ta-koto"],
+          "meaning": {
+            "id": "Ya, tidak perlu dilepas.",
+            "en": "Yes, you do not have to take them off."
+          },
+          "choices": [
+            "はい、ぬがなくてもいいです",
+            "はい、はらわなくてもいいです",
+            "はい、いちどあります"
+          ],
+          "answer": 0,
+          "key": "three-354-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["ticket", "buy-v", "before-n", "this-n", "button-n", "push-masu"],
+          "trains": "mae-ni",
+          "meaning": {
+            "id": "Sebelum membeli tiket, tekan tombol ini.",
+            "en": "Before buying a ticket, press this button."
+          },
+          "tokens": ["きっぷ", "を", "かう", "まえに", "この", "ボタン", "を", "おします"],
+          "distractors": ["さむく"],
+          "alternatives": [["かう", "まえに", "この", "ボタン", "を", "きっぷ", "を", "おします"]],
+          "key": "three-348-l06"
         },
         {
           "kind": "drill",
@@ -2325,32 +2377,7 @@
           },
           "choices": ["なります", "なりました", "すんでいます"],
           "answer": 0,
-          "key": "three-356-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["passport", "forget-nai"],
-          "trains": "naide",
-          "meaning": {
-            "id": "Tolong jangan lupa paspornya.",
-            "en": "Please do not forget your passport."
-          },
-          "tokens": ["パスポート", "を", "わすれない", "でください"],
-          "distractors": ["なる"],
-          "key": "three-347-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["festival"],
-          "meaning": {
-            "id": "festival",
-            "en": "festival"
-          },
-          "choices": ["おまつり", "とき", "なんかいも"],
-          "answer": 0,
-          "key": "three-359-l04"
+          "key": "three-357-l04"
         },
         {
           "kind": "drill",
@@ -2363,7 +2390,7 @@
           },
           "tokens": ["はる", "は", "あたたかく", "なります"],
           "distractors": ["なる"],
-          "key": "three-375-l06"
+          "key": "three-376-l06"
         },
         {
           "kind": "drill",
@@ -2387,37 +2414,38 @@
             }
           ],
           "answer": 0,
-          "key": "three-384-l02"
+          "key": "three-385-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sakura", "flower", "touch-nai"],
+          "words": ["passport", "forget-nai"],
           "trains": "naide",
           "meaning": {
-            "id": "Tolong jangan menyentuh bunga sakura.",
-            "en": "Please do not touch the cherry blossoms."
+            "id": "Tolong jangan lupa paspornya.",
+            "en": "Please do not forget your passport."
           },
-          "tokens": ["さくら", "の", "はな", "に", "さわらない", "でください"],
-          "distractors": ["なります"],
-          "key": "three-377-l06"
+          "tokens": ["パスポート", "を", "わすれない", "でください"],
+          "distractors": ["なる"],
+          "key": "three-378-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["hobby", "picture-n", "write-v", "koto"],
-          "trains": "shumi-koto",
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["tai", "ta-koto"],
           "meaning": {
-            "id": "Hobi saya menggambar.",
-            "en": "My hobby is drawing pictures."
+            "id": "Ya, saya ingin pergi ke Miyajima.",
+            "en": "Yes, I want to go to Miyajima."
           },
           "choices": [
-            "しゅみはえをかくことです",
-            "しゅみはえをかくことじゃないです",
-            "しゅみはえをかくことでした"
+            "はい、みやじまへいきたいです",
+            "らいしゅうみやじまへいきたいです",
+            "はい、いちどあります"
           ],
           "answer": 0,
-          "key": "three-385-l04"
+          "key": "three-386-l04"
         },
         {
           "kind": "drill",
@@ -2435,7 +2463,7 @@
               "en": "experience"
             }
           ],
-          "key": "three-376-l06j"
+          "key": "three-377-l06j"
         },
         {
           "kind": "drill",
@@ -2459,7 +2487,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-386-l03"
+          "key": "three-387-l03"
         },
         {
           "kind": "drill",
@@ -2477,10 +2505,10 @@
               "en": "Mount Fuji"
             }
           ],
-          "key": "three-378-l06j"
+          "key": "three-379-l06j"
         },
         {
-          "key": "three-390-l05",
+          "key": "three-391-l05",
           "kind": "match",
           "words": ["naru-mashita", "warm-ku", "cold-ku", "skilled-ni"]
         },
@@ -2504,19 +2532,19 @@
             }
           ],
           "answer": 0,
-          "key": "three-387-l03"
+          "key": "three-388-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["fireworks"],
+          "words": ["kimono"],
           "meaning": {
-            "id": "kembang api",
-            "en": "fireworks"
+            "id": "kimono",
+            "en": "kimono"
           },
-          "choices": ["はなび", "とき", "へいわこうえん"],
+          "choices": ["きもの", "とき", "へいわこうえん"],
           "answer": 0,
-          "key": "three-388-l04"
+          "key": "three-389-l04"
         },
         {
           "kind": "drill",
@@ -2540,29 +2568,29 @@
             }
           ],
           "answer": 0,
-          "key": "three-392-l02"
+          "key": "three-393-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["koto"],
-          "jp": "こと",
+          "words": ["cannot-masen"],
+          "jp": "できません",
           "choices": [
             {
-              "id": "hal, kegiatan (nominalisasi)",
-              "en": "thing, act (nominalizer)"
+              "id": "tidak bisa (sopan)",
+              "en": "cannot (polite)"
             },
             {
-              "id": "saat, ketika",
-              "en": "when, at the time"
+              "id": "bisa (sopan)",
+              "en": "can (polite)"
             },
             {
-              "id": "kuil Buddha",
-              "en": "Buddhist temple"
+              "id": "tidak tahu",
+              "en": "do not know"
             }
           ],
           "answer": 0,
-          "key": "three-395-l03"
+          "key": "three-396-l03"
         }
       ],
       "sessions": [
@@ -2574,17 +2602,17 @@
           ],
           "exercises": [
             "change1-words",
-            "three-300-l03",
-            "three-301-l06",
-            "three-305-l02",
-            "three-306-l03",
-            "three-307-l06",
-            "three-302-l02",
-            "three-304-l03",
-            "three-313-l06",
-            "three-308-l02",
-            "three-310-l03",
-            "three-319-l06"
+            "three-301-l03",
+            "three-302-l06",
+            "three-306-l02",
+            "three-307-l03",
+            "three-308-l06",
+            "three-303-l02",
+            "three-305-l03",
+            "three-314-l06",
+            "three-309-l02",
+            "three-311-l03",
+            "three-320-l06"
           ]
         },
         {
@@ -2622,33 +2650,33 @@
             }
           ],
           "exercises": [
-            "three-343-l06",
-            "three-352-l04",
-            "three-345-l06",
+            "three-344-l06",
+            "three-353-l04",
+            "three-346-l06",
             "naru-warm-guided",
-            "three-346-l06j",
-            "three-356-l04",
+            "three-347-l06j",
+            "three-354-l04",
             "naru-skilled-guided",
             "change2-words",
-            "three-347-l06",
-            "three-359-l04"
+            "three-348-l06",
+            "three-357-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-375-l06",
-            "three-384-l02",
-            "three-377-l06",
-            "three-385-l04",
-            "three-376-l06j",
-            "three-386-l03",
-            "three-378-l06j",
-            "three-390-l05",
+            "three-376-l06",
+            "three-385-l02",
+            "three-378-l06",
+            "three-386-l04",
+            "three-377-l06j",
             "three-387-l03",
-            "three-388-l04",
-            "three-392-l02",
-            "three-395-l03"
+            "three-379-l06j",
+            "three-391-l05",
+            "three-388-l03",
+            "three-389-l04",
+            "three-393-l02",
+            "three-396-l03"
           ]
         }
       ]
@@ -2798,10 +2826,10 @@
           },
           "tokens": ["いいえ、", "いちど", "もありません"],
           "distractors": ["ふじさん"],
-          "key": "four-428-l06"
+          "key": "four-429-l06"
         },
         {
-          "key": "four-431-l05",
+          "key": "four-432-l05",
           "kind": "match",
           "words": ["line-up", "naru-v", "naru-masu", "naru-mashita"]
         },
@@ -2818,7 +2846,7 @@
           "after": "はなびをみたことがあります",
           "choices": ["で", "は", "も"],
           "answer": 0,
-          "key": "four-430-l09"
+          "key": "four-431-l09"
         },
         {
           "kind": "drill",
@@ -2842,7 +2870,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-427-l03"
+          "key": "four-428-l03"
         },
         {
           "kind": "drill",
@@ -2864,20 +2892,20 @@
             }
           ],
           "answer": 0,
-          "key": "four-433-l02"
+          "key": "four-434-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["cold", "drink", "drink-nai"],
+          "words": ["sakura", "flower", "touch-nai"],
           "trains": "naide",
           "meaning": {
-            "id": "Tolong jangan minum minuman dingin.",
-            "en": "Please do not drink cold drinks."
+            "id": "Tolong jangan menyentuh bunga sakura.",
+            "en": "Please do not touch the cherry blossoms."
           },
-          "tokens": ["つめたい", "のみもの", "を", "のまない", "でください"],
-          "distractors": ["きもの"],
-          "key": "four-441-l06"
+          "tokens": ["さくら", "の", "はな", "に", "さわらない", "でください"],
+          "distractors": ["ふじさん"],
+          "key": "four-442-l06"
         },
         {
           "kind": "drill",
@@ -2899,7 +2927,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-438-l03"
+          "key": "four-439-l03"
         },
         {
           "kind": "drill",
@@ -2913,7 +2941,7 @@
           },
           "choices": ["いいえ、いちどもありません", "はい、いちどあります", "いいえ、まだです"],
           "answer": 0,
-          "key": "four-456-l04"
+          "key": "four-457-l04"
         },
         {
           "kind": "drill",
@@ -2933,7 +2961,7 @@
             ["みた", "こと", "が", "おまつり", "で", "はなび", "を", "あります"],
             ["みた", "こと", "が", "はなび", "を", "おまつり", "で", "あります"]
           ],
-          "key": "four-457-l06"
+          "key": "four-458-l06"
         },
         {
           "kind": "drill",
@@ -2957,7 +2985,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-491-l03"
+          "key": "four-490-l03"
         },
         {
           "kind": "drill",
@@ -2979,7 +3007,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-498-l02"
+          "key": "four-496-l02"
         },
         {
           "kind": "write",
@@ -2991,32 +3019,34 @@
           "accept": ["^(?:いいえ)(?:いちど|一度)もありません$"],
           "example": "いいえ、いちどもありません",
           "words": ["no", "once-t"],
-          "key": "four-458-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["temple"],
-          "meaning": {
-            "id": "kuil Buddha",
-            "en": "Buddhist temple"
-          },
-          "choices": ["おてら", "とき", "おしろ"],
-          "answer": 0,
-          "key": "four-459-l04"
+          "key": "four-459-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["every-day", "medicine", "drink-nakereba"],
-          "trains": "nakereba",
+          "words": ["cold", "drink", "drink-nai"],
+          "trains": "naide",
           "meaning": {
-            "id": "Setiap hari harus minum obat.",
-            "en": "You must take medicine every day."
+            "id": "Tolong jangan minum minuman dingin.",
+            "en": "Please do not drink cold drinks."
           },
-          "tokens": ["まいにち", "くすり", "を", "のまなければ", "なりません"],
-          "distractors": ["おんせん"],
-          "key": "four-461-l06"
+          "tokens": ["つめたい", "のみもの", "を", "のまない", "でください"],
+          "distractors": ["きもの"],
+          "key": "four-462-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "shitte"],
+          "meaning": {
+            "id": "Ya, pernah sekali.",
+            "en": "Yes, once."
+          },
+          "choices": ["はい、いちどあります", "いいえ、いちどもありません", "はい、しっています"],
+          "answer": 0,
+          "key": "four-461-l04"
         },
         {
           "kind": "write",
@@ -3030,7 +3060,7 @@
           ],
           "example": "おまつりではなびをみたことがあります",
           "words": ["festival", "fireworks", "see-ta", "koto", "aru-masu"],
-          "key": "four-462-l07"
+          "key": "four-463-l07"
         },
         {
           "kind": "drill",
@@ -3052,7 +3082,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-496-l03"
+          "key": "four-494-l03"
         },
         {
           "kind": "drill",
@@ -3061,32 +3091,32 @@
           "jp": "けいけん",
           "choices": ["けいけん", "とき", "はなび"],
           "answer": 0,
-          "key": "four-499-l02j"
+          "key": "four-497-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["castle"],
+          "words": ["onsen"],
           "meaning": {
-            "id": "kastel, istana",
-            "en": "castle"
+            "id": "pemandian air panas, onsen",
+            "en": "hot spring"
           },
-          "choices": ["おしろ", "とき", "へいわこうえん"],
+          "choices": ["おんせん", "いちど", "まえに"],
           "answer": 0,
-          "key": "four-463-l04"
+          "key": "four-460-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "words": ["every-day", "medicine", "drink-nakereba"],
           "trains": "nakereba",
           "meaning": {
-            "id": "Paling lambat besok harus mengembalikan bukunya.",
-            "en": "You must return the book by tomorrow."
+            "id": "Setiap hari harus minum obat.",
+            "en": "You must take medicine every day."
           },
-          "tokens": ["あした", "までに", "ほん", "を", "かえさなければ", "なりません"],
-          "distractors": ["はなび"],
-          "key": "four-465-l06"
+          "tokens": ["まいにち", "くすり", "を", "のまなければ", "なりません"],
+          "distractors": ["おんせん"],
+          "key": "four-466-l06"
         }
       ],
       "sessions": [
@@ -3095,32 +3125,32 @@
           "exercises": [
             "mix-listen",
             "exp-transfer",
-            "four-428-l06",
-            "four-431-l05",
-            "four-430-l09",
+            "four-429-l06",
+            "four-432-l05",
+            "four-431-l09",
             "tekara-transfer",
-            "four-427-l03",
-            "four-433-l02",
+            "four-428-l03",
+            "four-434-l02",
             "naru-transfer",
-            "four-441-l06",
-            "four-438-l03"
+            "four-442-l06",
+            "four-439-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "four-456-l04",
-            "four-457-l06",
-            "four-491-l03",
-            "four-498-l02",
-            "four-458-l07",
-            "four-459-l04",
-            "four-461-l06",
-            "four-462-l07",
-            "four-496-l03",
-            "four-499-l02j",
-            "four-463-l04",
-            "four-465-l06"
+            "four-457-l04",
+            "four-458-l06",
+            "four-490-l03",
+            "four-496-l02",
+            "four-459-l07",
+            "four-462-l06",
+            "four-461-l04",
+            "four-463-l07",
+            "four-494-l03",
+            "four-497-l02j",
+            "four-460-l04",
+            "four-466-l06"
           ]
         }
       ]
@@ -3262,32 +3292,32 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["all-n", "return-nakereba"],
+          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
           "trains": "nakereba",
           "meaning": {
-            "id": "Semuanya harus dikembalikan.",
-            "en": "You must return everything."
+            "id": "Paling lambat besok harus mengembalikan bukunya.",
+            "en": "You must return the book by tomorrow."
           },
-          "tokens": ["ぜんぶ", "かえさなければ", "なりません"],
-          "distractors": ["おまつり"],
-          "key": "palm-500-l06"
+          "tokens": ["あした", "までに", "ほん", "を", "かえさなければ", "なりません"],
+          "distractors": ["はなび"],
+          "key": "palm-501-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["miyajima", "go-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
+          "words": ["japanese-lang", "skilled-ni", "naru-mashita"],
+          "trains": "ni-naru",
           "meaning": {
-            "id": "Saya pernah pergi ke Miyajima.",
-            "en": "I have been to Miyajima."
+            "id": "Bahasa Jepangnya sudah menjadi mahir.",
+            "en": "Your Japanese has become skilled."
           },
           "choices": [
-            "みやじまへいったことがあります",
-            "みやじまへいったことがありません",
-            "みやじまへいったことがありました"
+            "にほんごがじょうずになりました",
+            "にほんごがじょうずになりませんでした",
+            "にほんごがじょうずになります"
           ],
           "answer": 0,
-          "key": "palm-502-l04"
+          "key": "palm-503-l04"
         },
         {
           "kind": "drill",
@@ -3311,7 +3341,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-503-l03"
+          "key": "palm-504-l03"
         },
         {
           "kind": "drill",
@@ -3335,20 +3365,34 @@
             }
           ],
           "answer": 0,
-          "key": "palm-501-l02"
+          "key": "palm-502-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["child", "money", "pay-nakutemo"],
-          "trains": "nakutemo",
+          "words": ["all-n", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Anak-anak tidak perlu membayar uang.",
-            "en": "Children do not have to pay money."
+            "id": "Semuanya harus dikembalikan.",
+            "en": "You must return everything."
           },
-          "tokens": ["こども", "は", "おかね", "を", "はらわなくても", "いいです"],
-          "distractors": ["ふじさん"],
-          "key": "palm-504-l06"
+          "tokens": ["ぜんぶ", "かえさなければ", "なりません"],
+          "distractors": ["おまつり"],
+          "key": "palm-505-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["no", "not-know"],
+          "trains": "shitte",
+          "choiceTrains": ["shitte", "ta-koto"],
+          "meaning": {
+            "id": "Tidak, saya tidak tahu.",
+            "en": "No, I do not know."
+          },
+          "choices": ["いいえ、しりません", "はい、しっています", "いいえ、いちどもありません"],
+          "answer": 0,
+          "key": "palm-507-l04"
         },
         {
           "kind": "drill",
@@ -3372,24 +3416,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-507-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["house", "return-te-kara", "homework"],
-          "trains": "te-kara",
-          "meaning": {
-            "id": "Setelah pulang ke rumah, saya mengerjakan PR.",
-            "en": "After returning home, I do homework."
-          },
-          "choices": [
-            "いえへかえってから、しゅくだいをします",
-            "いえへかえってから、しゅくだいをしません",
-            "いえへかえってから、しゅくだいをしました"
-          ],
-          "answer": 0,
-          "key": "palm-522-l04"
+          "key": "palm-508-l03"
         },
         {
           "kind": "drill",
@@ -3413,7 +3440,7 @@
             }
           ],
           "answer": 0,
-          "key": "palm-505-l02"
+          "key": "palm-506-l02"
         }
       ],
       "sessions": [
@@ -3422,16 +3449,16 @@
           "exercises": [
             "palm-exp",
             "palm-listen",
-            "palm-500-l06",
-            "palm-502-l04",
-            "palm-503-l03",
+            "palm-501-l06",
+            "palm-503-l04",
+            "palm-504-l03",
             "palm-tekara",
-            "palm-501-l02",
-            "palm-504-l06",
-            "palm-507-l03",
+            "palm-502-l02",
+            "palm-505-l06",
+            "palm-507-l04",
             "palm-naru",
-            "palm-522-l04",
-            "palm-505-l02"
+            "palm-508-l03",
+            "palm-506-l02"
           ]
         }
       ]
@@ -3613,33 +3640,33 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kimono", "wear-ta", "koto", "aru-masu"],
-          "trains": "ta-koto",
+          "words": ["yes", "know-te-imasu"],
+          "trains": "shitte",
+          "choiceTrains": ["nakutemo", "tai"],
           "meaning": {
-            "id": "Saya pernah memakai kimono.",
-            "en": "I have worn a kimono."
+            "id": "Ya, saya tahu.",
+            "en": "Yes, I know."
           },
           "choices": [
-            "きものをきたことがあります",
-            "きものをきたことがありません",
-            "きものをきたことがありました"
+            "はい、しっています",
+            "はい、ぬがなくてもいいです",
+            "はい、みやじまへいきたいです"
           ],
           "answer": 0,
-          "key": "review-532-l04"
+          "key": "review-533-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["here", "shoes", "take-off-nakutemo"],
+          "words": ["child", "money", "pay-nakutemo"],
           "trains": "nakutemo",
           "meaning": {
-            "id": "Di sini tidak perlu melepas sepatu.",
-            "en": "You do not have to take off your shoes here."
+            "id": "Anak-anak tidak perlu membayar uang.",
+            "en": "Children do not have to pay money."
           },
-          "tokens": ["ここ", "で", "くつ", "を", "ぬがなくても", "いいです"],
-          "distractors": ["はなび"],
-          "alternatives": [["くつ", "を", "ここ", "で", "ぬがなくても", "いいです"]],
-          "key": "review-534-l06"
+          "tokens": ["こども", "は", "おかね", "を", "はらわなくても", "いいです"],
+          "distractors": ["ふじさん"],
+          "key": "review-535-l06"
         },
         {
           "kind": "drill",
@@ -3662,7 +3689,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-535-l03"
+          "key": "review-536-l03"
         },
         {
           "kind": "drill",
@@ -3686,7 +3713,7 @@
             }
           ],
           "answer": 0,
-          "key": "review-533-l02"
+          "key": "review-534-l02"
         }
       ],
       "sessions": [
@@ -3702,13 +3729,13 @@
             "review-words-ta1",
             "review-naru",
             "review-words-ta2",
-            "review-532-l04",
+            "review-533-l04",
             "review-words-tekara",
-            "review-534-l06",
+            "review-535-l06",
             "review-words-change1",
-            "review-535-l03",
+            "review-536-l03",
             "review-words-change2",
-            "review-533-l02"
+            "review-534-l02"
           ]
         }
       ]
