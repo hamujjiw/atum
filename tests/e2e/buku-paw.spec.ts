@@ -92,6 +92,16 @@ test('halaman unduh Buku Paw: tamu melihat ajakan masuk, pengguna masuk bisa und
   await expect(page.getByText('Segera').first()).toBeVisible()
   await expect(page.getByRole('button', { name: /Unduh PDF/ }).first()).toBeDisabled()
 
+  // Daftar dikelompokkan per kota: hanya Paw kota yang dipilih yang tampil.
+  await expect(page.getByRole('radio', { name: 'Fukuoka' })).toBeChecked()
+  await expect(page.getByText(/^Paw 19 ·/)).toHaveCount(0)
+  await page.getByRole('radio', { name: 'Hiroshima' }).click()
+  await expect(page.getByText(/^Paw 19 ·/)).toBeVisible()
+  await expect(page.getByText('Paw 1 · Kenalkan diri')).toHaveCount(0)
+  await expect(page.getByRole('radio', { name: 'Kobe' })).toHaveCount(0)
+  await page.screenshot({ path: process.env.SHOT ?? 'test-results/buku-kota.png' })
+  await page.getByRole('radio', { name: 'Fukuoka' }).click()
+
   // 2. Pengguna masuk akun: bisa mengunduh PDF ber-watermark dan mendapat centang Sudah diunduh.
   const linked = accountState('new')
   linked.auth = { status: 'linked', provider: 'email', uid: 'user-buku-1' }

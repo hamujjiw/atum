@@ -117,27 +117,41 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4) var(--space-1);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
 .groupTitle {
-  padding: 0 var(--space-1);
+  /* float membuat legend duduk di dalam kartu, bukan menumpang di garis tepinya. */
+  float: left;
+  width: 100%;
+  padding: var(--space-1) 0 var(--space-2);
+  color: var(--color-text-muted);
   font-size: var(--type-label);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
 }
 
+.groupTitle + * {
+  clear: both;
+}
+
 .paw {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-height: 44px;
+  padding: var(--space-2) 0;
+}
+
+.paw + .paw {
+  border-top: 1px solid var(--color-border);
 }
 
 .paw input {
+  flex-shrink: 0;
   width: 22px;
   height: 22px;
   accent-color: var(--color-primary);
@@ -146,6 +160,15 @@
 .pawName {
   flex: 1;
   min-width: 0;
+  font-size: var(--type-caption);
+  line-height: var(--type-caption-leading);
+}
+
+/* Judul langkah centang lebih kecil supaya daftar Paw yang jadi fokus. */
+.pickTitle {
+  font-size: var(--type-heading);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
 }
 
 .pawOff .pawName {

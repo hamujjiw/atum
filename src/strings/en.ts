@@ -1278,6 +1278,7 @@ export const t: Strings = {
   homeCheck: {
     cardTitle: 'Study at home',
     cardStart: 'Check what I learned',
+    cardSoon: 'Coming soon',
     book: 'Paw books (PDF)',
     title: 'Check what I learned',
     steps: [
@@ -1290,7 +1291,8 @@ export const t: Strings = {
     levelLocked: 'Opens once every N5 Paw is done',
     next: 'Continue',
     pickTitle: 'Which Paws have you studied?',
-    group: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    group: (stage: number) => `Stage ${stage}`,
+    cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
     summary: (questions: number, listen: number, read: number, write: number) =>
@@ -1319,7 +1321,8 @@ export const t: Strings = {
     guestBody:
       'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
     guestCta: 'Sign in or create account',
-    stageGroup: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    stageGroup: (stage: number) => `Stage ${stage}`,
+    cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     download: 'Download PDF',
     downloading: 'Preparing...',
