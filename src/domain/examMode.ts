@@ -6,14 +6,15 @@
 import type { Question } from './content'
 import type { MascotId } from './mascot'
 import { pawEvidence } from './paw01'
-import { allMapPaws } from './pawMap'
-import type { ExamAttempt, ProgressDoc, UnitProgress } from './progressModel'
+import { allMapPaws, pawReleased } from './pawMap'
+import type { BadgeId, ExamAttempt, ProgressDoc, UnitProgress } from './progressModel'
 
 export type ExamKind =
   | 'baca'
   | 'tulis'
   | 'konteks'
   | 'semakna'
+  | 'penggunaan'
   | 'pilih'
   | 'susun'
   | 'paragraf'
@@ -228,17 +229,45 @@ export function simulationSections(content: SimulationContent, attempt = 0): Exa
   })
 }
 
-/** Paw yang diuji simulasi N5: Paw 1 sampai 36. */
-export const N5_LAST_PAW = 36
-const N5_PAWS = allMapPaws.filter((paw) => Number(paw.id.replace('paw-', '')) <= N5_LAST_PAW)
+/** Simulasi JLPT per level: Paw yang diuji, unit progres (riwayat percobaan), dan lencana lulusnya. */
+export const SIMULATIONS = {
+  N5: { first: 1, last: 36, unit: 'jlpt-n5', badge: 'lulus-simulasi-n5', path: 'simulasi-n5' },
+  N4: { first: 37, last: 84, unit: 'jlpt-n4', badge: 'lulus-simulasi-n4', path: 'simulasi-n4' },
+} as const satisfies Record<
+  string,
+  { first: number; last: number; unit: string; badge: BadgeId; path: string }
+>
+export type SimulationLevel = keyof typeof SIMULATIONS
 
-export function n5PawProgress(progress: ProgressDoc) {
-  const done = N5_PAWS.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
-  return { done, total: N5_PAWS.length, unlocked: done === N5_PAWS.length }
+const pawNumber = (id: string) => Number(id.replace('paw-', ''))
+
+/**
+ * Paw level itu yang sudah selesai. Simulasi terbuka setelah semuanya selesai; selama ada Paw dari kota yang belum
+ * rilis (`released` false, misalnya Kobe untuk N4), simulasinya hanya terbuka untuk admin.
+ */
+export function simulationPawProgress(progress: ProgressDoc, level: SimulationLevel) {
+  const paws = simulationPaws(level)
+  const done = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
+  const released = simulationReleased(level)
+  return { done, total: paws.length, released, unlocked: released && done === paws.length }
 }
 
+function simulationPaws(level: SimulationLevel) {
+  const { first, last } = SIMULATIONS[level]
+  return allMapPaws.filter((paw) => pawNumber(paw.id) >= first && pawNumber(paw.id) <= last)
+}
+
+/** Semua Paw level itu dari kota yang sudah rilis; selain itu simulasi dan contoh soalnya hanya untuk admin. */
+export const simulationReleased = (level: SimulationLevel) =>
+  simulationPaws(level).every((paw) => pawReleased(paw.id))
+
+/** Paw yang diuji simulasi N5: Paw 1 sampai 36. */
+export const N5_LAST_PAW = SIMULATIONS.N5.last
+
+export const n5PawProgress = (progress: ProgressDoc) => simulationPawProgress(progress, 'N5')
+
 /** Unit progres simulasi N5; total dan riwayat percobaannya (Rancangan Ujian bagian 2, Skor). */
-export const SIMULATION_UNIT = 'jlpt-n5'
+export const SIMULATION_UNIT = SIMULATIONS.N5.unit
 /** Percobaan resmi berikutnya setelah gagal (keputusan pemilik 2 Desember 2026). */
 export const RETRY_MS = 24 * 60 * 60 * 1000
 

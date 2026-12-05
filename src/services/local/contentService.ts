@@ -273,8 +273,12 @@ export const contentService: ContentService = {
     const exam = (await loader()).default
     return translator ? translator.exam(exam) : exam
   },
-  async getSimulation() {
-    return (await import('../../../content/simulasi-n5.json')).default as SimulationContent
+  async getSimulation(level = 'N5') {
+    const content =
+      level === 'N4'
+        ? await import('../../../content/simulasi-n4.json')
+        : await import('../../../content/simulasi-n5.json')
+    return content.default as SimulationContent
   },
   async getChats() {
     const { chats } = (await import('../../../content/chats.json')).default as unknown as {

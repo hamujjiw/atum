@@ -114,6 +114,11 @@ for (const viewport of [
 
     await page.goto('/ujian/simulasi-n5')
     await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    // Simulasi N4 menguji Paw Kobe, jadi selama Kobe belum rilis hanya admin yang bisa membukanya.
+    for (const path of ['/ujian/simulasi-n4', '/ujian/contoh-n4']) {
+      await page.goto(path)
+      await expect(page).toHaveURL(/\/ujian\/jlpt$/)
+    }
 
     await page.getByRole('button', { name: 'Coba contoh soal' }).click()
     await expect(page.getByRole('heading', { name: 'Contoh soal' })).toBeVisible()
@@ -268,6 +273,56 @@ for (const viewport of [
     await expect(page.getByText('Percobaan sebelumnya')).toBeVisible()
     // Percobaan resmi berikutnya berjeda 24 jam (atau sudah lulus): tombolnya jadi latihan.
     await expect(page.getByRole('button', { name: 'Mulai latihan' })).toBeVisible()
+  })
+
+  test(`ujian: admin mengerjakan simulasi N4 dari awal sampai hasil — ${viewport.width}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport)
+    const server = await signIn(page, true)
+    await page.goto('/ujian/jlpt')
+    await page.getByRole('radio', { name: 'N4' }).click()
+    await expect(page.getByRole('heading', { name: 'Simulasi N4' })).toBeVisible()
+    await expect(page.getByText('52 menit · 3 bagian · tanpa petunjuk')).toBeVisible()
+    await page.getByRole('button', { name: 'Mulai simulasi' }).click()
+
+    const parts = [
+      { title: 'Kosakata dan huruf', count: 15, minutes: 12 },
+      { title: 'Tata bahasa dan membaca', count: 20, minutes: 25 },
+      { title: 'Mendengar', count: 13, minutes: 15 },
+    ]
+    for (const [part, { title, count, minutes }] of parts.entries()) {
+      await expect(page.getByRole('heading', { name: title })).toBeVisible()
+      await expect(page.getByText(`${count} soal · ${minutes} menit`)).toBeVisible()
+      await page.getByRole('button', { name: `Mulai bagian ${part + 1}` }).click()
+      for (let index = 0; index < count; index += 1) {
+        await atQuestion(page, index + 1, count)
+        await fitsWithoutScroll(page)
+        await noAids(page)
+        const last = index === count - 1
+        if (title === 'Mendengar') {
+          await page.getByRole('button', { name: 'Nggak tahu, lanjut' }).click()
+          continue
+        }
+        await page.getByRole('group').getByRole('button').first().click()
+        await page
+          .getByRole('button', { name: last ? 'Cek bagian' : 'Berikutnya' })
+          .first()
+          .click()
+      }
+      if (title === 'Mendengar') break
+      await page.getByRole('button', { name: 'Selesaikan bagian' }).click()
+      await page.getByRole('button', { name: 'Lanjut', exact: true }).click()
+    }
+
+    await expect(page.getByRole('heading', { name: 'Hasil simulasi N4' })).toBeVisible()
+    await expect
+      .poll(() => {
+        const units = server.tables.progress.get(RINA.id)?.units as
+          Record<string, { attempts?: { official: boolean }[] }> | undefined
+        return [units?.['jlpt-n4']?.attempts?.length, units?.['jlpt-n5']?.attempts?.length]
+      })
+      .toEqual([1, undefined])
   })
 }
 

@@ -89,6 +89,7 @@ export const BADGE_IDS = [
   'akrab-kobe',
   'tamat-kobe',
   'lulus-simulasi-n5',
+  'lulus-simulasi-n4',
 ] as const
 export type BadgeId = (typeof BADGE_IDS)[number]
 
