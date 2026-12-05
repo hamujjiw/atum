@@ -1113,7 +1113,7 @@ export const t: Strings = {
     jlptMeta: 'N5 to N3',
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
-    jlptBody: 'Same format as JLPT N5: vocabulary, grammar and reading, then listening.',
+    jlptBody: 'A short version of JLPT N5: vocabulary, grammar and reading, then listening.',
     jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
     sampleMeta: (count: number) => `${count} questions · not scored`,
