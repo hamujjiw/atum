@@ -1122,9 +1122,10 @@ export const t = {
   exam: {
     segmentLabel: 'Ulangan atau ujian',
     segments: { ulangan: 'Ulangan', ujian: 'Ujian' },
-    simTitle: 'Simulasi N5',
-    simMeta: '40 menit · 3 bagian · tanpa petunjuk',
-    simLocked: (done: number, total: number) => `Selesaikan Paw N5 dulu · ${done} / ${total}`,
+    simTitle: (level: string) => `Simulasi ${level}`,
+    simMeta: (minutes: number) => `${minutes} menit · 3 bagian · tanpa petunjuk`,
+    simLocked: (level: string, done: number, total: number) =>
+      `Selesaikan Paw ${level} dulu · ${done} / ${total}`,
     simStart: 'Mulai simulasi',
     practiceStart: 'Mulai latihan',
     simPassed: (score: number) => `Lulus · ${score}%`,
@@ -1140,7 +1141,8 @@ export const t = {
     jlptMeta: 'N5 sampai N3',
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
-    jlptBody: 'Versi ringkas JLPT N5: kosakata, tata bahasa dan membaca, lalu mendengar.',
+    jlptBody: (level: string) =>
+      `Versi ringkas JLPT ${level}: kosakata, tata bahasa dan membaca, lalu mendengar.`,
     jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
     sampleTitle: 'Contoh soal',
     sampleMeta: (count: number) => `${count} soal · tanpa nilai`,
@@ -1166,6 +1168,7 @@ export const t = {
       tulis: 'Tulis kanji',
       konteks: 'Kata dalam konteks',
       semakna: 'Kalimat semakna',
+      penggunaan: 'Pemakaian kata',
       pilih: 'Pilih tata bahasa',
       susun: 'Susun kalimat',
       paragraf: 'Tata bahasa dalam paragraf',
@@ -1184,6 +1187,7 @@ export const t = {
       tulis: 'Mana tulisan kata yang bergaris?',
       konteks: 'Pilih kata yang masuk ke dalam kurung.',
       semakna: 'Pilih kalimat yang artinya paling dekat.',
+      penggunaan: 'Pilih kalimat yang memakai kata ini dengan benar.',
       pilih: 'Pilih yang masuk ke dalam kurung.',
       susun: 'Pilih kepingan yang masuk ke ★.',
       paragraf: 'Baca paragrafnya, lalu pilih yang masuk ke kurung ini.',
@@ -1280,6 +1284,7 @@ export const t = {
     finishSample: 'Selesai',
     timeUp: 'Waktu habis. Bagian ini ditutup.',
     resultTitle: 'Hasil simulasi N5',
+    simResultTitle: (level: string) => `Hasil simulasi ${level}`,
     sampleResultTitle: 'Hasil contoh soal',
     passed: 'Lulus',
     notPassed: 'Belum lulus',
@@ -1409,16 +1414,18 @@ export const t = {
     n5Readiness: 'Kesiapan',
     n5Memory: 'Hafalan',
     n5Sim: 'Simulasi',
-    n5ReadinessLabel: (percent: number) => `Perkiraan kesiapan materi N5 ${percent}%`,
-    n5MemoryLabel: (done: number, total: number) => `Hafalan N5: ${done} dari ${total}`,
-    n5SimLabel: (percent: number | null) =>
-      percent === null ? 'Simulasi N5 belum dicoba' : `Simulasi N5 terbaik ${percent}%`,
+    n5ReadinessLabel: (level: string, percent: number) =>
+      `Perkiraan kesiapan materi ${level} ${percent}%`,
+    n5MemoryLabel: (level: string, done: number, total: number) =>
+      `Hafalan ${level}: ${done} dari ${total}`,
+    n5SimLabel: (level: string, percent: number | null) =>
+      percent === null ? `Simulasi ${level} belum dicoba` : `Simulasi ${level} terbaik ${percent}%`,
     n5ReadinessMore: 'Ketuk untuk penjelasan',
-    n5ReadinessTitle: 'Kesiapan N5',
-    n5ReadinessHelp: [
-      'Kesiapan: perkiraan dari Paw N5 yang selesai, hafalan, dan nilai simulasi terbaikmu.',
-      'Hafalan: kata dan kanji N5 yang sudah kamu ingat di Ulangan.',
-      'Simulasi: nilai terbaik Simulasi N5.',
+    n5ReadinessTitle: (level: string) => `Kesiapan ${level}`,
+    n5ReadinessHelp: (level: string) => [
+      `Kesiapan: perkiraan dari Paw ${level} yang selesai, hafalan, dan nilai simulasi terbaikmu.`,
+      `Hafalan: kata dan kanji ${level} yang sudah kamu ingat di Ulangan.`,
+      `Simulasi: nilai terbaik Simulasi ${level}.`,
       'Ini perkiraan dari latihanmu, bukan jaminan lulus ujian resmi.',
     ],
     activityTitle: 'Aktivitas',
@@ -1667,6 +1674,11 @@ export const t = {
       name: 'Lulus Simulasi N5',
       requirement: 'Lulus percobaan resmi Simulasi N5',
       earned: 'Kamu lulus Simulasi N5!',
+    },
+    'lulus-simulasi-n4': {
+      name: 'Lulus Simulasi N4',
+      requirement: 'Lulus percobaan resmi Simulasi N4',
+      earned: 'Kamu lulus Simulasi N4!',
     },
   } satisfies Record<BadgeId, { name: string; requirement: string; earned: string }>,
 

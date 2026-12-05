@@ -212,9 +212,9 @@ SAMPLES = [
 ]
 
 
-def load_paws():
+def load_paws(last=LAST_PAW):
     taught, words = set(), {}
-    for n in range(1, LAST_PAW + 1):
+    for n in range(1, last + 1):
         with open(os.path.join(ROOT, f'paw-{n:02d}.json'), encoding='utf-8') as f:
             paw = json.load(f)
         taught.update(c['char'] for c in paw.get('carriers', []))
@@ -222,7 +222,7 @@ def load_paws():
     return taught, words
 
 
-def check(question, where, taught, words):
+def check(question, where, taught, words, first=1, last=LAST_PAW):
     problems = []
     passage = question['passage'] or ''
     kanji = (set(KANJI_RE.findall(question['text'])) | set(KANJI_RE.findall(question['choices'][0]))
@@ -264,8 +264,10 @@ def check(question, where, taught, words):
         problems.append(f'{where}: soal bacaan tanpa teks')
     if question['kind'] == 'paragraf' and question['text'] not in passage:
         problems.append(f'{where}: nomor kurung tidak ada di paragraf')
-    if any(not 1 <= p <= LAST_PAW for p in question['paws']):
-        problems.append(f'{where}: Paw di luar 1 sampai {LAST_PAW}')
+    if any(not first <= p <= last for p in question['paws']):
+        problems.append(f'{where}: Paw di luar {first} sampai {last}')
+    if question['kind'] == 'penggunaan' and not question['text']:
+        problems.append(f'{where}: soal pemakaian kata tanpa kata')
     key = question['key']
     if key and not any(key in words[p] for p in range(1, max(question['paws']) + 1)):
         problems.append(f'{where}: kata {key} belum diajarkan sampai Paw {max(question["paws"])}')

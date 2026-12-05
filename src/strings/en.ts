@@ -1095,9 +1095,10 @@ export const t: Strings = {
   exam: {
     segmentLabel: 'Review or exam',
     segments: { ulangan: 'Review', ujian: 'Exam' },
-    simTitle: 'N5 simulation',
-    simMeta: '40 minutes · 3 parts · no hints',
-    simLocked: (done: number, total: number) => `Finish the N5 Paws first · ${done} / ${total}`,
+    simTitle: (level: string) => `${level} simulation`,
+    simMeta: (minutes: number) => `${minutes} minutes · 3 parts · no hints`,
+    simLocked: (level: string, done: number, total: number) =>
+      `Finish the ${level} Paws first · ${done} / ${total}`,
     simStart: 'Start simulation',
     practiceStart: 'Start practice',
     simPassed: (score: number) => `Passed · ${score}%`,
@@ -1113,7 +1114,8 @@ export const t: Strings = {
     jlptMeta: 'N5 to N3',
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
-    jlptBody: 'A short version of JLPT N5: vocabulary, grammar and reading, then listening.',
+    jlptBody: (level: string) =>
+      `A short version of JLPT ${level}: vocabulary, grammar and reading, then listening.`,
     jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
     sampleMeta: (count: number) => `${count} questions · not scored`,
@@ -1139,6 +1141,7 @@ export const t: Strings = {
       tulis: 'Kanji writing',
       konteks: 'Word in context',
       semakna: 'Same meaning',
+      penggunaan: 'Word usage',
       pilih: 'Pick the grammar',
       susun: 'Build the sentence',
       paragraf: 'Grammar in a paragraph',
@@ -1157,6 +1160,7 @@ export const t: Strings = {
       tulis: 'How do you write the underlined word?',
       konteks: 'Pick the word that fits the brackets.',
       semakna: 'Pick the sentence closest in meaning.',
+      penggunaan: 'Pick the sentence that uses this word correctly.',
       pilih: 'Pick what goes in the brackets.',
       susun: 'Pick the piece that goes at ★.',
       paragraf: 'Read the paragraph, then pick what goes in these brackets.',
@@ -1252,6 +1256,7 @@ export const t: Strings = {
     finishSample: 'Done',
     timeUp: "Time's up. This part is closed.",
     resultTitle: 'N5 simulation result',
+    simResultTitle: (level: string) => `${level} simulation result`,
     sampleResultTitle: 'Sample result',
     passed: 'Passed',
     notPassed: 'Not passed yet',
@@ -1380,16 +1385,20 @@ export const t: Strings = {
     n5Readiness: 'Readiness',
     n5Memory: 'Memory',
     n5Sim: 'Simulation',
-    n5ReadinessLabel: (percent: number) => `Estimated N5 material readiness ${percent}%`,
-    n5MemoryLabel: (done: number, total: number) => `N5 memory: ${done} of ${total}`,
-    n5SimLabel: (percent: number | null) =>
-      percent === null ? 'N5 simulation not tried yet' : `Best N5 simulation ${percent}%`,
+    n5ReadinessLabel: (level: string, percent: number) =>
+      `Estimated ${level} material readiness ${percent}%`,
+    n5MemoryLabel: (level: string, done: number, total: number) =>
+      `${level} memory: ${done} of ${total}`,
+    n5SimLabel: (level: string, percent: number | null) =>
+      percent === null
+        ? `${level} simulation not tried yet`
+        : `Best ${level} simulation ${percent}%`,
     n5ReadinessMore: 'Tap for details',
-    n5ReadinessTitle: 'N5 readiness',
-    n5ReadinessHelp: [
-      'Readiness: an estimate from your finished N5 Paws, memory, and best simulation score.',
-      'Memory: N5 words and kanji you already remember in Review.',
-      'Simulation: your best N5 simulation score.',
+    n5ReadinessTitle: (level: string) => `${level} readiness`,
+    n5ReadinessHelp: (level: string) => [
+      `Readiness: an estimate from your finished ${level} Paws, memory, and best simulation score.`,
+      `Memory: ${level} words and kanji you already remember in Review.`,
+      `Simulation: your best ${level} simulation score.`,
       'It’s an estimate from your practice, not a pass guarantee for the official exam.',
     ],
     activityTitle: 'Activity',
@@ -1638,6 +1647,11 @@ export const t: Strings = {
       name: 'N5 Simulation Pass',
       requirement: 'Pass an official N5 simulation attempt',
       earned: 'You passed the N5 simulation!',
+    },
+    'lulus-simulasi-n4': {
+      name: 'N4 Simulation Pass',
+      requirement: 'Pass an official N4 simulation attempt',
+      earned: 'You passed the N4 simulation!',
     },
   },
 
