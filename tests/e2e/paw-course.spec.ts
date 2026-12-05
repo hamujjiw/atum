@@ -172,7 +172,19 @@ for (const paw of only) {
               await expect(page.getByRole('status').last()).toContainText(
                 `Tulis ${q.example[particleAt(q.example)]}, bukan ${SOUND[q.example[particleAt(q.example)]!]}.`,
               )
-              await expect(page.getByRole('status').last()).toContainText(q.example)
+              // Contoh berkanji tampil dengan furigana (G45); bandingkan tanpa teks rt.
+              await expect
+                .poll(() =>
+                  page
+                    .getByRole('status')
+                    .last()
+                    .evaluate((element) => {
+                      const copy = element.cloneNode(true) as HTMLElement
+                      copy.querySelectorAll('rt').forEach((rt) => rt.remove())
+                      return copy.textContent ?? ''
+                    }),
+                )
+                .toContain(q.example)
               await capture('05-write-feedback')
               await button(page, 'Coba lagi').click()
             }

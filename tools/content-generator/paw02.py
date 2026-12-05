@@ -37,17 +37,25 @@ KNOWN['rina'] = word('rina', 'リナさん', 'Rina', 'Rina')
 TITLES = {'ask': '〜ですか', 'relation': 'NのN', 'also': 'Nも'}
 
 
+# Susunan kalimat Paw 2 (kunci kata atau teks), supaya Paw 3 ke atas bisa menulis ulang kalimatnya berkanji (G45).
+PARTS = {}
+
+
 def line(lhs, rhs, id, en, *, pattern, topic=None, answer=None):
     ending = 'ですか' if pattern == 'ask' and answer is None else 'です'
     particle = {'ask': 'は', 'relation': 'の', 'also': 'も'}[pattern]
     keys = [key for key in [lhs, rhs, topic, answer] if key is not None]
-    get = lambda key: KNOWN[key]['jp']
-    body = f'{get(lhs)}{particle}' if lhs else ''
-    if topic:
-        body = f'{get(topic)}は' + body
+    parts = []
     if answer:
-        body = f'{get(answer)}、' + body
-    return {'pattern': pattern, 'words': keys, 'jp': f'{body}{get(rhs)}{ending}', 'meaning': text(id, en)}
+        parts += [(answer, None), (None, '、')]
+    if topic:
+        parts += [(topic, None), (None, 'は')]
+    if lhs:
+        parts += [(lhs, None), (None, particle)]
+    parts += [(rhs, None), (None, ending)]
+    jp = ''.join(KNOWN[key]['jp'] if key else literal for key, literal in parts)
+    PARTS.setdefault(jp, parts)
+    return {'pattern': pattern, 'words': keys, 'jp': jp, 'meaning': text(id, en)}
 
 
 def understand(key, kind, lines, *distractors):

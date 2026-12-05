@@ -5,6 +5,7 @@ yang boleh dilewati di jawaban. Kalimat contoh memakai pilihan pertama dan melew
 """
 import re
 
+from ejaan import KANA_OF, carrier_spellings, display, register_carriers, register_context, register_run
 from paw01 import PAW01
 from paw02 import PAW02
 
@@ -71,18 +72,31 @@ class Paw:
     def _keys(self, template):
         return [key for kind, keys in self._parts(template) if kind == 'slot' for key in keys]
 
-    def render(self, template):
-        out, depth = '', 0
+    def render(self, template, kana=False):
+        out, depth, run = '', 0, []
+        # Kartu kanji Paw ini bisa ditambahkan sesudah Paw dibuat (CARRIERS += [...]).
+        register_carriers(self.carriers)
         for kind, value in self._parts(template):
             if kind == '[':
                 depth += 1
             elif kind == ']':
                 depth -= 1
+            elif depth == 0 and kind == 'slot':
+                entry = KNOWN[value[0]]
+                shown = entry['jp'] if kana else display(entry, self.number, KNOWN_SPELLINGS.get(value[0], []))
+                run.append((shown, entry['jp'], entry))
+                out += shown
             elif depth == 0:
-                out += KNOWN[value[0]]['jp'] if kind == 'slot' else value
+                if run:
+                    register_context(run[-1][0], run[-1][1], run[-1][2], value)
+                register_run(run)
+                run = []
+                out += value
+        register_run(run)
         return out
 
     def regex(self, template):
+        register_carriers(self.carriers)
         out = ''
         for kind, value in self._parts(template):
             if kind == '[':
@@ -96,7 +110,8 @@ class Paw:
                 forms = []
                 for key in value:
                     entry = KNOWN[key]
-                    forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, [])]
+                    forms += [entry['jp'], *entry.get('spellings', []), *KNOWN_SPELLINGS.get(key, []),
+                              *carrier_spellings(key, entry['jp'])]
                 forms = sorted({hira(f) for f in forms}, key=lambda f: (-len(f), f))
                 out += '(?:' + '|'.join(re.escape(f) for f in forms) + ')'
         return f'^{out}$'
@@ -104,6 +119,7 @@ class Paw:
     def line(self, template, id, en, pattern):
         first = re.sub(r'\[[^\]]*\]', '', template)
         TEMPLATES.setdefault(self.render(template), (self, template))
+        KANA_OF.setdefault(self.render(template), self.render(template, kana=True))
         return {'pattern': pattern, 'words': list(dict.fromkeys(self._keys(first))),
                 'jp': self.render(template), 'meaning': text(id, en)}
 

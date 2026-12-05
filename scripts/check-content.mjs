@@ -10,6 +10,7 @@ import { checkPawSessions } from './check-paw-sessions.mjs'
 import { checkCities } from './city-metrics.mjs'
 import { checkN5 } from './kanji/check-n5.mjs'
 import { checkG44 } from './check-g44.mjs'
+import { checkG45, loadKanaOf } from './check-g45.mjs'
 
 const read = (path) =>
   JSON.parse(readFileSync(new URL(`../content/${path}`, import.meta.url), 'utf8'))
@@ -18,9 +19,15 @@ const items = new Set(itemList.map((item) => item.id))
 const byId = new Map(itemList.map((item) => [item.id, item]))
 const paw = read('paw-01.json')
 const problems = checkPaw01(paw)
-const pilotClips = JSON.parse(
+const recordedClips = JSON.parse(
   readFileSync(new URL('../src/assets/voice/index.json', import.meta.url), 'utf8'),
 ).clips
+// Kalimat berkanji tanpa klip sendiri diputar dari klip bacaan kananya (audioService, Pedoman G45).
+const kanaOf = await loadKanaOf()
+const pilotClips = new Proxy(recordedClips, {
+  get: (clips, text) =>
+    typeof text !== 'string' ? undefined : (clips[text] ?? clips[kanaOf(text)]),
+})
 const paw02 = read('paw-02.json')
 problems.push(...checkPaw02(paw02, paw, pilotClips, byId))
 const pawKeys = new Set([...paw.words, ...paw02.words].map(({ key }) => key))
@@ -691,6 +698,23 @@ const blueprint = checkCities()
     problems.push(`G44 jawaban ketahuan dari satu kata: ${label(q)} (${q.reason})`)
   console.log(
     `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip, ${given.length} jawaban ketahuan dari satu kata.`,
+  )
+}
+
+// G45 (Pedoman): kalimat Paw berkanji seperti tulisan Jepang biasa, dengan bacaan yang pasti.
+{
+  const { misread, unread, kana } = checkG45(kanaOf)
+  for (const q of unread) problems.push(`G45 kanji tanpa bacaan: ${q.pawId} ${q.jp} (${q.reading})`)
+  for (const q of misread)
+    problems.push(
+      `G45 bacaan berbeda: ${q.pawId} ${q.jp} dibaca ${q.reading}, seharusnya ${q.expected}`,
+    )
+  for (const q of kana)
+    problems.push(
+      `G45 kanji yang sudah diajarkan ditulis kana: ${q.pawId} ${q.jp} (${q.word}, seharusnya ${q.spelling})`,
+    )
+  console.log(
+    `Pemeriksaan G45: ${unread.length} kanji tanpa bacaan, ${misread.length} bacaan berbeda, ${kana.length} kanji ditulis kana.`,
   )
 }
 
