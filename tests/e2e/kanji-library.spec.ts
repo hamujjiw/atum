@@ -59,7 +59,7 @@ test('kanji: pemilih memisahkan kanji dan progres tiap kota, termasuk pratinjau 
 
   await city('Kobe').click()
   await expect(city('Kobe')).toBeChecked()
-  await expect(bar).toHaveAccessibleName('Kobe: 1 / 109 tercap')
+  await expect(bar).toHaveAccessibleName('Kobe: 1 / 124 tercap')
   await expect(progress.getByText('Kobe', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(tile('道')).toHaveCount(0)

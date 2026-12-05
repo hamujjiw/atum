@@ -88,7 +88,8 @@ for (const account of ['new', 'migrated'] as Account[]) {
       await expect(main.getByRole('button', { name: 'Lihat semua (20)' })).toBeVisible()
       await main.getByRole('button', { name: 'Lihat semua (20)' }).click()
       await expect(main.getByRole('button', { name: 'Lihat lebih sedikit' })).toBeVisible()
-      await expect(main.getByRole('heading', { name: 'Tingkat hafalan' })).toBeVisible()
+      // Judul grafik hafalan menjadi 'Hafalanmu' sejak hafalan dikelompokkan empat (b2b2297d).
+      await expect(main.getByRole('heading', { name: 'Hafalanmu' })).toBeVisible()
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
       ).toBe(true)

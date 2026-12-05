@@ -4,6 +4,7 @@ import { coursePawWords, gradeCoursePawWrite, type CoursePaw } from '../../src/d
 // Tes memutar soal lengkap tiap Paw, bukan ringkasan indeks yang dimuat aplikasi sejak awal.
 import { pawCourseFull as pawCourse } from '../../src/domain/pawCourseFull'
 import { stepSessions } from '../../src/domain/pawDrill'
+import { pawReleased } from '../../src/domain/pawMap'
 import { answerDrill, leaveSummary } from './pawDrill'
 
 test.use({ viewport: { width: 375, height: 660 } })
@@ -13,6 +14,8 @@ const only = process.env.PAW ? pawCourse.filter(({ id }) => id === process.env.P
 
 function fixture(paw: CoursePaw, now: number) {
   const state = accountState('new', now)
+  // Paw kota yang belum rilis (Kobe) hanya bisa dibuka admin.
+  if (!pawReleased(paw.id)) state.demo.admin = true
   for (const key of ['one', 'two', 'three', 'four', 'palm'])
     state.progress.lessons[`${paw.prev}:${key}`] = {
       completedAt: now,
@@ -38,7 +41,12 @@ for (const paw of only) {
     const state = accountState('new')
     await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
     await page.goto(path)
-    await expect(page.getByRole('heading', { name: /^Selesaikan telapak/ })).toBeVisible()
+    // Paw kota yang belum rilis tertutup untuk pengguna biasa dengan pesan sendiri (#197).
+    await expect(
+      page.getByRole('heading', {
+        name: pawReleased(paw.id) ? /^Selesaikan telapak/ : 'Paw ini belum rilis.',
+      }),
+    ).toBeVisible()
   })
 
   test(`${paw.id} grades the pattern, not the exact string`, () => {
@@ -100,7 +108,9 @@ for (const paw of only) {
     for (const step of paw.steps)
       for (const [sessionIndex, session] of stepSessions(step).entries()) {
         if (step.key === 'review' && sessionIndex === 0) {
-          await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
+          // Admin (Paw kota yang belum rilis) boleh langsung ulang tanpa menunggu besok.
+          if (pawReleased(paw.id))
+            await expect(page.getByRole('heading', { name: 'Besok kita ulang.' })).toBeVisible()
           const tomorrow = new Date(today)
           tomorrow.setDate(tomorrow.getDate() + 1)
           await page.clock.setFixedTime(tomorrow)
