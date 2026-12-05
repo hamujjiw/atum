@@ -416,7 +416,9 @@ const TENSE_ENDINGS = [
   ['じゃないです', true, false],
   ['です', false, false],
 ]
-const PAST_MARK = /\b(kemarin|tadi|sudah|dulu|pernah|lalu|telah|waktu itu|baru saja)\b/i
+// "lalu" hanya sebagai frasa waktu (minggu lalu), bukan "kemudian".
+const PAST_MARK =
+  /\b(kemarin|tadi|sudah|dulu|pernah|telah|waktu itu|baru saja|(?:minggu|bulan|tahun|hari|pekan) lalu|yang lalu)\b/i
 const NOW_MARK = /\b(besok|nanti|sekarang|akan)\b/i
 
 /** Semua cara membaca akhiran kalimat: [pangkal, sangkal, lampau]. */
@@ -436,11 +438,34 @@ export function tenseTwin(answer, other) {
 }
 
 /** Arti jawaban punya penanda waktu tegas yang cocok dengan kalanya. */
-export const tenseMarked = (meaning, past) => (past ? PAST_MARK : NOW_MARK).test(meaning ?? '')
+// Penanda di anak kalimat "yang ..." menerangkan kata benda, bukan kata kerja utama, jadi tidak dihitung.
+export const tenseMarked = (meaning, past) =>
+  !/\byang\b/i.test(meaning ?? '') && (past ? PAST_MARK : NOW_MARK).test(meaning ?? '')
 
 /** G44 poin 3: pengecoh yang hanya beda kala dari jawaban, tanpa penanda waktu di arti jawaban. */
+/** Pilihan soal kata (satu kata, misalnya なります) sebagai baris {jp, meaning}. */
+function wordOptions(exercise, index) {
+  if (exercise.kind !== 'drill' || !Array.isArray(exercise.choices)) return null
+  if ((exercise.words?.length ?? 0) !== 1 || !['L02', 'L03', 'L04'].includes(exercise.type))
+    return null
+  const entry = (key) => index.wordEntry.get(key)
+  const own = entry(exercise.words[0])
+  if (!own) return null
+  return exercise.choices.map((choice, i) => {
+    if (i === 0) return [{ jp: own.jp, meaning: own.meaning }]
+    const keys =
+      typeof choice === 'string'
+        ? (index.wordJp.get(choice) ?? [])
+        : (index.wordMeaning.get(choice.id) ?? [])
+    return keys
+      .map(entry)
+      .filter(Boolean)
+      .map((e) => ({ jp: e.jp, meaning: e.meaning }))
+  })
+}
+
 export function tenseOnly(exercise, index) {
-  const options = optionLines(exercise, index)
+  const options = optionLines(exercise, index) ?? wordOptions(exercise, index)
   if (!options || options.length < 2) return null
   const answer = options[0]
   for (const lines of options.slice(1))

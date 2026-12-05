@@ -150,6 +150,16 @@
       "form": true
     },
     {
+      "key": "long-katta",
+      "jp": "ながかった",
+      "meaning": {
+        "id": "panjang (lampau)",
+        "en": "was long"
+      },
+      "spellings": ["長かった"],
+      "form": true
+    },
+    {
       "key": "wearing-hat",
       "jp": "かぶっている",
       "meaning": {
@@ -260,6 +270,7 @@
             "took-photo-ta",
             "sent-ta",
             "met-ta",
+            "long-katta",
             "coat-n"
           ]
         },
@@ -345,7 +356,7 @@
         {
           "key": "mod-ta-words",
           "kind": "match",
-          "words": ["took-photo-ta", "sent-ta", "met-ta"]
+          "words": ["took-photo-ta", "sent-ta", "met-ta", "long-katta"]
         },
         {
           "kind": "drill",
@@ -387,15 +398,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["yesterday", "see-ta", "movie", "long"],
-          "trains": "mod-past",
+          "words": ["cute", "plushie", "buy-ta"],
+          "trains": "futsuu-v",
           "meaning": {
-            "id": "Film yang saya tonton kemarin panjang.",
-            "en": "The movie I watched yesterday was long."
+            "id": "Beli boneka imut.",
+            "en": "Bought a cute stuffed toy."
           },
-          "before": "きのうみたえいが",
-          "after": "ながいかったです",
-          "choices": ["は", "の", "に"],
+          "before": "かわいいぬいぐるみ",
+          "after": "かった",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-18-l09"
         },
@@ -463,15 +474,15 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "see-ta", "movie", "long"],
-          "trains": "mod-past",
+          "words": ["tea", "drink-ta"],
+          "trains": "futsuu-v",
           "meaning": {
-            "id": "Film yang saya tonton kemarin panjang.",
-            "en": "The movie I watched yesterday was long."
+            "id": "Minum teh.",
+            "en": "Drank tea."
           },
-          "tokens": ["きのう", "みた", "えいが", "は", "ながい", "かったです"],
-          "distractors": ["やま"],
-          "key": "one-16-l06"
+          "tokens": ["おちゃ", "を", "のんだ"],
+          "distractors": ["ところ"],
+          "key": "one-23-l06"
         },
         {
           "kind": "drill",
@@ -517,110 +528,10 @@
             "id": "Tulis: “Film yang saya tonton kemarin panjang.”",
             "en": "Write: “The movie I watched yesterday was long.”"
           },
-          "accept": ["^(?:きのう|昨日)(?:みた|見た)(?:えいが|映画)は(?:ながい|長い)かったです$"],
-          "example": "きのうみたえいがはながいかったです",
-          "words": ["yesterday", "see-ta", "movie", "long"],
+          "accept": ["^(?:きのう|昨日)(?:みた|見た)(?:えいが|映画)は(?:ながかった|長かった)です$"],
+          "example": "きのうみたえいがはながかったです",
+          "words": ["yesterday", "see-ta", "movie", "long-katta"],
           "key": "one-34-l07"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
-          "trains": "mod-past",
-          "meaning": {
-            "id": "Toko tempat saya membeli mantel biru itu dekat.",
-            "en": "The shop where I bought the blue coat is near."
-          },
-          "tokens": ["あおい", "コート", "を", "かった", "みせ", "は", "ちかい", "です"],
-          "distractors": ["おくった"],
-          "alternatives": [["かった", "みせ", "は", "あおい", "コート", "を", "ちかい", "です"]],
-          "key": "one-36-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["this", "miyajima", "took-photo-ta", "photo"],
-          "trains": "mod-past",
-          "jp": "これはみやじまでとったしゃしんです",
-          "meaning": {
-            "id": "Ini adalah foto yang saya ambil di Miyajima.",
-            "en": "This is a photo I took at Miyajima."
-          },
-          "decoys": [
-            {
-              "id": "mantel, jaket panjang",
-              "en": "coat"
-            }
-          ],
-          "key": "one-35-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["meeting-n"],
-          "meaning": {
-            "id": "rapat",
-            "en": "meeting"
-          },
-          "choices": ["かいぎ", "コート", "ところ"],
-          "answer": 0,
-          "key": "one-44-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yesterday", "ramen", "was-tasty"],
-          "trains": "futsuu-adj",
-          "meaning": {
-            "id": "Ramen kemarin enak.",
-            "en": "Yesterday’s ramen was delicious."
-          },
-          "before": "きのう",
-          "after": "ラーメンはおいしかった",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "one-47-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "free-time"],
-          "trains": "futsuu-q",
-          "choiceTrains": ["ni-iku", "futsuu-adj"],
-          "meaning": {
-            "id": "Besok senggang?",
-            "en": "Free tomorrow?"
-          },
-          "choices": ["あした、ひま？", "あしたえきにいきます", "うん、ひまだ"],
-          "answer": 0,
-          "key": "one-45-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["cute", "plushie", "buy-ta"],
-          "trains": "futsuu-v",
-          "meaning": {
-            "id": "Beli boneka imut.",
-            "en": "Bought a cute stuffed toy."
-          },
-          "tokens": ["かわいい", "ぬいぐるみ", "を", "かった"],
-          "distractors": ["どうりょう"],
-          "key": "one-70-l06"
-        },
-        {
-          "kind": "write",
-          "target": "mod-past",
-          "prompt": {
-            "id": "Tulis: “Toko tempat saya membeli mantel biru itu dekat.”",
-            "en": "Write: “The shop where I bought the blue coat is near.”"
-          },
-          "accept": [
-            "^(?:あおい|青い)(?:こーと)を(?:かった|買った)(?:みせ|店)は(?:ちかい|近い)です$"
-          ],
-          "example": "あおいコートをかったみせはちかいです",
-          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
-          "key": "one-71-l07"
         },
         {
           "kind": "drill",
@@ -638,7 +549,108 @@
               "en": "place"
             }
           ],
-          "key": "one-72-l06j"
+          "key": "one-38-l06j"
+        },
+        {
+          "kind": "write",
+          "target": "mod-past",
+          "prompt": {
+            "id": "Tulis: “Toko tempat saya membeli mantel biru itu dekat.”",
+            "en": "Write: “The shop where I bought the blue coat is near.”"
+          },
+          "accept": [
+            "^(?:あおい|青い)(?:こーと)を(?:かった|買った)(?:みせ|店)は(?:ちかい|近い)です$"
+          ],
+          "example": "あおいコートをかったみせはちかいです",
+          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
+          "key": "one-37-l07"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tomorrow", "free-time"],
+          "trains": "futsuu-q",
+          "choiceTrains": ["ni-iku", "futsuu-adj"],
+          "meaning": {
+            "id": "Besok senggang?",
+            "en": "Free tomorrow?"
+          },
+          "choices": ["あした、ひま？", "あしたえきにいきます", "うん、ひまだ"],
+          "answer": 0,
+          "key": "one-41-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["yesterday", "rain", "copula-datta"],
+          "trains": "futsuu-adj",
+          "meaning": {
+            "id": "Kemarin hujan.",
+            "en": "It was rainy yesterday."
+          },
+          "before": "きのう",
+          "after": "あめだった",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-51-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["meeting-n"],
+          "meaning": {
+            "id": "rapat",
+            "en": "meeting"
+          },
+          "choices": ["かいぎ", "コート", "ところ"],
+          "answer": 0,
+          "key": "one-44-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["cat", "hand", "cute"],
+          "trains": "futsuu-adj",
+          "meaning": {
+            "id": "Tangan kucing itu imut.",
+            "en": "The cat’s paw is cute."
+          },
+          "before": "ねこ",
+          "after": "てはかわいい",
+          "choices": ["の", "は", "も"],
+          "answer": 0,
+          "key": "one-55-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "see-ta", "movie", "long-katta"],
+          "trains": "mod-past",
+          "meaning": {
+            "id": "Film yang saya tonton kemarin panjang.",
+            "en": "The movie I watched yesterday was long."
+          },
+          "tokens": ["きのう", "みた", "えいが", "は", "ながかった", "です"],
+          "distractors": ["ところ"],
+          "key": "one-73-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["this", "miyajima", "took-photo-ta", "photo"],
+          "trains": "mod-past",
+          "jp": "これはみやじまでとったしゃしんです",
+          "meaning": {
+            "id": "Ini adalah foto yang saya ambil di Miyajima.",
+            "en": "This is a photo I took at Miyajima."
+          },
+          "decoys": [
+            {
+              "id": "mantel, jaket panjang",
+              "en": "coat"
+            }
+          ],
+          "key": "one-74-l06j"
         },
         {
           "kind": "drill",
@@ -662,35 +674,73 @@
             }
           ],
           "answer": 0,
-          "key": "one-79-l02"
+          "key": "one-82-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["tea", "drink-ta"],
-          "trains": "futsuu-v",
+          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
+          "trains": "mod-past",
           "meaning": {
-            "id": "Minum teh.",
-            "en": "Drank tea."
+            "id": "Toko tempat saya membeli mantel biru itu dekat.",
+            "en": "The shop where I bought the blue coat is near."
           },
-          "tokens": ["おちゃ", "を", "のんだ"],
-          "distractors": ["ところ"],
-          "key": "one-73-l06"
+          "tokens": ["あおい", "コート", "を", "かった", "みせ", "は", "ちかい", "です"],
+          "distractors": ["おくった"],
+          "alternatives": [["かった", "みせ", "は", "あおい", "コート", "を", "ちかい", "です"]],
+          "key": "one-75-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["spring", "warm-ku", "naru-masu"],
-          "trains": "ni-naru",
+          "words": ["self", "sea", "swim-v", "koto", "can-masu"],
+          "trains": "koto-dekiru",
           "meaning": {
-            "id": "Pada musim semi cuaca menjadi hangat.",
-            "en": "In spring it becomes warm."
+            "id": "Saya bisa berenang di laut.",
+            "en": "I can swim in the sea."
           },
-          "before": "はる",
-          "after": "あたたかくなります",
+          "before": "わたし",
+          "after": "うみでおよぐことができます",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-81-l09"
+          "key": "one-84-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["yesterday", "see-ta", "movie", "long-katta"],
+          "trains": "mod-past",
+          "jp": "きのうみたえいがはながかったです",
+          "meaning": {
+            "id": "Film yang saya tonton kemarin panjang.",
+            "en": "The movie I watched yesterday was long."
+          },
+          "decoys": [
+            {
+              "id": "tempat",
+              "en": "place"
+            }
+          ],
+          "key": "one-76-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["cas-no", "come-nai"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "meaning": {
+            "id": "Nggak, nggak datang.",
+            "en": "Nah, she is not coming."
+          },
+          "choices": ["ううん、こない", "うん、いく", "ううん、ひまじゃない"],
+          "answer": 0,
+          "key": "one-83-l04"
+        },
+        {
+          "key": "one-89-l05",
+          "kind": "match",
+          "words": ["skilled-ni", "hand", "yatai", "plushie"]
         },
         {
           "kind": "drill",
@@ -714,48 +764,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-82-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["cas-no", "come-nai"],
-          "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-v", "futsuu-adj"],
-          "meaning": {
-            "id": "Nggak, nggak datang.",
-            "en": "Nah, she is not coming."
-          },
-          "choices": ["ううん、こない", "うん、いく", "ううん、ひまじゃない"],
-          "answer": 0,
-          "key": "one-80-l04"
-        },
-        {
-          "key": "one-86-l05",
-          "kind": "match",
-          "words": ["skilled-ni", "hand", "yatai", "plushie"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["colleague"],
-          "jp": "どうりょう",
-          "choices": [
-            {
-              "id": "rekan kerja",
-              "en": "colleague, coworker"
-            },
-            {
-              "id": "mantel, jaket panjang",
-              "en": "coat"
-            },
-            {
-              "id": "bukan (biasa)",
-              "en": "is not (plain)"
-            }
-          ],
-          "answer": 0,
-          "key": "one-83-l03"
+          "key": "one-85-l03"
         },
         {
           "kind": "drill",
@@ -767,7 +776,7 @@
           },
           "choices": ["て", "コート", "ところ"],
           "answer": 0,
-          "key": "one-84-l04"
+          "key": "one-87-l04"
         },
         {
           "kind": "drill",
@@ -789,7 +798,7 @@
             }
           ],
           "answer": 0,
-          "key": "one-85-l02"
+          "key": "one-88-l02"
         }
       ],
       "sessions": [
@@ -837,50 +846,51 @@
             "one-03-l02",
             "one-06-l03",
             "one-11-l09",
-            "one-16-l06",
+            "one-23-l06",
             "one-08-l03"
           ]
         },
         {
           "cards": [
             {
-              "words": ["sent-ta", "met-ta", "coat-n"]
+              "words": ["sent-ta", "met-ta", "long-katta", "coat-n"]
             },
             {
               "carrier": "会"
-            },
-            {
-              "carrier": "長"
             }
           ],
           "exercises": [
             "one-33-l06",
             "one-34-l07",
-            "one-36-l06",
+            "one-38-l06j",
+            "one-37-l07",
             "carrier-kai",
-            "one-35-l06j",
             "mod-ta-words",
+            "one-41-l04",
+            "one-51-l09",
             "one-44-l04",
-            "carrier-naga",
-            "one-47-l09",
-            "one-45-l04"
+            "one-55-l09"
           ]
         },
         {
-          "cards": [],
+          "cards": [
+            {
+              "carrier": "長"
+            }
+          ],
           "exercises": [
-            "one-70-l06",
-            "one-71-l07",
-            "one-72-l06j",
-            "one-79-l02",
             "one-73-l06",
-            "one-81-l09",
-            "one-82-l03",
-            "one-80-l04",
-            "one-86-l05",
-            "one-83-l03",
-            "one-84-l04",
-            "one-85-l02"
+            "carrier-naga",
+            "one-74-l06j",
+            "one-82-l02",
+            "one-75-l06",
+            "one-84-l09",
+            "one-76-l06j",
+            "one-83-l04",
+            "one-89-l05",
+            "one-85-l03",
+            "one-87-l04",
+            "one-88-l02"
           ]
         }
       ]
@@ -1136,15 +1146,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self-by", "cooking", "make-v", "koto", "can-masu"],
-          "trains": "koto-dekiru",
+          "words": ["tomorrow", "by-time", "book", "return-nakereba"],
+          "trains": "nakereba",
           "meaning": {
-            "id": "Saya bisa memasak sendiri.",
-            "en": "I can cook by myself."
+            "id": "Paling lambat besok harus mengembalikan bukunya.",
+            "en": "You must return the book by tomorrow."
           },
-          "before": "じぶん",
-          "after": "りょうりをつくることができます",
-          "choices": ["で", "は", "も"],
+          "before": "あしたまでにほん",
+          "after": "かえさなければなりません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "two-132-l09"
         },
@@ -1173,14 +1183,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["hand", "wash-v"],
+          "words": ["cute", "plushie", "buy-ta"],
           "trains": "futsuu-v",
           "meaning": {
-            "id": "Mencuci tangan.",
-            "en": "Wash hands."
+            "id": "Beli boneka imut.",
+            "en": "Bought a cute stuffed toy."
           },
-          "tokens": ["て", "を", "あらう"],
-          "distractors": ["かいぎ"],
+          "tokens": ["かわいい", "ぬいぐるみ", "を", "かった"],
+          "distractors": ["はく"],
           "key": "two-130-l06"
         },
         {
@@ -1248,14 +1258,14 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "ramen", "was-tasty"],
-          "trains": "futsuu-adj",
+          "words": ["hand", "wash-v"],
+          "trains": "futsuu-v",
           "meaning": {
-            "id": "Ramen kemarin enak.",
-            "en": "Yesterday’s ramen was delicious."
+            "id": "Mencuci tangan.",
+            "en": "Wash hands."
           },
-          "tokens": ["きのう", "の", "ラーメン", "は", "おいしかった"],
-          "distractors": ["セーター"],
+          "tokens": ["て", "を", "あらう"],
+          "distractors": ["かいぎ"],
           "key": "two-137-l06"
         },
         {
@@ -1314,34 +1324,29 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yesterday", "see-ta", "movie", "long"],
-          "trains": "mod-past",
+          "words": ["cas-yes", "go-v"],
+          "trains": "futsuu-v",
+          "choiceTrains": ["futsuu-v", "futsuu-adj"],
           "meaning": {
-            "id": "Film yang saya tonton kemarin panjang.",
-            "en": "The movie I watched yesterday was long."
+            "id": "Iya, pergi.",
+            "en": "Yeah, I am going."
           },
-          "choices": [
-            "きのうみたえいがはながいかったです",
-            "きのうみたえいがはながいくなかったです",
-            "きのうみたえいがはながいいです"
-          ],
+          "choices": ["うん、いく", "あとできたよ", "うん、ひまだ"],
           "answer": 0,
           "key": "two-171-l04"
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["department", "shopping", "go-masu"],
-          "trains": "ni-iku",
+          "type": "L06",
+          "words": ["yesterday", "ramen", "was-tasty"],
+          "trains": "futsuu-adj",
           "meaning": {
-            "id": "Saya pergi ke toserba untuk berbelanja.",
-            "en": "I go to the department store to shop."
+            "id": "Ramen kemarin enak.",
+            "en": "Yesterday’s ramen was delicious."
           },
-          "before": "デパート",
-          "after": "かいものにいきます",
-          "choices": ["へ", "は", "も"],
-          "answer": 0,
-          "key": "two-193-l09"
+          "tokens": ["きのう", "の", "ラーメン", "は", "おいしかった"],
+          "distractors": ["セーター"],
+          "key": "two-180-l06"
         },
         {
           "kind": "drill",
@@ -1440,14 +1445,14 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cas-yes", "go-v"],
-          "trains": "futsuu-v",
-          "choiceTrains": ["futsuu-v", "futsuu-adj"],
+          "words": ["cas-no", "not-free"],
+          "trains": "futsuu-adj",
+          "choiceTrains": ["futsuu-adj", "futsuu-v"],
           "meaning": {
-            "id": "Iya, pergi.",
-            "en": "Yeah, I am going."
+            "id": "Nggak, nggak senggang.",
+            "en": "Nah, I am not free."
           },
-          "choices": ["うん、いく", "あとできたよ", "うん、ひまだ"],
+          "choices": ["ううん、ひまじゃない", "このやたい、おいしいね", "ううん、こない"],
           "answer": 0,
           "key": "two-204-l04"
         },
@@ -1618,7 +1623,7 @@
             "mod-iru-words",
             "two-171-l04",
             "carrier-ao",
-            "two-193-l09",
+            "two-180-l06",
             "two-174-l04"
           ]
         },
@@ -1869,14 +1874,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["cas-no", "not-free"],
-          "trains": "futsuu-adj",
-          "choiceTrains": ["futsuu-adj", "futsuu-v"],
+          "words": ["yes", "once-t", "aru-masu"],
+          "trains": "ta-koto",
+          "choiceTrains": ["ta-koto", "nakutemo"],
           "meaning": {
-            "id": "Nggak, nggak senggang.",
-            "en": "Nah, I am not free."
+            "id": "Ya, pernah sekali.",
+            "en": "Yes, once."
           },
-          "choices": ["ううん、ひまじゃない", "このやたい、おいしいね", "ううん、こない"],
+          "choices": [
+            "はい、いちどあります",
+            "いいえ、いちどもありません",
+            "はい、はらわなくてもいいです"
+          ],
           "answer": 0,
           "key": "three-283-l04"
         },
@@ -1915,7 +1924,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-312-l03"
+          "key": "three-311-l03"
         },
         {
           "kind": "drill",
@@ -1936,7 +1945,7 @@
           "key": "three-276-l06j"
         },
         {
-          "key": "three-315-l05",
+          "key": "three-314-l05",
           "kind": "match",
           "words": ["wearing-glasses", "thing-n", "promise-n", "errand-n"]
         },
@@ -1980,7 +1989,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-313-l02"
+          "key": "three-312-l02"
         },
         {
           "kind": "drill",
@@ -2014,7 +2023,7 @@
             }
           ],
           "answer": 0,
-          "key": "three-317-l03"
+          "key": "three-316-l03"
         },
         {
           "kind": "drill",
@@ -2029,23 +2038,19 @@
             "うん、ひまだ"
           ],
           "answer": 0,
-          "key": "three-316-l02j"
+          "key": "three-315-l02j"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "once-t", "aru-masu"],
-          "trains": "ta-koto",
-          "choiceTrains": ["ta-koto", "nakutemo"],
+          "words": ["yes", "can-masu"],
+          "trains": "koto-dekiru",
+          "choiceTrains": ["tai", "ta-koto"],
           "meaning": {
-            "id": "Ya, pernah sekali.",
-            "en": "Yes, once."
+            "id": "Ya, bisa.",
+            "en": "Yes, you can."
           },
-          "choices": [
-            "はい、いちどあります",
-            "いいえ、いちどもありません",
-            "はい、はらわなくてもいいです"
-          ],
+          "choices": ["はい、できます", "はい、みやじまへいきたいです", "はい、いちどあります"],
           "answer": 0,
           "key": "three-286-l04"
         },
@@ -2105,14 +2110,18 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "can-masu"],
-          "trains": "koto-dekiru",
-          "choiceTrains": ["tai", "ta-koto"],
+          "words": ["yes", "take-off-nakutemo"],
+          "trains": "nakutemo",
+          "choiceTrains": ["koto-dekiru", "nakutemo"],
           "meaning": {
-            "id": "Ya, bisa.",
-            "en": "Yes, you can."
+            "id": "Ya, tidak perlu dilepas.",
+            "en": "Yes, you do not have to take them off."
           },
-          "choices": ["はい、できます", "はい、みやじまへいきたいです", "はい、いちどあります"],
+          "choices": [
+            "はい、ぬがなくてもいいです",
+            "はい、できます",
+            "おかねをはらわなくてもいいですか"
+          ],
           "answer": 0,
           "key": "three-329-l04"
         },
@@ -2161,12 +2170,12 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["yesterday", "see-ta", "movie", "long"],
+          "words": ["blue-a", "coat-n", "buy-ta", "shop", "near-a"],
           "trains": "mod-past",
-          "jp": "きのうみたえいがはながいかったです",
+          "jp": "あおいコートをかったみせはちかいです",
           "meaning": {
-            "id": "Film yang saya tonton kemarin panjang.",
-            "en": "The movie I watched yesterday was long."
+            "id": "Toko tempat saya membeli mantel biru itu dekat.",
+            "en": "The shop where I bought the blue coat is near."
           },
           "decoys": [
             {
@@ -2316,14 +2325,14 @@
             "three-275-l06",
             "three-283-l04",
             "three-277-l06",
-            "three-312-l03",
+            "three-311-l03",
             "three-276-l06j",
-            "three-315-l05",
+            "three-314-l05",
             "three-278-l06j",
-            "three-313-l02",
+            "three-312-l02",
             "three-285-l04",
-            "three-317-l03",
-            "three-316-l02j",
+            "three-316-l03",
+            "three-315-l02j",
             "three-286-l04"
           ]
         },
@@ -2496,17 +2505,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "take-off-nakutemo"],
+          "words": ["yes", "pay-nakutemo"],
           "trains": "nakutemo",
           "choiceTrains": ["koto-dekiru", "nakutemo"],
           "meaning": {
-            "id": "Ya, tidak perlu dilepas.",
-            "en": "Yes, you do not have to take them off."
+            "id": "Ya, tidak perlu membayar.",
+            "en": "Yes, you do not need to pay."
           },
           "choices": [
-            "はい、ぬがなくてもいいです",
+            "はい、はらわなくてもいいです",
             "はい、できます",
-            "おかねをはらわなくてもいいですか"
+            "はい、ぬがなくてもいいです"
           ],
           "answer": 0,
           "key": "four-396-l04"
@@ -2538,12 +2547,12 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["story-n"],
-          "jp": "はなし",
+          "words": ["colleague"],
+          "jp": "どうりょう",
           "choices": [
             {
-              "id": "cerita, pembicaraan",
-              "en": "story, talk"
+              "id": "rekan kerja",
+              "en": "colleague, coworker"
             },
             {
               "id": "suatu hari nanti",
@@ -2572,6 +2581,28 @@
         },
         {
           "kind": "drill",
+          "type": "L03",
+          "words": ["story-n"],
+          "jp": "はなし",
+          "choices": [
+            {
+              "id": "cerita, pembicaraan",
+              "en": "story, talk"
+            },
+            {
+              "id": "suatu hari nanti",
+              "en": "someday"
+            },
+            {
+              "id": "sweter",
+              "en": "sweater"
+            }
+          ],
+          "answer": 0,
+          "key": "four-376-l03"
+        },
+        {
+          "kind": "drill",
           "type": "L02",
           "words": ["colleague"],
           "jp": "どうりょう",
@@ -2594,40 +2625,18 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
-          "words": ["place-n"],
-          "jp": "ところ",
-          "choices": [
-            {
-              "id": "tempat",
-              "en": "place"
-            },
-            {
-              "id": "suatu hari nanti",
-              "en": "someday"
-            },
-            {
-              "id": "benda, barang",
-              "en": "thing, object"
-            }
-          ],
-          "answer": 0,
-          "key": "four-376-l03"
-        },
-        {
-          "kind": "drill",
           "type": "L04",
-          "words": ["yes", "pay-nakutemo"],
-          "trains": "nakutemo",
-          "choiceTrains": ["koto-dekiru", "nakutemo"],
+          "words": ["yes", "miyajima", "go-tai"],
+          "trains": "tai",
+          "choiceTrains": ["ta-koto", "ni-iku"],
           "meaning": {
-            "id": "Ya, tidak perlu membayar.",
-            "en": "Yes, you do not need to pay."
+            "id": "Ya, saya ingin pergi ke Miyajima.",
+            "en": "Yes, I want to go to Miyajima."
           },
           "choices": [
-            "はい、はらわなくてもいいです",
-            "はい、できます",
-            "はい、ぬがなくてもいいです"
+            "はい、みやじまへいきたいです",
+            "はい、いちどあります",
+            "みやじまへじんじゃをみにいきます"
           ],
           "answer": 0,
           "key": "four-400-l04"
@@ -2648,24 +2657,24 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["took-photo-ta"],
-          "jp": "とった",
+          "words": ["place-n"],
+          "jp": "ところ",
           "choices": [
             {
-              "id": "memotret (bentuk た)",
-              "en": "took (a photo, た-form)"
+              "id": "tempat",
+              "en": "place"
             },
             {
-              "id": "bertemu (bentuk た)",
-              "en": "met (た-form)"
+              "id": "suatu hari nanti",
+              "en": "someday"
             },
             {
-              "id": "dulu seru, menarik (biasa)",
-              "en": "was interesting (plain)"
+              "id": "benda, barang",
+              "en": "thing, object"
             }
           ],
           "answer": 0,
-          "key": "four-427-l03"
+          "key": "four-426-l03"
         },
         {
           "kind": "drill",
@@ -2687,7 +2696,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-429-l02"
+          "key": "four-428-l02"
         },
         {
           "kind": "drill",
@@ -2727,45 +2736,41 @@
             "あしたまでにほんをかえさなければなりません"
           ],
           "answer": 0,
-          "key": "four-426-l02j"
+          "key": "four-425-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sent-ta"],
-          "jp": "おくった",
+          "words": ["took-photo-ta"],
+          "jp": "とった",
           "choices": [
             {
-              "id": "mengirim (bentuk た)",
-              "en": "sent (た-form)"
+              "id": "memotret (bentuk た)",
+              "en": "took (a photo, た-form)"
             },
             {
-              "id": "bertemu (bentuk た)",
-              "en": "met (た-form)"
+              "id": "panjang (lampau)",
+              "en": "was long"
             },
             {
-              "id": "membeli (bentuk た)",
-              "en": "bought (た-form)"
+              "id": "dulu enak (biasa)",
+              "en": "was delicious (plain)"
             }
           ],
           "answer": 0,
-          "key": "four-433-l03"
+          "key": "four-432-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["yes", "miyajima", "go-tai"],
-          "trains": "tai",
-          "choiceTrains": ["ta-koto", "ni-iku"],
+          "words": ["tomorrow", "station", "go-masu"],
+          "trains": "ni-iku",
+          "choiceTrains": ["ni-iku", "futsuu-q"],
           "meaning": {
-            "id": "Ya, saya ingin pergi ke Miyajima.",
-            "en": "Yes, I want to go to Miyajima."
+            "id": "Besok saya pergi ke stasiun.",
+            "en": "I'm going to the station tomorrow."
           },
-          "choices": [
-            "はい、みやじまへいきたいです",
-            "はい、いちどあります",
-            "みやじまへじんじゃをみにいきます"
-          ],
+          "choices": ["あしたえきにいきます", "はちじにえきにつきます", "あした、やたいへいく？"],
           "answer": 0,
           "key": "four-403-l04"
         },
@@ -2780,7 +2785,7 @@
           },
           "tokens": ["いもうと", "も", "くる？"],
           "distractors": ["どうりょう"],
-          "key": "four-407-l06"
+          "key": "four-406-l06"
         },
         {
           "kind": "drill",
@@ -2789,29 +2794,29 @@
           "jp": "かいぎ",
           "choices": ["かいぎ", "いつか", "ようじ"],
           "answer": 0,
-          "key": "four-430-l02j"
+          "key": "four-429-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["met-ta"],
-          "jp": "あった",
+          "words": ["sent-ta"],
+          "jp": "おくった",
           "choices": [
-            {
-              "id": "bertemu (bentuk た)",
-              "en": "met (た-form)"
-            },
             {
               "id": "mengirim (bentuk た)",
               "en": "sent (た-form)"
             },
             {
-              "id": "membeli (bentuk た)",
-              "en": "bought (た-form)"
+              "id": "panjang (lampau)",
+              "en": "was long"
+            },
+            {
+              "id": "berbicara (bentuk た)",
+              "en": "spoke (た-form)"
             }
           ],
           "answer": 0,
-          "key": "four-439-l03"
+          "key": "four-438-l03"
         }
       ],
       "sessions": [
@@ -2827,8 +2832,8 @@
             "four-373-l03",
             "four-375-l06",
             "mn-transfer",
-            "four-374-l02",
-            "four-376-l03"
+            "four-376-l03",
+            "four-374-l02"
           ]
         },
         {
@@ -2836,16 +2841,16 @@
           "exercises": [
             "four-400-l04",
             "four-401-l06",
-            "four-427-l03",
-            "four-429-l02",
+            "four-426-l03",
+            "four-428-l02",
             "four-402-l04",
             "four-404-l06",
-            "four-426-l02j",
-            "four-433-l03",
+            "four-425-l02j",
+            "four-432-l03",
             "four-403-l04",
-            "four-407-l06",
-            "four-430-l02j",
-            "four-439-l03"
+            "four-406-l06",
+            "four-429-l02j",
+            "four-438-l03"
           ]
         }
       ]
@@ -2999,39 +3004,37 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tomorrow", "station", "go-masu"],
-          "trains": "ni-iku",
-          "choiceTrains": ["ni-iku", "futsuu-q"],
-          "meaning": {
-            "id": "Besok saya pergi ke stasiun.",
-            "en": "I'm going to the station tomorrow."
-          },
-          "choices": ["あしたえきにいきます", "はちじにえきにつきます", "あした、やたいへいく？"],
-          "answer": 0,
-          "key": "palm-445-l04"
-        },
-        {
-          "kind": "drill",
           "type": "L03",
-          "words": ["coat-n"],
-          "jp": "コート",
+          "words": ["met-ta"],
+          "jp": "あった",
           "choices": [
             {
-              "id": "mantel, jaket panjang",
-              "en": "coat"
+              "id": "bertemu (bentuk た)",
+              "en": "met (た-form)"
             },
             {
-              "id": "suatu hari nanti",
-              "en": "someday"
+              "id": "panjang (lampau)",
+              "en": "was long"
             },
             {
-              "id": "urusan, keperluan",
-              "en": "errand, business"
+              "id": "berbicara (bentuk た)",
+              "en": "spoke (た-form)"
             }
           ],
           "answer": 0,
-          "key": "palm-455-l03"
+          "key": "palm-454-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["story-n"],
+          "meaning": {
+            "id": "cerita, pembicaraan",
+            "en": "story, talk"
+          },
+          "choices": ["はなし", "いつか", "セーター"],
+          "answer": 0,
+          "key": "palm-455-l04"
         },
         {
           "kind": "drill",
@@ -3045,7 +3048,7 @@
           "tokens": ["みやじま", "へ", "いった", "こと", "が", "あります"],
           "distractors": ["どうりょう"],
           "alternatives": [["いった", "こと", "が", "みやじま", "へ", "あります"]],
-          "key": "palm-446-l06"
+          "key": "palm-445-l06"
         },
         {
           "kind": "drill",
@@ -3056,41 +3059,41 @@
           "jp": "ううん、こない",
           "choices": ["ううん、こない", "うん、いく", "ううん、ひまじゃない"],
           "answer": 0,
-          "key": "palm-454-l02j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["story-n"],
-          "meaning": {
-            "id": "cerita, pembicaraan",
-            "en": "story, talk"
-          },
-          "choices": ["はなし", "いつか", "セーター"],
-          "answer": 0,
-          "key": "palm-456-l04"
+          "key": "palm-453-l02j"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tie-n"],
-          "jp": "ネクタイ",
+          "words": ["long-katta"],
+          "jp": "ながかった",
           "choices": [
             {
-              "id": "dasi",
-              "en": "necktie"
+              "id": "panjang (lampau)",
+              "en": "was long"
             },
             {
-              "id": "suatu hari nanti",
-              "en": "someday"
+              "id": "bertemu (bentuk た)",
+              "en": "met (た-form)"
             },
             {
-              "id": "benda, barang",
-              "en": "thing, object"
+              "id": "memotret (bentuk た)",
+              "en": "took (a photo, た-form)"
             }
           ],
           "answer": 0,
-          "key": "palm-461-l03"
+          "key": "palm-460-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["place-n"],
+          "meaning": {
+            "id": "tempat",
+            "en": "place"
+          },
+          "choices": ["ところ", "いつか", "もの"],
+          "answer": 0,
+          "key": "palm-461-l04"
         },
         {
           "kind": "drill",
@@ -3104,7 +3107,7 @@
           "tokens": ["きもの", "を", "きた", "こと", "が", "あります"],
           "distractors": ["ところ"],
           "alternatives": [["きた", "こと", "が", "きもの", "を", "あります"]],
-          "key": "palm-447-l06"
+          "key": "palm-446-l06"
         }
       ],
       "sessions": [
@@ -3114,15 +3117,15 @@
             "palm-mp",
             "palm-listen",
             "palm-444-l06",
-            "palm-445-l04",
-            "palm-455-l03",
+            "palm-454-l03",
+            "palm-455-l04",
             "palm-ms",
-            "palm-446-l06",
-            "palm-454-l02j",
-            "palm-456-l04",
+            "palm-445-l06",
+            "palm-453-l02j",
+            "palm-460-l03",
             "palm-mn",
-            "palm-461-l03",
-            "palm-447-l06"
+            "palm-461-l04",
+            "palm-446-l06"
           ]
         }
       ]
@@ -3277,7 +3280,7 @@
         {
           "key": "review-words-mod-ta",
           "kind": "match",
-          "words": ["took-photo-ta", "sent-ta", "met-ta"]
+          "words": ["took-photo-ta", "sent-ta", "met-ta", "long-katta"]
         },
         {
           "key": "review-words-mod-iru",
@@ -3307,32 +3310,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["place-n"],
+          "words": ["took-photo-ta"],
           "meaning": {
-            "id": "tempat",
-            "en": "place"
+            "id": "memotret (bentuk た)",
+            "en": "took (a photo, た-form)"
           },
-          "choices": ["ところ", "いつか", "もの"],
+          "choices": ["とった", "ながかった", "おいしかった"],
           "answer": 0,
           "key": "review-477-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sweater-n"],
-          "jp": "セーター",
+          "words": ["coat-n"],
+          "jp": "コート",
           "choices": [
             {
-              "id": "sweter",
-              "en": "sweater"
+              "id": "mantel, jaket panjang",
+              "en": "coat"
             },
             {
               "id": "suatu hari nanti",
               "en": "someday"
             },
             {
-              "id": "mantel, jaket panjang",
-              "en": "coat"
+              "id": "urusan, keperluan",
+              "en": "errand, business"
             }
           ],
           "answer": 0,
@@ -3377,32 +3380,32 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["took-photo-ta"],
+          "words": ["sent-ta"],
           "meaning": {
-            "id": "memotret (bentuk た)",
-            "en": "took (a photo, た-form)"
+            "id": "mengirim (bentuk た)",
+            "en": "sent (た-form)"
           },
-          "choices": ["とった", "あった", "おもしろかった"],
+          "choices": ["おくった", "ながかった", "はなした"],
           "answer": 0,
           "key": "review-481-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["wearing-hat"],
-          "jp": "かぶっている",
+          "words": ["tie-n"],
+          "jp": "ネクタイ",
           "choices": [
             {
-              "id": "sedang memakai topi (biasa)",
-              "en": "wearing a hat (plain)"
+              "id": "dasi",
+              "en": "necktie"
             },
             {
-              "id": "sedang memakai kacamata (biasa)",
-              "en": "wearing glasses (plain)"
+              "id": "suatu hari nanti",
+              "en": "someday"
             },
             {
-              "id": "sedang memakai sepatu/celana (biasa)",
-              "en": "wearing shoes/pants (plain)"
+              "id": "benda, barang",
+              "en": "thing, object"
             }
           ],
           "answer": 0,

@@ -23,6 +23,7 @@ WORDS = [
     form('took-photo-ta', 'とった', 'memotret (bentuk た)', 'took (a photo, た-form)', '撮った'),
     form('sent-ta', 'おくった', 'mengirim (bentuk た)', 'sent (た-form)', '送った'),
     form('met-ta', 'あった', 'bertemu (bentuk た)', 'met (た-form)', '会った'),
+    form('long-katta', 'ながかった', 'panjang (lampau)', 'was long', '長かった'),
     form('wearing-hat', 'かぶっている', 'sedang memakai topi (biasa)', 'wearing a hat (plain)', '被っている'),
     form('wearing-shoes', 'はいている', 'sedang memakai sepatu/celana (biasa)', 'wearing shoes/pants (plain)', '履いている'),
     form('wearing-clothes', 'きている', 'sedang memakai baju (biasa)', 'wearing clothes (plain)', '着ている'),
@@ -51,7 +52,7 @@ CARRIERS += [
 
 MOD_PHOTO = L('{this}は{miyajima}で{took-photo-ta}{photo}です', 'Ini adalah foto yang saya ambil di Miyajima.',
               'This is a photo I took at Miyajima.', 'mod-past')
-MOD_MOVIE = L('{yesterday}{see-ta}{movie}は{long}かったです', 'Film yang saya tonton kemarin panjang.',
+MOD_MOVIE = L('{yesterday}{see-ta}{movie}は{long-katta}です', 'Film yang saya tonton kemarin panjang.',
               'The movie I watched yesterday was long.', 'mod-past')
 MOD_CAKE = L('{mother}が{make-ta}{sweets}は{delicious}です', 'Kue yang dibuat ibu enak.',
              'The sweets my mother made are delicious.', 'mod-past')
@@ -103,7 +104,7 @@ GROUPS = {
     'clothes-v': ['wear-hat', 'wear-shoes', 'tie-n', 'coat-n', 'sweater-n'],
     'work-n': ['meeting-n', 'colleague', 'story-n', 'place-n'],
     'plan-n': ['thing-n', 'promise-n', 'errand-n', 'someday'],
-    'mod-ta': ['took-photo-ta', 'sent-ta', 'met-ta'],
+    'mod-ta': ['took-photo-ta', 'sent-ta', 'met-ta', 'long-katta'],
     'mod-iru': ['wearing-hat', 'wearing-shoes', 'wearing-clothes', 'living-plain', 'wearing-glasses'],
 }
 

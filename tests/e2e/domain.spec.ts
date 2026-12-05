@@ -2358,4 +2358,11 @@ test('G44 poin 3: pengecoh yang hanya beda kala ditolak kecuali arti jawaban men
   expect(tenseMarked('Kemarin cuacanya tidak cerah.', true)).toBe(true)
   expect(tenseMarked('Walaupun lelah, saya belajar setiap hari.', false)).toBe(false)
   expect(tenseMarked('Besok saya pergi ke Miyajima.', false)).toBe(true)
+  // Penanda di anak kalimat "yang ..." menerangkan kata benda, bukan kata kerja utama.
+  expect(
+    tenseMarked('Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.', true),
+  ).toBe(false)
+  // "lalu" hanya penanda dalam frasa waktu, bukan "kemudian".
+  expect(tenseMarked('Saya makan, lalu tidur.', true)).toBe(false)
+  expect(tenseMarked('Minggu lalu saya ke Hiroshima.', true)).toBe(true)
 })

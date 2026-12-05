@@ -365,7 +365,9 @@ TENSE_ENDINGS = [
     ('くなかったです', True, True), ('かったです', False, True), ('くないです', True, False), ('いです', False, False),
     ('じゃなかったです', True, True), ('でした', False, True), ('じゃないです', True, False), ('です', False, False),
 ]
-PAST_MARK = re.compile(r'\b(kemarin|tadi|sudah|dulu|pernah|lalu|telah|waktu itu|baru saja)\b', re.I)
+# "lalu" hanya sebagai frasa waktu (minggu lalu), bukan "kemudian".
+PAST_MARK = re.compile(r'\b(kemarin|tadi|sudah|dulu|pernah|telah|waktu itu|baru saja|(?:minggu|bulan|tahun|hari|pekan)'
+                       r' lalu|yang lalu)\b', re.I)
 NOW_MARK = re.compile(r'\b(besok|nanti|sekarang|akan)\b', re.I)
 
 
@@ -384,7 +386,12 @@ def tense_twin(answer, other):
 
 
 def tense_marked(meaning, past):
-    return bool((PAST_MARK if past else NOW_MARK).search(meaning or ''))
+    # Penanda di anak kalimat "yang ..." menerangkan kata benda, bukan kata kerja utama, jadi kalimat ber-"yang"
+    # tidak dihitung bertanda.
+    meaning = meaning or ''
+    if re.search(r'\byang\b', meaning, re.I):
+        return False
+    return bool((PAST_MARK if past else NOW_MARK).search(meaning))
 
 
 def tense_only(answer, other):
@@ -1218,6 +1225,8 @@ class Builder:
             if not is_word and not similar_lines(item, other):
                 continue
             if is_word and word_class(other) != word_class(item):
+                continue
+            if tense_only(item, other):
                 continue
             if is_word and word_class(item) in ('form', 'verb', 'adjective') and not same_verb_or_form(item, other):
                 continue

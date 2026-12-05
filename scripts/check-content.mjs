@@ -604,6 +604,40 @@ const blueprint = checkCities()
         if (!known.has(tag)) problems.push(`${file} ${question.id}: tag "${tag}" tidak dikenal app`)
 }
 
+// Bentuk kata sifat い yang mustahil (ながいかった, ながいくない): akhiran lampau/sangkal ditempel ke bentuk kamus.
+// かわいかった tetap benar karena bentuk kamusnya かわいい.
+{
+  const adjectives = new Set()
+  for (const name of readdirSync(new URL('../content/', import.meta.url)))
+    if (/^paw-\d+\.json$/.test(name))
+      for (const word of read(name).words ?? [])
+        if (word.jp?.length > 1 && word.jp.endsWith('い')) adjectives.add(word.jp)
+  for (const item of itemList)
+    if (item.type === 'vocab' && item.jp?.length > 1 && item.jp.endsWith('い'))
+      adjectives.add(item.jp)
+  const bad = new RegExp(`(${[...adjectives].join('|')})(かった|くない|くなかった)`)
+  const found = new Set()
+  const scan = (value, where) => {
+    if (typeof value === 'string') {
+      const hit = value.match(bad)
+      if (hit) found.add(`${where}: ${value}`)
+    } else if (Array.isArray(value)) value.forEach((v) => scan(v, where))
+    else if (value && typeof value === 'object') Object.values(value).forEach((v) => scan(v, where))
+  }
+  const files = (dir) =>
+    readdirSync(new URL(`../content/${dir}`, import.meta.url), { withFileTypes: true }).flatMap(
+      (entry) =>
+        entry.isDirectory()
+          ? files(`${dir}${entry.name}/`)
+          : entry.name.endsWith('.json') && entry.name !== 'strokes.json' && !dir.startsWith('i18n')
+            ? [`${dir}${entry.name}`]
+            : [],
+    )
+  for (const file of files('')) scan(read(file), file)
+  for (const hit of found) problems.push(`Bentuk kata sifat い mustahil: ${hit}`)
+  console.log(`Bentuk kata sifat い mustahil: ${found.size}.`)
+}
+
 // G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.
 {
   const { stale, stray, given } = checkG44()
