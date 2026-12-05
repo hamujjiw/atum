@@ -1,4 +1,5 @@
 import { stepSessions } from '../../src/domain/pawDrill'
+import { dialogName } from './dialogName.ts'
 import { answerDrill, leaveSummary } from './pawDrill'
 import { expect, test, type Page } from './base'
 import { accountState } from './accounts'
@@ -285,7 +286,11 @@ test('Paw 02: teach, understand, produce, and recall the next day', async ({ pag
           if (q.target === 'person') await expect(ruby).toHaveText('ひと')
           await button(page, word.meaning.id).click()
         } else {
-          await button(page, q.choices[0]!.map(({ meaning }) => meaning.id).join(' / ')).click()
+          await page
+            .getByRole('button', {
+              name: dialogName(q.choices[0]!.map(({ meaning }) => meaning.id)),
+            })
+            .click()
         }
         await check()
         await expect(page.getByRole('status')).not.toContainText('Belum tepat.')

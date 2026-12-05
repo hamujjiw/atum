@@ -272,6 +272,19 @@ def check_paw_vocab(city='kobe'):
                     if bad:
                         print(f'{st["unit"]} cerita: kata belum diajarkan di Paw {bad}: {ln["jp"]}')
                         total += 1
+    # Surat kota itu dibaca dari content/letters.json (disusun build.py), jadi jalankan build.py dulu.
+    stages = {sid for sid, cid in core.STAGE_CITY.items() if cid == city}
+    with open(os.path.join(HERE, '..', '..', '..', 'content', 'letters.json')) as f:
+        letters = json.load(f)['letters']
+    for lt in letters:
+        if lt['stage'] not in stages:
+            continue
+        for sheet in lt['sheets']:
+            for p in sheet['paras']:
+                bad = [i for i in p.get('items', []) if not taught(i)]
+                if bad:
+                    print(f'{lt["id"]} surat: kata belum diajarkan di Paw {bad}: {p["jp"]}')
+                    total += 1
     print(f'Kata Paw {city}: {total} kalimat bermasalah')
     return total
 

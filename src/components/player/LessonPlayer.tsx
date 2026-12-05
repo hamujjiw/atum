@@ -4,6 +4,7 @@ import { ChoiceExercise } from '@/components/exercises/ChoiceExercise'
 import { HintBox } from '@/components/exercises/HintBox'
 import { MatchExercise } from '@/components/exercises/MatchExercise'
 import { OrderExercise } from '@/components/exercises/OrderExercise'
+import { dialogLines, isDialog } from '@/domain/dialog'
 import { capitalFirst } from '@/domain/layoutScale'
 import { kanaListeningQuestion } from '@/domain/exerciseDisplay'
 import { FeedbackAnswer } from './FeedbackAnswer'
@@ -456,6 +457,12 @@ export function LessonPlayer({
             <FeedbackAnswer text={answer} />
           ) : question.type === 'L06' ? (
             capitalFirst(answer)
+          ) : isDialog(answer) ? (
+            dialogLines(answer).map((line, index) => (
+              <span key={index} className={styles.fbAnswerRow}>
+                {line}
+              </span>
+            ))
           ) : (
             mixedParts(answer).map((part, index) =>
               part.jp ? <Jp key={index}>{part.text}</Jp> : part.text,
