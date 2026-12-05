@@ -3,7 +3,7 @@ import { answerDrill, leaveSummary } from './pawDrill'
 import { expect, test, type Page } from './base'
 import { accountState } from './accounts'
 import { gradePaw02Write, paw02, paw02Carriers, paw02Words } from '../../src/domain/paw02'
-import { newSrsItem } from '../../src/domain/srs'
+import { KANJI_READ_LEVEL, newSrsItem } from '../../src/domain/srs'
 
 const path = '/pelajaran/paw-02'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -52,7 +52,8 @@ test('Paw 02 omits ruby on a carrier the learner already knows', async ({ page }
     timesCompleted: 0,
     bestAccuracy: 1,
   }
-  state.srs.items['kanji:国'] = newSrsItem(Date.now())
+  // Furigana kanji hilang setelah tingkat hafalan KANJI_READ_LEVEL (#199).
+  state.srs.items['kanji:国'] = { ...newSrsItem(Date.now()), lvl: KANJI_READ_LEVEL }
   await page.addInitScript((data) => localStorage.setItem('atum:v1', JSON.stringify(data)), state)
   await page.goto(path)
   for (const card of sessions[index]!.cards) {

@@ -3,10 +3,15 @@ import { accountState, seedAccount } from './accounts.ts'
 import { applyPreset, expectNoHorizontalScroll } from './helpers.ts'
 import { play01, session01, teach01 } from './paw01Play.ts'
 import { pawWords } from '../../src/domain/paw01.ts'
-import { pawWordSections, visiblePawWordSections } from '../../src/domain/pawWords.ts'
+import { pawWordCount, pawWordSections, visiblePawWordSections } from '../../src/domain/pawWords.ts'
 import { coursePawWordId } from '../../src/domain/pawCourse.ts'
 import { initialState } from '../../src/services/local/store.ts'
 
+// Jumlah kata tiap kota mengikuti konten, jadi tidak ditulis tetap.
+const cityTotal = (name: string) => pawWordCount(new Set([name]), {}).total
+const okayamaTotal = cityTotal('okayama')
+// Preset Mulai Okayama sudah mengenalkan semua kata N5 (Fukuoka dan Hiroshima).
+const n5Total = pawWordCount(new Set(['fukuoka', 'hiroshima']), {}).total
 const evidence = { completedAt: 1, bestAccuracy: 1, timesCompleted: 1, sessionsDone: 1 }
 const known = { lvl: 1, due: 0, ok: 1, ng: 0, last: 0 }
 const cell = (page: Page, word: string) =>
@@ -106,14 +111,18 @@ test('tab Kata preset Mulai Okayama langsung menampilkan total dan progres kota'
 
   const bar = page.getByRole('progressbar')
   const mochi = page.getByRole('status').filter({ hasText: 'Mochi' })
-  await expect(bar).toHaveAccessibleName('Okayama: 0 dari 420 kata dikenalkan')
+  await expect(bar).toHaveAccessibleName(`Okayama: 0 dari ${okayamaTotal} kata dikenalkan`)
   await expect(city(page, 'Kobe')).toBeDisabled()
-  await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
+  await expect(mochi).toContainText(`${n5Total} kata sudah kamu kumpulkan.`)
   await level(page, 'N5').click()
-  await expect(bar).toHaveAccessibleName('Fukuoka: 498 dari 498 kata dikenalkan')
+  await expect(bar).toHaveAccessibleName(
+    `Fukuoka: ${cityTotal('fukuoka')} dari ${cityTotal('fukuoka')} kata dikenalkan`,
+  )
   await city(page, 'Hiroshima').click()
-  await expect(bar).toHaveAccessibleName('Hiroshima: 473 dari 473 kata dikenalkan')
-  await expect(mochi).toContainText('971 kata sudah kamu kumpulkan.')
+  await expect(bar).toHaveAccessibleName(
+    `Hiroshima: ${cityTotal('hiroshima')} dari ${cityTotal('hiroshima')} kata dikenalkan`,
+  )
+  await expect(mochi).toContainText(`${n5Total} kata sudah kamu kumpulkan.`)
 })
 
 test('Okayama belum tampil di tab Kata sebelum Paw 36 selesai', async ({ page }) => {
@@ -212,7 +221,7 @@ test('tab Kata memilih kota aktif dan membatasi kartu serta progres ke kota pili
   await expect(progress.getByText('Okayama', { exact: true })).toBeVisible()
   await expect(progress.getByText('N4', { exact: true })).toBeVisible()
   await expect(page.getByRole('progressbar')).toHaveAccessibleName(
-    'Okayama: 0 dari 420 kata dikenalkan',
+    `Okayama: 0 dari ${okayamaTotal} kata dikenalkan`,
   )
   await expect(page.getByRole('status').filter({ hasText: 'Mochi' })).toContainText(
     '3 kata sudah kamu kumpulkan.',
