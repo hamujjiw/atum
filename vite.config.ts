@@ -35,5 +35,23 @@ export default defineConfig(({ mode }) => ({
           cssCodeSplit: false,
           rolldownOptions: { output: { codeSplitting: false } },
         }
-      : undefined,
+      : {
+          rolldownOptions: {
+            output: {
+              // Bank soal ujian memuat isi lengkap semua Paw; potongannya terpisah supaya hanya dimuat rute ujian
+              // dan tes penempatan, bukan bersama aplikasi.
+              advancedChunks: {
+                // Hanya modul yang cocok, bukan dependensinya (konten bersama tetap di potongan aplikasi).
+                includeDependenciesRecursively: false,
+                groups: [
+                  {
+                    name: 'paw-full',
+                    test: /src[\\/]domain[\\/]pawCourseFull|content[\\/]paw-(?!0[12])\d\d\.json/,
+                  },
+                  { name: 'exam-bank', test: /src[\\/]screens[\\/]lesson[\\/]pawExam/ },
+                ],
+              },
+            },
+          },
+        },
 }))
