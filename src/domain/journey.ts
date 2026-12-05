@@ -2,6 +2,7 @@ import { citiesOf, cityOfStage, cityStages, HIDDEN_CITIES, stageNumber } from '.
 import type { Course, Item } from './content'
 import { addDays } from './dates'
 import { sessionsForUnits } from './focus'
+import { SIMULATIONS, type SimulationLevel } from './examMode'
 import type { DailyGoal } from './goals'
 import { pawEvidence } from './paw01'
 import { pawsOfCity } from './pawMap'
@@ -188,51 +189,66 @@ export function calendarDays(today: string, weeks = 5): string[] {
   return Array.from({ length: weeks * 7 }, (_, index) => addDays(start, index))
 }
 
-export interface N5Readiness {
-  /** Perkiraan kesiapan materi N5 (0..100). Bukan jaminan lulus ujian resmi. */
+export type ReadinessLevel = SimulationLevel
+
+export interface LevelReadiness {
+  /** Perkiraan kesiapan materi satu level (0..100). Bukan jaminan lulus ujian resmi. */
   percent: number
   pawsDone: number
   pawsTotal: number
   memoryDone: number
   memoryTotal: number
-  /** Nilai terbaik Simulasi N5 (0..100), atau null bila belum pernah dicoba. */
+  /** Nilai terbaik simulasi level itu (0..100), atau null bila belum pernah dicoba. */
   bestSimPercent: number | null
 }
+export type N5Readiness = LevelReadiness
 
-/** Bobot perkiraan kesiapan materi N5: Paw selesai 45%, hafalan SRS (level >= 2) 35%, Simulasi N5 terbaik 20%. */
+/** Bobot perkiraan kesiapan materi: Paw selesai 45%, hafalan SRS (level >= 2) 35%, simulasi terbaik 20%. */
 export const N5_READINESS_WEIGHTS = { paws: 0.45, memory: 0.35, sim: 0.2 } as const
 export const N5_MEMORY_MIN_LEVEL = 2
 
+const READINESS_CITIES: Record<ReadinessLevel, readonly string[]> = {
+  N5: ['fukuoka', 'hiroshima'],
+  N4: ['okayama', 'kobe'],
+}
+
 /**
- * Menghitung perkiraan kesiapan materi N5 dari Paw N5 selesai (Fukuoka + Hiroshima),
- * hafalan SRS kata dan kanji N5 (level >= 2), serta skor terbaik Simulasi N5 (`progress.units['jlpt-n5']`).
- * `materialCoverage` (0..1) adalah cakupan materi N5 yang tampil di bilah tingkat Profil; bagian materi memakai
- * yang lebih tinggi dari itu dan Paw selesai, supaya progres unit lama tidak membuat kesiapan 0% di samping N5 50%.
+ * Perkiraan kesiapan materi satu level dari Paw selesai di kota level itu, hafalan SRS kata dan kanjinya
+ * (level >= 2), serta skor terbaik simulasinya (`progress.units['jlpt-n5']` atau `'jlpt-n4'`). Kota yang
+ * tersembunyi tidak dihitung, sama seperti bilah tingkat di Profil. `materialCoverage` (0..1) adalah cakupan
+ * yang tampil di bilah itu; bagian materi memakai yang lebih tinggi dari itu dan Paw selesai, supaya progres
+ * unit lama tidak membuat kesiapan 0% di samping N5 50%.
  */
-export function n5ReadinessOf(
+export function levelReadinessOf(
+  level: ReadinessLevel,
   progress: ProgressDoc,
   srs: Readonly<Record<string, SrsItem>>,
   dictionary: Readonly<Record<string, Item>>,
   materialCoverage = 0,
-): N5Readiness {
-  const n5Paws = [...pawsOfCity('fukuoka'), ...pawsOfCity('hiroshima')]
-  const pawsTotal = n5Paws.length
-  const pawsDone = n5Paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
+): LevelReadiness {
+  const cities = READINESS_CITIES[level].filter((city) => !HIDDEN_CITIES.includes(city))
+  const paws = cities.flatMap((city) => pawsOfCity(city))
+  const pawsTotal = paws.length
+  const pawsDone = paws.filter((paw) => pawEvidence(progress, 'palm', paw.id)).length
 
-  const wordIds = new Set(
-    pawWordSections
-      .filter((section) => section.city === 'fukuoka' || section.city === 'hiroshima')
-      .flatMap((section) => section.words.map((word) => word.id)),
-  )
+  const sections = pawWordSections.filter((section) => cities.includes(section.city))
+  const wordIds = new Set(sections.flatMap((section) => section.words.map((word) => word.id)))
+  const pawNumbers = new Set(sections.map((section) => section.number))
   const kanjiIds = Object.values(dictionary)
-    .filter((item) => item.type === 'kanji' && (item.jlpt === 'N5' || (item.paw ?? 999) <= 36))
+    .filter(
+      (item) =>
+        item.type === 'kanji' &&
+        (level === 'N5'
+          ? item.jlpt === 'N5' || (item.paw ?? 999) <= SIMULATIONS.N5.last
+          : item.paw !== undefined && pawNumbers.has(item.paw)),
+    )
     .map((item) => item.id)
 
   const memoryIds = [...wordIds, ...kanjiIds]
   const memoryTotal = memoryIds.length
   const memoryDone = memoryIds.filter((id) => (srs[id]?.lvl ?? 0) >= N5_MEMORY_MIN_LEVEL).length
 
-  const simUnit = progress.units['jlpt-n5']
+  const simUnit = progress.units[SIMULATIONS[level].unit]
   const attemptRatios = (simUnit?.attempts ?? []).map((attempt) => attempt.ratio)
   const bestRatio =
     attemptRatios.length > 0
@@ -258,3 +274,11 @@ export function n5ReadinessOf(
     bestSimPercent: clampedSim === null ? null : Math.round(clampedSim * 100),
   }
 }
+
+/** Kesiapan materi N5 (Fukuoka dan Hiroshima). */
+export const n5ReadinessOf = (
+  progress: ProgressDoc,
+  srs: Readonly<Record<string, SrsItem>>,
+  dictionary: Readonly<Record<string, Item>>,
+  materialCoverage = 0,
+) => levelReadinessOf('N5', progress, srs, dictionary, materialCoverage)

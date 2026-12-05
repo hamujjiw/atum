@@ -1385,16 +1385,20 @@ export const t: Strings = {
     n5Readiness: 'Readiness',
     n5Memory: 'Memory',
     n5Sim: 'Simulation',
-    n5ReadinessLabel: (percent: number) => `Estimated N5 material readiness ${percent}%`,
-    n5MemoryLabel: (done: number, total: number) => `N5 memory: ${done} of ${total}`,
-    n5SimLabel: (percent: number | null) =>
-      percent === null ? 'N5 simulation not tried yet' : `Best N5 simulation ${percent}%`,
+    n5ReadinessLabel: (level: string, percent: number) =>
+      `Estimated ${level} material readiness ${percent}%`,
+    n5MemoryLabel: (level: string, done: number, total: number) =>
+      `${level} memory: ${done} of ${total}`,
+    n5SimLabel: (level: string, percent: number | null) =>
+      percent === null
+        ? `${level} simulation not tried yet`
+        : `Best ${level} simulation ${percent}%`,
     n5ReadinessMore: 'Tap for details',
-    n5ReadinessTitle: 'N5 readiness',
-    n5ReadinessHelp: [
-      'Readiness: an estimate from your finished N5 Paws, memory, and best simulation score.',
-      'Memory: N5 words and kanji you already remember in Review.',
-      'Simulation: your best N5 simulation score.',
+    n5ReadinessTitle: (level: string) => `${level} readiness`,
+    n5ReadinessHelp: (level: string) => [
+      `Readiness: an estimate from your finished ${level} Paws, memory, and best simulation score.`,
+      `Memory: ${level} words and kanji you already remember in Review.`,
+      `Simulation: your best ${level} simulation score.`,
       'It’s an estimate from your practice, not a pass guarantee for the official exam.',
     ],
     activityTitle: 'Activity',
