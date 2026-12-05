@@ -133,6 +133,8 @@ def yes_no_flip(a, b):
 
 
 VERBAL_CLASSES = ('verb', 'form', 'adjective')
+# Label gaya bahasa (bentuk biasa Paw 31) bukan pola tata bahasa: dua kalimat santai belum tentu mirip.
+STYLE_PATTERNS = frozenset({'futsuu-v', 'futsuu-adj', 'futsuu-q'})
 
 
 def _entry(key):
@@ -173,7 +175,7 @@ def similar_lines(a, b):
     """G44 poin 2: pengecoh berbagi pola atau kata kerja inti dengan jawabannya, atau kalimat yang sama dengan sangkal,
     kala, atau tanya lain, atau jawaban ya/tidak berlawanan, atau teksnya hampir sama. Berbagi kata benda saja tidak
     cukup (やさいをきったあとで… / じゅんばんになべの…)."""
-    if a.get('pattern') and a.get('pattern') == b.get('pattern'):
+    if a.get('pattern') and a.get('pattern') == b.get('pattern') and a['pattern'] not in STYLE_PATTERNS:
         return True
     if same_core(a, b) or same_sentence(a, b) or yes_no_flip(a, b):
         return True

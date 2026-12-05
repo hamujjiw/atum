@@ -83,6 +83,28 @@ CAS_NOT_STUDENT = L('{that-n}{person}は{student}{copula-janai}', 'Orang itu buk
 CAS_HAND_CUTE = L('{cat}の{hand}は{cute}', 'Tangan kucing itu imut.', 'The cat’s paw is cute.', 'futsuu-adj')
 CAS_AGAIN_MEET = L('{again-adv}{meet-v}', 'Ketemu lagi.', 'Meet again.', 'futsuu-v')
 
+# Pengecoh soal baca/dengar yang sepola atau sekata kerja dengan jawabannya (G44 poin 2: label gaya santai saja
+# tidak membuat dua kalimat mirip).
+CAS_BOUGHT_TEA = L('{tea}を{buy-ta}', 'Beli teh.', 'Bought tea.', 'futsuu-v')
+CAS_SAW_PLUSH = L('{cute}{plushie}を{see-ta}', 'Lihat boneka imut.', 'Saw a cute stuffed toy.', 'futsuu-v')
+CAS_WASH_PLATE = L('{plate}を{wash-v}', 'Mencuci piring.', 'Wash the plates.', 'futsuu-v')
+CAS_WASH_CAT_HAND = L('{cat}の{hand}を{wash-v}', 'Mencuci tangan kucing.', 'Wash the cat’s paws.', 'futsuu-v')
+CAS_LATER_WATCHED = L('{later-adv}{watch-ta}', 'Nonton belakangan, lho.', 'Watched it later, you know.', 'futsuu-v')
+CAS_FRIEND_CAME = L('{friend}が{come-ta}', 'Teman datang, lho.', 'A friend came, you know.', 'futsuu-v')
+CAS_TODAY_BUSY = L('{today}は{busy}', 'Hari ini sibuk.', 'Today is busy.', 'futsuu-adj')
+CAS_TODAY_NOT_FREE = L('{today}は{not-free}', 'Hari ini tidak senggang.', 'Not free today.', 'futsuu-adj')
+CAS_YATAI_AWESOME = L('{this-n}{yatai}、{awesome}ね', 'Warung tenda ini keren, ya.', 'This food stall is amazing, huh.',
+                      'futsuu-adj')
+CAS_RAMEN_TASTY = L('{this-n}{ramen}、{delicious}ね', 'Ramen ini enak, ya.', 'This ramen is tasty, huh.', 'futsuu-adj')
+CAS_HAND_SMALL = L('{cat}の{hand}は{small}', 'Tangan kucing itu kecil.', 'The cat’s paw is small.', 'futsuu-adj')
+CAS_HAND_BIG = L('{cat}の{hand}は{big}', 'Tangan kucing itu besar.', 'The cat’s paw is big.', 'futsuu-adj')
+CAS_TODAY_FREE_Q = L('{today}、{free-time}？', 'Hari ini senggang?', 'Free today?', 'futsuu-q')
+CAS_YES_COME = L('{cas-yes}、{come-v}', 'Iya, datang.', 'Yeah, she is coming.', 'futsuu-v')
+CAS_FRIEND_COME = L('{friend}も{come-v}？', 'Temanmu juga ikut?', 'Is your friend coming too?', 'futsuu-q')
+CAS_GO_YATAI_TODAY = L('{today}、{yatai}へ{go-v}？', 'Hari ini mau pergi ke warung tenda?',
+                       'Going to the food stall today?', 'futsuu-q')
+CAS_WHAT_DID_TODAY = L('{today}、なにを{do-ta}？', 'Hari ini ngapain?', 'What did you do today?', 'futsuu-q')
+
 GROUPS = {
     'casual1': ['hand', 'yatai', 'plushie', 'cute', 'awesome'],
     'casual2': ['cas-yes', 'cas-no', 'copula-da', 'copula-datta', 'copula-janai'],
@@ -99,9 +121,9 @@ PAW31 = P.build([
                   CAS_BOUGHT_PLUSH, CAS_DRANK_TEA),
         {'carrier': '手'},
     ], [
-        understand('fv-listen', 'listen', [CAS_BOUGHT_PLUSH], [CAS_DRANK_TEA], [CAS_SPOKE_FRIEND]),
-        understand('fv-read', 'read', [CAS_WASH_HAND], [CAS_AGAIN_MEET], [CAS_SAW_FIREWORKS]),
-        understand('fv-more', 'read', [CAS_LATER_COME], [CAS_SPOKE_FRIEND], [CAS_BOUGHT_PLUSH]),
+        understand('fv-listen', 'listen', [CAS_BOUGHT_PLUSH], [CAS_BOUGHT_TEA], [CAS_SAW_PLUSH]),
+        understand('fv-read', 'read', [CAS_WASH_HAND], [CAS_WASH_PLATE], [CAS_WASH_CAT_HAND]),
+        understand('fv-more', 'read', [CAS_LATER_COME], [CAS_LATER_WATCHED], [CAS_FRIEND_CAME]),
         P.carrier('carrier-te', 'hand', ['hand', 'eye', 'mouth']),
         P.write('fv-buy-guided', 'futsuu-v', '{cute}{plushie}を{buy-ta}',
                 'Bilang secara santai kamu membeli boneka imut.', 'Say casually that you bought a cute stuffed toy.'),
@@ -116,9 +138,9 @@ PAW31 = P.build([
                   'い-adjectives drop です (かわいい, おいしかった). な-adjectives and nouns take だ, じゃない, だった.',
                   CAS_RAMEN_WAS_TASTY, CAS_RAIN_PAST),
     ], [
-        understand('fa-listen', 'listen', [CAS_RAMEN_WAS_TASTY], [CAS_NOT_BUSY], [CAS_RAIN_PAST]),
-        understand('fa-read', 'read', [CAS_YATAI_TASTY], [CAS_AWESOME], [CAS_NOT_STUDENT]),
-        understand('fa-more', 'read', [CAS_HAND_CUTE], [CAS_YES_FREE], [CAS_NO_NOT_FREE]),
+        understand('fa-listen', 'listen', [CAS_NOT_BUSY], [CAS_TODAY_BUSY], [CAS_TODAY_NOT_FREE]),
+        understand('fa-read', 'read', [CAS_YATAI_TASTY], [CAS_YATAI_AWESOME], [CAS_RAMEN_TASTY]),
+        understand('fa-more', 'read', [CAS_HAND_CUTE], [CAS_HAND_SMALL], [CAS_HAND_BIG]),
         P.write('fa-ramen-guided', 'futsuu-adj', '{yesterday}の{ramen}は{was-tasty}',
                 'Bilang secara santai ramen kemarin enak.', 'Say casually that yesterday’s ramen was delicious.'),
         P.write('fa-rain-guided', 'futsuu-adj', '{yesterday}は{rain}{copula-datta}',
@@ -131,8 +153,8 @@ PAW31 = P.build([
                   'Ask casually by raising intonation without か (あした、ひま？). Reply: うん (yeah) / ううん (nah).',
                   CAS_FREE_Q, CAS_GO_YATAI),
     ], [
-        understand('fq-listen', 'listen', [CAS_FREE_Q, CAS_YES_FREE], [CAS_FREE_Q, CAS_NO_NOT_FREE], [CAS_GO_YATAI]),
-        understand('fq-read', 'read', [CAS_SISTER_COME, CAS_NO_COME], [CAS_GO_YATAI, CAS_YES_GO], [CAS_WHAT_DID]),
+        understand('fq-listen', 'listen', [CAS_FREE_Q, CAS_YES_FREE], [CAS_FREE_Q, CAS_NO_NOT_FREE], [CAS_TODAY_FREE_Q, CAS_YES_FREE]),
+        understand('fq-read', 'read', [CAS_SISTER_COME, CAS_NO_COME], [CAS_SISTER_COME, CAS_YES_COME], [CAS_FRIEND_COME, CAS_NO_COME]),
         P.write('fq-free-guided', 'futsuu-q', '{tomorrow}{free-time}？',
                 'Tanya temanmu secara santai: besok senggang?', 'Ask your friend casually: free tomorrow?'),
         P.write('fq-what-guided', 'futsuu-q', '{yesterday}なにを{do-ta}？',
@@ -140,8 +162,8 @@ PAW31 = P.build([
         match('time-adv-words', GROUPS['time-adv']),
     ]),
     step('four', 'Ngobrol santai sepulang kerja di yatai', 'Casual chat at a food stall after work', [], [
-        understand('mix-listen', 'listen', [CAS_GO_YATAI, CAS_YES_GO], [CAS_GO_YATAI, CAS_NO_GO], [CAS_SISTER_COME]),
-        understand('mix-read', 'read', [CAS_WHAT_DID, CAS_WATCH_MOVIE], [CAS_YATAI_TASTY], [CAS_HAND_CUTE]),
+        understand('mix-listen', 'listen', [CAS_GO_YATAI, CAS_YES_GO], [CAS_GO_YATAI, CAS_NO_GO], [CAS_GO_YATAI_TODAY, CAS_YES_GO]),
+        understand('mix-read', 'read', [CAS_WHAT_DID, CAS_WATCH_MOVIE], [CAS_WHAT_DID, CAS_SAW_FIREWORKS], [CAS_WHAT_DID_TODAY, CAS_WATCH_MOVIE]),
         P.write('fv-transfer', 'futsuu-v', '{friend}と{speak-ta}',
                 'Bilang secara santai kamu berbicara dengan teman.', 'Say casually that you talked with a friend.'),
         P.write('fa-transfer', 'futsuu-adj', '{cat}の{hand}は{cute}',
@@ -156,7 +178,7 @@ PAW31 = P.build([
                 'Bilang secara santai hari ini tidak sibuk.', 'Say casually that today is not busy.'),
         P.write('palm-fq', 'futsuu-q', '{tomorrow}{yatai}へ{go-v}？',
                 'Tanya temanmu secara santai apakah besok pergi ke warung tenda.', 'Ask casually if they are going to the food stall tomorrow.'),
-        understand('palm-listen', 'listen', [CAS_SISTER_COME, CAS_NO_COME], [CAS_FREE_Q, CAS_YES_FREE], [CAS_AWESOME]),
+        understand('palm-listen', 'listen', [CAS_SISTER_COME, CAS_NO_COME], [CAS_SISTER_COME, CAS_YES_COME], [CAS_FRIEND_COME, CAS_NO_COME]),
     ]),
     step('review', 'Ingat lagi', 'Recall it', [], [
         P.write('review-fv', 'futsuu-v', '{cute}{plushie}を{buy-ta}',
@@ -165,7 +187,7 @@ PAW31 = P.build([
                 'Bilang secara santai kemarin hujan.', 'Say casually that it was rainy yesterday.'),
         P.write('review-fq', 'futsuu-q', '{tomorrow}{free-time}？',
                 'Tanya temanmu secara santai: besok senggang?', 'Ask your friend casually: free tomorrow?'),
-        understand('review-listen', 'listen', [CAS_FREE_Q, CAS_NO_NOT_FREE], [CAS_FREE_Q, CAS_YES_FREE], [CAS_RAMEN_WAS_TASTY]),
+        understand('review-listen', 'listen', [CAS_FREE_Q, CAS_NO_NOT_FREE], [CAS_FREE_Q, CAS_YES_FREE], [CAS_TODAY_FREE_Q, CAS_NO_NOT_FREE]),
         *(match(f'review-words-{name}', words) for name, words in GROUPS.items()),
     ]),
 ])

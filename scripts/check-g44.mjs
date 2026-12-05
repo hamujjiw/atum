@@ -174,6 +174,8 @@ function yesNoFlip(a, b, index) {
 }
 
 const VERBAL_CLASSES = new Set(['verb', 'form', 'adjective'])
+/** Label gaya bahasa (bentuk biasa Paw 31) bukan pola tata bahasa. */
+const STYLE_PATTERNS = new Set(['futsuu-v', 'futsuu-adj', 'futsuu-q'])
 
 /** Kata kerja, bentuk, dan kata sifat kalimat: kuncinya dan dua huruf awal bacaannya (たべます/たべた sama). */
 function coreStems(line, index) {
@@ -209,7 +211,7 @@ function sameSentence(a, b) {
  */
 export const similarLines = (a, b, index) =>
   Boolean(
-    (a.pattern && a.pattern === b.pattern) ||
+    (a.pattern && a.pattern === b.pattern && !STYLE_PATTERNS.has(a.pattern)) ||
     (index && sameCore(a, b, index)) ||
     sameSentence(a, b) ||
     similarText(a.jp, b.jp) ||
