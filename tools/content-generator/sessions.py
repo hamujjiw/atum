@@ -14,6 +14,7 @@ import math
 import os
 import re
 
+from ejaan import display, kana_of
 from pawkit import KNOWN, KNOWN_SPELLINGS, NAMES, TEMPLATES, text
 from pawkit import hira as hira_of
 
@@ -56,7 +57,7 @@ def has_clip(jp):
     """Teks ini akan punya rekaman. Ditentukan aturan, bukan isi src/assets/voice/index.json, supaya `npm run voice`
     tidak diam-diam mengubah soal hasil generator (fd7145f8): kata satu suku kata sengaja tanpa klip (isSilent di
     voice.ts), sisanya direkam `npm run voice`, dan check:content memperingatkan teks yang belum punya klip."""
-    return bool(jp) and len(SILENT_CHARS.sub('', jp)) > 1
+    return bool(jp) and len(SILENT_CHARS.sub('', kana_of(jp))) > 1
 
 
 def has_slow_clip(jp):
@@ -556,12 +557,19 @@ def answer_variants(item, paw):
 _TOKENS_CACHE = {}
 
 
+def shown(word, pool):
+    """Ejaan kata di soal sesi Paw yang sedang disusun (Pedoman G45), sama dengan ejaannya di kalimat."""
+    return display(word, pool.current or 0, KNOWN_SPELLINGS.get(word['key'], []))
+
+
 def tokens_of(line):
     cache_key = (line['jp'], tuple(line['words']))
     cached = _TOKENS_CACHE.get(cache_key)
     if cached is not None:
         return cached
-    forms = sorted({KNOWN[k]['jp'] for k in line['words'] if k in KNOWN}, key=len, reverse=True)
+    forms = sorted({form for k in line['words'] if k in KNOWN
+                    for form in [KNOWN[k]['jp'], *KNOWN[k].get('spellings', []), *KNOWN_SPELLINGS.get(k, [])]},
+                   key=len, reverse=True)
     jp, out, buffer, index = line['jp'], [], '', 0
     while index < len(jp):
         form = next((f for f in forms if jp.startswith(f, index)), None)
@@ -1116,7 +1124,7 @@ class Builder:
         return made
 
     def question(self, kind, item, is_word, pool, paw, step, shift):
-        jp, meaning = item['jp'], item['meaning']
+        jp, meaning = (shown(item, pool) if is_word else item['jp']), item['meaning']
         words = [item['key']] if is_word else list(item['words'])
         sig = (kind, jp) if not is_word else (kind, 'w', jp)
         base = {'kind': 'drill', 'type': kind, 'words': words, 'sig': sig}
@@ -1161,8 +1169,10 @@ class Builder:
             if kind in ('L03', 'L02'):
                 return {**base, 'jp': jp, 'choices': [meaning, *[o['meaning'] for o in others[:2]]], 'answer': 0}
             if kind == 'L02j':
-                return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
-            return {**base, 'meaning': meaning, 'choices': [jp, *[o['jp'] for o in others[:2]]], 'answer': 0}
+                return {**base, 'type': 'L02', 'jp': jp, 'choices': [jp, *[shown(o, pool) if is_word else o['jp']
+                                                                           for o in others[:2]]], 'answer': 0}
+            return {**base, 'meaning': meaning, 'choices': [jp, *[shown(o, pool) if is_word else o['jp']
+                                                                  for o in others[:2]]], 'answer': 0}
         if is_word:
             return None
         if kind == 'L06j':
@@ -1204,7 +1214,7 @@ class Builder:
         item_jp = item['jp']
         recent = []
         for w in pool.sorted_words():
-            wjp = w['jp']
+            wjp = shown(w, pool)
             if wjp in tok_set or wjp in item_jp or w['meaning']['id'] in meanings:
                 continue
             if wjp.isascii() and any(c.isalpha() for c in wjp):
