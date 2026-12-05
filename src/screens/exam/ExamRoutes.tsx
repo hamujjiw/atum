@@ -4,11 +4,13 @@ import type { ExamReward } from '@/components/exam/ExamFx'
 import { ExamMode } from '@/components/exam/ExamMode'
 import {
   attemptOf,
-  n5PawProgress,
   setFor,
-  SIMULATION_UNIT,
+  SIMULATIONS,
+  simulationPawProgress,
+  simulationReleased,
   simulationSections,
   simulationState,
+  type SimulationLevel,
 } from '@/domain/examMode'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
@@ -19,39 +21,44 @@ import { t } from '@/strings'
 const back = '/ujian/jlpt'
 
 /**
- * Simulasi N5. Percobaan resmi menentukan kelulusan (total ≥ 70% dan tiap bagian ≥ 55%) dan berjeda 24 jam setelah
- * gagal; selain itu percobaan menjadi latihan. Keduanya masuk riwayat. Set soal dipakai bergiliran per percobaan.
+ * Simulasi JLPT satu level. Percobaan resmi menentukan kelulusan (total ≥ 70% dan tiap bagian ≥ 55%) dan berjeda
+ * 24 jam setelah gagal; selain itu percobaan menjadi latihan. Keduanya masuk riwayat. Set soal dipakai bergiliran
+ * per percobaan.
  */
-export function SimulationRoute() {
+export function SimulationRoute({ level }: { level: SimulationLevel }) {
   const navigate = useNavigate()
   const { progress } = useAppState()
   const admin = useAdmin()
-  const content = useAsync(() => contentService.getSimulation(), [])
+  const { unit, badge } = SIMULATIONS[level]
+  const content = useAsync(() => contentService.getSimulation(level), [level])
   // Dibekukan saat dibuka: percobaan yang tersimpan di akhir tidak mengubah ujian yang sedang tampil.
-  const [state] = useState(() => simulationState(progress.units[SIMULATION_UNIT], Date.now()))
+  const [state] = useState(() => simulationState(progress.units[unit], Date.now()))
   const [reward, setReward] = useState<ExamReward | null>(null)
   const set = content.data ? setFor(content.data.sets, state.attempts.length) : undefined
   const sections = useMemo(
     () => (content.data ? simulationSections(content.data, state.attempts.length) : []),
     [content.data, state.attempts.length],
   )
-  if (!admin && !n5PawProgress(progress).unlocked) return <Navigate to={back} replace />
+  if (!admin && !simulationPawProgress(progress, level).unlocked)
+    return <Navigate to={back} replace />
   if (!sections.length || !set) return null
+  const title = t.exam.simTitle(level)
   return (
     <ExamMode
-      title={state.official ? t.exam.simTitle : `${t.exam.simTitle} · ${t.exam.practice}`}
+      title={state.official ? title : `${title} · ${t.exam.practice}`}
       sections={sections}
+      resultTitle={t.exam.simResultTitle(level)}
       practice={!state.official}
       reward={reward}
       onExit={() => navigate(back)}
       onFinished={(scores) =>
         void progressService
-          .completeSimulation(attemptOf(set.id, state.official, scores, Date.now()))
+          .completeSimulation(attemptOf(set.id, state.official, scores, Date.now()), level)
           .then((outcome) => {
             if (outcome && (outcome.kobanGained > 0 || outcome.badges.length > 0))
               setReward({
                 koban: outcome.kobanGained,
-                badge: outcome.badges.includes('lulus-simulasi-n5') ? 'lulus-simulasi-n5' : null,
+                badge: outcome.badges.includes(badge) ? badge : null,
               })
           })
       }
@@ -59,10 +66,11 @@ export function SimulationRoute() {
   )
 }
 
-/** Contoh soal: selalu terbuka, tanpa waktu dan tanpa nilai. */
-export function SampleRoute() {
+/** Contoh soal: selalu terbuka (level yang sudah rilis), tanpa waktu dan tanpa nilai. */
+export function SampleRoute({ level }: { level: SimulationLevel }) {
   const navigate = useNavigate()
-  const content = useAsync(() => contentService.getSimulation(), [])
+  const admin = useAdmin()
+  const content = useAsync(() => contentService.getSimulation(level), [level])
   const sections = useMemo(
     () =>
       content.data
@@ -70,6 +78,7 @@ export function SampleRoute() {
         : [],
     [content.data],
   )
+  if (!admin && !simulationReleased(level)) return <Navigate to={back} replace />
   if (!sections.length) return null
   return (
     <ExamMode title={t.exam.sampleTitle} sections={sections} sample onExit={() => navigate(back)} />
