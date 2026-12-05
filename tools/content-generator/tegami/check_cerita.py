@@ -16,6 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 
+import glob  # noqa: E402
+import json  # noqa: E402
 import re  # noqa: E402
 
 import build  # noqa: E402
@@ -201,6 +203,79 @@ def check_city(city, label):
     return total
 
 
+# Kata Paw 1 sampai 84 (bentuk kana dan tulisannya). Obrolan dan cerita Kobe baru terbuka bagi pengguna Paw sesudah
+# semua Paw Kobe tuntas, jadi setiap kata di naskahnya harus kata Paw sampai Paw 84, bukan kata kurikulum lama.
+GODAN = {'い': 'う', 'き': 'く', 'ぎ': 'ぐ', 'し': 'す', 'ち': 'つ', 'に': 'ぬ', 'び': 'ぶ', 'み': 'む', 'り': 'る'}
+# Ungkapan yang tersusun dari kata Paw tapi tercatat sebagai satu butir lama.
+PAW_PHRASES = {'vocab:arigatou', 'vocab:iidesune', 'vocab:issho', 'vocab:tasukatta', 'vocab:genkidene'}
+
+
+def paw_words(last=84):
+    words = set()
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), 'content')
+    for path in glob.glob(os.path.join(root, 'paw-[0-9]*.json')):
+        paw = json.load(open(path))
+        if int(paw['id'][4:]) <= last:
+            for w in paw['words']:
+                words.update([w['jp'], *w.get('spellings', [])])
+    return words
+
+
+def forms(text):
+    """Bentuk kamus yang mungkin dari bentuk ます, です, atau kata benda + する."""
+    out = {text, text + 'する'}
+    if text.endswith('ます'):
+        stem = text[:-2]
+        out.add(stem + 'る')
+        if stem and stem[-1] in GODAN:
+            out.add(stem[:-1] + GODAN[stem[-1]])
+        if stem.endswith('し'):
+            out.add(stem[:-1] + 'する')
+    if text.endswith('です'):
+        out.add(text[:-2])
+    return out
+
+
+def check_paw_vocab(city='kobe'):
+    """Setiap kata di obrolan dan cerita kota itu harus kata Paw sampai Paw 84."""
+    known = paw_words()
+
+    def taught(item):
+        if not item.startswith('vocab:') or item in PAW_PHRASES:
+            return True
+        it = core.ITEMS.get(item, {})
+        cands = set()
+        for text in (it.get('jp', ''), it.get('audioText', '')):
+            if text:
+                cands |= forms(text) | forms(core.kana_of(text))
+        return bool(cands & known) or any(len(c) >= 3 and k.startswith(c) for c in cands for k in known)
+
+    units = [u for u in core.UNITS if core.UNIT_CITY[u] == city]
+    total = 0
+    for c in core.CHATS:
+        if c['unit'] in units:
+            sents = [(t['prompt']['jp'], None) for t in c['turns']]
+            for t in c['turns']:
+                sents += [(x, None) for x in t['choices']]
+            for jp, _ in sents:
+                sent = next((x for x in core.ALL_SENTS if x.jp == jp), None)
+                items = sent.items if sent else [i for t in core.tokenize(jp) for i in [core.DICT[t].get('item')] if i]
+                bad = [i for i in items if not taught(i)]
+                if bad:
+                    print(f'{c["unit"]} obrolan: kata belum diajarkan di Paw {bad}: {jp}')
+                    total += 1
+    for st in core.STORIES:
+        if st['unit'] in units:
+            for p in st['panels']:
+                for ln in p['lines']:
+                    bad = [i for i in ln['items'] if not taught(i)]
+                    if bad:
+                        print(f'{st["unit"]} cerita: kata belum diajarkan di Paw {bad}: {ln["jp"]}')
+                        total += 1
+    print(f'Kata Paw {city}: {total} kalimat bermasalah')
+    return total
+
+
 if __name__ == '__main__':
     total = 0
     for stories, units in ((cerita_okayama.STORIES, UNITS), (cerita_kobe.STORIES, KOBE_STORIES)):
@@ -214,5 +289,6 @@ if __name__ == '__main__':
     total += check_chats()
     total += check_city('fukuoka', 'Fukuoka')
     total += check_city('hiroshima', 'Hiroshima')
+    total += check_paw_vocab('kobe')
     print('Total masalah:', total)
     sys.exit(1 if total else 0)
