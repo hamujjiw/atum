@@ -1,7 +1,7 @@
 # Naskah obrolan kucing Kobe, unit pertama tiap tahap (ritme PRD Tegami 5.3: k4-u1, u3, ..., u15).
 # Aturannya sama dengan mnn1/chats.py: satu tempat, satu peran lawan bicara, giliran saling menyambung, dan
 # setiap kalimat diambil persis dari pelajaran sampai unit itu (said()), jadi rekamannya sudah ada.
-# Belum dipasang ke build.py (langkah B14); periksa dengan python3 tools/content-generator/tegami/check_cerita.py.
+# Dipasang di build.py; periksa dengan python3 tools/content-generator/tegami/check_cerita.py.
 from core import *
 
 chat('k4-u1', 'rumah',
