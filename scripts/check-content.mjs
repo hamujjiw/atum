@@ -604,16 +604,52 @@ const blueprint = checkCities()
         if (!known.has(tag)) problems.push(`${file} ${question.id}: tag "${tag}" tidak dikenal app`)
 }
 
+// Bentuk kata sifat い yang mustahil (ながいかった, ながいくない): akhiran lampau/sangkal ditempel ke bentuk kamus.
+// かわいかった tetap benar karena bentuk kamusnya かわいい.
+{
+  const adjectives = new Set()
+  for (const name of readdirSync(new URL('../content/', import.meta.url)))
+    if (/^paw-\d+\.json$/.test(name))
+      for (const word of read(name).words ?? [])
+        if (word.jp?.length > 1 && word.jp.endsWith('い')) adjectives.add(word.jp)
+  for (const item of itemList)
+    if (item.type === 'vocab' && item.jp?.length > 1 && item.jp.endsWith('い'))
+      adjectives.add(item.jp)
+  const bad = new RegExp(`(${[...adjectives].join('|')})(かった|くない|くなかった)`)
+  const found = new Set()
+  const scan = (value, where) => {
+    if (typeof value === 'string') {
+      const hit = value.match(bad)
+      if (hit) found.add(`${where}: ${value}`)
+    } else if (Array.isArray(value)) value.forEach((v) => scan(v, where))
+    else if (value && typeof value === 'object') Object.values(value).forEach((v) => scan(v, where))
+  }
+  const files = (dir) =>
+    readdirSync(new URL(`../content/${dir}`, import.meta.url), { withFileTypes: true }).flatMap(
+      (entry) =>
+        entry.isDirectory()
+          ? files(`${dir}${entry.name}/`)
+          : entry.name.endsWith('.json') && entry.name !== 'strokes.json' && !dir.startsWith('i18n')
+            ? [`${dir}${entry.name}`]
+            : [],
+    )
+  for (const file of files('')) scan(read(file), file)
+  for (const hit of found) problems.push(`Bentuk kata sifat い mustahil: ${hit}`)
+  console.log(`Bentuk kata sifat い mustahil: ${found.size}.`)
+}
+
 // G44 (Pedoman): soal cacat tidak pernah boleh lolos, di kota mana pun dan tanpa pengecualian Cetak Biru.
 {
-  const { stale, stray } = checkG44()
+  const { stale, stray, given } = checkG44()
   const label = (q) => `${q.pawId} ${q.step}#${q.session + 1} ${q.exercise.key}`
   for (const q of stale)
     problems.push(`G44 soal isian materi lama (lebih dari 6 Paw sebelumnya): ${label(q)}`)
   for (const q of stray)
     problems.push(`G44 pengecoh tidak mirip jawaban: ${label(q)} (${q.pair.join(' / ')})`)
+  for (const q of given)
+    problems.push(`G44 jawaban ketahuan dari satu kata: ${label(q)} (${q.reason})`)
   console.log(
-    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip.`,
+    `Pemeriksaan G44: ${stale.length} soal isian lama, ${stray.length} pengecoh tidak mirip, ${given.length} jawaban ketahuan dari satu kata.`,
   )
 }
 

@@ -21,5 +21,16 @@ const teaching = <Step extends Parameters<typeof stepSessions>[0]>(
 export const pawTeaching = [
   ...teaching(paw01.id, paw01.steps, pawStepWordIds),
   ...teaching(paw02.id, paw02.steps, paw02StepItemIds),
-  ...pawCourse.flatMap((paw) => teaching(paw.id, paw.steps, coursePawStepItemIds)),
+  // Indeks ringkas tidak membawa soal; sesinya cukup untuk kartu yang dikenalkan.
+  ...pawCourse.flatMap((paw) =>
+    teaching(
+      paw.id,
+      paw.steps.map((step) => ({
+        ...step,
+        exercises: [],
+        sessions: step.sessions.map(({ cards }) => ({ cards, exercises: [] })),
+      })),
+      coursePawStepItemIds,
+    ),
+  ),
 ]

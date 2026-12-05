@@ -1,0 +1,43 @@
+"""Indeks ringkas Paw 03 ke atas (content/paw-index.json) untuk peta, kata, dan langkah Paw.
+
+Aplikasi memuat indeks ini sejak awal; isi soal lengkap tiap Paw (content/paw-NN.json) baru dimuat saat Paw itu
+dibuka. Indeks tidak membawa soal, contoh kartu pola, dan penjelasan pola.
+"""
+import json
+import os
+import re
+
+
+def _card(card):
+    if 'pattern' in card:
+        return {'pattern': card['pattern'], 'title': card['title']}
+    return card
+
+
+def summary(paw):
+    return {
+        **{key: paw[key] for key in ('id', 'prev', 'title', 'words', 'carriers', 'patterns')},
+        'steps': [{
+            'key': step['key'],
+            'title': step['title'],
+            'cards': [_card(card) for card in step['cards']],
+            'sessions': [{'cards': [_card(card) for card in session['cards']]}
+                         for session in step.get('sessions', [])],
+        } for step in paw['steps']],
+    }
+
+
+def write_index(root):
+    names = sorted(name for name in os.listdir(root) if re.fullmatch(r'paw-\d+\.json', name) and int(name[4:-5]) >= 3)
+    paws = []
+    for name in names:
+        with open(os.path.join(root, name), encoding='utf-8') as file:
+            paws.append(summary(json.load(file)))
+    with open(os.path.join(root, 'paw-index.json'), 'w', encoding='utf-8') as file:
+        json.dump({'paws': paws}, file, ensure_ascii=False, indent=2)
+        file.write('\n')
+    return len(paws)
+
+
+if __name__ == '__main__':
+    print(write_index(os.path.join(os.path.dirname(__file__), '..', '..', 'content')), 'Paw ke content/paw-index.json')

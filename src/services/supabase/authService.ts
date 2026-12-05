@@ -102,7 +102,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
       return error ? failure(error) : OK
     },
 
-    async signUpWithEmail(name, email, password) {
+    async signUpWithEmail(name, email, password, returnTo) {
       await sync.handover()
       const { data, error } = await supabase.auth.signUp({
         email,
@@ -110,7 +110,7 @@ export function createCloudAuth(supabase: SupabaseClient): AuthService {
         // Bahasa disimpan di akun supaya email Supabase (konfirmasi, atur ulang sandi) memakai bahasa yang sama.
         options: {
           data: { full_name: name, locale: localeService.locale },
-          emailRedirectTo: callbackUrl('/belajar'),
+          emailRedirectTo: callbackUrl(returnTo),
         },
       })
       if (error) return failure(error)

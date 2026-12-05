@@ -2,7 +2,8 @@ import type { ChoiceQuestionL02, ChoiceQuestionL03, ExamContent, Question } from
 import type { ExamQuestion, ExamSection } from '@/domain/examMode'
 import { gradePawWrite, paw01, pawCorrection, pawLine, type Write } from '@/domain/paw01'
 import { gradePaw02Write, paw02, paw02Example, type Paw02Write } from '@/domain/paw02'
-import { gradeCoursePawWrite, pawCourse, type CoursePawWrite } from '@/domain/pawCourse'
+import { gradeCoursePawWrite, type CoursePawWrite } from '@/domain/pawCourse'
+import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
 import { localeService } from '@/services/local/localeService'
 import {
   allPawStageExams,

@@ -390,6 +390,7 @@ export const t: Strings = {
     showRomaji: 'Show romaji',
     notAvailable: 'This lesson is still being prepared',
     loadFailed: 'The lesson couldn’t load.',
+    offline: 'This Paw needs internet the first time you open it.',
   },
 
   reward: {
@@ -1112,7 +1113,7 @@ export const t: Strings = {
     jlptMeta: 'N5 to N3',
     jlptOpen: 'Choose a level',
     jlptLevelLabel: 'JLPT level',
-    jlptBody: 'Same format as JLPT N5: vocabulary, grammar and reading, then listening.',
+    jlptBody: 'A short version of JLPT N5: vocabulary, grammar and reading, then listening.',
     jlptSoon: (level: string) => `${level} simulation is coming soon.`,
     sampleTitle: 'Sample questions',
     sampleMeta: (count: number) => `${count} questions · not scored`,
@@ -1278,6 +1279,7 @@ export const t: Strings = {
   homeCheck: {
     cardTitle: 'Study at home',
     cardStart: 'Check what I learned',
+    cardSoon: 'Coming soon',
     book: 'Paw books (PDF)',
     title: 'Check what I learned',
     steps: [
@@ -1290,7 +1292,8 @@ export const t: Strings = {
     levelLocked: 'Opens once every N5 Paw is done',
     next: 'Continue',
     pickTitle: 'Which Paws have you studied?',
-    group: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    group: (stage: number) => `Stage ${stage}`,
+    cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     tags: { app: 'Done in app', home: 'Passed at home', wait: 'Try again tomorrow' },
     summary: (questions: number, listen: number, read: number, write: number) =>
@@ -1319,7 +1322,8 @@ export const t: Strings = {
     guestBody:
       'Paw Book PDFs are free once you sign in. Nothing is sent to the server when you download.',
     guestCta: 'Sign in or create account',
-    stageGroup: (city: string, stage: number) => `${city} · Stage ${stage}`,
+    stageGroup: (stage: number) => `Stage ${stage}`,
+    cityLabel: 'Choose a city',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     download: 'Download PDF',
     downloading: 'Preparing...',

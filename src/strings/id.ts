@@ -407,6 +407,7 @@ export const t = {
     showRomaji: 'Lihat romaji',
     notAvailable: 'Konten pelajaran ini sedang disiapkan',
     loadFailed: 'Pelajaran gagal dimuat.',
+    offline: 'Paw ini butuh internet saat pertama dibuka.',
   },
 
   reward: {
@@ -1139,7 +1140,7 @@ export const t = {
     jlptMeta: 'N5 sampai N3',
     jlptOpen: 'Pilih level',
     jlptLevelLabel: 'Level JLPT',
-    jlptBody: 'Format mirip JLPT N5: kosakata, tata bahasa dan membaca, lalu mendengar.',
+    jlptBody: 'Versi ringkas JLPT N5: kosakata, tata bahasa dan membaca, lalu mendengar.',
     jlptSoon: (level: string) => `Simulasi ${level} segera hadir.`,
     sampleTitle: 'Contoh soal',
     sampleMeta: (count: number) => `${count} soal · tanpa nilai`,
@@ -1306,6 +1307,7 @@ export const t = {
   homeCheck: {
     cardTitle: 'Belajar di rumah',
     cardStart: 'Cek hasil belajar',
+    cardSoon: 'Segera hadir',
     book: 'Buku Paw (PDF)',
     title: 'Cek hasil belajar',
     steps: [
@@ -1318,7 +1320,8 @@ export const t = {
     levelLocked: 'Terbuka setelah semua Paw N5 tuntas',
     next: 'Lanjut',
     pickTitle: 'Paw mana yang sudah kamu pelajari?',
-    group: (city: string, stage: number) => `${city} · Tahap ${stage}`,
+    group: (stage: number) => `Tahap ${stage}`,
+    cityLabel: 'Pilih kota',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     tags: { app: 'Lewat app', home: 'Lolos dari rumah', wait: 'Coba lagi besok' },
     summary: (questions: number, listen: number, read: number, write: number) =>
@@ -1347,7 +1350,8 @@ export const t = {
     guestBody:
       'Buku Paw PDF gratis untuk pengguna yang sudah masuk akun. Tidak ada data yang dikirim ke server saat mengunduh.',
     guestCta: 'Masuk atau buat akun',
-    stageGroup: (city: string, stage: number) => `${city} · Tahap ${stage}`,
+    stageGroup: (stage: number) => `Tahap ${stage}`,
+    cityLabel: 'Pilih kota',
     pawLabel: (paw: number, title: string) => `Paw ${paw} · ${title}`,
     download: 'Unduh PDF',
     downloading: 'Menyiapkan...',

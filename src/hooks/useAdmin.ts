@@ -1,4 +1,4 @@
-import { demoEnabled } from '@/demo/applyPreset'
+import { demoBuild, demoEnabled } from '@/demo/applyPreset'
 import { adminOpen } from '@/domain/adminAccess'
 import { useAppState } from './useAppState'
 
@@ -17,4 +17,13 @@ export function useDemoTools(): boolean {
 export function useAdminDemo(): boolean {
   const { auth, demo } = useAppState()
   return demo.admin === true && !auth.uid
+}
+
+/**
+ * Belajar di rumah dan Buku Paw sedang dikunci (keputusan pemilik 5 Desember 2026): terbuka untuk admin dan build
+ * demo saja. Sengaja tanpa `?demo=1`, yang bisa dipasang pengunjung di build produksi.
+ */
+export function useHomeLearningOpen(): boolean {
+  const admin = useAdmin()
+  return admin || demoBuild
 }

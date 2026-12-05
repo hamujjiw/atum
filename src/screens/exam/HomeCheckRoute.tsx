@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
+import { Segmented } from '@/components/app/Segmented'
 import { ExamMode } from '@/components/exam/ExamMode'
 import { Button, Icon, IconButton } from '@/components/ui'
 import { citiesOf } from '@/domain/city'
@@ -14,7 +15,7 @@ import {
   pawNumberOf,
   type HomeLevel,
 } from '@/domain/homeCheck'
-import { allMapPaws } from '@/domain/pawMap'
+import { allMapPaws, nextIncompletePawId, type PawMapCity } from '@/domain/pawMap'
 import { useAdmin } from '@/hooks/useAdmin'
 import { useAppState } from '@/hooks/useAppState'
 import { cx } from '@/lib/cx'
@@ -68,6 +69,7 @@ export function HomeCheckRoute() {
   const [step, setStep] = useState<'level' | 'pick' | 'test'>('level')
   const [level, setLevel] = useState<HomeLevel>('N5')
   const [picked, setPicked] = useState<string[]>([])
+  const [chosenCity, setChosenCity] = useState<PawMapCity | null>(null)
   const [verdicts, setVerdicts] = useState<Verdicts | null>(null)
   const attempt = useMemo(
     () =>
@@ -200,37 +202,52 @@ export function HomeCheckRoute() {
     setPicked((list) =>
       list.includes(pawId) ? list.filter((id) => id !== pawId) : [...list, pawId],
     )
+  const groups = homeGroups(course, level)
+  const cities = [...new Set(groups.map((group) => group.city))]
+  // Bawaannya kota yang sedang dijalani: kota pertama yang masih punya Paw belum lulus.
+  const city =
+    chosenCity && cities.includes(chosenCity)
+      ? chosenCity
+      : (cities.find((entry) => nextIncompletePawId(progress, entry)) ?? cities.at(-1))
   return (
     <div className={styles.screen}>
       {header}
       <main className={styles.main}>
-        <h1 className={styles.title}>{t.homeCheck.pickTitle}</h1>
-        {homeGroups(course, level).map((group) => (
-          <fieldset key={`${group.city}-${group.stage}`} className={styles.group}>
-            <legend className={styles.groupTitle}>
-              {t.homeCheck.group(cityName(group.city), group.stage)}
-            </legend>
-            {group.paws.map((pawId) => {
-              const state = admin ? 'open' : homePawState(progress, pawId, now)
-              return (
-                <label key={pawId} className={cx(styles.paw, state !== 'open' && styles.pawOff)}>
-                  <input
-                    type="checkbox"
-                    checked={picked.includes(pawId)}
-                    disabled={state !== 'open'}
-                    onChange={() => toggle(pawId)}
-                  />
-                  <span className={styles.pawName}>
-                    {t.homeCheck.pawLabel(pawNumberOf(pawId), pawTitle(pawId))}
-                  </span>
-                  {state !== 'open' && (
-                    <span className={styles.tag}>{t.homeCheck.tags[state]}</span>
-                  )}
-                </label>
-              )
-            })}
-          </fieldset>
-        ))}
+        <h1 className={cx(styles.title, styles.pickTitle)}>{t.homeCheck.pickTitle}</h1>
+        {cities.length > 1 && city && (
+          <Segmented<PawMapCity>
+            label={t.homeCheck.cityLabel}
+            value={city}
+            options={cities.map((value) => ({ value, label: cityName(value) }))}
+            onChange={setChosenCity}
+          />
+        )}
+        {groups
+          .filter((group) => group.city === city)
+          .map((group) => (
+            <fieldset key={`${group.city}-${group.stage}`} className={styles.group}>
+              <legend className={styles.groupTitle}>{t.homeCheck.group(group.stage)}</legend>
+              {group.paws.map((pawId) => {
+                const state = admin ? 'open' : homePawState(progress, pawId, now)
+                return (
+                  <label key={pawId} className={cx(styles.paw, state !== 'open' && styles.pawOff)}>
+                    <input
+                      type="checkbox"
+                      checked={picked.includes(pawId)}
+                      disabled={state !== 'open'}
+                      onChange={() => toggle(pawId)}
+                    />
+                    <span className={styles.pawName}>
+                      {t.homeCheck.pawLabel(pawNumberOf(pawId), pawTitle(pawId))}
+                    </span>
+                    {state !== 'open' && (
+                      <span className={styles.tag}>{t.homeCheck.tags[state]}</span>
+                    )}
+                  </label>
+                )
+              })}
+            </fieldset>
+          ))}
         <div className={styles.footer}>
           <p className={styles.meta}>
             {picked.length

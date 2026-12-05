@@ -17,11 +17,12 @@ import { pickInvite } from '@/domain/hosts'
 import { t } from '@/strings'
 import { LoginPrompt } from '../login/LoginPrompt'
 import { FingerDone } from './FingerDone'
-import { Loading, NotReady } from './NotReady'
+import { LessonSkeleton, Loading, NotReady } from './NotReady'
 import { PawLesson } from './PawLesson'
 import { Paw02Lesson } from './Paw02Lesson'
 import { CoursePawLesson } from './CoursePawLesson'
 import { coursePaw } from '@/domain/pawCourse'
+import { loadCoursePaw } from '@/domain/pawCourseLoad'
 import { newItemsText, resultStats } from './format'
 import { bestCombo } from '@/domain/combo'
 import { Summary, SummaryButton } from './Summary'
@@ -35,9 +36,24 @@ export function LessonRoute() {
   const { lessonId = '' } = useParams()
   if (lessonId === 'paw-01') return <PawLesson />
   if (lessonId === 'paw-02') return <Paw02Lesson />
-  const paw = coursePaw(lessonId)
-  if (paw) return <CoursePawLesson paw={paw} />
+  if (coursePaw(lessonId)) return <CoursePawRoute key={lessonId} pawId={lessonId} />
   return <CourseLesson lessonId={lessonId} />
+}
+
+/** Isi soal Paw dimuat saat Paw dibuka, bukan bersama aplikasi. */
+function CoursePawRoute({ pawId }: { pawId: string }) {
+  const loaded = useAsync(() => loadCoursePaw(pawId), [pawId])
+  if (loaded.status === 'loading') return <LessonSkeleton />
+  // Gagal muat (biasanya tanpa internet) dibedakan dari Paw yang memang tidak ada.
+  if (loaded.status === 'failed')
+    return (
+      <NotReady
+        message={t.lesson.offline}
+        action={{ label: t.common.retry, onClick: loaded.retry }}
+      />
+    )
+  if (!loaded.data) return <NotReady />
+  return <CoursePawLesson paw={loaded.data} />
 }
 
 function CourseLesson({ lessonId }: { lessonId: string }) {

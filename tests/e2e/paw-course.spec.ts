@@ -1,11 +1,8 @@
 import { expect, test, type Page } from './base'
 import { accountState } from './accounts'
-import {
-  coursePawWords,
-  gradeCoursePawWrite,
-  pawCourse,
-  type CoursePaw,
-} from '../../src/domain/pawCourse'
+import { coursePawWords, gradeCoursePawWrite, type CoursePaw } from '../../src/domain/pawCourse'
+// Tes memutar soal lengkap tiap Paw, bukan ringkasan indeks yang dimuat aplikasi sejak awal.
+import { pawCourseFull as pawCourse } from '../../src/domain/pawCourseFull'
 import { stepSessions } from '../../src/domain/pawDrill'
 import { pawReleased } from '../../src/domain/pawMap'
 import { answerDrill, leaveSummary } from './pawDrill'

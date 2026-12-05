@@ -210,56 +210,6 @@
       ],
       "exercises": [
         {
-          "key": "s3-listen-jisui",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "yotei-da",
-              "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-              "jp": "しんきょではまいにちじすいするよていです",
-              "meaning": {
-                "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-                "en": "At the new home I plan to cook for myself every day."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-                "jp": "しんきょではまいにちじすいするよていです",
-                "meaning": {
-                  "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-                  "en": "At the new home I plan to cook for myself every day."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-week", "hikkosu-v", "yotei"],
-                "jp": "らいしゅうひっこすよていです",
-                "meaning": {
-                  "id": "Saya dijadwalkan pindah minggu depan.",
-                  "en": "I am scheduled to move next week."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-                "jp": "らいげつからこうべのかいしゃではたらくよていです",
-                "meaning": {
-                  "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-                  "en": "From next month I am scheduled to work at a company in Kobe."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s3-read-keiyaku",
           "kind": "read",
           "lines": [
@@ -288,22 +238,22 @@
             [
               {
                 "pattern": "yotei-da",
-                "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-                "jp": "らいげつからこうべのかいしゃではたらくよていです",
+                "words": ["sat", "kagu", "buy-v", "yotei"],
+                "jp": "どようびにかぐをかうよていです",
                 "meaning": {
-                  "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-                  "en": "From next month I am scheduled to work at a company in Kobe."
+                  "id": "Hari Sabtu saya berencana membeli perabot.",
+                  "en": "On Saturday I plan to buy furniture."
                 }
               }
             ],
             [
               {
-                "pattern": "yotei-da",
-                "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-                "jp": "しんきょではまいにちじすいするよていです",
+                "pattern": null,
+                "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+                "jp": "おおやさんとけいやくすることになりました",
                 "meaning": {
-                  "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-                  "en": "At the new home I plan to cook for myself every day."
+                  "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+                  "en": "It has been decided that I sign a contract with the landlord."
                 }
               }
             ]
@@ -346,68 +296,22 @@
           "words": ["tetsuzuki", "yakusho", "juusho", "hikkoshiya"]
         },
         {
-          "key": "s3-listen-kagu",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "yotei-da",
-              "words": ["sat", "kagu", "buy-v", "yotei"],
-              "jp": "どようびにかぐをかうよていです",
-              "meaning": {
-                "id": "Hari Sabtu saya berencana membeli perabot.",
-                "en": "On Saturday I plan to buy furniture."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["sat", "kagu", "buy-v", "yotei"],
-                "jp": "どようびにかぐをかうよていです",
-                "meaning": {
-                  "id": "Hari Sabtu saya berencana membeli perabot.",
-                  "en": "On Saturday I plan to buy furniture."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
-                "jp": "あしたやくしょでてつづきをするよていです",
-                "meaning": {
-                  "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
-                  "en": "Tomorrow I am scheduled to do the paperwork at the city office."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-week", "hikkosu-v", "yotei"],
-                "jp": "らいしゅうひっこすよていです",
-                "meaning": {
-                  "id": "Saya dijadwalkan pindah minggu depan.",
-                  "en": "I am scheduled to move next week."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "kind": "drill",
-          "type": "L09",
+          "type": "L04",
           "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
           "meaning": {
             "id": "Saya memutuskan untuk tinggal di Kobe.",
             "en": "I decided to live in Kobe."
           },
-          "before": "こうべ",
-          "after": "すむことにしました",
-          "choices": ["に", "は", "も"],
+          "choices": [
+            "こうべにすむことにしました",
+            "ふどうさんやでアパートをかりることにしました",
+            "こうべでひとりぐらしをすることにしました"
+          ],
           "answer": 0,
-          "key": "one-22-l09"
+          "key": "one-09-l04"
         },
         {
           "kind": "drill",
@@ -455,29 +359,22 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L09",
           "words": ["kobe", "live-v", "kotonishimashita"],
-          "jp": "こうべにすむことにしました",
-          "choices": [
-            {
-              "id": "Saya memutuskan untuk tinggal di Kobe.",
-              "en": "I decided to live in Kobe."
-            },
-            {
-              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-              "en": "I decided to rent an apartment through a real estate agent."
-            },
-            {
-              "id": "Saya memutuskan hidup sendiri di Kobe.",
-              "en": "I decided to live alone in Kobe."
-            }
-          ],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan untuk tinggal di Kobe.",
+            "en": "I decided to live in Kobe."
+          },
+          "before": "こうべ",
+          "after": "すむことにしました",
+          "choices": ["に", "は", "も"],
           "answer": 0,
-          "key": "one-19-l03"
+          "key": "one-22-l09"
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L03",
           "words": ["tenkin"],
           "jp": "てんきん",
           "choices": [
@@ -495,12 +392,59 @@
             }
           ],
           "answer": 0,
-          "key": "one-24-l02"
+          "key": "one-23-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tetsuzuki"],
+          "jp": "てつづき",
+          "choices": [
+            {
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
+            },
+            {
+              "id": "hidup sendiri",
+              "en": "living alone"
+            },
+            {
+              "id": "perabot",
+              "en": "furniture"
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "yotei-da"],
+          "jp": "おおやさんとけいやくすることになりました",
+          "choices": [
+            {
+              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+              "en": "It has been decided that I sign a contract with the landlord."
+            },
+            {
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
+            },
+            {
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            }
+          ],
+          "answer": 0,
+          "key": "one-27-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
             "en": "At the new home I plan to cook for myself every day."
@@ -511,8 +455,24 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan menyewa apartemen.",
+            "en": "I decided to rent an apartment."
+          },
+          "before": "アパート",
+          "after": "かりることにしました",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "one-40-l09"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["next-week", "hikkosu-v", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Saya dijadwalkan pindah minggu depan.",
             "en": "I am scheduled to move next week."
@@ -523,8 +483,21 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["tetsuzuki"],
+          "meaning": {
+            "id": "prosedur, urusan administrasi",
+            "en": "procedure, paperwork"
+          },
+          "choices": ["てつづき", "ひっこしや", "ひとりぐらし"],
+          "answer": 0,
+          "key": "one-41-l04"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
+          "trains": "yotei-da",
           "jp": "しんきょではまいにちじすいするよていです",
           "meaning": {
             "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
@@ -542,6 +515,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
             "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
             "en": "I decided to live in a new home near the station."
@@ -550,12 +524,13 @@
           "after": "ちかいしんきょにすむことにしました",
           "choices": ["から", "は", "も"],
           "answer": 0,
-          "key": "one-40-l09"
+          "key": "one-44-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
             "id": "Saya memutuskan untuk tinggal di Kobe.",
             "en": "I decided to live in Kobe."
@@ -566,34 +541,9 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tetsuzuki"],
-          "meaning": {
-            "id": "prosedur, urusan administrasi",
-            "en": "procedure, paperwork"
-          },
-          "choices": ["てつづき", "ひっこしや", "ひとりぐらし"],
-          "answer": 0,
-          "key": "one-41-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
-          "meaning": {
-            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-            "en": "Because of a job transfer, I am moving to Kobe."
-          },
-          "before": "てんきん",
-          "after": "こうべへひっこすことになりました",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "one-44-l09"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
             "id": "Saya memutuskan menyewa apartemen.",
             "en": "I decided to rent an apartment."
@@ -617,14 +567,15 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
           "meaning": {
-            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-            "en": "It has been decided that I sign a contract with the landlord."
+            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+            "en": "Because of a job transfer, I am moving to Kobe."
           },
-          "before": "おおやさん",
-          "after": "けいやくすることになりました",
-          "choices": ["と", "は", "も"],
+          "before": "てんきん",
+          "after": "こうべへひっこすことになりました",
+          "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "one-48-l09"
         },
@@ -632,6 +583,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
             "en": "On Saturday I am scheduled to sign a contract with the landlord."
@@ -646,15 +598,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kobe", "live-v", "kotonishimashita"],
+          "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
           "meaning": {
-            "id": "Saya memutuskan untuk tinggal di Kobe.",
-            "en": "I decided to live in Kobe."
+            "id": "Saya memutuskan menyewa apartemen.",
+            "en": "I decided to rent an apartment."
           },
           "choices": [
-            "こうべにすむことにしました",
+            "アパートをかりることにしました",
             "ふどうさんやでアパートをかりることにしました",
-            "こうべでひとりぐらしをすることにしました"
+            "えきからちかいしんきょにすむことにしました"
           ],
           "answer": 0,
           "key": "one-84-l04"
@@ -663,6 +617,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["next-week", "hikkosu-v", "yotei"],
+          "trains": "yotei-da",
           "jp": "らいしゅうひっこすよていです",
           "meaning": {
             "id": "Saya dijadwalkan pindah minggu depan.",
@@ -685,6 +640,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sat", "kagu", "buy-v", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Hari Sabtu saya berencana membeli perabot.",
             "en": "On Saturday I plan to buy furniture."
@@ -698,6 +654,8 @@
           "kind": "drill",
           "type": "L02",
           "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
           "jp": "こうべにすむことにしました",
           "choices": [
             {
@@ -720,6 +678,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
           "jp": "どようびにおおやさんとけいやくするよていです",
           "meaning": {
             "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
@@ -737,6 +696,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["okyakusama", "kaiwa", "hajimatta", "bakari"],
+          "trains": "ta-bakari",
           "meaning": {
             "id": "Obrolan dengan tamu baru saja dimulai.",
             "en": "The conversation with the guest just started."
@@ -758,12 +718,12 @@
               "en": "decided to"
             },
             {
-              "id": "sudah diputuskan bahwa",
-              "en": "it has been decided that"
-            },
-            {
               "id": "berpisah (lampau sopan)",
               "en": "parted ways (polite)"
+            },
+            {
+              "id": "mengantar keberangkatan (lampau sopan)",
+              "en": "saw someone off (polite)"
             }
           ],
           "answer": 0,
@@ -784,20 +744,20 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["shinkyo"],
-          "jp": "しんきょ",
+          "words": ["tenkin"],
+          "jp": "てんきん",
           "choices": [
             {
-              "id": "rumah baru",
-              "en": "new home"
+              "id": "pindah tugas kerja",
+              "en": "job transfer"
             },
             {
               "id": "jasa pindahan",
               "en": "moving company"
             },
             {
-              "id": "hidup sendiri",
-              "en": "living alone"
+              "id": "alamat",
+              "en": "address"
             }
           ],
           "answer": 0,
@@ -806,24 +766,26 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["apartment", "borrow-v", "kotonishimashita"],
-          "jp": "アパートをかりることにしました",
+          "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
+          "jp": "こうべにすむことにしました",
           "choices": [
             {
-              "id": "Saya memutuskan menyewa apartemen.",
-              "en": "I decided to rent an apartment."
+              "id": "Saya memutuskan untuk tinggal di Kobe.",
+              "en": "I decided to live in Kobe."
             },
             {
               "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
               "en": "I decided to rent an apartment through a real estate agent."
             },
             {
-              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-              "en": "I decided to live in a new home near the station."
+              "id": "Saya memutuskan hidup sendiri di Kobe.",
+              "en": "I decided to live alone in Kobe."
             }
           ],
           "answer": 0,
-          "key": "one-96-l03"
+          "key": "one-87-l03"
         }
       ],
       "sessions": [
@@ -862,16 +824,17 @@
             }
           ],
           "exercises": [
-            "s3-listen-jisui",
             "s3-read-keiyaku",
             "s3-write-hikkosu",
             "s3-match-plan",
-            "one-22-l09",
+            "one-09-l04",
             "s3-write-keiyaku",
             "one-07-l03",
             "one-16-l02",
-            "one-19-l03",
-            "one-24-l02"
+            "one-22-l09",
+            "one-23-l03",
+            "one-08-l02",
+            "one-27-l03"
           ]
         },
         {
@@ -882,14 +845,13 @@
           ],
           "exercises": [
             "one-30-l06",
-            "s3-match-office",
-            "one-32-l06",
-            "s3-listen-kagu",
-            "one-31-l06j",
             "one-40-l09",
-            "one-39-l06",
+            "one-32-l06",
             "one-41-l04",
+            "one-31-l06j",
             "one-44-l09",
+            "one-39-l06",
+            "s3-match-office",
             "one-43-l06",
             "one-45-l04",
             "one-48-l09"
@@ -909,7 +871,7 @@
             "one-90-l03",
             "one-91-l04",
             "one-92-l02",
-            "one-96-l03"
+            "one-87-l03"
           ]
         }
       ]
@@ -961,106 +923,6 @@
       ],
       "exercises": [
         {
-          "key": "s1-listen-dasu",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "youni-shiteiru",
-              "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-              "jp": "まいあさごみをだすようにしています",
-              "meaning": {
-                "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                "en": "I make a point of taking out the garbage every morning."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-                "jp": "まいあさごみをだすようにしています",
-                "meaning": {
-                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                  "en": "I make a point of taking out the garbage every morning."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
-                "meaning": {
-                  "id": "Malam hari saya berusaha tidur lebih awal.",
-                  "en": "I try to go to bed early at night."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-                "jp": "まちのきまりをまもるようにしています",
-                "meaning": {
-                  "id": "Saya berusaha menaati peraturan kota.",
-                  "en": "I try to follow the town rules."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s1-read-mamoru",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "youni-shiteiru",
-              "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-              "jp": "まちのきまりをまもるようにしています",
-              "meaning": {
-                "id": "Saya berusaha menaati peraturan kota.",
-                "en": "I try to follow the town rules."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-                "jp": "まちのきまりをまもるようにしています",
-                "meaning": {
-                  "id": "Saya berusaha menaati peraturan kota.",
-                  "en": "I try to follow the town rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
-                "meaning": {
-                  "id": "Malam hari saya berusaha tidur lebih awal.",
-                  "en": "I try to go to bed early at night."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-                "jp": "まいあさごみをだすようにしています",
-                "meaning": {
-                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                  "en": "I make a point of taking out the garbage every morning."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "s1-write-dasu",
           "kind": "write",
           "target": "youni-shiteiru",
@@ -1097,15 +959,17 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "koto-ni-naru"],
           "meaning": {
-            "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-            "en": "At the new home I plan to cook for myself every day."
+            "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+            "en": "On Saturday I am scheduled to sign a contract with the landlord."
           },
           "choices": [
-            "しんきょではまいにちじすいするよていです",
+            "どようびにおおやさんとけいやくするよていです",
             "どようびにかぐをかうよていです",
-            "らいしゅうひっこすよていです"
+            "おおやさんとけいやくすることになりました"
           ],
           "answer": 0,
           "key": "two-128-l04"
@@ -1113,20 +977,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["next-week", "hikkosu-v", "yotei"],
-          "jp": "らいしゅうひっこすよていです",
+          "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
+          "jp": "アパートをかりることにしました",
           "choices": [
             {
-              "id": "Saya dijadwalkan pindah minggu depan.",
-              "en": "I am scheduled to move next week."
+              "id": "Saya memutuskan menyewa apartemen.",
+              "en": "I decided to rent an apartment."
             },
             {
-              "id": "Hari Sabtu saya berencana membeli perabot.",
-              "en": "On Saturday I plan to buy furniture."
+              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+              "en": "I decided to rent an apartment through a real estate agent."
             },
             {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
+              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
+              "en": "I decided to live in a new home near the station."
             }
           ],
           "answer": 0,
@@ -1136,6 +1002,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
             "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
             "en": "I decided to live in a new home near the station."
@@ -1149,6 +1016,7 @@
           "kind": "drill",
           "type": "L09",
           "words": ["denwabangou", "oshiete-itadakemasenka"],
+          "trains": "te-itadakemasenka",
           "meaning": {
             "id": "Sudikah Anda memberitahu nomor teleponnya?",
             "en": "Could you kindly tell me the phone number?"
@@ -1162,111 +1030,26 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["gomi"],
-          "jp": "ごみ",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "koto-ni-naru"],
+          "jp": "どようびにおおやさんとけいやくするよていです",
           "choices": [
-            {
-              "id": "sampah",
-              "en": "garbage, trash"
-            },
-            {
-              "id": "peraturan, ketentuan",
-              "en": "rule, regulation"
-            },
-            {
-              "id": "kantor pemerintah kota",
-              "en": "city office"
-            }
-          ],
-          "answer": 0,
-          "key": "two-135-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["next-week", "hikkosu-v", "yotei"],
-          "meaning": {
-            "id": "Saya dijadwalkan pindah minggu depan.",
-            "en": "I am scheduled to move next week."
-          },
-          "choices": [
-            "らいしゅうひっこすよていです",
-            "どようびにかぐをかうよていです",
-            "しんきょではまいにちじすいするよていです"
-          ],
-          "answer": 0,
-          "key": "two-136-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["sat", "kagu", "buy-v", "yotei"],
-          "jp": "どようびにかぐをかうよていです",
-          "choices": [
-            {
-              "id": "Hari Sabtu saya berencana membeli perabot.",
-              "en": "On Saturday I plan to buy furniture."
-            },
             {
               "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
               "en": "On Saturday I am scheduled to sign a contract with the landlord."
             },
             {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
+              "id": "Hari Sabtu saya berencana membeli perabot.",
+              "en": "On Saturday I plan to buy furniture."
+            },
+            {
+              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+              "en": "It has been decided that I sign a contract with the landlord."
             }
           ],
           "answer": 0,
-          "key": "two-138-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
-          "meaning": {
-            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-            "en": "Because of a job transfer, I am moving to Kobe."
-          },
-          "tokens": ["てんきん", "で", "こうべ", "へ", "ひっこす", "ことになりました"],
-          "distractors": ["やくしょ"],
-          "alternatives": [["こうべ", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
-          "key": "two-140-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["photo", "email", "okutte-itadakemasenka"],
-          "meaning": {
-            "id": "Sudikah Anda mengirimkan fotonya lewat surel?",
-            "en": "Could you kindly send the photos by email?"
-          },
-          "before": "しゃしん",
-          "after": "メールでおくっていただけませんか",
-          "choices": ["を", "も", "の"],
-          "answer": 0,
-          "key": "two-141-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["kimari"],
-          "jp": "きまり",
-          "choices": [
-            {
-              "id": "peraturan, ketentuan",
-              "en": "rule, regulation"
-            },
-            {
-              "id": "sampah",
-              "en": "garbage, trash"
-            },
-            {
-              "id": "jasa pindahan",
-              "en": "moving company"
-            }
-          ],
-          "answer": 0,
-          "key": "two-143-l02"
+          "key": "two-131-l02"
         },
         {
           "kind": "drill",
@@ -1292,8 +1075,102 @@
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["yotei-da", "o-shimasu"],
+          "meaning": {
+            "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
+            "en": "I decided to live in a new home near the station."
+          },
+          "choices": [
+            "えきからちかいしんきょにすむことにしました",
+            "しんきょではまいにちじすいするよていです",
+            "えきまでおおくりします、ごえんりょなくどうぞ"
+          ],
+          "answer": 0,
+          "key": "two-136-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
+          "jp": "アパートをかりることにしました",
+          "choices": [
+            {
+              "id": "Saya memutuskan menyewa apartemen.",
+              "en": "I decided to rent an apartment."
+            },
+            {
+              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+              "en": "I decided to rent an apartment through a real estate agent."
+            },
+            {
+              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
+              "en": "I decided to live in a new home near the station."
+            }
+          ],
+          "answer": 0,
+          "key": "two-139-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "meaning": {
+            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
+            "en": "Because of a job transfer, I am moving to Kobe."
+          },
+          "tokens": ["てんきん", "で", "こうべ", "へ", "ひっこす", "ことになりました"],
+          "distractors": ["やくしょ"],
+          "alternatives": [["こうべ", "へ", "てんきん", "で", "ひっこす", "ことになりました"]],
+          "key": "two-140-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["photo", "email", "okutte-itadakemasenka"],
+          "trains": "te-itadakemasenka",
+          "meaning": {
+            "id": "Sudikah Anda mengirimkan fotonya lewat surel?",
+            "en": "Could you kindly send the photos by email?"
+          },
+          "before": "しゃしん",
+          "after": "メールでおくっていただけませんか",
+          "choices": ["を", "も", "の"],
+          "answer": 0,
+          "key": "two-141-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["gomi"],
+          "jp": "ごみ",
+          "choices": [
+            {
+              "id": "sampah",
+              "en": "garbage, trash"
+            },
+            {
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
+            },
+            {
+              "id": "kantor pemerintah kota",
+              "en": "city office"
+            }
+          ],
+          "answer": 0,
+          "key": "two-135-l02"
+        },
+        {
+          "kind": "drill",
           "type": "L06",
           "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
           "meaning": {
             "id": "Saya berusaha menaati peraturan kota.",
             "en": "I try to follow the town rules."
@@ -1306,6 +1183,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
           "meaning": {
             "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
             "en": "It has been decided that I sign a contract with the landlord."
@@ -1329,13 +1207,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "okayama", "mairimashita", "jikoshoukai", "itashimasu"],
+          "words": ["self", "okayama", "orimasu", "douzoyoroshiku"],
+          "trains": "kenjougo-tokushu",
           "meaning": {
-            "id": "Saya datang dari Okayama; perkenankan saya memperkenalkan diri.",
-            "en": "I came from Okayama; allow me to introduce myself."
+            "id": "Saya tinggal di Okayama; mohon bantuannya.",
+            "en": "I reside in Okayama; pleased to meet you."
           },
           "before": "わたし",
-          "after": "おかやまからまいりました、じこしょうかいをいたします",
+          "after": "おかやまにおります、どうぞよろしく",
           "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-187-l09"
@@ -1344,6 +1223,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["sat", "kagu", "buy-v", "yotei"],
+          "trains": "yotei-da",
           "jp": "どようびにかぐをかうよていです",
           "meaning": {
             "id": "Hari Sabtu saya berencana membeli perabot.",
@@ -1360,30 +1240,33 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "yotei-da"],
           "meaning": {
-            "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-            "en": "On Saturday I am scheduled to sign a contract with the landlord."
+            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+            "en": "It has been decided that I sign a contract with the landlord."
           },
           "choices": [
-            "どようびにおおやさんとけいやくするよていです",
-            "どようびにかぐをかうよていです",
-            "らいしゅうひっこすよていです"
+            "おおやさんとけいやくすることになりました",
+            "こうべのかいしゃではたらくことになりました",
+            "どようびにおおやさんとけいやくするよていです"
           ],
           "answer": 0,
-          "key": "two-181-l04"
+          "key": "two-177-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["self", "okayama", "orimasu", "douzoyoroshiku"],
+          "words": ["tomorrow", "teacher", "house", "ukagaimasu"],
+          "trains": "kenjougo-tokushu",
           "meaning": {
-            "id": "Saya tinggal di Okayama; mohon bantuannya.",
-            "en": "I reside in Okayama; pleased to meet you."
+            "id": "Besok saya akan berkunjung ke rumah guru (rendah hati).",
+            "en": "Tomorrow I will humbly visit the teacher's home."
           },
-          "before": "わたし",
-          "after": "おかやまにおります、どうぞよろしく",
-          "choices": ["は", "の", "に"],
+          "before": "あした、せんせい",
+          "after": "いえへうかがいます",
+          "choices": ["の", "は", "も"],
           "answer": 0,
           "key": "two-191-l09"
         },
@@ -1391,6 +1274,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["kobe", "company", "work-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
           "meaning": {
             "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
             "en": "It has been decided that I work at a company in Kobe."
@@ -1403,6 +1287,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
           "meaning": {
             "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
             "en": "I make a point of taking out the garbage every morning."
@@ -1415,6 +1300,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
             "id": "Saya memutuskan hidup sendiri di Kobe.",
             "en": "I decided to live alone in Kobe."
@@ -1427,15 +1313,16 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["apartment", "borrow-v", "kotonishimashita"],
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
-            "id": "Saya memutuskan menyewa apartemen.",
-            "en": "I decided to rent an apartment."
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
           },
           "choices": [
-            "アパートをかりることにしました",
             "ふどうさんやでアパートをかりることにしました",
-            "えきからちかいしんきょにすむことにしました"
+            "ふどうさんやでアパートをかりることになりました",
+            "ふどうさんやでアパートをかりることにしませんでした"
           ],
           "answer": 0,
           "key": "two-217-l04"
@@ -1444,6 +1331,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
           "jp": "まいあさごみをだすようにしています",
           "meaning": {
             "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
@@ -1459,8 +1347,10 @@
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["yotei-da", "o-shimasu"],
           "jp": "えきからちかいしんきょにすむことにしました",
           "choices": [
             {
@@ -1468,21 +1358,22 @@
               "en": "I decided to live in a new home near the station."
             },
             {
-              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-              "en": "I decided to rent an apartment through a real estate agent."
+              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
+              "en": "At the new home I plan to cook for myself every day."
             },
             {
-              "id": "Saya memutuskan untuk tinggal di Kobe.",
-              "en": "I decided to live in Kobe."
+              "id": "Biar saya antarkan sampai stasiun; jangan sungkan, silakan.",
+              "en": "Let me see you off to the station; please do not hesitate."
             }
           ],
           "answer": 0,
-          "key": "two-220-l03"
+          "key": "two-219-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
           "jp": "まちのきまりをまもるようにしています",
           "meaning": {
             "id": "Saya berusaha menaati peraturan kota.",
@@ -1498,57 +1389,36 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["apartment", "borrow-v", "kotonishimashita"],
-          "jp": "アパートをかりることにしました",
-          "choices": [
-            {
-              "id": "Saya memutuskan menyewa apartemen.",
-              "en": "I decided to rent an apartment."
-            },
-            {
-              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-              "en": "I decided to rent an apartment through a real estate agent."
-            },
-            {
-              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-              "en": "I decided to live in a new home near the station."
-            }
-          ],
-          "answer": 0,
-          "key": "two-219-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L09",
-          "words": ["please", "kochira", "seki-seat", "osuwarikudasai"],
+          "words": ["furonto", "shoushou", "omachikudasai"],
+          "trains": "o-kudasai",
           "meaning": {
-            "id": "Silakan duduk di tempat duduk sebelah sini.",
-            "en": "Please have a seat over here."
+            "id": "Mohon tunggu sebentar di meja resepsionis.",
+            "en": "Please wait a moment at the front desk."
           },
-          "before": "どうぞ、こちら",
-          "after": "せきにおすわりください",
-          "choices": ["の", "は", "も"],
+          "before": "フロント",
+          "after": "しょうしょうおまちください",
+          "choices": ["で", "は", "も"],
           "answer": 0,
           "key": "two-222-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tenkin"],
-          "jp": "てんきん",
+          "words": ["shinkyo"],
+          "jp": "しんきょ",
           "choices": [
             {
-              "id": "pindah tugas kerja",
-              "en": "job transfer"
+              "id": "rumah baru",
+              "en": "new home"
             },
             {
               "id": "sampah barang besar",
               "en": "bulky garbage"
             },
             {
-              "id": "sampah daur ulang",
-              "en": "recyclable garbage"
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
             }
           ],
           "answer": 0,
@@ -1569,24 +1439,50 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["yachin"],
-          "jp": "やちん",
+          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "yotei-da"],
+          "jp": "おおやさんとけいやくすることになりました",
           "choices": [
             {
-              "id": "uang sewa rumah",
-              "en": "rent"
+              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+              "en": "It has been decided that I sign a contract with the landlord."
             },
             {
-              "id": "sampah barang besar",
-              "en": "bulky garbage"
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "sampah daur ulang",
-              "en": "recyclable garbage"
+              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
+              "en": "On Saturday I am scheduled to sign a contract with the landlord."
             }
           ],
           "answer": 0,
-          "key": "two-225-l02"
+          "key": "two-228-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["yotei-da", "o-shimasu"],
+          "jp": "えきからちかいしんきょにすむことにしました",
+          "choices": [
+            {
+              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
+              "en": "I decided to live in a new home near the station."
+            },
+            {
+              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
+              "en": "At the new home I plan to cook for myself every day."
+            },
+            {
+              "id": "Biar saya antarkan sampai stasiun; jangan sungkan, silakan.",
+              "en": "Let me see you off to the station; please do not hesitate."
+            }
+          ],
+          "answer": 0,
+          "key": "two-220-l03"
         }
       ],
       "sessions": [
@@ -1602,13 +1498,13 @@
             "two-130-l03",
             "two-132-l06",
             "two-133-l09",
-            "two-135-l02",
+            "two-131-l02",
+            "two-134-l03",
             "two-136-l04",
-            "two-138-l03",
+            "two-139-l02",
             "two-140-l06",
             "two-141-l09",
-            "two-143-l02",
-            "two-134-l03"
+            "two-135-l02"
           ]
         },
         {
@@ -1650,12 +1546,10 @@
             "two-171-l06",
             "s1-write-neru",
             "two-173-l06",
-            "s1-listen-dasu",
-            "s1-read-mamoru",
             "two-180-l04",
             "two-187-l09",
             "two-174-l06j",
-            "two-181-l04",
+            "two-177-l04",
             "two-191-l09",
             "two-175-l06"
           ]
@@ -1672,13 +1566,13 @@
             "two-211-l06",
             "two-217-l04",
             "two-210-l06j",
-            "two-220-l03",
-            "two-212-l06j",
             "two-219-l02",
+            "two-212-l06j",
             "two-222-l09",
             "two-223-l03",
             "two-224-l04",
-            "two-225-l02"
+            "two-228-l02",
+            "two-220-l03"
           ]
         }
       ]
@@ -1780,45 +1674,25 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["sat", "kagu", "buy-v", "yotei"],
+          "words": ["now-t", "shinkansen", "noru-tokoro"],
+          "trains": "tokoro",
           "meaning": {
-            "id": "Hari Sabtu saya berencana membeli perabot.",
-            "en": "On Saturday I plan to buy furniture."
+            "id": "Sekarang saya baru akan naik Shinkansen.",
+            "en": "I am just about to board the Shinkansen right now."
           },
           "choices": [
-            "どようびにかぐをかうよていです",
-            "どようびにおおやさんとけいやくするよていです",
-            "しんきょではまいにちじすいするよていです"
+            "いま、しんかんせんにのるところです",
+            "いま、しんかんせんにのるところじゃないです",
+            "いま、しんかんせんにのるところでした"
           ],
           "answer": 0,
           "key": "three-258-l04"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["next-week", "hikkosu-v", "yotei"],
-          "jp": "らいしゅうひっこすよていです",
-          "choices": [
-            {
-              "id": "Saya dijadwalkan pindah minggu depan.",
-              "en": "I am scheduled to move next week."
-            },
-            {
-              "id": "Hari Sabtu saya berencana membeli perabot.",
-              "en": "On Saturday I plan to buy furniture."
-            },
-            {
-              "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-              "en": "At the new home I plan to cook for myself every day."
-            }
-          ],
-          "answer": 0,
-          "key": "three-261-l02"
-        },
-        {
-          "kind": "drill",
           "type": "L06",
           "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
           "meaning": {
             "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
             "en": "I decided to walk around Kobe with a friend."
@@ -1828,132 +1702,13 @@
           "alternatives": [
             ["こうべ", "の", "まち", "を", "ともだち", "と", "あるく", "ことにしました"]
           ],
-          "key": "three-262-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["choushoku", "okyakusama", "chekkuauto", "okaerininarimasu"],
-          "meaning": {
-            "id": "Setelah sarapan, tamu melakukan check-out lalu pulang (hormat).",
-            "en": "After breakfast, the guest checks out and heads home (honorific)."
-          },
-          "before": "ちょうしょくのあと、おきゃくさま",
-          "after": "チェックアウトしておかえりになります",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "three-263-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["tetsuzuki"],
-          "jp": "てつづき",
-          "choices": [
-            {
-              "id": "prosedur, urusan administrasi",
-              "en": "procedure, paperwork"
-            },
-            {
-              "id": "sampah barang besar",
-              "en": "bulky garbage"
-            },
-            {
-              "id": "sampah yang bisa dibakar",
-              "en": "burnable garbage"
-            }
-          ],
-          "answer": 0,
-          "key": "three-265-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
-          "meaning": {
-            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-            "en": "I decided to rent an apartment through a real estate agent."
-          },
-          "tokens": ["ふどうさんや", "で", "アパート", "を", "かりる", "ことにしました"],
-          "distractors": ["じゅうしょ"],
-          "alternatives": [["アパート", "を", "ふどうさんや", "で", "かりる", "ことにしました"]],
-          "key": "three-281-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-          "meaning": {
-            "id": "Saya berusaha menaati peraturan kota.",
-            "en": "I try to follow the town rules."
-          },
-          "choices": [
-            "まちのきまりをまもるようにしています",
-            "まいあさごみをだすようにしています",
-            "ともだちとこうべのまちをあるくことにしました"
-          ],
-          "answer": 0,
-          "key": "three-289-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
-          "jp": "ともだちとこうべのまちをあるくことにしました",
-          "meaning": {
-            "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
-            "en": "I decided to walk around Kobe with a friend."
-          },
-          "decoys": [
-            {
-              "id": "prosedur, urusan administrasi",
-              "en": "procedure, paperwork"
-            }
-          ],
-          "key": "three-282-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["yuushoku", "room", "oyasumininarimasu"],
-          "meaning": {
-            "id": "Setelah makan malam, beliau beristirahat di kamar (hormat).",
-            "en": "After dinner, they rest in the room (honorific)."
-          },
-          "before": "ゆうしょくのあと、へや",
-          "after": "おやすみになります",
-          "choices": ["で", "は", "も"],
-          "answer": 0,
-          "key": "three-291-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "last-month", "kita-plain", "bakari"],
-          "meaning": {
-            "id": "Rasanya baru bulan lalu saya datang ke Okayama.",
-            "en": "It feels like I just came to Okayama last month."
-          },
-          "tokens": ["おかやま", "へ", "せんげつ", "きた", "ばかり", "です"],
-          "distractors": ["ひっこしや"],
-          "key": "three-283-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["hikkoshiya"],
-          "meaning": {
-            "id": "jasa pindahan",
-            "en": "moving company"
-          },
-          "choices": ["ひっこしや", "そだいごみ", "しげんごみ"],
-          "answer": 0,
-          "key": "three-292-l04"
+          "key": "three-260-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["kashikomarimashita", "chekkuin", "annai", "gorankudasai"],
+          "trains": "o-kudasai",
           "meaning": {
             "id": "Baik, segera dilaksanakan; silakan lihat panduan check-in.",
             "en": "Certainly; please take a look at the check-in guide."
@@ -1962,233 +1717,7 @@
           "after": "あんないをごらんください",
           "choices": ["の", "は", "も"],
           "answer": 0,
-          "key": "three-295-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
-          "jp": "ふどうさんやでアパートをかりることにしました",
-          "meaning": {
-            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-            "en": "I decided to rent an apartment through a real estate agent."
-          },
-          "decoys": [
-            {
-              "id": "alamat",
-              "en": "address"
-            }
-          ],
-          "key": "three-284-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
-          "meaning": {
-            "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-            "en": "I decided to live in a new home near the station."
-          },
-          "choices": [
-            "えきからちかいしんきょにすむことにしました",
-            "ふどうさんやでアパートをかりることにしました",
-            "こうべにすむことにしました"
-          ],
-          "answer": 0,
-          "key": "three-293-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["tenji", "kyoumi", "aru-masu", "kurashiki", "come-mashita"],
-          "meaning": {
-            "id": "Karena tertarik pada pamerannya, saya datang ke Kurashiki.",
-            "en": "Since I am interested in the exhibition, I came to Kurashiki."
-          },
-          "before": "てんじ",
-          "after": "きょうみがありますので、くらしきへきました",
-          "choices": ["に", "は", "も"],
-          "answer": 0,
-          "key": "three-299-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okyakusama", "kaiwa", "hajimatta", "bakari"],
-          "meaning": {
-            "id": "Obrolan dengan tamu baru saja dimulai.",
-            "en": "The conversation with the guest just started."
-          },
-          "tokens": ["おきゃくさま", "との", "かいわ", "は", "はじまった", "ばかり", "です"],
-          "distractors": ["ごみ"],
-          "key": "three-285-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "memory-n", "sakki", "hajimatta", "bakari"],
-          "meaning": {
-            "id": "Kenangan di Okayama rasanya seperti baru saja dimulai tadi.",
-            "en": "My memories of Okayama feel as if they just began a moment ago."
-          },
-          "tokens": [
-            "おかやま",
-            "の",
-            "おもいで",
-            "は",
-            "さっき",
-            "はじまった",
-            "ばかり",
-            "のようです"
-          ],
-          "distractors": ["じすいする"],
-          "key": "three-327-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
-          "meaning": {
-            "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-            "en": "Because of a job transfer, I am moving to Kobe."
-          },
-          "choices": [
-            "てんきんでこうべへひっこすことになりました",
-            "こうべにすむことにしました",
-            "おおやさんとけいやくすることになりました"
-          ],
-          "answer": 0,
-          "key": "three-335-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["platform", "matteiru", "aida", "kibidango", "buy-te"],
-          "meaning": {
-            "id": "Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.",
-            "en": "While waiting on the platform, I bought kibidango in advance."
-          },
-          "tokens": [
-            "ホーム",
-            "で",
-            "まっている",
-            "あいだ",
-            "に、",
-            "きびだんご",
-            "を",
-            "かって",
-            "おきました"
-          ],
-          "distractors": ["ひっこしや"],
-          "alternatives": [
-            [
-              "まっている",
-              "あいだ",
-              "に、",
-              "きびだんご",
-              "を",
-              "ホーム",
-              "で",
-              "かって",
-              "おきました"
-            ]
-          ],
-          "key": "three-329-l06"
-        },
-        {
-          "key": "three-336-l05",
-          "kind": "match",
-          "words": ["meshiagarimasuka", "osshaimashita", "goranninarimashita", "oshibori"]
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["okayama", "memory-n", "sakki", "hajimatta", "bakari"],
-          "jp": "おかやまのおもいではさっきはじまったばかりのようです",
-          "meaning": {
-            "id": "Kenangan di Okayama rasanya seperti baru saja dimulai tadi.",
-            "en": "My memories of Okayama feel as if they just began a moment ago."
-          },
-          "decoys": [
-            {
-              "id": "memasak sendiri",
-              "en": "to cook for oneself"
-            }
-          ],
-          "key": "three-328-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["station", "near-a", "shinkyo", "live-v", "kotonishimashita"],
-          "jp": "えきからちかいしんきょにすむことにしました",
-          "choices": [
-            {
-              "id": "Saya memutuskan tinggal di rumah baru yang dekat dari stasiun.",
-              "en": "I decided to live in a new home near the station."
-            },
-            {
-              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-              "en": "I decided to rent an apartment through a real estate agent."
-            },
-            {
-              "id": "Saya memutuskan untuk tinggal di Kobe.",
-              "en": "I decided to live in Kobe."
-            }
-          ],
-          "answer": 0,
-          "key": "three-337-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["platform", "matteiru", "aida", "kibidango", "buy-te"],
-          "jp": "ホームでまっているあいだに、きびだんごをかっておきました",
-          "meaning": {
-            "id": "Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.",
-            "en": "While waiting on the platform, I bought kibidango in advance."
-          },
-          "decoys": [
-            {
-              "id": "jasa pindahan",
-              "en": "moving company"
-            }
-          ],
-          "key": "three-330-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["tenkin", "kobe", "hikkosu-v", "kotoninarimashita"],
-          "jp": "てんきんでこうべへひっこすことになりました",
-          "choices": [
-            {
-              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-              "en": "Because of a job transfer, I am moving to Kobe."
-            },
-            {
-              "id": "Saya memutuskan untuk tinggal di Kobe.",
-              "en": "I decided to live in Kobe."
-            },
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            }
-          ],
-          "answer": 0,
-          "key": "three-338-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["kotonishimashita"],
-          "meaning": {
-            "id": "memutuskan untuk",
-            "en": "decided to"
-          },
-          "choices": ["ことにしました", "ことになりました", "わかれました"],
-          "answer": 0,
-          "key": "three-341-l04"
+          "key": "three-261-l09"
         },
         {
           "kind": "drill",
@@ -2210,41 +1739,393 @@
             }
           ],
           "answer": 0,
-          "key": "three-342-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
-          "jp": "おおやさんとけいやくすることになりました",
-          "choices": [
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            },
-            {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
-            },
-            {
-              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-              "en": "Because of a job transfer, I am moving to Kobe."
-            }
-          ],
-          "answer": 0,
-          "key": "three-346-l03"
+          "key": "three-263-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["tenkin"],
+          "words": ["boss", "tomorrow", "okaerininarimasu"],
+          "trains": "o-ni-narimasu",
           "meaning": {
-            "id": "pindah tugas kerja",
-            "en": "job transfer"
+            "id": "Pak Direktur akan pulang besok (hormat).",
+            "en": "The company president will return home tomorrow (honorific)."
           },
-          "choices": ["てんきん", "そだいごみ", "しげんごみ"],
+          "choices": [
+            "しゃちょうはあしたおかえりになります",
+            "しゃちょうはあしたおかえりになりません",
+            "しゃちょうはあしたおかえりになりました"
+          ],
           "answer": 0,
-          "key": "three-349-l04"
+          "key": "three-264-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "meaning": {
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
+          },
+          "tokens": ["ふどうさんや", "で", "アパート", "を", "かりる", "ことにしました"],
+          "distractors": ["じゅうしょ"],
+          "alternatives": [["アパート", "を", "ふどうさんや", "で", "かりる", "ことにしました"]],
+          "key": "three-281-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Guru akan datang ke Okayama besok (hormat).",
+            "en": "The teacher is coming to Okayama tomorrow (honorific)."
+          },
+          "choices": [
+            "せんせいはあしたおかやまへいらっしゃいます",
+            "せんせいはあしたおかやまへいらっしゃいません",
+            "せんせいはあしたおかやまへいらっしゃいました"
+          ],
+          "answer": 0,
+          "key": "three-289-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["friend", "kobe", "town", "walk-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "jp": "ともだちとこうべのまちをあるくことにしました",
+          "meaning": {
+            "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
+            "en": "I decided to walk around Kobe with a friend."
+          },
+          "decoys": [
+            {
+              "id": "prosedur, urusan administrasi",
+              "en": "procedure, paperwork"
+            }
+          ],
+          "key": "three-282-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["ojamashimasu", "temiyage", "kibidango", "motta"],
+          "meaning": {
+            "id": "Permisi masuk; saya membawa kibidango sebagai buah tangan.",
+            "en": "Excuse me for intruding; I brought kibidango as a small gift."
+          },
+          "before": "おじゃまします、てみやげ",
+          "after": "きびだんごをもった",
+          "choices": ["に", "は", "も"],
+          "answer": 0,
+          "key": "three-291-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okayama", "last-month", "kita-plain", "bakari"],
+          "trains": "ta-bakari",
+          "meaning": {
+            "id": "Rasanya baru bulan lalu saya datang ke Okayama.",
+            "en": "It feels like I just came to Okayama last month."
+          },
+          "tokens": ["おかやま", "へ", "せんげつ", "きた", "ばかり", "です"],
+          "distractors": ["ひっこしや"],
+          "key": "three-283-l06"
+        },
+        {
+          "key": "three-320-l05",
+          "kind": "match",
+          "words": ["osuwarikudasai", "omachikudasai", "ohairikudasai", "gorankudasai"]
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["hikkoshiya"],
+          "meaning": {
+            "id": "jasa pindahan",
+            "en": "moving company"
+          },
+          "choices": ["ひっこしや", "そだいごみ", "しげんごみ"],
+          "answer": 0,
+          "key": "three-292-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["teacher", "tomorrow", "okayama", "irasshaimasu"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Guru akan datang ke Okayama besok (hormat).",
+            "en": "The teacher is coming to Okayama tomorrow (honorific)."
+          },
+          "before": "せんせい",
+          "after": "あしたおかやまへいらっしゃいます",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-295-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["fudousanya", "apartment", "borrow-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "jp": "ふどうさんやでアパートをかりることにしました",
+          "meaning": {
+            "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
+            "en": "I decided to rent an apartment through a real estate agent."
+          },
+          "decoys": [
+            {
+              "id": "alamat",
+              "en": "address"
+            }
+          ],
+          "key": "three-284-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["okyakusama", "tea", "meshiagarimasuka"],
+          "trains": "sonkeigo-tokushu",
+          "choiceTrains": ["o-shimasu", "o-kudasai"],
+          "meaning": {
+            "id": "Tamu yang terhormat, apakah Anda berkenan minum teh?",
+            "en": "Dear guest, would you like some tea?"
+          },
+          "choices": [
+            "おきゃくさま、おちゃをめしあがりますか",
+            "おきゃくさまのにもつをおもちします",
+            "どうぞおあがりください、おしぼりとおちゃです"
+          ],
+          "answer": 0,
+          "key": "three-293-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["satsuei", "prohibited", "photo", "watch-masen"],
+          "trains": "node",
+          "meaning": {
+            "id": "Karena pemotretan dilarang, saya tidak memotret di sini.",
+            "en": "Since photography is prohibited, I do not take photos here."
+          },
+          "before": "さつえい",
+          "after": "きんしなので、しゃしんをみません",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "three-299-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okyakusama", "kaiwa", "hajimatta", "bakari"],
+          "trains": "ta-bakari",
+          "meaning": {
+            "id": "Obrolan dengan tamu baru saja dimulai.",
+            "en": "The conversation with the guest just started."
+          },
+          "tokens": ["おきゃくさま", "との", "かいわ", "は", "はじまった", "ばかり", "です"],
+          "distractors": ["ごみ"],
+          "key": "three-322-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["boss", "ryokan", "irasshaimashita"],
+          "trains": "sonkeigo-tokushu",
+          "meaning": {
+            "id": "Pak Direktur telah tiba di penginapan tradisional.",
+            "en": "The company president has arrived at the ryokan."
+          },
+          "choices": [
+            "しゃちょうはりょかんにいらっしゃいました",
+            "しゃちょうはりょかんにいらっしゃいませんでした",
+            "しゃちょうはりょかんにいらっしゃいます"
+          ],
+          "answer": 0,
+          "key": "three-330-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["platform", "matteiru", "aida", "kibidango", "buy-te"],
+          "trains": "aida-ni",
+          "jp": "ホームでまっているあいだに、きびだんごをかっておきました",
+          "meaning": {
+            "id": "Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.",
+            "en": "While waiting on the platform, I bought kibidango in advance."
+          },
+          "decoys": [
+            {
+              "id": "jasa pindahan",
+              "en": "moving company"
+            }
+          ],
+          "key": "three-323-l06j"
+        },
+        {
+          "key": "three-331-l05",
+          "kind": "match",
+          "words": ["omachikudasai", "ohairikudasai", "gorankudasai", "chekkuin"]
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["okayama", "memory-n", "sakki", "hajimatta", "bakari"],
+          "trains": "ta-bakari",
+          "meaning": {
+            "id": "Kenangan di Okayama rasanya seperti baru saja dimulai tadi.",
+            "en": "My memories of Okayama feel as if they just began a moment ago."
+          },
+          "tokens": [
+            "おかやま",
+            "の",
+            "おもいで",
+            "は",
+            "さっき",
+            "はじまった",
+            "ばかり",
+            "のようです"
+          ],
+          "distractors": ["じすいする"],
+          "key": "three-324-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yakusho"],
+          "jp": "やくしょ",
+          "choices": [
+            {
+              "id": "kantor pemerintah kota",
+              "en": "city office"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
+            }
+          ],
+          "answer": 0,
+          "key": "three-333-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["nizukurishiteiru", "aida", "memory-n", "photo", "miemasu"],
+          "trains": "aida-ni",
+          "jp": "にづくりしているあいだに、おもいでのしゃしんがみえます",
+          "meaning": {
+            "id": "Selama berkemas, foto-foto kenangan terlihat lagi.",
+            "en": "While packing, photos full of memories come into view."
+          },
+          "decoys": [
+            {
+              "id": "memasak sendiri",
+              "en": "to cook for oneself"
+            }
+          ],
+          "key": "three-325-l06j"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["juusho"],
+          "jp": "じゅうしょ",
+          "choices": [
+            {
+              "id": "alamat",
+              "en": "address"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
+            }
+          ],
+          "answer": 0,
+          "key": "three-335-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["kotonishimashita"],
+          "meaning": {
+            "id": "memutuskan untuk",
+            "en": "decided to"
+          },
+          "choices": ["ことにしました", "ことになりました", "わかれました"],
+          "answer": 0,
+          "key": "three-334-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["yachin"],
+          "jp": "やちん",
+          "choices": [
+            {
+              "id": "uang sewa rumah",
+              "en": "rent"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
+            }
+          ],
+          "answer": 0,
+          "key": "three-344-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["hikkoshiya"],
+          "jp": "ひっこしや",
+          "choices": [
+            {
+              "id": "jasa pindahan",
+              "en": "moving company"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
+            }
+          ],
+          "answer": 0,
+          "key": "three-341-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["uketsuke", "setsumei", "kikemasu", "question-n"],
+          "trains": "node",
+          "meaning": {
+            "id": "Karena bisa mendengar penjelasan di resepsionis, saya akan bertanya.",
+            "en": "Since we can hear an explanation at reception, I will ask a question."
+          },
+          "choices": [
+            "うけつけでせつめいがきけますので、しつもんします",
+            "うけつけでせつめいがきけますので、しつもんしません",
+            "うけつけでせつめいがきけますので、しつもんしました"
+          ],
+          "answer": 0,
+          "key": "three-336-l04"
         }
       ],
       "sessions": [
@@ -2268,14 +2149,14 @@
             "s3-write-a",
             "s3-match-1",
             "three-258-l04",
-            "three-261-l02",
+            "three-260-l06",
             "s3-carrier-所",
-            "three-262-l06",
+            "three-261-l09",
             "s3-carrier-守",
-            "three-263-l09",
+            "three-263-l02",
             "s3-write-b",
             "s3-carrier-貸",
-            "three-265-l02"
+            "three-264-l04"
           ]
         },
         {
@@ -2287,29 +2168,29 @@
             "three-282-l06j",
             "three-291-l09",
             "three-283-l06",
+            "three-320-l05",
             "three-292-l04",
             "three-295-l09",
             "three-284-l06j",
             "three-293-l04",
-            "three-299-l09",
-            "three-285-l06"
+            "three-299-l09"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-327-l06",
-            "three-335-l04",
-            "three-329-l06",
-            "three-336-l05",
-            "three-328-l06j",
-            "three-337-l02",
-            "three-330-l06j",
-            "three-338-l03",
-            "three-341-l04",
-            "three-342-l02",
-            "three-346-l03",
-            "three-349-l04"
+            "three-322-l06",
+            "three-330-l04",
+            "three-323-l06j",
+            "three-331-l05",
+            "three-324-l06",
+            "three-333-l03",
+            "three-325-l06j",
+            "three-335-l02",
+            "three-334-l04",
+            "three-344-l03",
+            "three-341-l02",
+            "three-336-l04"
           ]
         }
       ]
@@ -2378,51 +2259,14 @@
               },
               {
                 "pattern": "youni-shiteiru",
-                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
+                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
+                "jp": "まいあさごみをだすようにしています",
                 "meaning": {
-                  "id": "Malam hari saya berusaha tidur lebih awal.",
-                  "en": "I try to go to bed early at night."
+                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
+                  "en": "I make a point of taking out the garbage every morning."
                 }
               }
             ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-                "jp": "らいげつからこうべのかいしゃではたらくよていです",
-                "meaning": {
-                  "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-                  "en": "From next month I am scheduled to work at a company in Kobe."
-                }
-              },
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-                "jp": "まちのきまりをまもるようにしています",
-                "meaning": {
-                  "id": "Saya berusaha menaati peraturan kota.",
-                  "en": "I try to follow the town rules."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "s4-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "yotei-da",
-              "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-              "jp": "しんきょではまいにちじすいするよていです",
-              "meaning": {
-                "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-                "en": "At the new home I plan to cook for myself every day."
-              }
-            }
-          ],
-          "choices": [
             [
               {
                 "pattern": "yotei-da",
@@ -2432,27 +2276,14 @@
                   "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
                   "en": "At the new home I plan to cook for myself every day."
                 }
-              }
-            ],
-            [
+              },
               {
-                "pattern": "yotei-da",
-                "words": ["next-week", "hikkosu-v", "yotei"],
-                "jp": "らいしゅうひっこすよていです",
+                "pattern": "youni-shiteiru",
+                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+                "jp": "まちのきまりをまもるようにしています",
                 "meaning": {
-                  "id": "Saya dijadwalkan pindah minggu depan.",
-                  "en": "I am scheduled to move next week."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
-                "jp": "どようびにおおやさんとけいやくするよていです",
-                "meaning": {
-                  "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-                  "en": "On Saturday I am scheduled to sign a contract with the landlord."
+                  "id": "Saya berusaha menaati peraturan kota.",
+                  "en": "I try to follow the town rules."
                 }
               }
             ]
@@ -2469,56 +2300,6 @@
           "accept": ["^(?:らいしゅう|来週)(?:ひっこす|引っ越す)(?:よてい|予定)です$"],
           "example": "らいしゅうひっこすよていです",
           "words": ["next-week", "hikkosu-v", "yotei"]
-        },
-        {
-          "key": "s4-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "youni-shiteiru",
-              "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-              "jp": "よるははやくねるようにしています",
-              "meaning": {
-                "id": "Malam hari saya berusaha tidur lebih awal.",
-                "en": "I try to go to bed early at night."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
-                "meaning": {
-                  "id": "Malam hari saya berusaha tidur lebih awal.",
-                  "en": "I try to go to bed early at night."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-                "jp": "まいあさごみをだすようにしています",
-                "meaning": {
-                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                  "en": "I make a point of taking out the garbage every morning."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-                "jp": "まちのきまりをまもるようにしています",
-                "meaning": {
-                  "id": "Saya berusaha menaati peraturan kota.",
-                  "en": "I try to follow the town rules."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "s4-write-b",
@@ -2579,26 +2360,6 @@
             [
               {
                 "pattern": "youni-shiteiru",
-                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-                "jp": "まいあさごみをだすようにしています",
-                "meaning": {
-                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                  "en": "I make a point of taking out the garbage every morning."
-                }
-              },
-              {
-                "pattern": "yotei-da",
-                "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-                "jp": "しんきょではまいにちじすいするよていです",
-                "meaning": {
-                  "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-                  "en": "At the new home I plan to cook for myself every day."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
                 "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
                 "jp": "まちのきまりをまもるようにしています",
                 "meaning": {
@@ -2608,11 +2369,31 @@
               },
               {
                 "pattern": "yotei-da",
-                "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-                "jp": "らいげつからこうべのかいしゃではたらくよていです",
+                "words": ["next-week", "hikkosu-v", "yotei"],
+                "jp": "らいしゅうひっこすよていです",
                 "meaning": {
-                  "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-                  "en": "From next month I am scheduled to work at a company in Kobe."
+                  "id": "Saya dijadwalkan pindah minggu depan.",
+                  "en": "I am scheduled to move next week."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "youni-shiteiru",
+                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+                "jp": "よるははやくねるようにしています",
+                "meaning": {
+                  "id": "Malam hari saya berusaha tidur lebih awal.",
+                  "en": "I try to go to bed early at night."
+                }
+              },
+              {
+                "pattern": "yotei-da",
+                "words": ["sat", "kagu", "buy-v", "yotei"],
+                "jp": "どようびにかぐをかうよていです",
+                "meaning": {
+                  "id": "Hari Sabtu saya berencana membeli perabot.",
+                  "en": "On Saturday I plan to buy furniture."
                 }
               }
             ]
@@ -2651,24 +2432,67 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
+          "type": "L06",
+          "words": ["platform", "matteiru", "aida", "kibidango", "buy-te"],
+          "trains": "aida-ni",
           "meaning": {
-            "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-            "en": "I make a point of taking out the garbage every morning."
+            "id": "Selama menunggu di peron, saya sempat membeli kibidango terlebih dahulu.",
+            "en": "While waiting on the platform, I bought kibidango in advance."
           },
+          "tokens": [
+            "ホーム",
+            "で",
+            "まっている",
+            "あいだ",
+            "に、",
+            "きびだんご",
+            "を",
+            "かって",
+            "おきました"
+          ],
+          "distractors": ["ひっこしや"],
+          "alternatives": [
+            [
+              "まっている",
+              "あいだ",
+              "に、",
+              "きびだんご",
+              "を",
+              "ホーム",
+              "で",
+              "かって",
+              "おきました"
+            ]
+          ],
+          "key": "four-380-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kimari"],
+          "jp": "きまり",
           "choices": [
-            "まいあさごみをだすようにしています",
-            "よるははやくねるようにしています",
-            "まちのきまりをまもるようにしています"
+            {
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
+            }
           ],
           "answer": 0,
-          "key": "four-387-l04"
+          "key": "four-378-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["nizukurishiteiru", "aida", "memory-n", "photo", "miemasu"],
+          "trains": "aida-ni",
           "meaning": {
             "id": "Selama berkemas, foto-foto kenangan terlihat lagi.",
             "en": "While packing, photos full of memories come into view."
@@ -2684,11 +2508,56 @@
             "みえます"
           ],
           "distractors": ["じすいする"],
+          "key": "four-384-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "trains": "youni-shiteiru",
+          "meaning": {
+            "id": "Malam hari saya berusaha tidur lebih awal.",
+            "en": "I try to go to bed early at night."
+          },
+          "tokens": ["よる", "は", "はやく", "ねる", "ようにしています"],
+          "distractors": ["てつづき"],
           "key": "four-391-l06"
         },
         {
           "kind": "drill",
+          "type": "L04",
+          "words": ["moeru-gomi"],
+          "meaning": {
+            "id": "sampah yang bisa dibakar",
+            "en": "burnable garbage"
+          },
+          "choices": ["もえるごみ", "そだいごみ", "きまり"],
+          "answer": 0,
+          "key": "four-392-l04"
+        },
+        {
+          "key": "four-413-l05",
+          "kind": "match",
+          "words": ["makotoni", "douzoyoroshiku", "orei", "moushimasu"]
+        },
+        {
+          "kind": "drill",
           "type": "L02",
+          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
+          "trains": "yotei-da",
+          "choiceTrains": ["yotei-da", "koto-ni-naru"],
+          "jp": "どようびにおおやさんとけいやくするよていです",
+          "choices": [
+            "どようびにおおやさんとけいやくするよていです",
+            "どようびにかぐをかうよていです",
+            "おおやさんとけいやくすることになりました"
+          ],
+          "answer": 0,
+          "key": "four-415-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["juusho"],
           "jp": "じゅうしょ",
           "choices": [
@@ -2706,23 +2575,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-386-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "meaning": {
-            "id": "Malam hari saya berusaha tidur lebih awal.",
-            "en": "I try to go to bed early at night."
-          },
-          "choices": [
-            "よるははやくねるようにしています",
-            "まちのきまりをまもるようにしています",
-            "まいあさごみをだすようにしています"
-          ],
-          "answer": 0,
-          "key": "four-396-l04"
+          "key": "four-416-l03"
         },
         {
           "kind": "drill",
@@ -2734,73 +2587,69 @@
           },
           "tokens": ["おかやま", "では", "おせわになりました、", "おげんきで"],
           "distractors": ["やくしょ"],
-          "key": "four-400-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-          "jp": "まいあさごみをだすようにしています",
-          "choices": [
-            {
-              "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-              "en": "I make a point of taking out the garbage every morning."
-            },
-            {
-              "id": "Malam hari saya berusaha tidur lebih awal.",
-              "en": "I try to go to bed early at night."
-            },
-            {
-              "id": "Saya berusaha menaati peraturan kota.",
-              "en": "I try to follow the town rules."
-            }
-          ],
-          "answer": 0,
-          "key": "four-430-l03"
-        },
-        {
-          "key": "four-431-l05",
-          "kind": "match",
-          "words": ["shoushou", "kashikomarimashita", "osuwarikudasai", "omachikudasai"]
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-          "jp": "よるははやくねるようにしています",
-          "choices": [
-            {
-              "id": "Malam hari saya berusaha tidur lebih awal.",
-              "en": "I try to go to bed early at night."
-            },
-            {
-              "id": "Saya berusaha menaati peraturan kota.",
-              "en": "I try to follow the town rules."
-            },
-            {
-              "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-              "en": "I make a point of taking out the garbage every morning."
-            }
-          ],
-          "answer": 0,
-          "key": "four-432-l02"
+          "key": "four-393-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["moeru-gomi"],
+          "words": ["moenai-gomi"],
           "meaning": {
-            "id": "sampah yang bisa dibakar",
-            "en": "burnable garbage"
+            "id": "sampah yang tidak bisa dibakar",
+            "en": "non-burnable garbage"
           },
-          "choices": ["もえるごみ", "そだいごみ", "きまり"],
+          "choices": ["もえないごみ", "そだいごみ", "しげんごみ"],
           "answer": 0,
-          "key": "four-398-l04"
+          "key": "four-394-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["moeru-gomi"],
+          "jp": "もえるごみ",
+          "choices": [
+            {
+              "id": "sampah yang bisa dibakar",
+              "en": "burnable garbage"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
+            }
+          ],
+          "answer": 0,
+          "key": "four-418-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["hikkoshiya"],
+          "jp": "ひっこしや",
+          "choices": [
+            {
+              "id": "jasa pindahan",
+              "en": "moving company"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
+            }
+          ],
+          "answer": 0,
+          "key": "four-423-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["ticket-gate", "tsuita", "bakari", "friend", "miokurimashita"],
+          "trains": "ta-bakari",
           "meaning": {
             "id": "Teman yang baru saja tiba di gerbang tiket ikut mengantar keberangkatan.",
             "en": "My friend who just arrived at the ticket gate saw me off."
@@ -2819,106 +2668,19 @@
           "alternatives": [
             ["ついた", "ばかり", "の", "ともだち", "が", "かいさつ", "を", "みおくりました"]
           ],
-          "key": "four-403-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["yakusho"],
-          "jp": "やくしょ",
-          "choices": [
-            {
-              "id": "kantor pemerintah kota",
-              "en": "city office"
-            },
-            {
-              "id": "sampah barang besar",
-              "en": "bulky garbage"
-            },
-            {
-              "id": "sampah daur ulang",
-              "en": "recyclable garbage"
-            }
-          ],
-          "answer": 0,
-          "key": "four-435-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["hikkoshiya"],
-          "jp": "ひっこしや",
-          "choices": [
-            {
-              "id": "jasa pindahan",
-              "en": "moving company"
-            },
-            {
-              "id": "sampah barang besar",
-              "en": "bulky garbage"
-            },
-            {
-              "id": "sampah daur ulang",
-              "en": "recyclable garbage"
-            }
-          ],
-          "answer": 0,
-          "key": "four-437-l02"
+          "key": "four-395-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["ooya", "keiyaku-suru", "kotoninarimashita"],
+          "words": ["shigen-gomi"],
           "meaning": {
-            "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-            "en": "It has been decided that I sign a contract with the landlord."
+            "id": "sampah daur ulang",
+            "en": "recyclable garbage"
           },
-          "choices": [
-            "おおやさんとけいやくすることになりました",
-            "てんきんでこうべへひっこすことになりました",
-            "どようびにおおやさんとけいやくするよていです"
-          ],
+          "choices": ["しげんごみ", "そだいごみ", "きまり"],
           "answer": 0,
-          "key": "four-399-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shinkansen", "notteiru", "aida", "madogawa", "shiteiseki", "slowly"],
-          "meaning": {
-            "id": "Selama naik Shinkansen, saya bersantai di kursi reservasi dekat jendela.",
-            "en": "While riding the Shinkansen, I relax in the reserved window seat."
-          },
-          "tokens": [
-            "しんかんせん",
-            "に",
-            "のっている",
-            "あいだ",
-            "に、",
-            "まどがわ",
-            "の",
-            "していせき",
-            "で",
-            "ゆっくり",
-            "します"
-          ],
-          "distractors": ["ごみ"],
-          "alternatives": [
-            [
-              "のっている",
-              "あいだ",
-              "に、",
-              "まどがわ",
-              "の",
-              "していせき",
-              "で",
-              "しんかんせん",
-              "に",
-              "ゆっくり",
-              "します"
-            ]
-          ],
-          "key": "four-406-l06"
+          "key": "four-396-l04"
         },
         {
           "kind": "drill",
@@ -2927,42 +2689,40 @@
           "jp": "てつづき",
           "choices": ["てつづき", "そだいごみ", "もえるごみ"],
           "answer": 0,
-          "key": "four-438-l02j"
+          "key": "four-419-l02j"
         }
       ],
       "sessions": [
         {
           "cards": [],
           "exercises": [
-            "s4-listen-mix",
-            "s4-read-a",
             "s4-write-a",
-            "s4-match-1",
-            "four-387-l04",
-            "s4-write-a2",
-            "four-391-l06",
-            "s4-read-b",
+            "s4-listen-mix",
             "s4-write-b",
+            "four-380-l06",
+            "s4-write-a2",
+            "s4-match-1",
+            "four-378-l02",
             "s4-read-mix",
-            "four-386-l02",
-            "s4-write-b2"
+            "s4-write-b2",
+            "four-384-l06"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "four-391-l06",
+            "four-392-l04",
+            "four-413-l05",
+            "four-415-l02j",
+            "four-416-l03",
+            "four-393-l06",
+            "four-394-l04",
+            "four-418-l02",
+            "four-423-l03",
+            "four-395-l06",
             "four-396-l04",
-            "four-400-l06",
-            "four-430-l03",
-            "four-431-l05",
-            "four-432-l02",
-            "four-398-l04",
-            "four-403-l06",
-            "four-435-l03",
-            "four-437-l02",
-            "four-399-l04",
-            "four-406-l06",
-            "four-438-l02j"
+            "four-419-l02j"
           ]
         }
       ]
@@ -3074,11 +2834,31 @@
             [
               {
                 "pattern": "yotei-da",
-                "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
-                "jp": "どようびにおおやさんとけいやくするよていです",
+                "words": ["next-week", "hikkosu-v", "yotei"],
+                "jp": "らいしゅうひっこすよていです",
                 "meaning": {
-                  "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-                  "en": "On Saturday I am scheduled to sign a contract with the landlord."
+                  "id": "Saya dijadwalkan pindah minggu depan.",
+                  "en": "I am scheduled to move next week."
+                }
+              },
+              {
+                "pattern": "youni-shiteiru",
+                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+                "jp": "よるははやくねるようにしています",
+                "meaning": {
+                  "id": "Malam hari saya berusaha tidur lebih awal.",
+                  "en": "I try to go to bed early at night."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "yotei-da",
+                "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
+                "jp": "しんきょではまいにちじすいするよていです",
+                "meaning": {
+                  "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
+                  "en": "At the new home I plan to cook for myself every day."
                 }
               },
               {
@@ -3090,150 +2870,144 @@
                   "en": "I try to follow the town rules."
                 }
               }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-week", "hikkosu-v", "yotei"],
-                "jp": "らいしゅうひっこすよていです",
-                "meaning": {
-                  "id": "Saya dijadwalkan pindah minggu depan.",
-                  "en": "I am scheduled to move next week."
-                }
-              },
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-                "jp": "まいあさごみをだすようにしています",
-                "meaning": {
-                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                  "en": "I make a point of taking out the garbage every morning."
-                }
-              }
             ]
           ]
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
+          "words": ["shinkansen", "notteiru", "aida", "madogawa", "shiteiseki", "slowly"],
+          "trains": "aida-ni",
           "meaning": {
-            "id": "Malam hari saya berusaha tidur lebih awal.",
-            "en": "I try to go to bed early at night."
+            "id": "Selama naik Shinkansen, saya bersantai di kursi reservasi dekat jendela.",
+            "en": "While riding the Shinkansen, I relax in the reserved window seat."
           },
-          "tokens": ["よる", "は", "はやく", "ねる", "ようにしています"],
-          "distractors": ["てつづき"],
-          "key": "palm-440-l06"
+          "tokens": [
+            "しんかんせん",
+            "に",
+            "のっている",
+            "あいだ",
+            "に、",
+            "まどがわ",
+            "の",
+            "していせき",
+            "で",
+            "ゆっくり",
+            "します"
+          ],
+          "distractors": ["ごみ"],
+          "alternatives": [
+            [
+              "のっている",
+              "あいだ",
+              "に、",
+              "まどがわ",
+              "の",
+              "していせき",
+              "で",
+              "しんかんせん",
+              "に",
+              "ゆっくり",
+              "します"
+            ]
+          ],
+          "key": "palm-435-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["kimari"],
+          "jp": "きまり",
+          "choices": [
+            {
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-445-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
+          "words": ["sodai-gomi"],
           "meaning": {
-            "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-            "en": "It has been decided that I work at a company in Kobe."
+            "id": "sampah barang besar",
+            "en": "bulky garbage"
           },
-          "choices": [
-            "こうべのかいしゃではたらくことになりました",
-            "おおやさんとけいやくすることになりました",
-            "てんきんでこうべへひっこすことになりました"
-          ],
+          "choices": ["そだいごみ", "しげんごみ", "ごみ"],
           "answer": 0,
-          "key": "palm-442-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
-          "jp": "こうべでひとりぐらしをすることにしました",
-          "choices": [
-            {
-              "id": "Saya memutuskan hidup sendiri di Kobe.",
-              "en": "I decided to live alone in Kobe."
-            },
-            {
-              "id": "Saya memutuskan menyewa apartemen lewat agen properti.",
-              "en": "I decided to rent an apartment through a real estate agent."
-            },
-            {
-              "id": "Saya memutuskan jalan-jalan di kota Kobe bersama teman.",
-              "en": "I decided to walk around Kobe with a friend."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-447-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["sat", "ooya", "keiyaku-suru", "yotei"],
-          "jp": "どようびにおおやさんとけいやくするよていです",
-          "choices": [
-            {
-              "id": "Hari Sabtu saya dijadwalkan membuat kontrak dengan pemilik rumah.",
-              "en": "On Saturday I am scheduled to sign a contract with the landlord."
-            },
-            {
-              "id": "Hari Sabtu saya berencana membeli perabot.",
-              "en": "On Saturday I plan to buy furniture."
-            },
-            {
-              "id": "Saya dijadwalkan pindah minggu depan.",
-              "en": "I am scheduled to move next week."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-441-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
-          "jp": "こうべのかいしゃではたらくことになりました",
-          "choices": [
-            {
-              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
-              "en": "It has been decided that I work at a company in Kobe."
-            },
-            {
-              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
-              "en": "It has been decided that I sign a contract with the landlord."
-            },
-            {
-              "id": "Karena pindah tugas, saya jadi pindah ke Kobe.",
-              "en": "Because of a job transfer, I am moving to Kobe."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-443-l03"
+          "key": "palm-446-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["denwabangou", "oshiete-itadakemasenka"],
+          "trains": "te-itadakemasenka",
           "meaning": {
             "id": "Sudikah Anda memberitahu nomor teleponnya?",
             "en": "Could you kindly tell me the phone number?"
           },
           "tokens": ["でんわばんごう", "を", "おしえていただけませんか"],
           "distractors": ["やくしょ"],
-          "key": "palm-444-l06"
+          "key": "palm-436-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["kobe", "live-v", "kotonishimashita"],
+          "trains": "koto-ni-suru",
+          "choiceTrains": ["koto-ni-suru", "koto-ni-suru"],
+          "jp": "こうべにすむことにしました",
+          "choices": [
+            "こうべにすむことにしました",
+            "ふどうさんやでアパートをかりることにしました",
+            "こうべでひとりぐらしをすることにしました"
+          ],
+          "answer": 0,
+          "key": "palm-444-l02j"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["moeru-gomi"],
+          "jp": "もえるごみ",
+          "choices": [
+            {
+              "id": "sampah yang bisa dibakar",
+              "en": "burnable garbage"
+            },
+            {
+              "id": "sampah barang besar",
+              "en": "bulky garbage"
+            },
+            {
+              "id": "peraturan, ketentuan",
+              "en": "rule, regulation"
+            }
+          ],
+          "answer": 0,
+          "key": "palm-451-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["kobe", "hitorigurashi", "do-v", "kotonishimashita"],
+          "words": ["tenkin"],
           "meaning": {
-            "id": "Saya memutuskan hidup sendiri di Kobe.",
-            "en": "I decided to live alone in Kobe."
+            "id": "pindah tugas kerja",
+            "en": "job transfer"
           },
-          "choices": [
-            "こうべでひとりぐらしをすることにしました",
-            "ふどうさんやでアパートをかりることにしました",
-            "ともだちとこうべのまちをあるくことにしました"
-          ],
+          "choices": ["てんきん", "そだいごみ", "しげんごみ"],
           "answer": 0,
-          "key": "palm-446-l04"
+          "key": "palm-452-l04"
         }
       ],
       "sessions": [
@@ -3242,16 +3016,16 @@
           "exercises": [
             "palm-write-a",
             "palm-listen",
-            "palm-440-l06",
-            "palm-442-l04",
-            "palm-447-l03",
-            "palm-write-a2",
-            "palm-441-l02",
+            "palm-435-l06",
+            "palm-445-l03",
+            "palm-446-l04",
             "palm-write-b",
-            "palm-443-l03",
+            "palm-436-l06",
+            "palm-write-a2",
+            "palm-444-l02j",
             "palm-write-b2",
-            "palm-444-l06",
-            "palm-446-l04"
+            "palm-451-l03",
+            "palm-452-l04"
           ]
         }
       ]
@@ -3279,56 +3053,6 @@
           "words": ["next-month", "kobe", "company", "work-v", "yotei"]
         },
         {
-          "key": "rev-read-a",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "yotei-da",
-              "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-              "jp": "らいげつからこうべのかいしゃではたらくよていです",
-              "meaning": {
-                "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-                "en": "From next month I am scheduled to work at a company in Kobe."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-month", "kobe", "company", "work-v", "yotei"],
-                "jp": "らいげつからこうべのかいしゃではたらくよていです",
-                "meaning": {
-                  "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
-                  "en": "From next month I am scheduled to work at a company in Kobe."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["shinkyo", "every-day", "jisui-suru", "yotei"],
-                "jp": "しんきょではまいにちじすいするよていです",
-                "meaning": {
-                  "id": "Di rumah baru saya berencana masak sendiri setiap hari.",
-                  "en": "At the new home I plan to cook for myself every day."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "yotei-da",
-                "words": ["next-week", "hikkosu-v", "yotei"],
-                "jp": "らいしゅうひっこすよていです",
-                "meaning": {
-                  "id": "Saya dijadwalkan pindah minggu depan.",
-                  "en": "I am scheduled to move next week."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "rev-write-b",
           "kind": "write",
           "target": "youni-shiteiru",
@@ -3339,56 +3063,6 @@
           "accept": ["^(?:まち|町)の(?:きまり|決まり)を(?:まもる|守る)(?:ようにしています)$"],
           "example": "まちのきまりをまもるようにしています",
           "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"]
-        },
-        {
-          "key": "rev-read-b",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "youni-shiteiru",
-              "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-              "jp": "まちのきまりをまもるようにしています",
-              "meaning": {
-                "id": "Saya berusaha menaati peraturan kota.",
-                "en": "I try to follow the town rules."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
-                "jp": "まちのきまりをまもるようにしています",
-                "meaning": {
-                  "id": "Saya berusaha menaati peraturan kota.",
-                  "en": "I try to follow the town rules."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
-                "meaning": {
-                  "id": "Malam hari saya berusaha tidur lebih awal.",
-                  "en": "I try to go to bed early at night."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "youni-shiteiru",
-                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
-                "jp": "まいあさごみをだすようにしています",
-                "meaning": {
-                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
-                  "en": "I make a point of taking out the garbage every morning."
-                }
-              }
-            ]
-          ]
         },
         {
           "key": "rev-write-a2",
@@ -3461,11 +3135,31 @@
             [
               {
                 "pattern": "youni-shiteiru",
-                "words": ["night", "hayaku", "sleep-v", "youni-shiteimasu"],
-                "jp": "よるははやくねるようにしています",
+                "words": ["town", "kimari", "keep-rule", "youni-shiteimasu"],
+                "jp": "まちのきまりをまもるようにしています",
                 "meaning": {
-                  "id": "Malam hari saya berusaha tidur lebih awal.",
-                  "en": "I try to go to bed early at night."
+                  "id": "Saya berusaha menaati peraturan kota.",
+                  "en": "I try to follow the town rules."
+                }
+              },
+              {
+                "pattern": "yotei-da",
+                "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+                "jp": "あしたやくしょでてつづきをするよていです",
+                "meaning": {
+                  "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
+                  "en": "Tomorrow I am scheduled to do the paperwork at the city office."
+                }
+              }
+            ],
+            [
+              {
+                "pattern": "youni-shiteiru",
+                "words": ["every-morning", "gomi", "put-out-v", "youni-shiteimasu"],
+                "jp": "まいあさごみをだすようにしています",
+                "meaning": {
+                  "id": "Saya berusaha mengeluarkan sampah setiap pagi.",
+                  "en": "I make a point of taking out the garbage every morning."
                 }
               },
               {
@@ -3498,19 +3192,26 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["moenai-gomi"],
+          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "yotei-da"],
           "meaning": {
-            "id": "sampah yang tidak bisa dibakar",
-            "en": "non-burnable garbage"
+            "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+            "en": "It has been decided that I work at a company in Kobe."
           },
-          "choices": ["もえないごみ", "そだいごみ", "しげんごみ"],
+          "choices": [
+            "こうべのかいしゃではたらくことになりました",
+            "おおやさんとけいやくすることになりました",
+            "らいげつからこうべのかいしゃではたらくよていです"
+          ],
           "answer": 0,
-          "key": "review-474-l04"
+          "key": "review-464-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["tomorrow", "yakusho", "tetsuzuki", "do-v", "yotei"],
+          "trains": "yotei-da",
           "meaning": {
             "id": "Besok saya dijadwalkan mengurus administrasi di kantor pemerintah kota.",
             "en": "Tomorrow I am scheduled to do the paperwork at the city office."
@@ -3520,46 +3221,49 @@
           "alternatives": [
             ["てつづき", "を", "あした", "やくしょ", "で", "する", "よてい", "です"]
           ],
-          "key": "review-480-l06"
+          "key": "review-472-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["moeru-gomi"],
-          "jp": "もえるごみ",
+          "words": ["kobe", "company", "work-v", "kotoninarimashita"],
+          "trains": "koto-ni-naru",
+          "choiceTrains": ["koto-ni-naru", "yotei-da"],
+          "jp": "こうべのかいしゃではたらくことになりました",
           "choices": [
             {
-              "id": "sampah yang bisa dibakar",
-              "en": "burnable garbage"
+              "id": "Sudah diputuskan saya bekerja di perusahaan di Kobe.",
+              "en": "It has been decided that I work at a company in Kobe."
             },
             {
-              "id": "sampah barang besar",
-              "en": "bulky garbage"
+              "id": "Sudah diputuskan saya membuat kontrak dengan pemilik rumah.",
+              "en": "It has been decided that I sign a contract with the landlord."
             },
             {
-              "id": "peraturan, ketentuan",
-              "en": "rule, regulation"
+              "id": "Mulai bulan depan saya dijadwalkan bekerja di perusahaan di Kobe.",
+              "en": "From next month I am scheduled to work at a company in Kobe."
             }
           ],
           "answer": 0,
-          "key": "review-476-l02"
+          "key": "review-465-l02"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["shigen-gomi"],
+          "words": ["shinkyo"],
           "meaning": {
-            "id": "sampah daur ulang",
-            "en": "recyclable garbage"
+            "id": "rumah baru",
+            "en": "new home"
           },
-          "choices": ["しげんごみ", "そだいごみ", "きまり"],
+          "choices": ["しんきょ", "そだいごみ", "きまり"],
           "answer": 0,
-          "key": "review-482-l04"
+          "key": "review-469-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["photo", "email", "okutte-itadakemasenka"],
+          "trains": "te-itadakemasenka",
           "meaning": {
             "id": "Sudikah Anda mengirimkan fotonya lewat surel?",
             "en": "Could you kindly send the photos by email?"
@@ -3567,29 +3271,29 @@
           "tokens": ["しゃしん", "を", "メール", "で", "おくっていただけませんか"],
           "distractors": ["やくしょ"],
           "alternatives": [["メール", "で", "しゃしん", "を", "おくっていただけませんか"]],
-          "key": "review-488-l06"
+          "key": "review-477-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["juusho"],
-          "jp": "じゅうしょ",
+          "words": ["moenai-gomi"],
+          "jp": "もえないごみ",
           "choices": [
             {
-              "id": "alamat",
-              "en": "address"
+              "id": "sampah yang tidak bisa dibakar",
+              "en": "non-burnable garbage"
             },
             {
               "id": "sampah barang besar",
               "en": "bulky garbage"
             },
             {
-              "id": "peraturan, ketentuan",
-              "en": "rule, regulation"
+              "id": "sampah daur ulang",
+              "en": "recyclable garbage"
             }
           ],
           "answer": 0,
-          "key": "review-475-l03"
+          "key": "review-470-l03"
         }
       ],
       "sessions": [
@@ -3597,21 +3301,19 @@
           "cards": [],
           "exercises": [
             "rev-write-a",
-            "rev-read-b",
             "rev-listen",
             "rev-match-1",
-            "review-474-l04",
-            "review-480-l06",
-            "rev-read-a",
+            "review-464-l04",
+            "review-472-l06",
             "rev-write-b",
             "rev-match-2",
-            "review-476-l02",
-            "review-482-l04",
+            "review-465-l02",
+            "review-469-l04",
             "rev-write-a2",
-            "review-488-l06",
+            "review-477-l06",
             "rev-match-3",
             "rev-write-b2",
-            "review-475-l03"
+            "review-470-l03"
           ]
         }
       ]

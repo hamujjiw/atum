@@ -16,18 +16,12 @@ import { KanaStage } from '@/screens/kana/KanaStage'
 import { LetterRoute } from '@/screens/letter/LetterRoute'
 import { LessonRoute } from '@/screens/lesson/LessonRoute'
 import { Loading } from '@/screens/lesson/NotReady'
-import { PracticeExamRoute, StageExamSwitch } from '@/screens/exam/PhaseExamRoute'
-import { HomeCheckRoute } from '@/screens/exam/HomeCheckRoute'
 import { JlptRoute } from '@/screens/exam/JlptRoute'
-import { LevelExamRoute } from '@/screens/lesson/LevelExamRoute'
-import { StageSkipRoute } from '@/screens/lesson/StageSkipRoute'
 import { TicketRoute } from '@/screens/lesson/TicketRoute'
-import { UnitTestRoute } from '@/screens/lesson/UnitTestRoute'
 import { AuthCallback } from '@/screens/login/AuthCallback'
 import { NewPassword } from '@/screens/login/NewPassword'
 import { Login } from '@/screens/login/Login'
 import { Onboarding } from '@/screens/onboarding/Onboarding'
-import { Placement } from '@/screens/placement/Placement'
 import { Profile } from '@/screens/profile/Profile'
 import { FeedAtum } from '@/screens/feed/FeedAtum'
 import { Review } from '@/screens/review/Review'
@@ -49,6 +43,7 @@ import {
   RequireKana,
   RequireDemoTools,
   RequireGuestOrUser,
+  RequireHomeLearning,
   RequireSignedOut,
   RequireUser,
   RootRedirect,
@@ -68,7 +63,14 @@ const routes: RouteObject[] = [
       { path: 'tentang', element: <About /> },
       { path: 'tentang/sumber', element: <AboutSources /> },
       { path: 'tentang/privasi', element: <AboutPrivacy /> },
-      { path: 'buku-paw', element: <BukuPawScreen /> },
+      {
+        path: 'buku-paw',
+        element: (
+          <RequireHomeLearning>
+            <BukuPawScreen />
+          </RequireHomeLearning>
+        ),
+      },
       { path: 'dengar/:pawId', element: <ListenBookScreen /> },
       {
         element: <RequireGuestOrUser />,
@@ -110,12 +112,37 @@ const routes: RouteObject[] = [
             element: <RequireKana />,
             children: [
               { path: 'tiba', element: <CityArrival /> },
-              { path: 'tes', element: <Placement /> },
+              {
+                path: 'tes',
+                lazy: async () => ({
+                  Component: (await import('@/screens/placement/Placement')).Placement,
+                }),
+              },
               { path: 'pelajaran/:lessonId', element: <LessonRoute /> },
-              { path: 'ulangan-unit/:unitId', element: <UnitTestRoute /> },
-              { path: 'ujian-tahap/:stageId', element: <StageExamSwitch /> },
-              { path: 'ujian-jlpt/:level', element: <LevelExamRoute /> },
-              { path: 'lompat-tahap/:stageId', element: <StageSkipRoute /> },
+              {
+                path: 'ulangan-unit/:unitId',
+                lazy: async () => ({
+                  Component: (await import('@/screens/lesson/UnitTestRoute')).UnitTestRoute,
+                }),
+              },
+              {
+                path: 'ujian-tahap/:stageId',
+                lazy: async () => ({
+                  Component: (await import('@/screens/exam/PhaseExamRoute')).StageExamSwitch,
+                }),
+              },
+              {
+                path: 'ujian-jlpt/:level',
+                lazy: async () => ({
+                  Component: (await import('@/screens/lesson/LevelExamRoute')).LevelExamRoute,
+                }),
+              },
+              {
+                path: 'lompat-tahap/:stageId',
+                lazy: async () => ({
+                  Component: (await import('@/screens/lesson/StageSkipRoute')).StageSkipRoute,
+                }),
+              },
               { path: 'tiket/:city', element: <TicketRoute /> },
             ],
           },
@@ -127,8 +154,25 @@ const routes: RouteObject[] = [
           { path: 'ujian/jlpt', element: <JlptRoute /> },
           { path: 'ujian/simulasi-n5', element: <SimulationRoute /> },
           { path: 'ujian/contoh', element: <SampleRoute /> },
-          { path: 'ujian/latihan/:stageId', element: <PracticeExamRoute /> },
-          { path: 'ujian/rumah', element: <HomeCheckRoute /> },
+          {
+            path: 'ujian/latihan/:stageId',
+            lazy: async () => ({
+              Component: (await import('@/screens/exam/PhaseExamRoute')).PracticeExamRoute,
+            }),
+          },
+          {
+            path: 'ujian/rumah',
+            lazy: async () => {
+              const { HomeCheckRoute } = await import('@/screens/exam/HomeCheckRoute')
+              return {
+                Component: () => (
+                  <RequireHomeLearning>
+                    <HomeCheckRoute />
+                  </RequireHomeLearning>
+                ),
+              }
+            },
+          },
           { path: 'cerita/:unitId', element: <StoryRoute /> },
           { path: 'pelajari-kana/:script', element: <KanaSession mode="learn" /> },
           { path: 'latihan-kana/:script', element: <KanaSession mode="practice" /> },
@@ -216,4 +260,5 @@ const routes: RouteObject[] = [
 const createRouter =
   import.meta.env.VITE_MEMORY_ROUTER === '1' ? createMemoryRouter : createBrowserRouter
 
-export const router = createRouter(routes)
+export // Ujian dan tes penempatan dimuat saat dibuka: bank soalnya memakai isi lengkap semua Paw (pawCourseFull).
+const router = createRouter(routes)

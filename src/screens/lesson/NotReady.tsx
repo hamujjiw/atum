@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router'
-import { Button, Cat } from '@/components/ui'
+import { Button, Cat, Skeleton } from '@/components/ui'
 import { t } from '@/strings'
 import styles from './Lesson.module.css'
 
@@ -24,4 +24,19 @@ export function NotReady({
 
 export function Loading() {
   return <main className={styles.state} aria-busy="true" aria-label={t.common.loading} />
+}
+
+/** Kerangka pelajaran selama isi soal Paw dimuat: bar progres, judul, dan tiga pilihan. */
+export function LessonSkeleton() {
+  return (
+    <main className={styles.skeleton} aria-busy="true" aria-label={t.common.loading}>
+      <Skeleton height={8} />
+      <div className={styles.skeletonBody}>
+        <Skeleton width="60%" height={24} />
+        <Skeleton height={56} />
+        <Skeleton height={56} />
+        <Skeleton height={56} />
+      </div>
+    </main>
+  )
 }

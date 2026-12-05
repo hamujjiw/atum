@@ -24,6 +24,7 @@ import { useAdmin } from '@/hooks/useAdmin'
 import { useMascot } from '@/hooks/useMascot'
 import { useSplashDone } from '@/hooks/useSplashDone'
 import { useAppState } from '@/hooks/useAppState'
+import { usePawPrefetch } from '@/hooks/usePawPrefetch'
 import { useCity } from '@/hooks/useCity'
 import { useCourseView } from '@/hooks/useCourseView'
 import { useStats } from '@/hooks/useStats'
@@ -78,6 +79,7 @@ function HomeMap() {
   const location = useLocation()
   const [toast, showToast] = useToast()
   const { city, select } = useCity(view)
+  usePawPrefetch(state.progress, city.meta.id)
   // Hadiah dari sesi yang baru selesai terbang ke bar atas sekali saja, lalu dihapus dari riwayat.
   const [rewards, setRewards] = useState<Reward[] | null>(() => {
     const list = (location.state as { rewards?: Reward[] } | null)?.rewards

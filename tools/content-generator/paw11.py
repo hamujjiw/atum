@@ -65,7 +65,7 @@ OFTEN_READ = L('{often}{book}を{read-masu}', 'Saya sering membaca buku.', 'I of
 SOMETIMES_TV = L('{sometimes}{tv}を{watch-masu}', 'Kadang-kadang saya menonton TV.', 'I sometimes watch TV.', 'freq')
 WAKE_SIX = L('{every-morning}{six}{hour-o}に{wake-masu}', 'Setiap pagi saya bangun jam enam.',
              'I get up at six every morning.', 'freq')
-NOON_COFFEE = L('{noon}{coffee}を{drink-masu}', 'Siang saya minum kopi.', 'I drink coffee at noon.', None)
+NOON_COFFEE = L('{noon}{coffee}を{drink-masu}', 'Siang hari saya minum kopi.', 'I drink coffee at noon.', None)
 NOON_REST = L('{noon}{rest-masu}', 'Siang saya istirahat.', 'I rest at noon.', None)
 
 NO_COFFEE = L('{coffee}を{drink-masen}', 'Saya tidak minum kopi.', "I don't drink coffee.", 'masen')

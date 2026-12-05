@@ -307,106 +307,6 @@
       ],
       "exercises": [
         {
-          "key": "i-n-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "i-n",
-              "words": ["that", "blue-a", "shirt"],
-              "jp": "それはあおいシャツです",
-              "meaning": {
-                "id": "Itu kemeja biru.",
-                "en": "That's a blue shirt."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "i-n",
-                "words": ["that", "blue-a", "shirt"],
-                "jp": "それはあおいシャツです",
-                "meaning": {
-                  "id": "Itu kemeja biru.",
-                  "en": "That's a blue shirt."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this", "red-a", "shirt"],
-                "jp": "これはあかいシャツです",
-                "meaning": {
-                  "id": "Ini kemeja merah.",
-                  "en": "It's a red shirt."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["over", "yellow-a", "hat"],
-                "jp": "あれはきいろいぼうしです",
-                "meaning": {
-                  "id": "Itu topi kuning.",
-                  "en": "That's a yellow hat."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "i-n-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "i-n",
-              "words": ["this-n", "black-a", "shoes", "expensive"],
-              "jp": "このくろいくつはたかいです",
-              "meaning": {
-                "id": "Sepatu hitam ini mahal.",
-                "en": "These black shoes are expensive."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this-n", "black-a", "shoes", "expensive"],
-                "jp": "このくろいくつはたかいです",
-                "meaning": {
-                  "id": "Sepatu hitam ini mahal.",
-                  "en": "These black shoes are expensive."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this", "white-a", "hat"],
-                "jp": "これはしろいぼうしです",
-                "meaning": {
-                  "id": "Ini topi putih.",
-                  "en": "It's a white hat."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["that", "blue-a", "shirt"],
-                "jp": "それはあおいシャツです",
-                "meaning": {
-                  "id": "Itu kemeja biru.",
-                  "en": "That's a blue shirt."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "i-n-guided",
           "kind": "write",
           "target": "i-n",
@@ -431,24 +331,54 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["sat", "sun"],
-          "jp": "どようびからにちようびまでです",
+          "words": ["six", "hour-o", "wake-masu"],
+          "trains": "goro",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "ろくじごろおきます",
           "choices": [
             {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
             },
             {
-              "id": "Libur musim panas mulai bulan Agustus.",
-              "en": "Summer break starts in August."
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
             },
             {
-              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
-              "en": "The shop is open from 10 a.m. to 8 p.m."
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             }
           ],
           "answer": 0,
           "key": "one-01-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["sat", "sun"],
+          "trains": "kara",
+          "meaning": {
+            "id": "Dari Sabtu sampai Minggu.",
+            "en": "From Saturday to Sunday."
+          },
+          "tokens": ["どようび", "から", "にちようび", "までです"],
+          "distractors": ["あかい"],
+          "key": "one-02-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L09",
+          "words": ["tue", "thu", "rest-masu"],
+          "trains": "kara",
+          "meaning": {
+            "id": "Saya libur dari Selasa sampai Kamis.",
+            "en": "I rest from Tuesday to Thursday."
+          },
+          "before": "かようび",
+          "after": "もくようびまでやすみます",
+          "choices": ["から", "は", "も"],
+          "answer": 0,
+          "key": "one-04-l09"
         },
         {
           "kind": "drill",
@@ -474,21 +404,33 @@
         },
         {
           "kind": "drill",
-          "type": "L06",
-          "words": ["tue", "thu", "rest-masu"],
-          "meaning": {
-            "id": "Saya libur dari Selasa sampai Kamis.",
-            "en": "I rest from Tuesday to Thursday."
-          },
-          "tokens": ["かようび", "から", "もくようび", "まで", "やすみます"],
-          "distractors": ["きいろい"],
-          "alternatives": [["もくようび", "まで", "かようび", "から", "やすみます"]],
-          "key": "one-09-l06"
+          "type": "L03",
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
+          "trains": "freq",
+          "choiceTrains": ["freq", "goro"],
+          "jp": "まいあさろくじにおきます",
+          "choices": [
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
+            },
+            {
+              "id": "Setiap pagi saya minum kopi.",
+              "en": "I drink coffee every morning."
+            },
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            }
+          ],
+          "answer": 0,
+          "key": "one-08-l03"
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
+          "trains": "kara",
           "meaning": {
             "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
             "en": "The shop is open from 10 a.m. to 8 p.m."
@@ -497,29 +439,45 @@
           "after": "ごぜんじゅうじからごごはちじまでです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "one-18-l09"
+          "key": "one-11-l09"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["sat", "sun"],
-          "jp": "どようびからにちようびまでです",
+          "words": ["six", "hour-o", "wake-masu"],
+          "trains": "goro",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "ろくじごろおきます",
           "choices": [
             {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
             },
             {
-              "id": "Libur musim panas mulai bulan Agustus.",
-              "en": "Summer break starts in August."
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
             },
             {
-              "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
-              "en": "The shop is open from 10 a.m. to 8 p.m."
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             }
           ],
           "answer": 0,
           "key": "one-03-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["tue", "thu", "rest-masu"],
+          "trains": "kara",
+          "meaning": {
+            "id": "Saya libur dari Selasa sampai Kamis.",
+            "en": "I rest from Tuesday to Thursday."
+          },
+          "tokens": ["かようび", "から", "もくようび", "まで", "やすみます"],
+          "distractors": ["きいろい"],
+          "alternatives": [["もくようび", "まで", "かようび", "から", "やすみます"]],
+          "key": "one-09-l06"
         },
         {
           "kind": "drill",
@@ -545,44 +503,7 @@
         },
         {
           "kind": "drill",
-          "type": "L09",
-          "words": ["tue", "thu", "rest-masu"],
-          "meaning": {
-            "id": "Saya libur dari Selasa sampai Kamis.",
-            "en": "I rest from Tuesday to Thursday."
-          },
-          "before": "かようび",
-          "after": "もくようびまでやすみます",
-          "choices": ["から", "は", "も"],
-          "answer": 0,
-          "key": "one-11-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
-          "meaning": {
-            "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
-            "en": "The shop is open from 10 a.m. to 8 p.m."
-          },
-          "tokens": [
-            "みせ",
-            "は",
-            "ごぜん",
-            "じゅう",
-            "じ",
-            "から",
-            "ごご",
-            "はち",
-            "じ",
-            "までです"
-          ],
-          "distractors": ["きいろい"],
-          "key": "one-16-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["blue-a"],
           "jp": "あおい",
           "choices": [
@@ -600,46 +521,28 @@
             }
           ],
           "answer": 0,
-          "key": "one-13-l03"
+          "key": "one-14-l02"
         },
         {
           "kind": "drill",
-          "type": "L02",
-          "words": ["white-a"],
-          "jp": "しろい",
-          "choices": [
-            {
-              "id": "putih",
-              "en": "white"
-            },
-            {
-              "id": "kuning",
-              "en": "yellow"
-            },
-            {
-              "id": "merah",
-              "en": "red"
-            }
-          ],
-          "answer": 0,
-          "key": "one-21-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["six", "hour-o", "wake-masu"],
+          "type": "L09",
+          "words": ["day-off", "when-q"],
+          "trains": "itsu",
           "meaning": {
-            "id": "Saya bangun sekitar jam enam.",
-            "en": "I get up around six."
+            "id": "Liburnya kapan?",
+            "en": "When is your day off?"
           },
-          "tokens": ["ろく", "じ", "ごろ", "おきます"],
-          "distractors": ["おいしい"],
-          "key": "one-23-l06"
+          "before": "やすみ",
+          "after": "いつですか",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "one-25-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this", "white-a", "hat"],
+          "trains": "i-n",
           "meaning": {
             "id": "Ini topi putih.",
             "en": "It's a white hat."
@@ -664,6 +567,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["this-n", "black-a", "shoes", "expensive"],
+          "trains": "i-n",
           "meaning": {
             "id": "Sepatu hitam ini mahal.",
             "en": "These black shoes are expensive."
@@ -675,30 +579,29 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this", "red-a", "shirt"],
+          "words": ["six", "hour-o", "wake-masu"],
+          "trains": "goro",
+          "choiceTrains": ["freq", "freq"],
           "meaning": {
-            "id": "Ini kemeja merah.",
-            "en": "It's a red shirt."
+            "id": "Saya bangun sekitar jam enam.",
+            "en": "I get up around six."
           },
-          "choices": [
-            "これはあかいシャツです",
-            "このくろいくつはたかいです",
-            "これはしろいぼうしです"
-          ],
+          "choices": ["ろくじごろおきます", "いつもろくじにおきます", "まいあさろくじにおきます"],
           "answer": 0,
           "key": "one-50-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["summer-break", "when-q"],
+          "words": ["breakfast", "eat-masen"],
+          "trains": "masen",
           "meaning": {
-            "id": "Libur musim panas mulai kapan?",
-            "en": "When does summer break start?"
+            "id": "Saya tidak sarapan.",
+            "en": "I don't eat breakfast."
           },
-          "before": "なつやすみ",
-          "after": "いつからですか",
-          "choices": ["は", "の", "に"],
+          "before": "あさごはん",
+          "after": "たべません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-68-l09"
         },
@@ -717,26 +620,39 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["sat", "sun"],
+          "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
+          "trains": "kara",
           "meaning": {
-            "id": "Dari Sabtu sampai Minggu.",
-            "en": "From Saturday to Sunday."
+            "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
+            "en": "The shop is open from 10 a.m. to 8 p.m."
           },
-          "tokens": ["どようび", "から", "にちようび", "までです"],
-          "distractors": ["あかい"],
+          "tokens": [
+            "みせ",
+            "は",
+            "ごぜん",
+            "じゅう",
+            "じ",
+            "から",
+            "ごご",
+            "はち",
+            "じ",
+            "までです"
+          ],
+          "distractors": ["きいろい"],
           "key": "one-55-l06"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["every-night", "ten", "hour-o", "sleep-masu"],
+          "words": ["book", "read-masen"],
+          "trains": "masen",
           "meaning": {
-            "id": "Setiap malam saya tidur jam sepuluh.",
-            "en": "I go to bed at ten every night."
+            "id": "Saya tidak membaca buku.",
+            "en": "I don't read books."
           },
-          "before": "まいばんじゅうじ",
-          "after": "ねます",
-          "choices": ["に", "は", "も"],
+          "before": "ほん",
+          "after": "よみません",
+          "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-72-l09"
         },
@@ -744,6 +660,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["this", "red-a", "shirt"],
+          "trains": "i-n",
           "meaning": {
             "id": "Ini kemeja merah.",
             "en": "It's a red shirt."
@@ -768,6 +685,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["that", "blue-a", "shirt"],
+          "trains": "i-n",
           "meaning": {
             "id": "Itu kemeja biru.",
             "en": "That's a blue shirt."
@@ -778,24 +696,33 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["sat", "sun"],
-          "meaning": {
-            "id": "Dari Sabtu sampai Minggu.",
-            "en": "From Saturday to Sunday."
-          },
+          "type": "L02",
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
+          "trains": "freq",
+          "choiceTrains": ["freq", "goro"],
+          "jp": "まいあさろくじにおきます",
           "choices": [
-            "どようびからにちようびまでです",
-            "なつやすみははちがつからです",
-            "みせはごぜんじゅうじからごごはちじまでです"
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
+            },
+            {
+              "id": "Setiap pagi saya minum kopi.",
+              "en": "I drink coffee every morning."
+            },
+            {
+              "id": "Saya bangun sekitar jam enam.",
+              "en": "I get up around six."
+            }
           ],
           "answer": 0,
-          "key": "one-92-l04"
+          "key": "one-91-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this", "red-a", "shirt"],
+          "trains": "i-n",
           "jp": "これはあかいシャツです",
           "meaning": {
             "id": "Ini kemeja merah.",
@@ -812,13 +739,14 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["not-much", "tv", "watch-masen"],
+          "words": ["not-much", "book", "read-masen"],
+          "trains": "amari",
           "meaning": {
-            "id": "Saya jarang menonton TV.",
-            "en": "I don't watch much TV."
+            "id": "Saya jarang membaca buku.",
+            "en": "I don't read much."
           },
-          "before": "あまりテレビ",
-          "after": "みません",
+          "before": "あまりほん",
+          "after": "よみません",
           "choices": ["を", "も", "の"],
           "answer": 0,
           "key": "one-93-l09"
@@ -826,20 +754,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["tue", "thu", "rest-masu"],
-          "jp": "かようびからもくようびまでやすみます",
+          "words": ["coffee", "drink-masen"],
+          "trains": "masen",
+          "choiceTrains": ["masen", "amari"],
+          "jp": "コーヒーをのみません",
           "choices": [
             {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             },
             {
-              "id": "Libur musim panas mulai bulan Agustus.",
-              "en": "Summer break starts in August."
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             },
             {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             }
           ],
           "answer": 0,
@@ -847,7 +777,30 @@
         },
         {
           "kind": "drill",
-          "type": "L02",
+          "type": "L04",
+          "words": ["every-morning", "six", "hour-o", "wake-masu"],
+          "trains": "freq",
+          "choiceTrains": ["freq", "goro"],
+          "meaning": {
+            "id": "Setiap pagi saya bangun jam enam.",
+            "en": "I get up at six every morning."
+          },
+          "choices": [
+            "まいあさろくじにおきます",
+            "まいあさコーヒーをのみます",
+            "ろくじごろおきます"
+          ],
+          "answer": 0,
+          "key": "one-92-l04"
+        },
+        {
+          "key": "one-98-l05",
+          "kind": "match",
+          "words": ["white-a", "black-a", "yellow-a", "shirt"]
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
           "words": ["blue-a"],
           "jp": "あおい",
           "choices": [
@@ -862,33 +815,6 @@
             {
               "id": "putih",
               "en": "white"
-            }
-          ],
-          "answer": 0,
-          "key": "one-97-l02"
-        },
-        {
-          "key": "one-98-l05",
-          "kind": "match",
-          "words": ["white-a", "black-a", "yellow-a", "shirt"]
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["white-a"],
-          "jp": "しろい",
-          "choices": [
-            {
-              "id": "putih",
-              "en": "white"
-            },
-            {
-              "id": "kuning",
-              "en": "yellow"
-            },
-            {
-              "id": "merah",
-              "en": "red"
             }
           ],
           "answer": 0,
@@ -909,24 +835,24 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["tue", "thu", "rest-masu"],
-          "jp": "かようびからもくようびまでやすみます",
+          "words": ["white-a"],
+          "jp": "しろい",
           "choices": [
             {
-              "id": "Saya libur dari Selasa sampai Kamis.",
-              "en": "I rest from Tuesday to Thursday."
+              "id": "putih",
+              "en": "white"
             },
             {
-              "id": "Libur musim panas mulai bulan Agustus.",
-              "en": "Summer break starts in August."
+              "id": "kuning",
+              "en": "yellow"
             },
             {
-              "id": "Dari Sabtu sampai Minggu.",
-              "en": "From Saturday to Sunday."
+              "id": "merah",
+              "en": "red"
             }
           ],
           "answer": 0,
-          "key": "one-100-l02"
+          "key": "one-97-l02"
         }
       ],
       "sessions": [
@@ -939,16 +865,16 @@
           "exercises": [
             "color-a-words",
             "one-01-l03",
+            "one-02-l06",
+            "one-04-l09",
             "one-07-l02",
-            "one-09-l06",
-            "one-18-l09",
-            "one-03-l02",
-            "one-06-l03",
+            "one-08-l03",
             "one-11-l09",
-            "one-16-l06",
-            "one-13-l03",
-            "one-21-l02",
-            "one-23-l06"
+            "one-03-l02",
+            "one-09-l06",
+            "one-06-l03",
+            "one-14-l02",
+            "one-25-l09"
           ]
         },
         {
@@ -992,8 +918,6 @@
             "one-51-l06",
             "wear-words",
             "one-50-l04",
-            "i-n-listen",
-            "i-n-read",
             "one-68-l09",
             "one-53-l04",
             "one-55-l06",
@@ -1006,15 +930,15 @@
             "one-82-l06",
             "one-83-l07",
             "one-85-l06",
-            "one-92-l04",
+            "one-91-l02",
             "one-84-l06j",
             "one-93-l09",
             "one-94-l03",
-            "one-97-l02",
+            "one-92-l04",
             "one-98-l05",
             "one-95-l03",
             "one-96-l04",
-            "one-100-l02"
+            "one-97-l02"
           ]
         }
       ]
@@ -1070,156 +994,6 @@
       ],
       "exercises": [
         {
-          "key": "shape-listen",
-          "kind": "listen",
-          "lines": [
-            {
-              "pattern": "i-n",
-              "words": ["that", "long", "skirt"],
-              "jp": "それはながいスカートです",
-              "meaning": {
-                "id": "Itu rok panjang.",
-                "en": "That's a long skirt."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "i-n",
-                "words": ["that", "long", "skirt"],
-                "jp": "それはながいスカートです",
-                "meaning": {
-                  "id": "Itu rok panjang.",
-                  "en": "That's a long skirt."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this", "short", "trousers"],
-                "jp": "これはみじかいズボンです",
-                "meaning": {
-                  "id": "Ini celana pendek.",
-                  "en": "These are shorts."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this", "round", "table"],
-                "jp": "これはまるいテーブルです",
-                "meaning": {
-                  "id": "Ini meja bundar.",
-                  "en": "It's a round table."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "size-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "i-n",
-              "words": ["over", "ookina", "bag"],
-              "jp": "あれはおおきなかばんです",
-              "meaning": {
-                "id": "Itu tas besar.",
-                "en": "That's a big bag."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "i-n",
-                "words": ["over", "ookina", "bag"],
-                "jp": "あれはおおきなかばんです",
-                "meaning": {
-                  "id": "Itu tas besar.",
-                  "en": "That's a big bag."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this", "chiisana", "hat"],
-                "jp": "これはちいさなぼうしです",
-                "meaning": {
-                  "id": "Ini topi kecil.",
-                  "en": "It's a small hat."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["that", "ookina", "black-a", "bag"],
-                "jp": "それはおおきなくろいかばんです",
-                "meaning": {
-                  "id": "Itu tas hitam besar.",
-                  "en": "That's a big black bag."
-                }
-              }
-            ]
-          ]
-        },
-        {
-          "key": "na-n-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "na-n",
-              "words": ["quiet", "room"],
-              "jp": "しずかなへやです",
-              "meaning": {
-                "id": "Kamarnya tenang.",
-                "en": "It's a quiet room."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "na-n",
-                "words": ["quiet", "room"],
-                "jp": "しずかなへやです",
-                "meaning": {
-                  "id": "Kamarnya tenang.",
-                  "en": "It's a quiet room."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "na-n",
-                "words": ["this", "pretty", "clothes"],
-                "jp": "これはきれいなふくです",
-                "meaning": {
-                  "id": "Ini baju cantik.",
-                  "en": "These are pretty clothes."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "na-n",
-                "words": ["this", "sturdy", "shoes"],
-                "jp": "これはじょうぶなくつです",
-                "meaning": {
-                  "id": "Ini sepatu kuat.",
-                  "en": "These are sturdy shoes."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "na-n-guided",
           "kind": "write",
           "target": "na-n",
@@ -1249,29 +1023,32 @@
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["clothes"],
-          "jp": "ふく",
+          "words": ["coffee", "drink-masen"],
+          "trains": "masen",
+          "choiceTrains": ["masen", "amari"],
+          "jp": "コーヒーをのみません",
           "choices": [
             {
-              "id": "baju",
-              "en": "clothes"
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             },
             {
-              "id": "panjang",
-              "en": "long"
+              "id": "Saya tidak sarapan.",
+              "en": "I don't eat breakfast."
             },
             {
-              "id": "celana",
-              "en": "trousers"
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             }
           ],
           "answer": 0,
-          "key": "two-140-l02"
+          "key": "two-136-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["that", "convenient", "bag"],
+          "trains": "na-n",
           "meaning": {
             "id": "Itu tas praktis.",
             "en": "That's a handy bag."
@@ -1283,86 +1060,41 @@
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["that", "long", "skirt"],
+          "words": ["this", "pretty", "clothes"],
+          "trains": "na-n",
           "meaning": {
-            "id": "Itu rok panjang.",
-            "en": "That's a long skirt."
+            "id": "Ini baju cantik.",
+            "en": "These are pretty clothes."
           },
-          "before": "それ",
-          "after": "ながいスカートです",
+          "before": "これ",
+          "after": "きれいなふくです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "two-151-l09"
+          "key": "two-137-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["trousers"],
-          "jp": "ズボン",
+          "words": ["tv", "watch-masen"],
+          "trains": "masen",
+          "choiceTrains": ["freq", "amari"],
+          "jp": "テレビをみません",
           "choices": [
             {
-              "id": "celana",
-              "en": "trousers"
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             },
             {
-              "id": "panjang",
-              "en": "long"
+              "id": "Kadang-kadang saya menonton TV.",
+              "en": "I sometimes watch TV."
             },
             {
-              "id": "sepatu",
-              "en": "shoes"
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
             }
           ],
           "answer": 0,
-          "key": "two-146-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["quiet", "room"],
-          "jp": "しずかなへやです",
-          "choices": [
-            {
-              "id": "Kamarnya tenang.",
-              "en": "It's a quiet room."
-            },
-            {
-              "id": "Itu tas praktis.",
-              "en": "That's a handy bag."
-            },
-            {
-              "id": "Kucingnya ada di kamar.",
-              "en": "The cat is in the room."
-            }
-          ],
-          "answer": 0,
-          "key": "two-150-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["that", "convenient", "bag"],
-          "meaning": {
-            "id": "Itu tas praktis.",
-            "en": "That's a handy bag."
-          },
-          "before": "それ",
-          "after": "べんりなかばんです",
-          "choices": ["は", "の", "に"],
-          "answer": 0,
-          "key": "two-144-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["that", "long", "skirt"],
-          "meaning": {
-            "id": "Itu rok panjang.",
-            "en": "That's a long skirt."
-          },
-          "tokens": ["それ", "は", "ながい", "スカート", "です"],
-          "distractors": ["あおい"],
-          "key": "two-149-l06"
+          "key": "two-134-l03"
         },
         {
           "kind": "drill",
@@ -1388,30 +1120,85 @@
         },
         {
           "kind": "drill",
+          "type": "L09",
+          "words": ["that", "convenient", "bag"],
+          "trains": "na-n",
+          "meaning": {
+            "id": "Itu tas praktis.",
+            "en": "That's a handy bag."
+          },
+          "before": "それ",
+          "after": "べんりなかばんです",
+          "choices": ["は", "の", "に"],
+          "answer": 0,
+          "key": "two-144-l09"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["that", "long", "skirt"],
+          "trains": "i-n",
+          "meaning": {
+            "id": "Itu rok panjang.",
+            "en": "That's a long skirt."
+          },
+          "tokens": ["それ", "は", "ながい", "スカート", "です"],
+          "distractors": ["あおい"],
+          "key": "two-149-l06"
+        },
+        {
+          "kind": "drill",
           "type": "L03",
-          "words": ["skirt"],
-          "jp": "スカート",
+          "words": ["book", "read-masen"],
+          "trains": "masen",
+          "choiceTrains": ["masen", "amari"],
+          "jp": "ほんをよみません",
           "choices": [
             {
-              "id": "rok",
-              "en": "skirt"
+              "id": "Saya tidak membaca buku.",
+              "en": "I don't read books."
             },
             {
-              "id": "panjang",
-              "en": "long"
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             },
             {
-              "id": "kaus kaki",
-              "en": "socks"
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
             }
           ],
           "answer": 0,
-          "key": "two-153-l03"
+          "key": "two-141-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["tv", "watch-masen"],
+          "trains": "masen",
+          "choiceTrains": ["freq", "amari"],
+          "jp": "テレビをみません",
+          "choices": [
+            {
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
+            },
+            {
+              "id": "Kadang-kadang saya menonton TV.",
+              "en": "I sometimes watch TV."
+            },
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            }
+          ],
+          "answer": 0,
+          "key": "two-143-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["this", "pretty", "clothes"],
+          "trains": "na-n",
           "meaning": {
             "id": "Ini baju cantik.",
             "en": "These are pretty clothes."
@@ -1436,6 +1223,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["that", "convenient", "bag"],
+          "trains": "na-n",
           "jp": "それはべんりなかばんです",
           "meaning": {
             "id": "Itu tas praktis.",
@@ -1464,26 +1252,29 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this", "pretty", "clothes"],
+          "words": ["coffee", "drink-masen"],
+          "trains": "masen",
+          "choiceTrains": ["masen", "amari"],
           "meaning": {
-            "id": "Ini baju cantik.",
-            "en": "These are pretty clothes."
+            "id": "Saya tidak minum kopi.",
+            "en": "I don't drink coffee."
           },
-          "choices": ["これはきれいなふくです", "しずかなへやです", "それはべんりなかばんです"],
+          "choices": ["コーヒーをのみません", "テレビをみません", "あまりコーヒーをのみません"],
           "answer": 0,
           "key": "two-177-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["nanji", "eat-masu"],
+          "words": ["cat", "room", "iru-masu"],
+          "trains": "wa-ni",
           "meaning": {
-            "id": "Jam berapa kamu makan?",
-            "en": "What time do you eat?"
+            "id": "Kucingnya ada di kamar.",
+            "en": "The cat is in the room."
           },
-          "before": "なんじ",
-          "after": "たべますか",
-          "choices": ["に", "は", "も"],
+          "before": "ねこ",
+          "after": "へやにいます",
+          "choices": ["は", "の", "に"],
           "answer": 0,
           "key": "two-183-l09"
         },
@@ -1502,45 +1293,8 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["quiet", "room"],
-          "meaning": {
-            "id": "Kamarnya tenang.",
-            "en": "It's a quiet room."
-          },
-          "tokens": ["しずか", "な", "へや", "です"],
-          "distractors": ["ながい"],
-          "key": "two-172-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L09",
-          "words": ["elevator", "far-side", "toilet", "aru-masu"],
-          "meaning": {
-            "id": "Ada toilet di seberang lift.",
-            "en": "There's a toilet across from the elevator."
-          },
-          "before": "エレベーター",
-          "after": "むこうにトイレがあります",
-          "choices": ["の", "は", "も"],
-          "answer": 0,
-          "key": "two-187-l09"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["over", "ookina", "bag"],
-          "meaning": {
-            "id": "Itu tas besar.",
-            "en": "That's a big bag."
-          },
-          "tokens": ["あれ", "は", "おおきな", "かばん", "です"],
-          "distractors": ["ながい"],
-          "key": "two-207-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["this", "pretty", "clothes"],
+          "trains": "na-n",
           "jp": "これはきれいなふくです",
           "meaning": {
             "id": "Ini baju cantik.",
@@ -1552,62 +1306,41 @@
               "en": "long"
             }
           ],
-          "key": "two-208-l06j"
+          "key": "two-171-l06j"
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["tue", "thu", "rest-masu"],
+          "type": "L09",
+          "words": ["tv", "aru-masu"],
+          "trains": "aru",
           "meaning": {
-            "id": "Saya libur dari Selasa sampai Kamis.",
-            "en": "I rest from Tuesday to Thursday."
+            "id": "Ada TV.",
+            "en": "There's a TV."
           },
-          "choices": [
-            "かようびからもくようびまでやすみます",
-            "なつやすみははちがつからです",
-            "どようびからにちようびまでです"
-          ],
+          "before": "テレビ",
+          "after": "あります",
+          "choices": ["が", "も", "の"],
           "answer": 0,
-          "key": "two-217-l04"
+          "key": "two-187-l09"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["one", "hours-time", "study-masu"],
+          "words": ["quiet", "room"],
+          "trains": "na-n",
           "meaning": {
-            "id": "Saya belajar sekitar satu jam.",
-            "en": "I study for about an hour."
+            "id": "Kamarnya tenang.",
+            "en": "It's a quiet room."
           },
-          "tokens": ["いち", "じかん", "くらい", "べんきょうします"],
-          "distractors": ["くつした"],
-          "key": "two-209-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["am"],
-          "jp": "ごぜん",
-          "choices": [
-            {
-              "id": "pagi (a.m.)",
-              "en": "a.m."
-            },
-            {
-              "id": "bundar",
-              "en": "round"
-            },
-            {
-              "id": "kaus kaki",
-              "en": "socks"
-            }
-          ],
-          "answer": 0,
-          "key": "two-219-l03"
+          "tokens": ["しずか", "な", "へや", "です"],
+          "distractors": ["ながい"],
+          "key": "two-207-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["that", "long", "skirt"],
+          "trains": "i-n",
           "jp": "それはながいスカートです",
           "meaning": {
             "id": "Itu rok panjang.",
@@ -1619,29 +1352,95 @@
               "en": "round"
             }
           ],
-          "key": "two-210-l06j"
+          "key": "two-208-l06j"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["this", "pretty", "clothes"],
-          "jp": "これはきれいなふくです",
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
+          "choiceTrains": ["masen", "amari"],
+          "jp": "あまりテレビをみません",
           "choices": [
             {
-              "id": "Ini baju cantik.",
-              "en": "These are pretty clothes."
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
             },
             {
-              "id": "Kamarnya tenang.",
-              "en": "It's a quiet room."
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
             },
             {
-              "id": "Itu tas praktis.",
-              "en": "That's a handy bag."
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             }
           ],
           "answer": 0,
           "key": "two-216-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["over", "ookina", "bag"],
+          "trains": "i-n",
+          "meaning": {
+            "id": "Itu tas besar.",
+            "en": "That's a big bag."
+          },
+          "tokens": ["あれ", "は", "おおきな", "かばん", "です"],
+          "distractors": ["ながい"],
+          "key": "two-209-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["tv", "watch-masen"],
+          "trains": "masen",
+          "choiceTrains": ["freq", "amari"],
+          "meaning": {
+            "id": "Saya tidak menonton TV.",
+            "en": "I don't watch TV."
+          },
+          "choices": ["テレビをみません", "ときどきテレビをみます", "あまりテレビをみません"],
+          "answer": 0,
+          "key": "two-217-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["six", "hour-o", "wake-masu"],
+          "trains": "goro",
+          "meaning": {
+            "id": "Saya bangun sekitar jam enam.",
+            "en": "I get up around six."
+          },
+          "tokens": ["ろく", "じ", "ごろ", "おきます"],
+          "distractors": ["みじかい"],
+          "key": "two-211-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
+          "choiceTrains": ["masen", "amari"],
+          "jp": "あまりテレビをみません",
+          "choices": [
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            },
+            {
+              "id": "Saya tidak menonton TV.",
+              "en": "I don't watch TV."
+            },
+            {
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
+            }
+          ],
+          "answer": 0,
+          "key": "two-218-l03"
         },
         {
           "kind": "drill",
@@ -1654,28 +1453,6 @@
           "choices": ["ズボン", "まるい", "スカート"],
           "answer": 0,
           "key": "two-220-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["that", "convenient", "bag"],
-          "jp": "それはべんりなかばんです",
-          "choices": [
-            {
-              "id": "Itu tas praktis.",
-              "en": "That's a handy bag."
-            },
-            {
-              "id": "Kamarnya tenang.",
-              "en": "It's a quiet room."
-            },
-            {
-              "id": "Itu kemeja biru.",
-              "en": "That's a blue shirt."
-            }
-          ],
-          "answer": 0,
-          "key": "two-226-l03"
         },
         {
           "kind": "drill",
@@ -1701,19 +1478,39 @@
         },
         {
           "kind": "drill",
-          "type": "L04",
-          "words": ["shop", "am", "ten", "hour-o", "pm", "eight"],
-          "meaning": {
-            "id": "Tokonya buka dari jam sepuluh pagi sampai jam delapan malam.",
-            "en": "The shop is open from 10 a.m. to 8 p.m."
-          },
+          "type": "L03",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "あまりコーヒーをのみません",
           "choices": [
-            "みせはごぜんじゅうじからごごはちじまでです",
-            "どようびからにちようびまでです",
-            "みせはごごはちじごろしまります"
+            {
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
+            },
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            },
+            {
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
+            }
           ],
           "answer": 0,
-          "key": "two-225-l04"
+          "key": "two-226-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["skirt"],
+          "meaning": {
+            "id": "rok",
+            "en": "skirt"
+          },
+          "choices": ["スカート", "まるい", "みじかい"],
+          "answer": 0,
+          "key": "two-228-l04"
         }
       ],
       "sessions": [
@@ -1752,18 +1549,17 @@
             }
           ],
           "exercises": [
-            "na-n-read",
             "na-n-guided",
             "clothes-words",
-            "two-140-l02",
+            "two-136-l02",
             "two-142-l06",
-            "two-151-l09",
-            "two-146-l03",
-            "two-150-l02",
+            "two-137-l09",
+            "two-134-l03",
+            "two-147-l02",
             "two-144-l09",
             "two-149-l06",
-            "two-147-l02",
-            "two-153-l03"
+            "two-141-l03",
+            "two-143-l02"
           ]
         },
         {
@@ -1777,13 +1573,11 @@
             "two-170-l07",
             "two-174-l06j",
             "two-173-l07",
-            "shape-listen",
             "shape-words",
             "two-177-l04",
-            "size-read",
             "two-183-l09",
             "two-180-l04",
-            "two-172-l06",
+            "two-171-l06j",
             "two-187-l09"
           ]
         },
@@ -1793,15 +1587,15 @@
             "two-207-l06",
             "size-words",
             "two-208-l06j",
-            "two-217-l04",
-            "two-209-l06",
-            "two-219-l03",
-            "two-210-l06j",
             "two-216-l02",
+            "two-209-l06",
+            "two-217-l04",
+            "two-211-l06",
+            "two-218-l03",
             "two-220-l04",
-            "two-226-l03",
             "two-221-l02",
-            "two-225-l04"
+            "two-226-l03",
+            "two-228-l04"
           ]
         }
       ]
@@ -1943,56 +1737,6 @@
           ]
         },
         {
-          "key": "iro-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "iro",
-              "words": ["this", "brown", "shoes"],
-              "jp": "これはちゃいろのくつです",
-              "meaning": {
-                "id": "Ini sepatu cokelat.",
-                "en": "These are brown shoes."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "iro",
-                "words": ["this", "brown", "shoes"],
-                "jp": "これはちゃいろのくつです",
-                "meaning": {
-                  "id": "Ini sepatu cokelat.",
-                  "en": "These are brown shoes."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "iro",
-                "words": ["that", "green", "skirt"],
-                "jp": "それはみどりのスカートです",
-                "meaning": {
-                  "id": "Itu rok hijau.",
-                  "en": "That's a green skirt."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "iro",
-                "words": ["green", "shirt"],
-                "jp": "みどりのシャツです",
-                "meaning": {
-                  "id": "Kemeja hijau.",
-                  "en": "It's a green shirt."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "iro-guided",
           "kind": "write",
           "target": "iro",
@@ -2022,20 +1766,22 @@
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["this", "red-a", "shirt"],
-          "jp": "これはあかいシャツです",
+          "words": ["not-much", "book", "read-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "あまりほんをよみません",
           "choices": [
             {
-              "id": "Ini kemeja merah.",
-              "en": "It's a red shirt."
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
             },
             {
-              "id": "Itu tas besar.",
-              "en": "That's a big bag."
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
             },
             {
-              "id": "Ini baju cantik.",
-              "en": "These are pretty clothes."
+              "id": "Saya tidak membaca buku.",
+              "en": "I don't read books."
             }
           ],
           "answer": 0,
@@ -2044,88 +1790,35 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["two", "hours-time", "rest-masu"],
+          "words": ["one", "hours-time", "study-masu"],
+          "trains": "goro",
           "meaning": {
-            "id": "Saya istirahat sekitar dua jam.",
-            "en": "I rest for about two hours."
+            "id": "Saya belajar sekitar satu jam.",
+            "en": "I study for about an hour."
           },
-          "tokens": ["に", "じかん", "くらい", "やすみます"],
-          "distractors": ["しろ"],
+          "tokens": ["いち", "じかん", "くらい", "べんきょうします"],
+          "distractors": ["くろ"],
           "key": "three-257-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["color"],
-          "jp": "いろ",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "あまりコーヒーをのみません",
           "choices": [
             {
-              "id": "warna",
-              "en": "color"
+              "id": "Saya jarang minum kopi.",
+              "en": "I don't drink much coffee."
             },
             {
-              "id": "putih (warna)",
-              "en": "white (color)"
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
             },
             {
-              "id": "hitam (warna)",
-              "en": "black (color)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-261-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this", "white-a", "hat"],
-          "jp": "これはしろいぼうしです",
-          "choices": [
-            {
-              "id": "Ini topi putih.",
-              "en": "It's a white hat."
-            },
-            {
-              "id": "Itu tas besar.",
-              "en": "That's a big bag."
-            },
-            {
-              "id": "Sepatu hitam ini mahal.",
-              "en": "These black shoes are expensive."
-            }
-          ],
-          "answer": 0,
-          "key": "three-262-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
-          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
-          "meaning": {
-            "id": "Tokonya tutup sekitar jam delapan malam.",
-            "en": "The shop closes around 8 p.m."
-          },
-          "tokens": ["みせ", "は", "ごご", "はち", "じ", "ごろ", "しまります"],
-          "distractors": ["いろ"],
-          "key": "three-263-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["this", "red-a", "shirt"],
-          "jp": "これはあかいシャツです",
-          "choices": [
-            {
-              "id": "Ini kemeja merah.",
-              "en": "It's a red shirt."
-            },
-            {
-              "id": "Itu tas besar.",
-              "en": "That's a big bag."
-            },
-            {
-              "id": "Ini baju cantik.",
-              "en": "These are pretty clothes."
+              "id": "Saya tidak minum kopi.",
+              "en": "I don't drink coffee."
             }
           ],
           "answer": 0,
@@ -2156,36 +1849,98 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["day-off", "when-q"],
+          "words": ["two", "hours-time", "rest-masu"],
+          "trains": "goro",
           "meaning": {
-            "id": "Liburnya kapan?",
-            "en": "When is your day off?"
+            "id": "Saya istirahat sekitar dua jam.",
+            "en": "I rest for about two hours."
           },
-          "tokens": ["やすみ", "は", "いつ", "ですか"],
+          "tokens": ["に", "じかん", "くらい", "やすみます"],
+          "distractors": ["しろ"],
+          "key": "three-263-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
+          "words": ["not-much", "book", "read-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "jp": "あまりほんをよみません",
+          "choices": [
+            {
+              "id": "Saya jarang membaca buku.",
+              "en": "I don't read much."
+            },
+            {
+              "id": "Saya jarang menonton TV.",
+              "en": "I don't watch much TV."
+            },
+            {
+              "id": "Saya tidak membaca buku.",
+              "en": "I don't read books."
+            }
+          ],
+          "answer": 0,
+          "key": "three-264-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["nanji"],
+          "trains": "ji",
+          "choiceTrains": ["ji", "when"],
+          "jp": "なんじですか",
+          "choices": [
+            {
+              "id": "Jam berapa?",
+              "en": "What time is it?"
+            },
+            {
+              "id": "Jam sepuluh lewat lima.",
+              "en": "It's five past ten."
+            },
+            {
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
+            }
+          ],
+          "answer": 0,
+          "key": "three-262-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["shop", "pm", "eight", "hour-o", "shut-masu"],
+          "trains": "goro",
+          "meaning": {
+            "id": "Tokonya tutup sekitar jam delapan malam.",
+            "en": "The shop closes around 8 p.m."
+          },
+          "tokens": ["みせ", "は", "ごご", "はち", "じ", "ごろ", "しまります"],
           "distractors": ["いろ"],
           "key": "three-269-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["this", "white-a", "hat"],
-          "jp": "これはしろいぼうしです",
+          "words": ["color"],
+          "jp": "いろ",
           "choices": [
             {
-              "id": "Ini topi putih.",
-              "en": "It's a white hat."
+              "id": "warna",
+              "en": "color"
             },
             {
-              "id": "Itu tas besar.",
-              "en": "That's a big bag."
+              "id": "putih (warna)",
+              "en": "white (color)"
             },
             {
-              "id": "Sepatu hitam ini mahal.",
-              "en": "These black shoes are expensive."
+              "id": "hitam (warna)",
+              "en": "black (color)"
             }
           ],
           "answer": 0,
-          "key": "three-264-l02"
+          "key": "three-261-l02"
         },
         {
           "kind": "drill",
@@ -2212,19 +1967,21 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["when-q", "begin-masu"],
+          "words": ["day-off", "when-q"],
+          "trains": "itsu",
           "meaning": {
-            "id": "Kapan mulainya?",
-            "en": "When does it start?"
+            "id": "Liburnya kapan?",
+            "en": "When is your day off?"
           },
-          "tokens": ["いつ", "はじまります", "か"],
-          "distractors": ["くろ"],
+          "tokens": ["やすみ", "は", "いつ", "ですか"],
+          "distractors": ["いろ"],
           "key": "three-275-l06"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["color", "red-n"],
+          "trains": "iro",
           "meaning": {
             "id": "Warnanya merah.",
             "en": "The color is red."
@@ -2249,6 +2006,7 @@
           "kind": "drill",
           "type": "L06",
           "words": ["this", "brown", "shoes"],
+          "trains": "iro",
           "jp": "これはちゃいろのくつです",
           "meaning": {
             "id": "Ini sepatu cokelat.",
@@ -2265,28 +2023,31 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["color", "red-n"],
+          "words": ["not-much", "tv", "watch-masen"],
+          "trains": "amari",
+          "choiceTrains": ["masen", "amari"],
           "meaning": {
-            "id": "Warnanya merah.",
-            "en": "The color is red."
+            "id": "Saya jarang menonton TV.",
+            "en": "I don't watch much TV."
           },
-          "choices": ["いろはあかです", "これはちゃいろのくつです", "みどりのシャツです"],
+          "choices": ["あまりテレビをみません", "テレビをみません", "あまりコーヒーをのみません"],
           "answer": 0,
           "key": "three-305-l04"
         },
         {
           "kind": "drill",
           "type": "L09",
-          "words": ["green", "shirt"],
+          "words": ["color", "red-n"],
+          "trains": "iro",
           "meaning": {
-            "id": "Kemeja hijau.",
-            "en": "It's a green shirt."
+            "id": "Warnanya merah.",
+            "en": "The color is red."
           },
-          "before": "みどり",
-          "after": "シャツです",
-          "choices": ["の", "は", "も"],
+          "before": "いろ",
+          "after": "あかです",
+          "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "three-311-l09"
+          "key": "three-307-l09"
         },
         {
           "kind": "drill",
@@ -2303,43 +2064,46 @@
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "white-a", "hat"],
-          "jp": "これはしろいぼうしです",
-          "meaning": {
-            "id": "Ini topi putih.",
-            "en": "It's a white hat."
-          },
-          "decoys": [
-            {
-              "id": "biru",
-              "en": "blue"
-            }
-          ],
-          "key": "three-302-l06j"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["red-n"],
-          "meaning": {
-            "id": "merah (warna)",
-            "en": "red (color)"
-          },
-          "choices": ["あか", "ちゃいろ", "しろ"],
-          "answer": 0,
-          "key": "three-312-l04"
-        },
-        {
-          "kind": "drill",
-          "type": "L06",
           "words": ["green", "shirt"],
+          "trains": "iro",
           "meaning": {
             "id": "Kemeja hijau.",
             "en": "It's a green shirt."
           },
           "tokens": ["みどり", "の", "シャツ", "です"],
           "distractors": ["いろ"],
-          "key": "three-333-l06"
+          "key": "three-300-l06"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["not-much", "coffee", "drink-masen"],
+          "trains": "amari",
+          "choiceTrains": ["amari", "masen"],
+          "meaning": {
+            "id": "Saya jarang minum kopi.",
+            "en": "I don't drink much coffee."
+          },
+          "choices": [
+            "あまりコーヒーをのみません",
+            "あまりテレビをみません",
+            "コーヒーをのみません"
+          ],
+          "answer": 0,
+          "key": "three-309-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L06",
+          "words": ["color", "what"],
+          "trains": "iro",
+          "meaning": {
+            "id": "Warnanya apa?",
+            "en": "What color is it?"
+          },
+          "tokens": ["いろ", "は", "なん", "ですか"],
+          "distractors": ["あか"],
+          "key": "three-330-l06"
         },
         {
           "kind": "write",
@@ -2351,78 +2115,100 @@
           "accept": ["^(?:いろ|色)は(?:あか|赤)です$"],
           "example": "いろはあかです",
           "words": ["color", "red-n"],
-          "key": "three-334-l07"
+          "key": "three-331-l07"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["that", "blue-a", "shirt"],
-          "jp": "それはあおいシャツです",
+          "words": ["this", "white-a", "hat"],
+          "trains": "i-n",
+          "jp": "これはしろいぼうしです",
           "meaning": {
-            "id": "Itu kemeja biru.",
-            "en": "That's a blue shirt."
+            "id": "Ini topi putih.",
+            "en": "It's a white hat."
           },
           "decoys": [
             {
-              "id": "warna",
-              "en": "color"
+              "id": "biru",
+              "en": "blue"
             }
           ],
-          "key": "three-335-l06j"
+          "key": "three-332-l06j"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["color", "what"],
+          "words": ["this", "brown", "shoes"],
+          "trains": "iro",
           "meaning": {
-            "id": "Warnanya apa?",
-            "en": "What color is it?"
+            "id": "Ini sepatu cokelat.",
+            "en": "These are brown shoes."
           },
-          "tokens": ["いろ", "は", "なん", "ですか"],
-          "distractors": ["あか"],
-          "key": "three-336-l06"
+          "tokens": ["これ", "は", "ちゃいろ", "の", "くつ", "です"],
+          "distractors": ["あお"],
+          "key": "three-333-l06"
         },
         {
           "kind": "drill",
           "type": "L02",
-          "words": ["color", "red-n"],
-          "jp": "いろはあかです",
+          "words": ["six", "hour-o", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "ろくじにたべます",
           "choices": [
             {
-              "id": "Warnanya merah.",
-              "en": "The color is red."
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
             },
             {
-              "id": "Ini sepatu cokelat.",
-              "en": "These are brown shoes."
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
             },
             {
-              "id": "Kemeja hijau.",
-              "en": "It's a green shirt."
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
             }
           ],
           "answer": 0,
-          "key": "three-342-l02"
+          "key": "three-339-l02"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["am"],
+          "jp": "ごぜん",
+          "choices": [
+            {
+              "id": "pagi (a.m.)",
+              "en": "a.m."
+            },
+            {
+              "id": "cokelat",
+              "en": "brown"
+            },
+            {
+              "id": "putih (warna)",
+              "en": "white (color)"
+            }
+          ],
+          "answer": 0,
+          "key": "three-342-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["six", "hour-o", "wake-masu"],
+          "words": ["red-n"],
           "meaning": {
-            "id": "Saya bangun sekitar jam enam.",
-            "en": "I get up around six."
+            "id": "merah (warna)",
+            "en": "red (color)"
           },
-          "choices": [
-            "ろくじごろおきます",
-            "いちじかんくらいべんきょうします",
-            "みせはごぜんじゅうじからごごはちじまでです"
-          ],
+          "choices": ["あか", "ちゃいろ", "しろ"],
           "answer": 0,
           "key": "three-343-l04"
         },
         {
           "kind": "drill",
-          "type": "L03",
+          "type": "L02",
           "words": ["pm"],
           "jp": "ごご",
           "choices": [
@@ -2440,45 +2226,49 @@
             }
           ],
           "answer": 0,
-          "key": "three-345-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["green", "shirt"],
-          "jp": "みどりのシャツです",
-          "choices": [
-            {
-              "id": "Kemeja hijau.",
-              "en": "It's a green shirt."
-            },
-            {
-              "id": "Ini sepatu cokelat.",
-              "en": "These are brown shoes."
-            },
-            {
-              "id": "Biru.",
-              "en": "It's blue."
-            }
-          ],
-          "answer": 0,
-          "key": "three-350-l02"
-        },
-        {
-          "kind": "drill",
-          "type": "L04",
-          "words": ["yellow-n"],
-          "meaning": {
-            "id": "kuning (warna)",
-            "en": "yellow (color)"
-          },
-          "choices": ["きいろ", "ちゃいろ", "みどり"],
-          "answer": 0,
-          "key": "three-346-l04"
+          "key": "three-344-l02"
         },
         {
           "kind": "drill",
           "type": "L03",
+          "words": ["six", "hour-o", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["freq", "freq"],
+          "jp": "ろくじにたべます",
+          "choices": [
+            {
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
+            },
+            {
+              "id": "Saya selalu bangun jam enam.",
+              "en": "I always get up at six."
+            },
+            {
+              "id": "Setiap pagi saya bangun jam enam.",
+              "en": "I get up at six every morning."
+            }
+          ],
+          "answer": 0,
+          "key": "three-341-l03"
+        },
+        {
+          "kind": "drill",
+          "type": "L04",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["when", "ji"],
+          "meaning": {
+            "id": "Jam berapa kamu makan?",
+            "en": "What time do you eat?"
+          },
+          "choices": ["なんじにたべますか", "ろくじにたべます", "なんじですか"],
+          "answer": 0,
+          "key": "three-348-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L02",
           "words": ["mon"],
           "jp": "げつようび",
           "choices": [
@@ -2487,38 +2277,16 @@
               "en": "Monday"
             },
             {
-              "id": "libur musim panas",
-              "en": "summer break"
-            },
-            {
               "id": "lusa",
               "en": "day after tomorrow"
+            },
+            {
+              "id": "kemarin lusa",
+              "en": "day before yesterday"
             }
           ],
           "answer": 0,
-          "key": "three-353-l03"
-        },
-        {
-          "kind": "drill",
-          "type": "L02",
-          "words": ["pm"],
-          "jp": "ごご",
-          "choices": [
-            {
-              "id": "siang, sore (p.m.)",
-              "en": "p.m."
-            },
-            {
-              "id": "cokelat",
-              "en": "brown"
-            },
-            {
-              "id": "kuning (warna)",
-              "en": "yellow (color)"
-            }
-          ],
-          "answer": 0,
-          "key": "three-347-l02"
+          "key": "three-352-l02"
         }
       ],
       "sessions": [
@@ -2532,13 +2300,13 @@
             "color-n-words",
             "three-256-l03",
             "three-257-l06",
-            "three-261-l02",
-            "three-262-l03",
-            "three-263-l06",
             "three-258-l02",
             "three-260-l03",
-            "three-269-l06",
+            "three-263-l06",
             "three-264-l02",
+            "three-262-l03",
+            "three-269-l06",
+            "three-261-l02",
             "three-266-l03",
             "three-275-l06"
           ]
@@ -2585,28 +2353,27 @@
             "iro-listen",
             "color-n2-words",
             "three-305-l04",
-            "iro-read",
-            "three-311-l09",
+            "three-307-l09",
             "three-308-l04",
-            "three-302-l06j",
-            "three-312-l04"
+            "three-300-l06",
+            "three-309-l04"
           ]
         },
         {
           "cards": [],
           "exercises": [
-            "three-333-l06",
-            "three-334-l07",
-            "three-335-l06j",
+            "three-330-l06",
+            "three-331-l07",
+            "three-332-l06j",
             "ask-color-words",
-            "three-336-l06",
-            "three-342-l02",
+            "three-333-l06",
+            "three-339-l02",
+            "three-342-l03",
             "three-343-l04",
-            "three-345-l03",
-            "three-350-l02",
-            "three-346-l04",
-            "three-353-l03",
-            "three-347-l02"
+            "three-344-l02",
+            "three-341-l03",
+            "three-348-l04",
+            "three-352-l02"
           ]
         }
       ]
@@ -2706,56 +2473,6 @@
           ]
         },
         {
-          "key": "mix-read",
-          "kind": "read",
-          "lines": [
-            {
-              "pattern": "i-n",
-              "words": ["that", "ookina", "black-a", "bag"],
-              "jp": "それはおおきなくろいかばんです",
-              "meaning": {
-                "id": "Itu tas hitam besar.",
-                "en": "That's a big black bag."
-              }
-            }
-          ],
-          "choices": [
-            [
-              {
-                "pattern": "i-n",
-                "words": ["that", "ookina", "black-a", "bag"],
-                "jp": "それはおおきなくろいかばんです",
-                "meaning": {
-                  "id": "Itu tas hitam besar.",
-                  "en": "That's a big black bag."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["over", "ookina", "bag"],
-                "jp": "あれはおおきなかばんです",
-                "meaning": {
-                  "id": "Itu tas besar.",
-                  "en": "That's a big bag."
-                }
-              }
-            ],
-            [
-              {
-                "pattern": "i-n",
-                "words": ["this-n", "black-a", "shoes", "expensive"],
-                "jp": "このくろいくつはたかいです",
-                "meaning": {
-                  "id": "Sepatu hitam ini mahal.",
-                  "en": "These black shoes are expensive."
-                }
-              }
-            ]
-          ]
-        },
-        {
           "key": "i-n-transfer",
           "kind": "write",
           "target": "i-n",
@@ -2809,17 +2526,18 @@
           },
           "tokens": ["どの", "シャツ", "ですか"],
           "distractors": ["しろい"],
-          "key": "four-383-l06"
+          "key": "four-380-l06"
         },
         {
-          "key": "four-386-l05",
+          "key": "four-383-l05",
           "kind": "match",
-          "words": ["brown", "naniiro", "am", "pm"]
+          "words": ["naniiro", "am", "pm", "mon"]
         },
         {
           "kind": "drill",
           "type": "L09",
           "words": ["that", "ookina", "black-a", "bag"],
+          "trains": "i-n",
           "meaning": {
             "id": "Itu tas hitam besar.",
             "en": "That's a big black bag."
@@ -2828,12 +2546,13 @@
           "after": "おおきなくろいかばんです",
           "choices": ["は", "の", "に"],
           "answer": 0,
-          "key": "four-385-l09"
+          "key": "four-382-l09"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["which-n", "shirt"],
+          "choiceTrains": ["i-n", "iro"],
           "jp": "どのシャツですか",
           "choices": [
             {
@@ -2845,12 +2564,12 @@
               "en": "The red shirt."
             },
             {
-              "id": "Ini kemeja merah.",
-              "en": "It's a red shirt."
+              "id": "Kemeja hijau.",
+              "en": "It's a green shirt."
             }
           ],
           "answer": 0,
-          "key": "four-382-l03"
+          "key": "four-379-l03"
         },
         {
           "kind": "drill",
@@ -2872,65 +2591,68 @@
             }
           ],
           "answer": 0,
-          "key": "four-388-l02"
+          "key": "four-385-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["red-a", "shirt"],
+          "trains": "i-n",
           "meaning": {
             "id": "Kemeja merah.",
             "en": "The red shirt."
           },
           "tokens": ["あかい", "シャツ", "です"],
           "distractors": ["くつ"],
-          "key": "four-390-l06"
+          "key": "four-387-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["yellow-a"],
-          "jp": "きいろい",
+          "words": ["white-a"],
+          "jp": "しろい",
           "choices": [
+            {
+              "id": "putih",
+              "en": "white"
+            },
             {
               "id": "kuning",
               "en": "yellow"
             },
             {
-              "id": "hitam",
-              "en": "black"
-            },
-            {
-              "id": "putih",
-              "en": "white"
+              "id": "merah",
+              "en": "red"
             }
           ],
           "answer": 0,
-          "key": "four-393-l03"
+          "key": "four-384-l03"
         },
         {
           "kind": "drill",
           "type": "L04",
           "words": ["which-n", "shirt"],
+          "choiceTrains": ["i-n", "iro"],
           "meaning": {
             "id": "Kemeja yang mana?",
             "en": "Which shirt?"
           },
-          "choices": ["どのシャツですか", "あかいシャツです", "これはあかいシャツです"],
+          "choices": ["どのシャツですか", "あかいシャツです", "みどりのシャツです"],
           "answer": 0,
-          "key": "four-411-l04"
+          "key": "four-408-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["that", "ookina", "black-a", "bag"],
+          "trains": "i-n",
           "meaning": {
             "id": "Itu tas hitam besar.",
             "en": "That's a big black bag."
           },
           "tokens": ["それ", "は", "おおきな", "くろい", "かばん", "です"],
           "distractors": ["あおい"],
-          "key": "four-412-l06"
+          "key": "four-409-l06"
         },
         {
           "kind": "write",
@@ -2942,7 +2664,7 @@
           "accept": ["^(?:あかい|赤い)(?:しゃつ)です$"],
           "example": "あかいシャツです",
           "words": ["red-a", "shirt"],
-          "key": "four-413-l07"
+          "key": "four-410-l07"
         },
         {
           "kind": "drill",
@@ -2964,12 +2686,13 @@
             }
           ],
           "answer": 0,
-          "key": "four-451-l03"
+          "key": "four-440-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["which-n", "shirt"],
+          "choiceTrains": ["i-n", "iro"],
           "jp": "どのシャツですか",
           "choices": [
             {
@@ -2981,12 +2704,12 @@
               "en": "The red shirt."
             },
             {
-              "id": "Ini kemeja merah.",
-              "en": "It's a red shirt."
+              "id": "Kemeja hijau.",
+              "en": "It's a green shirt."
             }
           ],
           "answer": 0,
-          "key": "four-448-l02"
+          "key": "four-437-l02"
         },
         {
           "kind": "drill",
@@ -2998,19 +2721,20 @@
           },
           "choices": ["あおい", "きいろい", "しろい"],
           "answer": 0,
-          "key": "four-414-l04"
+          "key": "four-411-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
-          "words": ["this", "brown", "shoes"],
+          "words": ["when-q", "begin-masu"],
+          "trains": "itsu",
           "meaning": {
-            "id": "Ini sepatu cokelat.",
-            "en": "These are brown shoes."
+            "id": "Kapan mulainya?",
+            "en": "When does it start?"
           },
-          "tokens": ["これ", "は", "ちゃいろ", "の", "くつ", "です"],
-          "distractors": ["きいろい"],
-          "key": "four-416-l06"
+          "tokens": ["いつ", "はじまります", "か"],
+          "distractors": ["くろい"],
+          "key": "four-413-l06"
         },
         {
           "kind": "write",
@@ -3022,12 +2746,14 @@
           "accept": ["^(?:それ)は(?:おおきな|大きな)(?:くろい|黒い)(?:かばん|鞄)です$"],
           "example": "それはおおきなくろいかばんです",
           "words": ["that", "ookina", "black-a", "bag"],
-          "key": "four-417-l07"
+          "key": "four-414-l07"
         },
         {
           "kind": "drill",
           "type": "L03",
           "words": ["red-a", "shirt"],
+          "trains": "i-n",
+          "choiceTrains": [null, "iro"],
           "jp": "あかいシャツです",
           "choices": [
             {
@@ -3035,16 +2761,16 @@
               "en": "The red shirt."
             },
             {
-              "id": "Itu tas hitam besar.",
-              "en": "That's a big black bag."
+              "id": "Kemeja yang mana?",
+              "en": "Which shirt?"
             },
             {
-              "id": "Itu rok panjang.",
-              "en": "That's a long skirt."
+              "id": "Kemeja hijau.",
+              "en": "It's a green shirt."
             }
           ],
           "answer": 0,
-          "key": "four-446-l03"
+          "key": "four-436-l03"
         },
         {
           "kind": "drill",
@@ -3066,7 +2792,7 @@
             }
           ],
           "answer": 0,
-          "key": "four-453-l02"
+          "key": "four-442-l02"
         },
         {
           "kind": "drill",
@@ -3078,19 +2804,20 @@
           },
           "choices": ["しろい", "きいろい", "あかい"],
           "answer": 0,
-          "key": "four-418-l04"
+          "key": "four-415-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["summer-break", "when-q"],
+          "trains": "itsu",
           "meaning": {
             "id": "Libur musim panas mulai kapan?",
             "en": "When does summer break start?"
           },
           "tokens": ["なつやすみ", "は", "いつ", "からですか"],
           "distractors": ["きいろい"],
-          "key": "four-420-l06"
+          "key": "four-417-l06"
         }
       ],
       "sessions": [
@@ -3098,34 +2825,33 @@
           "cards": [],
           "exercises": [
             "mix-listen",
-            "mix-read",
             "i-n-transfer",
-            "four-383-l06",
-            "four-386-l05",
-            "four-385-l09",
+            "four-380-l06",
+            "four-383-l05",
+            "four-382-l09",
             "na-n-transfer",
-            "four-382-l03",
-            "four-388-l02",
+            "four-379-l03",
+            "four-385-l02",
             "iro-transfer",
-            "four-390-l06",
-            "four-393-l03"
+            "four-387-l06",
+            "four-384-l03"
           ]
         },
         {
           "cards": [],
           "exercises": [
+            "four-408-l04",
+            "four-409-l06",
+            "four-410-l07",
+            "four-440-l03",
+            "four-437-l02",
             "four-411-l04",
-            "four-412-l06",
-            "four-413-l07",
-            "four-451-l03",
-            "four-448-l02",
-            "four-414-l04",
-            "four-416-l06",
-            "four-417-l07",
-            "four-446-l03",
-            "four-453-l02",
-            "four-418-l04",
-            "four-420-l06"
+            "four-413-l06",
+            "four-414-l07",
+            "four-436-l03",
+            "four-442-l02",
+            "four-415-l04",
+            "four-417-l06"
           ]
         }
       ]
@@ -3267,52 +2993,59 @@
           "kind": "drill",
           "type": "L06",
           "words": ["white-a", "shirt"],
+          "trains": "i-n",
           "meaning": {
             "id": "Kemeja putih.",
             "en": "The white shirt."
           },
           "tokens": ["しろい", "シャツ", "です"],
           "distractors": ["くろい"],
-          "key": "palm-455-l06"
+          "key": "palm-452-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this", "white-a", "hat"],
+          "words": ["red-a", "shirt"],
+          "trains": "i-n",
+          "choiceTrains": ["i-n", null],
           "meaning": {
-            "id": "Ini topi putih.",
-            "en": "It's a white hat."
+            "id": "Kemeja merah.",
+            "en": "The red shirt."
           },
-          "choices": ["これはしろいぼうしです", "しろいシャツです", "あかいシャツです"],
+          "choices": ["あかいシャツです", "しろいシャツです", "どのシャツですか"],
           "answer": 0,
-          "key": "palm-461-l04"
+          "key": "palm-458-l04"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["that", "blue-a", "shirt"],
-          "jp": "それはあおいシャツです",
+          "words": ["nanji", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["when", "ji"],
+          "jp": "なんじにたべますか",
           "choices": [
             {
-              "id": "Itu kemeja biru.",
-              "en": "That's a blue shirt."
+              "id": "Jam berapa kamu makan?",
+              "en": "What time do you eat?"
             },
             {
-              "id": "Kemeja putih.",
-              "en": "The white shirt."
+              "id": "Saya makan jam enam.",
+              "en": "I eat at six."
             },
             {
-              "id": "Kemeja yang mana?",
-              "en": "Which shirt?"
+              "id": "Jam berapa?",
+              "en": "What time is it?"
             }
           ],
           "answer": 0,
-          "key": "palm-462-l03"
+          "key": "palm-459-l03"
         },
         {
           "kind": "drill",
           "type": "L02",
           "words": ["white-a", "shirt"],
+          "trains": "i-n",
+          "choiceTrains": [null, "iro"],
           "jp": "しろいシャツです",
           "choices": [
             {
@@ -3320,78 +3053,79 @@
               "en": "The white shirt."
             },
             {
-              "id": "Itu tas hitam besar.",
-              "en": "That's a big black bag."
-            },
-            {
               "id": "Kemeja yang mana?",
               "en": "Which shirt?"
+            },
+            {
+              "id": "Kemeja hijau.",
+              "en": "It's a green shirt."
             }
           ],
           "answer": 0,
-          "key": "palm-456-l02"
+          "key": "palm-453-l02"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["summer-break", "eight", "month-o"],
+          "trains": "kara",
           "meaning": {
             "id": "Libur musim panas mulai bulan Agustus.",
             "en": "Summer break starts in August."
           },
           "tokens": ["なつやすみ", "は", "はち", "がつ", "からです"],
           "distractors": ["あおい"],
-          "key": "palm-459-l06"
-        },
-        {
-          "kind": "drill",
-          "type": "L03",
-          "words": ["this", "pretty", "clothes"],
-          "jp": "これはきれいなふくです",
-          "choices": [
-            {
-              "id": "Ini baju cantik.",
-              "en": "These are pretty clothes."
-            },
-            {
-              "id": "Kamarnya tenang.",
-              "en": "It's a quiet room."
-            },
-            {
-              "id": "Ini sepatu cokelat.",
-              "en": "These are brown shoes."
-            }
-          ],
-          "answer": 0,
-          "key": "palm-466-l03"
+          "key": "palm-456-l06"
         },
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["this-n", "black-a", "shoes", "expensive"],
+          "words": ["six", "hour-o", "eat-masu"],
+          "trains": "when",
+          "choiceTrains": ["freq", "freq"],
           "meaning": {
-            "id": "Sepatu hitam ini mahal.",
-            "en": "These black shoes are expensive."
+            "id": "Saya makan jam enam.",
+            "en": "I eat at six."
           },
+          "choices": ["ろくじにたべます", "いつもろくじにおきます", "まいあさろくじにおきます"],
+          "answer": 0,
+          "key": "palm-462-l04"
+        },
+        {
+          "kind": "drill",
+          "type": "L03",
+          "words": ["quiet"],
+          "trains": "na-adj",
+          "choiceTrains": ["na-adj", "na-n"],
+          "jp": "しずかです",
           "choices": [
-            "このくろいくつはたかいです",
-            "しろいシャツです",
-            "それはおおきなくろいかばんです"
+            {
+              "id": "Tenang.",
+              "en": "It's quiet."
+            },
+            {
+              "id": "Praktis.",
+              "en": "It's handy."
+            },
+            {
+              "id": "Kamarnya tenang.",
+              "en": "It's a quiet room."
+            }
           ],
           "answer": 0,
-          "key": "palm-469-l04"
+          "key": "palm-463-l03"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["noon", "coffee", "drink-masu"],
           "meaning": {
-            "id": "Siang saya minum kopi.",
+            "id": "Siang hari saya minum kopi.",
             "en": "I drink coffee at noon."
           },
           "tokens": ["ひる", "コーヒー", "を", "のみます"],
           "distractors": ["きいろい"],
-          "key": "palm-463-l06"
+          "key": "palm-460-l06"
         }
       ],
       "sessions": [
@@ -3400,16 +3134,16 @@
           "exercises": [
             "palm-i-n",
             "palm-listen",
-            "palm-455-l06",
-            "palm-461-l04",
-            "palm-462-l03",
+            "palm-452-l06",
+            "palm-458-l04",
+            "palm-459-l03",
             "palm-na-n",
-            "palm-456-l02",
-            "palm-459-l06",
-            "palm-466-l03",
+            "palm-453-l02",
+            "palm-456-l06",
+            "palm-462-l04",
             "palm-iro",
-            "palm-469-l04",
-            "palm-463-l06"
+            "palm-463-l03",
+            "palm-460-l06"
           ]
         }
       ]
@@ -3590,48 +3324,53 @@
         {
           "kind": "drill",
           "type": "L04",
-          "words": ["black-n"],
+          "words": ["white-a", "shirt"],
+          "trains": "i-n",
+          "choiceTrains": [null, "iro"],
           "meaning": {
-            "id": "Hitam.",
-            "en": "It's black."
+            "id": "Kemeja putih.",
+            "en": "The white shirt."
           },
-          "choices": ["くろです", "これはちゃいろのくつです", "あおです"],
+          "choices": ["しろいシャツです", "どのシャツですか", "みどりのシャツです"],
           "answer": 0,
-          "key": "review-487-l04"
+          "key": "review-484-l04"
         },
         {
           "kind": "drill",
           "type": "L06",
           "words": ["every-night", "ten", "hour-o", "sleep-masu"],
+          "trains": "freq",
           "meaning": {
             "id": "Setiap malam saya tidur jam sepuluh.",
             "en": "I go to bed at ten every night."
           },
           "tokens": ["まいばん", "じゅう", "じ", "に", "ねます"],
           "distractors": ["くろい"],
-          "key": "review-489-l06"
+          "key": "review-486-l06"
         },
         {
           "kind": "drill",
           "type": "L03",
-          "words": ["black-n"],
-          "jp": "くろです",
+          "words": ["white-a", "shirt"],
+          "trains": "i-n",
+          "choiceTrains": [null, "iro"],
+          "jp": "しろいシャツです",
           "choices": [
             {
-              "id": "Hitam.",
-              "en": "It's black."
+              "id": "Kemeja putih.",
+              "en": "The white shirt."
             },
             {
-              "id": "Ini sepatu cokelat.",
-              "en": "These are brown shoes."
+              "id": "Kemeja yang mana?",
+              "en": "Which shirt?"
             },
             {
-              "id": "Biru.",
-              "en": "It's blue."
+              "id": "Kemeja hijau.",
+              "en": "It's a green shirt."
             }
           ],
           "answer": 0,
-          "key": "review-490-l03"
+          "key": "review-487-l03"
         },
         {
           "kind": "drill",
@@ -3643,7 +3382,7 @@
           },
           "choices": ["くろい", "きいろい", "しろい"],
           "answer": 0,
-          "key": "review-492-l04"
+          "key": "review-489-l04"
         }
       ],
       "sessions": [
@@ -3659,13 +3398,13 @@
             "review-words-shape",
             "review-iro",
             "review-words-size",
-            "review-487-l04",
+            "review-484-l04",
             "review-words-color-n",
-            "review-489-l06",
+            "review-486-l06",
             "review-words-color-n2",
-            "review-490-l03",
+            "review-487-l03",
             "review-words-ask-color",
-            "review-492-l04"
+            "review-489-l04"
           ]
         }
       ]
