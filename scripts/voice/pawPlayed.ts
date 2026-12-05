@@ -2,9 +2,10 @@
 // (dan tombol pelannya), prompt yang diputar otomatis, kalimat soal baca, kartu kata (dan tombol pelannya), contoh kartu pola, dan
 // pilihan Jepang yang bersuara saat diketuk. Dipakai scripts/voice/texts.mjs lewat Vite.
 import type { Question } from '@/domain/content'
-import { paw01 } from '@/domain/paw01'
-import { paw02 } from '@/domain/paw02'
-import { coursePawWords, pawCourse } from '@/domain/pawCourse'
+import { paw01, pawWords } from '@/domain/paw01'
+import { paw02, paw02Words } from '@/domain/paw02'
+import { coursePawWords } from '@/domain/pawCourse'
+import { pawCourseFull as pawCourse } from '@/domain/pawCourseFull'
 import { coursePawQuestions, paw01Questions, paw02Questions } from '@/screens/lesson/pawQuestions'
 
 export interface PlayedText {
@@ -36,8 +37,23 @@ export function pawPlayedTexts(): PlayedText[] {
         for (const choice of q.choices) if (typeof choice === 'string') say(paw, choice)
     }
   }
-  for (const step of paw01.steps) questions(1, paw01Questions(step))
-  for (const step of paw02.steps) questions(2, paw02Questions(step))
+  // Kartu kata Paw 1 dan 2 juga punya tombol dengar dan pelan.
+  const cardWords = (paw: number, words: Record<string, { jp: string }>, cards: object[]) => {
+    for (const card of cards)
+      if ('words' in card)
+        for (const key of card.words as string[]) {
+          say(paw, words[key]?.jp)
+          say(paw, words[key]?.jp, true)
+        }
+  }
+  for (const step of paw01.steps) {
+    questions(1, paw01Questions(step))
+    cardWords(1, pawWords, step.cards)
+  }
+  for (const step of paw02.steps) {
+    questions(2, paw02Questions(step))
+    cardWords(2, paw02Words, step.cards)
+  }
   for (const paw of pawCourse) {
     const n = Number(paw.id.slice(4))
     for (const step of paw.steps) {

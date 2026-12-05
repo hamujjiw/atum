@@ -56,6 +56,11 @@ export function originIndex(paws) {
         map.get(value).push(key)
       }
     }
+    // Nama diri tanpa kartu kata (リナさん) tetap kata isi dan pokok kalimat.
+    for (const entry of paw.names ?? []) {
+      first(word, entry.key, n)
+      first(wordEntry, entry.key, entry)
+    }
     // Pola yang diajarkan lagi di Paw lain (mis. ni-iku di Paw 14 dan 26) dihitung dari Paw terbarunya.
     for (const key of Object.keys(paw.patterns ?? {})) pattern.set(key, n)
     for (const { char } of paw.carriers ?? []) first(kanji, char, n)
@@ -143,11 +148,42 @@ function similarText(a, b) {
   return dp[n] / Math.max(m, n) >= SIMILAR
 }
 
-const shareWord = (a, b) => (a.words ?? []).some((w) => (b.words ?? []).includes(w))
+/** Kata jawab dan kata ganti orang tidak membuat dua kalimat mirip (はい、たべます / はい、がくせいです). */
+export const WEAK_WORDS = new Set(['yes', 'no', 'yeah', 'cas-yes', 'cas-no', 'self', 'you'])
+const shareWord = (a, b) =>
+  (a.words ?? []).some((w) => !WEAK_WORDS.has(w) && (b.words ?? []).includes(w))
 
-/** Pengecoh mirip jawabannya: pola sama, berbagi kata, atau teksnya hampir sama. */
-export const similarLines = (a, b) =>
-  Boolean((a.pattern && a.pattern === b.pattern) || shareWord(a, b) || similarText(a.jp, b.jp))
+const YES_WORDS = new Set(['yes', 'yeah', 'cas-yes'])
+const NO_WORDS = new Set(['no', 'cas-no'])
+function polarity(line) {
+  const words = line.words ?? []
+  if (words.some((w) => YES_WORDS.has(w)) && /^(はい|ええ|うん)/.test(line.jp)) return 'yes'
+  if (words.some((w) => NO_WORDS.has(w)) && /^(いいえ|ううん)/.test(line.jp)) return 'no'
+  return null
+}
+
+/** Jawaban pendek berlawanan tanpa kata isi (はい、いいですよ / いいえ、だめです) tetap pasangan yang adil. */
+function yesNoFlip(a, b, index) {
+  const pa = polarity(a)
+  const pb = polarity(b)
+  return Boolean(
+    index &&
+    pa &&
+    pb &&
+    pa !== pb &&
+    !contentWords(a, index).some((w) => !WEAK_WORDS.has(w)) &&
+    !contentWords(b, index).some((w) => !WEAK_WORDS.has(w)),
+  )
+}
+
+/** Pengecoh mirip jawabannya: pola sama, berbagi kata, teksnya hampir sama, atau jawaban ya/tidak berlawanan. */
+export const similarLines = (a, b, index) =>
+  Boolean(
+    (a.pattern && a.pattern === b.pattern) ||
+    shareWord(a, b) ||
+    similarText(a.jp, b.jp) ||
+    yesNoFlip(a, b, index),
+  )
 
 const QUESTION_JP = new Set([
   'なに',
@@ -173,13 +209,20 @@ const QUESTION_JP = new Set([
 const TIME_EN =
   /\b(day|days|week|month|year|morning|noon|afternoon|evening|night|today|tomorrow|yesterday|now|o'clock|minute|minutes|hour|hours|monday|tuesday|wednesday|thursday|friday|saturday|sunday|spring|summer|autumn|winter|every|weekend|holiday|later|soon|already|still|before|after)\b/
 
+/** Kata sifat yang kuncinya tidak berakhiran -a/-na (tools/content-generator/kelas_kata.json). */
+const ADJECTIVE_KEYS = new Set(
+  JSON.parse(
+    readFileSync(new URL('../tools/content-generator/kelas_kata.json', import.meta.url), 'utf8'),
+  ).adjective,
+)
+
 /** Kelas kata kasar, sama dengan `word_class` di sessions.py. */
 export function wordClass(word) {
   const mid = word.meaning.id
   const en = word.meaning.en.toLowerCase()
   const key = word.key
-  if (/\.\.\.|…/.test(mid) || /\.\.\.|…/.test(en)) return 'marker'
   if (word.form) return 'form'
+  if (/\.\.\.|…/.test(mid) || /\.\.\.|…/.test(en)) return 'marker'
   if (
     QUESTION_JP.has(word.jp) ||
     ['what', 'when', 'where', 'who', 'how', 'which', 'why'].includes(en.split(' ')[0])
@@ -187,7 +230,7 @@ export function wordClass(word) {
     return 'question'
   if (key.endsWith('-t') || TIME_EN.test(en)) return 'time'
   if (en.startsWith('to ') || key.endsWith('-v')) return 'verb'
-  if (key.endsWith('-a') || key.endsWith('-na')) return 'adjective'
+  if (key.endsWith('-a') || key.endsWith('-na') || ADJECTIVE_KEYS.has(key)) return 'adjective'
   return 'noun'
 }
 
@@ -221,6 +264,8 @@ const FORM_ENDINGS = [
   'えば',
   'たら',
   'だら',
+  'ても',
+  'でも',
   'られます',
   'られる',
   'させます',
@@ -263,7 +308,8 @@ export function strayChoices(exercise, index, paw) {
       if (
         answer &&
         !answer.some(
-          (line, i) => other[i] && similarLines(resolve(line, index), resolve(other[i], index)),
+          (line, i) =>
+            other[i] && similarLines(resolve(line, index), resolve(other[i], index), index),
         )
       )
         stray.push([answer[0].jp, other[0]?.jp])
@@ -309,7 +355,7 @@ export function strayChoices(exercise, index, paw) {
         ? [index.line.get(other)?.line].filter(Boolean)
         : (index.meaningLines.get(other.id) ?? [])
     ).map((line) => (trained ? { ...line, pattern: trained } : line))
-    if (candidates.length && !candidates.some((line) => similarLines(answerLine, line)))
+    if (candidates.length && !candidates.some((line) => similarLines(answerLine, line, index)))
       stray.push([answerLine.jp, candidates[0].jp])
   }
   return stray
